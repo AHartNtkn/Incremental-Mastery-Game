@@ -286,7 +286,7 @@
     {
      "name": "undo bound published",
      "kind": "constraint",
-     "quote": "Items are refused when they publish no per-site bound, no undo bound per mode (cap.undo)",
+     "quote": "A scored item (test mode) is at most budget kept commits plus cap.undo.test undos and redos. The guided walk (the worked example, and 'Show me how' after a miss) is the script's directed commits, with up to cap.refused_per_site refused moves at each script step, priced at the dearest move offered there. A lesson is L = σ-(walk + practice + 2 tests), U = σ+(walk + practice + 3 tests), and H = U + σ+ walk. A review is paid even when missed: τ = H = σ+(test + walk), and L is σ- times the shortest submission (the prompt alone). Items are refused when they publish no per-site bound, no undo bound per mode (cap.undo)",
      "source": "2026-11-30. Durations price each mode as the engine runs it, and refuse unbounded items (durations review 2)"
     },
     {
@@ -441,15 +441,15 @@
     },
     {
      "unit": "docs/theory/25-interface-composition-resolution.md#c1-the-tree-of-an-attempt-and-the-response-law-of-an-item",
-     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4's undo semantics bears, entered as 'undo with previews'"
+     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4 bears, through its finite weighted graph with nonnegative costs, entered as 'forcing graph'"
     },
     {
      "unit": "docs/theory/25-interface-composition-resolution.md#c2-choosing-the-grain-while-the-item-is-in-progress",
-     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4's undo semantics bears, entered as 'undo with previews'"
+     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4 bears, through its finite weighted graph with nonnegative costs, entered as 'forcing graph'"
     },
     {
      "unit": "docs/theory/25-interface-composition-resolution.md#c3-which-wrong-answers-to-offer",
-     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4's undo semantics bears, entered as 'undo with previews'"
+     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4 bears, through its finite weighted graph with nonnegative costs, entered as 'forcing graph'"
     },
     {
      "unit": "docs/theory/25-interface-composition-resolution.md#c4-later-moves-uncovered-units-and-previews",
@@ -457,15 +457,15 @@
     },
     {
      "unit": "docs/theory/25-interface-composition-resolution.md#c5-where-correction-starts-and-which-moves-to-explain",
-     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4's undo semantics bears, entered as 'undo with previews'"
+     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4 bears, through its finite weighted graph with nonnegative costs, entered as 'forcing graph'"
     },
     {
      "unit": "docs/theory/25-interface-composition-resolution.md#c6-what-a-fast-guide-can-establish",
-     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4's undo semantics bears, entered as 'undo with previews'"
+     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4 bears, through its finite weighted graph with nonnegative costs, entered as 'forcing graph'"
     },
     {
      "unit": "docs/theory/25-interface-composition-resolution.md#c7-updating-each-unit-from-correctness-and-time",
-     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4's undo semantics bears, entered as 'undo with previews'"
+     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4 bears, through its finite weighted graph with nonnegative costs, entered as 'forcing graph'"
     },
     {
      "unit": "docs/decisions.md#2026-11-24-rules-for-composed-skill-tests-theory25",
@@ -804,93 +804,11 @@
      "cap"
     ]
    }
-  },
-  "A3": {
-   "start_states": "a lesson begins with its new unit absent (note 42 Q2 step 1): the worked example, then the practice item in lesson mode, then the scored items in test mode, each item starting from its layout with nothing kept; the reachable states are the practice records, scored-item records and encoding outcomes the lesson profile allows under the encoding class, with offers by theory 69 §4, refusals by the three-tries decision and undos by the option; a failed lesson is rescheduled with the same profile",
-   "instances": [
-    {
-     "name": "one-commit lesson",
-     "description": "a node whose items have budget 1 (a grade 4 written anchor, e.g. an option-drop with two or three options): undo can only withdraw the one right commit",
-     "source": "content/grade4/procedure/anchors.json",
-     "simplest": true,
-     "operating_point": false
-    },
-    {
-     "name": "grade 4 course",
-     "description": "grade 4's compiled items, every lesson on the note 42 profile and every review a scored item",
-     "source": "interfaces/scripts/compile_items.ts",
-     "simplest": false,
-     "operating_point": true
-    }
-   ]
-  },
-  "A4": {
-   "evaluations": {
-    "U0": {
-     "value": "U = H = infinite (L1); also fails 'deadline'; excluded on both instances",
-     "finite": false
-    },
-    "U1": {
-     "value": "fails 'deadline' and 'test cap and undo': a test run passes with budget + 1 commits made on 172 of 179 items; out in tests, and in lessons by 'same moves'",
-     "finite": true
-    },
-    "U2": {
-     "value": "fails 'deadline' as U1 does, for every u",
-     "finite": true
-    },
-    "U8": {
-     "value": "fails 'deadline' as U1 does, for every n",
-     "finite": true
-    },
-    "U3": {
-     "value": "largest regret one node (L+: the node held only on a record with an undo); finite, the least attempt time",
-     "finite": true
-    },
-    "U5": {
-     "value": "largest regret one node (L+ or L-), tying with U3; finite",
-     "finite": true
-    },
-    "U6": {
-     "value": "largest regret one node (L+ or L-), tying with U3; finite, for every u",
-     "finite": true
-    },
-    "U7": {
-     "value": "largest regret one node (L+ or L-), tying with U3; finite",
-     "finite": true
-    },
-    "U9": {
-     "value": "largest regret one node (L+ or L-), tying with U3; finite, for every n",
-     "finite": true
-    },
-    "U5'": {
-     "value": "largest regret one node (L+ or L-), tying with U3; finite",
-     "finite": true
-    },
-    "U6'": {
-     "value": "largest regret one node (L+ or L-), tying with U3; finite, for every u",
-     "finite": true
-    },
-    "U7'": {
-     "value": "largest regret one node (L+ or L-), tying with U3; finite",
-     "finite": true
-    },
-    "U9'": {
-     "value": "largest regret one node (L+ or L-), tying with U3; finite, for every n",
-     "finite": true
-    }
-   },
-   "family_arguments": {
-    "undo offered": "Over u and n, the positive integers. Kept cap (U2, U8): the test run that passes past the deadline uses one undo at one site, which every u >= 1 and n >= 1 allows, so every member fails `deadline`. Accepted cap (U6, U9 and primed): every u >= 1 and n >= 1 allows a practice record with an undo, so L+ and L- apply to each member as to U5, and each member's largest regret is one node, tying with U3."
-   },
-   "free_guarantee": "every option that meets the rows (U3 and the accepted-cap options) gives finite U and H with at most budget accepted commits per run and keeps the three tries per site; no option guarantees that the unit is encoded",
-   "derivation": "**Setting.** The objective is gain, then bias (`objective`), compared lexicographically, with each policy's bias relative to its own gain, compared only at equal gain (`bias at its own gain`). Bias counts attempt time (`bias counts attempt time`). The option acts on the objective through whether and when the lesson's new unit is encoded, and through attempt time. A learner quantity enters only as a sourced convention or as \"a minimax over a declared range\" (`declared range only`). The range is the encoding class (`encoding class`), which allows \"dependence on the first practice record\". `refusal range` narrows it only on tries after a refusal, so a law that turns on undos stays inside it. The player's acts are not a declared quantity, so the range covers every sequence of acts the item offers, as `68 §4 tie`'s laws ranged over refusal records.\n\n**Which minimax.** Note 46 R3 says \"a minimax over a declared range\" and does not name the form. The project has applied one form to this class: the decision on three tries, made over 68 §5's narrowing of the same class, \"separates the options under minimax regret in bias\" (`regret for this class`). So the comparison below is minimax regret. `68 §4 tie` also states a worst-case tie on the free class. Under `bias at its own gain` that half does not hold. At the common worst law (nothing encoded) every option's gain is equal, and the order then compares bias, which counts attempt time, so fewer allowed refusals would rank higher. That tie came from centring every option's bias on one gain, which note 75 §2 rejects. Its regret half holds, and it is the half the project's form uses.\n\n**U0 (status quo).** Undo is unbounded and gives the cap back, so commit, undo and the same commit repeat without end (L1). By `finite executions`, no finite U or H exists, and `undo bound published` refuses the item. Infinite on both instances.\n\n**What the budget counts.**\n- *In a test.* `deadline` makes an item's success H_b, \"the search and execution succeed by the deadline\", under \"a move or time budget b\". A time budget is never given back by an undo, and the move budget is its counterpart. `moves logged` names an undone move as a move: \"wasted or unproductive moves (illegal moves, moves undone, …)\". `forcing graph`, where the same forcing rule is stated, prices routes \"in a finite weighted graph with nonnegative costs\", so no move lowers a route's cost, and an undo cannot refund a commit. `test cap and undo` reads the cap on a test's \"length\": it bounds it \"only if … undo does not reopen it\". So in a test a budget that an undo gives back is not the deadline. Measured on 172 of 179 compiled items (theory review 18, check 1): a wrong commit, its undo and the script pass with budget + 1 commits made. So the kept-cap options U1, U2 (every u) and U8 (every n) fail `deadline` and `test cap and undo` in a test. One undo suffices, and every member allows one. `same moves` gives lessons the same option, so they are out in lessons too. `undo bound published` prices \"budget kept commits plus cap.undo.test undos\". It describes the engine \"as the engine runs it\", the status quo, and does not define the deadline.\n- *In a lesson.* A lesson refuses a wrong commit after it is made (`three tries`): \"the third refusal at one commit site ends the item\". So a second and a third try at a site must be offered after a refusal. On the 172 items whose script is as long as the budget, a budget that counted refused commits would leave the script unfinishable after one refusal, and the second try at a site could not complete the item. So the lesson's budget does not count refused commits, and 68 §5 bounds them instead. A refused commit is feedback after a move, and there `same moves` lets lessons and tests differ. A test refuses nothing. So the value \"accepted commits, kept or later undone\" is one setting for both modes. In a test it is every commit made; in a lesson it is every commit the lesson accepted, whether still kept or withdrawn. The value counting the undos too (\"accepted commits and undos\") is kept as an option: whether the deadline counts the undos themselves does not change what follows.\n\n**The accepted-cap options are finite.** Under U5–U7, U9 and their primed forms, an undo withdraws a kept commit, kept ≤ accepted ≤ budget, so a run makes at most budget undos. U3 makes none, and its \"none\" with any budget value gives one set of runs, so U3 stands for all three settings.\n\n**U3 against each accepted-cap option M.** The class lets encoding depend on the practice record, and the player's undos in the practice item are in that record. So two laws are in it:\n- L+: encodes at the first attempt only on a practice record holding an undo. M, with a player who undoes, holds the node; U3 never does.\n- L−: encodes at the first attempt only on a record with no undo. U3 holds the node; M, with a player who undoes, never does.\n\n*Minimax regret.* At L+ U3's gain is lower than M's by the node, and at L− M's is lower than U3's by the node. So each option's largest gain regret is one node, and the first level ties. The second level is not reached at those laws: the gains differ there, and `bias at its own gain` compares bias only at equal gain. Round 10 paired bias terms across L+ and L− at unequal gain, which that row does not define. It is withdrawn. At laws where the gains are equal (nothing encoded, or everything), U3's attempts are cheaper, but those regrets are less than one node in gain and do not set any option's largest regret. So **every finite option that meets the rows has largest regret one node: U3 and every accepted-cap option tie**. This is `68 §4 tie`'s structure: \"the time cost that separates them is never reached\".\n\n**The test leg does not change the tie.** In the class a scored item cannot encode the unit (`no reveal before the verdict`). So undo acts on a test only through the verdict, what the engine observes (`engine observation`) and time. Measured (theory review 20, checks 1–3): on 12 items (5 of the 172 whose script is as long as the budget, and the 7 with a shorter script) a method shorter than the budget fits, and a wrong commit, its undo and the shortest method pass within an accepted cap. On those items M can recover a slip that U3 keeps, whether U3's run then passes turning on theory 69 §4 item 3's open question. Each scored item draws a fresh, independent channel mode with s ≤ 0.10 (`channel`), so a slip does not recur on every attempt, and a node that is encoded is eventually held under every option. So the test leg changes time and observation by less than one node. It does not change any option's largest regret, which the lesson leg sets at one node.\n\n**Verdict.** U0 is infinite. U1, U2 and U8 (every u, n) fail `deadline` and `test cap and undo` in a test, and by `same moves` in a lesson. The remaining finite options, U3 and every accepted-cap option, tie under minimax regret, the form adopted for this class. This is A4's first exit: the objective does not rank them under the declared class. The pending decision is a narrower declared range, with a stated source, for how the practice item's encoding depends on whether the player may withdraw an accepted commit. That is Claude's research (note 46 R3), as 68 §5 did for refusals, and the construction restarts at A1 with it. Meanwhile U0 runs, and it is out: infinite, and it fails `deadline`. procedure/durations.py refuses every item while it runs.",
-   "verdict": "infinite_or_tie",
-   "unseparated": []
   }
  },
  "exit": {
-  "step": "A4",
-  "reason": "A4 exit: the objective does not rank this decision where the game runs. The pending decision is the objective for that regime: Claude's research note, restarted at A1. No ask.",
+  "step": "A2",
+  "reason": "A2 exit: R3's term with no defining source: the comparison turns on the regret's second level at unequal gain (U3 against each accepted-cap option at L+ and L-, whose gains differ by one node). Note 75 section 2 defines each policy's bias at its own gain and restricts only the pairwise order to equal gain; the decision on three tries applied minimax regret where the gains were equal; no source defines the regret at unequal gain. Two readings: R1, the gain-level shortfall, under which U3 and the accepted-cap options tie; R2, Blackwell's regret with its constant term (note 46 section 5), whose values at L+ and L- are not derived. Note 110 4d, 4e (review 21 B1).",
   "date": "2026-11-30"
  }
 }

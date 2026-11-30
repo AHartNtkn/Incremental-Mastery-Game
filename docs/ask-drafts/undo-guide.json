@@ -19,6 +19,7 @@
       "U0: undo free and unbounded",
       "U1: every commit is a try, and an undo gives none back",
       "U2: an undo does not touch the tries at its site, and a site takes at most u undos",
+      "U8: at most n undos in the item",
       "U3: no undo",
       "U4: undo free, its time declared outside note 44's U and H"
      ],
@@ -28,8 +29,8 @@
       "grade 4 course"
      ],
      "family": {
-      "parameter": "u",
-      "range": "the positive integers, in the value 'U2: an undo does not touch the tries at its site, and a site takes at most u undos'"
+      "parameter": "u (per site) and n (per item)",
+      "range": "the positive integers, u in 'U2: an undo does not touch the tries at its site, and a site takes at most u undos' and n in 'U8: at most n undos in the item'"
      }
     }
    ],
@@ -50,6 +51,12 @@
      "label": "U2",
      "setting": {
       "undo in the guided walk": "U2: an undo does not touch the tries at its site, and a site takes at most u undos"
+     }
+    },
+    {
+     "label": "U8",
+     "setting": {
+      "undo in the guided walk": "U8: at most n undos in the item"
      }
     },
     {
@@ -174,7 +181,7 @@
     {
      "name": "undo bound published",
      "kind": "constraint",
-     "quote": "Items are refused when they publish no per-site bound, no undo bound per mode (cap.undo)",
+     "quote": "A scored item (test mode) is at most budget kept commits plus cap.undo.test undos and redos. The guided walk (the worked example, and 'Show me how' after a miss) is the script's directed commits, with up to cap.refused_per_site refused moves at each script step, priced at the dearest move offered there. A lesson is L = σ-(walk + practice + 2 tests), U = σ+(walk + practice + 3 tests), and H = U + σ+ walk. A review is paid even when missed: τ = H = σ+(test + walk), and L is σ- times the shortest submission (the prompt alone). Items are refused when they publish no per-site bound, no undo bound per mode (cap.undo)",
      "source": "2026-11-30. Durations price each mode as the engine runs it, and refuse unbounded items (durations review 2)"
     },
     {
@@ -323,15 +330,15 @@
     },
     {
      "unit": "docs/theory/25-interface-composition-resolution.md#c1-the-tree-of-an-attempt-and-the-response-law-of-an-item",
-     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4's undo semantics bears, entered as 'undo with previews'"
+     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4 bears, through its finite weighted graph with nonnegative costs, entered as 'forcing graph'"
     },
     {
      "unit": "docs/theory/25-interface-composition-resolution.md#c2-choosing-the-grain-while-the-item-is-in-progress",
-     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4's undo semantics bears, entered as 'undo with previews'"
+     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4 bears, through its finite weighted graph with nonnegative costs, entered as 'forcing graph'"
     },
     {
      "unit": "docs/theory/25-interface-composition-resolution.md#c3-which-wrong-answers-to-offer",
-     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4's undo semantics bears, entered as 'undo with previews'"
+     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4 bears, through its finite weighted graph with nonnegative costs, entered as 'forcing graph'"
     },
     {
      "unit": "docs/theory/25-interface-composition-resolution.md#c4-later-moves-uncovered-units-and-previews",
@@ -339,15 +346,15 @@
     },
     {
      "unit": "docs/theory/25-interface-composition-resolution.md#c5-where-correction-starts-and-which-moves-to-explain",
-     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4's undo semantics bears, entered as 'undo with previews'"
+     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4 bears, through its finite weighted graph with nonnegative costs, entered as 'forcing graph'"
     },
     {
      "unit": "docs/theory/25-interface-composition-resolution.md#c6-what-a-fast-guide-can-establish",
-     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4's undo semantics bears, entered as 'undo with previews'"
+     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4 bears, through its finite weighted graph with nonnegative costs, entered as 'forcing graph'"
     },
     {
      "unit": "docs/theory/25-interface-composition-resolution.md#c7-updating-each-unit-from-correctness-and-time",
-     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4's undo semantics bears, entered as 'undo with previews'"
+     "does_not_bear": "sets the response law, previews and per-unit updating, which hold under every undo option; only C4 bears, through its finite weighted graph with nonnegative costs, entered as 'forcing graph'"
     },
     {
      "unit": "docs/decisions.md#2026-11-24-rules-for-composed-skill-tests-theory25",
@@ -717,6 +724,10 @@
      "value": "the same encoding law as U3, with more time for every finite u; below U3 on both instances",
      "finite": true
     },
+    "U8": {
+     "value": "the same encoding law as U3, with more time for every n >= 1 wherever an undo is made; below U3 on both instances",
+     "finite": true
+    },
     "U3": {
      "value": "the same encoding law as every finite option, with the least time (the directed commits and refusals only); the best on both instances",
      "finite": true
@@ -727,10 +738,10 @@
     }
    },
    "family_arguments": {
-    "undo in the guided walk": "Over u, the positive integers: for every u >= 1 the walk's encoding law is the same as under U3 (no law in the class reads the walk's own record), and each undo the bound allows adds an undo and a re-commit to U and H, so U3 is at least as good as every member and strictly better wherever an undo is made."
+    "undo in the guided walk": "Over u and n, the positive integers: for every u >= 1 and every n >= 1 the walk's encoding law is the same as under U3 (no law in the class reads the walk's own record), and each undo the bound allows adds an undo and a re-commit to U and H, so U3 is at least as good as every member and strictly better wherever an undo is made. The per-item bound n is the form cap.undo.guide takes (a whole number per item); any n >= 1 allows an undo, so its regret is positive as U2's is."
    },
    "free_guarantee": "every finite option gives finite U and H and keeps note 42's certificate, since the guide's undos enter no law of the class",
-   "derivation": "**Setting.** As in the draft for lessons and tests: the objective is gain, then bias (`objective`). The undo option acts on it through encoding and through U and H. A learner quantity enters only as a minimax over a declared range (`declared range only`), here the encoding class (`encoding class`).\n\n**U0 and U4.** Each undo restores the state before the commit (`undo restores`), so commit, undo and the same commit repeat without end. U and H are infinite (`finite executions`). U4 declares that time outside U and H, but the published protocol (`published protocol`) holds the undo and `one count per commit` counts the re-commit, so U4 has U0's executions. Both are infinite on both instances.\n\n**U1, U2 (each finite u) and U3.** The game runs two walks (`the two walks`), and the decision on three tries names a third.\n- \"Show me how\" follows a failed scored item. It is teaching after the verdict, which `no reveal before the verdict` places outside both of the class's opportunities (\"Make any further teaching or corrective reveal after the verdict\"). So no law in the class makes encoding depend on it.\n- The worked example precedes the practice item. The class allows any probability of encoding there and names the dependence it allows: \"including zero or one and dependence on the first practice record\". The first practice record comes after the example, and no other record is named. So a law that makes the example's encoding depend on the walk's own record, and so on its undos, is not one the class declares.\n- The corrective walk follows the third refusal at a site in the practice item (`three tries`: \"the third refusal at one commit site ends the item, failed, and the corrective walk follows\"). It is the practice item's feedback, so it lies inside the class's second opportunity (\"during practice and its feedback\"), and encoding there may have any probability. The dependence the class names is on \"the first practice record\", the record of the player's own acts in the practice item, which ended at the third refusal. The walk's acts are directed: it \"is itself a session that refuses undirected moves\" (note 68 §1 item 5). So, as with the worked example, a law that makes encoding depend on the walk's own record, and so on its undos, is not one the class declares. game/src/ui/Card.tsx does not run this walk today.\n\nSo in the class no law makes encoding depend on undo in any of the three walks. Every finite option then has the same encoding law and differs only in time. Every accepted commit in a guided walk is the directed one, so an undo there withdraws a directed commit, and it adds an undo and a re-commit to the run. U3 offers none, so its U and H are the least: the walk's directed commits and its refusals (`three tries`). U1 and U2 add at least the undos their bounds allow to U. With the same gain, the order is decided by bias, each policy's relative to its own gain (`bias at its own gain`), and the option with less time has a bias at least as large, since lesson time is study time not spent elsewhere (note 44's U and H price it). U3 is at least as good as every finite option on both instances, and strictly better wherever an undo is possible. This holds under minimax regret too, the form the project applied to this class (`regret for this class`): at every law the options have equal gain, so each regret is a bias regret at equal gain (`bias at its own gain`). U3's is 0, and every other finite option's is positive wherever an undo is made.\n\n**Verdict.** Separated: the derivation decides U3 for the guided walk. If a source later gives the example's or the corrective walk's encoding a dependence on the walk's own record, that walk's leg reopens.",
+   "derivation": "**Setting.** As in the draft for lessons and tests: the objective is gain, then bias (`objective`). The undo option acts on it through encoding and through U and H. A learner quantity enters only as a minimax over a declared range (`declared range only`), here the encoding class (`encoding class`).\n\n**U0 and U4.** Each undo restores the state before the commit (`undo restores`), so commit, undo and the same commit repeat without end. U and H are infinite (`finite executions`). U4 declares that time outside U and H, but the published protocol (`published protocol`) holds the undo and `one count per commit` counts the re-commit, so U4 has U0's executions. Both are infinite on both instances.\n\n**U1, U2 (each finite u), U8 (each finite n) and U3.** The game runs two walks (`the two walks`), and the decision on three tries names a third.\n- \"Show me how\" follows a failed scored item. It is teaching after the verdict, which `no reveal before the verdict` places outside both of the class's opportunities (\"Make any further teaching or corrective reveal after the verdict\"). So no law in the class makes encoding depend on it.\n- The worked example precedes the practice item. The class allows any probability of encoding there and names the dependence it allows: \"including zero or one and dependence on the first practice record\". The first practice record comes after the example, and no other record is named. So a law that makes the example's encoding depend on the walk's own record, and so on its undos, is not one the class declares.\n- The corrective walk follows the third refusal at a site in the practice item (`three tries`: \"the third refusal at one commit site ends the item, failed, and the corrective walk follows\"). It is the practice item's feedback, so it lies inside the class's second opportunity (\"during practice and its feedback\"), and encoding there may have any probability. The dependence the class names is on \"the first practice record\", the record of the player's own acts in the practice item, which ended at the third refusal. The walk's acts are directed: it \"is itself a session that refuses undirected moves\" (note 68 §1 item 5). So, as with the worked example, a law that makes encoding depend on the walk's own record, and so on its undos, is not one the class declares. game/src/ui/Card.tsx does not run this walk today.\n\nSo in the class no law makes encoding depend on undo in any of the three walks. Every finite option then has the same encoding law and differs only in time. Every accepted commit in a guided walk is the directed one, so an undo there withdraws a directed commit, and it adds an undo and a re-commit to the run. U3 offers none, so its U and H are the least: the walk's directed commits and its refusals (`three tries`). U1, U2 and U8 add at least the undos their bounds allow to U. With the same gain, the order is decided by bias, each policy's relative to its own gain (`bias at its own gain`), and the option with less time has a bias at least as large, since lesson time is study time not spent elsewhere (note 44's U and H price it). U3 is at least as good as every finite option on both instances, and strictly better wherever an undo is possible. This holds under minimax regret too, the form the project applied to this class (`regret for this class`): at every law the options have equal gain, so each regret is a bias regret at equal gain (`bias at its own gain`). U3's is 0, and every other finite option's is positive wherever an undo is made.\n\n**Verdict.** Separated: the derivation decides U3 for the guided walk. If a source later gives the example's or the corrective walk's encoding a dependence on the walk's own record, that walk's leg reopens.",
    "verdict": "separated",
    "unseparated": []
   }

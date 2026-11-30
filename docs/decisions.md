@@ -3740,7 +3740,7 @@ Residual (W9): two entries with the same heading appended on both sides are both
 
 So the game has no priced item. Each of these status quos is infinite, which note 44 item 4 excludes ("cannot support a hard wall-clock guarantee").
 
-Keeping an excluded status quo breaks a sourced constraint that every candidate meets (note 109 §2 item 2). While the question is held, a placement must be a feasible option that no other option dominates. It is stated as unsourced, with its cost (note 109 §2 item 5; note 111 "What runs" and case 3; `lesson-refusal-cap` is the same position).
+An excluded status quo cannot run without breaking that sourced constraint, which every remaining option meets. So a feasible option runs in its place. It must be one that no other option dominates, since a dominated one is never better on any reading. It is stated as unsourced, with its cost. Notes 109 §2 and 111 ("What runs", case 3) research such placements and are in review; this entry does not rest on their adoption (review 22 of note 110, B1).
 
 U3 is finite and meets 110 3c's deadline. No option dominates it. At a law where encoding needs a record with no undo, U3 holds a node that every accepted-cap option can lose. That holds under both readings of the bias term that review 21 B1 names.
 
