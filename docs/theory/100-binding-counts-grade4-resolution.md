@@ -1,101 +1,132 @@
 # 100. Counting binding alternatives in grade 4's evidence
 
-**Status:** research (Claude, grade 4 thread, 2026-11-30); in progress. Governs: note 69 §4 rule 4 at grade 4's translate, certify, rank and record stages; note 99 §4 step 1. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, grade 4 thread, 2026-11-30); round 2, after reviews 1 and 2 failed round 1. Governs: note 69 §4 rule 4 at grade 4's translate, certify, rank and record stages; grade 4's `ports` pick law (§7.18 rule 6); note 99 §4 step 1. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 69 §4 rule 4 says the m and a of G14, the guess rate and e (§7.18 rules
 8, 9, 11) count the binding alternatives as well as the responses. Grade 4's evidence counts
-responses only (note 99 §2). What, exactly, is the count at one context, and how large is the change?
+responses only (note 99 §2). What is a binding under grade 4's `ports` law, what is the count at one
+context, and how large is the change?
 
-## 1. How large it is
+## 1. How large it is (bounds, measured at the trace step's arity on one trace)
 
-Measured on every bank trace step whose selected template's law picks `ports` (option-drop,
-number-board and every field), at record c4f4fbd5. The visible carriers at a step are the givens,
-the earlier steps' results, and the components of either that some step of the problem reads (the
-item compiler lays a read component on its own carrier, `interfaces/src/engine/compile.ts`). A
-binding fills each of the step's own number of input ports with one carrier, and is legal when
-`construct.fits` accepts its values under `productions.PORTS`. The accepted bindings counted are
-those of steps of the same type in the same trace that are enabled at that point (inputs shown, not
-yet taken).
+The figures below are measured on every bank trace step whose selected template's law picks
+`ports` (option-drop, number-board and every field), at record c4f4fbd5. The display at a step is
+the givens, the earlier steps' results on that trace, and the components of either that some step
+of the problem reads (§2 item 1). The binding's length is fixed at the trace step's own number of
+inputs, and the accepted bindings are those of the same trace's enabled steps of the type. §§2–3
+count every length the law allows and the enabled steps of every alive method, so the b below is a
+lower bound on §3's, and the "a < b" rows can overstate where several methods are alive (reviews 1
+F6, 2).
 
 | | contexts |
 |---|---|
 | contexts of the 176 types with a `ports` law | 5,329 |
-| more than one legal binding beyond the accepted ones (ordered, or as multisets) | 4,945 |
-| the same, when one carrier may not fill two ports, ordered | 4,948 |
-| the same, when one carrier may not fill two ports, as sets | 4,736 |
-| trace steps that bind one carrier to two ports (6 types) | 138 |
-| too many carriers to enumerate at the step's arity (more than 400,000 assignments) | 98 to 105 |
+| a < b, a carrier allowed in several ports (ordered, or as multisets) | 4,945 |
+| a < b, distinct carriers, ordered | 4,948 |
+| a < b, distinct carriers, as sets | 4,736 |
+| too many assignments to enumerate (more than 400,000) | 98 to 105 |
 
-13 types have a = b at every bank context (multisets). They include `ang.full_turn`,
-`ang.straight`, `unit.area` and `unit.perimeter`. Every other type's e rises at most of its contexts.
-The `one` laws (slot-fill, card-drop, gap-drop, place-drop, tile-to-cell) pick the carrier that is
-the response, or have it fixed by the cell, so for them the count is the response count already.
+13 types have a = b at every bank context under these bounds. They include `ang.full_turn`,
+`ang.straight`, `unit.area` and `unit.perimeter`.
 
-So rule 4 is not a correction at the margins. It changes e for nearly every type that a field,
-a board or an option set serves, and only for those, which moves rule 11's ranking between the
-`ports` templates and the `one` templates. Note 99's options cannot be evaluated until it is counted.
+Bank trace steps that bind one carrier to two ports (an input list naming one carrier twice):
+183 over all traces, in six types. Two of them have `one` laws under their selected templates
+(`card.put` on card-drop, `pv.all_zero` on tile-to-cell), where the pick binds one carrier and the
+question does not arise. The other 147 are in four `ports` types: `add.fact` (number-board),
+`frac.decide_same`, `frac.cmp_like` and `frac.via_numerators` (option-drop) (reviews 1 F3, 2 F2).
+
+Of the 176 `ports` types, 45 have a signature with an unbounded `<sort>*` token (review 1 F7).
+
+So rule 4 is not a correction at the margins. It changes e for most types that a field, a board
+or an option set serves, and only for those.
 
 ## 2. What the texts settle
 
 1. **The display.** Rule 1: offers are computed from the display, never from the traces. The
    carriers are what the compiler lays out: each given, each product, and each component a step
-   reads (compile.ts, "a component a step reads is laid out on its own carrier"). At a context in a
-   trace, the display holds the givens and that route's earlier products.
+   reads (compile.ts, "a component a step reads is laid out on its own carrier"). At a context, the
+   display holds the givens and the route's earlier products.
 2. **The accepted acts.** Rule 2: an act is correct exactly when its binding and response equal an
-   enabled step of a method still alive. So a counts the bindings of every enabled step of the type
-   on every method whose steps so far agree with the route, not only the trace's next step. At a
-   certified instance the methods are `solve_all`'s.
-3. **One carrier per port, as one group.** The recorded law (`law_grammar`, `pick.binds.ports`):
-   "one visible carrier per input port ... picked as one group". This does not settle what a
-   binding is. The bank has 138 trace steps of 6 types (`frac.decide_same`, `add.fact`,
-   `frac.cmp_like`, `card.put`, `frac.via_numerators`, `pv.all_zero`) that bind one carrier to two
-   ports (inputs `[given:d, given:d]`), so a binding cannot be a set of distinct carriers without
-   refusing those steps. Three readings remain:
-   - (O) an ordered assignment, a carrier per port, a carrier allowed in several ports;
-   - (M) a multiset: a group in which a carrier may be picked more than once, with no order;
-   - (S) a set of distinct carriers, under which those 138 steps have no legal binding (note 69
-     §5's obstruction, so rule 7(d) refuses their types).
-   (O) and (M) give the same contexts with a < b on the bank, and different b. Which reading the
-   law means is a decision about the instrument, and the law is the translate stage's published
-   convention (§7.18 rule 7). Its options are evaluated in §5 before anything is asked.
-4. **How many ports.** A signature token `<sort>*` or `<sort>{lo,hi}` takes several inputs
-   (construct.py's grammar). Rule 1 makes legal every binding the law and the declared sorts allow,
-   so a variadic port admits every number of carriers its token allows, not only the trace step's.
-   51 selected types have a variadic signature. Their b is counted by sort: with n_s visible
-   carriers of sort s, the sets that fit a signature are counted without enumerating them.
+   enabled step of a method still alive. So a counts, over the enabled steps of the type on every
+   method whose steps so far agree with the route, the pairs of that step's binding with a response
+   the step accepts: its result, or for a check type the responses its stated runs accept
+   (`translate.accepted_in`; decision "Grade 4 counts a check type's accepted field responses over
+   the whole field, from stated accepted runs") (review 1 F4). At a certified instance the methods
+   are `solve_all`'s.
+3. **A binding is an ordered assignment of carriers to the input occurrences.** The pick law is an
+   instrument convention, published under §7.18 rule 6 (review 2 F5). Its recorded text, "one
+   visible carrier per input port ... picked as one group", does not say whether the group carries
+   order or may hold a carrier twice. §7.18 rule 7(a) does: a candidate commit passes only if "the
+   picked and dropped carriers (or the field's bound objects) decode to the step's input
+   occurrences". Weighing the readings against it:
+   - (O) an ordered group, each carrier filling the next occurrence, a carrier allowed in several:
+     every act decodes to one assignment of carriers to occurrences.
+   - (M) a multiset, (S) a set of distinct carriers, and (S′) a set whose carriers cover the
+     occurrences, each used at least once (review 1 F3): a group of two carriers of one sort at two
+     ports of that sort decodes to two assignments, so it does not decode to the step's
+     occurrences. At `MCAS-2024-12b` s3 (`div.fact`, inputs `[step:s1#0, step:s1#1]`) the two
+     assignments are the two divisions, and only (O) tells them apart (review 2 F4). (S) further
+     cannot decode `{d}` to the occurrences `[d, d]`, so rule 7(d) would refuse the four `ports`
+     types above.
+   So rule 7(a) admits (O) only. The law's text is to be amended to say it: the group is ordered,
+   each carrier fills the next input occurrence, and a carrier may be picked again.
+4. **How long a group is.** A signature token `<sort>*` takes one or more inputs (construct.py's
+   grammar), and rule 1 makes legal every binding the law and the sorts allow. Under (O) a carrier
+   may repeat, so without a limit the groups at a `*` port are infinite and m is not a count
+   (reviews 1 F2, 2 F3). Two limits are possible:
+   - the trace step's own number of inputs. Rule 1 excludes it: "No offer depends on the traces."
+   - a published limit on the group's length. §7.18 rule 6 and the resolution of problem 38 have
+     the conventions "publish ... any limits ε, N or d before generating candidates", shared across
+     families and holding no list of types. Grade 4 already sources such a limit from the bank: a
+     number field's `DIGITS` = 7 is the bank's longest numeral. The same source gives the group's
+     limit: the longest input list of any `ports` step in the bank, 12 (`ans.state`,
+     `GEN-factors_story-test.ends_0_or_5` s73).
+   So the conventions publish `pick_limit` = 12, and a group holds 1 to 12 carriers.
 
-Items 1, 2 and 4 are the rules' and the grammar's text. Item 3 is open.
+Items 1, 2 and 4 are the rules' and grammar's text; item 3 is rule 7(a)'s. None is left to choose,
+so no research ask is needed for them. A review that finds rule 7(a) admits a second reading
+reopens item 3 as a decision for research-asks.md A1.
 
 ## 3. The count
 
-At one context, with B the legal bindings (under item 3's reading) and, for each, the template's language L:
+At one context, with B the legal bindings (ordered groups of 1 to `pick_limit` display carriers
+whose values `construct.fits` accepts) and L the template's language:
 
-- m = Σ over B of |L| (every binding comes with every response, rule 1);
-- a = the number of (binding, response) pairs equal to an enabled step of an alive method;
-- rule 8's e = 1 − a/m under the blind law; rule 4's ranking e keeps note 78 rule 4's restriction
-  of L to the responses in R_T, so e = 1 − a/(|B|·|W|) where every binding shares W.
+- m = |B| · |L| (every binding comes with every response, rule 1; L does not depend on the
+  binding for option-drop, number-board or a field);
+- a = item 2's count;
+- rule 8's e = 1 − a/m under the blind law.
+
+The ranking e is note 78 rule 4's where |R_T| ≥ 2 and note 98's switch does not apply: L is
+restricted to the responses in R_T, so e = 1 − a_W/(|B|·|W|), with a_W the accepted pairs whose
+response is in W. Where |R_T| = 1, the ranking is note 99's question, evaluated on this count
+(review 1 F5).
 
 A context whose only legal binding is the trace step's counts as now (rule 4's last sentence).
 
-## 4. Where it lands
+Grade 4's sorts are disjoint, so |B| is counted by sort without enumerating groups: with n_s
+display carriers of each sort, the number of sequences of length 1 to `pick_limit` that fit some
+signature is a sum over the signatures' sort patterns, computed by dynamic programming over the
+signatures as automata on sorts.
 
-- `tools/translate.py`: the contexts carry the display's carriers; `evidence` counts B for the
-  `ports` laws and a over the alive methods' enabled steps.
-- `tools/certify.py`, `tools/rank.py` (STATED and the proof for copy are `one`-law slot-fill, so
-  unchanged), `tools/record.py`: read the counts through `evidence`.
-- `procedure/check.py` reproduces m and a; procedure-p changes it to count bindings the same way,
-  with a decision naming note 69 §4 rule 4.
-- The certify run is redone (translate.py is its input).
+## 4. The status quo, from the code (reviews 1 F1, 2 F1)
+
+- **The record** counts responses only, no bindings (`tools/translate.py` `candidates`).
+- **The renderer** picks grade 4's operand group as a set: `ItemView.tsx` orders the pick only
+  where a law drops among `operands` (Book I's), and grade 4 has none, so the selection toggles and
+  a commit is matched by `sameSet`. That is (S): grade 4's items cannot commit the 147 `ports` steps
+  that bind one carrier twice today.
+- **Book I's** operand group is ordered, (O).
+
+## 5. Where it lands
+
+- `tools/translate.py`: the conventions publish (O) in the law's text and `pick_limit`; the contexts
+  carry the display and the alive methods' enabled steps; `candidates` multiplies m by |B| and
+  counts a over the accepted bindings for every `ports` template.
+- `tools/certify.py`, `tools/rank.py` (the copy proof is slot-fill's, a `one` law, so unchanged),
+  `tools/record.py`: read the counts through `candidates`; certify is rerun.
+- `procedure/check.py` reproduces m and a; procedure-p changes it to count bindings the same way.
+- The item compiler: grade 4's pick becomes ordered with repetition (ItemView), so the 147 steps can
+  be committed.
 
 Then note 99 §4 step 2: evaluate its options 1 to 3 on that record.
-
-## 5. Item 3's options, evaluated (research-asks.md A4)
-
-The counting is built with the reading as a parameter. Each of (O), (M) and (S) is run through
-certify, rank and record, and the selections compared. The item as built today behaves as (O):
-the operand group in ItemView is ordered, each click appends a carrier, a carrier can go in twice,
-and compile.ts decodes the group in that order against the trace's ports (the item compiler's owner,
-2026-11-30). That is how the code behaves, not a ruling on the law. If they select the same build, the reading
-decides nothing that matters here and (O), which is how the compiler already names a step's
-operands (`CompiledStep.inputs`, in input order), is recorded. If they differ, the decision goes to
-the researchers as an ask built by `procedure/ask.py`, with the measured selections as its domain.
