@@ -12,11 +12,11 @@
    ],
    "options": [
     "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)",
-    "(H2-1) one carrier at most at two single-input ports, every other carrier once",
-    "(H2) one carrier at most twice at single-input ports, otherwise each carrier once",
-    "(H3) one carrier at most three times at single-input ports, otherwise each carrier once",
-    "(H-) one carrier at any number of single-input ports, otherwise each carrier once",
-    "(H) every sort-respecting port function at single-input and bounded multi-input ports"
+    "(H2-1) at most one carrier at two single-input ports, every other carrier at one at most; within a bounded port, each carrier once",
+    "(H2) each carrier at most twice at single-input ports; within a bounded port, each carrier once",
+    "(H3) each carrier at most three times at single-input ports; within a bounded port, each carrier once",
+    "(H-) each carrier any number of times at single-input ports; within a bounded port, each carrier once",
+    "(H) every sort-respecting port function at single-input and bounded multi-input ports, with no carrier shared between a single-input and a multi-input port"
    ],
    "status_quo": "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)"
   },
@@ -228,29 +228,29 @@
      "value": "Fails rule 7(a) (pick-set-or-ordered); listed because it is what runs now",
      "finite": true
     },
-    "(H2-1) one carrier at most at two single-input ports, every other carrier once": {
+    "(H2-1) at most one carrier at two single-input ports, every other carrier at one at most; within a bounded port, each carrier once": {
      "value": "Below (H2) at 8 types, 141 contexts, and below (H) at 18 types, 221 contexts (per_option.py), so by C3(c) its information is strictly lower there, and it is higher at no context",
      "finite": true
     },
-    "(H2) one carrier at most twice at single-input ports, otherwise each carrier once": {
+    "(H2) each carrier at most twice at single-input ports; within a bounded port, each carrier once": {
      "value": "Above (H2-1) at 8 types, 141 contexts; below (H3) at 17 types, 217 contexts, and below (H) at 18 types, 221 contexts, so by C3(c) its information is strictly lower there, and it is higher at no context",
      "finite": true
     },
-    "(H3) one carrier at most three times at single-input ports, otherwise each carrier once": {
+    "(H3) each carrier at most three times at single-input ports; within a bounded port, each carrier once": {
      "value": "Above (H2) at 17 types, 217 contexts; below (H-) at 8 types, 141 contexts, and below (H) at 9 types, 145 contexts, so by C3(c) its information is strictly lower there, and it is higher at no context",
      "finite": true
     },
-    "(H-) one carrier at any number of single-input ports, otherwise each carrier once": {
+    "(H-) each carrier any number of times at single-input ports; within a bounded port, each carrier once": {
      "value": "Above (H3) at 8 types, 141 contexts; below (H) at 1 type, 4 contexts (cnt.decide_keep: repetition within its bounded word{1,2} port), so by C3(c) its information is strictly lower there, and it is higher at no context",
      "finite": true
     },
-    "(H) every sort-respecting port function at single-input and bounded multi-input ports": {
-     "value": "Every sort-respecting port function at these ports: a finite set containing every other option's at every context and above each at the contexts listed for it, so C3's information is the greatest of the options everywhere",
+    "(H) every sort-respecting port function at single-input and bounded multi-input ports, with no carrier shared between a single-input and a multi-input port": {
+     "value": "Every sort-respecting port function at these ports with no carrier shared between a single-input and a multi-input port: a finite set containing every other option's at every context and above each at the contexts listed for it, so C3's information is the greatest of the options everywhere",
      "finite": true
     }
    },
    "free_guarantee": "Every ordered option decodes every stored step and every sampled Θ step, refuses nothing beyond the 1.917 every law refuses, and keeps rule 8's build least e at 0.5 and the feasible templates",
-   "derivation": "Note 104 §4. (1) Feasibility: the menus rule keeps 'one option per required detector'; (H) admits every sort-respecting port function at these ports, so it keeps every option any reading keeps, whatever the required detectors are. (2) Price: the price row's model (the durations box's extra_options counts a decision's declared responses; note 80 rule 6 counts inspected carriers plus values and pointings) counts nothing a reading changes, so the price is the same under every option. (3) Under rule 6's declared laws, C3(c) gives information strictly increasing in the menu's size, and the menu at a commit is the legal bindings times the responses. (4) The options are nested and |B| never shrinks along the nesting. (5) So (H) is the maximum: each narrower option is strictly below it at the contexts its evaluation lists and above it nowhere. (S) fails rule 7(a).",
+   "derivation": "Note 104 §4. (1) Feasibility: the menus rule keeps 'one option per required detector'; (H) admits every port function at these ports that any other option admits, so it keeps every option any reading keeps, whatever the required detectors are. (2) Price: the price row's model (the durations box's extra_options counts a decision's declared responses; note 80 rule 6 counts inspected carriers plus values and pointings) counts nothing a reading changes, so the price is the same under every option. (3) Under rule 6's declared laws, C3(c) gives information strictly increasing in the menu's size, and the menu at a commit is the legal bindings times the responses. (4) The options are nested and |B| never shrinks along the nesting. (5) So (H) is the maximum: each narrower option is strictly below it at the contexts its evaluation lists and above it nowhere. (S) fails rule 7(a).",
    "verdict": "separated",
    "unseparated": []
   }
