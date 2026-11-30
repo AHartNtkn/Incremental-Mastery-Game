@@ -31,7 +31,7 @@ claim is dropped (A B3).
 [Note 68](68-lesson-refusal-bound-resolution.md) §5 bounds the refusals
 of a lesson or guided session at three tries per commit site. What else
 must the session bound, so that every run in every mode is finite (note
-44 item 4), and how?
+44 items 3–4 and its finiteness paragraph), and how?
 
 ## 1. The loops, measured
 
@@ -46,8 +46,8 @@ must the session bound, so that every run in every mode is finite (note
 
 ## 2. What the texts settle
 
-1. **Every charged run is finite**, and the bounds are declared (note 44
-   item 4: "One must declare what time the model covers, including any
+1. **Every charged run is finite**, and the bounds are declared (note 44,
+   the finiteness paragraph after item 4: "One must declare what time the model covers, including any
    bounds on those actions"; 68 §1 item 1).
 2. **The session never makes a move for the player** (CLAUDE.md rule 8).
 3. **A trace step is matched to one commit** (note 15 §7.16 rule 8,
@@ -70,7 +70,9 @@ must the session bound, so that every run in every mode is finite (note
    §5's own table makes submission differ by mode. So the decision binds
    which commits are offered at a state, in every mode, and it does not
    bind undo or submit. Undo may differ by mode, as submission does.
-6. **The guide.** "Stepping backward is free" (brainstorm 07 §8).
+6. ~~**The guide.** "Stepping backward is free" (brainstorm 07 §8).~~
+   (Round 3: no decision adopts this clause, so it is not a settled text;
+   see §4c.)
 7. **Marks come from the log** (decision 2026-11-26 "The session log
    marks each act on its actual inputs after a wrong commit in a test").
    An act stays in the log with its mark whatever happens to the state
@@ -178,7 +180,7 @@ per mode (`cap.undo`), and that agrees.
   nothing about withdrawing a right commit. O'Hara and Payne (1999),
   "Planning and the user interface: the effects of lockout time and error
   recovery cost", *International Journal of Human-Computer Studies*
-  50(1), 41–59, put a cost on the undo operator alone (Exp. 1,
+  50(1), 41–59 (doi:10.1006/ijhc.1998.0234), put a cost on the undo operator alone (Exp. 1,
   slide-jump puzzle). That cost gave "more planning and shorter solution
   lengths". It measured no learning, and its undo recovered from a move
   that went badly in a task that refuses nothing. Applying it to
@@ -189,12 +191,13 @@ per mode (`cap.undo`), and that agrees.
 - **In a test**, an undo withdraws a kept commit, right or wrong, with no
   feedback. This is answer changing. Kruger, Wirtz and Miller (2005),
   "Counterfactual thinking and the first instinct fallacy", *Journal of
-  Personality and Social Psychology* 88(5), 725–735, found that answer
+  Personality and Social Psychology* 88(5), 725–735
+  (doi:10.1037/0022-3514.88.5.725), found that answer
   changes on exams go from wrong to right about twice as often as from
   right to wrong. Without 3b, a test can already re-commit at a step after
   a kept wrong commit, within the budget, so U3 removes only the changes
   that need a slot freed: a slip on a method's longest route. U2 with
-  u = 1 keeps one change per site, the case those studies count. U1 keeps
+  u = 1 keeps one change per site, the case that study counts. U1 keeps
   up to two. U2's cost is at most s more commits and s undos per run.
 - **U4 against note 44.** Item 1: "Expand the published task protocol into
   its possible executions." Item 2: "Use one count per kind of commit".
