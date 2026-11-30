@@ -1,6 +1,6 @@
 # 106. Certifying real parameter boxes: similarity reduction and interval cells
 
-**Status:** research (Claude, 2026-11-30); proposed rule, for review. Governs: note 15 §7.18 rule 12 for families with real ranges; the resolution of problem 38 §6 cell format; a subject's certify stage. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); in progress: §5 measures the interval replay of §3 and finds it cannot decide exact incidences, so the rule of §3 is withdrawn pending a new A4 (no review requested). Governs: note 15 §7.18 rule 12 for families with real ranges; the resolution of problem 38 §6 cell format; a subject's certify stage. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 15 §7.18 rule 12 certifies a family over its
 declared parameter set Θ. When a family's parameters are real ranges
@@ -152,3 +152,39 @@ reports the rest. So there is no ask. The rule follows.
 - Cells along point coordinates: for a family given by coordinates,
   rotation and scale are not single parameters, so rule 3 does not apply
   and the cells are in all 2n coordinates.
+
+## 5. Measured: the interval replay does not decide exact incidences (2026-11-30)
+
+A prototype ran §3's replay: the family's real solver and every check,
+with each parameter an outward-rounded interval, `math` functions and
+`min`/`max` given interval forms, and rounding taken as monotone. It used
+the simplest family, whose shape dimension is 0.
+
+- At a single point, every parameter a zero-width interval, the replay
+  passes: the solver, the step checks, the figure findings and the
+  family's checker all agree with the float run.
+- On a cell 0.001 wide in its length and 0.1° wide in its rotation, one
+  replay meets 412 comparisons that no interval decides. 238 are one
+  incidence test (|cross product| < ε, ε about 10⁻⁹), and 152 are two
+  reach tests (`lo > reach + 1e-9`, `reach >= 1 - 1e-9`). 18 compare two
+  angles that are equal by the figure's symmetry, and 4 compare equal
+  lengths.
+- These relations hold identically over the cell: a point constructed on
+  a line is on it for every θ. So an interval of positive width always
+  straddles the test's threshold, however small the cell. Exploring both
+  outcomes at each undecided comparison does not terminate within 64
+  choices.
+
+So §2's claim that "on Θ's closure each check holds with a positive
+margin" is false for exact relations, and §3's rule cannot be built on
+the code as it stands. The margin argument holds only for the strict
+relations, those the box keeps at least 1° from a boundary.
+
+**What remains.** Each of these is a new A4 option, still to be
+evaluated before any rule or ask:
+- **O1′.** Decide exact relations symbolically, as identities in θ, for
+  example from each point's construction. Decide strict relations by
+  intervals. This changes how the productions test incidence, which is a
+  kernel change.
+- **O2.** Written per-family proofs, as in §1.
+- **O0.** The status quo.
