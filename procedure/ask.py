@@ -1,30 +1,42 @@
 #!/usr/bin/env python3
-"""Build a research ask by the construction of docs/research-asks.md, one step at a time (note 66 §5).
+"""Build a research ask by the construction of docs/research-asks.md, one step at a time (note 66 §5;
+note 105 R1-R5, R7, R8).
 
     python3 procedure/ask.py new <slug>                  # start a draft: docs/ask-drafts/<slug>.json
     python3 procedure/ask.py next <slug>                 # the next step: its text, its artefact's shape
     python3 procedure/ask.py set <slug> A<n> <file.json> # store step n's artefact (refused if it does not parse)
+    python3 procedure/ask.py stop <slug> A<n> --because '<why>'   # an exit only judgment can see (A1's; R3's two readings)
     python3 procedure/ask.py render <slug>               # the note as it would be sent
+    python3 procedure/ask.py review <slug> --reader A|B --file <review.md> --verdict pass|fail
     python3 procedure/ask.py send <slug> --title '<title>' --section '<theory index heading>'
     python3 procedure/ask.py grade <note> --grade A|B|C|D [--amends A<n>] [--reason '<why a regrade>']
 
 The tool owns the order and the derived parts; the author writes only the judgments.
 
   - A step is accepted only after the step before it, and storing a step drops every later one,
-    since they were built from the old artefact.
-  - Every source (A2 inputs, A3 instances, A1 landing places) must resolve: a '## ' heading of
-    docs/decisions.md, or a repository path, optionally with '#anchor' or ' §section' after it.
-  - A2 stops the ask while any input has no source (the A2 exit).
+    since they were built from the old artefact. It also voids the readings of R8.
+  - Every source must resolve: a '## ' heading of docs/decisions.md, or a repository path, optionally
+    with '#anchor' or ' §section' after it.
+  - A1 names the rows of CLAUDE.md's table "Find what governs your task" that the decision lands in,
+    the decision's components (each with its values and its scope) and options that set every
+    component (R5).
+  - A2 accounts for every unit those rows link: each is cited by an input row or marked "does not
+    bear" with a reason (R1). An objective or constraint row quotes its source; a summary row is
+    sourced to code (R2). A row with no source, or on a note still in flight, is A2's exit.
   - A4's verdict decides whether there is an ask at all: 'infinite_or_tie' and 'separated' stop it
-    (write Claude's research note instead); only 'unseparated' goes on, with the comparisons left.
-  - A5 must give exactly one unknown per unseparated comparison of A4, and each cut names what it is
-    derived from: the status quo, the free guarantee, or an A2 input by name.
-  - A6 takes only which option each side of each cut selects. The 'not determined' row is built here,
-    mapped to A1's status quo and labelled no-decision; it cannot be left out or remapped.
-  - A7's questions are generated from the unknown, the domain, the inputs and the cut. The author
-    chooses only the answer form and fallbacks (A3 instances, each with the A6 row it decides).
-    No free text enters a question.
-  - send numbers the note from the theory index, writes it, adds its index row, runs
+    (write Claude's research note instead); only 'unseparated' goes on. More than one unseparated
+    comparison stops the ask at A5's exit (R4; note 111).
+  - A5 gives one unknown: the components it decides, the instances it ranges over (`on`), the terms
+    its value turns on with quotes from their sources (R3), and either a quantity with a derived cut
+    or an indicator with one proposition (R4).
+  - A6 takes only which option each cell selects. The cells are generated from the unknown, and the
+    'not determined' row is built here, mapped to A1's status quo and labelled no-decision.
+  - A7's question is generated from the unknown, its `on`, the inputs and the cut. The author chooses
+    only the answer form and fallbacks (instances in `on`, each with the cell it decides).
+  - Every exit saves the draft with the step that stopped it and stages it with git, so the commit
+    of the note that states the exit carries it (R7). A form refusal does not save.
+  - send needs two passing readings by different readers on the current draft (R8, `review`). It
+    numbers the note from the theory index, writes it, adds its index row, runs
     procedure/check_ask.py on the result (a reproduction: it should never fail here) and deletes the
     draft, numbering through procedure/note.py's allocator (the one allocator of theory numbers). The
     snapshot the researchers read is written by the post-commit hook once the commit that sends it is
@@ -33,34 +45,55 @@ The tool owns the order and the derived parts; the author writes only the judgme
   - grade files an answered ask in the grade table of docs/reviews/research-question-quality.md; C
     and D are refused unless the step that let the ask through is amended in the same commit.
 """
-import argparse, json, pathlib, re, sys
+import argparse, datetime, hashlib, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DRAFTS = ROOT / "docs" / "ask-drafts"
 THEORY = ROOT / "docs" / "theory"
 STEPS = ["A1", "A2", "A3", "A4", "A5", "A6", "A7"]
+CODE = {".py", ".ts", ".tsx", ".js", ".mjs", ".sh"}
+QUOTED = {"objective", "constraint"}
+KINDS = {"objective", "model", "operating point", "constraint", "parameter"}
 
 SHAPES = {
     "A1": {"decided": "what is decided", "lands": ["<file, constant, rule or decision where the result lands>"],
-           "options": ["<option>", "<option>"], "status_quo": "<one of the options: what runs now>"},
+           "rows": ["<each row of CLAUDE.md's table 'Find what governs your task' whose task the decision lands in>"],
+           "components": [{"name": "<a separate thing that lands>", "values": ["<each value its landing place can take>"],
+                           "excluded": [{"value": "<a listed value no option sets>", "source": "<what excludes it>"}],
+                           "scope": ["<A3 instance where its setting takes effect>"],
+                           "family": None}],
+           "options": [{"label": "<short label>", "setting": {"<component>": "<one of its values>"}}],
+           "status_quo": "<the label of the option that runs now>"},
     "A2": {"inputs": [{"name": "<short name, cited by A5>", "kind": "objective|model|operating point|constraint|parameter",
-                       "value": "<value>", "source": "<decisions.md heading, or path[#anchor]>"}],
+                       "quote": "<the source's own words (required for objective and constraint rows, and model rows not sourced to code)>",
+                       "value": "<a summary, only for a row sourced to code>",
+                       "source": "<decisions.md heading, or path[#anchor]>"}],
+           "disposal": [{"unit": "<a unit `next` listed>", "input": "<the A2 input that cites it>"},
+                        {"unit": "<a unit>", "does_not_bear": "<one line: why>"}],
            "search": {"components": ["<where the decision lands>"], "terms": ["<search terms used in decisions.md and principles.md>"]}},
     "A3": {"start_states": "<the states the game starts from, and the model under which states are reachable>",
            "instances": [{"name": "<instance>", "description": "<what it is>", "source": "<source>",
                           "simplest": True, "operating_point": False}]},
-    "A4": {"evaluations": {"<each A1 option>": {"value": "<objective value or bounds, on the simplest instance and at the operating point>",
-                                                 "finite": True}},
+    "A4": {"evaluations": {"<each A1 option label>": {"value": "<objective value or bounds, on the simplest instance and at the operating point>",
+                                                       "finite": True}},
+           "family_arguments": {"<each component stated as a family>": "<the argument that evaluates it over its range>"},
            "free_guarantee": "<what every option attains by these derivations alone>",
            "derivation": "<the derivation, in Markdown>",
            "verdict": "infinite_or_tie | separated | unseparated",
            "unseparated": [["<option>", "<option>"]]},
-    "A5": {"unknowns": [{"id": "U1", "comparison": ["<option>", "<option>"], "definition": "<the quantity, on A3's domain, from A2's inputs>",
-                         "proxy_for": None, "cut": "<the value where the choice flips>",
+    "A5": {"unknowns": [{"id": "U1", "comparison": ["<option>", "<option>"], "decides": ["<the components the pair differs on>"],
+                         "on": ["<A3 instances the unknown ranges over: at least the scope of what it decides>"],
+                         "definition": "<the quantity or proposition, on `on`, from A2's inputs>",
+                         "terms": [{"term": "<a term the value turns on>", "input": "<the A2 input that defines it>",
+                                    "quote": "<the source's words that define it>"}],
+                         "kind": "quantity | indicator", "proxy_for": None,
+                         "cut": "<quantity: the value where the choice flips>", "at_cut": "below | above",
                          "cut_from": "status_quo | free_guarantee | input:<A2 name>", "cut_derivation": "<why the choice flips there>",
-                         "below": "<what 'below the cut' means for this unknown>", "above": "<what 'above the cut' means>"}]},
-    "A6": {"rows": {"U1": {"below": "<option selected>", "above": "<option selected>"}}, "likely_no_decision": False},
-    "A7": {"questions": {"U1": {"form": "value | bound | side", "fallbacks": [{"instance": "<A3 instance name>", "decides": "below|above"}]}}},
+                         "proposition": "<indicator: the one proposition P>"}]},
+    "A6": {"rows": {"U1": {"below": "<option selected (quantity)>", "above": "<option selected>",
+                           "holds": "<option selected (indicator)>", "fails": "<option selected>"}},
+           "likely_no_decision": False},
+    "A7": {"questions": {"U1": {"form": "value | bound | side", "fallbacks": [{"instance": "<an instance in `on`>", "decides": "<a cell of A6>"}]}}},
 }
 
 FORMS = {"value": "its value", "bound": "a two-sided bound with its error",
@@ -89,15 +122,192 @@ def save(slug, d):
     draft_path(slug).write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
 
 
+def stage(slug):
+    """git add the draft, so the commit of the note that states the exit carries it (R7)."""
+    p = draft_path(slug)
+    if p.resolve().is_relative_to(ROOT):
+        subprocess.run(["git", "add", "--", str(p.relative_to(ROOT))], cwd=ROOT, capture_output=True)
+
+
+def exit_at(d, step, artefact, msg):
+    """An exit of the construction: save the draft with every step it reached and the step that stopped
+    it, stage it, and stop (R7)."""
+    if artefact is not None:
+        d["steps"] = {**{k: v for k, v in d["steps"].items() if STEPS.index(k) < STEPS.index(step)}, step: artefact}
+    d["exit"] = {"step": step, "reason": msg, "date": datetime.date.today().isoformat()}
+    save(d["slug"], d)
+    stage(d["slug"])
+    die(f"{msg}\nThe draft is saved with this exit and staged: commit it with the note that states the exit (R7).")
+
+
+# ---------------------------------------------------------------- sources, sections and quotes
+
+def slug(heading):
+    """The anchor a Markdown renderer gives a heading (GitHub's rule)."""
+    h = re.sub(r"[`*]", "", heading.strip().lower())
+    h = re.sub(r"[^\w\- ]", "", h)
+    return h.replace(" ", "-")
+
+
+def headings(text):
+    """[(level, anchor, line index)] of a Markdown text, outside code fences, duplicates numbered."""
+    out, seen, fence = [], {}, False
+    for i, l in enumerate(text.split("\n")):
+        if l.lstrip().startswith("```"):
+            fence = not fence
+        m = None if fence else re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", l)
+        if m:
+            s = slug(m.group(2)); n = seen.get(s, 0); seen[s] = n + 1
+            out.append((len(m.group(1)), s if n == 0 else f"{s}-{n}", i))
+    return out
+
+
+def section(text, anchor):
+    """The text of the heading `anchor`: to the next heading of the same or a higher level; for a '# '
+    title, the text before the first '## ' (note 105 R1). None if no heading has that anchor."""
+    lines, hs = text.split("\n"), headings(text)
+    for k, (lv, a, i) in enumerate(hs):
+        if a == anchor:
+            stop = (lambda l2: l2 <= 2) if lv == 1 else (lambda l2: l2 <= lv)
+            if lv == 1:
+                j = next((i2 for l2, _, i2 in hs[k + 1:] if l2 == 2), len(lines))
+            else:
+                j = next((i2 for l2, _, i2 in hs[k + 1:] if stop(l2)), len(lines))
+            return "\n".join(lines[i:j])
+    return None
+
+
+def decision_body(heading):
+    dec = (ROOT / "docs" / "decisions.md").read_text()
+    m = re.search(r"^##\s+" + re.escape(heading.strip()) + r"\s*$(.*?)(?=^## |\Z)", dec, re.M | re.S)
+    return m.group(1) if m else None
+
+
 def resolves(src):
     src = (src or "").strip()
     if not src:
         return False
-    dec = (ROOT / "docs" / "decisions.md").read_text()
-    if src in {h.strip() for h in re.findall(r"^##\s+(.+)$", dec, re.M)}:
+    if decision_body(src) is not None:
         return True
     path = re.split(r"[#\s]", src, maxsplit=1)[0]
     return (ROOT / path).exists()
+
+
+def source_path(src):
+    return None if decision_body(src or "") is not None else re.split(r"[#\s]", (src or "").strip(), maxsplit=1)[0]
+
+
+def source_text(src):
+    """The text a quote from `src` must lie in: a decision's body, a linked heading's section, or the file."""
+    body = decision_body(src or "")
+    if body is not None:
+        return body
+    path, _, anchor = (src or "").strip().partition("#")
+    path = re.split(r"\s", path, maxsplit=1)[0]
+    f = ROOT / path
+    if not f.is_file():
+        return None
+    text = f.read_text()
+    if anchor:
+        return section(text, anchor.strip()) or text
+    return text
+
+
+def is_code(src):
+    p = source_path(src)
+    return bool(p) and (ROOT / p).is_file() and pathlib.Path(p).suffix in CODE
+
+
+norm = lambda s: " ".join((s or "").split())
+
+
+def blocks(text):
+    """Paragraphs and list items (and table rows) of a Markdown text, each as one string."""
+    out, cur = [], []
+    item = re.compile(r"^\s*([-*+]|\d+[.)])\s+|^\s*\|")
+    for l in text.split("\n"):
+        if not l.strip():
+            if cur: out.append("\n".join(cur)); cur = []
+        elif item.match(l) and cur:
+            out.append("\n".join(cur)); cur = [l]
+        else:
+            cur.append(l)
+    if cur:
+        out.append("\n".join(cur))
+    return out
+
+
+def enclosing(src, quote):
+    """The paragraph or list item of `src` that holds `quote` (R2: what is sent is the whole of it), or None."""
+    text, q = source_text(src), norm(quote)
+    if text is None or not q:
+        return None
+    b = next((norm(b) for b in blocks(text) if q in norm(b)), None)
+    return re.sub(r"^([-*+]|\d+[.)])\s+", "", b) if b else None
+
+
+# ---------------------------------------------------------------- R1: the governing units of CLAUDE.md's rows
+
+def task_rows():
+    """{task: [link targets]} of CLAUDE.md's table 'Find what governs your task' (its second and third columns)."""
+    t = (ROOT / "CLAUDE.md").read_text()
+    m = re.search(r"^## Find what governs your task\s*$(.*?)(?=^## )", t, re.M | re.S)
+    out = {}
+    for l in (m.group(1) if m else "").split("\n"):
+        cells = [c.strip() for c in l.strip().strip("|").split("|")] if l.startswith("| ") else []
+        if len(cells) >= 3 and cells[0] not in ("Task",) and not set(cells[0]) <= set("-"):
+            out[cells[0]] = re.findall(r"\]\(([^)\s]+)\)", " | ".join(cells[1:]))
+    return out
+
+
+def units(rows):
+    """The units of the rows A1 names (R1): a linked heading's section; a linked document with no heading
+    named, as its '## ' sections, or as one unit if it has none; a linked decision entry; a code file or
+    directory, as one unit. Refuses a row not in the table and a link that does not resolve."""
+    table = task_rows()
+    bad = [r for r in rows if r not in table]
+    need(not bad, f"A1: {bad} are not rows of CLAUDE.md's table 'Find what governs your task': {list(table)}")
+    out, stale = [], []
+    for r in rows:
+        for target in table[r]:
+            if re.match(r"^[a-z]+:", target):
+                continue
+            path, _, anchor = target.partition("#")
+            f = ROOT / path
+            if not f.exists():
+                stale.append(target); continue
+            if anchor:
+                if f.is_dir() or section(f.read_text(), anchor) is None:
+                    stale.append(target); continue
+                u = [target]
+            elif f.is_file() and f.suffix == ".md":
+                u = [f"{path}#{a}" for lv, a, _ in headings(f.read_text()) if lv == 2] or [path]
+            else:
+                u = [path]
+            out += [x for x in u if x not in out]
+    need(not stale, f"A2: CLAUDE.md's table links {stale}, which do not resolve; fix the table first (R1)")
+    return out
+
+
+def cites(src, unit):
+    """Whether an input sourced to `src` lies in `unit`: the decision entry it links, or the same file
+    (inside the directory, for a directory unit)."""
+    path, _, anchor = unit.partition("#")
+    sp = source_path(src)
+    if sp is None:
+        return path == "docs/decisions.md" and slug(src) == anchor
+    return sp == path or ((ROOT / path).is_dir() and (sp.rstrip("/") + "/").startswith(path.rstrip("/") + "/"))
+
+
+def need(cond, msg):
+    if not cond:
+        die(msg)
+
+
+def step_text(step):
+    t = (ROOT / "docs" / "research-asks.md").read_text()
+    m = re.search(rf"^### {step}\..*?(?=^### |^## )", t, re.M | re.S)
+    return m.group(0).strip() if m else ""
 
 
 UNSETTLED = re.compile(r"in progress|being|open|withdrawn|draft|superseded", re.I)
@@ -116,15 +326,12 @@ def unsettled_note(src):
     return st if UNSETTLED.search(st) else None
 
 
-def step_text(step):
-    t = (ROOT / "docs" / "research-asks.md").read_text()
-    m = re.search(rf"^### {step}\..*?(?=^### |^## )", t, re.M | re.S)
-    return m.group(0).strip() if m else ""
-
-
-def need(cond, msg):
-    if not cond:
-        die(msg)
+def cells(u):
+    """An unknown's cells, generated from its kind and cut (R4): [(key, text)] for the two decided cells."""
+    if u.get("kind") == "indicator":
+        return [("holds", f"P holds: {u['proposition']}"), ("fails", "P does not hold")]
+    lo, hi = ("<", "≥") if u.get("at_cut") == "above" else ("≤", ">")
+    return [("below", f"{u['id']} {lo} {u['cut']}"), ("above", f"{u['id']} {hi} {u['cut']}")]
 
 
 # ---------------------------------------------------------------- one parser per step
@@ -133,88 +340,184 @@ def parse(step, a, d):
     s = d["steps"]
     if step == "A1":
         need(a.get("decided") and a.get("lands"), "A1: state what is decided and where it lands")
-        need(len(a.get("options", [])) >= 2, "A1: at least two options (a finite list or a stated family)")
-        need(a.get("status_quo") in a["options"], "A1: the status quo must be one of the options")
         bad = [x for x in a["lands"] if not resolves(x)]
         need(not bad, f"A1: where it lands must be a file or decision that exists: {bad}")
+        need(a.get("rows"), "A1: name the rows of CLAUDE.md's table 'Find what governs your task' whose task the decision lands in (R1)")
+        units(a["rows"])
+        comps = a.get("components", [])
+        need(comps, "A1: list the decision's components, the separate things that land (R5 (a))")
+        names = [c.get("name") for c in comps]
+        need(all(names) and len(set(names)) == len(names), "A1: components have distinct names")
+        for c in comps:
+            need(c.get("values"), f"A1: component {c['name']} lists the values its landing place can take (R5 (b))")
+            need(c.get("scope"), f"A1: component {c['name']} states its scope: the A3 instances where its setting takes effect (R5 (a))")
+            fam = c.get("family")
+            need(fam is None or (fam.get("parameter") and fam.get("range")),
+                 f"A1: component {c['name']} is a family: name its parameter and range (R5 (b))")
+            for x in c.get("excluded", []):
+                need(x.get("value") in c["values"] and resolves(x.get("source")),
+                     f"A1: an excluded value of {c['name']} is one of its values, with a source that resolves: {x}")
+        opts = a.get("options", [])
+        need(len(opts) >= 2, "A1: at least two options")
+        labels = [o.get("label") for o in opts]
+        need(all(labels) and len(set(labels)) == len(labels), "A1: options have distinct labels")
+        for o in opts:
+            st = o.get("setting", {})
+            need(set(st) == set(names), f"A1: option {o['label']} sets every component and nothing else: {names} (R5 (a))")
+            for c in comps:
+                need(st[c["name"]] in c["values"], f"A1: option {o['label']} sets {c['name']} to a value not listed: {st[c['name']]}")
+        sets = [json.dumps(o["setting"], sort_keys=True) for o in opts]
+        need(len(set(sets)) == len(sets), "A1: two options have the same setting (R5)")
+        for c in comps:
+            ex = {x["value"] for x in c.get("excluded", [])}
+            unset = [v for v in c["values"] if v not in ex and all(o["setting"][c["name"]] != v for o in opts)]
+            need(not unset, f"A1: values of {c['name']} that no option sets and no source excludes: {unset} (R5 (b))")
+        need(a.get("status_quo") in labels, "A1: the status quo is one of the options' labels")
     elif step == "A2":
         ins = a.get("inputs", [])
         need(ins, "A2: no inputs")
+        need(len({i.get("name") for i in ins}) == len(ins), "A2: input names must be distinct")
         kinds = {i.get("kind") for i in ins}
+        need(kinds <= KINDS, f"A2: an input's kind is one of {sorted(KINDS)}")
         need({"objective", "model", "operating point"} <= kinds, "A2: the objective, the model and the operating point are inputs")
         bad = [i.get("name") for i in ins if not resolves(i.get("source"))]
-        need(not bad, f"A2 exit: {bad} have no source that resolves. Each is a pending decision: settle it first "
-                      f"(CLAUDE.md 'How to settle an open question', or an ask of its own from A1). No ask is built on an open input")
+        if bad:
+            exit_at(d, "A2", a, f"A2 exit: {bad} have no source that resolves. Each is a pending decision: settle it first "
+                                f"(CLAUDE.md 'How to settle an open question', or an ask of its own from A1). No ask is built on an open input")
         flight = {i.get("name"): unsettled_note(i.get("source")) for i in ins}
         flight = {k: v for k, v in flight.items() if v}
-        need(not flight, f"A2 exit: {flight} rest on a theory note still in flight (its index status). No ask is built on a "
-                         f"note still being written (research-asks.md Q19); settle the note first")
-        need(len({i["name"] for i in ins}) == len(ins), "A2: input names must be distinct")
+        if flight:
+            exit_at(d, "A2", a, f"A2 exit: {flight} rest on a theory note still in flight (its index status). No ask is built on a "
+                                f"note still being written (research-asks.md Q19); settle the note first")
+        for i in ins:
+            q = i.get("quote")
+            if i["kind"] in QUOTED or (i["kind"] == "model" and not is_code(i["source"])):
+                need(q, f"A2: {i['name']} is a {i['kind']} row: quote its source's own words (R2)")
+            if q:
+                need(enclosing(i["source"], q), f"A2: {i['name']}'s quote is not in {i['source']} (whitespace aside), "
+                                                f"or spans more than one paragraph or list item (R2)")
+            else:
+                need(i.get("value"), f"A2: {i['name']} needs a value")
+                need(is_code(i["source"]), f"A2: {i['name']} is a summary: its source is the code or script that computes it, "
+                                           f"not a data file, directory or document ({i['source']}); or quote the source (R2)")
+        us = units(s["A1"]["rows"])
+        disp = a.get("disposal", [])
+        by = {}
+        for x in disp:
+            need(x.get("unit") in us, f"A2: {x.get('unit')} is not a unit of the rows A1 names")
+            need(x["unit"] not in by, f"A2: {x['unit']} is disposed of twice")
+            by[x["unit"]] = x
+            if "input" in x:
+                inp = next((i for i in ins if i["name"] == x["input"]), None)
+                need(inp is not None, f"A2: {x['unit']} is cited by {x['input']}, which is not an input")
+                need(cites(inp["source"], x["unit"]), f"A2: {x['input']}'s source ({inp['source']}) is not in {x['unit']}")
+            else:
+                need(norm(x.get("does_not_bear")), f"A2: {x['unit']}: cite it by an input, or say in one line why it does not bear")
+        left = [u for u in us if u not in by]
+        need(not left, f"A2: units of the governing documents not accounted for (R1): {left}")
         need(a.get("search", {}).get("terms") and a["search"].get("components"),
              "A2: record the constraint search (components and terms)")
     elif step == "A3":
         inst = a.get("instances", [])
         need(a.get("start_states"), "A3: the start states")
         need(any(i.get("simplest") for i in inst), "A3: name the simplest instance")
-        need(any(i.get("operating_point") for i in inst), "A3 exit (to A2): name an instance at the operating point")
         bad = [i.get("name") for i in inst if not resolves(i.get("source"))]
         need(not bad, f"A3: instances need a source that resolves: {bad}")
+        names = {i["name"] for i in inst}
+        for c in s["A1"]["components"]:
+            out = [x for x in c["scope"] if x not in names]
+            need(not out, f"A3: component {c['name']}'s scope names {out}, which are not A3 instances (R5 (a)); set A1 again or add them")
+        if not any(i.get("operating_point") for i in inst):
+            exit_at(d, "A3", a, "A3 exit (to A2): no instance at the operating point can be named from a source")
     elif step == "A4":
-        opts = s["A1"]["options"]
+        opts = [o["label"] for o in s["A1"]["options"]]
         ev = a.get("evaluations", {})
         need(set(ev) == set(opts), f"A4: evaluate every A1 option and only those: {opts}")
         need(a.get("free_guarantee") and a.get("derivation"), "A4: the free guarantee and the derivation")
+        fams = [c["name"] for c in s["A1"]["components"] if c.get("family")]
+        need(set(a.get("family_arguments", {})) >= set(fams) and all(norm(a["family_arguments"][f]) for f in fams),
+             f"A4: evaluate each family over its range by a stated argument: {fams} (R5 (b))")
         v = a.get("verdict")
         need(v in ("infinite_or_tie", "separated", "unseparated"), "A4: verdict is infinite_or_tie, separated or unseparated")
         if v == "unseparated" and all(not e.get("finite", True) for e in ev.values()):
             die("A4: every option is infinite at the operating point; that is the infinite_or_tie exit")
         if v != "unseparated":
-            save_partial = dict(d); save_partial["steps"] = {**s, "A4": a}
-            save(d["slug"], save_partial)
-            die({"infinite_or_tie": "A4 exit: the objective does not rank this decision where the game runs. The pending "
-                                    "decision is the objective for that regime: Claude's research note, restarted at A1. No ask.",
-                 "separated": "A4 exit: the derivation decides. Record it as Claude's research note and take the decision. No ask."}[v])
+            exit_at(d, "A4", a, {"infinite_or_tie": "A4 exit: the objective does not rank this decision where the game runs. The pending "
+                                                   "decision is the objective for that regime: Claude's research note, restarted at A1. No ask.",
+                                 "separated": "A4 exit: the derivation decides. Record it as Claude's research note and take the decision. No ask."}[v])
         un = a.get("unseparated", [])
-        need(un and all(len(c) == 2 and set(c) <= set(opts) for c in un), "A4: list the unseparated comparisons as option pairs")
+        need(un and all(len(c) == 2 and set(c) <= set(opts) and c[0] != c[1] for c in un), "A4: list the unseparated comparisons as option pairs")
     elif step == "A5":
-        un = [sorted(c) for c in s["A4"]["unseparated"]]
+        un = s["A4"]["unseparated"]
+        if len(un) > 1:
+            exit_at(d, "A5", None, f"A5 exit: A4 leaves {len(un)} unseparated comparisons. An ask has one unknown (note 105 R4); how "
+                                   f"A4 leaves at most two options for one unknown is note 111's. The note that holds this draft records "
+                                   f"that it waits on note 111; meanwhile the status quo runs")
         us = a.get("unknowns", [])
-        need(sorted(sorted(u.get("comparison", [])) for u in us) == sorted(un),
-             f"A5: exactly one unknown per unseparated comparison of A4: {un}")
-        names = {i["name"] for i in s["A2"]["inputs"]}
-        for k, u in enumerate(us, 1):
-            need(u.get("id") == f"U{k}", f"A5: unknowns are numbered U1, U2, … in order (got {u.get('id')})")
-            for f in ("definition", "cut", "cut_derivation", "below", "above"):
-                need(u.get(f), f"A5: {u['id']} needs {f}")
-            cf = u.get("cut_from", "")
-            need(cf in ("status_quo", "free_guarantee") or (cf.startswith("input:") and cf[6:] in names),
-                 f"A5 exit (to A2): {u['id']}'s cut must be derived from the status quo, the free guarantee or a named A2 input; "
-                 f"'{cf}' is none of these")
-    elif step == "A6":
-        us = s["A5"]["unknowns"]
-        rows = a.get("rows", {})
-        need(set(rows) == {u["id"] for u in us}, "A6: one entry per unknown")
-        for u in us:
-            r = rows[u["id"]]
-            need(r.get("below") in u["comparison"] and r.get("above") in u["comparison"],
-                 f"A6: each side of {u['id']}'s cut selects one of its compared options {u['comparison']}")
-            need(r["below"] != r["above"], f"A6: both sides of {u['id']}'s cut select {r['below']}, so the unknown decides "
-                                           f"nothing and is not a comparison; that is A6's exit, do not send the ask")
-        if a.get("likely_no_decision"):
-            save_partial = dict(d); save_partial["steps"] = {**s, "A6": a}
-            save(d["slug"], save_partial)
-            die("A6 exit: A4 makes it likely that every answer lands in a no-decision row. Do not send the ask.")
-    elif step == "A7":
-        us = s["A5"]["unknowns"]
-        qs = a.get("questions", {})
-        need(set(qs) == {u["id"] for u in us}, "A7: one question per unknown")
+        need(len(us) == 1, "A5: an ask has one unknown (note 105 R4); several facts about one setting are one indicator whose P conjoins them")
+        u = us[0]
+        need(u.get("id") == "U1", "A5: the unknown is U1")
+        need(sorted(u.get("comparison", [])) == sorted(un[0]), f"A5: U1 compares A4's unseparated pair {un[0]}")
+        comps = {c["name"]: c for c in s["A1"]["components"]}
+        opt = {o["label"]: o["setting"] for o in s["A1"]["options"]}
+        x, y = (opt[o] for o in u["comparison"])
+        differ = {c for c in comps if x[c] != y[c]}
+        need(set(u.get("decides", [])) <= set(comps), f"A5: U1 decides components of A1: {list(comps)}")
+        need(set(u.get("decides", [])) == differ,
+             f"A5: U1's pair differs on {sorted(differ)}; it must decide exactly those. Split any other difference out by adding "
+             f"the mixed settings as options, so that A4 compares them (R5 (c))")
         insts = {i["name"] for i in s["A3"]["instances"]}
-        for uid, q in qs.items():
-            need(q.get("form") in FORMS, f"A7: {uid}'s answer form is one of {list(FORMS)}")
-            for fb in q.get("fallbacks", []):
-                need(fb.get("instance") in insts and fb.get("decides") in ("below", "above"),
-                     f"A7: a fallback is an A3 instance with the A6 row it decides: {fb}")
-        extra = set().union(*(set(q) for q in qs.values())) - {"form", "fallbacks"}
+        on = u.get("on", [])
+        need(on and set(on) <= insts, f"A5: U1's `on` lists A3 instances: {sorted(insts)}")
+        scope = set().union(*(set(comps[c]["scope"]) for c in u["decides"]))
+        need(scope <= set(on), f"A5: U1's `on` must cover the scope of what it decides; missing {sorted(scope - set(on))} (R5 (d))")
+        need(u.get("definition"), "A5: U1 needs a definition")
+        names = {i["name"]: i for i in s["A2"]["inputs"]}
+        terms = u.get("terms", [])
+        need(terms, "A5: U1 names the terms its value turns on (an act, a binding, an equality, a method, a cost), each with the "
+                    "input that defines it and a quote from that input's source (R3)")
+        for t in terms:
+            need(t.get("term") and t.get("input") in names, f"A5: a term cites an A2 input: {t}")
+            need(enclosing(names[t["input"]]["source"], t.get("quote", "")),
+                 f"A5: the quote for '{t['term']}' is not in {names[t['input']]['source']} (R3, R2)")
+        k = u.get("kind")
+        need(k in ("quantity", "indicator"), "A5: U1's kind is quantity or indicator (R4)")
+        if k == "indicator":
+            need(norm(u.get("proposition")), "A5: an indicator names one proposition P (R4)")
+            need(not u.get("cut"), "A5: an indicator has no numeric cut (R4)")
+        else:
+            for f in ("cut", "cut_derivation"):
+                need(u.get(f), f"A5: U1 needs {f}")
+            need(u.get("at_cut") in ("below", "above"), "A5: say which side holds the cut: at_cut below (U ≤ c) or above (U ≥ c) (R4)")
+            cf = u.get("cut_from", "")
+            if not (cf in ("status_quo", "free_guarantee") or (cf.startswith("input:") and cf[6:] in names)):
+                exit_at(d, "A5", a, f"A5 exit (to A2): U1's cut must be derived from the status quo, the free guarantee or a named A2 "
+                                    f"input; '{cf}' is none of these")
+        need(not ({"below", "above"} & set(u)), "A5: the cells are generated from the cut; 'below' and 'above' are not written (R4)")
+    elif step == "A6":
+        u = s["A5"]["unknowns"][0]
+        rows = a.get("rows", {})
+        need(set(rows) == {"U1"}, "A6: one entry, for U1")
+        keys = [k for k, _ in cells(u)]
+        r = rows["U1"]
+        need(set(r) == set(keys), f"A6: U1's cells are {keys}")
+        need(all(r[k] in u["comparison"] for k in keys), f"A6: each cell selects one of U1's compared options {u['comparison']}")
+        if r[keys[0]] == r[keys[1]]:
+            exit_at(d, "A6", a, f"A6 exit: both cells of U1 select {r[keys[0]]}, so the unknown decides nothing. Do not send the ask")
+        if a.get("likely_no_decision"):
+            exit_at(d, "A6", a, "A6 exit: A4 makes it likely that every answer lands in a no-decision row. Do not send the ask.")
+    elif step == "A7":
+        u = s["A5"]["unknowns"][0]
+        qs = a.get("questions", {})
+        need(set(qs) == {"U1"}, "A7: one question, for U1")
+        q = qs["U1"]
+        forms = ["side"] if u["kind"] == "indicator" else list(FORMS)
+        need(q.get("form") in forms, f"A7: U1's answer form is one of {forms}")
+        keys = [k for k, _ in cells(u)]
+        for fb in q.get("fallbacks", []):
+            need(fb.get("instance") in u["on"] and fb.get("decides") in keys,
+                 f"A7: a fallback is an instance in U1's `on` {u['on']} with the cell it decides {keys}: {fb} (R5 (d))")
+        extra = set(q) - {"form", "fallbacks"}
         need(not extra, f"A7: nothing else enters a question ({sorted(extra)})")
 
 
@@ -224,20 +527,37 @@ def cell(x):
     return str(x).replace("|", "\\|").replace("\n", " ")
 
 
+def input_text(i):
+    """What is sent for an input row: the whole paragraph or list item its quote lies in, or the summary (R2)."""
+    if i.get("quote"):
+        return "“" + enclosing(i["source"], i["quote"]) + "”"
+    return i["value"]
+
+
+def draft_hash(d):
+    return hashlib.sha256(json.dumps(d["steps"], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
 def render(d, number=None, title=None):
     s = d["steps"]
     a1, a2, a3, a4, a5, a6, a7 = (s[k] for k in STEPS)
     sq = a1["status_quo"]
     head = f"# {number or 'NN'}. Open problem: {title or d['slug']}"
+    comps = a1["components"]
     L = [head, "",
          f"**Status:** open. Sent {d.get('sent', 'on commit')}. Procedure only (decision 2026-11-24): no subject content, "
          f"no learner data. Constructed by [`research-asks.md`](../research-asks.md) A1–A7 with `procedure/ask.py`.", "",
          "## Decision record", "",
          f"**Decided:** {a1['decided']}", "",
          "**Lands in:** " + "; ".join(f"`{x}`" for x in a1["lands"]), "",
-         "**Options:**", ""] + [f"- {o}{' (status quo)' if o == sq else ''}" for o in a1["options"]] + [
+         "**Components:**", ""] + [
+         f"- {c['name']}: takes effect on {', '.join(c['scope'])}; values: " + "; ".join(c["values"])
+         + (f" (a family over {c['family']['parameter']} in {c['family']['range']})" if c.get("family") else "") for c in comps] + [
+         "", "**Options:**", ""] + [
+         f"- {o['label']}{' (status quo)' if o['label'] == sq else ''}: " + "; ".join(f"{c['name']} = {o['setting'][c['name']]}" for c in comps)
+         for o in a1["options"]] + [
          "", "## Inputs", "", "| Input | Kind | Value | Source |", "|---|---|---|---|"] + [
-         f"| {cell(i['name'])} | {cell(i['kind'])} | {cell(i['value'])} | {cell(i['source'])} |" for i in a2["inputs"]] + [
+         f"| {cell(i['name'])} | {cell(i['kind'])} | {cell(input_text(i))} | {cell(i['source'])} |" for i in a2["inputs"]] + [
          "", "Constraint search: components " + ", ".join(f"`{c}`" for c in a2["search"]["components"])
          + "; terms " + ", ".join(f"“{t}”" for t in a2["search"]["terms"]) + ".", "",
          "## Domain", "", f"**Start states:** {a3['start_states']}", "", "| Instance | What it is | Source | |", "|---|---|---|---|"] + [
@@ -247,29 +567,37 @@ def render(d, number=None, title=None):
          "", "Every quantifier below ranges over the states reachable from the start states in these instances.", "",
          "## What Claude derived", "", "| Option | Value or bounds | Finite |", "|---|---|---|"] + [
          f"| {cell(o)} | {cell(e['value'])} | {'yes' if e.get('finite', True) else 'no'} |" for o, e in a4["evaluations"].items()] + [
-         "", f"**Free guarantee:** {a4['free_guarantee']}", "", a4["derivation"], "",
-         "Left unseparated: " + "; ".join(f"{x} against {y}" for x, y in a4["unseparated"]) + ".", "",
-         "## Unknowns and cuts", "", "| Unknown | Compares | Definition | Cut | Derivation of the cut |", "|---|---|---|---|---|"] + [
-         f"| {u['id']} | {cell(' against '.join(u['comparison']))} | {cell(u['definition'])}"
-         f"{' (proxy for ' + cell(u['proxy_for']) + ')' if u.get('proxy_for') else ''} | {cell(u['cut'])} | "
-         f"{cell(u['cut_derivation'])} (from {cell(u['cut_from'].replace('input:', 'input '))}) |" for u in a5["unknowns"]] + [
-         "", "## Outcomes", "", "| Unknown | Answer | Action |", "|---|---|---|"]
-    for u in a5["unknowns"]:
-        r = a6["rows"][u["id"]]
-        L += [f"| {u['id']} | {cell(u['below'])} | {cell(r['below'])} |",
-              f"| {u['id']} | {cell(u['above'])} | {cell(r['above'])} |",
-              f"| {u['id']} | not determined (a bound that straddles the cut, or a partial answer) | {cell(sq)} (no-decision) |"]
-    L += ["", "## Questions", ""]
+         "", f"**Free guarantee:** {a4['free_guarantee']}", "", a4["derivation"], ""] + [
+         f"**{c}, over its range:** {arg}" for c, arg in a4.get("family_arguments", {}).items()] + [
+         "", "Left unseparated: " + "; ".join(f"{x} against {y}" for x, y in a4["unseparated"]) + ".", "",
+         "## Unknowns and cuts", "", "| Unknown | Compares | Definition | Cut | Derivation of the cut |", "|---|---|---|---|---|"]
+    u = a5["unknowns"][0]
+    terms = "; ".join(f"“{t['term']}” as {t['input']} defines it: “{t['quote']}”" for t in u["terms"])
+    defn = f"{u['definition']} (decides {', '.join(u['decides'])}; on {', '.join(u['on'])}; terms: {terms})"
+    if u["kind"] == "indicator":
+        L.append(f"| U1 | {cell(' against '.join(u['comparison']))} | {cell(defn)} | indicator: {cell(u['proposition'])} | — |")
+    else:
+        L.append(f"| U1 | {cell(' against '.join(u['comparison']))} | {cell(defn)}"
+                 f"{' (proxy for ' + cell(u['proxy_for']) + ')' if u.get('proxy_for') else ''} | {cell(u['cut'])} | "
+                 f"{cell(u['cut_derivation'])} (from {cell(u['cut_from'].replace('input:', 'input '))}) |")
+    L += ["", "## Outcomes", "", "| Unknown | Answer | Action |", "|---|---|---|"]
+    r = a6["rows"]["U1"]
+    for k, text in cells(u):
+        L.append(f"| U1 | {cell(text)} | {cell(r[k])} |")
+    L += [f"| U1 | not determined (a bound that straddles the cut, or a partial answer) | {cell(sq)} (no-decision) |", "",
+          "## Questions", ""]
     names = ", ".join(i["name"] for i in a2["inputs"])
-    insts = ", ".join(i["name"] for i in a3["instances"])
-    for k, u in enumerate(a5["unknowns"], 1):
-        q = a7["questions"][u["id"]]
-        txt = (f"**Q{k}.** ({u['id']}) Determine {u['definition']}, on the domain above (instances {insts}; states reachable "
-               f"from the start states), with the inputs of the input table ({names}). The cut is {u['cut']}. "
-               f"Answer with {FORMS[q['form']]}. A partial answer is welcome and lands in the not-determined row.")
-        if q.get("fallbacks"):
-            txt += " Fallbacks: " + "; ".join(f"the same on {f['instance']}, which decides the '{f['decides']}' row" for f in q["fallbacks"]) + "."
-        L += [txt, ""]
+    q = a7["questions"]["U1"]
+    what = (f"whether {u['proposition']}" if u["kind"] == "indicator" else u["definition"])
+    form = "a proof that P holds or a proof that it does not" if u["kind"] == "indicator" else FORMS[q["form"]]
+    txt = (f"**Q1.** (U1) Determine {what}, on the instances {', '.join(u['on'])} of the domain above (states reachable "
+           f"from the start states), with the inputs of the input table ({names}) and the terms as the unknown table quotes them."
+           + ("" if u["kind"] == "indicator" else f" The cut is {u['cut']}.")
+           + f" Answer with {form}. A partial answer is welcome and lands in the not-determined row.")
+    lab = dict(cells(u))
+    if q.get("fallbacks"):
+        txt += " Fallbacks: " + "; ".join(f"the same on {f['instance']}, which decides the row “{lab[f['decides']]}”" for f in q["fallbacks"]) + "."
+    L += [txt, ""]
     return "\n".join(L).rstrip() + "\n"
 
 
@@ -286,10 +614,21 @@ def cmd_new(slug):
 
 def cmd_next(slug):
     d = load(slug)
+    if d.get("exit"):
+        e = d["exit"]
+        print(f"this draft stopped at {e['step']}'s exit ({e['date']}): {e['reason']}\n"
+              f"Resume it by setting again the first step that changes (R7).")
+        return
     nxt = next((k for k in STEPS if k not in d["steps"]), None)
     if nxt is None:
-        print("every step is done: render it, then send it"); return
+        print("every step is done: render it, have it read by two readers (ask.py review), then send it (R8)"); return
+    if nxt == "A5" and len(d["steps"]["A4"].get("unseparated", [])) > 1:
+        print("A4 leaves more than one unseparated comparison: setting A5 takes A5's exit (note 105 R4; note 111)")
     print(step_text(nxt) or nxt)
+    if nxt == "A2" and "A1" in d["steps"]:
+        print("\nThe units to dispose of (R1), from the rows A1 names:")
+        for u in units(d["steps"]["A1"].get("rows", [])):
+            print(f"  {u}")
     print(f"\nWrite {nxt}'s artefact as JSON of this shape, then: python3 procedure/ask.py set {slug} {nxt} <file.json>\n")
     print(json.dumps(SHAPES[nxt], indent=1, ensure_ascii=False))
 
@@ -301,19 +640,55 @@ def cmd_set(slug, step, file):
     missing = [k for k in STEPS[:i] if k not in d["steps"]]
     need(not missing, f"{step} is built from {', '.join(missing)}; do that first")
     a = json.loads(pathlib.Path(file).read_text())
+    d.pop("exit", None)
     parse(step, a, d)
     dropped = [k for k in STEPS[i + 1:] if k in d["steps"]]
     d["steps"] = {k: v for k, v in d["steps"].items() if STEPS.index(k) < i}
     d["steps"][step] = a
     save(slug, d)
-    print(f"{step} stored" + (f"; dropped {dropped}, built from the old {step}" if dropped else ""))
+    print(f"{step} stored" + (f"; dropped {dropped}, built from the old {step}" if dropped else "")
+          + ("; the readings recorded for the old draft no longer count (R8)" if d.get("reviews") else ""))
     cmd_next(slug)
+
+
+def cmd_stop(slug, step, because):
+    """An exit only judgment sees: A1's (no pending decision), or R3's (a term no source defines, or
+    two readings of the sources give different values: A2's exit). Saved and staged like any exit (R7)."""
+    d = load(slug)
+    need(step in STEPS, f"steps are {STEPS}")
+    need(norm(because), "--because says why the construction stops here")
+    exit_at(d, step, None, f"{step} exit: {because.strip()}")
+
+
+def cmd_review(slug, reader, file, verdict):
+    """Record one reading of the rendered draft (R8), against a hash of the draft: any later set voids it."""
+    d = load(slug)
+    missing = [k for k in STEPS if k not in d["steps"]]
+    need(not missing, f"a reading is of the whole rendered draft; steps not done: {missing}")
+    need(reader in ("A", "B"), "--reader is A or B")
+    need(verdict in ("pass", "fail"), "--verdict is pass or fail")
+    f = pathlib.Path(file)
+    need(f.is_file() and f.read_text().strip(), f"{file}: the reader's report, as a file")
+    d.setdefault("reviews", []).append({"reader": reader, "verdict": verdict, "hash": draft_hash(d),
+                                        "file": str(f.resolve().relative_to(ROOT)) if f.resolve().is_relative_to(ROOT) else str(f),
+                                        "date": datetime.date.today().isoformat()})
+    save(slug, d)
+    print(f"reading {reader} recorded: {verdict}")
+
+
+def readings_pass(d):
+    h = draft_hash(d)
+    return {r["reader"] for r in d.get("reviews", []) if r["hash"] == h and r["verdict"] == "pass"} == {"A", "B"} and \
+        not any(r["hash"] == h and r["verdict"] == "fail" for r in d.get("reviews", []))
 
 
 def cmd_send(slug, title, section):
     d = load(slug)
     missing = [k for k in STEPS if k not in d["steps"]]
     need(not missing, f"steps not done: {missing}")
+    need(not d.get("exit"), f"the draft stopped at {d.get('exit', {}).get('step')}'s exit")
+    need(readings_pass(d), "send needs two passing readings, by readers A and B, of the draft as it is now, and no failing "
+                           "one (R8): python3 procedure/ask.py review <slug> --reader A|B --file <report> --verdict pass|fail")
     sys.path.insert(0, str(ROOT / "procedure"))
     import check_ask, note
     note.THEORY, note.INDEX = THEORY, THEORY / "README.md"
@@ -375,7 +750,6 @@ def cmd_grade(note, grade, amends=None, reason=None, quality=None, diffs=None):
     - C or D says the ask was ill-posed: refused unless --amends names the step (A1-A9) that let it
       through and this commit changes that step: its '### An.' section of research-asks.md or its
       parser in ask.py (git diff against HEAD)."""
-    import subprocess, datetime
     q = pathlib.Path(quality) if quality else QUALITY
     need(grade in "ABCD" and len(grade) == 1, "--grade is one of A, B, C, D")
     need(re.fullmatch(r"\d+", note), "the note is its number, e.g. 49")
@@ -426,6 +800,9 @@ def main(argv):
     for c in ("new", "next", "render"):
         sub.add_parser(c).add_argument("slug")
     a = sub.add_parser("set"); a.add_argument("slug"); a.add_argument("step"); a.add_argument("file")
+    a = sub.add_parser("stop"); a.add_argument("slug"); a.add_argument("step"); a.add_argument("--because", required=True)
+    a = sub.add_parser("review"); a.add_argument("slug"); a.add_argument("--reader", required=True); a.add_argument("--file", required=True)
+    a.add_argument("--verdict", required=True)
     a = sub.add_parser("send"); a.add_argument("slug"); a.add_argument("--title", required=True); a.add_argument("--section", required=True)
     a = sub.add_parser("grade"); a.add_argument("note"); a.add_argument("--grade", required=True); a.add_argument("--amends")
     a.add_argument("--reason")
@@ -441,6 +818,10 @@ def main(argv):
         missing = [k for k in STEPS if k not in d["steps"]]
         need(not missing, f"steps not done: {missing}")
         sys.stdout.write(render(d))
+    elif o.cmd == "stop":
+        cmd_stop(o.slug, o.step.upper(), o.because)
+    elif o.cmd == "review":
+        cmd_review(o.slug, o.reader.upper(), o.file, o.verdict)
     elif o.cmd == "send":
         cmd_send(o.slug, o.title, o.section)
     elif o.cmd == "grade":

@@ -3189,7 +3189,7 @@ objective has a source.
 
 **Why.** Note 95: the purpose of puzzles (note 76: something to think about between lessons) ranks sets by coverage, which never falls as puzzles are added; no sourced term favours fewer (each a_p depends only on its own opening, so adding puzzles makes none less outsized); ordering maximal sets needs the time players take to exhaust a puzzle, which is player behaviour an ask may not take up. Anthony, 2026-11-30 03:18 UTC: 'The puzzle count makes sense to me.'
 
-**Governs:** docs/decisions.md#2026-11-26. A second currency for interactions besides learning, gated by knowledge held (its set-level standard); game/src/core/coin-schedule.ts; docs/ask-drafts/puzzle-set-standard.json
+**Governs:** docs/decisions.md#2026-11-26. A second currency for interactions besides learning, gated by knowledge held (its set-level standard); game/src/core/coin-schedule.ts; the ask draft `puzzle-set-standard` (withdrawn by note 105 §7 on 2026-11-30; kept in history at commit 02ff2f3d, `docs/ask-drafts/puzzle-set-standard.json`)
 
 ## 2026-11-30. Two independent reviewers read each review round of a theory note (note 96, note 92 C2)
 

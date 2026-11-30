@@ -1,6 +1,6 @@
 # 95. What ranks a course's number of puzzles
 
-**Status:** rule (Claude, 2026-11-30; review 3 passed), decision 2026-11-30 "A course's puzzles are a maximal feasible set (note 95)", approved by Anthony. This settles the A2 exit of the ask draft `docs/ask-drafts/puzzle-set-standard.json`. The sources rank N = 0 below N ≥ 1, and say the first puzzle should open early. Above one puzzle, coverage favours more puzzles and nothing sourced favours fewer (review 2), so the set is a maximal feasible one (P2). Which maximal set, when several exist, needs player behaviour (τ) that an ask may not take up, so it is a chosen content input. No ask is sent. Governs: the puzzle set-level standard (decision 2026-11-26 on the second currency); docs/ask-drafts/puzzle-set-standard.json.
+**Status:** rule (Claude, 2026-11-30; review 3 passed), decision 2026-11-30 "A course's puzzles are a maximal feasible set (note 95)", approved by Anthony. This settles the A2 exit of the ask draft `puzzle-set-standard` (withdrawn by note 105 §7 on 2026-11-30, since this note is its record; kept in history at commit 02ff2f3d). The sources rank N = 0 below N ≥ 1, and say the first puzzle should open early. Above one puzzle, coverage favours more puzzles and nothing sourced favours fewer (review 2), so the set is a maximal feasible one (P2). Which maximal set, when several exist, needs player behaviour (τ) that an ask may not take up, so it is a chosen content input. No ask is sent. Governs: the puzzle set-level standard (decision 2026-11-26 on the second currency); docs/ask-drafts/puzzle-set-standard.json.
 
 2026-11-30. Claude's research. Asked by the coordinator to build the
 research ask for the set-level puzzle standard. The ask's A1 is stored.
@@ -115,9 +115,12 @@ remaining choice among maximal sets needs τ, which is player behaviour. No ask 
 or refuses a given set; it does not search for the largest admissible
 one (review 1, AI3). P2's maximality test (no remaining candidate can be
 added) is built with the calculation when a real reference path exists.
-A full search over maximal sets is optional, built if a chooser needs it. The draft is
+A full search over maximal sets is optional, built if a chooser needs it. ~~The draft is
 kept with its A1, so that an objective which later gains a source can
-restart it at A2.
+restart it at A2.~~ The draft was withdrawn on 2026-11-30 by note 105 §7
+(R7's withdrawal route); it is in history at commit 02ff2f3d. No restart is
+needed: the choice among maximal sets is a chosen content input, so no
+objective is left for a source to fill.
 
 ## 5. Residual
 

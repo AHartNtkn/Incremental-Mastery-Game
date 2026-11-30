@@ -2,7 +2,9 @@
 
 Binding (`decisions.md`, 2026-11-25 "Open problems meet the question
 standard", replaced 2026-11-26 by "Research asks are constructed, not
-checked"). This is the one place the method lives, and `CLAUDE.md` routes
+checked"; amended 2026-11-30 by "Research asks meet note 105's usability
+rules (R1-R5, R7, R8)", from [note 105](theory/105-usable-answers-resolution.md)).
+This is the one place the method lives, and `CLAUDE.md` routes
 every research ask here.
 
 A **research ask** is a note in `docs/theory/` named
@@ -40,7 +42,8 @@ artefact is in the note where anyone can see and redo it.
 ## The construction
 
 **The tool.** `procedure/ask.py` walks these steps (note 66 §5): `new <slug>`,
-then `next` and `set` for A1–A7 in order, `render`, and `send`, which is
+then `next` and `set` for A1–A7 in order, `render`, `review` for A8's
+two readings, and `send`, which is
 A8's numbering and index row (through `procedure/note.py`, the one
 allocator of theory numbers) and the researchers' snapshot in
 `/mnt/project-files/theory/`. After the answer, `ask.py grade <note>
@@ -52,7 +55,13 @@ placed there passes, so whether the step was repaired is the grader's and the
 reviewer's judgment). It parses each step's artefact against the
 step below, builds the not-determined rows and the question text itself,
 and is the only way the edit guard lets an ask be created. Drafts live in
-`docs/ask-drafts/` and are not sent.
+`docs/ask-drafts/` and are not sent. A draft that stops at an exit is saved
+with every step it reached and the step that stopped it, and staged, so the
+commit of the note that states the exit carries it; `ask.py stop <slug>
+A<n> --because '…'` takes an exit that only judgment sees (A1's, or a term
+with two readings, A5). A draft is removed only by `send`, or by a note that
+withdraws it and says why (note 105 R7). A form refusal (an artefact that
+does not parse) is not an exit and saves nothing.
 
 Work in the scratchpad, not in `docs/theory/` (the committed note is
 frozen, A8). Each step writes one section of the note. If a step cannot
@@ -69,7 +78,15 @@ build needs and nothing supplies.
 **Output: the decision record.** It states:
 - what is decided;
 - where the result lands (the file, constant, rule or decision);
-- the options, as a finite list or a stated family;
+- the **rows** of `CLAUDE.md`'s table "Find what governs your task" whose
+  task the decision lands in, at least one (note 105 R1);
+- its **components**, the separate things that land. Each states its
+  **scope**, the A3 instances where its setting takes effect, and lists
+  the values its landing place can take. Each value is set by some option
+  or excluded with a source. A family names its parameter and range
+  (note 105 R5 (a), (b));
+- the options, each one setting of every component, as in a strategy
+  table. An option's text is that setting, with no reason or consequence;
 - the **status quo**, the option that runs now and keeps running if
   nothing is learned.
 
@@ -92,7 +109,25 @@ result, a code constant with its file):
   will run the decision (course size, daily budget, model constants);
 - every constraint.
 
-The constraints are found by a recorded search. List the components
+**Rows are the source's own text** (note 105 R2). An objective or
+constraint row quotes its source, and what is sent is the whole paragraph
+or list item the quote lies in (`render` expands it, so a quote cut short
+is sent whole). A model row sourced to a note or a document quotes it too;
+one sourced to the code that runs the model may summarise it. Only
+operating-point and parameter rows, whose values are computed, may be
+summaries, and their source is then the script or code that computes them,
+not the data it writes.
+
+**Every governing unit is accounted for** (note 105 R1). `ask.py next`
+lists the units that the rows A1 names link: a linked heading's section; a
+linked document with no heading named, as its `## ` sections, or as one
+unit if it has none; a linked decision entry; a code file or directory, as
+one unit. Each unit is cited by an input row or marked "does not bear" with
+a one-line reason, and the parser refuses one left over. A governing text
+the table does not name is found by readers (A8); when one is found, the
+table's row is amended by `CLAUDE.md`'s own procedure.
+
+The constraints are also found by a recorded search. List the components
 where the decision lands (A1's files and rules). Search `decisions.md`
 and `docs/principles.md` for each component, and for each requirement
 the decision could violate (player choice, honesty, no punishment for
@@ -104,7 +139,8 @@ objective still being argued, a premise such as "a game needs a sense of
 progression", and a parameter "to be declared". Settle it first, by
 "How to settle an open question" in `CLAUDE.md` or by constructing an ask
 for it from A1. Return only when it has a source. No ask is built on an
-input that is still open, or on a note still being written.
+input that is still open, or on a note still being written. The draft is
+saved at the exit with its A2 artefact (note 105 R7).
 
 ### A3. Build the domain from the operating point
 
@@ -133,15 +169,26 @@ a short argument give for each option. Record:
 - the option's objective value or bounds;
 - whether that value is finite;
 - whether the options differ;
+- for a component stated as a family, its value over the whole range by a
+  stated argument, not at sample points (note 105 R5 (b));
 - the **free guarantee**, meaning what every option attains by these
   derivations alone (for example "gain loss at most N nodes").
 
 The derivation reads the words of the input rows, not only their
 conclusions. Where a comparison turns on what a term is (an act, a
 binding, a step, a method), quote what each constraint row that uses the
-term says it is, and derive from that text first. A comparison the rows'
-own text decides takes the second exit below. Writing "nothing says
+term says it is, and derive from that text first. Once R1's disposal list
+is complete, a comparison the rows' own text decides, where the sources
+give one reading, takes the second exit below; where they give two
+readings, the term is a pending input and the construction takes A2's exit
+(note 105 R3). Writing "nothing says
 whether" needs that quotation and the reason it does not decide.
+
+> **Under revision (2026-11-30).** These exits, and A6's not-determined
+> row, are being rewritten by [note 111](theory/111-a4-comparison-exits-resolution.md)
+> (carrying note 105 R6). Until it is adopted they stand as written, except
+> that an ask has one unknown: more than one unseparated comparison stops
+> at A5's exit (note 105 R4).
 
 This section is the note's "what is settled here". There are three exits:
 - **The objective is infinite, or ties, for every option at the operating
@@ -155,14 +202,42 @@ This section is the note's "what is settled here". There are three exits:
 
 ### A5. Name the unknowns and derive their cuts
 
+> **Amended 2026-11-30 (note 105 R4; note 111).** An ask has one unknown.
+> Where A4 leaves more than one unseparated comparison, `ask.py` takes A5's
+> exit on entering A5, from that count, and saves the draft; the note that
+> holds it records that it waits on note 111, and the status quo runs
+> meanwhile. The first bullet below holds as written, since at most one
+> comparison reaches A5. The "three unknowns" sentence is struck.
+
 **Output: the unknown table.**
 - **One unknown per unseparated comparison.** It is the single quantity
   whose value would separate the options. It is defined on A3's domain
   from A2's inputs, and it is the quantity the decision itself uses.
 - **A proxy only when that quantity cannot be computed.** The proxy's cut
   must then be derived so that meeting it implies the real comparison.
-- **One quantity each.** "Exists, is finite and is attained" is three
-  unknowns, ordered by which options depend on them.
+- ~~**One quantity each.** "Exists, is finite and is attained" is three
+  unknowns, ordered by which options depend on them.~~ Several facts about
+  one setting are one indicator whose proposition conjoins them (note 105
+  R4).
+- **A quantity or an indicator** (note 105 R4). A quantity has a cut, and
+  the author says which side holds it: its cells are "U < c" and "U ≥ c",
+  or "U ≤ c" and "U > c". An indicator names one proposition P, with the
+  cells "P holds" and "P does not hold", and has no numeric cut. The cells
+  are generated from this and say nothing else; what follows from a cell
+  is A6's action.
+- **Its terms, quoted** (note 105 R3). The unknown is a fact the inputs
+  fix: anyone who accepts every row gets the same value. For each term the
+  value turns on (an act, a binding, an equality, a method, a cost), it
+  quotes the source that defines it, through the input row that cites that
+  source. If no source defines a term, or two readings of the sources give
+  different values, the term is a pending input: A2's exit (`ask.py stop`),
+  not a question.
+- **What it decides, and where** (note 105 R5 (c), (d)). The unknown names
+  the components it decides, and the two options it compares differ on
+  exactly those. Any other difference is split out by adding the mixed
+  settings as options, so that A4 compares them. Its domain `on` lists A3
+  instances and covers the scope of every component it decides; the
+  question is stated over `on`.
 - **The cut.** It is the value at which the choice between the options
   flips. It is derived from A4's comparison: the status quo's guarantee,
   the free guarantee, or a factor whose source is an A2 row. The
@@ -178,12 +253,18 @@ derivation. Go back to A2 for the missing input.
 
 ### A6. Derive the outcome table
 
-**Output: the outcome table.** Each unknown's range splits into three
-cells: on the first side of its cut, on the other side, and **not
+> **Under revision (2026-11-30).** The not-determined row's mapping is
+> being rewritten by [note 111](theory/111-a4-comparison-exits-resolution.md);
+> until then it stands as written. The sentence on several unknowns is
+> struck (note 105 R4).
+
+**Output: the outcome table.** The unknown's range splits into three
+cells: the two A5 generates from its cut or its proposition, and **not
 determined**. The last cell covers a bound that straddles the cut and a
-partial answer. Each cell maps to the option that A4's comparison then
-selects. "Not determined" maps to the status quo and is labelled
-*no-decision*. With several unknowns, the rows follow A5's order.
+partial answer. Each of the first two maps to one of the compared options,
+the one A4's comparison then selects. "Not determined" maps to the status
+quo and is labelled *no-decision*. ~~With several unknowns, the rows follow
+A5's order.~~
 
 **Exit:** if A4's derivations make it likely that every answer lands in a
 no-decision row, do not send the ask.
@@ -192,19 +273,47 @@ no-decision row, do not send the ask.
 
 **Output: the questions**, one per unknown. Each states:
 - the unknown's definition (A5);
-- its domain (A3);
+- its domain: the instances of its `on` (A3; note 105 R5 (d));
 - its inputs (A2);
 - its cut;
 - the answer form: a value, a two-sided bound with its error, or a proof
   of which side of the cut it lies on.
 
 Partial answers are welcome and land in the "not determined" row.
-Fallbacks are smaller instances from A3, each with the row it would
+Fallbacks are instances in the unknown's `on`, each with the cell it would
 decide. Nothing else enters a question. Every symbol cites the input
 table or a definition in the note, so there is nothing left for the
 researcher to choose.
 
-### A8. Commit, which sends it; then it is frozen
+### A8. Read, then commit, which sends it; then it is frozen
+
+**Read before sending** (note 105 R8). Before `send`, the rendered draft
+gets a review round by two independent readers, as every theory note does,
+and it is sent only when both report nothing. `ask.py review` records each
+reading against a hash of the draft; any later `set` voids it, and `send`
+refuses without two passing readings by different readers on the current
+draft. The coordinator assigns the readers. Each reader's brief:
+1. **Clarity.** Find two readings of the input sources under which the
+   unknown has different values, or a correct answer that lands in "not
+   determined".
+2. **Missing texts.** Find a governing text that bears on the decision and
+   is not an input row or a disposed unit (R1), or a row that misquotes or
+   cuts short its source (R2).
+3. **What runs.** Check that the status quo is what the landing places run
+   now, by reading them.
+4. **Outcomes.** Check that the unknown's definition ranges over all of its
+   `on`, and, for each cell, that its action follows from the cell's value
+   alone, over the whole scope of what it selects.
+5. **Comparisons.** Check each comparison in A4 and its derivation, each
+   family's argument, that no option is missing, and that the
+   not-determined row's option is neither excluded by a constraint row nor
+   dominated, by the test of note 105 R8 brief 5 (taken at each point,
+   context by context unless an input row sources the aggregate, with a
+   sourced order among rows applied as a block). A finding here means the
+   draft is not sent: it stays in the tree, and the note that holds it
+   records that it waits on note 111 while the status quo runs.
+
+Either reader's finding under 1 to 5 fails the round.
 
 Commit the note at the next free number, with its row in the theory
 index. After that, only the status banner above the first section may
@@ -225,7 +334,11 @@ that was not followed or a step that let the failure through. An
 ill-posed ask is one that is infinite, degenerate or unmapped. Grade the
 ask in [the question-quality
 review](reviews/research-question-quality.md) and amend the step in this
-file, both in the commit that applies the answer. Do not add a check to
+file, both in the commit that applies the answer. Locate the step by what
+the answer turned on, not by where the derivation stopped: a governing text
+that no input row held is A2's defect, even where A4 or A5 would have read
+it had it been there (as for 102, whose answer turned on note 15 §7.10
+rule 3 and note 38 §3, which were not in its input table; note 105 D1). Do not add a check to
 catch the symptom.
 
 ## The note's sections
@@ -235,11 +348,11 @@ The note is the construction's artefacts in order:
 | Section | Step |
 |---|---|
 | Opening lines: date, "Procedure only", a link to this file | — |
-| `Decision record` | A1 |
-| `Inputs` (table: input, value, source; then the search terms) | A2 |
+| `Decision record` (components, and options as settings of them) | A1 |
+| `Inputs` (table: input, kind, value or the quoted source's whole paragraph, source; then the search terms) | A2 |
 | `Domain` | A3 |
 | `What Claude derived` | A4 |
-| `Unknowns and cuts` (table: unknown, definition, cut, derivation of the cut) | A5 |
+| `Unknowns and cuts` (table: unknown, compares, definition with what it decides, its `on` and its quoted terms, cut or `indicator: P`, derivation of the cut) | A5 |
 | `Outcomes` (table) | A6 |
 | `Questions`, each headed `**Q<n>.** (U<k>)` | A7 |
 
@@ -252,13 +365,13 @@ The old item numbers are kept because asks 48 and 49 cite them.
 | The answer sets a decision (Q1) | A1, A6 | The ask starts from a pending decision, and every outcome is a row with an action |
 | Constraints with sources (Q2) | A2 | They are rows of the input table, found by a recorded search over the components the decision lands in |
 | No unfounded premise (Q3) | A2, A7 | An input without a source stops the construction, and a question can only cite inputs |
-| Terms defined (Q4) | A5, A7 | Every symbol in a question cites the input table or the unknown's definition |
+| Terms defined (Q4) | A5, A7 | Every symbol in a question cites the input table or the unknown's definition, and each term the value turns on is quoted from its source (note 105 R3) |
 | One objective, ours (Q5) | A2 | The objective is an input with a source. If it is still open, the construction stops |
 | Every parameter owned (Q6) | A2, A5 | Parameters are inputs, and thresholds are cuts derived from A4's comparison |
 | Proxies guarded (Q7) | A5 | The unknown is the quantity the decision uses. A proxy needs a cut that implies the real comparison |
 | Answer form (Q8) | A7 | It is fixed by the unknown and its cut |
 | No latitude clauses (Q9) | A7 | Nothing in a question is left to choose. Every element comes from an artefact |
-| Compliant answers agree (Q10) | A6 | Any value or bound falls in exactly one cell, and the cell fixes the action |
+| Compliant answers agree (Q10) | A5, A6 | The cells are generated from the cut or the proposition, so any value or bound falls in exactly one, and the cell fixes the action (note 105 R4) |
 | Consistent with earlier asks (Q11) | A2 | The objective, model and notation are inputs cited from their governing sources |
 | Frozen once sent (Q12) | A8 | Commit is send. After it, only the banner and addenda change |
 | Finite on the domain (Q13) | A3, A4 | A4 evaluates every option on the simplest instance and at the operating point before any unknown exists, and A3's domain is finite in instances |
@@ -266,9 +379,13 @@ The old item numbers are kept because asks 48 and 49 cite them.
 | Ranks at the operating point (Q15) | A3, A4 | The operating-point instance is required, and a tie or infinity there stops the ask |
 | Worst cases over what can happen (Q16) | A3 | Quantifiers range over reachable states of named instances only |
 | Beats the free guarantee (Q17) | A4, A5, A6 | The free guarantee is computed, cuts are set against it, and its row is labelled no-decision |
-| Every outcome mapped (Q18) | A5, A6 | There is one quantity per unknown, and each has a "not determined" cell |
+| Every outcome mapped (Q18) | A5, A6 | There is one unknown, a quantity or one indicator, and it has a "not determined" cell (note 105 R4) |
 | Nothing conditional on a note in flight (Q19) | A2, A8 | An open input stops the construction, and a withdrawal maps unknowns, not hoped-for answers |
-| Not certified by its own author (Q20) | the whole order | The questions are derived from artefacts others can redo, instead of a draft being graded by the person who wrote it |
+| Not certified by its own author (Q20) | the whole order, A8 | The questions are derived from artefacts others can redo, and two readers read the draft before it is sent (note 105 R8) |
+| Every governing text accounted for | A1, A2 | Every unit of the task-table rows A1 names is cited by an input row or disposed of with a reason (note 105 R1) |
+| Rows are their sources' text | A2 | Objective and constraint rows quote their source, and the whole paragraph is sent (note 105 R2) |
+| Options are settings, and the unknown answers for what it selects | A1, A5, A7 | Options set every component; the unknown decides exactly the components its pair differs on, over instances that cover their scope (note 105 R5) |
+| An exit leaves a record | every exit | The draft is saved and staged with the step that stopped it (note 105 R7) |
 
 ## How the construction meets the history
 
@@ -286,8 +403,14 @@ earlier sections.
 | The 1% threshold of 48 Q2 and 49 Q3 | A5: a cut needs a derivation, and "the one free number" is not one |
 | Below the minimum daily review time every policy has infinite deficit, and a real course runs there (49 §2) | A4 at the operating point (200 nodes, 15 minutes): exit one, so the objective for that regime comes first |
 | 49 Q3 took the worst case over every course, start and delay, and every policy lost 100% | A3: named instances, reachable starts, and the delay as an A2 input with a source |
-| 49 Q2(b) asked "exists, finite and attained" as one part, and its partial answer had no row | A5 makes three unknowns, and A6 gives each a "not determined" cell |
-| 102's derivation said nothing settles whether a same-result reordering is the same step, while its own input rows (note 69 §4 rules 1 and 2) define a binding as a binding of carriers to ports, compared by equality, and an off-method production-correct act as wrong; the answer found the question settled only by "an authoritative equality clause" and returned not determined | A4: quote each input row's definition of the terms a comparison turns on, and derive from it first |
+| 49 Q2(b) asked "exists, finite and attained" as one part, and its partial answer had no row | A5: one indicator whose P conjoins the three facts, and A6 gives it a "not determined" cell (note 105 R4) |
+| 102 asked whether a reordered pick is the step's own act, while note 15 §7.10 rule 3 and note 38 §3 ("Use the declared port symmetries only"), which make equality of bindings turn on a symmetry declaration grade 4 had not made, were not input rows; the answer found the question settled only by "an authoritative equality clause" and returned not determined. Corrected 2026-11-30 (note 105 D1): this row said before that 102's own input rows already defined the binding, which they did not | A2: every unit of the rows A1 names is cited or disposed of (note 105 R1), which puts the symmetry texts in front of the author; with them the term has two readings, which is A2's exit (R3). A4 still quotes each input row's definition of the terms a comparison turns on, and derives from it first |
+| 102's `offers` row stopped before note 69 §4 rule 1's next sentence, which makes legality depend on the law being decided | A2: objective and constraint rows quote their source, and the whole paragraph or list item is sent (note 105 R2) |
+| 102's cells carried claims ("another method", "keeps order everywhere") | A5, A6: the cells are generated from the cut or the proposition (note 105 R4) |
+| 102 defined U1 at one instance, while each side selected a law for every `ports` type | A1, A5: options are settings of components with scopes, and the unknown's `on` covers the scope of what it decides (note 105 R5); a definition narrower than its `on` is A8's readers' finding |
+| 102's not-determined row fell on a status quo its own A4 found dominated, and 102 was sent with no reader | A8: two readers before sending, whose brief checks that row (note 105 R8); note 111 rewrites the row |
+| Notes 100 and 104 named a status quo that does not run, and missed options or evaluated a family at points | A8's readers read what runs (note 105 R8 brief 3); A1 lists each component's values and A4 evaluates a family over its range (R5 (b)) |
+| Drafts stopped at A2 kept only A1 (`puzzle-set-standard`, `carry-learning-cost`, `pick-star-size-bound`), and `pick-reading` was cited and not committed | Every exit saves the draft with the step that stopped it and stages it (note 105 R7) |
 | 49 posed its model as note 41's (variable difficulty, rational curve) while the game runs fixed difficulty on its own curve, so much of the research went to a model the decision is not applied in and an addendum had to move the table | A2: the model row is the model of the code where the decision lands, sourced from that code |
 | 24 Q2 posed a width cap on the premise that "a game needs a sense of progression" | A2: a premise without a source |
 | 41's objective had no term for player choice, so the optimum offered one lesson | A2: the recorded search finds the player-choice decision |
@@ -299,7 +422,8 @@ earlier sections.
 The script checks that a note carries the construction's trail:
 - the sections above are present, in order;
 - every input row has a source;
-- every unknown has a cut and a derivation of the cut;
+- every unknown has a definition and either a cut and a derivation of the
+  cut, or, as an indicator, a proposition (note 105 R4);
 - every question names one unknown;
 - every unknown has outcome rows, including a not-determined row, and at
   least one row is labelled no-decision;

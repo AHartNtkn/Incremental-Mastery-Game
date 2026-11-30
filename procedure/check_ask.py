@@ -6,8 +6,9 @@ Usage:
     python3 procedure/check_ask.py PATH [PATH ...] # a draft or a committed ask
 
 It verifies that the construction's artefacts are present and linked:
-sections A1-A7 in order, a source for every input, a cut and its
-derivation for every unknown, one unknown per question, outcome rows with
+sections A1-A7 in order, a source for every input, a definition for every
+unknown and either a cut and its derivation (a quantity) or a proposition
+(an indicator, note 105 R4), one unknown per question, outcome rows with
 a not-determined row per unknown and a no-decision row, and (for a
 committed ask) the A8 freeze.
 
@@ -62,6 +63,12 @@ def named(secs):
     return out
 
 
+def header(body):
+    """Header cells of the first markdown table in body."""
+    lines = [l.strip() for l in body.splitlines() if l.strip().startswith("|")]
+    return [c.strip() for c in lines[0].strip("|").split("|")] if lines else []
+
+
 def rows(body):
     """Data rows of the first markdown table in body, as lists of cells."""
     lines = [l.strip() for l in body.splitlines() if l.strip().startswith("|")]
@@ -95,14 +102,26 @@ def check_text(text, path=None):
             errors.append(f"Inputs: '{r[0]}' has no source; settle it before asking (A2 exit)")
 
     unknowns = {}
+    head = header(have.get("Unknowns and cuts", ""))
+    col = lambda name: next((k for k, h in enumerate(head) if h.lower().startswith(name)), None)
+    cdef, ccut, cder = col("definition"), col("cut"), col("derivation")
     for r in rows(have.get("Unknowns and cuts", "")):
         m = UNKNOWN.search(r[0]) if r else None
         if not m:
             continue
         u = int(m.group(1))
         unknowns[u] = r
-        if len(r) < 4 or r[2].lower() in EMPTY or r[3].lower() in EMPTY:
-            errors.append(f"Unknowns and cuts: U{u} needs a definition, a cut and the cut's derivation (A5)")
+        get = lambda k: r[k].strip() if k is not None and k < len(r) else ""
+        if None in (cdef, ccut, cder):
+            errors.append("Unknowns and cuts: the table has columns Definition, Cut and Derivation of the cut (A5)")
+            break
+        if get(cdef).lower() in EMPTY:
+            errors.append(f"Unknowns and cuts: U{u} needs a definition (A5)")
+        if get(ccut).lower().startswith("indicator"):
+            if get(ccut).split(":", 1)[-1].strip().lower() in EMPTY or ":" not in get(ccut):
+                errors.append(f"Unknowns and cuts: U{u} is an indicator and needs its proposition, 'indicator: P' (R4)")
+        elif get(ccut).lower() in EMPTY or get(cder).lower() in EMPTY:
+            errors.append(f"Unknowns and cuts: U{u} needs a cut and the cut's derivation, or is an indicator with a proposition (A5, R4)")
     if "Unknowns and cuts" in have and not unknowns:
         errors.append("Unknowns and cuts: no unknown U<n> in a table (A5)")
 

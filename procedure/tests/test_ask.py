@@ -7,11 +7,23 @@ sys.path.insert(0, str(HERE.parent))
 import ask, check_ask  # noqa: E402
 
 DEC = "docs/decisions.md"
+PROC = "2026-11-24: Research asks are about procedure only"
+ROW = "Write worked solutions (traces)"
+UNITS = ask.units([ROW])
 STEPS = {
-    "A1": {"decided": "the toy constant", "lands": ["procedure/README.md"], "options": ["keep", "raise"], "status_quo": "keep"},
-    "A2": {"inputs": [{"name": "objective", "kind": "objective", "value": "gain", "source": "docs/theory/46-the-learning-objective.md"},
-                      {"name": "memory", "kind": "model", "value": "the game's memory law", "source": DEC},
-                      {"name": "budget", "kind": "operating point", "value": "15 min", "source": DEC}],
+    "A1": {"decided": "the toy constant", "lands": ["procedure/README.md"], "rows": [ROW],
+           "components": [{"name": "constant", "values": ["low", "high"], "scope": ["one node", "course"]}],
+           "options": [{"label": "keep", "setting": {"constant": "low"}}, {"label": "raise", "setting": {"constant": "high"}}],
+           "status_quo": "keep"},
+    "A2": {"inputs": [{"name": "objective", "kind": "objective", "quote": "a **gain-optimal** policy maximizes the long-run average reward g",
+                       "source": "docs/theory/46-the-learning-objective.md"},
+                      {"name": "memory", "kind": "model", "value": "the game's memory law", "source": "game/src/core/memory.ts"},
+                      {"name": "budget", "kind": "operating point", "value": "15 min", "source": "game/src/core/game.ts"},
+                      {"name": "procedure only", "kind": "constraint", "quote": "ask for no learner data or experiments", "source": PROC},
+                      {"name": "step format", "kind": "constraint", "quote": "Any of these may end in `#<k>`",
+                       "source": "procedure/README.md#what-every-subject-must-store"}],
+           "disposal": [{"unit": UNITS[1], "input": "step format"}]
+                       + [{"unit": u, "does_not_bear": "a toy reason"} for u in UNITS if u != UNITS[1]],
            "search": {"components": ["procedure/README.md"], "terms": ["constant"]}},
     "A3": {"start_states": "the empty course", "instances": [
         {"name": "one node", "description": "one unit", "source": DEC, "simplest": True},
@@ -19,12 +31,14 @@ STEPS = {
     "A4": {"evaluations": {"keep": {"value": "g0", "finite": True}, "raise": {"value": "g1", "finite": True}},
            "free_guarantee": "loss at most one node", "derivation": "A short argument.", "verdict": "unseparated",
            "unseparated": [["keep", "raise"]]},
-    "A5": {"unknowns": [{"id": "U1", "comparison": ["keep", "raise"], "definition": "the gain difference of raise over keep",
-                         "cut": "0", "cut_from": "status_quo", "cut_derivation": "raise wins exactly when it gains",
-                         "below": "at most 0", "above": "above 0"}]},
+    "A5": {"unknowns": [{"id": "U1", "comparison": ["keep", "raise"], "decides": ["constant"], "on": ["one node", "course"],
+                         "definition": "the gain difference of raise over keep", "kind": "quantity",
+                         "terms": [{"term": "gain", "input": "objective", "quote": "maximizes the long-run average reward g"}],
+                         "cut": "0", "at_cut": "below", "cut_from": "status_quo", "cut_derivation": "raise wins exactly when it gains"}]},
     "A6": {"rows": {"U1": {"below": "keep", "above": "raise"}}},
     "A7": {"questions": {"U1": {"form": "bound", "fallbacks": [{"instance": "one node", "decides": "above"}]}}},
 }
+copy = lambda x: json.loads(json.dumps(x))
 
 
 class AskTest(unittest.TestCase):
@@ -63,7 +77,7 @@ class AskTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             ask.parse("A4", sep, self.d)
 
-    def test_one_unknown_per_comparison_and_a_derived_cut(self):
+    def test_one_unknown_and_a_derived_cut(self):
         self.build("A4")
         two = {"unknowns": STEPS["A5"]["unknowns"] * 2}
         with self.assertRaises(SystemExit):
@@ -71,6 +85,8 @@ class AskTest(unittest.TestCase):
         free = {"unknowns": [dict(STEPS["A5"]["unknowns"][0], cut_from="1% because it is small")]}
         with self.assertRaises(SystemExit):
             ask.parse("A5", free, self.d)
+        self.assertEqual(self.d["exit"]["step"], "A5")          # an exit saves the draft (R7)
+        self.assertTrue((ask.DRAFTS / "toy.json").is_file())
 
     def test_nothing_else_enters_a_question(self):
         self.build("A6")
@@ -86,7 +102,8 @@ class AskTest(unittest.TestCase):
         (th / "README.md").write_text("Next free number: **47**\n\n## Asks\n\n| Note | Kind | Status | Governs |\n|---|---|---|---|\n"
                                       "| [6](6-x.md) | Reference | Done | x |\n| [46](46-the-learning-objective.md) | Reference | Done | o |\n")
         (th / "6-x.md").write_text("# 6\n")
-        for f in ("docs/research-asks.md", "docs/decisions.md", "procedure/README.md", "docs/theory/46-the-learning-objective.md"):
+        for f in ("docs/research-asks.md", "docs/decisions.md", "procedure/README.md", "docs/theory/46-the-learning-objective.md",
+                  "game/src/core/memory.ts", "game/src/core/game.ts"):
             (root / f).parent.mkdir(parents=True, exist_ok=True)
             (root / f).write_text((ask.ROOT / f).read_text())   # what the toy ask's links point at
         saved = ask.THEORY, note.THEORY, note.INDEX
@@ -94,6 +111,12 @@ class AskTest(unittest.TestCase):
         try:
             self.build()
             ask.save("toy", self.d)
+            with self.assertRaises(SystemExit):                 # unread (R8)
+                ask.cmd_send("toy", "Toy", "Asks")
+            rep = pathlib.Path(self.tmp.name) / "r.md"
+            rep.write_text("nothing found\n")
+            for r in "AB":
+                ask.cmd_review("toy", r, str(rep), "pass")
             ask.cmd_send("toy", "Toy", "Asks")
         finally:
             ask.THEORY, note.THEORY, note.INDEX = saved
@@ -134,7 +157,7 @@ class AskTest(unittest.TestCase):
         self.build("A5")
         with self.assertRaises(SystemExit):
             ask.parse("A6", {"rows": {"U1": {"below": "keep", "above": "keep"}}}, self.d)
-        self.d["steps"] = {}
+        self.d = {"slug": "toy", "steps": {}}
         self.build("A1")
         a2 = json.loads(json.dumps(STEPS["A2"]))
         a2["inputs"] = [i for i in a2["inputs"] if i["kind"] != "model"]
@@ -166,8 +189,108 @@ class AskTest(unittest.TestCase):
         r = run("render", "cli")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("not determined", r.stdout)
+        (d / "rep.md").write_text("nothing found\n")
+        r = run("review", "cli", "--reader", "A", "--file", str(d / "rep.md"), "--verdict", "pass")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        r = run("send", "cli", "--title", "t", "--section", "Asks")
+        self.assertNotEqual(r.returncode, 0)                     # one reading is not two (R8)
         r = run("set", "cli2", "A3", str(d / "A3.json"))
         self.assertNotEqual(r.returncode, 0)
+
+    def test_r1_every_unit_is_accounted_for(self):
+        self.build("A1")
+        a2 = copy(STEPS["A2"]); a2["disposal"] = a2["disposal"][:-1]
+        with self.assertRaises(SystemExit):
+            ask.parse("A2", a2, self.d)                     # a unit left undisposed
+        a2 = copy(STEPS["A2"]); a2["disposal"][1]["does_not_bear"] = " "
+        with self.assertRaises(SystemExit):
+            ask.parse("A2", a2, self.d)                     # no reason
+        a2 = copy(STEPS["A2"]); a2["disposal"][0] = {"unit": UNITS[1], "input": "objective"}
+        with self.assertRaises(SystemExit):
+            ask.parse("A2", a2, self.d)                     # cited by a row sourced elsewhere
+        a1 = dict(STEPS["A1"], rows=["Not a row of the table"])
+        with self.assertRaises(SystemExit):
+            ask.parse("A1", a1, {"slug": "toy", "steps": {}})
+        self.assertEqual(len(ask.units(["Turn sampled problems into game tasks"])), 11)     # note 105 §4
+        self.assertEqual(len(ask.units(["Build a teaching interface or skill module"])), 34)
+
+    def test_r2_rows_are_the_sources_own_text(self):
+        self.build("A1")
+        for k, change in ((3, {"quote": None}), (3, {"quote": "ask for learner data"}), (2, {"source": "content/grade4/procedure/bank"}),
+                          (1, {"source": "docs/theory/46-the-learning-objective.md"})):
+            a2 = copy(STEPS["A2"]); a2["inputs"][k].update(change)
+            with self.assertRaises(SystemExit, msg=str(change)):
+                ask.parse("A2", a2, self.d)
+        self.build()
+        text = ask.render(self.d, 999, "toy")
+        self.assertIn("phrased so the answer is a rule Claude can apply alone", text.replace("\n", " "))   # the whole list item
+
+    def test_r4_cells_are_generated_and_one_unknown_per_ask(self):
+        self.build()
+        text = ask.render(self.d, 999, "toy")
+        self.assertIn("| U1 | U1 ≤ 0 | keep |", text)
+        self.assertIn("| U1 | U1 > 0 | raise |", text)
+        self.build("A4")
+        with self.assertRaises(SystemExit):
+            ask.parse("A5", {"unknowns": [dict(STEPS["A5"]["unknowns"][0], below="at most 0")]}, self.d)
+        ind = {k: v for k, v in STEPS["A5"]["unknowns"][0].items() if k not in ("cut", "at_cut", "cut_from", "cut_derivation")}
+        ind.update(kind="indicator", proposition="raise attains at least keep's gain on every instance")
+        ask.parse("A5", {"unknowns": [ind]}, self.d)
+        self.d["steps"]["A5"] = {"unknowns": [ind]}
+        ask.parse("A6", {"rows": {"U1": {"holds": "raise", "fails": "keep"}}}, self.d)
+        with self.assertRaises(SystemExit):
+            ask.parse("A6", {"rows": {"U1": {"below": "keep", "above": "raise"}}}, self.d)
+        self.d["steps"]["A6"] = {"rows": {"U1": {"holds": "raise", "fails": "keep"}}}
+        self.d["steps"]["A7"] = {"questions": {"U1": {"form": "side"}}}
+        self.assertEqual(check_ask.check_text(ask.render(self.d, 999, "toy")), [])
+        # more than one unseparated comparison: A5's exit, saved
+        d = {"slug": "toy3", "steps": {}}
+        a1 = copy(STEPS["A1"]); a1["components"][0]["values"].append("mid"); a1["options"].append({"label": "mid", "setting": {"constant": "mid"}})
+        for k, art in (("A1", a1), ("A2", STEPS["A2"]), ("A3", STEPS["A3"])):
+            ask.parse(k, art, d); d["steps"][k] = art
+        a4 = copy(STEPS["A4"]); a4["evaluations"]["mid"] = {"value": "g2", "finite": True}; a4["unseparated"] = [["keep", "raise"], ["keep", "mid"]]
+        ask.parse("A4", a4, d); d["steps"]["A4"] = a4
+        with self.assertRaises(SystemExit):
+            ask.parse("A5", STEPS["A5"], d)
+        self.assertEqual(json.loads((ask.DRAFTS / "toy3.json").read_text())["exit"]["step"], "A5")
+
+    def test_r5_options_are_settings_and_the_unknown_answers_for_its_scope(self):
+        for change in (lambda a: a["options"][0]["setting"].pop("constant"),
+                       lambda a: a["options"][0]["setting"].update(constant="other"),
+                       lambda a: a["options"][1]["setting"].update(constant="low"),
+                       lambda a: a["components"][0]["values"].append("unset")):
+            a1 = copy(STEPS["A1"]); change(a1)
+            with self.assertRaises(SystemExit):
+                ask.parse("A1", a1, {"slug": "toy", "steps": {}})
+        a1 = copy(STEPS["A1"]); a1["components"][0]["values"].append("unset")
+        a1["components"][0]["excluded"] = [{"value": "unset", "source": DEC}]
+        ask.parse("A1", a1, {"slug": "toy", "steps": {}})
+        self.build("A4")
+        for change in ({"decides": []}, {"on": ["one node"]}, {"terms": []},
+                       {"terms": [{"term": "gain", "input": "objective", "quote": "not in the note"}]}):
+            u = dict(STEPS["A5"]["unknowns"][0], **change)
+            with self.assertRaises(SystemExit, msg=str(change)):
+                ask.parse("A5", {"unknowns": [u]}, self.d)
+        self.build("A6")
+        self.d["steps"]["A5"] = {"unknowns": [dict(STEPS["A5"]["unknowns"][0], on=["one node", "course"])]}
+        with self.assertRaises(SystemExit):
+            ask.parse("A7", {"questions": {"U1": {"form": "bound", "fallbacks": [{"instance": "elsewhere", "decides": "above"}]}}}, self.d)
+
+    def test_r8_set_voids_the_readings(self):
+        self.build()
+        ask.save("toy", self.d)
+        rep = pathlib.Path(self.tmp.name) / "r.md"; rep.write_text("nothing found\n")
+        for r in "AB":
+            ask.cmd_review("toy", r, str(rep), "pass")
+        self.assertTrue(ask.readings_pass(ask.load("toy")))
+        f = pathlib.Path(self.tmp.name) / "a7.json"
+        f.write_text(json.dumps({"questions": {"U1": {"form": "value"}}}))
+        ask.cmd_set("toy", "A7", str(f))
+        self.assertFalse(ask.readings_pass(ask.load("toy")))
+        ask.cmd_review("toy", "A", str(rep), "pass"); ask.cmd_review("toy", "A", str(rep), "pass")
+        self.assertFalse(ask.readings_pass(ask.load("toy")))        # two readings by one reader
+        ask.cmd_review("toy", "B", str(rep), "fail")
+        self.assertFalse(ask.readings_pass(ask.load("toy")))
 
 
 if __name__ == "__main__":

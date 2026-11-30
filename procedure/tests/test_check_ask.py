@@ -71,6 +71,12 @@ class Trail(unittest.TestCase):
         text = GOOD.replace("| 10 | note 46 §4 separates a one-year from a ten-year policy |", "| 1% | — |")
         self.assertTrue(any("U1 needs" in e for e in check_text(text)))
 
+    def test_indicator_needs_a_proposition(self):
+        ok = GOOD.replace("| 10 | note 46 §4 separates a one-year from a ten-year policy |", "| indicator: the leaf value is certified | — |")
+        self.assertEqual(check_text(ok), [])
+        bad = GOOD.replace("| 10 | note 46 §4 separates a one-year from a ten-year policy |", "| indicator: | — |")
+        self.assertTrue(any("proposition" in e for e in check_text(bad)))
+
     def test_not_determined_row(self):
         text = GOOD.replace("| U1 not determined | keep the discount (no-decision) |", "| other | keep the discount (no-decision) |")
         self.assertTrue(any("U1 needs a row" in e for e in check_text(text)))
