@@ -8,6 +8,9 @@ order the compiler lays them out (givens, then products, each followed by its re
 Counted:
   repeat_fixed     - a carrier at two fixed ports (O', and every law without repetition, cannot decode)
   repeat_variadic  - a carrier twice within one variadic port (H cannot decode)
+  mixed            - the step binds both a fixed port and a variadic port
+  repeat_cross     - a carrier at a fixed port and also within the variadic port ((H) can decode, (H-)
+                     cannot)
   inv_fixed        - two fixed ports of one sort take distinct carriers against display order
                      (a set or multiset pick decoded in display order gives the other assignment)
   inv_fixed_changes - of inv_fixed, the steps where the swapped assignment gives another result (or is
@@ -90,6 +93,8 @@ for f in sorted(glob.glob('bank/*.json')):
                     c['repeat_fixed'] = len(set(fc)) < len(fc)
                     vc = [ins[i] for i in var]
                     c['repeat_variadic'] = len(set(vc)) < len(vc)
+                    c['mixed'] = bool(fc) and bool(vc)
+                    c['repeat_cross'] = bool(set(fc) & set(vc))
                     c['inv_fixed'] = any(sorts[i] == sorts[j] and ins[i] != ins[j] and order[ins[i]] > order[ins[j]]
                                          for a, i in enumerate(fixed) for j in fixed[a + 1:])
                     c['inv_variadic'] = any(order[vc[k]] > order[vc[k + 1]] for k in range(len(vc) - 1))
