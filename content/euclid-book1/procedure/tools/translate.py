@@ -549,7 +549,11 @@ def counts(rule, st, ctx):
         # enabled decision of the same type is a right act in that space (its binding, its outcome)
         n = len(st.get("options") or [])
         b = max(1, legal_bindings(rule, ctx))
-        return [("option-drop", "drag", n * b, 1 + sum(1 for o, _ in ctx["enabled"] if o.get("kind") == "decision" and o["rule"] == rule))]
+        a = 1 + sum(1 for o, _ in ctx["enabled"] if o.get("kind") == "decision" and o["rule"] == rule)
+        if b == 1 and a >= n:
+            # one binding, every option enters an alive method: a free commit, not a required one (note 91 §5)
+            return [("option-drop", "drag", "free", None)]
+        return [("option-drop", "drag", n * b, a)]
     if rule == "suppose":
         # the supposition is a statement the learner frames (it is not the contrary of a card: the bank
         # supposes two different things from one card), so it is typed (tool review 1, F4)
@@ -604,6 +608,9 @@ def main():
         for st, ctx in occ[rule]:
             for tpl, mode, m, a in counts(rule, st, ctx):
                 row = rows.setdefault(tpl, {"mode": mode, "template": tpl, "ms": [], "ineligible": None, "at": []})
+                if m == "free":
+                    row.setdefault("free_at", []).append(f"{ctx['problem']}:{ctx['trace']}:{st['id']}")
+                    continue
                 if m is None:
                     row["ineligible"] = a
                     row.setdefault("inel_at", []).append(f"{ctx['problem']}:{ctx['trace']}:{st['id']}")
@@ -626,8 +633,16 @@ def main():
                 continue
             e = evidence(row["ms"])
             r = {"mode": row["mode"], "template": row["template"], "e": round(e, 6), "carrier": carrier(rule, row["template"]),
-                 "contexts": len(row["ms"]),
-                 "least_m": min(m for m, _ in row["ms"]), "most_a": max(a for _, a in row["ms"])}
+                 "contexts": len(row["ms"])}
+            if row["ms"]:
+                r.update(least_m=min(m for m, _ in row["ms"]), most_a=max(a for _, a in row["ms"]))
+            if row.get("free_at"):
+                # free commits (note 91 §5 rule 1): recorded beside e, which is taken over the required ones;
+                # with none required, e is null (construct.select, check.py). Free at the bank's instance here;
+                # the record stage certifies freeness over Θ (rule 5)
+                r["free_commits"] = row["free_at"]
+                if not row["ms"]:
+                    r["e"] = None
             if binds:
                 r["bindings"] = [min(binds), max(binds)]
             if row.get("ms0"):
@@ -643,7 +658,8 @@ def main():
            "conventions": CONVENTIONS, "types": types}
     out = pathlib.Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else HERE / "translation_types.json"
     out.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n")
-    zero = [r for r, cs in types.items() if not any(c.get("e", 0) > 0 for c in cs)]
+    zero = [r for r, cs in types.items() if not any((c.get("e") or 0) > 0 or (c.get("e") is None and c.get("free_commits"))
+                                                    for c in cs)]
     print(f"translate: {len(types)} step types, {sum(len(v) for v in occ.values())} commits; "
           f"{len(zero)} with no candidate of e > 0{': ' + ', '.join(zero) if zero else ''}")
 
@@ -671,6 +687,11 @@ def type_rows(occ):
         for st, ctx in occ[rule]:
             for tpl, mode, m, a in counts(rule, st, ctx):
                 row = rows.setdefault(tpl, {"mode": mode, "template": tpl, "ms": [], "ineligible": None})
+                if m == "free":
+                    # still offered and committed, unscored (note 91 §5 rule 2)
+                    row.setdefault("free_at", []).append(f"{ctx['problem']}:{ctx['trace']}:{st['id']}")
+                    commits[(ctx["problem"], ctx["trace"], st["id"], tpl)] = responses(tpl, rule, st, ctx, len(st.get("options") or []))
+                    continue
                 if m is None:
                     row["ineligible"] = a
                     continue
@@ -678,7 +699,12 @@ def type_rows(occ):
                 commits[(ctx["problem"], ctx["trace"], st["id"], tpl)] = responses(tpl, rule, st, ctx, m)
         types[rule] = [{"mode": r["mode"], "template": r["template"], "e": 0, "ineligible": r["ineligible"], "carrier": carrier(rule, r["template"])}
                        if r["ineligible"] else {"mode": r["mode"], "template": r["template"], "e": round(evidence(r["ms"]), 6),
-                                                "carrier": carrier(rule, r["template"])} for r in rows.values()]
+                                                "carrier": carrier(rule, r["template"]),
+                                                **({"free_commits": r["free_at"]} if r.get("free_at") else {})}
+                       for r in rows.values()]
+        for c in types[rule]:
+            if c.get("free_commits") and not any(1 for r in rows.values() if r["template"] == c["template"] and r["ms"]):
+                c["e"] = None
     return types, commits
 
 
