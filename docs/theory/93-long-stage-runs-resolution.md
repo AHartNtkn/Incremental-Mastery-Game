@@ -61,7 +61,14 @@ determinism input it equals what a full rerun would compute. The ledger's
 record is unchanged in meaning: it still binds the stage's outputs to its
 inputs' hashes. If a tool reads a file it does not declare, a kept unit
 can be stale; that is the same defect S0 already has for any stage, and
-`verify.py --full` finds it in both.
+`verify.py --full` finds it in both. A declared input changed while the
+run reads it, even one put back before the run ends, would let a unit be
+stamped with the start digest but computed from the changed file. R1's
+detection therefore compares each input's stat (mtime, size, inode) as
+well as its hash at the end: such a run is stale, its ledger entry marks
+the changed input so it never matches, and its digest is recorded as
+void, so the next run with the same inputs is given a fresh digest and
+recomputes every unit (pipeline review 18 F1).
 
 **Waiting.** Under S0 every thread that would change a file of the
 subject's tree waits for the whole run, about T, and the grade 4 thread
@@ -85,7 +92,8 @@ second exit).
 commands run, records those hashes, passes their digest to the commands
 as `PIPELINE_INPUTS_DIGEST`, lists (and does not refuse or undo) changes
 to files the stage does not own, and says when an input changed during
-the run, which leaves the stage stale.
+the run (by hash or by stat, so a change put back before the end counts),
+which leaves the stage stale and voids the run's digest for R2.
 
 **R2.** A stage tool that works unit by unit writes each unit's output
 atomically with the digest it was given, and skips a unit whose output

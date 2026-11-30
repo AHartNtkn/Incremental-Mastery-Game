@@ -126,7 +126,14 @@ def run(subject, target, force=False):
             print(f"{subject}/{st['id']}: overwriting outputs that differ from its last run: {files[:5]}")
         before = snapshot(base)
         ins = V.hashes(V.expand(base, st["inputs"]))                 # note 93 R1: what the run starts from
+        stats = input_stats(ins)
         digest = hashlib.sha256(json.dumps(ins, sort_keys=True).encode()).hexdigest()
+        prior = led["stages"].get(st["id"], {})
+        void = list(prior.get("void_digests", []))
+        if digest in void:
+            # an earlier run with these inputs saw one change under it, so units it stamped may come from the
+            # changed file; a fresh digest makes procedure/resume.py recompute them (pipeline review 18 F1)
+            digest = hashlib.sha256(f"{digest}:{now()}:{os.getpid()}".encode()).hexdigest()
         print(f"{subject}/{st['id']}: running {' ; '.join(' '.join(c) for c in st['run'])}"
               + (f" > {V.rel(out)}" if out else ""), flush=True)
         for cmd in st["run"]:
@@ -148,15 +155,35 @@ def run(subject, target, force=False):
         outs = V.expand(base, st["outputs"])
         if not outs and not st.get("gate"):
             sys.exit(f"{subject}/{st['id']}: the stage wrote no outputs; the ledger is unchanged")
-        led["stages"][st["id"]] = {"ran": now(), "commands": st["run"],
-                                  "inputs": ins, "outputs": V.hashes(outs)}
-        write_json(ledger_path(subject), led)
-        print(f"{subject}/{st['id']}: recorded {len(outs)} outputs ({len(changed)} changed)")
+        # note 93 R1: an input that changed during the run, even one changed and put back (its stat differs),
+        # leaves the stage stale: its ledger hash is marked so it never equals a stored file, and the run's
+        # digest is void, so units stamped with it are recomputed on the next run
         now_ins = V.hashes(V.expand(base, st["inputs"]))
         moved = sorted(k for k in set(ins) | set(now_ins) if ins.get(k) != now_ins.get(k))
+        moved += sorted(k for k in ins if k not in moved and input_stats({k: None}) != {k: stats[k]})
+        rec_ins = {k: (f"changed-during-run:{v}" if k in moved else v) for k, v in ins.items()}
+        if moved:
+            void += [digest, hashlib.sha256(json.dumps(ins, sort_keys=True).encode()).hexdigest()]
+        led["stages"][st["id"]] = {"ran": now(), "commands": st["run"], "inputs": rec_ins, "outputs": V.hashes(outs),
+                                  **({"void_digests": sorted(set(void))} if void else {})}
+        write_json(ledger_path(subject), led)
+        print(f"{subject}/{st['id']}: recorded {len(outs)} outputs ({len(changed)} changed)")
         if moved:
             print(f"{subject}/{st['id']}: inputs changed during the run, so it is stale: {moved[:5]}; rerun it")
     refresh_block()
+
+
+def input_stats(paths):
+    """{path: (mtime_ns, size, inode)} of each input, None for a missing one: a file changed during a run
+    and restored before it ends keeps its hash but not its stat (pipeline review 18 F1)."""
+    out = {}
+    for k in paths:
+        try:
+            st = os.stat(ROOT / k)
+            out[k] = (st.st_mtime_ns, st.st_size, st.st_ino)
+        except OSError:
+            out[k] = None
+    return out
 
 
 def adopt(subject, target):

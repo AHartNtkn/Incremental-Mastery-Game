@@ -403,6 +403,27 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("so it is stale", r.stdout)
         self.assertIn("stale", self.verify().stdout)
 
+    def test_an_input_changed_and_restored_during_the_run_leaves_the_stage_stale(self):
+        """pipeline review 18 F1: the input's hash is the same at the end, its stat is not. The stage is stale,
+        and the run's digest is void, so a resumable tool recomputes every unit on the next run."""
+        (self.base / "tools" / "make.py").write_text(self.base.joinpath("tools", "make.py").read_text()
+                                                    + "import os, time\nif os.path.exists('flip'):\n"
+                                                      "    src = pathlib.Path('src.txt'); old = src.read_text()\n"
+                                                      "    src.write_text('5\\n'); time.sleep(0.01); src.write_text(old)\n"
+                                                      "open('digests.log', 'a').write(os.environ['PIPELINE_INPUTS_DIGEST'] + '\\n')\n")
+        (self.base / "flip").write_text("")
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.assertIn("so it is stale", r.stdout)
+        self.assertIn("src.txt", r.stdout)
+        self.assertIn("stale", self.verify().stdout)
+        (self.base / "flip").unlink()
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.assertNotIn("so it is stale", r.stdout)
+        self.assertNotIn("toy/make: stale", self.verify().stdout)
+        d = (self.base / "digests.log").read_text().split()
+        self.assertEqual(len(d), 2)
+        self.assertNotEqual(d[0], d[1])          # same inputs, but the first run's digest is void
+
     def test_a_cut_off_stage_resumes_where_it_stopped(self):
         """note 93 R2: a unit-by-unit tool stamps each unit with the inputs' digest through procedure/resume.py;
         a rerun after a crash computes only the units that are missing, and a changed input recomputes all."""
