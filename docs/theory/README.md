@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **99**.
+Next free number: **100**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -99,6 +99,7 @@ Next free number: **99**.
 | [86](86-menu-exclusions-judged-rendered-resolution.md) | Claude's research | **Adopted 2026-11-26** (passed review 4): a look that finds a template wrong prompts a reading of the family's checked method for the step's assessed act (rule 1); a stated act, kept as a sourced input, is applied by a test of its form (rule 8: language-complete templates pass, result-narrowed menus fail) and relation (rule 10), a relation missing from the signature goes to the trace stage (rule 2), an unstated act changes nothing; reruns and screen changes attach before and after previews | whether a subject may declare which templates a step type may take (CLAUDE.md rule 5, note 15 §7.18 rules 6, 8, 11), and how a selection rule that changes what a player sees is judged |
 | [91](91-free-commits-carry-no-evidence-resolution.md) | Claude's research | Rule (decision 2026-11-30, "Note 91 adopted"; review 3 passed) | note 15 §7.18 rules 8-9 ("required commit context"); note 72 §5 second open item; the translate stage's selection over e |
 | [98](98-ranking-degenerate-contexts-resolution.md) | Claude's research | In progress | note 78 rule 4; note 15 §7.18 rule 11 (largest least e) |
+| [99](99-ranking-one-result-many-bindings-resolution.md) | Claude's research | In progress | note 78 §7.2 at contexts with more than one legal binding; grade 4's rank stage and record |
 
 ## Scheduler and memory (governs `game/src/core/`)
 
