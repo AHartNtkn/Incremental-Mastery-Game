@@ -194,14 +194,10 @@ def fmt_h(hours):
     return "-" if hours is None else (f"{hours:.1f} h" if hours < 48 else f"{hours / 24:.1f} d")
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--repo", default=str(HERE.parents[2]))
-    ap.add_argument("--csv")
-    a = ap.parse_args()
-    repo = Path(a.repo)
+def record(repo):
+    """The findings with every computed field, and what was read to compute them."""
     if git(repo, "rev-parse", "--is-shallow-repository").strip() == "true":
-        sys.exit("m1.py: the clone is shallow; run `git fetch --unshallow` first (review and fix times come from history)")
+        sys.exit("the clone is shallow; run `git fetch --unshallow` first (review and fix times come from history)")
     threads = json.loads((HERE / "m4-waits.json").read_text())["threads"]
     head_owners = json.loads(git(repo, "show", "HEAD:procedure/owners.json"))
     rows = list(csv.DictReader(open(HERE / "m1-findings.csv", newline="")))
@@ -272,7 +268,19 @@ def main():
             title = actor(threads, hist[s][0][2])
             ok = "creator-yes" if act == title else "creator-no"
         r.update(intro_commit=c[1][:8], intro_time=c[0].isoformat(timespec="minutes"),
-                 intro_thread=act, tool=tid, tool_builder=title, by_builder=ok)
+                 intro_thread=act, tool=tid, tool_builder=title, by_builder=ok, _intro=c)
+    return dict(rows=rows, links=links, reviews=reviews, by_series=by_series, labels=labels,
+                hist=hist, threads=threads, cache=cache)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", default=str(HERE.parents[2]))
+    ap.add_argument("--csv")
+    a = ap.parse_args()
+    repo = Path(a.repo)
+    R = record(repo)
+    rows, links, reviews, by_series, labels = R["rows"], R["links"], R["reviews"], R["by_series"], R["labels"]
 
     # ---- Summary ----
     print(f"M1/M3 review record at {git(repo, 'rev-parse', '--short', 'HEAD').strip()}: "
