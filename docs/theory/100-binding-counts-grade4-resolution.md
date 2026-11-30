@@ -1,6 +1,6 @@
 # 100. Counting binding alternatives in grade 4's evidence
 
-**Status:** research (Claude, grade 4 thread, 2026-11-30); round 3, after reviews 1 to 4 failed rounds 1 and 2. Waits on note 102, the ask for the objective that ranks pick laws (§2 item 4). Governs: note 69 §4 rule 4 at grade 4's translate, certify, rank and record stages; grade 4's `ports` pick law (§7.18 rule 6); note 99 §4 step 1. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, grade 4 thread, 2026-11-30); round 4, after reviews 1 to 4 failed rounds 1 and 2 and note 102's answer (not determined) left round 3's pending decision open. §2 items 3 and 4 are re-derived from note 69 rules 1 and 2: grade 4's `ports` law is (H). Governs: note 69 §4 rule 4 at grade 4's translate, certify, rank and record stages; grade 4's `ports` pick law (§7.18 rule 6); note 99 §4 step 1. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 69 §4 rule 4 says the m and a of G14, the guess rate and e (§7.18 rules
 8, 9, 11) count the binding alternatives as well as the responses. Grade 4's evidence counts
@@ -54,41 +54,72 @@ or an option set serves, and only for those.
    (`translate.accepted_in`; decision "Grade 4 counts a check type's accepted field responses over
    the whole field, from stated accepted runs") (review 1 F4). At a certified instance the methods
    are `solve_all`'s.
-3. **What a binding is, and how long a group may be: a pending decision.** The pick law is an
-   instrument convention, published under §7.18 rule 6. Its recorded text, "one visible carrier per
-   input port ... picked as one group", does not say whether the group carries order, whether it may
-   hold a carrier twice, or how long it may be. Round 2 argued that rule 7(a) admits only an ordered
-   group and that a limit of 12 could be published. Reviews 3 and 4 refuted both: rule 7 tests a
-   candidate commit, so a reading that fails 7(a) at a type makes that template infeasible there, not
-   the convention inadmissible (70 of the 176 types have no two ports of one sort, and every reading
-   decodes there as (O) does); and a limit read off the traces' input lists is what rule 1 excludes
-   ("No offer depends on the traces"). The options, with what is measured of each:
-   - **(O)** ordered, a carrier allowed more than once (Book I's published law, its TRANSLATE.md §1).
-     Unbounded at the 45 `*` types unless a limit is published, and no limit has a source outside
-     the traces. At 1,248 of 2,637 `ports` steps (36 types, `add.fact` 258, `mul.fact` 236, ...) the
-     same carriers in another order give the same result, and rule 2 makes that pick a wrong act
-     (review 4 F2).
-   - **(O′)** ordered, distinct carriers. Finite. Cannot commit the 147 repeated-input steps, so rule
-     7(d) refuses `add.fact`, `frac.decide_same`, `frac.cmp_like` and `frac.via_numerators`.
-   - **(H)** ordered, a carrier allowed more than once at fixed ports and distinct within a `*` port
-     (review 3 F3). Finite, commits every trace step (the 147 are all at fixed ports), needs no limit.
-     Shares (O)'s swapped-order consequence.
-   - **(M)**, **(S)**, **(S′)** unordered: a group of two carriers of one sort at two ports of that
-     sort decodes to two assignments, so 7(a) makes their templates infeasible at those types; (S)
-     also refuses the four types above. They accept the swapped order.
-   The status quo is (S), what the renderer does today (§4).
-4. **No sourced objective ranks these options.** A search of `docs/decisions.md`,
-   `docs/principles.md`, note 38's resolution and note 69 for "pick", "operand group", "gesture",
-   "instrument" and "binding" finds the conventions' place in the order of work (rule 6, published
-   before candidates) and Book I's choice, but no criterion by which one pick law is preferred to
-   another. By research-asks.md A2's exit, that objective is itself the pending decision, and an ask
-   is constructed for it from A1: [note 102](102-open-problem-pick-law-objective.md).
+3. **What a binding is.** Rule 1 offers "every legal binding of visible carriers to the type's
+   input ports", so a binding gives each input port one carrier: a function from the signature's
+   port positions (a variadic port's positions in their order) to the display's carriers. Rule 2
+   calls an act correct "exactly when its binding and response equal an enabled step of a method
+   still alive", and wrong when it is "production-correct but on no alive method". Two such
+   functions are equal when they agree at every port. Note 15 §7.10 rule 3 gives each production
+   "a typed local template with ports, guard and symmetries", and note 38 §5 encodes a tuple
+   preserving "port order" under "allowed symmetries"; grade 4's productions declare no symmetry
+   (`productions.py`, `procedure/construct.py`: no symmetry field), and no rule says rule 2's
+   equality is taken under one (search of `docs/decisions.md`, `docs/principles.md`, note 15, note
+   38, note 69 and `tools/translate.py` for "symmetr", "commutat", "same binding", "either order").
+   So, as the rules and productions stand, this is note 102's answer's exact-port reading (its
+   §10, first clause) and U_bind = 0 (its Theorem 1): a pick of a trace step's distinct carriers
+   at two ports of one sort in the other assignment is another binding, even where the production
+   gives the same result. By rule 2 it is wrong unless an alive method enables it, and the route
+   search reports it; by §7.16 rule 11 such a route is refused or its method is traced and checked.
+   The 1,248 same-result reorderings of review 4 F2 are therefore a question for the traces (would a
+   careful teacher accept the method?) or for the productions (does one declare a symmetry, §7.10
+   rule 3, and does rule 2 then compare under it?), not for the pick law. Item 4 shows the pick law
+   is the same under either answer.
+4. **The pick law.** A pick law says which port functions are legal at a display and how a gesture
+   decodes to one (rule 1: legal "when the template's pick and drop law and the ports' declared
+   sorts allow it"). It is a convention published before candidates (§7.18 rule 6), and a candidate
+   commit must decode to the step's input occurrences (rule 7(a); the fidelity objective's T1,
+   note 38 §1, an input of note 102). A law under which a trace step does not decode makes every
+   template of that pick infeasible at its type, and a type with no feasible template is refused,
+   a reported obstruction with its lost weight (decision 2026-11-30). Rule 4 needs m, so the count
+   must be finite. Measured on the 5,329 `ports`-law trace steps
+   ([`100-measurements/pick_orders.py`](100-measurements/pick_orders.py), the display laid out in
+   the compiler's order):
 
-Items 1 and 2 are the rules' text. Items 3 and 4 wait on that ask.
+   | reading | steps it cannot decode | finite without a limit |
+   |---|---|---|
+   | (O) ordered, repetition allowed | none | no: the 45 types with a `<sort>*` port (no limit has a source outside the traces, note 102 res. §9.2) |
+   | (O′) ordered, distinct carriers | 147 (a carrier at two fixed ports; 4 types) | yes |
+   | (H) ordered, repetition at fixed ports, distinct within a `*` port | none (no trace step binds a carrier twice within a `*` port) | yes: a `*` list is no longer than the display's carriers of its sort (note 102 res. §8.2) |
+   | (M), (S), (S′) a set or multiset, decoded in display order | 1,142 at fixed ports of one sort (52 types) and 435 within a `*` port (20 types); (S), (S′) also those of the 147 where a set cannot say which carrier repeats (note 102 res. §9.1) | yes |
+
+   A set of two distinct carriers of one sort decodes to one port function only by a rule that
+   orders them (note 102 res. §9.1). Display order fails at the steps above; value order fails at
+   34 types whose trace steps take such carriers both ways; no set is bound in two orders at one
+   display, so only a decoder that reads the traces could decode every step, and rule 1 forbids
+   offers that depend on the traces. Under a symmetry quotient (note 102 res. §10, second clause)
+   a set still fails wherever the swap is not a symmetry: at 679 of the 1,142 steps (35 types) the
+   swapped assignment does not give the step's result, so no verified symmetry identifies the two.
+   The mixed readings (an ordered fixed part with a set `*` part, or distinct fixed carriers with
+   repetition in a `*` part) fail at the 435 or the 147 steps, or are unbounded.
+
+   So among the readings built from order (kept or not) and repetition (allowed or not, at fixed
+   ports and within a `*` port), with no parameter, (H) is the only one that decodes every trace
+   step with a finite count, and it does so under either clause of note 102's answer: the
+   clauses differ in rule 2's equality, which item 3 leaves to the traces and the productions, not
+   in the gesture. Both clauses of note 102's answer are written with (H) at a `*` port. A law outside this family would
+   restrict (H) by a further rule; none is published or proposed, and a restriction by type list or
+   by a numeric bound would need a source that rule 6 and note 102 res. §9.2 do not supply. Grade
+   4's `ports` law is (H).
+
+Items 1 to 3 are the rules' text. Item 4 is derived from them and measured. Note 102 asked for the
+objective that ranks pick laws; its answer did not determine one, and its fallback keeps (S)
+(decision record in note 102's index row, graded C with A4 amended). Item 4 does not need that
+objective: (H) is the only reading here that meets fidelity at every trace step with a finite
+count.
 
 ## 3. The count
 
-At one context, with B the legal bindings under item 3's option and L the template's language:
+At one context, with B the legal bindings under §2 item 4's law (H) and L the template's language:
 
 - m = |B| · |L| (every binding comes with every response, rule 1; L does not depend on the
   binding for option-drop, number-board or a field);
@@ -118,12 +149,13 @@ enumeration at lengths 1 to 4; not yet on the pipeline's path).
 
 ## 5. Where it lands
 
-- `tools/translate.py`: the conventions publish item 3's option in the law's text; the contexts
+- `tools/translate.py`: the conventions publish (H) in the law's text; the contexts
   carry the display and the alive methods' enabled steps; `candidates` multiplies m by |B| and
   counts a over the accepted bindings for every `ports` template.
 - `tools/certify.py`, `tools/rank.py` (the copy proof is slot-fill's, a `one` law, so unchanged),
   `tools/record.py`: read the counts through `candidates`; certify is rerun.
 - `procedure/check.py` reproduces m and a; procedure-p changes it to count bindings the same way.
-- The item compiler: the renderer's pick follows item 3's option.
+- `tools/bindings.py` counts (H): no length limit, distinct carriers within a `*` port.
+- The item compiler: the renderer's pick follows (H), an ordered group (today it is (S), §4).
 
 Then note 99 §4 step 2: evaluate its options 1 to 3 on that record.
