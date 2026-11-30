@@ -1,6 +1,6 @@
 # 103. Why a theory note takes so many review rounds (note 92 C10)
 
-**Status:** research (Claude, 2026-11-30). The cause is measured: fixes to defects breed most later findings. R1 and R2 (answer side claims by deletion, labels in place) are decided by derivation on I1. How to fix a defect is measured going forward (M14). No ask is sent. Round 1 findings (reviews 1 and 2) and round 2 findings (reviews 3 and 4) are applied. Governs: how an author answers review findings on a theory note; docs/workflow-correction.md W5.
+**Status:** research (Claude, 2026-11-30). The cause is measured: fixes to defects breed most later findings. Answering side claims by deletion and labels in place (A1) is not separated from the status quo, which stands; the rate that decides it is measured from the record (M15). How to fix a defect is measured going forward (M14). No ask is sent. Round 1 findings (reviews 1 and 2) round 2 findings (reviews 3 and 4) and round 3 reader A's (review 5) are applied. Governs: how an author answers review findings on a theory note; docs/workflow-correction.md W5.
 
 2026-11-30. Claude's research. Procedure only. From Anthony's question
 of 2026-11-30 13:30 UTC: "Why so many rounds? I would not expect that
@@ -85,16 +85,39 @@ cost above which A0's I1 exceeds A1's:
 
 M3 puts c for a theory defect at 0.1 to 0.7 hours of redoing, with the
 work built on it. A theory round takes 1 to 7 minutes (note 92 §2.2), so
-c is about 1 to 42 t_r. At §1's measured rates c* is 86 to 474 t_r, above
-that whole range, so A1's I1 exceeds A0's at every point. **A1 is decided
-by the derivation**, and no ask is sent (A4, second exit). Its effect is
-modest: 0.5 to 1.3 fewer rounds, with P correct lower by 0.004 to 0.023.
-The decision rests on §1's rates being the operating point. At the
-one-class bound, c* falls to 0.5 to 38 t_r, inside M3's range, and A0
-would win at t_p 30 (review 3, C1; review 4, G1). The bound is not a
-measured rate: it is note 98's 8 defect-only rounds, and it overstates
-each of §1's rates. If later rounds (M14 records them) put the rates near
-it, A1 is evaluated again (§5).
+c is about 1 to 42 t_r. At §1's point estimates c* is 86 to 474 t_r,
+above that whole range.
+
+**But the comparison turns on s,** the rate at which fixing a side or
+citation item makes a defect (c in the script), and M13 does not pin s
+down: 0.03 ± 0.17 on notes 98 and 101 and 0.05 ± 0.17 pooled by least
+squares, and 0 of 8 (1 of 11 pooled) in the side-only rounds (review 5,
+H1). With §1's other rates held, c* at t_p 30 for D₀, N₀ = (2, 1), (4, 1),
+(2, 3) is (`n103-two-kind.py`, last block):
+
+| s | pooled | notes 98+101 |
+|---|---|---|
+| 0 | −4 / −3 / 1 | −8 / −17 / −11 |
+| 0.02 | 26 / 10 / 54 | 60 / 36 / 57 |
+| 0.03 | 55 / 36 / 104 | 113 / 86 / 118 |
+| 0.05 | 133 / 99 / 447 | 394 / 239 / 768 |
+
+A negative c* means A0's I1 is higher at any c. If deleting side claims
+removes no defect, A1 only shortens the series, and the lost re-reads cost
+more than the time saved. Against M3's top of 42 t_r, the cut lies near
+s = 0.02 to 0.035, well inside the measurement's error. (The one-class
+bound's low c* comes from its s = 0, not from its high a and b, so it is
+the s = 0 case above, not a separate one.) **A1 is not separated.** By
+A6's no-decision row, **A0 stands**. s is a rate of this project's own
+process, so it is measured, not asked (A2):
+
+**M15 (from the record, commissioned).** As rounds accrue under A0,
+`m13.py`'s origins count each side or citation fix and the defects its
+next round finds in its text. Practice does not change. A0 is decided if
+the 95% upper bound on s falls below 0.02, which takes about 150 side
+fixes if s is near 0. A1 is evaluated again if the lower bound rises
+above 0.035, which takes about 600 if s is near 0.05. In between, A0
+stands.
 
 **The large lever is how a defect is fixed.** Each defect fix makes a
 new defect with probability 0.53 to 0.88, and is the source of most
@@ -114,17 +137,14 @@ findings attribute to that method. `m13.py`'s origins give the children
 per defect fixed for each method. 60 fixes per method separate 0.8 from
 0.4 children per fix at power about 0.8 (Poisson counts 48 against 24).
 The long series fix about 1 defect a round, so that is about 50 to 64
-rounds per method (review 3, C2), a few weeks of reviews at the current
-rate.
+rounds per method (review 3, C2).
 
 ## 4. Rule
 
-**R1.** A finding on a side claim is answered by deleting or trimming
-the claim. Add support to it only if the rule rests on it, and then it
-was not a side claim.
-
-**R2.** A citation, label or stale-text finding is corrected in place,
-with no new claim.
+**R1 (not decided).** How an author answers a side claim, a citation, a
+label or a stale-text finding stays as now (A0). Deleting side claims and
+correcting labels in place (A1) is not separated from A0 (§3), and M15
+measures the rate that decides it.
 
 **R3 (measurement M14).** Defect fixes alternate by round between
 patching and rederiving the affected step, until M14 separates them.
@@ -134,6 +154,4 @@ The better method is then adopted by C9's application.
 
 - The side-claim and citation classes are one judge's (W9).
 - The two-kind rates rest on two long series (98 and 101) and a pooled
-  set. A1 holds at those rates for any c in M3's range. It would not at
-  the one-class bound for t_p 30, so if M14's rounds put the rates near
-  the bound, A1 is evaluated again with them. Note 100 (two rounds, then parked) is too short to inform them.
+  set. A1 against A0 turns on s, which M15 measures. Note 100 (two rounds, then parked) is too short to inform them.
