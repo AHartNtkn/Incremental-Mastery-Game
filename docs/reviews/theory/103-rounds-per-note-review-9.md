@@ -91,9 +91,9 @@ in the next round").**
   either commit of its round.
 - *Needed.* M15 should state that m13.py is extended to group children by
   the adding commit. It should also give a rule for a finding with no
-  locating quote. For example, count it against the side commit, which
-  is conservative for A1's row, or report it apart and bound s with and
-  without it.
+  locating quote. For example, count it against the defect commit, which
+  is conservative for A1's row since it can only lower s, or report it
+  apart and bound s with and without it.
 
 ## Handed on
 
