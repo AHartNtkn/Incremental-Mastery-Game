@@ -1,16 +1,19 @@
 # 110. Bounding every act at a commit site: undo and the test's cap
 
-**Status:** research (Claude, 2026-11-30); round 5, in review. §3
-derives a finite budget, the submissions, the finished guide, and the
-cap's form: no commit at kept = budget in every mode (F1). §4 derives
-that lessons and tests take one undo option and the guide its own, and
-that the guide takes no undo (U3). Undo in lessons and tests is open: it
-ties on note 42 Q2 step 1's class through the lesson. U0 and U4 are
-excluded. Governs: interfaces/src/engine/session.ts (offers at a bound, undo,
-test commits, submissions); items.json cap.kept_at_commit,
-cap.done_after_act, cap.undo (cap.tries_per_site only if U1 is taken
-for tests). Update this line and the index row when it becomes a
-rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); round 6, in review. §3
+derives a finite budget, the submissions and the finished guide. It
+derives that the cap binds no lesson of a conforming item, so the cap's
+form is a test's alone, and that a test enforces it at commit by F1 or
+F2, either keeping kept ≤ budget + 1. Which of the two is open (4a).
+2.5 derives that lessons and tests take one undo option and the guide
+its own, and §4 that the guide takes no undo (U3). Undo in lessons and
+tests is open: it ties on note 42 Q2 step 1's class through the lesson.
+U0 and U4 are excluded. Governs: interfaces/src/engine/session.ts
+(offers at a bound, undo, test commits, submissions); items.json
+cap.kept_at_commit, cap.done_after_act, cap.undo (cap.tries_per_site
+only if U1 is taken for lessons and tests). Update this line and the
+index row when it becomes a rule (CLAUDE.md, "How to settle an open
+question" step 4).
 
 **Round 2 is re-derived whole** (note 103 R2, method (b)). Round 1's rule
 counted every commit as a try, read as 68 §5's unit. Both round-1 readers
@@ -58,6 +61,23 @@ reader B):
 - The test is evaluated inside the class (channel, observations, time),
   and the guide's walks are too (A B2, B B2).
 - U1 joins the lesson's tie (B B3).
+
+**Round 6 re-derives 3c, 4a and §4's test leg whole** (note 103 R2,
+method (b)), answering round 5 ([review
+9](../reviews/theory/110-undo-and-test-tries-review-9.md), reader A;
+[review 10](../reviews/theory/110-undo-and-test-tries-review-10.md),
+reader B):
+- 3c lists every form a commit at kept = budget can take. No lesson
+  state of a conforming item reaches one, so 2.5 does not bind the form,
+  and round 5's three assignments are withdrawn. In a test, F1 and F2
+  survive, and the rest are excluded with their sources (A B1, B B1).
+- 4a compares F1 and F2 in a test. They give the same verdict on every
+  run measured and differ in one unit mark against one commit's time.
+  Note 42 Q3 values that trade from inputs not yet computed, so 4a is
+  open.
+- The test's undo leg is evaluated on what `blame.ts` observes, which
+  differs by option. "The test alone would select U3" is withdrawn (A
+  B2, B B2).
 
 ## The question
 
@@ -110,10 +130,12 @@ must the session bound, so that every run in every mode is finite (note
      option.** A4's second exit: the row's text decides the framing.
    - **The guide.** The sentence names lessons and tests, not the guided
      walk, so it does not bind the guide. The guide takes its own option.
-   - **The cap.** F1 (no commit offered at kept = budget, 3a) is a rule on
-     the acts offered, so it holds alike in lessons and tests. F2 (what a
-     commit past the cap does) is what follows an act, so the sentence
-     alone would let it differ. 3c settles the form.
+   - **The cap.** The sentence compares the acts the two modes offer at
+     a state, so it binds only at states both modes reach: at a state one
+     mode never reaches there is nothing of the other's to compare. 3c
+     finds that no state both modes reach at kept = budget offers a
+     commit on a conforming item. So the sentence does not bind the
+     cap's form, and a test's form is its own question (3c, 4a).
 6. ~~**The guide.** "Stepping backward is free" (brainstorm 07 §8).~~
    (Round 3: no decision adopts this clause, so it is not a settled text;
    see §4e.)
@@ -149,47 +171,97 @@ budget), and finiteness does not need it, because 3c stops repeated
 commits at `budget`. Whether a test may re-commit at a site is part of
 the open test question in §4.
 
-**3c. The cap is enforced at commit, in every mode.** 68 §1 item 3 asks
-that a test's cap be "enforced at commit time". Either F1 (no commit at
-kept = `budget`) or F2 (the first commit past `budget` is kept, logged
-and ends the item, failed) does that, and both close L2 and L3 in a test,
-and L4's repeats once 3d sets the budget. Under either form, kept commits
-are at most `budget` + 1. **The form, per mode.** Three assignments keep
-2.1:
-- **F2 in a test, F1 in a lesson.** Excluded by 2.5. At kept = budget on
-  a hand-written item, the test would offer the answer move and the lesson
-  would not, so the acts offered differ. The module still offers the move
-  after a commit (round 4, reader A B1, measured on all 15 hand-written
-  items).
-- **F2 in both.** In a lesson of a hand-written item (budget 1), a second
-  right commit is past the cap and ends the lesson, failed, after a right
-  act. The decision 2026-11-23 "Assessment is honest, not gentle (and not
-  harsh)" says lessons "are scored on what the player actually
-  demonstrates". So F2 is excluded in a lesson, and then in a test by the
-  first point.
-- **F1 in both.** Kept commits are at most `budget`. Nothing is failed on a
-  right act. Under F1 a test's slip that uses the last slot leaves the
-  remaining units unobserved by `blame.ts` rather than marked. That is no
-  score at all, not a false one, so the 2026-11-23 decision is kept.
+**3c. The cap is enforced at commit; its form is a test's question.**
+68 §1 item 3: a test "keeps every commit; its length is bounded by its
+cap only if the cap is enforced at commit time". The cap is the item's
+`budget`, the move budget of note 15 §7.9 item 4. With it an item's
+success is the search and execution succeeding "by the deadline" (its
+H_b), and a derived move is "forced exactly when d_m ≤ b < d₀". So a
+state with more than `budget` kept commits is not a success, and
+`session.ts` `submit` grades it a fail in every mode.
 
-So **F1 holds in lessons and tests** (A4's second exit). In a guided walk
-every commit is the directed one, and the walk offers nothing once done
-(3f), so the cap never binds there. **It changes no lesson of a compiled
-item.** A lesson keeps only right commits. Each narrows `alive` to the
-methods that contain it (`compile.ts` `apply`), so every kept commit is a
-step of every alive method. `budget` is the longest method's length. So
-at kept = budget, every alive method has all its steps done, and
-`enabled` already offers nothing (round 2, reader A B1; round 3, reader B
-measured 0 of 1,532 lesson states).
+*What a commit at kept = budget can do* (review 10 B1's list):
+- (i) not be offered (F1);
+- (ii) be kept, and play continues;
+- (iii) be kept, and the item ends failed (F2);
+- (iv) be kept, and the item ends graded on its state;
+- (v) be refused with its reason and counted at its site under 68 §5;
+- (vi) be refused and not counted (F3, excluded in 3a).
+
+*A lesson of a conforming item never reaches one.* A lesson keeps only
+right commits. Each narrows `alive` to the methods that contain it
+(`compile.ts` `apply`), so every kept commit is a step of every alive
+method. `budget` is the longest method's length, so at kept = budget
+every alive method has all its steps done. A further commit would be a
+graded commit with no trace step, which note 15 §7.16 rule 5 rules out
+("a graded commit with no trace step fails the gate"). The compiled
+session neither offers nor takes one. 0 of 212 lesson states at kept =
+budget offer a commit (review 10 check 2). The last right commit, made
+again after the script, raises kept on 0 of 179 compiled items, in a
+lesson or a test ([m1](110-measurements/m1-test-cap-forms.ts) item 3). So the six forms do the same thing in a
+lesson of a conforming item: nothing, because no run reaches them.
+
+The hand-written items do reach one. Both readers' counts hold, and
+were measured again here (review 9's check, item 1). At budget 1, after
+the right commit, 4 of the 15 (the rectangle stubs) still offer 144
+commits, and all 15 take the same right commit again through
+`accepts`. On the rectangle stubs, two of the offered commits are
+accepted and lead to a passing state (review 10 check 1). That is an
+admitted route with a graded commit that matches no trace step. So
+these items fail rule 5, and the rule is not shaped to them. They are to
+conform as a compiled item does: a step with a kept right commit takes
+no further commit (rule 8, handed on).
+
+*So 2.5 does not bind the form.* Every lesson state at kept = budget is
+reached by a test making the same commits, and there the test offers no
+commit either: 0 of 212 test states at kept = budget reached by right
+commits offer one ([m1](110-measurements/m1-test-cap-forms.ts) item 1). A commit is offered at kept = budget only
+in a test, after a wrong commit was kept, which a lesson never keeps
+(68). So the states where the forms differ are reached by tests alone
+(2.5, "The cap"). Round 5's three assignments, and any pairing of a
+lesson form with a test form, compare offers at states a lesson never
+reaches. They are withdrawn.
+
+*A test.* Of the six:
+- (v) and (vi) refuse a commit. A test "keeps every commit" (68 §1 item
+  3), so they are not test forms.
+- (ii) lets kept pass the cap with nothing done at commit, so the cap is
+  not "enforced at commit time" (68 §1 item 3). It bounds the run only
+  if some later count ends it, and then the same six apply at that
+  count, with the cap moved. Excluded.
+- (iv) grades a state with `budget` + 1 kept commits. With the cap in
+  the grade, as note 15 §7.9 item 4's "by the deadline" puts it, that
+  state fails, so (iv) is (iii). Without the cap in the grade, (iv)
+  passes runs that did not succeed within `budget`. After one wrong
+  commit at the first step, then the right commit and the script, 172
+  of 179 compiled items reach `budget` + 1 kept commits on a passing
+  state whose state at kept = budget failed ([m1](110-measurements/m1-test-cap-forms.ts) item 2). That is the
+  item at budget b + 1, under which a derived move with d₀ = b + 1 is no
+  longer forced (note 15 §7.9 item 4; gate G7). It is another item, not
+  a form of this one's cap. Excluded.
+- (i) F1 and (iii) F2 remain. Both enforce the cap at commit, close L2
+  and L3, and keep kept ≤ `budget` + 1 (F1 keeps it ≤ `budget`). Which
+  one is 4a.
+
+Round 5 excluded F2 by the 2026-11-23 decision "Assessment is honest,
+not gentle (and not harsh)", because on the hand-written items F2 ends
+an item failed after a right commit. On a conforming item that case
+does not arise in a test either. With up to one wrong commit anywhere,
+0 of 452 test states at kept = budget pass and offer a commit ([m1](110-measurements/m1-test-cap-forms.ts) item
+1b). So that exclusion is withdrawn with the items it rested on.
 
 **3d. A finite budget.** The session refuses to start an item whose
 `budget` is not finite. Without that, 3c bounds nothing (L4: the
 hand-written items declare `Infinity`). The game's stub and fallback items
-make one commit each, so their budget is 1. Under 3c no second commit is
-offered after it, in every mode, which closes L4.
+make one commit each, so their budget is 1. With it, a test takes at
+most `budget` + 1 commits under either form (3c), and a lesson takes no
+commit past `budget` once the items conform (3c, rule 8), which closes
+L4.
 
 **3e. The submissions.** A failed submission in a lesson names the unmet
-requirement and leaves the item open (2.5's submission row).
+requirement and leaves the item open: the submission is the act, and
+naming the requirement while play continues is its "feedback after a
+move" (2.5, first bullet).
 `item.grade` is a function of the state, so a submission at a state that
 no act has changed since the last failed one gives the same verdict
 again. So the session offers Done in a lesson only when a kept commit or
@@ -211,7 +283,8 @@ the session ends it, as a test's does.
 distinct commit sites over all of an item's methods, and s_g for a guided
 walk's directed steps.
 
-- Kept commits are at most `budget` in every mode (3c).
+- Kept commits are at most `budget` in a lesson and `budget` + 1 in a
+  test (3c; F1 keeps a test to `budget`).
 - Refusals in a lesson are at most 2s + 1 (68 §5 as amended).
 - A guided walk's moves are at most s_g accepted, plus 2s_g + 1 refused.
   Once the walk is done, it offers no commit (3a; round 1, reader A E1).
@@ -236,9 +309,27 @@ its reason, "otherwise free, as in note 42". That range constrains only
 refused tries. The laws used below turn on undos, so they stay inside it.
 (Note 46 R3: a minimax only over a declared range.)
 
-**4a. (Settled in round 5.)** The cap's form is F1 in lessons and tests
-(3c), so the comparison of F1 with F2 that round 4 left open is no longer
-needed.
+**4a. F1 or F2 in a test.** They differ only at a test state at kept =
+budget that offers a commit. On the compiled items none of those passes
+([m1](110-measurements/m1-test-cap-forms.ts) items 1 and 1b), so F1's submission there fails as F2's commit does,
+and the verdict is the same on every run measured. What differs is the
+log and the time. F2 takes one more commit, logged with its mark. On a
+failed item `outcomeOf` reads the marks, so F2 can observe a unit that
+F1 leaves unobserved (a slip that spent the last slot). F1 saves that
+commit, which note 44 items 1–2 count.
+
+In note 42 Q2 step 1's class the verdict and its channel are the same
+under both, so the class does not separate them. The trade is one
+observation against its minutes. Note 42 Q3 states how such a trade is
+valued: by "the improvement in the scheduler's next decision from
+seeing" it, against its cost at the planner's rate, and "a bit can
+resolve uncertainty and still be worth zero if every possible result
+favors the same schedule". That value needs the planner's continuation
+utilities at a failed item, and nothing computes them yet. So 4a stops
+at an open input (A2). The input is a computation on the planner (note
+41, `game/src/core/`), which Claude makes, not a researcher's ask.
+Until it is made, a price may assume only what both forms keep: kept ≤
+`budget` + 1.
 
 **4b. The framing.** Lessons and tests take one undo option between
 them, and the guide its own (2.5).
@@ -247,7 +338,7 @@ them, and the guide its own (2.5).
 - **U0, status quo:** undo is free and unbounded. Excluded by 2.1.
 - **U1, round 1:** every commit is a try, and an undo gives none back.
 - **U2:** an undo does not touch the tries at its site, and a site takes
-  at most u undos (u ≥ 1; per directed step in a guided walk).
+  at most u undos (u ≥ 1).
 - **U3:** no undo.
 - **U4:** undo is free, and its time is declared outside note 44's U and
   H. Excluded by note 44's text, as round 3 derived. Item 1: "Expand the
@@ -266,8 +357,11 @@ them, and the guide its own (2.5).
   verdict", outside both opportunities, so no law in the class makes
   encoding depend on it. In the worked example, the class allows any
   probability of encoding, and it names dependence only on "the first
-  practice record". It is read here as giving the example's encoding no
-  dependence on the walk's own record. So in the class no law makes
+  practice record". The class names the dependence it allows:
+  "including zero or one and dependence on the first practice record".
+  The first practice record comes after the example, and no other
+  record is named, so a law that makes the example's encoding depend on
+  the walk's own record is not one the class declares. So in the class no law makes
   encoding depend on undo in either walk. The options then differ only in
   time, and U3 is cheapest (note 44's U and H). **The guide takes U3**
   (A4's second exit). If a source later gives the example's encoding a
@@ -285,37 +379,60 @@ them, and the guide its own (2.5).
     dominate U1 in the class (round 4, reader B B3). Every option's worst
     case is "never held".
   - *Test.* In the class, encoding is fixed before scoring and persists
-    through it, so undo acts on a test only through scoring, the
-    observations, and time. The scoring channel is note 42 Q2 step 2's
-    g and s, declared at most 0.10, and the 0.028 certificate holds
-    uniformly over that range. The range does not depend on the undo
-    option, so each option's worst case on the channel is the same. On the
-    observations, marks come from the log (2.7), so a withdrawn wrong
-    commit still marks its unit wrong, and `blame.ts` reads the same
-    failure under every option. On time, U3 is cheapest. So the test
-    alone would select U3 (A4's second exit for that leg).
+    through it, so undo acts on a test through the verdict, what
+    `blame.ts` observes, and time. The options differ in what is
+    observed. `outcomeOf` reads the log only on a failed item; on a pass
+    it observes success on every component, whatever the log marks. A
+    slip the player notices can be withdrawn under U2 and the item
+    passed. Under U3 it stays, and under F1 it spends a slot. Measured
+    on the 179 compiled items with one wrong commit at the first step:
+    U2 then the script passes all 179 and observes every unit right; U3
+    with the right commit at the same step passes 7, and on 172 marks a
+    unit wrong and leaves components unobserved (review 10 check 3;
+    review 9 found the same on the fixture). Round 5's "`blame.ts` reads
+    the same failure under every option" is false, and is withdrawn.
+
+    In note 42 Q2 step 2's model, an item whose scored bits all read
+    wrong whatever the units is the channel's mode s, and one whose bits
+    all read right is g, so a slip by an encoded unit falls under s. Both
+    are declared
+    at most 0.10 "for this interface", and the 0.028 certificate holds
+    uniformly over that range. Each undo option makes a different
+    interface, and no source declares how s or g depends on it. The
+    measurement above is that dependence at work: U2 withdraws slips
+    that U3 records. If every option's s and g stay in the declared
+    range, the options' worst cases on the channel are equal. They then
+    differ in what a failed item leaves observed, valued as in 4a by
+    note 42 Q3, and in time, where U3 is cheapest. So the test leg is
+    not decided. It needs how s and g depend on the undo option, a
+    learner quantity, and Q3's value of what each option observes (A2).
   - *Together.* The options' worst case over both legs is the lesson's,
     "never held" for every option. Maximin and minimax regret tie every
-    option, and the test's time difference is never reached by the
-    objective. This is A4's first exit (infinite or tie), as in 68 §4.
+    option, whatever the test leg's values, so the test leg is never
+    reached by the objective. This is A4's first exit (infinite or tie), as in 68 §4.
 
-**4e. What is missing**, as 68 §4 named for N: a narrower declared range
-with a stated source for one learner quantity, how the practice item's
-encoding depends on whether the player may withdraw a right commit and
-switch method. With it, the lesson leg may stop tying, and then the
-test's time difference can decide. It is a learner quantity, so it is
-research Claude does (CLAUDE.md rule 9), not an ask. Until then undo in
-lessons and tests stays as it is (U0), and `durations.py` refuses every
-item, which is the right state under 2.1 (note 67 §4).
+**4e. What is missing.** For the lesson leg, as 68 §4 named for N: a
+narrower declared range, with a stated source, for one learner quantity,
+namely how the practice item's encoding depends on whether the player
+may withdraw a right commit and switch method. With it, the lesson leg
+may stop tying. The test leg then needs two more inputs (4d): how the
+channel's s and g depend on the undo option, a learner quantity, and
+note 42 Q3's value of what each option leaves observed, a computation on
+the planner (as in 4a). The learner quantities are research Claude does
+(CLAUDE.md rule 9), not asks. Until then undo in lessons and tests stays
+as it is (U0), and `durations.py` refuses every item, which is the right
+state under 2.1 (note 67 §4).
 
 ## 5. The rule so far (§3)
 
 1. No act is offered and then declined (F3 is excluded). A bound with
    no act to end takes F1: it shows the reason and logs nothing.
 2. (Dropped in round 3: was one standing commit per site.)
-3. In every mode, at kept = budget no commit is offered (F1), so kept
-   commits are at most budget (`cap.kept_at_commit = true`, meaning that
-   bound).
+3. A lesson of a conforming item takes no commit at kept = budget (no
+   state reaches one, 3c). In a test the cap is enforced at commit, by F1
+   or F2 (4a, open), so kept commits are at most budget + 1.
+   `cap.kept_at_commit` is published when 4a settles. Until then a price
+   may assume kept ≤ budget + 1.
 4. The session refuses an item whose budget is not finite. The game's
    stub and fallback items declare budget 1.
 5. A guided walk that is done offers no commit.
@@ -325,13 +442,21 @@ item, which is the right state under 2.1 (note 67 §4).
    ends the item in every mode (`cap.done_after_act = true`). An item the
    session has ended is outside this rule.
 7. A guided walk offers no undo (U3, 4d): `cap.undo.guide = 0`.
+8. Every item conforms to note 15 §7.16 rule 5 at the cap: a step with a
+   kept right commit takes no further commit. The compiled items do
+   (3c). The game's stub and fallback items are to (3c).
 
 `cap.undo` for lessons and tests is not published until §4 is settled. `cap.tries_per_site`
-exists only if U1 is taken for tests. Round 1's rule ("every commit is a
+exists only if U1 is taken for lessons and tests. Round 1's rule ("every commit is a
 try") is no longer live elsewhere: the durations builder retired it from
 their decision, note 67 §4 and `durations.py` (`2bd350ba`).
 
-**What would change it.** 3c rests on 2.5 (equal offers in lessons and
-tests) and on the 2026-11-23 decision. 3e rests on `grade` being a
-function of the state. The guide's U3 rests on reading note 42's class as
-giving the example's encoding no dependence on its own record.
+**What would change it.** 3c rests on 2.5 binding only at states both
+modes reach, on 68 §1 item 3 (a test keeps every commit, and its cap is
+enforced at commit), on note 15 §7.9 item 4 (the budget is part of the
+item's success) and on rule 5 (a commit at a done step has no trace
+step). 4a rests on the measured equality of verdicts; a conforming item
+with a passing test state at kept = budget that offers a commit would
+reopen 2026-11-23's exclusion of F2 there. 3e rests on `grade` being a
+function of the state. The guide's U3 rests on the class naming only the
+first practice record as a dependence of encoding.
