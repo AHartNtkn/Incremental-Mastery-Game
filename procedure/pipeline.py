@@ -127,21 +127,24 @@ def run(subject, target, force=False):
         before = snapshot(base)
         import resume  # noqa: E402  (one implementation of an input's stat, note 93 R1/R2; only run needs it)
         paths = V.expand(base, st["inputs"])
-        stats = {k: resume.stat(ROOT / k) for k in paths}                                   # before the hashes, so a change while
+        stats = {k: resume.stat(ROOT / k) for k in paths}
+        dirs = scanned_dirs(base, st)                                 # pipeline review 20 F1: a file added
+        dir_stats = {d: resume.stat(d) for d in dirs}                 # and removed under a glob moves its dir                                   # before the hashes, so a change while
         ins = V.hashes(paths)                                         # hashing shows at the end (note 93 R1)
         digest = hashlib.sha256(json.dumps(ins, sort_keys=True).encode()).hexdigest()
         # procedure/resume.py stamps a unit only while every input's stat is still its start stat, so a unit
         # that may have read a changed input is never kept, in a run that finishes or one cut off (review 19 F1)
         fd, stats_file = tempfile.mkstemp(prefix="pipeline-inputs-", suffix=".json")
         with os.fdopen(fd, "w") as f:
-            json.dump({str(ROOT / k): v for k, v in stats.items()}, f)
+            json.dump({**{str(ROOT / k): v for k, v in stats.items()}, **dir_stats}, f)
         print(f"{subject}/{st['id']}: running {' ; '.join(' '.join(c) for c in st['run'])}"
               + (f" > {V.rel(out)}" if out else ""), flush=True)
         try:
             for cmd in st["run"]:
                 r = subprocess.run(cmd, cwd=base, stdout=subprocess.PIPE if out else None, text=True,
                                    env=dict(os.environ, PIPELINE_STAGE=st["id"], PIPELINE_INPUTS_DIGEST=digest,
-                                            PIPELINE_INPUTS_STATS=stats_file))
+                                            PIPELINE_INPUTS_STATS=stats_file,
+                                            PYTHONDONTWRITEBYTECODE="1"))
                 if r.returncode != 0:
                     sys.exit(f"{subject}/{st['id']}: {' '.join(cmd)} exited {r.returncode}; the ledger is unchanged")
                 if out is not None:
@@ -166,13 +169,42 @@ def run(subject, target, force=False):
         now_ins = V.hashes(V.expand(base, st["inputs"]))
         moved = sorted(k for k in set(ins) | set(now_ins) if ins.get(k) != now_ins.get(k))
         moved += sorted(k for k in ins if k not in moved and resume.stat(ROOT / k) != stats[k])
-        rec_ins = {k: (f"changed-during-run:{v}" if k in moved else v) for k, v in ins.items()}
+        moved += sorted(V.rel(pathlib.Path(d)) + "/" for d in dirs if resume.stat(d) != dir_stats[d])
+        moved_dirs = [m for m in moved if m.endswith("/")]
+        stale = {k for k in ins if k in moved or any(k.startswith(m) for m in moved_dirs)} \
+            or (set(ins) if moved_dirs else set())   # a moved directory with no input left marks them all
+        rec_ins = {k: (f"changed-during-run:{v}" if k in stale else v) for k, v in ins.items()}
         led["stages"][st["id"]] = {"ran": now(), "commands": st["run"], "inputs": rec_ins, "outputs": V.hashes(outs)}
         write_json(ledger_path(subject), led)
         print(f"{subject}/{st['id']}: recorded {len(outs)} outputs ({len(changed)} changed)")
         if moved:
             print(f"{subject}/{st['id']}: inputs changed during the run, so it is stale: {moved[:5]}; rerun it")
     refresh_block()
+
+
+def scanned_dirs(base, st):
+    """The directories a stage's glob inputs scan (every subdirectory for **), as absolute paths, so a
+    file added there and removed again during a run is seen (pipeline review 20 F1). A directory that also
+    receives the stage's outputs is left out: its own writes would move it on every run. There only the
+    set of matched inputs is compared, by the hashes at the end, a residual. Python's bytecode caches are
+    kept out of input directories by PYTHONDONTWRITEBYTECODE in the commands' environment."""
+    out_dirs = {str((ROOT / o[1:]) if o.startswith("/") else (base / o)).rsplit("/", 1)[0]
+                for o in st.get("outputs", []) if not o.startswith("!")}
+    dirs = set()
+    for pat in st.get("inputs", []):
+        if pat.startswith("!") or not any(c in pat for c in "*?["):
+            continue
+        b = ROOT if pat.startswith("/") else base
+        parent = pat.lstrip("/").rsplit("/", 1)[0] if "/" in pat.lstrip("/") else ""
+        if not parent:
+            dirs.add(str(b))
+        elif not any(c in parent for c in "*?["):
+            dirs.add(str(b / parent))
+        else:
+            dirs |= {str(d) for d in b.glob(parent) if d.is_dir()}
+            if "**" in parent:
+                dirs.add(str(b / parent.split("**")[0]).rstrip("/"))
+    return sorted(d for d in dirs if d not in out_dirs and not any(d.startswith(o + "/") for o in out_dirs if "**" in o))
 
 
 def adopt(subject, target):

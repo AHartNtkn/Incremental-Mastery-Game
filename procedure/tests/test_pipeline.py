@@ -468,6 +468,61 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual((self.base / "computed.log").read_text().split()[6:], ["2"])
         self.assertEqual(self.values(), [3, 3, 3])
 
+    GLOBBED = ("import os, pathlib, sys, time\nsys.path.insert(0, '../../../procedure')\nimport resume\n"
+               "for i in range(3):\n"
+               "    out = pathlib.Path(f'out/{i}.json')\n"
+               "    if resume.done(out):\n        continue\n"
+               "    with open('computed.log', 'a') as f: f.write(f'{i}\\n')\n"
+               "    if i == 1 and os.path.exists('flip'):\n"
+               "        pathlib.Path('in/b.txt').write_text('b'); seen = len(list(pathlib.Path('in').glob('*.txt')))\n"
+               "        time.sleep(0.01); pathlib.Path('in/b.txt').unlink()\n"
+               "    else:\n        seen = len(list(pathlib.Path('in').glob('*.txt')))\n"
+               "    if i == 2 and os.path.exists('crash'):\n        sys.exit(9)\n"
+               "    resume.write_json(out, {'i': i, 'seen': seen})\n")
+
+    def globbed(self):
+        (self.base / "in").mkdir()
+        (self.base / "in" / "a.txt").write_text("a")
+        (self.base / "tools" / "make.py").write_text(self.GLOBBED)
+        spec = json.loads((self.base / "pipeline.json").read_text())
+        spec["stages"][0]["inputs"] = ["in/*.txt", "tools/make.py"]
+        spec["stages"][0]["outputs"] = ["out/*.json"]
+        (self.base / "pipeline.json").write_text(json.dumps(spec))
+
+    def seen(self):
+        return [json.loads((self.base / "out" / f"{i}.json").read_text())["seen"] for i in range(3)]
+
+    def test_a_file_added_and_removed_under_a_glob_is_seen(self):
+        """pipeline review 20 F1: unit 1 sees in/b.txt, made and removed during the run. The directory's stat
+        moved, so unit 1 is not stamped: a cut-off run's rerun recomputes it, and a finished run is stale."""
+        self.globbed()
+        (self.base / "flip").write_text(""); (self.base / "crash").write_text("")
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make", ok=False)
+        (self.base / "flip").unlink(); (self.base / "crash").unlink()
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.assertEqual((self.base / "computed.log").read_text().split(), ["0", "1", "2", "1", "2"])
+        self.assertEqual(self.seen(), [1, 1, 1])
+        for p in (self.base / "out").glob("*.json"):
+            p.unlink()
+        (self.base / "flip").write_text("")
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.assertIn("so it is stale", r.stdout)
+        self.assertIn("content/toy/procedure/in/", r.stdout)
+        self.assertIn("stale", self.verify().stdout)
+
+    def test_a_glob_directory_that_holds_outputs_is_not_watched(self):
+        """A stage that writes its outputs where a glob input scans (Book I's split-anchor) is not made stale by
+        its own writes."""
+        (self.base / "in").mkdir()
+        (self.base / "in" / "a.txt").write_text("a")
+        (self.base / "tools" / "make.py").write_text("import pathlib\npathlib.Path('in/a.out').write_text('x')\n")
+        spec = json.loads((self.base / "pipeline.json").read_text())
+        spec["stages"][0]["inputs"] = ["in/*.txt", "tools/make.py"]
+        spec["stages"][0]["outputs"] = ["in/*.out"]
+        (self.base / "pipeline.json").write_text(json.dumps(spec))
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.assertNotIn("so it is stale", r.stdout)
+
     def test_a_cut_off_stage_resumes_where_it_stopped(self):
         """note 93 R2: a unit-by-unit tool stamps each unit with the inputs' digest through procedure/resume.py;
         a rerun after a crash computes only the units that are missing, and a changed input recomputes all."""
