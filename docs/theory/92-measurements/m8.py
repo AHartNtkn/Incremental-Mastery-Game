@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Note 94 §2, measurement M8: which defect kinds a construction could remove,
+what an occurrence costs under inspection (c_k), what a comparable past
+construction cost (C_k), and the occurrences per artefact (inputs of F̂_k).
+Also writes the blinded sample for measurement M7 (note 92).
+
+Hand-written input: m8-kinds.csv, per M5 kind: whether a function can decide
+it under note 56 §§3 and 6 (yes / partly / no) with the reason, and for the
+decidable kinds the past construction comparable to one that would remove it
+(its files, defaulting to the tool's files in owners.json, and the review
+series that judged it).
+
+Computed here from m1.py's record, m5-kinds.csv and git:
+
+- recurrence per kind: the share of its defects followed by another of the
+  same kind, later in the same artefact or in another one (M5's two columns,
+  either);
+- c_k: for each review that found defects, the time from its commit to the
+  next review of the same artefact (the fix and the full re-review), divided
+  by the defects it found; c_k is the mean of that over the kind's
+  occurrences. A review with no later review has no cost and is left out;
+- C_k: from the first commit of the comparable construction's files to the
+  first passing review in its series, or, with none yet, to HEAD's time as a
+  lower bound;
+- occurrences per artefact for each kind and artefact kind: count / series
+  of that artefact kind.
+
+--m7-sample writes m7-sample.csv: 20 theory and 10 content fix windows (a
+review to the next review of the same artefact, with commits between) to
+which M1 attributes at least one fix-made defect, and 10 windows (theory and
+content) with none, drawn with a fixed seed and shuffled. Each row gives the
+window's fix commits, the artefact paths they changed, the review the fix
+answers, and the time of the round's full re-review (from the last fix
+commit to the next review's commit). It does not say which windows made
+defects; --m7-key prints that, for after M7's checks.
+
+Residual: grade 4 trace reviews 1 to 21 were committed together with their
+fix, so a round's time there runs from one review-and-fix commit to the next.
+
+Usage: python3 docs/theory/92-measurements/m8.py [--repo PATH] [--m7-sample] [--m7-key]
+"""
+import argparse
+import csv
+import random
+import statistics
+import sys
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import m1  # noqa: E402
+
+SEED = 9294
+NOT_ARTEFACT = lambda p: p in m1.RECORDS or p.endswith("ledger.json")  # noqa: E731
+
+
+def windows(repo, R):
+    """Every fix window: (series, review, next review, commits between)."""
+    reviews, by_series, hist = R["reviews"], R["by_series"], R["hist"]
+    out = []
+    for s, revs in by_series.items():
+        if s not in hist:
+            hist[s] = m1.changes(repo, reviews[revs[0]]["specs"])
+        for x, y in zip(revs, revs[1:]):
+            a, b = reviews[x]["at"], reviews[y]["at"]
+            cs = [c for c in hist[s] if a <= c[0] < b and any(not NOT_ARTEFACT(p) for p in c[3])]
+            out.append(dict(series=s, kind=reviews[x]["kind"], review=x, next=y, start=a, end=b, commits=cs))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", default=str(HERE.parents[2]))
+    ap.add_argument("--m7-sample", action="store_true")
+    ap.add_argument("--m7-key", action="store_true")
+    a = ap.parse_args()
+    repo = Path(a.repo)
+    R = m1.record(repo)
+    rows, reviews, by_series = R["rows"], R["reviews"], R["by_series"]
+    kinds = {(k["review_file"], k["label"]): k["kind"] for k in csv.DictReader(open(HERE / "m5-kinds.csv", newline=""))}
+    judged = {k["kind"]: k for k in csv.DictReader(open(HERE / "m8-kinds.csv", newline=""))}
+    defects = [r for r in rows if r["defect"] == "yes" and r["class"] != "carried"]
+    for r in defects:
+        r["dk"] = kinds[(r["review_file"], r["label"])]
+    missing = {r["dk"] for r in defects} - set(judged)
+    if missing:
+        sys.exit(f"m8-kinds.csv has no judgment for {sorted(missing)}")
+    W = windows(repo, R)
+    head_t = m1.m4.ts(m1.git(repo, "show", "-s", "--format=%aI", "HEAD").strip())
+
+    if a.m7_sample or a.m7_key:
+        for w in W:
+            w["made"] = sum(1 for r in defects if r["series"] == w["series"] and r["origin"] == "fix"
+                            and r.get("_intro") and w["start"] <= r["_intro"][0] < w["end"])
+        usable = [w for w in W if w["commits"] and w["kind"] in ("theory", "content")]
+        rng = random.Random(SEED)
+        pos_t = sorted((w for w in usable if w["kind"] == "theory" and w["made"]), key=lambda w: w["review"])
+        pos_c = sorted((w for w in usable if w["kind"] == "content" and w["made"]), key=lambda w: w["review"])
+        neg = sorted((w for w in usable if not w["made"]), key=lambda w: w["review"])
+        pick = rng.sample(pos_t, min(20, len(pos_t))) + rng.sample(pos_c, min(10, len(pos_c))) + \
+            rng.sample(neg, min(10, len(neg)))
+        rng.shuffle(pick)
+        if a.m7_key:
+            for i, w in enumerate(pick, 1):
+                print(f"W{i:02d} {w['series']} {w['review'].split('/')[-1]}: fix-made defects {w['made']}")
+            return
+        with open(HERE / "m7-sample.csv", "w", newline="") as fh:
+            wr = csv.writer(fh, lineterminator="\n")
+            wr.writerow(["window", "artefact_kind", "answers_review", "fix_commits", "artefact_paths",
+                         "last_fix_time", "next_full_review_time", "full_review_minutes"])
+            for i, w in enumerate(pick, 1):
+                last = w["commits"][-1]
+                paths = sorted({p for c in w["commits"] for p in c[3] if not NOT_ARTEFACT(p)})
+                wr.writerow([f"W{i:02d}", w["kind"], w["review"], ";".join(c[1][:8] for c in w["commits"]),
+                             ";".join(paths), last[0].isoformat(timespec="minutes"),
+                             w["end"].isoformat(timespec="minutes"),
+                             round((w["end"] - last[0]).total_seconds() / 60, 1)])
+        print(f"wrote m7-sample.csv: {len(pick)} windows (theory with fix-made defects {min(20, len(pos_t))} of "
+              f"{len(pos_t)}, content {min(10, len(pos_c))} of {len(pos_c)}, none {min(10, len(neg))} of {len(neg)}; seed {SEED})")
+        return
+
+    # Cost per occurrence: the window after the review that found it, over its defects.
+    per_review = Counter(r["review_file"] for r in defects)
+    cost = {}
+    for w in W:
+        n = per_review[w["review"]]
+        if n:
+            cost[w["review"]] = (w["end"] - w["start"]).total_seconds() / 60 / n
+
+    print(f"M8 at {m1.git(repo, 'rev-parse', '--short', 'HEAD').strip()}: {len(defects)} defects in 20 kinds\n")
+    print("Per kind: recurrence (later, same or other artefact), whether a function can decide it (note 56 §§3, 6),")
+    print("c_k (mean and median minutes of fix and re-review per occurrence, over occurrences with a later review):")
+    by_kind = defaultdict(list)
+    for r in defects:
+        by_kind[r["dk"]].append(r)
+    order = sorted(by_kind, key=lambda k: -len(by_kind[k]))
+    rec = {}
+    for k in order:
+        rs = by_kind[k]
+        later = 0
+        for r in rs:
+            t = reviews[r["review_file"]]["at"]
+            later += any(x is not r and x["dk"] == k and (reviews[x["review_file"]]["at"] > t) for x in defects)
+        rec[k] = later / len(rs)
+        cs = [cost[r["review_file"]] for r in rs if r["review_file"] in cost]
+        ck = f"{statistics.mean(cs):6.1f} / {statistics.median(cs):5.1f} min over {len(cs):3}" if cs else "   no later review"
+        flag = ">50%" if rec[k] > 0.5 else "    "
+        print(f"  {k:19} {len(rs):4}  recurs {rec[k]:4.0%} {flag}  decidable {judged[k]['decidable']:7}  c_k {ck}")
+
+    print("\nC_k: a past construction comparable to one that would remove the kind")
+    print("(first commit of its files to the first passing review of its series; '>=' when none has passed):")
+    for k in order:
+        j = judged[k]
+        if j["decidable"] == "no" or rec[k] <= 0.5:
+            continue
+        if not j["comparable_tool"]:
+            print(f"  {k:19} none recorded ({j['comparable_note']})")
+            continue
+        files = [f for f in j["comparable_files"].split(";") if f]
+        if not files:
+            import json
+            ow = json.loads(m1.git(repo, "show", "HEAD:procedure/owners.json"))
+            files = [f for t in ow["tools"] if t["id"] == j["comparable_tool"] for f in t["files"]]
+        hist = m1.changes(repo, [f":(glob){f}" for f in files])
+        if not hist:
+            print(f"  {k:19} {j['comparable_tool']}: no commits found")
+            continue
+        t0 = hist[0][0]
+        series = [s for s in j["comparable_series"].split(";") if s]
+        passes = sorted((reviews[x]["at"], x) for s in series for x in by_series.get(s, [])
+                        if reviews[x]["verdict"] == "pass" and reviews[x]["at"] > t0)
+        if passes:
+            t1, x = passes[0]
+            print(f"  {k:19} {j['comparable_tool']}: {(t1 - t0).total_seconds() / 3600:6.1f} h "
+                  f"({t0:%m-%d %H:%M} to {x.split('/')[-1]} {t1:%m-%d %H:%M}); {j['comparable_note']}")
+        else:
+            print(f"  {k:19} {j['comparable_tool']}: >= {(head_t - t0).total_seconds() / 3600:6.1f} h "
+                  f"(since {t0:%m-%d %H:%M}, no passing review); {j['comparable_note']}")
+
+    print("\nOccurrences per artefact (count / series of that artefact kind), the per-artefact rate of F̂_k:")
+    nser = Counter(reviews[revs[0]]["kind"] for revs in by_series.values())
+    print(f"  series: theory {nser['theory']}, tool {nser['tool']}, content {nser['content']}")
+    for k in order:
+        c = Counter(r["kind"] for r in by_kind[k])
+        print(f"  {k:19} theory {c['theory'] / nser['theory']:5.2f}  tool {c['tool'] / nser['tool']:5.2f}  "
+              f"content {c['content'] / nser['content']:5.2f}")
+    print("\nReasons for each judgment are in m8-kinds.csv.")
+
+
+if __name__ == "__main__":
+    main()
