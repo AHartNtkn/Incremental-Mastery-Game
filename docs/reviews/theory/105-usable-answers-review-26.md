@@ -78,7 +78,7 @@ let an author write.
 
 **B1. Brief 5 now asks for "better on one" coordinate at every open value, not at one. A status
 quo that another option matches at one open value and beats at another is not found dominated,
-and the not-determined row lands on it. Rounds 12 and note 111 both say "at one". No live
+and the not-determined row lands on it. Round 12 and note 111 both say "at one". No live
 instance.**
 
 - **What round 13 says** (check item 1): "dominated means that another option is at least as good
