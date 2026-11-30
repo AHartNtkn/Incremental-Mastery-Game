@@ -1,6 +1,6 @@
 # 100. Counting binding alternatives in grade 4's evidence
 
-**Status:** parked on [note 104](104-ordered-pick-objective-resolution.md) (2026-11-30). Note 104 (in review) proposes, to take effect when it passes review: the pick is ordered (by fidelity), every sort-respecting port function is legal at single-input and bounded ports (by the adopted menus rule), and `*` lists run (H) as an undecided interim while their size bound is researched. §2 item 4's declaration of (H⁻) is withdrawn; its set-against-ordered measurement stands as evidence. Earlier rounds: research (Claude, grade 4 thread, 2026-11-30); round 9, after reviews 13 and 14 failed round 8 (reviews 11 and 12 round 7, 9 and 10 round 6, 7 and 8 round 5, 5 and 6 round 4, 1 to 4 rounds 1 and 2; note 102's answer was not determined). §2: a binding is a port function up to the productions' declared port symmetries; the pick is ordered, decided by what the set pick would refuse; grade 4 declares the ordered reading (H⁻) as a convention, which takes effect only if the five ordered readings agree on the record (§2 item 4). Governs: note 69 §4 rule 4 at grade 4's translate, certify, rank and record stages; grade 4's `ports` pick law (§7.18 rule 6); note 99 §4 step 1. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** parked on [note 104](104-ordered-pick-objective-resolution.md) (2026-11-30). Note 104 (in review) proposes, to take effect when it passes review: the pick is ordered (by fidelity), every sort-respecting port function with no carrier shared between a single-input and a multi-input port is legal at single-input and bounded ports (by the adopted menus rule), and `*` lists run (H) as an undecided interim while their size bound is researched. §2 item 4's declaration of (H⁻) is withdrawn; its set-against-ordered measurement stands as evidence. Earlier rounds: research (Claude, grade 4 thread, 2026-11-30); round 9, after reviews 13 and 14 failed round 8 (reviews 11 and 12 round 7, 9 and 10 round 6, 7 and 8 round 5, 5 and 6 round 4, 1 to 4 rounds 1 and 2; note 102's answer was not determined). §2: a binding is a port function up to the productions' declared port symmetries; the pick is ordered, decided by what the set pick would refuse; grade 4 declares the ordered reading (H⁻) as a convention, which takes effect only if the five ordered readings agree on the record (§2 item 4). Governs: note 69 §4 rule 4 at grade 4's translate, certify, rank and record stages; grade 4's `ports` pick law (§7.18 rule 6); note 99 §4 step 1. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 69 §4 rule 4 says the m and a of G14, the guess rate and e (§7.18 rules
 8, 9, 11) count the binding alternatives as well as the responses. Grade 4's evidence counts
@@ -163,9 +163,11 @@ or an option set serves, and only for those.
 Items 1 and 2 are the rules' text. Item 3 is the rules' text with one owed input, the productions'
 port symmetries. Item 4 decides, by the measured cost, that the pick is ordered ~~, and declares (H⁻)
 as grade 4's ordered reading, a convention that takes effect only if the five readings agree on
-the record~~. *(Withdrawn 2026-11-30: note 104 (in review) proposes the ordered reading in its §§3–5: every
-sort-respecting port function at single-input and bounded ports, and at `*` lists an undecided
-interim, (H)'s distinct lists, while their size bound is researched.)*
+the record~~. *(Withdrawn 2026-11-30: note 104 (in review) proposes the ordered reading in its §§3–5: (H), every
+sort-respecting port function at single-input and bounded ports with no carrier shared between a
+single-input and a multi-input port, and at `*` lists an undecided interim, (H)'s distinct lists,
+while their size bound is researched. The readings' names in this item's table are this note's; note
+104 §1 defines the ones it ranks, and its (H) has no cross reuse.)*
 
 ## 3. The count
 

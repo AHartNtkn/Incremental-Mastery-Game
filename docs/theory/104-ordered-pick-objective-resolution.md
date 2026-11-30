@@ -1,6 +1,6 @@
 # 104. What ranks the readings of an ordered pick
 
-**Status:** research (Claude, 2026-11-30); round 4.
+**Status:** research (Claude, 2026-11-30); round 5.
 
 **Earlier rounds and their reviews.**
 
@@ -9,14 +9,15 @@
 | 1 | reviews 1 and 2 | — |
 | 2 | reviews 3 and 4 | — |
 | 3 | reviews [5](../reviews/theory/104-ordered-pick-objective-review-5.md) and [6](../reviews/theory/104-ordered-pick-objective-review-6.md) | — |
-| 4 (this round) | — | Rederived from the steps (note 103 R2's "rederiving the affected step"): the text, the measurements' summary and every draft are rebuilt. Round 3 was patched |
+| 4 | reviews [7](../reviews/theory/104-ordered-pick-objective-review-7.md) and [8](../reviews/theory/104-ordered-pick-objective-review-8.md) | Rederived from the steps (note 103 R2's "rederiving the affected step"). Round 3 was patched |
+| 5 (this round) | — | Patched: the texts reviews 7 and 8 name. Round 4 was rederived. The counter is brought into line with §1's words, and every measurement is regenerated from it alone |
 
 **Each part is built by [`research-asks.md`](../research-asks.md) A1–A4 with `procedure/ask.py`.** The drafts are committed in `docs/ask-drafts/`.
 
 | Part | Draft | Where the construction stops | Result |
 |---|---|---|---|
 | Set or ordered (§3) | `pick-set-or-ordered` | A4's second exit | ordered |
-| Single-input and bounded ports (§4) | `pick-fixed-ports` | A4's second exit | every sort-respecting port function is legal |
+| Single-input and bounded ports (§4) | `pick-fixed-ports` | A4's second exit | (H): every sort-respecting port function, with no carrier shared between a single-input and a multi-input port, is legal |
 | `*` lists (§5) | `pick-star-ports` | A4's first exit: the objective has a supremum no option attains | none |
 | The size bound (§5) | `pick-star-size-bound` | A2's exit: its value has no source | research |
 
@@ -32,25 +33,27 @@ So: which pick should grade 4 publish, and what decides it?
 
 ## 1. The options
 
-A binding is a port function from a type's input ports to the display's visible carriers, compared up to the production's declared port symmetries (note 100 §2 item 3). The readings differ in which port functions they make legal. n_s is the number of the display's carriers of the port's sort.
+A binding is a port function from a type's input ports to the display's visible carriers, compared up to the production's declared port symmetries (note 100 §2 item 3). The readings differ in which port functions they make legal. n_s is the number of the display's carriers of the port's sort. In every ordered reading below, no carrier is shared between a single-input port and a multi-input (bounded or `*`) port; the closing paragraph of this section says why that costs nothing on grade 4.
 
 | Reading | At single-input and bounded ports | At a `*` port |
 |---|---|---|
 | (S) | a set of carriers, matched by `sameSet` (what the renderer runs now) | the same set |
-| (H₂¹) | one carrier at most at two single-input ports; every other carrier once | distinct carriers, length ≤ n_s |
-| (H₂) | one carrier at most twice; otherwise each carrier once | as (H₂¹) |
-| (H₃) | one carrier at most three times; otherwise once | as (H₂¹) |
-| (H⁻) | one carrier at any number of single-input ports; within a bounded port, each carrier once | as (H₂¹) |
-| **(H)** | every sort-respecting port function | as (H₂¹) |
+| (H₂¹) | at most one carrier at two single-input ports; every other carrier at one at most; within a bounded port, each carrier once | distinct carriers, length ≤ n_s |
+| (H₂) | each carrier at most twice at single-input ports; within a bounded port, each carrier once | as (H₂¹) |
+| (H₃) | each carrier at most three times at single-input ports; within a bounded port, each carrier once | as (H₂¹) |
+| (H⁻) | each carrier any number of times at single-input ports; within a bounded port, each carrier once | as (H₂¹) |
+| **(H)** | every sort-respecting port function with no carrier shared between a single-input and a multi-input port (so a carrier may repeat within a bounded port) | as (H₂¹) |
 | (H*_r) | as (H) | one carrier at most r times, length ≤ n_s (r = 2 to 76) |
 | (H*) | as (H) | carriers may repeat, length ≤ n_s |
 | (H_D) | as (H) | carriers may repeat, length ≤ the display's carriers of every sort |
 | (O_L) | as (H) | carriers may repeat, length ≤ L, for each L beyond (H_D)'s |
 
 Some limits of the family on grade 4:
-- The largest count of same-sort single-input ports in grade 4 is 4, so the only caps at those ports are 2, 3 and none.
+- The largest count of same-sort single-input ports in a `ports` type is 4 (`card.put` has a signature with 5, and its type's template binds one carrier, not ports), so the only caps at those ports are 2, 3 and none.
 - The only bounded multi-input port is `cnt.decide_keep`'s `word{1,2}`.
 - The largest display count of a `*` port's sort is 77, so r runs from 2 to 76.
+
+Each measured reading, (H₂¹) to (H⁻), (H), (H*) and (H_D), is one entry of `tools/bindings.py`'s `LAWS` (named `H2-1`, `H2`, `H3`, `H-`, `H`, `H*`, `H_D`), which `bindings.count` counts, and every measured figure here and in §§2–5 is taken from those entries alone. (H*_r) and (O_L) are placed by the nesting, not measured. `104-measurements/counter_check.py` checks the counter against the legal groups listed one by one from the words above, under every reading, with and without the declared symmetries: 10,080 comparisons over the 176 `ports` types' signatures, no disagreement (`counter_check.json`).
 
 The ordered readings are nested: each contains the one above it. So |B| never shrinks down the table at any context. Measured at the 5,329 bank contexts (`104-measurements/per_option.py`, `per_option.json`), each pair has the narrower reading below the wider one at the contexts below, and above it at none:
 
@@ -65,27 +68,28 @@ The ordered readings are nested: each contains the one above it. So |B| never sh
 
 Against (H): (H₂¹) and (H₂) are below at 18 types and 221 contexts, (H₃) at 9 and 145.
 
-**A clause grade 4 cannot use.** A reading could also let a multi-input port take a carrier bound at a single-input port. No grade 4 signature has a single-input port and a multi-input port of the same sort, and a binding is sort-respecting. So that clause adds no legal binding at any display of any family (reviews 3 F1, 4 F2). It is in none of the readings above, and nothing here decides it. A subject whose productions mix the two would need its own derivation.
+**A clause grade 4 cannot use.** A reading could also let a multi-input port take a carrier bound at a single-input port (the cross-reuse clause). No grade 4 signature has a single-input port and a multi-input port of the same sort, and a binding is sort-respecting. So that clause adds no legal binding at any display of any family (reviews 3 F1, 4 F2), and leaving it out of every reading costs nothing here. It is in none of the readings above, by their words, and nothing here decides it. So that a later production cannot receive it, or its exclusion, without a derivation, `bindings.count` refuses a signature with a single-input and a multi-input port of one sort, under every reading (`counter_check.json`, two made-up signatures). A production that mixes the two needs its own derivation.
 
 ## 2. Inputs (A2)
 
-Every draft except round 1's holds these rows. `pick-star-size-bound` adds one unsourced row, `size-bound`, where its construction stops.
+The three drafts that reach A4 (`pick-set-or-ordered`, `pick-fixed-ports`, `pick-star-ports`) hold these rows. `pick-star-size-bound` holds A1 only: its A2 table, these rows and one unsourced row `size-bound`, was refused by the tool and not stored (§5).
 
 | Input | Kind | Value | Source |
 |---|---|---|---|
 | fidelity | objective | Rule 7(a): the picked carriers decode to the step's input occurrences. Rule 7(b): "the table of the player's alternatives implements exactly the registered production at its key, both directions". Note 38 §1: the wiring, "including repeated uses of a value, must survive decoding"; "check the port equations on all legal bindings" | note 15 §7.18; note 38 §1 |
 | menus | objective | The adopted build rule: "**Menus:** keep one option per required detector (or both ends of each required confusable pair), then pick among feasible menus by information minus search price." Note 25 C3(c): for a competent responder always correct against a blind one uniform on m options, the information "strictly increases" with m for m ≥ 2. C3(a): with an infinite grammar the objective "may have only a supremum without a size or price constraint" | decision 2026-11-24 "Rules for composed skill tests (theory/25)"; note 25 C3 |
-| price | model | The search price as the project's code and adopted rules model it. **The durations box** (`procedure/durations.py`), which note 80 §3.1 prices by: "`extra_options`: at a decision, its number of options minus one". Note 78 §3 calls it the box's only search term. A decision's options are its declared responses (`compile.ts`: "decisions are commits too, their options the responses"). **Note 80 rule 6** (`TRANSLATE.md` §1, "Drag against drag"): "the lower worst-case count of inspected items (carriers plus values)". Note 80 §3.1: the locate term is finding the carrier among the item's response carriers and the value on it, at a positive serial-search slope; P is one operator per pointing. **Note 78 §§4, 7.3:** locate time over the displayed targets. **Note 23 C3**, the question C3 answers, frames the price as "search cost growing with \|M\|" for a menu M of the responses that can be made | `procedure/durations.py`; notes 78, 80, 23 |
+| price | model | The search price as the project's code and adopted rules model it. **The durations box** (`procedure/durations.py`), which note 80 §3.1 prices by: "`extra_options`: at a decision, its number of options minus one". Note 78 §3 calls it the box's only search term. A decision's options are its declared responses (`compile.ts`: "decisions are commits too, their options the responses"). **Note 80 rule 6** (`TRANSLATE.md` §1, "Drag against drag"): "the lower worst-case count of inspected items (carriers plus values)". Note 80 §3.1: the locate term is finding the carrier among the item's response carriers and the value on it, at a positive serial-search slope; P is one operator per pointing. **Note 78 §§4, 7.3:** locate time over the displayed targets. **Note 23 C3**, the question C3 answers: "A menu is a subset M ⊆ Ω containing the correct response; responses outside M can't be made"; it bounds the menu by "a bound on \|M\| or … search cost growing with \|M\|" | `procedure/durations.py`; notes 78, 80, 23 |
 | laws | model | Rule 6's declared laws for grade 4: the able responder always gives a legal correct response; the blind responder is uniform on the distinct responses the template can produce at the commit | `TRANSLATE.md` §1 |
 | error-model | constraint | Resolution of problem 38 §3: publish the "error model … before generating candidates"; "Enumerate legitimate response values or action witnesses, including modelled mistakes"; "An offer that restricts required alternatives … fails"; "Use all eligible error slots". Grade 4 publishes "Any legal response of the template" | note 38 §3; `TRANSLATE.md` §1 |
 | rubric | constraint | Reviewer rubric item 3: "Every plausible error can be made" | brainstorm 08 §5 |
 | bound-N | parameter | Rule 9's bound N on m is a convention that rule 6 publishes ("any bounds ε, N, d"). Grade 4 declares none | `TRANSLATE.md` §1 |
-| evidence | constraint | Rule 8: e_h = 1 − s_h − g_h > 0 at every required context under the declared laws (feasibility). Rule 11, as amended by note 78 rule 4, ranks templates by their least e under the ranking law. How that law counts binding alternatives is note 99's open question | note 15 §7.18; note 99 |
+| evidence | constraint | Rule 8: e_h = 1 − s_h − g_h > 0 at every required context under the declared laws (feasibility). Rule 11, as amended by note 78 rule 4 and again by note 98 §5, ranks templates by their least e under the ranking law. How that law counts binding alternatives is note 99's open question | note 15 §7.18; note 99; decision 2026-11-30 "Ranking e: the range exception for \|R_T\| ≥ 2 needs both §7.2's reason and its consequence (note 98)" |
+| free-commits | constraint | "A free commit (every legal response, at every θ of the certified Θ, is a correct act by the item's verdict and continues a stored route) is not a required commit"; "A commit with a second legal binding … stays required". e is taken over the required commits. Measured: under every reading, no bank candidate context has every legal act correct, so e over required commits is the e `readings_eval.py` reports (review 8's check, `free`) | decision 2026-11-30 "Note 91 adopted: a commit where every legal response is a correct act that continues a route is free, not a required commit" |
 | functional-foils | constraint | Note 78 §7.2 restricts the ranking blind law to R_T for responses, "a choice, stated as one". Nothing restricts binding alternatives | decision 2026-11-26 "Template selection counts only functional foils and sizes number boards to the type" |
 | choice-left-open | constraint | "Unless you have a clear argument that the choice doesn't matter, then the sense in which it does matter should dictate the decision" | `docs/vision/anthony-in-his-own-words.md` (2026-11-24 19:13) |
 | model | model | Note 69 §4 rules 1–5 as the compiler and renderer run them, with bindings compared up to the declared port symmetries | note 69 §4 |
-| counter | model | `bindings.count`: the legal groups at a display under a named reading | `tools/bindings.py` |
-| bank | operating point | 5,329 `ports`-law steps in 176 types; 45 types have a `*` port. 147 steps bind one carrier at two single-input ports (4 types). No step repeats a carrier in a multi-input port | `100-measurements/pick_orders.py` |
+| counter | model | `bindings.count`: the legal groups at a display under a named reading, one `LAWS` entry per ordered reading of §1, none with the cross-reuse clause; it refuses a signature with a single-input and a multi-input port of one sort. Checked against enumeration (`104-measurements/counter_check.py`) | `tools/bindings.py` |
+| bank | operating point | 5,329 `ports`-law steps in 176 types; 45 types have a `*` port, and 1,086 contexts have a populated `*` port (a display carrier of its sort; `104-measurements/per_option.json`). 147 steps bind one carrier at two single-input ports (4 types). No step repeats a carrier in a multi-input port | `100-measurements/pick_orders.py` |
 | set-cost | parameter | (S) leaves 1,142 + 435 steps undecodable under every decoder tried. It refuses 119 families, 142.833 of 154 weight, beyond the 1.917 every law refuses | `100-measurements/fallback_s.py` |
 | readings-differ | parameter | The pairwise figures of §1 | `104-measurements/per_option.py` |
 | variadic-clause | parameter | Note 102's answer, both clauses of §10: "Each variadic port, if assigned the H convention, is an ordered list with pairwise distinct IDs" | note 102 res. §10 |
@@ -108,7 +112,7 @@ Every draft except round 1's holds these rows. `pick-star-size-bound` adds one u
 
 The ranking law points the same way where it is defined. Under any option note 99 lists, bindings count multiplicatively, and a is the same under every ordered reading, so the guess rate falls wherever |B| rises (review 3).
 
-Rule 8's declared-law feasibility enters only as a constraint. Under every ordered reading the feasible templates are the same at every type, and the build's least e is 0.5 (`104-measurements/readings_eval.json`). Review 1 checked this through `construct.joint_best`'s order. So no reading here changes a selection.
+Rule 8's declared-law feasibility enters only as a constraint. Under every ordered reading the feasible templates are the same at every type, and the build's least e is 0.5, attained at 35 types (`104-measurements/readings_eval.json`, from `bindings.LAWS` alone, with and without the declared symmetries). Review 1 checked this through `construct.joint_best`'s order. So no reading here changes a selection.
 
 ## 3. Set or ordered: decided by fidelity (A4's second exit)
 
@@ -118,7 +122,7 @@ Rule 8's declared-law feasibility enters only as a constraint. Under every order
 - **(S)** fails rule 7(a) at 1,142 + 435 bank steps under every decoder tried (display, value and reverse order). At 679 of them it decodes to another result. By rule 7(d) it refuses 119 families more.
 - **An ordered pick** meets rule 7(a), and note 38 §1's "repeated uses of a value … survive decoding", at every one of the 5,329 stored steps. It meets them at every step of 301,698 sampled Θ instances too (`104-measurements/theta_repeats.py`; the 22,302 dropped draws are draws that returned no instance).
 
-The fidelity objective separates them.
+The fidelity objective separates them. At the simplest instance (`add.fact` with one carrier at both ports) the same holds: a set holds the carrier once, so (S) cannot express the step's binding, and an ordered pick can.
 
 **Free guarantee.** Neither option refuses less than the 1.917 every law refuses.
 
@@ -129,14 +133,15 @@ The fidelity objective separates them.
 **Record (A1).** Decided: under an ordered pick, which port functions are legal at single-input and bounded multi-input ports. Options: (S), (H₂¹), (H₂), (H₃), (H⁻) and (H), at these ports. Status quo: (S), which is what runs; §3 separates it.
 
 **Derivation.**
-1. **Feasibility.** The menus rule first keeps "one option per required detector". (H) admits every sort-respecting port function at these ports. So it keeps every option any reading keeps, whatever the required detectors are.
+0. **The simplest instance.** At `add.fact` (two single-input ports of one sort) every ordered option makes the same port functions legal, the same carrier at both ports included, so the options tie there. The exit is taken at the operating point, as A4 does.
+1. **Feasibility.** The menus rule first keeps "one option per required detector". (H) admits every port function at these ports that any other option admits. So it keeps every option any reading keeps, whatever the required detectors are.
 2. **Price is the same under every option** (the `price` row).
    - **What the project's model counts.** The durations box's one search term counts a decision step's declared responses, minus one. Note 80 rule 6 and note 78 count inspected items (carriers plus values) and pointings, at a serial-search slope.
    - **None of these changes with the reading.**
      - No reading adds a declared response.
      - No reading displays a carrier or value that another does not.
      - The correct act points at the same carriers under every reading that admits it.
-   - **Why the per-option framing does not apply here.** Note 23 C3 frames the price as "search cost growing with |M|", and C3(c)'s worked example prices "a linear price k per option". There, M is a menu of responses the player searches among. The binding alternatives a wider reading adds are not displayed and are not declared responses, so the project's model, which the code runs, prices them at nothing. A2 asks for that model.
+   - **Why a per-option price does not apply here.** Note 23 C3 defines a menu as "a subset M ⊆ Ω containing the correct response; responses outside M can't be made", and bounds it by "search cost growing with |M|"; C3(c)'s worked example prices "a linear price k per option". By those words a legal binding alternative is in M, and step 3 counts it there. But A2 takes the model the code where the decision lands runs, and that model (the durations box's `extra_options` over declared responses; note 80's inspected items and pointings) counts no binding: a wider reading adds no declared response, no displayed item and no pointing. So the price is the same under every option.
 3. **Information strictly increases with the menu.** Under rule 6's declared laws (able always correct, blind uniform), C3(c)'s computation gives information strictly increasing in the menu's size m. At a commit, m is the legal bindings times the template's responses.
 4. **The options are nested** (§1), and |B| never shrinks along the nesting.
 5. **(H) is the maximum.** It is a finite set, containing every other option's at every context. Each narrower option is strictly below it at the contexts §1 gives (for (H₂¹) and (H₂) 221 contexts, for (H₃) 145, for (H⁻) 4) and above it nowhere. So its information is the greatest everywhere. (S) fails §3.
@@ -145,7 +150,7 @@ The error model's "Use all eligible error slots" and the rubric's "Every plausib
 
 **Free guarantee.** Every ordered option decodes every step, refuses nothing beyond 1.917, and keeps rule 8's build least e at 0.5 and the feasible templates.
 
-**Decision (when this note passes review).** At single-input and bounded ports, every sort-respecting port function is legal.
+**Decision (when this note passes review).** At single-input and bounded ports, (H): every sort-respecting port function with no carrier shared between a single-input and a multi-input port is legal.
 
 ## 5. `*` lists: a supremum no option attains, then a size bound with no source
 
@@ -161,6 +166,7 @@ The error model's "Use all eligible error slots" and the rubric's "Every plausib
   - (O_L) rises strictly with L at every populated context.
 - The grammar of `*` lists has no largest finite member, so the objective "may have only a supremum without a size or price constraint" (C3(a)).
 - Rule 9's N would be that constraint, and grade 4 declares none.
+- At the simplest instance (`add.fact`) there is no `*` port, so the options tie there; the exit is taken at the operating point.
 
 So no ordered option attains the objective's supremum.
 
@@ -177,7 +183,7 @@ Decided: the size bound on a `*` port's menu. That is either rule 9's N, or a fi
 
 | Option | |
 |---|---|
-| No bound | the interim below keeps running at `*` ports (status quo) |
+| No declared bound | the interim below keeps running at `*` ports, with its own limits (distinct carriers, length ≤ n_s), which nothing sources (status quo) |
 | A declared N | rule 9's bound |
 | A length limit | on `*` lists |
 | A repetition limit | within `*` lists |
@@ -193,7 +199,7 @@ The next research: what bounds a selected-response menu's size when the response
 
 **The interim: what the published law runs at `*` ports meanwhile.** §§3–4 cannot run without some `*` clause, and no derivation here chooses one.
 
-The interim is (H)'s clause: distinct carriers, length at most n_s. It is not derived, and it is not A1's status quo. The only thing said for it is that note 102's answer writes it out in both clauses ("if assigned"). That carries no weight against the objective.
+The interim is (H)'s clause: distinct carriers, length at most n_s, none shared with a single-input port. It is not derived, and it is not the status quo of this section's record, which is (S); the size bound's restart takes it as its status quo. The only thing said for it is that note 102's answer writes it out in both clauses ("if assigned"). That carries no weight against the objective.
 
 Its cost is stated. Under the menus rule it is the lowest ordered option, below (H*) at 1,040 bank contexts in 44 types. So at those contexts the recorded e and the player's possible wrong acts are those of the smallest menu. The free guarantee holds for it. When the size bound is found, the interim is replaced by the reading the bound selects.
 
@@ -219,9 +225,9 @@ This is a known defect of the parked state. It is not yet a reported obstruction
 
 **The fix, handed on to the translate stage (the grade 4 thread).**
 1. When this note passes review, enter §§3–4 with `decide.py`.
-2. Publish (H) as the `ports` law in `TRANSLATE.md` §1 and `translate.py`, with its `*` clause marked as §5's undecided interim.
+2. Publish (H) as the `ports` law in `TRANSLATE.md` §1 and `translate.py`, in §1's words (every sort-respecting port function with no carrier shared between a single-input and a multi-input port), with its `*` clause marked as §5's undecided interim.
 3. Make `ItemView.tsx`'s pick an ordered group: a click appends, and a click on a carrier already picked adds it again at the next port where the law allows.
-4. Have the kept wiring pass the published reading to `bindings.count`.
+4. Have the kept wiring pass the published reading to `bindings.count`: `LAWS["H"]`, which counts (H) in §1's words (`counter_check.py`).
 5. Have the record test rule 7(a) under the published law at every trace step, refusing a family that fails under rule 7(d), with its lost weight. Under (H) none fails.
 
 `translate.py` is an input of the certify run in progress, so this waits until that run lands.
@@ -231,4 +237,4 @@ This is a known defect of the parked state. It is not yet a reported obstruction
 - Its declaration of (H⁻) is withdrawn wherever it was stated.
 - Its binding counts (§3) wait on note 99 for the ranking law.
 
-**`tools/bindings.py`** names no reading. `count` takes the reading from its caller.
+**`tools/bindings.py`** names no default reading. `count` takes the reading from its caller. Its `LAWS` has one entry per ordered reading of §1, none with the cross-reuse clause, and it refuses a signature where that clause could arise. `per_option.py` and `readings_eval.py` take every reading from it and from nothing else.
