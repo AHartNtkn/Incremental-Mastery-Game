@@ -328,6 +328,61 @@ class PlantedViolations(unittest.TestCase):
         self._type(min_evidence=None)
         self.assertFails("no evidence and no free commits", "translate")
 
+    # rule 7(d): a type with no feasible candidate is refused with its families, reported and not built
+    def _refuse(self, lost=(3.0, 4.0, 0.75), fams=("add2",)):
+        (self.p / "domain" / "items.csv").write_text(
+            "source,item,tag,type,in_scope,key,family,weight\n"
+            "toy,1,T.1,constructed,yes,42,add2,3.0\ntoy,2,T.1,constructed,yes,7,add1,1.0\n")
+        def f(d):
+            for c in d["candidates"]["types"]["u.compose"]:
+                c["e"] = 0
+            d["types"]["u.compose"]["min_evidence"] = 0
+            d["refused"] = {"types": {"u.compose": "rule 7(d): no template separates (planted)"},
+                            "families": {k: {"reason": "rule 7(d): uses u.compose", "types": ["u.compose"]} for k in fams},
+                            "lost_mass": dict(zip(("weight", "of", "share"), lost))}
+        self.edit("translation.json", f)
+
+    def test_a_refused_family_is_reported_not_failed(self):
+        self._refuse()
+        self.assertEqual(self.errs("translate"), [])
+        c = Checker(self.tmp / "s", "translate")
+        c.run()
+        self.assertTrue(any("family add2 refused" in o for o in c.outstanding), c.outstanding)
+        self.assertTrue(any("lost in-scope weight 3.0000 of 4.0000" in o for o in c.outstanding), c.outstanding)
+
+    def test_a_refused_type_without_candidates_fails(self):
+        self._refuse()
+        self.edit("translation.json", lambda d: d["candidates"]["types"].pop("u.compose"))
+        self.assertFails("has no recorded candidates", "translate")
+
+    def test_types_left_with_refused_families_are_named(self):
+        self._refuse()
+        c = Checker(self.tmp / "s", "translate")
+        c.run()
+        self.assertTrue(any("type u.carry left out" in o for o in c.outstanding), c.outstanding)
+
+    def test_a_refused_type_with_a_feasible_candidate_fails(self):
+        self._refuse()
+        self.edit("translation.json", lambda d: d["candidates"]["types"]["u.compose"][0].update(e=0.9))
+        self.assertFails("is refused but has a feasible candidate", "translate")
+
+    def test_a_family_using_a_refused_type_must_be_refused(self):
+        self._refuse(fams=())
+        self.assertFails("but is not refused with them", "translate")
+
+    def test_a_refusal_must_name_its_obstruction(self):
+        self._refuse()
+        self.edit("translation.json", lambda d: d["refused"]["types"].update({"u.compose": "no reason"}))
+        self.assertFails("must name its obstruction", "translate")
+
+    def test_a_refused_family_must_use_a_refused_type(self):
+        self._refuse(fams=("add2", "add1"))
+        self.assertFails("family add1 is refused but its traces use no refused type", "translate")
+
+    def test_the_lost_mass_is_recomputed(self):
+        self._refuse(lost=(1.0, 4.0, 0.25))
+        self.assertFails("refused.lost_mass is", "translate")
+
     def test_free_commits_beside_a_positive_evidence_pass(self):
         self._type(min_evidence=0.5, free_commits=["p1:0:s2"])
         self.assertEqual(self.evidence_findings(), [])

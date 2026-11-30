@@ -82,7 +82,12 @@ if (chartFamilies.size) {
 
 const refusals: string[] = [];
 const items: Record<string, unknown> = {};
+// a family the record refuses (no feasible joint build, §7.18 rule 11; the resolution of problem 38's
+// "reportable obstruction") is not built: its problems are listed with the record's reason, not compiled
+const notBuilt: { problem: string; family: string; reason: string }[] = [];
 for (const q of bank) {
+  const refusedBy = (tr.families?.[q.family] as { refused?: unknown } | undefined)?.refused;
+  if (refusedBy !== undefined) { notBuilt.push({ problem: q.id, family: q.family, reason: typeof refusedBy === "string" ? refusedBy : JSON.stringify(refusedBy) }); continue; }
   const req = goal.get(q.family);
   if (!req) { refusals.push(`${q.id}: family ${q.family} declares no requested result in domain/families.json (§7.18 rule 1)`); continue; }
   const prompt = req; // the family's declared goal, verbatim: rewording it would be text with no source
@@ -164,8 +169,8 @@ if (refusals.length) {
 
 mkdirSync(outFile ? join(outFile, "..") : OUT, { recursive: true });
 // one item per line: compact, and a change to one item is a one-line diff
-writeFileSync(outFile ?? join(OUT, "items.json"), `{"schema": "compiled-items/1", "subject": ${JSON.stringify(subject)}, "instrument": ${JSON.stringify(instrument)}, "items": {\n${Object.entries(items).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}}\n`);
-if (outFile) { console.log(`compile_items ${subject}: ${bank.length} items of ${onlyFamily} compiled into ${outFile}`); process.exit(0); }
+writeFileSync(outFile ?? join(OUT, "items.json"), `{"schema": "compiled-items/1", "subject": ${JSON.stringify(subject)}, "instrument": ${JSON.stringify(instrument)}, "refused": ${JSON.stringify(notBuilt)}, "items": {\n${Object.entries(items).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}}\n`);
+if (outFile) { console.log(`compile_items ${subject}: ${Object.keys(items).length} items of ${onlyFamily} compiled into ${outFile}${notBuilt.length ? `; ${notBuilt.length} not built, refused by the record` : ""}`); process.exit(0); }
 writeFileSync(join(OUT, "index.ts"), indexSource(subject));
 
-console.log(`compile_items ${subject}: ${bank.length} items compiled into interfaces/src/${subject}/`);
+console.log(`compile_items ${subject}: ${Object.keys(items).length} items compiled into interfaces/src/${subject}/${notBuilt.length ? `; ${notBuilt.length} problems not built, their families refused by the record: ${[...new Set(notBuilt.map((r) => r.family))].join(", ")}` : ""}`);

@@ -97,6 +97,7 @@ class Checker:
         self.entry_types = None
         self.proc = self.root / "procedure"
         self.errors = []
+        self.outstanding = []   # recorded obstructions: reported, not failures (resolution of 38, Result)
 
     def fail(self, msg):
         self.errors.append(msg)
@@ -429,7 +430,8 @@ class Checker:
                 self.fail(f"Translate: medium '{m}' has role {prod.get('role')}; a transport cannot discharge a choice, test or inference (§7.18 rule 2)")
         drags, fields = conv.get("drag_templates", {}), conv.get("field_templates", {})
         types = tr.get("types", {})
-        for rule in sorted(self.used_rules()):
+        rtypes, rfams = self.refusals(tr, fams)
+        for rule in sorted(self.used_rules() - set(rtypes)):
             t = types.get(rule)
             if t is None:
                 self.fail(f"Translate: step type {rule} occurs in the traces but has no mode and template (§7.18 rule 7d: one template per type)")
@@ -456,7 +458,8 @@ class Checker:
                 if str(r.get("in_scope", "")).strip().lower() in ("1", "true", "yes", "y"):
                     in_scope.add(r.get("family", ""))
         frec = tr.get("families", {})
-        for fid in sorted(in_scope & set(fams)):
+        self.lost_mass(tr, rfams)
+        for fid in sorted(in_scope & set(fams) - set(rfams)):
             f = frec.get(fid)
             if f is None:
                 self.fail(f"Translate: in-scope family {fid} has no translation record (§7.18 rule 14)")
@@ -471,10 +474,97 @@ class Checker:
             if sup.get("restricted") and not str(sup.get("lost", "")).strip():
                 self.fail(f"Translate: family {fid} restricts its parameters without recording the lost cases and mass (§7.18 rule 12)")
         self.entry_types = sorted(r for r, t in types.items() if t.get("mode") == "entry")
-        self.selection(tr, sorted(self.used_rules()), in_scope & set(fams))
-        for fid in sorted(in_scope & set(fams)):
+        # the build is selected for the families it delivers: a type only refused families use is left with them
+        uses = self.bank_rules()
+        kept = set().union(*[v for k, v in uses.items() if k not in rfams]) if uses else set()
+        only_refused = set().union(*[v for k, v in uses.items() if k in rfams]) - kept if rfams else set()
+        for r in sorted(only_refused - set(rtypes)):
+            self.outstanding.append(f"type {r} left out with the refused families (only they use it)")
+        self.selection(tr, sorted(self.used_rules() - set(rtypes) - only_refused), in_scope & set(fams) - set(rfams))
+        for fid in sorted(in_scope & set(fams) - set(rfams)):
             if fid in frec:
                 self.support_certificate(fid, fams[fid], frec[fid].get("support") or {})
+
+    # The resolution of 38 (Result): "A problem for which this construction fails has a reportable
+    # obstruction. It need not have a hands-on translation." A step type with no feasible candidate is
+    # refused under rule 7(d) with its obstruction named; every family whose traces use it is refused with
+    # it, and the lost in-scope weight is stated, as rule 12 states a restricted scope's. Each part is
+    # reproduced here (decision 2026-11-30 "A family refused under rule 7(d) is a reported obstruction"):
+    # a refusal no candidate's infeasibility gives, or a family left out that uses no refused type, fails.
+    def bank_rules(self):
+        out = {}
+        def walk(steps, acc):
+            for st in steps:
+                if st.get("kind") == "call":
+                    walk(st.get("expansion") or [], acc)
+                elif st.get("rule"):
+                    acc.add(st["rule"])
+        for f in sorted((self.proc / "bank").glob("*.json")) if (self.proc / "bank").exists() else []:
+            d = json.loads(f.read_text())
+            acc = out.setdefault(d.get("family"), set())
+            for t in d.get("traces") or []:
+                walk(t.get("steps") or [], acc)
+        return out
+
+    def refusals(self, tr, fams):
+        ref = tr.get("refused") or {}
+        rtypes, rfams = ref.get("types") or {}, ref.get("families") or {}
+        if not isinstance(rtypes, dict) or not isinstance(rfams, dict):
+            self.fail("Translate: refused.types and refused.families are maps (rule 7(d) refusals)")
+            return {}, {}
+        ct = (tr.get("candidates") or {}).get("types", {})
+        for r, why in sorted(rtypes.items()):
+            if not str(why).startswith("rule 7(d):") or len(str(why).strip()) <= len("rule 7(d):"):
+                self.fail(f"Translate: refused type {r} must name its obstruction ('rule 7(d): ...')")
+            if not ct.get(r):
+                self.fail(f"Translate: type {r} is refused but has no recorded candidates; a refusal is read off "
+                          "candidates that are all infeasible or ineligible (rule 7(d))")
+            feasible = []
+            for c in ct.get(r) or []:
+                try:
+                    if construct._feasible(c) and not c.get("ineligible"):
+                        feasible.append(c)
+                except ConstructionError:
+                    pass
+            if feasible:
+                self.fail(f"Translate: type {r} is refused but has a feasible candidate "
+                          f"{feasible[0].get('mode')}/{feasible[0].get('template')}; only a type with none is refused (rule 7(d))")
+            self.outstanding.append(f"type {r} refused: {why}")
+        uses = self.bank_rules()
+        for fid, rec in sorted(rfams.items()):
+            ts = set((rec or {}).get("types") or [])
+            if not str((rec or {}).get("reason", "")).startswith("rule 7(d):"):
+                self.fail(f"Translate: refused family {fid} must name its obstruction ('rule 7(d): ...')")
+            if not ts or not ts <= set(rtypes):
+                self.fail(f"Translate: refused family {fid} must name the refused types it uses; {sorted(ts - set(rtypes))} are not refused")
+            if fid in uses and not (uses[fid] & set(rtypes)):
+                self.fail(f"Translate: family {fid} is refused but its traces use no refused type")
+            self.outstanding.append(f"family {fid} refused: {(rec or {}).get('reason')}")
+        for fid, used in sorted((k, v) for k, v in uses.items() if k):
+            if used & set(rtypes) and fid not in rfams and fid in fams:
+                self.fail(f"Translate: family {fid} uses refused type(s) {sorted(used & set(rtypes))} but is not refused with them (rule 7(d))")
+        return rtypes, rfams
+
+    def lost_mass(self, tr, rfams):
+        if not rfams:
+            return
+        lm = (tr.get("refused") or {}).get("lost_mass") or {}
+        w = of = 0.0
+        with open(self.proc / "domain" / "items.csv", newline="") as fh:
+            for r in csv.DictReader(fh):
+                if str(r.get("in_scope", "")).strip().lower() in ("1", "true", "yes", "y"):
+                    x = float(r.get("weight") or 0)
+                    of += x
+                    if r.get("family", "") in rfams:
+                        w += x
+        got = (lm.get("weight"), lm.get("of"), lm.get("share"))
+        ok = all(isinstance(v, (int, float)) for v in got) and abs(got[0] - w) < 1e-3 and abs(got[1] - of) < 1e-3 \
+            and abs(got[2] - (w / of if of else 0)) < 1e-5
+        if not ok:
+            self.fail(f"Translate: refused.lost_mass is {got}; the refused families' in-scope weight is "
+                      f"{w:.4f} of {of:.4f} (share {w / of if of else 0:.6f}), stated as rule 12 states a restricted scope")
+        else:
+            self.outstanding.append(f"lost in-scope weight {w:.4f} of {of:.4f} (share {w / of:.6f})")
 
     # §7.18 rule 11: the selected build is the optimum over the recorded joint candidates
     def selection(self, tr, rules, families):
@@ -658,6 +748,10 @@ def main(argv):
             print("  -", e)
         return 1
     print(f"Procedure P check passed for {args[0]} (stage {stage}).")
+    if c.outstanding:
+        print("Outstanding obligations (reported, not passed; resolution of 38, Result):")
+        for o in c.outstanding:
+            print("  -", o)
     if c.entry_types is not None:
         print("Entry set 𝒯 (types the build assigns fields): " + (", ".join(c.entry_types) or "none"))
     return 0

@@ -3234,3 +3234,25 @@ objective has a source.
 **Why.** The item compiler asked that the record refuse those families by name and let the rest through (its builder confirmed no reading of note 69 §5 unblocks them sooner). One refused type had made the whole record refuse, so no grade 4 family's selection was recorded, although rule 7(d) refuses the type, not the build.
 
 **Governs:** content/grade4/procedure/tools/record.py
+
+## 2026-11-30. The interfaces stage builds no family the record refuses, and the gate report lists it
+
+**Who:** Claude (item compiler builder)
+
+**What.** compile_items.ts skips every bank problem whose family the translation record marks refused (families[f].refused). It writes them into items.json under 'refused' with the record's reason, and compiles the rest. run_gates.ts lists them in report.md under 'Not built'. Nothing about a refused family is compiled or gated, and nothing is waived silently.
+
+**Why.** A family with no feasible joint build is the resolution of problem 38's 'reportable obstruction' (§7.18 rule 11). Grade 4's record now refuses three families and an anchor on cnt.choose, which waits for note 69 §5's production evaluator (note 91 §2). Without this, one refused family blocks the interfaces stage for every other family, since the compiler refuses the whole run on one failing problem.
+
+**Licenses:** `interfaces/scripts/compile_items.ts`, `interfaces/scripts/run_gates.ts`
+
+## 2026-11-30. A family refused under rule 7(d) is a reported obstruction
+
+**Who:** Claude (procedure-p thread), on the grade 4 thread's question whether a family rule 7(d) refuses blocks the other families' interfaces
+
+**What.** check.py's translate stage reads `refused: {types: {rule: reason}, families: {fid: {reason, types}}, lost_mass: {weight, of, share}}` in a subject's translation.json and reproduces each part: a refused type has a non-empty recorded candidate list and no candidate in it that is feasible under rule 8 and eligible (procedure-p review 12 F1); each reason starts 'rule 7(d):' and names the obstruction; each refused family names the refused types its traces use, and every family whose traces use a refused type is refused with it; lost_mass is the refused families' in-scope weight, recomputed from items.csv. Refused families and types are left out of the per-family checks and the joint selection (and so is a type only refused families use, since rule 11 selects the delivered build); all of these are printed as outstanding obligations after the pass, never as a pass of those families.
+
+**Why.** The resolution of 38's Result line makes an uncovered case an outstanding obligation that is reported, not a pass and not a reason to withhold what is covered; note 15 §7.18 rule 7(d) refuses a type with no feasible template; rule 12 states a restricted scope with its lost mass, and the refusal is stated the same way. Without this, one obstructed type (note 69 §5) blocks every family's interfaces, which no rule asks for. Each part is a reproduction of the subject's construction (rule 12 of CLAUDE.md, note 56), not a hand-written list.
+
+**Governs:** procedure/check.py translate stage
+
+**Licenses:** `procedure/check.py`, `procedure/tests/test_check.py`
