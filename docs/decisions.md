@@ -3632,7 +3632,7 @@ Residual (W9): two entries with the same heading appended on both sides are both
 
 **What.** procedure/durations.py prices a scored item (test mode) by exact search over the engine's rules. Every commit is kept, at most budget in all. A wrong commit leaves its step undone (compile.ts apply), so the step stays on offer and no method dies. Only a step whose language holds a wrong response can take one. Along a path of right commits, the rest of the budget goes to the dearest such step offered so far. Past 200,000 states the bound is budget times the dearest step. Note 67 §4 is amended, and §6's false residual (the distinct-step sum as an upper bound) is removed.
 
-**Why.** Review 3 R3-1 found the test bound below the engine's maximum on 172 of 270 grade 4 items (for example 2.18 against 14.57 minutes), so H was not a certificate. On the same scratch-compiled items, the new maximum equals the review's independent search (review3.py) on all 270 items it finishes. If theory 110's rule that a site holding a standing commit offers nothing lands in the session, the search's wrong-commit branch goes, and this entry is amended with it.
+**Why.** Review 3 R3-1 found the test bound below the engine's maximum on 172 of 270 grade 4 items (for example 2.18 against 14.57 minutes), so H was not a certificate. On the same scratch-compiled items, the new maximum equals the review's independent search (review3.py) on all 270 items it finishes. (Amended: that rule, theory 110 3b, was dropped in round 3, so the wrong-commit branch stays.)
 
 **Governs:** procedure/durations.py; note 67 §4
 
@@ -3659,3 +3659,15 @@ Residual (W9): two entries with the same heading appended on both sides are both
 **Why.** The set pick fails rule 7(a) at 1,142 + 435 bank steps (679 credit another result) and refuses 119 families beyond what every law refuses; every ordered reading decodes every stored and sampled step. Among ordered readings the menus rule's information strictly increases with the legal set at the same modelled price, and (H) contains every other reading at single-input and bounded ports. At `*` lists no option attains the supremum (A4's first exit), so a bound is research. The cross-reuse clause on mixed signatures stops at A1's exit, since no grade 4 build needs it.
 
 **Governs:** grade 4's ports pick law (note 15 §7.18 rule 6; note 69 §4 rule 1); note 100 §2 item 4
+
+## 2026-11-30. Durations price budget + 1 kept test commits and no failed Done after a refusal (theory 110 round 4)
+
+**Who:** Claude (builder of durations), on the session owner's report of theory 110 round 4
+
+**What.** procedure/durations.py prices a scored item at budget + 1 kept commits while theory 110 §4a leaves the cap's form open between F1 (no commit at kept = budget) and F2 (the first commit past budget is kept, logged and ends the item). A practice item's failed Done line is priced at the start and after each accepted commit or undo, never after a refused commit, per 110 rule 6 (cap.done_after_act). The entry 'Durations price a scored item's repeated wrong commits exactly' is amended: 110 3b, the rule it waited on, was dropped.
+
+**Why.** Under either F1 or F2 at most budget + 1 commits are kept, so budget + 1 is an upper bound that holds whichever 4a settles. Rule 6 says a refused commit is not an act, so pricing a failed Done after a refusal overstated U.
+
+**Governs:** procedure/durations.py; note 67 §4
+
+**Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`

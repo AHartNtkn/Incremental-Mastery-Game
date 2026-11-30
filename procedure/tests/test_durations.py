@@ -32,14 +32,14 @@ class Durations(unittest.TestCase):
         r = item_row("q", it(S), BOX)
         self.assertAlmostEqual(r["lesson"][0], 0.1 + 0.1 + 0.05)
         # s1 kept (0.5), one refusal at s1 and one at s2 (0.5 + 0.2 feedback each), and the ending one at s2
-        # and each of those 4 acts may be followed by a failed Done's line (theory 110 §3)
-        self.assertAlmostEqual(r["lesson"][1], 0.5 + 3 * 0.7 + 0.2 + 4 * 0.2)
+        # and a failed Done's line at the start and after the accepted commit; refusals are no act (110 rule 6)
+        self.assertAlmostEqual(r["lesson"][1], 0.5 + 3 * 0.7 + 0.2 + 2 * 0.2)
 
     def test_no_item_total_and_other_methods_sites(self):
         b = [st("s1"), st("s3", mode="drag", deps=["s1"])]
         r = item_row("q", it(S, b), BOX)
         # after s1 both methods are alive: s2 and s3 are offered; one refusal at each of s1, s2, s3, one more ends
-        self.assertAlmostEqual(r["lesson"][1], 0.5 + 0.7 + 0.7 + 0.6 + 0.7 + 0.2 + 5 * 0.2)
+        self.assertAlmostEqual(r["lesson"][1], 0.5 + 0.7 + 0.7 + 0.6 + 0.7 + 0.2 + 2 * 0.2)
 
     def test_dependencies_per_method(self):
         ms = _methods("q", it([st("a1"), st("a2", deps=["a1"])], [st("a2"), st("b1", deps=["a2"])]))
@@ -47,11 +47,11 @@ class Durations(unittest.TestCase):
 
     def test_test_mode(self):
         r = item_row("q", it(S), BOX)
-        self.assertAlmostEqual(r["test"][1], 1.0 + 0.2)
+        self.assertAlmostEqual(r["test"][1], 1.0 + 0.5 + 0.2)               # budget + 1 kept (110 §4a open)
         self.assertAlmostEqual(r["test_any"][0], 0.05)
         # review 3 R3-1: a wrong commit is kept and leaves its step on offer, so the budget can be spent there
         r = item_row("q", it([st("s1", mode="drag"), st("s2", deps=["s1"])], budget=5), BOX)
-        self.assertAlmostEqual(r["test"][1], 0.4 + 4 * 0.5 + 0.2)            # s1 right, then four kept at s2
+        self.assertAlmostEqual(r["test"][1], 0.4 + 5 * 0.5 + 0.2)            # s1 right, then five kept at s2
 
     def test_guided_walk(self):
         r = item_row("q", it(S, script=SCRIPT), BOX)
@@ -71,16 +71,16 @@ class Durations(unittest.TestCase):
 
     def test_undo_bound(self):
         r = item_row("q", it(S, undo=(1, 0, 0)), BOX)
-        self.assertAlmostEqual(r["lesson"][1], 1.4 + 1.8 + 0.9 + (0.03 + 0.2 + 0.7) + 0.2)
+        self.assertAlmostEqual(r["lesson"][1], 1.4 + 1.4 + 0.7 + (0.03 + 0.2 + 0.7) + 0.4)
 
     def test_lesson_and_review(self):
         tab = table({"items": {"p": it(S, script=SCRIPT)}}, {"box": BOX, "speed": [1, 2]})
         m = node_minutes(["p"], tab)
         self.assertAlmostEqual(m["lesson"]["L"], 0.35 + 0.25 + 2 * 0.25)
-        self.assertAlmostEqual(m["lesson"]["tau"], 2 * (3.6 + 3.6 + 3 * 1.2))
+        self.assertAlmostEqual(m["lesson"]["tau"], 2 * (3.6 + 3.2 + 3 * 1.7))
         self.assertAlmostEqual(m["lesson"]["H"], m["lesson"]["tau"] + 2 * 3.6)   # a miss adds "Show me how"
         self.assertAlmostEqual(m["review"]["L"], 0.05)
-        self.assertAlmostEqual(m["review"]["tau"], 2 * (1.2 + 3.6))
+        self.assertAlmostEqual(m["review"]["tau"], 2 * (1.7 + 3.6))
         self.assertIsNone(node_minutes(["p", "missing"], tab))
 
     def test_zero_time_rejected(self):

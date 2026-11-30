@@ -291,7 +291,9 @@ and `after`, as `compile.ts` does.
   200,000 states, or when undo is allowed, every site of the item is priced
   at its per-site bound, which is again an upper bound.
 - **Scored item (test mode).** Every commit is kept, right or wrong. There
-  are at most `budget` commits in all. A wrong commit leaves its step
+  are at most `budget` + 1 commits in all. Theory 110 §4a leaves open
+  whether the session offers no commit at `budget` (F1), or keeps the first
+  commit past it and ends the item (F2); either way, at most `budget` + 1. A wrong commit leaves its step
   undone (`compile.ts` `apply`), so the step stays on offer and can be
   committed again, and no method dies (durations review 3, R3-1). The
   maximum is exact, by search over the states (done steps, the dearest
@@ -306,10 +308,10 @@ and `after`, as `compile.ts` does.
   refusal ends the walk.
 
 In a practice item, Done fails while the item is incomplete ("Have another
-look"). The session offers it again only after an act (theory 110 §3,
-published as `cap.done_after_act`). So each act may be followed by one
-failed Done and its line, and the lesson maximum prices that line with
-every act.
+look"). The session offers it again only after an act, and a refused
+commit is no act (theory 110 rule 6, published as `cap.done_after_act`).
+So a failed Done and its line may come at the start and after each
+accepted commit or undo, and the lesson maximum prices that line there.
 
 The shortest payable execution is one method's commits with no refusal,
 plus the lines the mode displays. A scored item can be submitted before any
