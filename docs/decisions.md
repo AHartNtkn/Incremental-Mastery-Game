@@ -3347,3 +3347,15 @@ Residuals (W9): a push changing only `*.md`/`*.png` is judged by the pre-push ho
 **Governs:** repository hygiene; .github/workflows/verify.yml; procedure/env-setup.sh; commit messages
 
 **Licenses:** `.github/workflows/verify.yml`, `procedure/env-setup.sh`, `procedure/verify.py`, `procedure/coverage.json`, `procedure/hooks/git_gate.py`, `procedure/githooks/commit-msg`, `procedure/tests/test_note.py`, `procedure/tests/test_git_gate.py`, `content/grade4/procedure/pipeline.json`
+
+## 2026-11-30. A worked step's direction names the move, from the template's law
+
+**Who:** Claude (item compiler thread), on tool review 1 F4
+
+**What.** The compiled worked example's direction for each step is the move to make: what the record's pick and drop law for the step's template picks (the step's inputs as their carriers show them; a tray tile or a card for a law that picks one), where it drops (an option chip's word in quotes, a value on the number board, the step's chart cell, an empty place), and for a field template the entry typed, written back through the field's declared parse (digits highest place first for 'digits, lowest place first'; n/d for '[n, d]'; 'n unit' for '[n, unit]'). Words are the kit's face where the subject gives one; a given that is not a value (a story sentence) is named ('the story'). compile.ts composes it; types.ts declares the record's laws and field parses; chart.test.ts checks it, and that no internal id reaches it.
+
+**Why.** Tool review 1 F4: the direction was '<rule> on <inputs>', internal ids that reached the player. The 2026-11-24 entry 'Every problem carries an annotated solution' (Anthony) says each annotation directs the player to make a specific move ('move this over here'); §7.16 rule 6 makes it the step's rule applied to its inputs. The record's laws and field parses (translation.json conventions, theory 69 §5) are the stored source of what a move picks and drops and how an entry is typed.
+
+**Governs:** interfaces/src/engine/compile.ts (the script's direction)
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/chart.test.ts`

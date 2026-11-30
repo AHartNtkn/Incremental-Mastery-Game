@@ -406,11 +406,50 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
 
   // commits whose results no later step consumes (decisions followed only by `after` included)
   const leaves = (m: CompiledMethod) => m.steps.filter((s) => !m.steps.some((t) => t.deps.includes(s.sig))).length;
+  // the direction names the move to make, "move this over here" (decision 2026-11-24 "Every problem
+  // carries an annotated solution"; §7.16 rule 6, the step's rule applied to its inputs): what the
+  // template's law picks, the step's inputs as their carriers show them, and where it drops, the right
+  // response as its carrier shows it. Words are the carrier's face where the subject gives one.
+  const words = (s: string) => s.replace(/[-_]/g, " ");
+  const said = (carrier: string | undefined, v: unknown) => { const f = carrier ? kit.face?.(carrier, v) : undefined; return f ?? (typeof v === "string" ? v : JSON.stringify(v)); };
+  const inputSaid = (i: string): string => {
+    const g = /^given:([^#]+)(?:#(\d+))?$/.exec(i);
+    if (g) {
+      // a given that is not a value (a story sentence, a record) is named, not spelled out
+      const v = g[2] !== undefined ? components.get(i) : problem.givens[g[1]], c = givenTemplate.get(g[2] !== undefined ? `${g[1]}#${g[2]}` : g[1]);
+      const f = c ? kit.face?.(c, v) : undefined;
+      return f ?? (v !== null && typeof v === "object" && !Array.isArray(v) ? `the ${words(g[1])}` : said(c, v));
+    }
+    const p = /^product:(.+?)(?:#(\d+))?$/.exec(i)!, st = steps.get(p[1]);
+    const v = st ? JSON.parse(st.result) as unknown : undefined;
+    return said(productTemplate.get(p[1]), p[2] !== undefined && Array.isArray(v) ? v[Number(p[2])] : v);
+  };
+  const list = (xs: string[]) => xs.length <= 1 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+  // a typed entry as the field's declared parse reads it, inverted: what the player types
+  const typed = (template: string, v: unknown): string => {
+    const parse = tr.conventions?.field_templates?.[template]?.parse ?? "", xs = Array.isArray(v) ? v.map((x) => typeof x === "string" ? x : JSON.stringify(x)) : undefined;
+    if (!xs) return typeof v === "string" ? v : JSON.stringify(v);
+    if (/lowest place first/.test(parse)) return [...xs].reverse().join("");
+    if (parse === "[n, d]") return `${xs[0]}/${xs[1]}`;
+    if (parse === "[n, unit]") return `${xs[0]} ${xs[1]}`;
+    return list(xs);
+  };
+  const directionOf = (st: CompiledStep): string => {
+    const template = tr.types[st.rule].template, law = tr.conventions?.laws?.[template], right = JSON.parse(rightOf.get(st.sig)!) as unknown;
+    const operands = list(st.inputs.map(inputSaid).filter((x, k, xs) => !x.startsWith("the ") || xs.indexOf(x) === k)) || "the givens"; // a named given once
+    if (!law?.drop) return `Pick ${operands}, then type ${typed(template, right)} in the ${words(template)}.`;
+    const resp = said(productTemplate.get(st.sig), right);
+    if (law.pick.binds === "one") {
+      const what = law.pick.state === "tray" ? `the ${resp} tile` : resp;
+      return `Drag ${what} onto ${law.drop.among === "operands" ? operands : law.drop.on === "chart-cell" ? "its cell in the chart" : `the empty ${words(law.drop.on)}`}.`;
+    }
+    return `Drag ${operands} onto ${law.drop.on === "option-chip" ? `"${resp}"` : `${resp} on the ${words(law.drop.among === "board" ? template : law.drop.on)}`}.`;
+  };
   const scriptOf = (m: CompiledMethod): ScriptStep[] => m.steps.map((st) => ({
     move: { kind: st.rule, args: [st.key!, rightOf.get(st.sig)!] } as Move,
     instructional: true,
-    goal: st.reason,                                                    // rule 6: the step's reason
-    direction: `${st.rule} on ${st.inputs.join(", ") || "the givens"}`, // rule 6: the rule on its inputs
+    goal: st.reason,          // rule 6: the step's reason
+    direction: directionOf(st),
   }));
   const stepIndex = new Map([...steps.keys()].map((k, i) => [k, i]));
   const start: CState = { item: problem.id, done: {}, alive: methods.map((m) => m.method), wrong: [] };
