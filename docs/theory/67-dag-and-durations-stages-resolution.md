@@ -270,6 +270,11 @@ Not derived here, and left as stated gaps:
   that, per template, is a declared convention a subject may add, keyed
   `commit:<mode>:<template>`, and it then takes precedence;
 - `extra_options`, the options at a decision minus one;
+- `done`, one per Done (Next, Close) a run ends with, and one per failed
+  Done in a practice item. Under theory 110 §4a (open), a test ends with a
+  Done (F1) or with the first commit past budget (F2), so a test is priced
+  at `budget` + 1 commits plus a Done, which covers both;
+- `undo`, one per undo the session allows;
 - `sentences`, the sentence presentations displayed: the item screen's
   `prompt_sentences`, one per non-empty goal and direction line of the
   worked example, and one per feedback line shown.

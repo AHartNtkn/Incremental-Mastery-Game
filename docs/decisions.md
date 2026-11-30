@@ -3707,3 +3707,15 @@ Residual (W9): two entries with the same heading appended on both sides are both
 **Governs:** interfaces/src/engine/session.ts (comments); procedure/owners.json (session entry)
 
 **Licenses:** `interfaces/src/engine/session.ts`
+
+## 2026-11-30. Durations price the Done that ends every run (theory 110 round 7, 4a open)
+
+**Who:** Claude (builder of durations), on the session owner's report of theory 110 round 7 (review 12 B2)
+
+**What.** The box gains a required feature 'done', one per Done click. Every run is priced with the Done it ends with: practice, test, and the walk's Next or Close. A practice item also gets a failed Done (its click and its line) at the start and after each accepted commit, except the one that completes it. A test is budget + 1 commits plus a Done, which covers both open forms of theory 110 §4a: F1 ends with a Done, and F2 ends at the first commit past budget. A box without 'done' is refused.
+
+**Why.** Theory 110 round 7: under F1 a test run ends with a Done, which item_row did not price (review 12 B2), so U and H were below a reachable execution. The lesson's failed Dones were priced as a line with no gesture. Note 44 counts the work the player does.
+
+**Governs:** procedure/durations.py; note 67 §4
+
+**Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`

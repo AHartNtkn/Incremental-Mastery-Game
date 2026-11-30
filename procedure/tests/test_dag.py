@@ -127,7 +127,7 @@ class Build(unittest.TestCase):
     def test_minutes(self):
         import durations
         items = {"pa": item("FA", A)}
-        tab = durations.table({"items": items}, {"box": {"commit:entry": [1, 2], "sentences": [0.5, 0.5], "extra_options": [0, 0]}, "speed": [1, 1]})
+        tab = durations.table({"items": items}, {"box": {"commit:entry": [1, 2], "sentences": [0.5, 0.5], "extra_options": [0, 0], "done": [0, 0]}, "speed": [1, 1]})
         d = dag.build({"items": items}, SPLIT, P, None, tab, "fx")
         self.assertEqual(d["nodes"][0]["minutes"], {"lesson": 6 + 3 * 6.5, "review": 6.5})
         # a scored item: two commits (a, base ans) at 2 each, one kept wrong one past budget (110 §4a) and the prompt line; the practice item: a kept and

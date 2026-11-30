@@ -8,7 +8,7 @@ sys.path.insert(0, str(HERE.parent))
 from durations import DurationsError, _enabled, _methods, item_row, node_minutes, table  # noqa: E402
 
 BOX = {"commit:entry": [0.1, 0.5], "commit:drag": [0.2, 0.4], "extra_options": [0.02, 0.1], "sentences": [0.05, 0.2],
-       "undo": [0.01, 0.03]}
+       "undo": [0.01, 0.03], "done": [0.0, 0.0]}
 
 
 def st(sig, mode="entry", deps=(), after=(), key=None, responses=3):
@@ -73,6 +73,17 @@ class Durations(unittest.TestCase):
         r = item_row("q", it(S, undo=(1, 0, 0)), BOX)
         self.assertAlmostEqual(r["lesson"][1], 1.4 + 1.4 + 0.7 + (0.03 + 0.2 + 0.7) + 0.4)
 
+    def test_done(self):
+        # every run ends with a Done; a practice item may also fail a Done at the start and after each accepted
+        # commit (110 rule 6); a test's Done covers 110 §4a's F1, budget + 1 commits its F2
+        box = dict(BOX, done=[0.1, 0.3])
+        a, b = item_row("q", it(S), BOX), item_row("q", it(S), box)
+        self.assertAlmostEqual(b["lesson"][1] - a["lesson"][1], 3 * 0.3)
+        self.assertAlmostEqual(b["test"][1] - a["test"][1], 0.3)
+        self.assertAlmostEqual(b["test_any"][0] - a["test_any"][0], 0.1)
+        with self.assertRaises(DurationsError):
+            item_row("q", it(S), {k: v for k, v in BOX.items() if k != "done"})
+
     def test_lesson_and_review(self):
         tab = table({"items": {"p": it(S, script=SCRIPT)}}, {"box": BOX, "speed": [1, 2]})
         m = node_minutes(["p"], tab)
@@ -84,7 +95,7 @@ class Durations(unittest.TestCase):
         self.assertIsNone(node_minutes(["p", "missing"], tab))
 
     def test_zero_time_rejected(self):
-        tab = table({"items": {"p": it([st("e")], prompt=0)}}, {"box": {"commit:entry": [0, 1], "sentences": [0, 1]}, "speed": [1, 1]})
+        tab = table({"items": {"p": it([st("e")], prompt=0)}}, {"box": {"commit:entry": [0, 1], "sentences": [0, 1], "done": [0, 1]}, "speed": [1, 1]})
         with self.assertRaises(DurationsError):
             node_minutes(["p"], tab)
 

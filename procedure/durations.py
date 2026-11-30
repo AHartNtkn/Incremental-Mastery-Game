@@ -35,6 +35,7 @@ Features (note 44 item 2; note 67 §4), all counted, none declared:
                      each feedback line shown after a refused commit (in a
                      walk, one line and the step's goal and direction)
   undo               one per undo the session allows
+  done               one per Done (Next, Close) a run ends with, and per failed Done in practice
 
 Executions are priced as the engine runs them (interfaces/src/engine/session.ts, compile.ts; review 2
 of durations). An item is priced in each mode the game runs it in (game/src/ui/Card.tsx):
@@ -130,11 +131,11 @@ def _enabled(ms, done):
     return out
 
 
-def _lesson_max(ms, c, r, per):
+def _lesson_max(ms, c, r, per, last=0.0):
     """Longest lesson execution (session.ts, lesson mode, no undo): right commits along the alive methods, and
     up to `per` refusals at every site offered on the way (a site is the step a commit tries, offered while it is
     enabled); the (per+1)-th refusal at a site ends the item. c: a step's commit cost; r: a refusal's cost (its
-    commit and the feedback it shows). Exact by search over (done, offered); None past LIMIT."""
+    commit and the feedback it shows); `last`: the part of c not spent after the completing commit. Exact by search over (done, offered); None past LIMIT."""
     memo, n = {}, [0]
 
     def go(done, offered):
@@ -149,7 +150,8 @@ def _lesson_max(ms, c, r, per):
         here = sum(c[x] for x in done) + per * sum(r[x] for x in off)
         best = here + max(r[x] for x in en) if en else float("-inf")   # end by one refusal more at a site
         if any(done == sigs for sigs, _ in ms):
-            best = max(best, here)                                       # a method complete: Done
+            best = max(best, here - last)                                # a method complete: Done passes (no
+                                                                         # failed Done after the last commit)
         for x in en:
             best = max(best, go(done | {x}, off))
         memo[k] = best
@@ -219,6 +221,9 @@ def item_row(iid, it, box):
     ms = _methods(iid, it)
     sl, sh = box["sentences"]
     ul, uh = box.get("undo", [0.0, 0.0])
+    if "done" not in box:
+        raise DurationsError("durations.json: the box declares no cost range for 'done' (every run ends with a Done)")
+    dl, dh = box["done"]
     steps = {st["sig"]: st for m in it["methods"] for st in m["steps"]}
     clo = {x: _step_cost(st, box, 0) for x, st in steps.items()}
     chi = {x: _step_cost(st, box, 1) for x, st in steps.items()}
@@ -231,13 +236,13 @@ def item_row(iid, it, box):
     # practice item (lesson mode)
     # theory 110 rule 6: a failed Done is offered again only after an act, and a refused commit is no act: one
     # failed Done's line at the start and after each accepted commit or undo
-    cl = {x: chi[x] + sh for x in steps}
+    cl = {x: chi[x] + dh + sh for x in steps}
     r = {x: chi[x] + sh * fb_l for x in steps}
-    exact = _lesson_max(ms, cl, r, per) if not undo["lesson"] else None
+    exact = _lesson_max(ms, cl, r, per, dh + sh) if not undo["lesson"] else None
     if exact is None:   # undo can open other branches: every site of the item, each at its per-site bound
         exact = (max(sum(cl[x] for x in sigs) for sigs, _ in ms) + per * sum(r.values()) + max(r.values())
-                 + undo["lesson"] * (uh + sh + max(cl.values())))
-    lesson = [shortest + sl * prompt, exact + sh * (prompt + 1)]
+                 + undo["lesson"] * (uh + dh + sh + max(cl.values())))
+    lesson = [shortest + dl + sl * prompt, exact + dh + (dh + sh) + sh * prompt]   # the passing Done; a failed one at the start
 
     # scored item (test mode): every commit kept; a wrong one leaves `done` as it was, so its step stays on offer
     ct = {x: chi[x] + sh * fb_t for x in steps}
@@ -247,8 +252,8 @@ def item_row(iid, it, box):
     if t_hi is None:
         t_hi = kept * max(ct.values())                        # past LIMIT: every kept commit at the dearest step
     t_hi += undo["test"] * (uh + max(ct.values()))
-    test = [shortest + sl * prompt, t_hi + sh * prompt]
-    test_any = sl * prompt                                   # Done is offered before any commit
+    test = [shortest + dl + sl * prompt, t_hi + dh + sh * prompt]   # a run ends with its Done (110 F1; F2 is covered)
+    test_any = dl + sl * prompt                              # Done is offered before any commit
 
     # guided walk (guide mode) along the script: refusals at the directed step's site, any offered move
     script = it.get("script") or []
@@ -274,7 +279,7 @@ def item_row(iid, it, box):
             done |= {d}
         lines = prompt + sum(_lines(x.get("goal")) + _lines(x.get("direction")) for x in script)
         hi = max([run] + ends) + undo["guide"] * (uh + max(chi[key[x["key"]]] for x in script))
-        walk = [lo + sl * lines, hi + sh * lines]
+        walk = [lo + dl + sl * lines, hi + dh + sh * lines]   # the walk's closing button
     return {"walk": walk, "lesson": lesson, "test": test, "test_any": [test_any, test_any]}
 
 
