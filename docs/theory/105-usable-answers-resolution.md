@@ -1,138 +1,234 @@
 # 105. What makes every answer to a research ask usable
 
-**Status:** research (Claude, 2026-11-30); in progress, awaiting its first review round. Proposes R1–R5. Governs: the research-ask construction (docs/research-asks.md A1, A4, A5, A6) and procedure/ask.py; decisions taken by A4's exits. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); in progress. Round 2 (method (b), rederived whole for reviews 1 and 2). Proposes R1–R8. Governs: the research-ask construction (docs/research-asks.md A1–A8) and procedure/ask.py; decisions taken by the construction's exits. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
-**The question.** Anthony, 2026-11-30 16:46 UTC: "There do need to be clearer standards for judging external research questions to ensure that the question is well constructed enough to guarantee that a resolution is actually useful." The decision of the same day ("A question a well-defined question can settle goes to the researchers") sends a decision to the researchers when "a well-defined question can clear it up", and leaves "well-defined" to [`research-asks.md`](../research-asks.md). The one ask that construction has sent since it existed, [note 102](102-open-problem-pick-law-objective.md), came back not determined, and the grading amended A4 for one of its causes. This note measures what else let 102 through, and what went wrong where the construction's first four steps were run inside Claude's own notes, and derives the steps that rule those failures out.
+**The question.** Anthony, 2026-11-30 16:46 UTC: "There do need to be clearer standards for judging external research questions to ensure that the question is well constructed enough to guarantee that a resolution is actually useful." The decision of the same day ("A question a well-defined question can settle goes to the researchers") sends a decision to the researchers when "a well-defined question can clear it up", and leaves "well-defined" to [`research-asks.md`](../research-asks.md). The one ask that construction has sent, [note 102](102-open-problem-pick-law-objective.md), came back not determined. Notes 100 and 104 then ran the construction's first steps for the same decision and failed review on them repeatedly. This note measures what let those failures through, and derives which steps can be made to refuse them and which can only be caught by a reader.
 
 The workflow-correction procedure ([`workflow-correction.md`](../workflow-correction.md)) governs the change: measure first (W1), name the governing text, choose a mechanism that guides and refuses (W2, W6), state the residual (W9), migrate (W10). This note does steps 1, 2 and 4 of that procedure. Steps 5 to 8 follow its review.
 
 ## 1. Measurement (W1)
 
-### M1. Note 102, the only ask the construction has sent
+Counted on main at `95931b49` unless stated. Each defect is classed by what it is, then by whether `ask.py` as it stands refuses it.
 
-Read from [the ask](102-open-problem-pick-law-objective.md), [its answer](102-pick-law-resolution.md) and its row "102 → 102 res." in [the question-quality review](../reviews/research-question-quality.md). Five defects, each with the step of `ask.py` that accepted it:
+### M1. Note 102, the one ask the construction has sent
 
-| | What the ask did | What the answer said | Step that accepted it |
+Read from [the ask](102-open-problem-pick-law-objective.md), [its answer](102-pick-law-resolution.md), its row "102 → 102 res." in [the question-quality review](../reviews/research-question-quality.md), and note 100 §2 item 3.
+
+| | Defect | Evidence | What accepted it |
 |---|---|---|---|
-| D1 | U1 asked whether a reordered pick "is the step's own act". Whether it is depends on which equality of step inputs is declared. The input rows already stated one (note 69 §4 rule 1 binds carriers to ports; rule 2 compares by equality), but nothing made the author quote it | "These are different specifications"; the selection "requires an authoritative equality/domain clause" (§1, §10). U_bind = 0 under literal equality, 1 under a declared symmetry quotient | A5 accepts any definition text. The 2026-11-30 A4 amendment asks for the quotation, but in prose only |
-| D2 | The indicator's values were "the step's own act (1)" and "a different act that the item must treat as another method (0)". The outcome cells were free text: "the reordered pick is a different act (another method), so the law keeps order everywhere" | "‘Must treat as another method’ is an additional assertion, not the logical negation of ‘same step input’ … the proposed two cases are not exhaustive" (§1) | A5's `below` and `above` are free text, rendered as the outcome cells |
-| D3 | The compared options were criteria with consequences attached ("… among those, the law with the fewest acts (so H in grade 4)"). U1, a local fact at `mul.fact`, was mapped to the whole of each option | Theorem 1 "does not establish that H is the uniquely admissible law … or that H minimizes the number of acts" (§3). The grading lists "one local indicator choosing a whole law" as not established | A1 takes options as strings; A6 accepts any option of the pair on each side |
-| D4 | A4 wrote that the status quo (S) "is dominated by option 2", then left only options 1 and 2 unseparated. The not-determined row still mapped to S | "Retaining S under that row is a prescribed fallback, not a proof that S is optimal or faithful" (§1) | A4 does not look at whether the status quo is in an unseparated pair; A6 maps not-determined to it regardless |
-| D5 | A4 excluded "evidence first" by timing alone, and S by a dominance that a set decoder can break | The grading: "three of the derivation's eliminations were not established" | Judgment; no step can decide it (§4, residual) |
+| D1 | **A governing text was missing from the input table.** U1 asked whether a reordered pick "is the step's own act". Note 100 §2 item 3 later derived that two bindings are equal "up to the production's declared port symmetries", from note 15 §7.10 rule 3 ("a typed local template with ports, guard and symmetries") and note 38 §3 ("Use the declared port symmetries only"). Neither text was an input row. The search terms held no "symmetr" or "equal" | The answer: "These are different specifications"; selecting a convention "requires an authoritative equality/domain clause" (§1, §10). U_bind = 0 under literal equality, 1 under a declared symmetry quotient | A2 records whatever search the author made; nothing names the texts that govern the landing place |
+| D1′ | **Rows were the author's paraphrase.** The `offers` row stops at "every legal binding of visible carriers to the type's ports"; note 69 §4 rule 1 goes on, "A binding is legal when the template's pick and drop law and the ports' declared sorts allow it", which makes legality depend on the law being decided | The grading: the researchers "worked from an excerpt and could not take it as authoritative" | A2 checks that a source resolves, not that the value is its text |
+| D2 | **Outcome cells carried claims.** The indicator's values were "the step's own act (1)" and "a different act that the item must treat as another method (0)"; the cells were free text ("… another method), so the law keeps order everywhere") | "‘Must treat as another method’ is an additional assertion, not the logical negation of ‘same step input’ … the proposed two cases are not exhaustive" (§1) | A5's `below` and `above` are free text |
+| D3 | **One local fact chose a whole law.** U1 was defined "at A3's mul.fact instance"; each side selected a criterion for every `ports` type, with consequences attached ("… the law with the fewest acts (so H in grade 4)") | Theorem 1 "does not establish that H is the uniquely admissible law … or that H minimizes the number of acts" (§3); the grading: "one local indicator choosing a whole law" | A1 takes options as strings; A6 takes any option of the pair |
+| D4 | **The not-determined row fell on a beaten option.** A4 said the status quo S "is dominated by option 2", left only (1, 2) unseparated, and the not-determined row mapped to S | "Retaining S under that row is a prescribed fallback, not a proof that S is optimal or faithful" (§1) | A4 records no separated comparisons; A6 maps not-determined to the status quo whatever A4 found |
+| D5 | **Eliminations not established.** "Evidence first" excluded by timing alone; S's dominance broken by a set decoder | The grading: "three of the derivation's eliminations were not established" | Judgment |
+| D6 | **No reader before sending.** Note 102 was committed, and so sent, with no review: `docs/reviews/theory/` holds no review of it | — | A8: committing sends |
 
-D1 is the root. A question whose value turns on a definition cannot be answered by anyone who accepts the inputs, because the inputs either fix the definition (then the value is derivable and A4 should derive it) or they do not (then the definition is an open input, and A2's exit applies). Either way every correct answer lands in "not determined", which is what happened.
+D1 is the root. With the symmetry texts in the table, U1 is not a fact the inputs fix: its value turns on a declaration grade 4 had not made (note 100 §2 item 3: "that input is owed"). That is A2's exit, a pending input, not a question. Without them, the author read the paraphrased rows as fixing literal equality, and the answer could only say the specification was incomplete.
 
-### M2. The construction run by hand inside Claude's notes
+### M2. The construction's steps where they did not go through `ask.py`, and where they did
 
-The decision "A question a well-defined question can settle goes to the researchers" tells Claude to "derive what can be derived (A4)". Notes that take a decision by A4's exits ran A1 to A4 mostly by hand. Counted on main at df70db8d:
+**Note 100, rounds 6 to 9, run by hand.** Failing findings on the construction's steps, with what `ask.py`'s parsers would have done had the steps gone through them:
 
-- **Trail.** Of the 18 numbered notes from 68 on that cite A4, 6 mention `ask.py` (68, 80, 81, 92, 99, 104), and 5 drafts are stored in `docs/ask-drafts/`: three at A4's first exit (`carrier-per-act`, `lesson-refusal-cap`, `regime-l-terminal-value`) and two stopped at A1. The three 2026-11-30 decisions whose text cites an A4 exit of `research-asks.md` (note 93's C6, note 92's C1, note 98's range exception) cite no draft. Note 104 ran `ask.py set pick-reading A4`, and the draft `pick-reading.json` is not on main.
-- **Defects the tool would have refused.** Note 100's reviews found, against the hand-run steps:
-  - status quo not among the options (A1): reviews 10 F1, 12 F2, 14 F2;
-  - not every option evaluated (A4, "one part per option"): reviews 13 F1, 14 F1, 15 F2, 16 F2;
-  - a tied option adopted by declaration, an exit A4 does not have: review 15 F3.
+| Finding | Defect | `ask.py` |
+|---|---|---|
+| 10 F1, 14 F2; 13 F1 (its status-quo part) | the status quo is not among the options | refuses (A1: `status_quo in options`) |
+| 15 F3 | a tied option adopted by declaration | refuses (A4 has no such exit) |
+| 13 F1, 14 F1 (two of five named readings compared) | named options left without an evaluation | refuses (A4: `set(ev) == set(opts)`) |
+| 14 F1 (the pair compared is not the ends) | an evaluation that does not show what it claims | accepts any `value` text |
+| 15 F2, 16 F2 | "readings between them": a family evaluated at five points | accepts: a family is one string |
+| 12 F2 | a governing text read for more than it says | accepts |
+| 1 F1, 2 F1 | the stated status quo is not what runs | accepts |
 
-  `ask.py`'s A1 parser refuses a status quo not among the options, its A4 parser refuses evaluations that do not cover every option, and it has no declaration exit. That is eight failing findings across reviews 10 to 16, the defect review 14 F2 calls the same "of review 10 F1 and review 12 F2". Reviews 1 and 2 F1 found a further status quo that was not what ran, which no tool can see.
-- **Exhaustiveness.** Note 101 review 1 F1: "The derivation does not separate the options … an unlisted option meets 7(a) with fewer cells." The tool cannot refuse this, since it only sees the options listed; note 100's "readings between them" (review 15 F2) is the same defect within a family.
+So the tool would have refused four defects, in five findings (one defect, the status quo outside the options, three times). It would have accepted five findings: a false evaluation, a family, a misread source, and a status quo that does not run.
 
-### M3. What already holds
+**Note 104, run with `ask.py`** (its round 1 at `df70db8d`, reviews 1 and 2 on main at `4d05da2f`):
 
-Note 104 is the check that the objective requirement works: run through `ask.py`, it stopped at A4's first exit, and the restarted decision stopped at A2 because no objective has a source. So "the objective is sourced" needs no change. A6 already refuses an unknown both of whose sides select the same option.
+| Finding | Defect | Class |
+|---|---|---|
+| 104 r1 F1 | the A2 exit's "no sourced objective" misses adopted texts (decision 2026-11-24 "Rules for composed skill tests (theory/25)", note 25 C3, the resolution of 38 §3, brainstorm 08 §5 rubric 3) | a governing text missing (as D1) |
+| 104 r2 F1 | the A4 tie measured under rule 8's law, while rule 11 ranks by the ranking e, open in note 99: an A2 stop, not A4's tie | an open input read as settled |
+| 104 r1 F3, r2 F3 | the stated status quo is not what runs | status quo does not run |
+| 104 r1 F5 | the restarted A1 record has no status quo | hand-run step (the restart was not put through the tool) |
+
+**Note 101 review 1 F1**: "an unlisted option meets 7(a) with fewer cells", so the claimed A4 second exit was false. An option missing from A1.
+
+**The trail.** Of the 18 numbered notes from 68 on whose text contains "A4", 6 mention `ask.py` (68, 80, 81, 92, 99, 104). The three 2026-11-30 decisions whose text cites an A4 exit of `research-asks.md` (note 93's C6, note 92's C1, note 98's range exception) cite no draft; two more 2026-11-30 decisions taken by derivation (note 94 §2 with note 92 C3; note 96 with note 92 C2) cite neither A4 nor a draft. None of these five is shown defective for the lack of a trail. `ask.py`'s A4 exits save the draft; its A2 exit does not (the parser calls `die` without `save`), so a draft stopped at A2 keeps only A1 (`puzzle-set-standard.json`, which note 95 cites as "the A2 exit of the ask draft"). Note 104's first draft, `pick-reading.json`, was not on main at `df70db8d` and is now.
+
+### M3. What the classes add up to
+
+| Class | Cases | Refused by `ask.py` today |
+|---|---|---|
+| A governing text missing from the inputs | 102 D1, 104 r1 F1 | no |
+| Rows paraphrased or read for more than they say | 102 D1′, 100 r12 F2 | no |
+| An open input read as settled | 104 r2 F1 | only if the row's source is a note the index marks in flight |
+| The status quo is not what runs | 100 r1 F1, r2 F1; 104 r1 F3, r2 F3 | no |
+| The status quo is not an option | 100 r10 F1, r13 F1, r14 F2; 104 r1 F5 | yes, when the step goes through the tool |
+| Options missing, or a family evaluated at points | 101 r1 F1; 100 r15 F2, r16 F2 | no |
+| Named options not evaluated, or a tie declared | 100 r13 F1, r14 F1, r15 F3 | yes, when the step goes through the tool |
+| Outcome cells with claims; one local fact choosing a whole option | 102 D2, D3 | no |
+| The not-determined row on a beaten option | 102 D4 | no |
+| A false evaluation or elimination | 102 D5; 100 r14 F1; 104 r2 F1 | no |
+| Sent without a reader | 102 D6 | no |
+
+The two largest classes, a missing governing text and a status quo that does not run, are about what lies outside the artefact, which a parser of the artefact cannot see. Every defect in the classes marked "no" was found by a reader: the theory reviewers for notes 100, 101 and 104, the researchers for 102, after it was sent.
 
 ## 2. Governing texts
 
-- [`research-asks.md`](../research-asks.md): the construction A1–A9, and A9, "amend the step in this file … Do not add a check to catch the symptom".
+- [`research-asks.md`](../research-asks.md): the construction A1–A9, and A9: "amend the step in this file … Do not add a check to catch the symptom".
 - Decision 2026-11-30 "A question a well-defined question can settle goes to the researchers": the ask is the route only for a *well-defined* question.
-- CLAUDE.md rule 11 and decision 2026-11-26 "Research asks are constructed, not checked"; rule 12 (construct, don't check) and note 56.
+- Decision 2026-11-30 "Two independent reviewers read each review round of a theory note (note 96, note 92 C2)". An ask is a theory note (`docs/theory/NN-open-problem-*.md`). A8 makes the commit the send, so a sent ask has never been read before the researchers read it.
+- CLAUDE.md rules 11, 12 (construct, don't check; a judgment check is one of note 56 §3's three kinds), 13, 14; decision 2026-11-26 "Research asks are constructed, not checked".
+- CLAUDE.md's table "Find what governs your task": for each kind of task, the documents that govern it.
 - [`workflow-correction.md`](../workflow-correction.md) W1–W11; decision 2026-11-30 "Any thread may change a tool (note 92 C4)".
-
-None of these says what makes a question well-defined beyond the steps, or what an outcome cell may contain. That is the gap.
 
 ## 3. What decision analysis already says
 
-The construction is a value-of-information calculation: an ask is a chance node (the answer) placed before a decision node (the options). Three standard results apply directly.
+The construction is a value-of-information calculation: an ask is a chance node (the answer) placed before a decision node (the options).
 
-1. **The clarity test.** A quantity or event is well defined when a clairvoyant, who knows every fact and measurable quantity but has no judgment, could state its value without asking a clarifying question (Howard, "Decision Analysis: Practice and Promise", *Management Science* 34(6), 1988, 679–695; discussed in Morgan and Henrion, *Uncertainty*, 1990, p. 50). A quantity that turns on a definition the inputs do not fix fails the test: the clairvoyant would have to ask which definition. That is note 102's answer, nearly word for word.
-2. **Information is worth something only if some outcome changes the act.** The expected value of an observation is the expected gain of acting on it over acting without it (Howard, "Information Value Theory", *IEEE Trans. Systems Science and Cybernetics* 2(1), 1966, 22–26; Raiffa and Schlaifer, *Applied Statistical Decision Theory*, 1961). If every outcome leads to the act already taken, or the outcome cannot occur, the value is zero. The act taken on no information is the best one available before the answer, not whichever runs.
-3. **A chance node's branches are mutually exclusive and collectively exhaustive**, and a decision node's alternatives are mutually exclusive and cover the choices (any decision-tree text, for example Clemen and Reilly, *Making Hard Decisions*, ch. 3). Where a decision has several parts, the alternatives are the rows of a strategy table: one setting of each part (Howard 1988 describes decision hierarchies and strategy tables as framing tools).
+1. **The clarity test.** A quantity or event is well defined when a clairvoyant, who knows every fact and measurable quantity but has no judgment, could state its value without asking a clarifying question (Howard, "Decision Analysis: Practice and Promise", *Management Science* 34(6), 1988, 679–695; Morgan and Henrion, *Uncertainty*, 1990, p. 50). An unknown whose value turns on a definition the inputs do not fix fails it: the clairvoyant must ask which definition. That is note 102's answer.
+2. **Information is worth something only if some outcome changes the act** (Howard, "Information Value Theory", *IEEE Trans. Systems Science and Cybernetics* 2(1), 1966, 22–26; Raiffa and Schlaifer, *Applied Statistical Decision Theory*, 1961). If every correct answer leads to the act taken without it, the ask is worth nothing. The act on no information should be one not known to be worse than another available act.
+3. **A chance node's branches are mutually exclusive and collectively exhaustive**, and a decision's alternatives are the rows of a strategy table: one setting of each part of the decision (decision-tree texts, for example Clemen and Reilly, *Making Hard Decisions*, ch. 3; Howard 1988 on decision hierarchies and strategy tables).
 
-Item 1 was read from a summary of Howard 1988. Items 2 and 3 are the textbook statements; the argument below uses only their content, which is elementary and is restated where it is used.
+Item 1 was read from a summary of Howard 1988. Items 2 and 3 are textbook statements; the rules below use only their content.
 
-## 4. Rules
+## 4. What a mechanism can reach
 
-Each rule names the step it amends, why, what in `ask.py` guides and refuses (W2, W6), and what stays with judgment (W9).
+The construction's artefacts are written by the author. A parser can refuse a form (a cell with free text, an option that sets no value for a component, a quote that is not in its source), and a tool can compute what follows from what the author wrote (a verdict from a table of comparisons). It cannot see what the author left out, and it cannot judge a derivation. §1 M3 shows that what was left out is the larger class.
 
-### R1. The unknown is a fact fixed by the inputs (A5; from D1 and the clarity test)
+Two things follow.
+- The parser should take every form that can be constructed (W6), and compute every verdict it can from the author's judgments rather than accept the verdict as another judgment (R2, R4, R5, R6).
+- What was left out is found by readers, and on the record it was always found by readers; only for 102 the reader came after sending. A mechanism for completeness is then a list that tells the author and the reader what must be accounted for (R1), and a reading before the ask leaves (R8).
 
-**Rule.** Each unknown is a quantity or proposition on A3's domain whose value the A2 input rows fix: anyone who accepts every row gets the same value. For each term in the definition whose meaning could change the value (an act, a binding, a step, a method, an equality, a cost), the unknown quotes the input row that defines it. If no row defines such a term, its definition is a pending decision: A2's exit, not a question. If the rows fix the terms, the value is a consequence of them, and A4 must try to derive it first; the ask goes only when the derivation is beyond what Claude can do (the comparison stays unseparated after a recorded attempt).
+A keyword search over the governing texts is not that list. Measured with the search terms 102 and 104 recorded, over `decisions.md`, `principles.md`, the numbered theory notes and `docs/vision/`, by section: 102's terms hit 592 sections in 96 files (353 in 84 without "order"); 104's hit 174 sections in 56 files, and miss decision 2026-11-24 "Rules for composed skill tests (theory/25)" and note 25 C3, which 104 review 1 F1 names. Hundreds of sections to dispose of, and still not the ones missed.
 
-**Why.** An unknown that fails the clarity test has "not determined" as every correct answer, so by §3 item 2 the ask is worth nothing. The 2026-11-30 A4 amendment states the quoting duty in prose, and 102 shows prose was not enough (W2).
+CLAUDE.md's task table is a short list that does contain them. The row "Turn sampled problems into game tasks" names note 15 §7.18 and the resolution of 38, "which holds the exact tests"; its §3 holds "Use the declared port symmetries only" (D1). The row "Build a teaching interface or skill module" names note 25 "(adopted in decisions 2026-11-24)" and brainstorm 08 §§2–5 (104 r1 F1). The documents those two rows name have 46 `## ` sections, plus the named sections of note 15.
 
-**Mechanism.** A5's unknown gains `terms`: a list of `{term, input, quote}`. The parser refuses a term whose `input` is not an A2 name, or whose `quote` is not a verbatim substring of that input's `value`, and refuses an unknown with no terms. Indicators get their own form (R2), whose `proposition` must use each listed term.
+## 5. Rules
 
-**Residual.** The tool checks that each quoted term is defined by a row. It cannot tell whether the author listed every term that changes the value, or whether the quoted text fixes the meaning. The reviewers of a note built on the ask, and the grading after the answer, catch that.
+Each rule names the step it amends, what in `ask.py` guides and what refuses (W2, W6), what it does on the measured cases, and what stays with readers (W9).
 
-### R2. The outcome cells are the complements the cut makes (A5, A6; from D2 and §3 item 3)
+### R1. The inputs account for every governing document (A2)
 
-**Rule.** An unknown's outcome cells are generated from its definition and cut, and say nothing else. A quantity has the cells "U < c", "U ≥ c" (or "U ≤ c", "U > c": the author states which side holds the cut) and "not determined". An indicator names one proposition P and has the cells "P holds", "P does not hold" and "not determined"; it has no numeric cut. Consequences ("so the law keeps order everywhere") belong in A6's action and its derivation, not in the cell.
+**Rule.** A1 names the rows of CLAUDE.md's table "Find what governs your task" whose task the decision lands in. A2 then accounts for every section of every document those rows name (the named sections where a row names them, the document's `## ` sections where it does not): each section is cited by an input row, or marked "does not bear" with a one-line reason. The recorded search of `decisions.md` and `principles.md` stays as it is.
 
-**Why.** The answer is a chance node. Its branches must be exhaustive and exclusive so that every answer lands in exactly one row (Q10, Q18). A free-text side that adds a claim makes the two sides fail to cover the space, which is what the answer to 102 found.
+**Mechanism.** `ask.py` reads the table, lists the sections, and writes them into A2's shape as a disposal list. A2's parser refuses an undisposed section, and a row name that is not in the table. Guides and refuses.
 
-**Mechanism.** `below` and `above` leave A5's artefact. A quantity unknown gives `at_cut: below|above`; an indicator gives `kind: "indicator"` and `proposition`, and its cut is fixed by the tool. `render` writes the cells and the question from these.
+**On the cases.** 102 lands in "Turn sampled problems into game tasks", so the resolution of 38 §3 must be disposed of. 104 lands there and in "Build a teaching interface or skill module" (the renderer's pick), so note 25 and brainstorm 08 §§2–5 must be.
 
-**Residual.** None in form: no author text reaches a cell except the definition or the proposition, which R1 ties to the inputs.
+**Residual.** Choosing the rows, and a "does not bear" that is false. Both are in the artefact for R8's readers. A governing text the table does not name is found only by readers; when one is found, the table's row is amended (CLAUDE.md is changed by its own procedure).
 
-### R3. Options are settings of what lands, and an unknown decides only where its options differ (A1, A5; from D3, M2's exhaustiveness and §3 item 3)
+### R2. Rows and quotes are the source's own text (A2, A5)
+
+**Rule.** An input row's value either quotes its source or is marked as the author's summary. A term an unknown turns on (R3) is quoted from the source itself, not from the row.
+
+**Mechanism.** A row gets `quote` (verbatim) beside `value`. The parser refuses a `quote` that is not in the source's text (the file, or the decision's body, with whitespace normalised). A row with no quote renders its value as "summary". Refuses a false quote; guides toward quoting.
+
+**On the cases.** 102's `offers` row, quoted, carries rule 1's second sentence or is marked a summary (D1′).
+
+**Residual.** A quote cut short of the sentence that changes its meaning; a summary that misstates. Readers.
+
+### R3. The unknown is a fact the inputs fix (A5)
+
+**Rule.** Each unknown is a quantity or proposition on A3's domain whose value the input rows fix: anyone who accepts every row gets the same value. For each term the value turns on (an act, a binding, an equality, a method, a cost), the unknown quotes the source that defines it (R2). If no source defines such a term, or two readings of the sources give different values, the term is a pending input: A2's exit, not a question. If the sources fix the terms, A4 must try the derivation first; the ask goes only for a comparison A4 cannot separate after a recorded attempt.
+
+**Mechanism.** A5's unknown gets `terms`: `{term, input, quote}`, with the quote checked against the input's source (R2). The parser refuses an unknown with no terms, a term citing no input, and a quote not in the source. It prompts; it cannot see a term left out or a quote that does not fix the meaning.
+
+**On the cases.** For 102 it prompts for the definition of "act" and "binding". The disposal of note 38 §3 (R1) puts the symmetry clause in front of the author; with it, the term has two readings and A2's exit applies. Without R1 it would not refuse.
+
+**Residual.** Whether the listed terms are all that change the value, and whether the quotes fix it. R8's readers are asked exactly that (the clarity test, §3 item 1).
+
+### R4. The outcome cells are the complements the cut makes (A5, A6)
+
+**Rule.** An unknown's cells are generated from its definition and cut and say nothing else. A quantity has "U < c", "U ≥ c" (or "U ≤ c", "U > c": the author says which side holds the cut) and "not determined". An indicator names one proposition P and has "P holds", "P does not hold" and "not determined"; it has no numeric cut. What follows from a cell belongs to A6's action.
+
+**Mechanism.** `below` and `above` leave A5. A quantity gives `at_cut`; an indicator gives `kind: "indicator"` and `proposition`. `render` writes the cells and the question. `check_ask.py`'s requirement of "a definition, a cut and the cut's derivation" becomes: a cut and its derivation for a quantity, a proposition for an indicator. Constructs the cells.
+
+**On the cases.** Removes "so the law keeps order everywhere" and "another method" from 102's cells (D2's cells).
+
+**Residual.** P is author text: a P that carries a claim ("a different act that the item must treat as another method") gives exhaustive cells, and the claim moves to whether A6's action follows from P or from ¬P. R5 constrains which options a cell may select; whether the action follows from the cell is R8's readers'.
+
+### R5. Options are settings of what lands, and an unknown answers for all it selects (A1, A5)
 
 **Rule.**
-- (a) A1 lists the decision's **components**: the separate things that land (a law's verdict on one act class, its domain at variadic ports, a tie rule). Each option is one setting of every component, as in a strategy table. An option's text is that setting, with no reason or consequence attached.
-- (b) For each component, A1 states the values the landing place can take, and every value is covered by an option or excluded with a source. A family of options names its parameter and range, and A4 evaluates it over the whole range (a monotonicity argument counts as an evaluation).
-- (c) Each unknown names the components it decides. The two options it compares must differ on exactly those components. If they differ elsewhere too, the other difference is either settled by A4 (split the options) or is a second comparison with its own unknown.
+- (a) A1 lists the decision's **components**: the separate things that land. Each component states its **scope**, the A3 instances where its setting takes effect. Each option is one setting of every component, as in a strategy table, and its text is that setting, with no reason or consequence.
+- (b) For each component, A1 lists the values the landing place can take; each is set by some option or excluded with a source. A family names its parameter and range; A4 evaluates it over the range (a monotonicity argument counts).
+- (c) Each unknown names the components it decides. The two options it compares differ on exactly those components; any other difference is split out, by adding the mixed settings as options, so that A4 compares them.
+- (d) An unknown's domain covers the scope of every component it decides: an unknown defined on one instance does not decide a component that takes effect on others.
 
-**Why.** An outcome selects an option, so every part of the option must follow from the outcome's value. When two options differ on parts the unknown does not measure, the outcome decides those parts by assertion; that is 102's local indicator choosing a whole law. An unlisted option makes A4's "separated" exit false (note 101 review 1 F1).
+**Mechanism.** A1's artefact gets `components` (`name`, `values`, `scope`) and options become `{label, setting}`. The parser refuses an option that does not set every component, a value not listed, two options with one setting, a scope naming no A3 instance (checked when A3 is set), an unknown whose pair differs on a component it does not name or agrees on one it names, and an unknown whose `on` (its A3 instances) does not include the scope of what it decides.
 
-**Mechanism.** A1's artefact gains `components` (each with `name` and `values`, a list or a stated family) and each option becomes `{label, setting: {component: value}}`. The parser refuses an option that does not set every component, a value not among the component's listed values, two options with the same setting, and a status quo that is not an option. A5's unknown gains `decides`; the parser refuses a pair whose settings differ on any component not named, or agree on one that is named.
+**On the cases.** 102's own A4 says options 1 and 2 "differ on one act class only", so with the author's split there is one component, the verdict on a same-result reordering, and (c) passes. Its scope is every `ports` type, the instance "grade 4's bank"; U1 is on `mul.fact`; (d) refuses (D3). Had the author also listed the tie rule ("fewest acts") as a component, (c) would refuse.
 
-**Residual.** Whether the components are the right split, whether a value hides two settings, and whether (b)'s coverage is complete are judgment. The tool makes the split visible and enforces that an unknown answers for every component its pair differs on.
+**Residual.** The split into components, a value that hides two settings, a scope stated narrower than the setting's effect, and the completeness of (b). An unlisted option (101 r1 F1) is found by readers.
 
-### R4. The not-determined row lands on an option still in contention (A4, A6; from D4 and §3 item 2)
+### R6. A4 classifies every pair, and the tool computes the exit (A4, A6)
 
-**Rule.** If A4 leaves some comparisons unseparated but none of them involves the status quo, A4 has separated the status quo out: it is worse than some option on every reading. Take that decision now, by A4's second exit for that comparison, and restart at A1 with the better option as the status quo. Only then build unknowns. So the not-determined row maps to an option that A4 has not shown to be beaten.
+**Rule.** A4 compares every pair of options on the objective: one beats the other on every reading of the inputs, they tie, or they are unseparated. Then, with "beats" closed under transitivity:
+- an option beaten by another is out;
+- **all remaining options tie, or every option is infinite**: the first exit (the objective does not rank; restart at A1 with the objective as the decision);
+- **one option remains**: the second exit, decide it;
+- **several remain, and the status quo is out, beaten by exactly one remaining option X**: a partial decision, X replaces the status quo (a new third exit). It is entered and landed as a decision, and the construction restarts at A1 with X as the status quo, now what runs;
+- **several remain, the status quo is out, and more than one remaining option beats it**: the ask may go on, and its not-determined row maps to the status quo labelled "beaten in A4 by …", with the cost stated. Choosing among those options as a stand-in is the pending decision itself, which nothing ranks yet;
+- **otherwise** (the status quo remains): the ask goes on, with one unknown per unseparated pair of remaining options, and the not-determined row maps to the status quo, which A4 has not shown beaten.
 
-**Why.** The not-determined row is the act on no new information (§3 item 2). An option A4 has shown dominated is never that act. Keeping it there leaves the project running a choice its own derivation rejects, for as long as the answer is partial. In 102 that was S, which the grading then found was not dominated after all (D5): the rule would have made the author stand by the dominance claim before sending, and the claim would have been reviewed as a decision.
+A tie between remaining options is never broken by declaration: if a tie is all that is left, it is the first exit.
 
-**Mechanism.** A4's parser refuses an `unseparated` verdict whose pairs do not include A1's status quo, with the message above.
+**Mechanism.** The tool lists every pair; A4's artefact gives each pair's class and, for "beats", the winner with the derivation. The tool computes the closure, the exit and the not-determined label. The author no longer writes a verdict. Constructs the exit; refuses a pair left unclassified.
 
-**Residual.** Whether A4's dominance claim is right (D5). That is a decision taken by A4's second exit, and it is reviewed as one.
+**On the cases.** 102: S beaten by option 2 only, option 1 unseparated from both. Option 2 is the single remaining beater, so the third exit: "S is dominated by option 2" must be entered as a decision and landed, where D5's flaw would have been reviewed. Note 100 round 9's declared (H⁻) is not reachable (15 F3). The three-option case of review 1 F4 and review 2 F4 (S beaten by 2, S against 1 and 1 against 2 unseparated) gives the third exit too.
 
-### R5. A decision taken at A4 is taken through the tool (A4's exits; from M2)
+**Residual.** Whether each pairwise class is right (D5; 100 r14 F1; 104 r2 F1). The third exit's decision is reviewed as a decision; the rest is R8's readers'.
 
-**Rule.** When a note or a decision rests on an A4 exit ("the derivation decides", or "the objective does not rank"), A1 to A4 are stored with `ask.py` and the draft is committed with the note. The decision entry cites the draft's path. A tied option is never adopted by declaration: a tie is A4's first exit.
+### R7. A step that decides goes through the tool and stays on record (A2, A4; decisions)
 
-**Why.** Every defect M2 counts on note 100 is one the tool refuses. A tool not on the path does not help (W3). Note 104 used the tool and lost the trail because the draft was not committed.
+**Rule.** A decision taken by the construction (A4's second or third exit, or a restart at A1 forced by the first exit or by A2's) is made with `ask.py`, and its draft is committed with the note that states it. A decision entry that rests on such an exit cites the draft.
 
-**Mechanism.** On an exit, `ask.py set` keeps the draft and prints that it is to be committed and cited. `decide.py add` refuses an entry whose text cites an A4 exit of `research-asks.md` unless it names a `docs/ask-drafts/<slug>.json` whose stored A4 verdict is that exit.
+**Mechanism.** `ask.py` keeps the draft at every exit, A2's included, and prints that it is to be committed. `decide.py add` gets `--derived <slug>`: it refuses a draft that is not committed or staged, or not stopped at the second or third exit, and writes a generated line naming the option the draft selects. A draft at the first or A2 exit selects nothing, so no decision entry can rest on it, and a declared tie has no path. Guides and refuses where it is used.
 
-**Residual.** A note that claims an A4 exit and never enters a decision (note 100's rounds did that). Its theory reviewers catch it; this note asks the coordinator to put "an A4 exit claimed without a stored draft" in the reviewer brief.
+**On the cases.** Note 104's lost first draft and `puzzle-set-standard`'s A2 exit are kept. Note 104 r1 F5 (a restarted A1 not put through the tool) is caught only by its readers.
 
-## 5. What the rules would have done to note 102
+**Residual.** A decision taken by derivation whose entry does not use `--derived`, or a note that runs the steps by hand. Nothing in a decision's text tells the tool that it was derived (review 1 F5 counted two such entries). The theory reviewers' brief names it: a note that takes a construction exit without a committed draft fails.
 
-Rebuilt in the new form (the test suite will carry it as a regression):
+### R8. An ask is read before it is sent (A8)
 
-- R4 refuses at A4: the unseparated pair is options 1 and 2, and the status quo S is in neither. The author must either take "S is dominated by option 2" as a decision (where D5's flaw would be reviewed) or withdraw it.
-- R3 refuses at A5: options 1 and 2 differ on the verdict of a same-result reordering and on the tie rule among admissible laws ("fewest acts"); U1 decides only the first.
-- R1 makes the author quote the rows that define "act" and "binding". Rule 1 ("every legal binding of visible carriers to the type's ports") and rule 2 ("equal an enabled step of a method still alive") fix literal equality, from which A4 derives U_bind = 0. That is the derivation the 102 grading said A4 should have made, and the one note 100 then made.
-- R2 removes "so the law keeps order everywhere" and "another method" from the cells.
+**Rule.** Before `ask.py send`, the rendered draft gets a review round by two independent readers, as every theory note does, and it is sent only when both report nothing. Each reader's brief, built from §1's classes:
+1. **Clarity.** Find two readings of the input sources under which an unknown has different values, or a correct answer that lands in "not determined". Either one is a failing finding.
+2. **Missing texts.** Find a governing text that bears on the decision and is not an input row or a disposed section (R1), or a row that misquotes or cuts short its source (R2).
+3. **What runs.** Check that the status quo is what the landing places run now, by reading them.
+4. **Outcomes.** For each cell, check that its action follows from the cell's value alone, over the whole scope of what it selects (R4, R5).
+5. **Comparisons.** Check each pairwise class of A4 (R6), and that no option is missing (R5 (b)).
 
-So no part of 102 would have been sent.
+**Why.** Every defect class of §1 that no parser refuses was found by a reader, and the one ask sent unread was graded C. An ask is a theory note, so the 2026-11-30 decision on two readers already applies; A8, by making the commit the send, gave it no point at which to apply. The researchers are the most expensive reader, and the only one who cannot be asked to re-read.
 
-## 6. Migration (W10)
+**Mechanism.** `ask.py review <slug> --reader A|B --file <review> --verdict pass|fail` records each reading against a hash of the draft; any later `set` changes the hash and voids them. `send` refuses without two passing readings by different readers on the current hash. It is a judgment check (note 56 §3), and it is the step's point of action.
 
-- `docs/ask-drafts/`: three drafts end at A4's first exit and need no rebuild; their A1 options are strings. Two stop at A1. The new A1 parser runs only when a step is set, so the stored drafts stay as records; a draft resumed from A1 is set again in the new form.
-- Note 104's decision restarts at A1 under these rules.
-- Asks already sent (41–49, 102) are answered and frozen (A8); nothing changes in them.
-- `research-asks.md` gets the rules in A1, A4, A5, A6, rows in "How the construction meets the history" for D1–D4 and M2, and entries in the property table. `ask.py`, its tests, `decide.py` and its tests are kernel files: a decision naming them on its **Licenses:** line and blessings, per rule 13.
+**Residual.** That the readers are independent and read in full; the tool sees only the records. The coordinator assigns the readers, as for every theory note.
 
-## 7. What is decided here, and what is not
+## 6. Note 102 under the rules
 
-This note proposes R1–R5. It is reviewed by two independent reviewers (decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). When a round passes, a decision adopts the rules and licenses the files, and the tools change in the same commit as the text. The grade of the change goes in `reviews/workflow-changes.md` after the next ask is built (W11).
+Rebuilt in the new form (the tests will carry it):
+
+| Rule | Refuses or prompts | What happens to 102 |
+|---|---|---|
+| R1 | refuses until disposed | the resolution of 38 §3 must be cited or argued away; it holds the symmetry clause |
+| R2 | refuses a false quote; prompts | the `offers` row is quoted in full or marked a summary |
+| R3 | prompts | with R1's clause, "act" has two readings: A2's exit |
+| R4 | constructs | the cells lose "another method" and "keeps order everywhere" |
+| R5 | refuses by (d) | U1 on `mul.fact` cannot decide a component scoped to the bank |
+| R6 | constructs the exit | third exit: "S is dominated by option 2" is taken as a decision first |
+| R8 | refuses send without two passes | readers 1 and 2 of the brief are the findings the answer made |
+
+Refused mechanically by R5 (d) and stopped at R6's third exit, given the author's own split and dominance claim. The root, D1, is reached through R1's list plus the author's or the readers' judgment, not by a parser.
+
+## 7. Migration (W10)
+
+- `docs/ask-drafts/`: the stored drafts stay as records; the new parsers run only when a step is set. A draft resumed is set again from its first changed step. The drafts of note 104's round 2 (`pick-set-or-ordered`, `pick-fixed-ports`, `pick-star-ports`) are work in flight: their author is told which steps change.
+- Every ask already sent is answered or withdrawn, and frozen (A8).
+- `research-asks.md`: A1, A2, A4, A5, A6, A8 and A9's text; rows in "How the construction meets the history" for §1's classes; the property table.
+- Kernel files, licensed by the decision that adopts this note and blessed (rule 13): `procedure/ask.py`, `procedure/check_ask.py`, `procedure/decide.py` and their tests. CLAUDE.md rule 11 gets R8's step.
+- The coordinator adds R8's brief to the reviewer brief for asks, and R7's residual to the brief for theory notes.
+
+## 8. What is decided here, and what is not
+
+This note proposes R1–R8. It is reviewed by two independent readers. When a round passes, a decision adopts the rules and licenses the files, the tools change in the same commit as the text, and the grade of the change goes in `reviews/workflow-changes.md` after the next ask is built (W11).
