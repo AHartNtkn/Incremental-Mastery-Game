@@ -14,11 +14,11 @@ The figures below are measured on every bank trace step whose selected template'
 the givens, the earlier steps' results on that trace, and the components of either that some step
 of the problem reads (§2 item 1). The binding's length is fixed at the trace step's own number of
 inputs, and the accepted bindings are those of the same trace's enabled steps of the type. At one
-length, (O′)'s groups are among those of every law §2 item 4 leaves ((H), (H⁻), (H*), (H_D)), and
-theirs among (O)'s, and §3 counts the chosen law at every length it allows and the enabled steps of
+length, (O′)'s groups are among (H⁻)'s (§2 item 4's law) and (H⁻)'s among (O)'s, and §3 counts (H⁻)
+at every length it allows and the enabled steps of
 every alive method, so the per-context b measured for the "distinct carriers, ordered" row (not
 shown; the row counts the contexts where a < b) is a lower bound on §3's where no symmetry is
-declared; the other rows count (O) or a quotient of it and bound nothing about those laws. The a is a lower bound too (one trace's enabled steps are a subset of the
+declared; the other rows count (O) or a quotient of it and bound nothing about (H⁻). The a is a lower bound too (one trace's enabled steps are a subset of the
 alive methods'), so the "a < b" rows bound nothing in either direction; they show the order of the
 change, not its size (review 3 F2).
 
