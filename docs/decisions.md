@@ -3637,3 +3637,15 @@ Residual (W9): two entries with the same heading appended on both sides are both
 **Governs:** procedure/durations.py; note 67 §4
 
 **Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`
+
+## 2026-11-30. A worked example's steps follow the order the session offers them
+
+**Who:** Claude (item-compiler builder), on durations review 3
+
+**What.** compile.ts builds an item's script along a route: at each point, the earliest trace step whose deps and after edges are all committed. Trace order is kept wherever the session offers it. A step that an answer cell's after edge holds back waits until what it follows is committed.
+
+**Why.** Durations review 3 found that 9 chart items' scripts direct a step before its after edges allow it (for example MCAS-2025-12, step 2). The guided walk accepts only the directed move, so it would stop at a move the session does not offer. Note 15 §7.16 rule 5 says the route takes the trace's steps in an order the trace allows. The order is now built that way, not checked afterwards (note 56). After the fix, all 9 problems' scripts follow their edges (measured on their 7 families); interfaces 70/70.
+
+**Governs:** interfaces/src/engine/compile.ts (script order)
+
+**Licenses:** `interfaces/src/engine/compile.ts`

@@ -478,7 +478,19 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     }
     return `Drag ${operands} onto ${law.drop.on === "option-chip" ? `"${resp}"` : `${resp} on the ${words(law.drop.among === "board" ? template : law.drop.on)}`}.`;
   };
-  const scriptOf = (m: CompiledMethod): ScriptStep[] => m.steps.map((st) => ({
+  // the walk takes the trace's steps in the trace's order wherever the session offers them, and a step
+  // the session holds back (an answer cell's after edge) waits until what it follows is committed: at each
+  // point the earliest trace step whose deps and after are done (§7.16 rule 5; durations review 3)
+  const routeOf = (m: CompiledMethod): CompiledStep[] => {
+    const done = new Set<string>(), out: CompiledStep[] = [];
+    while (out.length < m.steps.length) {
+      const next = m.steps.find((st) => !done.has(st.sig) && st.deps.every((d) => done.has(d)) && st.after.every((d) => done.has(d)))!;
+      done.add(next.sig);
+      out.push(next);
+    }
+    return out;
+  };
+  const scriptOf = (m: CompiledMethod): ScriptStep[] => routeOf(m).map((st) => ({
     move: { kind: st.rule, args: [st.key!, rightOf.get(st.sig)!] } as Move,
     instructional: true,
     goal: st.reason,          // rule 6: the step's reason
