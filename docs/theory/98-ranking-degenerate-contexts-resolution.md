@@ -1,6 +1,6 @@
 # 98. Ranking evidence where every in-range response is correct
 
-**Status:** research (Claude, 2026-11-30); proposed rule, round 2 of its theory review (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Round 1 failed ([review 1](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) F1, F2; [review 2](../reviews/theory/98-ranking-degenerate-contexts-review-2.md) K1, K2); this revision answers both. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); proposed rule, round 2 of its theory review (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Round 1 failed ([review 1](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) F1, F2; [review 2](../reviews/theory/98-ranking-degenerate-contexts-review-2.md) K1, K2); round 2 failed on [review 4](../reviews/theory/98-ranking-degenerate-contexts-review-4.md) L1, L2; this revision answers them. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 78 rule 4 ranks a template, for rule 11's "largest
 minimum of e over required contexts", under a blind responder uniform on
@@ -72,24 +72,36 @@ template (round 1, F1/K2).
 
 1. **Status quo.** `fac.pick_side` ranks 0 under every template, the case
    §7.2 rejects; the card types rank 0 on card-drop.
-2. **Type-level exception** (§7.2's condition read as stated: a type at
-   which every template's ranking e is 0, because every value of R_T is
-   accepted at every context, ranks under rule 8's law, the whole type).
-   Covers |R_T| = 1 and `fac.pick_side`; leaves the card types to rule 4.
-   One law per type, as §7.2 does, so no minimum mixes laws.
+2. **Type-level exception, on §7.2's reason** (a type with a required
+   context at which every value of R_T is accepted ranks under rule 8's
+   law, the whole type). At such a context knowing R_T is knowing an
+   accepted answer, §7.2's reason; and since rule 4's e is a least over
+   contexts, every template's ranking e is then 0, §7.2's stated
+   consequence (review 4, L1: one such context suffices, not every
+   context). Covers |R_T| = 1 and `fac.pick_side`; leaves the card types
+   to rule 4. One law per type, as §7.2 does, so no minimum mixes laws.
+2′. **Type-level exception, on §7.2's consequence alone** (a type at which
+   every template's least ranking e is 0, however each zero arises).
+   This adds the case where each template is at 0 at its own context
+   through its own foils, as card-drop is (§2). There no context makes
+   knowing R_T knowing the answer, so §7.2's reason does not hold, and
+   each zero is rule 4's verdict on that template, which F1 showed is
+   what rule 4 is for. 2′ would override those verdicts; 2 does not.
 3. **Per-context exception** (round 1's option 2: rule 8's law at each
    context where every response in W_h is correct). Lifts card-drop to its
    declared 0.5 by counting the very foil rule 4 discounts, and mixes two
-   laws inside one template's minimum. Both readers showed §7.2 does not
-   give it (F1, K2). Set aside.
+   laws inside one template's minimum. Set aside for those two reasons.
 4. **Leximin over types**, or **dropping a type from the minimum.** Set
    aside in round 1 for the reasons given there (neither is supported by
    note 78 or §7.18), and both readers agreed.
 
-Option 2 is §7.2's condition applied where it holds, with nothing added;
-options 3 and 4 add to or depart from the text. No well-defined question
-is left for the researchers on this note's question (research-asks.md A4:
-the derivation decides).
+Option 2 is §7.2's reason applied where it holds. 2′ holds on §7.2's
+consequence where its reason does not, which overrides rule 4 at the very
+foils rule 4 was adopted to discount; options 3 and 4 add to or depart
+from the text. Separated so, no well-defined question is left for the
+researchers on this note's question (research-asks.md A4: the derivation
+decides). On grade 4, 2 and 2′ coincide (only `fac.pick_side`, and the
+excluded `cnt.choose`, have every eligible template at 0).
 
 This differs from note 91: a free commit is one where every *legal*
 response is correct under the declared law, and carries no evidence
@@ -100,9 +112,9 @@ under any law. `fac.pick_side`'s field rejects 0, 1 and every value above
 
 **Note 78 rule 4, amended.** For a type with |R_T| ≥ 2, rule 11's
 "largest least e" uses g under the blind law uniform over the template's
-responses in R_T, except for a type at which every value of R_T is
-accepted at every required context: that type, like a type with
-|R_T| = 1, is ranked under rule 8's declared law. Rule 8's feasibility is
+responses in R_T, except for a type with a required context at which
+every value of R_T is accepted: that type, like a type with |R_T| = 1, is
+ranked under rule 8's declared law at every context. Rule 8's feasibility is
 unchanged.
 
 ## 6. How it is applied, and what it changes on grade 4
