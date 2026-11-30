@@ -163,8 +163,9 @@ or an option set serves, and only for those.
 Items 1 and 2 are the rules' text. Item 3 is the rules' text with one owed input, the productions'
 port symmetries. Item 4 decides, by the measured cost, that the pick is ordered ~~, and declares (H⁻)
 as grade 4's ordered reading, a convention that takes effect only if the five readings agree on
-the record~~. *(Withdrawn 2026-11-30: the ordered reading is note 104's §§3–5: every port function at
-single-input and bounded ports, and (H) at `*` lists pending a size bound.)*
+the record~~. *(Withdrawn 2026-11-30: note 104 (in review) proposes the ordered reading in its §§3–5: every
+sort-respecting port function at single-input and bounded ports, and at `*` lists an undecided
+interim, (H)'s distinct lists, while their size bound is researched.)*
 
 ## 3. The count
 

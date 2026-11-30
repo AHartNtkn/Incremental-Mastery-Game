@@ -12,7 +12,7 @@
    ],
    "options": [
     "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)",
-    "An ordered pick: a binding is a port function, compared up to the declared port symmetries (any reading of note 104 §1)"
+    "An ordered pick: a binding is a port function, compared up to the declared port symmetries (any ordered reading of note 104 §1)"
    ],
    "status_quo": "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)"
   },
@@ -69,8 +69,8 @@
     {
      "name": "readings-differ",
      "kind": "parameter",
-     "value": "Legal-binding counts differ between named readings at 61 of 176 types, 1,278 contexts: (H2)/(H-) 17 types, 217 contexts; (H-)/(H) 1, 4; (H)/(H*) 44, 1,040; (H*)/(H_D) 44, 1,033; (H3)/(H-) 8, 141",
-     "source": "docs/reviews/theory/100-binding-counts-grade4-review-16-check.py"
+     "value": "Legal-binding counts (|B|) at the 5,329 bank contexts, each pair narrower below wider and never above: (H2-1)/(H2) 8 types, 141 contexts; (H2)/(H3) 17, 217; (H3)/(H-) 8, 141; (H-)/(H) 1, 4; against (H): (H2-1) and (H2) 18, 221, (H3) 9, 145; (H)/(H*) 44, 1,040; (H*)/(H_D) 44, 1,033",
+     "source": "docs/theory/104-measurements/per_option.py"
     },
     {
      "name": "offers",
@@ -111,7 +111,7 @@
     {
      "name": "menus",
      "kind": "objective",
-     "value": "Adopted build rule: 'Menus: keep one option per required detector (or both ends of each required confusable pair), then pick among feasible menus by information minus search price.' Note 25 C3(c): for a competent responder always correct against a blind one uniform on m options, the information I_m 'strictly increases' with m; C3(a): with an infinite grammar there 'may [be] only a supremum without a size or price constraint'",
+     "value": "Adopted build rule: 'Menus: keep one option per required detector (or both ends of each required confusable pair), then pick among feasible menus by information minus search price.' Note 25 C3(c): for a competent responder always correct against a blind one uniform on m options, the information I_m 'strictly increases' with m; C3(a): with an infinite grammar there 'may have only a supremum without a size or price constraint'",
      "source": "2026-11-24: Rules for composed skill tests (theory/25)"
     },
     {
@@ -143,6 +143,12 @@
      "kind": "parameter",
      "value": "Note 102's answer, both clauses of §10: 'Each variadic port, if assigned the H convention, is an ordered list with pairwise distinct IDs'; the exact-port clause: 'Repeated IDs at different ports are permitted'",
      "source": "docs/theory/102-open-problem-pick-law-objective.md"
+    },
+    {
+     "name": "price",
+     "kind": "model",
+     "value": "The search price as the project's code and adopted rules model it. The durations box (procedure/durations.py), which note 80 §3.1 prices by: 'extra_options: at a decision, its number of options minus one', its only search term (note 78 §3), where a decision's options are its declared responses (compile.ts: 'decisions are commits too, their options the responses'). Note 80 rule 6 (TRANSLATE.md §1 'Drag against drag'): 'the lower worst-case count of inspected items (carriers plus values)'; note 80 §3.1: the locate term is finding the carrier among the item's response carriers and the value on it, at a positive serial-search slope, and P is one operator per pointing. Note 78 §§4, 7.3: locate time over the displayed targets. Note 23 C3, the question C3 answers, frames the price as 'search cost growing with |M|' for a menu M of responses that can be made",
+     "source": "procedure/durations.py"
     }
    ],
    "search": {
@@ -171,7 +177,11 @@
      "mistake",
      "plausible",
      "detector",
-     "bound"
+     "bound",
+     "price",
+     "locate",
+     "inspect",
+     "gesture"
     ]
    }
   },
@@ -211,16 +221,16 @@
   "A4": {
    "evaluations": {
     "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)": {
-     "value": "Fails rule 7(a) at 1,142 + 435 bank steps under every decoder tried (679 of them decode to another result); refuses 119 families, 142.833 of 154 weight beyond the shared 1.917",
+     "value": "Fails rule 7(a) at 1,142 + 435 bank steps under every decoder tried (display, value and reverse order), 679 of which decode to another result; by rule 7(d) refuses 119 families, 142.833 of 154 weight, beyond the shared 1.917",
      "finite": true
     },
-    "An ordered pick: a binding is a port function, compared up to the declared port symmetries (any reading of note 104 §1)": {
+    "An ordered pick: a binding is a port function, compared up to the declared port symmetries (any ordered reading of note 104 §1)": {
      "value": "Decodes all 5,329 bank steps and every step of 301,698 sampled Θ instances; refuses nothing beyond the shared 1.917",
      "finite": true
     }
    },
-   "free_guarantee": "Both commit the steps where they agree; neither refuses less than the 1.917 every law refuses",
-   "derivation": "Rule 7(a) requires the picked carriers to decode to the step's input occurrences, and note 38 §1 that repeated uses of a value survive decoding. Every ordered reading meets both at every stored step; the set pick fails at 1,577 steps under each decoder tried (display, value and reverse order) and, by rule 7(d), refuses 119 families more. The fidelity objective separates the options: ordered.",
+   "free_guarantee": "Neither option refuses less than the 1.917 every law refuses",
+   "derivation": "Note 104 §3. Rule 7(a) requires the picked carriers to decode to the step's input occurrences, and note 38 §1 that repeated uses of a value survive decoding. Every ordered reading meets both at every stored and sampled step; the set pick fails at 1,577 stored steps under each decoder tried. The fidelity objective separates the options: ordered.",
    "verdict": "separated",
    "unseparated": []
   }

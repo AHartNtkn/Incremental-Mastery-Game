@@ -14,11 +14,9 @@
     "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)",
     "(H2-1) one carrier at most at two single-input ports, every other carrier once",
     "(H2) one carrier at most twice at single-input ports, otherwise each carrier once",
-    "(H3) one carrier at most three times at single-input ports, otherwise once",
-    "(H-) one carrier at any number of single-input ports, otherwise once",
-    "(H-x) (H-), and a multi-input port may also take a carrier used at a single-input port",
-    "(H-b) (H-), and a bounded multi-input port may repeat a carrier",
-    "(H) every sort-respecting port function at single-input and bounded ports, a multi-input port may reuse a single-input port's carrier"
+    "(H3) one carrier at most three times at single-input ports, otherwise each carrier once",
+    "(H-) one carrier at any number of single-input ports, otherwise each carrier once",
+    "(H) every sort-respecting port function at single-input and bounded multi-input ports"
    ],
    "status_quo": "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)"
   },
@@ -75,8 +73,8 @@
     {
      "name": "readings-differ",
      "kind": "parameter",
-     "value": "Legal-binding counts differ between named readings at 61 of 176 types, 1,278 contexts: (H2)/(H-) 17 types, 217 contexts; (H-)/(H) 1, 4; (H)/(H*) 44, 1,040; (H*)/(H_D) 44, 1,033; (H3)/(H-) 8, 141",
-     "source": "docs/reviews/theory/100-binding-counts-grade4-review-16-check.py"
+     "value": "Legal-binding counts (|B|) at the 5,329 bank contexts, each pair narrower below wider and never above: (H2-1)/(H2) 8 types, 141 contexts; (H2)/(H3) 17, 217; (H3)/(H-) 8, 141; (H-)/(H) 1, 4; against (H): (H2-1) and (H2) 18, 221, (H3) 9, 145; (H)/(H*) 44, 1,040; (H*)/(H_D) 44, 1,033",
+     "source": "docs/theory/104-measurements/per_option.py"
     },
     {
      "name": "offers",
@@ -153,8 +151,8 @@
     {
      "name": "price",
      "kind": "model",
-     "value": "The project's adopted search price: note 80 rule 6 (TRANSLATE.md §1 'Drag against drag'), 'the lower worst-case count of inspected items (carriers plus values)'; note 80 §3.1, the locate term is finding the carrier among the item's response carriers and the value on it, at a positive serial-search slope, and P is one operator per pointing; note 78 §§4, 7.3, locate time over the displayed targets",
-     "source": "docs/theory/80-response-carriers-per-item-resolution.md"
+     "value": "The search price as the project's code and adopted rules model it. The durations box (procedure/durations.py), which note 80 §3.1 prices by: 'extra_options: at a decision, its number of options minus one', its only search term (note 78 §3), where a decision's options are its declared responses (compile.ts: 'decisions are commits too, their options the responses'). Note 80 rule 6 (TRANSLATE.md §1 'Drag against drag'): 'the lower worst-case count of inspected items (carriers plus values)'; note 80 §3.1: the locate term is finding the carrier among the item's response carriers and the value on it, at a positive serial-search slope, and P is one operator per pointing. Note 78 §§4, 7.3: locate time over the displayed targets. Note 23 C3, the question C3 answers, frames the price as 'search cost growing with |M|' for a menu M of responses that can be made",
+     "source": "procedure/durations.py"
     }
    ],
    "search": {
@@ -227,40 +225,32 @@
   "A4": {
    "evaluations": {
     "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)": {
-     "value": "Fails rule 7(a) (see pick-set-or-ordered)",
+     "value": "Fails rule 7(a) (pick-set-or-ordered); listed because it is what runs now",
      "finite": true
     },
     "(H2-1) one carrier at most at two single-input ports, every other carrier once": {
-     "value": "Decodes every bank step and every sampled Θ step; build least rule 8 e 0.5 and the same feasible templates (reviews 1 and 2 of note 104 check the selection). Its legal-binding count is below (H)'s at some context of the bank (readings-differ; (H2-1)/(H2) 7 types by review 2's check), so by C3(c) its information is strictly lower there and nowhere higher.",
+     "value": "Below (H2) at 8 types, 141 contexts, and below (H) at 18 types, 221 contexts (per_option.py), so by C3(c) its information is strictly lower there, and it is higher at no context",
      "finite": true
     },
     "(H2) one carrier at most twice at single-input ports, otherwise each carrier once": {
-     "value": "Decodes every bank step and every sampled Θ step; build least rule 8 e 0.5 and the same feasible templates (reviews 1 and 2 of note 104 check the selection). Its legal-binding count is below (H)'s at some context of the bank (readings-differ; (H2-1)/(H2) 7 types by review 2's check), so by C3(c) its information is strictly lower there and nowhere higher.",
+     "value": "Above (H2-1) at 8 types, 141 contexts; below (H3) at 17 types, 217 contexts, and below (H) at 18 types, 221 contexts, so by C3(c) its information is strictly lower there, and it is higher at no context",
      "finite": true
     },
-    "(H3) one carrier at most three times at single-input ports, otherwise once": {
-     "value": "Decodes every bank step and every sampled Θ step; build least rule 8 e 0.5 and the same feasible templates (reviews 1 and 2 of note 104 check the selection). Its legal-binding count is below (H)'s at some context of the bank (readings-differ; (H2-1)/(H2) 7 types by review 2's check), so by C3(c) its information is strictly lower there and nowhere higher.",
+    "(H3) one carrier at most three times at single-input ports, otherwise each carrier once": {
+     "value": "Above (H2) at 17 types, 217 contexts; below (H-) at 8 types, 141 contexts, and below (H) at 9 types, 145 contexts, so by C3(c) its information is strictly lower there, and it is higher at no context",
      "finite": true
     },
-    "(H-) one carrier at any number of single-input ports, otherwise once": {
-     "value": "Decodes every bank step and every sampled Θ step; build least rule 8 e 0.5 and the same feasible templates (reviews 1 and 2 of note 104 check the selection). Its legal-binding count is below (H)'s at some context of the bank (readings-differ; (H2-1)/(H2) 7 types by review 2's check), so by C3(c) its information is strictly lower there and nowhere higher.",
+    "(H-) one carrier at any number of single-input ports, otherwise each carrier once": {
+     "value": "Above (H3) at 8 types, 141 contexts; below (H) at 1 type, 4 contexts (cnt.decide_keep: repetition within its bounded word{1,2} port), so by C3(c) its information is strictly lower there, and it is higher at no context",
      "finite": true
     },
-    "(H-x) (H-), and a multi-input port may also take a carrier used at a single-input port": {
-     "value": "Same legal bindings as (H-) at every display (no grade 4 signature has a single-input and a multi-input port of one sort); below (H) at cnt.decide_keep (4 bank contexts), so by C3(c) its information is strictly lower there and nowhere higher.",
-     "finite": true
-    },
-    "(H-b) (H-), and a bounded multi-input port may repeat a carrier": {
-     "value": "Same legal bindings as (H) at every display (no grade 4 signature has a single-input and a multi-input port of one sort): a tied maximizer with (H), one legal set on grade 4.",
-     "finite": true
-    },
-    "(H) every sort-respecting port function at single-input and bounded ports, a multi-input port may reuse a single-input port's carrier": {
-     "value": "Every sort-respecting port function at single-input and bounded ports: the largest finite menu of the options at every context, so C3's information is the greatest; tied with (H-b), which has the same legal set on grade 4.",
+    "(H) every sort-respecting port function at single-input and bounded multi-input ports": {
+     "value": "Every sort-respecting port function at these ports: a finite set containing every other option's at every context and above each at the contexts listed for it, so C3's information is the greatest of the options everywhere",
      "finite": true
     }
    },
-   "free_guarantee": "Every ordered option decodes every step, refuses nothing beyond the shared 1.917, and keeps rule 8's build least e at 0.5 and the feasible templates",
-   "derivation": "See note 104 §4.2: the adopted menus rule (C3) keeps the required detectors (every option keeps the correct binding and wrong alternatives) and then ranks by information minus search price. The search price, as the price row sources it (inspected items, carriers plus values, and pointings), is counted on what is displayed and pointed at, which no reading changes; so it is the same under every reading. Under rule 6's declared laws (able always correct, blind uniform) C3(c) gives information strictly increasing in the menu's size, and a reading's menu at a context is its legal bindings times the responses. Along the nesting the menu never shrinks, and (H) admits every port function at these ports, a finite set. So (H) is a maximum; (H-b) has the same legal set on grade 4 and ties with it, and every other narrower reading is strictly below it at some bank context and nowhere above. The error model's 'use all eligible error slots' and the rubric's 'every plausible error can be made' point the same way. (S) fails rule 7(a).",
+   "free_guarantee": "Every ordered option decodes every stored step and every sampled Θ step, refuses nothing beyond the 1.917 every law refuses, and keeps rule 8's build least e at 0.5 and the feasible templates",
+   "derivation": "Note 104 §4. (1) Feasibility: the menus rule keeps 'one option per required detector'; (H) admits every sort-respecting port function at these ports, so it keeps every option any reading keeps, whatever the required detectors are. (2) Price: the price row's model (the durations box's extra_options counts a decision's declared responses; note 80 rule 6 counts inspected carriers plus values and pointings) counts nothing a reading changes, so the price is the same under every option. (3) Under rule 6's declared laws, C3(c) gives information strictly increasing in the menu's size, and the menu at a commit is the legal bindings times the responses. (4) The options are nested and |B| never shrinks along the nesting. (5) So (H) is the maximum: each narrower option is strictly below it at the contexts its evaluation lists and above it nowhere. (S) fails rule 7(a).",
    "verdict": "separated",
    "unseparated": []
   }

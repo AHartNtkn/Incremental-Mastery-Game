@@ -2,9 +2,10 @@
 
 Not on the pipeline's path until note 100 passes review. A binding is a port function, counted as a
 class under the productions' declared port symmetries (note 100 §2 item 3; construct.port_symmetries).
-Which ordered reading is published is note 104's (§§3-5: every port function at single-input and
-bounded ports, and (H) at `*` lists pending a size bound), so count() names no default: its caller
-passes the reading. The wiring into translate.candidates is kept beside the project's patches
+Which ordered reading is published is what note 104 proposes (in review; §§3-5: every
+sort-respecting port function at single-input and bounded ports, and at `*` lists an undecided interim,
+distinct lists, while their size bound is researched), so count() names no default: its caller passes
+the reading. The wiring into translate.candidates is kept beside the project's patches
 (grade4/translate-bindings.patch). The display at a context is the givens, the route's earlier
 products, and each component of either that some step of the problem reads (compile.ts lays a read
 component on its own carrier). The accepted bindings are those of the enabled steps of the type on

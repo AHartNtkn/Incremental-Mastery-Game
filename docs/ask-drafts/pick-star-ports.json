@@ -2,7 +2,7 @@
  "slug": "pick-star-ports",
  "steps": {
   "A1": {
-   "decided": "Under an ordered pick, which lists of visible carriers are legal at a '*' port: whether a carrier may repeat in the list, and how long the list may be",
+   "decided": "Under an ordered pick, which lists of visible carriers are legal at a '*' port",
    "lands": [
     "content/grade4/TRANSLATE.md",
     "content/grade4/procedure/tools/translate.py",
@@ -12,8 +12,8 @@
    ],
    "options": [
     "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)",
-    "(H) a '*' list takes pairwise distinct carriers, length at most n_s: note 102's variadic clause",
-    "(H*r) one carrier at most r times within a '*' list of length at most n_s, for r = 2 to 76",
+    "(H) a '*' list of pairwise distinct carriers, length at most n_s: the interim",
+    "(H*r) (H), and one carrier at most r times within a '*' list of length at most n_s, for r = 2 to 76",
     "(H*) a '*' list may repeat carriers, length at most n_s",
     "(H_D) a '*' list may repeat carriers, length at most the display's carriers of every sort",
     "(O_L) a '*' list may repeat carriers, length at most L, for each L beyond H_D's"
@@ -73,8 +73,8 @@
     {
      "name": "readings-differ",
      "kind": "parameter",
-     "value": "Legal-binding counts differ between named readings at 61 of 176 types, 1,278 contexts: (H2)/(H-) 17 types, 217 contexts; (H-)/(H) 1, 4; (H)/(H*) 44, 1,040; (H*)/(H_D) 44, 1,033; (H3)/(H-) 8, 141",
-     "source": "docs/reviews/theory/100-binding-counts-grade4-review-16-check.py"
+     "value": "Legal-binding counts (|B|) at the 5,329 bank contexts, each pair narrower below wider and never above: (H2-1)/(H2) 8 types, 141 contexts; (H2)/(H3) 17, 217; (H3)/(H-) 8, 141; (H-)/(H) 1, 4; against (H): (H2-1) and (H2) 18, 221, (H3) 9, 145; (H)/(H*) 44, 1,040; (H*)/(H_D) 44, 1,033",
+     "source": "docs/theory/104-measurements/per_option.py"
     },
     {
      "name": "offers",
@@ -151,8 +151,8 @@
     {
      "name": "price",
      "kind": "model",
-     "value": "The project's adopted search price: note 80 rule 6 (TRANSLATE.md §1 'Drag against drag'), 'the lower worst-case count of inspected items (carriers plus values)'; note 80 §3.1, the locate term is finding the carrier among the item's response carriers and the value on it, at a positive serial-search slope, and P is one operator per pointing; note 78 §§4, 7.3, locate time over the displayed targets",
-     "source": "docs/theory/80-response-carriers-per-item-resolution.md"
+     "value": "The search price as the project's code and adopted rules model it. The durations box (procedure/durations.py), which note 80 §3.1 prices by: 'extra_options: at a decision, its number of options minus one', its only search term (note 78 §3), where a decision's options are its declared responses (compile.ts: 'decisions are commits too, their options the responses'). Note 80 rule 6 (TRANSLATE.md §1 'Drag against drag'): 'the lower worst-case count of inspected items (carriers plus values)'; note 80 §3.1: the locate term is finding the carrier among the item's response carriers and the value on it, at a positive serial-search slope, and P is one operator per pointing. Note 78 §§4, 7.3: locate time over the displayed targets. Note 23 C3, the question C3 answers, frames the price as 'search cost growing with |M|' for a menu M of responses that can be made",
+     "source": "procedure/durations.py"
     }
    ],
    "search": {
@@ -225,32 +225,32 @@
   "A4": {
    "evaluations": {
     "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)": {
-     "value": "Separated from every ordered option by pick-set-or-ordered (rule 7(a)); listed because it is what runs now",
+     "value": "Separated from every ordered option by pick-set-or-ordered (435 inv_variadic steps it cannot decode); listed because it is what runs now",
      "finite": true
     },
-    "(H) a '*' list takes pairwise distinct carriers, length at most n_s: note 102's variadic clause": {
-     "value": "Decodes every step (no step repeats a carrier in a '*' list); build least rule 8 e 0.5. Each wider grammar's menu contains this one's and is strictly larger at the 44 types where (H) and (H*) differ, so C3's information is strictly greater there.",
+    "(H) a '*' list of pairwise distinct carriers, length at most n_s: the interim": {
+     "value": "Below (H*) at 44 types, 1,040 of the 1,086 bank contexts with a populated '*' port (per_option.py), and so below every wider option there; information rises strictly wherever the menu grows (C3(c), equal price)",
      "finite": true
     },
-    "(H*r) one carrier at most r times within a '*' list of length at most n_s, for r = 2 to 76": {
-     "value": "Decodes every step (no step repeats a carrier in a '*' list); build least rule 8 e 0.5. Each wider grammar's menu contains this one's and is strictly larger at the 44 types where (H) and (H*) differ, so C3's information is strictly greater there.",
+    "(H*r) (H), and one carrier at most r times within a '*' list of length at most n_s, for r = 2 to 76": {
+     "value": "Equal to (H*) wherever r >= n_s; above (H) exactly where (H*) is (a carrier twice is already more than (H) allows); below (H*) at a context where some list can hold a carrier more than r times; information rises strictly wherever the menu grows (C3(c), equal price)",
      "finite": true
     },
     "(H*) a '*' list may repeat carriers, length at most n_s": {
-     "value": "Decodes every step (no step repeats a carrier in a '*' list); build least rule 8 e 0.5. Each wider grammar's menu contains this one's and is strictly larger at the 44 types where (H) and (H*) differ, so C3's information is strictly greater there.",
+     "value": "Above (H) at 44 types, 1,040 contexts; below (H_D) at 44 types, 1,033 contexts; information rises strictly wherever the menu grows (C3(c), equal price)",
      "finite": true
     },
     "(H_D) a '*' list may repeat carriers, length at most the display's carriers of every sort": {
-     "value": "Decodes every step (no step repeats a carrier in a '*' list); build least rule 8 e 0.5. Each wider grammar's menu contains this one's and is strictly larger at the 44 types where (H) and (H*) differ, so C3's information is strictly greater there.",
+     "value": "Above (H*) at 44 types, 1,033 contexts; below (O_L) for every L beyond its length at every context with a populated '*' port; information rises strictly wherever the menu grows (C3(c), equal price)",
      "finite": true
     },
     "(O_L) a '*' list may repeat carriers, length at most L, for each L beyond H_D's": {
-     "value": "Decodes every step (no step repeats a carrier in a '*' list); build least rule 8 e 0.5. Its information rises strictly with L at every context with a populated '*' port; no L attains a maximum, and the limit (O) has an infinite menu.",
+     "value": "Above (H_D), and rising strictly with L at every context with a populated '*' port; no L attains a maximum, and the limit (O) has an infinite menu",
      "finite": true
     }
    },
-   "free_guarantee": "Every option decodes every step, refuses nothing beyond the shared 1.917, and keeps rule 8's build least e at 0.5 and the feasible templates",
-   "derivation": "See note 104 §4.3: under C3, with the price row's price the same under every reading,, information strictly increases along (H) ⊂ (H*r) ⊂ (H*) ⊂ (H_D) ⊂ (O_L) wherever the menu grows, and the grammar of '*' lists is infinite, so, as C3(a) says, there 'may have only a supremum without a size or price constraint'. Rule 9's N would be that constraint; grade 4 declares none. No option attains the objective's supremum. (S) is separated from the ordered options by pick-set-or-ordered; the first exit is for the comparison among the ordered options.",
+   "free_guarantee": "Every ordered option decodes every stored step and every sampled Θ step, refuses nothing beyond the 1.917 every law refuses, and keeps rule 8's build least e at 0.5 and the feasible templates",
+   "derivation": "Note 104 §5. (S) is separated from the ordered options by pick-set-or-ordered; the comparison here is among the ordered ones. With the price row's price the same under every option (as in §4), C3(c) gives information strictly increasing wherever the menu grows, and the options are nested: (H) ⊂ (H*r) ⊂ (H*) ⊂ (H_D) ⊂ (O_L). The grammar of '*' lists has no largest finite member, so, as C3(a) says, the objective 'may have only a supremum without a size or price constraint'. Rule 9's N would be that constraint, and grade 4 declares none. No ordered option attains the supremum: the first exit, read as covering an unattained supremum (note 104 §5).",
    "verdict": "infinite_or_tie",
    "unseparated": []
   }
