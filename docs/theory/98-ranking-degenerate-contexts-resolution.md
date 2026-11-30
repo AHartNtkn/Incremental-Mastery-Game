@@ -1,6 +1,6 @@
 # 98. Ranking evidence where every in-range response is correct
 
-**Status:** research (Claude, 2026-11-30); proposed rule, round 18 of its theory review (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Rounds 1–17 failed; their findings, in [reviews 1–32](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) (one file per review, numbered 1 to 32), are answered in the text where they are cited. Round 17: [review 31](../reviews/theory/98-ranking-degenerate-contexts-review-31.md) passed (its notes N1, N2 taken), [review 32](../reviews/theory/98-ranking-degenerate-contexts-review-32.md) failed on P1 (link (iii) read in rule 11's order: drag before e) and P2 (the cnt.choose anchor); this revision answers them. Round 16 failed on [review 29](../reviews/theory/98-ranking-degenerate-contexts-review-29.md) W1 and [review 30](../reviews/theory/98-ranking-degenerate-contexts-review-30.md) W1, W2 (the stored record does not yet refuse the two types; the stage that writes e), with its notes N1, N2 taken, answered. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); proposed rule, round 19 of its theory review (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Rounds 1–18 failed; their findings, in [reviews 1–33](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) (one file per review, numbered 1 to 33), are answered in the text where they are cited. Round 18 failed on [review 33](../reviews/theory/98-ranking-degenerate-contexts-review-33.md) Z1 (the anchor read by the check, not the item's verdict) and Z2 (the record file's history); this revision answers them. Round 17: [review 31](../reviews/theory/98-ranking-degenerate-contexts-review-31.md) passed (its notes N1, N2 taken), [review 32](../reviews/theory/98-ranking-degenerate-contexts-review-32.md) failed on P1 (link (iii) read in rule 11's order: drag before e) and P2 (the cnt.choose anchor), answered. Round 16 failed on [review 29](../reviews/theory/98-ranking-degenerate-contexts-review-29.md) W1 and [review 30](../reviews/theory/98-ranking-degenerate-contexts-review-30.md) W1, W2 (the stored record does not yet refuse the two types; the stage that writes e), with its notes N1, N2 taken, answered. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 78 rule 4 ranks a template, for rule 11's "largest
 minimum of e over required contexts", under a blind responder uniform on
@@ -63,11 +63,13 @@ later step reads the product at every bank commit follows from the
 routes themselves: `choose_checked` always runs `compare(n)`, and in
 `OtherRectangle.solve` every `pick_side` is followed by `test.divides` or
 `divide`, which read K (review 26, QQ1). The anchor `anchor-cnt.choose`
-is the exception: its only step s1 gives 33 and nothing reads it, so by
-the item's verdict it would accept every value of R_T there on its one
-binding and meet condition (a) (review 32, P2). It is not an instance
-today only because the type is refused and a refused type is not
-ranked; if the obstruction is lifted, the anchor is evaluated under §5. That
+is the exception: its only step s1 gives 33 and nothing reads it (review
+32, P2). The check accepts every value there, but the item's verdict
+does not: an act that is production-correct but on no alive method is
+wrong (note 69 §4 rule 2), and the anchor's one stored method has
+s1 = 33, so the item accepts 33 only. Item and check disagree there too,
+the obstruction of note 91 §2, and the anchor is no instance of the
+exception (review 33, Z1). That
 record is not yet written (grade 4's `translation.json` has no `refused`
 entry at 8da3344f); the argument above does not rest on it, since either
 outcome of the measurement leaves no context accepting every value of R_T.
@@ -232,7 +234,7 @@ discounts; that is the override for which it is set aside. And
 switch by §1's two branches: either one value is correct by the item's
 verdict and the field ranks above 0, or the type is an obstruction that
 `record.py` (at 2927084) refuses, and a refused type is not ranked. The
-stored record (53b6114d, and `translation.json` unchanged through 8da3344f; review 31, N2) predates
+stored record (53b6114d; `translation.json` changed at effa5120, but the rows read here are the same through 8da3344f; reviews 31 N2, 33 Z2) predates
 that and still ranks both fields at 0; on it option 3 would switch them too,
 which is why the record is read by the item's verdict here (reviews 25
 N1, 28 N1, 29 W1).
