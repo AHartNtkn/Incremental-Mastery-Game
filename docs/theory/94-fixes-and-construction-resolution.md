@@ -1,6 +1,6 @@
 # 94. How a fix is made and when to construct (note 92 C9, C3)
 
-**Status:** §2 (C3): review 3 passed; its result keeps the status quo (inspection), so nothing changes in practice. §1 (C9): M7 measured; F3 decided against at the measured point, F0 stands (pending review). (Claude, 2026-11-30); A4 reached for both decisions, neither separated by derivation alone. C3 is applied to M8's measurements in §2: no construction is decided. The status quo of inspection stands until each kind's per-use cost and a sourced remaining artefact count are measured, and for the partly decidable kinds (M8b) a new construction for choice-untraced and step-omitted is decided against on the remaining work. Their unknowns are properties of this project's own process, which no outside researcher can supply, so each is an A2 exit: measurements M7 and M8 are commissioned, and each decision is applied by its cut below when they report. No ask is sent. Governs: docs/workflow-correction.md W5, W6; review procedure.
+**Status:** §2 (C3): review 3 passed; its result keeps the status quo (inspection), so nothing changes in practice. §1 (C9): M7 measured; content: F0 stands; theory not separated, waiting on M7b and M9 (review 4). (Claude, 2026-11-30); A4 reached for both decisions, neither separated by derivation alone. C3 is applied to M8's measurements in §2: no construction is decided. The status quo of inspection stands until each kind's per-use cost and a sourced remaining artefact count are measured, and for the partly decidable kinds (M8b) a new construction for choice-untraced and step-omitted is decided against on the remaining work. Their unknowns are properties of this project's own process, which no outside researcher can supply, so each is an A2 exit: measurements M7 and M8 are commissioned, and each decision is applied by its cut below when they report. No ask is sent. Governs: docs/workflow-correction.md W5, W6; review procedure.
 
 2026-11-30. Claude's research. Procedure only. Decisions C9 and C3 of
 [note 92](92-coordination-research-program-resolution.md), on the
@@ -116,12 +116,46 @@ that favours F3 most (highest d_f, lowest t_d and λ_d):
 | content point (0.11, 0.03, 0.33) | 20.2 | 0.207 | F0 better on both |
 | content best corner (0.22, 0.017, 0.33) | 18.1 | 0.183 | F0 faster |
 
-**C9's F3 is decided against at the measured point: F0 stands.** A diff
-check is cheap, but it catches few fix-made defects. Its non-defect
-findings, about one per three checks, each prompt a fix, and those fixes
-make defects at rate ι. So the diff loop costs more time than the full
-rounds it saves, everywhere in the measured box. F1 and F2 stay
-unmeasured (§1), and F0 stands for them too.
+**Against I1 and across d (review 4).** Comparing time and accepted
+defects at d = 0.9 alone is not enough. M7 shows that reviews miss more
+than that (below): capture–recapture on M7's matched and unmatched
+defects gives d ≈ 0.5. So I1 = P(no defect accepted) / (t_p + review
+and fix time) is compared with E[D₀] = 4.5/d (`n94-c9.py --i1 <d> <t_p>
+<λ_d> <t_d/t_r> <d_f>…`):
+
+- **Content: F0 stands.** At content's most F3-favourable corner (d_f =
+  0.22, t_d/t_r = 0.017, λ_d = 0.33), F0 has the higher I1 at d = 0.5 and
+  d = 0.9, for t_p = 3 and 30.
+- **Theory: not separated.** At theory's most F3-favourable corner
+  (t_d/t_r = 0.09, λ_d = 0.32), F3 overtakes F0 once d_f passes a cut.
+  The cut falls as d falls and as t_p grows:
+  - at d = 0.9 it is about 0.41;
+  - at d = 0.7 it is 0.33 to 0.41;
+  - at d = 0.5 it is 0.30 (t_p = 3), 0.28 (t_p = 10) and below 0.26
+    (t_p = 30);
+  - at d = 0.4 it is 0.28 (t_p = 3).
+- The measured d_f is 0.15 [0.06, 0.30] once the findings that later
+  text may have prompted are left out, and 0.25 [0.13, 0.41] with them.
+  Both intervals straddle the cut where d is low. The unknowns are
+  theory's d_f and d.
+
+**Why still no ask.** Both unknowns are properties of this project's
+reviews and checks. Two measurements narrow them:
+
+- **M7b.** A blind check of the 12 theory windows with fix-made defects
+  that M7 did not sample, by a thread that has not seen the record or
+  M7's matching. This narrows d_f.
+- **M9.** The detection d of full reviews by capture–recapture between
+  the record and M7, per class, with its interval.
+
+Theory's C9 is applied when they report: F3 is adopted if d_f's
+interval lies above the cut at d's interval, and F0 stands if it lies
+below. Until then, F0 stands.
+
+**Also from M7.** At d ≈ 0.5, the model accepts a defective theory note
+about four times in five (P correct ≈ 0.19 under either option).
+Raising detection may matter more than how fixes are made. That bears
+on C2 (what gets reviewed, and how), which is opened next.
 
 **What M7 found besides.** The blind checks found 24 defects that no
 review on the record ever found, 17 in theory notes and 7 in content.
@@ -129,7 +163,7 @@ Two content defects are still present at HEAD (W01-F2 and W11-F1:
 generators exclude part of the declared box). Full reviews therefore
 miss more than the d ≈ 0.9 of note 92 §4.2 suggests. That estimate counts
 only defects some review eventually found. Note 92 §4.2 is rechecked at
-lower d in that note.
+lower d in that note (C1 holds).
 
 **Application.** When M7 reports, run `n94-c9.py <d_f> <t_d/t_r>
 <λ_d>` with the measured values. F3 is adopted, by a decision entry

@@ -4,12 +4,15 @@ time t_d with detection d_f, until a diff check is clean, then the full review a
 of t_r. Prints F0's time and accepted defects, and for each d_f the t_d/t_r at which F3's expected time
 equals F0's (the time cut), with F3's accepted defects there. With M7's values, run
     n94-c9.py <d_f> <t_d/t_r> <lambda_d>
-to get both options' time and accepted defects at the measured point (note 94 §1, Application)."""
+to get both options' time and accepted defects at the measured point (note 94 §1, Application).
+    n94-c9.py --i1 <d> <t_p> <lambda_d> <t_d/t_r> <d_f> [<d_f> ...]
+prints I1 = P(no defect accepted) / (t_p + review and fix time) for F0 and F3 with E[D0] = 4.5/d (note 92
+§4.2's d*E[D0] = 4.5), and so the d_f at which F3 overtakes F0 (review 4 of note 94)."""
 import sys
 import numpy as np
 def run(policy, td=0.3, df=0.9, lamd=None, d=0.9, lam=0.5, iota=0.55, D0=5.0, tf=0.3, N=60000, seed=1):
     if lamd is None: lamd=lam*td                # a diff check's non-defect findings; M7 measures it
-    rng=np.random.default_rng(seed); T=0.0; A=0
+    rng=np.random.default_rng(seed); T=0.0; A=0; C=0
     for _ in range(N):
         D=rng.poisson(D0); t=0.0
         for _r in range(200):
@@ -22,8 +25,17 @@ def run(policy, td=0.3, df=0.9, lamd=None, d=0.9, lam=0.5, iota=0.55, D0=5.0, tf
                     if g+m==0: break
                     new-=g; t+=tf*(g+m); new+=rng.binomial(g+m,iota)
             D+=new
-        T+=t; A+=D
+        T+=t; A+=D; C+=(D==0)
+    run.correct=C/N
     return T/N, A/N
+if '--i1' in sys.argv:
+    v=[float(x) for x in sys.argv[sys.argv.index('--i1')+1:]]; d,tp,ld,td=v[:4]
+    t0,_=run('F0',d=d,D0=4.5/d); c0=run.correct; i0=c0/(tp+t0)
+    print(f"d {d}, t_p {tp}: F0 I1 {i0:.4f} (P correct {c0:.3f}, time {t0:.2f})")
+    for df in v[4:]:
+        t3,_=run('F3',d=d,D0=4.5/d,td=td,df=df,lamd=ld); c3=run.correct; i3=c3/(tp+t3)
+        print(f"  F3 d_f {df}: I1 {i3:.4f} (P correct {c3:.3f}, time {t3:.2f}) -> {'F3' if i3>i0 else 'F0'}")
+    sys.exit()
 f0,a0=run('F0'); print(f"F0: time {f0:.2f} t_r, defects accepted {a0:.3f}")
 if len(sys.argv)==4:
     df,td,ld=map(float,sys.argv[1:]); t,a=run('F3',td=td,df=df,lamd=ld)
