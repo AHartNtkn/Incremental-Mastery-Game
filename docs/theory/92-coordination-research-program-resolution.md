@@ -163,7 +163,7 @@ measurement M1 that separates λ from ι comes first.
 | M2 | t_p, t_r and t_f for each artefact kind (theory note, trace bank, tool change) | The time terms of I1 | Session event times of the producing and reviewing threads, and commit times | Theory-note t_r and t_f measured above; t_p and the other kinds open |
 | M3 | I4: the time an accepted defect costs later, and how often a later stage finds one | The value of a defect against review time in I1 | Defects found after a pass (79 review 10; 88 reviews 6, 9, 11; others in later reviews and logs), traced to the time spent redoing the artefact and the work built on it | Measured at 2c5d65e6: [`92-measurements/m3-links.csv`](92-measurements/m3-links.csv) and `m1.py` (§4.2) |
 | M5 | For each defect of M1: its kind (the governing rule it violates), whether the same kind recurred in later artefacts, and for each fix-introduced defect the kind of fix that made it (a patch to text, a rederivation, a recomputation by a tool; by the author or by another thread) | The inputs of C3 (recurrence by kind) and C9 (ι by kind of fix) | Read with each M1 row and its fix commit | Measured at 5fbd4795: [`92-measurements/m5-kinds.csv`](92-measurements/m5-kinds.csv), `python3 docs/theory/92-measurements/m5.py` |
-| M6 | For each tool defect: the commit and author of the hunk its fix changed (by blame at the fix's parent), and for each tool-file change, whether its author was the tool's builder; defects per change by who made it | The quality term of C4 (M1's last-commit attribution cannot see other threads' defects, review 1 F2) | `git blame` of each fixed hunk at the fix's parent; changes per author class from M4 | To be measured |
+| M6 | For each tool defect: the commit and author of the hunk its fix changed (by blame at the fix's parent), and for each tool-file change, whether its author was the tool's builder; defects per change by who made it | The quality term of C4 (M1's last-commit attribution cannot see other threads' defects, review 1 F2) | `git blame` of each fixed hunk at the fix's parent; changes per author class from M4 | Measured at 54b354a6: [`92-measurements/m6-blame.csv`](92-measurements/m6-blame.csv), `python3 docs/theory/92-measurements/m6.py` (§4.3) |
 | M7 | A blinded retrospective check of sampled fix diffs: its time t_d against t_r, its detection d_f of the record's fix-made defects, its non-defect findings | The unknowns of C9's F3 ([note 94](94-fixes-and-construction-resolution.md) §1) | Note 94 §1's protocol | To be measured |
 | M8 | For each recurring kind: whether a function can decide it (note 56), its cost per occurrence c_k, and the cost C_k of a construction that removes it | The unknowns of C3 (note 94 §2) | Note 94 §2's protocol | To be measured |
 | M4 | How often two threads changed the same file in the same hour, and how long work waited on another tool's builder | The inputs of C4 | `git log` per file; thread messages asking a builder for a change, and the time to the change | Measured at ce0885c7: [`92-measurements/m4-waits.json`](92-measurements/m4-waits.json), summary printed by `python3 docs/theory/92-measurements/m4.py` |
@@ -340,7 +340,7 @@ recurrence of defect kinds), and their inputs are measurement M5.
   decisions.md 29, CLAUDE.md 8, kernel.json 3, and three tool files
   (`game/src/core/coin-schedule.ts` and two of its tests, in one merge,
   0233dae8), all under the status quo.
-- **Quality: not measured.** M1 attributes each tool defect to the last
+- **Quality.** First given wrongly, then measured by M6. M1 attributes each tool defect to the last
   commit before the review that found it, which is almost always the
   builder's own, because a builder asks for review after its change: the
   60 attributed tool defects come from 25 commits, 24 of them builders',
@@ -352,18 +352,26 @@ recurrence of defect kinds), and their inputs are measurement M5.
   [review 1](../reviews/theory/92-coordination-research-program-review-1.md),
   F2). Measurement M6 (§2.4) attributes each defect by the authorship of
   the hunk its fix changed.
+  M6 (at 54b354a6) assigns each defect by blame, at the fix's parent, of the lines the fix changed.
+  It blames 59 of the 61 tool defects. Builders made 44.6 defects over 409 tool-file changes:
+  0.109 per change, one-sided 95% upper bound 0.141. Other threads made 0.63 defects over 45
+  changes: 0.014 per change, upper bound 0.105. A further 13.8 defects are in code from before
+  owners.json, so they have no class. On this record, other threads' changes were not more
+  defective than builders'.
 
 The exclusive builder costs measured waiting, including a single point
 of failure that held work for 70 hours. Hand-resolved conflicts on tool
 files occurred under the status quo too, so they do not separate the
-options. The quality term is open, so A4's second exit does not cover
-C4: the derivation does not decide it. Because the choice relaxes a
+options. M6 now shows no quality cost on the record, but the record's
+other-thread changes were made with the builder's leave or within a
+narrow brief, so they may be easier than what open editing brings. Because the choice relaxes a
 control, it was put to Anthony, who adopted open editing (decision
 2026-11-30 "Any thread may change a tool (note 92 C4)"); that adoption,
-not this derivation, is what the decision rests on. M6 supplies the
-quality term: if other threads' defects per change exceed builders' by
-more than the waiting it saves is worth under I1, C4 is reopened as an
-ask with that comparison as its unknown.
+not this derivation, is what the decision rests on. `m6.py` rerun
+on later history supplies the quality term under open editing: if other
+threads' defects per change exceed builders' by more than the waiting it
+saves is worth under I1, C4 is reopened as an ask with that comparison
+as its unknown.
 
 ## 5. Status
 
@@ -372,7 +380,7 @@ ask with that comparison as its unknown.
 | C1 when a review stops | I1, I3, M1, M3 | none (separated) | Status quo stands: re-review until clean is best at the measured point (§4.2) |
 | C2 what gets reviewed | C1, rule 3 reading | — | After C1 |
 | C3 construction against inspection | M5, M8 | none (the unknowns are this project's own costs) | A4 in [note 94](94-fixes-and-construction-resolution.md) §2: not separated; applied by its rule when M8 reports |
-| C4 who may change a tool | M4, M6 | — (quality term open) | Adopted by Anthony 2026-11-30 ("Any thread may change a tool (note 92 C4)"); the derivation's quality claim withdrawn after review 1 F2; reopened if M6 shows other threads' changes worse |
+| C4 who may change a tool | M4, M6 | — (quality term open) | Adopted by Anthony 2026-11-30 ("Any thread may change a tool (note 92 C4)"); M1's quality claim withdrawn after review 1 F2; M6 finds other threads' changes no more defective on the record; reopened if `m6.py` on later history shows them worse |
 | C5 what one thread holds | C4, M4 | — | After C4 |
 | C6 how a long stage runs | I1, I2 | none (separated) | Decided by [note 93](93-long-stage-runs-resolution.md); R1 and R2 on main (review 21, 3e1b8a42); grade 4's certify wrap pending |
 | C7 what a change must carry | C1, M3 | — | After C1 |
