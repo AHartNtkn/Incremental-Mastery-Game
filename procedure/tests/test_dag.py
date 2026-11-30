@@ -17,7 +17,7 @@ def st(sig, rule, ins, kind="op", after=()):
 
 
 def item(fam, *methods):
-    return {"family": fam, "layout_id": "L", "prompt_sentences": 1, "cap": {"kept": 9, "refused_per_site": 0, "undo": {"lesson": 0, "guide": 0, "test": 0}, "kept_at_commit": True}, "budget": 9, "feedback": {"lesson": "No."},
+    return {"family": fam, "layout_id": "L", "prompt_sentences": 1, "cap": {"kept": 9, "refused_per_site": 0, "undo": {"lesson": 0, "guide": 0, "test": 0}, "kept_at_commit": True, "done_after_act": True}, "budget": 9, "feedback": {"lesson": "No."},
             "methods": [{"method": f"m{k}", "steps": m} for k, m in enumerate(methods)], "script": []}
 
 
@@ -129,9 +129,9 @@ class Build(unittest.TestCase):
         items = {"pa": item("FA", A)}
         tab = durations.table({"items": items}, {"box": {"commit:entry": [1, 2], "sentences": [0.5, 0.5], "extra_options": [0, 0]}, "speed": [1, 1]})
         d = dag.build({"items": items}, SPLIT, P, None, tab, "fx")
-        self.assertEqual(d["nodes"][0]["minutes"], {"lesson": 5 + 3 * 4.5, "review": 4.5})
+        self.assertEqual(d["nodes"][0]["minutes"], {"lesson": 6 + 3 * 4.5, "review": 4.5})
         # a scored item: two commits (a, base ans) at 2 each and the prompt line; the practice item: a kept and
-        # the ending refusal at ans with its feedback line (5); a review
+        # the ending refusal at ans with its feedback line, a failed Done line after each act (6); a review
         # is paid even when submitted empty, so its L is the prompt line alone (durations review 2)
 
 

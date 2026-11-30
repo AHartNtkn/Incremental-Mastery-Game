@@ -48,9 +48,8 @@ of durations). An item is priced in each mode the game runs it in (game/src/ui/C
   walk    the guided walk of the script (the worked example; "Show me how" after a miss): the directed
           commits, and at each script step up to cap.refused_per_site refused moves, priced at the dearest
           move offered there, with the guide's goal and direction lines.
-When the item publishes cap.tries_per_site (theory 110: every commit, accepted or refused, is a try at
-its site, and undo gives none back), each mode's maximum is also bounded by that many tries at every
-site, and the smaller bound is taken.
+A practice item's Done fails while the item is incomplete; the session offers it again only after an
+act (theory 110 §3: cap.done_after_act), so each act may be followed by one failed Done and its line.
 An item is refused when the session bounds no undo (cap.undo per mode), when a test's cap is not
 enforced at commit, when no per-site bound is published, when a method can never complete (a cycle in
 its deps and after), or when its script does not name its steps (script[].key): note 44 gives no finite
@@ -167,9 +166,9 @@ def item_row(iid, it, box):
         raise DurationsError(f"{iid}: no compiled method with steps")
     cap = it.get("cap") or {}
     per, undo, budget = cap.get("refused_per_site"), cap.get("undo"), it.get("budget", cap.get("kept"))
-    T = cap.get("tries_per_site")   # theory 110: every commit is a try at its site, undo gives none back
-    if T is not None and not (isinstance(T, int) and T >= 1):
-        raise DurationsError(f"{iid}: cap.tries_per_site is {T!r}, not a whole number of tries")
+    if cap.get("done_after_act") is not True:
+        raise DurationsError(f"{iid}: a practice item's Done can fail without end: the session offers it again with no "
+                             f"act in between (cap.done_after_act is {cap.get('done_after_act')!r}; theory 110 §3)")
     if not isinstance(per, int) or per < 0:
         raise DurationsError(f"{iid}: the engine enforces no bound on refusals at a commit site (cap.refused_per_site is "
                              f"{per!r}), so its longest lesson is unbounded and note 44 gives no finite tau or H")
@@ -196,21 +195,17 @@ def item_row(iid, it, box):
     shortest = min(sum(clo[x] for x in sigs) for sigs, _ in ms)
 
     # practice item (lesson mode)
-    r = {x: chi[x] + sh * fb_l for x in steps}
-    exact = _lesson_max(ms, chi, r, per) if not undo["lesson"] else None
+    cl = {x: chi[x] + sh for x in steps}                      # an act, then possibly a failed Done's line
+    r = {x: cl[x] + sh * fb_l for x in steps}
+    exact = _lesson_max(ms, cl, r, per) if not undo["lesson"] else None
     if exact is None:   # undo can open other branches: every site of the item, each at its per-site bound
-        exact = (max(sum(chi[x] for x in sigs) for sigs, _ in ms) + per * sum(r.values()) + max(r.values())
-                 + undo["lesson"] * (uh + cmax))
-        if T is not None:   # every commit at a site is one of its T tries, wherever undo leads
-            exact = min(exact, T * sum(r.values()) + undo["lesson"] * uh)
+        exact = (max(sum(cl[x] for x in sigs) for sigs, _ in ms) + per * sum(r.values()) + max(r.values())
+                 + undo["lesson"] * (uh + sh + max(cl.values())))
     lesson = [shortest + sl * prompt, exact + sh * prompt]
 
     # scored item (test mode): commits right or wrong, at most `budget` kept, all within one method's steps
     t_hi = max(sum(sorted((chi[x] for x in sigs), reverse=True)[:budget]) for sigs, _ in ms)
     t_hi += budget * sh * fb_t + undo["test"] * (uh + cmax + sh * fb_t)
-    if T is not None:       # at most T tries a site, and budget + undos commits in all
-        tries = sorted((chi[x] + sh * fb_t for x in steps for _ in range(T)), reverse=True)
-        t_hi = min(t_hi, sum(tries[:budget + undo["test"]]) + undo["test"] * uh)
     test = [shortest + sl * prompt, t_hi + sh * prompt]
     test_any = sl * prompt                                   # Done is offered before any commit
 
@@ -223,7 +218,7 @@ def item_row(iid, it, box):
         if not all(x.get("key") in key for x in script):
             raise DurationsError(f"{iid}: the script does not name its steps (script[].key), so the guided walk's moves "
                                  f"cannot be priced (review 2 of durations, D3)")
-        done, lo, ends, run, step_max = frozenset(), 0.0, [], 0.0, []
+        done, lo, ends, run = frozenset(), 0.0, [], 0.0
         for j, x in enumerate(script):
             d = key[x["key"]]
             en = _enabled(ms, done)
@@ -232,15 +227,12 @@ def item_row(iid, it, box):
             wrong = [chi[y] for y in en if y != d or (steps[y].get("responses") or 2) > 1]
             msg = sh * (1 + _lines(x.get("goal")) + _lines(x.get("direction")))
             rmax = (max(wrong) + msg) if wrong else 0.0
-            step_max.append(max(rmax, chi[d]))
             ends.append(run + (per + 1) * rmax if wrong else float("-inf"))   # the walk ended at step j
             run += chi[d] + per * rmax
             lo += clo[d]
             done |= {d}
         lines = prompt + sum(_lines(x.get("goal")) + _lines(x.get("direction")) for x in script)
         hi = max([run] + ends) + undo["guide"] * (uh + max(chi[key[x["key"]]] for x in script))
-        if T is not None:   # T tries at each script step's site, the directed commit among them
-            hi = min(hi, sum(T * t for t in step_max) + undo["guide"] * uh)
         walk = [lo + sl * lines, hi + sh * lines]
     return {"walk": walk, "lesson": lesson, "test": test, "test_any": [test_any, test_any]}
 

@@ -19,7 +19,7 @@ def st(sig, mode="entry", deps=(), after=(), key=None, responses=3):
 def it(*methods, per=1, undo=(0, 0, 0), script=(), fb="No.", prompt=1, budget=2, at_commit=True):
     return {"methods": [{"method": f"m{i}", "steps": m} for i, m in enumerate(methods)], "budget": budget,
             "cap": {"kept": budget, "refused_per_site": per, "undo": dict(zip(("lesson", "guide", "test"), undo)),
-                    "kept_at_commit": at_commit},
+                    "kept_at_commit": at_commit, "done_after_act": True},
             "prompt_sentences": prompt, "script": list(script), "feedback": {"lesson": fb, "test": None}}
 
 
@@ -32,13 +32,14 @@ class Durations(unittest.TestCase):
         r = item_row("q", it(S), BOX)
         self.assertAlmostEqual(r["lesson"][0], 0.1 + 0.1 + 0.05)
         # s1 kept (0.5), one refusal at s1 and one at s2 (0.5 + 0.2 feedback each), and the ending one at s2
-        self.assertAlmostEqual(r["lesson"][1], 0.5 + 3 * 0.7 + 0.2)
+        # and each of those 4 acts may be followed by a failed Done's line (theory 110 §3)
+        self.assertAlmostEqual(r["lesson"][1], 0.5 + 3 * 0.7 + 0.2 + 4 * 0.2)
 
     def test_no_item_total_and_other_methods_sites(self):
         b = [st("s1"), st("s3", mode="drag", deps=["s1"])]
         r = item_row("q", it(S, b), BOX)
         # after s1 both methods are alive: s2 and s3 are offered; one refusal at each of s1, s2, s3, one more ends
-        self.assertAlmostEqual(r["lesson"][1], 0.5 + 0.7 + 0.7 + 0.6 + 0.7 + 0.2)
+        self.assertAlmostEqual(r["lesson"][1], 0.5 + 0.7 + 0.7 + 0.6 + 0.7 + 0.2 + 5 * 0.2)
 
     def test_dependencies_per_method(self):
         ms = _methods("q", it([st("a1"), st("a2", deps=["a1"])], [st("a2"), st("b1", deps=["a2"])]))
@@ -67,23 +68,13 @@ class Durations(unittest.TestCase):
 
     def test_undo_bound(self):
         r = item_row("q", it(S, undo=(1, 0, 0)), BOX)
-        self.assertAlmostEqual(r["lesson"][1], 1.0 + 1.4 + 0.7 + (0.03 + 0.5) + 0.2)
-
-    def test_tries_per_site(self):
-        # theory 110: every commit is a try, three a site, undo gives none back; with many undos the tries bind
-        q = it(S, per=2, undo=(10, 0, 10)); q["cap"]["tries_per_site"] = 3
-        r = item_row("q", q, BOX)
-        self.assertAlmostEqual(r["lesson"][1], 3 * (0.7 + 0.7) + 10 * 0.03 + 0.2)
-        self.assertAlmostEqual(r["test"][1], 6 * 0.5 + 10 * 0.03 + 0.2)          # 2 sites x 3 tries, all within 2 + 10
-        q["cap"]["tries_per_site"] = 0
-        with self.assertRaises(DurationsError):
-            item_row("q", q, BOX)
+        self.assertAlmostEqual(r["lesson"][1], 1.4 + 1.8 + 0.9 + (0.03 + 0.2 + 0.7) + 0.2)
 
     def test_lesson_and_review(self):
         tab = table({"items": {"p": it(S, script=SCRIPT)}}, {"box": BOX, "speed": [1, 2]})
         m = node_minutes(["p"], tab)
         self.assertAlmostEqual(m["lesson"]["L"], 0.35 + 0.25 + 2 * 0.25)
-        self.assertAlmostEqual(m["lesson"]["tau"], 2 * (3.6 + 2.8 + 3 * 1.2))
+        self.assertAlmostEqual(m["lesson"]["tau"], 2 * (3.6 + 3.6 + 3 * 1.2))
         self.assertAlmostEqual(m["lesson"]["H"], m["lesson"]["tau"] + 2 * 3.6)   # a miss adds "Show me how"
         self.assertAlmostEqual(m["review"]["L"], 0.05)
         self.assertAlmostEqual(m["review"]["tau"], 2 * (1.2 + 3.6))

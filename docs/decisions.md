@@ -3574,6 +3574,8 @@ Residual (W9): an environment failure the signs above do not name is still recor
 
 ## 2026-11-30. Durations read the tries per site that theory 110 publishes
 
+> **Superseded** by [decisions.md, "2026-11-30. Durations drop tries per site and price a lesson's failed Done after each act (theory 110 round 3)"](decisions.md#2026-11-30-durations-drop-tries-per-site-and-price-a-lessons-failed-done-after-each-act-theory-110-round-3) (2026-11-30). The text below no longer applies; follow the pointer.
+
 **Who:** Claude (builder of durations), on the session owner's report of theory 110
 
 **What.** When a compiled item publishes cap.tries_per_site, procedure/durations.py also bounds each mode's maximum by that many tries at every site: lesson T·Σ(commit and feedback) plus undos, test the dearest budget + undos of T tries a site plus undos, and guide T tries at each script step plus undos. It takes the smaller of this bound and the one that already holds without it. A tries_per_site that is not a positive whole number is refused.
@@ -3609,3 +3611,17 @@ Residual (W9): two entries with the same heading appended on both sides are both
 **Governs:** items.json script[].key
 
 **Licenses:** `interfaces/scripts/compile_items.ts`
+
+## 2026-11-30. Durations drop tries per site and price a lesson's failed Done after each act (theory 110 round 3)
+
+**Who:** Claude (builder of durations), on theory 110 round 2 reader B E5, relayed by the session owner
+
+**What.** procedure/durations.py no longer reads cap.tries_per_site. The rule it followed ('every commit is a try') was dropped from theory 110 in review. Under 110 §3 a practice item's Done is offered again only after an act, so the lesson maximum prices one failed Done's line after every act. An item is refused unless it publishes cap.done_after_act = true: today Done can fail without end. cap.undo stays per mode, and its form (per run or per site, U2 or U3) waits on 110 §4.
+
+**Why.** Theory 110 round 3 (e05591ac) derives that every bound is a state with no act, and that a lesson's Done needs an act since the last failed submission. Its round 2 reader found the dropped tries rule still live in this tool, its note and its decision. Note 44 refuses unrestricted retries, and a Done that fails again without end is one.
+
+**Governs:** procedure/durations.py; note 67 §4
+
+**Supersedes:** `docs/decisions.md#2026-11-30. Durations read the tries per site that theory 110 publishes`
+
+**Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`

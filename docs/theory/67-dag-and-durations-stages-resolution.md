@@ -298,10 +298,11 @@ and `after`, as `compile.ts` does.
   priced at the dearest move offered there, with the guide's lines. One more
   refusal ends the walk.
 
-When an item publishes `cap.tries_per_site` (theory 110: every commit,
-accepted or refused, is a try at its site, and undo gives none back), each
-mode's maximum is also bounded by that many tries at every site. Under
-undo, that bound is usually the smaller one, and the smaller is taken.
+In a practice item, Done fails while the item is incomplete ("Have another
+look"). The session offers it again only after an act (theory 110 §3,
+published as `cap.done_after_act`). So each act may be followed by one
+failed Done and its line, and the lesson maximum prices that line with
+every act.
 
 The shortest payable execution is one method's commits with no refusal,
 plus the lines the mode displays. A scored item can be submitted before any
@@ -314,6 +315,8 @@ an item with no payable execution has no L):
 - an item that publishes no undo bound per mode (`cap.undo`). Undo is free
   in every mode, so commit, undo and commit again repeats without end;
 - an item whose test cap is not enforced at commit (`cap.kept_at_commit`);
+- an item whose practice Done can fail again with no act in between
+  (`cap.done_after_act`);
 - an item with a method whose `deps` and `after` form a cycle;
 - an item whose script does not name its steps (`script[].key`).
 
