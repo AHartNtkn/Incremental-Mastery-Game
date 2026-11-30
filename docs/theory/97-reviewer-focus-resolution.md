@@ -159,11 +159,15 @@ commissioned (reviews 3 to 6).**
   band of about −0.09 to 0.10 at true ρ = 0 (review 6), which spans the
   range where power falls from 0.77 to 0.36.
 - **The spend is derivable, and it does not pay on any sourced horizon.**
-  At the assumed effect, about 60 t_r of review per theory note, and
-  about 1,160 reads, the test breaks even only after about 130 future
-  theory notes (review 6). That assumes the effect is real, and at
-  2,800 reads it needs several times more. No source gives the number
-  of future theory notes, and the effect itself is uncertain.
+  In the I3 model, a theory note takes about 60 t_r of review under GG
+  (19.7 rounds at r = 2). The record has 4.7 rounds per note (84 theory
+  rounds over 18 notes), so the model's figure is the generous one for
+  the test. At the assumed effect, the test saves about 9.4 t_r per note
+  at t_p = 3 and about 13.4 t_r at t_p = 30. The 2,800 reads then break
+  even only after about 210 to 310 future theory notes (reviews 7 and 8).
+  That holds only if the effect is real, and with the record's shorter
+  reviews it takes longer. No source gives that many future theory
+  notes: 18 have been reviewed so far.
 - So, by the same reasoning as A6's exit, M10″ is not commissioned, and
   GG stands.
 
