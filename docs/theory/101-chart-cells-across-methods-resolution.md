@@ -1,6 +1,6 @@
 # 101. Chart cells across an instance's methods
 
-**Status:** research (Claude, item compiler thread, 2026-11-30); round 6, awaiting review. Rounds 1–5 (reviews 1–8; review 8 read round 4) failed it. Round 6 (§7): cells by Rule C″; keys per family, the instance's where they weakly dominate today's at every instance over Θ, today's elsewhere. Where the two keyings are mixed (4 families on the bank) the comparison stays open on the family's draw over Θ. Governs: a product's cell and key in a chart family when an instance has more than one worked solution (note 79 §2.2); interfaces/src/engine/compile.ts chart placement; interfaces/scripts/compile_items.ts; grade 4 procedure/tools/chart.py (`place_of`, `Tally`) and its callers in certify.py and prove.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, item compiler thread, 2026-11-30); round 7, awaiting review. Rounds 1–6 (reviews 1–9) failed it. Round 7 (§7): cells by Rule C″; keys per family by Rule K, which takes instance keys only where they dominate under both readings of the locate term L. The reading of L is open (round 6's reading of note 80 is withdrawn). Four families stay on trace keys and are recorded as open: `mul_then_add` on its draw over Θ, and `closest_left`, `estimate_total` and `rect_perimeter_units` on the reading of L. Governs: a product's cell and key in a chart family when an instance has more than one worked solution (note 79 §2.2); interfaces/src/engine/compile.ts chart placement; interfaces/scripts/compile_items.ts; grade 4 procedure/tools/chart.py (`place_of`, `Tally`) and its callers in certify.py and prove.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 79 §2.2 keys each chart product by (column, production, its ordinal among
 that production's products in the column), and gives each (column, row) "the maximum over the
@@ -85,13 +85,13 @@ Round 2's appeal to "the adopted count" is withdrawn (reviews 3 W1, 4 G1). That 
 text in the same way as the sentences above. Nothing in note 79 or note 15 §7.18 prices the number
 of cells.
 
-**What the binding objective gives (the destination term: §7).** The course is planned in study minutes (note 15 §7.6
+**What the binding objective gives where L prices the cells (the reading is open: §7).** The course is planned in study minutes (note 15 §7.6
 Proposition 8; note 44, the durations stage). Note 81 §1 uses the same objective to price what rule
 11 left unpriced. A commit whose gesture targets its cell has the player locate that cell among the
 cells drawn. That gesture is a tile dropped on the cell (tile-to-cell), a value dragged into it
-(slot-fill), or a cell typed into (an entry template). `durations.json` has no numeric entry for
-that search (note 78 review 2 M4; review 5 H1), but §7 shows that the model note 80 adopted prices it
-at the declared positive slope, so only the slope's sign enters below. With today's keys and rows:
+(slot-fill), or a cell typed into (an entry template). Note 78 §2 names this term, L, "the time to locate the destination". `durations.json` has no entry
+for it (note 78 review 2 M4; review 5 H1), and note 80 §3.1 counts responses only. §7 keeps the
+reading open. Where L prices the cells at a positive slope: With today's keys and rows:
 
 - At every such commit of every instance, the cells drawn in the commit's (column, row) under O4 are
   at most O2′'s, because O4's family counts are at most O2′'s in every (column, row). So O4's worst-case
@@ -104,12 +104,9 @@ at the declared positive slope, so only the slope's sign enters below. With toda
 Board commits put their product in the cell as an effect (note 79 §2.1). They search the board, not
 the cells, so they do not change this comparison.
 
-So O2′ never saves a minute against O4, and it costs minutes at some commits.
-Renumbered keys with the least colouring (O5, review 5 H2) is mixed against C″ on one basis of rows:
-C″ draws fewer cells at 28 targeted commits and more at 16. O5 also moves an answer-row occurrence to
-the working row in MCAS-2025-29a with no `copy` in its trace, so it needs a trace change. Even with a
-destination term, C″ against O5 is not determined without that term's form and a price for the
-`copy` commits O5 adds.
+So, where L prices the cells, O2′ never saves a minute against O4 and costs minutes at some commits.
+Where it does not, they tie. Either way O4 is at least as good.
+Keys (O5 against C″) are compared per family in §7.
 
 This is weak dominance, not note 80's rule 6. Rule 6 makes a template infeasible only when it is
 slower at every required commit, and it compares templates, not layouts. Here the objective ranks
@@ -120,7 +117,7 @@ for the same reason.
 
 **What is left free, and how it is fixed.**
 - **The count.** It is the least colouring, not first-fit. First-fit can use more colours, which
-  cost minutes under the conditional argument above (reviews 3 W2, 4 G2). On the bank, first-fit and the
+  cost minutes under the argument above, where L prices cells (reviews 3 W2, 4 G2). On the bank, first-fit and the
   least colouring both give 551 cells, the same as O1.
 - **Which least colouring.** Several may exist, and they cost the same under any destination term, so the choice is
   canonical: the lexicographically least assignment in first-occurrence order, traces in stored order.
@@ -194,13 +191,15 @@ good as O2′ in study minutes.
 (measure.py: 0). It meets every rule O1 meets, and it builds the four problems O1 refuses. No open
 input bears on this.
 
-**Which reading holds: note 80's own accounting counts destinations.** Note 80 §3.1 counts a board
-commit's worst case as k + r items, where the r detents are where the dragged result is dropped. So
-the model it adopted prices the search for a drop destination, at the declared positive slope. In
-its comparison a tray's destination cell was the same in both builds, so cells did not enter it.
-Applied to the cells here, the same accounting counts them. So L prices the cells, and review 6's
-reading holds. `durations.json`'s missing entry is a missing value for a term the model has, not a
-missing term. It enters only through the sign of the slope, which note 80 declares.
+**The reading of L is open (review 9 K1).** Note 78 §2 writes a drag's time with L, "the time to
+locate the destination". But `durations.json` records no destination term (note 78 review 2 M4), and
+note 80 §3.1's worst case counts only responses: carriers and the values on them. A tray's drop on a
+cell adds nothing there, and in the board build no drop lands on a cell at all. Round 6 read note 80
+as counting destinations. That was wrong, and it is withdrawn. Whether locating a drop destination
+among n cells costs time that grows with n is a question for the durations box. It needs a source
+the box does not cite. So the reading is an open input, and each verdict below is given under both
+readings: **copies only** (the box as declared) and **copies and cells** (L priced at a positive
+slope).
 
 **Keys, per family (review 6 X1, review 8 I1).** A product that `pv.compose` reads directly but that
 sits in the working row needs a `copy` commit (note 79 §2.2; decision 2026-11-26 "Column digits are
@@ -215,17 +214,26 @@ rows recomputed from the bank under each keying and C″'s cells (measure.py, ro
 | mixed: instance keys save copies at some instance, cost cells at a targeted commit at some | 3: `closest_left` (copies 10 to 2), `estimate_total` (19 to 4), `rect_perimeter_units` (6 to 2) |
 | mixed in copies themselves | 1: `mul_then_add` (5 and 5, one each way) |
 
-In the 4 dominated families, the instance keys save study minutes at no commit's cost, so Rule K
-gives them instance keys. In the 12, nothing changes. In the 4 mixed families, the total depends on
-how often each instance is drawn, which is the family's draw over Θ. That is not fixed for these
-items, so it is research-asks.md A2's exit: an open input, no ask. These families keep trace keys,
-the status quo, which none of the options dominates there.
+Under each reading:
+- **The 4 dominated families:** instance keys under both readings.
+- **`mul_then_add`:** mixed under both, since its copies go one each way. It keeps trace keys, because
+  the total depends on the family's draw over Θ, which is not fixed. That is research-asks.md A2's
+  exit: an open input, so no ask is built on it.
+- **`closest_left`, `estimate_total`, `rect_perimeter_units`:** instance keys under copies only
+  (10 to 2, 19 to 4 and 6 to 2 copies). Mixed under copies and cells. So the verdict turns on the
+  reading. With the reading open, they keep trace keys, the status quo, and are recorded as open on
+  the reading of L.
+- **The 12:** nothing changes.
 
-**What runs.** Cells by Rule C″, keys by Rule K. Of the options, O1 is infeasible for four problems and
-dominated by C″. O2′ is dominated by C″ under L. In the 4 dominated families, today's keys are
-dominated by instance keys. What remains undominated is C″ with Rule K's keys, plus instance keys in
-the 4 mixed families, which are recorded as open (note 37 Q3: "report the undominated feasible
-choices"). Between those, nothing is learned yet, and on keys the status quo is trace keys
+Rule K is therefore stated under the copies-and-cells reading, which is the stricter one. A family it
+moves to instance keys moves under both readings. If the durations box settles that L does not price
+cells, Rule K drops its cells clause, and the three families above move to instance keys.
+
+**What runs.** Cells by Rule C″, and keys by Rule K. O1 is infeasible for four problems and dominated
+by C″. O2′ is at best tied with C″ under either reading. In the 4 dominated families, trace keys are
+dominated under both readings. The undominated choices that remain are C″ with Rule K's keys, and
+instance keys in the 4 open families (note 37 Q3: "report the undominated feasible choices"). In those
+4, nothing is learned yet that holds under both readings, and on keys the status quo is trace keys
 (research-asks.md A1). No family is refused for any of this.
 
 **What is settled here, and holds under any destination term.**
