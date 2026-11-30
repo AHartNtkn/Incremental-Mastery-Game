@@ -1,6 +1,6 @@
 # 100. Counting binding alternatives in grade 4's evidence
 
-**Status:** research (Claude, grade 4 thread, 2026-11-30); round 3, after reviews 1 to 4 failed rounds 1 and 2. Waits on an ask for the objective that ranks pick laws (§2 item 4). Governs: note 69 §4 rule 4 at grade 4's translate, certify, rank and record stages; grade 4's `ports` pick law (§7.18 rule 6); note 99 §4 step 1. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, grade 4 thread, 2026-11-30); round 3, after reviews 1 to 4 failed rounds 1 and 2. Waits on note 102, the ask for the objective that ranks pick laws (§2 item 4). Governs: note 69 §4 rule 4 at grade 4's translate, certify, rank and record stages; grade 4's `ports` pick law (§7.18 rule 6); note 99 §4 step 1. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 69 §4 rule 4 says the m and a of G14, the guess rate and e (§7.18 rules
 8, 9, 11) count the binding alternatives as well as the responses. Grade 4's evidence counts
@@ -82,7 +82,7 @@ or an option set serves, and only for those.
    "instrument" and "binding" finds the conventions' place in the order of work (rule 6, published
    before candidates) and Book I's choice, but no criterion by which one pick law is preferred to
    another. By research-asks.md A2's exit, that objective is itself the pending decision, and an ask
-   is constructed for it from A1 (`procedure/ask.py`).
+   is constructed for it from A1: [note 102](102-open-problem-pick-law-objective.md).
 
 Items 1 and 2 are the rules' text. Items 3 and 4 wait on that ask.
 

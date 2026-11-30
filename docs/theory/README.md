@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **102**.
+Next free number: **103**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -102,6 +102,7 @@ Next free number: **102**.
 | [99](99-ranking-one-result-many-bindings-resolution.md) | Claude's research | In progress | note 78 §7.2 at contexts with more than one legal binding; grade 4's rank stage and record |
 | [100](100-binding-counts-grade4-resolution.md) | Claude's research | In progress | note 69 §4 rule 4 at grade 4's translate, certify, rank and record stages; note 99 §4 step 1 |
 | [101](101-chart-cells-across-methods-resolution.md) | Claude's research | In progress | note 79 §2.2's cell counts and a product's cell when one commit occurs in several worked solutions; interfaces/src/engine/compile.ts chart placement; grade 4 procedure/tools/chart.py |
+| [102](102-open-problem-pick-law-objective.md) | Question | Open | The criterion by which a subject's translate stage chooses the pick law of a template that binds a step's input ports (§7.18 rule 6's published convention): what the law must make the item accept as a correct act, what it must keep finite, and how two admissible laws are ranked. It then fixes grade 4's `ports` law among the options of note 100 §2 item 3. |
 
 ## Scheduler and memory (governs `game/src/core/`)
 
