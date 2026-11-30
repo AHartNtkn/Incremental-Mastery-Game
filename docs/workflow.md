@@ -32,20 +32,23 @@ code, in the same commit.
 
 ## Open questions
 
-- **Q1. A question a well-defined maths problem can settle.** If an
-  ambiguity or a decision can be settled by a well-defined mathematical
-  problem whose solution isn't known, that problem is posted in
-  `docs/theory/` for the outside researchers, as an ask built by
-  `procedure/ask.py` ([`research-asks.md`](research-asks.md) A1 to A9),
-  and the posted answer is applied. Asks are about procedure only: no
-  subject content and no learner data (Anthony, 2026-11-30 22:39 UTC, on
-  the rule's original intent). *Enforced:* `ask.py`, `check_ask.py`, the
-  edit guard.
-- **Q2. Every other unsettled question** is decided by the organiser, the
-  project's coordinator, from evidence, and recorded with `decide.py add`.
-  That covers process, workflow, design and how the work is organised.
-  Such a question is not a theory note and not an ask, and Anthony is not
-  asked to rule on it. *Enforced:* judgment.
+- **Q1. The research programme.** Claude is always looking for
+  ambitious, well-defined mathematical research questions whose solutions
+  would reduce ambiguity in any part of the project. Their purpose is to
+  make each part as good as it can be where it isn't yet clear what that
+  looks like, not to get unstuck. Each one is posted in `docs/theory/` for
+  the outside researchers, as an ask built by `procedure/ask.py`
+  ([`research-asks.md`](research-asks.md)), and its result is applied when
+  it lands. Asks are about procedure only: no subject content and no
+  learner data (Anthony, 2026-11-30 22:39 and 22:46 UTC). *Enforced:*
+  `ask.py`, `check_ask.py` and the edit guard enforce the asks' form.
+  Keeping the search going is judgment.
+- **Q2. Working decisions.** Every unsettled question is decided now by
+  the organiser, the project's coordinator, from evidence, and recorded
+  with `decide.py add`. That covers process, workflow, design and
+  organisation, and also questions that research may later sharpen.
+  Decisions don't wait on the programme (Q1), and a result that lands
+  improves them. Anthony is not asked to rule. *Enforced:* judgment.
 - **Q3. Held decisions.** When a decision cannot be settled and the
   status quo blocks the build, the organiser places an undominated
   feasible interim and records it in `decisions.md`, with its cost.

@@ -16,18 +16,21 @@ is a pointer to it.
 1. **Research, procedures and decisions are binding.** Find what governs a
    piece of work and follow it exactly. Never substitute a shortcut, a
    familiar convention or an invention, however standard it is elsewhere.
-2. **An unsettled question that a well-defined maths problem can settle
-   goes to the researchers. Any other is the organiser's call.** If an
-   ambiguity or a decision can be settled by a well-defined mathematical
-   problem whose solution isn't known, post that problem in `docs/theory/`
-   for the outside researchers, as an ask built by `procedure/ask.py`.
-   Every other unsettled question is decided by the organiser (the
-   project's coordinator) from evidence and recorded with `decide.py add`.
-   It does not become a theory note or an ask. Do not ask Anthony to rule
-   on either kind; he has no special authority on what the right answer
-   is, and never ask him for permission to do the right thing (decision
-   2026-11-30 "Theory holds mathematics; workflow rules live in
-   docs/workflow.md"; [`docs/workflow.md`](docs/workflow.md) Q1, Q2).
+2. **Theory is a standing research programme; working decisions are the
+   organiser's.** Always be actively searching for ambitious,
+   well-defined mathematical research questions whose solutions would
+   reduce ambiguity in any part of the project. This is not a way to get
+   unstuck. It is how each part is made as good as it can be where it
+   isn't yet clear what that looks like. Post each question in
+   `docs/theory/` for the outside researchers, as an ask built by
+   `procedure/ask.py`, and apply the results as they land. Working
+   decisions don't wait for it: the organiser (the project's coordinator)
+   decides every unsettled question now, from evidence, records it with
+   `decide.py add`, and improves it when a result lands. Do not ask
+   Anthony to rule on any of it; he has no special authority on what the
+   right answer is, and never ask him for permission to do the right
+   thing (Anthony, 2026-11-30 22:46 UTC; [`docs/workflow.md`](docs/workflow.md)
+   Q1, Q2).
    See [How to settle an open question](#how-to-settle-an-open-question).
 3. **Done means the governing procedure produced the work** and the work
    was checked against the governing documents. Passing your own checks is
@@ -208,15 +211,15 @@ violating them.
 2. If the texts conflict, settle it from the results themselves, not by
    recency, and record it where the conflict lives (as P §7.17 did),
    editing the earlier text to point at the resolution.
-3. If nothing settles it:
-   - **If a well-defined mathematical problem whose solution isn't known
-     would settle it**, post that problem in `docs/theory/` for the
-     outside researchers: build it by
-     [`docs/research-asks.md`](docs/research-asks.md) with
-     `procedure/ask.py`, and apply the answer when it is posted.
-   - **Otherwise** the organiser (the project's coordinator) decides it
-     from evidence and records it with `procedure/decide.py add`. A thread
-     that meets such a question asks the coordinator.
+3. If nothing settles it, the organiser (the project's coordinator)
+   decides it now, from evidence, and records it with
+   `procedure/decide.py add`. A thread that meets such a question asks the
+   coordinator. Separately, and always, look for the ambitious,
+   well-defined mathematical questions behind it, and behind every other
+   part of the project where it isn't yet clear what perfect looks like.
+   Post them in `docs/theory/` for the outside researchers, built by
+   [`docs/research-asks.md`](docs/research-asks.md) with `procedure/ask.py`.
+   When a result lands, apply it, and the decision improves.
 4. A rule that follows from a result is written where it is enforced: in
    code or data with a test that cites it, or in `docs/workflow.md` for a
    workflow rule. Record the decision with `procedure/decide.py add`. The
