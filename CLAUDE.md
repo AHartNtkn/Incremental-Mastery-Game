@@ -152,13 +152,14 @@ is a pointer to it.
     changing a stage, tool, constructor, check, gate, the guard, the
     verifier, a rule here or the research-ask construction, read
     workflow-correction.md and follow its eight steps: measure the defect
-    first, implement a governing rule, take the tool in
-    [`procedure/owners.json`](procedure/owners.json) (one builder thread
-    per tool at a time, a different thread reviews), make one object both
+    first, implement a governing rule, change the tool (any thread may:
+    run its tests and tell its last builder in
+    [`procedure/owners.json`](procedure/owners.json) if that thread is
+    active; a different thread reviews; decision 2026-11-30 "Any thread
+    may change a tool (note 92 C4)"), make one object both
     guide and refuse, put the tool on the path and migrate the work in
     flight, state what it cannot enforce, and grade the change later in
-    `docs/reviews/workflow-changes.md`. Never change a tool another thread
-    builds.
+    `docs/reviews/workflow-changes.md`.
 15. **No backwards compatibility** (2026-11-26, Anthony's standing rule,
     until the game is more or less final). A mechanic change assumes every
     town is deleted and play starts from scratch. Never write save
@@ -193,7 +194,7 @@ and "Superseded" banners mark what no longer applies; follow the pointer.
 | What the player sees, any player-facing text | [`docs/vision/gameplay-in-anthonys-words.md`](docs/vision/gameplay-in-anthonys-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/principles.md`](docs/principles.md) | — |
 | Game prototype code | [`game/README.md`](game/README.md) (its "choices made here" are labelled stopgaps, not derivations) plus the rows above | — |
 | Write a research ask (an open problem for the researchers) | [`docs/research-asks.md`](docs/research-asks.md) (the construction A1–A9, the note's sections, what it guarantees), built with `procedure/ask.py` (note 66 §5); decisions "Research asks are about procedure only", "Research questions go straight into the docs" and "Research asks are constructed, not checked" | — |
-| Change the workflow (a stage, tool, constructor, check, gate, guard, rule, or the ask construction) | [`docs/workflow-correction.md`](docs/workflow-correction.md) (W1–W11 and the procedure); [`procedure/owners.json`](procedure/owners.json) (who builds and who reviews each tool); [note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md); [note 56](docs/theory/56-correct-by-construction-resolution.md) §§3, 6 | — |
+| Change the workflow (a stage, tool, constructor, check, gate, guard, rule, or the ask construction) | [`docs/workflow-correction.md`](docs/workflow-correction.md) (W1–W11 and the procedure); [`procedure/owners.json`](procedure/owners.json) (each tool's files, last builder and reviewer; any thread may change a tool); [note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md); [note 56](docs/theory/56-correct-by-construction-resolution.md) §§3, 6 | — |
 | Review someone else's work | The rows above for that work; brainstorm 08 §5 (reviewer brief) | — |
 
 The full map of theory notes, with each one's status and what it governs,

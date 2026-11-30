@@ -346,9 +346,9 @@ it buys: other threads' changes were no more defective, and no tool file
 needed a conflict resolved by hand. On the measured record the
 derivation favours letting any thread change a tool, running the tool's
 tests and telling the tool's last builder in one message if that thread
-is active. **This relaxes a control, so it is not adopted on this
-derivation alone: it is put to Anthony first, and until he answers the
-status quo (one builder per tool) runs.** Residual: the 45 other-thread changes were made with
+is active. Because this relaxes a control it was put to Anthony,
+who adopted it (decision 2026-11-30 "Any thread may change a tool (note
+92 C4)"). Residual: the 45 other-thread changes were made with
 the builder's leave or within a narrow brief, so they may be easier
 than the changes open editing would bring; `m1.py` and `m4.py` rerun on
 later history show whether the rate rises, and C4 is reopened if other
@@ -361,7 +361,7 @@ threads' defect rate exceeds builders'.
 | C1 when a review stops | I1, I3, M1, M3 | none (separated) | Status quo stands: re-review until clean is best at the measured point (§4.2) |
 | C2 what gets reviewed | C1, rule 3 reading | — | After C1 |
 | C3 construction against inspection | M1, M2, M5 | — | Waiting on M5 (defect kinds and their recurrence) and M2 |
-| C4 who may change a tool | M4, M1 | — | Derivation favours open editing (§4.3); relaxes a control, so put to Anthony before adoption; status quo runs |
+| C4 who may change a tool | M4, M1 | none (separated) | Decided 2026-11-30 "Any thread may change a tool (note 92 C4)"; adopted by Anthony on the card |
 | C5 what one thread holds | C4, M4 | — | After C4 |
 | C6 how a long stage runs | I1, I2 | none (separated) | Decided by [note 93](93-long-stage-runs-resolution.md); implementation with the pipeline builder |
 | C7 what a change must carry | C1, M3 | — | After C1 |

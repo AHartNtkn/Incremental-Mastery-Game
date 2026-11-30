@@ -135,6 +135,8 @@ judges the change.
 editing. 14 of 59 commits after rule 12 changed a subject's productions,
 and nothing recorded why.
 
+> The one-builder-per-tool part of W8 and step 3 below are superseded by decision 2026-11-30 "Any thread may change a tool (note 92 C4)": any thread may change a tool, running its tests and telling its last builder if that thread is active. Builder and reviewer of a change stay different threads.
+
 **W8. Builder and reviewer are different threads, and each tool has one
 builder at a time.** [`procedure/owners.json`](../procedure/owners.json)
 names, for each tool:
