@@ -29,6 +29,7 @@ const PLACES: Record<string, [number, string, number]> = {
   s3: [0, "add.fact", 1], s5: [0, "pv.ones", 1], s6: [1, "pv.tens", 1], s7: [1, "add.fact", 1], s8: [1, "add.fact", 2], s10: [1, "copy", 1],
 };
 const place = (at: StepAt) => PLACES[at.id];
+const writtenIn = (at: StepAt) => at.id === "s1" || at.id === "s2"; // the fixture's pv.split steps
 const cells: ChartCell[] = [0, 1, 2].flatMap((col) => [
   { id: `w${col}a`, column: col, row: "working" as const, index: 0 }, { id: `w${col}b`, column: col, row: "working" as const, index: 1 },
   { id: `a${col}`, column: col, row: "answer" as const, index: 0 }, { id: `k${col}`, column: col, row: "carry" as const, index: 0 },
@@ -56,7 +57,7 @@ const kit: TemplateKit = {
   givenCarrier: () => "number-card",
   productCarrier: (template) => (template === "option-drop" ? "option-chip" : template === "number-field" ? "answer-slot" : "chart-cell"),
 };
-const opts = { prompt: "Add 47 and 38.", base: new Set<string>(), place };
+const opts = { prompt: "Add 47 and 38.", base: new Set<string>(), place, writtenIn };
 
 describe("a chart family (theory/79 §2)", () => {
   const { catalog, item } = compileItem(problem, tr, kit, opts);

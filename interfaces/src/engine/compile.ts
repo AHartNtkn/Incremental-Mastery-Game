@@ -160,6 +160,9 @@ export type CompileOptions = {
    *  by the subject's one placing function (grade 4: tools/chart.py place_of); undefined for a step
    *  the chart does not place. Needed by a family whose layout is "chart". */
   place?: (at: StepAt) => [number, string, number] | undefined;
+  /** For a chart family: whether a trace step writes a number into the chart, on its next given row
+   *  (the subject's chart module's definition, the one its given_rows counts; theory/79 §2.2). */
+  writtenIn?: (at: StepAt) => boolean;
   /** A bound on all refused commits of the item; absent: only the per-site bound applies. */
   refusedCap?: number;
 };
@@ -242,14 +245,14 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     components.set(i, part);
   }
   // a chart family (theory/79 §2): each product goes to the cell the record reserves for it, found by
-  // its (column, production, ordinal) key's row and its rank in that column's row; a digit list the
-  // chart does not place is a number written into the chart, on the next given row
+  // its (column, production, ordinal) key's row and its rank in that column's row; a step the subject's
+  // chart module says writes a number in goes on the next given row; any other product is not in the chart
   const fam = tr.families?.[problem.family];
   const chart = layoutId === "chart" ? fam?.chart : undefined;
   const cellOfSig = new Map<string, string>();
   if (layoutId === "chart") {
     if (!chart || !fam?.rows) throw new Error(`${problem.id}: family ${problem.family} is laid out on a chart, but the record has no chart and rows for it (theory/79 §2.2)`);
-    if (!opts.place) throw new Error(`${problem.id}: a chart layout needs the places of the trace steps (theory/79 §1)`);
+    if (!opts.place || !opts.writtenIn) throw new Error(`${problem.id}: a chart layout needs the places of the trace steps and the numbers written in (theory/79 §1)`);
     methods.forEach((m, t) => {
       const used = new Map<string, number>();
       let given = 0;
@@ -263,12 +266,9 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
           used.set(`${col}|${row}`, n + 1);
           cell = chart.cells.find((c) => c.column === col && c.row === row && c.index === n)?.id;
           if (!cell) throw new Error(`${problem.id}: column ${col} needs ${n + 1} ${row} cells, more than the chart's counts over Θ (theory/79 §2.2)`);
-        } else {
-          const v = JSON.parse(st.result);
-          if (Array.isArray(v) && v.length && v.every((d) => Number.isInteger(d) && d >= 0 && d <= 9)) {
-            if (given >= givenRows(chart)) throw new Error(`${problem.id}: more numbers are written into the chart than its ${givenRows(chart)} rows`);
-            cell = `row:${given++}`;
-          }
+        } else if (opts.writtenIn!({ problem: problem.id, trace: t, id: problem.traces[t].steps[k].id })) {
+          if (given >= givenRows(chart)) throw new Error(`${problem.id}: more numbers are written into the chart than its ${givenRows(chart)} rows`);
+          cell = `row:${given++}`;
         }
         if (!cell) return;
         const prev = cellOfSig.get(st.sig);

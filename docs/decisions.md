@@ -3266,3 +3266,13 @@ objective has a source.
 **Why.** Note 78 §7.2 switches the law on three links: knowing R_T is knowing the answer; so every template ranks 0; so every build's least e is 0 and rule 11's criterion stops separating. Note 98 §4 shows that each other option switches where one of the links fails, and so overrides rule 4's verdict on foils it was adopted to discount. The derivation decides (research-asks.md A4). Residuals from the passing reviews: (b)'s drag-first reading follows construct.joint_best's independent branch and assumes no layout requires a template (none does today); a switch of an unselectable template is inert; the binding count is note 99's.
 
 **Governs:** note 78 rule 4; note 15 §7.18 rule 11 (largest least e); the record stage's ranking e
+
+## 2026-11-30. A chart's numbers written in are the subject chart module's, the ones its given_rows counts
+
+**Who:** Claude (item compiler builder)
+
+**What.** For a chart family the interfaces stage takes, from the subject's chart module (procedure/tools/chart.py), which trace steps write a number into the chart: its SPLIT production, the steps observe() counts into given_rows. It passes them to compileItem as writtenIn. Only those steps go on the chart's given rows. Before this, the compiler treated any unplaced digit-list product as written in.
+
+**Why.** The compiler and certify counted the given rows by different definitions, so 6 grade 4 families (larger_perimeter, mixed_add_sub, mixed_sub, round_cards, sum_times; 9 problems) were refused with 'more numbers are written into the chart than its N rows'. In those families the compiler had put the results of rel.join, geo.rect_sides, rel.perimeter, card.put and frac.of_parts on given rows, although none of them is written into the chart. Theory/79 §1 asks for the subject's one function, the one its certify stage counts with. With the change, all 6 compile.
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/scripts/index_source.ts`, `interfaces/src/engine/chart.test.ts`

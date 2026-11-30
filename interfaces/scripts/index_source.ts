@@ -13,14 +13,15 @@ import data from "./items.json";
 
 type Fam = NonNullable<Parameters<typeof compileItem>[1]["families"]>[string];
 type Rec = { problem: Parameters<typeof compileItem>[0]; prompt: string; base: string[]; roles: Record<string, Role>; types: Parameters<typeof compileItem>[1]["types"]; layout_id: string; carriers: string[];
-  chart?: Fam["chart"]; rows?: Fam["rows"]; tray?: Fam["tray"]; places?: Record<string, [number, string, number]>[] };
+  chart?: Fam["chart"]; rows?: Fam["rows"]; tray?: Fam["tray"]; places?: Record<string, [number, string, number]>[]; written?: string[][] };
 export const ITEMS: Record<string, Item<CState>> = {};
 /** Each item's own compiled catalog (the gates stage runs these and the merged one). */
 export const CATALOGS: Record<string, Catalog<CState>> = {};
 for (const [id, r] of Object.entries(data.items as unknown as Record<string, Rec>)) {
   const tr = { types: r.types, conventions: { carriers: r.carriers }, families: { [r.problem.family]: { layout_id: r.layout_id, chart: r.chart, rows: r.rows, tray: r.tray } } };
   const place = r.places ? (at: { trace: number; id: string }) => r.places![at.trace]?.[at.id] : undefined;
-  const c = compileItem(r.problem, tr, KIT, { prompt: r.prompt, base: new Set(r.base), roles: r.roles, place });
+  const writtenIn = r.written ? (at: { trace: number; id: string }) => r.written![at.trace]?.includes(at.id) ?? false : undefined;
+  const c = compileItem(r.problem, tr, KIT, { prompt: r.prompt, base: new Set(r.base), roles: r.roles, place, writtenIn });
   ITEMS[id] = c.item;
   CATALOGS[id] = c.catalog;
 }

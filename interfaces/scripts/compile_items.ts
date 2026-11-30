@@ -68,16 +68,21 @@ if (onlyFamily && !bank.length) refuse(`no bank problem of family ${onlyFamily}`
 
 // a chart family's products are placed by the subject's one placing function (theory/79 §1), the one
 // its certify stage counts the chart with: procedure/tools/chart.py place_of(steps) -> {step id:
-// (column, production, ordinal)}. Called here, at compile time, and stored with the item.
+// (column, production, ordinal)}. Called here, at compile time, and stored with the item. The numbers
+// written into the chart, on its given rows, are the steps of chart.py's SPLIT production, the ones its
+// observe() counts as given_rows: the same module's definition, so the count and the rows agree.
 const chartFamilies = new Set(Object.entries(tr.families ?? {}).filter(([, f]) => f.layout_id === "chart").map(([k]) => k));
 const places: Record<string, Record<string, [number, string, number]>[]> = {};
+const written: Record<string, string[][]> = {};
 if (chartFamilies.size) {
   if (!existsSync(join(PROC, "tools", "chart.py"))) refuse(`families ${[...chartFamilies].join(", ")} are laid out on a chart, but procedure/tools/chart.py (place_of) is missing (theory/79 §1)`);
   const traces = Object.fromEntries(bank.filter((q) => chartFamilies.has(q.family)).map((q) => [q.id, q.traces.map((t) => t.steps)]));
-  Object.assign(places, JSON.parse(execFileSync("python3", ["-c",
-    "import json,sys; sys.path.insert(0, sys.argv[1]); from chart import place_of; d = json.load(sys.stdin); " +
-    "print(json.dumps({q: [{k: list(v) for k, v in place_of(steps).items()} for steps in ts] for q, ts in d.items()}))",
-    join(PROC, "tools")], { encoding: "utf8", input: JSON.stringify(traces), maxBuffer: 1 << 28 })));
+  const got = JSON.parse(execFileSync("python3", ["-c",
+    "import json,sys; sys.path.insert(0, sys.argv[1]); from chart import place_of, SPLIT; d = json.load(sys.stdin); " +
+    "print(json.dumps({q: {'places': [{k: list(v) for k, v in place_of(steps).items()} for steps in ts], " +
+    "'written': [[s['id'] for s in steps if s['rule'] == SPLIT] for steps in ts]} for q, ts in d.items()}))",
+    join(PROC, "tools")], { encoding: "utf8", input: JSON.stringify(traces), maxBuffer: 1 << 28 })) as Record<string, { places: Record<string, [number, string, number]>[]; written: string[][] }>;
+  for (const [q, v] of Object.entries(got)) { places[q] = v.places; written[q] = v.written; }
 }
 
 const refusals: string[] = [];
@@ -93,7 +98,8 @@ for (const q of bank) {
   const prompt = req; // the family's declared goal, verbatim: rewording it would be text with no source
   let c;
   const place = places[q.id] ? (at: { trace: number; id: string }) => places[q.id][at.trace]?.[at.id] : undefined;
-  try { c = compileItem(q, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place }); } catch (e) { refusals.push((e as Error).message); continue; }
+  const writtenIn = written[q.id] ? (at: { trace: number; id: string }) => written[q.id][at.trace]?.includes(at.id) ?? false : undefined;
+  try { c = compileItem(q, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place, writtenIn }); } catch (e) { refusals.push((e as Error).message); continue; }
   const rules = [...new Set(c.methods.flatMap((m) => m.steps.map((s) => s.rule)))].sort();
   const lang = (sp: string, rule: string) => {
     const spec = c.catalog.spec(rule);
@@ -105,7 +111,7 @@ for (const q of bank) {
     family: q.family,
     layout_id: tr.families![q.family]!.layout_id!, // compileItem refuses a family without one
     // a chart family's chart, rows and tray, and where its traces' steps sit (theory/79 §2)
-    ...(chartFamilies.has(q.family) ? { chart: tr.families![q.family]!.chart, rows: tr.families![q.family]!.rows, tray: tr.families![q.family]!.tray, places: places[q.id] } : {}),
+    ...(chartFamilies.has(q.family) ? { chart: tr.families![q.family]!.chart, rows: tr.families![q.family]!.rows, tray: tr.families![q.family]!.tray, places: places[q.id], written: written[q.id] } : {}),
     carriers: tr.conventions!.carriers!,
     prompt,
     prompt_sentences: sentences(prompt),
