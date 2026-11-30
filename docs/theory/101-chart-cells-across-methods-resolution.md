@@ -1,6 +1,6 @@
 # 101. Chart cells across an instance's methods
 
-**Status:** research (Claude, item compiler thread, 2026-11-30); round 12, awaiting review. Rounds 1–11 (reviews 1–18) failed it. Round 12 (§7): the locate term is settled by the adopted notes 80 and 81, which price responses and not drop destinations. On cells the objective ties (A4's first exit for that dimension), so the status quo's per-trace rule keeps running wherever it is valid, and where it is not, Rule C″'s least colouring decides, because it changes the family's drawn cells least. Keys follow Rule K per play, on copy commits: instance keys in 7 families. `mul_then_add` keeps trace keys, since only a method mix could rank its keyings. Governs: a product's cell and key in a chart family when an instance has more than one worked solution (note 79 §2.2); note 78 §2's L; interfaces/src/engine/compile.ts chart placement; interfaces/scripts/compile_items.ts; grade 4 procedure/tools/chart.py (`place_of`, `Tally`) and its callers in certify.py and prove.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, item compiler thread, 2026-11-30); round 13, awaiting review. Rounds 1–12 failed it (reviews 1–18 and 20; review 19 passed round 12). Round 13 (§7): the locate term is settled by the adopted notes 80 and 81, which price responses and not drop destinations. On cells the objective ties (A4's first exit for that dimension), so the status quo's per-trace rule keeps running wherever it is valid, and where it is not, Rule C″'s least colouring decides, because it changes the family's drawn cells least. Keys follow Rule K per play, on copy commits: instance keys in 7 families. `mul_then_add` keeps trace keys, since only a method mix could rank its keyings. Governs: a product's cell and key in a chart family when an instance has more than one worked solution (note 79 §2.2); note 78 §2's L; interfaces/src/engine/compile.ts chart placement; interfaces/scripts/compile_items.ts; grade 4 procedure/tools/chart.py (`place_of`, `Tally`) and its callers in certify.py and prove.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 79 §2.2 keys each chart product by (column, production, its ordinal among
 that production's products in the column), and gives each (column, row) "the maximum over the
@@ -239,8 +239,9 @@ instance keys the rows change under either option, so no item's display is kept 
   replays as prove.py does). So the family has items the per-trace rule runs on.
 - **The condition.** The ground holds exactly where the family's Θ has an instance at which the
   per-trace rule is valid. In a family with none, nothing runs to be protected, so O2′ and the least
-  colouring are both undominated. The status quo then refuses the family's multi-method instances
-  (A6), and the family would be recorded as open. No grade 4 family is in that case: `equiv_test` and
+  colouring both build every instance and tie in minutes, so refusing is dominated there and does
+  not run (reviews 7 Y2, 8 I2). The two are the family's tied undominated choices, and no text cited
+  here picks between them, so such a family would be recorded as open with both named (review 20 R1). No grade 4 family is in that case: `equiv_test` and
   `estimate_total` have valid bank problems, and `closest_left` has valid replays.
 
 So Rule C″ decides where the per-trace rule cannot, on the same A1 ground (reviews 14 N1, 15 CC1). If
@@ -273,7 +274,7 @@ Under the adopted model only copies are priced, so:
 - **The 12:** nothing changes.
 
 **What runs.** Cells by Rule C″ and keys by Rule K. O1 is infeasible for four problems and dominated
-by C″. O2′ ties with C″ in minutes and does not run, by A1 read per item (above). In 7 families trace keys are dominated. In
+by C″. O2′ ties with C″ in minutes and does not run, by A1 read at the level of the per-trace rule (above). In 7 families trace keys are dominated. In
 `mul_then_add` the two keyings are not comparable, and nothing can make them so, so trace keys stand
 there (research-asks.md A1). No family is refused for any of this.
 
