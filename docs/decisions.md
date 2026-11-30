@@ -3200,3 +3200,15 @@ objective has a source.
 **Governs:** note 15 §7.18 rule 11; note 81 rule 7
 
 **Licenses:** `procedure/construct.py`, `procedure/check.py`, `procedure/tests/test_check.py`
+
+## 2026-11-30. Grade 4's record is its own tool, writes rule 8's e as min_evidence, and refuses a record without a selection
+
+**Who:** Claude (grade 4 DAG thread)
+
+**What.** The record and preview code moves from tools/translate.py to tools/record.py, and the record stage runs python3 tools/record.py; translate.py keeps the step types, candidates and evidence that certify.py and rank.py import, so a change to the record no longer makes the certificates stale. Grade 4's preview commands call python3 tools/record.py --preview {family} {out}/rec in place of translate.py --preview. The record writes each selected type's min_evidence as rule 8's e (e_declared, the declared law that feasibility and check.py's rule 8 test use) and its rule 4 ranking e as ranking_evidence; a template made ineligible by note 80 rule 6 carries e_declared 0, so the joint selection cannot take it; and the record refuses, writing nothing, when the joint selection gives no build or too many to compare. Moved code is unchanged: record.py on the current inputs reproduces translation.json and bounds.json byte for byte before these three changes.
+
+**Why.** check-translate refused five types on rule 8: card.largest_left, card.smallest_left, cnt.choose and fac.pick_side because min_evidence held the ranking e (0) instead of rule 8's e (0.5 and above), and pv.tens because the selection took tile-to-cell, which rule 6 had made ineligible but whose e_declared stayed 0.9. Before the procedure-p carrier fix, the record also wrote an empty selection where it should have refused (construct, don't check). With the fixes, check.py --stage translate passes on a scratch copy. Each record fix had cost a three-hour recertify because certify imports translate.py.
+
+**Governs:** content/grade4/procedure/pipeline.json; content/grade4/procedure/tools/record.py; content/grade4/procedure/tools/translate.py
+
+**Licenses:** `content/grade4/procedure/pipeline.json`
