@@ -1,0 +1,184 @@
+{
+ "slug": "real-box-certificates",
+ "steps": {
+  "A1": {
+   "decided": "the certificate form by which note 15 §7.18 rule 12 certifies the parameter support of a family whose declared parameters are real ranges, and so whether the first subject's 29 sampled families with outstanding supports can be certified",
+   "lands": [
+    "docs/theory/15-skill-structure-formulation.md",
+    "content/euclid-book1/procedure/tools/record.py",
+    "content/euclid-book1/procedure/domain/families.json",
+    "content/euclid-book1/TRANSLATE.md"
+   ],
+   "options": [
+    "O0: no certificate; each such family's support stays outstanding and check.py --stage translate fails on it by name",
+    "O1: interval replay over cells of the real box, each cell decided by interval arithmetic on the productions as they are",
+    "O1': exact relations decided symbolically and strict ones by intervals, which needs every incidence test to know how its point was made",
+    "O2: one cell per family, the declared box, with a hand-written proof of resolution 38 §6 obligations 1-4 read by two reviewers",
+    "O12: O1' where it decides a family, O2 for the rest",
+    "O3: the family declares a finite parameter set, its stored instances, and rule 12 enumerates it: every instance replayed and checked by the stages that check a bank problem now"
+   ],
+   "status_quo": "O0: no certificate; each such family's support stays outstanding and check.py --stage translate fails on it by name"
+  },
+  "A2": {
+   "inputs": [
+    {
+     "name": "rule12",
+     "kind": "objective",
+     "value": "certify the whole declared parameter set Θ: enumerate a finite Θ; for an infinite Θ give finitely many cells covering Θ with a bidirectional replay correspondence per cell (resolution 38 §6 items 1-4); an incomplete search reports the uncovered cell as an outstanding obligation and the family is not certified; a restricted Θ′ is a different declared scope, with its lost cases and mass recorded",
+     "source": "docs/theory/15-skill-structure-formulation.md §7.18"
+    },
+    {
+     "name": "obligations",
+     "kind": "constraint",
+     "value": "each obligation is checked in a decidable language or discharged by a checked mathematical proof; for finite Θ enumerate it; exhaustive tables certify every compliant explicitly finite instance with total, inspectable primitives",
+     "source": "docs/theory/38-hands-on-task-resolution.md §6"
+    },
+    {
+     "name": "restriction",
+     "kind": "constraint",
+     "value": "a release on Θ′ is a different declared scope; conditioning D on Θ′ needs D(Θ′) > 0, and an empty or zero-mass retained support cannot be sampled by that rule",
+     "source": "docs/theory/38-hands-on-task-resolution.md §6"
+    },
+    {
+     "name": "no_new_law_from_samples",
+     "kind": "constraint",
+     "value": "a translation of sampled instances never authorizes a different target distribution, an unproved family, or an edge inferred from two labels on one trace",
+     "source": "docs/theory/15-skill-structure-formulation.md §7.18"
+    },
+    {
+     "name": "computed",
+     "kind": "constraint",
+     "value": "a value the procedure determines is computed by its function; a check stays only as judgment and proof that no function can decide (Construct, don't check)",
+     "source": "CLAUDE.md"
+    },
+    {
+     "name": "detection",
+     "kind": "constraint",
+     "value": "a full theory review detects a defect with probability 0.199 to 0.507; two independent reviewers read each round",
+     "source": "2026-11-30. Two independent reviewers read each review round of a theory note (note 96, note 92 C2)"
+    },
+    {
+     "name": "real_ranges",
+     "kind": "constraint",
+     "value": "a range marked real is the reals in [lo, hi], has no enumeration and is certified by cells; an unmarked range is the integers in it; a listed parameter is its values",
+     "source": "2026-11-29. A declared range is integers unless marked real; real ranges are certified by half-open cells"
+    },
+    {
+     "name": "scope",
+     "kind": "model",
+     "value": "Book I's parameters range over declared boxes, each narrower than the wording and recorded as restricted; the generator draws each range uniformly (sweep.py, rnd.uniform)",
+     "source": "content/euclid-book1/DOMAIN.md"
+    },
+    {
+     "name": "code",
+     "kind": "model",
+     "value": "the certified object is the productions and stages as they run: incidences tested with EPS = 1e-7, reach tests with 1e-9, coordinates rounded to 9 places, the frame axis-aligned so places and m depend on rotation",
+     "source": "content/euclid-book1/procedure/productions.py"
+    },
+    {
+     "name": "served",
+     "kind": "operating point",
+     "value": "items are compiled from the bank's stored problems only, one per sampled family now (bank_params.json); no item is ever built at a θ the bank does not store",
+     "source": "interfaces/scripts/compile_items.ts"
+    },
+    {
+     "name": "families",
+     "kind": "operating point",
+     "value": "29 kept sampled families with real ranges, every support outstanding; 5 refused under rule 7(d); 124 anchors certified by enumeration over their one stored instance",
+     "source": "content/euclid-book1/procedure/translation.json"
+    },
+    {
+     "name": "interval_cost",
+     "kind": "parameter",
+     "value": "an interval replay decides every comparison only at cell width about 1e-11: about 3.6e13 cells for a full turn of the simplest family; at width 1e-3, 412 comparisons are undecided",
+     "source": "docs/reviews/theory/106-real-box-certificates-review-2.md"
+    },
+    {
+     "name": "anchor_precedent",
+     "kind": "parameter",
+     "value": "an anchor's Θ is its one stored, step-checked instance, certified by enumeration (thetas [{}])",
+     "source": "content/euclid-book1/procedure/tools/record.py"
+    }
+   ],
+   "search": {
+    "components": [
+     "note 15 §7.18 rule 12",
+     "content/euclid-book1/procedure/domain/families.json",
+     "content/euclid-book1/procedure/tools/record.py",
+     "procedure/construct.py param_domain",
+     "procedure/check.py translate supports"
+    ],
+    "terms": [
+     "real",
+     "range",
+     "cells",
+     "certif",
+     "Θ",
+     "parameter",
+     "support",
+     "variet",
+     "generali",
+     "transfer",
+     "memoriz",
+     "fresh",
+     "instance",
+     "per family",
+     "uniform",
+     "proof",
+     "reviewer"
+    ]
+   }
+  },
+  "A3": {
+   "start_states": "the build as it stands: the record after the translate stage, with every sampled family's support outstanding; the reachable states are those the pipeline's stages produce from the declarations and the bank",
+   "instances": [
+    {
+     "name": "simplest",
+     "description": "one kept sampled family of shape dimension 0 (rotation and scale only), with its one stored bank instance",
+     "source": "docs/reviews/theory/106-real-box-certificates-review-2.md",
+     "simplest": true,
+     "operating_point": false
+    },
+    {
+     "name": "operating point",
+     "description": "the 29 kept sampled families with real ranges, one stored bank instance each, as the record holds them",
+     "source": "content/euclid-book1/procedure/translation.json",
+     "simplest": false,
+     "operating_point": true
+    }
+   ]
+  },
+  "A4": {
+   "evaluations": {
+    "O0: no certificate; each such family's support stays outstanding and check.py --stage translate fails on it by name": {
+     "value": "0 of 29 families certified at the operating point; 0 of 1 on the simplest instance",
+     "finite": true
+    },
+    "O1: interval replay over cells of the real box, each cell decided by interval arithmetic on the productions as they are": {
+     "value": "0 of 29 within any cost the build can run: the simplest instance alone needs about 3.6e13 cells (interval_cost)",
+     "finite": true
+    },
+    "O1': exact relations decided symbolically and strict ones by intervals, which needs every incidence test to know how its point was made": {
+     "value": "between 0 and 29: a kernel change across the productions must come first, and whether rotation-dependent m and a can be bounded by intervals is not evaluated; never above 29",
+     "finite": true
+    },
+    "O2: one cell per family, the declared box, with a hand-written proof of resolution 38 §6 obligations 1-4 read by two reviewers": {
+     "value": "between 0 and 29 certified, each by a proof that two reviewers pass while each defect escapes them with probability 0.24 to 0.64 (detection); never above 29, and a proof covers exact geometry, not the code's tolerances (code)",
+     "finite": true
+    },
+    "O12: O1' where it decides a family, O2 for the rest": {
+     "value": "between 0 and 29, the better of O1' and O2 family by family; never above 29",
+     "finite": true
+    },
+    "O3: the family declares a finite parameter set, its stored instances, and rule 12 enumerates it: every instance replayed and checked by the stages that check a bank problem now": {
+     "value": "28 of 29 now and 29 of 29 once the item compiler compiles suppose steps (owed under every option), on the declared finite scope; 1 of 1 on the simplest instance; the old box's whole mass recorded as lost",
+     "finite": true
+    }
+   },
+   "free_guarantee": "no option certifies more than the 29 kept families; every option keeps the 5 refused families refused and the 124 anchors certified",
+   "derivation": "**The objective's text.** Row `rule12` asks for a certificate of \"the whole declared parameter set Θ\". Its own words fix three things the comparison turns on.\n1. For a finite Θ the certificate is enumeration. Row `obligations` says \"exhaustive tables certify every compliant explicitly finite instance with total, inspectable primitives\".\n2. For an infinite Θ the certificate is cells, each with a proof checked \"in a decidable language or ... a checked mathematical proof\".\n3. Θ may be restricted. \"A restricted Θ′ is a different declared scope\", with its lost cases and mass recorded.\n\nThe objective counts the families whose declared Θ is certified. It puts no price on a restriction beyond recording it. Row `restriction` refuses only one use of a restriction: sampling the old law conditioned on a zero-mass Θ′. Row `no_new_law_from_samples` refuses one claim: that sampled instances certify a law other than the one declared.\n\n**Upper bound, for every option.** At the operating point (row `families`), 29 sampled families are kept. No option certifies more than 29, and none changes the 5 refused families or the 124 anchors. That is the free guarantee.\n\n**O0.** It certifies 0. This is the status quo.\n\n**O1.** It is buildable but cannot be run. Row `interval_cost` measures it: every comparison is decided only at a cell width of about 1e-11, which is about 3.6e13 cells for a full turn of the simplest instance. Its value within any run the build can make is 0, on the simplest instance and at the operating point.\n\n**O1′.** Its value lies between 0 and 29, and it is never above 29. Before any family is tried, every incidence test in the productions must carry how its point was made (row `code`). The evaluation also has to bound the evidence counts m and a over rotation, because the frame is axis-aligned (row `code`). Neither part has been done, so its value at the operating point is not known.\n\n**O2.** Its value lies between 0 and 29, and it is never above 29. A proof is about exact geometry, but row `code` says the certified object decides by tolerances (EPS = 1e-7, 1e-9, coordinates rounded to 9 places). Each proof therefore also owes an error analysis of the code. Each proof passes two reviewers while a defect escapes both with probability between 0.493² ≈ 0.24 and 0.801² ≈ 0.64 (row `detection`). Row `computed` requires the checks that a function can decide to be computed, not proved by hand. O2 proves them by hand.\n\n**O12.** Family by family it takes the better of O1′ and O2. Its value lies between 0 and 29, and it is never above 29.\n\n**O3.** Row `served` says no item is built at a θ the bank does not store: today that is one instance per family. O3 declares each family's Θ to be its stored instances. That is a finite Θ, so `rule12` certifies it by enumeration: each instance is replayed and checked by the stages that already check every bank problem.\n- Every one of the 29 instances passes the trace and translate stages now. Every one but one compiles; that one waits on the item compiler's suppose step, which is outstanding for that family under every option, because each option's certificate includes the item's replay.\n- Its value is therefore 28 of 29 now, and 29 of 29 once the compiler compiles suppose steps. On the simplest instance it is 1 of 1. This is the same form that certifies the 124 anchors (row `anchor_precedent`).\n- What it gives up is recorded, not hidden. Under the old law (row `scope`, uniform on the box), the finite Θ has mass 0, so the old box's whole mass is the lost mass.\n- It meets row `restriction`, because nothing samples the old law conditioned on Θ′. The new law is uniform over the stored instances.\n- It meets row `no_new_law_from_samples`, because it claims nothing about the box. The record states that the scope is the stored instances, and the sweep stays evidence about the box only.\n\n**Comparison.** O3 attains the free guarantee's upper bound, less only what every option owes the compiler, with certainty and at once. Each of O1′, O2 and O12 attains at most 29, and attains it only in the states where every one of its family certificates succeeds. O0 and O1 attain 0.\n- So O3 weakly dominates every other option on the objective in every state.\n- It strictly dominates in every state where any one of those options fails a family.\n- Those states are not excluded, because O2's proofs have a nonzero escape probability and O1′'s bounds are not evaluated.\nThe options are separated, and O3 is decided.\n\nThe quantity on which O1′ or O2 could beat O3 is the lost mass of the old box. The objective records lost mass but does not rank by it. No input row prices it, and no constraint makes the box mandatory (search terms: variety, generalization, transfer, memorization, fresh, instance, per family). If a later decision makes the continuous box mandatory, that changes the objective, and this comparison restarts at A1.\n",
+   "verdict": "separated",
+   "unseparated": []
+  }
+ }
+}
