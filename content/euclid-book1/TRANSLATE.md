@@ -172,7 +172,10 @@ this thread; `compile.ts` is the item compiler's. It reads the record's
   exists (note 69 §5).
 - **`face`**: a fact in Book I's words, a card by its name and enunciation
   (`conventions.faces`), an option by what it says (a method option by
-the record's `option_faces`).
+  the record's `option_faces`); a point, line or circle by its letters ("the
+  point E", "AB produced beyond B", "the circle with centre O through A"); a
+  tool response by the act ("join AF"); a place on the figure as "the place
+  shown on the figure", never by its coordinates.
 - **`givenCarrier`, `productCarrier`**: by the value's shape (point, line,
   circle, fact-card); option-drop's product sits on its chip.
 

@@ -67,6 +67,43 @@ function sentence(f: unknown): string {
 const isFact = (v: unknown) => Array.isArray(v) && typeof v[0] === "string";
 const OPTION: Record<string, string> = { same: "on the same side", opposite: "on the other side" };
 
+// ---- faces: the figure's carriers and the tool tray (TRANSLATE.md §5), in Book I's words. A value is
+// the record ({pt}, {seg}, {ray}, {circle}) or the name the strip shows (figureName in ItemView: "E",
+// "AF", "○OA"); a tool response is the tool and its points in order, "join:A>F".
+const said2 = (ps: string[]) => ps.join("");
+function figure(carrier: string, value: unknown): string | undefined {
+  if (isObj(value)) {
+    if (typeof value.pt === "string") return `the point ${value.pt}`;
+    if (typeof value.seg === "string") return `the straight line ${value.seg}`;
+    if (Array.isArray(value.ray)) return `${said2(value.ray as string[])} produced beyond ${(value.ray as string[]).at(-1)}`;
+    if (Array.isArray(value.circle)) return circleSaid(value.circle as string[]);
+    return undefined;
+  }
+  if (typeof value !== "string" || !value) return undefined;
+  if (carrier === "point") return `the point ${value}`;
+  if (carrier === "line") return `the straight line ${value}`;
+  if (carrier === "circle") return circleSaid([...value.replace(/^○/, "")]);
+  return undefined;
+}
+function circleSaid([c, ...r]: string[]): string {
+  return `the circle with centre ${c} through ${said2(r)}`;
+}
+const TOOL: Record<string, string> = { join: "join two points", produce: "produce a straight line", circle: "describe a circle" };
+function toolSaid(v: string): string | undefined {
+  const [tool, pts] = [v.slice(0, v.indexOf(":") < 0 ? v.length : v.indexOf(":")), v.includes(":") ? v.slice(v.indexOf(":") + 1).split(">") : []];
+  if (!pts.length) return TOOL[tool];
+  const [a, b] = pts;
+  if (tool === "join") return `join ${a}${b}`;
+  if (tool === "produce") return `produce ${a}${b} beyond ${b}`;
+  if (tool === "circle") return `with centre ${a} and radius ${a}${b} describe a circle`;
+  return undefined;
+}
+// a place on the figure (the point-maker's tray): shown on the figure, never spelled out as coordinates
+const isPlace = (v: unknown) => {
+  const x = typeof v === "string" && v.startsWith("[") ? (() => { try { return JSON.parse(v) as unknown; } catch { return v; } })() : v;
+  return Array.isArray(x) && x.length === 2 && x.every((n) => typeof n === "number");
+};
+
 function commitAt(at: StepAt, step: CompiledStep, template: string): Commit {
   const c = COMMITS?.[at.problem]?.[String(at.trace)]?.[at.id];
   if (!c) throw new Error(`euclid-book1 kit: the translation record has no commit ${at.problem} trace ${at.trace} ${at.id} (${step.rule}, ${template}); run the translate stage`);
@@ -106,6 +143,10 @@ export const KIT: TemplateKit = {
   },
   face(carrier: string, value: unknown): string | undefined {
     if (carrier === "proposition-card") return CARDS[String(value)];
+    if (carrier === "point" || carrier === "line" || carrier === "circle") return figure(carrier, value);
+    if (carrier === "tool-card") return toolSaid(String(value));
+    if (typeof value === "string" && /^(join|produce|circle):/.test(value)) return toolSaid(value);
+    if (isPlace(value)) return "the place shown on the figure";
     if (carrier === "option-chip") {
       const v = String(value);
       return METHODS[v] ?? OPTION[v] ?? (CARDS[v] ? `by ${CARDS[v].split(":")[0]}` : undefined);
