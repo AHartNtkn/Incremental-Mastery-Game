@@ -276,7 +276,12 @@ def main():
                         "taken_from": qid, "params": {}, "givens": givens,
                         "traces": [{"method": "one_step", "steps": steps}]}
         fam = {"id": aid, "kind": "anchor", "rule": st["rule"], "givens": sorted(givens),
-               "requested": f"one application of {st['rule']} on given premises (P step 4 anchor, outside the support of D)",
+               "about": f"one application of {st['rule']} on given premises (P step 4 anchor, outside the support of D)",
+               # the player's goal is the step's result as the trace stores it, phrased by the kit's goal()
+               # (note 15 §7.18 rule 1); a decision's result is its answer, so its goal is what it decides
+               "requested": None,
+               "goal": {"decide": step.get("feature") or "", "plan": step["rule"] == "plan"}
+               if step.get("kind") == "decision" else step.get("result"),
                "params": {}, "constraints": [], "fixed": {}, "checker": "anchor"}
         return problem, fam
 

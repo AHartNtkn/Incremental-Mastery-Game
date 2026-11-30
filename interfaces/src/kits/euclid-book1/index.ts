@@ -130,6 +130,22 @@ const PRODUCT: Record<string, string> = {
   suppose: "fact-card",
 };
 
+/** A family's goal as the player reads it, when the family states it as a value, not a sentence (a
+ *  written anchor: its one step's result as the trace stores it; a decision: what it decides). The
+ *  item compiler takes it as the prompt (note 15 §7.18 rule 1); undefined: no sentence for it. */
+export function goal(value: unknown): string | undefined {
+  const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1) + ".";
+  const facts = (fs: unknown[]) => fs.map(sentence).join("; and ");
+  if (isFact(value)) return (value as unknown[])[0] === "absurd" ? "Show that what is supposed is impossible." : cap(`show that ${sentence(value)}`);
+  if (Array.isArray(value) && value.length && value.every(isFact)) return cap(`show that ${facts(value)}`);
+  if (!isObj(value)) return undefined;
+  if (typeof value.decide === "string") return value.plan ? "Choose a method." : value.decide ? cap(`decide ${value.decide}`) : undefined;
+  if (typeof value.pt === "string")
+    return Array.isArray(value.facts) && value.facts.length ? cap(`find a point ${value.pt} such that ${facts(value.facts)}`) : cap(`mark the point ${value.pt}`);
+  const f = figure("line", value) ?? figure("circle", value);
+  return f ? cap(`draw ${f}`) : undefined;
+}
+
 export const KIT: TemplateKit = {
   responses(template: string, step: CompiledStep, _givens: Record<string, unknown>, at: StepAt): Language {
     const c = commitAt(at, step, template);
