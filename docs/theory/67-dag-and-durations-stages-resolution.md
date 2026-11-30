@@ -276,41 +276,66 @@ Not derived here, and left as stated gaps:
 
 A box with no range for a feature that occurs is refused.
 
-**Per item.** Executions run from the shortest passing one: some method's
-steps, with no refused commit. The longest one is set by the session's cap,
-decision "A lesson item allows three tries at each commit site" (theory 68
-§5).
+**Per item** (amended after review 2 of durations, D1–D5). An item is
+priced as the engine runs it (`session.ts`, `compile.ts`), in each mode the
+game runs it in (`game/src/ui/Card.tsx`). Each method keeps its own `deps`
+and `after`, as `compile.ts` does.
 
-Along method m, the player can refuse each offered site up to
-`cap.refused_per_site` times, with `cap.refused_in_lesson` refusals in all.
-The offered sites are:
+- **Practice item (lesson mode).** The player commits right steps along the
+  methods still alive. At every site offered on the way (a step while it is
+  enabled), the player can make up to `cap.refused_per_site` refusals, each
+  followed by the lesson feedback line. One more refusal at a site ends the
+  item. The session enforces no item-wide total, so none is applied
+  (`cap.refused_in_lesson` is a bound that follows, not a cap). The maximum
+  is exact, by search over the states (done steps, offered sites). Past
+  200,000 states, or when undo is allowed, every site of the item is priced
+  at its per-site bound, which is again an upper bound.
+- **Scored item (test mode).** Every commit is kept, right or wrong. There
+  are at most `budget` commits, plus `cap.undo.test` undos and redos.
+- **Guided walk (guide mode).** This is the worked example, and "Show me
+  how" after a miss. The player makes the script's directed commits. At
+  each script step, up to `cap.refused_per_site` moves are refused, each
+  priced at the dearest move offered there, with the guide's lines. One more
+  refusal ends the walk.
 
-- m's own steps;
-- a step t of another method A while A is still alive, i.e. when every
-  dependency of t is a step of both m and A.
+The shortest payable execution is one method's commits with no refusal,
+plus the lines the mode displays. A scored item can be submitted before any
+commit, so a review's shortest completion is its prompt alone.
 
-The maximum takes the dearest refusals first. One more refusal ends the
-item. That execution is bounded by completing m with the dearest site
-refused once more in place of m's cheapest commit. This bound is the one
-place the item's maximum is an upper bound rather than exact, and it can
-only raise τ and H. Feedback is read after each refused commit: the
-lesson line in practice, the test line in scored items when shown.
+**Refused items** (note 44: unrestricted retries give no finite τ or H, and
+an item with no payable execution has no L):
+
+- an item that publishes no `cap.refused_per_site`;
+- an item that publishes no undo bound per mode (`cap.undo`). Undo is free
+  in every mode, so commit, undo and commit again repeats without end;
+- an item whose test cap is not enforced at commit (`cap.kept_at_commit`);
+- an item with a method whose `deps` and `after` form a cycle;
+- an item whose script does not name its steps (`script[].key`).
+
+Until the session publishes the undo bound and enforces the test cap
+(theory 68 §4 item 3), the stage refuses every item.
 
 The stage writes `procedure/durations.out.json`: per item, the unscaled
-minimum at a- and maximum at a+, for the item alone, its worked example
-and its practice feedback. If an item has no enforced cap, the stage
-refuses it, as note 44's finiteness condition requires.
+minimum at a- and maximum at a+ for `walk`, `lesson` and `test`, and
+`test_any`, the shortest submission of a scored item.
 
 **Per node**, in `durations.node_minutes`, called by `dag.py`:
 
-- **Lesson** (note 42 Q2: example, one practice item with feedback, two
-  scored items, a third on disagreement):
-  - L = σ- (min example + min practice + 2 · min item);
-  - τ = U = σ+ (max example + max practice + 3 · max item);
-  - H = U. Every failing execution is no longer than the longest passing
-    one, which also takes practice plus three items.
-- **Review:** the per-item τ and H of one whole item. The game charges a
-  review its cap times these (game README choice 12; note 42 Q3).
+- **Lesson** (note 42 Q2: a worked-example walk, one practice item, two
+  scored items, a third on disagreement; on a miss, "Show me how"):
+  - L = σ- (min walk + min practice + 2 · min test);
+  - τ = U = σ+ (max walk + max practice + 3 · max test). Passing
+    executions show no "Show me how";
+  - H = U + σ+ · max walk. A missed lesson adds the walk, so a failing
+    execution can be longer than any passing one (D3).
+- **Review:** one scored item. It is paid even when missed (note 44), so
+  τ = H = σ+ (max test + max walk) and L = σ- · min test_any. The game
+  charges a review its cap times these (game README choice 12; note 42
+  Q3).
+
+The game today runs no corrective walk after a practice item that ends by
+refusal: Card goes on to the scored items. If one is added, it adds a walk
+to the practice item's maximum.
 
 ## 5. Order of stages and what each reads
 
@@ -342,6 +367,12 @@ DAG.
   public givens (L1) is a realization question the subject's bank answers.
   Until then the node and its edges are marked provisional, and nothing
   blocks the game from offering them.
+- The durations price a guided walk along the compiled script (seed 0).
+  An item whose script depends on the seed (`scriptFor`) is priced on
+  seed 0's walk.
+- The test bound takes the `budget` dearest steps of a method, which can
+  exceed the dearest order ideal of that size. It is an upper bound, exact
+  when the budget covers the method.
 - The sentence count assumes one presentation per displayed line. A
   reading-time model finer than that is a declared feature the box would
   add.

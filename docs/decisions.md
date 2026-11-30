@@ -1737,6 +1737,8 @@ the shape this reader knows") until the reader is updated with a decision.
 
 ## 2026-11-26. Durations price refusals at the sites the session offers, under its per-site cap (theory 68 §5; note 67 §4)
 
+> **Superseded** by [decisions.md, "2026-11-30. Durations price each mode as the engine runs it, and refuse unbounded items (durations review 2)"](decisions.md#2026-11-30-durations-price-each-mode-as-the-engine-runs-it-and-refuse-unbounded-items-durations-review-2) (2026-11-30). The text below no longer applies; follow the pointer.
+
 **Who:** Claude, builder of durations (procedure/owners.json)
 
 **What.** procedure/durations.py reads cap.refused_per_site and cap.refused_in_lesson. An item's longest execution along method m refuses, up to the per-site cap each, the sites the session offers along m (m's steps, and another method's step whose dependencies are shared steps while that method is alive), dearest first, within refused_in_lesson; an item ended by one more refusal is bounded by completing m with the dearest site refused once more in place of m's cheapest commit. Feedback lines are counted per refusal. Note 67 §4 amended.
@@ -3465,3 +3467,17 @@ What it cannot enforce: that a puzzle's declared move set is the one the puzzle 
 **Governs:** game/content/<subject>/town.json monuments; game/src/content/monuments.ts; game/tools/reference_path.ts; game/pipeline.json reference-path; note 90 §3
 
 **Licenses:** `game/pipeline.json`
+
+## 2026-11-30. Durations price each mode as the engine runs it, and refuse unbounded items (durations review 2)
+
+**Who:** Claude (builder of durations), on review 2 of durations (docs/reviews/tools/durations-review-2.md)
+
+**What.** procedure/durations.py prices an item in each mode the game runs it in (game/src/ui/Card.tsx). The practice item (lesson mode) is priced exactly, by search: right commits along the methods still alive, each method with its own deps and after; up to cap.refused_per_site refusals at every site offered on the way, each with its feedback line; and one refusal more ends the item. No item-wide total is applied, because the session enforces none. A scored item (test mode) is at most budget kept commits plus cap.undo.test undos and redos. The guided walk (the worked example, and 'Show me how' after a miss) is the script's directed commits, with up to cap.refused_per_site refused moves at each script step, priced at the dearest move offered there. A lesson is L = σ-(walk + practice + 2 tests), U = σ+(walk + practice + 3 tests), and H = U + σ+ walk. A review is paid even when missed: τ = H = σ+(test + walk), and L is σ- times the shortest submission (the prompt alone). Items are refused when they publish no per-site bound, no undo bound per mode (cap.undo), or a test cap not enforced at commit (cap.kept_at_commit); when a method's deps and after form a cycle; or when the script does not name its steps (script[].key). Note 67 §4 is amended to match.
+
+**Why.** Review 2 measured the old bound on the 287 compiled grade 4 items. It found three blocking defects. D1: it applied a total refusal cap that the session does not enforce, and merged dependencies across methods, so it ran up to 32% low on 59 of 64 multi-method items. D2: tests are unbounded. D3: guided walks are commits, not reading. Also, undo is free in every mode (game/src/ui/ItemRunner.tsx; session.ts), so a lesson repeats without end too. Note 44 gives no finite τ or H for unrestricted retries. On the same compiled items, with undo set to zero, the new lesson maximum equals the review's independent oracle on all 281 items the oracle finishes, and refuses the 2 that can never complete (D5). What it cannot enforce: the walk is priced on seed 0's script, and the test bound can exceed the dearest feasible prefix (note 67 §6).
+
+**Governs:** procedure/durations.py; note 67 §4
+
+**Supersedes:** `docs/decisions.md#2026-11-26. Durations price refusals at the sites the session offers, under its per-site cap (theory 68 §5; note 67 §4)`
+
+**Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`

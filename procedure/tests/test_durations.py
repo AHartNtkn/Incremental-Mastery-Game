@@ -1,67 +1,86 @@
-"""Standard durations (note 44; note 67 §4): features counted from the compiled items, per-item
-envelopes, the lesson and review protocols of note 42 composed over a node's pool."""
+"""Standard durations (note 44; note 67 §4; review 2 of durations): items priced as the engine runs them
+in each mode (lesson, test, guided walk), refusals at offered sites under the per-site bound only, per-method
+dependencies, refusal of unbounded or uncompletable items, and the protocols composed over a node's pool."""
 import pathlib, sys, unittest
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
-from durations import DurationsError, item_row, node_minutes, table  # noqa: E402
+from durations import DurationsError, _enabled, _methods, item_row, node_minutes, table  # noqa: E402
 
-BOX = {"commit:entry": [0.1, 0.5], "commit:drag": [0.2, 0.4], "extra_options": [0.02, 0.1], "sentences": [0.05, 0.2]}
-
-
-def it(steps, refused, script=(), feedback="Not the step's result.", prompt=1):
-    return {"methods": [{"method": "m", "steps": steps}], "cap": {"kept": len(steps), "refused_per_site": 1 if refused else 0, "refused_in_lesson": refused},
-            "prompt_sentences": prompt, "script": list(script), "feedback": {"lesson": feedback, "test": None}}
+BOX = {"commit:entry": [0.1, 0.5], "commit:drag": [0.2, 0.4], "extra_options": [0.02, 0.1], "sentences": [0.05, 0.2],
+       "undo": [0.01, 0.03]}
 
 
-S1 = [{"sig": "s1", "kind": "op", "mode": "entry"}, {"sig": "s2", "kind": "decision", "mode": "drag", "options": 4, "deps": ["s1"]}]
+def st(sig, mode="entry", deps=(), after=(), key=None, responses=3):
+    return {"sig": sig, "kind": "op", "mode": mode, "deps": list(deps), "after": list(after), "key": key or f"k{sig}",
+            "responses": responses}
+
+
+def it(*methods, per=1, undo=(0, 0, 0), script=(), fb="No.", prompt=1, budget=2, at_commit=True):
+    return {"methods": [{"method": f"m{i}", "steps": m} for i, m in enumerate(methods)], "budget": budget,
+            "cap": {"kept": budget, "refused_per_site": per, "undo": dict(zip(("lesson", "guide", "test"), undo)),
+                    "kept_at_commit": at_commit},
+            "prompt_sentences": prompt, "script": list(script), "feedback": {"lesson": fb, "test": None}}
+
+
+S = [st("s1"), st("s2", deps=["s1"])]
+SCRIPT = [{"key": "ks1", "goal": "G.", "direction": "D."}, {"key": "ks2", "goal": "", "direction": ""}]
 
 
 class Durations(unittest.TestCase):
-    def test_item_row(self):
-        r = item_row("q", it(S1, 1, [{"goal": "Why.", "direction": "Do."}]), BOX)
-        self.assertAlmostEqual(r["item"][0], 0.1 + 0.2 + 3 * 0.02 + 0.05)
-        dearest = 0.4 + 3 * 0.1
-        self.assertAlmostEqual(r["item"][1], 0.5 + dearest + 1 * dearest + 0.2)
-        self.assertEqual(r["example"], [0.05 * 3, 0.2 * 3])          # prompt + goal + direction
-        self.assertAlmostEqual(r["feedback"][1], 0.2 * 1 * 1)         # one refused commit, one line
+    def test_lesson_exact(self):
+        r = item_row("q", it(S), BOX)
+        self.assertAlmostEqual(r["lesson"][0], 0.1 + 0.1 + 0.05)
+        # s1 kept (0.5), one refusal at s1 and one at s2 (0.5 + 0.2 feedback each), and the ending one at s2
+        self.assertAlmostEqual(r["lesson"][1], 0.5 + 3 * 0.7 + 0.2)
 
-    def test_kinds_need_a_box(self):
-        with self.assertRaises(DurationsError):
-            item_row("q", it([{"sig": "v", "kind": "op", "mode": "voice"}], 1), BOX)
-        box = dict(BOX, **{"commit:entry:keypad": [1, 1]})
-        r = item_row("q", it([{"sig": "k", "kind": "op", "mode": "entry", "template": "keypad"}], 0, prompt=0), box)
-        self.assertEqual(r["item"], [1, 1])                           # the template box takes precedence
+    def test_no_item_total_and_other_methods_sites(self):
+        b = [st("s1"), st("s3", mode="drag", deps=["s1"])]
+        r = item_row("q", it(S, b), BOX)
+        # after s1 both methods are alive: s2 and s3 are offered; one refusal at each of s1, s2, s3, one more ends
+        self.assertAlmostEqual(r["lesson"][1], 0.5 + 0.7 + 0.7 + 0.6 + 0.7 + 0.2)
 
-    def test_refusals_at_offered_sites(self):
-        # two methods share s1; method B's s3 is offered along A's route while B is alive (after s1), so
-        # it can be refused there; each offered site at most once here, two refusals in all
-        a = [{"sig": "s1", "kind": "op", "mode": "entry"}, {"sig": "s2", "kind": "op", "mode": "entry", "deps": ["s1"]}]
-        b = [{"sig": "s1", "kind": "op", "mode": "entry"}, {"sig": "s3", "kind": "op", "mode": "drag", "deps": ["s1"]}]
-        q = {"methods": [{"method": "A", "steps": a}, {"method": "B", "steps": b}],
-             "cap": {"refused_per_site": 1, "refused_in_lesson": 2}, "prompt_sentences": 0, "feedback": {"lesson": "No."}}
-        r = item_row("q", q, BOX)
-        self.assertAlmostEqual(r["item"][1], 0.5 + 0.5 + 0.5 + 0.5)    # A's two commits + two refusals at entry sites (0.5 > drag 0.4)
-        self.assertAlmostEqual(r["feedback"][1], 0.2 * 2)
+    def test_dependencies_per_method(self):
+        ms = _methods("q", it([st("a1"), st("a2", deps=["a1"])], [st("a2"), st("b1", deps=["a2"])]))
+        self.assertEqual(_enabled(ms, frozenset()), {"a1", "a2"})        # B offers a2 at once; A's deps don't hide it
 
-    def test_no_cap_refused(self):
-        with self.assertRaises(DurationsError):
-            item_row("q", it(S1, None), BOX)
+    def test_test_mode(self):
+        r = item_row("q", it(S), BOX)
+        self.assertAlmostEqual(r["test"][1], 1.0 + 0.2)
+        self.assertAlmostEqual(r["test_any"][0], 0.05)
+
+    def test_guided_walk(self):
+        r = item_row("q", it(S, script=SCRIPT), BOX)
+        self.assertAlmostEqual(r["walk"][0], 0.2 + 0.05 * 3)
+        # ended at step 1 after its one allowed refusal: 1.6 + 2 x 0.7; plus prompt, goal and direction lines
+        self.assertAlmostEqual(r["walk"][1], 3.0 + 0.2 * 3)
+
+    def test_refusals(self):
+        no_undo = it(S); no_undo["cap"]["undo"] = None
+        no_undo_box = {k: v for k, v in BOX.items() if k != "undo"}
+        for bad, box in ((no_undo, BOX), (it(S, at_commit=False), BOX), (it(S, per=None), BOX),
+                         (it([st("s1", after=["s2"]), st("s2", after=["s1"])]), BOX),     # D5: never completes
+                         (it(S, script=[{"goal": "G."}]), BOX),                            # script names no step
+                         (it(S, undo=(1, 0, 0)), no_undo_box)):                            # undo with no box range
+            with self.assertRaises(DurationsError):
+                item_row("q", bad, box)
+
+    def test_undo_bound(self):
+        r = item_row("q", it(S, undo=(1, 0, 0)), BOX)
+        self.assertAlmostEqual(r["lesson"][1], 1.0 + 1.4 + 0.7 + (0.03 + 0.5) + 0.2)
 
     def test_lesson_and_review(self):
-        tab = table({"items": {"p": it(S1, 0, prompt=0, feedback=""), "q": it(S1[:1], 0, prompt=0, feedback="")}},
-                    {"box": BOX, "speed": [1, 2]})
-        m = node_minutes(["p", "q"], tab)
-        lo, hi = 0.1, 0.5 + 0.4 + 3 * 0.1             # q shortest; p longest (cap = its two commits)
-        self.assertAlmostEqual(m["lesson"]["L"], 3 * lo)
-        self.assertAlmostEqual(m["lesson"]["tau"], 2 * 4 * hi)
-        self.assertEqual(m["lesson"]["H"], m["lesson"]["tau"])
-        self.assertAlmostEqual(m["review"]["tau"], 2 * hi)
+        tab = table({"items": {"p": it(S, script=SCRIPT)}}, {"box": BOX, "speed": [1, 2]})
+        m = node_minutes(["p"], tab)
+        self.assertAlmostEqual(m["lesson"]["L"], 0.35 + 0.25 + 2 * 0.25)
+        self.assertAlmostEqual(m["lesson"]["tau"], 2 * (3.6 + 2.8 + 3 * 1.2))
+        self.assertAlmostEqual(m["lesson"]["H"], m["lesson"]["tau"] + 2 * 3.6)   # a miss adds "Show me how"
+        self.assertAlmostEqual(m["review"]["L"], 0.05)
+        self.assertAlmostEqual(m["review"]["tau"], 2 * (1.2 + 3.6))
         self.assertIsNone(node_minutes(["p", "missing"], tab))
 
     def test_zero_time_rejected(self):
-        tab = table({"items": {"p": it([{"sig": "e", "kind": "op", "mode": "entry"}], 0, prompt=0)}},
-                    {"box": {"commit:entry": [0, 1], "sentences": [0, 1]}, "speed": [1, 1]})
+        tab = table({"items": {"p": it([st("e")], prompt=0)}}, {"box": {"commit:entry": [0, 1], "sentences": [0, 1]}, "speed": [1, 1]})
         with self.assertRaises(DurationsError):
             node_minutes(["p"], tab)
 
