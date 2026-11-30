@@ -607,7 +607,17 @@ def record(only=None, out=None):
             if only and q["family"] != only or q["family"] in refused:
                 continue
             bounds[q["id"]] = _bounds(q, fam_types.get(q["family"], set()), trays_sel, R, types)
-    rec = {"conventions": CONVENTIONS, "media": [], "types": types, "families": families,
+    # the refusals in one place (resolution of problem 38, Result: a reportable obstruction; its lost source
+    # weight is stated, as rule 12's lost scope is): each refused type's reason, each refused family's reason
+    # and types, and the in-scope weight (items.csv) of the refused families out of the whole
+    with open(HERE / "domain" / "items.csv", newline="") as fh:
+        wt = [(r["family"], float(r["weight"] or 0)) for r in csv.DictReader(fh) if r["in_scope"] == "yes"]
+    lost = sum(w for f, w in wt if f in refused)
+    total = sum(w for _, w in wt)
+    refusals = {"types": {r: types[r]["refused"] for r in sorted(obstructed)},
+                "families": {f: {"reason": families[f]["refused"], "types": sorted(refused[f])} for f in sorted(refused) if f in families},
+                "lost_mass": {"weight": lost, "of": total, "share": round(lost / total, 6) if total else 0.0}}
+    rec = {"conventions": CONVENTIONS, "media": [], "types": types, "families": families, "refused": refusals,
            "candidates": {"types": ct, "layouts": layouts}, "columns": {}, "commits": commits(occ_sel, types, R, families),
            # R_T per type, as runs [[lo, hi], ...] (note 78 §7.1)
            "results": {r: _runs(v) for r, v in sorted(R.items())}}
