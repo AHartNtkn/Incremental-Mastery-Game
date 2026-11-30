@@ -1,4 +1,4 @@
-"""M18 (note 112 §1): what the blocking findings of theory-note reviews changed.
+"""M18 (note 113 §1): what the blocking findings of theory-note reviews changed.
 
 Each blocking finding in docs/reviews/theory/ (notes 85 to 111) is classed by its live effect, in
 m18-findings.csv (one judge, by hand, except rows whose reviewer wrote "no live instance", "changes no
