@@ -1654,6 +1654,8 @@ the shape this reader knows") until the reader is updated with a decision.
 
 ## 2026-11-26. A CI check verifies every push to main; licences name files
 
+> **Superseded** by [decisions.md, "2026-11-30. The push gate runs the test suites; there is no CI"](decisions.md#2026-11-30-the-push-gate-runs-the-test-suites-there-is-no-ci) (2026-11-30). The text below no longer applies; follow the pointer. Only its CI check (item 1) is withdrawn: its other items, including that a licence names files, stand.
+
 **Who:** Claude (builder of the pipeline tool), on the coordinator's request after tool reviews 2.
 
 **What.** The three residuals of the second tool reviews ([pipeline](reviews/tools/pipeline-review-2.md), [ask-builder](reviews/tools/ask-builder-review-2.md)), all passed, are answered:
@@ -1696,6 +1698,8 @@ the shape this reader knows") until the reader is updated with a decision.
 **Licenses:** `procedure/guard.py`, `procedure/pipeline.py`, `procedure/verify.py`, `procedure/tests/test_pipeline.py`, `procedure/tests/test_guard.py`
 
 ## 2026-11-26. CI installs Julia and requires every recorded stage to rebuild
+
+> **Superseded** by [decisions.md, "2026-11-30. The push gate runs the test suites; there is no CI"](decisions.md#2026-11-30-the-push-gate-runs-the-test-suites-there-is-no-ci) (2026-11-30). The text below no longer applies; follow the pointer.
 
 **Who:** Claude (builder of the pipeline tool), answering pipeline review 3, F1.
 
@@ -1843,6 +1847,8 @@ this entry amended.
 **Licenses:** `.github/workflows/verify.yml`
 
 ## 2026-11-26. CI pins Julia 1.10.14, which runs on the runner and reproduces the transcripts
+
+> **Superseded** by [decisions.md, "2026-11-30. The push gate runs the test suites; there is no CI"](decisions.md#2026-11-30-the-push-gate-runs-the-test-suites-there-is-no-ci) (2026-11-30). The text below no longer applies; follow the pointer.
 
 **Who:** Claude (builder of the pipeline tool), from CI runs 17 and 18
 
@@ -2096,7 +2102,7 @@ A setup script runs in every new container before the session starts, so it is t
 
 Residual (W9):
 - The environment setting is the user's, so this binds only once it is pasted there.
-- Until then, and for any clone outside these environments, CI on main still catches a bad push afterwards but cannot refuse it.
+- ~~Until then, and for any clone outside these environments, CI on main still catches a bad push afterwards but cannot refuse it.~~ There is no CI (decision 2026-11-30 "The push gate runs the test suites; there is no CI"): a clone outside these environments pushes unchecked.
 
 **Governs:** procedure/env-setup.sh; the cloud environment setup script
 
@@ -3332,7 +3338,8 @@ objective has a source.
 **What.** Repository hygiene, measured on main at ccaf1607 (2026-11-30) against an outside audit Anthony shared:
 
 1. **Packages are installed, not tracked.** `interfaces/node_modules/` (3,866 of 5,408 tracked files, committed in ba6c1512) leaves the index; `.gitignore` covers `node_modules/`, `dist/`, `coverage/`, `.venv/`, `.pytest_cache/`, `*.log`, `.env*`, `.DS_Store`. `procedure/env-setup.sh` runs `npm ci` for `interfaces/` and `game/` (a clean clone could not run the game's tests: `vitest: not found`) and sets `pull.rebase true`. With the packages untracked, `git_gate.py`'s `checkout-index` no longer copies them on every commit and push, and `verify.export_head` links `node_modules` instead of copying it (the tracked files sorted before `package.json`, so the link was never made).
-2. **CI is split by cost.** `.github/workflows/verify.yml`: job `check` on pushes to main that touch more than `*.md`/`*.png` runs the verifier from before the push with `--commit` (unchanged), `pytest procedure/tests game/tools`, and the typecheck and Vitest suites of `interfaces/` and `game/`, with npm caching and `concurrency` cancelling superseded runs. Job `full` (`verify.py --full`, Julia, both packages) runs weekly and on `workflow_dispatch`, timeout 300 minutes.
+2. ~~**CI is split by cost.** `.github/workflows/verify.yml`: job `check` on pushes to main that touch more than `*.md`/`*.png` runs the verifier from before the push with `--commit` (unchanged), `pytest procedure/tests game/tools`, and the typecheck and Vitest suites of `interfaces/` and `game/`, with npm caching and `concurrency` cancelling superseded runs. Job `full` (`verify.py --full`, Julia, both packages) runs weekly and on `workflow_dispatch`, timeout 300 minutes.~~ Withdrawn by decision 2026-11-30 "The push gate runs the test suites; there is no CI": the workflow is deleted and the pre-push hook runs these checks.
+
 3. **Certificates hold no run time.** `content/grade4/procedure/tools/certify.py`, `prove.py` and `rank.py` print the elapsed seconds and no longer store them; `grade4/certify` drops `"reproducible": false`.
 4. **One row per note.** `verify.theory_findings` reports a note linked as the first cell of two index rows; the duplicate rows of notes 71 and 72 (the ones contradicting the notes' own status lines) are removed.
 5. **The kernel's classes name existing files once.** `interfaces/scripts/gates.ts` (deleted with the legacy build) and four files already under `interfaces/src/engine/*.ts` leave the procedure class. `procedure/coverage.json` adds the root `interfaces/scripts/`; the six unreferenced `interfaces/scripts/e2e-*.cjs` scripts of the deleted Book I interface are removed.
@@ -3359,3 +3366,24 @@ Residuals (W9): a push changing only `*.md`/`*.png` is judged by the pre-push ho
 **Governs:** interfaces/src/engine/compile.ts (the script's direction)
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/chart.test.ts`
+
+## 2026-11-30. The push gate runs the test suites; there is no CI
+
+**Who:** Anthony (no Actions billing, do not rely on CI); built by Claude, thread Fix repo hygiene and CI
+
+**What.** Anthony, 2026-11-30 17:53 UTC: he will not pay for Actions billing, and the project must not rely on CI. So:
+
+1. **`.github/workflows/verify.yml` is deleted**, with its weekly `verify --full` job, so nothing burns Actions quota when it resets; the kernel class `.github/workflows/*.yml` is removed with it.
+2. **The pre-push hook is the test gate.** `procedure/hooks/git_gate.py push` runs the verifier from before the push (unchanged). When that passes and the pushed range changes more than `*.md` and `*.png` files, it runs on the same export, in parallel: `pytest procedure/tests game/tools`, and `npm run typecheck && npm test` in `interfaces/` and in `game/`, with the clone's `node_modules` linked in. Any failure refuses the push. Measured at 1610b8c8: about 30 s wall time (Python 25 s, game 28 s + 3 s typecheck, interfaces 8 s, run side by side). Missing packages refuse the push with "run bash procedure/env-setup.sh".
+3. **`verify.py --full`** (every recorded stage rebuilt and compared) is run by hand, by a thread changing a stage's tool or a reviewer (W8 review from a clean export), with Julia 1.10.14 for the research stages (the version that reproduced their transcripts).
+4. Item 2 of "2026-11-30. Packages are installed, not tracked, and CI is split by cost" is withdrawn; its other items stand.
+
+**Why.** CI cannot run (725 runs refused for billing since 2026-11-26), and Anthony ruled it is not to be relied on. The checks the CI job ran must then run where every push already passes: the pre-push hook, which env-setup.sh installs in every cloud session. Running the suites at push rather than commit keeps commits cheap (most commits are prose) and judges exactly what reaches main, as the verifier part already does.
+
+Residual (W9): `git push --no-verify` and a clone without the hooks push unchecked, and nothing after the push catches it any more; the next push from a hooked clone runs every suite on the whole tree and refuses until it is fixed. A prose-only push runs no suites. `--full` runs only when someone runs it.
+
+**Governs:** procedure/hooks/git_gate.py push; testing; .github/workflows
+
+**Supersedes:** `docs/decisions.md#2026-11-26. A CI check verifies every push to main; licences name files`, `docs/decisions.md#2026-11-26. CI installs Julia and requires every recorded stage to rebuild`, `docs/decisions.md#2026-11-26. CI pins Julia 1.10.14, which runs on the runner and reproduces the transcripts`
+
+**Licenses:** `procedure/hooks/git_gate.py`, `procedure/tests/test_git_gate.py`

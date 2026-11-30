@@ -8,7 +8,11 @@ core.hooksPath to procedure/githooks). Pipeline review 1, F1-F2; ask-builder rev
     git_gate.py push     pre-push: for each pushed ref, export the pushed commit and run the
                          verifier of the remote's commit on it, with --commit against the remote's
                          commit. This covers what the commit gate cannot see: cherry-pick, revert,
-                         am, rebase, and commits made where the hooks were not installed.
+                         am, rebase, and commits made where the hooks were not installed. When the
+                         verifier passes and the push changes more than *.md and *.png files, it then
+                         runs the test suites (SUITES) on the same export, in parallel; any failure
+                         refuses the push. This is the project's only test gate: there is no CI
+                         (decision 2026-11-30 "The push gate runs the test suites; there is no CI").
     git_gate.py msg F    commit-msg: refuse a subject line longer than SUBJECT characters; the detail
                          goes in the body after a blank line (decision 2026-11-30 "Packages are installed,
                          not tracked, and CI is split by cost": subjects averaged 316 characters).
@@ -16,13 +20,21 @@ core.hooksPath to procedure/githooks). Pipeline review 1, F1-F2; ask-builder rev
                          /mnt/project-files/theory/ (committing sends it, A8).
 
 Residual (W9): `git commit --no-verify` and `git push --no-verify` skip the gates; a clone where no
-procedure tool ever ran has no hooks. Only the tip of a pushed range is verified, not each commit.
+procedure tool ever ran has no hooks, and nothing checks its pushes. A push of prose and screenshots only
+runs the verifier, not the suites. `verify.py --full` (every stage rebuilt) runs only when someone runs it. Only the tip of a pushed range is verified, not each commit.
 When the verifier of HEAD is itself wrong, its fix is committed with --no-verify and the commit message
 names the decisions.md entry that licenses it.
 """
 import os, pathlib, shutil, subprocess, sys, tempfile
 
 ZERO = "0" * 40
+PROSE = (".md", ".png")
+# (name, folder in the export, command, node_modules folders it needs linked from the clone)
+SUITES = [
+    ("python tests", ".", [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "procedure/tests", "game/tools"], []),
+    ("interfaces typecheck and tests", "interfaces", ["sh", "-c", "npm run -s typecheck && npm test --silent"], ["interfaces"]),
+    ("game typecheck and tests", "game", ["sh", "-c", "npm run -s typecheck && npm test --silent"], ["game", "interfaces"]),
+]
 SUBJECT = 72
 
 
@@ -62,6 +74,33 @@ def commit_gate():
         return report(code, out, "Commit")
 
 
+def suites(tree, top):
+    """Run SUITES on the export tree, in parallel. Returns (code, message). A suite whose folder or
+    paths are absent from the tree is skipped (a scratch repository in the tests has none)."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    runs = []
+    for name, folder, cmd, mods in SUITES:
+        here = tree / folder
+        if folder == "." and not (tree / "procedure" / "tests").is_dir():
+            continue
+        if folder != "." and not (here / "package.json").is_file():
+            continue
+        cmd = [c for c in cmd if c != "game/tools" or (tree / "game" / "tools").is_dir()]
+        for m in mods:
+            src = top / m / "node_modules"
+            if not src.is_dir():
+                return 1, f"{m}/node_modules is missing: run bash procedure/env-setup.sh, then push again"
+            if (tree / m / "package.json").is_file() and not (tree / m / "node_modules").exists():
+                (tree / m / "node_modules").symlink_to(src)
+        runs.append((name, subprocess.Popen(cmd, cwd=here, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)))
+    failed = []
+    for name, p in runs:
+        out, _ = p.communicate()
+        if p.returncode != 0:
+            failed.append(f"--- {name} failed:\n" + "\n".join(out.splitlines()[-40:]))
+    return (1, "\n".join(failed)) if failed else (0, "")
+
+
 def push_gate(lines):
     worst = 0
     for line in lines:
@@ -78,6 +117,13 @@ def push_gate(lines):
             git("checkout-index", "-a", "-f", f"--prefix={tree}/", env=env)
             code, out = run_verifier(tree, base, base, str(idx))
             worst = max(worst, report(code, out, f"Push of {parts[2]} ({local[:8]})"))
+            changed = git("diff", "--name-only", base, local).stdout.split()
+            if code == 0 and any(not f.endswith(PROSE) for f in changed):
+                top = pathlib.Path(git("rev-parse", "--show-toplevel").stdout.strip())
+                code, out = suites(tree, top)
+                if code:
+                    sys.stderr.write(f"Push of {parts[2]} ({local[:8]}) refused: a test suite fails on the pushed tree.\n{out}\n")
+                worst = max(worst, code)
     return worst
 
 

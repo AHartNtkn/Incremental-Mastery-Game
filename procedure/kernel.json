@@ -11,7 +11,6 @@
    "procedure/githooks/*",
    "interfaces/scripts/*.ts",
    "interfaces/src/engine/*.ts",
-   ".github/workflows/*.yml",
    "procedure/env-setup.sh"
   ],
   "subject": [
@@ -22,19 +21,13 @@
    "game/tools/*.py"
   ]
  },
- "classes_because": "2026-11-30. Packages are installed, not tracked, and CI is split by cost",
+ "classes_because": "2026-11-30. The push gate runs the test suites; there is no CI",
  "files": {
   ".claude/settings.json": {
    "because": "2026-11-26. Tools are the only write path (note 66)",
    "blessed": "2026-11-26T14:04:00Z",
    "class": "procedure",
    "sha256": "533903b4081769b938429233bec05c1b6b39403137310a473383dee73729ba97"
-  },
-  ".github/workflows/verify.yml": {
-   "because": "2026-11-30. Packages are installed, not tracked, and CI is split by cost",
-   "blessed": "2026-11-30T17:40:52Z",
-   "class": "procedure",
-   "sha256": "30efbdeaa40ccc1166bc0679809ddc8b61421afd9fad6ee511e2ddb9a09b9eb7"
   },
   "content/euclid-book1/procedure/pipeline.json": {
    "because": "2026-11-30. Book I record stage: tools/record.py writes translation.json, with supports outstanding until cell proofs exist",
@@ -289,10 +282,10 @@
    "sha256": "d960a156f9b6c1d2a5f2da84a02edc8aa07c42c026e049f0c2b292458ee02a58"
   },
   "procedure/hooks/git_gate.py": {
-   "because": "2026-11-30. Packages are installed, not tracked, and CI is split by cost",
-   "blessed": "2026-11-30T17:49:39Z",
+   "because": "2026-11-30. The push gate runs the test suites; there is no CI",
+   "blessed": "2026-11-30T17:57:03Z",
    "class": "procedure",
-   "sha256": "a6d96f4337a5c1cf4e213ce98dd2d98bfdec589d901810e400a5b449885c66ab"
+   "sha256": "c1f21b5dc65ae9070de79669e5002b1fa3037f98e745d23f6827080bd1c6f0fe"
   },
   "procedure/hooks/protect.py": {
    "because": "2026-11-26. The look's image checks warn, and the status block leaves CLAUDE.md",
@@ -367,10 +360,10 @@
    "sha256": "17da8831d05a8742581c89e530f6712192e11d0dff70e160baff1ee18fd744ae"
   },
   "procedure/tests/test_git_gate.py": {
-   "because": "2026-11-30. Packages are installed, not tracked, and CI is split by cost",
-   "blessed": "2026-11-30T17:49:40Z",
+   "because": "2026-11-30. The push gate runs the test suites; there is no CI",
+   "blessed": "2026-11-30T17:57:03Z",
    "class": "procedure",
-   "sha256": "969008c602884e4b3c43b087eff2cea1e7a0cd1a181d6acf264b353838d1e9be"
+   "sha256": "e0a97f0c2c25c98f73d24059577e1102e9f6ab4a62613ebe0970a8adfe908401"
   },
   "procedure/tests/test_guard.py": {
    "because": "2026-11-26. A stage's guard requires only the stages before it",

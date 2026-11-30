@@ -82,6 +82,32 @@ class GitGateTest(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("Push of", r.stderr)
 
+    def test_a_push_runs_the_test_suites_unless_it_is_prose(self):
+        t, remote = self.t, pathlib.Path(self.tmp.name) / "remote.git"
+        sh(t, "git", "init", "-q", "--bare", str(remote))
+        sh(t, "git", "remote", "add", "origin", str(remote))
+        sh(t, "git", "push", "-q", "origin", "main")
+        (t / "procedure" / "tests").mkdir()
+        test = t / "procedure" / "tests" / "test_x.py"
+        test.write_text("import unittest\nclass T(unittest.TestCase):\n    def test(self):\n        self.fail('broken')\n")
+        sh(t, "git", "add", "-A")
+        sh(t, "git", *ID, "commit", "-q", "--no-verify", "-m", "failing test")
+        r = sh(t, "git", "push", "-q", "origin", "main", ok=False)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("python tests failed", r.stderr)
+        test.write_text(test.read_text().replace("self.fail('broken')", "pass"))
+        (t / "notes.md").write_text("prose\n")
+        sh(t, "git", "add", "-A")
+        sh(t, "git", *ID, "commit", "-q", "--no-verify", "-m", "fixed")
+        sh(t, "git", "push", "-q", "origin", "main")
+        test.write_text(test.read_text().replace("pass", "self.fail('broken')"))
+        sh(t, "git", *ID, "commit", "-q", "--no-verify", "-am", "break")
+        self.assertNotEqual(sh(t, "git", "push", "-q", "origin", "main", ok=False).returncode, 0)   # code: refused
+        sh(t, "git", "reset", "-q", "--hard", "origin/main")
+        (t / "notes.md").write_text("more prose\n")
+        sh(t, "git", *ID, "commit", "-q", "--no-verify", "-am", "prose")
+        sh(t, "git", "push", "-q", "origin", "main")                            # prose only: no suites
+
     def test_a_long_subject_is_refused_and_the_body_is_free(self):
         t = self.t
         (t / "a.txt").write_text("a\n"); sh(t, "git", "add", "a.txt")

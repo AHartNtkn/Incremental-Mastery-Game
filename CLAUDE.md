@@ -287,10 +287,14 @@ installed, not tracked, and CI is split by cost").
   findings, the counts) goes in the body after a blank line. The
   `commit-msg` hook refuses a longer subject.
 - `procedure/env-setup.sh` sets `pull.rebase` and installs the game's and
-  the interfaces' npm packages; `node_modules/` is never tracked. CI
-  (`.github/workflows/verify.yml`) runs the fast gate and the unit tests
-  on pushes that touch more than `*.md` and `*.png`; the full rebuild
-  runs weekly or on demand. A red CI run is reported, not pushed past.
+  the interfaces' npm packages; `node_modules/` is never tracked.
+- There is no CI (decision 2026-11-30 "The push gate runs the test
+  suites; there is no CI"). The pre-push hook is the gate: it runs the
+  verifier and, on pushes that change more than `*.md` and `*.png`, the
+  Python tests and the typecheck and Vitest suites of `interfaces/` and
+  `game/` (about 30 s). A refused push is fixed, never pushed past with
+  `--no-verify`. `verify.py --full` is run by hand when a stage's tool
+  changes and in tool reviews.
 - The project folder (`/mnt/project-files/`) holds snapshots of documents
   as sent to researchers. The repo is canonical; brief from the repo.
 - Other threads work in this repo at the same time: pull before you
