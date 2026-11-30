@@ -3056,3 +3056,13 @@ objective has a source.
 **Governs:** note 15 §7.18 rule 12; procedure/README.md
 
 **Licenses:** `procedure/construct.py`, `procedure/check.py`, `procedure/tests/test_construct.py`, `procedure/tests/test_check.py`
+
+## 2026-11-30. A question a well-defined question can settle goes to the researchers
+
+**Who:** Anthony (project chat, 2026-11-30 00:35 UTC)
+
+**What.** A decision or an ambiguity that a well-defined question can clear up is sent to the outside researchers as an open-problem note, built by [`research-asks.md`](research-asks.md) A1–A9 with `procedure/ask.py`. It is not put to Anthony, and it is not settled by improvisation or by a familiar convention. Claude's part is to orchestrate: decompose the question into the decisions it rests on, settle the inputs that are measurements, derive what can be derived (A4), send the rest as asks, apply each answer by its outcome table, and send follow-up questions until the decision is taken. A question that spans many decisions is run as a program with an index note, as [note 92](theory/92-coordination-research-program-resolution.md) does for how content work is coordinated. CLAUDE.md rule 2 and "How to settle an open question" carry this rule.
+
+**Why.** Anthony, 2026-11-30 00:35 UTC: "You are the orchestrator; orchestrate the research. Just know that if a decision or ambiguity can be cleared up by a well-defined question, it can be sent to external researchers for clarification and possibly full resolution. You need to take note of how this is supposed to work." ([his words](vision/anthony-in-his-own-words.md#how-the-work-is-coordinated)). Project memory is off, so the rule lives in the repository's standing guidance, where every coordinator and thread reads it.
+
+**Governs:** CLAUDE.md rule 2 and "How to settle an open question"; every coordinator and thread

@@ -21,6 +21,17 @@ is a pointer to it.
    it as a research question and work toward an objective answer. Do not
    ask Anthony to rule on it; he has no special authority on what the
    right answer is. Never ask him for permission to do the right thing.
+   **A decision or ambiguity that a well-defined question can clear up
+   goes to the outside researchers** as an open-problem note built by
+   `procedure/ask.py` (decision 2026-11-30 "A question a well-defined
+   question can settle goes to the researchers"): not to Anthony, not to
+   improvisation. Claude orchestrates that research: decompose the
+   question into the decisions it rests on, measure the inputs, derive
+   what can be derived (A4), send the rest as asks, apply each answer by
+   its outcome table, and send follow-ups until the decision is taken. A
+   question that spans many decisions is run as a program with an index
+   note (as [note 92](docs/theory/92-coordination-research-program-resolution.md)
+   does for how content work is coordinated).
    See [How to settle an open question](#how-to-settle-an-open-question).
 3. **Done means the governing procedure produced the work** and the work
    was checked against the governing documents. Passing your own checks is
@@ -204,8 +215,12 @@ violating them.
    `python3 procedure/note.py new <slug> --title ... --section ... --governs ...`
    (it takes the next free number and writes the index row), stating the question, works it out from the existing
    results and literature, and gives a rule (notes 39 and 40 are examples).
-   If it needs the outside researchers, write it as an open problem that
-   meets [`docs/research-asks.md`](docs/research-asks.md) instead.
+   If a well-defined question can clear it up, it goes to the outside
+   researchers: build it as an open problem by
+   [`docs/research-asks.md`](docs/research-asks.md) with `procedure/ask.py`
+   (rule 2). Do not settle by your own design what a researcher can
+   settle by a well-defined question; if it rests on several decisions,
+   open a program index note (note 92 is the pattern).
 4. When the note becomes a rule, update its index row and carry it into
    note 15 §7, `procedure/`, or `docs/decisions.md` (`procedure/decide.py
    add`), and into
