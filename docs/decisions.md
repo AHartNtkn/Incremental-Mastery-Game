@@ -1250,6 +1250,8 @@ For problem 49, Codex bounded unrestricted stopped excess on L1 and L2 by a cons
 
 ## 2026-11-26. Workflow changes follow docs/workflow-correction.md; one builder per tool
 
+> **Superseded** by [decisions.md, "2026-11-30. Any thread may change a tool (note 92 C4)"](decisions.md#2026-11-30-any-thread-may-change-a-tool-note-92-c4) (2026-11-30). Only its one-builder-per-tool part no longer applies; workflow-correction.md and the rest of the entry stand.
+
 **Who:** Claude, on Anthony's advice (offered as advice, not a ruling): the
 workflow will keep being edited, so permanent meta-principles for correcting
 it are needed, and each tool should have one responsible thread at a time,
@@ -3088,3 +3090,15 @@ objective has a source.
 **Why.** Measured: M1 (793 findings judged by W1; `docs/theory/92-measurements/m1.py`) and M3 (7 defects found after a pass). 88% of theory findings are defects, and from round 3 on nearly all were introduced by the previous fix, so later rounds catch real defects rather than reviewer noise.
 
 **Governs:** docs/workflow-correction.md W8; procedure/pipeline.py review, review-tool
+
+## 2026-11-30. Any thread may change a tool (note 92 C4)
+
+**Who:** proposed by Claude (note 92 §4.3); adopted by Anthony on the decision card, 2026-11-30 01:08 UTC
+
+**What.** Note 92's decision C4 (who may change a tool): any thread may change any tool. It runs the tool's tests, and if the tool's last builder in `procedure/owners.json` is an active thread, it tells that thread in one message. `owners.json` keeps each tool's files, stages, governing text and status. Its builder field now records who last built the tool, which is not a permission. Builder and reviewer of a change stay different threads (W8's independent review stands). CLAUDE.md rule 14 and workflow-correction.md W8 and step 3 are amended to match.
+
+**Why.** Anthony chose "Yes, open tool editing" on the decision card (2026-11-30 01:08 UTC); the choice relaxes a control, so it is his. The measured record (note 92 §4.3): waiting on builders cost 245 blocked minutes over 19 requests and a 70-hour stop when one builder hit a usage limit. The quality comparison first given here (0.15 against 0.02 defects per change) is withdrawn: M1 attributes each defect to the reviewed change, which is almost always the builder's, so it cannot see other threads' defects (note 92 review 1, F2); hand-resolved conflicts also touched tool files under the status quo (F1). Residual: the quality term is unmeasured. Measurement M6 (defects attributed by blame of the fixed hunk) supplies it, and C4 reopens as an ask if other threads' changes prove worse.
+
+**Governs:** procedure/owners.json; docs/workflow-correction.md W8 and step 3; CLAUDE.md rule 14
+
+**Supersedes:** `docs/decisions.md#2026-11-26. Workflow changes follow docs/workflow-correction.md; one builder per tool`

@@ -163,6 +163,7 @@ measurement M1 that separates λ from ι comes first.
 | M2 | t_p, t_r and t_f for each artefact kind (theory note, trace bank, tool change) | The time terms of I1 | Session event times of the producing and reviewing threads, and commit times | Theory-note t_r and t_f measured above; t_p and the other kinds open |
 | M3 | I4: the time an accepted defect costs later, and how often a later stage finds one | The value of a defect against review time in I1 | Defects found after a pass (79 review 10; 88 reviews 6, 9, 11; others in later reviews and logs), traced to the time spent redoing the artefact and the work built on it | Measured at 2c5d65e6: [`92-measurements/m3-links.csv`](92-measurements/m3-links.csv) and `m1.py` (§4.2) |
 | M5 | For each defect of M1: its kind (the governing rule it violates), whether the same kind recurred in later artefacts, and for each fix-introduced defect the kind of fix that made it (a patch to text, a rederivation, a recomputation by a tool; by the author or by another thread) | The inputs of C3 (recurrence by kind) and C9 (ι by kind of fix) | Read with each M1 row and its fix commit | To commission |
+| M6 | For each tool defect: the commit and author of the hunk its fix changed (by blame at the fix's parent), and for each tool-file change, whether its author was the tool's builder; defects per change by who made it | The quality term of C4 (M1's last-commit attribution cannot see other threads' defects, review 1 F2) | `git blame` of each fixed hunk at the fix's parent; changes per author class from M4 | To be measured |
 | M4 | How often two threads changed the same file in the same hour, and how long work waited on another tool's builder | The inputs of C4 | `git log` per file; thread messages asking a builder for a change, and the time to the change | Measured at ce0885c7: [`92-measurements/m4-waits.json`](92-measurements/m4-waits.json), summary printed by `python3 docs/theory/92-measurements/m4.py` |
 
 ## 3. The decisions
@@ -202,9 +203,10 @@ M1 (recurrence by kind), M2. Route: ask.
 **C4. Who may change a tool.** Lands in `procedure/owners.json`,
 `docs/workflow-correction.md` W8. Options: one builder thread per tool,
 others ask it (status quo); any thread changes any tool and conflicts are
-merged; a short lease per change. Depends on M4, and on M1's attribution of each
+merged; a short lease per change. Depends on M4, and on M6's attribution of each
 defect to the change that introduced it (a builder's change or another
-thread's), which is the quality term of I1 for this decision. Route: ask (a
+thread's), which is the quality term of I1 for this decision (M1's
+attribution cannot see it, §4.3). Route: ask (a
 waiting time against a conflict and defect cost), unless M4 and M1
 separate the options.
 
@@ -332,27 +334,34 @@ recurrence of defect kinds), and their inputs are measurement M5.
   request to change, 245 minutes blocked over 19 requests, one request
   70 hours (the builder had hit a usage limit), and three open about 74
   hours, waiting on the tree lock of C6 rather than on the builder.
-  Merge conflicts resolved by hand: 41, of which decisions.md 29,
-  CLAUDE.md 8, kernel.json 3, and no tool file.
-- **Quality.** Of the 61 tool defects M1 attributes, 59 were introduced
-  by the tool's own builder and 1 by another thread. After owners.json,
-  402 changes to tool files came from builders and 45 from other threads
-  (M4): about 0.15 defects per builder change against 0.02 per other
-  thread's change (one-sided 95% upper bound for the latter about 0.10).
+  Merge conflicts resolved by hand: 41, touching 29 files, of which
+  decisions.md 29, CLAUDE.md 8, kernel.json 3, and three tool files
+  (`game/src/core/coin-schedule.ts` and two of its tests, in one merge,
+  0233dae8), all under the status quo.
+- **Quality: not measured.** M1 attributes each tool defect to the last
+  commit before the review that found it, which is almost always the
+  builder's own, because a builder asks for review after its change: the
+  60 attributed tool defects come from 25 commits, 24 of them builders',
+  and only one other-thread change (715eb9ce, 1 defect) was ever the
+  reviewed change. The rates first given here (0.15 per builder change,
+  0.02 per other thread's change) divide by changes that could almost
+  never receive a defect, so they say nothing about who makes fewer
+  defects (independent review of this section,
+  [review 1](../reviews/theory/92-coordination-research-program-review-1.md),
+  F2). Measurement M6 (§2.4) attributes each defect by the authorship of
+  the hunk its fix changed.
 
 The exclusive builder costs measured waiting, including a single point
-of failure that held work for 70 hours, and the record shows no quality
-it buys: other threads' changes were no more defective, and no tool file
-needed a conflict resolved by hand. On the measured record the
-derivation favours letting any thread change a tool, running the tool's
-tests and telling the tool's last builder in one message if that thread
-is active. **This relaxes a control, so it is not adopted on this
-derivation alone: it is put to Anthony first, and until he answers the
-status quo (one builder per tool) runs.** Residual: the 45 other-thread changes were made with
-the builder's leave or within a narrow brief, so they may be easier
-than the changes open editing would bring; `m1.py` and `m4.py` rerun on
-later history show whether the rate rises, and C4 is reopened if other
-threads' defect rate exceeds builders'.
+of failure that held work for 70 hours. Hand-resolved conflicts on tool
+files occurred under the status quo too, so they do not separate the
+options. The quality term is open, so A4's second exit does not cover
+C4: the derivation does not decide it. Because the choice relaxes a
+control, it was put to Anthony, who adopted open editing (decision
+2026-11-30 "Any thread may change a tool (note 92 C4)"); that adoption,
+not this derivation, is what the decision rests on. M6 supplies the
+quality term: if other threads' defects per change exceed builders' by
+more than the waiting it saves is worth under I1, C4 is reopened as an
+ask with that comparison as its unknown.
 
 ## 5. Status
 
@@ -361,9 +370,9 @@ threads' defect rate exceeds builders'.
 | C1 when a review stops | I1, I3, M1, M3 | none (separated) | Status quo stands: re-review until clean is best at the measured point (§4.2) |
 | C2 what gets reviewed | C1, rule 3 reading | — | After C1 |
 | C3 construction against inspection | M1, M2, M5 | — | Waiting on M5 (defect kinds and their recurrence) and M2 |
-| C4 who may change a tool | M4, M1 | — | Derivation favours open editing (§4.3); relaxes a control, so put to Anthony before adoption; status quo runs |
+| C4 who may change a tool | M4, M6 | — (quality term open) | Adopted by Anthony 2026-11-30 ("Any thread may change a tool (note 92 C4)"); the derivation's quality claim withdrawn after review 1 F2; reopened if M6 shows other threads' changes worse |
 | C5 what one thread holds | C4, M4 | — | After C4 |
-| C6 how a long stage runs | I1, I2 | none (separated) | Decided by [note 93](93-long-stage-runs-resolution.md); implementation with the pipeline builder |
+| C6 how a long stage runs | I1, I2 | none (separated) | Decided by [note 93](93-long-stage-runs-resolution.md); R1 and R2 on main (review 21, 3e1b8a42); grade 4's certify wrap pending |
 | C7 what a change must carry | C1, M3 | — | After C1 |
 | C8 where an open question goes | — | — | Decided 2026-11-30 |
 | C9 how a fix is made | M1, M5 | — | Opened by §4.2 (ι ≈ 0.5); waiting on M5 |
