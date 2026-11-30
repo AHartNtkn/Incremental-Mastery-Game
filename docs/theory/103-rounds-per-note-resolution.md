@@ -1,6 +1,6 @@
 # 103. Why a theory note takes so many review rounds (note 92 C10)
 
-**Status:** research (Claude, 2026-11-30). The cause is measured: fixes to defects breed most later findings. Answering side claims by deletion and labels in place (A1) is not separated from the status quo, which stands; the rate that decides it is measured from the record (M15). How to fix a defect is measured going forward (M14). No ask is sent. Round 1 findings (reviews 1 and 2) round 2 findings (reviews 3 and 4) and round 3 reader A's (review 5) are applied. Governs: how an author answers review findings on a theory note; docs/workflow-correction.md W5.
+**Status:** research (Claude, 2026-11-30). The cause is measured: fixes to defects breed most later findings. Answering side claims by deletion and labels in place (A1) is not separated from the status quo, which stands; the rate that decides it is measured from the record (M15). How to fix a defect is measured going forward (M14). No ask is sent. Round 1 findings (reviews 1 and 2) round 2 findings (reviews 3 and 4) and round 3 findings (reviews 5 and 6) and round 4 reader B's (review 7) are applied. Governs: how an author answers review findings on a theory note; docs/workflow-correction.md W5.
 
 2026-11-30. Claude's research. Procedure only. From Anthony's question
 of 2026-11-30 13:30 UTC: "Why so many rounds? I would not expect that
@@ -109,18 +109,22 @@ removes no defect, A1 only shortens the series, and the lost re-reads cost
 more than the time saved. Against M3's top of 42 t_r, the cut lies near
 s = 0.02 to 0.035, well inside the measurement's error. (The one-class
 bound's low c* comes from its s = 0, not from its high a and b, so it is
-the s = 0 case above, not a separate one. There A0 wins at every t_p
-for c in M3's range: review 6, D2.) **A1 is not separated.** By
+the s = 0 case above, not a separate one. There A0 wins for c above
+0.5 to 11 t_r at t_p 30, 21 to 31 at t_p 10 and 28 to 38 at t_p 3: review 6,
+D2; review 7, E2.) **A1 is not separated.** By
 A6's no-decision row, **A0 stands**. s is a rate of this project's own
 process, so it is measured, not asked (A2):
 
 **M15 (from the record, commissioned).** As rounds accrue under A0,
 `m13.py`'s origins count each side or citation fix and the defects its
-next round finds in its text. Practice does not change. A0 is decided if
-the 95% upper bound on s falls below 0.02, which takes about 150 side
-fixes if s is near 0. A1 is evaluated again if the lower bound rises
-above 0.035, which takes about 600 if s is near 0.05. In between, A0
-stands.
+next round finds in its text. Practice does not change. A1 is
+evaluated again if the 95% lower bound on s rises above 0.035, which
+takes about 600 side fixes if s is near 0.05; above that cut c* exceeds
+M3's 42 t_r at every t_p from 3 to 30 (c* falls as t_p rises, so t_p 30
+is the binding case). Until then A0 stands by A6. No value of s alone
+decides A0 over the domain: even at s = 0, c* at t_p 3 is 10 to 28 t_r (c* = K − t_p, from the
+table's t_p 30 column),
+so the comparison also turns on t_p (M2) and c (M3) there (review 7, E1).
 
 **The large lever is how a defect is fixed.** Each defect fix makes a
 new defect with probability 0.53 to 0.88, and is the source of most
