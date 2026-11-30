@@ -18,7 +18,7 @@ class PipelineTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         t = self.t = pathlib.Path(self.tmp.name)
         (t / "procedure").mkdir()
-        for f in ("verify.py", "pipeline.py"):
+        for f in ("verify.py", "pipeline.py", "resume.py"):
             shutil.copy(PROC / f, t / "procedure" / f)
         base = self.base = t / "content" / "toy" / "procedure"
         (base / "tools").mkdir(parents=True)
@@ -37,7 +37,7 @@ class PipelineTest(unittest.TestCase):
         (t / "procedure" / "kernel.json").write_text(json.dumps(
             {"classes": {"procedure": ["procedure/*.py"], "subject": ["content/*/procedure/pipeline.json"]}, "files": {}}))
         sh(t, "git", "init", "-q"); sh(t, "git", "-c", "user.email=a@b", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "0")
-        for f in ("procedure/verify.py", "procedure/pipeline.py", "content/toy/procedure/pipeline.json"):
+        for f in ("procedure/verify.py", "procedure/pipeline.py", "procedure/resume.py", "content/toy/procedure/pipeline.json"):
             sh(t, sys.executable, "procedure/pipeline.py", "bless", f, "--because", "2026-01-01. Old rule")
         sh(t, "git", "add", "-A"); sh(t, "git", "-c", "user.email=a@b", "-c", "user.name=t", "commit", "-q", "-m", "1")
 
@@ -403,14 +403,32 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("so it is stale", r.stdout)
         self.assertIn("stale", self.verify().stdout)
 
+    RESUMABLE = ("import os, pathlib, sys, time\nsys.path.insert(0, '../../../procedure')\nimport resume\n"
+                 "n = int(pathlib.Path('src.txt').read_text())\n"
+                 "for i in range(n):\n"
+                 "    out = pathlib.Path(f'out/{i}.json')\n"
+                 "    if resume.done(out):\n        continue\n"
+                 "    with open('computed.log', 'a') as f: f.write(f'{i}\\n')\n"
+                 "    src = pathlib.Path('src.txt')\n"
+                 "    if i == 1 and os.path.exists('flip'):\n"
+                 "        old = src.read_text(); src.write_text('9\\n'); v = int(src.read_text()); time.sleep(0.01); src.write_text(old)\n"
+                 "    else:\n        v = int(src.read_text())\n"
+                 "    if i == 2 and os.path.exists('crash'):\n        sys.exit(9)\n"
+                 "    resume.write_json(out, {'i': i, 'v': v})\n")
+
+    def resumable(self):
+        (self.base / "tools" / "make.py").write_text(self.RESUMABLE)
+        spec = json.loads((self.base / "pipeline.json").read_text())
+        spec["stages"][0]["outputs"] = ["out/*.json"]
+        (self.base / "pipeline.json").write_text(json.dumps(spec))
+
+    def values(self):
+        return [json.loads((self.base / "out" / f"{i}.json").read_text())["v"] for i in range(3)]
+
     def test_an_input_changed_and_restored_during_the_run_leaves_the_stage_stale(self):
         """pipeline review 18 F1: the input's hash is the same at the end, its stat is not. The stage is stale,
-        and the run's digest is void, so a resumable tool recomputes every unit on the next run."""
-        (self.base / "tools" / "make.py").write_text(self.base.joinpath("tools", "make.py").read_text()
-                                                    + "import os, time\nif os.path.exists('flip'):\n"
-                                                      "    src = pathlib.Path('src.txt'); old = src.read_text()\n"
-                                                      "    src.write_text('5\\n'); time.sleep(0.01); src.write_text(old)\n"
-                                                      "open('digests.log', 'a').write(os.environ['PIPELINE_INPUTS_DIGEST'] + '\\n')\n")
+        and no unit computed after the change began is stamped, so the next run recomputes exactly those."""
+        self.resumable()
         (self.base / "flip").write_text("")
         r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
         self.assertIn("so it is stale", r.stdout)
@@ -420,9 +438,35 @@ class PipelineTest(unittest.TestCase):
         r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
         self.assertNotIn("so it is stale", r.stdout)
         self.assertNotIn("toy/make: stale", self.verify().stdout)
-        d = (self.base / "digests.log").read_text().split()
-        self.assertEqual(len(d), 2)
-        self.assertNotEqual(d[0], d[1])          # same inputs, but the first run's digest is void
+        self.assertEqual((self.base / "computed.log").read_text().split(), ["0", "1", "2", "1", "2"])
+        self.assertEqual(self.values(), [3, 3, 3])
+
+    def test_a_cut_off_run_keeps_no_unit_that_read_a_changed_input(self):
+        """pipeline review 19 F1: unit 1 reads src changed to 9 and put back, and the run is cut off at unit 2.
+        Unit 1 was written unstamped, so the rerun recomputes units 1 and 2 and every unit holds 3."""
+        self.resumable()
+        (self.base / "flip").write_text(""); (self.base / "crash").write_text("")
+        self.assertNotEqual(sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make", ok=False).returncode, 0)
+        (self.base / "flip").unlink(); (self.base / "crash").unlink()
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.assertEqual((self.base / "computed.log").read_text().split(), ["0", "1", "2", "1", "2"])
+        self.assertEqual(self.values(), [3, 3, 3])
+        self.assertNotIn("toy/make: stale", self.verify().stdout)
+
+    def test_repeated_cut_offs_keep_their_progress(self):
+        """pipeline review 19 F2: the digest is a function of the inputs, so a second cut-off run after a change
+        recomputes only what is missing, and a stage longer than one run can still finish."""
+        self.resumable()
+        (self.base / "flip").write_text(""); (self.base / "crash").write_text("")
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make", ok=False)
+        (self.base / "flip").unlink()
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make", ok=False)
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make", ok=False)
+        self.assertEqual((self.base / "computed.log").read_text().split(), ["0", "1", "2", "1", "2", "2"])
+        (self.base / "crash").unlink()
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.assertEqual((self.base / "computed.log").read_text().split()[6:], ["2"])
+        self.assertEqual(self.values(), [3, 3, 3])
 
     def test_a_cut_off_stage_resumes_where_it_stopped(self):
         """note 93 R2: a unit-by-unit tool stamps each unit with the inputs' digest through procedure/resume.py;

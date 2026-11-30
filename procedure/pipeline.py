@@ -32,7 +32,7 @@ it); a stored output that differs from its stage's last run is reported by proce
 What this tool decides is only the bookkeeping. What each stage computes is the subject's tools and
 procedure/construct.py; whether a stage's result is right is the reviews and check.py.
 """
-import argparse, datetime, hashlib, json, os, pathlib, subprocess, sys
+import argparse, datetime, hashlib, json, os, pathlib, subprocess, sys, tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import verify as V  # noqa: E402  (one implementation of what a stage owns and how it is hashed)
@@ -125,25 +125,30 @@ def run(subject, target, force=False):
         if state == "hand-edited":
             print(f"{subject}/{st['id']}: overwriting outputs that differ from its last run: {files[:5]}")
         before = snapshot(base)
-        ins = V.hashes(V.expand(base, st["inputs"]))                 # note 93 R1: what the run starts from
-        stats = input_stats(ins)
+        import resume  # noqa: E402  (one implementation of an input's stat, note 93 R1/R2; only run needs it)
+        paths = V.expand(base, st["inputs"])
+        stats = {k: resume.stat(ROOT / k) for k in paths}                                   # before the hashes, so a change while
+        ins = V.hashes(paths)                                         # hashing shows at the end (note 93 R1)
         digest = hashlib.sha256(json.dumps(ins, sort_keys=True).encode()).hexdigest()
-        prior = led["stages"].get(st["id"], {})
-        void = list(prior.get("void_digests", []))
-        if digest in void:
-            # an earlier run with these inputs saw one change under it, so units it stamped may come from the
-            # changed file; a fresh digest makes procedure/resume.py recompute them (pipeline review 18 F1)
-            digest = hashlib.sha256(f"{digest}:{now()}:{os.getpid()}".encode()).hexdigest()
+        # procedure/resume.py stamps a unit only while every input's stat is still its start stat, so a unit
+        # that may have read a changed input is never kept, in a run that finishes or one cut off (review 19 F1)
+        fd, stats_file = tempfile.mkstemp(prefix="pipeline-inputs-", suffix=".json")
+        with os.fdopen(fd, "w") as f:
+            json.dump({str(ROOT / k): v for k, v in stats.items()}, f)
         print(f"{subject}/{st['id']}: running {' ; '.join(' '.join(c) for c in st['run'])}"
               + (f" > {V.rel(out)}" if out else ""), flush=True)
-        for cmd in st["run"]:
-            r = subprocess.run(cmd, cwd=base, stdout=subprocess.PIPE if out else None, text=True,
-                               env=dict(os.environ, PIPELINE_STAGE=st["id"], PIPELINE_INPUTS_DIGEST=digest))
-            if r.returncode != 0:
-                sys.exit(f"{subject}/{st['id']}: {' '.join(cmd)} exited {r.returncode}; the ledger is unchanged")
-            if out is not None:
-                out.parent.mkdir(parents=True, exist_ok=True)
-                out.write_text(r.stdout)
+        try:
+            for cmd in st["run"]:
+                r = subprocess.run(cmd, cwd=base, stdout=subprocess.PIPE if out else None, text=True,
+                                   env=dict(os.environ, PIPELINE_STAGE=st["id"], PIPELINE_INPUTS_DIGEST=digest,
+                                            PIPELINE_INPUTS_STATS=stats_file))
+                if r.returncode != 0:
+                    sys.exit(f"{subject}/{st['id']}: {' '.join(cmd)} exited {r.returncode}; the ledger is unchanged")
+                if out is not None:
+                    out.parent.mkdir(parents=True, exist_ok=True)
+                    out.write_text(r.stdout)
+        finally:
+            os.unlink(stats_file)
         after = snapshot(base)
         changed = sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
         stray = [p for p in changed if not V.owns(base, st, p) and p not in (V.rel(ledger_path(subject)), V.STATUS)]
@@ -156,34 +161,18 @@ def run(subject, target, force=False):
         if not outs and not st.get("gate"):
             sys.exit(f"{subject}/{st['id']}: the stage wrote no outputs; the ledger is unchanged")
         # note 93 R1: an input that changed during the run, even one changed and put back (its stat differs),
-        # leaves the stage stale: its ledger hash is marked so it never equals a stored file, and the run's
-        # digest is void, so units stamped with it are recomputed on the next run
+        # leaves the stage stale: its ledger hash is marked so it never equals a stored file. Units are safe
+        # without more: resume.py stamped none after the change began.
         now_ins = V.hashes(V.expand(base, st["inputs"]))
         moved = sorted(k for k in set(ins) | set(now_ins) if ins.get(k) != now_ins.get(k))
-        moved += sorted(k for k in ins if k not in moved and input_stats({k: None}) != {k: stats[k]})
+        moved += sorted(k for k in ins if k not in moved and resume.stat(ROOT / k) != stats[k])
         rec_ins = {k: (f"changed-during-run:{v}" if k in moved else v) for k, v in ins.items()}
-        if moved:
-            void += [digest, hashlib.sha256(json.dumps(ins, sort_keys=True).encode()).hexdigest()]
-        led["stages"][st["id"]] = {"ran": now(), "commands": st["run"], "inputs": rec_ins, "outputs": V.hashes(outs),
-                                  **({"void_digests": sorted(set(void))} if void else {})}
+        led["stages"][st["id"]] = {"ran": now(), "commands": st["run"], "inputs": rec_ins, "outputs": V.hashes(outs)}
         write_json(ledger_path(subject), led)
         print(f"{subject}/{st['id']}: recorded {len(outs)} outputs ({len(changed)} changed)")
         if moved:
             print(f"{subject}/{st['id']}: inputs changed during the run, so it is stale: {moved[:5]}; rerun it")
     refresh_block()
-
-
-def input_stats(paths):
-    """{path: (mtime_ns, size, inode)} of each input, None for a missing one: a file changed during a run
-    and restored before it ends keeps its hash but not its stat (pipeline review 18 F1)."""
-    out = {}
-    for k in paths:
-        try:
-            st = os.stat(ROOT / k)
-            out[k] = (st.st_mtime_ns, st.st_size, st.st_ino)
-        except OSError:
-            out[k] = None
-    return out
 
 
 def adopt(subject, target):
