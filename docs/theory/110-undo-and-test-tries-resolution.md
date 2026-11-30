@@ -27,8 +27,8 @@ reader A; [review 4](../reviews/theory/110-undo-and-test-tries-review-4.md),
 reader B): 2.5 is quoted from the decision, and §4 runs per mode (A B1,
 B B1); 3b is dropped (B B2); the lesson's submission joins §1 and §3 (B
 B3); U4 is read against note 44 and excluded, so no ask is planned (A B2,
-B B4); the lesson's evidence is restated as an extension, and the 1998
-claim is dropped (A B3).
+B B4); the extension resting on O'Hara and Payne is dropped with the
+1998 claim (A B3).
 
 **Round 4 re-derives 2.5, 3a, 3c and §4 whole** (note 103 R2, method
 (b)), answering round 3 ([review
