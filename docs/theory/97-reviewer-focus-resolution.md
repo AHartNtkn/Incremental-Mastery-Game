@@ -165,9 +165,19 @@ natural load (about 6 per note) means about 370 notes and 1,100 reads
 for the same defect count, or more if ρ > 0.
 
 **A pilot first.** Twenty notes with 6 planted defects each, read by G1,
-G2 and F (60 reads), estimate the focus effect and ρ. From those, M10″'s
-size is derived, or the pilot shows the effect is too small to be worth
-measuring.
+G2 and F (60 reads). The pilot estimates only:
+- ρ;
+- the discordance rate;
+- how readers catch planted defects compared with the natural defects in
+  the same notes.
+
+It cannot estimate the focus effect. With 120 defects, the standard
+error of b − c is about 0.05 against an assumed effect of 0.032
+(review 4), so no decision is taken on the pilot's effect estimate.
+M10″ is then sized from ρ and the discordance rate to detect the
+smallest effect worth its reads. That effect is the assumed 0.55/0.25
+focus, the +18% step in I1 below, at power 0.8 and α = 0.05. M10″ is
+decided once, at its fixed end point.
 
 **The stakes.** Focus changes detection, not how many defects are made,
 so E[D₀] is held at 12.86 (= 4.5/0.35). With `c2-parallel.py`'s run() at
