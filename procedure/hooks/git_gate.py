@@ -31,7 +31,8 @@ ZERO = "0" * 40
 PROSE = (".md", ".png")
 # (name, folder in the export, command, node_modules folders it needs linked from the clone)
 SUITES = [
-    ("python tests", ".", [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "procedure/tests", "game/tools"], []),
+    ("python tests", ".", [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "procedure/tests", "game/tools",
+                       "content/euclid-book1/procedure/tools"], []),
     ("interfaces typecheck and tests", "interfaces", ["sh", "-c", "npm run -s typecheck && npm test --silent"], ["interfaces"]),
     ("game typecheck and tests", "game", ["sh", "-c", "npm run -s typecheck && npm test --silent"], ["game", "interfaces"]),
 ]
@@ -157,7 +158,7 @@ def suites(tree, top):
             continue
         if folder != "." and not (here / "package.json").is_file():
             continue
-        cmd = [c for c in cmd if c != "game/tools" or (tree / "game" / "tools").is_dir()]
+        cmd = [c for c in cmd if not c.endswith("/tools") or (tree / c).is_dir()]   # a suite folder the export lacks
         for m in mods:
             src = top / m / "node_modules"
             if not src.is_dir():
