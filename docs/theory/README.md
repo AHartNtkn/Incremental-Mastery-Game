@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **109**.
+Next free number: **110**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -164,6 +164,7 @@ The research program on how content work is coordinated across Claude threads (n
 | [105](105-usable-answers-resolution.md) | Claude's research | In progress | the research-ask construction (docs/research-asks.md A1, A2, A4, A5, A6, A7, A8, A9), procedure/ask.py, procedure/check_ask.py, and CLAUDE.md's table "Find what governs your task" |
 | [107](107-review-overhead-and-materiality-resolution.md) | Claude's research | Passed (reviews 5, 6): letting minor-only rounds pass is not separated from review until clean, which stands (M2 decides); stopping a note whose options tie on the stored work is not taken (no measured case) | decision 2026-11-30 'Reviews run until clean'; the review procedure for theory notes |
 | [108](108-cap-and-decisions-split-resolution.md) | Claude's research | Passed (reviews 3, 4): no cap on workflow notes (ties with W1 while every stage of the interfaces-to-dag chain has an owner and waits on inputs); decisions.md stays one file (no measured layout defect) | docs/workflow-correction.md W1; docs/decisions.md's layout; procedure/decide.py |
+| [109](109-held-status-quo-resolution.md) | Claude's research | In progress | note 105 R6 case 5 (held): which act replaces a dominated or excluded status quo when no single replacement is derived |
 
 ## Other files
 
