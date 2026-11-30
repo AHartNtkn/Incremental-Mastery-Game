@@ -50,9 +50,12 @@ export function ItemRunner(props: {
   };
 
   const submit = () => {
+    // A lesson item the session has already ended (its bound on refused commits reached) is over: Done hands
+    // its failed verdict on, so the corrective walk starts (session review 1).
+    const ended = !!session.submitted;
     const v = session.submit();
     refresh();
-    if (mode === "lesson" && !v.ok) {
+    if (mode === "lesson" && !v.ok && !ended) {
       setMsg({ text: "Not quite yet. Have another look.", tone: "bad" });
       return;
     }

@@ -29,7 +29,7 @@ Tools (procedure/owners.json):
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `reference-path`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-14.md): ['game/src/ui/App.tsx', 'game/src/ui/CoinShop.tsx'].
+- `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-14.md): ['game/src/ui/App.tsx', 'game/src/ui/CoinShop.tsx', 'game/src/ui/ItemRunner.tsx'].
 - `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-20.md): ['game/src/content/load.test.ts', 'game/src/content/load.ts'].
 
 <!-- status:end -->
