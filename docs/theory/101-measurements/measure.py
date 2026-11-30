@@ -331,3 +331,43 @@ for fam, qs in sorted(byfam.items()):
         rows_out.append((fam, 'with locate:', v, '| copies only:', w, '| copies C″', sum(sum(e1[q['id']][0]) for q in qs), 'O5', sum(sum(e5[q['id']][0]) for q in qs)))
 print('per family with more than one method, every problem compared (with locate cells, copies only):', dict(verdict))
 for r in rows_out: print('  ', *r)
+
+
+# --- Round 11: the per-trace rule under each family's Rule K keys (bank rows). Per problem: is the
+# per-trace assignment valid (a shared commit one cell, conflicting commits apart)? Family counts from
+# the valid problems' per-trace assignments, against counts with the least colouring at the rest. ---
+INSTANCE_KEYED = {'angle_missing', 'equiv_test', 'larger_perimeter', 'sum_times', 'closest_left', 'estimate_total', 'rect_perimeter_units'}
+for fam in sorted(INSTANCE_KEYED):
+    qs = byfam[fam]; ks = {q['id']: keyed(q, True) for q in qs}
+    oc, rd = collections.Counter(), collections.Counter()
+    for q in qs:
+        for seq in ks[q['id']]:
+            for s_, k, r, _ in seq: oc[k] += 1; rd[k] += r
+    row = {k: ('answer' if rd[k] == oc[k] else chart.FIXED_ROW.get(k[1], 'working')) for k in oc}
+    valid_n, all_n, invalid = collections.Counter(), collections.Counter(), []
+    for q in qs:
+        _, held, deps = instance(q)
+        per = []
+        for seq in ks[q['id']]:
+            used = collections.Counter(); t = []
+            for s_, k, _, _ in seq:
+                cr = (k[0], row[k]); t.append((s_, cr, used[cr])); used[cr] += 1
+            per.append(t)
+        cell = collections.defaultdict(set)
+        for t in per:
+            for s_, cr, i in t: cell[s_].add((cr, i))
+        occ = collections.defaultdict(set)
+        for s_, cs in cell.items():
+            for c in cs: occ[c].add(s_)
+        ok = all(len(v) == 1 for v in cell.values()) and not any(
+            conflict(a, b, held, deps) for c, ss in occ.items() for a in ss for b in ss if a < b)
+        if ok:
+            for s_, cs in cell.items():
+                (cr, i), = cs; valid_n[cr] = max(valid_n[cr], i + 1)
+        else:
+            invalid.append(q['id'])
+        m = collections.Counter()
+        for s_, (cr, i) in o4min(per, held, deps).items(): m[cr] = max(m[cr], i + 1)
+        for cr, v in m.items(): all_n[cr] = max(all_n[cr], v)
+    extra = sum(max(0, all_n[cr] - valid_n[cr]) for cr in all_n)
+    print('instance keys,', fam, '| problems where the per-trace rule is invalid:', invalid, '| cells the least colouring adds to the valid problems\' counts:', extra)

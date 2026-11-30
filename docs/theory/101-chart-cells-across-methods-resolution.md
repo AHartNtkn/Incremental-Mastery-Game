@@ -1,6 +1,6 @@
 # 101. Chart cells across an instance's methods
 
-**Status:** research (Claude, item compiler thread, 2026-11-30); round 10, awaiting review. Rounds 1–9 (reviews 1–14) failed it. Round 10 (§7): the locate term is settled by the adopted notes 80 and 81, which price responses and not drop destinations. On cells the objective ties (A4's first exit for that dimension), so the status quo's per-trace assignment keeps running wherever it is valid, and where it is not, Rule C″'s least colouring decides, because it changes the family's drawn cells least. Keys follow Rule K per play, on copy commits: instance keys in 7 families. `mul_then_add` keeps trace keys, since only a method mix could rank its keyings. Governs: a product's cell and key in a chart family when an instance has more than one worked solution (note 79 §2.2); note 78 §2's L; interfaces/src/engine/compile.ts chart placement; interfaces/scripts/compile_items.ts; grade 4 procedure/tools/chart.py (`place_of`, `Tally`) and its callers in certify.py and prove.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, item compiler thread, 2026-11-30); round 11, awaiting review. Rounds 1–10 (reviews 1–15) failed it. Round 11 (§7): the locate term is settled by the adopted notes 80 and 81, which price responses and not drop destinations. On cells the objective ties (A4's first exit for that dimension), so the status quo's per-trace rule keeps running wherever it is valid, and where it is not, Rule C″'s least colouring decides, because it changes the family's drawn cells least. Keys follow Rule K per play, on copy commits: instance keys in 7 families. `mul_then_add` keeps trace keys, since only a method mix could rank its keyings. Governs: a product's cell and key in a chart family when an instance has more than one worked solution (note 79 §2.2); note 78 §2's L; interfaces/src/engine/compile.ts chart placement; interfaces/scripts/compile_items.ts; grade 4 procedure/tools/chart.py (`place_of`, `Tally`) and its callers in certify.py and prove.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 79 §2.2 keys each chart product by (column, production, its ordinal among
 that production's products in the column), and gives each (column, row) "the maximum over the
@@ -167,7 +167,7 @@ refused (0 on the bank).
 - **grade 4 `tools/chart.py`.** `Tally.add` takes an instance's traces and counts by Rule C″, under
   both kinds of keys so that Rule K can be applied. certify.py and prove.py call it once per instance.
   The record is rebuilt by the translate stage. On the bank, trace-keyed families keep their counts;
-  the 4 instance-keyed families change rows and counts. The grade 4 thread makes this change.
+  the 7 instance-keyed families change rows and counts. The grade 4 thread makes this change.
 - **note 78 §2.** A banner on L ("the time to locate the destination"), pointing to §7 here: under the
   adopted model of notes 80 and 81, L counts responses, not drop destinations (review 12 M3).
 - **note 79 §2.2.** A banner on "Counts computed over Θ", pointing here for instances with more than
@@ -214,21 +214,28 @@ research-asks.md A4's first exit for the cell dimension. What runs is fixed by t
 undecided comparison. The status quo is "the option that runs now and keeps running if nothing is
 learned" (research-asks.md A1), and an undetermined outcome maps to it (A6: "'Not determined' maps to
 the status quo"). That is the governing text for "closest to the status quo" that review 13 BB1 asks
-for. It is read here per item, since the status quo is defined per item. O1 runs now. Wherever its
-per-trace assignment is a valid least colouring, which holds at every problem it builds, the
-assignment keeps running. Where O1 cannot build, because a shared commit would get two cells or
-conflicting commits would share one, no item of that instance runs today. But the family's counts are
-maxima over Θ and are drawn on every item of the family from the start (note 79 §2.2), so the
-assignment chosen at such an instance sets the cells that every building item of the family draws.
-O2′ at MCAS-2024-40 would take `estimate_total`'s column 2 working row from 5 cells to 22 on every
-`estimate_total` item that builds today. Read per item, the same A1 rule keeps those displays as
-they are wherever any assignment allows. The least colouring is the assignment that adds the fewest
-cells to the family's counts: on the bank it adds none (163 = 163), and over Θ it adds no more than
-any other valid assignment. So Rule C″'s least colouring decides there, on the same ground (review
-14 N1). O2′ would change the cells
-of items that build today without anything learned that favours it. So it does not run. Rule C″'s
-canonical choice (§4) is stated so that this holds over Θ, not only on the bank. If a source ever
-prices the number of cells, through a destination term or otherwise, this dimension is reopened (§6).
+for. What runs now is a **rule**: each product takes its rank in its (column, row) within its own
+trace. It is read at the level of that rule (review 15 CC1), because in the 7 families Rule K moves to
+instance keys the rows change under either option, so no item's display is kept as it is in those.
+- **Where the per-trace rule is valid**, it keeps running. Valid means it gives each shared commit one
+  cell and conflicting commits different cells, and then it uses the fewest cells. On the bank it is
+  valid at every problem that builds today, and also under instance keys in the 7 families, at every
+  problem but the four (measure.py, round 11).
+- **Where it is not valid**, the per-trace rule cannot run at that instance. But the family's counts
+  are maxima over Θ, drawn on every item of the family from the start (note 79 §2.2). So the
+  assignment chosen there sets the cells drawn by every item where the per-trace rule does run. Kept
+  as close to what runs as any assignment allows, those items gain the fewest cells, and that is the
+  least colouring. Over Θ it adds no more cells to any (column, row)'s count than any other valid
+  assignment, since each instance's count is least. On the bank, under the family's Rule K keys, it
+  adds 0 cells in `angle_missing`, `larger_perimeter`, `rect_perimeter_units` and `sum_times`, 10 in
+  `equiv_test` and 18 in `estimate_total`, to what the valid problems draw. O2′ at MCAS-2024-40 alone
+  would take `estimate_total`'s column 2 working row from 5 cells to 22 under trace keys. In
+  `closest_left` both bank problems are refused, so the bank has no running item there. The rule
+  ranges over Θ, whose other instances are the items it protects, and the bank is only a proxy for Θ.
+
+So Rule C″ decides where the per-trace rule cannot, on the same A1 ground (reviews 14 N1, 15 CC1). If
+a source ever prices the number of cells, through a destination term or otherwise, this dimension is
+reopened (§6).
 
 **Keys, per family (review 6 X1, review 8 I1).** A product that `pv.compose` reads directly but that
 sits in the working row needs a `copy` commit (note 79 §2.2; decision 2026-11-26 "Column digits are
