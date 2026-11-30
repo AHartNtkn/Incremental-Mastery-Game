@@ -1,6 +1,6 @@
 # 101. Chart cells across an instance's methods
 
-**Status:** research (Claude, item compiler thread, 2026-11-30); round 4, awaiting review. Rounds 1–3 (reviews 1–5) failed it. Round 4 takes research-asks.md A4's **first** exit (§7): under the declared durations box every option that builds the four refused problems ties, so the objective does not rank this decision. §3's comparison stands only as a conditional result, for a box with a destination term. Governs: a product's cell in a chart family when an instance has more than one worked solution (note 79 §2.2); interfaces/src/engine/compile.ts chart placement; grade 4 procedure/tools/chart.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, item compiler thread, 2026-11-30); round 4, awaiting review. Rounds 1–3 (reviews 1–6) failed it. Round 4 takes research-asks.md A4's **first** exit (§7): under the declared durations box every option that builds the four refused problems ties, so the objective does not rank this decision. §3's comparison stands only as a conditional result, for a box with a destination term. Governs: a product's cell in a chart family when an instance has more than one worked solution (note 79 §2.2); interfaces/src/engine/compile.ts chart placement; grade 4 procedure/tools/chart.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 79 §2.2 keys each chart product by (column, production, its ordinal among
 that production's products in the column), and gives each (column, row) "the maximum over the
@@ -170,18 +170,43 @@ refused (0 on the bank).
 
 ## 7. A4's first exit, and what runs meanwhile
 
+**The two readings of the box (reviews 5 H1, 6).** Note 78 §2 writes a drag's time as
+M + P₁ + B + P₂ + B + L, "where L is the time to locate the destination", and note 80 §3.1 prices
+locating by serial search with a positive slope. Read that way (review 6), the model does price the
+cells a drop lands on, and §3's weak dominance of C″ over O2′ holds within shared keys.
+`durations.json` has no numeric entry for it and says so (review 5). Under that reading O2′ and C″
+tie. The decision below does not depend on which reading holds.
+
+**Keys are an option dimension, and the objective prices them (review 6 X1).** A product that
+`pv.compose` reads directly but that sits in the working row needs a `copy` commit (note 79 §2.2;
+decision 2026-11-26 "Column digits are committed at their chart cell"). That is a whole drag, priced
+by the box. On the bank, of 494 directly read occurrences, today's keys leave 53 in the working row
+(rows recomputed from the bank; 121 under the record's rows), and per-instance keys leave 19. So O5
+saves about 34 whole commits on the bank, while C″ saves locate time at some commits (§3). Neither
+dominates. Their totals need each family's study frequency, which comes from the course plan, and
+the course plan is not fixed. That input is open, which is research-asks.md A2's exit: no ask is
+built on an open input.
+
 **The exit.** Every option that builds the four refused problems (O2′, O4 as C″, O5) meets 7(a),
-rule 10 and every rule 11 criterion equally. The binding objective, study minutes under the declared
+rule 10 and every rule 11 criterion other than time equally. On time they are not ranked: under the
+box as recorded they tie, and under note 78's L, C″ beats O2′ but is incomparable with O5 until the
+course plan's frequencies exist (above). The binding objective, study minutes under the declared
 box, also ties them, because the box has no destination term. research-asks.md A4: "The objective
 is infinite, or ties, for every option at the operating point. Then the objective does not rank this
 decision where the game runs. The pending decision becomes the objective itself for that regime."
-That pending decision is the term the box already records as missing: how the time to locate a drag
+Two inputs are pending. One is each family's study frequency in the course plan. The other is the
+term the box already records as missing: how the time to locate a drag
 or entry destination grows with the number of destinations on the screen. It belongs to the
 durations stage, not to this note. Once the box has a sourced term, this note is re-evaluated: §3
-then decides C″ against O2′, and C″ against O5 needs the term's form and a price for O5's added
-`copy` commits.
+then decides C″ against O2′, and C″ against O5 needs the term's form and the course plan's
+frequencies.
 
-**What runs meanwhile.** Nothing decides, so the status quo runs (research-asks.md A1: the status quo
+**What runs meanwhile.** Rule 11's canonical tie-break settles a tie between builds (review 6 X2).
+It does not settle this one. The options are a partial order, not a tie: O5 and C″ are incomparable.
+Note 37 Q3's answer for a partial order is to "report the undominated feasible choices", and grade 4's
+translate stage encodes templates and layout ids, not cell assignments, so it has no encoding to
+break this with. Placing a study-time criterion inside rule 11 would be an amendment of rule 11, like
+(iv) and (vi) (review 6 X2), and this note does not make one. Nothing decides, so the status quo runs (research-asks.md A1: the status quo
 is "the option that runs now and keeps running if nothing is learned"). That is O1. compile.ts keeps
 refusing a commit whose traces give it two cells, and the four problems stay unbuilt. The compiler
 refuses a whole run on any refused problem, so these problems would block the interfaces stage for
