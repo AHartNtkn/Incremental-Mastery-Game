@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **106**.
+Next free number: **107**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -104,6 +104,7 @@ Next free number: **106**.
 | [101](101-chart-cells-across-methods-resolution.md) | Claude's research | Rule (decision 2026-11-30, "Chart products across methods"; round 13 passed): cells by Rule C″ (the per-trace rank where valid, else the least colouring of the conflict graph), keys by Rule K (instance keys where they need no more copy commits at every play) | note 79 §2.2's cell counts and keys, and a product's cell, when one commit occurs in several worked solutions; note 78 §2's L; interfaces/src/engine/compile.ts chart placement; grade 4 procedure/tools/chart.py |
 | [102](102-open-problem-pick-law-objective.md) | Question | Answered | Not determined (the no-decision row: the renderer's set pick stays). Production equality does not decide step identity: under literal equality of port assignments a reordered pick is another input (U_bind = 0), under a declared symmetry quotient the same (U_bind = 1); the answer names the clause either reading needs. H needs no length limit at a variadic port (its lists are bounded by the display). Graded C, A4 amended. [Research note](102-pick-law-resolution.md) |
 | [104](104-ordered-pick-objective-resolution.md) | Claude's research | In progress: the ask construction stops at A4 (fidelity ties; evidence ties at the build, unbounded per type); restarted at A1, the objective has no source (A2 exit) | the objective that fixes grade 4's ordered ports pick reading (§7.18 rule 6, note 69 §4 rule 1); parks note 100 §2 item 4 |
+| [106](106-real-box-certificates-resolution.md) | Claude's research | Proposed rule, for review | note 15 §7.18 rule 12 for families with real ranges; the resolution of problem 38 §6 cell format; a subject's certify stage |
 
 ## Scheduler and memory (governs `game/src/core/`)
 
