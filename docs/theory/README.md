@@ -163,7 +163,7 @@ The research program on how content work is coordinated across Claude threads (n
 | [96](96-review-detection-resolution.md) | Claude's research | Decided 2026-11-30 (Anthony adopted R2) | Note 92 C2 on M9: full review of every artefact stays; theory rounds read by two independent reviewers (one reviewer separated against; two vs three not separated); content not separated |
 | [97](97-reviewer-focus-resolution.md) | Claude's research | Passed (reviews 9, 10); GG stands (the record cannot decide, a seeded test does not repay) | Whether paired theory reviewers get different focus: GG (status quo), GF (generalist + rotating focus, myopia-safe), FF; cuts derived; d_f, d_o and generalist dependence measured by M10′ |
 | [103](103-rounds-per-note-resolution.md) | Claude's research | Research (passed reviews 13 and 14) | Why theory notes take many rounds: defect fixes breed most later findings; side-claim handling not separated, status quo stands (M15 measures it); defect-fix method measured (M14) |
-| [105](105-usable-answers-resolution.md) | Claude's research | In progress | the research-ask construction (docs/research-asks.md A1, A2, A4, A5, A6, A8, A9), procedure/ask.py, procedure/check_ask.py, the commit gate's handling of ask drafts, and CLAUDE.md's table "Find what governs your task" |
+| [105](105-usable-answers-resolution.md) | Claude's research | In progress | the research-ask construction (docs/research-asks.md A1, A2, A4, A5, A6, A7, A8, A9), procedure/ask.py, procedure/check_ask.py, and CLAUDE.md's table "Find what governs your task" |
 
 ## Other files
 
