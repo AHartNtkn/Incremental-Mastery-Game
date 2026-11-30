@@ -411,7 +411,13 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // template's law picks, the step's inputs as their carriers show them, and where it drops, the right
   // response as its carrier shows it. Words are the carrier's face where the subject gives one.
   const words = (s: string) => s.replace(/[-_]/g, " ");
-  const said = (carrier: string | undefined, v: unknown) => { const f = carrier ? kit.face?.(carrier, v) : undefined; return f ?? (typeof v === "string" ? v : JSON.stringify(v)); };
+  // a record the carrier gives no face (a point with its position, a figure) is named by its carrier,
+  // as a given record is, never spelled out as data
+  const isRecord = (v: unknown) => v !== null && typeof v === "object" && (!Array.isArray(v) || v.some((x) => x !== null && typeof x === "object"));
+  const said = (carrier: string | undefined, v: unknown) => {
+    const f = carrier ? kit.face?.(carrier, v) : undefined;
+    return f ?? (carrier && isRecord(v) ? `the ${words(carrier)}` : typeof v === "string" ? v : JSON.stringify(v));
+  };
   const inputSaid = (i: string): string => {
     const g = /^given:([^#]+)(?:#(\d+))?$/.exec(i);
     if (g) {
@@ -434,8 +440,11 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     if (parse === "[n, unit]") return `${xs[0]} ${xs[1]}`;
     return list(xs);
   };
+  // a response is the template's language: a JSON value for a field or a number drag, a kit's own id
+  // (a card, a chip) otherwise, which its carrier's face names
+  const responseValue = (r: string): unknown => { try { return JSON.parse(r) as unknown; } catch { return r; } };
   const directionOf = (st: CompiledStep): string => {
-    const template = tr.types[st.rule].template, law = tr.conventions?.laws?.[template], right = JSON.parse(rightOf.get(st.sig)!) as unknown;
+    const template = tr.types[st.rule].template, law = tr.conventions?.laws?.[template], right = responseValue(rightOf.get(st.sig)!);
     const operands = list(st.inputs.map(inputSaid).filter((x, k, xs) => !x.startsWith("the ") || xs.indexOf(x) === k)) || "the givens"; // a named given once
     if (!law?.drop) return `Pick ${operands}, then type ${typed(template, right)} in the ${words(template)}.`;
     const resp = said(productTemplate.get(st.sig), right);
