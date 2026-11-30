@@ -42,7 +42,7 @@ describe("reference path (note 90 Rule R)", () => {
     expect(withMon.path.monuments.find((m) => m.id === "b")!.opens).toBe(0);
     expect(withMon.path.puzzles).toEqual([{ id: "q", monument: "w" }, { id: "r", monument: "b" }]);
     expect(withMon.path.returns).toEqual(out.path.returns);
-  });
+  }, 60_000); // a second full run of the stub course; the push gate runs the suites side by side
   it("refuses a monument that needs a node no start builds", () => {
     expect(() => openingOn(out.starts[0], ["nowhere"])).toThrow(Refusal);
   });
