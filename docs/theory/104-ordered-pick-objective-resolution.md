@@ -83,7 +83,7 @@ So neither the clause nor its exclusion is published. Every reading here, (H) in
 
 ## 2. Inputs (A2)
 
-The three drafts that reach A4 (`pick-set-or-ordered`, `pick-fixed-ports`, `pick-star-ports`) hold these rows. `pick-star-size-bound` holds A1 only: its A2 table, these rows and one unsourced row `size-bound`, was refused by the tool and not stored (§5).
+The three drafts that reach A4 (`pick-set-or-ordered`, `pick-fixed-ports`, `pick-star-ports`) hold these rows. `pick-star-size-bound` was rebuilt under note 105's amended A1 and A2 (2026-11-30, after this note's adoption): its A1 names its row of CLAUDE.md's table and its component, and its A2 table, stored at the exit (note 105 R7), quotes its own rows from their sources, disposes of every governing unit, and holds the unsourced row `size-bound` (§5).
 
 | Input | Kind | Value | Source |
 |---|---|---|---|
@@ -188,7 +188,7 @@ So no ordered option attains the objective's supremum.
 - for (H*_r) by the nesting;
 - for (O_L) because 29 of the 35 types at 0.5 have no `*` port and stay at 0.5, while the others do not fall.
 
-**Restarted at A1: the size bound** (draft `pick-star-size-bound`: the tool stored A1 and refused A2).
+**Restarted at A1: the size bound** (draft `pick-star-size-bound`: A1, and A2 stored at its exit).
 
 Decided: the size bound on a `*` port's menu, on an unmixed signature. That is either rule 9's N, or a finite grammar of lists (a length or repetition limit) published under rule 6.
 

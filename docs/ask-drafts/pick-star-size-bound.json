@@ -10,13 +10,224 @@
     "content/grade4/procedure/tools/bindings.py",
     "docs/theory/100-binding-counts-grade4-resolution.md"
    ],
-   "options": [
-    "No declared bound: the interim (H) keeps running at '*' ports with its own limits (distinct carriers, length at most n_s), which nothing sources (status quo)",
-    "A declared N (rule 9)",
-    "A length limit on '*' lists",
-    "A repetition limit within '*' lists"
+   "rows": [
+    "Turn sampled problems into game tasks"
    ],
-   "status_quo": "No declared bound: the interim (H) keeps running at '*' ports with its own limits (distinct carriers, length at most n_s), which nothing sources (status quo)"
+   "components": [
+    {
+     "name": "bound",
+     "values": [
+      "none declared: the interim's own limits run (distinct carriers, length at most n_s)",
+      "rule 9's N on the menu size m at a '*' port",
+      "a length limit L on '*' lists",
+      "a repetition limit r within '*' lists"
+     ],
+     "excluded": [],
+     "scope": [
+      "a '*' port",
+      "grade 4's bank"
+     ],
+     "family": {
+      "parameter": "the bound's value (N, L or r)",
+      "range": "positive integers (r at least 2)"
+     }
+    }
+   ],
+   "options": [
+    {
+     "label": "No declared bound (status quo)",
+     "setting": {
+      "bound": "none declared: the interim's own limits run (distinct carriers, length at most n_s)"
+     }
+    },
+    {
+     "label": "A declared N",
+     "setting": {
+      "bound": "rule 9's N on the menu size m at a '*' port"
+     }
+    },
+    {
+     "label": "A length limit",
+     "setting": {
+      "bound": "a length limit L on '*' lists"
+     }
+    },
+    {
+     "label": "A repetition limit",
+     "setting": {
+      "bound": "a repetition limit r within '*' lists"
+     }
+    }
+   ],
+   "status_quo": "No declared bound (status quo)"
+  },
+  "A2": {
+   "inputs": [
+    {
+     "name": "menus",
+     "kind": "objective",
+     "quote": "keep one option per required detector (or both ends of each\n  required confusable pair), then pick among feasible menus by information\n  minus search price",
+     "source": "2026-11-24: Rules for composed skill tests (theory/25)"
+    },
+    {
+     "name": "menu-information",
+     "kind": "objective",
+     "quote": "Increasing $m$ strictly increases this information for $m\\ge2$",
+     "source": "docs/theory/25-interface-composition-resolution.md"
+    },
+    {
+     "name": "bound-N",
+     "kind": "constraint",
+     "quote": "m ≤ N (and e > 0 where required)",
+     "source": "docs/theory/15-skill-structure-formulation.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38"
+    },
+    {
+     "name": "published-bounds",
+     "kind": "constraint",
+     "quote": "and any bounds ε, N, d",
+     "source": "docs/theory/15-skill-structure-formulation.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38"
+    },
+    {
+     "name": "error-model",
+     "kind": "constraint",
+     "quote": "Enumerate legitimate response values or action witnesses, including modelled mistakes",
+     "source": "docs/theory/38-hands-on-task-resolution.md#3-which-gesture-performs-a-step-t3"
+    },
+    {
+     "name": "fidelity",
+     "kind": "constraint",
+     "quote": "must survive decoding",
+     "source": "docs/theory/38-hands-on-task-resolution.md#1-what-the-translation-preserves-t1"
+    },
+    {
+     "name": "grade4-error-model",
+     "kind": "constraint",
+     "quote": "Any legal response of the template",
+     "source": "content/grade4/TRANSLATE.md"
+    },
+    {
+     "name": "rubric",
+     "kind": "constraint",
+     "quote": "Every plausible error can be made",
+     "source": "docs/brainstorm/08-building-teaching-interfaces.md"
+    },
+    {
+     "name": "domain-clause",
+     "kind": "constraint",
+     "quote": "Note 102's answer says \"Finiteness alone does not choose the restriction\".",
+     "source": "docs/theory/104-ordered-pick-objective-resolution.md"
+    },
+    {
+     "name": "choice-left-open",
+     "kind": "constraint",
+     "quote": "Unless you have a clear argument that the choice doesn't matter",
+     "source": "docs/vision/anthony-in-his-own-words.md"
+    },
+    {
+     "name": "sourced-conventions",
+     "kind": "constraint",
+     "quote": "sourced conventions",
+     "source": "CLAUDE.md"
+    },
+    {
+     "name": "price",
+     "kind": "model",
+     "value": "The durations box's search term: extra_options, at a decision its number of declared options minus one; a binding alternative that adds no declared response, displayed item or pointing adds no price",
+     "source": "procedure/durations.py"
+    },
+    {
+     "name": "counter",
+     "kind": "model",
+     "value": "bindings.count: the legal groups at a display under a named reading of LAWS (H2-1 to H_D), on unmixed signatures, as classes under the declared port symmetries",
+     "source": "content/grade4/procedure/tools/bindings.py"
+    },
+    {
+     "name": "bank",
+     "kind": "operating point",
+     "value": "1,086 bank commit contexts of ports types whose display holds a carrier of a '*' port's sort (the contexts where a '*' bound can take effect)",
+     "source": "docs/theory/104-measurements/per_option.py"
+    },
+    {
+     "name": "size-bound",
+     "kind": "parameter",
+     "value": "The bound on a '*' port's menu (rule 9's N, a length limit or a repetition limit): no source gives its value",
+     "source": "to be declared"
+    }
+   ],
+   "disposal": [
+    {
+     "unit": "docs/theory/15-skill-structure-formulation.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38",
+     "input": "bound-N"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#1-what-the-translation-preserves-t1",
+     "input": "fidelity"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#3-which-gesture-performs-a-step-t3",
+     "input": "error-model"
+    },
+    {
+     "unit": "docs/decisions.md#2026-11-25-skills-come-only-from-procedure-p-problems-are-hands-on-tasks",
+     "does_not_bear": "It requires hands-on tasks built by the rules; a bound on '*' lists changes which lists are legal, not whether the task is hands-on"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#2-what-an-inverse-form-can-stand-for-t2",
+     "does_not_bear": "It governs which inverse forms stand for a step; the bound concerns the lists a '*' port may take"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#4-what-may-be-on-the-canvas-initially-t4",
+     "does_not_bear": "It governs the initial canvas; the bound limits the lists picked from it, not what is displayed"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#5-choosing-a-build-from-content-t5",
+     "does_not_bear": "It chooses among builds by content under published conventions; the bound is one of those conventions, not a build choice"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#6-certification-across-the-generator-t6",
+     "does_not_bear": "It certifies an item over the generator's parameters; the bound does not change the parameter set"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#7-a-replay-gate-for-the-prose-exercise-t7",
+     "does_not_bear": "It gates prose exercises by replay; no '*' list is involved"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#what-the-builder-records",
+     "does_not_bear": "It lists what the builder records; the bound adds a convention recorded like any other, with no rule of its own"
+    },
+    {
+     "unit": "procedure/README.md#what-every-subject-must-store",
+     "does_not_bear": "It lists stored artefacts; the bound changes none of them"
+    }
+   ],
+   "search": {
+    "components": [
+     "content/grade4/TRANSLATE.md §1",
+     "content/grade4/procedure/tools/translate.py CONVENTIONS laws",
+     "content/grade4/procedure/tools/bindings.py",
+     "interfaces/src/render/ItemView.tsx",
+     "note 15 §7.18 rules 6 and 9"
+    ],
+    "terms": [
+     "bound",
+     "menu",
+     "size",
+     "length",
+     "repetition",
+     "N",
+     "pick law",
+     "variadic",
+     "error model",
+     "plausible",
+     "price",
+     "detector"
+    ]
+   }
   }
+ },
+ "exit": {
+  "step": "A2",
+  "reason": "A2 exit: ['size-bound'] have no source that resolves. Each is a pending decision: settle it first (CLAUDE.md 'How to settle an open question', or an ask of its own from A1). No ask is built on an open input",
+  "date": "2026-11-30"
  }
 }
