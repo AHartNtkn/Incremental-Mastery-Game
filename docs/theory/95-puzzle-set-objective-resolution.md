@@ -1,6 +1,6 @@
 # 95. What ranks a course's number of puzzles
 
-**Status:** research (Claude, 2026-11-30). This settles the A2 exit of the ask draft `docs/ask-drafts/puzzle-set-standard.json`. The sources rank N = 0 below N ≥ 1, and say the first puzzle should open early. Above one puzzle, coverage favours more puzzles and nothing sourced favours fewer (review 2), so the set is a maximal feasible one (P2). Which maximal set, when several exist, needs player behaviour (τ) that an ask may not take up, so it is a chosen content input. No ask is sent. Governs: the puzzle set-level standard (decision 2026-11-26 on the second currency); docs/ask-drafts/puzzle-set-standard.json.
+**Status:** rule (Claude, 2026-11-30; review 3 passed). This settles the A2 exit of the ask draft `docs/ask-drafts/puzzle-set-standard.json`. The sources rank N = 0 below N ≥ 1, and say the first puzzle should open early. Above one puzzle, coverage favours more puzzles and nothing sourced favours fewer (review 2), so the set is a maximal feasible one (P2). Which maximal set, when several exist, needs player behaviour (τ) that an ask may not take up, so it is a chosen content input. No ask is sent. Governs: the puzzle set-level standard (decision 2026-11-26 on the second currency); docs/ask-drafts/puzzle-set-standard.json.
 
 2026-11-30. Claude's research. Asked by the coordinator to build the
 research ask for the set-level puzzle standard. The ask's A1 is stored.
@@ -79,8 +79,10 @@ opens when its units are learned (Prop. 8 condition 1).
 **P1.** A course with puzzle content has at least one puzzle, and the
 set includes the earliest-opening candidate in the pool.
 
-**P2.** The set is a maximal feasible set from the candidate pool. No
-candidate can be added without one of these failing:
+**P2.** The set is a maximal feasible set from the candidate pool that
+contains P1's earliest-opening candidate (if that candidate is not
+feasible on its own, the calculation refuses). No candidate can be
+added without one of these failing:
 - fewer than skills;
 - every puzzle admissible under note 76 Prop. 8;
 - rule (b) and Rule M″ pass, computed by `game/src/core/coin-schedule.ts`
@@ -111,8 +113,9 @@ produced by procedure P exists.
 The ask draft stops: the count is decided by P2's maximality, and the
 remaining choice among maximal sets needs τ, which is player behaviour. No ask is sent. Note 88's calculation passes
 or refuses a given set; it does not search for the largest admissible
-one (review 1, AI3). Such a search would itself be a calculation, built
-when a real reference path exists, if a chooser needs it. The draft is
+one (review 1, AI3). P2's maximality test (no remaining candidate can be
+added) is built with the calculation when a real reference path exists.
+A full search over maximal sets is optional, built if a chooser needs it. The draft is
 kept with its A1, so that an objective which later gains a source can
 restart it at A2.
 
