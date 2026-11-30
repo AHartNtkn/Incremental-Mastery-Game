@@ -43,7 +43,7 @@ if (!existsSync(MOD)) { console.error(`run_gates ${subject}: no compiled items (
 // The gates run on CATALOG, the one catalog the game runs (game/src/content/load.ts), not on the
 // per-item catalogs it is merged from: what is certified is what the player gets.
 const { ITEMS, CATALOG } = (await import(pathToFileURL(MOD).href)) as { ITEMS: Record<string, Item<CState>>; CATALOG: Catalog<CState> };
-const compiled = JSON.parse(readFileSync(join(ROOT, "interfaces", "src", subject, "items.json"), "utf8")) as { items: Record<string, { methods: { method: string; steps: { sig: string; key: string }[] }[] }> };
+const compiled = JSON.parse(readFileSync(join(ROOT, "interfaces", "src", subject, "items.json"), "utf8")) as { items: Record<string, { methods: { method: string; steps: { sig: string; key: string }[] }[] }>; refused?: { problem: string; family: string; reason: string }[] };
 const tr: Translation | undefined = existsSync(join(PROC, "translation.json")) ? JSON.parse(readFileSync(join(PROC, "translation.json"), "utf8")) : undefined;
 const bank: Record<string, BankProblem> = {};
 for (const n of readdirSync(join(PROC, "bank"))) if (n.endsWith(".json")) { const q = JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")); bank[q.id] = q; }
@@ -117,6 +117,9 @@ writeFileSync(join(OUT, "report.md"), [
   "## Failures", "",
   "| Gate | Item | Findings |", "|---|---|---|",
   ...results.filter((r) => !r.pass).map((r) => `| ${r.gate} | ${r.item ?? "all"} | ${esc(r.findings.slice(0, 6).join("; "))}${r.findings.length > 6 ? ` (+${r.findings.length - 6} more)` : ""} |`),
+  "", "## Not built", "",
+  "Problems of families the translation record refuses (no feasible joint build): not compiled, so not gated.", "",
+  ...(compiled.refused?.length ? ["| Problem | Family | The record's reason |", "|---|---|---|", ...compiled.refused.map((r) => `| ${r.problem} | ${r.family} | ${esc(r.reason)} |`)] : ["None."]),
 ].join("\n") + "\n");
 for (const [g, c] of byGate) console.log(`${c.fail ? "FAIL" : "PASS"}  ${g}: ${c.pass} pass, ${c.fail} fail`);
 process.exit(results.every((r) => r.pass) ? 0 : 1);
