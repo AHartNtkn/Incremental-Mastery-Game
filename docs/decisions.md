@@ -3256,3 +3256,13 @@ objective has a source.
 **Governs:** procedure/check.py translate stage
 
 **Licenses:** `procedure/check.py`, `procedure/tests/test_check.py`
+
+## 2026-11-30. Ranking e: the range exception for |R_T| ≥ 2 needs both §7.2's reason and its consequence (note 98)
+
+**Who:** Claude (procedure-p thread), from note 98, which passed its theory review in round 19 (reviews 35 and 36, two independent readers)
+
+**What.** Note 78 rule 4 is amended by note 98 §5. For a type with |R_T| ≥ 2, rule 11's "largest least e" uses g under the blind law uniform over the template's acts whose response lies in R_T, except when both (a) some template of the type has a context whose commit is required under it (note 91 §2) at which the item, by its verdict, accepts every value of R_T on every binding legal under that template's law, and (b) every template selectable for the type in rule 11's order (with a feasible drag template, its drag templates; eligible and feasible under rule 8, eligibility read under rule 4's law) has least ranking e 0. Then each template with such a context is ranked under rule 8's declared law at every context, and the type's other templates keep rule 4; the selection reads the switched e. Types with |R_T| = 1 stay under note 78 §7.2 (note 99). On grade 4's record it switches nothing: the card types fail (a), and cnt.choose and fac.pick_side are obstructions that the record refuses.
+
+**Why.** Note 78 §7.2 switches the law on three links: knowing R_T is knowing the answer; so every template ranks 0; so every build's least e is 0 and rule 11's criterion stops separating. Note 98 §4 shows that each other option switches where one of the links fails, and so overrides rule 4's verdict on foils it was adopted to discount. The derivation decides (research-asks.md A4). Residuals from the passing reviews: (b)'s drag-first reading follows construct.joint_best's independent branch and assumes no layout requires a template (none does today); a switch of an unselectable template is inert; the binding count is note 99's.
+
+**Governs:** note 78 rule 4; note 15 §7.18 rule 11 (largest least e); the record stage's ranking e
