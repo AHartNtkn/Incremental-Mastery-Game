@@ -14,11 +14,11 @@ The figures below are measured on every bank trace step whose selected template'
 the givens, the earlier steps' results on that trace, and the components of either that some step
 of the problem reads (§2 item 1). The binding's length is fixed at the trace step's own number of
 inputs, and the accepted bindings are those of the same trace's enabled steps of the type. At one
-length, (O′)'s groups are among (H⁻)'s (§2 item 4's law) and (H⁻)'s among (O)'s, and §3 counts (H⁻)
-at every length it allows and the enabled steps of
+length, (O′)'s groups are among those of every ordered reading §2 item 4 leaves ((H₂) to (H_D)) and
+theirs among (O)'s, and §3 counts the ordered law at every length it allows and the enabled steps of
 every alive method, so the per-context b measured for the "distinct carriers, ordered" row (not
 shown; the row counts the contexts where a < b) is a lower bound on §3's where no symmetry is
-declared; the other rows count (O) or a quotient of it and bound nothing about (H⁻). The a is a lower bound too (one trace's enabled steps are a subset of the
+declared; the other rows count (O) or a quotient of it and bound nothing about those readings. The a is a lower bound too (one trace's enabled steps are a subset of the
 alive methods'), so the "a < b" rows bound nothing in either direction; they show the order of the
 change, not its size (review 3 F2).
 
@@ -161,11 +161,11 @@ response is in W. Where |R_T| = 1, the ranking is note 99's question, evaluated 
 
 A context whose only legal binding is the trace step's counts as now (rule 4's last sentence).
 
-Grade 4's sorts are disjoint, so |B| is counted by sort without enumerating groups: for each word
-of sorts a signature parses, the fixed ports' carriers times the ordered selections for the
-variadic run (`tools/bindings.py`, checked against enumeration on 300 random displays; not yet on
-the pipeline's path). It counts port functions, so it gives |B| as it stands only where no
-symmetry is declared; it counts classes once the declarations exist (§5).
+Grade 4's sorts are disjoint, so |B| is counted by sort without enumerating groups, for each word
+of sorts a signature parses: Burnside's lemma over the single-input ports' declared permutation
+group, the variadic run's ordered selections or, where the run is declared symmetric, its subsets
+(`tools/bindings.py`, under (H⁻) or (H); checked against enumeration on 399 random displays, both
+readings, with and without the declared symmetries; not yet on the pipeline's path).
 
 ## 4. The status quo, from the code (reviews 1 F1, 2 F1)
 
