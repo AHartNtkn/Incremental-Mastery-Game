@@ -3065,7 +3065,7 @@ objective has a source.
 
 **What.** place-on offers, for a point taken anywhere, the free places too: a grid over the commit's frame at the hit target's spacing. The place that makes the step is the trace's point within half the hit target, since later steps read where it is. Published in content/euclid-book1/TRANSLATE.md §1.
 
-**Why.** Every offered place lay on a drawn object and the trace's point on none, so rule 9's coverage failed while the production accepted every place (a = m). Rerun: the free point has e = 0.44 at its 10 commits; the method decision is the one type left with e ≤ 0. [Corrected after theory review 2 of note 91, R2-1: at the commit where the point is taken anywhere the production accepts all 135 grid places and the item only the trace's, which breaks rule 7(b) and credits unearnable evidence (e = 0.993). The grid is withdrawn; that commit is ineligible, an obstruction under note 69 §5 until the production evaluator exists.]
+**Why.** Every offered place lay on a drawn object and the trace's point on none, so rule 9's coverage failed while the production accepted every place (a = m). Rerun: the free point has e = 0.44 at its 10 commits; the method decision is the one type left with e ≤ 0. [Corrected after theory reviews 2 and 3 of note 91: the free point has no candidate at any of its 10 commits (one template per type, §7.18 rule 7(d)), so two types have none, the free point and the method decision. R2-1: at the commit where the point is taken anywhere the production accepts all 135 grid places and the item only the trace's, which breaks rule 7(b) and credits unearnable evidence (e = 0.993). The grid is withdrawn; that commit is ineligible, an obstruction under note 69 §5 until the production evaluator exists.]
 
 **Governs:** content/euclid-book1/procedure/tools/translate.py place_counts, grid, right_places
 
@@ -3112,3 +3112,13 @@ objective has a source.
 **Governs:** procedure/owners.json; docs/workflow-correction.md W8 and step 3; CLAUDE.md rule 14
 
 **Supersedes:** `docs/decisions.md#2026-11-26. Workflow changes follow docs/workflow-correction.md; one builder per tool`
+
+## 2026-11-30. Note 91 adopted: a commit where every legal response is a correct act that continues a route is free, not a required commit
+
+**Who:** Claude (thread: Build teaching interfaces for each skill), note 91 after theory reviews 1-3 (review 3 passed, docs/reviews/theory/91-free-commits-review-3.md)
+
+**What.** Note 91 §5 rules 1-5 are in force. A free commit (every legal response, at every θ of the certified Θ, is a correct act by the item's verdict and continues a stored route) is not a required commit of the resolution of problem 38 §3 or of note 15 §7.18 rules 8-9: the selection takes e over the type's other commits and records the free ones; the player still commits it, unscored; it is not an observation of the step's unit. A commit with a second legal binding, an option not alive somewhere in Θ, or a response from which no route goes on stays required. Pointers: resolution of problem 38 §3, note 15 §7.18 rule 8, note 72 §5.
+
+**Why.** Refusing the families at such commits loses 30% of the sampled in-scope weight (7.5 of 25.0 units, 8 of 34 families) and gains no assessed act, since e = 0 there under every template (note 91 §§1, 3).
+
+**Governs:** note 15 §7.18 rules 8-9; the resolution of problem 38 §3; note 72 §5; the translate selection and check.py's evidence check

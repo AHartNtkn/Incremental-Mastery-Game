@@ -1,6 +1,6 @@
 # 91. Commits where every response is right: route choices, not required contexts
 
-**Status:** research (Claude, 2026-11-29, thread "Build teaching interfaces for each skill"); proposed rule, amended after theory review 1 (docs/reviews/theory/91-free-commits-review-1.md: F1 freeness by the item's verdict, F2 the conflict with the resolution of problem 38 settled from results, F3 rule 3 grounded) and review 2 (R2-1: a point taken anywhere is an obstruction under note 69 §5), for review 3. Governs: note 15 §7.18 rules 8-9 ("required commit context"); note 72 §5 second open item; the translate stage's selection over e. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** rule (decision 2026-11-30 "Note 91 adopted: a commit where every legal response is a correct act that continues a route is free, not a required commit"; theory review 3 passed, docs/reviews/theory/91-free-commits-review-3.md). Research by Claude, 2026-11-29, thread "Build teaching interfaces for each skill"; amended after theory reviews 1 (F1-F3) and 2 (R2-1). Governs: note 15 §7.18 rules 8-9 ("required commit context"); the resolution of problem 38 §3; note 72 §5 second open item; the translate stage's selection over e.
 
 **The question.** The resolution of problem 38 §3 says which commits are
 required, and what follows when one cannot discriminate:
@@ -123,7 +123,7 @@ occurrence at h is not an observation of the step's unit.
 5. Freeness is certified over Θ by the record stage, not only at the
    bank's instance.
 
-**Pointers, written when this becomes a rule:** a banner at the
+**Pointers (written 2026-11-30):** a banner at the
 resolution of problem 38 §3 (its "every required commit" sentence and its
 "No rule can promise" sentence) and an applied-by line under note 15
 §7.18 rule 8, each pointing here; and the line in note 72 §5 marked

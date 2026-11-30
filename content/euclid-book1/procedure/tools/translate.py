@@ -606,6 +606,7 @@ def main():
                 row = rows.setdefault(tpl, {"mode": mode, "template": tpl, "ms": [], "ineligible": None, "at": []})
                 if m is None:
                     row["ineligible"] = a
+                    row.setdefault("inel_at", []).append(f"{ctx['problem']}:{ctx['trace']}:{st['id']}")
                 else:
                     row["ms"].append((m, a))
                     if tpl == "cite":
@@ -618,7 +619,10 @@ def main():
         for row in rows.values():
             if row["ineligible"]:
                 out.append({"mode": row["mode"], "template": row["template"], "e": 0, "ineligible": row["ineligible"],
-                            "carrier": carrier(rule, row["template"])})
+                            "carrier": carrier(rule, row["template"]),
+                            # every site where the template is ineligible, and how many commits the type has
+                            # (rule 14; theory review 3 of note 91)
+                            "ineligible_at": row["inel_at"], "contexts": len(occ[rule])})
                 continue
             e = evidence(row["ms"])
             r = {"mode": row["mode"], "template": row["template"], "e": round(e, 6), "carrier": carrier(rule, row["template"]),

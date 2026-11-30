@@ -2098,6 +2098,10 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
    player chose may express a computed value in the same production; a
    scale that places the mark itself performs the computation. 𝒯 is the
    set of step types the selected build assigns fields (§3).
+   *Amended by [note 91](91-free-commits-carry-no-evidence-resolution.md)
+   (adopted 2026-11-30): a free commit, where every legal response is a
+   correct act that continues a stored route at every θ of Θ, is not a
+   required commit context; e is taken over the type's other commits.*
 9. **Bounded one-drag existence.** With blind-uniform distinct
    destinations, m = |M| reachable destinations and a of them accepted, a
    bounded template exists iff at every required context 1 ≤ a ≤ ⌊εm⌋ and

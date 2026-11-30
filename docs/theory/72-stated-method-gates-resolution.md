@@ -121,6 +121,6 @@ For a family F whose bank realizations all fail §7.15 item 1 on w:
   sources, and no grade 4 family samples such prompts yet. Rule 4.2 adds
   the realizations as generated gate candidates (§7.14 item 1: the gate
   bank is generated from the registry). It does not add them to D.
-- Whether the plan decisions of the unrestricted family ("either works")
+- *Answered by [note 91](91-free-commits-carry-no-evidence-resolution.md) (adopted 2026-11-30): such a pick is a free commit, unscored and not an observation of the unit.* Whether the plan decisions of the unrestricted family ("either works")
   are units a gate must certify at all. When every option applies on all
   of Θ, a pick recognises nothing that varies (§7.15 item 5).
