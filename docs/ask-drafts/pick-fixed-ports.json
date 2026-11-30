@@ -2,7 +2,7 @@
  "slug": "pick-fixed-ports",
  "steps": {
   "A1": {
-   "decided": "Under an ordered pick, which port functions are legal at grade 4's single-input and bounded multi-input ports, and whether a multi-input port may reuse a carrier bound at a single-input port",
+   "decided": "Under an ordered pick, which port functions are legal at grade 4's single-input and bounded multi-input ports",
    "lands": [
     "content/grade4/TRANSLATE.md",
     "content/grade4/procedure/tools/translate.py",
@@ -117,7 +117,7 @@
     {
      "name": "menus",
      "kind": "objective",
-     "value": "Adopted build rule: 'Menus: keep one option per required detector (or both ends of each required confusable pair), then pick among feasible menus by information minus search price.' Note 25 C3(c): for a competent responder always correct against a blind one uniform on m options, the information I_m 'strictly increases' with m; C3(a): with an infinite grammar there 'may [be] only a supremum without a size or price constraint'",
+     "value": "Adopted build rule: 'Menus: keep one option per required detector (or both ends of each required confusable pair), then pick among feasible menus by information minus search price.' Note 25 C3(c): for a competent responder always correct against a blind one uniform on m options, the information I_m 'strictly increases' with m; C3(a): with an infinite grammar there 'may have only a supremum without a size or price constraint'",
      "source": "2026-11-24: Rules for composed skill tests (theory/25)"
     },
     {
@@ -149,6 +149,12 @@
      "kind": "parameter",
      "value": "Note 102's answer, both clauses of §10: 'Each variadic port, if assigned the H convention, is an ordered list with pairwise distinct IDs'; the exact-port clause: 'Repeated IDs at different ports are permitted'",
      "source": "docs/theory/102-open-problem-pick-law-objective.md"
+    },
+    {
+     "name": "price",
+     "kind": "model",
+     "value": "The project's adopted search price: note 80 rule 6 (TRANSLATE.md §1 'Drag against drag'), 'the lower worst-case count of inspected items (carriers plus values)'; note 80 §3.1, the locate term is finding the carrier among the item's response carriers and the value on it, at a positive serial-search slope, and P is one operator per pointing; note 78 §§4, 7.3, locate time over the displayed targets",
+     "source": "docs/theory/80-response-carriers-per-item-resolution.md"
     }
    ],
    "search": {
@@ -177,7 +183,11 @@
      "mistake",
      "plausible",
      "detector",
-     "bound"
+     "bound",
+     "price",
+     "locate",
+     "inspect",
+     "gesture"
     ]
    }
   },
@@ -237,20 +247,20 @@
      "finite": true
     },
     "(H-x) (H-), and a multi-input port may also take a carrier used at a single-input port": {
-     "value": "Decodes every bank step and every sampled Θ step; build least rule 8 e 0.5 and the same feasible templates (reviews 1 and 2 of note 104 check the selection). Its legal-binding count is below (H)'s at some context of the bank (readings-differ; (H2-1)/(H2) 7 types by review 2's check), so by C3(c) its information is strictly lower there and nowhere higher.",
+     "value": "Same legal bindings as (H-) at every display (no grade 4 signature has a single-input and a multi-input port of one sort); below (H) at cnt.decide_keep (4 bank contexts), so by C3(c) its information is strictly lower there and nowhere higher.",
      "finite": true
     },
     "(H-b) (H-), and a bounded multi-input port may repeat a carrier": {
-     "value": "Decodes every bank step and every sampled Θ step; build least rule 8 e 0.5 and the same feasible templates (reviews 1 and 2 of note 104 check the selection). Its legal-binding count is below (H)'s at some context of the bank (readings-differ; (H2-1)/(H2) 7 types by review 2's check), so by C3(c) its information is strictly lower there and nowhere higher.",
+     "value": "Same legal bindings as (H) at every display (no grade 4 signature has a single-input and a multi-input port of one sort): a tied maximizer with (H), one legal set on grade 4.",
      "finite": true
     },
     "(H) every sort-respecting port function at single-input and bounded ports, a multi-input port may reuse a single-input port's carrier": {
-     "value": "Decodes every bank step and every sampled Θ step; build least rule 8 e 0.5 and the same feasible templates (reviews 1 and 2 of note 104 check the selection). The largest finite menu at single-input and bounded ports: every port function, so C3's information is the greatest of the options at every context.",
+     "value": "Every sort-respecting port function at single-input and bounded ports: the largest finite menu of the options at every context, so C3's information is the greatest; tied with (H-b), which has the same legal set on grade 4.",
      "finite": true
     }
    },
    "free_guarantee": "Every ordered option decodes every step, refuses nothing beyond the shared 1.917, and keeps rule 8's build least e at 0.5 and the feasible templates",
-   "derivation": "See note 104 §4.2: the adopted menus rule (C3) keeps the required detectors (every option keeps the correct binding and wrong alternatives) and then ranks by information minus search price. The search price is the same under every reading: a pick searches the display's carriers, which no reading changes. Under rule 6's declared laws (able always correct, blind uniform) C3(c) gives information strictly increasing in the menu's size, and a reading's menu at a context is its legal bindings times the responses. Along the nesting the menu never shrinks, and (H) admits every port function at these ports, a finite set. So (H) is the maximum; every narrower reading is strictly below it at some bank context and nowhere above. The error model's 'use all eligible error slots' and the rubric's 'every plausible error can be made' point the same way. (S) fails rule 7(a).",
+   "derivation": "See note 104 §4.2: the adopted menus rule (C3) keeps the required detectors (every option keeps the correct binding and wrong alternatives) and then ranks by information minus search price. The search price, as the price row sources it (inspected items, carriers plus values, and pointings), is counted on what is displayed and pointed at, which no reading changes; so it is the same under every reading. Under rule 6's declared laws (able always correct, blind uniform) C3(c) gives information strictly increasing in the menu's size, and a reading's menu at a context is its legal bindings times the responses. Along the nesting the menu never shrinks, and (H) admits every port function at these ports, a finite set. So (H) is a maximum; (H-b) has the same legal set on grade 4 and ties with it, and every other narrower reading is strictly below it at some bank context and nowhere above. The error model's 'use all eligible error slots' and the rubric's 'every plausible error can be made' point the same way. (S) fails rule 7(a).",
    "verdict": "separated",
    "unseparated": []
   }

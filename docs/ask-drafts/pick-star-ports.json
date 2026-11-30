@@ -11,13 +11,14 @@
     "docs/theory/100-binding-counts-grade4-resolution.md"
    ],
    "options": [
-    "(H) a '*' list takes pairwise distinct carriers, length at most n_s: note 102's variadic clause (runs once the other two decisions are entered)",
+    "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)",
+    "(H) a '*' list takes pairwise distinct carriers, length at most n_s: note 102's variadic clause",
     "(H*r) one carrier at most r times within a '*' list of length at most n_s, for r = 2 to 76",
     "(H*) a '*' list may repeat carriers, length at most n_s",
     "(H_D) a '*' list may repeat carriers, length at most the display's carriers of every sort",
     "(O_L) a '*' list may repeat carriers, length at most L, for each L beyond H_D's"
    ],
-   "status_quo": "(H) a '*' list takes pairwise distinct carriers, length at most n_s: note 102's variadic clause (runs once the other two decisions are entered)"
+   "status_quo": "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)"
   },
   "A2": {
    "inputs": [
@@ -114,7 +115,7 @@
     {
      "name": "menus",
      "kind": "objective",
-     "value": "Adopted build rule: 'Menus: keep one option per required detector (or both ends of each required confusable pair), then pick among feasible menus by information minus search price.' Note 25 C3(c): for a competent responder always correct against a blind one uniform on m options, the information I_m 'strictly increases' with m; C3(a): with an infinite grammar there 'may [be] only a supremum without a size or price constraint'",
+     "value": "Adopted build rule: 'Menus: keep one option per required detector (or both ends of each required confusable pair), then pick among feasible menus by information minus search price.' Note 25 C3(c): for a competent responder always correct against a blind one uniform on m options, the information I_m 'strictly increases' with m; C3(a): with an infinite grammar there 'may have only a supremum without a size or price constraint'",
      "source": "2026-11-24: Rules for composed skill tests (theory/25)"
     },
     {
@@ -146,6 +147,12 @@
      "kind": "parameter",
      "value": "Note 102's answer, both clauses of §10: 'Each variadic port, if assigned the H convention, is an ordered list with pairwise distinct IDs'; the exact-port clause: 'Repeated IDs at different ports are permitted'",
      "source": "docs/theory/102-open-problem-pick-law-objective.md"
+    },
+    {
+     "name": "price",
+     "kind": "model",
+     "value": "The project's adopted search price: note 80 rule 6 (TRANSLATE.md §1 'Drag against drag'), 'the lower worst-case count of inspected items (carriers plus values)'; note 80 §3.1, the locate term is finding the carrier among the item's response carriers and the value on it, at a positive serial-search slope, and P is one operator per pointing; note 78 §§4, 7.3, locate time over the displayed targets",
+     "source": "docs/theory/80-response-carriers-per-item-resolution.md"
     }
    ],
    "search": {
@@ -174,7 +181,11 @@
      "mistake",
      "plausible",
      "detector",
-     "bound"
+     "bound",
+     "price",
+     "locate",
+     "inspect",
+     "gesture"
     ]
    }
   },
@@ -213,7 +224,11 @@
   },
   "A4": {
    "evaluations": {
-    "(H) a '*' list takes pairwise distinct carriers, length at most n_s: note 102's variadic clause (runs once the other two decisions are entered)": {
+    "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)": {
+     "value": "Separated from every ordered option by pick-set-or-ordered (rule 7(a)); listed because it is what runs now",
+     "finite": true
+    },
+    "(H) a '*' list takes pairwise distinct carriers, length at most n_s: note 102's variadic clause": {
      "value": "Decodes every step (no step repeats a carrier in a '*' list); build least rule 8 e 0.5. Each wider grammar's menu contains this one's and is strictly larger at the 44 types where (H) and (H*) differ, so C3's information is strictly greater there.",
      "finite": true
     },
@@ -235,7 +250,7 @@
     }
    },
    "free_guarantee": "Every option decodes every step, refuses nothing beyond the shared 1.917, and keeps rule 8's build least e at 0.5 and the feasible templates",
-   "derivation": "See note 104 §4.3: under C3 with equal search price, information strictly increases along (H) ⊂ (H*r) ⊂ (H*) ⊂ (H_D) ⊂ (O_L) wherever the menu grows, and the grammar of '*' lists is infinite, so, as C3(a) says, there is 'only a supremum without a size or price constraint'. Rule 9's N would be that constraint; grade 4 declares none. No option attains the objective's supremum.",
+   "derivation": "See note 104 §4.3: under C3, with the price row's price the same under every reading,, information strictly increases along (H) ⊂ (H*r) ⊂ (H*) ⊂ (H_D) ⊂ (O_L) wherever the menu grows, and the grammar of '*' lists is infinite, so, as C3(a) says, there 'may have only a supremum without a size or price constraint'. Rule 9's N would be that constraint; grade 4 declares none. No option attains the objective's supremum. (S) is separated from the ordered options by pick-set-or-ordered; the first exit is for the comparison among the ordered options.",
    "verdict": "infinite_or_tie",
    "unseparated": []
   }
