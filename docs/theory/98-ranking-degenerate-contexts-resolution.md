@@ -1,6 +1,6 @@
 # 98. Ranking evidence where every in-range response is correct
 
-**Status:** research (Claude, 2026-11-30); proposed rule, round 4 of its theory review (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Round 1 failed ([review 1](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) F1, F2; [review 2](../reviews/theory/98-ranking-degenerate-contexts-review-2.md) K1, K2); round 2 failed on [review 4](../reviews/theory/98-ranking-degenerate-contexts-review-4.md) L1, L2; round 3 failed on [review 5](../reviews/theory/98-ranking-degenerate-contexts-review-5.md) M1 (this status line); this revision answers them. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); proposed rule, round 4 of its theory review (this revision also answers round 3's second reader) (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Round 1 failed ([review 1](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) F1, F2; [review 2](../reviews/theory/98-ranking-degenerate-contexts-review-2.md) K1, K2); round 2 failed on [review 4](../reviews/theory/98-ranking-degenerate-contexts-review-4.md) L1, L2; round 3 failed on [review 5](../reviews/theory/98-ranking-degenerate-contexts-review-5.md) M1 (this status line) and [review 6](../reviews/theory/98-ranking-degenerate-contexts-review-6.md) M1, M2 ("accepted" is the item's verdict, note 91 §2); this revision answers them. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 78 rule 4 ranks a template, for rule 11's "largest
 minimum of e over required contexts", under a blind responder uniform on
@@ -19,7 +19,7 @@ rather than read off the record (round 1, F2/K1):
 | type | preferred mode | ranking e there | other templates | rule 8 (declared) |
 |---|---|---|---|---|
 | `card.largest_left`, `card.smallest_left` | drag, card-drop | 0 | number-field 0.888888 | card-drop 0.5 |
-| `fac.pick_side` | entry, number-field | 0 | board ineligible | 0.999999 (1 − 8/10⁷) |
+| `fac.pick_side` | entry, number-field | 0 on the record, by the check; see below | board ineligible | 0.999999 (1 − 8/10⁷), by the check |
 | `cnt.choose` | entry, number-field | 0 | none | 10⁻⁷, floored to 0 |
 
 `cnt.choose`'s check accepts every whole number ≥ 1 whatever the inputs,
@@ -31,6 +31,22 @@ to grade 4's builder by review 1. **`cnt.choose` is therefore not an
 instance of this note's question**: its zero is the item's under every
 law, and it belongs to rule 8 (an obstruction, or note 91 if no legal
 response is rejected).
+
+**"Accepted" is the item's verdict, not the check's** (note 91 §2,
+adopted: a response is correct only if a stored method goes on from it;
+review 6, M1). The record's zero for `fac.pick_side` counts the
+production's check, which accepts every whole number 2 to 9 at every
+input (`tools/translate.py`, `_accepted`). But later steps read its
+result, and the stored route takes one side per instance (grade 4's
+`catalog.py`, `OtherRectangle.solve_all`: `dk = (big or valid)[0]`). By
+the item's verdict the correct response at a context is that one side:
+the field then ranks 1 − 1/3 > 0 and there is no zero, or item and
+production disagree, which note 91 §2 calls an obstruction (note 69 §5).
+Which of the two holds is the grade 4 thread's to measure. Either way no
+context of `fac.pick_side` accepts every value of R_T, so **it is not an
+instance of the exception either**. On grade 4's record, then, the only
+types the exception of §5 covers are those with |R_T| = 1 (review 5
+counts eleven), which note 78 already covers.
 
 ## 2. The two kinds of zero
 
@@ -45,10 +61,12 @@ W_h is accepted. That happens in two different ways.
   knows the question would pick" (note 78 §6 item 2), which is exactly
   what rule 4 was adopted to discount. Rule 4 computes what it is meant
   to here.
-- **Every template's zero (fac.pick_side).** The check accepts every whole
-  number 2 to 9 at every input and R_T = {2, 3, 4}, so every value of R_T
-  is accepted at every context. Then W_h ⊆ R_T is all accepted for every
-  template, whatever its responses: every template's ranking e is 0.
+- **Every template's zero.** At a context where the item accepts every
+  value of R_T, W_h ⊆ R_T is all accepted for every template, whatever
+  its responses: every template's ranking e is 0. |R_T| = 1 is the case
+  where this holds at every context. On grade 4's record no type with
+  |R_T| ≥ 2 has such a context once "accepted" is the item's verdict
+  (§1: `fac.pick_side` and `cnt.choose` are not instances).
 
 ## 3. What note 78 says, and which zeros it covers
 
@@ -61,24 +79,25 @@ Note 78 §7.2:
 
 The exception's stated condition is a property of the type: knowing R_T
 is knowing an accepted answer, so that every template's ranking e is 0.
-|R_T| = 1 is one case of it. `fac.pick_side` is another: every value of
-R_T is accepted at every context, so a blind responder who knew R_T would
-answer correctly with any template. The card types are not covered: the
+|R_T| = 1 is one case of it; a type with |R_T| ≥ 2 and a context at
+which the item accepts every value of R_T would be another, since there a
+blind responder who knew R_T would answer correctly with any template.
+None is on grade 4's record (§1). The card types are not covered: the
 number field separates there, so it is false that every template's
 ranking e is 0, and the card-drop's zero is rule 4's verdict on that
 template (round 1, F1/K2).
 
 ## 4. The options, evaluated
 
-1. **Status quo.** `fac.pick_side` ranks 0 under every template, the case
-   §7.2 rejects; the card types rank 0 on card-drop.
+1. **Status quo.** A type with a context accepting all of R_T would rank
+   0 under every template, the case §7.2 rejects; the card types rank 0 on card-drop.
 2. **Type-level exception, on §7.2's reason** (a type with a required
    context at which every value of R_T is accepted ranks under rule 8's
    law, the whole type). At such a context knowing R_T is knowing an
    accepted answer, §7.2's reason; and since rule 4's e is a least over
    contexts, every template's ranking e is then 0, §7.2's stated
    consequence (review 4, L1: one such context suffices, not every
-   context). Covers |R_T| = 1 and `fac.pick_side`; leaves the card types
+   context). Covers |R_T| = 1 and any such type; leaves the card types
    to rule 4. One law per type, as §7.2 does, so no minimum mixes laws.
 2′. **Type-level exception, on §7.2's consequence alone** (a type at which
    every template's least ranking e is 0, however each zero arises).
@@ -100,20 +119,23 @@ consequence where its reason does not, which overrides rule 4 at the very
 foils rule 4 was adopted to discount; options 3 and 4 add to or depart
 from the text. Separated so, no well-defined question is left for the
 researchers on this note's question (research-asks.md A4: the derivation
-decides). On grade 4, 2 and 2′ coincide (only `fac.pick_side`, and the
-excluded `cnt.choose`, have every eligible template at 0).
+decides). On grade 4's record, 2 and 2′ coincide beyond |R_T| = 1: no
+type has every eligible template at 0 once `cnt.choose` and
+`fac.pick_side` are read by the item's verdict (§1).
 
 This differs from note 91: a free commit is one where every *legal*
 response is correct under the declared law, and carries no evidence
-under any law. `fac.pick_side`'s field rejects 0, 1 and every value above
-9, so its commits are required and the declared law separates.
+under any law. A context that accepts every value of R_T but rejects
+some legal response (outside R_T) is required, and the declared law
+separates there.
 
 ## 5. Rule
 
 **Note 78 rule 4, amended.** For a type with |R_T| ≥ 2, rule 11's
 "largest least e" uses g under the blind law uniform over the template's
 responses in R_T, except for a type with a required context at which
-every value of R_T is accepted: that type, like a type with |R_T| = 1, is
+the item accepts every value of R_T (accepted by the item's verdict, note
+91 §2): that type, like a type with |R_T| = 1, is
 ranked under rule 8's declared law at every context. Rule 8's feasibility is
 unchanged.
 
@@ -123,8 +145,8 @@ The ranking e is computed by the subject's rank stage (grade 4:
 `content/grade4/procedure/tools/translate.py` and `tools/rank.py`).
 `procedure/construct.py` reads `e` and is unchanged.
 
-On grade 4 the rule lifts `fac.pick_side`'s number field to 0.999999. It
-does not change e*: the card types keep card-drop's 0 (drag is ranked
+On grade 4's record the rule changes nothing beyond the |R_T| = 1 types
+note 78 already covers (§1). It does not change e* either: the card types keep card-drop's 0 (drag is ranked
 before e and card-drop is their only drag), so rule 11's fourth criterion
 still ties every grade 4 build, by rule 4's verdict on card-drop.
 
