@@ -1,6 +1,6 @@
 # 97. Whether paired reviewers should have different focus (note 92 C2, Anthony's question)
 
-**Status:** research (Claude, 2026-11-30); A4 reached, not separated. The cuts are derived below. The unknowns are how this project's reviewers detect defects with and without a focus, which no outside researcher can supply, so it is an A2 exit: the paired reviews of M10 are run as a randomized comparison that measures them. No ask is sent. Pending review. Governs: the paired theory reviews of decision 2026-11-30 (note 96 R2); measurement M10.
+**Status:** research (Claude, 2026-11-30); A4 reached, not separated. The cuts are derived below. The unknowns are how this project's reviewers detect defects with and without a focus, which no outside researcher can supply, so it is an A2 exit, measured by M10′: a paired comparison, made after the fact, of fresh blind readers on the record's known defects. No ask is sent. Review 1 applied. Governs: the paired theory reviews of decision 2026-11-30 (note 96 R2); measurement M10′.
 
 2026-11-30. Claude's research. Procedure only. From Anthony's question
 of 2026-11-30 03:19 UTC: "I wonder if it would be be better to give
@@ -15,10 +15,10 @@ theory review round attends to (decision 2026-11-30 "Two independent
 reviewers read each review round of a theory note").
 
 **Lands in.** The reviewer brief for theory reviews (brainstorm 08 §5,
-as used by `pipeline.py review`), and measurement M10.
+as used by `pipeline.py review`), and measurement M10′.
 
 **Options.** The kinds of defect are M5's (`m5.py`). Theory's defects
-fall in two groups of about equal weight:
+fall in two groups, 63% and 37%:
 - group A, what the note derives: derivation 86, count 11, unconstructed
   4 (101 of the 160 theory defects);
 - group B, what the note rests on and says: unsourced 21, misread-rule
@@ -77,27 +77,51 @@ project's reviewers read, so no outside researcher can supply them, and
 an ask may not take up experiments (decision "Research asks are about
 procedure only"). This is an A2 exit, settled by measuring.
 
-## 4. Measurement M10, designed to decide this
+## 4. Measurement M10′: a paired, retrospective comparison on known defects
 
-The paired reviews of note 96 R3 are run as a randomized comparison:
+Review 1 showed that randomizing live pairs over the arms cannot decide
+this. Each arm's capture–recapture uses the arm's own two reviewers. Two
+generalists who share blind spots then overstate their own union, which
+biases the comparison against focus. And at a large focus effect, about
+600 rounds per arm would be needed, against 79 theory review rounds so
+far. So M10′ measures on defects already known, with every arm reading
+the same text. That removes both problems.
 
-- Each theory note entering review is assigned GG, GF or FF at random.
-  For GF, the focus group alternates by round.
-- Every finding is recorded by its reviewer and tagged with its M5
-  kind. Findings stay separate until both reviewers have recorded.
-- For each arm and each group, capture–recapture on the pair's findings
-  estimates the union detection and its interval, as `m9.py` does. In
-  GF and FF the two captures have different detection, and
-  Lincoln–Petersen still applies.
-- Reviewer minutes are recorded, so equal time can be checked.
+- **The known defects.** For each theory review round on the record,
+  take the revision the review read, and every defect known to be in it:
+  those the record's reviews found (M1) and those M7 and M7b's blind
+  checks found. This is set K.
+- **The readers.** Each sampled revision is read blind by three fresh
+  threads: two generalists G1 and G2, and one focused reader F, whose
+  focus is group A or B, alternating by revision. None has seen the
+  record, M7's checks or the others' findings. Each records its findings
+  and minutes.
+- **What is computed, per defect of K, directly and with no
+  capture–recapture:**
+  - each reader's detection, both overall and by group: d for G, and d_f
+    and d_o for F;
+  - the observed union of G1 and G2 (GG) and of G1 and F (GF);
+  - for FF, the union of F's on-focus detection on one group and another
+    focused reader's off-focus detection there. This is computed only if
+    the GF arm shows d_f above FF's cut, since FF can only win then.
+- **The comparison is paired by defect:** GF's union against GG's on the
+  same defects, by McNemar's test on the discordant defects. The two
+  generalists' shared misses are observed directly, so their dependence
+  is measured, not assumed.
+- **A fixed end point.** All theory review rounds on the record are used
+  once. Their count is fixed now. The test runs once, at the end, at
+  α = 0.05. GF is adopted if its union is higher and the test rejects.
+  Otherwise GG stands, which is the A6 no-decision row. There are no
+  repeated looks.
 
-**Application.** When the union detection's intervals separate:
-- GF or FF is adopted for theory reviews if its union detection exceeds
-  GG's at both ends.
-- GG stands if the reverse holds, or if the intervals overlap. That is
-  the A6 no-decision row.
-- FF is adopted only if both groups clear the cut, so a single reader on
-  a group never lowers that group's detection.
+**Its bias.** K holds only defects someone found, so they are easier to
+catch than the defects nobody found, and every arm's detection is higher
+on K than in live review. The bias is the same for every arm, because all
+arms read the same revisions and are scored on the same K, so the
+comparison stays fair. The absolute levels are not used.
+
+The live paired reviews of note 96 R2 run as GG until M10′ decides.
+Their own capture–recapture (note 96 R3) continues for d.
 
 ## 5. Residual
 
