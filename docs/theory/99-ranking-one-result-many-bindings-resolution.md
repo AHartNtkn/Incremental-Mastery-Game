@@ -49,25 +49,28 @@ act, and rule 4's e there is 1 − a/b > 0.
 2. **Per template, on §7.2's reason** (note 98 §5's condition for every |R_T|): a template with a
    required context at which a = b ranks under rule 8's law. The others keep rule 4, counted over
    (binding, response in R_T) pairs.
-3. **Per type, on the reason and its consequences:** the type ranks under rule 8's law only where
-   every one of its templates has such a context, so that every template is at 0 under rule 4.
-   Otherwise each template keeps rule 4.
+3. **Per template, on the reason and the build consequence together** (note 98's adopted option 4,
+   round 12, 0f78cb10): a template switches to rule 8's law only when (a) it has a required context
+   at which every act legal under its own law, with the value in R_T, is accepted, and (b) every
+   selectable template of the type has least ranking e 0. Otherwise each template keeps rule 4.
 4. **Per context** (mixing both laws inside one template's least): set aside for the reason note 98
    §4 gives.
 
 Options 2 and 3 differ where a type's templates split. In `pv.zero_out` and `pv.all_zero`,
 `tile-to-cell` has a = b everywhere, so it ranks 0 under rule 4, while `number-field` has a < b at
 most contexts. Option 2 lifts `tile-to-cell` to rule 8's law (0.9 on the record). Option 3 leaves it
-at 0. Whether the difference changes any selection depends on e* and on which types bind it, and
+at 0, since `number-field` is not at 0. Whether the difference changes any selection depends on e* and on which types bind it, and
 these can only be read once bindings are counted for every type: at the three bank contexts where a
 card type is at 0, another product in R_T is on the display, so note 98 §6's pin at e* = 0 is not
 shown to survive the count (review 1 V3).
 
 ## 4. What decides it
 
-Nothing in the text decides between options 2 and 3. Note 98 §4 chose the per-template reading for
-|R_T| ≥ 2, where the consequence for the build is not at stake in the same way, and it left |R_T| = 1
-to §7.2 (review 2 V4). The order is therefore:
+Note 98 now adopts option 3's rule for |R_T| ≥ 2 (round 12), which takes §7.2's reason and its
+build consequence together. Applied to |R_T| = 1 it would make one rule for every type. Whether that
+is right for |R_T| = 1, where §7.2 states the exception for the whole type, is not settled by the
+text alone, and the cases where options 2 and 3 differ are only known once bindings are counted. The
+order is therefore:
 
 1. Grade 4's rank stage counts bindings under the recorded laws and port sorts, for every type.
 2. Evaluate options 1 to 3 on that record (A4). If they give the same selection, the comparison does
