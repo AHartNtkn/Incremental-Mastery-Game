@@ -3481,3 +3481,15 @@ What it cannot enforce: that a puzzle's declared move set is the one the puzzle 
 **Supersedes:** `docs/decisions.md#2026-11-26. Durations price refusals at the sites the session offers, under its per-site cap (theory 68 §5; note 67 §4)`
 
 **Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`
+
+## 2026-11-30. An answer cell waits only on earlier decisions; a method that cannot complete is refused
+
+**Who:** Claude (item-compiler builder), on durations review 2 D5
+
+**What.** In compile.ts the answer-cell rule (note 79 §2.2) adds an after edge from an answer cell's step to a decision that shares an input with it only when that decision does not itself wait, through deps or after, on the cell's step. Such a decision comes later and is not the decision on the value the cell is written from. compileItem then refuses any item whose method's steps cannot all be ordered under deps and after.
+
+**Why.** Durations review 2 D5: in GEN-closest_left-cmp.decide_more_places (both methods) and NYSTP-2026-19 (taught) the rule closed a cycle (43 and 37 steps), so the method had no execution and note 44's L was undefined, yet the item compiled. With the edge restricted, both compile and their methods order. With the old edge, the new refusal names both problems (measured). The refusal makes 'every method is executable' a construction of the compiler rather than a check left to durations (note 56).
+
+**Governs:** interfaces/src/engine/compile.ts (answer-cell after edges)
+
+**Licenses:** `interfaces/src/engine/compile.ts`

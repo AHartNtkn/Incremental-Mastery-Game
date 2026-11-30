@@ -319,12 +319,38 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     methods.forEach((m) => {
       // an answer cell takes no gesture until the decision on the value it is written from is
       // committed, then the committed outcome's (theory/79 §2.2, (ii)'s leak test)
+      // A decision that itself waits on the cell's step (through deps or after) comes later and is not
+      // the decision on the value the cell is written from: an edge to it would close a cycle and leave
+      // the method with no execution (durations review 2, D5)
+      const bySig = new Map(m.steps.map((x) => [x.sig, x]));
+      const waitsOn = (from: string, on: string): boolean => {
+        const seen = new Set<string>(), todo = [from];
+        while (todo.length) {
+          const x = todo.pop()!;
+          if (x === on) return true;
+          if (seen.has(x)) continue;
+          seen.add(x);
+          const y = bySig.get(x);
+          if (y) todo.push(...y.deps, ...y.after);
+        }
+        return false;
+      };
       for (const st of m.steps) {
         const c = chart.cells.find((x) => x.id === cellOfSig.get(st.sig));
         if (c?.row !== "answer") continue;
-        for (const d of m.steps) if (d.kind === "decision" && d.deps.some((x) => st.deps.includes(x)) && !st.deps.includes(d.sig) && !st.after.includes(d.sig)) st.after.push(d.sig);
+        for (const d of m.steps) if (d.kind === "decision" && d.deps.some((x) => st.deps.includes(x)) && !st.deps.includes(d.sig) && !st.after.includes(d.sig) && !waitsOn(d.sig, st.sig)) st.after.push(d.sig);
       }
     });
+  }
+  // every method can be carried out: its steps, waiting on deps and after, order with no cycle (note 44:
+  // an item with no payable execution has no L; durations review 2, D5)
+  for (const m of methods) {
+    const done = new Set<string>();
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const st of m.steps) if (!done.has(st.sig) && st.deps.every((d) => done.has(d)) && st.after.every((d) => done.has(d))) { done.add(st.sig); grew = true; }
+    }
+    if (done.size < m.steps.length) throw new Error(`${problem.id}/${m.method}: ${m.steps.length - done.size} steps wait on each other in a cycle, so the method can never be completed`);
   }
   // a component of a product a step reads (a digit of a number written into the chart, step:s1#0) is
   // its own carrier once the product is committed, as a given's component is (§7.18 rules 7a, 10)
