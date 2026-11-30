@@ -13,7 +13,8 @@ npm test           # core rules: memory model, inspiration, planner, a month of 
 npm run typecheck
 ```
 
-`?content=stub` runs the small built-in stub instead of the 4th-grade DAG.
+`?content=<subject>` runs that subject's DAG and `?content=stub` the small built-in stub;
+without it the game runs the only subject with a DAG (the first by name when there are several).
 The game is saved in the browser (per subject); developer tools can export
 and import the save as a file, start a new town, and move the clock forward
 by an hour, six hours, a day or a week.
@@ -72,15 +73,15 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
 
 ## Content contract
 
-> The 4th-grade DAG and its interfaces were deleted on 2026-11-25 to be
-> rebuilt from scratch under the project's procedure. Until a new
-> `content/grade4/dag.json` exists, the game runs its built-in stub.
+> Until some subject's pipeline writes its `dag.json`, the game runs its
+> built-in stub.
 
-`content/grade4/dag.json` in schema `mastery-dag/1` (defined in
+The game names no subject ([`src/content/load.ts`](src/content/load.ts)). A
+subject is any `content/<subject>/dag.json` (the subject's dag stage) in schema `mastery-dag/1` (defined in
 [`src/content/schema.ts`](src/content/schema.ts); the earlier
 `content/grade4/README.md` that documented it was deleted with the old
 DAG), and item modules
-on the engine in `interfaces/src/grade4/index.ts`, exporting `CATALOG` and
+on the engine in `interfaces/src/<subject>/index.ts` (the interfaces stage), exporting `CATALOG` and
 `ITEMS` keyed by the DAG's item ids. Each module that lands replaces its
 placeholder automatically. A DAG item with no module yet runs as a
 placeholder: its worked example as one fixed typed-answer problem
