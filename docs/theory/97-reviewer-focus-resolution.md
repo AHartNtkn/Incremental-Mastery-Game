@@ -1,6 +1,6 @@
 # 97. Whether paired reviewers should have different focus (note 92 C2, Anthony's question)
 
-**Status:** research (Claude, 2026-11-30); A4 reached, not separated. The cuts are derived below. The unknowns are how this project's reviewers detect defects with and without a focus, which no outside researcher can supply, so it is an A2 exit, measured by M10′: a paired comparison, made after the fact, of fresh blind readers on the record's known defects. No ask is sent. Review 1 applied. Governs: the paired theory reviews of decision 2026-11-30 (note 96 R2); measurement M10′.
+**Status:** research (Claude, 2026-11-30); A4 reached, not separated. The cuts are derived below. The unknowns are how this project's reviewers detect defects with and without a focus, which no outside researcher can supply, so it is an A2 exit. Measuring on the record's known defects (M10′) would have power of about 0.2, so it is not run, and GG (two generalists) stands. A seeded-defect measurement (M10″, about 330 blind reads) could decide it; whether to spend that is put to Anthony. No ask is sent. Reviews 1 and 2 applied. Governs: the paired theory reviews of decision 2026-11-30 (note 96 R2); measurement M10′.
 
 2026-11-30. Claude's research. Procedure only. From Anthony's question
 of 2026-11-30 03:19 UTC: "I wonder if it would be be better to give
@@ -122,14 +122,43 @@ the same text. That removes both problems.
   not separable at this K, the result lands in the no-decision row, and
   GG stands.
 
-**Its bias.** K holds only defects someone found, so they are easier to
-catch than the defects nobody found, and every arm's detection is higher
-on K than in live review. The bias is the same for every arm, because all
-arms read the same revisions and are scored on the same K, so the
-comparison stays fair. The absolute levels are not used.
+**Why M10′ is not run (review 2).** Three findings:
+- K is about 196 defects, not 450: 160 from the record (2.0 per round)
+  and 36 that only the blind checks found.
+- K's selection favours GG. It holds the defects generalists found, so
+  it over-represents defects that generalists catch easily. That removes
+  about a third of GF's advantage.
+- The power is too low. Under independence, with d = 0.35, F at 0.55 on
+  its focus and 0.25 off it, and groups at 63/37, the discordant
+  defects split 0.169 to 0.137 per defect. McNemar's power at α = 0.05
+  is then 0.13 at K = 200 and 0.24 at K = 450, and review 2 finds the
+  same.
 
-The live paired reviews of note 96 R2 run as GG until M10′ decides.
-Their own capture–recapture (note 96 R3) continues for d.
+So M10′ would almost surely land in the no-decision row, at the cost of
+about 600 blind reads. By the same reasoning as A6's exit, it is not
+run. **GG stands.**
+
+**What could decide it: M10″, seeded defects.** Defects planted in
+theory notes, with kinds drawn from M5's theory distribution (63/37),
+can be as many as needed. They are also chosen independently of
+generalists, which removes review 2's F1 bias. The note 87 R1 tool
+reviews already planted defects.
+
+The numbers, under independence:
+- power 0.80 needs about 2,200 planted defects; 0.75 needs 2,000;
+- at about 20 per note, that is about 110 notes;
+- each note is read by three readers, so about 330 blind reads.
+
+The remaining doubt is whether planted defects are caught like natural
+ones. M10″ would score its readers on the natural defects of K as well,
+as a check.
+
+Whether that spend is worth it is a choice about agent time. The I3
+model gives the stakes:
+- GF's union of about 0.61 to 0.64 equals one reviewer at d ≈ 0.38 to
+  0.40 doing the work of GG's 0.35;
+- at the measured point, I1 rises by roughly a fifth to a half across
+  that step (note 96 §3's table), on every future theory review.
 
 ## 5. Residual
 
