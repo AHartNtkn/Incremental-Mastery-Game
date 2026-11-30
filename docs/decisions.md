@@ -3056,3 +3056,13 @@ objective has a source.
 **Governs:** note 15 §7.18 rule 12; procedure/README.md
 
 **Licenses:** `procedure/construct.py`, `procedure/check.py`, `procedure/tests/test_construct.py`, `procedure/tests/test_check.py`
+
+## 2026-11-30. Book I types stage: a point taken anywhere is placed on free places over the frame (theory review 1 of note 91, F1)
+
+**Who:** the book1-translate builder, on theory review 1 of note 91 (F1)
+
+**What.** place-on offers, for a point taken anywhere, the free places too: a grid over the commit's frame at the hit target's spacing. The place that makes the step is the trace's point within half the hit target, since later steps read where it is. Published in content/euclid-book1/TRANSLATE.md §1.
+
+**Why.** Every offered place lay on a drawn object and the trace's point on none, so rule 9's coverage failed while the production accepted every place (a = m). Rerun: the free point has e = 0.44 at its 10 commits; the method decision is the one type left with e ≤ 0.
+
+**Governs:** content/euclid-book1/procedure/tools/translate.py place_counts, grid, right_places
