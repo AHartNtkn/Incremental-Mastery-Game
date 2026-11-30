@@ -250,6 +250,19 @@ describe("compiled items (note 56 §4)", () => {
     expect(() => compileItem(problem, tr, split, opts)).toThrow(/different responses/);
   });
 
+  it("keeps a commit's size per occurrence: the listed responses agree, the size is the alive route's", () => {
+    const sized: TemplateKit = { ...kit, responses: (t, st, g, at) => {
+      const got = kit.responses(t, st, g, at);
+      const listed = Array.isArray(got) ? got : got.listed;
+      return st.rule === "add.ones" ? { listed, size: at.trace === 0 ? 30 : 40 } : got;
+    } };
+    const c = compileItem(problem, tr, sized, opts);
+    const s0 = c.item.givens(0);
+    const mv = c.catalog.spec("add.ones").offers(s0)[0];
+    expect(c.catalog.spec("add.ones").counts!(s0, mv).m).toBe(30); // both methods alive: the first occurrence's
+    expect(c.catalog.spec("add.ones").counts!({ ...s0, alive: [s0.alive[1]] }, mv).m).toBe(40);
+  });
+
   it("refuses a step type the record does not translate", () => {
     const t2: Translation = { ...tr, types: { ...tr.types } };
     delete t2.types["add.whole"];

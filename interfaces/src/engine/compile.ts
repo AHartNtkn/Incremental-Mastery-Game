@@ -200,13 +200,19 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   const productOf = new Map<string, Map<string, string | undefined>>();
   const rightOf = new Map<string, string>();
   const languages = new Map<string, Language>();
+  // a template's number of distinct responses can depend on the route: a drag's responses are what is
+  // on the display before the commit, and routes put different things there first (note 69 §4 counts
+  // each context). So the listed responses must agree at every occurrence of a commit, and its size is
+  // kept per occurrence; at a state, the size is the one of the first occurrence on a method still alive
+  const sizes = new Map<string, { method: string; size: number }[]>();
   for (const s of steps.values()) {
     const t = tr.types[s.rule];
     if (!t) throw new Error(`${problem.id}: step type ${s.rule} has no gesture and template in the translation record (§7.18 rule 7d)`);
     const asLang = (got: string[] | Language): Language => (Array.isArray(got) ? { listed: got, size: new Set(got).size } : got);
     const [lang, ...others] = occurs.get(s.sig)!.map((at) => asLang(kit.responses(t.template, s, problem.givens, at)));
-    const same = (x: Language) => x.size === lang.size && [...new Set(x.listed)].sort().join("\n") === [...new Set(lang.listed)].sort().join("\n");
-    if (!others.every(same)) throw new Error(`${problem.id}: ${s.rule} step ${s.sig} is one commit in several traces, but the kit gives it different responses there`);
+    const same = (x: Language) => [...new Set(x.listed)].sort().join("\n") === [...new Set(lang.listed)].sort().join("\n");
+    if (!others.every(same)) throw new Error(`${problem.id}: ${s.rule} step ${s.sig} is one commit in several traces, but the kit lists different responses there`);
+    sizes.set(s.sig, occurs.get(s.sig)!.map((at, i) => ({ method: methods[at.trace].method, size: (i ? others[i - 1] : lang).size })));
     const rs = [...new Set(lang.listed)];
     const at = occurs.get(s.sig)![0];
     const prod = (r: string) => (kit.product ? kit.product(t.template, s, r, at) : r);
@@ -214,8 +220,9 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     const rights = rs.filter((r) => productOf.get(s.sig)!.get(r) === s.result);
     if (rights.length !== 1) throw new Error(`${problem.id}: template ${t.template} ${rights.length ? `gives ${s.rule}'s result ${s.result} by ${rights.length} responses` : `cannot give ${s.rule}'s result ${s.result}`}`);
     rightOf.set(s.sig, rights[0]);
-    if (lang.size < rs.length) throw new Error(`${problem.id}: template ${t.template} at ${s.rule} declares ${lang.size} responses but lists ${rs.length}`);
-    if (lang.size < 2 || rs.length < 2) throw new Error(`${problem.id}: template ${t.template} offers only the right response at ${s.rule}: e = 0 (§7.18 rule 8)`);
+    const least = Math.min(...sizes.get(s.sig)!.map((x) => x.size));
+    if (least < rs.length) throw new Error(`${problem.id}: template ${t.template} at ${s.rule} declares ${least} responses but lists ${rs.length}`);
+    if (least < 2 || rs.length < 2) throw new Error(`${problem.id}: template ${t.template} offers only the right response at ${s.rule}: e = 0 (§7.18 rule 8)`);
     responses.set(s.sig, rs);
     languages.set(s.sig, { ...lang, listed: rs });
   }
@@ -301,10 +308,11 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     productTemplate.set(s.sig, c);
   }
   // a typed value the kit did not list is still a response of the field's language, and wrong
-  const inLanguage = (sig: string, v: string) => responses.get(sig)!.includes(v) || (languages.get(sig)!.size > responses.get(sig)!.length && (languages.get(sig)!.member?.(v) ?? true));
+  const sizeAt = (s: CState, sig: string) => { const xs = sizes.get(sig)!; return (xs.find((x) => s.alive.includes(x.method)) ?? xs[0]).size; };
+  const inLanguage = (s: CState, sig: string, v: string) => responses.get(sig)!.includes(v) || (sizeAt(s, sig) > responses.get(sig)!.length && (languages.get(sig)!.member?.(v) ?? true));
   // the listed wrong response that stands for the unlisted ones in the guess-rate count (rule 11)
-  const weightOf = (sig: string, v: string) => {
-    const rs = responses.get(sig)!, rest = languages.get(sig)!.size - rs.length;
+  const weightOf = (s: CState, sig: string, v: string) => {
+    const rs = responses.get(sig)!, rest = sizeAt(s, sig) - rs.length;
     return rest > 0 && v === rs.find((r) => r !== rightOf.get(sig)) ? 1 + rest : 1;
   };
 
@@ -328,9 +336,9 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     mode: tr.types[rule].mode,
     template: tr.types[rule].template,
     offers: (s) => enabled(s).filter((st) => st.rule === rule).flatMap((st) => responses.get(st.sig)!.map((r) => ({ kind: rule, args: [st.key!, r] }))),
-    accepts: (s, m) => enabled(s).some((st) => st.sig === S(m) && st.rule === rule) && inLanguage(S(m), String(m.args[1])),
-    counts: (_s, m) => ({ m: languages.get(S(m))!.size, a: 1 }),
-    weight: (_s, m) => weightOf(S(m), String(m.args[1])),
+    accepts: (s, m) => enabled(s).some((st) => st.sig === S(m) && st.rule === rule) && inLanguage(s, S(m), String(m.args[1])),
+    counts: (s, m) => ({ m: sizeAt(s, S(m)), a: 1 }),
+    weight: (s, m) => weightOf(s, S(m), String(m.args[1])),
     apply: (s, m) => {
       const st = steps.get(S(m))!;
       if (String(m.args[1]) !== rightOf.get(st.sig)) return { state: { ...s, wrong: [...s.wrong, `${st.sig}=${m.args[1]}`] }, effects: [] };

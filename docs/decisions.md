@@ -3288,3 +3288,15 @@ objective has a source.
 **Governs:** content/grade4/procedure/tools/record.py; content/grade4/TRANSLATE.md §3
 
 **Licenses:** `content/grade4/procedure/tools/record.py`
+
+## 2026-11-30. A commit's size is held per occurrence: the listed responses must agree, the size is the alive route's
+
+**Who:** Claude (item compiler builder)
+
+**What.** When one commit (signature) occurs in several traces of a problem, compile.ts requires only that the kit's listed responses agree across occurrences. The size of the response language is kept per occurrence, and the verdict's language membership, the weight of a wrong response and the counts of a state use the size of the first occurrence on a method still alive in that state (the first occurrence when none is). The refusals for a size below the listed count or below 2 use the least size.
+
+**Why.** Grade 4's rounding families (estimate_total, round, round_test) share copy commits whose listed responses are identical in every trace but whose sizes differ by route, because the size is the length of the number being copied on that route. A route-dependent size is a fact of the route, not a conflict in the record, and the state already names the alive routes; refusing these problems was the compiler's defect, not the record's (grade 4 thread, cause 1).
+
+**Governs:** interfaces/src/engine/compile.ts
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`
