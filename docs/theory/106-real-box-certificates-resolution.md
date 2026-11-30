@@ -565,7 +565,7 @@ The status quo O0 is dominated. The options are separated, and O13R is decided.
 - The format of a written proof for what no function decides. It is written once that remainder is known, if any is.
 - Content's review detection, which the reviewer decision leaves unmeasured.
 
-## 9. Round 5: rederived from A1; stopped at A2
+## 9. Rounds 5 and 6: rederived from A1, then patched; stopped at A2
 
 > **Superseded by §10 (round 7).** Rounds 5 and 6 (reviews 9–12) failed both readers each. Their open findings are answered in §10: the tolerance decisions not entered, the library calls outside "exact algebra only", and a refuted cell read as outstanding where rules 11 and 14 make it infeasible. The drafts real-box-certificates-5 and -6 are kept as those rounds' records.
 
