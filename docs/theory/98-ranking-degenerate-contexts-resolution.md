@@ -1,6 +1,6 @@
 # 98. Ranking evidence where every in-range response is correct
 
-**Status:** research (Claude, 2026-11-30); proposed rule, round 5 of its theory review (also answering round 4's first reader) (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Round 1 failed ([review 1](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) F1, F2; [review 2](../reviews/theory/98-ranking-degenerate-contexts-review-2.md) K1, K2); round 2 failed on [review 4](../reviews/theory/98-ranking-degenerate-contexts-review-4.md) L1, L2; round 3 failed on [review 5](../reviews/theory/98-ranking-degenerate-contexts-review-5.md) M1 (this status line) and [review 6](../reviews/theory/98-ranking-degenerate-contexts-review-6.md) M1, M2 ("accepted" is the item's verdict, note 91 §2); round 4 failed on [review 8](../reviews/theory/98-ranking-degenerate-contexts-review-8.md) N1 (under which template a context is required) and [review 7](../reviews/theory/98-ranking-degenerate-contexts-review-7.md) N1 (cnt.choose by the item's verdict); this revision answers them. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); proposed rule, round 6 of its theory review (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Round 1 failed ([review 1](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) F1, F2; [review 2](../reviews/theory/98-ranking-degenerate-contexts-review-2.md) K1, K2); round 2 failed on [review 4](../reviews/theory/98-ranking-degenerate-contexts-review-4.md) L1, L2; round 3 failed on [review 5](../reviews/theory/98-ranking-degenerate-contexts-review-5.md) M1 (this status line) and [review 6](../reviews/theory/98-ranking-degenerate-contexts-review-6.md) M1, M2 ("accepted" is the item's verdict, note 91 §2); round 4 failed on [review 8](../reviews/theory/98-ranking-degenerate-contexts-review-8.md) N1 (under which template a context is required) and [review 7](../reviews/theory/98-ranking-degenerate-contexts-review-7.md) N1 (cnt.choose by the item's verdict); round 5 failed on [review 9](../reviews/theory/98-ranking-degenerate-contexts-review-9.md) and [review 10](../reviews/theory/98-ranking-degenerate-contexts-review-10.md) P1 (a grade 4 record cited that is not on main); this revision answers it. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 78 rule 4 ranks a template, for rule 11's "largest
 minimum of e over required contexts", under a blind responder uniform on
@@ -51,10 +51,14 @@ step (`cnt.decide_keep`) reads it. So by the item's verdict either one
 number is correct at each context (rule 8's e about 1 − 10⁻⁷, ranking e
 > 0, no zero) or item and production disagree, an obstruction (note 69
 §5); note 91 cannot apply, since a later step reads the result. The
-grade 4 thread has since measured both types: at every sampled commit a
-later step reads the product while the check accepts more than one
-value, so both are recorded as note 69 §5 obstructions and refused under
-rule 7(d). Neither is an instance of this note's exception. On grade 4's record, then, the only
+grade 4 thread reports (its message to this thread, 2026-11-30 07:42 UTC)
+that it has measured both types: at every sampled commit a later step
+reads the product while the check accepts more than one value, so it
+records both as note 69 §5 obstructions refused under rule 7(d). That
+record is not yet on main (grade 4's `translation.json` has no `refused`
+entry at 056c32e3); the argument above does not rest on it, since either
+outcome of the measurement leaves no context accepting every value of R_T.
+Neither type is an instance of this note's exception. On grade 4's record, then, the only
 types the exception of §5 covers are those with |R_T| = 1 (review 5
 counts eleven), which note 78 already covers.
 
@@ -170,5 +174,6 @@ still ties every grade 4 build, by rule 4's verdict on card-drop.
   would change if e were compared otherwise) is measured once grade 4's
   record reruns; if it does, it is a question about rule 11's order for
   the researchers (research-asks.md), not for this note.
-- **`cnt.choose` and `fac.pick_side`** (§1): obstructions under note 69
-  §5, refused by grade 4's record under rule 7(d); not this note's.
+- **`cnt.choose` and `fac.pick_side`** (§1): by the grade 4 thread's
+  report, obstructions under note 69 §5 that its record will refuse under
+  rule 7(d) (not yet on main); either way not this note's.
