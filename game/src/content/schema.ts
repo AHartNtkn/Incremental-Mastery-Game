@@ -5,6 +5,7 @@
 
 import type { Catalog } from "../../../interfaces/src/engine/session";
 import type { Item } from "../../../interfaces/src/engine/types";
+import type { CoinSchedule } from "../core/coin-schedule";
 import { STUB_LESSON_MIN, STUB_MIN_PER_UNIT, STUB_REVIEW_MIN } from "../core/constants.generated";
 
 export type UnitDecl = { title: string; role?: string };
@@ -50,13 +51,22 @@ export type DagFile = {
   nodes: DagNode[];
   items?: Record<string, DagItem>;
   capstone?: unknown;
+  /** Each building's line of levels, authored with the content (note 88 §4b): level 1 opens the workshop (the
+   *  first entry), every later level is one flourish the player picks in any order. ℓ_max is its length. */
+  flourishes?: Flourish[];
 };
+
+export type Flourish = { icon: string; name: string };
 
 /** What the game needs from a content package. */
 export type ContentPackage = {
   dag: DagFile;
   catalog: Catalog<any>;
   items: Record<string, Item<any>>;
+  /** The coin schedule computed for this content at build time (the game pipeline's coin-schedule stage,
+   *  coinSchedule on the reference path and ℓ_max = flourishes.length). Absent until it is built; then only
+   *  workshop openings are offered. */
+  schedule?: CoinSchedule;
   /** Plain-text rendering of an item's state, for the generic view. */
   show?: (itemId: string, s: any) => string;
   /** Placeholder items for DAG items whose module hasn't landed (content/fallback.ts). */

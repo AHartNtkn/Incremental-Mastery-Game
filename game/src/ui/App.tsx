@@ -9,9 +9,9 @@ import {
 } from "../core/game";
 import { Town, plotPositions, wonderPosition, type Bubble, type PlotView } from "./Town";
 import { Card, inspiration } from "./Card";
-import { BuildingCoins, CoinHud, coins, flourishOf } from "./CoinShop";
-import type { CoinItem } from "../core/coins";
-import { COIN_LADDER_FACTOR } from "../core/constants.generated";
+import { BuildingCoins, CoinHud, coins, flourishIcons, lookOf, setFlourishes, workshop } from "./CoinShop";
+import { canBuy, coinsShown, setCoinSchedule, type CoinItem } from "../core/coins";
+import { coinSchedule } from "../core/coin-schedule";
 import { countdown, dayBar, inflowForecast, researchBar, untilRipe } from "./clock";
 
 const saveKey = (pkg: ContentPackage) => `mastery-town:${pkg.dag.subject}`;
@@ -35,6 +35,12 @@ const ICON = { research: "🔬", build: "🔨", day: "☀", incoming: "⏳" } as
 type Open = { id: string; kind: "build" | "research"; first: boolean } | null;
 
 export function App({ pkg }: { pkg: ContentPackage }) {
+  // The coin schedule comes with the package, computed at build time (note 85; the coin-schedule stage),
+  // before anything reads a price. Without one, coinSchedule({}) offers the openings and names what is missing.
+  useMemo(() => {
+    setFlourishes(pkg.dag.flourishes ?? []);
+    setCoinSchedule(pkg.schedule ?? coinSchedule({}));
+  }, [pkg]);
   const nodes = useMemo(() => normalize(pkg), [pkg]);
   const model = useMemo(() => new Model(nodes), [nodes]);
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
@@ -114,7 +120,8 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       node: n, state: site === "built" ? "built" : site === "laid" ? "laid" : "plot", bubble,
       fill: bubble ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !bubble && forecastDone ? `${ICON.research} –` : undefined,
       growth: m ? Math.min(4, Math.log2(1 + m.s / 4)) : 0,
-      flourishes: Array.from({ length: g.coins.flourish[n.id] ?? 0 }, (_, k) => flourishOf(k + 1).icon),
+      flourishes: flourishIcons(g.coins, n.id),
+      buyable: coinsShown() && site === "built" && canBuy(g.coins, n.id),
     }];
   });
 
@@ -145,7 +152,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
 
   const buyCoin = (item: CoinItem) => {
     setG((x) => buyCoins(x, nodes, item));
-    setGain({ text: item.kind === "flourish" ? flourishOf(item.level).icon : item.kind === "open" ? "🏭" : `🏭 ×${COIN_LADDER_FACTOR}`, k: Date.now() });
+    setGain({ text: (item.look === undefined ? workshop() : lookOf(item.look)).icon, k: Date.now() });
   };
 
   const peekText = (id: string) => {
@@ -197,14 +204,14 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           <span className="rate">{`${ICON.day} New day in ${countdown(day.left)}`}</span>
         </div>
         {choices.length > left && <div className="rate">{`${ICON.build} Build ${left} of these ${choices.length} today.`}</div>}
-        <CoinHud g={g} nodes={nodes} onBuy={buyCoin} />
+        {coinsShown() && <CoinHud g={g} nodes={nodes} />}
         {gain && <div key={gain.k} className="gain">{gain.text}</div>}
       </div>
       {peek && byId.get(peek.id) && (
         <div className="peek" role="status">
           <b>{byId.get(peek.id)!.title}</b>
           <span>{peekText(peek.id)}</span>
-          {g.sites[peek.id] === "built" && (
+          {g.sites[peek.id] === "built" && coinsShown() && (
             <BuildingCoins g={g} nodes={nodes} n={byId.get(peek.id)!} researchAdds={reviewReward(g, byId.get(peek.id)!, nodes).coinsPerDay} onBuy={buyCoin} />
           )}
         </div>

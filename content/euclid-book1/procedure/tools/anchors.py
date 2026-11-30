@@ -202,7 +202,7 @@ def main():
                     # and through every point marked or taken on it
                     on |= {k for k, v in where.items() if o in (v.get("on") or [])}
                 if len(on & have) >= 2 and o not in givens.values() and ps <= set(where):
-                    for k in ps - have:
+                    for k in sorted(ps - have):
                         givens[k] = where[k]
                     have |= ps
                     if isinstance(o, list):

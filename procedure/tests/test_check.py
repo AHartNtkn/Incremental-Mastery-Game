@@ -308,6 +308,80 @@ class PlantedViolations(unittest.TestCase):
         self.edit("translation.json", f)
         self.assertFails("overlapping cells", "translate")
 
+    # note 91: e over the required commits; free commits are listed and never refuse a type
+    def _type(self, **kw):
+        def f(d):
+            rule = sorted(d["types"])[0]
+            d["types"][rule].update(kw)
+            for k in [k for k, v in kw.items() if v is None and k != "min_evidence"]:
+                d["types"][rule].pop(k)
+        self.edit("translation.json", f)
+
+    def evidence_findings(self):
+        return [x for x in self.errs("translate") if "evidence" in x or "free_commits" in x]
+
+    def test_a_type_whose_commits_are_all_free_passes(self):
+        self._type(min_evidence=None, free_commits=["p1:0:s1"])
+        self.assertEqual(self.evidence_findings(), [])
+
+    def test_a_null_evidence_needs_its_free_commits(self):
+        self._type(min_evidence=None)
+        self.assertFails("no evidence and no free commits", "translate")
+
+    def test_free_commits_beside_a_positive_evidence_pass(self):
+        self._type(min_evidence=0.5, free_commits=["p1:0:s2"])
+        self.assertEqual(self.evidence_findings(), [])
+
+    def test_free_commits_do_not_excuse_zero_evidence(self):
+        self._type(min_evidence=0, free_commits=["p1:0:s2"])
+        self.assertFails("has evidence 0", "translate")
+
+    def test_free_commits_must_be_sites(self):
+        self._type(min_evidence=0.5, free_commits="p1:0:s2")
+        self.assertFails("free_commits must be a list", "translate")
+
+    # real ranges: cells are construct.cells_from_cuts of the cuts, half-open on each real axis
+    def _real_add2(self, cuts):
+        import construct
+        def fam(d):
+            for f in d:
+                if f["id"] == "add2":
+                    f["params"]["a1"] = {"range": [0.0, 9.0], "real": True}
+        self.edit("domain/families.json", fam)
+        fams = json.loads((self.p / "domain" / "families.json").read_text())
+        built = construct.cells_from_cuts(next(f for f in fams if f["id"] == "add2"), cuts)
+        self.edit("translation.json", lambda d: d["families"]["add2"]["support"].update(
+            cuts=cuts, cells=[dict(c, proof="procedure/proofs/add2-all.md") for c in built]))
+        return built
+
+    def translate_findings(self):
+        return [x for x in self.errs("translate") if "add2" in x]
+
+    def test_real_cells_from_cuts_reproduce(self):
+        built = self._real_add2({"a1": [4.5]})
+        self.assertEqual([c.get("upper_open") for c in built], [["a1"], None])
+        self.assertEqual(self.translate_findings(), [])
+
+    def test_real_cells_tampered(self):
+        self._real_add2({"a1": [4.5]})
+        self.edit("translation.json", lambda d: d["families"]["add2"]["support"]["cells"][0].pop("upper_open"))
+        self.assertFails("not construct.cells_from_cuts", "translate")
+
+    def test_unmarked_real_range_refused(self):
+        def fam(d):
+            for f in d:
+                if f["id"] == "add2":
+                    f["params"]["a1"] = {"range": [0.0, 9.0]}
+        self.edit("domain/families.json", fam)
+        self.assertFails("non-integer endpoint", "translate")
+
+    def test_residual_half_open_cells_do_not_overlap(self):
+        built = self._real_add2({"a1": [4.5]})
+        self.edit("translation.json", lambda d: d["families"]["add2"]["support"].pop("cuts"))
+        self.assertEqual([x for x in self.translate_findings() if "overlapping" in x], [])
+        self.edit("translation.json", lambda d: d["families"]["add2"]["support"]["cells"][0].pop("upper_open"))
+        self.assertFails("overlapping cells", "translate")
+
 
 if __name__ == "__main__":
     unittest.main()
@@ -323,7 +397,7 @@ class JointSelection(unittest.TestCase):
             fams = [f"f{i}" for i in range(rng.randint(1, 3))]
             # notes 78 and 81: feasibility on e_declared where recorded, and C over shared and own carriers
             ct = {r: [{"mode": rng.choice(["drag", "entry"]), "template": rng.choice("abcd"),
-                       "e": rng.choice([0, 0.25, 0.5, 0.5, 0.75]),
+                       "e": rng.choice([0, 0.25, 0.5, 0.5, 0.75, None]), "free_commits": ["p:0:s1"],
                        "carrier": rng.choice(["tray", "field", "options", f"board:{r}", f"board:{r}", None]),
                        **({"e_declared": rng.choice([0, 0.5])} if rng.random() < 0.3 else {})}
                       for _ in range(rng.randint(1, 3))] for r in rules}

@@ -80,6 +80,31 @@
    "outputs": []
   },
   {
+   "id": "types",
+   "governs": "note 15 §7.18; resolution of problem 38; note 69 §§4-5; content/euclid-book1/TRANSLATE.md",
+   "note": "Part 1 of translate, the step types: the published conventions and each step type's candidate templates with e at every commit of the bank (tools/translate.py). It reads no sweep, so it runs before the sweep; the record (stage translate) takes the sweep.",
+   "run": [
+    [
+     "python3",
+     "tools/translate.py"
+    ]
+   ],
+   "inputs": [
+    "domain/families.json",
+    "domain/faces.json",
+    "anchor_families.json",
+    "bank/*.json",
+    "productions.py",
+    "tools/trace.py",
+    "tools/menus.py",
+    "tools/translate.py",
+    "/procedure/construct.py"
+   ],
+   "outputs": [
+    "translation_types.json"
+   ]
+  },
+  {
    "id": "sweep",
    "governs": "note 70 L5 (sweeps and stop grids on every stated bound, built from the declarations); trace review 12 M5",
    "run": [
@@ -103,11 +128,10 @@
   },
   {
    "id": "translate",
-   "governs": "note 15 §7.18; resolution of problem 38",
-   "note": "No tool yet for Book I.",
+   "governs": "note 15 §7.18 rules 10-14; note 83; content/euclid-book1/TRANSLATE.md §§3-4",
+   "note": "Part 2, the record: layouts, support certificates (note 83 and sweep.json), the joint selection. No tool yet; `tools/translate.py --preview <family> <dir>` builds one family's record for a look.",
    "outputs": [
-    "translation.json",
-    "translation_types.json"
+    "translation.json"
    ]
   },
   {

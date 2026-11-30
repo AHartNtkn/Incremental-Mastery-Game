@@ -33,6 +33,24 @@ work was being produced. The measurement afterwards (note 66 §1) showed:
 - its new tool was unused;
 - a stale file it should have caught was on main.
 
+This binds a review's findings as it binds a builder's changes ([note
+87](theory/87-workflow-overregulation-audit-resolution.md) R1). A review
+fails, and a change starts, only on a defect shown on the stored work, on
+the work in flight, or on an input the tool's ordinary use produces. An
+input the tool's own rules reach from a state ordinary use produces counts
+as ordinary use, even before a worker reaches it: a reachable game state
+computed with the tool's functions, or a parameter in the domain a
+governing note quantifies over. A failure the reviewer can produce only
+with an input ordinary use cannot produce (a hand-made file, a path no
+command writes, a write no declared command makes) is written as a
+residual (W9): it does not fail the review or open a change. If that input
+later turns up in real work, it is measured, and W5 applies.
+
+*From:* pipeline reviews 10, 12, 13 and 14: four decisions, three kernel
+changes and an undo that would have deleted real work, all against writes
+that never happened, while the commit gate already covered derived files
+(note 87 §1).
+
 **W2. A rule that lives only in prose is not done.** A workflow change is
 done when one object does both of these at the point of action:
 
@@ -117,6 +135,8 @@ judges the change.
 editing. 14 of 59 commits after rule 12 changed a subject's productions,
 and nothing recorded why.
 
+> The one-builder-per-tool part of W8 and step 3 below are superseded by decision 2026-11-30 "Any thread may change a tool (note 92 C4)": any thread may change a tool, running its tests and telling its last builder if that thread is active. Builder and reviewer of a change stay different threads.
+
 **W8. Builder and reviewer are different threads, and each tool has one
 builder at a time.** [`procedure/owners.json`](../procedure/owners.json)
 names, for each tool:
@@ -127,6 +147,17 @@ names, for each tool:
 A thread changes a tool's files only while it is that tool's builder. A
 review rebuilds from a clean export (`verify.py --full`) and checks the
 tool against its governing documents, not against the builder's account.
+
+A change that keeps behaviour needs no review round ([note
+87](theory/87-workflow-overregulation-audit-resolution.md) R2). That means
+a rename, a comment or wording change, or an inputs-only rerun of a stage
+the ledger records that changes no value in its outputs (only text, such
+as a `why`), with the tool's tests unchanged and passing. A rerun that
+changes a value is a behaviour change. The
+builder says so in the commit message. `status` keeps showing "files
+changed since the pass", and the next review of a behaviour change covers
+it and can challenge the claim. *From:* 7 tool review rounds of renames
+and comments, none of which found anything.
 
 *From:*
 

@@ -1,23 +1,23 @@
-// Coins: the second currency (note 76; note 82; game/README.md choice 14).
+// Coins: the second currency (notes 76 and 85; decision 2026-11-26 "Coin levels per building,
+// priced on the reference path, and puzzle bonuses summed"; game/README.md choice 14).
 //
 // - Real time: coins come in continuously from production, with no collection step.
-// - Production of an opened building is U · m (note 76 Prop. 7): U is what coins bought
-//   (COIN_BASE_PRODUCTION · k^(ℓ − 1), ℓ the town's workshop level), m = log(1 + S) ·
-//   min(1, R / 0.9) of the building's own unit, its interval held while its review is not
-//   overdue. Nothing opened, nothing produced; reviews pay no coins by themselves.
-// - Prices are b · Î^β (note 82 R1), Î the base production of the opened buildings: it
-//   never falls and leaves memory out (Prop. 3).
-// - The workshop is a multiplicative ladder with factor k (R2); flourishes are the goals,
-//   the same levels on every built building, a geometric ladder of bases (R4).
-// - Every item has a threshold on the town's knowledge L (note 76 §3): node-days of each
-//   built node's recall, by the planner's own daily node integral (value.ts nodeDayFlat),
-//   collected at the day stamp of any practice of one of its units. L never falls.
+// - Each building has its own line of levels ℓ = 1..ℓ_max. Level 1 opens its workshop; every level
+//   is that building's next flourish and multiplies its base production by k:
+//   x_i = u · k^(ℓ_i − 1) · m_i, m_i = log(1 + S) · min(1, R / 0.9) of its own unit (note 76 Prop. 7).
+//   Nothing opened, nothing produced; reviews pay no coins by themselves.
+// - Income is Y = X · F, F = 1 + Σ_p B_p over puzzles (rule B). No price depends on F. There are no
+//   puzzles until puzzle content exists, so F = 1.
+// - Level ℓ costs p(ℓ) and needs the town's knowledge L ≥ τ(ℓ), the same on every building (Rule S).
+//   A price depends on the level bought and nothing else, so no action changes it. p, τ, ℓ_max and k
+//   are computed by coin-schedule.ts from the content's coin inputs; none is typed. Until those inputs
+//   exist only level 1 is offered, which the rule itself makes free and ungated.
+// - L (note 76 §3): node-days of each built node's recall, by the planner's own daily node integral
+//   (value.ts nodeDayFlat), collected at the day stamp of any practice of one of its units.
 // - Nothing here touches inspiration, prices of buildings, memory or the planner (D1).
 
-import {
-  COIN_BASE_PRODUCTION, COIN_FLOURISH_LEVELS, COIN_GOAL_BASE, COIN_GOAL_LADDER_RATIO, COIN_INVEST_BASE,
-  COIN_LADDER_FACTOR, COIN_PRICE_EXPONENT, COIN_THRESHOLD_FIRST, COIN_THRESHOLD_RATIO,
-} from "./constants.generated";
+import { COIN_BASE_PRODUCTION } from "./constants.generated";
+import { coinSchedule, type CoinSchedule } from "./coin-schedule";
 import { TARGET, recall, recallIntegral, type Memory } from "./memory";
 import { nodeDayFlat } from "./value";
 import type { Node } from "../content/schema";
@@ -27,27 +27,53 @@ export type Coins = {
   m: number;
   /** Lattice time up to which production has been added. */
   t: number;
-  /** The town's workshop level ℓ (1 before any level is bought). */
-  level: number;
-  /** Buildings whose workshop is open, by node id. */
-  open: string[];
-  /** Flourish levels bought on each building, by node id. */
-  flourish: Record<string, number>;
+  /** Each building's level, by node id (absent = 0, workshop not open). */
+  levels: Record<string, number>;
+  /** Each building's flourishes in the order the player chose them, as indices 1..ℓ_max − 1 into its set
+   *  (Anthony, 2026-11-27: the player picks the order; only the count matters, so this is look alone). */
+  looks: Record<string, number[]>;
   /** The town's knowledge L: collected node-days. */
   L: number;
   /** For each built node, the lattice day from which its node-days are not yet collected. */
   from: Record<string, number>;
 };
 
-export const newCoins = (t: number): Coins => ({ m: 0, t, level: 1, open: [], flourish: {}, L: 0, from: {} });
+export const newCoins = (t: number): Coins => ({ m: 0, t, levels: {}, looks: {}, L: 0, from: {} });
 
-export type CoinItem = { kind: "open"; node: string } | { kind: "workshop" } | { kind: "flourish"; node: string; level: number };
+/** Building `node`'s level `level`; past the opening, `look` is the flourish the player picked for it. */
+export type CoinItem = { node: string; level: number; look?: number };
 
-/** Base production of one opened building at the town's workshop level. */
-export const unitProduction = (c: Coins) => COIN_BASE_PRODUCTION * Math.pow(COIN_LADDER_FACTOR, c.level - 1);
+/** The schedule in force: computed from the content package's coin inputs when it loads. */
+let schedule: CoinSchedule = coinSchedule({});
 
-/** Î: the base production bought (note 82 R1). Every opened building has the same U, and neither ever falls. */
-export const priceIndex = (c: Coins) => c.open.length * unitProduction(c);
+/** Put the content's computed schedule in force (once, when a content package loads). */
+export const setCoinSchedule = (s: CoinSchedule) => { schedule = s; };
+
+export const currentSchedule = () => schedule;
+
+/** ℓ_max: the levels of every building's line. */
+export const maxLevel = () => schedule.levels.length;
+
+/** Whether coins have any use yet: a level past the opening exists to buy. Until then the game shows no
+ *  coin side at all (game-ui review 12, principle 13: a currency with nothing to spend it on is noise). */
+export const coinsShown = () => maxLevel() > 1;
+
+export const levelOf = (c: Coins, id: string) => c.levels[id] ?? 0;
+
+/** The puzzle factor F = 1 + Σ_p B_p (rule B): no puzzles exist yet. */
+export const puzzleFactor = (_c: Coins) => 1;
+
+/** A building's bought base production u · k^(ℓ − 1), 0 before level 1. Levels a town holds beyond the
+ *  schedule in force (content grew and the schedule now refuses or has fewer levels, rule 15 keeps the town)
+ *  produce as the schedule's top level: the content decides what a level is worth, and a refused schedule
+ *  has only the opening, so no k is used that the calculation did not give (game review 18 F2). */
+const base = (c: Coins, id: string) => {
+  const l = Math.min(levelOf(c, id), maxLevel());
+  if (l === 0) return 0;
+  if (l === 1) return COIN_BASE_PRODUCTION;
+  if (schedule.k === undefined) throw new Error("no level factor k");
+  return COIN_BASE_PRODUCTION * Math.pow(schedule.k, l - 1);
+};
 
 /** The memory amplifier m of a building's unit at lattice time t (note 76 Prop. 7). */
 export function amplifier(mem: Memory, unit: string, t: number): number {
@@ -57,7 +83,7 @@ export function amplifier(mem: Memory, unit: string, t: number): number {
 }
 
 /** ∫ m dt from t0 to t1 for one unit, exactly: 1 while the review is not overdue (age ≤ S, so R ≥ TARGET), R / TARGET after. */
-function amplifierDays(mem: Memory, unit: string, t0: number, t1: number): number {
+export function amplifierDays(mem: Memory, unit: string, t0: number, t1: number): number {
   const u = mem[unit];
   if (!u) return 0;
   const a = t0 - u.last, b = t1 - u.last;
@@ -66,20 +92,16 @@ function amplifierDays(mem: Memory, unit: string, t0: number, t1: number): numbe
   return Math.log1p(u.s) * (held + after);
 }
 
-const opened = (c: Coins, nodes: Node[]) => nodes.filter((n) => c.open.includes(n.id));
+/** One building's coins a day right now: u · k^(ℓ − 1) · m, times the puzzle factor F (0 before level 1). */
+export const buildingIncome = (c: Coins, mem: Memory, n: Node, t: number) => puzzleFactor(c) * base(c, n.id) * amplifier(mem, n.unit, t);
 
-/** Coins a day right now. */
-export const income = (c: Coins, mem: Memory, nodes: Node[], t: number) =>
-  opened(c, nodes).reduce((a, n) => a + unitProduction(c) * amplifier(mem, n.unit, t), 0);
-
-/** One building's coins a day right now (0 if its workshop is not open). */
-export const buildingIncome = (c: Coins, mem: Memory, n: Node, t: number) =>
-  c.open.includes(n.id) ? unitProduction(c) * amplifier(mem, n.unit, t) : 0;
+/** Coins a day right now: Y = X · F (note 85 rule B). */
+export const income = (c: Coins, mem: Memory, nodes: Node[], t: number) => nodes.reduce((a, n) => a + buildingIncome(c, mem, n, t), 0);
 
 /** Add the production from c.t to t. Memory must be the memory over that whole span. */
 export function accrue(c: Coins, mem: Memory, nodes: Node[], t: number): Coins {
   if (t <= c.t) return c;
-  const made = opened(c, nodes).reduce((a, n) => a + unitProduction(c) * amplifierDays(mem, n.unit, c.t, t), 0);
+  const made = nodes.reduce((a, n) => a + puzzleFactor(c) * base(c, n.id) * amplifierDays(mem, n.unit, c.t, t), 0);
   return { ...c, m: c.m + made, t };
 }
 
@@ -108,84 +130,40 @@ export function collectKnowledge(c: Coins, mem: Memory, nodes: Node[], built: (i
 /** A node just built starts accruing node-days at its lesson's day stamp. */
 export const startKnowledge = (c: Coins, id: string, stamp: number): Coins => ({ ...c, from: { ...c.from, [id]: stamp } });
 
-/** Each item's step: opening 0, workshop level ℓ is ℓ − 1, flourish level ℓ is ℓ (README choice 14). */
-const step = (item: CoinItem, c: Coins) => (item.kind === "open" ? 0 : item.kind === "workshop" ? c.level : item.level);
+/** Price p(ℓ) of a level (Rule S). */
+export const price = (item: CoinItem) => schedule.levels[item.level - 1].price;
 
-/** Knowledge L an item needs. */
-export const threshold = (item: CoinItem, c: Coins) => {
-  const j = step(item, c);
-  return j === 0 ? 0 : COIN_THRESHOLD_FIRST * Math.pow(COIN_THRESHOLD_RATIO, j - 1);
-};
+/** Knowledge τ(ℓ) a level needs (Rule S). */
+export const threshold = (item: CoinItem) => schedule.levels[item.level - 1].gate;
 
-/** An investment's base: COIN_INVEST_BASE · ln f / ln k for the factor f it multiplies Î by (note 84 R6).
- *  A workshop level multiplies by k; an opening by (n + 1)/n with n open, and the town's first is free (Î = 0, R1). */
-function investBase(item: CoinItem, c: Coins): number {
-  if (item.kind === "workshop") return COIN_INVEST_BASE;
-  const n = c.open.length;
-  return n === 0 ? 0 : (COIN_INVEST_BASE * Math.log1p(1 / n)) / Math.log(COIN_LADDER_FACTOR);
+export const unlocked = (item: CoinItem, c: Coins) => c.L >= threshold(item);
+
+/** A built building's next level, or undefined at ℓ_max. */
+export function nextLevel(c: Coins, id: string): CoinItem | undefined {
+  const level = levelOf(c, id) + 1;
+  return level <= maxLevel() ? { node: id, level } : undefined;
 }
 
-/** An item's price now: its base times Î^β (note 82 R1). */
-export function price(item: CoinItem, c: Coins): number {
-  const base = item.kind === "flourish" ? COIN_GOAL_BASE * Math.pow(COIN_GOAL_LADDER_RATIO, item.level - 1) : investBase(item, c);
-  return base * Math.pow(priceIndex(c), COIN_PRICE_EXPONENT);
+/** Whether building `id`'s next level is open and affordable now. */
+export function canBuy(c: Coins, id: string): boolean {
+  const item = nextLevel(c, id);
+  return !!item && unlocked(item, c) && c.m >= price(item);
 }
 
-export const isGoal = (item: CoinItem) => item.kind === "flourish";
-
-/** What can be bought next, locked or not: an opening and the next flourish on each built building,
- *  and the next workshop level once a workshop is open (it multiplies what is open). */
-export function nextItems(c: Coins, nodes: Node[], built: (id: string) => boolean): CoinItem[] {
-  const out: CoinItem[] = [];
-  if (c.open.length) out.push({ kind: "workshop" });
-  for (const n of nodes) {
-    if (!built(n.id)) continue;
-    if (!c.open.includes(n.id)) out.push({ kind: "open", node: n.id });
-    const level = (c.flourish[n.id] ?? 0) + 1;
-    if (level <= COIN_FLOURISH_LEVELS) out.push({ kind: "flourish", node: n.id, level });
-  }
-  return out;
-}
-
-export const unlocked = (item: CoinItem, c: Coins) => c.L >= threshold(item, c);
-
-/** Buy an item. Production must have been accrued to now first. */
-export function buyItem(c: Coins, item: CoinItem): Coins {
+/** Buy a level. Production must have been accrued to now first. */
+export function buyItem(c: Coins, item: CoinItem, built: (id: string) => boolean): Coins {
+  if (!built(item.node) || item.level !== levelOf(c, item.node) + 1 || item.level > maxLevel()) throw new Error("not open");
   if (!unlocked(item, c)) throw new Error("locked");
-  const p = price(item, c);
+  const p = price(item);
   if (c.m < p) throw new Error("cannot afford");
-  const m = c.m - p;
-  if (item.kind === "open") return { ...c, m, open: [...c.open, item.node] };
-  if (item.kind === "workshop") return { ...c, m, level: c.level + 1 };
-  return { ...c, m, flourish: { ...c.flourish, [item.node]: item.level } };
+  const had = c.looks[item.node] ?? [];
+  if (item.level === 1 ? item.look !== undefined : !(Number.isInteger(item.look) && item.look! >= 1 && item.look! < maxLevel() && !had.includes(item.look!))) throw new Error("no such flourish");
+  const looks = item.level === 1 ? c.looks : { ...c.looks, [item.node]: [...had, item.look!] };
+  return { ...c, m: c.m - p, levels: { ...c.levels, [item.node]: item.level }, looks };
 }
 
-/** The cheapest open goal: the unlocked flourish with the lowest price (note 82 §1, G). */
-export function cheapestGoal(c: Coins, nodes: Node[], built: (id: string) => boolean): CoinItem | undefined {
-  let best: CoinItem | undefined;
-  for (const item of nextItems(c, nodes, built)) {
-    if (!isGoal(item) || !unlocked(item, c)) continue;
-    if (!best || price(item, c) < price(best, c)) best = item;
-  }
-  return best;
-}
-
-/** Days to save up `cost` from `m` at `perDay` (0 if already there, Infinity with no income). */
-const waitFor = (cost: number, m: number, perDay: number) => (m >= cost ? 0 : perDay > 0 ? (cost - m) / perDay : Infinity);
-
-/**
- * What an investment does to the wait for the cheapest open goal, both at the current income
- * (note 82 §5a): W before, and W' after buying it. If it is not affordable yet, W' counts
- * earning the rest of its price at today's income first (note 82 Prop. 2).
- */
-export function investmentWaits(c: Coins, mem: Memory, nodes: Node[], built: (id: string) => boolean, item: CoinItem, t: number): { goal: CoinItem; before: number; after: number } | undefined {
-  const goal = cheapestGoal(c, nodes, built);
-  if (!goal || isGoal(item)) return undefined;
-  const y = income(c, mem, nodes, t);
-  const before = waitFor(price(goal, c), c.m, y);
-  const cost = price(item, c);
-  const next = item.kind === "open" ? { ...c, open: [...c.open, item.node] } : { ...c, level: c.level + 1 };
-  const y2 = income(next, mem, nodes, t);
-  const after = c.m >= cost ? waitFor(price(goal, next), c.m - cost, y2) : waitFor(cost, c.m, y) + waitFor(price(goal, next), 0, y2);
-  return { goal, before, after };
+/** What a level adds to income a day at today's memory: (k − 1) · x_i, or the whole first level's x_i. */
+export function levelGain(c: Coins, mem: Memory, n: Node, t: number): number {
+  const after = { ...c, levels: { ...c.levels, [n.id]: levelOf(c, n.id) + 1 } };
+  return buildingIncome(after, mem, n, t) - buildingIncome(c, mem, n, t);
 }

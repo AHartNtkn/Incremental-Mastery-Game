@@ -24,7 +24,7 @@ implementing the rule a second time (note 56 §2).
   joint_best(...)         the joint selection of §7.18 rule 11
   enumerated_support(fam) every parameter θ of a finite declared set (§7.18
                           rule 12)
-  cells_from_cuts(...)    a box partition of the declared ranges, from cut
+  cells_from_cuts(...)    a box partition of the declared ranges (integer or real), from cut
                           points: covering and disjoint by construction
 
 A construction refuses (ConstructionError) when its inputs cannot yield a
@@ -490,10 +490,24 @@ def anchor_order(rws, aof, write, P, inputs=None, support=None):
 
 # ---------------------------------------------------------------- translation: joint selection (§7.18 rule 11)
 
+def _e(c, key="e"):
+    """A candidate's least evidence over its required commits (note 91 rule 1). `e` null means the type
+    has no required commit under this template, every commit being free: the least over an empty set,
+    +inf, so it never limits the build. A null e must list the free commits it stands for."""
+    e = c.get(key)
+    if e is None:
+        if not c.get("free_commits"):
+            raise ConstructionError(f"Translate: candidate {c.get('mode')}/{c.get('template')} records no {key} and no "
+                                    "free_commits; e is null only when every commit is free, each listed (note 91 rule 1)")
+        return float("inf")
+    return e
+
+
 def _feasible(c):
-    """Rule 8's feasibility, on the declared law (note 78: 'rule 8's feasibility is unchanged'). A
-    candidate that records `e_declared` is feasible by it; `e` is rule 4's ranking value."""
-    return c.get("e_declared", c.get("e", 0)) > 0
+    """Rule 8's feasibility, on the declared law (note 78: 'rule 8's feasibility is unchanged'), over the
+    required commits only (note 91 rule 1). A candidate that records `e_declared` is feasible by it; `e`
+    is rule 4's ranking value."""
+    return _e(c, "e_declared" if "e_declared" in c else "e") > 0
 
 
 def _carriers(tys):
@@ -520,7 +534,7 @@ def _score(tys, lays):
     drags = sum(1 for c in tys.values() if c["mode"] == "drag")
     fields = sum(1 for c in tys.values() if c["mode"] == "entry")
     return (sum(l.get("auxiliary_families", 0) for l in lays.values()), -drags, fields,
-            -min((c["e"] for c in tys.values()), default=0),
+            -min((_e(c) for c in tys.values()), default=0),
             max((l.get("medium_commits", 0) for l in lays.values()), default=0),
             max((l.get("sentences", 0) for l in lays.values()), default=0),
             sum(l.get("cert_cost", 0) for l in lays.values()),
@@ -593,8 +607,8 @@ def joint_best(ct, cl, rules, fams, limit=1_000_000):
             mode = "drag" if any(c["mode"] == "drag" for c in ok[r]) else "entry"
             ok[r] = [c for c in ok[r] if c["mode"] == mode]
         if rules:
-            e_star = min(max(c["e"] for c in ok[r]) for r in rules)
-            tied = {r: [c for c in ok[r] if c["e"] >= e_star] for r in rules}
+            e_star = min(max(_e(c) for c in ok[r]) for r in rules)
+            tied = {r: [c for c in ok[r] if _e(c) >= e_star] for r in rules}
             tys = _least_carriers(tied, rules, limit)
             if tys == "too many" or tys is None:
                 return tys
@@ -653,21 +667,50 @@ def select(candidates, rules, families):
     if best == "too many":
         raise ConstructionError("Translate: the joint menu is too large for brute force; give a finite representation proved equivalent (§7.18 rule 11)")
     _, bt, bl = best
-    return ({r: {"mode": c["mode"], "template": c["template"], "min_evidence": c["e"]} for r, c in bt.items()},
+    return ({r: {"mode": c["mode"], "template": c["template"], "min_evidence": c["e"],
+                 **({"free_commits": list(c["free_commits"])} if c.get("free_commits") else {})} for r, c in bt.items()},
             {f: l["id"] for f, l in bl.items()})
 
 
 # ---------------------------------------------------------------- parameter supports (§7.18 rule 12)
 
+class RealInterval:
+    """A declared real range [lo, hi] ({"range": [lo, hi], "real": true}): uncountable, so it has no
+    enumeration and is certified by cells only (§7.18 rule 12)."""
+    def __init__(self, lo, hi):
+        self.lo, self.hi = lo, hi
+
+    def __eq__(self, other):
+        return isinstance(other, RealInterval) and (self.lo, self.hi) == (other.lo, other.hi)
+
+    def __repr__(self):
+        return f"RealInterval({self.lo}, {self.hi})"
+
+
 def param_domain(fam):
-    """{name: list of values, or None when unbounded}. Refuses a parameter no certificate can cover."""
+    """{name: list of values; None for an integer range without a bound; RealInterval for a real range}.
+    A range is the integers in [lo, hi] unless it is declared {"range": [lo, hi], "real": true}, the
+    reals in [lo, hi]. An integer range with a non-integer endpoint is refused, so a real range cannot
+    be read as integers by omission. Refuses a parameter no certificate can cover."""
     dom = {}
     for k, v in (fam.get("params") or {}).items():
         if isinstance(v, dict) and "values" in v:
             dom[k] = list(v["values"])
         elif isinstance(v, dict) and "range" in v and len(v["range"]) == 2:
             lo, hi = v["range"]
-            dom[k] = None if lo is None or hi is None else list(range(int(lo), int(hi) + 1))
+            real = v.get("real", False)
+            if real is not True and real is not False:
+                raise ConstructionError(f"Translate: family {fam.get('id')} parameter {k} declares real={real!r}; it is true or false")
+            if lo is not None and hi is not None and lo > hi:
+                raise ConstructionError(f"Translate: family {fam.get('id')} parameter {k} has an empty range [{lo}, {hi}]")
+            if real:
+                dom[k] = RealInterval(lo, hi)
+            elif any(e is not None and (isinstance(e, bool) or not isinstance(e, int)) for e in (lo, hi)):
+                raise ConstructionError(f"Translate: family {fam.get('id')} parameter {k} range [{lo}, {hi}] has a non-integer "
+                                        "endpoint; an integer range has integer endpoints, a real one is declared "
+                                        "{'range': [lo, hi], 'real': true} (§7.18 rule 12)")
+            else:
+                dom[k] = None if lo is None or hi is None else list(range(lo, hi + 1))
         else:
             raise ConstructionError(f"Translate: family {fam.get('id')} parameter {k} is not declared as "
                                     "{'values': [...]} or {'range': [lo, hi]}, so no certificate can cover it (§7.18 rule 12)")
@@ -678,8 +721,8 @@ def enumerated_support(fam, lost=()):
     """Every θ of the family's finite declared parameter set, less the lost ones, in a fixed order."""
     dom = param_domain(fam)
     names = sorted(dom)
-    if any(dom[k] is None for k in names):
-        raise ConstructionError(f"Translate: family {fam.get('id')} has an unbounded parameter; certify it by cells (§7.18 rule 12)")
+    if any(not isinstance(dom[k], list) for k in names):
+        raise ConstructionError(f"Translate: family {fam.get('id')} has an unbounded or real parameter; certify it by cells (§7.18 rule 12)")
     drop = {tuple(th.get(k) for k in names) for th in lost}
     return [dict(zip(names, t)) for t in itertools.product(*[dom[k] for k in names]) if t not in drop]
 
@@ -688,7 +731,12 @@ def cells_from_cuts(fam, cuts):
     """A partition of the declared ranges into boxes. cuts: {param: [c1 < c2 < ...]}, each cut the
     first value of a new cell along that parameter. The boxes are the product of the intervals, so
     they cover the declared set and are disjoint by construction; each box's representative is its
-    least corner. Every parameter must be named (an uncut one has the single interval)."""
+    least corner. Every parameter must be named (an uncut one has the single interval).
+    Integer and listed axes give closed intervals [first, last] of their values. A real axis
+    [lo, hi] cut at c1 < ... < ck gives [lo, c1), [c1, c2), ..., [ck, hi]: the cell's box holds the
+    interval's ends and "upper_open" lists the parameters whose upper end the cell excludes (present
+    only when some is), so the boxes are disjoint and cover [lo, hi], and the least corner lies in
+    each."""
     dom = param_domain(fam)
     names = sorted(dom)
     if set(cuts) - set(names):
@@ -699,7 +747,17 @@ def cells_from_cuts(fam, cuts):
         cs = list(cuts.get(k, []))
         if cs != sorted(set(cs)):
             raise ConstructionError(f"Translate: cuts for {k} must be strictly increasing")
-        if vals is None:
+        if isinstance(vals, RealInterval):
+            lo, hi = vals.lo, vals.hi
+            if lo is None:
+                raise ConstructionError(f"Translate: {k} has no least value, so no cell has a least corner to represent it (§7.18 rule 12)")
+            if any(isinstance(c, bool) or not isinstance(c, (int, float)) for c in cs) or any(c <= lo for c in cs) \
+                    or hi is not None and any(c >= hi for c in cs):
+                raise ConstructionError(f"Translate: cut {cs} for {k} is not an inner value of its real range [{lo}, {hi}] "
+                                        "(each cut starts a new cell and every cell has positive width, so lo < cut < hi)")
+            pts = [lo] + cs + [hi]
+            axes.append([(pts[i], pts[i + 1], i < len(pts) - 2) for i in range(len(pts) - 1)])
+        elif vals is None:
             lo, hi = fam["params"][k]["range"]
             if lo is not None and any(c <= lo for c in cs) or hi is not None and any(c > hi for c in cs):
                 raise ConstructionError(f"Translate: cut {cs} for {k} is not an inner value of its range [{lo}, {hi}] "
@@ -707,16 +765,20 @@ def cells_from_cuts(fam, cuts):
             if lo is None:
                 raise ConstructionError(f"Translate: {k} has no least value, so no cell has a least corner to represent it (§7.18 rule 12)")
             pts = [lo] + cs + [None]
-            axes.append([(pts[i], (pts[i + 1] - 1) if pts[i + 1] is not None else hi) for i in range(len(pts) - 1)])
+            axes.append([(pts[i], (pts[i + 1] - 1) if pts[i + 1] is not None else hi, False) for i in range(len(pts) - 1)])
         else:
             ordered = sorted(vals)
             if any(c not in ordered or c == ordered[0] for c in cs):
                 raise ConstructionError(f"Translate: cut {cs} for {k} is not an inner value of its declared set")
             starts = [ordered[0]] + cs
             ends = [ordered[ordered.index(c) - 1] for c in cs] + [ordered[-1]]
-            axes.append(list(zip(starts, ends)))
+            axes.append([(a, b, False) for a, b in zip(starts, ends)])
     cells = []
     for i, box in enumerate(itertools.product(*axes)):
-        b = {k: list(iv) for k, iv in zip(names, box)}
-        cells.append({"id": f"c{i + 1}", "box": b, "representative": {k: iv[0] for k, iv in b.items()}})
+        b = {k: [iv[0], iv[1]] for k, iv in zip(names, box)}
+        cell = {"id": f"c{i + 1}", "box": b, "representative": {k: iv[0] for k, iv in b.items()}}
+        upper_open = [k for k, iv in zip(names, box) if iv[2]]
+        if upper_open:
+            cell["upper_open"] = upper_open
+        cells.append(cell)
     return cells

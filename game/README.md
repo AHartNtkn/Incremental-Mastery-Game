@@ -57,10 +57,13 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
   buildings' worth; while it is full, nothing more comes in (nothing is
   lost). Finishing a construction inspires the next one with a little of
   its price, at once.
-- **Coins** (🪙, choice 14) come in all the time from the workshops you
-  open, more from buildings whose research is up to date. They buy workshop
-  levels and flourishes on the buildings learning built. Knowledge (what
-  lessons and research add up to) opens each next level.
+- **Coins** (🪙, choice 14) come in all the time from the buildings whose
+  workshop you open, more from buildings whose research is up to date. A
+  coin over a building means it has something to buy now. Each building's
+  levels are flourishes that make it produce more, opened by knowledge.
+  None of this is shown yet: until the level prices can be computed
+  (choice 14) the only purchase would be the free opening, and coins would
+  pile up with no use, so the game hides the coin side.
 - **Tapping a building** gives its research countdown; tapping the town
   hall says when the next day starts and that it brings the day's plots and
   research.
@@ -184,51 +187,78 @@ These fill gaps no decision covers yet. None is settled design.
     the local calendar date's UTC midnight divided by a day (`latticeDay`),
     so a learned unit's age is a whole number of days, as note 49's prefix
     continuation requires (choice 5).
-14. **Coins** (notes 76 and 82; decisions "A second currency for
+14. **Coins** (notes 76 and 85; decisions "A second currency for
     interactions besides learning, gated by knowledge held" and "Coin
-    prices scale with bought production, and puzzles pay on a bounded log
-    gap scale"). The notes leave three things open, filled here:
-    - *What production is bought.* A building produces nothing until its
-      workshop is opened with coins (note 76 Prop. 7: no upgrades, no
-      production). An opened building produces U · m per day, with m =
-      log(1 + S) · min(1, R/0.9) of the building's own unit (the unit its
-      research bar follows) and U = COIN_BASE_PRODUCTION · k^(ℓ − 1), ℓ the
-      town's workshop level. The workshop is one town-wide multiplicative
-      ladder with factor k, so every level multiplies all base production
-      exactly, the case note 82 Prop. 4 calls exact; per-building ladders
-      would act on a share that shrinks as the town grows. Opening is the
-      one purchase that adds rather than multiplies, because production
-      starts from zero.
-    - *The start.* Prices are b · Î^β with Î the base production of the
-      opened buildings (never falls, excludes memory, R1). At Î = 0 every
-      price is 0, so the town's first opening is free. That is what starts
-      coin income while puzzles wait for content. A lesson changes no price:
-      a new building adds nothing to Î until it is opened, so no learning
-      action lengthens a wait to a coin goal (note 82 Prop. 3's reason).
-    - *Goals and thresholds.* Every built building has the same
-      COIN_FLOURISH_LEVELS flourishes, one after another (equal room, note
-      76 Prop. 9). Flourish level ℓ costs COIN_GOAL_BASE · r^(ℓ − 1) · Î^β
-      (R4's geometric ladder), and COIN_GOAL_BASE is derived so that the
-      first flourish costs COIN_GOAL_HOURS of income for one opened building
-      at the initial stability with full memory (R4). Openings and workshop
-      levels cost COIN_INVEST_BASE · Î^β, within R2's bound θ − k^(β − 1) of
-      the first flourish's base. An item at step j needs the town's
-      knowledge L ≥ COIN_THRESHOLD_FIRST · q^(j − 1) (steps j ≥ 1; step 0
-      needs none): opening a building is step 0, workshop level ℓ is step
-      ℓ − 1 and flourish level ℓ is step ℓ, so each new flourish level opens
-      with a workshop level that shortens the wait for it. L is note 76 §3's
-      collected node-days: each built node's daily node recall, by the
-      planner's own undiscounted daily integral (`nodeDayFlat` in
-      `src/core/value.ts`), collected at the day stamp of a practice of any
-      of its units.
-    - *What the player sees.* An investment's button shows the wait to the
-      cheapest open flourish before and after buying it, at the current
-      income (note 82 §5a); a locked item shows how much knowledge it still
-      needs; a building shows what its next research adds to its production.
-    - *Stopgaps.* β = 1/2, k = 2, θ = 9/10 and COIN_INVEST_BASE /
-      COIN_GOAL_BASE = 1/10 are note 82's worked example; r = 2,
-      COIN_GOAL_HOURS = 2, COIN_BASE_PRODUCTION = 240 a day,
-      COIN_FLOURISH_LEVELS = 5, COIN_THRESHOLD_FIRST = 1 node-day and q = 2
-      are chosen. All are playtest parameters (note 82 §4).
-    - *Not built.* Puzzles and monuments wait for puzzle content; the
-      wonder stays as it is until then.
+    levels per building, priced on the reference path, and puzzle bonuses
+    summed", as amended by note 88). Coins come in all the time, with no
+    collection step.
+    - *Levels.* Every built building has the same line of levels
+      1..ℓ_max. Level 1 opens its workshop; each level is the building's
+      next flourish and multiplies its production by k:
+      u · k^(ℓ − 1) · m, with m = log(1 + S) · min(1, R/0.9) of the
+      building's own unit (the unit its research bar follows) and u =
+      COIN_BASE_PRODUCTION, a display scale. Level ℓ costs p(ℓ) and needs
+      the town's knowledge L ≥ τ(ℓ), the same on every building, so no
+      action of any kind changes a price.
+    - *Knowledge.* L is note 76 §3's collected node-days: each built
+      node's daily node recall, by the planner's own undiscounted daily
+      integral (`nodeDayFlat` in `src/core/value.ts`), collected at the
+      day stamp of a practice of any of its units.
+    - *Computed, never typed* (Anthony, 2026-11-26 23:08; decisions
+      2026-11-26 and 2026-11-27 on coins, note 88 §§4–4b). One function
+      per step in `src/core/coin-schedule.ts` takes the reference path as
+      data. `referenceRun` plays the reference town's purchases with every
+      open puzzle at the curated best (Rules S and M, prices p(ℓ) =
+      d·Y_ref(t_ℓ) including F_ref, up to ℓ_max). `spacing` finds d, the
+      largest at which the reference has bought every level by t_c + δ₋,
+      by bisection in log d to adjacent doubles, refusing if finish times
+      are not ordered as d. `ruleS` gives the prices and the gates τ(ℓ) =
+      L_ref(t_ℓ − δ₊). `leaveOneOut` gives a_p = (δ₊ − δ₋)/(I_p + δ₊).
+      Monuments (note 88 §4c, Rule M″) hold one puzzle each and open at
+      the first return after its units are learned, priced then at C_j,
+      the reference's base production over the return after the opening;
+      the reference saves for it and its puzzle opens when it is bought.
+      `monumentRefusal` refuses, naming d, F_ref(o_j) and the monument,
+      when the level due at the opening costs C_j or more, and refuses a
+      monument bought later than one return after it opens. Both steps
+      take the least sufficient value (§4d, `leastSufficient`): the least
+      v ≥ 1 with v ≥ T(v), bracketed by iterating v ← T(v) from 1 until it
+      meets the requirement and bisected in log v to adjacent doubles,
+      refusing if the iterates neither meet it nor rise or the evaluations
+      change sign more than once, and reporting a jump. `innerBudget`
+      takes T(F) = max_p 1/(1 − a_p(F)/s_p) on F's own path, with the
+      steps B̄_p = (F − 1)·s_p, refusing when some a_p reaches s_p or Σ a_p
+      reaches 1 (listing the puzzles latest-opening first with their
+      a_p). The shares start from the run with no bonus and are iterated
+      to their fixed point s_p = a_p/Σ a on F*'s path, refusing on a
+      cycle. `levelFactor` takes T(k) = F*(k)^(1/(ℓ_max − 1)), refusing at
+      Rule B′'s ceiling, and reports k = 1 for a course without puzzles.
+      `ruleBPrime` checks Rule B′'s floor at the result. d above
+      δ₋ is reported (O1 then fails for the reference). The file's header
+      states how it reads the path. The inputs arrive with the content
+      package (`coins` in `ContentPackage`): the planner simulator's
+      reference path through t_c + δ₋ and ℓ_max (authored with the
+      flourishes, about a dozen); δ₋ and δ₊ are sourced constants. None exists yet. Until all do, or while the
+      calculation refuses, `coinSchedule` offers level 1 alone, which Rule
+      S prices without any input (due before any income, so p(1) = 0, and
+      at t₁ = 0, before δ₊, so τ(1) = 0), and lists what is missing or why
+      it refused. A town keeps its levels when content grows (rule 15);
+      levels beyond the schedule in force produce at its top level, so a
+      refused schedule never blanks the game (game review 18 F2). While
+      ℓ_max = 1 the game shows no coin side
+      (`coinsShown`): with every workshop open the total would grow with
+      nothing to spend it on (game-ui review 12).
+    - *Picking flourishes* (Anthony, 2026-11-27 00:36). A level is a count.
+      Past the opening, each building offers every flourish of its set not
+      yet bought, all at the next level's price; the player picks which,
+      in any order (`looks` in the save holds the order for the town's
+      look; price and production depend only on the count).
+    - *What the player sees.* A coin over a building marks a next level
+      that is open and affordable now (principle 13). A level's button shows its price, what it
+      adds to production an hour, and when it can be bought: the wait for
+      the coins at today's income, or the knowledge it still needs and
+      that research and lessons add it. A building shows what its next
+      research adds to its production.
+    - *Not built.* Puzzles (rule B's F = 1 + Σ B_p, so F = 1 for now) and
+      monuments (Rule M) wait for puzzle content; the wonder stays as it
+      is until then.

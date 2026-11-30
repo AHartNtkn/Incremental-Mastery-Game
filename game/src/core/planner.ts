@@ -105,7 +105,7 @@ export function readiness(m: Model, i: number, r: Float64Array): number {
 }
 
 /** Simulate one day of actions under the model (sampled outcomes). */
-function applyDay(m: Model, st: SimState, actions: Action[], rng: () => number): void {
+export function applyDay(m: Model, st: SimState, actions: Action[], rng: () => number): void {
   const t = st.t;
   const r = st.R();
   const explicit = new Set<number>(), implicit = new Set<number>(), lessons: number[] = [];

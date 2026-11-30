@@ -2098,6 +2098,10 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
    player chose may express a computed value in the same production; a
    scale that places the mark itself performs the computation. 𝒯 is the
    set of step types the selected build assigns fields (§3).
+   *Amended by [note 91](91-free-commits-carry-no-evidence-resolution.md)
+   (adopted 2026-11-30): a free commit, where every legal response is a
+   correct act that continues a stored route at every θ of Θ, is not a
+   required commit context; e is taken over the type's other commits.*
 9. **Bounded one-drag existence.** With blind-uniform distinct
    destinations, m = |M| reachable destinations and a of them accepted, a
    bounded template exists iff at every required context 1 ≤ a ≤ ⌊εm⌋ and
@@ -2165,6 +2169,15 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     (adopted 2026-11-26): (vi) the last criterion before the canonical
     tie-break is the smallest number of distinct response carriers in
     the whole build, each counted once.*
+    *Applied by [note 86](86-menu-exclusions-judged-rendered-resolution.md)
+    (adopted 2026-11-26): a look that finds a template wrong prompts a
+    reading of the family's checked method for the step's assessed act;
+    a stated act, kept as a sourced input, is applied as feasibility
+    before these criteria (its form under rule 8: language-complete
+    templates pass, menus narrowed to results fail; its relation under
+    rule 10, and a relation the signature lacks goes to the trace stage
+    under rule 2); an unstated act changes nothing; a rerun that changes
+    what a player sees attaches before and after previews.*
 12. **Certify the whole declared parameter set.** Sampled seeds prove
     nothing about Θ. Enumerate a finite Θ; for an infinite Θ give finitely
     many cells covering Θ with a bidirectional replay correspondence per

@@ -167,6 +167,24 @@ describe("compiled items (note 56 §4)", () => {
     expect(t.log[t.log.length - 1]).toMatchObject({ right: true, unscored: false });
   });
 
+  it("takes a response that is not the product: right when the kit's product of it is the step's result", () => {
+    // a card per number on the board: the response is the card, its product the number
+    const cards: TemplateKit = { ...kit,
+      responses: (template, step, g, at) => { const r = kit.responses(template, step, g, at); return template === "number-board" && Array.isArray(r) ? r.map((x) => JSON.stringify(`card ${x}`)) : r; },
+      product: (template, _st, r) => (template === "number-board" ? (/^"card (\d+)"$/.exec(r) ? /^"card (\d+)"$/.exec(r)![1] : undefined) : r),
+    };
+    const c = compileItem(problem, tr, cards, opts);
+    const ses = new Session(c.catalog, c.item, "test", () => 0);
+    const ones = ses.offers().filter((m) => m.kind === "add.ones");
+    expect(ones.every((m) => String(m.args[1]).startsWith('"card'))).toBe(true);
+    ses.commit(ones.find((m) => m.args[1] === JSON.stringify("card 13"))!); // wrong card, kept: no product
+    expect(Object.keys(ses.state.done)).toEqual([]);
+    ses.commit(ones.find((m) => m.args[1] === JSON.stringify("card 12"))!);
+    expect(Object.values(ses.state.done)).toEqual(["12"]);
+    expect(g10Conformance(c.item, enumerateRoutes(c.catalog, c.item), { q1: problem }).pass).toBe(true);
+    expect(() => compileItem(problem, tr, { ...cards, product: () => undefined }, opts)).toThrow(/cannot give/);
+  });
+
   it("accepts only the step's result; a wrong response makes no product", () => {
     const s0 = item.givens(0);
     const sp = catalog.spec("add.ones");

@@ -1,0 +1,38 @@
+// Tests of the reference-path run (note 90). Reproduction checks of Rule R on the stub course, and its refusals.
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { Refusal, referencePath } from "./reference_path";
+import type { DagFile } from "../src/content/schema";
+
+const stub = JSON.parse(readFileSync(new URL("../content/stub-dag.json", import.meta.url), "utf8")) as DagFile;
+
+describe("reference path (note 90 Rule R)", () => {
+  const out = referencePath(stub);
+  it("builds at most one building a return, each at the latest return any start builds its j-th, through t_c + δ₋", () => {
+    const at = out.path.buildings.map((b) => b.at);
+    at.forEach((a, j) => { if (j) expect(a).toBeGreaterThan(at[j - 1]); });
+    for (const s of out.starts) s.at.forEach((a, j) => expect(at[j]).toBeGreaterThanOrEqual(a));
+    expect(out.path.returns.length).toBe(at[at.length - 1] + 2);
+  });
+  it("is at or below every start at every return", () => {
+    for (const s of out.starts) s.mbar.forEach((m, j) => {
+      expect(out.path.returns[j].mbar).toBeLessThanOrEqual(m);
+      expect(out.path.returns[j].L).toBeLessThanOrEqual(s.L[j]);
+    });
+  });
+  it("covers every start residue modulo Q, which daySeed's period divides", () => {
+    expect(out.starts.map((s) => s.start)).toEqual(Array.from({ length: out.Q }, (_, i) => i));
+    expect(out.Q % out.seedPeriod).toBe(0);
+  });
+  it("reproduces the stored stage output (the same on every run: no sampling outside the planner's seeded rollouts)", () => {
+    const stored = JSON.parse(readFileSync(new URL("../content/stub-reference.json", import.meta.url), "utf8"));
+    expect(JSON.parse(JSON.stringify(out.path))).toEqual(stored.path);
+  });
+  it("refuses a course for which the planner plans no lesson at the game's budget", () => {
+    const heavy = { ...stub, nodes: stub.nodes.map((n) => ({ ...n, minutes: { lesson: 1e6, review: 1 } })) } as DagFile;
+    expect(() => referencePath(heavy)).toThrow(Refusal);
+  });
+  it("refuses a DAG that declares puzzles", () => {
+    expect(() => referencePath({ ...stub, puzzles: [] } as DagFile)).toThrow(Refusal);
+  });
+});

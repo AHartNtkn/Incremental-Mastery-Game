@@ -9,7 +9,7 @@ what each read and wrote, and show where the work stands.
     python3 procedure/pipeline.py review <subject> <review> --verdict pass|fail --file <review file> --by '<thread>'
     python3 procedure/pipeline.py tools                      # each tool: status, builder, reviewer, review state
     python3 procedure/pipeline.py review-tool <tool> --verdict pass|fail --file <review> --by '<reviewer thread>'
-    python3 procedure/pipeline.py status --write-claude      # regenerate the status block in CLAUDE.md
+    python3 procedure/pipeline.py status --write             # regenerate docs/status.md
     python3 procedure/pipeline.py bless <path> --because '<decisions.md heading or file>'   [--remove]
     python3 procedure/pipeline.py classify <class> <glob> --because '<decisions.md heading new in this commit>' [--remove]
 
@@ -20,14 +20,19 @@ stage may declare "stdout": "<output>" (one command; run writes its stdout there
 
 A stage is declared in content/<subject>/procedure/pipeline.json: its commands, the files it reads and
 the files it alone writes. `run` executes the commands from the subject's procedure folder in the
-declared order, refuses a run that wrote anything outside the stage's outputs, and records the hash
-of every input and output in ledger.json. Outputs are never edited by hand (the edit guard refuses
+declared order and records in ledger.json the hash of every input as it was when the run started
+and of every output after it (note 93 R1). Other files may change while a stage runs (another thread's
+edits): they are listed, never refused or undone. An input changed during the run leaves the stage
+stale, so the ledger never claims an input the run may not have read. The commands get
+PIPELINE_INPUTS_DIGEST, one hash of all the inputs as they were at the start: a tool that works unit
+by unit stamps each unit's output with it through procedure/resume.py and skips units already stamped
+(note 93 R2), so a run that is cut off resumes where it stopped instead of starting again. Outputs are never edited by hand (the edit guard refuses
 it); a stored output that differs from its stage's last run is reported by procedure/verify.py.
 
 What this tool decides is only the bookkeeping. What each stage computes is the subject's tools and
 procedure/construct.py; whether a stage's result is right is the reviews and check.py.
 """
-import argparse, datetime, json, os, pathlib, subprocess, sys
+import argparse, datetime, hashlib, json, os, pathlib, subprocess, sys, tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import verify as V  # noqa: E402  (one implementation of what a stage owns and how it is hashed)
@@ -60,20 +65,6 @@ def snapshot(base):
             continue
         out[f] = V.sha(ROOT / f) if (ROOT / f).is_file() else "deleted"
     return out
-
-
-def restore(paths, before):
-    """Undo a refused run's stray writes where git can: a file that was clean before is checked out
-    again, a file that did not exist is removed. Returns the paths it could not restore."""
-    left = []
-    for f in paths:
-        if f in before:          # dirty before the run: git does not hold its earlier content
-            left.append(f)
-        elif V.git("ls-files", "--error-unmatch", f) is not None:
-            subprocess.run(["git", "checkout", "--", f], cwd=ROOT, capture_output=True)
-        elif (ROOT / f).is_file():
-            (ROOT / f).unlink()
-    return left
 
 
 # ---------------------------------------------------------------- status: the lever frame
@@ -134,32 +125,86 @@ def run(subject, target, force=False):
         if state == "hand-edited":
             print(f"{subject}/{st['id']}: overwriting outputs that differ from its last run: {files[:5]}")
         before = snapshot(base)
+        import resume  # noqa: E402  (one implementation of an input's stat, note 93 R1/R2; only run needs it)
+        paths = V.expand(base, st["inputs"])
+        stats = {k: resume.stat(ROOT / k) for k in paths}
+        dirs = scanned_dirs(base, st)                                 # pipeline review 20 F1: a file added
+        dir_stats = {d: resume.stat(d) for d in dirs}                 # and removed under a glob moves its dir                                   # before the hashes, so a change while
+        ins = V.hashes(paths)                                         # hashing shows at the end (note 93 R1)
+        digest = hashlib.sha256(json.dumps(ins, sort_keys=True).encode()).hexdigest()
+        # procedure/resume.py stamps a unit only while every input's stat is still its start stat, so a unit
+        # that may have read a changed input is never kept, in a run that finishes or one cut off (review 19 F1)
+        fd, stats_file = tempfile.mkstemp(prefix="pipeline-inputs-", suffix=".json")
+        with os.fdopen(fd, "w") as f:
+            json.dump({**{str(ROOT / k): v for k, v in stats.items()}, **dir_stats}, f)
         print(f"{subject}/{st['id']}: running {' ; '.join(' '.join(c) for c in st['run'])}"
               + (f" > {V.rel(out)}" if out else ""), flush=True)
-        for cmd in st["run"]:
-            r = subprocess.run(cmd, cwd=base, stdout=subprocess.PIPE if out else None, text=True,
-                               env=dict(os.environ, PIPELINE_STAGE=st["id"]))
-            if r.returncode != 0:
-                sys.exit(f"{subject}/{st['id']}: {' '.join(cmd)} exited {r.returncode}; the ledger is unchanged")
-            if out is not None:
-                out.parent.mkdir(parents=True, exist_ok=True)
-                out.write_text(r.stdout)
+        try:
+            for cmd in st["run"]:
+                r = subprocess.run(cmd, cwd=base, stdout=subprocess.PIPE if out else None, text=True,
+                                   env=dict(os.environ, PIPELINE_STAGE=st["id"], PIPELINE_INPUTS_DIGEST=digest,
+                                            PIPELINE_INPUTS_STATS=stats_file,
+                                            PYTHONDONTWRITEBYTECODE="1"))
+                if r.returncode != 0:
+                    sys.exit(f"{subject}/{st['id']}: {' '.join(cmd)} exited {r.returncode}; the ledger is unchanged")
+                if out is not None:
+                    out.parent.mkdir(parents=True, exist_ok=True)
+                    out.write_text(r.stdout)
+        finally:
+            os.unlink(stats_file)
         after = snapshot(base)
         changed = sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
-        stray = [p for p in changed if not V.owns(base, st, p) and p not in (V.rel(ledger_path(subject)), "CLAUDE.md")]
+        stray = [p for p in changed if not V.owns(base, st, p) and p not in (V.rel(ledger_path(subject)), V.STATUS)]
         if stray:
-            left = restore(stray, before)
-            sys.exit(f"{subject}/{st['id']}: the tools wrote files the stage does not own: {stray[:8]}. "
-                     f"Declare them as outputs in pipeline.json (a kernel change) or fix the tool; the ledger is unchanged. "
-                     + (f"Not restored (they were already modified before the run): {left[:8]}" if left else "The stray writes were undone."))
+            # note 93 R1: other work goes on while a stage runs; a change outside the stage's outputs is listed,
+            # never undone or refused. If the stage's own tools wrote it, declare it as an output.
+            print(f"{subject}/{st['id']}: also changed during the run (not the stage's outputs; left as they are): "
+                  f"{stray[:8]}{' …' if len(stray) > 8 else ''}")
         outs = V.expand(base, st["outputs"])
         if not outs and not st.get("gate"):
             sys.exit(f"{subject}/{st['id']}: the stage wrote no outputs; the ledger is unchanged")
-        led["stages"][st["id"]] = {"ran": now(), "commands": st["run"],
-                                  "inputs": V.hashes(V.expand(base, st["inputs"])), "outputs": V.hashes(outs)}
+        # note 93 R1: an input that changed during the run, even one changed and put back (its stat differs),
+        # leaves the stage stale: its ledger hash is marked so it never equals a stored file. Units are safe
+        # without more: resume.py stamped none after the change began.
+        now_ins = V.hashes(V.expand(base, st["inputs"]))
+        moved = sorted(k for k in set(ins) | set(now_ins) if ins.get(k) != now_ins.get(k))
+        moved += sorted(k for k in ins if k not in moved and resume.stat(ROOT / k) != stats[k])
+        moved += sorted(V.rel(pathlib.Path(d)) + "/" for d in dirs if resume.stat(d) != dir_stats[d])
+        moved_dirs = [m for m in moved if m.endswith("/")]
+        stale = {k for k in ins if k in moved or any(k.startswith(m) for m in moved_dirs)} \
+            or (set(ins) if moved_dirs else set())   # a moved directory with no input left marks them all
+        rec_ins = {k: (f"changed-during-run:{v}" if k in stale else v) for k, v in ins.items()}
+        led["stages"][st["id"]] = {"ran": now(), "commands": st["run"], "inputs": rec_ins, "outputs": V.hashes(outs)}
         write_json(ledger_path(subject), led)
         print(f"{subject}/{st['id']}: recorded {len(outs)} outputs ({len(changed)} changed)")
+        if moved:
+            print(f"{subject}/{st['id']}: inputs changed during the run, so it is stale: {moved[:5]}; rerun it")
     refresh_block()
+
+
+def scanned_dirs(base, st):
+    """The directories a stage's glob inputs scan (every subdirectory for **), as absolute paths, so a
+    file added there and removed again during a run is seen (pipeline review 20 F1). A directory that also
+    receives the stage's outputs is left out: its own writes would move it on every run. There only the
+    set of matched inputs is compared, by the hashes at the end, a residual. Python's bytecode caches are
+    kept out of input directories by PYTHONDONTWRITEBYTECODE in the commands' environment."""
+    out_dirs = {str((ROOT / o[1:]) if o.startswith("/") else (base / o)).rsplit("/", 1)[0]
+                for o in st.get("outputs", []) if not o.startswith("!")}
+    dirs = set()
+    for pat in st.get("inputs", []):
+        if pat.startswith("!") or not any(c in pat for c in "*?["):
+            continue
+        b = ROOT if pat.startswith("/") else base
+        parent = pat.lstrip("/").rsplit("/", 1)[0] if "/" in pat.lstrip("/") else ""
+        if not parent:
+            dirs.add(str(b))
+        elif not any(c in parent for c in "*?["):
+            dirs.add(str(b / parent))
+        else:
+            dirs |= {str(d) for d in b.glob(parent) if d.is_dir()}
+            if "**" in parent:
+                dirs.add(str(b / parent.split("**")[0]).rstrip("/"))
+    return sorted(d for d in dirs if d not in out_dirs and not any(d.startswith(o + "/") for o in out_dirs if "**" in o))
 
 
 def adopt(subject, target):
@@ -270,38 +315,42 @@ Yes. | No. <why, in a few sentences: would a careful teacher and a careful desig
 
 
 def look_errors(text, verdict, review_file):
-    """What keeps a look from counting: no rendered image, an image already committed before this review, an
-    image with no description of what was seen, no yes or no on pride, or 'No' with a pass."""
+    """What keeps a look from counting: no rendered image on file, an image with no description of what was
+    seen, no yes or no on pride, or 'No' with a pass. Returns (errors, {image: sha256}, warnings): an image
+    that is not a PNG, JPEG or WebP by its signature, not under the review's folder, or a blob already in
+    HEAD is a warning printed and kept in the record, not a refusal (note 87 R5)."""
     import re
-    sec, errs = sections(text), []
+    sec, errs, warns = sections(text), [], []
     saw = sec.get(SEC_SAW, [])
     imgs = [(i, m.group(1)) for i, l in enumerate(saw) for m in re.finditer(r"!\[[^\]]*\]\(([^)\s]+)\)", l)]
-    if not imgs:
-        errs.append(f"'{SEC_SAW}' holds no rendered image (![...](path)): a look is of the thing rendered, not of its code")
     looked = {}
     here = (ROOT / review_file).parent.resolve()
     committed = None
     for k, (i, path) in enumerate(imgs):
         f = (here / path).resolve()
-        if here not in f.parents:  # pipeline review 10 F2: next to the review means under its folder
-            errs.append(f"{path}: not next to the review (save it under {V.rel(here)}/)")
+        if not f.is_file():
+            errs.append(f"{path}: no such file; save the screenshot and link it")
             continue
-        rel = V.rel(f)
-        head = f.read_bytes()[:12] if f.is_file() else b""
+        if here not in f.parents:
+            warns.append(f"{path}: not under the review's folder ({V.rel(here) if ROOT in here.parents or here == ROOT else here}/)")
+        head = f.read_bytes()[:12]
         if not any(head.startswith(m) for m in IMAGE_MAGIC) or not (head[:4] != b"RIFF" or head[8:12] == b"WEBP"):
-            # pipeline review 10 F1: an image file, by its signature, not by its name
-            errs.append(f"{path}: not an image file next to the review (PNG, JPEG or WebP)")
-            continue
-        if committed is None:  # pipeline review 10 F3: the content, not the path, must be new with this review
+            warns.append(f"{path}: not a PNG, JPEG or WebP by its signature")
+        if committed is None:
             tree = V.git("ls-tree", "-r", "HEAD") or ""
             committed = {l.split()[2] for l in tree.splitlines() if l.split()[1:2] == ["blob"]}
         if (V.git("hash-object", str(f)) or "").strip() in committed:
-            errs.append(f"{path} is already committed: render what is there now and save a new image with this review")
+            warns.append(f"{path}: the same image is already committed; is it of what is there now?")
         end = imgs[k + 1][0] if k + 1 < len(imgs) else len(saw)
         words = len(" ".join(re.sub(r"!\[[^\]]*\]\([^)]*\)", "", l) for l in saw[i:end]).split())
         if words < 12:
             errs.append(f"{path}: say what you saw in it, in at least a sentence or two ({words} words)")
-        looked[rel] = V.sha(f)
+        try:
+            looked[V.rel(f)] = V.sha(f)
+        except ValueError:
+            looked[str(f)] = V.sha(f)
+    if not looked and not any("no such file" in e for e in errs):
+        errs.append(f"'{SEC_SAW}' holds no rendered image (![...](path)): a look is of the thing rendered, not of its code")
     proud = " ".join(sec.get(SEC_PROUD, [])).strip()
     ans = proud.split()[0].strip(".,:;").lower() if proud else ""
     if ans not in ("yes", "no"):
@@ -310,7 +359,9 @@ def look_errors(text, verdict, review_file):
         errs.append(f"'{SEC_PROUD}': give the reason, not only {ans}")
     elif ans == "no" and verdict == "pass":
         errs.append("not proud of it is not accepted: a 'No' here is a fail")
-    return errs, looked
+    for w in warns:
+        print(f"look warning: {w}", file=sys.stderr)
+    return errs, looked, warns
 
 
 def review_form(subject, rid):
@@ -357,9 +408,9 @@ def review(subject, rid, verdict, file, by):
     if not (ROOT / file).is_file():
         sys.exit(f"{file}: the review must be a file in the repository")
     errs = review_form_errors(subject, rv, (ROOT / file).read_text(), verdict, {s["id"] for s in spec["stages"]})
-    looked = {}
+    looked, lwarn = {}, []
     if rv.get("look"):
-        le, looked = look_errors((ROOT / file).read_text(), verdict, file)
+        le, looked, lwarn = look_errors((ROOT / file).read_text(), verdict, file)
         errs += le
     if errs:
         sys.exit(f"{subject}/{rid}: not recorded (python3 procedure/pipeline.py review-form {subject} {rid}):\n  - "
@@ -372,7 +423,7 @@ def review(subject, rid, verdict, file, by):
             sys.exit(f"{subject}/{s} is {state}: a verdict binds to outputs the pipeline made; run it first")
     outs = sorted({p for s in rv["of"] for p in V.expand(base, stages[s]["outputs"])})
     led.setdefault("reviews", {})[rid] = {"verdict": verdict, "file": file, "by": by, "recorded": now(), "outputs": V.hashes(outs),
-                                          **({"looked": looked} if looked else {})}
+                                          **({"looked": looked} if looked else {}), **({"look_warnings": lwarn} if lwarn else {})}
     write_json(ledger_path(subject), led)
     print(f"{subject}/{rid}: {verdict} recorded against {len(outs)} outputs")
     refresh_block()
@@ -395,10 +446,11 @@ def bless(path, because, remove=False):
         if because in V.headings(dec) and fresh and not V.licenses(because, p, dec):
             sys.exit(f"'{because}' does not name {p} on its **Licenses:** line. The entry that licenses a kernel change "
                      f"names the files it governs: python3 procedure/decide.py add ... --licenses {p}")
-        if cls == "procedure" and because in V.headings(V.git("show", "HEAD:docs/decisions.md")):
+        if cls == "procedure" and not fresh and not V.licenses(because, p, V.git("show", "HEAD:docs/decisions.md") or ""):
             sys.exit(f"{p} is procedure: changing it changes what counts as correct, so it needs a decisions.md "
-                     f"entry added in this commit that names the rule it implements (CLAUDE.md rule 12). "
-                     f"'{because}' is already in HEAD")
+                     f"entry added in this commit that names the rule it implements (CLAUDE.md rule 12), or, when the "
+                     f"change only carries out an existing entry's text, that entry with {p} on its **Licenses:** line "
+                     f"(note 87 R3). '{because}' is already in HEAD and does not license {p}")
         k["files"][p] = {"sha256": V.sha(ROOT / p), "because": because, "class": cls, "blessed": now()}
     write_json(ROOT / V.KERNEL, k)
     print(f"{p}: {'removed from' if remove else 'blessed in'} the kernel")
@@ -427,9 +479,9 @@ def review_tool(tid, verdict, file, by):
         sys.exit(f"{tid}: the builder cannot review its own tool (W8)")
     if not (ROOT / file).is_file():
         sys.exit(f"{file}: the review must be a file in the repository")
-    looked = {}
+    looked, lwarn = {}, []
     if t.get("look"):
-        errs, looked = look_errors((ROOT / file).read_text(), verdict, file)
+        errs, looked, lwarn = look_errors((ROOT / file).read_text(), verdict, file)
         if errs:
             sys.exit(f"{tid}: not recorded; owners.json asks this tool's reviews to look at what the player sees:\n  - "
                      + "\n  - ".join(errs) + "\n\nThe form:\n\n" + LOOK_FORM)
@@ -442,31 +494,23 @@ def review_tool(tid, verdict, file, by):
         sys.exit(f"{tid}: {unblessed[:3]} changed since blessed; a verdict binds to blessed files")
     recs = V.tool_reviews()
     recs[tid] = {"verdict": verdict, "file": file, "by": by, "recorded": now(), "files": V.hashes(files),
-                 **({"looked": looked} if looked else {})}
+                 **({"looked": looked} if looked else {}), **({"look_warnings": lwarn} if lwarn else {})}
     write_json(ROOT / V.TOOL_REVIEWS, recs)
     print(f"{tid}: {verdict} recorded against {len(files)} files")
     refresh_block()
 
 
 def refresh_block(force=False):
-    """Rewrite CLAUDE.md's generated status block, if it has one (or force: append it to 'Status of the work')."""
-    p = ROOT / "CLAUDE.md"
-    if not p.is_file():
+    """Rewrite docs/status.md, the generated status of every pipeline and tool (note 87 R6), when it exists
+    (or force: create it)."""
+    p = ROOT / V.STATUS
+    if not (p.is_file() or force):
         return
-    text = p.read_text()
-    block = V.status_block()
-    if V.BLOCK.search(text):
-        new = V.BLOCK.sub(lambda m: block, text, count=1)
-    elif force:
-        h = text.index("## Status of the work")
-        nxt = text.find("\n## ", h + 1)
-        nxt = len(text) if nxt < 0 else nxt
-        new = text[:nxt].rstrip("\n") + "\n\n" + block + "\n" + text[nxt:]
-    else:
-        return
-    if new != text:
+    new = V.status_text()
+    if not p.is_file() or p.read_text() != new:
+        p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(new)
-        print("CLAUDE.md: status block regenerated")
+        print(f"{V.STATUS}: regenerated")
 
 
 def classify(cls, pattern, because, remove=False):
@@ -498,8 +542,10 @@ def preview(subject, family, out=None):
         "preview": {"run": [[cmd, ...], ...], "governs": "...", "note": "..."}
 
     with '{family}' and '{out}' substituted ('{out}' is an empty folder for the images). They run in a
-    scratch copy of the working tree (tracked and untracked files, node_modules linked), so nothing they
-    write reaches the repository, a ledger or a derived file; the write path is unchanged. The images
+    scratch copy of the working tree (tracked and untracked files, node_modules linked). The real tree's
+    changed and untracked files are compared around each command, and a change there is printed, never
+    undone and not refused (note 87 R4: the commit gate stays the gate for derived files). Residual: a
+    write inside a git-ignored path (an installed node_modules) is not seen. The images
     are copied to `out` (default a new temporary folder) with preview.json: the subject, family, HEAD,
     whether the tree differed from HEAD, and each image's hash. Refuses when nothing was rendered."""
     import shutil, tempfile
@@ -509,8 +555,8 @@ def preview(subject, family, out=None):
         reg = ROOT / "procedure/owners.json"
         owner = next((t.get("builder") for t in (json.loads(reg.read_text())["tools"] if reg.exists() else [])
                       if f"{subject}/interfaces" in (t.get("stages") or [])), None)
-        sys.exit(f"{subject} declares no preview in pipeline.json; the compile-and-render commands come from the "
-                 f"subject's tools and the item compiler ({owner or 'no builder assigned'})")
+        sys.exit(f"{subject} declares no preview in pipeline.json; its commands come from the subject's tools and "
+                 f"the builder of its interfaces stage ({owner or 'none declared for ' + subject + '/interfaces'})")
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
         files = (V.git("ls-files", "-z", "-co", "--exclude-standard") or "").split("\0")
@@ -524,9 +570,25 @@ def preview(subject, family, out=None):
         cbase = tmp / V.rel(base)
         imgs = tmp / ".preview"
         imgs.mkdir()
+
+        def real_tree():
+            # pipeline review 12: a linked node_modules resolves '..' and module paths into the real
+            # repository, so the copy alone does not keep writes out; the real tree is compared too
+            st = V.git("status", "--porcelain", "-z", "-uall") or ""
+            return {e[3:]: (V.sha(ROOT / e[3:]) if (ROOT / e[3:]).is_file() else "deleted")
+                    for e in filter(None, st.split("\0"))}
+        before = real_tree()
         for cmd in pv["run"]:
             cmd = [c.replace("{family}", family).replace("{out}", str(imgs)) for c in cmd]
             r = subprocess.run(cmd, cwd=cbase, env=dict(os.environ, PIPELINE_PREVIEW=family))
+            after = real_tree()
+            stray = sorted(f for f in set(before) | set(after) if before.get(f) != after.get(f))
+            if stray:
+                # note 87 R4: listed, never undone and not refused; the commit gate stays the gate for derived files
+                print(f"{subject} preview {family}: the repository changed while {' '.join(cmd)} ran: {stray[:8]}. "
+                      "If the command wrote them, fix it and undo them; edits of your own made meanwhile need nothing. "
+                      "Nothing was touched.", file=sys.stderr)
+                before = after
             if r.returncode != 0:
                 sys.exit(f"{subject} preview {family}: {' '.join(cmd)} exited {r.returncode}; nothing was rendered")
         got = sorted(p for p in imgs.rglob("*") if p.is_file() and any(p.read_bytes()[:12].startswith(m) for m in IMAGE_MAGIC))
@@ -535,8 +597,13 @@ def preview(subject, family, out=None):
         dest = pathlib.Path(out).resolve() if out else pathlib.Path(tempfile.mkdtemp(prefix=f"preview-{subject}-"))
         dest.mkdir(parents=True, exist_ok=True)
         shas = {}
+        names = {}
         for p in got:
-            name = p.relative_to(imgs).as_posix().replace("/", "_")
+            names.setdefault(p.relative_to(imgs).as_posix().replace("/", "__"), []).append(p)
+        clash = sorted(n for n, ps in names.items() if len(ps) > 1)
+        if clash:
+            sys.exit(f"{subject} preview {family}: images whose names collide once flattened: {clash[:5]}; rename them")
+        for name, (p,) in names.items():
             shutil.copy2(p, dest / name)
             shas[name] = V.sha(dest / name)
         head = (V.git("rev-parse", "HEAD") or "").strip()
@@ -554,7 +621,7 @@ def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("status"); a.add_argument("subject", nargs="?")
-    a.add_argument("--write-claude", action="store_true", help="regenerate the status block in CLAUDE.md")
+    a.add_argument("--write", action="store_true", help="regenerate docs/status.md")
     sub.add_parser("tools")
     a = sub.add_parser("review-tool"); a.add_argument("tool")
     a.add_argument("--verdict", choices=["pass", "fail"], required=True); a.add_argument("--file", required=True)
@@ -573,7 +640,7 @@ def main(argv):
     a.add_argument("--because", required=True); a.add_argument("--remove", action="store_true")
     o = ap.parse_args(argv)
     if o.cmd == "status":
-        if o.write_claude:
+        if o.write:
             refresh_block(force=True)
             return
         for s in ([o.subject] if o.subject else V.subjects()):

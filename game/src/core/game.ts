@@ -144,6 +144,9 @@ function sizeReviews(model: Model, st: SimState, nodes: Node[], reviews: number[
 /** A review's standard duration: its tree's longest execution (theory/44: τ = U). */
 export const reviewMinutes = (g: GameState, n: Node) => (g.day?.reviewTrees[n.id]?.cap ?? 1) * n.reviewMin;
 
+/** The planner's random seed for the day starting at lattice time t: t in thousandths of a day, kept in a small integer range. */
+export const daySeed = (t: number) => Math.floor(t * 1000) % 100000;
+
 function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameState {
   // The day is planned as of its start (local midnight), whenever the player
   // first opens it: the plan is then a function of the state and the day
@@ -152,7 +155,7 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
   const budget = assumedBudget(g, key);
   const price = priceAt(rateOf(g.mem), meanLessonMin(nodes));
   const st = SimState.from(model, g.mem, t);
-  const plan = planDay(model, st, budget, Math.floor(t * 1000) % 100000);
+  const plan = planDay(model, st, budget, daySeed(t));
   const lessonMinutes = plan.actions.filter((a) => a.kind === "lesson").reduce((a, x) => a + model.lessonMin[x.node], 0);
   const sized = sizeReviews(model, st, nodes, plan.actions.filter((a) => a.kind === "review").map((a) => a.node), lessonMinutes, budget);
   const day: DayPlan = {
@@ -331,9 +334,9 @@ export function reviewReward(g: GameState, n: Node, nodes: Node[]): Reward {
   return rewardAfter(g, mem, reviewMinutes(g, n), nodes);
 }
 
-/** Buy a coin item (coins.ts): production is added up to now first, on today's memory. */
+/** Buy a building's next coin level (coins.ts): production is added up to now first, on today's memory. */
 export function buyCoins(g: GameState, nodes: Node[], item: CoinItem): GameState {
-  return { ...g, coins: buyItem(accrue(g.coins, g.mem, nodes, nowLattice(g)), item) };
+  return { ...g, coins: buyItem(accrue(g.coins, g.mem, nodes, nowLattice(g)), item, (id) => g.sites[id] === "built") };
 }
 
 /** Every unit of a node succeeds: the outcome on the forecast path. */
@@ -342,7 +345,7 @@ const success = (n: Node): Outcome => ({ pass: true, units: Object.fromEntries(n
 /** Finish what is left of today's plan on the forecast path: the player collects the
  *  inspiration, does every pending research and builds the planner's lessons in its order,
  *  and every task succeeds. */
-function completeToday(g: GameState, nodes: Node[]): GameState {
+export function completeToday(g: GameState, nodes: Node[]): GameState {
   const byId = new Map(nodes.map((n) => [n.id, n]));
   let h: GameState = { ...g, purse: collect(g.purse) };
   for (const id of pendingReviews(h)) h = finishReview(h, byId.get(id)!, success(byId.get(id)!), nodes).g;

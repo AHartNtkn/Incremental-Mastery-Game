@@ -21,12 +21,17 @@ export type PlotView = {
   barLabel?: string;
   /** Size step from how far its research has gone. */
   growth: number;
-  /** Icons of the flourishes bought for it, cheapest first (coins, README choice 14). */
+  /** Icons of its coin levels' flourishes, in order (note 85; README choice 14). */
   flourishes?: string[];
+  /** Its next coin level is open and affordable now (principle 13: a returning player sees what coins buy). */
+  buyable?: boolean;
 };
 
 /** Where each flourish sits around a house. */
-const FLOURISH_AT = [{ x: -34, y: 16 }, { x: 34, y: 16 }, { x: -40, y: -4 }, { x: 40, y: -4 }, { x: 0, y: 36 }];
+const FLOURISH_AT = [
+  { x: -34, y: 16 }, { x: 34, y: 16 }, { x: -40, y: -4 }, { x: 40, y: -4 }, { x: -22, y: 36 }, { x: 22, y: 36 },
+  { x: -46, y: 30 }, { x: 46, y: 30 }, { x: -30, y: -24 }, { x: 30, y: -24 }, { x: -54, y: 8 }, { x: 54, y: 8 },
+];
 
 const SPACING = 74;
 const spiral = (i: number) => {
@@ -120,6 +125,7 @@ export function Town(props: {
             {p.state === "built" && p.flourishes?.map((icon, k) => (
               <text key={k} x={FLOURISH_AT[k % FLOURISH_AT.length].x} y={FLOURISH_AT[k % FLOURISH_AT.length].y} textAnchor="middle" className="flourish">{icon}</text>
             ))}
+            {p.state === "built" && p.buyable && !p.bubble && <text x={24} y={-14 - 3 * p.growth} textAnchor="middle" className="buyable">🪙</text>}
             {p.state === "built" && p.barLabel && <text y={44} textAnchor="middle" className="count">{p.barLabel}</text>}
             {p.bubble && <g transform={p.state === "built" ? `translate(0,${-26 - 3 * p.growth})` : undefined}><BubbleMark b={p.bubble} onClick={() => props.onBubble(p.node.id)} /></g>}
           </g>

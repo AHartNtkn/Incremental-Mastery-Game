@@ -11,6 +11,19 @@
   "recorded": "2026-11-26T14:55:55Z",
   "verdict": "pass"
  },
+ "book1-translate": {
+  "by": "Review the item, gates and graph tools (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVEvs2HwqkU45T9ZnEngVZJ1)",
+  "file": "content/euclid-book1/reviews/book1-translate-review-3.md",
+  "files": {
+   "content/euclid-book1/TRANSLATE.md": "1bccb6552388f22c9462cd6f08e2ba68100cc3f3fcee27a12db01707a341462b"
+  },
+  "looked": {
+   "content/euclid-book1/reviews/img/book1-translate-review-3-end.png": "85f9aac0a7b0c51bee177c93d1f43f53c7c10e1f3d931629e26d7f19617c4eaa",
+   "content/euclid-book1/reviews/img/book1-translate-review-3-start.png": "fffd73428083ca04f9f5f08f3c6ca8d3a8c9aabdbd6b0f1bc07a6a32b7ad55de"
+  },
+  "recorded": "2026-11-29T23:40:57Z",
+  "verdict": "fail"
+ },
  "dag-builder": {
   "by": "Review the item, gates and graph tools (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVEvs2HwqkU45T9ZnEngVZJ1)",
   "file": "docs/reviews/tools/dag-builder-review-3.md",
@@ -43,27 +56,30 @@
  },
  "game": {
   "by": "Review the pipeline and records tools (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVBeyJctbp5hEXeeV5x3LL1c)",
-  "file": "docs/reviews/tools/game-review-15.md",
+  "file": "docs/reviews/tools/game-review-20.md",
   "files": {
+   "game/src/content/coin-schedule.generated.json": "7ac14988e218e98d1b77ae446f151fd48b74c5311dda0e90efcc4011b775b11e",
    "game/src/content/fallback.ts": "df46fd8fccd6970c114afa37c18a74912d88f0cd7ca28d9f353103df4255301e",
    "game/src/content/load.ts": "24a6bee7e6b69015dd5769872b62ca41e554dc68317ed23de92e1f9a9d458760",
-   "game/src/content/schema.ts": "36844df15270cd47d521ed9eea59dc36fd60c1db1827a42590eec30da0560a1c",
-   "game/src/content/stub.ts": "3a266c3ee0660bbf5e30d7c5f9185cd6a615d526013b4aadfad18b79fe077bff",
+   "game/src/content/schema.ts": "0811faf5ee9f17c190f15c7d7aaf57ca24addd9a14bc76561fff761689113a9d",
+   "game/src/content/stub.ts": "2fe9632f0462c4a0f956f2365c559efccfa821f9dc63579a2fd572a24e146fa9",
    "game/src/core/blame.test.ts": "443f341c28d16284db6c353ab15f7d83980d751568edcc06adbacfbfb09040ed",
    "game/src/core/blame.ts": "57e8d8427ddf29b4bfcb4461f99a34d285d2baebaba76daa36e2b0d4a78d34ef",
-   "game/src/core/coins.test.ts": "c4c8a9abe53392866a0b3048b68e519e29011ad81e8270bec6a5ce591b4f6967",
-   "game/src/core/coins.ts": "8fd30705d995a662e25a86ac8c62b5a4daed0648a58600e53e25321d8dbad9e3",
-   "game/src/core/constants.generated.ts": "4f5d7247d270f54406d04aa5c36a09308603e53084a563c6e04f50d356b6f9ec",
+   "game/src/core/coin-schedule.test.ts": "b9699501198e58e99a796b597ef5c920a51ba92f02232d0abd1e9ebaf83c4e74",
+   "game/src/core/coin-schedule.ts": "98538ccd03821ddeb28e6225e196bf8873a7ebfb7075bd3a8b3c4235487f0482",
+   "game/src/core/coins.test.ts": "9980e2fbc8b0e8881f784c0c5b46b5dfa382d33016f7e6252e572a6a5d0f8462",
+   "game/src/core/coins.ts": "97622aec3f5da7c3007cf238e6096dd55dd8c1fc12bada8c970bfb47998a5784",
+   "game/src/core/constants.generated.ts": "28fbf5633236a0fffc94a857247568bafccfde96a5f6f4c7a0d84405c5b2c13f",
    "game/src/core/core.test.ts": "b76fafd04d0f1273612004b1ee2c76b3c323778a381db4f36f1670686f90dce3",
    "game/src/core/course-schedule.test.ts": "977db726d2793336a59d465bf9743c1f4a04a11e99f3f5bde4b7bb1b8bf33152",
    "game/src/core/course-schedule.ts": "7e5ec8b3ae9f873b94abcf096092bf2b0d767f5f46edf7678319d438f38db5a5",
    "game/src/core/economy.ts": "6d06fafb531ec75b005969c139febcf65f91ba56e8a69e6cfd6eda5a550859a3",
    "game/src/core/forecast.test.ts": "19409162c1498f6c6a9f5b4c104b31936435271ddf01e8b7346950c3e0bd22df",
-   "game/src/core/game.ts": "24168219858cb5ad13a52d564c771a9654d1198ce1ddef7997d8ee92eef99bd9",
+   "game/src/core/game.ts": "900c1082d00cc5f2e47d40b95e8ac2fbb3efb84a3a776b1288e83b234fafec1e",
    "game/src/core/hold-certificate.ts": "9a40f21b5372c35efbae5ac98f02bc51becb84a77d8356525db538860f08b318",
    "game/src/core/lesson.ts": "9d6502f18954cc483c80aa14aec4941157f55dd1549081dec05aa35044c8fba9",
    "game/src/core/memory.ts": "5b122aaae7e7c65a17faa8153d327dbf6b3ea112596328c7738e4432a7b6d9bc",
-   "game/src/core/planner.ts": "6cef31733948479fa68de8e9a4a4c56075048fd5a47ab7c3688f9faa0caa676f",
+   "game/src/core/planner.ts": "bd0cbb257cdccdafcf1ff9e6e54ca5f35e3f7fef0f1ed4bbee5819a78dbf1a3e",
    "game/src/core/prefix.test.ts": "9073ecc5c154ff61c8b67e052dc93a24b71187493a989809aa686452a32c664f",
    "game/src/core/prefix.ts": "0dcc2d0bb568a4331cb0f05f2da7bf4ae47c2cf0ac3a8424b2a4c5249cda3629",
    "game/src/core/relative-value.test.ts": "96362c54bbd68a7d613a58a6e3596627e9cfd0ce82e02caea469ac478cff2505",
@@ -74,43 +90,44 @@
    "game/src/main.tsx": "e7641b9c343dddf4312c1d39ecf6612fcb19c05bc83c281f8634122e62d1aca9"
   },
   "looked": {
-   "docs/reviews/tools/img/game-review-15-locked.png": "f9d3bacb90de47ab9d46fbb0ba1f283dcc4b3c37ad6122a55361ee5207603180"
+   "docs/reviews/tools/img/game-review-20-flourishes.png": "bb7bb8b2a82f32a0fa9bd7ff91a623796dbf2cad03e76930c9b34c5b6ba76d0a"
   },
-  "recorded": "2026-11-26T22:19:18Z",
-  "verdict": "fail"
+  "recorded": "2026-11-29T23:20:54Z",
+  "verdict": "pass"
  },
  "game-constants": {
   "by": "Review the pipeline and records tools (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVBeyJctbp5hEXeeV5x3LL1c)",
-  "file": "docs/reviews/tools/game-constants-review-10.md",
+  "file": "docs/reviews/tools/game-constants-review-14.md",
   "files": {
-   "game/constants.inputs.json": "14bab5a05a0b8dd9bcc40bb9fb62de0f4372f6c280eabadd4a9c758da19433d1",
+   "game/constants.inputs.json": "8f0a1aa8d3d3e19aa2228fb89a93d6dd015bfa0d63cb384abb4947ed3748628e",
    "game/literals.allow.json": "e1d6a8d0128afcb8797c846278e457cf0c7d92cd8b9f83320b5dff86d264bf91",
-   "game/pipeline.json": "b10298d390e2ec01eb6290cb13eb89159c1ac1d2eda6f37f2d05344f2d1b5b53",
-   "game/tools/constants.py": "749454b91e7afcd3658deff3312359d1d15452e444d19e2df4bc291f69a1f119",
+   "game/pipeline.json": "e50d6ae123a6a236395bcf58476064bb8e32d6f02b1b45cc901e44d411ed41c9",
+   "game/tools/coin_schedule.ts": "0d515b70f8c50ebfe8e21233c8fe55d1ac92650ffe0d99531972a900e85cd131",
+   "game/tools/constants.py": "fb0e8937f6e1785351404840a5c0d4f2d78177cb289e5ce4664e8ca0ad60eb75",
    "game/tools/literals.py": "e7438c01f8e5cb0f17423859d3bcd4603fccdcbe877fe1999a37095778323f66",
-   "game/tools/test_constants.py": "31162163cfd7dc745c13640f8abc054dc73f65db48fe41a50549b5c690989471"
+   "game/tools/test_constants.py": "8f02eb8a5e1adcefd4cb3f1b43db75c7e584707482fe20a5d54a122b62bbcb0c"
   },
-  "recorded": "2026-11-26T22:05:50Z",
+  "recorded": "2026-11-29T23:21:59Z",
   "verdict": "pass"
  },
  "game-ui": {
   "by": "Review the pipeline and records tools (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVBeyJctbp5hEXeeV5x3LL1c)",
-  "file": "docs/reviews/tools/game-ui-review-11.md",
+  "file": "docs/reviews/tools/game-ui-review-14.md",
   "files": {
-   "game/src/style.css": "bd72190c73099586c37310e4eead4998a8cbed87d059ab771ec21d96475545aa",
-   "game/src/ui/App.tsx": "82000b01a74677f979c5f89a573ddab74e8a7e481db788ee04d7a95f32ba014b",
+   "game/src/style.css": "0f09a4093ea845e592186e77e76245ba5c816d7f06c624c11332fb151151a086",
+   "game/src/ui/App.tsx": "8675b2d3e30cd9cd78cccead1245f370f30898910e4d1bf155610e4de655b7d8",
    "game/src/ui/Card.tsx": "f65c0cb91b65bda366a3f49cc0516b49daa58adf4863b881dbd626131e164855",
-   "game/src/ui/CoinShop.tsx": "7e77024b739c242ba11a99e6f0b60887f33fe74b65b72a9ba2faa0afc3095c56",
+   "game/src/ui/CoinShop.tsx": "7ace0a414553e465b2b9a94e76c05f53a0b7402fb1390b4de7b42788b898fb0d",
    "game/src/ui/ItemRunner.tsx": "eea769b2eab843d62b4600934993369b4658fea2f9480067a87f6385e64009c9",
-   "game/src/ui/Town.tsx": "10d0100397fe083eaaae00bad615617fdc408c18ce9fb3fe361f63b1e6ec3dab",
+   "game/src/ui/Town.tsx": "d32eb2effc021fd2d9d12fe1777e914cccba2cfc9df88513d3ca534218feb67e",
    "game/src/ui/clock.ts": "ac62a6523729313882187f6351d802d63c2cb2a8f8fd9f8fbbba7f94b85e92c1",
    "game/src/ui/widgets.tsx": "7986a443f25e847bd89bbf342e7afa7819b3ae139d02372a3023f04d93a08a79"
   },
   "looked": {
-   "docs/reviews/tools/img/game-ui-review-11-town.png": "4aaf4f294bead670f1dbbde52231f46c6d67af719fac408e253c529be0eeff5d"
+   "docs/reviews/tools/img/game-ui-review-14-picks.png": "216043b309f7c76f0c4ecc2b737a4f5562ab895de122eb427067bb0a42cc47e2"
   },
-  "recorded": "2026-11-26T22:19:19Z",
-  "verdict": "fail"
+  "recorded": "2026-11-27T00:48:57Z",
+  "verdict": "pass"
  },
  "gates": {
   "by": "Review the item, gates and graph tools (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVEvs2HwqkU45T9ZnEngVZJ1)",
@@ -140,7 +157,7 @@
  },
  "pipeline": {
   "by": "Review the pipeline and records tools (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVBeyJctbp5hEXeeV5x3LL1c)",
-  "file": "docs/reviews/tools/pipeline-review-11.md",
+  "file": "docs/reviews/tools/pipeline-review-21.md",
   "files": {
    ".claude/settings.json": "533903b4081769b938429233bec05c1b6b39403137310a473383dee73729ba97",
    ".github/workflows/verify.yml": "45e09c482301faf903b0356ad33bc0608b77a15473656e51ee2b03225423913e",
@@ -151,29 +168,40 @@
    "procedure/githooks/pre-merge-commit": "aed2bbc8032d04b1c3e318bdc87dc30930b04f1666b5f12a6335ea5fc3ede50e",
    "procedure/githooks/pre-push": "3aa5c984a707cc3f6bf09ed683f839dab9156ac5f6645d558170c0fe82883137",
    "procedure/hooks/git_gate.py": "3485775e5b30375a00bc2c886ecb092bb323096e962b7ed7839b9f421417d2d4",
-   "procedure/hooks/protect.py": "b03db16d88430132073862386b188c6882bbdcfb12d3dbd9f6da56113eba46d2",
-   "procedure/pipeline.py": "2285017093a7e55828783c87921e3453313b7bc24867bf1903b9c3d83f84ce6b",
+   "procedure/hooks/protect.py": "1419556c49562bfd5ad3a33906a235d1113df96b41906d62d554ee9f171b91ac",
+   "procedure/pipeline.py": "423fbebc645170eb69fb88783dbaaca8ce3ce7afe203e29dd4c206ace0dd2b63",
    "procedure/pipelines.json": "76a4ec31b1cf8faa5f662016520f26f999c48f7767ae4c92129982e5ea28f2e2",
+   "procedure/resume.py": "61604ca82f0de2c574aad5906a999fd24ff6c84ee6e22cc479a2b50257d594d8",
    "procedure/tests/test_git_gate.py": "df24ca8f5b057bda7ead6c84beb05f7c2406edf9bcc2278c9b358996919c2ad8",
-   "procedure/tests/test_pipeline.py": "76bffe8eae446dc7f5b1206052b4bc0ea5df1cb7e8b01b3701a0d557b96cfd5f",
-   "procedure/tests/test_protect.py": "75a7222399f0c237fb2e911577dc7b9fd2e67dc34bb494bf83a13fec09dd740b",
-   "procedure/verify.py": "b21a63f2a3e820c4dc4a86316e777af1eda7f1bd19449456ff909d50e98bca5a"
+   "procedure/tests/test_pipeline.py": "db67118d02a451b8c96c22be0193f50e2f8b6783fadf386f0ed92a2c2afb036b",
+   "procedure/tests/test_protect.py": "da861ecdb2001c1bd3f8df8012b10aa0149b4a625e5650e371712d9ab1838fce",
+   "procedure/verify.py": "36ac698ba1e17efc1fc74356b728f5410fb971050354e9299f36ba97fd10f4b3"
   },
-  "recorded": "2026-11-26T20:23:50Z",
+  "recorded": "2026-11-30T01:03:35Z",
   "verdict": "pass"
  },
  "procedure-p": {
   "by": "Review the pipeline and records tools (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVBeyJctbp5hEXeeV5x3LL1c)",
-  "file": "docs/reviews/tools/procedure-p-review-6.md",
+  "file": "docs/reviews/tools/procedure-p-review-10.md",
   "files": {
-   "procedure/check.py": "5914c92cd680ace3fc2d3ebb5335c28d384bd81e001c224313ee45c57168cd02",
-   "procedure/construct.py": "6c45638240240be0dcdda0d33fb02e4262ac85f715dd8420f3db5d843ce61ecd",
+   "procedure/check.py": "f8dcde5bdaed12bfdf1656551382c6ea9fe77c166d6ca81b7911f762d87a4d24",
+   "procedure/construct.py": "93cc4bbc033e0c78f066d8eb68677fa0357cc4624da103a599ea0363f36ce600",
    "procedure/guard.py": "d960a156f9b6c1d2a5f2da84a02edc8aa07c42c026e049f0c2b292458ee02a58",
-   "procedure/tests/test_check.py": "fe395a7cb6589ef93e9a72e17de1518436337d34a49fbee2964cc2c7904ed1c5",
-   "procedure/tests/test_construct.py": "3aa0cb18659727ff694cc13f2f86a2f6d4d15c14606a915d3f5928b8ead0d9cf",
+   "procedure/tests/test_check.py": "08b218cd5310a8fc789ffd7ace952d066fd481104ad9fedfe3224244b1903de4",
+   "procedure/tests/test_construct.py": "22f5168099fb2f70e5b17e60192ce65641a290aa7a6b381f98e863723170c774",
    "procedure/tests/test_guard.py": "a7d4d785f54552eaa43802d98a1fff71f04bc47881b0973326100262c08314b3"
   },
-  "recorded": "2026-11-26T22:20:06Z",
+  "recorded": "2026-11-30T01:54:24Z",
+  "verdict": "pass"
+ },
+ "reference-path": {
+  "by": "Review the pipeline and records tools (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVBeyJctbp5hEXeeV5x3LL1c)",
+  "file": "docs/reviews/tools/reference-path-review-3.md",
+  "files": {
+   "game/tools/reference_path.test.ts": "28213e92a574cf277907ffa31b904581d2b521f3600aeef2ef74b1f21be34bd4",
+   "game/tools/reference_path.ts": "6e3290cbcd539c24a222e720835fd308104b8f3ef2b494e241033ba45fe297e6"
+  },
+  "recorded": "2026-11-29T23:26:20Z",
   "verdict": "pass"
  },
  "research-certificates": {

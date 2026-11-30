@@ -28,19 +28,29 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { compileItem, type TemplateKit } from "../src/engine/compile";
 import { sentences } from "../src/engine/gates";
+import { indexSource } from "./index_source";
 import type { BankProblem, Role, Translation } from "../src/engine/types";
 
 const ROOT = resolve(new URL("..", import.meta.url).pathname, "..");
-const subject = process.argv[2];
-if (!subject) { console.error("usage: compile_items.ts <subject>"); process.exit(2); }
+// a preview (decision "Compiled items are previewed by the game's renderer") compiles one family into a
+// given file, --family <id> --out <items.json>, from the record in procedure/ (in pipeline.py preview's
+// scratch copy, the family's own record); the pipeline stage passes neither
+const [subject, ...flags] = process.argv.slice(2);
+const flag = (name: string) => { const i = flags.indexOf(`--${name}`); return i < 0 ? undefined : resolve(flags[i + 1] ?? ""); };
+const onlyFamily = flags.includes("--family") ? flags[flags.indexOf("--family") + 1] : undefined;
+const outFile = flag("out");
+if (!subject || (onlyFamily === undefined) !== (outFile === undefined)) {
+  console.error("usage: compile_items.ts <subject> [--family <id> --out <items.json>]"); process.exit(2);
+}
 const PROC = join(ROOT, "content", subject, "procedure");
 const OUT = join(ROOT, "interfaces", "src", subject);
 const KIT = join(ROOT, "interfaces", "src", "kits", subject, "index.ts");
 const refuse = (msg: string): never => { console.error(`compile_items ${subject}: ${msg}`); process.exit(1); };
 
-if (!existsSync(join(PROC, "translation.json"))) refuse("no translation record (procedure/translation.json): run the translate stages first (§7.18 rule 14)");
+const TR = join(PROC, "translation.json");
+if (!existsSync(TR)) refuse("no translation record (procedure/translation.json): run the translate stages first (§7.18 rule 14)");
 if (!existsSync(KIT)) refuse(`no template kit at ${KIT.slice(ROOT.length + 1)}: the subject's thread writes it (each published template's responses at a step, resolution of problem 38 §3)`);
-const tr: Translation = JSON.parse(readFileSync(join(PROC, "translation.json"), "utf8"));
+const tr: Translation = JSON.parse(readFileSync(TR, "utf8"));
 const families: { id: string; requested?: string }[] = JSON.parse(readFileSync(join(PROC, "domain", "families.json"), "utf8"));
 const goal = new Map(families.map((f) => [f.id, f.requested]));
 // B = G and each production's registered role, from productions.py through procedure/construct.py
@@ -53,7 +63,8 @@ const kit: TemplateKit = (await import(pathToFileURL(KIT).href)).KIT;
 if (!kit?.responses || !kit.givenCarrier || !kit.productCarrier) refuse(`${KIT.slice(ROOT.length + 1)} exports no KIT with responses(), givenCarrier() and productCarrier() (§7.18 rules 7-10)`);
 
 const bank: BankProblem[] = readdirSync(join(PROC, "bank")).filter((n) => n.endsWith(".json")).sort()
-  .map((n) => JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")));
+  .map((n) => JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")) as BankProblem).filter((q) => !onlyFamily || q.family === onlyFamily);
+if (onlyFamily && !bank.length) refuse(`no bank problem of family ${onlyFamily}`);
 
 // a chart family's products are placed by the subject's one placing function (theory/79 §1), the one
 // its certify stage counts the chart with: procedure/tools/chart.py place_of(steps) -> {step id:
@@ -140,10 +151,10 @@ for (const t of used) if ((conv.laws?.[t] as { drop?: unknown } | undefined)?.dr
   refusals.push(`field template ${t} has no parse in the translation record (conventions.field_templates)`);
 const fields = Object.fromEntries(used.filter((t) => conv.field_templates?.[t]?.parse).map((t) => [t, { parse: conv.field_templates![t].parse! }]));
 // the chart's place labels belong to the declared chart template (note 79 §3): the chart-field's
-const places = conv.field_templates?.["chart-field"]?.places;
-if (chartFamilies.size && Object.values(items).some((it) => (it as { layout_id: string }).layout_id === "chart") && !places?.length)
+const placeLabels = conv.field_templates?.["chart-field"]?.places;
+if (chartFamilies.size && Object.values(items).some((it) => (it as { layout_id: string }).layout_id === "chart") && !placeLabels?.length)
   refusals.push("a family is laid out on the chart, but the record declares no place labels for it (conventions.field_templates[\"chart-field\"].places, lowest place first; note 79 §3)");
-const instrument = { laws: Object.fromEntries(used.map((t) => [t, conv.laws?.[t]])), boards, fields, ...(places ? { places } : {}) };
+const instrument = { laws: Object.fromEntries(used.map((t) => [t, conv.laws?.[t]])), boards, fields, ...(placeLabels ? { places: placeLabels } : {}) };
 
 if (refusals.length) {
   console.error(`compile_items ${subject}: ${refusals.length} of ${bank.length} problems do not compile; nothing written. Fix the inputs (note 56 §6):`);
@@ -151,34 +162,10 @@ if (refusals.length) {
   process.exit(1);
 }
 
-mkdirSync(OUT, { recursive: true });
+mkdirSync(outFile ? join(outFile, "..") : OUT, { recursive: true });
 // one item per line: compact, and a change to one item is a one-line diff
-writeFileSync(join(OUT, "items.json"), `{"schema": "compiled-items/1", "subject": ${JSON.stringify(subject)}, "instrument": ${JSON.stringify(instrument)}, "items": {\n${Object.entries(items).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}}\n`);
-writeFileSync(join(OUT, "index.ts"), `// Generated by interfaces/scripts/compile_items.ts (the ${subject} pipeline's interfaces stage). Do not edit.
-// Every item is made by compileItem (interfaces/src/engine/compile.ts) from items.json and the kit.
-import { compileItem, mergeCatalogs, type CState } from "../engine/compile";
-import type { Instrument } from "../render/ItemView";
-import type { Catalog } from "../engine/session";
-import type { Item, Role } from "../engine/types";
-import { KIT } from "../kits/${subject}/index";
-import data from "./items.json";
+writeFileSync(outFile ?? join(OUT, "items.json"), `{"schema": "compiled-items/1", "subject": ${JSON.stringify(subject)}, "instrument": ${JSON.stringify(instrument)}, "items": {\n${Object.entries(items).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}}\n`);
+if (outFile) { console.log(`compile_items ${subject}: ${bank.length} items of ${onlyFamily} compiled into ${outFile}`); process.exit(0); }
+writeFileSync(join(OUT, "index.ts"), indexSource(subject));
 
-type Fam = NonNullable<Parameters<typeof compileItem>[1]["families"]>[string];
-type Rec = { problem: Parameters<typeof compileItem>[0]; prompt: string; base: string[]; roles: Record<string, Role>; types: Parameters<typeof compileItem>[1]["types"]; layout_id: string; carriers: string[];
-  chart?: Fam["chart"]; rows?: Fam["rows"]; tray?: Fam["tray"]; places?: Record<string, [number, string, number]>[] };
-export const ITEMS: Record<string, Item<CState>> = {};
-/** Each item's own compiled catalog (the gates stage runs these and the merged one). */
-export const CATALOGS: Record<string, Catalog<CState>> = {};
-for (const [id, r] of Object.entries(data.items as unknown as Record<string, Rec>)) {
-  const tr = { types: r.types, conventions: { carriers: r.carriers }, families: { [r.problem.family]: { layout_id: r.layout_id, chart: r.chart, rows: r.rows, tray: r.tray } } };
-  const place = r.places ? (at: { trace: number; id: string }) => r.places![at.trace]?.[at.id] : undefined;
-  const c = compileItem(r.problem, tr, KIT, { prompt: r.prompt, base: new Set(r.base), roles: r.roles, place });
-  ITEMS[id] = c.item;
-  CATALOGS[id] = c.catalog;
-}
-/** The one catalog the game runs every item against (game/src/content/load.ts reads CATALOG). */
-export const CATALOG: Catalog<CState> = mergeCatalogs(CATALOGS);
-/** What the renderer draws each template with (src/render/ItemView.tsx): the record's laws, boards, fields and place labels. */
-export const INSTRUMENT = data.instrument as unknown as Instrument;
-`);
 console.log(`compile_items ${subject}: ${bank.length} items compiled into interfaces/src/${subject}/`);

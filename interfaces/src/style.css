@@ -164,3 +164,24 @@ main { max-width: 1040px; }
 .tile { min-width: 44px; min-height: 44px; font-size: 20px; border-radius: 6px; border: 1px solid var(--grid); background: var(--panel); cursor: grab; }
 .tile.on { outline: 2px solid var(--accent); }
 .chart th { font-size: 12px; font-weight: 500; color: var(--muted); padding-bottom: 2px; }
+.chart td input.cell { width: 44px; height: 44px; box-sizing: border-box; text-align: center; font-size: 22px; border: 2px solid var(--accent); border-radius: 6px; }
+/* Book I's figure (TRANSLATE.md §5): lines and circles under the points, each a carrier with a 44 px hit area */
+.figure { display: block; margin: 0 auto; max-width: 100%; height: auto; background: var(--panel); border: 1px solid var(--grid); border-radius: 6px; touch-action: none; }
+.figure line, .figure circle { stroke: var(--ink, currentColor); stroke-width: 2; }
+.figure .hit line, .figure .hit circle, .figure circle.hit { stroke: transparent; stroke-width: 44; fill: none; cursor: pointer; }
+.figure circle.hit { fill: transparent; stroke: none; }
+.figure .dot { fill: var(--ink, currentColor); stroke: none; }
+.figure text { font-size: 18px; fill: var(--ink, currentColor); stroke: none; user-select: none; pointer-events: none; }
+.figure .on > line, .figure .on > circle, .figure .fig-point.on .dot { stroke: var(--accent); fill: var(--accent); }
+.figure .fig-line.on > line, .figure .fig-circle.on > circle { fill: none; stroke-width: 4; }
+/* the ordered operand group (TRANSLATE.md §1): its entries in order, a click removes one */
+.strip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 52px; padding: 4px 8px; border: 1px dashed var(--chip-edge); border-radius: 6px; cursor: grab; }
+.strip .entry { min-width: 44px; min-height: 44px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent-soft); font-size: 16px; }
+.strip .hint { color: var(--muted, inherit); font-size: 14px; }
+.palette { display: flex; flex-wrap: wrap; gap: 6px; }
+/* the record's canvas where an item has a figure (Book I, TRANSLATE.md §1): 1,280 × 720, the figure in
+   a 640 px column with the group and the trays, the cards and the palette beside it, scrolling */
+.item-view.canvas { grid-template-columns: 640px minmax(0, 1fr); align-items: start; max-width: 1280px; }
+.item-view.canvas .side { display: grid; gap: 12px; position: sticky; top: 0; }
+.item-view.canvas .cards { display: grid; gap: 12px; max-height: 720px; overflow-y: auto; align-content: start; }
+.item-view.canvas .cards .carrier { text-align: left; }

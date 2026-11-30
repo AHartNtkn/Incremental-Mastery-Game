@@ -174,6 +174,9 @@ export interface Item<S> {
   promptFor?(seed: number): string;
   /** Everything visible in state s (G12, G13). Computed from the state only: never from a checker. */
   display?(s: S): Carrier[];
+  /** The words a carrier of a template shows for a value, from the subject's kit (compile.ts
+   *  TemplateKit.face); absent or undefined: the value shown plainly. */
+  face?(carrier: string, value: unknown): string | undefined;
   /** The item's fixed layout beyond its carriers (theory/79 §2): the chart and the digit tray. */
   layout?: { chart?: ChartLayout; tray?: string[] };
   /** The chart cell a commit key's product goes to: public, since each cell is bound to one product. */

@@ -5,9 +5,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.scripts.json",
     "test": "vitest run",
     "compile": "node --max-old-space-size=8000 --import tsx scripts/compile_items.ts",
+    "preview": "node --import tsx scripts/preview.ts",
     "gates": "node --max-old-space-size=8000 --import tsx scripts/run_gates.ts",
     "gates:subject": "node --max-old-space-size=8000 --import tsx scripts/run_gates.ts"
   },

@@ -1,0 +1,149 @@
+// The reference path of note 88 §4, by note 90's Rule R: the planner simulator's class run.
+//
+//   npx tsx tools/reference_path.ts <dag.json>      (writes the path as JSON on stdout)
+//
+// The member (note 90 §§1-2, as amended after review 1): a session at every daily return (note 11 δ₋ = 1),
+// at the start of each lattice day, every task passed on its first attempt, playing the game's own loop:
+// advance (which plans the day with planDay at assumedBudget and daySeed) and then completeToday, the
+// all-pass follower the game's research forecast uses (collect the ripe inspiration, do the day's research,
+// build the planned lessons while the store pays for them). The lesson's price in inspiration can hold a
+// lesson back; a held member is slower, and the run keeps it as it is. The run refuses a day that builds
+// more than note 11's λ₊·δ₋ = 1 lesson, and a day with a lesson open for which the planner plans none.
+//
+// The start day (note 90 §3): the planner reads the calendar through daySeed and the rotation phase, so
+// the run plays every start residue modulo Q, the lcm of daySeed's period and every rotation period that
+// occurs, and takes the envelope: each building at the latest return any start builds its j-th building,
+// and the pointwise least m̄ and L.
+//
+// Nothing here is a chosen number. Every rule it applies is the game's function that implements it:
+// normalize, Model, newGame, advance, completeToday, meanLessonMin, courseSchedule, rotationPeriod,
+// daySeed, DAY_MS, amplifierDays. The clock is the run's: the time zone is UTC and each return is at a
+// lattice day's start, so the lattice day is the calendar day (residual, note 90 §5).
+
+process.env.TZ = "UTC";
+
+import { readFileSync } from "node:fs";
+import { Model } from "../src/core/planner";
+import { courseSchedule, rotationPeriod } from "../src/core/course-schedule";
+import { DAY_MS, advance, completeToday, daySeed, meanLessonMin, newGame, type GameState } from "../src/core/game";
+import { amplifierDays } from "../src/core/coins";
+import { normalize, type DagFile, type Node } from "../src/content/schema";
+import type { ReferencePath } from "../src/core/coin-schedule";
+
+export class Refusal extends Error {}
+
+/** One start's run: the member's day-by-day record (note 90 §3, before the envelope). */
+export type StartRun = {
+  start: number;
+  /** Node ids in the order built, and the return at which each was built. */
+  order: string[];
+  at: number[];
+  budgets: number[];
+  regimes: string[];
+  /** Returns at which the planned lesson was held back by its price. */
+  held: number[];
+  /** Rotation periods met on this run. */
+  periods: number[];
+  /** Per return j: mean amplifier over [j, j + 1) after that return's tasks, and L on arrival. */
+  mbar: number[];
+  L: number[];
+};
+
+/** Play the member from calendar day `start`, through the return after its last lesson, or through return
+ *  `until` − 1 if that is later (so that every start is read on the same returns). */
+export function runFrom(nodes: Node[], m: Model, subject: string, start: number, until = 0): StartRun {
+  const realNow = Date.now;
+  let clock = start * DAY_MS;
+  Date.now = () => clock;
+  try {
+    let g: GameState = newGame(subject, meanLessonMin(nodes));
+    const run: StartRun = { start, order: [], at: [], budgets: [], regimes: [], held: [], periods: [], mbar: [], L: [] };
+    let end = Infinity;
+    for (let j = 0; j < Math.max(end, until); j++) {
+      clock = (start + j) * DAY_MS;
+      const t = start + j;
+      g = advance(g, nodes, m);
+      const day = g.day!;
+      const open = nodes.some((n) => g.sites[n.id] !== "built");
+      const schedule = courseSchedule(m, day.budget);
+      if (schedule.regime === "rotate" && !run.periods.includes(rotationPeriod(schedule))) run.periods.push(rotationPeriod(schedule));
+      if (open && day.lessonSlots === 0)
+        throw new Refusal(`start ${start}, return ${j}: a lesson is open but the planner plans none at the game's budget ${day.budget} min (regime ${schedule.regime}), slower than note 11's class allows for (note 90 §2)`);
+      run.budgets.push(day.budget);
+      run.regimes.push(schedule.regime);
+      run.L.push(g.coins.L);
+      const before = new Set(nodes.filter((n) => g.sites[n.id] === "built").map((n) => n.id));
+      g = completeToday(g, nodes);
+      const now = nodes.filter((n) => g.sites[n.id] === "built" && !before.has(n.id));
+      if (now.length > 1) throw new Refusal(`start ${start}, return ${j}: ${now.length} lessons built, more than note 11's λ₊·δ₋ = 1`);
+      if (open && !now.length) run.held.push(j);
+      for (const n of now) { run.order.push(n.id); run.at.push(j); }
+      const ids = nodes.filter((n) => g.sites[n.id] === "built");
+      run.mbar.push(ids.length ? ids.reduce((s, n) => s + amplifierDays(g.mem, n.unit, t, t + 1), 0) / ids.length : 0);
+      // The return after the last lesson is t_c + δ₋, the path's last (note 88 §4a).
+      if (end === Infinity && !nodes.some((n) => g.sites[n.id] !== "built")) end = j + 2;
+    }
+    return run;
+  } finally {
+    Date.now = realNow;
+  }
+}
+
+const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+const lcm = (a: number, b: number) => (a / gcd(a, b)) * b;
+
+/** daySeed's least period p in whole days, checked over [0, 2p + span), the days a run reads from a start residue
+ *  (note 90 §3; that it holds for every calendar day is daySeed's closed form, a residual). */
+export function seedPeriod(span: number): number {
+  for (let p = 1; ; p++) {
+    let ok = true;
+    for (let t = 0; ok && t < 2 * p + span; t++) ok = daySeed(t + p) === daySeed(t);
+    if (ok) return p;
+  }
+}
+
+export type ReferenceOutput = { about: string; subject: string; Q: number; seedPeriod: number; rotationPeriods: number[]; path: ReferencePath; starts: StartRun[] };
+
+/** Note 90 Rule R: the envelope over every start residue modulo Q. */
+export function referencePath(dag: DagFile): ReferenceOutput {
+  for (const k of ["puzzles", "monuments", "capstone"]) if ((dag as Record<string, unknown>)[k] !== undefined)
+    throw new Refusal(`the DAG declares ${k}, but the content contract does not say which units a puzzle uses, so its opening cannot be read (note 90 §3)`);
+  const nodes = normalize({ dag, catalog: null as never, items: {}, label: dag.subject });
+  const m = new Model(nodes);
+  const runs = new Map<number, StartRun>();
+  const seed = seedPeriod(nodes.length + 1);
+  let Q = seed;
+  for (;;) {
+    for (let s = 0; s < Q; s++) if (!runs.has(s)) runs.set(s, runFrom(nodes, m, dag.subject, s));
+    const next = [...runs.values()].flatMap((r) => r.periods).reduce(lcm, seed);
+    if (next === Q) break;
+    Q = next;
+  }
+  // Read every start on the same returns: through the latest start's t_c + δ₋.
+  const R = Math.max(...[...runs.values()].map((r) => r.mbar.length));
+  const starts = [...runs.values()].filter((r) => r.start < Q).map((r) => (r.mbar.length < R ? runFrom(nodes, m, dag.subject, r.start, R) : r));
+  const path: ReferencePath = {
+    returns: Array.from({ length: R }, (_, j) => ({ mbar: Math.min(...starts.map((r) => r.mbar[j])), L: Math.min(...starts.map((r) => r.L[j])) })),
+    buildings: nodes.map((_, j) => ({ id: String(j + 1), at: Math.max(...starts.map((r) => r.at[j])) })),
+    monuments: [],
+    puzzles: [],
+  };
+  const rotationPeriods = [...new Set(starts.flatMap((r) => r.periods))].sort((a, b) => a - b);
+  return {
+    about: "Written by `python3 procedure/pipeline.py run game reference-path` (game/tools/reference_path.ts, note 90 Rule R); do not edit. `path` is the ReferencePath of game/src/core/coin-schedule.ts: the envelope over every start residue of the fastest member playing the game's loop (each building at the latest return any start builds its j-th, the least m̄ and L at each return); buildings carry their order of building as ids. `starts` are the per-start runs it is taken over.",
+    subject: dag.subject, Q, seedPeriod: seed, rotationPeriods, path, starts,
+  };
+}
+
+if (process.argv[1] && process.argv[1].endsWith("reference_path.ts")) {
+  const file = process.argv[2];
+  if (!file) { console.error("usage: npx tsx tools/reference_path.ts <dag.json>"); process.exit(2); }
+  // normalize warns about items with no module yet; that is the game's concern, not the path's.
+  console.warn = () => {};
+  try {
+    process.stdout.write(JSON.stringify(referencePath(JSON.parse(readFileSync(file, "utf8")) as DagFile), null, 1) + "\n");
+  } catch (e) {
+    if (e instanceof Refusal) { console.error(`refused: ${e.message}`); process.exit(1); }
+    throw e;
+  }
+}

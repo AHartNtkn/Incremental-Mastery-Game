@@ -21,6 +21,17 @@ is a pointer to it.
    it as a research question and work toward an objective answer. Do not
    ask Anthony to rule on it; he has no special authority on what the
    right answer is. Never ask him for permission to do the right thing.
+   **A decision or ambiguity that a well-defined question can clear up
+   goes to the outside researchers** as an open-problem note built by
+   `procedure/ask.py` (decision 2026-11-30 "A question a well-defined
+   question can settle goes to the researchers"): not to Anthony, not to
+   improvisation. Claude orchestrates that research: decompose the
+   question into the decisions it rests on, measure the inputs, derive
+   what can be derived (A4), send the rest as asks, apply each answer by
+   its outcome table, and send follow-ups until the decision is taken. A
+   question that spans many decisions is run as a program with an index
+   note (as [note 92](docs/theory/92-coordination-research-program-resolution.md)
+   does for how content work is coordinated).
    See [How to settle an open question](#how-to-settle-an-open-question).
 3. **Done means the governing procedure produced the work** and the work
    was checked against the governing documents. Passing your own checks is
@@ -37,6 +48,10 @@ is a pointer to it.
    rules of note 15 §7.18 (from the
    [resolution of problem 38](docs/theory/38-hands-on-task-resolution.md)).
    Which steps are typed is decided there by evidence, never declared.
+   A look that finds a step's template wrong prompts a reading of the
+   family's source for the step's assessed act, and only a stated act
+   changes the selection
+   ([note 86](docs/theory/86-menu-exclusions-judged-rendered-resolution.md)).
 6. **The worked solution comes first.** The stored trace (every step a
    learner takes, with inputs, rule, result and reason) is the primary
    artefact. Interfaces are derived from it, never the reverse. An
@@ -121,7 +136,11 @@ is a pointer to it.
     `python3 procedure/pipeline.py bless <file> --because '<heading>'`:
     a procedure file needs a `decisions.md` entry added in the same
     commit, whose entry names the file on its **Licenses:** line
-    (`decide.py add --licenses`). Git hooks in `procedure/githooks`
+    (`decide.py add --licenses`), unless the change only brings the file
+    into line with the text of an existing entry that already licenses it,
+    which it may then cite (decision 2026-11-26 "A blessing may cite the
+    existing decision whose text the change implements", note 87 R3; the
+    verifier asks for a new entry until the pipeline builder lands it). Git hooks in `procedure/githooks`
     (installed by any procedure tool) refuse a commit or merge whose
     staged tree HEAD's `procedure/verify.py` rejects, and a push that the
     remote's verifier rejects; the edit guard (`.claude/settings.json`)
@@ -133,13 +152,14 @@ is a pointer to it.
     changing a stage, tool, constructor, check, gate, the guard, the
     verifier, a rule here or the research-ask construction, read
     workflow-correction.md and follow its eight steps: measure the defect
-    first, implement a governing rule, take the tool in
-    [`procedure/owners.json`](procedure/owners.json) (one builder thread
-    per tool at a time, a different thread reviews), make one object both
+    first, implement a governing rule, change the tool (any thread may:
+    run its tests and tell its last builder in
+    [`procedure/owners.json`](procedure/owners.json) if that thread is
+    active; a different thread reviews; decision 2026-11-30 "Any thread
+    may change a tool (note 92 C4)"), make one object both
     guide and refuse, put the tool on the path and migrate the work in
     flight, state what it cannot enforce, and grade the change later in
-    `docs/reviews/workflow-changes.md`. Never change a tool another thread
-    builds.
+    `docs/reviews/workflow-changes.md`.
 15. **No backwards compatibility** (2026-11-26, Anthony's standing rule,
     until the game is more or less final). A mechanic change assumes every
     town is deleted and play starts from scratch. Never write save
@@ -170,11 +190,11 @@ and "Superseded" banners mark what no longer applies; follow the pointer.
 | Build a teaching interface or skill module | [Note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md) (the `interfaces` stage); [note 56](docs/theory/56-correct-by-construction-resolution.md) §4 (items are compiled, `interfaces/src/engine/compile.ts`); note 15 §7.16 rules 4–6, 13; [brainstorm 08](docs/brainstorm/08-building-teaching-interfaces.md) §§2–5 as amended by its banner; [brainstorm 07](docs/brainstorm/07-composing-skill-interfaces.md); note 25 (adopted in decisions 2026-11-24); [`interfaces/README.md`](interfaces/README.md) | — |
 | Turn sampled problems into game tasks | Decision "problems are hands-on tasks"; note 15 §7.18 (rules from the [resolution of problem 38](docs/theory/38-hands-on-task-resolution.md), which holds the exact tests); `procedure/README.md` step 5 | — |
 | Scheduler, memory model, lesson offers | Notes 01, 09, 10, 46 (objective), 47 (lesson offer) and the resolutions of 41 (value), 42 (pass rules) and 44 (durations); decision "The scheduler is derived"; [`game/src/core/`](game/src/core/) | [48](docs/theory/48-bias-terminal-value-resolution.md) governs the singleton. [49](docs/theory/49-planner-certificates-and-quitting-resolution.md) gives the high-budget continuation, low-budget maintenance rule, day-log guarantees and class-wide quitting result. 49 is answered (decision 2026-11-26 "Problem 49 answered"): above the hold budget the planner scores leaves with the certified prefix midpoint, with no discount there (implemented in `game/src/core/prefix.ts`). Below it, when every lesson fits, [note 75](docs/theory/75-planner-objective-below-hold-resolution.md) governs: rollouts are scored undiscounted with the basket rule's relative value at the leaf (implemented in `game/src/core/relative-value.ts`; the day log stays on the gain bound until a certified error for that value exists). The discount stays provisional only below B_lesson. Attainment of the maximum bias is open and decides nothing. |
-| Economy and pacing | Notes 11–14; decisions on income, completion, failed lessons; notes 76 and 82 for the second currency | Note 14's ungameable-pacing question (unposed until a playtest), and with it note 82's β and L-threshold spacing (incentive to build up against time at a ceiling; no stated objective weighs them, so they are playtest stopgaps) |
+| Economy and pacing | Notes 11–14; decisions on income, completion, failed lessons; notes 76, 82 and 85 for the second currency (note 85's Rules S, B, M and k*, decision 2026-11-26 "Coin levels per building, priced on the reference path, and puzzle bonuses summed") | Note 14's ungameable-pacing question (unposed until a playtest). [Note 88](docs/theory/88-puzzle-budget-and-monument-sizes-resolution.md) §4 computes the puzzle budget and k from Anthony's 2026-11-27 rules (decision 2026-11-27 "Coin budget and level factor from the completion, leave-one-out and balance rules"; δ₊ = 7 days sourced from him); twelve levels per building are content and their spacing d is computed (§4b); monuments hold one puzzle each and cost the reference's base coins over the return after their opening, more than a level and at most one session's earnings for players whose puzzle bonus makes up their level lag (non-puzzlers need about 1.3 sessions; §4c Rule M″, Anthony 01:09); open: the tail's length if content makes the rules infeasible (§4a); never typed as stand-ins. Every other coin value is computed from the reference path, which [note 90](docs/theory/90-reference-path-member-resolution.md) Rule R defines and the stage `game/reference-path` writes |
 | What the player sees, any player-facing text | [`docs/vision/gameplay-in-anthonys-words.md`](docs/vision/gameplay-in-anthonys-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/principles.md`](docs/principles.md) | — |
 | Game prototype code | [`game/README.md`](game/README.md) (its "choices made here" are labelled stopgaps, not derivations) plus the rows above | — |
 | Write a research ask (an open problem for the researchers) | [`docs/research-asks.md`](docs/research-asks.md) (the construction A1–A9, the note's sections, what it guarantees), built with `procedure/ask.py` (note 66 §5); decisions "Research asks are about procedure only", "Research questions go straight into the docs" and "Research asks are constructed, not checked" | — |
-| Change the workflow (a stage, tool, constructor, check, gate, guard, rule, or the ask construction) | [`docs/workflow-correction.md`](docs/workflow-correction.md) (W1–W11 and the procedure); [`procedure/owners.json`](procedure/owners.json) (who builds and who reviews each tool); [note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md); [note 56](docs/theory/56-correct-by-construction-resolution.md) §§3, 6 | — |
+| Change the workflow (a stage, tool, constructor, check, gate, guard, rule, or the ask construction) | [`docs/workflow-correction.md`](docs/workflow-correction.md) (W1–W11 and the procedure); [`procedure/owners.json`](procedure/owners.json) (each tool's files, last builder and reviewer; any thread may change a tool); [note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md); [note 56](docs/theory/56-correct-by-construction-resolution.md) §§3, 6 | — |
 | Review someone else's work | The rows above for that work; brainstorm 08 §5 (reviewer brief) | — |
 
 The full map of theory notes, with each one's status and what it governs,
@@ -196,8 +216,12 @@ violating them.
    `python3 procedure/note.py new <slug> --title ... --section ... --governs ...`
    (it takes the next free number and writes the index row), stating the question, works it out from the existing
    results and literature, and gives a rule (notes 39 and 40 are examples).
-   If it needs the outside researchers, write it as an open problem that
-   meets [`docs/research-asks.md`](docs/research-asks.md) instead.
+   If a well-defined question can clear it up, it goes to the outside
+   researchers: build it as an open problem by
+   [`docs/research-asks.md`](docs/research-asks.md) with `procedure/ask.py`
+   (rule 2). Do not settle by your own design what a researcher can
+   settle by a well-defined question; if it rests on several decisions,
+   open a program index note (note 92 is the pattern).
 4. When the note becomes a rule, update its index row and carry it into
    note 15 §7, `procedure/`, or `docs/decisions.md` (`procedure/decide.py
    add`), and into
@@ -236,8 +260,9 @@ declared tools made; `--full` rebuilds in a clean export and compares.
 
 ## Status of the work (keep this current)
 
-The generated block at the end of this section is the state of every
-pipeline and tool; the prose above it is kept by hand.
+The state of every pipeline and tool is generated in
+[`docs/status.md`](docs/status.md) (`python3 procedure/pipeline.py status`
+prints it; note 87 R6); the prose below is kept by hand.
 
 - **Grade 4:** the earlier DAG was deleted on 2026-11-25 for skipping
   procedure P. The restart has its domain plan (`content/grade4/DOMAIN.md`);
@@ -257,37 +282,6 @@ pipeline and tool; the prose above it is kept by hand.
   (note 66 §6).
 - **Research:** resolutions for problems 38 and 41–44 are in the
   [theory index](docs/theory/README.md).
-
-<!-- status:begin: generated by `python3 procedure/pipeline.py status --write-claude`; do not edit -->
-
-Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
-
-- **euclid-book1:** · sample, ✓ trace, ✓ split-anchor, ✓ check, ✱ sweep, · translate, · interfaces, · dag. Reviews: trace-review: covers the current outputs.
-- **game:** ✓ constants, ✓ literals. Reviews: constants-review: covers the current outputs.
-- **grade4:** · sample, ✓ trace, ✓ check, ✓ types, ✓ certify, ○ record, ○ check-translate, ○ interfaces, ○ gates, ○ durations, ○ dag. Reviews: trace-review: none recorded; translation-review: none recorded; item-review: none recorded.
-- **research:** ✓ 49-course-bounds, ✓ exponential, ✓ euclid-line-riders, ✓ fsrs, ✓ fsrs-average-gain, ✓ fsrs-average-gain-upper, ✓ fsrs-average-secants, ✓ fsrs-gain-comparison, ✓ fsrs-high-price, ✓ fsrs-stability-band, ✓ fsrs-stopped-comparison.
-
-Tools (procedure/owners.json):
-
-- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-11.md): ['procedure/pipeline.py', 'procedure/tests/test_pipeline.py'].
-- `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `theory-notes`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `procedure-p`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `grade4-tools`: partial; builder assigned, reviewer none; no review recorded.
-- `book1-tools`: partial; builder assigned, reviewer none; no review recorded.
-- `book1-translate`: missing; builder assigned, reviewer assigned; no review recorded.
-- `item-compiler`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-3.md).
-- `session`: partial; builder assigned, reviewer none; no review recorded.
-- `gates`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-3.md).
-- `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-review-3.md).
-- `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-and-durations-review-1.md).
-- `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-ui`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/game-ui-review-11.md).
-- `game`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/game-review-15.md).
-
-<!-- status:end -->
 
 ## Repo conventions
 

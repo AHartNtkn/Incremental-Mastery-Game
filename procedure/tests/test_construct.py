@@ -1,6 +1,7 @@
 """The constructions of procedure/construct.py: each refuses what its rule forbids and produces what
 its rule determines. Run: python3 -m unittest discover procedure/tests"""
-import itertools, json, pathlib, shutil, sys, tempfile, unittest
+import itertools
+import random, json, pathlib, shutil, sys, tempfile, unittest
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
@@ -216,6 +217,73 @@ class Supports(unittest.TestCase):
         self.assertEqual([c["box"]["n"] for c in construct.cells_from_cuts(fam, {"n": [2, 5]})], [[1, 1], [2, 4], [5, None]])
         with self.assertRaises(ConstructionError):
             construct.cells_from_cuts({"id": "v", "params": {"n": {"range": [None, 9]}}}, {})
+
+
+class RealSupports(unittest.TestCase):
+    """A real range is the reals in [lo, hi]: cells are half-open boxes, never integer intervals
+    (Book I's [0.0, 1.0] coordinates were read as {0, 1})."""
+    fam = {"id": "r", "params": {"x": {"range": [0.0, 1.0], "real": True}, "t": {"range": [0, 360], "real": True},
+                                 "n": {"range": [1, 3]}}}
+
+    def test_domain(self):
+        dom = construct.param_domain(self.fam)
+        self.assertEqual(dom["x"], construct.RealInterval(0.0, 1.0))
+        self.assertEqual(dom["t"], construct.RealInterval(0, 360))
+        self.assertEqual(dom["n"], [1, 2, 3])
+        with self.assertRaises(ConstructionError):
+            construct.enumerated_support(self.fam)
+
+    def test_unmarked_noninteger_range_refused(self):
+        for bad in ([0.0, 1.0], [1, 84.26], [0.5, 2]):
+            with self.assertRaises(ConstructionError):
+                construct.param_domain({"id": "b", "params": {"x": {"range": bad}}})
+        with self.assertRaises(ConstructionError):
+            construct.param_domain({"id": "b", "params": {"x": {"range": [0, 1], "real": "yes"}}})
+        with self.assertRaises(ConstructionError):
+            construct.param_domain({"id": "b", "params": {"x": {"range": [2, 1], "real": True}}})
+
+    def test_cells_partition_reals(self):
+        cells = construct.cells_from_cuts(self.fam, {"x": [0.25, 0.5], "t": [180], "n": [2]})
+        self.assertEqual(len(cells), 3 * 2 * 2)
+        def inside(c, th):
+            opn = set(c.get("upper_open", []))
+            return all(c["box"][k][0] <= v and (v < c["box"][k][1] if k in opn else v <= c["box"][k][1]) for k, v in th.items())
+        rnd = random.Random(7)
+        pts = [{"x": x, "t": t, "n": n} for x in (0.0, 0.25, 0.4999, 0.5, 1.0) for t in (0, 179.9, 180, 360) for n in (1, 2, 3)]
+        pts += [{"x": rnd.random(), "t": rnd.uniform(0, 360), "n": rnd.randint(1, 3)} for _ in range(500)]
+        for th in pts:
+            self.assertEqual(sum(inside(c, th) for c in cells), 1, th)
+        for c in cells:
+            self.assertTrue(inside(c, c["representative"]), c)
+            self.assertEqual(set(c.get("upper_open", [])) - {"x", "t"}, set())
+        uncut = construct.cells_from_cuts(self.fam, {})
+        self.assertEqual(uncut, [{"id": "c1", "box": {"n": [1, 3], "t": [0, 360], "x": [0.0, 1.0]},
+                                  "representative": {"n": 1, "t": 0, "x": 0.0}}])
+
+    def test_bad_real_cuts_refused(self):
+        for bad in ([0.0], [1.0], [-0.5], [0.5, 2.0], [0.6, 0.3], ["0.5"]):
+            with self.assertRaises(ConstructionError, msg=bad):
+                construct.cells_from_cuts(self.fam, {"x": bad})
+
+    def test_integer_cells_unchanged(self):
+        # grade 4's integer ranges keep their closed integer boxes and no upper_open key
+        cells = construct.cells_from_cuts({"id": "i", "params": {"n": {"range": [1, 9]}}}, {"n": [4]})
+        self.assertEqual(cells, [{"id": "c1", "box": {"n": [1, 3]}, "representative": {"n": 1}},
+                                 {"id": "c2", "box": {"n": [4, 9]}, "representative": {"n": 4}}])
+
+
+class FreeCommits(unittest.TestCase):
+    """note 91 rule 1: e is the least over the required commits; a type with none (every commit free) has
+    e null, listed free commits, and never limits the build."""
+    def test_feasibility_and_ranking(self):
+        free = {"mode": "drag", "template": "a", "e": None, "free_commits": ["p:0:s1"], "carrier": None}
+        self.assertTrue(construct._feasible(free))
+        self.assertEqual(construct._e(free), float("inf"))
+        with self.assertRaises(ConstructionError):
+            construct._feasible({"mode": "drag", "template": "a", "e": None, "carrier": None})
+        tys, lays = construct.select({"types": {"r": [free, {"mode": "drag", "template": "b", "e": 0.5, "carrier": None}]},
+                                      "layouts": {"f": [{"id": "L"}]}}, ["r"], ["f"])
+        self.assertEqual(tys["r"], {"mode": "drag", "template": "a", "min_evidence": None, "free_commits": ["p:0:s1"]})
 
 
 class Reproduction(unittest.TestCase):
