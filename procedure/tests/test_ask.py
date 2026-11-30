@@ -292,6 +292,24 @@ class AskTest(unittest.TestCase):
         ask.cmd_review("toy", "B", str(rep), "fail")
         self.assertFalse(ask.readings_pass(ask.load("toy")))
 
+    def test_r8_an_edited_source_voids_the_readings(self):
+        """Ask-builder review 3 F1: a quoted paragraph edited after the readings changes what send writes."""
+        self.build()
+        ask.save("toy", self.d)
+        rep = pathlib.Path(self.tmp.name) / "r.md"; rep.write_text("nothing found\n")
+        for r in "AB":
+            ask.cmd_review("toy", r, str(rep), "pass")
+        self.assertTrue(ask.readings_pass(ask.load("toy")))
+        real = ask.source_text
+        ask.source_text = lambda src: (real(src) or "").replace("phrased so the answer", "worded so the answer")
+        try:
+            self.assertFalse(ask.readings_pass(ask.load("toy")))
+            with self.assertRaises(SystemExit):
+                ask.cmd_send("toy", "Toy", "Asks")
+        finally:
+            ask.source_text = real
+        self.assertTrue(ask.readings_pass(ask.load("toy")))
+
 
 if __name__ == "__main__":
     unittest.main()

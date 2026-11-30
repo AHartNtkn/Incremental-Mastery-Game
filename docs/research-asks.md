@@ -290,7 +290,8 @@ researcher to choose.
 **Read before sending** (note 105 R8). Before `send`, the rendered draft
 gets a review round by two independent readers, as every theory note does,
 and it is sent only when both report nothing. `ask.py review` records each
-reading against a hash of the draft; any later `set` voids it, and `send`
+reading against a hash of the rendered draft, quoted paragraphs included;
+any later `set`, or an edit of a paragraph a row quotes, voids it, and `send`
 refuses without two passing readings by different readers on the current
 draft. The coordinator assigns the readers. Each reader's brief:
 1. **Clarity.** Find two readings of the input sources under which the

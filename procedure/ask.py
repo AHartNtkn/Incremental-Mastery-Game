@@ -535,7 +535,10 @@ def input_text(i):
 
 
 def draft_hash(d):
-    return hashlib.sha256(json.dumps(d["steps"], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+    """A hash of the text the readers read: the rendered note, which holds each quoted row's whole paragraph
+    as its source reads now (R2). A later set, or an edit of a quoted source, changes it and voids the
+    readings (R8). send renders the same text with its number and title in place of 'NN' and the slug."""
+    return hashlib.sha256(render(d).encode()).hexdigest()[:16]
 
 
 def render(d, number=None, title=None):
@@ -661,7 +664,8 @@ def cmd_stop(slug, step, because):
 
 
 def cmd_review(slug, reader, file, verdict):
-    """Record one reading of the rendered draft (R8), against a hash of the draft: any later set voids it."""
+    """Record one reading of the rendered draft (R8), against a hash of its rendered text: any later set, or an
+    edit of a paragraph a row quotes, voids it."""
     d = load(slug)
     missing = [k for k in STEPS if k not in d["steps"]]
     need(not missing, f"a reading is of the whole rendered draft; steps not done: {missing}")
