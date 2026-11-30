@@ -1,9 +1,9 @@
 # 110. Bounding every act at a commit site: undo and the test's cap
 
-**Status:** research (Claude, 2026-11-30); round 2, in review. §3 is
-derived and settles how every bound is built and the test's cap. §4
-leaves one decision open, how undo is bounded, and names the two inputs it
-waits on. Governs: interfaces/src/engine/session.ts (offers at a bound,
+**Status:** research (Claude, 2026-11-30); round 3, in review. §3 is
+derived: how every bound is built, the cap at commit in every mode, a
+finite budget, and the lesson's submission. §4 excludes U0, U1 (in a
+lesson) and U4, and leaves undo open per mode on a learner quantity. Governs: interfaces/src/engine/session.ts (offers at a bound,
 undo, test commits); items.json cap.kept_at_commit, cap.undo,
 cap.tries_per_site. Update this line and the index row when it becomes a
 rule (CLAUDE.md, "How to settle an open question" step 4).
@@ -16,6 +16,15 @@ showed that the reading is not in 68 §5's sources ([review
 showed that the rule's bounds leak in tests and on hand-written items
 (A B1, B B3), and that the acts it declined were themselves unbounded
 (B B2). Nothing of round 1's rule is kept.
+
+**Round 3 patches the named text** (note 103 R2, method (a)), answering
+round 2 ([review 3](../reviews/theory/110-undo-and-test-tries-review-3.md),
+reader A; [review 4](../reviews/theory/110-undo-and-test-tries-review-4.md),
+reader B): 2.5 is quoted from the decision, and §4 runs per mode (A B1,
+B B1); 3b is dropped (B B2); the lesson's submission joins §1 and §3 (B
+B3); U4 is read against note 44 and excluded, so no ask is planned (A B2,
+B B4); the lesson's evidence is restated as an extension, and the 1998
+claim is dropped (A B3).
 
 ## The question
 
@@ -33,6 +42,7 @@ must the session bound, so that every run in every mode is finite (note
 | L3 | the cap on kept commits is checked only at submit | test | `session.ts` `submit`; 68 §1 item 3 |
 | L4 | a hand-written item's step stays offered after an accepted commit, and its budget is `Infinity` | every mode | round 1, reader B B3 (50 accepted commits at one site, in a lesson and in a test) |
 | L5 | an act the session declines, made again | every mode | round 1, reader B B2 (round 1's own declines) |
+| L6 | a lesson's failed submission, made again: `submit` ends only a test, and logs each press | lesson | round 2, reader B B3 (1,000 presses, the item open) |
 
 ## 2. What the texts settle
 
@@ -47,11 +57,19 @@ must the session bound, so that every run in every mode is finite (note
    the third refusal ends the item (68 §5). The unit and the value are
    sourced only for **tries after a refusal with its reason**. 68 §5
    extended them to the guided walk and said so.
-5. **Lessons and tests offer the same moves.** They differ in feedback,
-   worked examples and problem choice, and "never differ in which moves
-   are offered" ([brainstorm
-   07](../brainstorm/07-composing-skill-interfaces.md) §5, adopted by note
-   25).
+5. **Lessons and tests offer the same moves.** The decision 2026-11-24
+   "Interfaces never perform a step that is a skill" (Consequences):
+   "lessons and tests offer the same moves and compute the same things,
+   differing only in feedback after a move". [Brainstorm
+   07](../brainstorm/07-composing-skill-interfaces.md) §5's table has
+   "Moves offered | same | same", and "Submission | names the unmet
+   requirement; retry | pass or fail; one submission". **What "moves"
+   covers.** A move is what a skill module offers (`Session.offers`, the
+   catalog's specs), and gate G2 compares exactly those offers. Submit and
+   undo are not offered moves: the session logs both as `unit: "glue"`.
+   §5's own table makes submission differ by mode. So the decision binds
+   which commits are offered at a state, in every mode, and it does not
+   bind undo or submit. Undo may differ by mode, as submission does.
 6. **The guide.** "Stepping backward is free" (brainstorm 07 §8).
 7. **Marks come from the log** (decision 2026-11-26 "The session log
    marks each act on its actual inputs after a wrong commit in a test").
@@ -70,142 +88,174 @@ because what is offered depends only on counts. The session shows the
 reason ("All N moves are used", "This step is done") without an act.
 Nothing is logged, because nothing is done.
 
-**3b. One standing commit per site, in every mode.** By 2.3, a site holds
-at most one commit that stands, meaning kept and not undone. So the
-session does not offer a commit at a site that holds a standing commit:
+**3b. (Dropped in round 3.)** Round 2 closed each site after a
+standing commit in every mode. Its test clause cited texts that do not say
+it (round 2, reader B B2). It also removed a correction the session allows
+(a slip, then the right commit at the same step, passes within the
+budget), and finiteness does not need it, because 3c stops repeated
+commits at `budget`. Whether a test may re-commit at a site is part of
+the open test question in §4.
 
-- In a lesson, a standing commit is a right one, and compiled items
-  already close the step (`enabled`). Nothing changes for them.
-- In a test, a kept wrong commit now stands at its site, so the step is
-  not offered again (closes L2). That is what "the commit is kept"
-  (brainstorm 07 §5) says. A further commit at the site would be a second
-  response to the same step, which is a retry. A test gives no retry.
-  The steps that consume the wrong product then wait. Theory 79 §2.2
-  means them to run on the wrong product, and the compiled offers cannot
-  do that yet (theory 69 §4 is not compiled). That is the compiler's open
-  gap, and it is not a reason to reopen the site: until the gap closes, a
-  test with a kept wrong commit can still be submitted, and it fails.
-- A hand-written item's site closes after its commit, as a compiled
-  item's does (closes L4's commits). The session builds this from
-  `item.site`, so it holds for every item and is not left to `enabled`
-  (session review 1 S1; note 56).
-
-**3c. The test's cap at commit.** In a test at kept = `budget`, the
-session offers no commit (closes L3). A commit past the cap could only
-fail at submit. Not offering it removes no verdict the player could
-reach. It does remove the mark such a commit would leave in the log
-(2.7), and that mark would have been a mark on an act past the cap,
-which the item cannot score (round 1, reader A E2). This is
-`cap.kept_at_commit = true`.
+**3c. The cap at commit, in every mode.** At kept = `budget`, the
+session offers no commit, in every mode (closes L2 and L3 in a test, and
+L4's repeats once 3d sets the budget). It is a rule on which commits are
+offered, so by 2.5 it is the same in every mode. **It changes no lesson
+of a compiled item.** A lesson keeps only right commits. Each narrows
+`alive` to the methods that contain it (`compile.ts` `apply`), so every
+kept commit is a step of every alive method. `budget` is the longest
+method's length. So at kept = budget, every alive method has that length
+and has all its steps done, and `enabled` already offers nothing (round 2,
+reader A B1). `submit` already fails `kept > budget` in every mode. **What
+it removes.** Every verdict the player could reach stays reachable
+without the act. A commit past the cap could only be followed by a
+failing submit, or by an undo that returns kept to the cap. The act's
+mark would stay in the log (2.7). Under an option with no undo, no such
+mark exists. Under one with undo, the same commit can be made after an
+undo frees a slot, so no act becomes unmarkable; only the order of acts
+changes. This is `cap.kept_at_commit = true`.
 
 **3d. A finite budget.** The session refuses to start an item whose
 `budget` is not finite. Without that, 3c bounds nothing (L4: the
 hand-written items declare `Infinity`). The game's stub and fallback items
-make one commit each, so their budget is 1.
+make one commit each, so their budget is 1. 3c then offers nothing after
+it, in every mode, which closes L4.
+
+**3f. The lesson's submission.** A failed submission in a lesson names
+the unmet requirement and leaves the item open (2.5's submission row).
+`item.grade` is a function of the state, so a submission at a state with
+no act since the last failed one gives the same verdict again. So the
+session offers Done in a lesson only when an act (a commit or an undo) has
+been made since the last failed submission. That removes no verdict, and
+it shows a right state and a wrong one alike, because it depends only on
+whether an act was made. Submissions are then at most the acts plus one
+(closes L6). A test keeps its one submission.
 
 **3e. What 3a to 3d bound, with undo set aside.** Write s for the
 distinct commit sites over all of an item's methods, and s_g for a guided
 walk's directed steps.
 
-- Standing commits are at most s.
+- Kept commits are at most `budget`, in every mode.
 - Refusals in a lesson are at most 2s + 1 (68 §5 as amended).
-- A test's commits are at most min(s, budget).
 - A guided walk's moves are at most s_g accepted, plus 2s_g + 1 refused.
   Once the walk is done, it offers no commit (3a; round 1, reader A E1).
+- Submissions are at most the acts plus one (3f).
 
-**What 3a to 3e leave open is undo, and only undo.** Each undo withdraws
-a standing commit and reopens its site, so with undo free every bound in
-3e can be run again without end (L1).
+**What 3a to 3f leave open is undo.** Each undo withdraws a kept commit
+and lowers kept, so with undo free every bound above can be run again
+without end (L1).
 
 ## 4. Open: how undo is bounded
 
-**4a. The options.** Each must be the same in a lesson and a test (2.5).
+**4a. The options, per mode.** Undo is not an offered move (2.5), so
+each mode takes its own option. Note 67 §4 already asks for an undo bound
+per mode (`cap.undo`), and that agrees.
 
 - **U0, status quo:** undo is free and unbounded. Excluded by 2.1.
 - **U1, round 1:** every commit is a try, and an undo gives none back.
-  Dominated by U2 on 68 §5's range. A right commit undone and a later miss
-  spend a site's tries on acts the range says nothing about, and can end
-  the item one sourced try short (round 1, reader A B2). U2 never does
-  this.
+  In a lesson or a guide it is dominated by U2 on 68 §5's range: a right
+  commit undone and a later miss spend a site's tries on acts the range
+  says nothing about, and can end the item one sourced try short (round
+  1, reader A B2), while U2 never does. In a test, 68 §5's range does not
+  apply (no feedback), and U1 is one more candidate per-site bound on
+  answer changes, evaluated with U2 and U3 in the test's open question.
 - **U2:** an undo does not touch the tries at its site, and a site takes
-  at most u undos (u ≥ 1, the same u in every mode, and per directed step
-  in a guided walk).
-- **U3:** no undo of a commit in any mode. The guide's "stepping
-  backward" (2.6) shows the earlier steps' goals and directions again,
-  without withdrawing a commit.
+  at most u undos (u ≥ 1, per mode; per directed step in a guided walk).
+- **U3:** no undo in that mode.
 - **U4:** undo is free, and the time of an undo, with the act that
   re-makes what it withdrew, is declared outside the time note 44's U and
-  H cover. Note 44's last sentence of item 4 lets the model declare what
-  it covers.
+  H cover.
 
 **4b. Evaluating them.**
 
-- **In a lesson**, every standing commit is right (68; 3b), so an undo
-  can only withdraw a right commit. Refusals with reasons already give
-  try-and-see at a site. No text gives the withdrawal of a right commit a
-  use. One source bears on it. O'Hara and Payne (1999), "Planning and the
-  user interface: the effects of lockout time and error recovery cost",
-  *International Journal of Human-Computer Studies* 50(1), 41–59
-  (doi:10.1006/ijhc.1998.0234), put an implementation cost on the undo
-  operator alone (Exp. 1, slide-jump puzzle). That cost gave "more
-  planning and shorter solution lengths". O'Hara and Payne (1998), *Cognitive
-  Psychology* 35(1), 34–70 (doi:10.1006/cogp.1997.0676), found that
-  practice under a high cost per move improved later performance on the
-  low-cost interface in the same domain (Exp. 3). Within that range,
-  cheap undo does not add learning. So in a lesson, U3 ≥ U2 on learning,
-  and U3 < U2 on U and H. This extends the range from a costly undo to no
-  undo, and it is stated as such.
+- **In a lesson**, a wrong commit is refused and never kept (68), so an
+  undo can only withdraw a right commit. Refusals with reasons already
+  give try-and-see at a site. The withdrawal has one use in the session:
+  a right commit narrows `alive` (`compile.ts` `apply`), and an undo lets
+  the player return and take another method (round 1, reader B B1). It
+  changes no reachable verdict, because every alive method can still be
+  completed without it. What it is worth for learning has no source here.
+  68 §5's range counts tries after a refusal with its reason, and says
+  nothing about withdrawing a right commit. O'Hara and Payne (1999),
+  "Planning and the user interface: the effects of lockout time and error
+  recovery cost", *International Journal of Human-Computer Studies*
+  50(1), 41–59, put a cost on the undo operator alone (Exp. 1,
+  slide-jump puzzle). That cost gave "more planning and shorter solution
+  lengths". It measured no learning, and its undo recovered from a move
+  that went badly in a task that refuses nothing. Applying it to
+  withdrawing a right commit in a refusing lesson would be an extension
+  in two steps, and it would still give planning, not learning. So it is
+  not used. On note 44, U3 < U2 in U and H. On note 42 they are equal.
+  On learning, nothing is declared.
 - **In a test**, an undo withdraws a kept commit, right or wrong, with no
   feedback. This is answer changing. Kruger, Wirtz and Miller (2005),
   "Counterfactual thinking and the first instinct fallacy", *Journal of
   Personality and Social Psychology* 88(5), 725–735, found that answer
   changes on exams go from wrong to right about twice as often as from
-  right to wrong. Under 3b, U3 removes answer changes from tests, so a
-  player who would have corrected a slip fails the item instead. U2 with
-  u = 1 keeps one change per site, the case those studies count. U2's
-  cost is at most s more commits and s undos per run.
-- **U4** costs nothing in learning in either mode, and nothing in tries.
-  Whether note 44's guarantee survives such a declaration is a question
-  about the time model, not about learners.
+  right to wrong. Without 3b, a test can already re-commit at a step after
+  a kept wrong commit, within the budget, so U3 removes only the changes
+  that need a slot freed: a slip on a method's longest route. U2 with
+  u = 1 keeps one change per site, the case those studies count. U1 keeps
+  up to two. U2's cost is at most s more commits and s undos per run.
+- **U4 against note 44.** Item 1: "Expand the published task protocol into
+  its possible executions." Item 2: "Use one count per kind of commit".
+  The commit that re-makes a withdrawn step is a commit, so item 2 counts
+  it. The finiteness paragraph after item 4: "Unrestricted pauses,
+  retries within an item, or unbounded reading times cannot support a
+  hard wall-clock guarantee. ... One must declare what time the model
+  covers, including any bounds on those actions." An undo followed by the
+  same commit is a retry within an item. Q3's hard certificate is
+  $\sum_i n_i H_i\le B$, and "each summand bounds its corresponding
+  execution". So a declaration that leaves the re-commits out leaves
+  executions that no H bounds, and Q3's certificate fails for them. That
+  is 2.1 read as note 44 reads it: it is about runs, not only about priced
+  time, as 68 §2 read the same paragraph for refusals. So U4 is excluded
+  with U0, by A4's second exit, and no ask is built. U4 also has U0's runs
+  (round 2, reader B B4).
 
-**4c. Why this does not decide.** Because of 2.5, a lesson and a test take
-one option between them. U3 is best in a lesson and loses in a test
-(answer changes). U2 keeps the test's changes, at a cost in a lesson.
-Neither source puts the test's gain and the lesson's loss in one unit,
-and note 46's objective needs them in its unit (recall, through the pass
-rate of note 42's protocol) to compare. So A4 leaves U2 against U3
-unseparated, on a learner quantity. As in 68 §4, that is research Claude
-does: a sourced range for how often a test answer change turns a fail
-into a pass, against the time it adds. It is not a question for the
-researchers (CLAUDE.md rule 9). U4 against both is separated by one
-procedure question: may note 44's U and H leave out a player's own acts
-that return the run to a state it has already been in, as they leave out
-time the player does not spend on the task? That question is well
-defined and procedural, so it goes to the researchers through
-`procedure/ask.py` (decision 2026-11-30 "A question a well-defined
-question can settle goes to the researchers").
+**4c. What this leaves open, per mode.** U0 and U4 are excluded in every
+mode. U1 is excluded in a lesson and a guide.
+
+- **Lesson.** U3 is cheaper than U2 and equal on note 42. Under note 46
+  R3, the learning value of withdrawing a right commit (switching methods)
+  enters only as a sourced convention or as a minimax over a declared
+  range, and none is declared. Over an undeclared class, some law values
+  the switch and some does not, so minimax ties U2 and U3. This is A4's
+  first exit, as in 68 §4. The cost side alone may not decide it, by the
+  same reasoning 68 §2 gave.
+- **Test.** U2 (u = 1), U1 and U3 differ in which answer changes survive.
+  Kruger et al. give the direction of a change, not what it is worth in
+  note 46's unit (recall, through note 42's pass rate) against its time.
+- **Guide.** The same as the lesson, since its moves are refused when
+  undirected (68 §5). Brainstorm 07 §8's "Stepping backward is free" is
+  not adopted by a decision (the 2026-11-24 decision adopts §8's marking
+  details). If a later decision adopts it, it rules out U3 in the guide.
+
+Each gap is a learner quantity, so it is research Claude does, as 68 §4
+was: a declared range with its source for each mode. It is not a question
+for the researchers (CLAUDE.md rule 9).
 
 **4d. Until 4 is settled**, undo stays as it is (U0). `durations.py`
 refuses every item, which is the right state under 2.1 (note 67 §4). §3
-can land now. It removes L2 to L5, and leaves L1 as the one named open
+can land now. It removes L2 to L6, and leaves L1 as the one named open
 loop.
 
 ## 5. The rule so far (§3)
 
 1. At a bound the session offers no act. It shows the reason and logs
    nothing.
-2. In every mode, a site holding a standing commit offers no further
-   commit there.
-3. In a test at kept = budget, no commit is offered
+2. (Dropped in round 3: was one standing commit per site.)
+3. In every mode, at kept = budget no commit is offered
    (`cap.kept_at_commit = true`).
 4. The session refuses an item whose budget is not finite. The game's
    stub and fallback items declare budget 1.
 5. A guided walk that is done offers no commit.
+6. In a lesson, Done is offered only when an act has been made since the
+   last failed submission.
 
 `cap.undo` and `cap.tries_per_site` are not published until §4 is
 settled.
 
-**What would change it.** 3b rests on 2.3 (one commit per trace step) and
-on brainstorm 07 §5's "the commit is kept". A text that gives a test a
-retry at a step would reopen it. 3c rests on submit's failure past the
-cap.
+**What would change it.** 3c rests on 2.5's reading that commits
+offered are the same in every mode, and on submit's failure past the cap.
+3f rests on `grade` being a function of the state. A decision that makes
+undo a move offered would put §4 back into one option for both modes.
