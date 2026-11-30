@@ -156,7 +156,7 @@ reader B):
 - 3c reads H_b on the last state at or under the cap, and its undo
   clause now cites 4d (A E1, B E1). m3 probes whole numbers, which every
   producing field takes, and counts the parts it binds: the channel is
-  on 18 to 31 items (A E2, B E3).
+  on 18 to 31 items (A E2, B E3). The R5 citation is moved (B E4).
 
 ## The question
 
@@ -488,8 +488,8 @@ refused tries. The laws used below turn on undos, so they stay inside it.
 
 **4a. The cap's form and the test's undo, jointly.** 68 §1 item 3 joins
 them ("enforced at commit time and undo does not reopen it"), so a
-test's options are pairs: a form with an undo option (4c; 4d excludes
-all but U3; note 105 R5 (c)). 3c excludes F2 in a test by note 15 §7.9
+test's options are pairs, each one setting of both (note 105 R5 (a)): a
+form with an undo option (4c; 4d excludes all but U3). 3c excludes F2 in a test by note 15 §7.9
 item 4, whatever the undo option, since its exclusion turns on runs that
 pass at kept = budget and does not use undo. So the pairs are F1 with
 each undo option, and they differ only in the undo option. What remains
