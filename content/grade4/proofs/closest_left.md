@@ -116,3 +116,16 @@ story is told from these numbers (`tell`). **Cell**: one, Θ itself.
 | 1 | answer 5, carry 1, regroup 12, working 7 |
 | 2 | answer 3, carry 1, regroup 7, working 6 |
 | 3 | regroup 2 |
+
+## Ranking of the copy step
+
+Note 78 rule 4 ranks a drag template by e under the law uniform over its responses in R_T, the copy
+step's certified results over every family (0 to 9). Copy's slot-fill responses are the values shown at
+the step, so at one step e = 1 − 1/|W|, where W is the shown values that lie in R_T. The proof states the
+least over Θ as e = 2/3 (|W| = 3), in `PROOFS["closest_left"]["rank"]`; `tools/rank.py` replays every cell and
+refuses the family if a replay goes lower or none reaches it. Witness: goal 300, done 50 and 50, candidates 200, 250, 300, 350 (the carried 1 shows 0, 1 and 5 in R_T among nine values).
+
+*Not yet argued.* That no instance shows fewer than 3 values in R_T at a copy step is the least the
+replays show; this proof does not derive it from the chart's shape. The translation review is asked to
+check it.
+

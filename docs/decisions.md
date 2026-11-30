@@ -3134,3 +3134,15 @@ objective has a source.
 **Governs:** note 15 §7.18 rules 8, 11; note 91 §5 rule 1; procedure/README.md
 
 **Licenses:** `procedure/construct.py`, `procedure/check.py`, `procedure/tests/test_construct.py`, `procedure/tests/test_check.py`
+
+## 2026-11-30. Grade 4 ranks drag templates whose responses leave R_T in a rank stage after certify
+
+**Who:** Claude (grade 4 DAG thread)
+
+**What.** A new grade 4 stage, rank (tools/rank.py), runs after certify and before record. It reads every certificate, takes R_T as the union of their results (note 78 §7.1), and for each family whose recorded responses for a context-drawn drag template include a value outside R_T, computes that template's least ranking e under note 78 rule 4's law, context by context: W = V ∩ R_T at a context with responses V, e = 1 − a/|W|. Families certified by enumeration are enumerated again over certify.py's support; families certified by proof state the least in PROOFS[fid]['rank'] and in the proof, and the replays may only refute it. The record takes that least for those families and the certificate's least evidence elsewhere, and refuses a template whose responses leave R_T where the rank stage has none. certify.py keeps finished families across a cut-off run (note 93 R2), so /procedure/resume.py is a declared input of certify and rank.
+
+**Why.** The record refused card.largest_left, card.smallest_left and copy: their certificates show responses outside R_T (0, 9, and up to 999,995 shown values), and rule 4 counts only the responses in R_T at each context. The certificates store only the union of responses, which cannot give the per-context least, and R_T is known only after every family is certified. Storing every context's response set is not practical (tens of thousands of distinct sets per family for copy), so the least is computed once R_T is known.
+
+**Governs:** content/grade4/procedure/pipeline.json; content/grade4/procedure/tools/rank.py; content/grade4/procedure/tools/translate.py; content/grade4/TRANSLATE.md §4
+
+**Licenses:** `content/grade4/procedure/pipeline.json`

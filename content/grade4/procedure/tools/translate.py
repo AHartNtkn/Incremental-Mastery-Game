@@ -541,7 +541,7 @@ def _trays(occ, R):
     return trays
 
 
-def _rows(rule, os_, certs, Rt, resp, ins, trays):
+def _rows(rule, os_, certs, Rt, resp, ins, trays, ranks):
     """The type's candidates with their evidence over every family's Θ. "e" ranks (note 78 rule 4: uniform
     on the template's responses in R_T where |R_T| >= 2); "e_declared" is rule 8's, which decides
     feasibility (a candidate with e_declared <= 0 is ineligible)."""
@@ -582,11 +582,22 @@ def _rows(rule, os_, certs, Rt, resp, ins, trays):
             if many and tpl in ("number-field", "answer-field"):
                 rank = 1 - max(_accepted(rule, json.loads(x), Rt) for x in ins) / len(Rt)
             elif many and f"{rule}|{tpl}" in resp:
-                # responses drawn from the context: the ranking law is the declared one exactly when every
-                # response the template offers over Θ is in R_T
-                extra = sorted(resp[f"{rule}|{tpl}"] - Rt)
-                if extra:
-                    raise SystemExit(f"translate: {rule} {tpl} offers {extra[:5]}, outside R_T: rule 4's ranking needs each context's responses")
+                # responses drawn from the context (note 78 rule 4): in a family whose responses all lie in
+                # R_T the declared law is rule 4's law and its least evidence stands; in one with a response
+                # outside R_T the rank stage computed the least under the law uniform over the responses in
+                # R_T, context by context (tools/rank.py)
+                key, rank = f"{rule}|{tpl}", 2
+                for fid, cert in certs.items():
+                    if key not in (cert.get("responses") or {}):
+                        continue
+                    if set(cert["responses"][key]) - Rt:
+                        if key not in ranks.get(fid, {}):
+                            raise SystemExit(f"translate: {fid} {key} offers {sorted(set(cert['responses'][key]) - Rt)[:5]}, "
+                                             "outside R_T, and ranks/ has no least for it: run the rank stage")
+                        rank = min(rank, ranks[fid][key])
+                    else:
+                        rank = min(rank, cert["least_evidence"].get(key, 2))
+                rank = min(rank, 1.0)
         e8, rank = math.floor(e8 * 1e6) / 1e6, math.floor(rank * 1e6) / 1e6    # never rounded up (G14)
         if e8 <= 0:
             rows.append({"mode": c[0], "template": tpl, "e": 0, "e_declared": e8, "ineligible": "e = 0 under rule 8's declared law"})
@@ -747,6 +758,8 @@ def record(only=None, out=None):
     for cert in certs.values():
         for rule, v in (cert.get("results") or {}).items():
             R.setdefault(rule, set()).update(x for lo, hi in v for x in range(lo, hi + 1))   # stored as runs
+    # the rank stage's least ranking e where a family's responses leave R_T (note 78 rule 4; tools/rank.py)
+    ranks = {p.stem: json.loads(p.read_text())["rank"] for p in sorted((HERE / "ranks").glob("*.json"))}
     resp = {}
     for cert in certs.values():
         for k, v in (cert.get("responses") or {}).items():
@@ -761,7 +774,7 @@ def record(only=None, out=None):
     trays = _trays(occ, R)
     ct = {}
     for rule in sorted(occ):
-        ct[rule] = _rows(rule, occ[rule], certs, R.get(rule), resp, chk_in.get(rule, set()), trays)
+        ct[rule] = _rows(rule, occ[rule], certs, R.get(rule), resp, chk_in.get(rule, set()), trays, ranks)
     layouts, families = {}, {}
     DOMAIN_FAMS = {f["id"]: f for f in json.loads((HERE / "domain" / "families.json").read_text())}
     for fid in fams:

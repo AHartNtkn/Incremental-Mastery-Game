@@ -819,7 +819,7 @@ class FracCompareTest:
         g = FracCompare.draw(r)
         if g:
             rel = P._rel(g["a_n"] * g["c_d"], g["c_n"] * g["a_d"])
-            if rel == "=":
+            if rel == "=" and holds:     # an equal pair makes neither < nor > true; drawn false, it stays in the box
                 return None
             g["op"] = rel if holds else r.choice(["<", ">"])
         return g
@@ -2223,8 +2223,7 @@ class EquationsMulDiv:
         {"n": {"range": [12, 90]}, "p1": {"range": [2, 9]}, "p2": {"range": [2, 9]}}, "chain_mul_add")
 class MulThenAdd:
     def draw(r):
-        p1, p2 = r.sample(range(2, 10), 2)      # two different prices
-        return {"n": r.randint(12, 90), "p1": p1, "p2": p2}
+        return {"n": r.randint(12, 90), "p1": r.randint(2, 9), "p2": r.randint(2, 9)}   # the declared box: p1 = p2 included
 
     def tell(g):
         n, p1, p2 = g["n"], g["p1"], g["p2"]

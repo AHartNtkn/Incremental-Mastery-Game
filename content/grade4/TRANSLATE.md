@@ -127,7 +127,8 @@ whole of Θ:
 3. the largest whole-number result of every step type, and the set of
    them (`results`, stored as runs [lo, hi]: R_T, note 78 §7.1);
 4. the whole-number responses each context-drawn drag template offers
-   (`responses`; the ranking law needs them inside R_T), and the inputs of
+   (`responses`; the rank stage ranks a template whose responses leave
+   R_T, below), and the inputs of
    each type that accepts several responses (`check_inputs`);
 5. the place-value chart: each product key's row and the most cells per
    column and row (`chart`, note 79 §2.2).
@@ -135,6 +136,19 @@ whole of Θ:
 The translation record takes each pair's e as the least over every
 family's certificate. It sizes each board to R_T (§1) and refuses it as
 §1 says.
+
+**The ranking where responses leave R_T.** R_T is the union over every
+certificate, so a family cannot know it while it is certified. Where a
+family's recorded responses for a context-drawn drag template all lie in
+R_T, the declared law is the ranking law (§1) and the certificate's least
+e stands. Where one lies outside, the `rank` stage (`tools/rank.py`),
+run after every certificate is written, computes the least under the
+ranking law context by context: at a context with responses V, W = V ∩
+R_T and e = 1 − a/|W|, a being the responses of W the type accepts. A
+family certified by enumeration is enumerated again over the same
+support; a family certified by proof states its least in the proof and
+the replays may only refute it. The record refuses a template whose
+responses leave R_T in a family the rank stage has no least for.
 
 **By enumeration.** `certify.py` runs the draw with a random source that
 visits every sequence of choices: every value of `randint`, `choice`,

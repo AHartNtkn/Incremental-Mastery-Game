@@ -102,10 +102,33 @@
     "domain/items.csv",
     "productions.py",
     "tools/*.py",
-    "/content/grade4/proofs/*.md"
+    "/content/grade4/proofs/*.md",
+    "/procedure/resume.py"
    ],
    "outputs": [
     "certificates/*.json"
+   ]
+  },
+  {
+   "id": "rank",
+   "governs": "note 78 rule 4 (ranking evidence over the responses in R_T); content/grade4/TRANSLATE.md §4",
+   "run": [
+    [
+     "python3",
+     "tools/rank.py"
+    ]
+   ],
+   "inputs": [
+    "certificates/*.json",
+    "bank/*.json",
+    "domain/items.csv",
+    "productions.py",
+    "tools/*.py",
+    "/content/grade4/proofs/*.md",
+    "/procedure/resume.py"
+   ],
+   "outputs": [
+    "ranks/*.json"
    ]
   },
   {
@@ -120,6 +143,7 @@
    ],
    "inputs": [
     "certificates/*.json",
+    "ranks/*.json",
     "bank/*.json",
     "domain/items.csv",
     "productions.py",

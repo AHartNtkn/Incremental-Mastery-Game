@@ -61,3 +61,16 @@ and (5, 4)) agree on it, because the solver reads only a and b.
 | 3 | answer 1, regroup 2, working 1 |
 | 4 | answer 1, regroup 2, working 1 |
 | 5 | answer 1, regroup 1 |
+
+## Ranking of the copy step
+
+Note 78 rule 4 ranks a drag template by e under the law uniform over its responses in R_T, the copy
+step's certified results over every family (0 to 9). Copy's slot-fill responses are the values shown at
+the step, so at one step e = 1 − 1/|W|, where W is the shown values that lie in R_T. The proof states the
+least over Θ as e = 0.5 (|W| = 2), in `PROOFS["sub_multi"]["rank"]`; `tools/rank.py` replays every cell and
+refuses the family if a replay goes lower or none reaches it. Witness: a = 9999, b = 999 (the copy of the thousands digit shows 0, 9, 999 and 9999, of which 0 and 9 are in R_T).
+
+*Not yet argued.* That no instance shows fewer than 2 values in R_T at a copy step is the least the
+replays show; this proof does not derive it from the chart's shape. The translation review is asked to
+check it.
+

@@ -34,6 +34,8 @@ import catalog as C          # noqa: E402
 import productions as P      # noqa: E402
 import translate as TR       # noqa: E402
 import chart as CH           # noqa: E402
+sys.path.insert(0, str(PROC.parents[2] / "procedure"))
+import resume                # noqa: E402  (note 93 R2: a cut-off run keeps its finished families)
 
 OUT = PROC / "certificates"
 LIMIT = 2_000_000            # choice paths enumerated per family before it is handed to a symbolic proof
@@ -365,8 +367,7 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
            "chart": tally.derive(),
            "bank": {"problems": len(bank), "covered": len(seen_bank)},
            "ranges": {"declared": cls.ranges, "found": found, "differ": off}, "seconds": round(time.time() - t0, 1)}
-    OUT.mkdir(exist_ok=True)
-    (OUT / f"{fid}.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
+    resume.write_json(OUT / f"{fid}.json", rec)
     return rec
 
 
@@ -391,6 +392,9 @@ def main(argv):
         import prove           # families certified by proof are prove.py's (proofs/README.md)
         fams = [f for f in in_scope() if f not in prove.PROOFS]
     for fid in fams:
+        if resume.done(OUT / f"{fid}.json"):
+            print(f"{fid:28} kept from an earlier run with the same inputs", flush=True)
+            continue
         try:
             rec = certify(fid, limit=limit if given else LARGER.get(fid, limit), dedupe=dedupe)
             print(f"{fid:28} {rec['instances']:>9} instances  {rec['failures']} failed  {rec['seconds']}s", flush=True)
