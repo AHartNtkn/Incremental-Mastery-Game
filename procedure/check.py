@@ -431,7 +431,11 @@ class Checker:
         drags, fields = conv.get("drag_templates", {}), conv.get("field_templates", {})
         types = tr.get("types", {})
         rtypes, rfams = self.refusals(tr, fams)
-        for rule in sorted(self.used_rules() - set(rtypes)):
+        # the build is selected for the families it delivers: a type only refused families use is left with them
+        uses = self.bank_rules()
+        kept = set().union(*[v for k, v in uses.items() if k not in rfams]) if uses else set()
+        only_refused = set().union(*[v for k, v in uses.items() if k in rfams]) - kept if rfams else set()
+        for rule in sorted(self.used_rules() - set(rtypes) - only_refused):
             t = types.get(rule)
             if t is None:
                 self.fail(f"Translate: step type {rule} occurs in the traces but has no mode and template (§7.18 rule 7d: one template per type)")
@@ -474,10 +478,6 @@ class Checker:
             if sup.get("restricted") and not str(sup.get("lost", "")).strip():
                 self.fail(f"Translate: family {fid} restricts its parameters without recording the lost cases and mass (§7.18 rule 12)")
         self.entry_types = sorted(r for r, t in types.items() if t.get("mode") == "entry")
-        # the build is selected for the families it delivers: a type only refused families use is left with them
-        uses = self.bank_rules()
-        kept = set().union(*[v for k, v in uses.items() if k not in rfams]) if uses else set()
-        only_refused = set().union(*[v for k, v in uses.items() if k in rfams]) - kept if rfams else set()
         for r in sorted(only_refused - set(rtypes)):
             self.outstanding.append(f"type {r} left out with the refused families (only they use it)")
         self.selection(tr, sorted(self.used_rules() - set(rtypes) - only_refused), in_scope & set(fams) - set(rfams))
