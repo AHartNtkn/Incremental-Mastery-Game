@@ -260,28 +260,65 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   if (layoutId === "chart") {
     if (!chart || !fam?.rows) throw new Error(`${problem.id}: family ${problem.family} is laid out on a chart, but the record has no chart and rows for it (theory/79 §2.2)`);
     if (!opts.place || !opts.writtenIn) throw new Error(`${problem.id}: a chart layout needs the places of the trace steps and the numbers written in (theory/79 §1)`);
+    // theory/101 Rule C″: each product's (column, row) by its key; within it, the per-trace rank where
+    // that gives each shared commit one cell and conflicting commits different cells, otherwise the
+    // least colouring of the conflict graph (lexicographically least, first occurrence, traces in order)
+    const crOf = new Map<string, string>(), ranks = new Map<string, Set<number>>(), order: string[] = [];
     methods.forEach((m, t) => {
       const used = new Map<string, number>();
       let given = 0;
       m.steps.forEach((st, k) => {
         const p = opts.place!({ problem: problem.id, trace: t, id: problem.traces[t].steps[k].id });
-        let cell: string | undefined;
         if (p) {
           const [col, prod, ord] = p, row = fam.rows![`${col}|${prod}|${ord}`];
           if (!row) throw new Error(`${problem.id}: ${prod} #${ord} in column ${col} has no row in the record (theory/79 §2.2)`);
-          const n = used.get(`${col}|${row}`) ?? 0;
-          used.set(`${col}|${row}`, n + 1);
-          cell = chart.cells.find((c) => c.column === col && c.row === row && c.index === n)?.id;
-          if (!cell) throw new Error(`${problem.id}: column ${col} needs ${n + 1} ${row} cells, more than the chart's counts over Θ (theory/79 §2.2)`);
+          const cr = `${col}|${row}`, n = used.get(cr) ?? 0;
+          used.set(cr, n + 1);
+          const prev = crOf.get(st.sig);
+          if (prev && prev !== cr) throw new Error(`${problem.id}: step ${st.sig} is one commit, but its traces put it in rows ${prev} and ${cr} (theory/101 §4)`);
+          if (!prev) { crOf.set(st.sig, cr); order.push(st.sig); }
+          ranks.set(st.sig, (ranks.get(st.sig) ?? new Set()).add(n));
         } else if (opts.writtenIn!({ problem: problem.id, trace: t, id: problem.traces[t].steps[k].id })) {
           if (given >= givenRows(chart)) throw new Error(`${problem.id}: more numbers are written into the chart than its ${givenRows(chart)} rows`);
-          cell = `row:${given++}`;
+          if (!cellOfSig.has(st.sig)) cellOfSig.set(st.sig, `row:${given}`);
+          given++;
         }
-        if (!cell) return;
-        const prev = cellOfSig.get(st.sig);
-        if (prev && prev !== cell && !(prev.startsWith("row:") && cell.startsWith("row:"))) throw new Error(`${problem.id}: step ${st.sig} is one commit, but its traces put it in ${prev} and ${cell}`);
-        cellOfSig.set(st.sig, cell);
       });
+    });
+    const held = methods.map((m) => new Set(m.steps.map((x) => x.sig)));
+    const dep = new Map<string, Set<string>>();
+    for (const m of methods) for (const x of m.steps) dep.set(x.sig, new Set([...(dep.get(x.sig) ?? []), ...x.deps, ...x.after]));
+    const closure = (x: string) => { const out = new Set<string>(), todo = [x]; while (todo.length) for (const y of dep.get(todo.pop()!) ?? []) if (!out.has(y)) { out.add(y); todo.push(y); } return out; };
+    const clo = new Map(order.map((x) => [x, closure(x)]));
+    // two commits conflict when one trace holds both, or when one state can offer both (theory/101 §4)
+    const conflict = (x: string, y: string) => held.some((a) => a.has(x) && a.has(y)) || (!clo.get(x)!.has(y) && !clo.get(y)!.has(x) &&
+      held.some((a) => a.has(x) && held.some((b) => b.has(y) && [...clo.get(x)!, ...clo.get(y)!].every((z) => a.has(z) && b.has(z)))));
+    for (const cr of new Set(order.map((x) => crOf.get(x)!))) {
+      const nodes = order.filter((x) => crOf.get(x) === cr);
+      const adj = new Map(nodes.map((x) => [x, nodes.filter((y) => y !== x && conflict(x, y))]));
+      let idx = new Map<string, number>();
+      const perTrace = nodes.every((x) => ranks.get(x)!.size === 1) && nodes.every((x) => adj.get(x)!.every((y) => [...ranks.get(y)!][0] !== [...ranks.get(x)!][0]));
+      if (perTrace) idx = new Map(nodes.map((x) => [x, [...ranks.get(x)!][0]]));
+      else {
+        const lo = Math.max(...methods.map((m) => m.steps.filter((x) => crOf.get(x.sig) === cr).length));
+        for (let k = lo; ; k++) {
+          const col = new Map<string, number>();
+          const go = (i: number): boolean => {
+            if (i === nodes.length) return true;
+            for (let c = 0; c < k; c++) if (adj.get(nodes[i])!.every((y) => col.get(y) !== c)) { col.set(nodes[i], c); if (go(i + 1)) return true; col.delete(nodes[i]); }
+            return false;
+          };
+          if (go(0)) { idx = col; break; }
+        }
+      }
+      const [col, row] = cr.split("|");
+      for (const [x, n] of idx) {
+        const cell = chart.cells.find((c) => c.column === Number(col) && c.row === row && c.index === n)?.id;
+        if (!cell) throw new Error(`${problem.id}: column ${col} needs ${n + 1} ${row} cells, more than the chart's counts over Θ (theory/79 §2.2, theory/101 §4)`);
+        cellOfSig.set(x, cell);
+      }
+    }
+    methods.forEach((m) => {
       // an answer cell takes no gesture until the decision on the value it is written from is
       // committed, then the committed outcome's (theory/79 §2.2, (ii)'s leak test)
       for (const st of m.steps) {

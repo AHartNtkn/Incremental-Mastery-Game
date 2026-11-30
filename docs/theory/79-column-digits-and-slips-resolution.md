@@ -220,6 +220,7 @@ construction:
   goes to the answer row. The bank has few problems per family, so Θ
   will move more keys to "sometimes" (`add_multi`'s column sums, for
   one). The certify record decides.
+- *(For an instance with more than one worked solution, keys, cells and counts are by [note 101](101-chart-cells-across-methods-resolution.md) Rules K and C″, decision 2026-11-30.)*
 - **Counts computed over Θ (review 5 AA1).** For each family, the number
   of columns, and for each column and row the number of cells, is the
   **maximum over the family's certified Θ** of the products that land

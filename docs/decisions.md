@@ -3300,3 +3300,15 @@ objective has a source.
 **Governs:** interfaces/src/engine/compile.ts
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-11-30. Chart products across methods: keys by Rule K, cells by Rule C″ (note 101)
+
+**Who:** Claude (item compiler thread); note 101 round 13 passed by both readers (reviews 21, 22)
+
+**What.** Note 101's rules are adopted for chart families whose instances have more than one worked solution. Rule K: a family takes instance keys (ordinals over the instance's distinct products, first occurrence, traces in stored order) when at every play over Θ they need no more copy commits than trace keys, and somewhere fewer; otherwise trace keys (place_of's today). Rule C″: within each (column, row) of an instance, the per-trace rank is kept when it gives each shared commit one cell and conflicting commits (one trace holds both, or one state can offer both) different cells; otherwise the lexicographically least among the least colourings of the conflict graph. Counts are maxima over Θ. compile.ts assigns cells by Rule C″ and no longer refuses a commit whose traces rank it differently; chart.test.ts tests it. Grade 4's chart.py (place_of with the family's kind of keys, Tally per instance), certify.py and prove.py, and compile_items.ts's call of place_of, carry Rule K and the counts.
+
+**Why.** Note 101: rule 7(a) is per state, so commits never offered together may share a cell; under the adopted model of notes 80 and 81 cells are unpriced and the cell dimension ties, so by research-asks A1 the per-trace rule keeps running where valid and the least colouring changes what it draws least where it is not; copy commits are priced, so keys are chosen by dominance per play. Grade 4's 4 refused problems (closest_left ×2, MCAS-2024-40, MCAS-2025-38) then build, and no problem that builds today changes its cells.
+
+**Governs:** interfaces/src/engine/compile.ts; content/grade4/procedure/tools/chart.py; note 79 §2.2; note 78 §2
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/chart.test.ts`, `interfaces/scripts/compile_items.ts`

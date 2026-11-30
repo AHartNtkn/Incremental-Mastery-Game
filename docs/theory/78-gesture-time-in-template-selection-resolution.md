@@ -58,7 +58,7 @@ every case the model admits when, for every θ in the box,
 
 For a response of n characters, with the field focused by pointing,
 t_entry = M + P_f + BB + (n+1)K and t_drag = M + P₁ + B + P₂ + B + L,
-where L is the time to locate the destination. M cancels. Taking the
+where L is the time to locate the destination (*under the adopted model of notes 80 and 81, L counts responses, not drop destinations such as chart cells: [note 101](101-chart-cells-across-methods-resolution.md) §7*). M cancels. Taking the
 worst case over the box (P_f and K high, P₁ and P₂ low, L at its least),
 the field dominates only if
 

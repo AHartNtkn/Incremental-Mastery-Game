@@ -105,6 +105,23 @@ describe("a chart family (theory/79 §2)", () => {
     expect(g10Conformance(item, enumerateRoutes(catalog, item), { c1: problem }).pass).toBe(true);
   });
 
+  it("gives a commit two methods share one cell, by the least colouring where the per-trace ranks disagree (theory/101 Rule C″)", () => {
+    const steps = problem.traces[0].steps;
+    const x0 = { id: "x0", rule: "add.fact", inputs: ["step:s2#0", "step:s1#0"], result: 15, reason: "8 and 7" };
+    const y0 = { id: "y0", rule: "add.fact", inputs: ["step:s2#1", "step:s1#1"], result: 7, reason: "3 and 4" }; // only the first method's
+    const two: BankProblem = { ...problem, traces: [{ method: "columns", steps: [...steps.slice(0, 10), y0, steps[10]] }, { method: "other", steps: [steps[0], steps[1], x0, ...steps.slice(2)] }] };
+    const placeX = (at: StepAt) => (at.id === "x0" ? [0, "add.fact", 1] as [number, string, number] : at.id === "y0" ? [2, "add.fact", 1] as [number, string, number] : place(at));
+    const tr2 = { ...tr, families: { addc: { ...tr.families!.addc, rows: { ...tr.families!.addc.rows, "2|add.fact|1": "working" as const } } } };
+    const c = compileItem(two, tr2, kit, { ...opts, place: placeX });
+    const ses = new Session(c.catalog, c.item, "lesson", () => 0);
+    for (const r of ["pv.split", "pv.split"]) ses.commit(ses.offers().find((m) => m.kind === r && c.catalog.spec(m.kind).verdict(ses.state, m).ok)!);
+    const facts = ses.offers().filter((m) => m.kind === "add.fact" && c.catalog.spec(m.kind).verdict(ses.state, m).ok);
+    const cells = facts.map((m) => c.item.cellOf!(String(m.args[0]))).sort();
+    // 7 + 8 (both methods; per-trace ranks 0 and 1) keeps w0a and 8 + 7 takes w0b; 4 + 3 and 3 + 4 are
+    // in their own columns
+    expect(cells).toEqual(["w0a", "w0b", "w1a", "w2a"]);
+  });
+
   it("refuses a chart family without its chart, its rows, a place for its steps, or room in a column", () => {
     expect(() => compileItem(problem, { ...tr, families: { addc: { layout_id: "chart" } } }, kit, opts)).toThrow(/no chart and rows/);
     expect(() => compileItem(problem, tr, kit, { ...opts, place: undefined })).toThrow(/places of the trace steps/);
