@@ -1,4 +1,4 @@
-# 100. Chart cells across an instance's methods
+# 101. Chart cells across an instance's methods
 
 **Status:** research (Claude, item compiler thread, 2026-11-30); round 1, awaiting review. Governs: note 79 §2.2's product keys, cell counts and a product's cell when an instance has more than one worked solution; interfaces/src/engine/compile.ts chart placement; grade 4 procedure/tools/chart.py (`place_of`, `Tally`) and its callers in certify.py and prove.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
