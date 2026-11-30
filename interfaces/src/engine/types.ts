@@ -85,7 +85,11 @@ export interface MoveSpec<S> {
 /** The translation record of note 15 §7.18 rule 14 (content/<subject>/procedure/translation.json),
  *  as far as the interface gates read it. */
 export type Translation = {
-  conventions?: { carriers?: string[]; bounds?: { epsilon?: number; N?: number; item_g?: number } };
+  conventions?: { carriers?: string[]; bounds?: { epsilon?: number; N?: number; item_g?: number };
+    /** Each template's pick and drop law (theory/69 §5): what a commit picks and where it drops. */
+    laws?: Record<string, { pick: { binds: string; state: string }; drop: null | { on: string; among: string } }>;
+    /** Each field template's declared parse: how a typed entry is read into the result. */
+    field_templates?: Record<string, { parse?: string }> };
   types: Record<string, { mode: "drag" | "entry"; template: string; min_evidence?: number }>;
   /** Recorded gate columns E_v (§7.18 rule 4): node -> other whole nodes executed on every admitted route. */
   columns?: Record<string, string[]>;

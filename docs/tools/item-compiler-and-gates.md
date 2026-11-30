@@ -91,9 +91,13 @@ family's carriers and run on one catalog":
   record a layout for every family (grade 4 thread).
 - F4, offers: a move names its step by an opaque key, so no offer carries
   the result (decision "A compiled move names its step by an opaque key").
-  F4, direction text: open. The worked example's direction is still
-  `<rule> on <inputs>`; productions declare a player-facing `gesture` for
-  only some rules, so no stored source covers every step yet.
+  F4, direction text: fixed (decision 2026-11-30 "A worked step's direction names the move, from
+  the template's law"). The direction is the move to make, "move this over here" (decision
+  2026-11-24 "Every problem carries an annotated solution"): what the record's law for the step's
+  template picks (the step's inputs as their carriers show them, or a tile or card), where it drops
+  (an option chip's word, a value on the number board, a chart cell, an empty place), and for a field
+  the entry typed, written back through the field's declared parse. Words are the kit's face where
+  the subject gives one. No internal id reaches it (chart.test.ts).
 - F1, G2 (narrowed again after review 3): G2's source test removes only
   the gesture's whole forms (`mode: tr.types[rule].mode`, or a drag/entry
   literal) and fails on any other `mode:` key, every other `mode`, `Mode`,
