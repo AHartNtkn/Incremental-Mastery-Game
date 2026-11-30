@@ -6,10 +6,10 @@ construction, and `measure.py` reproduces every number in §3. But the
 strict half of the weak dominance rests on a search term the declared
 durations box does not have. The box says in its own record that it has
 no term for locating a destination, and so did note 78's review 2. Under
-the box as declared, O2′ and O4 tie. Separately, the note's own script
-shows that the renumbered-key option draws fewer cells than C″ at 5
-commits. §2 drops that option without a reason the objective gives. So C″
-is not shown to be weakly dominant over every option.
+the box as declared, O2′ and O4 tie. Separately, an unlisted option, renumbered keys with the least
+colouring, is mixed against C″ on one basis of rows: C″ draws fewer cells
+at 28 commits and more at 16. §2 drops renumbering without a reason the
+objective gives.
 
 - **Reviewer:** thread "Review note 101 round 1 (reviewer A)", one of the
   two independent readers of round 3 (decision 2026-11-30 "Two independent
