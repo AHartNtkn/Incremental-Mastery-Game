@@ -1,6 +1,6 @@
 # 98. Ranking evidence where every in-range response is correct
 
-**Status:** research (Claude, 2026-11-30); proposed rule, round 7 of its theory review (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Round 1 failed ([review 1](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) F1, F2; [review 2](../reviews/theory/98-ranking-degenerate-contexts-review-2.md) K1, K2); round 2 failed on [review 4](../reviews/theory/98-ranking-degenerate-contexts-review-4.md) L1, L2; round 3 failed on [review 5](../reviews/theory/98-ranking-degenerate-contexts-review-5.md) M1 (this status line) and [review 6](../reviews/theory/98-ranking-degenerate-contexts-review-6.md) M1, M2 ("accepted" is the item's verdict, note 91 §2); round 4 failed on [review 8](../reviews/theory/98-ranking-degenerate-contexts-review-8.md) N1 (under which template a context is required) and [review 7](../reviews/theory/98-ranking-degenerate-contexts-review-7.md) N1 (cnt.choose by the item's verdict); round 5 failed on [review 9](../reviews/theory/98-ranking-degenerate-contexts-review-9.md) and [review 10](../reviews/theory/98-ranking-degenerate-contexts-review-10.md) P1 (a grade 4 record cited that is not on main); round 6 failed on [review 11](../reviews/theory/98-ranking-degenerate-contexts-review-11.md) Q1 (a context is free under a template whose responses there all lie in R_T, so the exception is per template); this revision answers it. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); proposed rule, round 7 of its theory review (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Round 1 failed ([review 1](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) F1, F2; [review 2](../reviews/theory/98-ranking-degenerate-contexts-review-2.md) K1, K2); round 2 failed on [review 4](../reviews/theory/98-ranking-degenerate-contexts-review-4.md) L1, L2; round 3 failed on [review 5](../reviews/theory/98-ranking-degenerate-contexts-review-5.md) M1 (this status line) and [review 6](../reviews/theory/98-ranking-degenerate-contexts-review-6.md) M1, M2 ("accepted" is the item's verdict, note 91 §2); round 4 failed on [review 8](../reviews/theory/98-ranking-degenerate-contexts-review-8.md) N1 (under which template a context is required) and [review 7](../reviews/theory/98-ranking-degenerate-contexts-review-7.md) N1 (cnt.choose by the item's verdict); round 5 failed on [review 9](../reviews/theory/98-ranking-degenerate-contexts-review-9.md) and [review 10](../reviews/theory/98-ranking-degenerate-contexts-review-10.md) P1 (a grade 4 record cited that is not on main); round 6 failed on [review 11](../reviews/theory/98-ranking-degenerate-contexts-review-11.md) Q1 (a context is free under a template whose responses there all lie in R_T, so the exception is per template) and [review 12](../reviews/theory/98-ranking-degenerate-contexts-review-12.md) R1–R3 (the same point in §§2, 4; §3's stated condition; the table's cnt.choose cell); this revision answers them. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 78 rule 4 ranks a template, for rule 11's "largest
 minimum of e over required contexts", under a blind responder uniform on
@@ -14,15 +14,16 @@ what rule 4 means to compute?
 
 Grade 4's record at 53b6114d (`content/grade4/procedure/translation.json`),
 with each value recomputed rather than read off the record (round 1,
-F2/K1). The table shows what the record computed, from each type's check
-(`productions.py`); the paragraphs below read "accepted" as the item's
+F2/K1). The table gives each value recomputed from the type's check
+(`productions.py`), which matches the record except where both are given
+(review 12, R3); the paragraphs below read "accepted" as the item's
 verdict (note 91 §2), which decides:
 
 | type | preferred mode | ranking e there | other templates | rule 8 (declared) |
 |---|---|---|---|---|
 | `card.largest_left`, `card.smallest_left` | drag, card-drop | 0 | number-field 0.888888 | card-drop 0.5 |
 | `fac.pick_side` | entry, number-field | 0 on the record, by the check; see below | board ineligible | 0.999999 (1 − 8/10⁷), by the check |
-| `cnt.choose` | entry, number-field | 0 on the record, by the check; see below | none | 10⁻⁷, floored to 0, by the check |
+| `cnt.choose` | entry, number-field | 0 on the record, by the check; see below | none | record 0.999956; recomputed from the check, 10⁻⁷, floored to 0 |
 
 `cnt.choose` and `fac.pick_side` are settled by the item's verdict below,
 not by their checks (review 7, N1).
@@ -95,12 +96,15 @@ Note 78 §7.2:
 > the skill, and every template's ranking e would be 0. … So for these
 > types the ranking uses rule 8's declared law unchanged.
 
-The exception's stated reason is that knowing R_T is knowing an accepted
-answer, and its stated consequence is that the ranking e is then 0. With
+The exception's stated condition is |R_T| = 1; its stated reason is that
+knowing R_T is then knowing the answer, and its stated consequence is
+that the ranking e is then 0. Extending it beyond |R_T| = 1 is this
+note's step, derived from that reason (§4), not note 78's text (review
+12, R2). With
 |R_T| = 1 that reason holds at every context, and the consequence holds
 for every template that has a required context (a template with none
 has no e to rank). A context at which the item accepts every value of R_T
-with |R_T| ≥ 2 is the same reason at that context, and its consequence
+with |R_T| ≥ 2 gives the same reason at that context, and its consequence
 holds for exactly the templates under which that context is required
 (§2); under a template free there, the context is not ranked at all.
 None is on grade 4's record (§1). The card types are not covered: the
@@ -129,9 +133,13 @@ template (round 1, F1/K2).
    the minimum over types already compares rule 8's law with rule 4's
    across types, as §7.2 does.
 2′. **Exception on §7.2's consequence alone** (a type at which every
-   template's least ranking e is 0, however each zero arises).
-   This adds the case where each template is at 0 at its own context
-   through its own foils, as card-drop is (§2). There no context makes
+   template's least ranking e is 0, however each zero arises). This
+   differs from 2 both ways. It drops a case 2 covers: a type with a
+   number board whose detents are R_T and a number field, at a context
+   accepting all of R_T, has that context free under the board, whose
+   least can stay positive, so 2′ leaves the field at 0 where 2 switches
+   it (review 12, R1). And it adds the case where each template is at 0
+   at its own context through its own foils, as card-drop is (§2). There no context makes
    knowing R_T knowing the answer, so §7.2's reason does not hold, and
    each zero is rule 4's verdict on that template, which F1 showed is
    what rule 4 is for. 2′ would override those verdicts; 2 does not.
@@ -145,7 +153,8 @@ template (round 1, F1/K2).
 
 Option 2 is §7.2's reason applied where it holds, to the templates its
 consequence reaches. 2′ holds on §7.2's
-consequence where its reason does not, which overrides rule 4 at the very
+consequence where its reason does not, and misses a template its reason
+reaches; where it adds, it overrides rule 4 at the very
 foils rule 4 was adopted to discount; options 3 and 4 add to or depart
 from the text. Separated so, no well-defined question is left for the
 researchers on this note's question (research-asks.md A4: the derivation
