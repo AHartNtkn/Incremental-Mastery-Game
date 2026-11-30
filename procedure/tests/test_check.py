@@ -389,6 +389,21 @@ if __name__ == "__main__":
 
 class JointSelection(unittest.TestCase):
     """The decomposed selection (no layout requires a template) equals brute force (§7.18 rule 11)."""
+    def test_carrier_components_equal_brute_force(self):
+        """The carrier search by components (C and the code split over components joined by a shared
+        carrier) equals brute force on menus with several components and many shared carriers."""
+        import random
+        rng = random.Random(11)
+        for trial in range(300):
+            rules = [f"r{i}" for i in range(rng.randint(4, 8))]
+            pool = [f"k{j}" for j in range(rng.randint(2, 6))]
+            ct = {r: [{"mode": "drag", "template": rng.choice("abcde"), "e": rng.choice([0.25, 0.5]),
+                       "carrier": rng.choice(pool + [f"own:{r}", None])}
+                      for _ in range(rng.randint(1, 3))] for r in rules}
+            cl = {"f": [{"id": "L"}]}
+            fast, slow = joint_best(ct, cl, rules, ["f"]), brute_best(ct, cl, rules, ["f"])
+            self.assertEqual(fast[0], slow[0], trial)
+
     def test_decomposed_equals_brute_force(self):
         import random
         rng = random.Random(7)

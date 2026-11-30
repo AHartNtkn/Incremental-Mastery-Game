@@ -3188,3 +3188,15 @@ objective has a source.
 **Why.** Note 96 on M9: blind re-checks of 52 past fix windows found 36 theory defects no review had found, and capture-recapture puts a full review's detection at 0.199 to 0.507 for theory. In the I3 model one reviewer has a lower I1 than two at every point of that interval and every t_p; three beats two only below about 0.22, where every option scores near zero, so by A6 two is kept. Sampled review leaves E[D0] of 9 or more defects in unreviewed artefacts and is separated against. Anthony chose 'Yes, two reviewers per round' (2026-11-30 03:19 UTC). Residual: detection rests on 52 windows and capture-recapture's independence; heterogeneous catchability makes a second reviewer's real gain smaller than modelled. Not yet enforced by a tool: pipeline.py review records one reviewer.
 
 **Governs:** CLAUDE.md rule 3; the review procedure (pipeline.py review); docs/workflow-correction.md W8
+
+## 2026-11-30. The carrier search of the joint selection is exact by components
+
+**Who:** Claude (procedure-p builder), from the grade 4 thread's measurement of its record
+
+**What.** `construct._least_carriers` (the last two criteria of §7.18 rule 11, C of note 81 rule 7 then the code) searches each component separately: two step types are joined when some non-null carrier could be taken by both. C is the sum of the components' C (a carrier belongs to one component) and the code is compared entry by entry in key order (each entry belongs to one component), so the least (C, code) of the build is each component's least; within a component the search over used shared carriers is unchanged. "too many" now means a single component has more than the limit (2^20) of shared-carrier sets. `check.py` names the carrier search, not "a layout that requires a template", when that is where "too many" arose.
+
+**Why.** Measured on grade 4's record (53b6114d): 190 step types, 27 carriers shared by two or more types (5 field kinds, 21 option sets, the tray), so the whole-menu search had 2^27 sets and `joint_best` returned "too many"; the record had no selection. Each of the 27 lies in its own component (sizes 28, 16, 13, 7, 6, 4, 3, 3, 3, 2 types ...), so the exact search is 27 two-way choices; it now returns the selection in 3 ms. The result equals brute force (procedure/tests/test_check.py, 300 random menus with several components and up to 6 shared carriers, beside the existing 400). The rule computed is unchanged: rule 11's order and note 81 rule 7's C.
+
+**Governs:** note 15 §7.18 rule 11; note 81 rule 7
+
+**Licenses:** `procedure/construct.py`, `procedure/check.py`, `procedure/tests/test_check.py`

@@ -498,7 +498,11 @@ class Checker:
                 n *= len(ct[r])
             for f in families:
                 n *= len(cl[f])
-            self.fail(f"Translate: {n} joint candidates and a layout that requires a template; give a finite representation proved equivalent for the comparison (§7.18 rule 11)")
+            if any(l.get("requires") for f in families for l in cl[f]):
+                self.fail(f"Translate: {n} joint candidates and a layout that requires a template; give a finite representation proved equivalent for the comparison (§7.18 rule 11)")
+            else:
+                self.fail("Translate: a component of the carrier search (types joined by a shared carrier, note 81 rule 7) has "
+                          "more than 2^20 sets of shared carriers; give a finite representation proved equivalent for the comparison (§7.18 rule 11)")
             return
         fams = sorted(families)
         if best is None:

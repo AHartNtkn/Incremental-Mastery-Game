@@ -543,39 +543,64 @@ def _score(tys, lays):
 
 def _least_carriers(ok, rules, limit):
     """The types of least (C, code) when each rule may take any of ok[rule] (all tied on every earlier
-    criterion), or "too many". Exact: a carrier that only one rule can take adds one to C whenever it is
-    taken; so the search is over S, the set of carriers two or more rules could share, that are used.
-    Given S, a rule takes a candidate whose carrier is in S or null if it has one, and otherwise one whose
-    carrier no other rule can take; C = |S| + the rules of the second kind. Each S that attains the least
-    C is completed with the per-rule least code, and the least code among them is taken."""
+    criterion), or "too many". Exact, by components: two rules are joined when some carrier other than
+    null could be taken by both. C is the number of distinct carriers, and a carrier belongs to one
+    component, so C is the sum of the components' C; the code is compared entry by entry in key order,
+    and each entry belongs to one component, so the least code among the builds of least C is each
+    component's least (if two builds differ first at a rule, its component decides; grade 4's record
+    has 27 shared carriers but one per component, procedure-p review of the grade 4 record). Within a
+    component, the search is over S, the set of its shared carriers that are used: given S, a rule takes
+    a candidate whose carrier is in S or null if it has one, and otherwise one whose carrier no other
+    rule can take; C = |S| + the rules of the second kind. "too many" when a component has more than
+    `limit` subsets."""
     _carriers({r: c for r in rules for c in ok[r]})   # every candidate names its carrier
     takers = {}
     for r in rules:
         for c in ok[r]:
             if c["carrier"] is not None:
                 takers.setdefault(c["carrier"], set()).add(r)
-    shared = sorted(k for k, rs in takers.items() if len(rs) > 1)
-    if 2 ** len(shared) > limit:
-        return "too many"
-    best = None
-    for n in range(len(shared) + 1):
-        for S in itertools.combinations(shared, n):
-            S = set(S)
-            tys = {}
-            for r in rules:
-                inS = [c for c in ok[r] if c["carrier"] is None or c["carrier"] in S]   # null adds nothing
-                own = [c for c in ok[r] if c["carrier"] is not None and len(takers[c["carrier"]]) == 1]
-                pool = inS or own
-                if not pool:
-                    break
-                tys[r] = min(pool, key=lambda c: json.dumps([c["mode"], c["template"]]))
-            else:
-                if {c["carrier"] for c in tys.values()} & set(shared) != S:
-                    continue   # a carrier of S unused: a smaller S gives the same build
-                key = (_carriers(tys), json.dumps({r: [c["mode"], c["template"]] for r, c in sorted(tys.items())}, sort_keys=True))
-                if best is None or key < best[0]:
-                    best = (key, tys)
-    return best[1] if best else None
+    shared_all = sorted(k for k, rs in takers.items() if len(rs) > 1)
+    parent = {r: r for r in rules}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for k in shared_all:
+        rs = sorted(takers[k])
+        for r in rs[1:]:
+            parent[find(r)] = find(rs[0])
+    comps = {}
+    for r in rules:
+        comps.setdefault(find(r), []).append(r)
+    out = {}
+    for comp in sorted(comps.values()):
+        shared = [k for k in shared_all if takers[k] <= set(comp)]
+        if 2 ** len(shared) > limit:
+            return "too many"
+        best = None
+        for n in range(len(shared) + 1):
+            for S in itertools.combinations(shared, n):
+                S = set(S)
+                tys = {}
+                for r in comp:
+                    inS = [c for c in ok[r] if c["carrier"] is None or c["carrier"] in S]   # null adds nothing
+                    own = [c for c in ok[r] if c["carrier"] is not None and len(takers[c["carrier"]]) == 1]
+                    pool = inS or own
+                    if not pool:
+                        break
+                    tys[r] = min(pool, key=lambda c: json.dumps([c["mode"], c["template"]]))
+                else:
+                    if {c["carrier"] for c in tys.values()} & set(shared) != S:
+                        continue   # a carrier of S unused: a smaller S gives the same build
+                    key = (_carriers(tys), json.dumps({r: [c["mode"], c["template"]] for r, c in sorted(tys.items())}, sort_keys=True))
+                    if best is None or key < best[0]:
+                        best = (key, tys)
+        if best is None:
+            return None
+        out.update(best[1])
+    return out
 
 
 def _code(tys, lays):
