@@ -3122,3 +3122,15 @@ objective has a source.
 **Why.** Refusing the families at such commits loses 30% of the sampled in-scope weight (7.5 of 25.0 units, 8 of 34 families) and gains no assessed act, since e = 0 there under every template (note 91 §§1, 3).
 
 **Governs:** note 15 §7.18 rules 8-9; the resolution of problem 38 §3; note 72 §5; the translate selection and check.py's evidence check
+
+## 2026-11-30. Evidence is taken over required commits; free commits are listed beside it (note 91 rule 1 in procedure-p)
+
+**Who:** Claude (procedure-p builder), at the teaching-interfaces thread's request
+
+**What.** Note 91 rule 1 in procedure-p. A step type's `min_evidence` (and a candidate's `e`) is the least e over its required commits; its free commits are listed beside it as `free_commits`, a list of commit sites (e.g. "problem:trace:step"). A type with no required commit under its template has `e` / `min_evidence` null, the least over an empty set (+inf), which only a non-empty `free_commits` can stand for. `construct._feasible` and the joint selection (`_score`, the decomposed e*) read e that way and never refuse a type for its free commits; `construct.select` carries `free_commits` into the selected type. `check.py`'s evidence check requires e > 0 where e is given, and a non-empty list of sites where it is null.
+
+**Why.** Decision 2026-11-30 "Note 91 adopted: a commit where every legal response is a correct act that continues a route is free, not a required commit" puts note 91 §5 rules 1-5 in force and governs check.py's evidence check, but names no file on a Licenses line. Before this change check.py refused every type whose least e over all commits was not positive, so the 8 of 34 Book I families whose commits include free ones (7.5 of 25.0 units of sampled in-scope weight, note 91 §3) could not pass. Rules 2-5 (unscored display, unit observation, which commits stay required, certification over Θ by the record stage) belong to the record and item tools, not this check.
+
+**Governs:** note 15 §7.18 rules 8, 11; note 91 §5 rule 1; procedure/README.md
+
+**Licenses:** `procedure/construct.py`, `procedure/check.py`, `procedure/tests/test_construct.py`, `procedure/tests/test_check.py`

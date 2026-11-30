@@ -272,6 +272,20 @@ class RealSupports(unittest.TestCase):
                                  {"id": "c2", "box": {"n": [4, 9]}, "representative": {"n": 4}}])
 
 
+class FreeCommits(unittest.TestCase):
+    """note 91 rule 1: e is the least over the required commits; a type with none (every commit free) has
+    e null, listed free commits, and never limits the build."""
+    def test_feasibility_and_ranking(self):
+        free = {"mode": "drag", "template": "a", "e": None, "free_commits": ["p:0:s1"], "carrier": None}
+        self.assertTrue(construct._feasible(free))
+        self.assertEqual(construct._e(free), float("inf"))
+        with self.assertRaises(ConstructionError):
+            construct._feasible({"mode": "drag", "template": "a", "e": None, "carrier": None})
+        tys, lays = construct.select({"types": {"r": [free, {"mode": "drag", "template": "b", "e": 0.5, "carrier": None}]},
+                                      "layouts": {"f": [{"id": "L"}]}}, ["r"], ["f"])
+        self.assertEqual(tys["r"], {"mode": "drag", "template": "a", "min_evidence": None, "free_commits": ["p:0:s1"]})
+
+
 class Reproduction(unittest.TestCase):
     """check.py reproduces the constructions on the stored sources: a written anchor where a
     sampled problem already anchors the atom is caught."""
