@@ -2544,12 +2544,12 @@ def main():
     bank_params = json.loads((HERE / "bank_params.json").read_text())
     outdir = HERE.parent / "bank"
     outdir.mkdir(exist_ok=True)
+    missing = sorted({spec["family"] for spec in bank_params.values()} - set(SOLVERS))
+    if missing:   # a bank problem with no solver is refused, never skipped (book1-tools review 1, B2)
+        raise SystemExit("solve: no solver for " + ", ".join(missing))
     n = 0
     for qid, spec in bank_params.items():
         fid = spec["family"]
-        if fid not in SOLVERS:
-            print("no solver yet:", fid)
-            continue
         givens, traces = SOLVERS[fid](spec["params"])
         givens.pop("goal", None)   # the goal is the family's declaration (trace review 1, B4)
         for m, t in traces:
