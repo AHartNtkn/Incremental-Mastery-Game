@@ -3734,13 +3734,15 @@ Residual (W9): two entries with the same heading appended on both sides are both
 
 ## 2026-11-30. Interim item bounds while note 110 is open
 
+> **Superseded** by [decisions.md, "2026-11-30. No undo in any mode; budget at commit; Done after an act"](decisions.md#2026-11-30-no-undo-in-any-mode-budget-at-commit-done-after-an-act) (2026-11-30). The text below no longer applies; follow the pointer.
+
 **Who:** Claude (research; the coordinator asked for a lawful interim)
 
 **What.** Until note 110 is adopted, the session runs these interim bounds. Each places a feasible option, which no other option dominates, where the status quo is infinite. None of them decides 110's question.
 - **No undo in any mode** (`UNDO_CAP`: lesson 0, guide 0, test 0; published as `cap.undo`).
   - The guide's 0 is 110 rule 7 (4d, separated).
   - In lessons and tests it is U3, one member of 110 4d's unranked class, placed without a source.
-  - Its cost: each accepted-cap option attains at most one node over it, at a law where encoding needs either an undo in the practice record or a method that only a switch reaches (note 112 §3). In a test, on the 12 items where a shorter method fits, U3 cannot recover a slip (110 4d, "The test leg").
+  - Its cost: each accepted-cap option attains at most one node over it, at a law where encoding needs an undo in the practice record, a method that only a switch reaches, or a kept record that is incomplete or reordered (note 112 §3). In a test, on the 12 items where a shorter method fits, U3 cannot recover a slip (110 4d, "The test leg").
 - **The budget at commit** (110 rule 3, F1). Once the accepted commits reach `budget`, no commit is offered. A commit made through a typed entry there is refused with its reason, and nothing is logged (`cap.kept_at_commit`). With no undo, accepted equals kept, so the count needs no choice among 110's readings of the budget.
 - **Done after an act** (110 rule 6; `cap.done_after_act`). A passing submission ends the item in every mode.
 - **A finite budget** (110 rule 4). The game's stub and fallback items declare budget 1.
@@ -3799,3 +3801,33 @@ Residual (W8): whether a new note is mathematics, and whether a finding has a li
 **Why.** The organiser's step 6: game and pipeline rules live where they are enforced (workflow.md L2), and theory holds mathematics (L1). §7 was the one rulebook inside a theory note. 113 files cite it, and 18 of them are kernel files.
 
 **Governs:** procedure/P.md; docs/theory/15-skill-structure-formulation.md §7; CLAUDE.md rule 4 and the governing table
+
+## 2026-11-30. No undo in any mode; budget at commit; Done after an act
+
+**Who:** The coordinator as organiser (docs/workflow.md Q2); carried out by Claude (thread 'Build the item compiler and gates stages')
+
+**What.** Every item runs with these rules in every mode (lesson, guided walk, test). They are game rules: they live in `interfaces/src/engine/session.ts` and in the caps the compiler publishes (`interfaces/scripts/compile_items.ts`), with tests that cite their ids (S1 to S5, listed in `docs/tools/item-compiler-and-gates.md` §4).
+- **S1. No undo.** A kept commit is never withdrawn (`UNDO_CAP` 0 in every mode; `cap.undo` 0 per mode).
+- **S2. The budget at commit.** The budget counts accepted commits; a commit a lesson refuses is not counted (the three-tries bound covers those). Once the count reaches the budget no commit is offered, and one made through a typed entry is refused with its reason and nothing logged (`cap.kept_at_commit`).
+- **S3. Done after an act.** In a lesson, Done is offered again only after a kept commit since the last failed submission. In a guided walk, Done is offered once the walk is done. A test has one submission. A passing submission ends the item in every mode (`cap.done_after_act`).
+- **S4. A finite budget.** The session refuses an item whose budget is not a whole number of at least 1. The game's stub and fallback items declare 1.
+- **S5. No act offered and then declined.** At a bound the session offers no act and shows the reason (F1 of note 110).
+
+This is final, not an interim. It replaces the entry "Interim item bounds while note 110 is open".
+
+**Why.** Whether lessons and tests offer undo is not a well-defined mathematical problem. Note 110 showed that the objective does not rank the options under the declared class, and note 112 found no study that varies the withdrawal of a right move. So it is an empirical and design question, which the organiser decides from evidence (docs/workflow.md Q2).
+
+The evidence:
+- The closest studies show no learning gain from the freedom to go back over or vary practice work: Corbett and Anderson 2001 found equivalent tests, and Waalkens, Aleven and Taatgen 2013 found no effect on learning outcomes. Both measure group averages, and neither varies the withdrawal of a right move (note 112, reviews 3 and 4).
+- The freedom costs practice time. Corbett and Anderson's constrained group finished fastest, and every undo adds an undo and a re-commit (note 44 item 2).
+- No undo keeps durations and scoring simple. Every execution is finite with a published bound, so `durations.py` can price every item (note 44 item 4), and a test's budget means one thing.
+
+The cost: on 12 grade 4 items a test slip cannot be recovered by undoing it and finishing a shorter method (note 110 4d, "The test leg"). The laws under which an accepted-cap option would attain one node more in a lesson (note 110 4d L+, note 112 §3's method and completion laws) are not excluded by any source.
+
+S2, S3, S4 and S5 are note 110 §3's derived rules. The guided walk's S1 is note 110 4d's separated result.
+
+**Governs:** interfaces/src/engine/session.ts; interfaces/scripts/compile_items.ts (cap); procedure/durations.py; notes 110 and 112
+
+**Supersedes:** `docs/decisions.md#2026-11-30. Interim item bounds while note 110 is open`
+
+**Licenses:** `interfaces/src/engine/session.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/src/engine/compile.test.ts`

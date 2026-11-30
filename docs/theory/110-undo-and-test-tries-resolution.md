@@ -1,6 +1,17 @@
 # 110. Bounding every act at a commit site: undo and the test's cap
 
-**Status:** research (Claude, 2026-11-30); round 12, in review. §3
+> **Moved to code (2026-11-30).** The organiser decided the question
+> this note held (docs/workflow.md Q2; decision 2026-11-30 "No undo in
+> any mode; budget at commit; Done after an act"): no undo in any mode,
+> the budget counted at commit, Done again only after an act. Those rules
+> and §5's derived ones now live in `interfaces/src/engine/session.ts`
+> and the caps `interfaces/scripts/compile_items.ts` publishes, as S1 to
+> S5 (`docs/tools/item-compiler-and-gates.md` §4), with tests citing the
+> ids. §5 below is the record of what this note derived, not a rule read
+> from here. No further review rounds are held (round 12: review 23,
+> editorial only, fixed; review 24, pass).
+
+**Status:** research (Claude, 2026-11-30); round 12, the last. §3
 derives a finite budget, the submissions and the finished guide, and,
 under theory 69 §4's offers, the cap's form: no commit at the cap in
 every mode (F1), with its reason shown on every state there. F2 is
@@ -883,18 +894,23 @@ gain.
     before the wrong commit". Neither requires undo to be offered. The
     first records moves and leaves their use as evidence "an engine
     question", and the second says what an undo does when one is made.
-    Where `cap.undo` is 0 (the guide), they have no object. The Governs
-    line names both, so that the adopting commit points them at the
-    rule.
+    Where `cap.undo` is 0, which is now every mode, they have no object
+    (review 23 E3). The Governs line names both, so that the adopting
+    commit points them at the rule. The test of the second decision's
+    clause (acts marked by the verdict again after an undo past a wrong
+    commit) was removed from `compile.test.ts` with undo, and returns
+    with any option that offers undo.
 
 **4e. What is missing, and what runs.** For lessons and tests:
 1. The regret's second level at unequal gain (R1 or R2, 4d). It is a
    pending input of the objective, A2's exit. It is research on note 46
    §5 and note 75 §2, or an ask built from it.
-2. Under R1, a narrower declared range, with a stated source, for how
+2. A narrower declared range, with a stated source, for how
    the practice item's encoding depends on the kept record that undo
    makes reachable. That is Claude's research (CLAUDE.md rule 9; note 46
-   R3), as 68 §5 was for refusals. [Note 112](112-undo-encoding-sources-resolution.md)
+   R3), as 68 §5 was for refusals. If it held at each state, it would
+   settle the comparison under either reading of item 1 (review 23 E1).
+   [Note 112](112-undo-encoding-sources-resolution.md)
    does it (in review). Its §3 finds that a range on the undo alone does
    not separate the options.
 
@@ -909,7 +925,8 @@ lessons and tests: no undo, `cap.undo` 0 in every mode.
 - Which member of the unranked class runs is not derived. It is chosen
   without a source (review 22 B1).
 - Its cost: each accepted-cap option attains at most one node over it,
-  at L+ or a method law. In a test, on the 12 items where a shorter
+  at L+, a method law, or a law that encodes on an incomplete or
+  reordered kept record (note 112 §3's Li; review 23 E2). In a test, on the 12 items where a shorter
   method fits, U3 cannot recover a slip.
 - With no undo, the budget's count is the kept commits, so rule 3's
   open choice of count does not arise.
