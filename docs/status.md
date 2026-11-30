@@ -27,9 +27,9 @@ Tools (procedure/owners.json):
 - `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-review-3.md).
 - `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/durations-review-2.md).
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-constants`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-constants-review-16.md): ['game/pipeline.json'].
-- `reference-path`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/reference-path-review-5.md): ['game/tools/stage_inputs.test.ts'].
-- `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-16.md): ['game/src/ui/App.tsx', 'game/src/ui/Town.test.tsx'].
-- `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-22.md): ['game/src/content/monuments.test.ts', 'game/src/content/monuments.ts', 'game/src/content/stub-package.ts'].
+- `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `reference-path`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `game-ui`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `game`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
 
 <!-- status:end -->
