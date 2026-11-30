@@ -256,10 +256,10 @@ Rebuilt in the new form (the tests will carry it):
 | R3 | prompts | with R1's clause, "act" has two readings: A2's exit |
 | R4 | constructs | the cells lose "another method" and "keeps order everywhere" |
 | R5 | refuses by (d) only if the author writes `on` as the definition reads | with `on: [mul.fact]`, refused; with `on` as every instance, as sent, the rendered question shows the narrow definition over the bank, for readers |
-| R6 | constructs the exit | S is dominated by option 2 alone: option 2 is landed and reviewed first, then the ask on 1 against 2 has an undominated not-determined row |
+| R6 | constructs the exit | after R3's A2 exit, on the author's A4: S is dominated by option 2 alone, so option 2 is landed and reviewed (case 4); the restart's pair 1 against 2 turns on the two readings of "act", A2's exit again, so no ask is built until the reading is fixed |
 | R8 | refuses send without two passes | readers 1 and 2 of the brief are the findings the answer made |
 
-Mechanically, given the author's own dominance claim, R6 lands option 2 before any ask and makes it the not-determined row, and R2 sends rule 1 whole. D3 is refused only if the author writes U1's `on` as narrowly as its definition reads; otherwise R8's readers see it. The root, D1, is reached through R1's list plus the author's or the readers' judgment, not by a parser.
+Mechanically, R3 stops 102 at A2's exit; given the author's own dominance claim, R6 lands option 2 before any ask, and the pair left is A2's exit until a source fixes the reading. R2 sends rule 1 whole. D3 is refused only if the author writes U1's `on` as narrowly as its definition reads; otherwise R8's readers see it. The root, D1, is reached through R1's list plus the author's or the readers' judgment, not by a parser.
 
 ## 7. Migration (W10)
 
