@@ -1,6 +1,6 @@
 # 96. What gets reviewed, and by how many reviewers (note 92 C2)
 
-**Status:** research (Claude, 2026-11-30). A4 on measurement M9. Sampled review (C2's options 2 and 3) is separated against: full review stays. On how many independent reviewers read each round, theory notes are separated toward two, under M9's independence assumption; content is not separated. Governs: CLAUDE.md rule 3; the review procedure (`pipeline.py review`); docs/workflow-correction.md W8.
+**Status:** research (Claude, 2026-11-30). A4 on measurement M9. Sampled review (C2's options 2 and 3) is separated against: full review stays. On how many independent reviewers read each round, theory notes: one reviewer (the status quo) is separated against on the rows that meet M9's independence assumption; two against three is not separated, and two is proposed with the paired reviews measuring d (M10); content is not separated. Review 1 applied. Governs: CLAUDE.md rule 3; the review procedure (`pipeline.py review`); docs/workflow-correction.md W8.
 
 2026-11-30. Claude's research. Procedure only. Decision C2 of
 [note 92](92-coordination-research-program-resolution.md), reopened by
@@ -20,60 +20,46 @@ and `docs/workflow-correction.md` W8.
 - **Sampling (note 92 C2).** Every artefact reviewed in full (status
   quo); a random sample reviewed; review only where a mechanical check
   cannot decide.
-- **Reviewers per round.** r independent reviewers read each round, each
-  without seeing the others' findings, for r = 1 (status quo), 2, 3, 4.
-  The round fails if any reviewer reports a finding, and review continues
-  until a round is clean (C1).
-
-## 2. Inputs (A2)
-
-| Input | Value | Source |
-|---|---|---|
-| Objective | I1: correct accepted work per unit of agent time; an accepted defect counts zero | note 92 §2.1 |
-| Model | I3, with r independent reviewers each detecting with d and reporting λ non-defects | note 92 §2.3 |
-| Detection d of a full review | theory 0.26 [0.10, 0.48], content 0.40 [0.12, 0.74] (exact 95%), from findings that meet the independence assumption (prior exposure left out); with all findings, theory 0.42 [0.25, 0.61], content 0.50 [0.21, 0.79] | M9: `python3 docs/theory/92-measurements/m9.py` at dd592143 |
-| λ, ι, t_f, d·E[D₀] | 0.5, 0.55, 0.3 t_r, 4.5 | note 92 §4.2 |
-| t_p | 3, 10, 30 t_r | note 92 §4.2 (M2's range) |
-
-## 3. Derivation (A4)
-
-**Sampling is separated against.** An artefact left out of review keeps
-its D₀ defects. With E[D₀] = 4.5/d at least 9 at the measured d, it is
-correct with probability about e^{−9}, so it contributes nearly nothing
-to I1. Its production time t_p is still spent. A reviewed artefact does
-better at every measured point: P correct is 0.01 to 0.2 under r = 1,
-and higher under r = 2. So review of every artefact stays, which is the
-status quo of C2. A mechanical check that decides a kind removes that
-kind from D₀ (C3, note 94 §2). It does not replace the review of what
-remains.
+- **Which d.** The findings marked prior exposure were made after the
+checker had read later text, so they depend on the record by
+construction. The rows without them are the ones that meet
+capture–recapture's independence assumption, so the decision uses them.
+Across those rows, theory's d lies in [0.20, 0.50]: matches the record
+puts in another window left out (0.32 to 0.35) or counted (0.35).
+Leaving those matches out can only lower d (review 1, F2), so the
+counted row bounds it from above. The all-findings rows reach 0.56 and
+are reported, not used.
 
 **Reviewers per round.** `python3
 docs/theory/92-measurements/c2-parallel.py <d>…` computes I1 for r = 1
-to 4 in the I3 model with E[D₀] = 4.5/d. The rates, ×10⁻⁴ per t_r:
+to 4 in the I3 model with E[D₀] = 4.5/d. The rates are ×10⁻⁴ per t_r;
+the review 1 runs at d = 0.15 and 0.20 used the same function:
 
 | d | t_p | r = 1 | r = 2 | r = 3 | r = 4 |
 |---|---|---|---|---|---|
-| 0.26 | 3 | 3 | 15 | 12 | 6 |
-| 0.26 | 30 | 2 | 11 | 10 | 5 |
-| 0.40 | 3 | 36 | 56 | 31 | 12 |
+| 0.20 | 3 | 0 | 5 | 5 | 3 |
+| 0.20 | 30 | 0 | 3 | 4 | 3 |
+| 0.22 | 3 | 1 | 7 | 7 | 4 |
+| 0.22 | 30 | 0 | 5 | 6 | 3 |
+| 0.35 | 3 | 18 | 40 | 24 | 10 |
+| 0.35 | 30 | 9 | 28 | 21 | 9 |
 | 0.48 | 3 | 77 | 85 | 40 | 14 |
-| 0.48 | 30 | 35 | 58 | 35 | 14 |
 | 0.50 | 3 | 90 | 92 | — | — |
 | 0.52 | 3 | 104 | 99 | — | — |
-| 0.54 | 3 | 119 | 106 | 46 | 16 |
-| 0.60 | 3 | 168 | 125 | 50 | 16 |
-| 0.60 | 30 | 71 | 84 | 43 | 16 |
+| 0.56 | 3 | 134 | 112 | 47 | 16 |
+| 0.56 | 30 | 58 | 75 | 41 | 15 |
 
-- r = 3 and r = 4 are never best in this range.
-- r = 2 beats r = 1 for every t_p when d is at most about 0.50. At t_p =
-  3 the cut is about 0.51, and it rises with t_p.
-- At d = 0.10 every option gives I1 ≈ 0: E[D₀] = 45, and nothing passes
-  correct. That is a tie at the bottom of the interval (A4's first exit
-  there), not a ranking.
-- **Theory:** d's interval [0.10, 0.48] lies below the cut. So r = 2 is
-  at least as good as r = 1 throughout, and strictly better wherever I1
-  is not zero. That is separated.
-- **Content:** d's interval [0.12, 0.74] straddles the cut. That is not
+- **r = 1 against more reviewers.** On theory's interval [0.20, 0.50],
+  r = 1 has a lower I1 than r = 2 at every t_p. The r = 1 / r = 2 cut is
+  about 0.51 at t_p = 3 and higher at larger t_p. So the status quo is
+  separated against on the rows that meet the assumption. Only the
+  all-findings rows reach past the cut.
+- **r = 2 against r = 3.** r = 3 beats r = 2 below about 0.22 at t_p = 3
+  and below about 0.24 at t_p = 30 (review 1, F1). Above that, r = 2
+  wins. That is not separated over [0.20, 0.50]. Where r = 3 wins, I1 is
+  under 10⁻³ for every option, because almost nothing passes correct
+  there.
+- **Content:** d's interval [0.12, 0.74] straddles both cuts. Not
   separated.
 
 **What it assumes.** Capture–recapture assumes the two captures are
@@ -93,10 +79,20 @@ No sampling.
 
 **R2.** Each round of review of a theory note is read by two
 independent reviewer threads. Neither sees the other's findings before
-recording its own. The round passes only if both report nothing.
-Content reviews keep one reviewer until content's d is narrowed. A
-second M9 on content, from blind checks of content windows, would
-decide it.
+recording its own. The round passes only if both report nothing. Two
+reviewers rather than three: r = 2 beats the status quo across the
+interval, and r = 3 wins only at its bottom edge, where every option
+scores near zero.
+
+**R3 (measurement M10).** The paired reviews of R2 are themselves two
+captures. Rerunning capture–recapture on them (`m9.py`'s method, the
+two reviewers as R and C) measures theory's d on new rounds. If d
+falls below about 0.22, the comparison of r = 2 against r = 3 is
+reopened. If the paired reviews' d rises above the r = 1 / r = 2 cut,
+R2 is reopened.
+
+Content reviews keep one reviewer until content's d is narrowed, by the
+same pairing on a sample of content rounds.
 
 ## 5. Residual
 

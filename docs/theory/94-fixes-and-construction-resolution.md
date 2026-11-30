@@ -1,6 +1,6 @@
 # 94. How a fix is made and when to construct (note 92 C9, C3)
 
-**Status:** §2 (C3): review 3 passed; its result keeps the status quo (inspection), so nothing changes in practice. §1 (C9): M7 measured; content: F0 stands; theory not separated, waiting on M7b and M9 (review 4). (Claude, 2026-11-30); A4 reached for both decisions, neither separated by derivation alone. C3 is applied to M8's measurements in §2: no construction is decided. The status quo of inspection stands until each kind's per-use cost and a sourced remaining artefact count are measured, and for the partly decidable kinds (M8b) a new construction for choice-untraced and step-omitted is decided against on the remaining work. Their unknowns are properties of this project's own process, which no outside researcher can supply, so each is an A2 exit: measurements M7 and M8 are commissioned, and each decision is applied by its cut below when they report. No ask is sent. Governs: docs/workflow-correction.md W5, W6; review procedure.
+**Status:** §2 (C3): review 3 passed; its result keeps the status quo (inspection), so nothing changes in practice. §1 (C9): content F0 stands; theory not separated after M7b exhausted the record, so F0 (the status quo) stands as no-decision. (Claude, 2026-11-30); A4 reached for both decisions, neither separated by derivation alone. C3 is applied to M8's measurements in §2: no construction is decided. The status quo of inspection stands until each kind's per-use cost and a sourced remaining artefact count are measured, and for the partly decidable kinds (M8b) a new construction for choice-untraced and step-omitted is decided against on the remaining work. Their unknowns are properties of this project's own process, which no outside researcher can supply, so each is an A2 exit: measurements M7 and M8 are commissioned, and each decision is applied by its cut below when they report. No ask is sent. Governs: docs/workflow-correction.md W5, W6; review procedure.
 
 2026-11-30. Claude's research. Procedure only. Decisions C9 and C3 of
 [note 92](92-coordination-research-program-resolution.md), on the
@@ -152,6 +152,28 @@ reviews and checks. Two measurements narrow them:
 Theory's C9 is applied when they report: F3 is adopted if d_f's
 interval lies above the cut at d's interval, and F0 stands if it lies
 below. Until then, F0 stands.
+
+**M7b and the pooled theory result** (`m7.py --sets m7,m7b`, `m9.py
+--sets m7,m7b` at 2cd4ce91). All 32 theory windows with fix-made defects
+are now checked. Pooled, without prior exposure:
+- d_f = 0.22 [0.14, 0.33];
+- λ_d = 0.25 to 0.35 per window;
+- t_d/t_r = 0.18 [0.08, 0.22] (0.14 with all windows);
+- d = 0.35 [0.22, 0.50] (note 96 §3).
+
+With `n94-c9.py --i1`, at the point (t_d/t_r = 0.14, λ_d = 0.30) and the
+corner (0.08, 0.25), for d = 0.20, 0.35 and 0.56 and t_p = 3 and 30:
+- F0 wins at d_f = 0.14 everywhere.
+- F3 wins at d_f = 0.33 everywhere.
+- At d_f = 0.22, F3 wins at the corner for d of 0.35 or less, and F0
+  wins otherwise.
+
+So d_f's interval straddles the cut throughout d's interval. **Theory's
+C9 is not separated, and the record holds no more windows to narrow
+it.** By A6, a comparison left undetermined maps to the status quo, so
+F0 stands for theory as well. It is reopened only if prospective diff
+checks are run, which nothing currently plans. Note 96 shows that
+detection d, not the fix method, dominates I1 at the measured point.
 
 **Also from M7.** At d ≈ 0.5, the model accepts a defective theory note
 about four times in five under F0 (P correct ≈ 0.19). F3 reaches at most
