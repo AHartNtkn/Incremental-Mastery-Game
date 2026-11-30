@@ -44,7 +44,9 @@ of durations). An item is priced in each mode the game runs it in (game/src/ui/C
           item-wide total is enforced, so none is applied. Exact by search; past LIMIT states, or with
           undo allowed, the bound that prices every site of the item at its per-site bound.
   test    a scored item: every commit kept, right or wrong, at most `budget` (the session refuses a
-          commit past it: cap.kept_at_commit), plus cap.undo.test undos and redos.
+          commit past it: cap.kept_at_commit); a wrong commit leaves its step on offer, so it can be
+          repeated. Exact by search; past LIMIT, budget times the dearest step. Plus cap.undo.test
+          undos and redos.
   walk    the guided walk of the script (the worked example; "Show me how" after a miss): the directed
           commits, and at each script step up to cap.refused_per_site refused moves, priced at the dearest
           move offered there, with the guide's goal and direction lines.
@@ -156,6 +158,36 @@ def _lesson_max(ms, c, r, per):
         return None
 
 
+def _test_max(ms, c, budget, wrongable):
+    """Longest scored execution (session.ts, test mode, no undo): `budget` kept commits in all, each a right one
+    (its step done, the methods without it dead) or a wrong one (compile.ts `apply` keeps it and leaves `done`, so
+    the step stays enabled; only a step whose language holds a wrong response), at any step enabled at that
+    point; Done at any time. Along a path of right commits
+    the wrong ones go best to the dearest step enabled on the way, so the maximum is over states (done, the
+    dearest step offered so far). Exact; None past LIMIT."""
+    memo, n = {}, [0]
+
+    def go(done, m):
+        k = (done, m)
+        if k in memo:
+            return memo[k]
+        n[0] += 1
+        if n[0] > LIMIT:
+            raise OverflowError
+        en = _enabled(ms, done)
+        m = max([m] + [c[x] for x in en if x in wrongable])
+        best = sum(c[x] for x in done) + (budget - len(done)) * m
+        if len(done) < budget:
+            for x in en:
+                best = max(best, go(done | {x}, m))
+        memo[k] = best
+        return best
+    try:
+        return go(frozenset(), 0.0)
+    except OverflowError:
+        return None
+
+
 def item_row(iid, it, box):
     """Unscaled [lo, hi] minutes for one compiled item in each session mode the game runs it in
     (game/src/ui/Card.tsx): `walk` the guided walk of its script (the worked example, and "Show me how"),
@@ -203,9 +235,13 @@ def item_row(iid, it, box):
                  + undo["lesson"] * (uh + sh + max(cl.values())))
     lesson = [shortest + sl * prompt, exact + sh * prompt]
 
-    # scored item (test mode): commits right or wrong, at most `budget` kept, all within one method's steps
-    t_hi = max(sum(sorted((chi[x] for x in sigs), reverse=True)[:budget]) for sigs, _ in ms)
-    t_hi += budget * sh * fb_t + undo["test"] * (uh + cmax + sh * fb_t)
+    # scored item (test mode): every commit kept; a wrong one leaves `done` as it was, so its step stays on offer
+    ct = {x: chi[x] + sh * fb_t for x in steps}
+    wrongable = {x for x, st in steps.items() if (st.get("responses") or 2) > 1}   # a step with a wrong response
+    t_hi = _test_max(ms, ct, budget, wrongable)
+    if t_hi is None:
+        t_hi = budget * max(ct.values())                      # past LIMIT: every kept commit at the dearest step
+    t_hi += undo["test"] * (uh + max(ct.values()))
     test = [shortest + sl * prompt, t_hi + sh * prompt]
     test_any = sl * prompt                                   # Done is offered before any commit
 

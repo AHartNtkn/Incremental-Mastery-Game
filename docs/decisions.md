@@ -3625,3 +3625,15 @@ Residual (W9): two entries with the same heading appended on both sides are both
 **Supersedes:** `docs/decisions.md#2026-11-30. Durations read the tries per site that theory 110 publishes`
 
 **Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`
+
+## 2026-11-30. Durations price a scored item's repeated wrong commits exactly (durations review 3)
+
+**Who:** Claude (builder of durations), on review 3 of durations (docs/reviews/tools/durations-review-3.md)
+
+**What.** procedure/durations.py prices a scored item (test mode) by exact search over the engine's rules. Every commit is kept, at most budget in all. A wrong commit leaves its step undone (compile.ts apply), so the step stays on offer and no method dies. Only a step whose language holds a wrong response can take one. Along a path of right commits, the rest of the budget goes to the dearest such step offered so far. Past 200,000 states the bound is budget times the dearest step. Note 67 §4 is amended, and §6's false residual (the distinct-step sum as an upper bound) is removed.
+
+**Why.** Review 3 R3-1 found the test bound below the engine's maximum on 172 of 270 grade 4 items (for example 2.18 against 14.57 minutes), so H was not a certificate. On the same scratch-compiled items, the new maximum equals the review's independent search (review3.py) on all 270 items it finishes. If theory 110's rule that a site holding a standing commit offers nothing lands in the session, the search's wrong-commit branch goes, and this entry is amended with it.
+
+**Governs:** procedure/durations.py; note 67 §4
+
+**Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`

@@ -49,6 +49,9 @@ class Durations(unittest.TestCase):
         r = item_row("q", it(S), BOX)
         self.assertAlmostEqual(r["test"][1], 1.0 + 0.2)
         self.assertAlmostEqual(r["test_any"][0], 0.05)
+        # review 3 R3-1: a wrong commit is kept and leaves its step on offer, so the budget can be spent there
+        r = item_row("q", it([st("s1", mode="drag"), st("s2", deps=["s1"])], budget=5), BOX)
+        self.assertAlmostEqual(r["test"][1], 0.4 + 4 * 0.5 + 0.2)            # s1 right, then four kept at s2
 
     def test_guided_walk(self):
         r = item_row("q", it(S, script=SCRIPT), BOX)
