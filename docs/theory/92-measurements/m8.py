@@ -38,10 +38,16 @@ window_diff runs from the review's commit (its parent where the review was
 committed together with its fix) to the parent of the next review's commit. It does not say which windows made
 defects; --m7-key prints that, for after M7's checks.
 
+--m7b-sample writes m7b-sample.csv in the same format: the theory windows
+with fix-made defects that existed when m7-sample.csv was drawn and that it
+did not take (read from the committed m7-sample.csv, so M7's draw is not
+redrawn), shuffled with seed SEED + 1, for a fresh blind checker.
+--m7b-key prints which windows made how many defects.
+
 Residual: grade 4 trace reviews 1 to 21 were committed together with their
 fix, so a round's time there runs from one review-and-fix commit to the next.
 
-Usage: python3 docs/theory/92-measurements/m8.py [--repo PATH] [--m7-sample] [--m7-key]
+Usage: python3 docs/theory/92-measurements/m8.py [--repo PATH] [--m7-sample] [--m7-key] [--m7b-sample] [--m7b-key]
 """
 import argparse
 import csv
@@ -58,6 +64,8 @@ sys.path.insert(0, str(HERE))
 import m1  # noqa: E402
 
 SEED = 9294
+# m7-sample.csv was drawn at commit 2a1a078c; windows that close later did not exist then.
+M7_DRAWN = datetime(2026, 11, 30, 1, 22, 9, tzinfo=timezone.utc)
 NOT_ARTEFACT = lambda p: p in m1.RECORDS or p.endswith("ledger.json")  # noqa: E731
 
 
@@ -108,11 +116,36 @@ def review_costs(W, defects):
             for w in W if per_review[w["review"]]}
 
 
+def write_sample(path, pick, reviews, prefix):
+    """The blinded sample file: window bounds, fix commits, artefact paths and
+    the round's full-review time, with nothing on which defects were made."""
+    with open(path, "w", newline="") as fh:
+        wr = csv.writer(fh, lineterminator="\n")
+        wr.writerow(["window", "artefact_kind", "answers_review", "window_start_commit", "window_end_commit",
+                     "window_start_time", "window_end_time", "window_diff", "fix_commits", "artefact_paths",
+                     "last_fix_time", "full_review_minutes"])
+        for i, w in enumerate(pick, 1):
+            last = w["commits"][-1]
+            paths = sorted({p for c in w["commits"] for p in c[3] if not NOT_ARTEFACT(p)})
+            s0, s1 = reviews[w["review"]]["sha"], reviews[w["next"]]["sha"]
+            # A review committed together with its fix (grade 4 trace reviews 1 to 21):
+            # the window's diff starts at that commit's parent.
+            base = f"{s0[:8]}^" if any(c[1] == s0 for c in w["commits"]) else s0[:8]
+            wr.writerow([f"{prefix}{i:02d}", w["kind"], w["review"], reviews[w["review"]]["sha"][:8],
+                         reviews[w["next"]]["sha"][:8], w["start"].isoformat(timespec="minutes"),
+                         w["end"].isoformat(timespec="minutes"), f"{base}..{s1[:8]}^",
+                         ";".join(c[1][:8] for c in w["commits"]),
+                         ";".join(paths), last[0].isoformat(timespec="minutes"),
+                         round((w["end"] - last[0]).total_seconds() / 60, 1)])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=str(HERE.parents[2]))
     ap.add_argument("--m7-sample", action="store_true")
     ap.add_argument("--m7-key", action="store_true")
+    ap.add_argument("--m7b-sample", action="store_true")
+    ap.add_argument("--m7b-key", action="store_true")
     a = ap.parse_args()
     repo = Path(a.repo)
     R = m1.record(repo)
@@ -128,11 +161,30 @@ def main():
     W = windows(repo, R)
     head_t = m1.m4.ts(m1.git(repo, "show", "-s", "--format=%aI", "HEAD").strip())
 
+    if a.m7b_sample or a.m7b_key:
+        # M7b: the theory windows with fix-made defects that M7 did not sample,
+        # taken against the committed m7-sample.csv so that M7's draw is not redrawn.
+        done = {r["answers_review"] for r in csv.DictReader(open(HERE / "m7-sample.csv", newline=""))}
+        for w in W:
+            w["made"] = sum(1 for r in defects if r["series"] == w["series"] and r["origin"] == "fix"
+                            and r.get("_intro") and w["start"] <= r["_intro"][0] < w["end"])
+        rest = sorted((w for w in W if w["commits"] and w["kind"] == "theory" and w["made"]
+                       and w["review"] not in done and w["end"] <= M7_DRAWN), key=lambda w: w["review"])
+        rng = random.Random(SEED + 1)
+        rng.shuffle(rest)
+        if a.m7b_key:
+            for i, w in enumerate(rest, 1):
+                print(f"B{i:02d} {w['series']} {w['review'].split('/')[-1]}: fix-made defects {w['made']}")
+            return
+        write_sample(HERE / "m7b-sample.csv", rest, reviews, "B")
+        print(f"wrote m7b-sample.csv: {len(rest)} theory windows with fix-made defects not in m7-sample.csv; seed {SEED + 1}")
+        return
+
     if a.m7_sample or a.m7_key:
         for w in W:
             w["made"] = sum(1 for r in defects if r["series"] == w["series"] and r["origin"] == "fix"
                             and r.get("_intro") and w["start"] <= r["_intro"][0] < w["end"])
-        usable = [w for w in W if w["commits"] and w["kind"] in ("theory", "content")]
+        usable = [w for w in W if w["commits"] and w["kind"] in ("theory", "content") and w["end"] <= M7_DRAWN]
         rng = random.Random(SEED)
         pos_t = sorted((w for w in usable if w["kind"] == "theory" and w["made"]), key=lambda w: w["review"])
         pos_c = sorted((w for w in usable if w["kind"] == "content" and w["made"]), key=lambda w: w["review"])
@@ -144,24 +196,7 @@ def main():
             for i, w in enumerate(pick, 1):
                 print(f"W{i:02d} {w['series']} {w['review'].split('/')[-1]}: fix-made defects {w['made']}")
             return
-        with open(HERE / "m7-sample.csv", "w", newline="") as fh:
-            wr = csv.writer(fh, lineterminator="\n")
-            wr.writerow(["window", "artefact_kind", "answers_review", "window_start_commit", "window_end_commit",
-                         "window_start_time", "window_end_time", "window_diff", "fix_commits", "artefact_paths",
-                         "last_fix_time", "full_review_minutes"])
-            for i, w in enumerate(pick, 1):
-                last = w["commits"][-1]
-                paths = sorted({p for c in w["commits"] for p in c[3] if not NOT_ARTEFACT(p)})
-                s0, s1 = reviews[w["review"]]["sha"], reviews[w["next"]]["sha"]
-                # A review committed together with its fix (grade 4 trace reviews 1 to 21):
-                # the window's diff starts at that commit's parent.
-                base = f"{s0[:8]}^" if any(c[1] == s0 for c in w["commits"]) else s0[:8]
-                wr.writerow([f"W{i:02d}", w["kind"], w["review"], reviews[w["review"]]["sha"][:8],
-                             reviews[w["next"]]["sha"][:8], w["start"].isoformat(timespec="minutes"),
-                             w["end"].isoformat(timespec="minutes"), f"{base}..{s1[:8]}^",
-                             ";".join(c[1][:8] for c in w["commits"]),
-                             ";".join(paths), last[0].isoformat(timespec="minutes"),
-                             round((w["end"] - last[0]).total_seconds() / 60, 1)])
+        write_sample(HERE / "m7-sample.csv", pick, reviews, "W")
         print(f"wrote m7-sample.csv: {len(pick)} windows (theory with fix-made defects {min(20, len(pos_t))} of "
               f"{len(pos_t)}, content {min(10, len(pos_c))} of {len(pos_c)}, none {min(10, len(neg))} of {len(neg)}; seed {SEED})")
         return

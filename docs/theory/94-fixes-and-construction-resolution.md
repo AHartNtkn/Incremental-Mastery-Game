@@ -154,7 +154,8 @@ interval lies above the cut at d's interval, and F0 stands if it lies
 below. Until then, F0 stands.
 
 **Also from M7.** At d ≈ 0.5, the model accepts a defective theory note
-about four times in five (P correct ≈ 0.19 under either option).
+about four times in five under F0 (P correct ≈ 0.19). F3 reaches at most
+about 0.29 in the measured box.
 Raising detection may matter more than how fixes are made. That bears
 on C2 (what gets reviewed, and how), which is opened next.
 
@@ -166,11 +167,7 @@ miss more than the d ≈ 0.9 of note 92 §4.2 suggests. That estimate counts
 only defects some review eventually found. Note 92 §4.2 is rechecked at
 lower d in that note (C1 holds).
 
-**Application.** When M7 reports, run `n94-c9.py <d_f> <t_d/t_r>
-<λ_d>` with the measured values. F3 is adopted, by a decision entry
-amending W5, if it is at least as good as F0 on both time and accepted
-defects there. Otherwise F0 stands. F1 and F2 stay F0 until
-their unknowns are measured.
+~~**Application.** When M7 reports, run `n94-c9.py <d_f> <t_d/t_r> <λ_d>` with the measured values. F3 is adopted, by a decision entry amending W5, if it is at least as good as F0 on both time and accepted defects there. Otherwise F0 stands. F1 and F2 stay F0 until their unknowns are measured.~~ Superseded by review 4: C9 is applied on I1 across d, as stated under "Against I1 and across d" above.
 
 ## 2. C3: construction against inspection
 

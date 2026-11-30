@@ -78,11 +78,8 @@ def quartiles(xs):
     return q[0], statistics.median(xs), q[2]
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--repo", default=str(HERE.parents[2]))
-    a = ap.parse_args()
-    repo = Path(a.repo)
+def load(repo):
+    """The sampled windows with their key, check findings and matches."""
     R = m1.record(repo)
     rows = R["rows"]
     W = {w["review"]: w for w in m8.windows(repo, R)}
@@ -123,6 +120,16 @@ def main():
     for wid, w in win.items():
         for c in w["findings"]:
             c["refs"] = [resolve(wid, x) for x in match[c["finding_id"]]["matches"].split(";") if x]
+
+    return R, win, match, findings
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", default=str(HERE.parents[2]))
+    a = ap.parse_args()
+    repo = Path(a.repo)
+    R, win, match, findings = load(repo)
 
     print(f"M7 at {m1.git(repo, 'rev-parse', '--short', 'HEAD').strip()}: {len(win)} windows, "
           f"{len(findings)} findings ({sum(1 for c in findings if c['prior_exposure'])} with prior exposure)\n")

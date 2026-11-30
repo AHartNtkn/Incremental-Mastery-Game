@@ -4,7 +4,7 @@ time t_d with detection d_f, until a diff check is clean, then the full review a
 of t_r. Prints F0's time and accepted defects, and for each d_f the t_d/t_r at which F3's expected time
 equals F0's (the time cut), with F3's accepted defects there. With M7's values, run
     n94-c9.py <d_f> <t_d/t_r> <lambda_d>
-to get both options' time and accepted defects at the measured point (note 94 §1, Application).
+to get both options' time and accepted defects at one point (descriptive; the decision uses --i1).
     n94-c9.py --i1 <d> <t_p> <lambda_d> <t_d/t_r> <d_f> [<d_f> ...]
 prints I1 = P(no defect accepted) / (t_p + review and fix time) for F0 and F3 with E[D0] = 4.5/d (note 92
 §4.2's d*E[D0] = 4.5), and so the d_f at which F3 overtakes F0 (review 4 of note 94)."""
@@ -40,7 +40,7 @@ f0,a0=run('F0'); print(f"F0: time {f0:.2f} t_r, defects accepted {a0:.3f}")
 if len(sys.argv)==4:
     df,td,ld=map(float,sys.argv[1:]); t,a=run('F3',td=td,df=df,lamd=ld)
     print(f"F3 at d_f {df}, t_d/t_r {td}, lambda_d {ld}: time {t:.2f} t_r, defects accepted {a:.3f}")
-    print("F3 adopted" if t<=f0 and a<=a0 else "F0 stands (F3 is not at least as good on both terms)")
+    print("(time and accepted defects only; the decision is on I1 across d: use --i1, note 94 §1)")
     sys.exit()
 for df in (0.5,0.7,0.9):
     lo,hi=0.05,1.0
