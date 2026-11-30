@@ -459,6 +459,7 @@ Four values are excluded:
 | `detection` | constraint | "Content reviews keep one reviewer until content's detection is narrowed." | decision 2026-11-30 "Two independent reviewers …" |
 | `keep_passing` | constraint | "In the cell procedure keep the passing cells, refining cells across a threshold if needed." | resolution 38 §6 |
 | `support_format` | constraint | "a restricted scope adds `restricted`, `lost`, `lost_mass`, `lost_thetas`" | procedure/README.md, What every subject must store |
+| `estimate_only` | constraint | "Source exercises only estimate the target distribution (note 15 §7.2)." | decision 2026-11-25 "Skills come only from procedure P …" |
 | `proof_judgment` | constraint | "whether a cell's proof is valid: none of these is decidable by a function" | note 56 §3 |
 | `grade4_check` | constraint | "`prove.py` checks the step types the proof names, per-cell" | decision 2026-11-26 "Grade 4 certificates: what the checks implement" |
 | `workflow_procedure` | constraint | "Name the rule the change implements and where it lives" | workflow-correction.md, the procedure |
@@ -467,7 +468,7 @@ Four values are excluded:
 | `code` | model | The certified object is the productions as they run: incidences tested against EPS = 1e-7, reach tests against 1e-9, coordinates rounded to 9 places, the box applied inside the solver, and an axis-aligned frame, so the places and m depend on rotation. | `productions.py` |
 | `families` | operating point | 34 sampled families with real ranges, one bank problem each. 5 are refused under rule 7(d), and 29 are kept with outstanding supports. | `tools/record.py` |
 | `interval_cost` | parameter | The incidence tests are decided at cell width 1e-7. Every comparison a zero-width point decides is decided at about 1e-11. At 1e-3, 412 comparisons on the simplest family are undecided. A full turn at 1e-11 is about 3.6e13 cells. | round 1 review 2's check script |
-| `grade4_precedent` | parameter | Grade 4's sampled families are certified over their whole declared integer ranges by enumeration, not over their bank problems. | grade 4 `tools/certify.py` |
+| `grade4_precedent` | parameter | Grade 4 records 186 supports: 172 enumerated, 4 enumerated and restricted with lost cases and mass, and 10 by cells. Each cell has a written proof whose mechanical part `prove.py` replays, and a failed replay refutes the proof. | grade 4 `tools/prove.py` |
 
 The rendered note quotes each row's whole paragraph or list item (R2). The draft records the disposal of every unit the three rows link: 38 units. The decision on skills and procedure P and the README's support format are now cited by rows, as are note 56 §3 and the workflow procedure. The rest are marked "does not bear", each with its reason.
 
@@ -475,7 +476,7 @@ The rendered note quotes each row's whole paragraph or list item (R2). The draft
 
 ### 8.3 Domain (A3)
 
-**Start states:** the build as it stands. That is the record after the translate stage, with every kept sampled family's support outstanding.
+**Start states:** the build as it stands. That is the record after the translate stage, with every kept sampled family's support outstanding. No support carries `restricted`: record.py writes none, although Book I's DOMAIN.md records every box as restricted from the wording.
 
 - **Simplest:** a kept sampled family of shape dimension 0. Its real parameters are a rotation and one length that sets the scale, so its declared box has two real axes. Source: `domain/families.json`.
 - **Operating point:** the 29 kept sampled families, as the record holds them. Source: `tools/record.py`.
