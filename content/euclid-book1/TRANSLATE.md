@@ -72,11 +72,12 @@ reads only what the player sees, never a point the worked solutions draw
 later, so the figure grows as points are made. A place of place-on lies in
 that frame: a ray reaches its edge, and the crossings are those of every two
 drawn objects, straight or circular, that fall inside it. Where no place in
-the frame makes the step, place-on is ineligible there. A point taken anywhere also
-has the free places: a grid over the frame at the hit target's spacing.
-Later steps read where it is, so the place that makes the step is the
-trace's point, within half the hit target (theory review 1 of note 91,
-F1).
+the frame makes the step, place-on is ineligible there. A point taken anywhere is not
+offered by place-on: its production accepts every place, but only the
+trace's place continues a stored method, so the item's acceptance would
+disagree with the production (rule 7(b)). It is an obstruction under
+note 69 §5 until the production evaluator exists (theory review 2 of note
+91, R2-1).
 
 **Field templates** (typed, committed with enter):
 

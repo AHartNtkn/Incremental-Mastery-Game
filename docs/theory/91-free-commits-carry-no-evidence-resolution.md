@@ -1,6 +1,6 @@
 # 91. Commits where every response is right: route choices, not required contexts
 
-**Status:** research (Claude, 2026-11-29, thread "Build teaching interfaces for each skill"); proposed rule, amended after theory review 1 (docs/reviews/theory/91-free-commits-review-1.md: F1 freeness by the item's verdict, F2 the conflict with the resolution of problem 38 settled from results, F3 rule 3 grounded), for review 2. Governs: note 15 §7.18 rules 8-9 ("required commit context"); note 72 §5 second open item; the translate stage's selection over e. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-29, thread "Build teaching interfaces for each skill"); proposed rule, amended after theory review 1 (docs/reviews/theory/91-free-commits-review-1.md: F1 freeness by the item's verdict, F2 the conflict with the resolution of problem 38 settled from results, F3 rule 3 grounded) and review 2 (R2-1: a point taken anywhere is an obstruction under note 69 §5), for review 3. Governs: note 15 §7.18 rules 8-9 ("required commit context"); note 72 §5 second open item; the translate stage's selection over e. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** The resolution of problem 38 §3 says which commits are
 required, and what follows when one cannot discriminate:
@@ -61,9 +61,15 @@ later steps read a point's place, the stored route goes on only from the
 trace's point, so the other places are not correct acts of the item (note
 69 §5's trace restriction). Such a commit is required, and rule 9's
 coverage holds there: the template must offer a place that makes the step.
-The first subject's one such commit (a point taken anywhere) was a
-template defect, not a free commit; its template now offers free places
-over the frame (TRANSLATE.md §1).
+The first subject's one such commit (a point taken anywhere) is
+therefore not free, and it is not assessable either. Its production
+accepts every place, but only the trace's place continues a stored route.
+An item that accepted only that place would disagree with the production
+(§7.18 rule 7(b); resolution of problem 38 §3 test 2), and it would credit
+an able responder with knowing an arbitrary place. So it is an
+obstruction under note 69 §5 until the production evaluator exists and
+the item can follow a route from any place. The types record marks it
+ineligible with that reason (theory review 2, R2-1).
 
 ## 3. Refusing or exempting: the results
 

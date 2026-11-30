@@ -497,29 +497,17 @@ def right_places(st, ctx, ps):
     if None in on:
         return []
     if not on:
-        # a point taken anywhere (or by its inputs off every object): later steps read its place, so the
-        # place that makes the step is the trace's, within half the hit target (tool review on note 91, F1)
+        # a point placed by its inputs off every object: the place within half the hit target of the
+        # trace's (a point taken anywhere is ineligible, counts(): theory review 2 of note 91, R2-1)
         s = scale_of(ctx)
         return [p for p in ps if math.dist(p, tuple(r["at"])) * s <= TARGET / 2]
     return [p for p in ps if all(on_object(p, *o, tol=1e-6) for o in on)]
 
 
-def grid(ctx):
-    """The free places: the frame's points at the hit target's spacing, from its least corner."""
-    x0, y0, x1, y1 = ctx["frame"]
-    step = TARGET / scale_of(ctx)
-    nx, ny = int((x1 - x0) / step), int((y1 - y0) / step)
-    return [(x0 + i * step, y0 + j * step) for i in range(nx + 1) for j in range(ny + 1)]
-
-
 def place_counts(st, ctx):
     """place-on: m the places, a the places that make the step or another enabled point (note 69 §4 rule 2);
-    None where no place makes the step (rule 9's coverage). A point taken anywhere also has the free
-    places: a grid over the frame at the hit target's spacing (TRANSLATE.md §1)."""
+    None where no place makes the step (rule 9's coverage)."""
     ps = places(ctx)
-    if P.is_point(st["result"]) and not st["result"].get("on"):
-        seen = {(round(x, 9), round(y, 9)) for x, y in ps}
-        ps = ps + [g for g in grid(ctx) if (round(g[0], 9), round(g[1], 9)) not in seen]
     own = right_places(st, ctx, ps)
     if not ps or not own:
         return None
@@ -580,6 +568,12 @@ def counts(rule, st, ctx):
         if t == "state":
             k = len(ctx["facts"])
             return [(t, "drag", min(STATE_CAP, 2 ** k - 1), 1 + others(ctx, t, one))]
+        r = st["result"]
+        if t == "place-on" and P.is_point(r) and not r.get("on") and not st["inputs"]:
+            return [(t, "drag", None, "a point taken anywhere: its production accepts every place, but only the "
+                                      "trace's place continues a stored method, so acceptance and the production "
+                                      "disagree (rule 7(b)); an obstruction under note 69 §5 until the production "
+                                      "evaluator exists (theory review 2 of note 91, R2-1)")]
         pc = place_counts(st, ctx)
         return [(t, "drag", pc[0], pc[1]) if pc else (t, "drag", None, "no place the template offers makes the step, "
                                                                       "within the commit's frame (rule 9's coverage; tool "

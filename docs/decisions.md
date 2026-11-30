@@ -3065,7 +3065,7 @@ objective has a source.
 
 **What.** place-on offers, for a point taken anywhere, the free places too: a grid over the commit's frame at the hit target's spacing. The place that makes the step is the trace's point within half the hit target, since later steps read where it is. Published in content/euclid-book1/TRANSLATE.md §1.
 
-**Why.** Every offered place lay on a drawn object and the trace's point on none, so rule 9's coverage failed while the production accepted every place (a = m). Rerun: the free point has e = 0.44 at its 10 commits; the method decision is the one type left with e ≤ 0.
+**Why.** Every offered place lay on a drawn object and the trace's point on none, so rule 9's coverage failed while the production accepted every place (a = m). Rerun: the free point has e = 0.44 at its 10 commits; the method decision is the one type left with e ≤ 0. [Corrected after theory review 2 of note 91, R2-1: at the commit where the point is taken anywhere the production accepts all 135 grid places and the item only the trace's, which breaks rule 7(b) and credits unearnable evidence (e = 0.993). The grid is withdrawn; that commit is ineligible, an obstruction under note 69 §5 until the production evaluator exists.]
 
 **Governs:** content/euclid-book1/procedure/tools/translate.py place_counts, grid, right_places
 
