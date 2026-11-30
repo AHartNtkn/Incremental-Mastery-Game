@@ -5,8 +5,8 @@
   C2)"). Generalist reading (note 97, GG). Numbered 3: reviews are numbered per note, and reader A
   takes the first number of a round (reviews 1 and 2 were round 1). Reader B of this round, working
   in parallel, takes 4.
-- **Not read:** reader B's review of this round. None was on main when I started (`origin/main` at
-  `a65a04ef`) or when I recorded this.
+- **Not read:** reader B's review of this round (review 4). None was on main when I started
+  (`origin/main` at `a65a04ef`); it landed while this one was being committed, and I did not open it.
 - **Reviewed:** [note 104](../../theory/104-ordered-pick-objective-resolution.md) at `60ed8eef`
   (round 2) with the side fix `4a26cae1` (index row); that commit's drafts
   `docs/ask-drafts/pick-set-or-ordered.json`, `pick-fixed-ports.json`, `pick-star-ports.json` and
