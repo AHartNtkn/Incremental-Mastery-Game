@@ -3554,3 +3554,20 @@ Residual (W9): the node suites are not traced (their tests read JSON, not prose,
 **Governs:** game/pipeline.json reference-path and coin-schedule inputs; game/tools/stage_inputs.test.ts; game/src/content/monuments.ts monumentOpen; game/src/content/stub.ts, stub-package.ts
 
 **Licenses:** `game/pipeline.json`
+
+## 2026-11-30. An environment failure is not held against the code, and a fresh clone traces its read set at setup
+
+**Who:** Claude (thread Fix repo hygiene and CI), from pipeline review 26
+
+**What.** Pipeline review 26 (0bdc4b73) F1 and its uncounted note:
+
+1. **Only a code failure is recorded.** `git_gate.suites` returns whether a suite ran and failed for its code. A missing `node_modules`, an exit of 126 or 127 (no such command), or output naming a full disk, a missing command or a missing pytest or module is an environment failure: the push is refused with the message, but the code key is not written to `.git/push-gate-failed`, so the push runs again once `env-setup.sh` has run.
+2. **A fresh clone traces at setup.** `git_gate.py trace` runs the Python suite on HEAD's export under the read trace and stores the read set on a pass; `procedure/env-setup.sh` starts it in the background, so a cloud session's first push of unread prose skips the suites without slowing setup.
+
+**Why.** Measured (W1): review 26 pushed with node_modules missing; the gate recorded the code as failed, and after env-setup.sh the same push was refused unrun. Every cloud session is a fresh clone with no traced read set, so its first prose push ran every suite.
+
+Residual (W9): an environment failure the signs above do not name is still recorded against the code; changing any code file clears it. A push made before the background trace finishes (about 30 s after setup) runs the suites. A committed seed read set was not chosen: it would be a derived file with no stage to write it (W4).
+
+**Governs:** procedure/hooks/git_gate.py; procedure/env-setup.sh
+
+**Licenses:** `procedure/hooks/git_gate.py`, `procedure/tests/test_git_gate.py`, `procedure/env-setup.sh`

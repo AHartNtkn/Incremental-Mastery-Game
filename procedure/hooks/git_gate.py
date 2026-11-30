@@ -173,9 +173,17 @@ atexit.register(_flush)
 '''
 
 
-def suites(tree, top):
-    """Run SUITES on the export tree, in parallel. Returns (code, message). A suite whose folder or
-    paths are absent from the tree is skipped (a scratch repository in the tests has none)."""
+# A suite that exits with these or prints these failed for its environment, not its code (pipeline review 26 F1)
+ENV_CODES = (126, 127)
+ENV_SIGNS = ("No space left on device", "ENOSPC", "command not found", "No module named pytest",
+             "No module named 'pytest'", "Cannot find module", "node_modules is missing")
+
+
+def suites(tree, top, only=None):
+    """Run SUITES (or those named in only) on the export tree, in parallel. Returns (code, message,
+    blamed): blamed is True only when a suite ran and failed for its code, never for a missing package,
+    a full disk or a missing command, so only such a failure is recorded against the code. A suite whose
+    folder or paths are absent from the tree is skipped (a scratch repository in the tests has none)."""
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     trace = tree.parent / "trace"
     trace.mkdir(exist_ok=True)
@@ -186,6 +194,8 @@ def suites(tree, top):
                  GATE_TREE=str(tree.resolve()), GATE_READS=str(reads))
     runs = []
     for name, folder, cmd, mods in SUITES:
+        if only is not None and name not in only:
+            continue
         here = tree / folder
         if folder == "." and not (tree / "procedure" / "tests").is_dir():
             continue
@@ -195,19 +205,34 @@ def suites(tree, top):
         for m in mods:
             src = top / m / "node_modules"
             if not src.is_dir():
-                return 1, f"{m}/node_modules is missing: run bash procedure/env-setup.sh, then push again"
+                return 1, f"{m}/node_modules is missing: run bash procedure/env-setup.sh, then push again", False
             if (tree / m / "package.json").is_file() and not (tree / m / "node_modules").exists():
                 (tree / m / "node_modules").symlink_to(src)
         runs.append((name, subprocess.Popen(cmd, cwd=here, env=pyenv if folder == "." else env,
                                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)))
-    failed = []
+    failed, blamed = [], False
     for name, p in runs:
         out, _ = p.communicate()
         if p.returncode != 0:
             failed.append(f"--- {name} failed:\n" + "\n".join(out.splitlines()[-40:]))
+            blamed |= p.returncode not in ENV_CODES and not any(sign in out for sign in ENV_SIGNS)
     if not failed and any(n == "python tests" for n, _ in runs):
         cache_file("reads").write_text(reads.read_text())     # the read set of the last passing run
-    return (1, "\n".join(failed)) if failed else (0, "")
+    return (1, "\n".join(failed), blamed) if failed else (0, "", False)
+
+
+def trace_head():
+    """Record the Python suite's read set on HEAD's tree, so a fresh clone's first prose push needs no
+    suite run (pipeline review 26). env-setup.sh starts it in the background; it writes only on a pass."""
+    top = pathlib.Path(git("rev-parse", "--show-toplevel").stdout.strip())
+    with tempfile.TemporaryDirectory() as t:
+        tree = pathlib.Path(t) / "tree"
+        tree.mkdir()
+        r = subprocess.run(f"git archive HEAD | tar -x -C '{tree}'", shell=True, cwd=top)
+        if r.returncode != 0:
+            return 1
+        code, out, _ = suites(tree, top, only={"python tests"})
+        return code
 
 
 def push_gate(lines):
@@ -238,12 +263,13 @@ def push_gate(lines):
                     worst = max(worst, 1)
                     continue
                 top = pathlib.Path(git("rev-parse", "--show-toplevel").stdout.strip())
-                code, out = suites(tree, top)
+                code, out, blamed = suites(tree, top)
                 if code:
                     hint = ("\nA test timed out: its time is too close to its limit under the gate's parallel suites; "
                             "give it a limit that holds, or make it faster.") if "timed out" in out else ""
                     sys.stderr.write(f"Push of {parts[2]} ({local[:8]}) refused: a test suite fails on the pushed tree.\n{out}{hint}\n")
-                    remember(key, "failed")
+                    if blamed:
+                        remember(key, "failed")
                 else:
                     remember(key)
                 worst = max(worst, code)
@@ -291,6 +317,8 @@ if __name__ == "__main__":
         sys.exit(push_gate(sys.stdin.read().splitlines()))
     if mode == "msg":
         sys.exit(msg(sys.argv[2]))
+    if mode == "trace":
+        sys.exit(trace_head())
     if mode == "sent":
         sys.exit(sent())
-    sys.exit(f"usage: {sys.argv[0]} commit|push|msg F|sent")
+    sys.exit(f"usage: {sys.argv[0]} commit|push|msg F|trace|sent")

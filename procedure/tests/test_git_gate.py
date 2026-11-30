@@ -164,6 +164,38 @@ class GitGateTest(unittest.TestCase):
         r = sh(t, "git", "push", "-q", "origin", "main", ok=False)
         self.assertIn("python tests failed", r.stderr)
 
+    def test_an_environment_failure_is_not_held_against_the_code(self):
+        sys.path.insert(0, str(PROC / "hooks"))
+        import git_gate
+        saved = git_gate.SUITES
+        tree = self.t.parent / "export"
+        (tree / "procedure" / "tests").mkdir(parents=True)
+        try:
+            for cmd, blamed in ((["sh", "-c", "exit 1"], True), (["sh", "-c", "exit 127"], False),
+                                (["sh", "-c", "echo 'No space left on device'; exit 1"], False)):
+                git_gate.SUITES = [("python tests", ".", cmd, [])]
+                self.assertEqual(git_gate.suites(tree, self.t)[::2], (1, blamed), cmd)
+            (tree / "interfaces").mkdir()
+            (tree / "interfaces" / "package.json").write_text("{}")
+            git_gate.SUITES = [("interfaces", "interfaces", ["true"], ["interfaces"])]   # no node_modules in the clone
+            code, out, blamed = git_gate.suites(tree, self.t)
+            self.assertEqual((code, blamed), (1, False))
+            self.assertIn("env-setup.sh", out)
+        finally:
+            git_gate.SUITES = saved
+
+    def test_trace_records_the_read_set_of_head(self):
+        t = self.t
+        (t / "procedure" / "tests").mkdir()
+        (t / "docs" / "guide.md").write_text("x\n")
+        (t / "procedure" / "tests" / "test_x.py").write_text(
+            "import pathlib, unittest\nclass T(unittest.TestCase):\n    def test(self):\n"
+            "        (pathlib.Path(__file__).resolve().parents[2] / 'docs' / 'guide.md').read_text()\n")
+        sh(t, "git", "add", "-A")
+        sh(t, "git", *ID, "commit", "-q", "--no-verify", "-m", "code")
+        sh(t, sys.executable, "procedure/hooks/git_gate.py", "trace")
+        self.assertIn("docs/guide.md", (t / ".git" / "push-gate-reads").read_text().split())
+
     def test_a_long_subject_is_refused_and_the_body_is_free(self):
         t = self.t
         (t / "a.txt").write_text("a\n"); sh(t, "git", "add", "a.txt")

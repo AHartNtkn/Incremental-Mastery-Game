@@ -34,3 +34,9 @@ if command -v npm >/dev/null; then
 else
   echo "env-setup: npm not found; the interfaces' and game's packages are not installed" >&2
 fi
+# 4. Record the Python tests' read set on HEAD in the background (git_gate.py trace), so the first push
+#    of prose the tests do not read skips the suites (decision 2026-11-30 "An environment failure is not
+#    held against the code, and a fresh clone traces its read set at setup").
+if [ -d "$ROOT/procedure/tests" ]; then
+  (cd "$ROOT" && nohup python3 procedure/hooks/git_gate.py trace >/dev/null 2>&1 &)
+fi
