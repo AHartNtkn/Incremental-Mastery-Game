@@ -1,78 +1,87 @@
-# Theory review 11 of note 103: why a theory note takes so many rounds (round 6, reader B)
+# Theory review 11 of note 103: why a theory note takes so many review rounds (round 6, reader A)
 
-**Verdict: pass. No findings on the question.** Round 6 answers my review 9
-(K1):
-- m13.py is to be extended to group children by the commit that added
-  their text, labelled side or defect, before M15's first count;
-- a finding with no locating quote is counted against the round's defect
-  commit for the decision, and the side-commit count is reported beside
-  it.
+**Verdict: fail (L1, minor).** Round 6 answers review 9 (K1) and records
+review 10's residuals. Under it, M15 says that `m13.py` is extended to
+group children by the commit that added their text. It also gives a rule
+for a finding with no locating quote. The rule's claim "never adopts A1
+on an unlocated finding" holds in every round that has a defect commit.
+But it names no commit to count against in a round that fixed only side
+or citation items, and such rounds occur in ordinary use.
 
-It also records review 10's two residuals. Nothing else in the note
-changed.
-
-- **Reviewer:** thread "Review note 103 round 1 (reviewer B)", one of the
+- **Reviewer:** thread "Review note 103 round 1 (reviewer A)", one of the
   two independent readers of round 6 (decision 2026-11-30 "Two independent
-  reviewers read each review round of a theory note (note 96, note 92
-  C2)"). The procedure followed is that decision, decision 2026-11-30
-  "Reviews run until clean (note 92 C1, status quo kept)", decision
-  2026-11-26 "Review findings are measured defects" (W1), and decision
-  2026-11-26 "A review answers its declared question" (off-question items
-  are handed on).
-- **Read:** reviews 9 (mine, round 5) and 10 (reader A, round 5), as the
+  reviewers read each review round of a theory note"). The procedure
+  followed is that decision, with decision 2026-11-30 "Reviews run until
+  clean", decision 2026-11-26 "Review findings are measured defects"
+  (workflow-correction.md W1) and decision 2026-11-26 "A review answers
+  its declared question".
+- **Read:** reviews 9 (reader B, round 5) and 10 (mine, round 5), as the
   brief asks.
 - **Not read:** the other reader's round 6 review. It was not on main when
   I took this number.
 - **Reviewed:** [note 103](../../theory/103-rounds-per-note-resolution.md)
-  at `3bbe7053`. The diff against round 5 (`85fd5593`) covers
-  `f98db97a` and `3bbe7053`. I also read the theory index row and note 92's
-  row C10 at that commit.
-- **Declared question:** do the note's claims follow from measurement M13
-  and the I3 model?
-- **Method:** I read the diff in full and checked each changed sentence
-  against `m13.py`'s `origin()`, `m13-findings.csv`, reviews 9 and 10,
-  and §3. I reran `n103-two-kind.py`'s `run()` at s = 0.035 in the
-  pooled (4, 1) cell, the cell closest to the cut. It gives c* = 53.0 t_r
-  at t_p 30, which matches review 10 and is above M3's 42.
+  at `3bbe7053`. Its changes since round 5 (`85fd5593`) are `f98db97a`
+  (review 9) and `3bbe7053` (review 10's residuals). I also read
+  `m13.py`'s `origin()` and `m13-findings.csv` at that commit.
+- **Method:**
+  - I read the diff `85fd5593..3bbe7053` of the note in full.
+  - I counted the hand-attributed rows of `m13-findings.csv`. For each
+    one, I listed the classes of the findings of the round whose fix it is
+    attributed to, using `m13-computed.csv`.
+
+## Question
+
+Do the note's claims follow from measurement M13 and the I3 model? That
+covers the branching account against notes 98 and 101's review histories,
+the model table, and whether option A1 is at least as good as A0 on I1.
+
+## Verdict
+
+Not accepted: L1 is on the question (minor).
 
 ## Checked (holds)
 
-- **K1 is answered.**
-  - The note now says `origin()` returns only the round, and that m13.py
-    is extended to group by adding commit before M15's first count. That
-    is what the script needs. The change is to a measurement script under
-    `docs/theory/92-measurements/`, not a kernel file.
-  - "20 of M13's 118 were attributed by hand, at round level" matches the
-    `origin_hand` rows of `m13-findings.csv`.
-- **The rule for unlocated findings.** Counting them against the defect
-  commit can only lower s. A1's row needs s's lower bound above 0.035, so
-  an unlocated finding can never be what adopts A1. A0 stands by A6 in
-  the meantime, so nothing is decided on an unlocated finding in either
-  direction. Reporting the bound with them counted against the side
-  commit shows how much they matter.
-- **The residuals (review 10).**
-  - A defect fix put in the side commit carries 0.53 to 0.78 defect
-    children per fix, against s of about 0.03. So misclassing pushes s
-    up, toward reopening A1, as stated. The reopening is a re-evaluation,
-    not an adoption.
-  - "About one side item per answered round" matches 34 side or citation
-    items fixed over the series' 29 answered rounds (review 10). So 600
-    side fixes is several hundred rounds.
-- **Everything else** is unchanged since round 5, which I checked in
-  review 9 apart from K1.
+- **"20 of M13's 118 were attributed by hand."** 20 rows of
+  `m13-findings.csv` have `origin_hand`: 19 are `fix:k` and one is
+  `before` (97 F5).
+- **The direction of the unlocated-finding rule.** M15 reopens A1 only
+  when s's 95% lower bound passes 0.035. Counting an unlocated defect
+  against the defect commit leaves the side commits' count unchanged or
+  lower, so it cannot raise s. Reporting the bound with the defect
+  counted against the side commit brackets the effect.
+- **The record has no unlocated finding after a side-only round.** All 19
+  `fix:k` hand attributions fall in rounds whose findings include at
+  least one defect. So M13's figures are unaffected.
+- **Review 10's residuals** are recorded in §5 as written in review 10.
+- **The status line** lists reviews 1 to 10, with review 10 as a pass.
 
 ## Findings on the question
 
-None.
+**L1 (minor). The rule for an unlocated finding names no commit when the
+round fixed only side or citation items (§3, M15: "is counted against the
+round's defect commit for the decision, which can only lower s and so
+never adopts A1 on an unlocated finding").**
+- Under R3, a round that fixed only side or citation items has a side
+  commit and no defect commit.
+- Such rounds occur in ordinary use:
+  - the record has 11 items in them (review 5's check, part 2);
+  - notes 98 and 101 have rounds 5, 14, 15, 16 and 18 of 98, and 7 of
+    101.
+- Unlocated findings also occur in ordinary use: 20 of 118 in M13.
+- So the next pair can report an unlocated defect after a side-only
+  round. The rule then gives the decision count nowhere to put it, and
+  "never adopts A1 on an unlocated finding" is not shown there.
+- The record has no such case yet (Checked), so M13's figures are
+  unaffected.
+- Needed: one clause for that case. For example, leave it out of the
+  decision count and report it in the side-commit bound. That keeps the
+  stated direction.
 
 ## Handed on
 
-- **Note 103's labels (not on the question).**
-  - The theory index row still reads "Research (round 5 in review)", and
-    note 92's row C10 still says "round 5 of its review in progress".
-    Round 6 is the one in review, or both rows become "passed" once this
-    round is clean.
-  - §5's last bullet ends with "Note 100 (two rounds, then parked) is too
-    short to inform them". That sentence belonged to the two-kind-rates
-    bullet, so "them" now points at nothing.
-  - Each is corrected in place.
+- **(Minor, citation.)** "origin() returns only the round (fix:k)" is not
+  what `m13.py` line 160 does: it returns `f"{tag}:{k}", h`, and `h` is
+  kept as `r["intro"]`. What is missing is that m13.py groups and writes
+  out only by the round tag, as review 9 K1 said. The sentence that
+  follows ("m13.py is extended to group children by the commit") is
+  right as it stands.
