@@ -288,8 +288,12 @@ researcher to choose.
 ### A8. Read, then commit, which sends it; then it is frozen
 
 **Read before sending** (note 105 R8). Before `send`, the rendered draft
-gets a review round by two independent readers, as every theory note does,
-and it is sent only when both report nothing. `ask.py review --rendered <file>` records each
+gets a review round by two independent readers, and it is sent only when
+neither reports a blocking finding ([`workflow.md`](workflow.md) V5): one
+that would make the sent ask unanswerable, misleading, or unable to settle
+the decision it is for. Every other finding is written as a note on the ask
+and does not stop it. A reader records `--verdict pass` when it has no
+blocking finding. `ask.py review --rendered <file>` records each
 reading against a hash of the rendered draft the reader was given (the
 output of `ask.py render`, quoted paragraphs included), and refuses it
 unless that text is what the draft renders now;

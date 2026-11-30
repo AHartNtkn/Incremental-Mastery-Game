@@ -33,7 +33,7 @@ is a pointer to it.
    was checked against the governing documents. Passing your own checks is
    not done: certification against a hand-written list certifies the list.
    How reviews run, and what blocks, is [`docs/workflow.md`](docs/workflow.md)
-   V1 to V4.
+   V1 to V5.
 4. **Skills come only from procedure P** (note 15 §7.3, in the order of
    work of §7.16) run on stored, step-checked worked solutions of sampled
    problems. Never from topic lists, standards, syllabus headings, chapter
@@ -87,7 +87,8 @@ is a pointer to it.
       no-decision rows;
     - write each question from one unknown;
     - have the rendered draft read by two independent readers, and send
-      it only when both report nothing (`ask.py review`; note 105 R8).
+      it only when neither reports a blocking finding (`ask.py review`;
+      [`docs/workflow.md`](docs/workflow.md) V5).
 
     Committing sends the ask and freezes it. When an answer shows an ask
     was ill-posed, amend the step that let it through, in the same commit
@@ -190,7 +191,7 @@ and "Superseded" banners mark what no longer applies; follow the pointer.
 | Game prototype code | [`game/README.md`](game/README.md) (its "choices made here" are labelled stopgaps, not derivations) plus the rows above | — |
 | Write a research ask (an open problem for the researchers) | [`docs/research-asks.md`](docs/research-asks.md) (the construction A1–A9, the note's sections, what it guarantees), built with [`procedure/ask.py`](procedure/ask.py) ([note 66 §5](docs/theory/66-tools-as-the-only-write-path-resolution.md#5-research-asks-a-tool-for-a1a7)); decisions [“Research asks are about procedure only”](docs/decisions.md#2026-11-24-research-asks-are-about-procedure-only), [“Research questions go straight into the docs”](docs/decisions.md#2026-11-24-research-questions-go-straight-into-the-docs) and [“Research asks are constructed, not checked”](docs/decisions.md#2026-11-26-research-asks-are-constructed-not-checked) | — |
 | Change the workflow (a stage, tool, constructor, check, gate, guard, rule, or the ask construction) | [`docs/workflow.md`](docs/workflow.md) (every workflow rule in force); [`procedure/owners.json`](procedure/owners.json) (each tool's files, last builder and reviewer; any thread may change a tool) | — |
-| Review someone else's work | [`docs/workflow.md`](docs/workflow.md) V1 to V4; the rows above for that work; [brainstorm 08 §5](docs/brainstorm/08-building-teaching-interfaces.md#5-independent-review-and-playtest) (reviewer brief) | — |
+| Review someone else's work | [`docs/workflow.md`](docs/workflow.md) V1 to V5; the rows above for that work; [brainstorm 08 §5](docs/brainstorm/08-building-teaching-interfaces.md#5-independent-review-and-playtest) (reviewer brief) | — |
 
 The full map of theory notes, with each one's status and what it governs,
 is [`docs/theory/README.md`](docs/theory/README.md). What the research

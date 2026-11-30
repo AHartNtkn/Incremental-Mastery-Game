@@ -71,6 +71,13 @@ code, in the same commit.
   rename, a comment, or a rerun that changes no value. The commit says
   so. *Enforced:* `owners.json` and `pipeline.py status` show reviews
   that are stale or missing.
+- **V5. Research asks before sending.** Two independent readers read the
+  rendered draft. A finding blocks only if it would make the sent ask
+  unanswerable, misleading, or unable to settle the decision it is for.
+  Every other finding is written as a note on the ask. A reader with no
+  blocking finding records `pass`. *Enforced:* `ask.py send` refuses
+  without two passing readings of the current draft. Which findings block
+  is judgment.
 - **V4.** Whatever is reviewed is reviewed in full, never sampled. Content
   reviews have one reader.
 
