@@ -107,6 +107,40 @@ class GitGateTest(unittest.TestCase):
         (t / "notes.md").write_text("more prose\n")
         sh(t, "git", *ID, "commit", "-q", "--no-verify", "-am", "prose")
         sh(t, "git", "push", "-q", "origin", "main")                            # prose only: no suites
+        # prose the suites read (docs/decisions.md) runs them: the broken test is caught
+        test.write_text(test.read_text().replace("pass", "self.fail('broken')"))
+        sh(t, "git", *ID, "commit", "-q", "--no-verify", "-am", "break quietly")
+        sh(t, "git", "update-ref", "refs/remotes/origin/main", "HEAD")           # as if pushed unchecked
+        sh(t, "git", "push", "-q", "--no-verify", "origin", "main")
+        dec = t / "docs" / "decisions.md"
+        dec.write_text(dec.read_text() + "\nmore\n")
+        sh(t, "git", *ID, "commit", "-q", "--no-verify", "-am", "decision prose")
+        r = sh(t, "git", "push", "-q", "origin", "main", ok=False)
+        self.assertIn("python tests failed", r.stderr)
+
+    def test_suites_that_passed_on_the_same_code_are_not_rerun(self):
+        t, remote = self.t, pathlib.Path(self.tmp.name) / "remote.git"
+        sh(t, "git", "init", "-q", "--bare", str(remote))
+        sh(t, "git", "remote", "add", "origin", str(remote))
+        (t / "procedure" / "tests").mkdir()
+        (t / "procedure" / "tests" / "test_x.py").write_text("import unittest\nclass T(unittest.TestCase):\n    def test(self):\n        pass\n")
+        sh(t, "git", "add", "-A")
+        sh(t, "git", *ID, "commit", "-q", "--no-verify", "-m", "base")
+        sh(t, "git", "push", "-q", "origin", "main")
+        sh(t, "git", "checkout", "-q", "-b", "mine")
+        (t / "x.py").write_text("x = 1\n")
+        sh(t, "git", "add", "-A"); sh(t, "git", *ID, "commit", "-q", "--no-verify", "-m", "code")
+        r = sh(t, "git", "push", "origin", "mine:main", ok=False)               # tested, then raced
+        self.assertNotIn("already passed", r.stdout + r.stderr)
+        sh(t, "git", "push", "-q", "origin", "HEAD~1:main", "-f")              # undo, then another thread's prose lands
+        sh(t, "git", "checkout", "-q", "main")
+        (t / "notes.md").write_text("prose\n")
+        sh(t, "git", "add", "-A"); sh(t, "git", *ID, "commit", "-q", "--no-verify", "-m", "prose")
+        sh(t, "git", "push", "-q", "-f", "origin", "main")
+        sh(t, "git", "checkout", "-q", "mine")
+        sh(t, "git", *ID, "rebase", "-q", "main")                               # the retry after the race
+        r = sh(t, "git", "push", "origin", "mine:main")
+        self.assertIn("already passed", r.stdout + r.stderr)
 
     def test_a_long_subject_is_refused_and_the_body_is_free(self):
         t = self.t

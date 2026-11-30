@@ -2,8 +2,8 @@
  "about": "Each workflow tool's files and stages, its last builder thread and its reviewer (docs/workflow-correction.md W8). Any thread may change any tool: it runs the tool's tests and tells the last builder in one message if that thread is active (decision 2026-11-30 'Any thread may change a tool (note 92 C4)'). The builder field records who last built the tool, not a permission; builder and reviewer of a change stay different threads. 'status': built (on the path, W3), partial (on the path with known gaps), missing (no tool: the stage refuses hand-written outputs).",
  "tools": [
   {"id": "pipeline", "files": ["procedure/pipeline.py", "procedure/resume.py", "procedure/verify.py", "procedure/kernel.json", "procedure/hooks/protect.py", ".claude/settings.json", "procedure/tests/test_pipeline.py", "procedure/tests/test_protect.py",
-             "procedure/coverage.json", "procedure/tool-reviews.json", "procedure/pipelines.json", "procedure/hooks/git_gate.py",
-             "procedure/githooks/*", "procedure/tests/test_git_gate.py", ".github/workflows/verify.yml",
+             "procedure/coverage.json", "procedure/tool-reviews.json", "procedure/pipelines.json", "procedure/hooks/git_gate.py", "procedure/push.py",
+             "procedure/githooks/*", "procedure/tests/test_git_gate.py",
              "procedure/env-setup.sh"],
    "governs": "note 66 §§3-4; docs/workflow-correction.md", "status": "built",
    "builder": "Build tools that make right work easy (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV5RAX8N1Ac1sAn3GFZW2B58)", "reviewer": "Review the pipeline and records tools (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVBeyJctbp5hEXeeV5x3LL1c)",

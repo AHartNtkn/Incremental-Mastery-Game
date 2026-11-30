@@ -290,10 +290,13 @@ installed, not tracked, and CI is split by cost").
   the interfaces' npm packages; `node_modules/` is never tracked.
 - There is no CI (decision 2026-11-30 "The push gate runs the test
   suites; there is no CI"). The pre-push hook is the gate: it runs the
-  verifier and, on pushes that change more than `*.md` and `*.png`, the
+  verifier and, on pushes that change code or prose the tests read, the
   Python tests and the typecheck and Vitest suites of `interfaces/` and
-  `game/` (about 30 s). A refused push is fixed, never pushed past with
-  `--no-verify`. `verify.py --full` is run by hand when a stage's tool
+  `game/` (about 30 s), unless they already passed on the same code
+  (decision 2026-11-30 "The push gate retries itself over a busy main and
+  reads what the tests read"). Push with `python3 procedure/push.py`,
+  which pulls, pushes and retries when another thread pushed first. A
+  refused push is fixed, never pushed past with `--no-verify`. `verify.py --full` is run by hand when a stage's tool
   changes and in tool reviews.
 - The project folder (`/mnt/project-files/`) holds snapshots of documents
   as sent to researchers. The repo is canonical; brief from the repo.

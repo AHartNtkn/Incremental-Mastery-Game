@@ -282,10 +282,10 @@
    "sha256": "d960a156f9b6c1d2a5f2da84a02edc8aa07c42c026e049f0c2b292458ee02a58"
   },
   "procedure/hooks/git_gate.py": {
-   "because": "2026-11-30. The push gate runs the test suites; there is no CI",
-   "blessed": "2026-11-30T17:57:03Z",
+   "because": "2026-11-30. The push gate retries itself over a busy main and reads what the tests read",
+   "blessed": "2026-11-30T18:12:01Z",
    "class": "procedure",
-   "sha256": "c1f21b5dc65ae9070de79669e5002b1fa3037f98e745d23f6827080bd1c6f0fe"
+   "sha256": "ee9f7510b1049636ad114305c767021f1a1056f7e62853d4f64d833433c671a0"
   },
   "procedure/hooks/protect.py": {
    "because": "2026-11-26. The look's image checks warn, and the status block leaves CLAUDE.md",
@@ -310,6 +310,12 @@
    "blessed": "2026-11-26T14:33:08Z",
    "class": "procedure",
    "sha256": "76a4ec31b1cf8faa5f662016520f26f999c48f7767ae4c92129982e5ea28f2e2"
+  },
+  "procedure/push.py": {
+   "because": "2026-11-30. The push gate retries itself over a busy main and reads what the tests read",
+   "blessed": "2026-11-30T18:12:01Z",
+   "class": "procedure",
+   "sha256": "6addbb6066e98331b9f633c32ec6c56931300a66bf9aae59f4bd8c282636b275"
   },
   "procedure/resume.py": {
    "because": "2026-11-30. Long stages keep finished units and do not lock the tree (note 93)",
@@ -360,10 +366,10 @@
    "sha256": "17da8831d05a8742581c89e530f6712192e11d0dff70e160baff1ee18fd744ae"
   },
   "procedure/tests/test_git_gate.py": {
-   "because": "2026-11-30. The push gate runs the test suites; there is no CI",
-   "blessed": "2026-11-30T17:57:03Z",
+   "because": "2026-11-30. The push gate retries itself over a busy main and reads what the tests read",
+   "blessed": "2026-11-30T18:12:01Z",
    "class": "procedure",
-   "sha256": "e0a97f0c2c25c98f73d24059577e1102e9f6ab4a62613ebe0970a8adfe908401"
+   "sha256": "fd14ae967c95d43de0fd4b77ba0ee013cccca14cefd9af224242a0c8bcddd712"
   },
   "procedure/tests/test_guard.py": {
    "because": "2026-11-26. A stage's guard requires only the stages before it",

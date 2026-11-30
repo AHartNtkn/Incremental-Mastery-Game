@@ -13,7 +13,7 @@ Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-24.md): ['procedure/coverage.json'].
+- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-24.md): ['procedure/coverage.json', 'procedure/hooks/git_gate.py', 'procedure/push.py'].
 - `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `theory-notes`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/theory-notes-review-2.md): ['procedure/tests/test_note.py'].
 - `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
@@ -29,7 +29,7 @@ Tools (procedure/owners.json):
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-constants`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-constants-review-14.md): ['game/pipeline.json', 'game/tools/coin_schedule.ts'].
 - `reference-path`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/reference-path-review-3.md): ['game/tools/reference_path.test.ts', 'game/tools/reference_path.ts', 'game/tools/subjects.ts'].
-- `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-14.md): ['game/src/ui/App.tsx', 'game/src/ui/CoinShop.tsx', 'game/src/ui/Town.tsx'].
-- `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-20.md): ['game/src/content/coin-schedule.generated.json', 'game/src/content/load.test.ts', 'game/src/content/load.ts'].
+- `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-14.md): ['game/src/ui/App.tsx', 'game/src/ui/CoinShop.tsx', 'game/src/ui/ItemRunner.tsx'].
+- `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-20.md): ['game/src/content/coin-schedule.generated.json', 'game/src/content/fallback.ts', 'game/src/content/load.test.ts'].
 
 <!-- status:end -->

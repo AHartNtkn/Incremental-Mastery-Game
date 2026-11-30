@@ -74,6 +74,78 @@ def commit_gate():
         return report(code, out, "Commit")
 
 
+READS = r'''
+import json, pathlib, sys
+sys.path.insert(0, "procedure")
+import verify as V
+r = pathlib.Path(".").resolve()
+out = {"docs/decisions.md"}                     # verify's headings and game/tools/constants.py's sources
+for sub in V.subjects(r):
+    b, spec = V.pipeline(sub, r)
+    for st in spec["stages"]:
+        out.update(V.expand(b, st.get("inputs", []), r))
+def walk(x):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if k == "source" and isinstance(v, str):
+                out.add(v.split("#")[0])
+            else:
+                walk(v)
+    elif isinstance(x, list):
+        for v in x:
+            walk(v)
+c = r / "game" / "constants.inputs.json"
+if c.is_file():
+    walk(json.loads(c.read_text()))
+print("\n".join(sorted(out)))
+'''
+
+
+def read_by_tests(tree):
+    """The prose files the suites read: every declared stage input, docs/decisions.md and every file
+    game/constants.inputs.json cites as a source (pipeline review 24, gap 1). None when it cannot be
+    computed, which runs the suites."""
+    if not (tree / "procedure" / "verify.py").is_file():
+        return set()
+    r = subprocess.run([sys.executable, "-c", READS], cwd=tree, capture_output=True, text=True,
+                       env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")})
+    return set(r.stdout.split()) if r.returncode == 0 else None
+
+
+def needs_suites(tree, base, local):
+    """Run the suites unless every change is an edit of a *.md or *.png file the suites do not read.
+    A deleted or renamed file always counts: a source may name it."""
+    rows = [l.split("\t") for l in git("diff", "--name-status", base, local).stdout.splitlines() if l]
+    if any(r[0][0] in "DR" or not r[-1].endswith(PROSE) for r in rows):
+        return True
+    reads = read_by_tests(tree)
+    return reads is None or any(r[-1] in reads for r in rows)
+
+
+def code_key(tree, local):
+    """The pushed tree with the prose the suites do not read left out: a rebase over another thread's
+    prose push keeps the key, so a retried push does not rerun suites that already passed on it."""
+    reads = read_by_tests(tree) or set()
+    rows = [l for l in git("ls-tree", "-r", local).stdout.splitlines()
+            if not l.split("\t")[-1].endswith(PROSE) or l.split("\t")[-1] in reads]
+    import hashlib
+    return hashlib.sha256("\n".join(rows).encode()).hexdigest()
+
+
+def cache_file():
+    return pathlib.Path(git("rev-parse", "--git-common-dir").stdout.strip()).resolve() / "push-gate-passed"
+
+
+def passed():
+    f = cache_file()
+    return set(f.read_text().split()) if f.is_file() else set()
+
+
+def remember(key):
+    keys = (list(passed()) + [key])[-200:]
+    cache_file().write_text("\n".join(keys) + "\n")
+
+
 def suites(tree, top):
     """Run SUITES on the export tree, in parallel. Returns (code, message). A suite whose folder or
     paths are absent from the tree is skipped (a scratch repository in the tests has none)."""
@@ -117,12 +189,17 @@ def push_gate(lines):
             git("checkout-index", "-a", "-f", f"--prefix={tree}/", env=env)
             code, out = run_verifier(tree, base, base, str(idx))
             worst = max(worst, report(code, out, f"Push of {parts[2]} ({local[:8]})"))
-            changed = git("diff", "--name-only", base, local).stdout.split()
-            if code == 0 and any(not f.endswith(PROSE) for f in changed):
+            if code == 0 and needs_suites(tree, base, local):
+                key = code_key(tree, local)
+                if key in passed():
+                    print(f"push gate: the suites already passed on this code ({key[:12]}); not rerun")
+                    continue
                 top = pathlib.Path(git("rev-parse", "--show-toplevel").stdout.strip())
                 code, out = suites(tree, top)
                 if code:
                     sys.stderr.write(f"Push of {parts[2]} ({local[:8]}) refused: a test suite fails on the pushed tree.\n{out}\n")
+                else:
+                    remember(key)
                 worst = max(worst, code)
     return worst
 

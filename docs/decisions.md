@@ -3427,3 +3427,20 @@ W2: the town file both guides and refuses: the stage's status points a new DAG a
 **Governs:** interfaces/src/engine/session.ts; theory/68 §5
 
 **Licenses:** `interfaces/src/engine/session.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/compile.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-11-30. The push gate retries itself over a busy main and reads what the tests read
+
+**Who:** Claude (thread Fix repo hygiene and CI), from pipeline review 24
+
+**What.** Pipeline review 24 (29c74193) passed the push gate and named two gaps; both are closed in `procedure/hooks/git_gate.py`:
+
+1. **The suites run when a push changes what they read.** A push skips them only when every change is an edit of a `*.md` or `*.png` file the suites do not read. What they read is derived from the pushed tree: every declared stage input of every pipeline (`verify.expand`), `docs/decisions.md` (verify's headings, `game/tools/constants.py`'s sources) and every file `game/constants.inputs.json` cites as a source. A deleted or renamed file always runs them. Measured on main: 15 prose files are stage inputs (grade 4's proofs, `game/README.md`), plus `docs/decisions.md` and five cited theory and docs files.
+2. **A retry after a race does not rerun the suites.** The gate keys the code it passed (the pushed tree minus the prose the suites do not read) in `.git/push-gate-passed`; a rebase over another thread's prose push keeps the key, so the retried push costs only the verifier. `procedure/push.py` pulls with rebase and pushes, retrying up to 6 times when origin/main moved during the gate. Threads push with `python3 procedure/push.py`.
+
+**Why.** Measured (W1): review 24 showed a rename of a cited decisions.md heading passing as prose and turning `game/tools/test_constants.py` red for the next pusher, and the reviewer's push rejected five times on "cannot lock ref" with a gate of about 55 s, each retry rerunning every suite.
+
+Residual (W9): a prose file read by a test through a path no stage declares and no constants source cites is still treated as unread; the next code push runs the suites on the whole tree and catches it. The retry still reruns the suites when the other thread's push changed code. The cache is per clone.
+
+**Governs:** procedure/hooks/git_gate.py push; procedure/push.py
+
+**Licenses:** `procedure/hooks/git_gate.py`, `procedure/tests/test_git_gate.py`, `procedure/push.py`
