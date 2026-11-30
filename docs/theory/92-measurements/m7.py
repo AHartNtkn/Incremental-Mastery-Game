@@ -8,6 +8,8 @@ Inputs:
   round's full-review time;
 - m7-checks.csv (the blind thread): its findings per window, check_minutes
   per window, and prior_exposure for findings made after reading later text;
+- m7b-sample.csv, m7b-checks.csv and m7b-match.csv: the same for M7b's 12
+  theory windows, pooled with --sets m7,m7b;
 - m7-match.csv (hand-written, after the checks): for each finding, the
   record defects it reports (review file and label, any round of the
   series), whether it is a defect under W1 (yes / no / undetermined), and
@@ -30,7 +32,7 @@ Computed here, from m1.py's record:
   t_d/t_r, without the windows that hold one);
 - the check findings that are defects the record never found.
 
-Usage: python3 docs/theory/92-measurements/m7.py [--repo PATH]
+Usage: python3 docs/theory/92-measurements/m7.py [--repo PATH] [--sets m7,m7b]
 """
 import argparse
 import csv
@@ -78,17 +80,20 @@ def quartiles(xs):
     return q[0], statistics.median(xs), q[2]
 
 
-def load(repo):
-    """The sampled windows with their key, check findings and matches."""
+def load(repo, sets=("m7",)):
+    """The sampled windows with their key, check findings and matches, pooled
+    over the blind sets named (m7: m7-sample/checks/match.csv; m7b: m7b-…)."""
     R = m1.record(repo)
     rows = R["rows"]
     W = {w["review"]: w for w in m8.windows(repo, R)}
-    sample = list(csv.DictReader(open(HERE / "m7-sample.csv", newline="")))
-    checks = list(csv.DictReader(open(HERE / "m7-checks.csv", newline="")))
-    match = {m["finding_id"]: m for m in csv.DictReader(open(HERE / "m7-match.csv", newline=""))}
+    sample, checks, match = [], [], {}
+    for tag in sets:
+        sample += list(csv.DictReader(open(HERE / f"{tag}-sample.csv", newline="")))
+        checks += list(csv.DictReader(open(HERE / f"{tag}-checks.csv", newline="")))
+        match.update({m["finding_id"]: m for m in csv.DictReader(open(HERE / f"{tag}-match.csv", newline=""))})
     findings = [c for c in checks if c["finding_id"]]
     if {c["finding_id"] for c in findings} != set(match):
-        sys.exit("m7-match.csv does not cover exactly the findings of m7-checks.csv")
+        sys.exit("the match files do not cover exactly the findings of the checks files")
     bad = [k for k, m in match.items() if m["defect"] not in ("yes", "no", "undetermined")
            or (m["matches"] and m["defect"] != "yes")]
     if bad:
@@ -103,7 +108,7 @@ def load(repo):
         mins = {float(c["check_minutes"]) for c in checks if c["window"] == s["window"]}
         if len(mins) != 1:
             sys.exit(f"{s['window']}: check_minutes missing or not one value")
-        win[s["window"]] = dict(kind=s["artefact_kind"], series=w["series"],
+        win[s["window"]] = dict(kind=s["artefact_kind"], series=w["series"], answers=s["answers_review"],
                                 fix=[r for r in inwin if r["origin"] == "fix"],
                                 added=[r for r in inwin if r["origin"] != "fix"],
                                 t_d=mins.pop(), t_r=float(s["full_review_minutes"]),
@@ -127,11 +132,12 @@ def load(repo):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=str(HERE.parents[2]))
+    ap.add_argument("--sets", default="m7", help="blind sets to pool, e.g. m7,m7b")
     a = ap.parse_args()
     repo = Path(a.repo)
-    R, win, match, findings = load(repo)
+    R, win, match, findings = load(repo, a.sets.split(","))
 
-    print(f"M7 at {m1.git(repo, 'rev-parse', '--short', 'HEAD').strip()}: {len(win)} windows, "
+    print(f"M7 ({a.sets}) at {m1.git(repo, 'rev-parse', '--short', 'HEAD').strip()}: {len(win)} windows, "
           f"{len(findings)} findings ({sum(1 for c in findings if c['prior_exposure'])} with prior exposure)\n")
     for label, keep in (("all findings", lambda c: True), ("without prior exposure", lambda c: not c["prior_exposure"])):
         print(f"== {label}")
@@ -147,12 +153,16 @@ def main():
                 rep += sum(id(r) in got for r in w["fix"])
                 n_add += len(w["added"])
                 rep_add += sum(id(r) in got for r in w["added"])
+            if not n:
+                continue
             lo, hi = clopper_pearson(rep, n)
             print(f"  {k:8} {rep:3} / {n:3} = {rep / n:.3f}  [{lo:.3f}, {hi:.3f}]"
                   + (f"   (defects M1 calls added in the window: {rep_add} / {n_add})" if n_add else ""))
         print("λ_d: findings that are not defects under W1, per window (undetermined counted as not / as defects)")
         for k in ("theory", "content"):
             ws = [w for w in win.values() if w["kind"] == k]
+            if not ws:
+                continue
             no = sum(1 for w in ws for c in w["findings"] if keep(c) and match[c["finding_id"]]["defect"] == "no")
             und = sum(1 for w in ws for c in w["findings"] if keep(c) and match[c["finding_id"]]["defect"] == "undetermined")
             yes = sum(1 for w in ws for c in w["findings"] if keep(c) and match[c["finding_id"]]["defect"] == "yes")
@@ -162,6 +172,8 @@ def main():
         for k in ("theory", "content"):
             xs = sorted(w["t_d"] / w["t_r"] for w in win.values() if w["kind"] == k and w["t_r"] > 0
                         and all(keep(c) for c in w["findings"]))
+            if not xs:
+                continue
             q1, md, q3 = quartiles(xs)
             print(f"  {k:8} windows {len(xs):2}  median {md:.3f}  IQR [{q1:.3f}, {q3:.3f}]")
         print()

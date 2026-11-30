@@ -31,7 +31,7 @@ record defects M1 attributes to another window are left out (they are not
 in the window's R) or counted in both captures; undetermined findings are
 left out.
 
-Usage: python3 docs/theory/92-measurements/m9.py [--repo PATH]
+Usage: python3 docs/theory/92-measurements/m9.py [--repo PATH] [--sets m7,m7b]
 """
 import argparse
 import sys
@@ -46,15 +46,15 @@ import m7  # noqa: E402
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=str(HERE.parents[2]))
+    ap.add_argument("--sets", default="m7", help="blind sets to pool, e.g. m7,m7b")
     a = ap.parse_args()
     repo = Path(a.repo)
-    R, win, match, findings = m7.load(repo)
+    R, win, match, findings = m7.load(repo, a.sets.split(","))
     from m8 import windows
     nxt = {w["review"]: w["next"] for w in windows(repo, R)}
-    import csv
-    ans = {s["window"]: s["answers_review"] for s in csv.DictReader(open(HERE / "m7-sample.csv", newline=""))}
+    ans = {wid: w["answers"] for wid, w in win.items()}
 
-    print(f"M9 at {m1.git(repo, 'rev-parse', '--short', 'HEAD').strip()}: capture–recapture on M7's 40 windows\n")
+    print(f"M9 at {m1.git(repo, 'rev-parse', '--short', 'HEAD').strip()}: capture–recapture on {len(win)} windows ({a.sets})\n")
     for prior_label, keep in (("all check findings", lambda c: True),
                               ("without the prior-exposure findings", lambda c: not c["prior_exposure"])):
         for other_label, count_other in (("other-window matches left out", False),
@@ -85,6 +85,8 @@ def main():
                         nR += len(rec) + len(extra)
                         m += len(caught) + len(extra)
                         nC += len(caught) + len(extra) + only_c
+                    if not any(w["kind"] == k for w in win.values()):
+                        continue
                     if nC == 0:
                         print(f"    {k:8} no check defects")
                         continue
