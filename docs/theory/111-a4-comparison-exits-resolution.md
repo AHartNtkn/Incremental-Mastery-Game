@@ -88,7 +88,7 @@ Whether each pair's kind is right (note 105 D5; 100 r14 F1; 104 r2 F1; 104 r4 F1
 
 ## 3. What this note changes, when adopted
 
-- `research-asks.md` A4: its three exits rewritten as §2's cases (the names stay); A5's sentence "'Exists, is finite and is attained' is three unknowns, ordered by which options depend on them" and A6's "With several unknowns, the rows follow A5's order" struck, since case 6 builds one unknown (several facts about one setting are one indicator whose proposition conjoins them, note 105 R4).
-- `procedure/ask.py`'s A4 parser takes §2's artefact and computes the case; note 105 R7's list of exits gains cases 1, 2, 3, 4, 5 and 7, so the tool saves the draft there; note 105 R8 brief 5 gains the checks of §2's residual, and brief 4's refusal of a draft with several unknowns is replaced by case 6's one unknown.
-- Carried from note 105's earlier rounds: an ask has one unknown; a comparison that turns on several facts about one setting is one indicator whose proposition conjoins them (note 105 R4); a pair that note 105 R5 (c) splits into components adds the mixed settings as options, which A4 compares here, so more than two undominated classes are case 7.
+- `research-asks.md` A4: its three exits rewritten as §2's cases (the names stay), and note 105's banner on them and on A6's not-determined row replaced by the new text.
+- `procedure/ask.py`'s A4 parser takes §2's artefact and computes the case; note 105 R7's list of exits gains cases 1, 2, 3, 4, 5 and 7, so the tool saves the draft there; note 105 R8 brief 5 gains the checks of §2's residual, and A5's exit for a draft with several unknowns (note 105 R4) is reached only through case 7.
+- Note 105 R4 already limits an ask to one unknown (a comparison that turns on several facts about one setting is one indicator whose proposition conjoins them) and strikes A5's and A6's several-unknown sentences; case 6 builds that one unknown. A pair that note 105 R5 (c) splits into components adds the mixed settings as options, which A4 compares here, so more than two undominated classes are case 7.
 - Note 105 §3 item 2's "never chosen" stands, read as §2's Why reads it.
