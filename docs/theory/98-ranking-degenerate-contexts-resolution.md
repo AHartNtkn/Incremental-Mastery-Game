@@ -1,6 +1,6 @@
 # 98. Ranking evidence where every in-range response is correct
 
-**Status:** research (Claude, 2026-11-30); proposed rule, round 17 of its theory review (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Round 1 failed ([review 1](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) F1, F2; [review 2](../reviews/theory/98-ranking-degenerate-contexts-review-2.md) K1, K2); round 2 failed on [review 4](../reviews/theory/98-ranking-degenerate-contexts-review-4.md) L1, L2; round 3 failed on [review 5](../reviews/theory/98-ranking-degenerate-contexts-review-5.md) M1 (this status line) and [review 6](../reviews/theory/98-ranking-degenerate-contexts-review-6.md) M1, M2 ("accepted" is the item's verdict, note 91 §2); round 4 failed on [review 8](../reviews/theory/98-ranking-degenerate-contexts-review-8.md) N1 (under which template a context is required) and [review 7](../reviews/theory/98-ranking-degenerate-contexts-review-7.md) N1 (cnt.choose by the item's verdict); round 5 failed on [review 9](../reviews/theory/98-ranking-degenerate-contexts-review-9.md) and [review 10](../reviews/theory/98-ranking-degenerate-contexts-review-10.md) P1 (a grade 4 record cited that is not on main); round 6 failed on [review 11](../reviews/theory/98-ranking-degenerate-contexts-review-11.md) Q1 (a context is free under a template whose responses there all lie in R_T, so the exception is per template) and [review 12](../reviews/theory/98-ranking-degenerate-contexts-review-12.md) R1–R3 (the same point in §§2, 4; §3's stated condition; the table's cnt.choose cell); round 7 failed on [review 13](../reviews/theory/98-ranking-degenerate-contexts-review-13.md) S1 and [review 14](../reviews/theory/98-ranking-degenerate-contexts-review-14.md) S1 (a commit is free per commit over Θ with one binding, not per instance) and S2 (which steps read cnt.choose's result); round 8 failed on [review 15](../reviews/theory/98-ranking-degenerate-contexts-review-15.md) T1 (bindings count in e_h, so the condition is on acts) and T2, and on [review 16](../reviews/theory/98-ranking-degenerate-contexts-review-16.md) T1 (§4's two definitions of a free commit without one binding); round 9 failed on [review 17](../reviews/theory/98-ranking-degenerate-contexts-review-17.md) U1 and [review 18](../reviews/theory/98-ranking-degenerate-contexts-review-18.md) U1 (|R_T| = 1 read without bindings); round 10 failed on [review 19](../reviews/theory/98-ranking-degenerate-contexts-review-19.md) V1 (§7.2 quoted short; its third link, and option 2″, reason and consequence together), answered by rewriting §§2–5 and adopting 2″ (now option 4); [review 20](../reviews/theory/98-ranking-degenerate-contexts-review-20.md) passed, its residual answered in §7 by citing note 99; round 11 failed on [review 21](../reviews/theory/98-ranking-degenerate-contexts-review-21.md) X1 (the range condition belongs to a template and a context, since bindings follow the template's law) and [review 22](../reviews/theory/98-ranking-degenerate-contexts-review-22.md) Y1 (card-drop's 0 is the response-only count) and Y2 (the quotation's label); round 12 failed on [review 23](../reviews/theory/98-ranking-degenerate-contexts-review-23.md) Z1 (card-drop ranks 0 at three bank contexts, and the tie holds under its stated law) and [review 24](../reviews/theory/98-ranking-degenerate-contexts-review-24.md) O1 (the same, with other counts), O2 (the range condition defined two ways) and O3 (cite the record decision); this revision answers them, leaving the binding count to note 99's record; round 14: [review 25](../reviews/theory/98-ranking-degenerate-contexts-review-25.md) passed (wording note N1 taken), [review 26](../reviews/theory/98-ranking-degenerate-contexts-review-26.md) failed on QQ1 (the record decision's wording), answered; round 15 failed on [review 27](../reviews/theory/98-ranking-degenerate-contexts-review-27.md) TT1 (a prose line read as a block quote) and TT2 (note 80's rule number); this revision answers them, and [review 28](../reviews/theory/98-ranking-degenerate-contexts-review-28.md)'s F1 (the same rule number; its N1 taken); round 16 failed on [review 29](../reviews/theory/98-ranking-degenerate-contexts-review-29.md) W1 (the stored record does not yet refuse the two types); this revision answers it. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); proposed rule, round 17 of its theory review (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Rounds 1–16 failed; their findings, in [reviews 1–30](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) (one file per review, numbered 1 to 30), are answered in the text where they are cited. Round 16 failed on [review 29](../reviews/theory/98-ranking-degenerate-contexts-review-29.md) W1 and [review 30](../reviews/theory/98-ranking-degenerate-contexts-review-30.md) W1, W2 (the stored record does not yet refuse the two types; the stage that writes e), with its notes N1, N2 taken; this revision answers them. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 78 rule 4 ranks a template, for rule 11's "largest
 minimum of e over required contexts", under a blind responder uniform on
@@ -38,7 +38,7 @@ result, and the stored route takes one side per instance (grade 4's
 the item's verdict the correct response at a context is that one side:
 the field then ranks 1 − 1/3 > 0 and there is no zero, or item and
 production disagree, which note 91 §2 calls an obstruction (note 69 §5).
-Which of the two holds is the grade 4 thread's to measure. The item's
+The record decision cited below takes the obstruction branch for both types (review 30, W1). The item's
 verdict accepts a subset of what the check accepts, so reading by it can
 remove a zero the record shows but never create one: the check-based
 record bounds the instances from above (review 8). Either way no
@@ -242,14 +242,16 @@ since (b) asks whether that law pins every build; review 26) has least
 ranking e 0 under this
 law. Then each template that has such a context is ranked under rule 8's
 declared law at every context, as a type with |R_T| = 1 is under note 78
-§7.2; the type's other templates keep rule 4. Rule 8's feasibility is
-unchanged. Types with |R_T| = 1 stay under note 78 §7.2 (note 99).
+§7.2; the type's other templates keep rule 4. The selection then reads
+the switched e (review 30, N2). Rule 8's feasibility is unchanged. Types with |R_T| = 1 stay under note 78 §7.2 (note 99).
 
 ## 6. How it is applied, and what it changes on grade 4
 
-The ranking e is computed by the subject's rank stage (grade 4:
-`content/grade4/procedure/tools/translate.py` and `tools/rank.py`).
-`procedure/construct.py` reads `e` and is unchanged.
+The ranking e of each context is computed by the subject's rank stage
+(grade 4: `tools/rank.py`); the e that `procedure/construct.py` reads is
+written by the record stage (grade 4: `tools/record.py`), which is where
+conditions (a) and (b) of §5 are evaluated (review 30, W2).
+`procedure/construct.py` is unchanged.
 
 On grade 4's record the rule changes nothing beyond the |R_T| = 1 types
 note 78 already covers (§1). It does not change e* either. On the record as it counts today, which
