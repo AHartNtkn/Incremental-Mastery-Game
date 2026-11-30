@@ -16,11 +16,12 @@ both?
 
 ## 1. The measurement (M17)
 
-`python3 docs/theory/92-measurements/m17.py c4748007` prints:
+`python3 docs/theory/92-measurements/m17.py 1099dd28` (the commit that
+added this note, which it counts) prints:
 
-- **Theory commits by kind.** Since 2026-11-29, 310 commits touch only
-  theory notes and their reviews. 130 are on workflow notes (87, 92 to
-  94, 96, 97, 103, 105, 107; the script's META set) and 177 on other
+- **Theory commits by kind.** Since 2026-11-29, 311 commits touch only
+  theory notes and their reviews. 131 are on workflow notes (87, 92 to
+  94, 96, 97, 103, 105, 107, 108; the script's META set) and 177 on other
   notes, mostly grade 4's translate questions (98, 100, 101, 104).
 - **decisions.md.** 211 entries, 94 with a **Licenses:** line, 343,178
   bytes.
