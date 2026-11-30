@@ -4,10 +4,10 @@ the question) beat review until clean (decision 2026-11-30 'Reviews run until cl
 Note 103's two-kind I3 model (n103-two-kind.py run()), with one option added. A0: a round passes only when
 both readers report nothing (the status quo). B: a round that reports side or citation items and no defect
 on the question passes; its side items are fixed without another round, and a side fix still makes a defect
-with probability c (unreviewed). Rates are note 103 §1's (pooled; notes 98+101; note 98's one-class bound),
+with probability s, run()'s argument c (unreviewed). Rates are note 103 §1's (pooled; notes 98+101; note 98's one-class bound),
 detection d = 0.6 (note 103's) and 0.32 (M9's theory d, note 96). Prints rounds, P (no defect on the question
 accepted), time (t_r), I1 = P / (t_p + time) x 1e4 at t_p = 3, 10, 30, and c*: the later cost of an accepted
-defect above which A0's I1 exceeds B's (negative: A0 is higher at every c >= 0)."""
+defect (note 92 §2.1, M3; not run()'s c) above which A0's I1 exceeds B's (negative: A0 is higher at every c >= 0)."""
 import numpy as np
 
 
