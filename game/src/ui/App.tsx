@@ -137,7 +137,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       return setNote({ title: "Town hall", text: `A new day starts in ${countdown(day.left)}. That's when the day's plots and research are chosen.` });
     if (id.startsWith("monument:")) {
       const needs = monumentNeedsById.get(id.slice(9)) ?? [];
-      return setNote({ title: "A monument", text: `Its puzzle is ready: the ${needs.length === 1 ? "building it needs stands" : `${needs.length} buildings it needs stand`}. Buying it with coins isn't in this version yet.` });
+      return setNote({ title: "A monument", text: `${needs.length === 0 ? "Its puzzle needs nothing you haven't learned." : needs.length === 1 ? "Its puzzle is ready: the building it needs stands." : `Its puzzle is ready: the ${needs.length} buildings it needs stand.`} Buying it with coins isn't in this version yet.` });
     }
     if (id === "wonder")
       return setNote({ title: "The wonder", text: allBuilt ? "Everything is ready for it. It isn't in this version yet." : `It can rise once every building stands. ${built.length} of ${nodes.length} stand now.` });
