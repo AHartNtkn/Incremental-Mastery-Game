@@ -1,6 +1,6 @@
 # 106. Certifying real parameter boxes: similarity reduction and interval cells
 
-**Status:** research (Claude, 2026-11-30); in progress: §5 measures the interval replay of §3 and finds it cannot decide exact incidences, so the rule of §3 is withdrawn pending a new A4 (no review requested). Governs: note 15 §7.18 rule 12 for families with real ranges; the resolution of problem 38 §6 cell format; a subject's certify stage. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); proposed rule (§6), for review: §5 measured the interval replay of §3, which cannot decide exact incidences, so §3 is withdrawn and §6 replaces it. Governs: note 15 §7.18 rule 12 for families with real ranges; the resolution of problem 38 §6 cell format; a subject's certify stage. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 15 §7.18 rule 12 certifies a family over its
 declared parameter set Θ. When a family's parameters are real ranges
@@ -91,7 +91,7 @@ and d = 4 costs around 10⁵. The rotation and the overall scale do not
 change any check that reads only angles, ratios of lengths, orientation
 and incidence. If every check and every box reading is of that kind, a
 cell may span the whole range of those parameters. Then d is the shape
-dimension measured above: at most 2 for 19 of the 29 families.
+dimension measured above: at most 2 for 18 of the 29 families (corrected: a family with two rotations has only one that is a similarity of the whole figure; readers A and B of the stopped round 1).
 
 **O2 is sound but not built by a tool.** Its proofs are judgments, and
 each would need two independent reviews (decision 2026-11-30, note 96)
@@ -188,3 +188,69 @@ evaluated before any rule or ask:
   kernel change.
 - **O2.** Written per-family proofs, as in §1.
 - **O0.** The status quo.
+
+## 6. A4 again, and the rule
+
+**What the stopped round 1 found, beyond §5** (readers A and B; nothing
+recorded):
+- Exact incidences are tested against EPS = 10⁻⁷ and are zero by
+  construction. So an interval replay would need cells about 10⁻⁷ wide,
+  which agrees with §5.
+- A snap flips at a margin surface inside Θ. A cell that crosses the box's
+  rejection surface stays split at every depth. Proving a cell's checks
+  over the whole cell and certifying cell ∩ Θ avoids this.
+- Rotation changes evidence as well as checks. place-on's places are
+  spaced by the scale of an axis-aligned frame, so m depends on the
+  rotation. A similarity lemma about the checks says nothing about the m
+  and a that rule 6 reads.
+- check.py's hand-given partition tests coverage only when every axis is
+  a list of values. Real-axis cells are not tested for coverage, and the
+  code calls that path a residual.
+
+**The options now.**
+- **O0, status quo.**
+- **O1′.** Exact relations decided symbolically and strict ones by
+  intervals. This needs every incidence test in the productions to know
+  how its point was constructed: a kernel change across the productions.
+  The cells and the evidence bounds of rule 6 would still have to cover
+  rotation, and check.py's real-axis coverage gap would still remain.
+- **O2, written proofs, one cell per family.** One cell is the whole
+  declared box, as `construct.cells_from_cuts` makes it with no cuts, so
+  coverage holds by construction and no partition check is needed. It
+  certifies cell ∩ Θ. Its proof file is a checked mathematical proof, read
+  by two independent reviewers (note 96).
+
+**A4.** O1′ and O2 are both sound forms under §6 of the resolution of
+problem 38, and each certifies all of Θ where it succeeds. So the
+objective (rule 12's certificate over Θ, with any lost mass stated) ties
+between them where both succeed. That is A4's first exit, so there is no
+ask, and this note decides on what remains:
+- O1′ needs a kernel change across the productions before any family is
+  certified.
+- O2 can start at once, needs no change to the procedure's tools, and is
+  also O1′'s fallback.
+- O0 is kept for each family until its proof passes.
+
+**Rule (replaces §3).**
+1. **One cell.** A family with real ranges is certified by one cell, the
+   declared box (`cells_from_cuts` with no cuts). The cell's proof file
+   lives beside the content, at `content/<subject>/proofs/<family>.md`.
+2. **What the proof shows**, for every θ in the box that the box keeps
+   (cell ∩ Θ), with the snap applied:
+   - (a) the solver completes, and every stored method replays, every step
+     accepted by its production;
+   - (b) the family's checker accepts each method's last result;
+   - (c) a lower bound on e for every (step type, selected template) the
+     family uses, with m and a bounded over Θ, rotation included;
+   - (d) the free commits are free at every θ (note 91 rule 5).
+3. **Shared lemmas.** Lemmas used by many families (exact incidences hold
+   by construction; what the checks read is similarity-invariant; how the
+   places of place-on are counted) are written once in
+   `content/<subject>/proofs/lemmas.md`. They are reviewed like the
+   family proofs.
+4. **The sweep and grids are not a proof.** A family proof may cite them
+   only as a check that its statements agree with the code. Until its proof
+   passes, a family's support stays outstanding (O0).
+5. **The record** reads each passed proof's path into the family's
+   support (`method` "cells", one cell, `proof` the file). check.py
+   already requires the file to exist.
