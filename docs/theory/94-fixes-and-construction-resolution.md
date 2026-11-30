@@ -165,8 +165,8 @@ With `n94-c9.py --i1`, at the point (t_d/t_r = 0.14, λ_d = 0.30) and the
 corner (0.08, 0.25), for d = 0.20, 0.35 and 0.56 and t_p = 3 and 30:
 - F0 wins at d_f = 0.14 everywhere.
 - F3 wins at d_f = 0.33 everywhere.
-- At d_f = 0.22, F3 wins at the corner for d of 0.35 or less, and F0
-  wins otherwise.
+- At d_f = 0.22, F3 wins at the corner for d of 0.35 or less, and at
+  d = 0.50 with t_p = 30 (review 2 of note 96); F0 wins otherwise.
 
 So d_f's interval straddles the cut throughout d's interval. **Theory's
 C9 is not separated, and the record holds no more windows to narrow

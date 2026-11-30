@@ -20,11 +20,38 @@ and `docs/workflow-correction.md` W8.
 - **Sampling (note 92 C2).** Every artefact reviewed in full (status
   quo); a random sample reviewed; review only where a mechanical check
   cannot decide.
-- **Which d.** The findings marked prior exposure were made after the
+- **Reviewers per round.** r independent reviewers read each round, each
+  without seeing the others' findings, for r = 1 (status quo), 2, 3, 4.
+  The round fails if any reviewer reports a finding, and review continues
+  until a round is clean (C1).
+
+## 2. Inputs (A2)
+
+| Input | Value | Source |
+|---|---|---|
+| Objective | I1: correct accepted work per unit of agent time; an accepted defect counts zero | note 92 §2.1 |
+| Model | I3, with r independent reviewers each detecting with d and reporting λ non-defects | note 92 §2.3 |
+| Detection d of a full review | theory, pooled over M7 and M7b, without prior exposure: 0.35 [0.22, 0.50] on the 32 windows with fix-made defects (R1, the next review), 0.32 [0.20, 0.46] on all 40 theory windows, 0.35 counting other-window matches (R*: any later review, top 0.507); with all findings 0.40–0.42 [0.28, 0.56]. Content (M7 only, without prior exposure): 0.40 [0.12, 0.74] | M9: `python3 docs/theory/92-measurements/m9.py --sets m7,m7b` at 2cd4ce91 |
+| λ, ι, t_f, d·E[D₀] | 0.5, 0.55, 0.3 t_r, 4.5 | note 92 §4.2 |
+| t_p | 3, 10, 30 t_r | note 92 §4.2 (M2's range) |
+
+## 3. Derivation (A4)
+
+**Sampling is separated against.** An artefact left out of review keeps
+its D₀ defects. With E[D₀] = 4.5/d at least 9 at the measured d, it is
+correct with probability about e^{−9}, so it contributes nearly nothing
+to I1. Its production time t_p is still spent. A reviewed artefact does
+better at every measured point: P correct is 0.01 to 0.2 under r = 1,
+and higher under r = 2. So review of every artefact stays, which is the
+status quo of C2. A mechanical check that decides a kind removes that
+kind from D₀ (C3, note 94 §2). It does not replace the review of what
+remains.
+
+**Which d.** The findings marked prior exposure were made after the
 checker had read later text, so they depend on the record by
 construction. The rows without them are the ones that meet
 capture–recapture's independence assumption, so the decision uses them.
-Across those rows, theory's d lies in [0.20, 0.50]: matches the record
+Across those rows, theory's d lies in [0.20, 0.51] (0.199 to 0.507: R1, the next full review, gives at most 0.50; R*, any later review, reaches 0.507): matches the record
 puts in another window left out (0.32 to 0.35) or counted (0.35).
 Leaving those matches out can only lower d (review 1, F2), so the
 counted row bounds it from above. The all-findings rows reach 0.56 and
@@ -51,7 +78,7 @@ the review 1 runs at d = 0.15 and 0.20 used the same function:
 
 - **r = 1 against more reviewers.** On theory's interval [0.20, 0.50],
   r = 1 has a lower I1 than r = 2 at every t_p. The r = 1 / r = 2 cut is
-  about 0.51 at t_p = 3 and higher at larger t_p. So the status quo is
+  about 0.51 at t_p = 3 and higher at larger t_p; at R*'s top, 0.507 and t_p = 3, the two tie within noise (review 2), an end-point tie, not a crossing. So the status quo is
   separated against on the rows that meet the assumption. Only the
   all-findings rows reach past the cut.
 - **r = 2 against r = 3.** r = 3 beats r = 2 below about 0.22 at t_p = 3
@@ -80,9 +107,12 @@ No sampling.
 **R2.** Each round of review of a theory note is read by two
 independent reviewer threads. Neither sees the other's findings before
 recording its own. The round passes only if both report nothing. Two
-reviewers rather than three: r = 2 beats the status quo across the
-interval, and r = 3 wins only at its bottom edge, where every option
-scores near zero.
+reviewers rather than three: r = 1 is separated against, and r = 2 is
+the only option that beats r = 1 across the whole interval (at d = 0.48,
+t_p = 3, r = 3 scores 40 against r = 1's 77). The comparison of r = 2
+with r = 3 is not determined, and by A6 an undetermined comparison keeps
+the option already in force, here the one that beats the status quo
+everywhere. M10 reopens it.
 
 **R3 (measurement M10).** The paired reviews of R2 are themselves two
 captures. Rerunning capture–recapture on them (`m9.py`'s method, the
@@ -96,7 +126,7 @@ same pairing on a sample of content rounds.
 
 ## 5. Residual
 
-- d rests on 40 windows and on independence. Heterogeneous catchability
+- d rests on 52 windows (40 of M7, 12 of M7b) and on independence. Heterogeneous catchability
   makes the real gain of a second reviewer smaller than the model's.
 - R2 is graded on its own record: rerunning `m9.py` on rounds read by
   two reviewers measures the union's detection directly. R2 is
