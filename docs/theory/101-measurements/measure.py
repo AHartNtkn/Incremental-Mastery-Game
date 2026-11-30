@@ -258,3 +258,76 @@ for fam, qs in sorted(byfam.items()):
 print("O2′ (today's keys and rows, a cell per distinct commit) against C″, per family over the bank as Θ:",
       'cells', f2, 'against', f4, '| families where C″ draws fewer:', fam_lt, 'of', len(byfam), '| C″ never draws more in any (column, row)')
 print('commits whose gesture targets their cell: fewer cells in their (column, row) under C″', c_lt, '| equal', c_eq, '| more', c_gt)
+
+
+# --- Round 6: per family, today's keys (C″) against per-instance keys (O5), both with rows recomputed
+# from the bank by Tally's rule (one basis), each with the least colouring. Copies: directly read
+# occurrences (pv.compose reads the step) whose row is working, which note 79 §2.2 gives a copy.
+# Locate: at each commit whose gesture targets its cell, the cells drawn in its (column, row). ---
+def keyed(q, per_instance):
+    out, ordn, keyof = [], collections.Counter(), {}
+    for trc in q['traces']:
+        steps = trc['steps']; so = sigs(steps); pl = chart.place_of(steps)
+        read = {r.partition(':')[2].partition('#')[0] for st in steps if st['rule'] == chart.READS for r in st.get('inputs') or []}
+        seq = []
+        for st in steps:
+            p = pl.get(st['id'])
+            if not p: continue
+            s_ = so[st['id']]
+            if per_instance:
+                if s_ not in keyof: keyof[s_] = (p[0], p[1], ordn[(p[0], p[1])]); ordn[(p[0], p[1])] += 1
+                k = keyof[s_]
+            else:
+                k = p
+            seq.append((s_, k, st['id'] in read, st['rule']))
+        out.append(seq)
+    return out
+
+
+def family_eval(qs, per_instance):
+    """Per problem: (copies, cells at each targeted commit), in a fixed order of occurrences."""
+    oc, rd = collections.Counter(), collections.Counter()
+    ks = {q['id']: keyed(q, per_instance) for q in qs}
+    for q in qs:
+        for seq in ks[q['id']]:
+            for s_, k, r, _ in seq: oc[k] += 1; rd[k] += r
+    row = {k: ('answer' if rd[k] == oc[k] else chart.FIXED_ROW.get(k[1], 'working')) for k in oc}
+    n = collections.Counter()
+    for q in qs:
+        _, held, deps = instance(q)
+        per = [[(s_, (k[0], row[k]), 0) for s_, k, _, _ in seq] for seq in ks[q['id']]]
+        m = collections.Counter()
+        for s_, (cr, i) in o4min(per, held, deps).items(): m[cr] = max(m[cr], i + 1)
+        for cr, v in m.items(): n[cr] = max(n[cr], v)
+    out = {}
+    for q in qs:
+        copies, cells = [], []
+        for seq in ks[q['id']]:
+            for s_, k, r, ru in seq:
+                cr = (k[0], row[k]); copies.append(bool(r and cr[1] == 'working'))
+                if TARGETED(ru): cells.append(n[cr])
+        out[q['id']] = (copies, cells)
+    return out
+
+
+def cmp(a, b):
+    """-1 if a ≤ b everywhere and < somewhere, 1 the reverse, 0 equal, None mixed."""
+    lt = any(x < y for x, y in zip(a, b)); gt = any(x > y for x, y in zip(a, b))
+    return None if lt and gt else -1 if lt else 1 if gt else 0
+
+
+verdict = collections.Counter(); rows_out = []
+for fam, qs in sorted(byfam.items()):
+    if not any(len(q['traces']) > 1 for q in qs): continue
+    e1, e5 = family_eval(qs, False), family_eval(qs, True)
+    both = [cmp(e5[q['id']][0] + e5[q['id']][1], e1[q['id']][0] + e1[q['id']][1]) for q in qs]
+    copies_only = [cmp(e5[q['id']][0], e1[q['id']][0]) for q in qs]
+    def agg(xs):
+        if None in xs or (-1 in xs and 1 in xs): return 'mixed'
+        return 'O5 dominates' if -1 in xs else 'C″ dominates' if 1 in xs else 'same'
+    v, w = agg(both), agg(copies_only)
+    verdict[(v, w)] += 1
+    if (v, w) != ('same', 'same'):
+        rows_out.append((fam, 'with locate:', v, '| copies only:', w, '| copies C″', sum(sum(e1[q['id']][0]) for q in qs), 'O5', sum(sum(e5[q['id']][0]) for q in qs)))
+print('per family with more than one method, every problem compared (with locate cells, copies only):', dict(verdict))
+for r in rows_out: print('  ', *r)

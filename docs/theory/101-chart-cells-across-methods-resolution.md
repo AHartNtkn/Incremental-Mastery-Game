@@ -1,6 +1,6 @@
 # 101. Chart cells across an instance's methods
 
-**Status:** research (Claude, item compiler thread, 2026-11-30); round 5, awaiting review. Rounds 1–4 (reviews 1–7) failed it. Round 5 (§7): with today's keys the choice is made, Rule C″, which dominates the status quo and ties with or beats O2′; the key dimension (O5, per-instance keys) is the recorded open comparison, waiting on the course plan's per-family frequencies. Governs: a product's cell in a chart family when an instance has more than one worked solution (note 79 §2.2); interfaces/src/engine/compile.ts chart placement; grade 4 procedure/tools/chart.py (`Tally`'s counts) and its callers in certify.py and prove.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, item compiler thread, 2026-11-30); round 6, awaiting review. Rounds 1–5 (reviews 1–8; review 8 read round 4) failed it. Round 6 (§7): cells by Rule C″; keys per family, the instance's where they weakly dominate today's at every instance over Θ, today's elsewhere. Where the two keyings are mixed (4 families on the bank) the comparison stays open on the family's draw over Θ. Governs: a product's cell and key in a chart family when an instance has more than one worked solution (note 79 §2.2); interfaces/src/engine/compile.ts chart placement; interfaces/scripts/compile_items.ts; grade 4 procedure/tools/chart.py (`place_of`, `Tally`) and its callers in certify.py and prove.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 79 §2.2 keys each chart product by (column, production, its ordinal among
 that production's products in the column), and gives each (column, row) "the maximum over the
@@ -11,8 +11,9 @@ method alive until a commit leaves it. A commit two methods share is one commit 
 cells does a (column, row) get?
 
 The grade 4 thread asked for this as a research ask. With today's keys the options are separated
-(§7), so that part is decided here. The key dimension waits on an open input (the course plan's
-frequencies), which is research-asks.md A2's exit, so no ask is built for it yet.
+(§7), so that is decided here, and so are keys wherever one keying dominates. Where the keyings
+are mixed, the comparison waits on an open input (the family's draw over Θ), which is
+research-asks.md A2's exit, so no ask is built for it yet.
 
 ## 1. What is measured
 
@@ -84,16 +85,13 @@ Round 2's appeal to "the adopted count" is withdrawn (reviews 3 W1, 4 G1). That 
 text in the same way as the sentences above. Nothing in note 79 or note 15 §7.18 prices the number
 of cells.
 
-**What the binding objective would give, with a destination term (conditional; §7).** The course is planned in study minutes (note 15 §7.6
+**What the binding objective gives (the destination term: §7).** The course is planned in study minutes (note 15 §7.6
 Proposition 8; note 44, the durations stage). Note 81 §1 uses the same objective to price what rule
 11 left unpriced. A commit whose gesture targets its cell has the player locate that cell among the
 cells drawn. That gesture is a tile dropped on the cell (tile-to-cell), a value dragged into it
-(slot-fill), or a cell typed into (an entry template). **The declared durations box has no term for
-that search.** Its `extra_options` source says so ("it has no term for locating a destination that
-grows with the number of destinations", note 78 review 2 M4). Note 78 §4 and note 80 §3.1 price
-searching among responses, not destinations (review 5 H1). So under the box as declared, O2′ and O4
-tie at every commit. The rest of this paragraph holds only for a box with a destination term that
-does not decrease with the number of destinations. With today's keys and rows:
+(slot-fill), or a cell typed into (an entry template). `durations.json` has no numeric entry for
+that search (note 78 review 2 M4; review 5 H1), but §7 shows that the model note 80 adopted prices it
+at the declared positive slope, so only the slope's sign enters below. With today's keys and rows:
 
 - At every such commit of every instance, the cells drawn in the commit's (column, row) under O4 are
   at most O2′'s, because O4's family counts are at most O2′'s in every (column, row). So O4's worst-case
@@ -106,7 +104,7 @@ does not decrease with the number of destinations. With today's keys and rows:
 Board commits put their product in the cell as an effect (note 79 §2.1). They search the board, not
 the cells, so they do not change this comparison.
 
-So, under such a term, O2′ never saves a minute against O4, and it costs minutes at some commits.
+So O2′ never saves a minute against O4, and it costs minutes at some commits.
 Renumbered keys with the least colouring (O5, review 5 H2) is mixed against C″ on one basis of rows:
 C″ draws fewer cells at 28 targeted commits and more at 16. O5 also moves an answer-row occurrence to
 the working row in MCAS-2025-29a with no `copy` in its trace, so it needs a trace change. Even with a
@@ -130,10 +128,18 @@ for the same reason.
   commit's size is held per occurrence"). On the bank it changes no cell of any problem compile.ts
   builds today.
 
-## 4. Rule (for today's keys; §7)
+## 4. Rule
 
-**Rule C″ (chart cells across methods).** In a chart family, keys and rows are as note 79 §2.2 and
-`place_of` give them, per trace. In each (column, row) of an instance, the instance's distinct
+**Rule K (keys).** A chart family's keys are of one of two kinds. **Trace keys** are `place_of`'s
+today: the ordinal counts a production's products in a column within one trace. **Instance keys**
+count the instance's distinct products of the production in the column, first occurrence, traces in
+stored order. Rows are note 79 §2.2's, computed over Θ from the family's keys. A family takes
+instance keys when, at every instance of Θ, instance keys need no more `copy` commits (products
+`pv.compose` reads directly that sit in the working row) and draw no more cells at any commit whose
+gesture targets its cell, and fewer at one of these somewhere. Otherwise it takes trace keys. A
+family whose instances all have one method has the same keys either way.
+
+**Rule C″ (chart cells across methods).** In a chart family, with the family's keys and rows, in each (column, row) of an instance, the instance's distinct
 products there take indexes as follows:
 - **Conflicting commits take different indexes.** Two commits X and Y **conflict** when one trace
   holds both, or when some methods A ∋ X and B ∋ Y hold the dependency closures (inputs and `after`)
@@ -148,14 +154,18 @@ refused (0 on the bank).
 
 ## 5. Where it lands
 
+- **The record.** Each chart family records its kind of keys, `keys: "trace" | "instance"`, written
+  by certify.py from Rule K over the instances it solves (prove.py states it in a proof's cells).
+- **`place_of` and `interfaces/scripts/compile_items.ts`.** `place_of` takes an instance's traces and
+  the family's kind of keys. compile_items passes the record's kind.
 - **`interfaces/src/engine/compile.ts`.** The cell index is Rule C″'s, computed from the problem's
   methods with the session's own dependency data (inputs, `after`, each method's commits), in place of
   the per-trace count. The refusal for one commit in two cells goes. The refusal for an index at or
   above the record's count stays.
-- **grade 4 `tools/chart.py`.** `Tally.add` takes an instance's traces and counts by Rule C″. certify.py
-  and prove.py call it once per instance. `place_of`'s keys and the rows do not change. The record is
-  rebuilt by the translate stage. On the bank the counts are unchanged. Over Θ they can be larger
-  where conflicts force it. The grade 4 thread makes this change.
+- **grade 4 `tools/chart.py`.** `Tally.add` takes an instance's traces and counts by Rule C″, under
+  both kinds of keys so that Rule K can be applied. certify.py and prove.py call it once per instance.
+  The record is rebuilt by the translate stage. On the bank, trace-keyed families keep their counts;
+  the 4 instance-keyed families change rows and counts. The grade 4 thread makes this change.
 - **note 79 §2.2.** A banner on "Counts computed over Θ", pointing here for instances with more than
   one method.
 
@@ -184,23 +194,39 @@ good as O2′ in study minutes.
 (measure.py: 0). It meets every rule O1 meets, and it builds the four problems O1 refuses. No open
 input bears on this.
 
-**The key dimension is open (review 6 X1, review 7 Y1).** A product that `pv.compose` reads directly
-but that sits in the working row needs a `copy` commit (note 79 §2.2; decision 2026-11-26 "Column
-digits are committed at their chart cell"). That is a whole drag, priced by the box at every
-operator vector. On the bank, of 494 directly read occurrences, today's keys leave 53 in the working
-row (rows recomputed from the bank; 121 under the record's rows), and per-instance keys leave 19. So
-O5 saves about 34 whole commits on the bank, and C″ draws fewer cells at 28 targeted commits and more
-at 16 (review 5 H2). Weighing these needs each family's study frequency, which comes from the course
-plan, and the course plan is not fixed. That is research-asks.md A2's exit: an open input, on which
-no ask is built. This comparison is recorded here and reopened when the course plan's frequencies
-exist. If the box gains a sourced destination term, that term also enters it.
+**Which reading holds: note 80's own accounting counts destinations.** Note 80 §3.1 counts a board
+commit's worst case as k + r items, where the r detents are where the dragged result is dropped. So
+the model it adopted prices the search for a drop destination, at the declared positive slope. In
+its comparison a tray's destination cell was the same in both builds, so cells did not enter it.
+Applied to the cells here, the same accounting counts them. So L prices the cells, and review 6's
+reading holds. `durations.json`'s missing entry is a missing value for a term the model has, not a
+missing term. It enters only through the sign of the slope, which note 80 declares.
 
-**What runs.** The undominated feasible choices are C″ and O5 (note 37 Q3: "report the undominated
-feasible choices"). O1 is infeasible for the four problems and dominated by C″. O2′ is at best tied
-with C″. Between C″ and O5 nothing is learned yet, and they differ only on keys. On keys the status
-quo is today's keys (research-asks.md A1: "the option that runs now and keeps running if nothing is
-learned"). So **C″ runs**: today's keys and rows, with cells shared by Rule C″. compile.ts and
-chart.py implement it (§5), and no family is refused for it.
+**Keys, per family (review 6 X1, review 8 I1).** A product that `pv.compose` reads directly but that
+sits in the working row needs a `copy` commit (note 79 §2.2; decision 2026-11-26 "Column digits are
+committed at their chart cell"). That is a whole drag, priced by the box at every operator vector.
+Keys and rows are per family, so keys are compared per family, at every instance. On the bank, with
+rows recomputed from the bank under each keying and C″'s cells (measure.py, round 6):
+
+| Of the 20 chart families with an instance of more than one method | Families |
+|---|---|
+| keyings give the same copies and cells | 12 |
+| instance keys need no more copies and draw no more cells at any targeted commit, fewer somewhere | 4: `angle_missing`, `equiv_test`, `larger_perimeter`, `sum_times` |
+| mixed: instance keys save copies at some instance, cost cells at a targeted commit at some | 3: `closest_left` (copies 10 to 2), `estimate_total` (19 to 4), `rect_perimeter_units` (6 to 2) |
+| mixed in copies themselves | 1: `mul_then_add` (5 and 5, one each way) |
+
+In the 4 dominated families, the instance keys save study minutes at no commit's cost, so Rule K
+gives them instance keys. In the 12, nothing changes. In the 4 mixed families, the total depends on
+how often each instance is drawn, which is the family's draw over Θ. That is not fixed for these
+items, so it is research-asks.md A2's exit: an open input, no ask. These families keep trace keys,
+the status quo, which none of the options dominates there.
+
+**What runs.** Cells by Rule C″, keys by Rule K. Of the options, O1 is infeasible for four problems and
+dominated by C″. O2′ is dominated by C″ under L. In the 4 dominated families, today's keys are
+dominated by instance keys. What remains undominated is C″ with Rule K's keys, plus instance keys in
+the 4 mixed families, which are recorded as open (note 37 Q3: "report the undominated feasible
+choices"). Between those, nothing is learned yet, and on keys the status quo is trace keys
+(research-asks.md A1). No family is refused for any of this.
 
 **What is settled here, and holds under any destination term.**
 - 7(a) is a per-state condition: two commits may share a cell exactly when they do not conflict (§3).
