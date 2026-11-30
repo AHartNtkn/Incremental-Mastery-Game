@@ -3671,3 +3671,15 @@ Residual (W9): two entries with the same heading appended on both sides are both
 **Governs:** procedure/durations.py; note 67 §4
 
 **Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`
+
+## 2026-11-30. Research asks meet note 105's usability rules (R1-R5, R7, R8)
+
+**Who:** Claude (research-question thread), from note 105, which passed its theory review in round 16 (reviews 31 and 32, two independent readers)
+
+**What.** Note 105's rules R1-R5, R7 and R8 are in force for the research-ask construction (docs/research-asks.md). R1: A1 names at least one row of CLAUDE.md's table 'Find what governs your task', and A2 disposes of every unit its rows list (the table is migrated to links first, by rule 14). R2: objective, constraint and model rows quote their source, rendered as the enclosing paragraph or list item; summaries only for computed rows. R3: each unknown is a fact the input rows fix, its terms quoted from sources; two readings of a source are A2's exit. R4: an outcome cell is generated (a quantity at its cut, or an indicator's proposition), and an ask has one unknown: more than one unseparated comparison at A4 is A5's exit, saved, waiting on note 111. R5: A1 lists components with scope, options are settings, an unknown's on covers what it decides, A7's fallbacks lie within it. R7: a draft is saved and staged at every exit and removed only by send or a withdrawing note. R8: before ask.py send, two independent readers pass the rendered draft against brief items 1-5 (brief 5 checks D4 by note 105's dominance test). A4's exits and A6's not-determined row stay as research-asks.md writes them, under a banner pointing to note 111, until note 111 is adopted. Note 105 §7's migration and the tool changes follow, citing this entry.
+
+**Why.** Anthony, 2026-11-30: there need to be clearer standards for judging research questions so that a resolution is actually useful. Note 105 measured what let notes 100, 102 and 104's defects through (missing governing texts, paraphrased rows, claim-laden cells, beaten not-determined rows, no reader before sending) and derived which steps a parser can refuse and which only readers catch.
+
+**Governs:** docs/research-asks.md A1, A2, A4's 2026-11-30 sentence and its evaluation of a family, A5, A6's cells and several-unknown sentence, A7, A8, A9; procedure/ask.py; procedure/check_ask.py; CLAUDE.md's table 'Find what governs your task' and rule 11
+
+**Licenses:** `procedure/ask.py`, `procedure/check_ask.py`, `procedure/tests/test_ask.py`, `procedure/tests/test_check_ask.py`
