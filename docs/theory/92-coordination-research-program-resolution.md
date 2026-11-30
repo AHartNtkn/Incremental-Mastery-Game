@@ -332,7 +332,7 @@ found. Rerun with d = 0.7 and d = 0.5, ι = 0.55 and everything else as
 above (`c1-kcap.py --d 0.5 0.7`), the status quo K = ∞ is still best for every t_p. At d = 0.5 the
 rates are 0.0130, 0.0090 and 0.0048 for t_p = 3, 10 and 30, against at
 most 0.0090, 0.0056 and 0.0027 for any cap. C1's verdict does not
-depend on d in this range. At M9's measured d (theory 0.26 and 0.42, `c1-kcap.py --d 0.26 0.42`)
+depend on d in this range. At M9's measured d (theory 0.26 and 0.42, `c1-kcap.py --d 0.26 0.42`, with E[D₀] = 5 as in the table above; with E[D₀] = 4.5/d it is not yet rerun)
 K = ∞ is still best for every t_p, though by little at d = 0.26 and t_p = 3
 (0.0021 against 0.0020).
 
