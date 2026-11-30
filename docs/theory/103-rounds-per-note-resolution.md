@@ -1,6 +1,6 @@
 # 103. Why a theory note takes so many review rounds (note 92 C10)
 
-**Status:** research (Claude, 2026-11-30). The cause is measured: findings breed findings through fixes. The rule for findings on side claims is decided by derivation, so no ask is sent. Pending paired review. Governs: how an author answers review findings on a theory note; docs/workflow-correction.md W5.
+**Status:** research (Claude, 2026-11-30). The cause is measured: fixes to defects breed most later findings. R1 and R2 (answer side claims by deletion, labels in place) are decided by derivation on I1. How to fix a defect is measured going forward (M14). No ask is sent. Round 1 findings (reviews 1 and 2) are applied. Governs: how an author answers review findings on a theory note; docs/workflow-correction.md W5.
 
 2026-11-30. Claude's research. Procedure only. From Anthony's question
 of 2026-11-30 13:30 UTC: "Why so many rounds? I would not expect that
@@ -18,79 +18,87 @@ since two readers became the rule (judgments in `m13-findings.csv`).
   has 4, note 100 has 7 to 9.
 - **Almost every later finding was made by a fix.** Note 98 had 30 of 33
   distinct findings made by a fix. Note 101 had 20 of 23.
-- **The rate g of new findings per item fixed is near one:** 0.91 in
-  note 98, 0.87 in note 101, 0.79 pooled. That splits into 0.38 per item
-  fixed for defects on the question, and the rest for side claims and
-  citation or label slips.
-- **No finding was off-question or a non-defect under W1.** The load
-  besides defects is 31 side claims the rule does not rest on, and 18
-  citation, label or stale-text slips.
+- **Defect fixes breed most of it** (reviews 1 and 2, by the class of
+  the item a round fixed):
+  - Each defect fixed makes a new defect with probability 0.53 pooled
+    (0.78 on notes 98 and 101, and 7 of 8 in note 98's defect-only
+    rounds). It also makes a side or citation finding with probability
+    0.42 pooled (0.64 on 98 and 101).
+  - A side or citation item fixed makes almost no defect (0.03 to 0.09)
+    and some side or citation findings (0.16 to 0.55).
+- **No finding was off-question or a non-defect under W1.** The 0.70
+  per review that m13.py prints as λ is 31 side claims the rule does not
+  rest on and 18 citation, label or stale-text slips. Each is a real
+  item, so none is reviewer noise.
 - **Fixes are large and fast.** The median fix diff is 56 lines, and
   the author resubmits a median 1.5 minutes after a failure.
 
-## 2. Why that makes many rounds (A4)
+## 2. Why that makes many rounds
 
-Treat each fixed item as making a new finding with probability g. The
-findings then form a branching process. A note that starts with X₀
-findable items yields about X₀ / (1 − g) distinct findings over its
-whole review:
-- note 98: 3 / (1 − 0.91) ≈ 33, and 33 were found;
-- note 101: 3 / (1 − 0.87) ≈ 23, and 23 were found.
+Few defects are present when review starts (2 to 9 on the question).
+Almost every later finding is in text a fix wrote. Most of it comes from
+fixes to defects on the question, each of which makes on average more
+than one new finding of some class (0.95 pooled, 1.4 on notes 98 and
+101). A series like that ends only when a round happens to find nothing,
+so it runs long. Notes 98 and 101 took 19 and 13 rounds. The I3 model
+with the two kinds kept apart (`python3 docs/theory/92-measurements/n103-two-kind.py`, whose run() is
+review 1's) gives 14 to 21 rounds at note 98's rates and 5 to 6 at the pooled
+rates. (A total of X₀/(1 − g) matching the findings is an identity, not
+a test: reviews 1 and 2, F1 and B1.)
 
-The number of rounds grows with that total, and it explodes as g nears
-1. So the rounds are not long because the drafts were bad (X₀ is 2 to
-9), nor because reviewers are noisy (λ of non-defects is 0). They are
-long because each answer to a finding writes new text, and the next
-pair finds something in that text. The I3 model with these inputs
-(`92-measurements/rounds.py`, run() at d = 0.6 per reader, from the
-pairs' overlap (d)) gives:
+So the review rounds are not inefficient because reviewers are noisy or
+the drafts are bad. They are long because answering a defect usually
+writes a new one.
 
-| X₀ | g = 0.79 (now) | 0.60 | 0.38 | 0.20 |
+## 3. The options and the derivation (A4)
+
+The decision is how an author answers a finding:
+- **A0 (status quo).** The author writes whatever fix they judge best.
+- **A1.** A finding on a side claim (one the rule does not rest on) is
+  answered by deleting or trimming that claim. A citation, label or
+  stale-text finding is corrected in place, with no new claim. Defect
+  fixes are unchanged.
+
+**A1 on I1.** Deleting or correcting in place adds no claim, so those
+fixes make no children. It also cannot make the rule wrong, since the
+rule does not rest on a side claim. A1 shortens the series, which saves
+time. But fewer rounds also mean fewer re-reads that catch defects on
+the question incidentally, so P(no defect on the question accepted)
+falls (review 1, B3). I1 weighs both, so the comparison is made on I1's
+rate with the same model (`n103-two-kind.py`), for t_p = 3, 10 and 30 t_r:
+
+| Rates | D₀, N₀ | rounds A0 → A1 | P correct A0 → A1 | I1 ×10⁻⁴ at t_p 3 / 10 / 30, A0 → A1 |
 |---|---|---|---|---|
-| 3 | 7.0 rounds | 4.5 | 3.2 | 2.7 |
-| 5 | 9.5 rounds | 5.6 | 3.9 | 3.1 |
+| pooled | 2, 1 | 5.0 → 3.6 | 0.868 → 0.846 | 560→711 / 386→448 / 204→217 |
+| pooled | 4, 1 | 6.4 → 4.8 | 0.865 → 0.831 | 426→533 / 317→368 / 183→195 |
+| pooled | 2, 3 | 6.3 → 3.8 | 0.896 → 0.870 | 453→674 / 334→437 / 191→218 |
+| note 98 | 2, 1 | 14.4 → 11.5 | 0.898 → 0.772 | 196→222 / 170→185 / 123→125 |
+| note 98 | 4, 1 | 20.6 → 17.3 | 0.907 → 0.755 | 125→135 / 114→120 / 91→91 |
+| note 98 | 2, 3 | 15.0 → 11.8 | 0.916 → 0.785 | 189→217 / 165→182 / 121→124 |
 
-This understates the observed 13 to 19 rounds, because it uses the
-pooled g. Notes 98 and 101 ran at 0.87 to 0.91, where the series is
-close to never ending.
+A1's I1 is at least A0's at every point, and higher at all but one,
+where they tie (note 98's rates, D₀ 4, t_p 30). **A1 is decided by the
+derivation**, and no ask is sent (A4, second exit). Its effect is
+modest: 1 to 3 fewer rounds.
 
-## 3. The options and the derivation
+**The large lever is how a defect is fixed.** Each defect fix makes a
+new defect with probability 0.53 to 0.88, and is the source of most
+side findings too. Lowering that is note 94's C9 question. C9 was not
+separated for theory, and its record is exhausted for the diff check.
+But the paired reviews now produce defect fixes every day, so the
+question can be measured going forward at little cost:
 
-The decision is how an author answers a finding. The options:
-- **A0 (status quo).** The author writes whatever fix they judge best
-  and resubmits.
-- **A1.** A finding on a side claim (a claim the note's rule does not
-  rest on) is answered by deleting or trimming that claim. A citation,
-  label or stale-text finding is corrected in place. A fix to a defect
-  on the question changes only what the defect needs, and adds no claim
-  the finding does not require.
+**M14 (prospective, commissioned).** On theory notes under review,
+alternate by round between two ways of fixing defects on the question:
+- (a) patch the text the finding names, as now;
+- (b) rederive the affected step or section from its inputs, and
+  replace it whole.
 
-**A1 is at least as good as A0 on both terms of I1, and better whenever
-side claims occur.**
-- *Deleting a side claim cannot add text.* It removes the finding, and
-  the next pair has nothing new to read there. So that fix contributes
-  about nothing to g, where an added justification contributes its own
-  claims and citations.
-- *It cannot make the rule wrong.* By definition, the rule does not rest
-  on a side claim.
-- *Correcting a label in place adds no claim.*
-- *A defect fix limited to what the finding requires adds only the
-  claims it needs.*
-
-A1 removes the side-claim and citation part of g (0.79 − 0.38 = 0.41
-pooled), or most of it. That brings g toward the defect part, 0.38.
-Then a note yields about X₀ / 0.62 ≈ 1.6 X₀ findings instead of about
-5 X₀ (pooled) or 11 X₀ (note 98), and the model gives 3 to 4 rounds.
-Correctness rises with it (P correct 0.55 → 0.82 at X₀ = 3). The
-derivation separates the options, so no ask is sent (A4, second exit).
-
-**What is not decided here.**
-- Whether a defect fix can be made with g below 0.38 (for example by
-  rederiving the step rather than patching it) is note 94 C9's open
-  question. Its record is exhausted.
-- Whether resubmitting more slowly lowers g is not measured. M13 shows
-  only that resubmits are fast (1.5 minutes). The rounds after A1 would
-  measure it.
+A round fixes its defects by one method only, so the next pair's
+findings attribute to that method. `m13.py`'s origins give the children
+per defect fixed for each method. With about 2 defect fixes a round, 30
+rounds per method (60 fixes each) separate 0.8 from 0.4 children per
+fix at power about 0.8 (Poisson counts 48 against 24).
 
 ## 4. Rule
 
@@ -101,15 +109,12 @@ was not a side claim.
 **R2.** A citation, label or stale-text finding is corrected in place,
 with no new claim.
 
-**R3.** A fix to a defect on the declared question adds only what that
-defect needs. The fix's diff is the place the next pair reads first.
-
-**R4 (measurement).** `m13.py`, rerun on the notes reviewed after R1 to
-R3, gives g. R1 to R3 are reopened if g does not fall below its current
-0.79.
+**R3 (measurement M14).** Defect fixes alternate by round between
+patching and rederiving the affected step, until M14 separates them.
+The better method is then adopted by C9's application.
 
 ## 5. Residual
 
 - The side-claim and citation classes are one judge's (W9).
-- The branching estimate is a mean-field one. Two notes match it, and
-  note 100 (X₀ 7 to 9, two rounds then parked) is too short to test it.
+- The two-kind rates rest on two long series (98 and 101) and a pooled
+  set. Note 100 (two rounds, then parked) is too short to inform them.

@@ -160,7 +160,7 @@ The research program on how content work is coordinated across Claude threads (n
 | [94](94-fixes-and-construction-resolution.md) | Claude's research | C3 decided 2026-11-30: no new automated guard on the remaining work; C9: F0 stands (content separated; theory not separated, record exhausted) (no ask: the unknowns are this project's own process) | docs/workflow-correction.md W5, W6; review procedure |
 | [96](96-review-detection-resolution.md) | Claude's research | Decided 2026-11-30 (Anthony adopted R2) | Note 92 C2 on M9: full review of every artefact stays; theory rounds read by two independent reviewers (one reviewer separated against; two vs three not separated); content not separated |
 | [97](97-reviewer-focus-resolution.md) | Claude's research | Passed (reviews 9, 10); GG stands (the record cannot decide, a seeded test does not repay) | Whether paired theory reviewers get different focus: GG (status quo), GF (generalist + rotating focus, myopia-safe), FF; cuts derived; d_f, d_o and generalist dependence measured by M10′ |
-| [103](103-rounds-per-note-resolution.md) | Claude's research | Rule (pending paired review) | Why theory notes take many rounds: each fix breeds findings (g ≈ 0.8–0.9, findings ≈ X₀/(1−g)); answer side claims by deletion, labels in place, defects minimally |
+| [103](103-rounds-per-note-resolution.md) | Claude's research | Rule (round 1 applied, round 2 pending) | Why theory notes take many rounds: defect fixes breed most later findings; side claims answered by deletion, labels in place; defect-fix method measured (M14) |
 
 ## Other files
 
