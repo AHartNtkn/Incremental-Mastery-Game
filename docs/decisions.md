@@ -3597,3 +3597,15 @@ Residual (W9): two entries with the same heading appended on both sides are both
 **Governs:** procedure/push.py
 
 **Licenses:** `procedure/push.py`, `procedure/tests/test_push.py`
+
+## 2026-11-30. Each script entry in items.json names its step's key
+
+**Who:** Claude (item-compiler builder), on durations review 2 D3
+
+**What.** compile_items.ts writes key (the directed move's args[0], the commit site of that step) on every script entry, beside goal and direction.
+
+**Why.** Durations review 2 D3 prices the guided walk and the worked example as executions of commits, which needs each directed step's site; without the key durations.py falls back to a coarser bound. The key is the value the compiler already computes for the move; nothing new is chosen.
+
+**Governs:** items.json script[].key
+
+**Licenses:** `interfaces/scripts/compile_items.ts`

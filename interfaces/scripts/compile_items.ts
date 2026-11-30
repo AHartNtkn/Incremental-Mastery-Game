@@ -139,7 +139,8 @@ for (const q of bank) {
           options: s.options?.length ?? null, mode: t.mode, template: t.template, responses: size, accepted: a, reason: s.reason };
       }),
     })),
-    script: c.item.script.map((x) => ({ goal: x.goal, direction: x.direction })),
+    // each directed step's key (the move's args[0], its commit site), so the guided walk is priced per step
+    script: c.item.script.map((x) => ({ key: String(x.move.args[0]), goal: x.goal, direction: x.direction })),
   };
 }
 // the instrument the renderer draws (src/render/ItemView.tsx): each used template's pick and drop law,
