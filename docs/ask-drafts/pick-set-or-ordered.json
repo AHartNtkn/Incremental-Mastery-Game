@@ -1,0 +1,228 @@
+{
+ "slug": "pick-set-or-ordered",
+ "steps": {
+  "A1": {
+   "decided": "Whether grade 4's ports pick is a set or ordered (note 15 §7.18 rule 6; note 69 §4 rule 1)",
+   "lands": [
+    "content/grade4/TRANSLATE.md",
+    "content/grade4/procedure/tools/translate.py",
+    "content/grade4/procedure/tools/bindings.py",
+    "interfaces/src/render/ItemView.tsx",
+    "docs/theory/100-binding-counts-grade4-resolution.md"
+   ],
+   "options": [
+    "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)",
+    "An ordered pick: a binding is a port function, compared up to the declared port symmetries (any reading of note 104 §1)"
+   ],
+   "status_quo": "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)"
+  },
+  "A2": {
+   "inputs": [
+    {
+     "name": "fidelity",
+     "kind": "objective",
+     "value": "Rule 7(a): the picked carriers decode to the step's input occurrences. Rule 7(b): 'the table of the player's alternatives implements exactly the registered production at its key, both directions, and wrong acts set the product they express'. Note 38 §1: the wiring, 'including repeated uses of a value, must survive decoding'; 'check the port equations on all legal bindings'",
+     "source": "docs/theory/15-skill-structure-formulation.md §7.18"
+    },
+    {
+     "name": "evidence",
+     "kind": "constraint",
+     "value": "Rule 8: e_h = 1 - s_h - g_h > 0 at every required commit context under the declared laws (feasibility). Rule 11, amended by note 78 rule 4, ranks by the largest least e under the blind law uniform on the template's responses in R_T; how that ranking law counts binding alternatives is note 99's open question",
+     "source": "docs/theory/15-skill-structure-formulation.md §7.18"
+    },
+    {
+     "name": "functional-foils",
+     "kind": "constraint",
+     "value": "For ranking, the blind responder guesses uniformly within the type's range R_T: a declared convention, 'a choice, stated as one' (note 78 §7.2), adopted for responses; no rule restricts binding alternatives",
+     "source": "2026-11-26. Template selection counts only functional foils and sizes number boards to the type"
+    },
+    {
+     "name": "choice-left-open",
+     "kind": "constraint",
+     "value": "'Unless you have a clear argument that the choice doesn't matter, then the sense in which it does matter should dictate the decision' (Anthony, 2026-11-24 19:13)",
+     "source": "docs/vision/anthony-in-his-own-words.md"
+    },
+    {
+     "name": "model",
+     "kind": "model",
+     "value": "Note 69 §4 as the compiler and renderer run it: offers are every legal binding of visible carriers under the template's pick law (rule 1), the verdict is equality with an enabled step of an alive method (rule 2), a wrong act sets the product it expresses (rule 3), and m, a, the guess rate and e count the binding alternatives (rule 4); a binding is compared up to the production's declared port symmetries",
+     "source": "docs/theory/69-compiled-offers-and-wrong-acts-resolution.md"
+    },
+    {
+     "name": "counter",
+     "kind": "model",
+     "value": "bindings.count: the legal groups at a display by sort, under each named reading (H2, H-, H, H*, H_D), as classes under declared port symmetries; checked against enumeration",
+     "source": "content/grade4/procedure/tools/bindings.py"
+    },
+    {
+     "name": "bank",
+     "kind": "operating point",
+     "value": "Grade 4's stored traces: 5,329 ports-law steps in 176 types, 45 with an unbounded '*' port; 147 steps bind one carrier at two single-input ports (4 types); no step repeats a carrier in a '*' or bounded port or reuses one across a single-input and a run port (125 mixed steps, 0 cross repeats)",
+     "source": "docs/theory/100-measurements/pick_orders.py"
+    },
+    {
+     "name": "set-cost",
+     "kind": "parameter",
+     "value": "Under every decoder tried, the set pick (S) leaves 1,142 + 435 steps undecodable and refuses 119 families, 142.833 of 154 weight, beyond the 1.917 every law refuses; every ordered reading refuses nothing more",
+     "source": "docs/theory/100-measurements/fallback_s.py"
+    },
+    {
+     "name": "readings-differ",
+     "kind": "parameter",
+     "value": "Legal-binding counts differ between named readings at 61 of 176 types, 1,278 contexts: (H2)/(H-) 17 types, 217 contexts; (H-)/(H) 1, 4; (H)/(H*) 44, 1,040; (H*)/(H_D) 44, 1,033; (H3)/(H-) 8, 141",
+     "source": "docs/reviews/theory/100-binding-counts-grade4-review-16-check.py"
+    },
+    {
+     "name": "offers",
+     "kind": "constraint",
+     "value": "No offer depends on the traces or on which method is alive (rule 1); conventions are published before candidates, shared across families, hold no list of types (rule 6)",
+     "source": "docs/theory/69-compiled-offers-and-wrong-acts-resolution.md"
+    },
+    {
+     "name": "domain-clause",
+     "kind": "constraint",
+     "value": "The answer (102-pick-law-resolution.md §§9.2, 9.3, 10): selecting a convention 'requires an authoritative equality/domain clause'; the published convention must state the legal binding domain; finiteness alone does not choose a variadic restriction; evidence-first needs 'an actual optimum or a tie rule'",
+     "source": "docs/theory/102-open-problem-pick-law-objective.md"
+    },
+    {
+     "name": "sourced-conventions",
+     "kind": "constraint",
+     "value": "Chosen inputs written by hand include 'sourced conventions'; everything else is computed (rule 12)",
+     "source": "CLAUDE.md"
+    },
+    {
+     "name": "refusal-reported",
+     "kind": "constraint",
+     "value": "A family refused under rule 7(d) is a reported obstruction, with its lost weight",
+     "source": "2026-11-30. A family refused under rule 7(d) is a reported obstruction"
+    },
+    {
+     "name": "player-commits",
+     "kind": "constraint",
+     "value": "The interface never performs a step that is a skill; the player commits every step",
+     "source": "2026-11-24: Interfaces never perform a step that is a skill"
+    },
+    {
+     "name": "book1-law",
+     "kind": "parameter",
+     "value": "Book I's operand group: ordered, a click appends, an entry's click removes; a carrier may be appended more than once (O)",
+     "source": "2026-11-27. A carrier shows its subject's words through the kit's face"
+    },
+    {
+     "name": "menus",
+     "kind": "objective",
+     "value": "Adopted build rule: 'Menus: keep one option per required detector (or both ends of each required confusable pair), then pick among feasible menus by information minus search price.' Note 25 C3(c): for a competent responder always correct against a blind one uniform on m options, the information I_m 'strictly increases' with m; C3(a): with an infinite grammar there 'may [be] only a supremum without a size or price constraint'",
+     "source": "2026-11-24: Rules for composed skill tests (theory/25)"
+    },
+    {
+     "name": "error-model",
+     "kind": "constraint",
+     "value": "Resolution of problem 38 §3: publish the 'error model ... before generating candidates'; 'Enumerate legitimate response values or action witnesses, including modelled mistakes'; 'An offer that restricts required alternatives ... fails'; 'Use all eligible error slots'. Grade 4 publishes: 'Any legal response of the template'",
+     "source": "docs/theory/38-hands-on-task-resolution.md §3"
+    },
+    {
+     "name": "bound-N",
+     "kind": "parameter",
+     "value": "Rule 9's bound N on m is a convention rule 6 publishes ('any bounds ε, N, d'); grade 4 declares none",
+     "source": "content/grade4/TRANSLATE.md"
+    },
+    {
+     "name": "rubric",
+     "kind": "constraint",
+     "value": "Reviewer rubric item 3: 'Every plausible error can be made'",
+     "source": "docs/brainstorm/08-building-teaching-interfaces.md"
+    },
+    {
+     "name": "laws",
+     "kind": "model",
+     "value": "Rule 6's declared laws for grade 4: the able responder always gives a legal correct response; the blind responder is uniform on the distinct responses the template can produce at the commit",
+     "source": "content/grade4/TRANSLATE.md"
+    },
+    {
+     "name": "variadic-clause",
+     "kind": "parameter",
+     "value": "Note 102's answer, both clauses of §10: 'Each variadic port, if assigned the H convention, is an ordered list with pairwise distinct IDs'; the exact-port clause: 'Repeated IDs at different ports are permitted'",
+     "source": "docs/theory/102-open-problem-pick-law-objective.md"
+    }
+   ],
+   "search": {
+    "components": [
+     "content/grade4/TRANSLATE.md §1",
+     "content/grade4/procedure/tools/translate.py CONVENTIONS laws",
+     "content/grade4/procedure/tools/bindings.py",
+     "interfaces/src/render/ItemView.tsx",
+     "note 15 §7.18 rules 6-11",
+     "note 69 §4"
+    ],
+    "terms": [
+     "pick law",
+     "binding",
+     "operand group",
+     "padding",
+     "functional foil",
+     "sourced convention",
+     "declared convention",
+     "ItemView",
+     "bindings.py",
+     "wrong act",
+     "port symmetr",
+     "menu",
+     "error model",
+     "mistake",
+     "plausible",
+     "detector",
+     "bound"
+    ]
+   }
+  },
+  "A3": {
+   "start_states": "A compiled grade 4 item at its initial layout: the givens on their carriers, nothing committed. The states are those reachable by the player's acts under note 69 §4 rules 1-3 (offers from the display under the reading being evaluated, verdict from the alive methods, wrong acts set their product); the counts are taken at the trace steps' commit contexts, as rule 8 requires",
+   "instances": [
+    {
+     "name": "add.fact with one carrier at both ports",
+     "description": "A step that adds a number to itself: two single-input number ports, one carrier bound to both; every ordered reading admits it, (S) refuses it",
+     "source": "content/grade4/procedure/bank",
+     "simplest": true,
+     "operating_point": false
+    },
+    {
+     "name": "frac.cmp_like, four number ports",
+     "description": "Four single-input ports of one sort: (H2), (H3) and (H-) give different legal-binding counts here",
+     "source": "content/grade4/procedure/productions.py",
+     "simplest": false,
+     "operating_point": false
+    },
+    {
+     "name": "a '*' port",
+     "description": "A step whose production has an unbounded number* port (pv.combine, card.largest_left): (H), (H*r), (H*), (H_D) and (O_L) differ here",
+     "source": "content/grade4/procedure/productions.py",
+     "simplest": false,
+     "operating_point": false
+    },
+    {
+     "name": "grade 4's bank",
+     "description": "Every ports-law commit context of the 296 bank problems' traces",
+     "source": "content/grade4/procedure/bank",
+     "simplest": false,
+     "operating_point": true
+    }
+   ]
+  },
+  "A4": {
+   "evaluations": {
+    "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)": {
+     "value": "Fails rule 7(a) at 1,142 + 435 bank steps under every decoder tried (679 of them decode to another result); refuses 119 families, 142.833 of 154 weight beyond the shared 1.917",
+     "finite": true
+    },
+    "An ordered pick: a binding is a port function, compared up to the declared port symmetries (any reading of note 104 §1)": {
+     "value": "Decodes all 5,329 bank steps and every step of 301,698 sampled Θ instances; refuses nothing beyond the shared 1.917",
+     "finite": true
+    }
+   },
+   "free_guarantee": "Both commit the steps where they agree; neither refuses less than the 1.917 every law refuses",
+   "derivation": "Rule 7(a) requires the picked carriers to decode to the step's input occurrences, and note 38 §1 that repeated uses of a value survive decoding. Every ordered reading meets both at every stored step; the set pick fails at 1,577 steps under each decoder tried (display, value and reverse order) and, by rule 7(d), refuses 119 families more. The fidelity objective separates the options: ordered.",
+   "verdict": "separated",
+   "unseparated": []
+  }
+ }
+}
