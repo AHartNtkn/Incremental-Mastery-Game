@@ -1,6 +1,6 @@
 # 101. Chart cells across an instance's methods
 
-**Status:** research (Claude, item compiler thread, 2026-11-30); round 4, awaiting review. Rounds 1–3 (reviews 1–6) failed it. Round 4 takes research-asks.md A4's **first** exit (§7): under the declared durations box every option that builds the four refused problems ties, so the objective does not rank this decision. §3's comparison stands only as a conditional result, for a box with a destination term. Governs: a product's cell in a chart family when an instance has more than one worked solution (note 79 §2.2); interfaces/src/engine/compile.ts chart placement; grade 4 procedure/tools/chart.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, item compiler thread, 2026-11-30); round 5, awaiting review. Rounds 1–4 (reviews 1–7) failed it. Round 5 (§7): with today's keys the choice is made, Rule C″, which dominates the status quo and ties with or beats O2′; the key dimension (O5, per-instance keys) is the recorded open comparison, waiting on the course plan's per-family frequencies. Governs: a product's cell in a chart family when an instance has more than one worked solution (note 79 §2.2); interfaces/src/engine/compile.ts chart placement; grade 4 procedure/tools/chart.py (`Tally`'s counts) and its callers in certify.py and prove.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 79 §2.2 keys each chart product by (column, production, its ordinal among
 that production's products in the column), and gives each (column, row) "the maximum over the
@@ -10,8 +10,9 @@ method alive until a commit leaves it. A commit two methods share is one commit 
 (compile.ts identifies a commit by its signature). Which cell does each product take, and how many
 cells does a (column, row) get?
 
-The grade 4 thread asked for this as a research ask. Rounds 1–3 claimed A4's second exit. Round 4
-withdraws that claim (§7).
+The grade 4 thread asked for this as a research ask. With today's keys the options are separated
+(§7), so that part is decided here. The key dimension waits on an open input (the course plan's
+frequencies), which is research-asks.md A2's exit, so no ask is built for it yet.
 
 ## 1. What is measured
 
@@ -41,15 +42,16 @@ breaks 7(a) only when one state offers both, and O1's only defect is in the 4 pr
 
 ## 2. The options
 
-Keys and rows stay as `place_of` and the record give them in every option below. Renumbering
-ordinals per instance (round 1's Rule C) changes rows. On the bank, 36 occurrences change row, one of
-them from answer to working with no `copy` in its trace (review 2 V3). No rule asks for it, and it is
-not needed for any option here.
+The options vary on two dimensions: which cells products share, and the keys. O1 to O4 keep the keys
+and rows as `place_of` and the record give them. O5 renumbers ordinals per instance, which changes
+rows: on the bank 36 occurrences change row (review 2 V3). The key dimension is priced by `copy`
+commits and is weighed in §7.
 
 - **O1, status quo.** Cell index per trace. A commit with two cells refuses the problem.
 - **O2′.** One cell per distinct commit of the instance in each (column, row).
 - **O3.** One chart per method. Not available: a shared commit is one product in one cell, and while
   two methods are alive there is one display.
+- **O5 (review 5 H2, review 6 X1).** Ordinals per instance (round 1's keys), with O4's least colouring.
 - **O4.** A shared commit takes one cell. Two distinct commits share a cell only when they do not
   **conflict**. They conflict when one trace holds both, or when one reachable state offers both.
 
@@ -113,7 +115,8 @@ destination term, C″ against O5 is not determined without that term's form and
 
 This is weak dominance, not note 80's rule 6. Rule 6 makes a template infeasible only when it is
 slower at every required commit, and it compares templates, not layouts. Here the objective ranks
-two constructions of the same cells, which rule 11 never reaches, before the canonical tie-break. The
+two constructions of the same cells, which the grade 4 selection does not encode, before the
+canonical tie-break. The
 tie-break "orders encodings, not players" (note 78 §7). Note 81 placed its criterion at the same point
 for the same reason.
 
@@ -127,7 +130,7 @@ for the same reason.
   commit's size is held per occurrence"). On the bank it changes no cell of any problem compile.ts
   builds today.
 
-## 4. The candidate rule (not adopted; §7)
+## 4. Rule (for today's keys; §7)
 
 **Rule C″ (chart cells across methods).** In a chart family, keys and rows are as note 79 §2.2 and
 `place_of` give them, per trace. In each (column, row) of an instance, the instance's distinct
@@ -143,7 +146,7 @@ A later occurrence of a commit takes its cell. A (column, row)'s count is the ma
 family's Θ of the indexes used there. A shared commit whose traces give it different rows is still
 refused (0 on the bank).
 
-## 5. Where it would land, if adopted
+## 5. Where it lands
 
 - **`interfaces/src/engine/compile.ts`.** The cell index is Rule C″'s, computed from the problem's
   methods with the session's own dependency data (inputs, `after`, each method's commits), in place of
@@ -168,56 +171,42 @@ refused (0 on the bank).
   (column, row)). The search is bounded below by one trace's commits there, which form a clique. A
   larger Θ could make it slow. That would be a finding for the tool, not a reason to change the rule.
 
-## 7. A4's first exit, and what runs meanwhile
+## 7. What is decided, and what stays open
 
 **The two readings of the box (reviews 5 H1, 6).** Note 78 §2 writes a drag's time as
 M + P₁ + B + P₂ + B + L, "where L is the time to locate the destination", and note 80 §3.1 prices
-locating by serial search with a positive slope. Read that way (review 6), the model does price the
-cells a drop lands on, and §3's weak dominance of C″ over O2′ holds within shared keys.
-`durations.json` has no numeric entry for it and says so (review 5). Under that reading O2′ and C″
-tie. The decision below does not depend on which reading holds.
+locating by serial search with a positive slope. Read that way (review 6), the model prices the cells
+a drop lands on, and §3's weak dominance of C″ over O2′ holds. `durations.json` has no numeric entry
+for L and says so (review 5). Read that way, O2′ and C″ tie. Under either reading, C″ is at least as
+good as O2′ in study minutes.
 
-**Keys are an option dimension, and the objective prices them (review 6 X1).** A product that
-`pv.compose` reads directly but that sits in the working row needs a `copy` commit (note 79 §2.2;
-decision 2026-11-26 "Column digits are committed at their chart cell"). That is a whole drag, priced
-by the box. On the bank, of 494 directly read occurrences, today's keys leave 53 in the working row
-(rows recomputed from the bank; 121 under the record's rows), and per-instance keys leave 19. So O5
-saves about 34 whole commits on the bank, while C″ saves locate time at some commits (§3). Neither
-dominates. Their totals need each family's study frequency, which comes from the course plan, and
-the course plan is not fixed. That input is open, which is research-asks.md A2's exit: no ask is
-built on an open input.
+**C″ dominates the status quo (review 7 Y1, Y2).** C″ changes no cell of any problem O1 builds
+(measure.py: 0). It meets every rule O1 meets, and it builds the four problems O1 refuses. No open
+input bears on this.
 
-**The exit.** Every option that builds the four refused problems (O2′, O4 as C″, O5) meets 7(a),
-rule 10 and every rule 11 criterion other than time equally. On time they are not ranked: under the
-box as recorded they tie, and under note 78's L, C″ beats O2′ but is incomparable with O5 until the
-course plan's frequencies exist (above). The binding objective, study minutes under the declared
-box, also ties them, because the box has no destination term. research-asks.md A4: "The objective
-is infinite, or ties, for every option at the operating point. Then the objective does not rank this
-decision where the game runs. The pending decision becomes the objective itself for that regime."
-Two inputs are pending. One is each family's study frequency in the course plan. The other is the
-term the box already records as missing: how the time to locate a drag
-or entry destination grows with the number of destinations on the screen. It belongs to the
-durations stage, not to this note. Once the box has a sourced term, this note is re-evaluated: §3
-then decides C″ against O2′, and C″ against O5 needs the term's form and the course plan's
-frequencies.
+**The key dimension is open (review 6 X1, review 7 Y1).** A product that `pv.compose` reads directly
+but that sits in the working row needs a `copy` commit (note 79 §2.2; decision 2026-11-26 "Column
+digits are committed at their chart cell"). That is a whole drag, priced by the box at every
+operator vector. On the bank, of 494 directly read occurrences, today's keys leave 53 in the working
+row (rows recomputed from the bank; 121 under the record's rows), and per-instance keys leave 19. So
+O5 saves about 34 whole commits on the bank, and C″ draws fewer cells at 28 targeted commits and more
+at 16 (review 5 H2). Weighing these needs each family's study frequency, which comes from the course
+plan, and the course plan is not fixed. That is research-asks.md A2's exit: an open input, on which
+no ask is built. This comparison is recorded here and reopened when the course plan's frequencies
+exist. If the box gains a sourced destination term, that term also enters it.
 
-**What runs meanwhile.** Rule 11's canonical tie-break settles a tie between builds (review 6 X2).
-It does not settle this one. The options are a partial order, not a tie: O5 and C″ are incomparable.
-Note 37 Q3's answer for a partial order is to "report the undominated feasible choices", and grade 4's
-translate stage encodes templates and layout ids, not cell assignments, so it has no encoding to
-break this with. Placing a study-time criterion inside rule 11 would be an amendment of rule 11, like
-(iv) and (vi) (review 6 X2), and this note does not make one. Nothing decides, so the status quo runs (research-asks.md A1: the status quo
-is "the option that runs now and keeps running if nothing is learned"). That is O1. compile.ts keeps
-refusing a commit whose traces give it two cells, and the four problems stay unbuilt. The compiler
-refuses a whole run on any refused problem, so these problems would block the interfaces stage for
-every other grade 4 family. The record's own means of leaving a family out is `families[f].refused`
-(decision 2026-11-30 "The interfaces stage builds no family the record refuses, and the gate report
-lists it"). Whether to use it for `closest_left`, `equiv_test` and `estimate_total` until the box is
-settled is grade 4's call on its record.
+**What runs.** The undominated feasible choices are C″ and O5 (note 37 Q3: "report the undominated
+feasible choices"). O1 is infeasible for the four problems and dominated by C″. O2′ is at best tied
+with C″. Between C″ and O5 nothing is learned yet, and they differ only on keys. On keys the status
+quo is today's keys (research-asks.md A1: "the option that runs now and keeps running if nothing is
+learned"). So **C″ runs**: today's keys and rows, with cells shared by Rule C″. compile.ts and
+chart.py implement it (§5), and no family is refused for it.
 
 **What is settled here, and holds under any destination term.**
 - 7(a) is a per-state condition: two commits may share a cell exactly when they do not conflict (§3).
-- O1's only defect is in the four refused problems. The 114 shared cells elsewhere decode to one step
-  at every state (§1).
-- Any option that builds the four problems has at least the least colouring's count in each (column,
-  row), and C″ attains it.
+- O1's only defect is in the four problems it refuses. The 114 shared cells elsewhere decode to one
+  step at every state (§1).
+- With fixed keys, any option that builds the four problems has at least the least colouring's count
+  in each (column, row), and C″ attains it.
+- 121 directly read products under the record's rows sit in a working row with no `copy` step. That
+  is a finding for grade 4's trace review under note 79 §2.2, whichever option runs.
