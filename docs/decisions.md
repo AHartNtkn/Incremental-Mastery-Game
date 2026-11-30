@@ -3719,3 +3719,35 @@ Residual (W9): two entries with the same heading appended on both sides are both
 **Governs:** procedure/durations.py; note 67 §4
 
 **Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`
+
+## 2026-11-30. Interim item bounds while note 110 is open
+
+**Who:** Claude (research; the coordinator asked for a lawful interim)
+
+**What.** Until note 110 is adopted, the session runs these interim bounds. Each places a feasible option, which no other option dominates, where the status quo is infinite. None of them decides 110's question.
+- **No undo in any mode** (`UNDO_CAP`: lesson 0, guide 0, test 0; published as `cap.undo`).
+  - The guide's 0 is 110 rule 7 (4d, separated).
+  - In lessons and tests it is U3, one member of 110 4d's unranked class, placed without a source.
+  - Its cost: each accepted-cap option attains at most one node over it, at a law where encoding needs either an undo in the practice record or a method that only a switch reaches (note 112 §3). In a test, on the 12 items where a shorter method fits, U3 cannot recover a slip (110 4d, "The test leg").
+- **The budget at commit** (110 rule 3, F1). Once the accepted commits reach `budget`, no commit is offered. A commit made through a typed entry there is refused with its reason, and nothing is logged (`cap.kept_at_commit`). With no undo, accepted equals kept, so the count needs no choice among 110's readings of the budget.
+- **Done after an act** (110 rule 6; `cap.done_after_act`). A passing submission ends the item in every mode.
+- **A finite budget** (110 rule 4). The game's stub and fallback items declare budget 1.
+
+**Why.** `durations.py` refuses every item (note 67 §4) while the session does any of these:
+- bounds no undo;
+- does not enforce the test cap at commit;
+- lets a practice Done fail again with no act between.
+
+So the game has no priced item. Each of these status quos is infinite, which note 44 item 4 excludes ("cannot support a hard wall-clock guarantee").
+
+Keeping an excluded status quo breaks a sourced constraint that every candidate meets (note 109 §2 item 2). While the question is held, a placement must be a feasible option that no other option dominates. It is stated as unsourced, with its cost (note 109 §2 item 5; note 111 "What runs" and case 3; `lesson-refusal-cap` is the same position).
+
+U3 is finite and meets 110 3c's deadline. No option dominates it. At a law where encoding needs a record with no undo, U3 holds a node that every accepted-cap option can lose. That holds under both readings of the bias term that review 21 B1 names.
+
+F1 at the budget, Done after an act and a finite budget are each a finite option that 110 §3 derives. While no undo is offered, none of 110's open readings of what the budget counts arises (review 22 B1).
+
+This entry does not decide which member of the class runs. 110's restart takes U3 as the status quo.
+
+**Governs:** interfaces/src/engine/session.ts; items.json cap; procedure/durations.py
+
+**Licenses:** `interfaces/src/engine/session.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/src/engine/gates.ts`, `interfaces/src/engine/compile.test.ts`
