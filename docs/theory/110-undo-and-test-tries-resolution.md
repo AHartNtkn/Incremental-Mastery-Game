@@ -30,7 +30,8 @@ test commits, submissions); game/src/content/stub.ts and fallback.ts
 dragging by default" (its "moves undone") and 2026-11-26 "The session log
 marks each act on its actual inputs after a wrong commit in a test" (its
 "Undo restores the state …"), which a no-undo rule would leave idle in
-the modes it covers (4d). Update this line and the index row when it
+the modes it covers (4d); note 68 §4 item 1, whose two halves the
+adopting commit strikes or banners (4d, "Note 68 §4"). Update this line and the index row when it
 becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **Round 2 is re-derived whole** (note 103 R2, method (b)). Round 1's rule
