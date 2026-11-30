@@ -3224,3 +3224,13 @@ objective has a source.
 **Governs:** content/grade4/procedure/productions.py; content/grade4/procedure/tools/translate.py; content/grade4/procedure/tools/record.py
 
 **Licenses:** `content/grade4/procedure/productions.py`
+
+## 2026-11-30. Grade 4's record refuses a type with no feasible template and its families, and selects over the rest
+
+**Who:** Claude (grade 4 DAG thread)
+
+**What.** Where a step type has no feasible template (rule 7(d)), tools/record.py records the type as refused with each candidate's reason, and records every family whose worked solutions use it (its written anchor included) as refused with the type named. It makes the joint selection, rule 6 and the commits over the other types and families. check.py --stage translate still fails, naming the type. Today this is cnt.choose ('choose a number and check it'), with between_units, dec_between and dec_less_model: rule 8's e of its field is 10^-7, and under note 91 §2 the commit is required, since later steps read the chosen number. It is an obstruction under note 69 §5 until the item compiler's production evaluator exists.
+
+**Why.** The item compiler asked that the record refuse those families by name and let the rest through (its builder confirmed no reading of note 69 §5 unblocks them sooner). One refused type had made the whole record refuse, so no grade 4 family's selection was recorded, although rule 7(d) refuses the type, not the build.
+
+**Governs:** content/grade4/procedure/tools/record.py

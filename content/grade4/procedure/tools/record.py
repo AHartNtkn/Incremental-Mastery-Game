@@ -309,7 +309,7 @@ def _rule6(ct, occ, R, layouts, chk, fams, families):
     n_t depends on what the other types select, so the selection is repeated until nothing changes. Every
     other pair of drags is left to rule 11 (no worst-case count is derived for it)."""
     while True:
-        best = chk.joint_best(ct, layouts, sorted(occ), list(fams) + sorted(f for f in families if f.startswith("step:")))
+        best = chk.joint_best(ct, layouts, sorted(occ), list(fams) + sorted(f for f in families if f.startswith("step:") and f in layouts))
         if not best or best == "too many":
             return
         _, bt, _ = best
@@ -491,9 +491,26 @@ def record(only=None, out=None):
     for fid, (canon, why) in ({} if only else getattr(P, "SAME_TASK", {})).items():     # declared in productions.py (kernel)
         families[fid]["same_task"] = canon
         families[fid]["why"] = why
-    rules = sorted(occ)
-    _rule6(ct, occ, R, layouts, chk, fams, families)
-    best = chk.joint_best(ct, layouts, rules, list(fams) + sorted(f for f in families if f.startswith("step:")))
+    # rule 7(d): a type with no feasible template is refused, and so is every family whose worked solutions
+    # use it (its items cannot be built); the selection is made over the other types and families, and the
+    # refused ones are recorded with the reason (an outstanding obligation, which check.py reports by name)
+    obstructed = {r: "; ".join(f"{c['template']}: " + str(c.get("ineligible") or f"e = {c.get('e_declared', c.get('e'))} under rule 8's declared law")
+                               for c in ct[r])
+                  for r in sorted(occ) if not any(chk.construct._feasible(c) for c in ct[r])}
+    refused = {}
+    for r in obstructed:
+        for _, c in occ[r]:
+            refused.setdefault(c["family"], set()).add(r)
+    for f in refused:
+        if f in families:
+            families[f]["refused"] = f"rule 7(d): its worked solutions use {', '.join(sorted(refused[f]))}, which has no feasible template"
+    occ_sel = {r: [(s, c) for s, c in os_ if c["family"] not in refused] for r, os_ in occ.items() if r not in obstructed}
+    occ_sel = {r: os_ for r, os_ in occ_sel.items() if os_}
+    fams_sel = [f for f in fams if f not in refused]
+    lay_sel = {f: v for f, v in layouts.items() if f not in refused}
+    rules = sorted(occ_sel)
+    _rule6(ct, occ_sel, R, lay_sel, chk, fams_sel, families)
+    best = chk.joint_best(ct, lay_sel, rules, list(fams_sel) + sorted(f for f in families if f.startswith("step:") and f not in refused))
     if not best or best == "too many":
         # a construction refuses rather than writing a record without a selection (rule 11)
         none = sorted(r for r in rules if not any(chk.construct._feasible(c) for c in ct[r])) if not best else []
@@ -507,9 +524,11 @@ def record(only=None, out=None):
         # which rule 11 ranks by (note 78 rules 4 and 8)
         types = {r: {"mode": bt[r]["mode"], "template": bt[r]["template"],
                      "min_evidence": bt[r].get("e_declared", bt[r]["e"]), "ranking_evidence": bt[r]["e"]} for r in rules}
+        for r, why in obstructed.items():
+            types[r] = {"mode": None, "template": None, "refused": f"rule 7(d): no feasible template ({why})"}
         # the selected layout; a chart family's cells, rows and tray (note 79 §§2.1-2.2)
         fam_types = {}
-        for r, os_ in occ.items():
+        for r, os_ in occ_sel.items():
             for _, c in os_:
                 fam_types.setdefault(c["family"], set()).add(r)
         for f, l in bl.items():
@@ -529,6 +548,8 @@ def record(only=None, out=None):
         # detents, the chart's cells, the tray's tiles and the option chips of its option-drop types. The
         # givens are not counted (no drawing convention for cards and figures), so this is a lower bound.
         for f in families:
+            if f in refused:
+                continue
             ts = fam_types.get(f, set())
             boards = {r: len(R.get(r, ())) for r in ts if types[r]["template"] == "number-board"}
             chips = {r: len(VOCAB.get(r) or next((x.get("options") or [] for x, _ in occ[r]), [])) for r in ts
@@ -539,7 +560,7 @@ def record(only=None, out=None):
                                      "tray_tiles": len(families[f].get("tray", [])), "option_chips": sum(chips.values()),
                                      "cells_needed_lower_bound": need, "canvas_cells": BOARD,
                                      "uncounted": "the givens' cards and figures (no drawing convention declared)"}
-        over = sorted(f for f, v in families.items() if v["canvas"]["cells_needed_lower_bound"] > BOARD)
+        over = sorted(f for f, v in families.items() if "canvas" in v and v["canvas"]["cells_needed_lower_bound"] > BOARD)
         if over:
             # fitting the declared canvas is part of rule 11's feasibility (rule 10; review 10 FF3): the selected
             # build is infeasible in these families, so the selection must search builds with the fit as a constraint
@@ -548,11 +569,11 @@ def record(only=None, out=None):
         trays_sel = {f: set(v.get("tray", [])) for f, v in families.items()}
         for p in sorted((HERE / "bank").glob("*.json")):
             q = json.loads(p.read_text())
-            if only and q["family"] != only:
+            if only and q["family"] != only or q["family"] in refused:
                 continue
             bounds[q["id"]] = _bounds(q, fam_types.get(q["family"], set()), trays_sel, R, types)
     rec = {"conventions": CONVENTIONS, "media": [], "types": types, "families": families,
-           "candidates": {"types": ct, "layouts": layouts}, "columns": {}, "commits": commits(occ, types, R, families),
+           "candidates": {"types": ct, "layouts": layouts}, "columns": {}, "commits": commits(occ_sel, types, R, families),
            # R_T per type, as runs [[lo, hi], ...] (note 78 §7.1)
            "results": {r: _runs(v) for r, v in sorted(R.items())}}
     dest = pathlib.Path(out) if out else HERE
@@ -561,6 +582,8 @@ def record(only=None, out=None):
     # the bounds table, per item, beside the record (note 79 §2.2; read by the item compiler and the session)
     (dest / "bounds.json").write_text(json.dumps(bounds, separators=(",", ":")) + "\n")
     entry = sorted(r for r, t in types.items() if t["mode"] == "entry")
+    if obstructed:
+        print(f"refused (rule 7(d)): {', '.join(obstructed)} and the families {', '.join(sorted(refused))}")
     print(f"{len(types)} types: {len(types) - len(entry)} drag, {len(entry)} entry; "
           f"{sum(1 for f in families.values() if f['support']['status'] == 'certified')} of {len(families)} families certified")
     return rec
