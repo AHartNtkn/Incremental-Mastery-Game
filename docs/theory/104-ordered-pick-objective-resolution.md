@@ -1,6 +1,6 @@
 # 104. What ranks the readings of an ordered pick
 
-**Status:** research (Claude, 2026-11-30); round 5.
+**Status:** research (Claude, 2026-11-30); round 6.
 
 **Earlier rounds and their reviews.**
 
@@ -10,14 +10,15 @@
 | 2 | reviews 3 and 4 | — |
 | 3 | reviews [5](../reviews/theory/104-ordered-pick-objective-review-5.md) and [6](../reviews/theory/104-ordered-pick-objective-review-6.md) | — |
 | 4 | reviews [7](../reviews/theory/104-ordered-pick-objective-review-7.md) and [8](../reviews/theory/104-ordered-pick-objective-review-8.md) | Rederived from the steps (note 103 R2's "rederiving the affected step"). Round 3 was patched |
-| 5 (this round) | — | Patched: the texts reviews 7 and 8 name. Round 4 was rederived. The counter is brought into line with §1's words, and every measurement is regenerated from it alone |
+| 5 | reviews [9](../reviews/theory/104-ordered-pick-objective-review-9.md) and [10](../reviews/theory/104-ordered-pick-objective-review-10.md) | Patched: the texts reviews 7 and 8 name. Round 4 was rederived |
+| 6 (this round) | — | Rederived (note 103 R2): the step that settles the cross-reuse clause (§1's closing paragraph) is rederived from A4, and every statement of (H), the counter and the drafts follow from it. Round 5 was patched |
 
 **Each part is built by [`research-asks.md`](../research-asks.md) A1–A4 with `procedure/ask.py`.** The drafts are committed in `docs/ask-drafts/`.
 
 | Part | Draft | Where the construction stops | Result |
 |---|---|---|---|
 | Set or ordered (§3) | `pick-set-or-ordered` | A4's second exit | ordered |
-| Single-input and bounded ports (§4) | `pick-fixed-ports` | A4's second exit | (H): every sort-respecting port function, with no carrier shared between a single-input and a multi-input port, is legal |
+| Single-input and bounded ports (§4) | `pick-fixed-ports` | A4's second exit | (H): every sort-respecting port function is legal on an unmixed signature (every grade 4 signature) |
 | `*` lists (§5) | `pick-star-ports` | A4's first exit: the objective has a supremum no option attains | none |
 | The size bound (§5) | `pick-star-size-bound` | A2's exit: its value has no source | research |
 
@@ -33,7 +34,7 @@ So: which pick should grade 4 publish, and what decides it?
 
 ## 1. The options
 
-A binding is a port function from a type's input ports to the display's visible carriers, compared up to the production's declared port symmetries (note 100 §2 item 3). The readings differ in which port functions they make legal. n_s is the number of the display's carriers of the port's sort. In every ordered reading below, no carrier is shared between a single-input port and a multi-input (bounded or `*`) port; the closing paragraph of this section says why that costs nothing on grade 4.
+A binding is a port function from a type's input ports to the display's visible carriers, compared up to the production's declared port symmetries (note 100 §2 item 3). The readings differ in which port functions they make legal. n_s is the number of the display's carriers of the port's sort. A signature is **mixed** if it has a single-input port and a multi-input (bounded or `*`) port of one sort, and **unmixed** otherwise. Every ordered reading below is stated on unmixed signatures only, and no grade 4 signature is mixed; the closing paragraph of this section derives why no reading is stated on a mixed one.
 
 | Reading | At single-input and bounded ports | At a `*` port |
 |---|---|---|
@@ -42,8 +43,8 @@ A binding is a port function from a type's input ports to the display's visible 
 | (H₂) | each carrier at most twice at single-input ports; within a bounded port, each carrier once | as (H₂¹) |
 | (H₃) | each carrier at most three times at single-input ports; within a bounded port, each carrier once | as (H₂¹) |
 | (H⁻) | each carrier any number of times at single-input ports; within a bounded port, each carrier once | as (H₂¹) |
-| **(H)** | every sort-respecting port function with no carrier shared between a single-input and a multi-input port (so a carrier may repeat within a bounded port) | as (H₂¹) |
-| (H*_r) | as (H) | one carrier at most r times, length ≤ n_s (r = 2 to 76) |
+| **(H)** | every sort-respecting port function (so a carrier may repeat within a bounded port) | as (H₂¹) |
+| (H*_r) | as (H) | each carrier at most r times, length ≤ n_s (r = 2 to 76) |
 | (H*) | as (H) | carriers may repeat, length ≤ n_s |
 | (H_D) | as (H) | carriers may repeat, length ≤ the display's carriers of every sort |
 | (O_L) | as (H) | carriers may repeat, length ≤ L, for each L beyond (H_D)'s |
@@ -53,7 +54,7 @@ Some limits of the family on grade 4:
 - The only bounded multi-input port is `cnt.decide_keep`'s `word{1,2}`.
 - The largest display count of a `*` port's sort is 77, so r runs from 2 to 76.
 
-Each measured reading, (H₂¹) to (H⁻), (H), (H*) and (H_D), is one entry of `tools/bindings.py`'s `LAWS` (named `H2-1`, `H2`, `H3`, `H-`, `H`, `H*`, `H_D`), which `bindings.count` counts, and every measured figure here and in §§2–5 is taken from those entries alone. (H*_r) and (O_L) are placed by the nesting, not measured. `104-measurements/counter_check.py` checks the counter against the legal groups listed one by one from the words above, under every reading, with and without the declared symmetries: 10,080 comparisons over the 176 `ports` types' signatures, no disagreement (`counter_check.json`).
+Each measured reading, (H₂¹) to (H⁻), (H), (H*) and (H_D), is one entry of `tools/bindings.py`'s `LAWS` (named `H2-1`, `H2`, `H3`, `H-`, `H`, `H*`, `H_D`), which `bindings.count` counts, and every measured figure here and in §§2–5 is taken from those entries alone. (H*_r) and (O_L) are placed by the nesting, not measured. `104-measurements/counter_check.py` checks the counter against an enumeration that writes each reading as a predicate from the words above and does not read `LAWS` or the counter's symmetry closure, with and without the declared symmetries: 10,906 comparisons over the 176 `ports` types' signatures and every `*` port at three carriers of its sort, no disagreement (`counter_check.json`). So it checks both that each `LAWS` entry is its reading's words and that the counting is right.
 
 The ordered readings are nested: each contains the one above it. So |B| never shrinks down the table at any context. Measured at the 5,329 bank contexts (`104-measurements/per_option.py`, `per_option.json`), each pair has the narrower reading below the wider one at the contexts below, and above it at none:
 
@@ -68,7 +69,11 @@ The ordered readings are nested: each contains the one above it. So |B| never sh
 
 Against (H): (H₂¹) and (H₂) are below at 18 types and 221 contexts, (H₃) at 9 and 145.
 
-**A clause grade 4 cannot use.** A reading could also let a multi-input port take a carrier bound at a single-input port (the cross-reuse clause). No grade 4 signature has a single-input port and a multi-input port of the same sort, and a binding is sort-respecting. So that clause adds no legal binding at any display of any family (reviews 3 F1, 4 F2), and leaving it out of every reading costs nothing here. It is in none of the readings above, by their words, and nothing here decides it. So that a later production cannot receive it, or its exclusion, without a derivation, `bindings.count` refuses a signature with a single-input and a multi-input port of one sort, under every reading (`counter_check.json`, two made-up signatures). A production that mixes the two needs its own derivation.
+**A clause grade 4 cannot use: no reading is stated on a mixed signature.** On a mixed signature a reading could let a multi-input port take a carrier bound at a single-input port (the cross-reuse clause), or forbid it. Derived by A4:
+- The decision would be: on a mixed signature, include the clause or exclude it.
+- At the operating point the two options tie. No grade 4 signature is mixed (`counter_check.json`; review 7's check, part 1), and a binding is sort-respecting, so the clause adds and removes no legal binding at any display of any family (reviews 3 F1, 4 F2). At the simplest instance, `add.fact`, there is no multi-input port.
+- Off the operating point the menus rule would rank inclusion higher (a strictly larger legal set at the same price, §4 steps 2–5), but A4 takes the exit where the game runs. So this is A4's first exit: the objective does not rank the clause on grade 4, and nothing here decides it.
+- So neither option is published. Every reading here, (H) included, is stated on unmixed signatures only. On a mixed signature the law is not stated, `bindings.count` refuses it under every reading (two made-up signatures in `counter_check.json`), and the record refuses the family (§6 step 5) until a derivation decides the clause. Neither the clause nor its exclusion reaches a later production without that derivation.
 
 ## 2. Inputs (A2)
 
@@ -84,11 +89,11 @@ The three drafts that reach A4 (`pick-set-or-ordered`, `pick-fixed-ports`, `pick
 | rubric | constraint | Reviewer rubric item 3: "Every plausible error can be made" | brainstorm 08 §5 |
 | bound-N | parameter | Rule 9's bound N on m is a convention that rule 6 publishes ("any bounds ε, N, d"). Grade 4 declares none | `TRANSLATE.md` §1 |
 | evidence | constraint | Rule 8: e_h = 1 − s_h − g_h > 0 at every required context under the declared laws (feasibility). Rule 11, as amended by note 78 rule 4 and again by note 98 §5, ranks templates by their least e under the ranking law. How that law counts binding alternatives is note 99's open question | note 15 §7.18; note 99; decision 2026-11-30 "Ranking e: the range exception for \|R_T\| ≥ 2 needs both §7.2's reason and its consequence (note 98)" |
-| free-commits | constraint | "A free commit (every legal response, at every θ of the certified Θ, is a correct act by the item's verdict and continues a stored route) is not a required commit"; "A commit with a second legal binding … stays required". e is taken over the required commits. Measured: under every reading, no bank candidate context has every legal act correct, so e over required commits is the e `readings_eval.py` reports (review 8's check, `free`) | decision 2026-11-30 "Note 91 adopted: a commit where every legal response is a correct act that continues a route is free, not a required commit" |
+| free-commits | constraint | "A free commit (every legal response, at every θ of the certified Θ, is a correct act by the item's verdict and continues a stored route) is not a required commit"; "A commit with a second legal binding … stays required". e is taken over the required commits. Measured: under every reading, no bank candidate context has every legal act correct, so e over required commits is the e `readings_eval.py` reports (review 10's check, `free`, on the current `LAWS` entries, which round 6 does not change) | decision 2026-11-30 "Note 91 adopted: a commit where every legal response is a correct act that continues a route is free, not a required commit" |
 | functional-foils | constraint | Note 78 §7.2 restricts the ranking blind law to R_T for responses, "a choice, stated as one". Nothing restricts binding alternatives | decision 2026-11-26 "Template selection counts only functional foils and sizes number boards to the type" |
 | choice-left-open | constraint | "Unless you have a clear argument that the choice doesn't matter, then the sense in which it does matter should dictate the decision" | `docs/vision/anthony-in-his-own-words.md` (2026-11-24 19:13) |
 | model | model | Note 69 §4 rules 1–5 as the compiler and renderer run them, with bindings compared up to the declared port symmetries | note 69 §4 |
-| counter | model | `bindings.count`: the legal groups at a display under a named reading, one `LAWS` entry per ordered reading of §1, none with the cross-reuse clause; it refuses a signature with a single-input and a multi-input port of one sort. Checked against enumeration (`104-measurements/counter_check.py`) | `tools/bindings.py` |
+| counter | model | `bindings.count`: the legal groups at a display under a named reading, one `LAWS` entry per measured ordered reading of §1, each stated on unmixed signatures; it refuses a mixed signature. Checked against an enumeration that writes each reading as a predicate from §1's words (`104-measurements/counter_check.py`) | `tools/bindings.py` |
 | bank | operating point | 5,329 `ports`-law steps in 176 types; 45 types have a `*` port, and 1,086 contexts have a populated `*` port (a display carrier of its sort; `104-measurements/per_option.json`). 147 steps bind one carrier at two single-input ports (4 types). No step repeats a carrier in a multi-input port | `100-measurements/pick_orders.py` |
 | set-cost | parameter | (S) leaves 1,142 + 435 steps undecodable under every decoder tried. It refuses 119 families, 142.833 of 154 weight, beyond the 1.917 every law refuses | `100-measurements/fallback_s.py` |
 | readings-differ | parameter | The pairwise figures of §1 | `104-measurements/per_option.py` |
@@ -150,7 +155,7 @@ The error model's "Use all eligible error slots" and the rubric's "Every plausib
 
 **Free guarantee.** Every ordered option decodes every step, refuses nothing beyond 1.917, and keeps rule 8's build least e at 0.5 and the feasible templates.
 
-**Decision (when this note passes review).** At single-input and bounded ports, (H): every sort-respecting port function with no carrier shared between a single-input and a multi-input port is legal.
+**Decision (when this note passes review).** At single-input and bounded ports of an unmixed signature, (H): every sort-respecting port function is legal. On a mixed signature no law is stated (§1).
 
 ## 5. `*` lists: a supremum no option attains, then a size bound with no source
 
@@ -160,7 +165,7 @@ The error model's "Use all eligible error slots" and the rubric's "Every plausib
 - The price is the same under every option, as in §4 step 2.
 - Information rises strictly wherever the menu grows, along (H) ⊂ (H*_r) ⊂ (H*) ⊂ (H_D) ⊂ (O_L):
   - (H) is below (H*) at 44 types, 1,040 of the 1,086 bank contexts with a populated `*` port.
-  - (H*_r) equals (H*) wherever r ≥ n_s. It is above (H) exactly where (H*) is, since one repeat is already more than (H) allows.
+  - (H*_r) (each carrier at most r times) equals (H*) wherever r ≥ n_s, since no carrier can appear more than n_s times in a list of length at most n_s. It is above (H) exactly where (H*) is, since one repeat is already more than (H) allows.
   - (H*) is below (H_D) at 44 types, 1,033 contexts.
   - (H_D) is below (O_L) for every L beyond its length.
   - (O_L) rises strictly with L at every populated context.
@@ -199,7 +204,7 @@ The next research: what bounds a selected-response menu's size when the response
 
 **The interim: what the published law runs at `*` ports meanwhile.** §§3–4 cannot run without some `*` clause, and no derivation here chooses one.
 
-The interim is (H)'s clause: distinct carriers, length at most n_s, none shared with a single-input port. It is not derived, and it is not the status quo of this section's record, which is (S); the size bound's restart takes it as its status quo. The only thing said for it is that note 102's answer writes it out in both clauses ("if assigned"). That carries no weight against the objective.
+The interim is (H)'s clause: distinct carriers, length at most n_s, on an unmixed signature. It is not derived, and it is not the status quo of this section's record, which is (S); the size bound's restart takes it as its status quo. The only thing said for it is that note 102's answer writes it out in both clauses ("if assigned"). That carries no weight against the objective.
 
 Its cost is stated. Under the menus rule it is the lowest ordered option, below (H*) at 1,040 bank contexts in 44 types. So at those contexts the recorded e and the player's possible wrong acts are those of the smallest menu. The free guarantee holds for it. When the size bound is found, the interim is replaced by the reading the bound selects.
 
@@ -225,10 +230,10 @@ This is a known defect of the parked state. It is not yet a reported obstruction
 
 **The fix, handed on to the translate stage (the grade 4 thread).**
 1. When this note passes review, enter §§3–4 with `decide.py`.
-2. Publish (H) as the `ports` law in `TRANSLATE.md` §1 and `translate.py`, in §1's words (every sort-respecting port function with no carrier shared between a single-input and a multi-input port), with its `*` clause marked as §5's undecided interim.
+2. Publish (H) as the `ports` law in `TRANSLATE.md` §1 and `translate.py`, in §1's words (every sort-respecting port function, on an unmixed signature), with its `*` clause marked as §5's undecided interim, and with no law stated on a mixed signature (§1).
 3. Make `ItemView.tsx`'s pick an ordered group: a click appends, and a click on a carrier already picked adds it again at the next port where the law allows.
-4. Have the kept wiring pass the published reading to `bindings.count`: `LAWS["H"]`, which counts (H) in §1's words (`counter_check.py`).
-5. Have the record test rule 7(a) under the published law at every trace step, refusing a family that fails under rule 7(d), with its lost weight. Under (H) none fails.
+4. Have the kept wiring pass the published reading to `bindings.count`: `LAWS["H"]`, which counts (H) in §1's words and refuses a mixed signature (`counter_check.py`).
+5. Have the record test rule 7(a) under the published law at every trace step, refusing a family that fails under rule 7(d), with its lost weight, and refusing a family with a `ports` step on a mixed signature, where no law is stated. Under (H) none fails, and no grade 4 signature is mixed.
 
 `translate.py` is an input of the certify run in progress, so this waits until that run lands.
 
@@ -237,4 +242,4 @@ This is a known defect of the parked state. It is not yet a reported obstruction
 - Its declaration of (H⁻) is withdrawn wherever it was stated.
 - Its binding counts (§3) wait on note 99 for the ranking law.
 
-**`tools/bindings.py`** names no default reading. `count` takes the reading from its caller. Its `LAWS` has one entry per ordered reading of §1, none with the cross-reuse clause, and it refuses a signature where that clause could arise. `per_option.py` and `readings_eval.py` take every reading from it and from nothing else.
+**`tools/bindings.py`** names no default reading. `count` takes the reading from its caller. Its `LAWS` has one entry per measured ordered reading of §1, each stated on unmixed signatures, and `count` refuses a mixed signature. `per_option.py` and `readings_eval.py` take every reading from it and from nothing else.

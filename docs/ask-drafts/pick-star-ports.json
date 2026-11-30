@@ -12,11 +12,11 @@
    ],
    "options": [
     "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)",
-    "(H) a '*' list of pairwise distinct carriers, none shared with a single-input port, length at most n_s: the interim",
-    "(H*r) (H), and one carrier at most r times within a '*' list of length at most n_s, none shared with a single-input port, for r = 2 to 76",
-    "(H*) a '*' list may repeat carriers, none shared with a single-input port, length at most n_s",
-    "(H_D) a '*' list may repeat carriers, none shared with a single-input port, length at most the display's carriers of every sort",
-    "(O_L) a '*' list may repeat carriers, none shared with a single-input port, length at most L, for each L beyond H_D's"
+    "(H) a '*' list of pairwise distinct carriers, length at most n_s: the interim",
+    "(H*r) as (H), but each carrier at most r times within a '*' list of length at most n_s, for r = 2 to 76",
+    "(H*) a '*' list may repeat carriers, length at most n_s",
+    "(H_D) a '*' list may repeat carriers, length at most the display's carriers of every sort",
+    "(O_L) a '*' list may repeat carriers, length at most L, for each L beyond H_D's"
    ],
    "status_quo": "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)"
   },
@@ -55,7 +55,7 @@
     {
      "name": "counter",
      "kind": "model",
-     "value": "bindings.count: the legal groups at a display by sort, under each named reading of its LAWS (H2-1, H2, H3, H-, H, H*, H_D), none with the cross-reuse clause, as classes under declared port symmetries; it refuses a signature with a single-input and a multi-input port of one sort; checked against enumeration (docs/theory/104-measurements/counter_check.py)",
+     "value": "bindings.count: the legal groups at a display by sort, under each named reading of its LAWS (H2-1, H2, H3, H-, H, H*, H_D), each stated on a signature with no single-input and multi-input port of one sort, as classes under declared port symmetries; it refuses a signature with both; checked against an enumeration that writes each reading as a predicate from note 104 §1's words (docs/theory/104-measurements/counter_check.py)",
      "source": "content/grade4/procedure/tools/bindings.py"
     },
     {
@@ -157,7 +157,7 @@
     {
      "name": "free-commits",
      "kind": "constraint",
-     "value": "'A free commit (every legal response, at every θ of the certified Θ, is a correct act by the item's verdict and continues a stored route) is not a required commit'; 'A commit with a second legal binding ... stays required'; e is taken over the required commits. Measured (review 8 of note 104, check 'free'): under every reading no bank candidate context has every legal act correct, so e over the required commits is readings_eval.py's e",
+     "value": "'A free commit (every legal response, at every θ of the certified Θ, is a correct act by the item's verdict and continues a stored route) is not a required commit'; 'A commit with a second legal binding ... stays required'; e is taken over the required commits. Measured (review 10 of note 104, check 'free', on the current LAWS entries): under every reading no bank candidate context has every legal act correct, so e over the required commits is readings_eval.py's e",
      "source": "2026-11-30. Note 91 adopted: a commit where every legal response is a correct act that continues a route is free, not a required commit"
     }
    ],
@@ -234,23 +234,23 @@
      "value": "Separated from every ordered option by pick-set-or-ordered (435 inv_variadic steps it cannot decode); listed because it is what runs now",
      "finite": true
     },
-    "(H) a '*' list of pairwise distinct carriers, none shared with a single-input port, length at most n_s: the interim": {
+    "(H) a '*' list of pairwise distinct carriers, length at most n_s: the interim": {
      "value": "Below (H*) at 44 types, 1,040 of the 1,086 bank contexts with a populated '*' port (per_option.py), and so below every wider option there; information rises strictly wherever the menu grows (C3(c), equal price)",
      "finite": true
     },
-    "(H*r) (H), and one carrier at most r times within a '*' list of length at most n_s, none shared with a single-input port, for r = 2 to 76": {
+    "(H*r) as (H), but each carrier at most r times within a '*' list of length at most n_s, for r = 2 to 76": {
      "value": "Equal to (H*) wherever r >= n_s; above (H) exactly where (H*) is (a carrier twice is already more than (H) allows); below (H*) at a context where some list can hold a carrier more than r times; information rises strictly wherever the menu grows (C3(c), equal price)",
      "finite": true
     },
-    "(H*) a '*' list may repeat carriers, none shared with a single-input port, length at most n_s": {
+    "(H*) a '*' list may repeat carriers, length at most n_s": {
      "value": "Above (H) at 44 types, 1,040 contexts; below (H_D) at 44 types, 1,033 contexts; information rises strictly wherever the menu grows (C3(c), equal price)",
      "finite": true
     },
-    "(H_D) a '*' list may repeat carriers, none shared with a single-input port, length at most the display's carriers of every sort": {
+    "(H_D) a '*' list may repeat carriers, length at most the display's carriers of every sort": {
      "value": "Above (H*) at 44 types, 1,033 contexts; below (O_L) for every L beyond its length at every context with a populated '*' port; information rises strictly wherever the menu grows (C3(c), equal price)",
      "finite": true
     },
-    "(O_L) a '*' list may repeat carriers, none shared with a single-input port, length at most L, for each L beyond H_D's": {
+    "(O_L) a '*' list may repeat carriers, length at most L, for each L beyond H_D's": {
      "value": "Above (H_D), and rising strictly with L at every context with a populated '*' port; no L attains a maximum, and the limit (O) has an infinite menu",
      "finite": true
     }

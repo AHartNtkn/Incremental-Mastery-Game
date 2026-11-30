@@ -16,7 +16,7 @@
     "(H2) each carrier at most twice at single-input ports; within a bounded port, each carrier once",
     "(H3) each carrier at most three times at single-input ports; within a bounded port, each carrier once",
     "(H-) each carrier any number of times at single-input ports; within a bounded port, each carrier once",
-    "(H) every sort-respecting port function at single-input and bounded multi-input ports, with no carrier shared between a single-input and a multi-input port"
+    "(H) every sort-respecting port function at single-input and bounded multi-input ports, on a signature with no single-input and multi-input port of one sort (no law stated on one with both)"
    ],
    "status_quo": "(S) the renderer's set pick, matched by sameSet in ItemView.tsx, with no binding alternatives counted (what runs now)"
   },
@@ -55,7 +55,7 @@
     {
      "name": "counter",
      "kind": "model",
-     "value": "bindings.count: the legal groups at a display by sort, under each named reading of its LAWS (H2-1, H2, H3, H-, H, H*, H_D), none with the cross-reuse clause, as classes under declared port symmetries; it refuses a signature with a single-input and a multi-input port of one sort; checked against enumeration (docs/theory/104-measurements/counter_check.py)",
+     "value": "bindings.count: the legal groups at a display by sort, under each named reading of its LAWS (H2-1, H2, H3, H-, H, H*, H_D), each stated on a signature with no single-input and multi-input port of one sort, as classes under declared port symmetries; it refuses a signature with both; checked against an enumeration that writes each reading as a predicate from note 104 §1's words (docs/theory/104-measurements/counter_check.py)",
      "source": "content/grade4/procedure/tools/bindings.py"
     },
     {
@@ -157,7 +157,7 @@
     {
      "name": "free-commits",
      "kind": "constraint",
-     "value": "'A free commit (every legal response, at every θ of the certified Θ, is a correct act by the item's verdict and continues a stored route) is not a required commit'; 'A commit with a second legal binding ... stays required'; e is taken over the required commits. Measured (review 8 of note 104, check 'free'): under every reading no bank candidate context has every legal act correct, so e over the required commits is readings_eval.py's e",
+     "value": "'A free commit (every legal response, at every θ of the certified Θ, is a correct act by the item's verdict and continues a stored route) is not a required commit'; 'A commit with a second legal binding ... stays required'; e is taken over the required commits. Measured (review 10 of note 104, check 'free', on the current LAWS entries): under every reading no bank candidate context has every legal act correct, so e over the required commits is readings_eval.py's e",
      "source": "2026-11-30. Note 91 adopted: a commit where every legal response is a correct act that continues a route is free, not a required commit"
     }
    ],
@@ -250,8 +250,8 @@
      "value": "Above (H3) at 8 types, 141 contexts; below (H) at 1 type, 4 contexts (cnt.decide_keep: repetition within its bounded word{1,2} port), so by C3(c) its information is strictly lower there, and it is higher at no context",
      "finite": true
     },
-    "(H) every sort-respecting port function at single-input and bounded multi-input ports, with no carrier shared between a single-input and a multi-input port": {
-     "value": "Every sort-respecting port function at these ports with no carrier shared between a single-input and a multi-input port: a finite set containing every other option's at every context and above each at the contexts listed for it, so C3's information is the greatest of the options everywhere",
+    "(H) every sort-respecting port function at single-input and bounded multi-input ports, on a signature with no single-input and multi-input port of one sort (no law stated on one with both)": {
+     "value": "Every sort-respecting port function at these ports, on a signature with no single-input and multi-input port of one sort (every grade 4 signature): a finite set containing every other option's at every context and above each at the contexts listed for it, so C3's information is the greatest of the options everywhere",
      "finite": true
     }
    },
