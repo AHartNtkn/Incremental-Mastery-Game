@@ -30,6 +30,6 @@ Tools (procedure/owners.json):
 - `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `reference-path`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-14.md): ['game/src/ui/App.tsx', 'game/src/ui/CoinShop.tsx'].
-- `game`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-20.md): ['game/src/content/load.test.ts', 'game/src/content/load.ts'].
 
 <!-- status:end -->
