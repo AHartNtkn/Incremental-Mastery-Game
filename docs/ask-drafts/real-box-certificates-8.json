@@ -267,7 +267,7 @@
     {
      "name": "grade4_limit",
      "kind": "parameter",
-     "value": "grade 4 hands a family to a written symbolic proof when its support exceeds LIMIT = 2,000,000 choice paths enumerated per family ('Families whose support is too large to enumerate are certified by the symbolic proofs'); no such bound is stated for Book I",
+     "value": "grade 4 hands a family to a written symbolic proof when its support exceeds LIMIT = 2,000,000 choice paths enumerated per family ('Families whose support is too large to enumerate are certified by the symbolic proofs'); no such bound is stated for Book I; LIMIT is a run setting, not a measured bound: certify.py's LARGER table enumerates six families past it, up to 300,000,000 choice paths ('the limit is a bound on the run, not on Θ')",
      "source": "content/grade4/procedure/tools/certify.py"
     },
     {
@@ -303,7 +303,7 @@
     {
      "name": "feasibility_first",
      "kind": "constraint",
-     "quote": "Feasibility first: rules",
+     "quote": "Feasibility first: rules 1–10, H1–H8 of note 38, P's anchors, compulsory gates, conformance, forcing, acyclicity and lesson availability, parameter coverage (rule 12), and fixed columns when translating a fixed graph.",
      "source": "docs/theory/15-skill-structure-formulation.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38"
     },
     {
@@ -321,7 +321,7 @@
     {
      "name": "grade4_by_proof",
      "kind": "constraint",
-     "quote": "A support too large to enumerate is certified by a written",
+     "quote": "A support too large to enumerate is certified by a written proof over finitely many cells",
      "source": "content/grade4/TRANSLATE.md"
     },
     {
@@ -357,7 +357,7 @@
     {
      "name": "sweep",
      "kind": "operating point",
-     "value": "the sweep stage at n 500, seed 12: 17,000 sweep draws and 113,394 kept grid draws, 0 failures; trace review 14's run at n 100 had 1 grid failure, a two-point reading left to the translate stage; sweep.json does not record whether that reading is now excluded or only not drawn",
+     "value": "the sweep stage at n 500, seed 12: 17,000 sweep draws and 113,394 kept grid draws, 0 failures; trace review 14's run at n 100 had 1 grid failure, a two-point reading left to the translate stage; sweep.json does not record whether that reading is now excluded or only not drawn; a draw the box leaves out (OutsideBox) is counted 'out', not a failure, so the sweep cannot show that Θ's edges are covered",
      "source": "content/euclid-book1/procedure/sweep.json"
     },
     {
@@ -368,7 +368,7 @@
     },
     {
      "name": "platform_pin",
-     "kind": "parameter",
+     "kind": "model",
      "value": "a certificate stage whose float results depended on the platform library was pinned to reproduce them (OpenBLAS threads and kernel)",
      "source": "2026-11-26. Julia certificate stages pin OpenBLAS threads and kernel (research-certificates review 2)"
     },
@@ -604,6 +604,7 @@
      "note 15 §7.18 rule 12",
      "content/euclid-book1/procedure/tools/record.py supports",
      "procedure/construct.py param_domain and cells_from_cuts",
+     "procedure/construct.py select",
      "procedure/check.py translate supports",
      "content/euclid-book1/procedure/domain/families.json params",
      "content/euclid-book1/procedure/productions.py",

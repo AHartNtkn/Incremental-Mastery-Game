@@ -687,7 +687,8 @@ One thing lands with component 1, because without it that decision's trigger can
 The draft has 60 rows. Every row but two is quoted or valued from a source that resolves.
 - **Round 7 added 14:** `finite_enumerate`, `another_realization`, `feasibility_first`, `select_code`, `parameter_set_computed`, `grade4_by_proof`, `same_place`, `exact_checked`, `margin`, `libm`, `platform_pin`, `record_stage`, `sweep_input` and `sweep`.
 - **Round 8 adds 10.** Seven are the "margin" hits on `productions.py`: `every_reading`, `margin_tr7`, `margin_tr8`, `margin_tr9`, `margin_tr10`, `margin_tr13` and `half_bend`. The other three are `edge_rounding`, `decimal_precedent` and `refused_family`.
-- **Round 8 corrects existing rows.** It quotes `another_realization` whole and corrects `libm`'s inventory.
+- **Round 8 corrects existing rows.** It quotes `feasibility_first`, `grade4_by_proof` and `another_realization` whole. It corrects `libm`'s inventory, reclasses `platform_pin` as a model row, and adds to `grade4_limit` and `sweep` what each value counts.
+- **The search** adds the component `construct.py select`.
 
 **`proof_reach` (constraint): which obligations a written proof may discharge.** The texts, whole where they bear:
 - **CLAUDE.md rule 12.** "a value the procedure determines (a step's result, B, the atoms, the anchors, the selected template, a certificate's parameter set, an item's interface) is computed by the one function that implements its rule … and never typed by hand; only chosen inputs (sampled items, taught methods, reasons, sourced conventions, proofs) are written. … A check stays only as a reproduction of a construction, an independent oracle (a family's ✓), or judgment and proof that no function can decide". Under either reading, then, a proof may discharge an obligation but never types Θ or Θ′ (row `parameter_set_computed`; note 56 §1 lists "the parameter set a certificate covers" as derived).
@@ -699,9 +700,9 @@ The draft has 60 rows. Every row but two is quoted or valued from a source that 
 - **Decision 2026-11-26 "Grade 4 certificates: what the checks implement".** "`prove.py` checks the step types the proof names, per-cell constancy, bounds of at least 0.5, attained least values with a witness, and the proof's Θ′: §7.18 rule 12 and resolution §6 (a replay refutes, never sets, a value)".
 
 Three readings fit the words.
-- **§6 alone** admits any obligation, given a checked proof. Rows `computed`, `workflow_decision` and `impossible` narrow it, because a hand-reviewed proof of what a function decides is a check kept because it is easier. This reading is therefore out.
+- **§6 alone** admits any obligation, given a checked proof. Rows `computed`, `workflow_decision` and `impossible` keep a check only where no function decides. That excludes this reading under both senses of "decides" below, so it does not settle between them.
 - **(P):** a proof discharges only what no function can decide at all. Rule 12's and §6's "For finite Θ enumerate it" sit on this side, and so does note 56 §3.
-- **(F):** a proof discharges what lies beyond a stated feasibility bound on what a function is asked to run. Grade 4's "By proof", its LIMIT and note 56's P20 sit on this side.
+- **(F):** a proof discharges what lies beyond a stated feasibility bound on what a function is asked to run. Grade 4's "By proof" and note 56's P20 sit on this side. Grade 4's own LIMIT is weak support, though. `certify.py` calls it "a bound on the run, not on Θ", and its LARGER table enumerates six families past it, up to 300,000,000 choice paths (row `grade4_limit`). So whether P20's certificates are a case of (F) at all is part of the question.
 
 The conflict lies inside adopted texts, including inside note 56 (§3 against P20). It is not text against code. Under (P), grade 4's 10 cell certificates prove by hand finite supports a function could enumerate. Under (F) they are lawful, but (F) needs a bound, and Book I states none.
 
@@ -741,7 +742,7 @@ Both bear on O1, O1′ and O13 alike.
 **What runs, and the sweep (review 12 E6).**
 - Row `record_stage` is the decision that put O0 in place. Every support is "recorded as outstanding … until its cell proofs over the real ranges exist". Its "cell proofs" names a form, which bears on `proof_reach`. Whichever form lands amends that sentence.
 - Row `sweep_input` makes the sweep "the input to the translate stage's certification of the parameter ranges".
-- Row `sweep` is that input now: 17,000 sweep draws and 113,394 kept grid draws, with 0 failures, at n 500 and seed 12. Trace review 14's run at n 100 had 1 grid failure, a two-point reading it left to this stage. `sweep.json` does not record whether that reading is now excluded or only not drawn. Either way it is evidence, not a certificate. Any cell containing that reading must be decided, and the certificate reports it as undecided or refuted.
+- Row `sweep` is that input now: 17,000 sweep draws and 113,394 kept grid draws, with 0 failures, at n 500 and seed 12. Trace review 14's run at n 100 had 1 grid failure, a two-point reading it left to this stage. `sweep.json` does not record whether that reading is now excluded or only not drawn. Either way it is evidence, not a certificate. Its 0 failures also count no draw that the box leaves out: `sweep.run` reports an `OutsideBox` as "out". So the sweep cannot show that Θ's edges are covered. Row `edge_rounding`'s refusals are of that kind. Any cell containing that reading must be decided, and the certificate reports it as undecided or refuted.
 
 ### 10.3 Program index: what settles each, in order
 
@@ -755,7 +756,7 @@ Both bear on O1, O1′ and O13 alike.
      - note 56 §3 and P20;
      - note 15 §7.18 rule 12 and resolution 38 §6 ("For finite Θ enumerate it").
    - **Governing rules.** Changing CLAUDE.md or a governing rule's text is a workflow change under CLAUDE.md rule 14 (`docs/workflow-correction.md`). The entry also bears on §7.18 rule 14 ("an unproved family").
-   - **Book I's bound.** If (F) is adopted, Book I's bound is a parameter, so it needs its own source. It is not typed into the entry. Its route is a measurement of what the build can run, sourced the way grade 4's `TRANSLATE.md` sources LIMIT. Until it is sourced, (F) admits nothing for Book I, and the restart at A1 stops at A2 on that parameter.
+   - **Book I's bound.** If (F) is adopted, Book I's bound is a parameter, so it needs its own source. It is not typed into the entry. There is no precedent to copy, because grade 4's LIMIT is a run setting (§10.2). Its route is a measurement: the cost per cell of each certificate form on the simplest family (as row `interval_cost` measures O1), and the time the build may spend on the translate stage, which no decision states yet. Until it is sourced, (F) admits nothing for Book I, and the restart at A1 stops at A2 on that parameter.
 2. **`float_bound`.** It gets its own construction from A1 (CLAUDE.md rule 2), with §10.2's inventory as its domain. It has two parts: the library bounds, and the tests outside the margin's reach. It lands in `productions.py` and the solvers, and every consumer of `same_place` with them. It may stop at A4 without an ask. It bears on every option except O0. The rounding defect at Θ's edges (row `edge_rounding`) goes first, at Book I's trace stage, as a workflow change under CLAUDE.md rule 14.
 3. **A refuted cell.** The split decision opens when a landed certificate first records one (§10.1). Its A1 starts from three points: whether the refutation depends on the realization; the order of re-selection and restriction, which "mandatory" decides (by step 3); and how the joint selection treats a family that no candidate covers.
 4. **This note** resumes at A1 once items 1 and 2 are settled, under method (b) by note 103 R2's alternation.
