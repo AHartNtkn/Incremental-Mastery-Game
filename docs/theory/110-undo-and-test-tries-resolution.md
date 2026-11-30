@@ -6,9 +6,10 @@ and it bounds the test's kept commits at budget + 1 whichever form the cap
 takes. §4 leaves three things open: the cap's form (no commit at the cap,
 or the first commit past it ends the test), whether undo may differ by
 mode, and how undo is bounded. U0, U4, and U1 in a lesson and a guide are
-excluded. Governs: interfaces/src/engine/session.ts (offers at a bound,
-undo, test commits); items.json cap.kept_at_commit, cap.undo,
-cap.tries_per_site. Update this line and the index row when it becomes a
+excluded. Governs: interfaces/src/engine/session.ts (offers at a bound, undo,
+test commits, submissions); items.json cap.kept_at_commit,
+cap.done_after_act, cap.undo (cap.tries_per_site only if U1 is taken
+for tests). Update this line and the index row when it becomes a
 rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **Round 2 is re-derived whole** (note 103 R2, method (b)). Round 1's rule
@@ -58,6 +59,7 @@ must the session bound, so that every run in every mode is finite (note
 | L4 | a hand-written item's step stays offered after an accepted commit, and its budget is `Infinity` | every mode | round 1, reader B B3 (50 accepted commits at one site, in a lesson and in a test) |
 | L5 | an act the session declines, made again | every mode | round 1, reader B B2 (round 1's own declines) |
 | L6 | a lesson's failed submission, made again: `submit` ends only a test, and logs each press | lesson | round 2, reader B B3 (1,000 presses, the item open) |
+| L7 | a guide's submission, made again: `submit` does not end a guide either | guide | round 3, reader A E3 (the game's runner bounds it: Done is enabled only once the walk is done, and its first press hands on) |
 
 ## 2. What the texts settle
 
@@ -118,7 +120,7 @@ F1 and F2 are both finite, make no move for the player (2.2), and depend
 only on counts, so they show a right commit and a wrong one alike. Where
 they differ, the choice between them is a decision (4a), not a
 consequence of 2.1. Where only one of them is meaningful, it is used
-without a choice: a submission (3f) and a finished guided walk (3e) have
+without a choice: a submission (3e) and a finished guided walk (3f) have
 no act to end, so they take F1.
 
 **3b. (Dropped in round 3.)** Round 2 closed each site after a
@@ -151,17 +153,24 @@ hand-written items declare `Infinity`). The game's stub and fallback items
 make one commit each, so their budget is 1. Under either form of 3c, no
 second commit stands after it, in every mode, which closes L4.
 
-**3f. The lesson's submission.** A failed submission in a lesson names
-the unmet requirement and leaves the item open (2.5's submission row).
-`item.grade` is a function of the state, so a submission at a state with
-no act since the last failed one gives the same verdict again. So the
-session offers Done in a lesson only when an act (a commit or an undo) has
-been made since the last failed submission. That removes no verdict, and
-it shows a right state and a wrong one alike, because it depends only on
-whether an act was made. Submissions are then at most the acts plus one
-(closes L6). A test keeps its one submission.
+**3e. The submissions.** A failed submission in a lesson names the unmet
+requirement and leaves the item open (2.5's submission row).
+`item.grade` is a function of the state, so a submission at a state that
+no act has changed since the last failed one gives the same verdict
+again. So the session offers Done in a lesson only when a kept commit or
+an undo has been made since the last failed submission. A refused commit
+leaves the state as it was, so it does not count. That removes no
+verdict, and it shows a right state and a wrong one alike, because it
+depends only on whether the state changed. Submissions are then at most
+the kept commits plus undos plus one (closes L6). An item the session
+has ended (a third refusal, or the cap under F2) is no longer a
+submission. The session hands its failed verdict on, and the runner shows
+it (session review 1). In a guide, Done is offered only once the walk is
+done, and its first submission ends the item (closes L7). A test keeps
+its one submission. Where a lesson's passing submission ends the item,
+the session ends it, as a test's does.
 
-**3e. What 3a to 3d bound, with undo set aside.** Write s for the
+**3f. What 3a to 3e bound, with undo set aside.** Write s for the
 distinct commit sites over all of an item's methods, and s_g for a guided
 walk's directed steps.
 
@@ -170,9 +179,9 @@ walk's directed steps.
 - Refusals in a lesson are at most 2s + 1 (68 §5 as amended).
 - A guided walk's moves are at most s_g accepted, plus 2s_g + 1 refused.
   Once the walk is done, it offers no commit (3a; round 1, reader A E1).
-- Submissions are at most the acts plus one (3f).
+- Submissions are at most the kept commits plus undos plus one (3e).
 
-**What 3a to 3f leave open** is the cap's form (F1 or F2) and undo. Each
+**What 3a to 3e leave open** is the cap's form (F1 or F2) and undo. Each
 undo withdraws a kept commit and lowers kept, so with undo free every
 bound above can be run again without end (L1).
 
@@ -289,14 +298,18 @@ decision. A decision that adopts it would rule out U3 in a guide.
 4. The session refuses an item whose budget is not finite. The game's
    stub and fallback items declare budget 1.
 5. A guided walk that is done offers no commit.
-6. In a lesson, Done is offered only when an act has been made since the
-   last failed submission.
+6. In a lesson, Done is offered only when a kept commit or an undo has
+   been made since the last failed submission; in a guide, only once the
+   walk is done; a passing submission ends the item in every mode
+   (`cap.done_after_act = true`).
 
-`cap.undo` and `cap.tries_per_site` are not published until §4 is
-settled.
+`cap.undo` is not published until §4 is settled. `cap.tries_per_site`
+exists only if U1 is taken for tests. Round 1's rule ("every commit is a
+try") is no longer live elsewhere: the durations builder retired it from
+their decision, note 67 §4 and `durations.py` (`2bd350ba`).
 
 **What would change it.** 3c rests on 2.5's settled part (commits offered
-are the same in every mode) and on submit's failure past the cap. 3f
+are the same in every mode) and on submit's failure past the cap. 3e
 rests on `grade` being a function of the state. A decision that settles
 2.5's open part chooses 4b's framing, and §4's result is the same under
 both framings.
