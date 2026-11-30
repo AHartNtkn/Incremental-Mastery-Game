@@ -69,15 +69,6 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
         self.assertIn("stale", r.stdout)
 
-    def test_stray_write_is_refused(self):
-        (self.base / "tools" / "make.py").write_text("import pathlib\npathlib.Path('src.txt').write_text('9')\n"
-                                                    "pathlib.Path('out').mkdir(exist_ok=True)\npathlib.Path('out/0.txt').write_text('0')\n")
-        r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make", ok=False)
-        self.assertNotEqual(r.returncode, 0)
-        self.assertIn("does not own", r.stderr)
-        self.assertFalse((self.base / "ledger.json").exists())
-        self.assertEqual((self.base / "src.txt").read_text(), "9")   # pipeline review 14: listed, never undone
-
     def test_kernel_edit_needs_a_new_decision(self):
         p = self.t / "procedure" / "pipeline.py"
         p.write_text(p.read_text() + "\n# weakened\n")
@@ -339,20 +330,6 @@ class PipelineTest(unittest.TestCase):
                "--file", "docs/rev.md", "--by", "B", ok=False)
         self.assertIn("builds the reviewed stages' tool", r.stderr)
 
-    def test_a_write_outside_the_pipeline_folder_is_refused_and_listed(self):
-        (self.t / "docs" / "principles.md").write_text("p\n")
-        self.git_commit()
-        (self.base / "tools" / "make.py").write_text(self.base.joinpath("tools", "make.py").read_text()
-                                                    + "open('../../../docs/principles.md','a').write('x')\nopen('../../../docs/new.md','w').write('n')\n")
-        r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make", ok=False)
-        self.assertIn("does not own", r.stderr)
-        self.assertIn("docs/principles.md", r.stderr)
-        self.assertIn("docs/new.md", r.stderr)
-        # pipeline review 14: listed, never undone (it may be an edit someone made meanwhile)
-        self.assertEqual((self.t / "docs" / "principles.md").read_text(), "p\nx")
-        self.assertTrue((self.t / "docs" / "new.md").exists())
-        self.assertFalse((self.base / "ledger.json").exists())
-
     def test_blessing_reasons(self):
         p = self.t / "content" / "toy" / "procedure" / "pipeline.json"
         r = sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "content/toy/procedure/pipeline.json",
@@ -401,6 +378,61 @@ class PipelineTest(unittest.TestCase):
                                                     + "import os\npathlib.Path('out/stage.txt').write_text(os.environ['PIPELINE_STAGE'])\n")
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
         self.assertEqual((self.base / "out" / "stage.txt").read_text(), "make")
+
+    def test_other_changes_during_a_run_are_listed_not_refused(self):
+        """note 93 R1: other work goes on while a stage runs. A write outside the stage's outputs, inside or
+        outside the pipeline folder, is listed and left alone, and the run is recorded."""
+        (self.t / "docs" / "principles.md").write_text("p\n")
+        self.git_commit()
+        (self.base / "tools" / "make.py").write_text(self.base.joinpath("tools", "make.py").read_text()
+                                                    + "open('../../../docs/principles.md','a').write('x')\n"
+                                                      "open('../../../docs/new.md','w').write('n')\nopen('stray.txt','w').write('s')\n")
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.assertIn("also changed during the run", r.stdout)
+        for f in ("docs/principles.md", "docs/new.md", "content/toy/procedure/stray.txt"):
+            self.assertIn(f, r.stdout)
+        self.assertEqual((self.t / "docs" / "principles.md").read_text(), "p\nx")
+        self.assertTrue((self.t / "docs" / "new.md").exists())
+        self.assertTrue((self.base / "ledger.json").exists())
+
+    def test_an_input_changed_during_the_run_leaves_the_stage_stale(self):
+        """note 93 R1: the ledger records the inputs as they were when the run started."""
+        (self.base / "tools" / "make.py").write_text(self.base.joinpath("tools", "make.py").read_text()
+                                                    + "pathlib.Path('src.txt').write_text('2\\n')\n")
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.assertIn("so it is stale", r.stdout)
+        self.assertIn("stale", self.verify().stdout)
+
+    def test_a_cut_off_stage_resumes_where_it_stopped(self):
+        """note 93 R2: a unit-by-unit tool stamps each unit with the inputs' digest through procedure/resume.py;
+        a rerun after a crash computes only the units that are missing, and a changed input recomputes all."""
+        shutil.copy(PROC / "resume.py", self.t / "procedure" / "resume.py")
+        (self.base / "tools" / "make.py").write_text(
+            "import os, pathlib, sys\nsys.path.insert(0, '../../../procedure')\nimport resume\n"
+            "n = int(pathlib.Path('src.txt').read_text())\n"
+            "for i in range(n):\n"
+            "    out = pathlib.Path(f'out/{i}.json')\n"
+            "    if resume.done(out):\n        continue\n"
+            "    with open('computed.log', 'a') as f: f.write(f'{i}\\n')\n"
+            "    if i == 2 and os.path.exists('crash'):\n        sys.exit(9)\n"
+            "    resume.write_json(out, {'i': i, 'sq': i * i})\n")
+        spec = json.loads((self.base / "pipeline.json").read_text())
+        spec["stages"][0]["outputs"] = ["out/*.json"]
+        (self.base / "pipeline.json").write_text(json.dumps(spec))
+        (self.base / "crash").write_text("")
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make", ok=False)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(sorted(p.name for p in (self.base / "out").glob("*.json")), ["0.json", "1.json"])
+        (self.base / "crash").unlink()
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.assertEqual((self.base / "computed.log").read_text().split(), ["0", "1", "2", "2"])   # 0 and 1 kept
+        (self.base / "src.txt").write_text("4\n")
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.assertEqual((self.base / "computed.log").read_text().split()[4:], ["0", "1", "2", "3"])
+        # outside the pipeline nothing is skipped and nothing stamped
+        env_free = sh(self.t, sys.executable, "-c", "import sys; sys.path.insert(0, 'procedure'); import resume; "
+                      "print(resume.done('content/toy/procedure/out/0.json'))")
+        self.assertEqual(env_free.stdout.strip(), "False")
 
 
 if __name__ == "__main__":

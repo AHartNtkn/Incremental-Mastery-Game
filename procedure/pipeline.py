@@ -20,14 +20,19 @@ stage may declare "stdout": "<output>" (one command; run writes its stdout there
 
 A stage is declared in content/<subject>/procedure/pipeline.json: its commands, the files it reads and
 the files it alone writes. `run` executes the commands from the subject's procedure folder in the
-declared order, refuses a run that wrote anything outside the stage's outputs, and records the hash
-of every input and output in ledger.json. Outputs are never edited by hand (the edit guard refuses
+declared order and records in ledger.json the hash of every input as it was when the run started
+and of every output after it (note 93 R1). Other files may change while a stage runs (another thread's
+edits): they are listed, never refused or undone. An input changed during the run leaves the stage
+stale, so the ledger never claims an input the run may not have read. The commands get
+PIPELINE_INPUTS_DIGEST, one hash of all the inputs as they were at the start: a tool that works unit
+by unit stamps each unit's output with it through procedure/resume.py and skips units already stamped
+(note 93 R2), so a run that is cut off resumes where it stopped instead of starting again. Outputs are never edited by hand (the edit guard refuses
 it); a stored output that differs from its stage's last run is reported by procedure/verify.py.
 
 What this tool decides is only the bookkeeping. What each stage computes is the subject's tools and
 procedure/construct.py; whether a stage's result is right is the reviews and check.py.
 """
-import argparse, datetime, json, os, pathlib, subprocess, sys
+import argparse, datetime, hashlib, json, os, pathlib, subprocess, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import verify as V  # noqa: E402  (one implementation of what a stage owns and how it is hashed)
@@ -120,11 +125,13 @@ def run(subject, target, force=False):
         if state == "hand-edited":
             print(f"{subject}/{st['id']}: overwriting outputs that differ from its last run: {files[:5]}")
         before = snapshot(base)
+        ins = V.hashes(V.expand(base, st["inputs"]))                 # note 93 R1: what the run starts from
+        digest = hashlib.sha256(json.dumps(ins, sort_keys=True).encode()).hexdigest()
         print(f"{subject}/{st['id']}: running {' ; '.join(' '.join(c) for c in st['run'])}"
               + (f" > {V.rel(out)}" if out else ""), flush=True)
         for cmd in st["run"]:
             r = subprocess.run(cmd, cwd=base, stdout=subprocess.PIPE if out else None, text=True,
-                               env=dict(os.environ, PIPELINE_STAGE=st["id"]))
+                               env=dict(os.environ, PIPELINE_STAGE=st["id"], PIPELINE_INPUTS_DIGEST=digest))
             if r.returncode != 0:
                 sys.exit(f"{subject}/{st['id']}: {' '.join(cmd)} exited {r.returncode}; the ledger is unchanged")
             if out is not None:
@@ -134,19 +141,21 @@ def run(subject, target, force=False):
         changed = sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
         stray = [p for p in changed if not V.owns(base, st, p) and p not in (V.rel(ledger_path(subject)), V.STATUS)]
         if stray:
-            # pipeline review 14: a change outside the stage's outputs may be the tool's or anyone's edit made
-            # meanwhile, so it is listed, never undone (as for preview); a stage does not run alongside edits
-            sys.exit(f"{subject}/{st['id']}: files the stage does not own changed during the run: {stray[:8]}. "
-                     f"If its tools wrote them, declare them as outputs in pipeline.json (a kernel change) or fix the "
-                     f"tool, and undo them; if they are edits made meanwhile, rerun when the tree is quiet. Nothing was "
-                     f"touched and the ledger is unchanged.")
+            # note 93 R1: other work goes on while a stage runs; a change outside the stage's outputs is listed,
+            # never undone or refused. If the stage's own tools wrote it, declare it as an output.
+            print(f"{subject}/{st['id']}: also changed during the run (not the stage's outputs; left as they are): "
+                  f"{stray[:8]}{' …' if len(stray) > 8 else ''}")
         outs = V.expand(base, st["outputs"])
         if not outs and not st.get("gate"):
             sys.exit(f"{subject}/{st['id']}: the stage wrote no outputs; the ledger is unchanged")
         led["stages"][st["id"]] = {"ran": now(), "commands": st["run"],
-                                  "inputs": V.hashes(V.expand(base, st["inputs"])), "outputs": V.hashes(outs)}
+                                  "inputs": ins, "outputs": V.hashes(outs)}
         write_json(ledger_path(subject), led)
         print(f"{subject}/{st['id']}: recorded {len(outs)} outputs ({len(changed)} changed)")
+        now_ins = V.hashes(V.expand(base, st["inputs"]))
+        moved = sorted(k for k in set(ins) | set(now_ins) if ins.get(k) != now_ins.get(k))
+        if moved:
+            print(f"{subject}/{st['id']}: inputs changed during the run, so it is stale: {moved[:5]}; rerun it")
     refresh_block()
 
 
