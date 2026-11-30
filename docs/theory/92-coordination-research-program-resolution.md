@@ -164,7 +164,7 @@ measurement M1 that separates λ from ι comes first.
 | M3 | I4: the time an accepted defect costs later, and how often a later stage finds one | The value of a defect against review time in I1 | Defects found after a pass (79 review 10; 88 reviews 6, 9, 11; others in later reviews and logs), traced to the time spent redoing the artefact and the work built on it | Measured at 2c5d65e6: [`92-measurements/m3-links.csv`](92-measurements/m3-links.csv) and `m1.py` (§4.2) |
 | M5 | For each defect of M1: its kind (the governing rule it violates), whether the same kind recurred in later artefacts, and for each fix-introduced defect the kind of fix that made it (a patch to text, a rederivation, a recomputation by a tool; by the author or by another thread) | The inputs of C3 (recurrence by kind) and C9 (ι by kind of fix) | Read with each M1 row and its fix commit | Measured at 5fbd4795: [`92-measurements/m5-kinds.csv`](92-measurements/m5-kinds.csv), `python3 docs/theory/92-measurements/m5.py` |
 | M6 | For each tool defect: the commit and author of the hunk its fix changed (by blame at the fix's parent), and for each tool-file change, whether its author was the tool's builder; defects per change by who made it | The quality term of C4 (M1's last-commit attribution cannot see other threads' defects, review 1 F2) | `git blame` of each fixed hunk at the fix's parent; changes per author class from M4 | Measured at 54b354a6: [`92-measurements/m6-blame.csv`](92-measurements/m6-blame.csv), `python3 docs/theory/92-measurements/m6.py` (§4.3) |
-| M7 | A blinded retrospective check of sampled fix diffs: its time t_d against t_r, its detection d_f of the record's fix-made defects, its non-defect findings | The unknowns of C9's F3 ([note 94](94-fixes-and-construction-resolution.md) §1) | Note 94 §1's protocol | To be measured |
+| M7 | A blinded retrospective check of sampled fix diffs: its time t_d against t_r, its detection d_f of the record's fix-made defects, its non-defect findings | The unknowns of C9's F3 ([note 94](94-fixes-and-construction-resolution.md) §1) | Note 94 §1's protocol | Measured at ecddc453: `92-measurements/m7-checks.csv`, `m7-match.csv`, `python3 docs/theory/92-measurements/m7.py`; applied in note 94 §1 |
 | M8 | For each recurring kind: whether a function can decide it (note 56), its cost per occurrence c_k, and the cost C_k of a construction that removes it | The unknowns of C3 (note 94 §2) | Note 94 §2's protocol | Measured at 2a1a078c: `92-measurements/m8-kinds.csv`, `python3 docs/theory/92-measurements/m8.py`; applied in note 94 §2 |
 | M4 | How often two threads changed the same file in the same hour, and how long work waited on another tool's builder | The inputs of C4 | `git log` per file; thread messages asking a builder for a change, and the time to the change | Measured at ce0885c7: [`92-measurements/m4-waits.json`](92-measurements/m4-waits.json), summary printed by `python3 docs/theory/92-measurements/m4.py` |
 
@@ -304,7 +304,8 @@ So the tail of review rounds in §2.2 is driven by fixes that introduce
 defects (ι), not by reviewers reporting non-defects (λ). Evaluated at
 this point (λ = 0.5, d = 0.9, ι = 0.50 and 0.58, d·E[D₀] = 4.5, a fix
 of one item 0.3 t_r) for production times t_p = 3, 10 and 30 t_r (M2's
-range, not yet measured), the rate of I1 for K = 1, 2, 3, 4, 6, ∞ is:
+range, not yet measured), the rate of I1 for K = 1, 2, 3, 4, 6, ∞ is
+(`python3 docs/theory/92-measurements/c1-kcap.py`):
 
 | t_p | ι | K = 1 | 2 | 3 | 4 | 6 | ∞ (status quo) |
 |---|---|---|---|---|---|---|---|
@@ -321,6 +322,15 @@ the range.** Capping rounds would accept the defects the fixes make.
 Accepted defects cost little later (M3), but adding that cost only lowers
 the capped options further. No ask is sent for C1, and its status quo
 stands.
+
+**Robustness to lower detection (M7).** Blind checks of 40 fix windows
+found 24 defects that no review on the record found (note 94 §1), so d ≈
+0.9 overstates detection: it counts only defects some review eventually
+found. Rerun with d = 0.7 and d = 0.5, ι = 0.55 and everything else as
+above (`c1-kcap.py --d 0.5 0.7`), the status quo K = ∞ is still best for every t_p. At d = 0.5 the
+rates are 0.0130, 0.0090 and 0.0048 for t_p = 3, 10 and 30, against at
+most 0.0090, 0.0056 and 0.0027 for any cap. C1's verdict does not
+depend on d in this range.
 
 **What the derivation points at instead.** At the same point with ι = 0
 the rate roughly doubles (0.144 against 0.082 in §4's first table, row
@@ -385,4 +395,4 @@ as its unknown.
 | C6 how a long stage runs | I1, I2 | none (separated) | Decided by [note 93](93-long-stage-runs-resolution.md); R1 and R2 on main (review 21, 3e1b8a42); grade 4's certify wrap pending |
 | C7 what a change must carry | C1, M3 | — | After C1 |
 | C8 where an open question goes | — | — | Decided 2026-11-30 |
-| C9 how a fix is made | M5, M7 | none (the unknowns are this project's own process) | A4 in [note 94](94-fixes-and-construction-resolution.md) §1: not separated; F3 (check each fix's diff) adopted if M7's t_d/t_r is below its cut |
+| C9 how a fix is made | M5, M7 | none (the unknowns are this project's own process) | M7 measured: F3 (check each fix's diff) loses to F0 everywhere in the measured box ([note 94](94-fixes-and-construction-resolution.md) §1); F0 stands, pending review |
