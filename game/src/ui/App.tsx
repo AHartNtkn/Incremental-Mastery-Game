@@ -4,12 +4,12 @@ import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
 import { capacity, collect, ripeningPerDay } from "../core/economy";
 import {
-  DAY_MS, advance, buildReward, buy, buyCoins, canAfford, finishLesson, finishReview, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs,
+  DAY_MS, advance, buildReward, latticeDay, buy, buyCoins, canAfford, finishLesson, finishReview, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs,
   pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, type Bubble, type PlotView } from "./Town";
 import { townOf } from "../content/town";
-import { monumentNeeds, monumentOpen } from "../content/monuments";
+import { builtDays, monumentNeeds, monumentOpen } from "../content/monuments";
 import { Card, inspiration } from "./Card";
 import { BuildingCoins, CoinHud, coins, flourishIcons, lookOf, setFlourishes, workshop } from "./CoinShop";
 import { canBuy, coinsShown, setCoinSchedule, type CoinItem } from "../core/coins";
@@ -84,6 +84,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const reviews = pendingReviews(g);
   const choices = lessonsLeft(g) > 0 ? lessonChoices(g, nodes, model) : [];
   const built = nodes.filter((n) => g.sites[n.id] === "built");
+  const builtOn = builtDays(g.events);
   const allBuilt = built.length === nodes.length;
   const ripe = g.purse.ripe;
   const left = lessonsLeft(g);
@@ -185,7 +186,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       <Town
         plots={plots}
         town={town}
-        monuments={town.monuments.map((m) => ({ id: m.id, open: monumentOpen(monumentNeedsById.get(m.id) ?? [], g.sites) }))}
+        monuments={town.monuments.map((m) => ({ id: m.id, open: monumentOpen(monumentNeedsById.get(m.id) ?? [], builtOn, latticeDay(nowMs(g))) }))}
         wonder={{ open: allBuilt, show: built.length >= Math.min(3, nodes.length), label: `🏠 ${built.length} of ${nodes.length}` }}
         onBubble={onBubble}
         onBuilding={(id) => { setNote(null); setPeek(peek?.id === id ? null : { id, x: 0, y: 0 }); }}

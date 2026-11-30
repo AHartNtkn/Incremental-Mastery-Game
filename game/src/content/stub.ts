@@ -1,7 +1,8 @@
 // The stub subject's item modules: a small stand-in course used until a real
 // DAG (content/<subject>/dag.json and interfaces/src/<subject>/) lands. Its
 // DAG, town and coin schedule are data in game/content/stub/, assembled like
-// any subject's (src/content/package.ts). Its items are real engine modules, so
+// any subject's (src/content/package.ts; the package is stub-package.ts, so
+// this module, which the reference-path stage reads, imports no stage output). Its items are real engine modules, so
 // the game exercises the same code path it will use with the real content. The
 // breakdown here is a placeholder, not a skill analysis.
 
@@ -9,10 +10,8 @@ import { Catalog } from "../../../interfaces/src/engine/session";
 import type { Item, MoveSpec, SkillModule } from "../../../interfaces/src/engine/types";
 import { mulberry32 } from "../core/planner";
 import dag from "../../content/stub/dag.json";
-import town from "../../content/stub/town.json";
-import schedule from "../../content/stub/coin-schedule.json";
-import type { ContentPackage, DagFile, TownFile } from "./schema";
-import { assemble, type ItemModule } from "./package";
+import type { DagFile } from "./schema";
+import type { ItemModule } from "./package";
 
 /** Typed-number state: the question and the value entered (if any). */
 export type NumState = { widget: "number"; q: string; expected: number; value: number | null };
@@ -158,5 +157,3 @@ export const STUB_MODULE: ItemModule = {
   show: (_id, s: S) => (s.widget === "number" ? `${s.q} = ${s.value ?? "?"}` : `${s.w} by ${s.h}`),
 };
 
-/** The stub package, assembled synchronously (the core tests read it). */
-export const STUB: ContentPackage = assemble("stub", D, STUB_MODULE, town as TownFile, schedule as never, STUB_LABEL).pkg;

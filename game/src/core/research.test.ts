@@ -4,7 +4,7 @@ import { lowerValue, upperValue, restValue, lessonScores, offerLessons, discInt,
 import { lessonVerdict, mergeOutcomes } from "./lesson";
 import { S0 } from "./memory";
 import { normalize } from "../content/schema";
-import { STUB } from "../content/stub";
+import { STUB } from "../content/stub-package";
 
 const nodes = normalize(STUB);
 const model = new Model(nodes);

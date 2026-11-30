@@ -10,7 +10,7 @@ import { coinSchedule, referenceRun, ruleS, type CoinSchedule, type ReferencePat
 import { COIN_BASE_PRODUCTION, COIN_RETURN_DAYS } from "./constants.generated";
 import { DAY_MS, finishLesson, finishReview, newGame, type GameState } from "./game";
 import { normalize } from "../content/schema";
-import { STUB } from "../content/stub";
+import { STUB } from "../content/stub-package";
 
 const one = [{ ...normalize(STUB)[0], prereqs: [] }].map((n) => ({ ...n, components: [n.unit] }));
 const n = one[0];

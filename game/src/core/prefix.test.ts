@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { normalize } from "../content/schema";
-import { STUB } from "../content/stub";
+import { STUB } from "../content/stub-package";
 import { S0 } from "./memory";
 import { Model, planDay, SimState } from "./planner";
 import { deficitBounds, generalBounds, leafDeficit } from "./prefix";

@@ -4,7 +4,7 @@ import { recall, S0, S_MAX, sLapse, sSuccess, TARGET } from "./memory";
 import { Model, SimState, planDay } from "./planner";
 import { DAY_MS, advance, buy, finishLesson, finishReview, lessonChoices, lessonsLeft, meanLessonMin, newGame, pendingReviews, studyMore, type GameState } from "./game";
 import { normalize } from "../content/schema";
-import { STUB } from "../content/stub";
+import { STUB } from "../content/stub-package";
 
 const nodes = normalize(STUB);
 const model = new Model(nodes);

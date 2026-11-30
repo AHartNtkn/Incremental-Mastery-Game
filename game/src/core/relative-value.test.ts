@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { normalize } from "../content/schema";
-import { STUB } from "../content/stub";
+import { STUB } from "../content/stub-package";
 import { basketAt, courseActions, courseSchedule, phaseOf, type RotateSchedule } from "./course-schedule";
 import { recall, S0, sLapse, sSuccess } from "./memory";
 import { Model, mulberry32, planDay, SimState } from "./planner";

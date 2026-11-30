@@ -3538,3 +3538,19 @@ Residual (W9): the node suites are not traced (their tests read JSON, not prose,
 **Governs:** procedure/hooks/git_gate.py push; procedure/push.py
 
 **Licenses:** `procedure/push.py`, `procedure/hooks/git_gate.py`, `procedure/tests/test_git_gate.py`, `procedure/tests/test_push.py`
+
+## 2026-11-30. The game's path stages declare their tools' whole import closure
+
+**Who:** Claude (thread "Make the DAG and town data-driven"), on game review 22's notes (2) and (3) and the coordinator's request of 2026-11-30 18:30 UTC
+
+**What.** Two corrections to the game's path stages, from game review 22's uncounted notes, applied at the coordinator's request.
+
+- **The import closure is declared.** `game/pipeline.json` reference-path reads, besides the DAGs and town files, every source file its tool or a subject's item module can import: `tools/reference_path.ts`, `tools/subjects.ts`, `game/src/core/*.ts`, `game/src/content/*.ts`, and all of `interfaces/src/` (`**/*.ts`, `**/*.tsx`), tests excluded. The interfaces glob is wider than any one closure, so the stage may go stale on a change it does not read, but it never stays current over one it does. `game/tools/stage_inputs.test.ts` computes the closure (esbuild bundles each stage's tool and every subject's item module and reports the files it read) and fails if any file of it is not in the declared inputs as `procedure/verify.py`'s `expand` reads them. So the declaration is checked against a computed closure, not kept by hand. Measured before the fix: the stub's module pulled in `interfaces/src/engine/session.ts`, `guide.ts` and `annotate.ts`, which no input named.
+- **No stage reads its own output.** The stub's item module (`game/src/content/stub.ts`) no longer imports the stub's coin schedule. The stub's package moves to `game/src/content/stub-package.ts`, so reference-path's closure does not contain coin-schedule's output.
+- **The screen opens a monument by the path's rule.** A monument is shown from the lattice day after the last building it needs first stood, which is the return after it on the reference run (`openingOn`, which the coin schedule prices on). Before, the screen showed it the moment that building stood. `builtDays` reads each node's first passed lesson day from the town's lesson events, and `monumentOpen` compares it with today. A test checks that it agrees with `openingOn` return by return. Revisit only if monument purchase gives a sourced reason.
+
+**Why.** Rule 13 and note 66: a stage's ledger can call it current only if its inputs include everything its commands read. Review 22 (3) found that the module input named only `interfaces/src/*/index.ts` and not what those modules import. Measured, the gap was three engine files (W1). Review 22 (2): the schedule prices a monument on its path opening (note 88 §4c, Rule M″), so a screen that shows it earlier contradicts the price it will be sold at. W2: the closure test refuses, through the push gate, any import that escapes the declared inputs. What it cannot enforce: files a tool reads at run time by path other than imports (dag.json, town.json and reference.json, which are declared by glob), and the subject modules that `reference_path.ts` imports by a computed path. Those are bundled as extra entries from `tools/subjects.ts`, so a module outside that list would be missed.
+
+**Governs:** game/pipeline.json reference-path and coin-schedule inputs; game/tools/stage_inputs.test.ts; game/src/content/monuments.ts monumentOpen; game/src/content/stub.ts, stub-package.ts
+
+**Licenses:** `game/pipeline.json`

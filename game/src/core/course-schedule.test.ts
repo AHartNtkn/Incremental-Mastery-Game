@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { normalize } from "../content/schema";
-import { STUB } from "../content/stub";
+import { STUB } from "../content/stub-package";
 import { courseSchedule } from "./course-schedule";
 import { S_MAX } from "./memory";
 import { Model, planDay, SimState } from "./planner";

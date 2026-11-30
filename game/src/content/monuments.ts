@@ -7,6 +7,7 @@
 
 import type { Catalog } from "../../../interfaces/src/engine/session";
 import type { Monument, Node } from "./schema";
+import { DAY_MS, latticeDay, type Event } from "../core/game";
 
 /** The units a puzzle's moves use: the owning unit of each move kind in the catalog. Refuses an unknown kind. */
 export function puzzleUnits(m: Monument, catalog: Catalog<any>): string[] {
@@ -31,5 +32,16 @@ export function monumentNeeds(m: Monument, catalog: Catalog<any>, nodes: Node[])
   return [...needs].sort();
 }
 
-/** Whether the monument is open in a town: every node it needs is built. */
-export const monumentOpen = (needs: string[], sites: Record<string, string>) => needs.every((id) => sites[id] === "built");
+/** The lattice day on which each node's building first stood: the day of its first passed lesson, from the
+ *  town's lesson events (event times are in days since the epoch, as nowDays gives them). */
+export function builtDays(events: Event[]): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const e of events) if (e.kind === "lesson" && e.ok && e.node && out[e.node] === undefined) out[e.node] = latticeDay(e.t * DAY_MS);
+  return out;
+}
+
+/** Whether the monument is open on lattice day `today`, by the reference path's rule (tools/reference_path.ts
+ *  openingOn, which the coin schedule prices on): from the first return after the last node it needs is built,
+ *  so from the lattice day after that building's day. A monument that needs no node is open from the start. */
+export const monumentOpen = (needs: string[], built: Record<string, number>, today: number) =>
+  needs.every((id) => built[id] !== undefined && built[id] < today);

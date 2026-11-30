@@ -4,7 +4,7 @@ import { createElement } from "react";
 import { Town } from "./Town";
 import { normalize } from "../content/schema";
 import { townOf, TOWN_SCHEMA } from "../content/town";
-import { STUB } from "../content/stub";
+import { STUB } from "../content/stub-package";
 
 const nodes = normalize(STUB);
 const town = townOf(nodes, { ...STUB.town!, schema: TOWN_SCHEMA, monuments: [{ id: "w", x: 300, y: -200, puzzle: { id: "p", moves: ["answer.add"] } }] });

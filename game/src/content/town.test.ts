@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { normalize, type TownFile } from "./schema";
 import { townOf, TOWN_SCHEMA } from "./town";
 import { assemble } from "./package";
-import { STUB, STUB_MODULE } from "./stub";
+import { STUB_MODULE } from "./stub";
+import { STUB } from "./stub-package";
 
 const nodes = normalize(STUB);
 const file = (plots: TownFile["plots"], extra: Partial<TownFile> = {}): TownFile => ({ schema: TOWN_SCHEMA, subject: "stub", plots, ...extra });

@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { Catalog } from "../../../interfaces/src/engine/session";
 import { normalize, type Monument } from "./schema";
-import { monumentNeeds, monumentOpen, puzzleUnits } from "./monuments";
-import { CATALOG, STUB } from "./stub";
+import { builtDays, monumentNeeds, monumentOpen, puzzleUnits } from "./monuments";
+import { DAY_MS, latticeMs } from "../core/game";
+import { openingOn } from "../../tools/reference_path";
+import { CATALOG } from "./stub";
+import { STUB } from "./stub-package";
 
 const nodes = normalize(STUB);
 const mon = (moves: string[]): Monument => ({ id: "m", x: 0, y: 0, puzzle: { id: "p", moves } });
@@ -24,8 +27,23 @@ describe("a monument opens when the units its puzzle's moves use are learned (no
     expect(() => monumentNeeds(mon(["answer.add"]), CATALOG, nodes.filter((n) => n.id !== "add"))).toThrow(/introduced by no node/);
     expect(() => puzzleUnits(mon([]), CATALOG)).toThrow(/no moves/);
   });
-  it("is open in a town once every node it needs is built", () => {
-    expect(monumentOpen(["add", "sub"], { add: "built", sub: "laid" })).toBe(false);
-    expect(monumentOpen(["add", "sub"], { add: "built", sub: "built" })).toBe(true);
+  it("is open from the lattice day after the last building it needs first stood (the reference path's rule)", () => {
+    const day = 20000, t = (d: number, h: number) => (latticeMs(d) + h * 3_600_000) / DAY_MS;
+    const built = builtDays([
+      { t: t(day, 9), kind: "lesson", node: "add", ok: true },
+      { t: t(day + 2, 23), kind: "lesson", node: "sub", ok: false },
+      { t: t(day + 3, 1), kind: "lesson", node: "sub", ok: true },
+      { t: t(day + 5, 1), kind: "lesson", node: "add", ok: true },
+    ]);
+    expect(built).toEqual({ add: day, sub: day + 3 });
+    expect(monumentOpen(["add", "sub"], built, day + 3)).toBe(false);
+    expect(monumentOpen(["add", "sub"], built, day + 4)).toBe(true);
+    expect(monumentOpen(["mult1"], built, day + 9)).toBe(false);
+    expect(monumentOpen([], built, day)).toBe(true);
+  });
+  it("opens on the same return as the reference run's openingOn, start by start", () => {
+    const run = { start: 3, order: ["add", "multf", "sub"], at: [0, 2, 5] } as never;
+    const built = { add: 3, multf: 5, sub: 8 };
+    for (let j = 0; j < 10; j++) expect(monumentOpen(["sub", "multf"], built, 3 + j)).toBe(openingOn(run, ["sub", "multf"]) <= j);
   });
 });

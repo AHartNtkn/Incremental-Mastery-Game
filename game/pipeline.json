@@ -26,7 +26,7 @@
   },
   {
    "id": "reference-path",
-   "governs": "note 90 Rule R; note 88 §4; note 85 'The reference player'; decision 2026-11-30 'The town is a content file per subject, and the coin stages run for every subject with a DAG'; decision 2026-11-30 'A monument opens when the units its puzzle's moves use are learned'",
+   "governs": "note 90 Rule R; note 88 §4; note 85 'The reference player'; decision 2026-11-30 'The town is a content file per subject, and the coin stages run for every subject with a DAG'; decision 2026-11-30 'A monument opens when the units its puzzle's moves use are learned'; decision 2026-11-30 'The game's path stages declare their tools' whole import closure'",
    "run": [
     [
      "npx",
@@ -41,13 +41,15 @@
     "/content/*/dag.json",
     "content/stub/dag.json",
     "content/*/town.json",
-    "/interfaces/src/*/index.ts",
     "tools/reference_path.ts",
     "tools/subjects.ts",
     "src/core/*.ts",
     "!src/core/*.test.ts",
     "src/content/*.ts",
-    "!src/content/*.test.ts"
+    "!src/content/*.test.ts",
+    "/interfaces/src/**/*.ts",
+    "/interfaces/src/**/*.tsx",
+    "!/interfaces/src/**/*.test.ts"
    ],
    "outputs": [
     "content/*/reference.json"
@@ -55,7 +57,7 @@
   },
   {
    "id": "coin-schedule",
-   "governs": "note 85 Rules S and B; note 88 §4 (Rule M″, §4b ℓ_max as content, §4d); decision 2026-11-30 'The town is a content file per subject, and the coin stages run for every subject with a DAG'",
+   "governs": "note 85 Rules S and B; note 88 §4 (Rule M″, §4b ℓ_max as content, §4d); decision 2026-11-30 'The town is a content file per subject, and the coin stages run for every subject with a DAG'; decision 2026-11-30 'The game's path stages declare their tools' whole import closure'",
    "run": [
     [
      "npx",

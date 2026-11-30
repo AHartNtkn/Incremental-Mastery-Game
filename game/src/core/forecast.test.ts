@@ -7,7 +7,7 @@ import { PLANNER_HORIZON_DAYS } from "./constants.generated";
 import { DAY_MS, advance, buy, dayStartMs, canAfford, finishLesson, finishReview, lessonsLeft, meanLessonMin, newGame, nowMs, pendingReviews, researchDays, type GameState } from "./game";
 import { collect } from "./economy";
 import { normalize } from "../content/schema";
-import { STUB } from "../content/stub";
+import { STUB } from "../content/stub-package";
 
 const nodes = normalize(STUB), model = new Model(nodes), byId = new Map(nodes.map((n) => [n.id, n]));
 const ok = (id: string) => ({ pass: true, units: Object.fromEntries(byId.get(id)!.components.map((u) => [u, true])) });
