@@ -66,8 +66,10 @@ export function townOf(nodes: Node[], file?: TownFile): Town {
     const p = authored[n.id], look = stopgapLook(n.topic);
     plots[n.id] = { x: p.x, y: p.y, shape: p.shape ?? look.shape, hue: p.hue ?? look.hue };
   }
-  // The stopgap spiral starts outside every authored plot, so it never lands on one.
-  const reach = Math.max(0, ...Object.values(plots).map((p) => Math.hypot(p.x - hall.x, (p.y - hall.y) / 0.72)));
+  // The stopgap spiral starts outside every authored place (plots, the wonder, the monuments), so it never lands
+  // on one (game review 21 F1).
+  const authoredPlaces = [...Object.values(plots), ...(file?.wonder ? [file.wonder] : []), ...monuments];
+  const reach = Math.max(0, ...authoredPlaces.map((p) => Math.hypot(p.x - hall.x, (p.y - hall.y) / 0.72)));
   let k = 1;
   while (reach > 0 && SPACING * Math.sqrt(k + 3.2) < reach + SPACING) k++;
   const unplaced = byDepth(nodes).filter((n) => !plots[n.id]);

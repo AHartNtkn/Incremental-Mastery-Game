@@ -29,6 +29,14 @@ describe("the town is read from the town file (decision 2026-11-23 'Fixed, autho
     const reach = Math.max(...Object.values(placed).map((p) => Math.hypot(p.x, p.y / 0.72)));
     for (const id of t.unplaced) expect(Math.hypot(t.plots[id].x, t.plots[id].y / 0.72)).toBeGreaterThan(reach);
   });
+  it("keeps the stopgap spiral off an authored wonder and monuments (game review 21 F1)", () => {
+    for (const k of [1, 2, 3, 4]) {
+      const plots = Object.fromEntries(nodes.slice(0, k).map((n, i) => [n.id, { x: 40 * i, y: 30 }]));
+      const wonder = { x: 83, y: 192 }, monument = { id: "m", x: -150, y: -260, puzzle: { id: "p", moves: ["answer.add"] } };
+      const t = townOf(nodes, file(plots, { wonder, monuments: [monument] }));
+      for (const id of t.unplaced) for (const p of [wonder, monument]) expect(Math.hypot(t.plots[id].x - p.x, t.plots[id].y - p.y)).toBeGreaterThan(60);
+    }
+  });
   it("with no town file, places every node on the stopgap and has no flourishes", () => {
     const t = townOf(nodes);
     expect(t.unplaced.length).toBe(nodes.length);
