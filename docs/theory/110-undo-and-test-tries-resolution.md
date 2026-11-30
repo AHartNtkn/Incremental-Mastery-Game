@@ -1,21 +1,26 @@
 # 110. Bounding every act at a commit site: undo and the test's cap
 
-**Status:** research (Claude, 2026-11-30); round 8, in review. §3
+**Status:** research (Claude, 2026-11-30); round 9, in review. §3
 derives a finite budget, the submissions and the finished guide, and,
 under theory 69 §4's offers, the cap's form: no commit at kept = budget
 in every mode (F1), with its reason shown on every state there, so kept
-≤ budget. 4a derives that with F1 the test's (form, undo) pairs reduce
-to the undo option, and that 69 §4 closes every channel through which
-today's offers show a commit's correctness (L8). 2.5 derives that
-lessons and tests take one undo option and the guide its own, and §4
-that the guide takes no undo (U3). Undo in lessons and tests is open: it
-ties on note 42 Q2 step 1's class through the lesson. U0 and U4 are
-excluded. Governs: interfaces/src/engine/session.ts (offers at a bound,
+≤ budget. F2 is excluded by note 15 §7.9 item 4 (an item's success is
+its H_b event). 4a derives that with F1 the test's (form, undo) pairs
+reduce to the undo option: under 69 §4, given the acts made, nothing a
+test shows before the verdict depends on the checker's verdict. The
+ports' sorts still close a consuming step after a wrong value of another
+sort on 31 items (m3), which is legitimate under 69 §1 and is recorded
+with what it does if that reading fails. 2.5 derives that lessons and
+tests take one undo option and the guide its own. The guide takes no
+undo (U3; `ask.py` draft `undo-guide`, A4 separated). Undo in lessons
+and tests is open: it ties on note 42 Q2 step 1's class through the
+lesson (draft `undo-lessons-tests`, A4's first exit), and U0 and U4 are
+infinite. Governs: interfaces/src/engine/session.ts (offers at a bound,
 undo, test commits, submissions); game/src/content/stub.ts and
-fallback.ts (rules 4 and 8); items.json cap.kept_at_commit,
-cap.done_after_act, cap.undo (cap.tries_per_site only if U1 is taken
-for lessons and tests). Update this line and the index row when it
-becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+fallback.ts (rule 4); items.json cap.kept_at_commit, cap.done_after_act,
+cap.undo (cap.tries_per_site only if U1 is taken for lessons and
+tests). Update this line and the index row when it becomes a rule
+(CLAUDE.md, "How to settle an open question" step 4).
 
 **Round 2 is re-derived whole** (note 103 R2, method (b)). Round 1's rule
 counted every commit as a try, read as 68 §5's unit. Both round-1 readers
@@ -112,6 +117,26 @@ reader B):
   channel review 13 found. Rule 9, (α) and (β) are withdrawn (A B1, B
   B1, B B2).
 
+**Round 9 patches the named text** (note 103 R2, method (a)), answering
+round 8 ([review 15](../reviews/theory/110-undo-and-test-tries-review-15.md),
+reader A; [review 16](../reviews/theory/110-undo-and-test-tries-review-16.md),
+reader B):
+- The undo decisions are built with `procedure/ask.py`, and the tool
+  records their exits: `docs/ask-drafts/undo-lessons-tests.json` (A1–A4,
+  first exit, a tie) and `docs/ask-drafts/undo-guide.json` (A1–A4,
+  separated, U3). 2.5's framing is a reading of a decided text, not a
+  construction exit, and the test leg takes no A2 stop (B B1).
+- 3c derives F2's exclusion from note 15 §7.9 item 4, as (iv)'s, and
+  states that under F1 no act is made at the cap, so 69 §4 item 3's
+  open question does not arise there (A B1, B E4).
+- 4a words the class's condition on the checker's verdict and records
+  the sort channel, measured on all items (m3), with what it does to the
+  undo comparison if its reading fails (A B2, B E2).
+- F1 is shown to meet both halves of 69 §1, with the budget as a
+  published parameter of the task (A E1, B E3). Rule 8's stub clause is
+  dropped (A E2, B E6). (iv)'s witness is stated under 69 §4 (B E7).
+  Theory 69 §4 item 1 keeps only a pointer to this note (A E1, B E5).
+
 ## The question
 
 [Note 68](68-lesson-refusal-bound-resolution.md) §5 bounds the refusals
@@ -130,7 +155,7 @@ must the session bound, so that every run in every mode is finite (note
 | L5 | an act the session declines, made again | every mode | round 1, reader B B2 (round 1's own declines) |
 | L6 | a lesson's failed submission, made again: `submit` ends only a test, and logs each press | lesson | round 2, reader B B3 (1,000 presses, the item open) |
 | L7 | a guide's submission, made again: `submit` does not end a guide either | guide | round 3, reader A E3 (the game's runner bounds it: Done is enabled only once the walk is done, and its first press hands on) |
-| L8 | today's test offers show each commit's correctness: a wrong commit leaves its step offered and its dependents closed, and a right one closes its step, opens its dependents and narrows `alive`, which removes the other methods' steps | test | round 6, readers A B1 and B B1; round 7, reader A B1 (the `alive` channel); 4a (reviews 13 and 14). Closed by compiling theory 69 §4 |
+| L8 | today's test offers show each commit's correctness: a wrong commit leaves its step offered and its dependents closed, and a right one closes its step, opens its dependents and narrows `alive`, which removes the other methods' steps | test | round 6, readers A B1 and B B1; round 7, reader A B1 (the `alive` channel); 4a (reviews 13 and 14). The step and `alive` channels close by compiling theory 69 §4. The dependents' channel survives it through the ports' sorts on 31 items (m3; review 15 B2), legitimate under 69 §1 (4a) |
 
 ## 2. What the texts settle
 
@@ -161,7 +186,9 @@ must the session bound, so that every run in every mode is finite (note
      continues, while a test's ends the item. Each of these follows an act.
    - **Undo.** Whether undo is offered at a state is an act offered, not
      feedback after a move. So **lessons and tests take one undo
-     option.** A4's second exit: the row's text decides the framing.
+     option.** This is read from the decision's text, as the other
+     bullets are. It is not an exit of the ask construction, and no
+     construction runs for it.
    - **The guide.** The sentence names lessons and tests, not the guided
      walk, so it does not bind the guide. The guide takes its own option.
    - **The cap.** The sentence compares the acts the two modes offer at
@@ -283,28 +310,54 @@ therefore not idle in either mode.
   whose state at kept = budget failed ([m1](110-measurements/m1-test-cap-forms.ts) item 2, today's offers). That
   is the item at budget b + 1, under which a derived move with d₀ = b + 1
   is no longer forced (note 15 §7.9 item 4; gate G7). It is another item,
-  not a form of this one's cap. Excluded.
-- (iii), F2, ends failed every run that acts at kept = budget. On 169
-  items that includes runs at a passing state, where the item's success
-  within the budget (H_b) has already occurred and a test has shown the
-  player nothing (2.5). F2 records those runs as failures because of an
-  act after the success. The decision 2026-11-23 "Assessment is honest,
-  not gentle (and not harsh)": lessons and reviews "are scored on what
-  the player actually demonstrates", and here the player demonstrated a
-  success within the budget. Round 5 read F2 in a lesson this way, on a
-  right commit, and reviews 9 and 10 accepted the reading. Under 69 §4
-  the act after the success is wrong (item 2), but the verdict F2 gives
-  turns on the count alone, so the reading holds. Excluded.
+  not a form of this one's cap. Under 69 §4 the same run is offered
+  wherever the first step's template is open: its binding stays legal
+  after the wrong act, and the right response is another act at it.
+  Whether its end state passes then turns on what the grade reads beside
+  a wrong product, which 69 §4 item 3 leaves to the compiler; wherever it
+  passes, the exclusion reads as above (review 16 E7). Excluded.
+- (iii), F2, ends failed every run that acts at kept = budget. Note 15
+  §7.9 item 4 defines an item's success with its budget: "H_b the chance
+  the search and execution succeed by the deadline". So whether a run
+  succeeded is settled at kept ≤ `budget`, by the grade of its state
+  there, and nothing after the deadline enters it. That is how (iv) is
+  excluded below: grading the state after `budget` + 1 kept commits
+  scores another item's event. F2 scores "H_b, and no act at kept =
+  budget". On the 169 items of m2 a run can pass at kept = budget and
+  then act, and there F2 fails a run whose H_b has occurred. So F2
+  scores another event than the item's success, and it is excluded as
+  (iv) is. Two texts agree. A test "is graded at submit" on its state (69
+  §4 item 3), and `grade` is a function of the state (3e). On the 7 items
+  whose script is shorter than the budget, a test can pass below the cap
+  and act after it, and its verdict is then the grade of its state, while
+  under F2 the same act at the cap is decided by the count alone (review
+  16 E4). (Round 8 sourced this exclusion to the decision 2026-11-23
+  "Assessment is honest, not gentle (and not harsh)". Its text does not
+  say whether an act after the success is part of what is demonstrated,
+  review 15 B1, so it is not the source.) What the act at the cap would
+  set does not enter the exclusion: under F1 no act is made at kept =
+  budget, so 69 §4 item 3's open question there (does a second product
+  on a finished step's carrier replace the first or sit beside it?) does
+  not arise at the cap. Below the cap it arises under every form alike,
+  and the compiler's account of 69 settles it.
 - (i), F1, remains. Under F1 the run's verdict is the grade of its state
   at kept ≤ `budget`, which is the item's H_b event. F1 shows its reason
   on every state at kept = budget alike, passing or failing, so the
   reason shows nothing of correctness (4a). F1 withholds every offer at
-  kept = budget, which 69 §4 item 1 would otherwise make. It is not a
-  guard in 69 §1's sense ("a guard if computing it needs to know which
-  act is correct"): it needs only the count of kept commits and the
-  budget, and "the stopping rule is part of the task specification" (68
-  §1 item 1). 69 §4 item 1's offers are an item's offers before its
-  stopping rule ends them.
+  kept = budget, which 69 §4 item 1 would otherwise make. 69 §1 states both
+  halves of its test: "An offer set is legitimate if it can be computed
+  from the public display and the instrument conventions alone. It is a
+  guard if computing it needs to know which act is correct." F1 needs the
+  count of the player's own kept commits and the budget. `compile.ts` computes the budget from the traces (the
+  longest method's length), as it computes the layout from them, once,
+  when the item is compiled. In play it enters as a parameter of the task:
+  "the stopping rule is part of the task specification" (68 §1 item 1),
+  and note 44 item 1 prices "the published task protocol", with "the
+  success, failure and continuation branches of the stopping rule". So
+  F1's offers read a published number, not the traces, and F1 meets both
+  halves. (The game's runner does not show the budget today, review 16
+  E3; handed on in §4e.) 69 §4 item 1's offers are an item's offers before
+  its stopping rule ends them.
 
 So **a test takes F1**, and kept ≤ `budget` in a test. This carries over
 to today's offers: there, a commit at kept = budget is offered only on a
@@ -334,9 +387,9 @@ same right commit again through `accepts` (review 9 check item 1;
 review 10 check 1; both counts hold). F1 offers nothing at kept = 1, and
 the session refuses a commit it does not offer (rule 3), so these items
 take no commit past their budget either. A second right act at a done
-step is judged wrong under 69 §4 item 2 on a compiled item; on a
-hand-written item, which 69 does not govern, the same follows from note
-15 §7.16 rule 5 read on the routes the gates check (rule 8).
+step is judged wrong under 69 §4 item 2 on a compiled item. On a
+hand-written item, which 69 does not govern, the case cannot arise:
+its budget is 1 (rule 4) and nothing is offered at kept = 1.
 
 *The guided walk.* Every accepted commit is the directed one, and the
 walk offers nothing once done (3f), so the cap does not bind there.
@@ -406,38 +459,87 @@ refused tries. The laws used below turn on undos, so they stay inside it.
 **4a. The cap's form and the test's undo, jointly.** 68 §1 item 3 joins
 them ("enforced at commit time and undo does not reopen it"), so a
 test's options are pairs: a form with U1, U2 or U3 (U0 and U4 are
-excluded, 4c; note 105 R5 (c)). 3c excludes F2 in a test by the
-2026-11-23 decision, whatever the undo option, since its exclusion turns
-on runs that pass at kept = budget and does not use undo. So the pairs
-are F1 with each undo option, and they differ only in the undo option.
-What remains is whether any pair shows a commit's correctness before
-the verdict.
+infinite, 4c; note 105 R5 (c)). 3c excludes F2 in a test by note 15 §7.9
+item 4, whatever the undo option, since its exclusion turns on runs that
+pass at kept = budget and does not use undo. So the pairs are F1 with
+each undo option, and they differ only in the undo option. What remains
+is whether any pair shows a commit's correctness before the verdict.
 
 *The constraint the class carries.* Note 42 Q2 step 1: "Make any further
 teaching or corrective reveal after the verdict. Thus immediately before
 scoring, the new unit is either absent or fresh at $S_0$, and both
 classes persist through the remaining *unaided* attempts in this
 profile." The class, and the 0.028 certificate over it, hold for scored
-attempts that stay unaided until the verdict. A display before the
-verdict that depends on whether a commit was right tells the player that
-a commit was wrong. With any act that can follow it, a re-commit or an
-undo, the attempt is then aided: that is a corrective reveal before the
-verdict. So a pair is inside the class only if nothing the test shows
-before the verdict depends on whether a commit was right.
+attempts that stay unaided until the verdict. The verdict is the
+checker's: 69 §2 item 1 calls the traces "the checker's private
+knowledge", and 69 §4 item 2 makes them decide which act is correct.
+Note 42 Q2 step 2 declares the channel's g and s "for this interface", so
+what the interface does with the player's acts under its published
+conventions is part of the item the certificate covers. A reveal is
+what the session adds to that: a display that passes on what the
+checker found. So **a pair is inside the class if, given the acts the
+player made, nothing the test shows before the verdict depends on the
+checker's verdict.** (Round 8 worded it as depending "on whether a commit
+was right". Read literally, that fails under 69 §4 too, since the display
+shows the wrong product itself; review 16 E2.)
 
-*Under 69 §4 the offers reveal nothing.* Item 1 computes the offers from
-the display, and "No offer depends on the traces or on which method is
+*Under 69 §4 the condition holds.* Item 1 computes the offers from the
+display, and "No offer depends on the traces or on which method is
 alive". Item 3 has a wrong act set "the product it expresses … as a
 correct product would", and in a test "it stays: later acts may bind
-it". So after a commit the display holds a product whether the commit
-was right or wrong, and the offers are a function of that display and
-the laws. Theory 69 §1's test for a guard is the same condition read on
-the offers: an offer set "is a guard if computing it needs to know which
-act is correct". So 69 §4 itself closes every channel through the
-offers. F1's reason is shown on every state at kept = budget alike (3c),
-and undo is offered after right and wrong commits alike, so neither
-reveals. **Every pair (F1, U) is then inside the class**, and the joint
-choice reduces to the undo option, 4d.
+it". So the display is a function of the acts made, and the offers are a
+function of the display and the laws. 69 §1 says when such an offer set
+is legitimate: "An offer set is legitimate if it can be computed from the
+public display and the instrument conventions alone. It is a guard if
+computing it needs to know which act is correct." The laws are
+instrument conventions, "published before candidates" (note 15 §7.18
+rule 6: "one-drag templates (pick, drops, snap and rounding, displayed
+effects), field templates (language, editor, parse)"), and the ports'
+sorts come from a published signature (§7.10 item 3, "Keys come from a
+published signature. Give sorts, …"). So given the acts, nothing in the
+offers reads the checker's verdict. F1's reason is shown on every state
+at kept = budget alike (3c), and undo is offered after right and wrong
+commits alike. **Every pair (F1, U) is then inside the class**, and the
+joint choice reduces to the undo option, 4d. 69 §1's test and the class's
+condition are separate statements (review 15 B2); the first is what
+shows the second here, because what the offers read is the display and
+the published conventions, and the checker's verdict is in neither.
+
+*The sort channel (review 15 B2).* Legality reads values. Grade 4's
+`law_grammar` binds "one visible carrier per input port of the step
+type, each holding a value of the port's declared sort (productions.py
+PORTS, construct.fits on the values)". So a producing template whose
+language holds values of several sorts can leave a consuming step
+unoffered after a wrong value of another sort, while the right value
+opens it. Measured on all 179 compiled items
+([m3](110-measurements/m3-sort-channel.ts)): 183 (consumer, input) pairs,
+on 31 items, are fed by an answer-field, relation-field or equation-field
+product. On all 183 the right value fits the consumer's port, and a probe
+of another sort ("1/2", "apple" or "x=1") does not. So this part of L8's
+second channel survives 69 §4 on those 31 items. A product's parts are
+carriers too, and their number can depend on the value; m3 does not
+measure that. Under the condition above neither is a reveal. The
+consumer's closure is computed from the player's own value and the
+published sorts, and it does not read the checker's verdict: a wrong
+value of the port's sort opens the consumer as the right one does.
+
+*If that reading fails.* Suppose "corrective reveal" covers any display
+that depends on a commit's correctness through what the player typed,
+or the sorts are not shown to the player and so count as private. Then
+the sort channel is a reveal on those 31 items, and on them no pair is
+inside the class as stated. What it does to the undo comparison:
+- under U1 and U2, a player whose next step does not open can withdraw
+  the value and enter another;
+- under U3 they can enter another at the same binding where the field's
+  law allows a further act (the field templates pick their ports in any
+  state). Whether that act replaces the wrong product or sits beside it
+  is 69 §4 item 3's open question.
+
+So the channel acts under U1 and U2, and under U3 as far as 69 leaves
+re-entry open. It acts on the test leg only, which the objective does not
+reach (4d), so 4d's tie does not depend on it. It is a property of 69 §4's
+offers with grade 4's sorts, and the compiler's account of 69 carries it
+(handed on in §4e).
 
 *Today's offers reveal, through three channels (L8).* Until the compiler
 follows 69 §4, a test's offers show each commit's correctness:
@@ -455,8 +557,9 @@ follows 69 §4, a test's offers show each commit's correctness:
 
 These are the guards 69 §2 items 1, 2 and 4 found ("Withholding other
 methods' steps after a commit is a guard"; a wrong response "leaves
-nothing visible, so a later step cannot bind it"). They are closed by
-compiling 69 §4, not by a rule here. Round 7's rule 9 restated two of
+nothing visible, so a later step cannot bind it"). The first and third
+close by compiling 69 §4, and the second does except for the sort channel
+above. None is closed by a rule here. Round 7's rule 9 restated two of
 them on trace steps, which 69 §4 item 1 forbids as an offer rule (review
 14 B1), and missed the third (review 13 B1). It is withdrawn, with its
 (α) and (β) and the exclusion of (β) by rule 5.
@@ -481,8 +584,9 @@ them, and the guide its own (2.5).
   The finiteness paragraph after item 4: "Unrestricted pauses, retries
   within an item, or unbounded reading times cannot support a hard
   wall-clock guarantee." Q3's certificate needs every summand to bound
-  its execution. So U4 has U0's runs, and A4's second exit excludes it
-  with U0. No ask is built.
+  its execution. So U4 has U0's runs, and it is infinite with U0: the
+  draft `undo-lessons-tests` (A4) and the draft `undo-guide` (A4)
+  evaluate both as infinite.
 
 **4d. Each option against the declared class.**
 - **The guide.** The game runs two walks (`Card.tsx`). One is the worked
@@ -497,8 +601,10 @@ them, and the guide its own (2.5).
   record is named, so a law that makes the example's encoding depend on
   the walk's own record is not one the class declares. So in the class no law makes
   encoding depend on undo in either walk. The options then differ only in
-  time, and U3 is cheapest (note 44's U and H). **The guide takes U3**
-  (A4's second exit). If a source later gives the example's encoding a
+  time, and U3 is cheapest (note 44's U and H). **The guide takes U3.**
+  The construction's A4 exit "separated" is recorded by `ask.py` in
+  [`docs/ask-drafts/undo-guide.json`](../ask-drafts/undo-guide.json)
+  (A1–A4); the derivation decides, so no ask is built. If a source later gives the example's encoding a
   dependence on its own record, the worked example's leg reopens.
 - **Lesson and test together.**
   - *Lesson.* A wrong commit is refused and never kept (68), so an undo
@@ -556,26 +662,36 @@ them, and the guide its own (2.5).
     each unit's outcome as its recall, with no channel g and s. And it
     values a learned node's maintenance policy (note 41 eq. (3)), while a
     lesson's scored item decides a pass or a fail (note 42 Q2 step 3). So
-    the test leg stops at two inputs (A2): s and g as functions of the
+    the test leg would need two inputs: s and g as functions of the
     undo option, a learner quantity, and Q3's value for a scored item's
-    pass-or-fail decision, a computation on the planner.
+    pass-or-fail decision, a computation on the planner. Neither is
+    needed for the decision: the objective never reaches the test leg
+    (*Together*), so the construction takes no A2 stop for them.
   - *Together.* The options' worst case over both legs is the lesson's,
     "never held" for every option. Maximin and minimax regret tie every
     option, whatever the test leg's values, so the test leg is never
-    reached by the objective. This is A4's first exit (infinite or tie), as in 68 §4.
+    reached by the objective. This is A4's first exit (infinite or tie),
+    recorded by `ask.py` in
+    [`docs/ask-drafts/undo-lessons-tests.json`](../ask-drafts/undo-lessons-tests.json)
+    (A1–A4), as note 68 §4 recorded its own in `lesson-refusal-cap.json`.
+    The tool's A2 accounts for every unit of the governing rows and
+    quotes each constraint row.
 
 **4e. What is missing.** For the lesson leg, as 68 §4 named for N: a
 narrower declared range, with a stated source, for one learner quantity,
 namely how the practice item's encoding depends on whether the player
 may withdraw a right commit and switch method. With it, the lesson leg
-may stop tying. The test leg then needs two inputs:
+may stop tying, and the construction restarts at A1 with it (the
+draft's A4 exit). The test leg then needs two inputs:
 - how the channel's s and g depend on the undo option, a learner
   quantity (4d);
 - note 42 Q3's value for a scored item's pass-or-fail decision, a
   computation on the planner that `review.ts` does not yet make (4d).
 
 The learner quantities are research Claude does (CLAUDE.md rule 9), not
-asks. Until then undo in lessons and tests stays as it is (U0), and
+asks. Handed on: the compiler's account of 69 §4 carries the sort
+channel (4a), and the game's runner (`ItemRunner.tsx`) does not show the
+budget that F1 reads as a published parameter (3c). Until then undo in lessons and tests stays as it is (U0), and
 `durations.py` refuses every item, which is the right state under 2.1
 (note 67 §4).
 
@@ -600,12 +716,10 @@ asks. Until then undo in lessons and tests stays as it is (U0), and
 7. A guided walk offers no undo (U3, 4d): `cap.undo.guide = 0`.
 8. An act at a step already done is wrong. On a compiled item this is
    69 §4 item 2 (it is on no enabled step of an alive method). On the
-   game's stub and fallback items, which 69 does not govern, it is note
-   15 §7.16 rule 5 read on the routes the gates check (69 §4 item 5: "the
-   production-correct acts on every legal binding"): a second right act
-   at a done step is production-correct and matches no trace step, so an
-   item that judges it right fails the gate. Those items are to judge it
-   wrong (3c).
+   game's stub and fallback items, which 69 does not govern, the case
+   cannot arise: rules 3 and 4 offer nothing at kept = 1. (Round 9: the
+   clause that judged it there by a gate's route search is dropped, since
+   no trace or gate exists for those items; reviews 15 E2 and 16 E6.)
 9. (Withdrawn in round 8: L8 and the other channels through the offers
    are closed by compiling theory 69 §4, items 1 and 3, not by a rule
    here; 4a.)
@@ -617,13 +731,16 @@ their decision, note 67 §4 and `durations.py` (`2bd350ba`).
 
 **What would change it.** 3c rests on theory 69 §4 as the offer rule
 (and on grade 4's stored laws, which make an act legal at a passing
-state at kept = budget on 169 of 172 items), on 2.5 binding at states
-both modes reach, on 68 §1 item 3 (a test keeps every commit, and its
-cap is enforced at commit), on note 15 §7.9 item 4 (the budget is part
-of the item's success), and on reading the 2026-11-23 decision as
-excluding a verdict that fails a success within the budget for an act
-after it. 4a rests on reading note 42 Q2 step 1's "corrective reveal
-after the verdict" as forbidding any display before the verdict that
-depends on a commit's correctness, which 69 §4 meets. 3e rests on
+state at kept = budget on at least 169 of 172 items), on 2.5 binding at
+states both modes reach, on 68 §1 item 3 (a test keeps every commit, and
+its cap is enforced at commit), and on note 15 §7.9 item 4 (an item's
+success is its H_b event, settled at kept ≤ budget), which excludes F2
+and (iv) alike. F1 meets 69 §1 because the budget is a published
+parameter of the task (68 §1 item 1; note 44 item 1). 4a rests on
+reading note 42 Q2 step 1's "corrective reveal after the verdict" as a
+display that, given the player's acts, depends on the checker's verdict.
+The sort channel (m3, 31 items) is no reveal under that reading. If the
+reading fails, it is one on those items, under U1 and U2 and under U3
+as far as re-entry is open, and it reaches only the test leg. 3e rests on
 `grade` being a function of the state. The guide's U3 rests on the class
 naming only the first practice record as a dependence of encoding.
