@@ -13,9 +13,11 @@ The figures below are measured on every bank trace step whose selected template'
 `ports` (option-drop, number-board and every field), at record c4f4fbd5. The display at a step is
 the givens, the earlier steps' results on that trace, and the components of either that some step
 of the problem reads (§2 item 1). The binding's length is fixed at the trace step's own number of
-inputs, and the accepted bindings are those of the same trace's enabled steps of the type. §§2–3
-count every length the law allows and the enabled steps of every alive method, so the b below is a
-lower bound on §3's. The a is a lower bound too (one trace's enabled steps are a subset of the
+inputs, and the accepted bindings are those of the same trace's enabled steps of the type. At one
+length, (O′)'s groups are among (H)'s and (H)'s among (O)'s, and §3 counts (H) at every length the
+law allows and the enabled steps of every alive method, so the b of the "distinct carriers,
+ordered" row is a lower bound on §3's; the other rows count (O) or a quotient of it and bound
+nothing about (H). The a is a lower bound too (one trace's enabled steps are a subset of the
 alive methods'), so the "a < b" rows bound nothing in either direction; they show the order of the
 change, not its size (review 3 F2).
 
