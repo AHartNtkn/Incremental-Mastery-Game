@@ -107,7 +107,8 @@ or an option set serves, and only for those.
    A set decodes to a port function only by a rule that orders its carriers (note 102 res. §9.1).
    The decoders measured fail at the steps above (display order), at 34 types whose steps take
    same-sort carriers both ways (value order), and at 1,346 single-input-port steps (58 types) and
-   381 `*`-port steps (35 types) in reverse display order (review 10 F2). These are the decoders
+   381 `*`-port steps (35 types) in reverse display order (review 10 F2; `pick_orders.py` `rev_fixed`,
+   `rev_variadic`). These are the decoders
    tried, not every decoder that does not read the traces; one that read the traces is excluded by
    rule 1.
 

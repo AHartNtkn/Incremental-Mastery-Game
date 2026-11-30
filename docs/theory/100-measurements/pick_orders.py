@@ -16,6 +16,7 @@ Counted:
   inv_fixed_changes - of inv_fixed, the steps where the swapped assignment gives another result (or is
                      outside the production): no verified port symmetry identifies the two (note 102
                      res. §7), so a set pick fails there under either clause of 102 res. §10
+  rev_fixed, rev_variadic - as inv_fixed and inv_variadic, for a set decoded in reverse display order
   inv_variadic     - a variadic port's carriers are not in display order (a set within the variadic
                      port, decoded in display order, gives another list)
   value_up/value_down - two fixed ports of one sort take distinct values in increasing (decreasing)
@@ -97,6 +98,9 @@ for f in sorted(glob.glob('bank/*.json')):
                     c['repeat_cross'] = bool(set(fc) & set(vc))
                     c['inv_fixed'] = any(sorts[i] == sorts[j] and ins[i] != ins[j] and order[ins[i]] > order[ins[j]]
                                          for a, i in enumerate(fixed) for j in fixed[a + 1:])
+                    c['rev_fixed'] = any(sorts[i] == sorts[j] and ins[i] != ins[j] and order[ins[i]] < order[ins[j]]
+                                         for a, i in enumerate(fixed) for j in fixed[a + 1:])
+                    c['rev_variadic'] = any(order[vc[k]] < order[vc[k + 1]] for k in range(len(vc) - 1))
                     c['inv_variadic'] = any(order[vc[k]] > order[vc[k + 1]] for k in range(len(vc) - 1))
                     bad = [(i, j) for a, i in enumerate(fixed) for j in fixed[a + 1:]
                            if sorts[i] == sorts[j] and ins[i] != ins[j] and order[ins[i]] > order[ins[j]]]
