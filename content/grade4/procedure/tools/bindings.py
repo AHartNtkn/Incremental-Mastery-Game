@@ -3,8 +3,8 @@
 Not on the pipeline's path until note 100 passes review. A binding is a port function, counted as a
 class under the productions' declared port symmetries (note 100 §2 item 3; construct.port_symmetries).
 Which ordered reading is published is what note 104 proposes (in review; §§3-5: (H), every
-sort-respecting port function at single-input and bounded ports of a signature with no single-input and
-multi-input port of one sort, no law stated on one with both, and at `*` lists an undecided interim,
+sort-respecting port function at single-input and bounded ports of an unmixed signature (no two ports
+of one sort of which one takes a list), no law stated on a mixed one, and at `*` lists an undecided interim,
 distinct lists, while their size bound is researched), so count() names no default: its caller passes
 the reading. The wiring into translate.candidates is kept beside the project's patches
 (grade4/translate-bindings.patch). The display at a context is the givens, the route's earlier
@@ -161,9 +161,9 @@ def _partitions(items):
 # The ordered readings note 104 §1 names, as (cap on each carrier's uses at single-input ports, the
 # most carriers that may take two or more single-input ports, the run may repeat a carrier (a `*`
 # port; a bounded port), the most entries a `*` run may take: "sort" the display's carriers of its
-# sort, "all" of every sort). No reading is stated on a signature with a single-input and a
-# multi-input port of one sort, where the cross-reuse clause (note 104 §1) could arise: count() refuses
-# one, until a derivation decides the clause.
+# sort, "all" of every sort). No reading is stated on a mixed signature (two ports of one sort, one of
+# them taking a list), where the cross-reuse clause (note 104 §1) could arise: count() refuses one,
+# until a derivation decides the clause.
 LAWS = {
     "H2-1": (2, 1, (False, False), "sort"),
     "H2": (2, None, (False, False), "sort"),
@@ -185,8 +185,8 @@ def count(rule, sorts, syms=None, law=None):
     carrier per cycle of g. A cycle's carrier fills all its ports, so the cycles of each sort are
     assigned carriers by the set partitions of the cycles (a block per carrier; under a cap a block
     fills at most cap ports, and under "H2-1" at most one block fills two or more). No reading is stated
-    on a signature with a single-input and a multi-input port of one sort (note 104 §1), so count refuses
-    one, and the run's carriers are independent of the single-input ports' on every signature it counts.
+    on a mixed signature (two ports of one sort, one of them taking a list; note 104 §1), so count
+    refuses one, and the run's carriers are independent of every other port's on a signature it counts.
     A symmetric run counts its k-subsets, or k-multisets where it repeats."""
     if law is None:
         raise SystemExit("bindings: count needs the reading (note 104 publishes it; no default)")
@@ -203,13 +203,13 @@ def count(rule, sorts, syms=None, law=None):
         run_sym = "run" in gens
         G = _closure([tuple(g) for g in gens if g != "run"], len(toks))
         var = [i for i, tk in enumerate(toks) if tk[3] is None or tk[3] > 1]
+        if any(toks[i][0] == toks[j][0] for i in var for j in range(len(toks)) if j != i):
+            raise SystemExit(f"bindings: {rule} has a mixed signature (two ports of one sort, one of them taking a list); "
+                             "whether one carrier may be at both (the cross-reuse clause) is undecided, and no reading "
+                             "is stated there (note 104 §1)")
         if len(var) > 1:
             raise SystemExit(f"bindings: {rule} has a signature with two variadic ports; the count by sort is not written for it")
         fixed_at = [i for i in range(len(toks)) if i not in var]
-        if var and any(toks[i][0] == toks[var[0]][0] for i in fixed_at):
-            raise SystemExit(f"bindings: {rule} has a single-input and a multi-input port of one sort; whether the run may "
-                             "take a single-input port's carrier (the cross-reuse clause) is undecided, and no reading is "
-                             "stated there (note 104 §1)")
         if any(toks[i][2] != 1 or toks[i][3] != 1 for i in fixed_at):
             raise SystemExit(f"bindings: {rule} has an optional port; the count by sort is not written for it")
         rs = toks[var[0]][0] if var else None

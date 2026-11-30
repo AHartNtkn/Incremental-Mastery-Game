@@ -1,6 +1,6 @@
 # 104. What ranks the readings of an ordered pick
 
-**Status:** research (Claude, 2026-11-30); round 6.
+**Status:** research (Claude, 2026-11-30); round 7.
 
 **Earlier rounds and their reviews.**
 
@@ -11,7 +11,8 @@
 | 3 | reviews [5](../reviews/theory/104-ordered-pick-objective-review-5.md) and [6](../reviews/theory/104-ordered-pick-objective-review-6.md) | — |
 | 4 | reviews [7](../reviews/theory/104-ordered-pick-objective-review-7.md) and [8](../reviews/theory/104-ordered-pick-objective-review-8.md) | Rederived from the steps (note 103 R2's "rederiving the affected step"). Round 3 was patched |
 | 5 | reviews [9](../reviews/theory/104-ordered-pick-objective-review-9.md) and [10](../reviews/theory/104-ordered-pick-objective-review-10.md) | Patched: the texts reviews 7 and 8 name. Round 4 was rederived |
-| 6 (this round) | — | Rederived (note 103 R2): the step that settles the cross-reuse clause (§1's closing paragraph) is rederived from A4, and every statement of (H), the counter and the drafts follow from it. Round 5 was patched |
+| 6 | reviews [11](../reviews/theory/104-ordered-pick-objective-review-11.md) and [12](../reviews/theory/104-ordered-pick-objective-review-12.md) | Rederived (note 103 R2): the step that settles the cross-reuse clause. Round 5 was patched |
+| 7 (this round) | — | Patched: the texts reviews 11 and 12 name. Round 6 was rederived |
 
 **Each part is built by [`research-asks.md`](../research-asks.md) A1–A4 with `procedure/ask.py`.** The drafts are committed in `docs/ask-drafts/`.
 
@@ -34,7 +35,7 @@ So: which pick should grade 4 publish, and what decides it?
 
 ## 1. The options
 
-A binding is a port function from a type's input ports to the display's visible carriers, compared up to the production's declared port symmetries (note 100 §2 item 3). The readings differ in which port functions they make legal. n_s is the number of the display's carriers of the port's sort. A signature is **mixed** if it has a single-input port and a multi-input (bounded or `*`) port of one sort, and **unmixed** otherwise. Every ordered reading below is stated on unmixed signatures only, and no grade 4 signature is mixed; the closing paragraph of this section derives why no reading is stated on a mixed one.
+A binding is a port function from a type's input ports to the display's visible carriers, compared up to the production's declared port symmetries (note 100 §2 item 3). The readings differ in which port functions they make legal. n_s is the number of the display's carriers of the port's sort. A signature is **mixed** if it has two ports of one sort of which at least one takes a list (a bounded or `*` port), and **unmixed** otherwise. Every ordered reading below is stated on unmixed signatures only, and no grade 4 signature is mixed (0 of the 233 signatures of its productions; `counter_check.json`); the closing paragraph of this section derives why no reading is stated on a mixed one.
 
 | Reading | At single-input and bounded ports | At a `*` port |
 |---|---|---|
@@ -69,11 +70,11 @@ The ordered readings are nested: each contains the one above it. So |B| never sh
 
 Against (H): (H₂¹) and (H₂) are below at 18 types and 221 contexts, (H₃) at 9 and 145.
 
-**A clause grade 4 cannot use: no reading is stated on a mixed signature.** On a mixed signature a reading could let a multi-input port take a carrier bound at a single-input port (the cross-reuse clause), or forbid it. Derived by A4:
+**A clause grade 4 cannot use: no reading is stated on a mixed signature.** On a mixed signature a reading could let one carrier sit at two ports of one sort where one takes a list (the cross-reuse clause), or forbid it. Derived by A4:
 - The decision would be: on a mixed signature, include the clause or exclude it.
-- At the operating point the two options tie. No grade 4 signature is mixed (`counter_check.json`; review 7's check, part 1), and a binding is sort-respecting, so the clause adds and removes no legal binding at any display of any family (reviews 3 F1, 4 F2). At the simplest instance, `add.fact`, there is no multi-input port.
+- At the operating point the two options tie. No grade 4 signature is mixed (`counter_check.json`: 0 of 233), and a binding is sort-respecting, so the clause adds and removes no legal binding at any display of any family (reviews 3 F1, 4 F2). At the simplest instance, `add.fact`, there is no multi-input port.
 - Off the operating point the menus rule would rank inclusion higher (a strictly larger legal set at the same price, §4 steps 2–5), but A4 takes the exit where the game runs. So this is A4's first exit: the objective does not rank the clause on grade 4, and nothing here decides it.
-- So neither option is published. Every reading here, (H) included, is stated on unmixed signatures only. On a mixed signature the law is not stated, `bindings.count` refuses it under every reading (two made-up signatures in `counter_check.json`), and the record refuses the family (§6 step 5) until a derivation decides the clause. Neither the clause nor its exclusion reaches a later production without that derivation.
+- So neither option is published. Every reading here, (H) included, is stated on unmixed signatures only. On a mixed signature the law is not stated, `bindings.count` refuses it under every reading (three made-up signatures in `counter_check.json`: a single-input port with a `*` port, with a bounded port, and a `*` port with a bounded port, each pair of one sort), and the record refuses the family (§6 step 5) until a derivation decides the clause. Neither the clause nor its exclusion reaches a later production without that derivation.
 
 ## 2. Inputs (A2)
 
@@ -135,7 +136,7 @@ The fidelity objective separates them. At the simplest instance (`add.fact` with
 
 ## 4. Single-input and bounded ports: decided by the menus rule (A4's second exit)
 
-**Record (A1).** Decided: under an ordered pick, which port functions are legal at single-input and bounded multi-input ports. Options: (S), (H₂¹), (H₂), (H₃), (H⁻) and (H), at these ports. Status quo: (S), which is what runs; §3 separates it.
+**Record (A1).** Decided: under an ordered pick, which port functions are legal at single-input and bounded multi-input ports of an unmixed signature (none is stated on a mixed one, §1). Options: (S), (H₂¹), (H₂), (H₃), (H⁻) and (H), at these ports. Status quo: (S), which is what runs; §3 separates it.
 
 **Derivation.**
 0. **The simplest instance.** At `add.fact` (two single-input ports of one sort) every ordered option makes the same port functions legal, the same carrier at both ports included, so the options tie there. The exit is taken at the operating point, as A4 does.
@@ -159,7 +160,7 @@ The error model's "Use all eligible error slots" and the rubric's "Every plausib
 
 ## 5. `*` lists: a supremum no option attains, then a size bound with no source
 
-**Record (A1).** Decided: under an ordered pick, which lists are legal at a `*` port. Options: (S), (H), (H*_r), (H*), (H_D) and (O_L), at `*` ports. Status quo: (S), which is what runs; §3 separates it, so the comparison is among the ordered options.
+**Record (A1).** Decided: under an ordered pick, which lists are legal at a `*` port of an unmixed signature (none is stated on a mixed one, §1). Options: (S), (H), (H*_r), (H*), (H_D) and (O_L), at `*` ports. Status quo: (S), which is what runs; §3 separates it, so the comparison is among the ordered options.
 
 **Derivation.**
 - The price is the same under every option, as in §4 step 2.
@@ -184,11 +185,11 @@ So no ordered option attains the objective's supremum.
 
 **Restarted at A1: the size bound** (draft `pick-star-size-bound`: the tool stored A1 and refused A2).
 
-Decided: the size bound on a `*` port's menu. That is either rule 9's N, or a finite grammar of lists (a length or repetition limit) published under rule 6.
+Decided: the size bound on a `*` port's menu, on an unmixed signature. That is either rule 9's N, or a finite grammar of lists (a length or repetition limit) published under rule 6.
 
 | Option | |
 |---|---|
-| No declared bound | the interim below keeps running at `*` ports, with its own limits (distinct carriers, length ≤ n_s), which nothing sources (status quo) |
+| No declared bound | the interim below keeps running at `*` ports, with its own limits (distinct carriers, length ≤ n_s, on an unmixed signature), which nothing sources (status quo) |
 | A declared N | rule 9's bound |
 | A length limit | on `*` lists |
 | A repetition limit | within `*` lists |

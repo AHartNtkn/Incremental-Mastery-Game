@@ -10,8 +10,9 @@ closure, so a disagreement shows a `LAWS` entry that is not its words or a count
 Cases: every signature of a production in a `ports` type, at every display with 0 to 2 carriers of
 each of its sorts and one carrier of another sort (so that (H_D)'s reach is tried), and every `*` port
 at three carriers of its sort; frac.cmp_like with four number carriers; with and without symmetries.
-Also two made-up mixed signatures (a single-input and a multi-input port of one sort), where no reading
-is stated: the counter must refuse them under every reading.
+Also three made-up mixed signatures (two ports of one sort, one of them taking a list), where no
+reading is stated: the counter must refuse them under every reading. And the mixed signatures among
+all of grade 4's productions (none expected).
 """
 import sys, json, itertools, collections
 sys.path.insert(0, 'tools'); sys.path.insert(0, '.'); sys.path.insert(0, '../../../procedure')
@@ -111,14 +112,22 @@ for r, so in cases:
             n += 1
             if got != want:
                 bad.append([r, so, law, bool(sy), got, want])
+def mixed(sig):
+    toks = [K.parse_token(x) for x in sig]
+    return any(toks[i][0] == toks[j][0] for i in range(len(toks)) for j in range(len(toks))
+               if i != j and (toks[i][3] is None or toks[i][3] > 1))
+sigs_all = [(r, sig) for r, p in sorted(P.PRODUCTIONS.items()) for sig in p.get('ports') or []]
+grade4_mixed = [[r, sig] for r, sig in sigs_all if mixed(sig)]
 P.PRODUCTIONS["zz.mix_star"] = {"ports": [["number", "number*"]]}
 P.PRODUCTIONS["zz.mix_bounded"] = {"ports": [["word", "word{1,2}"]]}
+P.PRODUCTIONS["zz.mix_two_lists"] = {"ports": [["number*", "number{1,2}"]]}
 mix = {}
-for r, srt in [("zz.mix_star", "number"), ("zz.mix_bounded", "word")]:
+for r, srt in [("zz.mix_star", "number"), ("zz.mix_bounded", "word"), ("zz.mix_two_lists", "number")]:
     for law in WORDS:
         try:
             bad.append([r, law, "counted", B.count(r, {srt: 3}, None, law)])
         except SystemExit as e:
             mix.setdefault(r, set()).add(str(e))
 print(json.dumps({"rules": len(rules), "readings": sorted(WORDS) == sorted(B.LAWS), "comparisons": n,
+                  "grade4_signatures": len(sigs_all), "grade4_mixed_signatures": grade4_mixed,
                   "disagreements": bad, "mixed_signatures_refused": {r: sorted(v) for r, v in mix.items()}}, indent=1))
