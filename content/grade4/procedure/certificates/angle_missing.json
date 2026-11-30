@@ -492,6 +492,7 @@
  },
  "check_inputs": {},
  "chart": {
+  "keys": "instance",
   "given_rows": 3,
   "columns": 3,
   "rows": {
@@ -500,37 +501,49 @@
    "0|pv.add_ten|1": "regroup",
    "0|pv.all_zero|0": "working",
    "0|pv.all_zero|1": "answer",
+   "0|pv.all_zero|2": "answer",
+   "0|pv.all_zero|3": "answer",
    "0|pv.bring_down|0": "working",
    "0|pv.bring_down|1": "answer",
+   "0|pv.bring_down|2": "answer",
    "0|pv.ones|0": "answer",
    "0|sub.fact|0": "working",
    "0|sub.fact|1": "answer",
+   "0|sub.fact|2": "answer",
    "0|sub.self|0": "working",
+   "0|sub.self|1": "answer",
    "1|add.fact|0": "working",
    "1|add.fact|1": "working",
    "1|pv.add_ten|0": "regroup",
    "1|pv.add_ten|1": "regroup",
+   "1|pv.add_ten|2": "regroup",
    "1|pv.all_zero|0": "answer",
    "1|pv.bring_down|0": "working",
    "1|pv.bring_down|1": "answer",
+   "1|pv.bring_down|2": "answer",
    "1|pv.ones|0": "answer",
    "1|pv.tens|0": "carry",
    "1|sub.fact|0": "working",
    "1|sub.fact|1": "answer",
+   "1|sub.fact|2": "answer",
    "1|sub.lend|0": "regroup",
    "1|sub.lend|1": "regroup",
    "1|sub.self|0": "working",
    "1|sub.self|1": "answer",
+   "1|sub.self|2": "answer",
    "2|add.fact|0": "working",
    "2|add.fact|1": "answer",
    "2|copy|0": "working",
    "2|copy|1": "answer",
+   "2|copy|2": "answer",
    "2|pv.tens|0": "carry",
    "2|sub.fact|0": "working",
    "2|sub.fact|1": "answer",
+   "2|sub.fact|2": "answer",
    "2|sub.lend|0": "regroup",
    "2|sub.lend|1": "regroup",
-   "2|sub.self|0": "working"
+   "2|sub.self|0": "working",
+   "2|sub.self|1": "working"
   },
   "reads": {
    "0|add.fact|0": [
@@ -539,25 +552,37 @@
    ],
    "0|pv.add_ten|0": [
     0,
-    143719
+    135676
    ],
    "0|pv.add_ten|1": [
     0,
-    24894
+    32937
    ],
    "0|pv.all_zero|0": [
-    7736,
-    15273
+    6922,
+    14459
    ],
    "0|pv.all_zero|1": [
-    1566,
-    1566
+    814,
+    814
+   ],
+   "0|pv.all_zero|2": [
+    814,
+    814
+   ],
+   "0|pv.all_zero|3": [
+    752,
+    752
    ],
    "0|pv.bring_down|0": [
-    21262,
-    21878
+    13995,
+    14611
    ],
    "0|pv.bring_down|1": [
+    7267,
+    7267
+   ],
+   "0|pv.bring_down|2": [
     66,
     66
    ],
@@ -566,16 +591,24 @@
     33762
    ],
    "0|sub.fact|0": [
-    77853,
-    147309
+    8397,
+    77853
    ],
    "0|sub.fact|1": [
-    55042,
-    55042
+    69896,
+    69896
+   ],
+   "0|sub.fact|2": [
+    54602,
+    54602
    ],
    "0|sub.self|0": [
-    7901,
-    8462
+    7285,
+    7846
+   ],
+   "0|sub.self|1": [
+    616,
+    616
    ],
    "1|add.fact|0": [
     25592,
@@ -587,21 +620,29 @@
    ],
    "1|pv.add_ten|0": [
     0,
-    84573
+    65949
    ],
    "1|pv.add_ten|1": [
     0,
-    2223
+    20523
+   ],
+   "1|pv.add_ten|2": [
+    0,
+    324
    ],
    "1|pv.all_zero|0": [
     465,
     465
    ],
    "1|pv.bring_down|0": [
-    16483,
-    21259
+    12058,
+    16834
    ],
    "1|pv.bring_down|1": [
+    4425,
+    4425
+   ],
+   "1|pv.bring_down|2": [
     300,
     300
    ],
@@ -614,26 +655,34 @@
     33762
    ],
    "1|sub.fact|0": [
-    77805,
-    143069
+    12811,
+    78075
    ],
    "1|sub.fact|1": [
-    57047,
-    57047
+    71789,
+    71789
+   ],
+   "1|sub.fact|2": [
+    50252,
+    50252
    ],
    "1|sub.lend|0": [
     0,
-    143719
+    135676
    ],
    "1|sub.lend|1": [
     0,
-    24894
+    32937
    ],
    "1|sub.self|0": [
-    9177,
-    17307
+    4536,
+    12666
    ],
    "1|sub.self|1": [
+    4641,
+    4641
+   ],
+   "1|sub.self|2": [
     135,
     135
    ],
@@ -646,47 +695,59 @@
     3774
    ],
    "2|copy|0": [
-    48496,
-    85894
+    22214,
+    59612
    ],
    "2|copy|1": [
-    10128,
-    10128
+    29606,
+    29606
+   ],
+   "2|copy|2": [
+    6804,
+    6804
    ],
    "2|pv.tens|0": [
     0,
     33459
    ],
    "2|sub.fact|0": [
-    35667,
-    61588
+    14606,
+    40527
    ],
    "2|sub.fact|1": [
+    21061,
+    21061
+   ],
+   "2|sub.fact|2": [
     1891,
     1891
    ],
    "2|sub.lend|0": [
     0,
-    84573
+    67857
    ],
    "2|sub.lend|1": [
     0,
-    2223
+    18939
    ],
    "2|sub.self|0": [
     0,
-    62577
+    37596
+   ],
+   "2|sub.self|1": [
+    0,
+    24981
    ]
   },
   "cells": {
-   "0|answer": 1,
+   "0|answer": 2,
    "0|regroup": 2,
    "0|working": 2,
-   "1|answer": 1,
+   "1|answer": 2,
    "1|carry": 1,
    "1|regroup": 4,
    "1|working": 3,
-   "2|answer": 1,
+   "2|answer": 2,
    "2|carry": 1,
    "2|regroup": 2,
    "2|working": 2
@@ -721,6 +782,6 @@
   },
   "differ": []
  },
- "seconds": 26.7,
- "inputs_digest": "7830336ce92afa7ec444368c787eca825ff77e7adaf9030e2a6675224c35036f"
+ "seconds": 39.9,
+ "inputs_digest": "1cb99a2d2533d871836e59048c2ed3433c6d01f972dcdd996e8c0f776034e80d"
 }
