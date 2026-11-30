@@ -1,0 +1,56 @@
+import { describe, expect, it } from "vitest";
+import { normalize, type TownFile } from "./schema";
+import { townOf, TOWN_SCHEMA } from "./town";
+import { assemble } from "./package";
+import { STUB, STUB_MODULE } from "./stub";
+
+const nodes = normalize(STUB);
+const file = (plots: TownFile["plots"], extra: Partial<TownFile> = {}): TownFile => ({ schema: TOWN_SCHEMA, subject: "stub", plots, ...extra });
+
+describe("the town is read from the town file (decision 2026-11-23 'Fixed, authored town layout')", () => {
+  it("draws the stub from its authored town file: every node placed there, none on the stopgap", () => {
+    const t = townOf(nodes, STUB.town);
+    expect(t.unplaced).toEqual([]);
+    for (const n of nodes) expect(t.plots[n.id]).toMatchObject(STUB.town!.plots![n.id]);
+    expect(t.hall).toEqual(STUB.town!.hall);
+    expect(t.wonder).toEqual(STUB.town!.wonder);
+    expect(t.flourishes).toEqual(STUB.town!.flourishes);
+  });
+  it("puts an authored plot, hall, wonder and look exactly where the file says", () => {
+    const t = townOf(nodes, file({ [nodes[0].id]: { x: 500, y: -40, shape: 2, hue: 120 } }, { hall: { x: 10, y: 20 }, wonder: { x: -300, y: 0 } }));
+    expect(t.plots[nodes[0].id]).toEqual({ x: 500, y: -40, shape: 2, hue: 120 });
+    expect(t.hall).toEqual({ x: 10, y: 20 });
+    expect(t.wonder).toEqual({ x: -300, y: 0 });
+  });
+  it("places what the file leaves out on the stopgap spiral, outside every authored plot", () => {
+    const placed = { [nodes[0].id]: { x: 200, y: 0 }, [nodes[1].id]: { x: -150, y: 90 } };
+    const t = townOf(nodes, file(placed));
+    expect(t.unplaced.sort()).toEqual(nodes.slice(2).map((n) => n.id).sort());
+    const reach = Math.max(...Object.values(placed).map((p) => Math.hypot(p.x, p.y / 0.72)));
+    for (const id of t.unplaced) expect(Math.hypot(t.plots[id].x, t.plots[id].y / 0.72)).toBeGreaterThan(reach);
+  });
+  it("with no town file, places every node on the stopgap and has no flourishes", () => {
+    const t = townOf(nodes);
+    expect(t.unplaced.length).toBe(nodes.length);
+    expect(t.flourishes).toEqual([]);
+  });
+  it("refuses a plot for a node the DAG does not have, and another schema", () => {
+    expect(() => townOf(nodes, file({ nowhere: { x: 0, y: 0 } }))).toThrow(/not a node/);
+    expect(() => townOf(nodes, { ...file({}), schema: "other/1" })).toThrow(/schema/);
+  });
+});
+
+describe("a subject's package is assembled from data alone", () => {
+  it("takes a town and a schedule only when they are this subject's", () => {
+    const other = { ...STUB.schedule!, subject: "elsewhere" };
+    const { pkg, notes } = assemble("stub", STUB.dag, STUB_MODULE, { ...STUB.town!, subject: "elsewhere" }, other);
+    expect(pkg.town).toBeUndefined();
+    expect(pkg.schedule).toBeUndefined();
+    expect(notes.join(" ")).toMatch(/No town is authored/);
+    expect(notes.join(" ")).toMatch(/No coin schedule/);
+  });
+  it("says how many buildings the town file does not place yet", () => {
+    const { notes } = assemble("stub", STUB.dag, STUB_MODULE, file({ [nodes[0].id]: { x: 0, y: 300 } }), STUB.schedule as never);
+    expect(notes.join(" ")).toContain(`${nodes.length - 1} of ${nodes.length} buildings`);
+  });
+});

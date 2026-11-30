@@ -13,7 +13,7 @@ import { countdown } from "./clock";
 export const coins = (x: number) => `${(Math.round(x) || 0).toLocaleString()} 🪙`;
 export const KNOWLEDGE = "📚";
 
-/** The content's line of levels (`flourishes` in the DAG file): level 1 opens the workshop (the first entry);
+/** The content's line of levels (`flourishes` in the town file, game/content/<subject>/town.json): level 1 opens the workshop (the first entry);
  *  every later level is one flourish, picked by the player in any order. Set when a content package loads. */
 let FLOURISHES: Flourish[] = [];
 export const setFlourishes = (f: Flourish[]) => { FLOURISHES = f; };

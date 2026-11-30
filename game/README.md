@@ -3,8 +3,11 @@
 A browser prototype of the incremental mastery game: a town whose buildings
 are the skill DAG's lessons, an inspiration economy funded by study, research
 bars as review timers, and the derived day planner deciding what is on offer.
-It reads its content from a DAG file and item modules; nothing about the
-subject is hard-coded.
+It reads its content from data: a subject's DAG file and item modules, its
+town file (`game/content/<subject>/town.json`: layout, looks, flourishes) and
+the coin schedule the game pipeline builds for it
+(`game/content/<subject>/coin-schedule.json`). Nothing about a subject is
+hard-coded; the stub is a subject like any other, in `game/content/stub/`.
 
 ```
 npm install
@@ -104,10 +107,18 @@ layout order, opening once the slots it reads are filled); an item with no view 
 
 These fill gaps no decision covers yet. None is settled design.
 
-1. **One building per DAG node**, on a fixed spiral around the town hall
-   ordered by depth, so the layout is the same for every player. Only
-   buildings and plots with work on them are drawn. Topics are colours, not
-   districts, for now. Placeholder art.
+1. **One building per DAG node.** The town is data: each subject's
+   `game/content/<subject>/town.json` (decision 2026-11-30 "The town is a
+   content file per subject, and the coin stages run for every subject with
+   a DAG") places the hall, the wonder and every plot, gives each building
+   its look, and lists the flourishes and where they sit. It is the
+   authored layout of decision 2026-11-23; the stub's is seeded from the
+   stopgap below, placeholder art. The stopgap, for whatever a town file
+   leaves out: a fixed spiral around the town hall ordered by depth,
+   outside every authored plot, with looks hashed from the topic
+   (`src/content/town.ts`); the game says how many buildings stand on it.
+   Only buildings and plots with work on them are drawn. Topics are
+   colours, not districts, for now.
 2. **Rate** = 10 × (1 + Σ over learned units of log(1 + I)), I the unit's
    stability (its full interval at the 90% target, as prototype-blockers
    asks). The 1 is a town hall so a new town earns; the 10 is display scale.

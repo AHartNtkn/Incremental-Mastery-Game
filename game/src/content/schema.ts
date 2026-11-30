@@ -51,12 +51,32 @@ export type DagFile = {
   nodes: DagNode[];
   items?: Record<string, DagItem>;
   capstone?: unknown;
-  /** Each building's line of levels, authored with the content (note 88 §4b): level 1 opens the workshop (the
-   *  first entry), every later level is one flourish the player picks in any order. ℓ_max is its length. */
-  flourishes?: Flourish[];
 };
 
 export type Flourish = { icon: string; name: string };
+export type Point = { x: number; y: number };
+
+/** A building's look: one of the house shapes, and the hue of its walls and roof. */
+export type Look = { shape: number; hue: number };
+
+/** The town file "mastery-town/1": game/content/<subject>/town.json, authored for one subject's DAG (decision
+ *  2026-11-23 "Fixed, authored town layout"; decision 2026-11-24 "Prototype scope": a separate adapter maps the
+ *  content onto the game). It is a chosen input, the town's art, never derived from learner data. Every field is
+ *  optional: what it leaves out is placed by the stopgap of game/README.md choice 1 (game/src/content/town.ts). */
+export type TownFile = {
+  schema: string;
+  subject: string;
+  /** Where the town hall and the wonder stand. */
+  hall?: Point;
+  wonder?: Point;
+  /** Each node's plot, keyed by node id: where it stands and how its building looks. */
+  plots?: Record<string, Point & Partial<Look>>;
+  /** Each building's line of levels (note 88 §4b): level 1 opens the workshop (the first entry), every later
+   *  level is one flourish the player picks in any order. ℓ_max is its length. */
+  flourishes?: Flourish[];
+  /** Where the flourishes sit around a house, in the order they are bought. */
+  flourishSpots?: Point[];
+};
 
 /** What the game needs from a content package. */
 export type ContentPackage = {
@@ -67,6 +87,8 @@ export type ContentPackage = {
    *  coinSchedule on the reference path and ℓ_max = flourishes.length). Absent until it is built; then only
    *  workshop openings are offered. */
   schedule?: CoinSchedule;
+  /** The subject's town file (game/content/<subject>/town.json), if one is authored. */
+  town?: TownFile;
   /** Plain-text rendering of an item's state, for the generic view. */
   show?: (itemId: string, s: any) => string;
   /** Placeholder items for DAG items whose module hasn't landed (content/fallback.ts). */
