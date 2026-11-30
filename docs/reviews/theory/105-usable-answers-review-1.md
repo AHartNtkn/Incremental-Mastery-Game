@@ -5,8 +5,8 @@
   C2)"). Generalist reading (note 97, GG). Numbered 1, the first review of note 105 (reviews are
   numbered per note; reader A takes the odd number). Reader B of this round, working in parallel,
   takes 2.
-- **Not read:** reader B's review. None was on main when I started or when I recorded this
-  (`origin/main` at `a65a04e`).
+- **Not read:** reader B's review. None was on main when I started or when I wrote this
+  (`origin/main` at `a65a04e`). It landed while I committed; I recorded mine without reading it.
 - **Reviewed:** [note 105](../../theory/105-usable-answers-resolution.md) at `95931b49` (unchanged at
   `a65a04e`).
 - **Checked against:**
