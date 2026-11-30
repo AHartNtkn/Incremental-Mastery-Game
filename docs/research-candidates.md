@@ -1,0 +1,201 @@
+# Research candidates: where "perfect" is not yet defined
+
+A standing backlog, kept by the thread "Find ambitious research questions"
+(Anthony, 2026-11-30 22:46 UTC: always search for ambitious, well-defined
+mathematical questions whose answers would remove ambiguity in any part of
+the project, not only questions a stuck decision needs). Each entry names a
+place where the game or the pipeline runs a heuristic, a convention, an
+interim or an unsourced parameter, and the mathematical question whose
+answer would say what optimal means there.
+
+This file is a list of candidates, not asks. A candidate becomes an ask
+only by the construction of [`research-asks.md`](research-asks.md) (A1 to
+A9, `procedure/ask.py`) and the review of [`workflow.md`](workflow.md) V5.
+The heuristic in force is the ask's status quo (A1), and "the rule the
+model makes optimal" is the option it is compared with. A candidate whose
+A4 derivation settles it becomes Claude's research note instead; one whose
+inputs are not sourced goes to the organiser first (workflow.md Q2).
+
+Ranked by how much ambiguity the answer removes (how many decisions and
+how much of the game it fixes) times how tractable it is.
+
+| Rank | Candidate | Heuristic in force | State |
+|---|---|---|---|
+| 1 | Planning with an unknown daily budget | budget = mean study time of the last 7 days, at least 15 min | to build |
+| 2 | Scheduling under a misspecified memory law | FSRS-4.5 default weights, fitted to Anki flashcards | to build |
+| 3 | The objective where some lesson does not fit | δ = 1/180, and a Math Academy-style continuation outside the certified regimes | to build |
+| 4 | Credit assignment from a composite item | the blame rule, a stand-in for note 25 C7's joint update | to build |
+| 5 | Undo, retries and the move cap as test design | no undo (interim U3), three tries a site (note 68) | to build |
+| 6 | Pacing guarantees that cannot be gamed | frequency metrics of notes 11 to 13 | to build |
+| 7 | Error of the planner's computational limits | 7 candidates, 10-day 8-sample rollouts, uncertified leaf grid | to build |
+| 8 | The price of the hard wall-clock guarantee | every task charged at its worst case U | to build |
+| 9 | Coin schedule: the balance objective's tail | rules S, B′, M″; tail open (note 88 §4a) | to build |
+| 10 | The grain of a unit | P's atoms from the traces; one new unit per lesson | to build |
+
+## 1. Planning with an unknown daily budget
+
+**Where.** `game/README.md` choice 5: "The day's budget is the mean study
+time of the last RECENT_DAYS = 7 days with any study, and at least
+TUNING.standardDayMin = 15 minutes (prototype-blockers 3)."
+
+**Model.** The game's MDP: capped component FSRS memory (the code's law),
+the planner's lesson and review actions, standard durations from
+`procedure/durations.py`. The budget B_t of day t is not a constant: it is
+revealed by play. Every certificate the planner uses is stated at a fixed
+budget (note 49's hold regime, note 75's regime L, B_lesson).
+
+**Question.** For the objective of note 46 (gain, then bias), what is the
+optimal policy when the day's budget is unknown when the day is planned,
+and B_t ranges over a declared set? Is there a policy whose worst case over
+budget sequences in that set loses at most a stated amount of gain against
+the policy that knows the sequence (competitive ratio), and how far from
+it is the planner fed the 7-day mean?
+
+**Known.** At a known fixed budget: notes 48, 49, 75 give certified rules
+per regime. Nothing is known about varying budgets. The regimes are
+separated by budget thresholds, so a budget that crosses B_lesson or the
+hold budget from day to day switches the planner between regimes.
+
+**Why it matters.** Every review date and lesson count is computed from B.
+The 7-day mean is the one input every day's plan depends on, and it has no
+derivation. Inputs to source first: the budget set (a sourced range, as
+note 46 R3 allows: a minimax over a declared range).
+
+## 2. Scheduling under a misspecified memory law
+
+**Where.** `game/src/core/constants.generated.ts`: "FSRS-4.5 default
+weights of the component memory model the scheduler plans over". Note 10's
+caveat: "FSRS weights are fitted to Anki flashcards, not math procedures
+... Model misspecification is the next thing to test, since it is where
+planners usually lose to robust rules."
+
+**Model.** The same MDP, with the true law's parameters θ in a declared set
+Θ around the planned-with θ₀. Nothing may be fitted to learners (note 46
+R3); a minimax over a declared range is admissible.
+
+**Question.** Over Θ, what is the minimax regret (gain, then bias) of the
+planner that plans with θ₀, and of the minimax-regret policy? Does a
+policy that plans with some θ* ≠ θ₀ (or with a robust target) lower the
+worst-case regret by more than the free guarantee? Which parameters of
+FSRS does the decision depend on at all (a sensitivity order)?
+
+**Known.** Note 41: with the true model, the planner is optimal; a
+misspecified one can only lose in expectation. Note 10: simulation used the
+true model. Nothing bounds the loss.
+
+**Why it matters.** It is the one place where the whole scheduler rests on
+numbers from outside the project. Input to source first: Θ.
+
+## 3. The objective where some lesson does not fit
+
+**Where.** `game/README.md` choice 5: below B_lesson the planner "scores
+discounted daily integrals with the terminal value from theory/41 §3, and
+the discount δ = 1/180 remains provisional there only"; outside the
+certified regimes "the multi-node planner uses its Math Academy-style
+continuation" with MA_TARGET = 0.9, 0.8, 0.95 and MA_MIN_READINESS = 0.45.
+
+**Question.** In that regime, do gain-optimal policies exist with finite
+bias (as note 49 showed from empty above it), and does a Blackwell-optimal
+policy exist? On the named instances, what is the gain and bias loss of the
+δ = 1/180 planner and of the MA continuation against it?
+
+**Known.** Note 46 settled the objective's form (gain, then bias); notes
+48, 49, 75 settled it in the other regimes. Draft `regime-l-terminal-value`
+is related.
+
+**Why it matters.** It removes the last provisional constant from the
+scheduler, and the four MA constants with it.
+
+## 4. Credit assignment from a composite item
+
+**Where.** `game/README.md` choice 7 (blame): "A stand-in for the joint
+per-unit update of theory/25 (an engine question)." Note 25 C7: "Infer the
+units jointly from the tree. Depth and compact share alone allow losses
+ranging from zero to nearly the planner's entire reward span."
+
+**Model.** Note 25's availability model (one bit per unit per attempt,
+P(Z_u = 1 | R) = R_u, verdicts conjunctive), and the game's FSRS update,
+which takes one grade per unit.
+
+**Question.** FSRS updates on a grade, not a posterior. Which map from the
+observed tree to per-unit updates minimises the planner's loss (gain, then
+bias) against the update a full posterior would give? What is the blame
+rule's worst-case loss on the named items?
+
+**Why it matters.** Every scored item's outcome reaches the memory through
+this rule. It is a stand-in by the README's own words.
+
+## 5. Undo, retries and the move cap as test design
+
+**Where.** Decision 2026-11-30 "Interim item bounds while note 110 is
+open": no undo in lessons and tests is "U3, one member of 110 4d's unranked
+class, placed without a source". Note 68: three tries at each commit site.
+
+**Why it is unranked now.** The game's memory law makes one update per unit
+per lesson; nothing within an item changes what is learned. So undo and
+retries change only time and evidence, and an objective over learning alone
+ties them. That is why 110's class has no ranking.
+
+**Question.** Give them the objective the model does have: the information
+an item gives the planner about each unit's availability bit (note 25's
+expected information, or the planner's value of information) per minute of
+standard duration, under a slip and guess model with sourced s and g
+(rule 11's e = 1 − s − g). Which undo and retry rules maximise it under the
+hard time bound (note 44 item 4)? Does undo lose information about slips?
+
+**Why it matters.** It turns three interims (undo in lessons, undo in
+tests, the per-site cap) into derived rules.
+
+## 6. Pacing guarantees that cannot be gamed
+
+**Where.** Note 14, "Still open": "A version of the pacing problem whose
+metrics can't be gamed: bounded waits per session instead of frequencies,
+and a choice-based definition of 'money that matters' in place of the
+arrival-wallet test."
+
+**Question.** Under the harvest, cap and freed-share design, what is the
+Pareto frontier between the worst wait per session and the worst idle
+money per session, with "money matters" defined by the choices it forces
+(the player can afford the offer and not one more, note 47)?
+
+**Known.** Notes 12, 13: the frequency version's obstructions (the 38%
+burst bound) and the refund fix.
+
+## 7. Error of the planner's computational limits
+
+**Where.** Choice 5: at most seven candidates, ten-day eight-sample
+rollouts; regime L's leaf grid and truncation "are computational limits
+with no certified error (note 75 §5)".
+
+**Question.** A bound on the gain and bias loss from each limit at the
+operating point, so the limits can be set by the loss they allow.
+
+## 8. The price of the hard wall-clock guarantee
+
+**Where.** Choice 10 and decision "Durations price each mode as the engine
+runs it": every task is charged at its worst-case U.
+
+**Question.** With the day replanned as tasks finish, how much gain does
+charging U lose against any policy that meets the same guarantee?
+
+## 9. Coin schedule: the balance objective's tail
+
+**Where.** Note 88 §4a: the tail's length if content makes the rules
+infeasible is open.
+
+## 10. The grain of a unit
+
+**Where.** P §7.3 and "one new unit per lesson".
+
+**Question.** Under the component memory model, when does merging two
+units that always occur together, or splitting one, change the optimal
+objective value? A grain that the model makes optimal.
+
+**Tractability.** Low; the decision that the DAG comes from content
+analysis stands either way.
+
+## Not research
+
+Real-box certificates (drafts `real-box-certificates-5` to `-8`) stop at A2
+on `proof_reach` and `float_bound`, which are the organiser's to source
+(workflow.md Q2), not mathematics.
