@@ -176,9 +176,10 @@ children per defect fix free of side fixes' children.
 
 - The side-claim and citation classes are one judge's (W9).
 - The two-kind rates rest on two long series (98 and 101) and a pooled
-  set. A1 against A0 turns on s, which M15 measures.
+  set. Note 100 (two rounds, then parked) is too short to inform them.
+  A1 against A0 turns on s, which M15 measures.
 - Under R3 the author classes each item at fix time. A defect fix
   misclassed as side would inflate s, which errs toward reopening A1
   (review 10).
 - At about one side item per answered round, M15's 600 side fixes take
-  several hundred rounds (review 10). Until then A0 stands. Note 100 (two rounds, then parked) is too short to inform them.
+  several hundred rounds (review 10). Until then A0 stands.
