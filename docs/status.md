@@ -27,9 +27,9 @@ Tools (procedure/owners.json):
 - `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-review-3.md).
 - `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/durations-review-2.md).
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-constants`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-constants-review-14.md): ['game/pipeline.json', 'game/tools/coin_schedule.ts'].
-- `reference-path`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/reference-path-review-3.md): ['game/tools/reference_path.test.ts', 'game/tools/reference_path.ts', 'game/tools/subjects.ts'].
-- `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-14.md): ['game/src/ui/App.tsx', 'game/src/ui/CoinShop.tsx', 'game/src/ui/ItemRunner.tsx'].
-- `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-20.md): ['game/src/content/coin-schedule.generated.json', 'game/src/content/fallback.ts', 'game/src/content/load.test.ts'].
+- `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `reference-path`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `game-ui`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `game`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/game-review-21.md).
 
 <!-- status:end -->
