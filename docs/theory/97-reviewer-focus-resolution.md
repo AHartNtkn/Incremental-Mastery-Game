@@ -20,9 +20,9 @@ as used by `pipeline.py review`), and measurement M10.
 **Options.** The kinds of defect are M5's (`m5.py`). Theory's defects
 fall in two groups of about equal weight:
 - group A, what the note derives: derivation 86, count 11, unconstructed
-  4 (101 of the 159 theory defects);
+  4 (101 of the 160 theory defects);
 - group B, what the note rests on and says: unsourced 21, misread-rule
-  15, false-text 12, two-versions 8, and 2 others (58).
+  15, false-text 12, two-versions 8, and 3 others (59).
 
 The options for the pair are:
 - **GG (status quo).** Two generalists, each checking everything on the
