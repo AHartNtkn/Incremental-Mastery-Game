@@ -129,7 +129,26 @@
   {
    "id": "translate",
    "governs": "note 15 §7.18 rules 10-14; note 83; content/euclid-book1/TRANSLATE.md §§3-4",
-   "note": "Part 2, the record: layouts, support certificates (note 83 and sweep.json), the joint selection. No tool yet; `tools/translate.py --preview <family> <dir>` builds one family's record for a look.",
+   "note": "Part 2, the record (tools/record.py): the joint selection over the types stage's candidates (construct.select), each family's layout, the refused types and families with their lost mass (rule 7(d)), and the commits the kit reads. Supports are outstanding until each family's cell proofs exist (TRANSLATE.md §4); `tools/record.py --preview <family> <dir>` builds one family's record for a look.",
+   "run": [
+    [
+     "python3",
+     "tools/record.py"
+    ]
+   ],
+   "inputs": [
+    "translation_types.json",
+    "domain/families.json",
+    "domain/items.csv",
+    "anchor_families.json",
+    "bank/*.json",
+    "productions.py",
+    "tools/trace.py",
+    "tools/menus.py",
+    "tools/translate.py",
+    "tools/record.py",
+    "/procedure/construct.py"
+   ],
    "outputs": [
     "translation.json"
    ]

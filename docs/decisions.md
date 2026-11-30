@@ -3312,3 +3312,15 @@ objective has a source.
 **Governs:** interfaces/src/engine/compile.ts; content/grade4/procedure/tools/chart.py; note 79 §2.2; note 78 §2
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/chart.test.ts`, `interfaces/scripts/compile_items.ts`
+
+## 2026-11-30. Book I record stage: tools/record.py writes translation.json, with supports outstanding until cell proofs exist
+
+**Who:** the book1-translate builder (thread: Build teaching interfaces for each skill), on the coordinator's 2026-11-30 ask to resume the record stage
+
+**What.** content/euclid-book1/procedure/pipeline.json gives stage translate a tool, tools/record.py. It reads translation_types.json and makes the joint selection with construct.select over the feasible candidates (free commits beside e, note 91). It refuses each type with no feasible candidate, and each family using one, with lost mass (decision "A family refused under rule 7(d) is a reported obstruction"). It records one layout per family (the figure layout, TRANSLATE.md §1) and the commits the kit reads (TRANSLATE.md §5). Written anchors are enumerated over their one instance. Every sampled family's support is recorded as outstanding, an uncovered obligation that check.py --stage translate names, until its cell proofs over the real ranges exist (resolution of problem 38 §6).
+
+**Why.** W3: the stage had no tool (tool review F6). Grade 4's record is its own tool for the same reason (decision 2026-11-30 "Grade 4's record is its own tool"). The item compiler needs the record to compile and gate the families that are not refused. Certification is a separate obligation, and recording it as outstanding states it without passing it.
+
+**Governs:** content/euclid-book1/procedure/pipeline.json stage translate; content/euclid-book1/procedure/tools/record.py
+
+**Licenses:** `content/euclid-book1/procedure/pipeline.json`
