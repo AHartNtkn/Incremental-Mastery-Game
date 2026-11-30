@@ -3592,7 +3592,7 @@ Residual (W9): an environment failure the signs above do not name is still recor
 
 **Why.** Measured (W1): on 2026-11-30 this thread's last four pushes through push.py each stopped on a docs/decisions.md conflict in which both sides had only added an entry at the end (decide.py appends), each one resolved by hand by keeping both. The coordinator asked for the union to be automatic when both sides only appended.
 
-Residual (W9): two entries with the same heading appended on both sides are both kept; verify's decision checks see the duplicate at the next commit.
+Residual (W9): two entries with the same heading appended on both sides are both kept, and nothing refuses the duplicate heading; a reader sees two entries of one name.
 
 **Governs:** procedure/push.py
 
