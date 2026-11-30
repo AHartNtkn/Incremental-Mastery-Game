@@ -7,7 +7,7 @@ review of note 98 before recording this one. It is numbered 2 so that it
 does not take the first reader's number.
 **Reviewed:** [note 98](../../theory/98-ranking-degenerate-contexts-resolution.md) at `e423a318`, against
 [note 78](../../theory/78-gesture-time-in-template-selection-resolution.md) §§6–7 and rules 4–5,
-[note 91](../../theory/91-free-commits-resolution.md), `procedure/construct.py` (the joint selection),
+[note 91](../../theory/91-free-commits-carry-no-evidence-resolution.md), `procedure/construct.py` (the joint selection),
 `content/grade4/procedure/tools/translate.py`, `productions.py`, and the
 record `translation.json` (at `e423a318` and at `effa5120`, which leaves
 the four rows below unchanged).
