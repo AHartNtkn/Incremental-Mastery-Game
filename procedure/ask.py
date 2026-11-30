@@ -7,7 +7,7 @@ note 105 R1-R5, R7, R8).
     python3 procedure/ask.py set <slug> A<n> <file.json> # store step n's artefact (refused if it does not parse)
     python3 procedure/ask.py stop <slug> A<n> --because '<why>'   # an exit only judgment can see (A1's; R3's two readings)
     python3 procedure/ask.py render <slug>               # the note as it would be sent
-    python3 procedure/ask.py review <slug> --reader A|B --file <review.md> --verdict pass|fail
+    python3 procedure/ask.py review <slug> --reader A|B --file <review.md> --verdict pass|fail --rendered <the render the reader read>
     python3 procedure/ask.py send <slug> --title '<title>' --section '<theory index heading>'
     python3 procedure/ask.py grade <note> --grade A|B|C|D [--amends A<n>] [--reason '<why a regrade>']
 
@@ -663,9 +663,11 @@ def cmd_stop(slug, step, because):
     exit_at(d, step, None, f"{step} exit: {because.strip()}")
 
 
-def cmd_review(slug, reader, file, verdict):
-    """Record one reading of the rendered draft (R8), against a hash of its rendered text: any later set, or an
-    edit of a paragraph a row quotes, voids it."""
+def cmd_review(slug, reader, file, verdict, rendered):
+    """Record one reading of the rendered draft (R8), against a hash of the text the reader was given
+    (`rendered`, the output of `render`): refused unless that text is what the draft renders now, so a reading
+    is never bound to text its reader did not see. Any later set, or an edit of a paragraph a row quotes,
+    changes the render and voids it."""
     d = load(slug)
     missing = [k for k in STEPS if k not in d["steps"]]
     need(not missing, f"a reading is of the whole rendered draft; steps not done: {missing}")
@@ -673,7 +675,12 @@ def cmd_review(slug, reader, file, verdict):
     need(verdict in ("pass", "fail"), "--verdict is pass or fail")
     f = pathlib.Path(file)
     need(f.is_file() and f.read_text().strip(), f"{file}: the reader's report, as a file")
-    d.setdefault("reviews", []).append({"reader": reader, "verdict": verdict, "hash": draft_hash(d),
+    g = pathlib.Path(rendered)
+    need(g.is_file(), f"{rendered}: the rendered draft the reader was given (python3 procedure/ask.py render {slug} > <file>)")
+    read = hashlib.sha256(g.read_text().encode()).hexdigest()[:16]
+    need(read == draft_hash(d), f"{rendered} is not what the draft renders now (a step was set, or a quoted source changed, "
+                                f"after the reader was given it): render it again and have it read again (R8)")
+    d.setdefault("reviews", []).append({"reader": reader, "verdict": verdict, "hash": read,
                                         "file": str(f.resolve().relative_to(ROOT)) if f.resolve().is_relative_to(ROOT) else str(f),
                                         "date": datetime.date.today().isoformat()})
     save(slug, d)
@@ -692,7 +699,7 @@ def cmd_send(slug, title, section):
     need(not missing, f"steps not done: {missing}")
     need(not d.get("exit"), f"the draft stopped at {d.get('exit', {}).get('step')}'s exit")
     need(readings_pass(d), "send needs two passing readings, by readers A and B, of the draft as it is now, and no failing "
-                           "one (R8): python3 procedure/ask.py review <slug> --reader A|B --file <report> --verdict pass|fail")
+                           "one (R8): python3 procedure/ask.py review <slug> --reader A|B --file <report> --verdict pass|fail --rendered <file>")
     sys.path.insert(0, str(ROOT / "procedure"))
     import check_ask, note
     note.THEORY, note.INDEX = THEORY, THEORY / "README.md"
@@ -806,7 +813,7 @@ def main(argv):
     a = sub.add_parser("set"); a.add_argument("slug"); a.add_argument("step"); a.add_argument("file")
     a = sub.add_parser("stop"); a.add_argument("slug"); a.add_argument("step"); a.add_argument("--because", required=True)
     a = sub.add_parser("review"); a.add_argument("slug"); a.add_argument("--reader", required=True); a.add_argument("--file", required=True)
-    a.add_argument("--verdict", required=True)
+    a.add_argument("--verdict", required=True); a.add_argument("--rendered", required=True)
     a = sub.add_parser("send"); a.add_argument("slug"); a.add_argument("--title", required=True); a.add_argument("--section", required=True)
     a = sub.add_parser("grade"); a.add_argument("note"); a.add_argument("--grade", required=True); a.add_argument("--amends")
     a.add_argument("--reason")
@@ -825,7 +832,7 @@ def main(argv):
     elif o.cmd == "stop":
         cmd_stop(o.slug, o.step.upper(), o.because)
     elif o.cmd == "review":
-        cmd_review(o.slug, o.reader.upper(), o.file, o.verdict)
+        cmd_review(o.slug, o.reader.upper(), o.file, o.verdict, o.rendered)
     elif o.cmd == "send":
         cmd_send(o.slug, o.title, o.section)
     elif o.cmd == "grade":

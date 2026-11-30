@@ -50,6 +50,12 @@ class AskTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def given(self, slug):
+        """The rendered draft as handed to a reader (the file `review --rendered` takes)."""
+        f = pathlib.Path(self.tmp.name) / f"{slug}-rendered.md"
+        f.write_text(ask.render(ask.load(slug)))
+        return str(f)
+
     def build(self, upto="A7"):
         for k in ask.STEPS:
             ask.parse(k, STEPS[k], self.d)
@@ -116,7 +122,7 @@ class AskTest(unittest.TestCase):
             rep = pathlib.Path(self.tmp.name) / "r.md"
             rep.write_text("nothing found\n")
             for r in "AB":
-                ask.cmd_review("toy", r, str(rep), "pass")
+                ask.cmd_review("toy", r, str(rep), "pass", self.given("toy"))
             ask.cmd_send("toy", "Toy", "Asks")
         finally:
             ask.THEORY, note.THEORY, note.INDEX = saved
@@ -190,7 +196,8 @@ class AskTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("not determined", r.stdout)
         (d / "rep.md").write_text("nothing found\n")
-        r = run("review", "cli", "--reader", "A", "--file", str(d / "rep.md"), "--verdict", "pass")
+        (d / "given.md").write_text(run("render", "cli").stdout)
+        r = run("review", "cli", "--reader", "A", "--file", str(d / "rep.md"), "--verdict", "pass", "--rendered", str(d / "given.md"))
         self.assertEqual(r.returncode, 0, r.stderr)
         r = run("send", "cli", "--title", "t", "--section", "Asks")
         self.assertNotEqual(r.returncode, 0)                     # one reading is not two (R8)
@@ -281,15 +288,15 @@ class AskTest(unittest.TestCase):
         ask.save("toy", self.d)
         rep = pathlib.Path(self.tmp.name) / "r.md"; rep.write_text("nothing found\n")
         for r in "AB":
-            ask.cmd_review("toy", r, str(rep), "pass")
+            ask.cmd_review("toy", r, str(rep), "pass", self.given("toy"))
         self.assertTrue(ask.readings_pass(ask.load("toy")))
         f = pathlib.Path(self.tmp.name) / "a7.json"
         f.write_text(json.dumps({"questions": {"U1": {"form": "value"}}}))
         ask.cmd_set("toy", "A7", str(f))
         self.assertFalse(ask.readings_pass(ask.load("toy")))
-        ask.cmd_review("toy", "A", str(rep), "pass"); ask.cmd_review("toy", "A", str(rep), "pass")
+        ask.cmd_review("toy", "A", str(rep), "pass", self.given("toy")); ask.cmd_review("toy", "A", str(rep), "pass", self.given("toy"))
         self.assertFalse(ask.readings_pass(ask.load("toy")))        # two readings by one reader
-        ask.cmd_review("toy", "B", str(rep), "fail")
+        ask.cmd_review("toy", "B", str(rep), "fail", self.given("toy"))
         self.assertFalse(ask.readings_pass(ask.load("toy")))
 
     def test_r8_an_edited_source_voids_the_readings(self):
@@ -298,7 +305,7 @@ class AskTest(unittest.TestCase):
         ask.save("toy", self.d)
         rep = pathlib.Path(self.tmp.name) / "r.md"; rep.write_text("nothing found\n")
         for r in "AB":
-            ask.cmd_review("toy", r, str(rep), "pass")
+            ask.cmd_review("toy", r, str(rep), "pass", self.given("toy"))
         self.assertTrue(ask.readings_pass(ask.load("toy")))
         real = ask.source_text
         ask.source_text = lambda src: (real(src) or "").replace("phrased so the answer", "worded so the answer")
@@ -309,6 +316,23 @@ class AskTest(unittest.TestCase):
         finally:
             ask.source_text = real
         self.assertTrue(ask.readings_pass(ask.load("toy")))
+
+    def test_r8_a_reading_is_of_the_text_its_reader_was_given(self):
+        """Ask-builder review 4: a source edited between handing the render to the reader and `review`."""
+        self.build()
+        ask.save("toy", self.d)
+        rep = pathlib.Path(self.tmp.name) / "r.md"; rep.write_text("nothing found\n")
+        given = self.given("toy")
+        real = ask.source_text
+        ask.source_text = lambda src: (real(src) or "").replace("phrased so the answer", "worded so the answer")
+        try:
+            with self.assertRaises(SystemExit):
+                ask.cmd_review("toy", "A", str(rep), "pass", given)
+        finally:
+            ask.source_text = real
+        self.assertEqual(ask.load("toy").get("reviews", []), [])
+        ask.cmd_review("toy", "A", str(rep), "pass", given)       # the source as the reader read it
+        self.assertEqual(len(ask.load("toy")["reviews"]), 1)
 
 
 if __name__ == "__main__":
