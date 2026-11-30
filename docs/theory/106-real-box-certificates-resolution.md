@@ -1,6 +1,6 @@
-# 106. Certifying real parameter boxes: similarity reduction and interval cells
+# 106. Certifying real parameter boxes
 
-**Status:** research (Claude, 2026-11-30); round 4, proposed rule (§8.5), for review. §§1–6 (round 1) and §7 (round 2) are superseded by §8; each failed both of its reviews. Round 3's §8 failed both of its reviews too, and round 4 patches it in place: draft docs/ask-drafts/real-box-certificates-4.json, with its exit record. The construction exits at A4 with the options separated, so there is no ask. The question is §8.1's A1. Governs: note 15 §7.18 rule 12 for families with real ranges; content/euclid-book1/procedure/domain/families.json params; content/euclid-book1/procedure/tools/record.py supports. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); round 5, stopped at A2's exit (§9), for review. §§1–8 are rounds 1–4; each failed both of its reviews and is superseded by §9. Round 5 rederives from A1 (note 103 R2: round 4 patched). Its draft is docs/ask-drafts/real-box-certificates-5.json, with its exit record. Three inputs have no source, so no rule is proposed and no ask is built. Each input is settled first (§9.3), and the status quo runs meanwhile. The question is §9.1's A1. The title no longer names round 1's similarity reduction and interval cells. Governs: note 15 §7.18 rule 12 for families with real ranges; content/euclid-book1/procedure/domain/families.json params; content/euclid-book1/procedure/tools/record.py supports. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 15 §7.18 rule 12 certifies a family over its
 declared parameter set Θ. When a family's parameters are real ranges
@@ -392,6 +392,8 @@ The quantity on which O1′ or O2 could beat O3 is the lost mass of the old box.
 
 ## 8. Round 3: the construction, A1–A4
 
+> **Superseded by §9 (round 5).** Rounds 3 and 4 (reviews 5–8) failed both readers each. Round 4's open findings are carried into §9. These include: a release on Θ′ without rule 4's recompute; a failing cell not told apart from an undecided one; "seek another realization" missing; two readings of "no function can decide" and of the release's scope; and no method carrying an exact relation to the code's float tests. The drafts real-box-certificates-3 and -4 are kept as those rounds' records.
+
 Built step by step with `procedure/ask.py` after note 105. Round 4 patches this section in place (note 103 R2: round 3 rederived it, so round 4 patches it). The draft is `docs/ask-drafts/real-box-certificates-4.json`, and its `exit` record is A4's second exit: the derivation decides. Round 3's draft, `real-box-certificates-3.json`, is kept as that round's record. The draft holds every row's quote, the disposal of every unit the A1 rows link, and the search terms. This section restates the draft; where the two differ, the draft governs.
 
 ### 8.1 Decision record (A1)
@@ -562,3 +564,34 @@ The status quo O0 is dominated. The options are separated, and O13R is decided.
 - Whether s₁, s₃ or r holds for any family. That is the first build step's measurement, on the simplest instance first.
 - The format of a written proof for what no function decides. It is written once that remainder is known, if any is.
 - Content's review detection, which the reviewer decision leaves unmeasured.
+
+## 9. Round 5: rederived from A1; stopped at A2
+
+Built with `procedure/ask.py` from A1 (method (b), after round 4 patched). The draft is `docs/ask-drafts/real-box-certificates-5.json`. Its `exit` record is A2's: "['proof_reach', 'release_scope', 'float_bound'] have no source that resolves. Each is a pending decision: settle it first".
+
+### 9.1 Decision record (A1)
+
+It is round 4's A1 (§8.1), with one value added to component 2. "Another realization: the failing cells sought under another template or layout" comes from resolution 38 §6's "Record it and seek another realization" (review 7 B1). It is set by option O13X: the replay, exact algebra and proof form, with another realization sought for failing cells.
+
+Components:
+- **Certificate form.** None; interval cells; symbolic and interval cells; or symbolic and interval cells, exact algebra, and a written proof only for what no function decides. Four values are excluded as in §8.1.
+- **Failing cells.** Outstanding; restricted with the law conditioned; or another realization.
+
+Options: O0 (the status quo), O1, O1R, O1′, O1′R, O13, O13R and O13X.
+
+### 9.2 Inputs (A2)
+
+Round 4's rows (§8.2), every one quoted and resolving, plus three that have no source:
+
+| Input | Kind | What it must say | Why it has no source |
+|---|---|---|---|
+| `proof_reach` | constraint | Which obligations a written proof may discharge. Either those no function can decide at all, or those no function the build runs decides. | The texts conflict. CLAUDE.md rule 12 ("judgment and proof that no function can decide") reads as the first. Grade 4's adopted cell proofs read as the second: decision 2026-11-26 "Grade 4 certificates: what the checks implement"; `certify.py`, "too large to enumerate"; note 56 §3(c). Under the first reading grade 4's 10 cell certificates prove by hand what a function decides. Round 4 read it the first way without saying so (review 8 B1). |
+| `release_scope` | objective | Whether rule 12's "Certify the whole declared parameter set" is met, for a family whose box has a failing cell, by a release on Θ′ with rule 4's checks recomputed there. Also how that release ranks against seeking another realization. | Rule 12 and resolution 38 §6 allow both and rank neither. The release's losses (a separator, an anchor, a costlier gate) are named but not priced. Under the box reading the release ties the outstanding support, and under the Θ′ reading it beats it. A reading is not a point (review 8 B2; review 7 B2, B3). |
+| `float_bound` | model | The method that carries an exact relation (an incidence, or an identity in the parameters) to the code's tolerance tests. Either a computed float-error bound over the cell, or productions that test such relations exactly. It also covers angles, which the code takes in degrees through trigonometric functions, outside the algebra of the reals. | No source gives it. Round 1's F3 raised it, and round 4 dropped it (review 8 B4, review 7 E1). |
+
+### 9.3 What settles each, and what runs meanwhile
+
+- **`proof_reach`** is a conflict between adopted texts. "How to settle an open question" step 2: settle it from the results, and record the resolution where the conflict lives (CLAUDE.md rule 12 and the grade 4 certificates decision). It is settled first, because both other inputs are stated in its terms.
+- **`float_bound`** is a question of method. A well-defined question can settle it: what certifies a float tolerance test of an exact relation over a cell, for productions built from points, lines and circles, with angles in degrees. So it is built as its own ask from A1 (CLAUDE.md rule 2), after `proof_reach`.
+- **`release_scope`** binds only a family with a failing cell. No failing θ has been measured: the sweep's draws are evidence, not certificates, and none failed. So it is taken up when a certificate first finds a failing cell. Until then, component 2's status quo, "outstanding", runs.
+- **Meanwhile** O0 runs. Each kept family's support stays outstanding, and check.py reports it by name (rule 12), as now. No kernel file changes on this note.
