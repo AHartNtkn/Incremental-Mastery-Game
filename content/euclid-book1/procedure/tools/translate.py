@@ -217,7 +217,7 @@ def contexts(problems, fams):
                     # at the top, every method of the problem is a candidate; in a supposition's scope, its argument
                     en = enabled_acts(top if scope == 0 else [rows], done)
                     en.pop(rows[k][2], None)
-                    ctx = {"problem": q["id"], "trace": ti, "scope": scope, "vals": vals, "palette": palette,
+                    ctx = {"problem": q["id"], "trace": ti, "scope": scope, "at": M.PATH[id(st)], "vals": vals, "palette": palette,
                            "pts": dict(a["pt"]), "objs": list(a["obj"]), "facts": list(a["fact"]),
                            "frame": frame_of([tuple(p["at"]) for p in a["pt"].values()]),
                            "known": (dict(m), copy.deepcopy(lines)) if scope == 0 else None, "pars": list(pars),
@@ -609,16 +609,16 @@ def main():
             for tpl, mode, m, a in counts(rule, st, ctx):
                 row = rows.setdefault(tpl, {"mode": mode, "template": tpl, "ms": [], "ineligible": None, "at": []})
                 if m == "free":
-                    row.setdefault("free_at", []).append(f"{ctx['problem']}:{ctx['trace']}:{st['id']}")
+                    row.setdefault("free_at", []).append(f"{ctx['problem']}:{ctx['trace']}:{ctx['at']}")
                     continue
                 if m is None:
                     row["ineligible"] = a
-                    row.setdefault("inel_at", []).append(f"{ctx['problem']}:{ctx['trace']}:{st['id']}")
+                    row.setdefault("inel_at", []).append(f"{ctx['problem']}:{ctx['trace']}:{ctx['at']}")
                 else:
                     row["ms"].append((m, a))
                     if tpl == "cite":
                         row.setdefault("ms0", []).append(ctx["at_binding"])
-                    row["at"].append(f"{ctx['problem']}:{ctx['trace']}:{st['id']}")
+                    row["at"].append(f"{ctx['problem']}:{ctx['trace']}:{ctx['at']}")
             b = bindings(st, ctx)
             if b is not None:
                 binds.append(b)
@@ -689,14 +689,14 @@ def type_rows(occ):
                 row = rows.setdefault(tpl, {"mode": mode, "template": tpl, "ms": [], "ineligible": None})
                 if m == "free":
                     # still offered and committed, unscored (note 91 §5 rule 2)
-                    row.setdefault("free_at", []).append(f"{ctx['problem']}:{ctx['trace']}:{st['id']}")
-                    commits[(ctx["problem"], ctx["trace"], st["id"], tpl)] = responses(tpl, rule, st, ctx, len(st.get("options") or []))
+                    row.setdefault("free_at", []).append(f"{ctx['problem']}:{ctx['trace']}:{ctx['at']}")
+                    commits[(ctx["problem"], ctx["trace"], ctx["at"], tpl)] = responses(tpl, rule, st, ctx, len(st.get("options") or []))
                     continue
                 if m is None:
                     row["ineligible"] = a
                     continue
                 row["ms"].append((m, a))
-                commits[(ctx["problem"], ctx["trace"], st["id"], tpl)] = responses(tpl, rule, st, ctx, m)
+                commits[(ctx["problem"], ctx["trace"], ctx["at"], tpl)] = responses(tpl, rule, st, ctx, m)
         types[rule] = [{"mode": r["mode"], "template": r["template"], "e": 0, "ineligible": r["ineligible"], "carrier": carrier(rule, r["template"])}
                        if r["ineligible"] else {"mode": r["mode"], "template": r["template"], "e": round(evidence(r["ms"]), 6),
                                                 "carrier": carrier(rule, r["template"]),
@@ -775,7 +775,7 @@ def preview(fid, out):
            "columns": {},
            "commits": {}}
     for (q, t, sid, tpl), (listed, size, right) in sorted(commits.items(), key=lambda kv: [str(x) for x in kv[0]]):
-        rule = next(r for r in rules for st, c in occ[r] if c["problem"] == q and c["trace"] == t and st["id"] == sid)
+        rule = next(r for r in rules for st, c in occ[r] if c["problem"] == q and c["trace"] == t and c["at"] == sid)
         if tys[rule]["template"] != tpl:
             continue
         rec["commits"].setdefault(q, {}).setdefault(str(t), {})[sid] = {"listed": listed, "size": size, "right": right}

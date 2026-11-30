@@ -69,6 +69,34 @@ def rules_of(q):
             for st, _, _ in M.walk(t["steps"], q["givens"])}
 
 
+def option_faces(problems):
+    """The words a method option's chip shows (book1-translate review 4, R4-2), from the stored traces, never
+    typed: a method is described by the reason of the trace that chooses it (its plan step), and an option
+    no trace chooses by its clause of the decision's feature ("option: words; ..."). Refuses two
+    different descriptions of one option."""
+    faces = {}
+
+    def put(opt, words):
+        words = words.strip()
+        if faces.get(opt, words) != words:
+            raise SystemExit(f"record: option {opt!r} is described two ways: {faces[opt]!r} and {words!r}")
+        faces[opt] = words
+    for q in problems:
+        for t in q["traces"]:
+            for st, _, _ in M.walk(t["steps"], q["givens"]):
+                if st.get("kind") == "decision" and st.get("rule") == "plan":
+                    put(str(st["result"]), st["reason"])
+    for q in problems:
+        for t in q["traces"]:
+            for st, _, _ in M.walk(t["steps"], q["givens"]):
+                if st.get("kind") == "decision" and st.get("rule") == "plan":
+                    for clause in str(st.get("feature") or "").split("; "):
+                        opt, sep, words = clause.partition(": ")
+                        if sep and opt in map(str, st["options"]) and opt not in faces:
+                            put(opt, words)
+    return dict(sorted(faces.items()))
+
+
 def support(fid, fam, anchor):
     if anchor:
         C.enumerated_support({**fam, "id": fid})          # refuses a parameter an anchor should not have
@@ -128,7 +156,7 @@ def record(only=None):
                     continue
                 size = len(st.get("options") or []) if m == "free" else m
                 listed, size, right = T.responses(t, rule, st, ctx, size)
-                commits.setdefault(ctx["problem"], {}).setdefault(str(ctx["trace"]), {})[st["id"]] = \
+                commits.setdefault(ctx["problem"], {}).setdefault(str(ctx["trace"]), {})[ctx["at"]] = \
                     {"listed": listed, "size": size, "right": right, **({"free": True} if m == "free" else {})}
 
     w = weights()
@@ -137,7 +165,7 @@ def record(only=None):
     rec = {"about": "Book I's build record (note 15 §7.18 rule 14): written by tools/record.py from translation_types.json; "
                     "the selection is construct.select's (rule 11). Supports are outstanding until each family's cell "
                     "proofs exist (TRANSLATE.md §4).",
-           "conventions": conv, "media": [], "types": types, "families": out_f,
+           "conventions": conv, "media": [], "types": types, "families": out_f, "option_faces": option_faces(problems),
            "refused": {"types": obstructed,
                        "families": {f: {"reason": out_f[f]["refused"], "types": refused[f]} for f in sorted(refused)},
                        "lost_mass": {"weight": round(lost, 6), "of": round(total, 6),

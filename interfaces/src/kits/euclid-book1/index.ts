@@ -2,7 +2,8 @@
 // (content/euclid-book1/TRANSLATE.md §5).
 //
 // responses: what a template offers at one commit, read from the translation record's `commits`
-// (content/euclid-book1/procedure/tools/translate.py), per bank problem, trace and trace step: the
+// (content/euclid-book1/procedure/tools/record.py), per bank problem, trace and the step's scope path
+// (its id, inside a supposition "<supposition id>/<id>"; the compiler's at.id): the
 // listed responses, the template's number of distinct responses there (m, every card on every legal
 // binding for cite, note 69 §4 rule 4) and the listed response whose product is the step's result.
 //
@@ -19,9 +20,14 @@ import type { CompiledStep, Language, StepAt, TemplateKit } from "../../engine/c
 import record from "../../../../content/euclid-book1/procedure/translation.json";
 
 type Commit = { size: number; listed: string[]; right: string };
-const REC = record as unknown as { commits: Record<string, Record<string, Record<string, Commit>>>; conventions: { faces?: Record<string, string> } };
+const REC = record as unknown as {
+  commits: Record<string, Record<string, Record<string, Commit>>>;
+  conventions: { faces?: Record<string, string> };
+  option_faces?: Record<string, string>;
+};
 const COMMITS = REC.commits;
 const CARDS = REC.conventions?.faces ?? {};
+const METHODS = REC.option_faces ?? {}; // a method option's words, from the stored traces (review 4, R4-2)
 
 // ---- faces: a fact in Book I's words (TRANSLATE.md §1, fact-card)
 const COUNT = ["", "", "two", "three", "four", "five", "six"];
@@ -102,7 +108,7 @@ export const KIT: TemplateKit = {
     if (carrier === "proposition-card") return CARDS[String(value)];
     if (carrier === "option-chip") {
       const v = String(value);
-      return OPTION[v] ?? (CARDS[v] ? `by ${CARDS[v].split(":")[0]}` : undefined);
+      return METHODS[v] ?? OPTION[v] ?? (CARDS[v] ? `by ${CARDS[v].split(":")[0]}` : undefined);
     }
     if (carrier === "fact-card") {
       if (isFact(value)) return sentence(value);

@@ -171,14 +171,18 @@ this thread; `compile.ts` is the item compiler's. It reads the record's
   stores it; any other gives no product until the production evaluator
   exists (note 69 §5).
 - **`face`**: a fact in Book I's words, a card by its name and enunciation
-  (`conventions.faces`), an option by what it says.
+  (`conventions.faces`), an option by what it says (a method option by
+the record's `option_faces`).
 - **`givenCarrier`, `productCarrier`**: by the value's shape (point, line,
   circle, fact-card); option-drop's product sits on its chip.
 
-The kit as drafted (it imports the record, so it is committed at
-`interfaces/src/kits/euclid-book1/index.ts` once Book I's
-`translation.json` exists; until then `translate.py --preview` writes a
-family's record for a preview copy):
+The kit is committed at `interfaces/src/kits/euclid-book1/index.ts`
+(book1-translate review 4, R4-3). It reads the record's `commits`, keyed by
+problem, trace and the step's scope path (its id; inside a supposition
+`<supposition id>/<id>`, review 4 R4-1), and `option_faces`, a method
+option's words taken from the stored traces (review 4 R4-2). `tools/record.py
+--preview <family> <dir>` writes one family's record for a preview copy.
+As it stands:
 
 ```ts
 // Book I's template kit: a chosen input of the interfaces stage, written by Book I's translate thread

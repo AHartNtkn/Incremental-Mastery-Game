@@ -58,10 +58,15 @@ def value_type(v):
     return None
 
 
-def walk(steps, givens, res=None, args=None, fig=None, scope=0):
-    """Yield (step, input values, scope id) through a trace, scopes included."""
+PATH = {}   # id(step) -> its scope path: the ids of the suppositions it lies in and its own, "s5/s3" (book1-translate review 4, R4-1)
+
+
+def walk(steps, givens, res=None, args=None, fig=None, scope=0, path=""):
+    """Yield (step, input values, scope id) through a trace, scopes included. Records each step's scope
+    path in PATH: step ids repeat inside suppositions, so the path is the step's key."""
     res = {} if res is None else res
     for st in steps:
+        PATH[id(st)] = path + st["id"]
         vals = []
         for ref in st["inputs"]:
             ref, _, comp = str(ref).partition("#")
@@ -73,7 +78,8 @@ def walk(steps, givens, res=None, args=None, fig=None, scope=0):
             vals.append(v)
         if st.get("kind") == "suppose":
             CTX[id(st)] = (st["figure"], [st["supposed"]] + vals)
-            yield from walk(st["expansion"], givens, {}, [st["supposed"]] + vals, st["figure"], scope=id(st))
+            yield from walk(st["expansion"], givens, {}, [st["supposed"]] + vals, st["figure"], scope=id(st),
+                            path=path + st["id"] + "/")
         # the supposition itself is a step of its own scope: it reads its
         # carried inputs there and states its result there (trace review 4 M3)
         yield st, vals, scope
