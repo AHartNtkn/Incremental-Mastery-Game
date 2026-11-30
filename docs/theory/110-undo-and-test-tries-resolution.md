@@ -1,26 +1,28 @@
 # 110. Bounding every act at a commit site: undo and the test's cap
 
-**Status:** research (Claude, 2026-11-30); round 9, in review. §3
+**Status:** research (Claude, 2026-11-30); round 10, in review. §3
 derives a finite budget, the submissions and the finished guide, and,
 under theory 69 §4's offers, the cap's form: no commit at kept = budget
 in every mode (F1), with its reason shown on every state there, so kept
 ≤ budget. F2 is excluded by note 15 §7.9 item 4 (an item's success is
-its H_b event). 4a derives that with F1 the test's (form, undo) pairs
-reduce to the undo option: under 69 §4, given the acts made, nothing a
-test shows before the verdict depends on the checker's verdict. The
-ports' sorts still close a consuming step after a wrong value of another
-sort on 31 items (m3), which is legitimate under 69 §1 and is recorded
-with what it does if that reading fails. 2.5 derives that lessons and
-tests take one undo option and the guide its own. The guide takes no
-undo (U3; `ask.py` draft `undo-guide`, A4 separated). Undo in lessons
-and tests is open: it ties on note 42 Q2 step 1's class through the
-lesson (draft `undo-lessons-tests`, A4's first exit), and U0 and U4 are
-infinite. Governs: interfaces/src/engine/session.ts (offers at a bound,
-undo, test commits, submissions); game/src/content/stub.ts and
-fallback.ts (rule 4); items.json cap.kept_at_commit, cap.done_after_act,
-cap.undo (cap.tries_per_site only if U1 is taken for lessons and
-tests). Update this line and the index row when it becomes a rule
-(CLAUDE.md, "How to settle an open question" step 4).
+its H_b event, read on the last state at or under the cap). 4a derives
+that with F1 the test's (form, undo) pairs reduce to the undo option.
+Under 69 §4, given the acts made, nothing a test shows before the
+verdict depends on the checker's verdict. The ports' sorts still close a
+consuming step after a wrong value of another sort, on 18 to 31 items
+(m3). That is legitimate under 69 §1, and the note records what it does
+if that reading fails. §4 derives **no undo in any mode (U3)**. In the
+guide the options differ only in time (`ask.py` draft `undo-guide`, A4
+separated). In lessons and tests (draft `undo-lessons-tests`, A4
+separated), a budget that an undo gives back fails §7.9 item 4's
+deadline, which excludes U1 and U2. U0 is infinite. Among the options
+whose budget counts commits made, U3 is at least as good under the
+worst-case value and under minimax regret, and strictly better in bias.
+Governs: interfaces/src/engine/session.ts (offers at a bound, undo,
+test commits, submissions); game/src/content/stub.ts and fallback.ts
+(rule 4); items.json cap.kept_at_commit, cap.done_after_act, cap.undo
+(0 in every mode). Update this line and the index row when it becomes a
+rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **Round 2 is re-derived whole** (note 103 R2, method (b)). Round 1's rule
 counted every commit as a try, read as 68 §5's unit. Both round-1 readers
@@ -137,6 +139,25 @@ reader B):
   dropped (A E2, B E6). (iv)'s witness is stated under 69 §4 (B E7).
   Theory 69 §4 item 1 keeps only a pointer to this note (A E1, B E5).
 
+**Round 10 patches the named text** (note 103 R2, method (a)), answering
+round 9 ([review 17](../reviews/theory/110-undo-and-test-tries-review-17.md),
+reader A; [review 18](../reviews/theory/110-undo-and-test-tries-review-18.md),
+reader B):
+- The draft `undo-lessons-tests` is rebuilt with `ask.py` and now stops
+  at A4's second exit. A2 adds note 15 §7.9 item 4 (`deadline`), note 75
+  §2 (bias at each policy's own gain) and note 68 §5 (bias counts attempt
+  time). A1 splits the decision into what undo allows and what the
+  budget counts, adding the options review 18 found missing, and U2 is
+  declared a family (B E2). A4 derives three results. A budget that an
+  undo gives back fails the deadline, so U1 and U2 are out (B B1). The
+  bias level decides among the rest (A B1). U3 is at least as good under
+  the worst-case value and under minimax regret, and strictly better in
+  bias. 4c, 4d, 4e and §5 follow.
+- 3c reads H_b on the last state at or under the cap, and its undo
+  clause now cites 4d (A E1, B E1). m3 probes whole numbers, which every
+  producing field takes, and counts the parts it binds: the channel is
+  on 18 to 31 items (A E2, B E3).
+
 ## The question
 
 [Note 68](68-lesson-refusal-bound-resolution.md) §5 bounds the refusals
@@ -243,8 +264,10 @@ item's success is the search and execution succeeding "by the deadline"
 (its H_b), and a derived move is "forced exactly when d_m ≤ b < d₀". So
 a state with more than `budget` kept commits is not a success, and
 `session.ts` `submit` grades it a fail in every mode. The undo clause
-is met by the undo option's own bound (§4): an undo lowers kept, and
-each undo option bounds the undos, so the run stays finite.
+("undo does not reopen it") is met only by an undo that does not give
+the cap back. With undo, the deadline counts the commits a run makes,
+not those still kept (4d). §4 takes U3, under which no undo is made, so
+kept commits and commits made are the same.
 
 *The offer rule.* Theory 69 §4 is the rule for compiled items (decision
 2026-11-26 "Compiled items take their offers from the display; until
@@ -321,8 +344,13 @@ therefore not idle in either mode.
 - (iii), F2, ends failed every run that acts at kept = budget. Note 15
   §7.9 item 4 defines an item's success with its budget: "H_b the chance
   the search and execution succeed by the deadline". So whether a run
-  succeeded is settled at kept ≤ `budget`, by the grade of its state
-  there, and nothing after the deadline enters it. That is how (iv) is
+  succeeded is settled by the grade of its last state at or under the
+  cap (kept ≤ `budget`), and nothing after the deadline enters it. (Read
+  instead as "a passing state was reached by the deadline", a run that
+  passes below the cap and then breaks its state would pass. That reading
+  changes what the grade reads, under every form alike. It does not
+  separate F1 from F2, since F2 still fails the runs that pass at the cap
+  and then act; reviews 17 E1 and 18 E1.) That is how (iv) is
   excluded below: grading the state after `budget` + 1 kept commits
   scores another item's event. F2 scores "H_b, and no act at kept =
   budget". On the 169 items of m2 a run can pass at kept = budget and
@@ -342,8 +370,8 @@ therefore not idle in either mode.
   on a finished step's carrier replace the first or sit beside it?) does
   not arise at the cap. Below the cap it arises under every form alike,
   and the compiler's account of 69 settles it.
-- (i), F1, remains. Under F1 the run's verdict is the grade of its state
-  at kept ≤ `budget`, which is the item's H_b event. F1 shows its reason
+- (i), F1, remains. Under F1 the run's verdict is the grade of its last
+  state at or under the cap, which is the item's H_b event. F1 shows its reason
   on every state at kept = budget alike, passing or failing, so the
   reason shows nothing of correctness (4a). F1 withholds every offer at
   kept = budget, which 69 §4 item 1 would otherwise make. 69 §1 states both
@@ -443,7 +471,7 @@ walk's directed steps.
 undo withdraws a kept commit and lowers kept, so with undo free every
 bound above can be run again without end (L1).
 
-## 4. Undo: the guide's derived, lessons' and tests' open
+## 4. Undo: none in any mode
 
 The declared class for every learner quantity below is note 42 Q2 step
 1's: "An encoding during the example or during practice and its feedback
@@ -460,8 +488,8 @@ refused tries. The laws used below turn on undos, so they stay inside it.
 
 **4a. The cap's form and the test's undo, jointly.** 68 §1 item 3 joins
 them ("enforced at commit time and undo does not reopen it"), so a
-test's options are pairs: a form with U1, U2 or U3 (U0 and U4 are
-infinite, 4c; note 105 R5 (c)). 3c excludes F2 in a test by note 15 §7.9
+test's options are pairs: a form with an undo option (4c; 4d excludes
+all but U3; note 105 R5 (c)). 3c excludes F2 in a test by note 15 §7.9
 item 4, whatever the undo option, since its exclusion turns on runs that
 pass at kept = budget and does not use undo. So the pairs are F1 with
 each undo option, and they differ only in the undo option. What remains
@@ -517,10 +545,18 @@ opens it. Measured on all 179 compiled items
 ([m3](110-measurements/m3-sort-channel.ts)): 183 (consumer, input) pairs,
 on 31 items, are fed by an answer-field, relation-field or equation-field
 product. On all 183 the right value fits the consumer's port, and a probe
-of another sort ("1/2", "apple" or "x=1") does not. So this part of L8's
-second channel survives 69 §4 on those 31 items. A product's parts are
-carriers too, and their number can depend on the value; m3 does not
-measure that. Under the condition above neither is a reveal. The
+of another sort ("1/2", "apple" or "x=1") does not. Not every probe is
+in every producing template's language (review 17 E2). Whole numbers as
+typed ("7", "0", "1000000"), which every one of the three fields takes,
+close 35 pairs on 18 items (relation-field 31 on 16, answer-field 4 on
+2): there a port takes a narrower sort than "a number", such as a
+relation word. So this part of L8's second channel survives 69 §4 on at
+least 18 and at most 31 items. A product's parts are carriers too, and
+their number can depend on the value. Of the 183 pairs, 133 on 29 items
+bind a part, and only the answer- and relation-field make products whose
+number of parts varies. m3 scans both, so any channel through the parts
+lies on the same 31 items (review 18 E3). Under the condition above
+neither is a reveal. The
 consumer's closure is computed from the player's own value and the
 published sorts, and it does not read the checker's verdict: a wrong
 value of the port's sort opens the consumer as the right one does.
@@ -530,18 +566,21 @@ that depends on a commit's correctness through what the player typed,
 or the sorts are not shown to the player and so count as private. Then
 the sort channel is a reveal on those 31 items, and on them no pair is
 inside the class as stated. What it does to the undo comparison:
-- under U1 and U2, a player whose next step does not open can withdraw
-  the value and enter another;
+- under U1 and U2 (which 4d excludes), a player whose next step does
+  not open can withdraw the value and enter another;
 - under U3 they can enter another at the same binding where the field's
   law allows a further act (the field templates pick their ports in any
   state). Whether that act replaces the wrong product or sits beside it
   is 69 §4 item 3's open question.
 
 So the channel acts under U1 and U2, and under U3 as far as 69 leaves
-re-entry open. It acts on the test leg only, which the objective does not
-reach (4d), so 4d's tie does not depend on it. It is a property of 69 §4's
-offers with grade 4's sorts, and the compiler's account of 69 carries it
-(handed on in §4e).
+re-entry open. §4 takes U3. Under it a re-entry is a further commit made,
+and on the 172 items whose script is as long as the budget no run with a
+further commit passes. The channel does not reach a lesson, where a wrong
+commit is refused and no wrong product stays (review 18). 4d's decision
+rests on the lesson leg's laws and on time, so the channel does not
+change it. On the test leg it is a property of 69 §4's offers with grade
+4's sorts, and the compiler's account of 69 carries it (handed on in §4e).
 
 *Today's offers reveal, through three channels (L8).* Until the compiler
 follows 69 §4, a test's offers show each commit's correctness:
@@ -573,12 +612,21 @@ part of every F1 run, and a price counts it.
 **4b. The framing.** Lessons and tests take one undo option between
 them, and the guide its own (2.5).
 
-**4c. The undo options.**
-- **U0, status quo:** undo is free and unbounded. Excluded by 2.1.
-- **U1, round 1:** every commit is a try, and an undo gives none back.
-- **U2:** an undo does not touch the tries at its site, and a site takes
-  at most u undos (u ≥ 1).
-- **U3:** no undo.
+**4c. The undo options.** Each option sets what undo allows and, when
+it allows any, what the item's budget counts (the draft
+`undo-lessons-tests`, A1). The guide's draft keeps round 3's list (U0 to
+U4) and its own component, since the walk has no cap to reopen (3f).
+- **U0, status quo:** undo is unbounded, and the budget counts kept
+  commits, so an undo gives the cap back. Infinite, excluded by 2.1.
+- **U1, round 1:** every commit is a try at its site, and an undo gives
+  none back; the budget counts kept commits.
+- **U2:** a site takes at most u undos (u ≥ 1, a family); the budget
+  counts kept commits.
+- **U3:** no undo. Kept commits and commits made are the same.
+- **U5, U6, U7 (review 18 B1's missing option):** undo as in U0, U2 or
+  U1, with the budget counting the commits made, so an undo does not
+  give the cap back. **U5′, U6′, U7′:** the same, with the undos counted
+  too.
 - **U4:** undo is free, and its time is declared outside note 44's U and
   H. Excluded by note 44's text, as round 3 derived. Item 1: "Expand the
   published task protocol into its possible executions." Item 2: "Use one
@@ -586,9 +634,9 @@ them, and the guide its own (2.5).
   The finiteness paragraph after item 4: "Unrestricted pauses, retries
   within an item, or unbounded reading times cannot support a hard
   wall-clock guarantee." Q3's certificate needs every summand to bound
-  its execution. So U4 has U0's runs, and it is infinite with U0: the
-  draft `undo-lessons-tests` (A4) and the draft `undo-guide` (A4)
-  evaluate both as infinite.
+  its execution. So U4 has U0's runs. The draft `undo-lessons-tests`
+  excludes its value at A1 with that source. The draft `undo-guide`
+  evaluates it as infinite.
 
 **4d. Each option against the declared class.**
 - **The guide.** The game runs two walks (`Card.tsx`). One is the worked
@@ -608,96 +656,81 @@ them, and the guide its own (2.5).
   [`docs/ask-drafts/undo-guide.json`](../ask-drafts/undo-guide.json)
   (A1–A4); the derivation decides, so no ask is built. If a source later gives the example's encoding a
   dependence on its own record, the worked example's leg reopens.
-- **Lesson and test together.**
-  - *Lesson.* A wrong commit is refused and never kept (68), so an undo
-    withdraws a right commit. Its one use is to return and take another
-    method after a right commit narrowed `alive`. The class lets encoding
-    depend on the practice record. For U2 with each finite u, a law that
-    encodes only on a record holding more than u undos at one site never
-    holds the node. U3 meets a law that encodes only on a record holding
-    at least one undo. U1 meets a law that encodes only on a record that U1
-    cannot produce, one with a re-commit after an undo that did not spend
-    a try. U1 also yields records that U2 never does, so U2 does not
-    dominate U1 in the class (round 4, reader B B3). Every option's worst
-    case is "never held".
-  - *Test.* In the class, encoding is fixed before scoring and persists
-    through it, so undo acts on a test through the verdict, what
-    `blame.ts` observes, and time. The options differ in what is
-    observed. `outcomeOf` reads the log only on a failed item; on a pass
-    it observes success on every component, whatever the log marks. A
-    slip the player notices can be withdrawn under U1 or U2 and the item
-    passed; under U3 it stays. Measured on today's offers, on the 179
-    compiled items with one wrong commit at the first step: U2 then the
-    script passes all 179 and observes every unit right; U3 with the
-    right commit at the same step passes 7, and on 172 marks a unit
-    wrong and leaves components unobserved (review 10 check 3; review 9
-    found the same on the fixture). Those runs use L8's reveal, which 69
-    §4 closes; under 69 §4 a wrong act's product stays, so a slip under
-    U3 is not undone by a later act at the same place unless the
-    template's law lets that place take another act. Round 5's
-    "`blame.ts` reads the same failure under every option" is false, and
-    is withdrawn.
+- **Lesson and test together.** The draft
+  [`docs/ask-drafts/undo-lessons-tests.json`](../ask-drafts/undo-lessons-tests.json)
+  (A1–A4, rebuilt in round 10) holds the derivation, and `ask.py`
+  records its exit: A4's second exit, separated. In outline:
+  - *What the budget counts.* Note 15 §7.9 item 4 makes an item's
+    success H_b, "the search and execution succeed by the deadline",
+    under "a move or time budget b". A deadline bounds the run, its
+    search and its execution, and an undone commit was executed: the
+    decision 2026-11-24 "Skill tests use declarative dragging by default"
+    logs every drop "as a named move with its time". 68 §1 item 3 says
+    the same of a test's cap: "its length is bounded by its cap only if
+    the cap is enforced at commit time and undo does not reopen it". So
+    a budget that an undo gives back is not the deadline. On 172 of 179
+    items a test run passes with `budget` + 1 commits made: a wrong
+    commit at the first step, its undo, then the script (review 18,
+    check 1). So U1 and U2 (every u) are excluded in a test, as F2 and
+    (iv) are in 3c, and in a lesson by 2.5. This is the reading 3c's F2
+    exclusion uses. `session.ts`'s "the cap counts these; undo is free"
+    stated the other one with no source (review 18 B1). Whether the
+    deadline also counts the undos themselves is not needed: U3 is ranked
+    above both readings' options.
+  - *The rest are finite.* With the budget counting commits made, an undo
+    withdraws a kept commit, and kept ≤ commits made ≤ budget. So a run
+    makes at most `budget` undos.
+  - *U3 against each made-cap option M.* The class lets encoding depend
+    on the practice record. The player's acts are not a declared
+    quantity, so the range covers every sequence of acts the item
+    offers, as 68 §4's laws ranged over refusal records. One law (L+)
+    encodes only on a record holding an undo: M, with a player who
+    undoes, holds the node, and U3 never does. Another (L−) encodes only
+    on a record with none: U3 holds the node, and M, with that player,
+    never does. An undo is a timed move counted in U and H, and commits
+    made are at most `budget` under both, so an attempt under U3 takes no
+    longer than under M, and strictly less where M's player undoes.
+    - *Worst-case value.* For every option the worst law leaves the node
+      never held, so gain is equal (review 17 B1). At equal gain the
+      objective compares bias, each policy's relative to its own gain
+      (note 75 §2), and bias counts attempt time ("Bias is node-days
+      held, less the time spent on attempts", 68 §5). M's worst case
+      includes a player who undoes, so U3's worst value is larger in
+      bias. Round 9's "the most negative attainable" bias centred both
+      on one gain, which note 75 §2 rejects. It is withdrawn.
+    - *Minimax regret* (the form the decision 2026-11-26 "A lesson item
+      allows three tries at each commit site" applied to this class).
+      Each option's largest gain regret is one node, U3's at L+ and M's
+      at L−. In the bias term, paired across L+ and L−, M's regret is at
+      least U3's: the holding option's attempt is cheaper at L− (no undo),
+      and the never-held option's attempts dearer (with undos). So U3's
+      largest regret is at most M's, and smaller by the undos' time.
+  - *The test leg.* In the class a scored item cannot encode the unit
+    (note 42 Q2 step 1), so the worst case and the largest regret, which
+    are set at laws where the node is never held, are untouched by it.
+    Under a made cap, on the 172 items whose script is as long as the
+    budget, an undo leaves fewer than `budget` commits for the script, so
+    it never turns a slip into a pass there. The slip stays in the log
+    with its mark under every option (2.7). So the test leg's channel
+    s and g, and Q3's value, which rounds 6 to 9 named as missing, do not
+    enter the decision.
+  - **Lessons and tests take U3, no undo** (`cap.undo.lesson =
+    cap.undo.test = 0`). Under either reading of note 46 R3's "minimax
+    over a declared range" that the project has applied to this class
+    (the worst-case value; minimax regret, 68 §5), U3 is at least as good
+    as every option that meets the rows, and strictly better in bias.
 
-    Under 69 §4 (4a) the offers reveal nothing. What is left between the
-    undo options is the player's own noticing: a slip the player notices
-    can be withdrawn under U1 or U2, and it stays under U3. In note 42 Q2
-    step 2's model, an item whose scored bits all read wrong whatever
-    the units is the channel's mode s, and one whose bits all read right
-    is g. So a slip noticed and withdrawn moves weight out of s. Both are
-    declared at most 0.10 "for this interface", and the 0.028
-    certificate holds uniformly over that range. Each undo option makes
-    a different interface, and no source declares how s or g depends on
-    it. The measurement above shows that dependence at work, with L8's
-    reveal added, since U2 withdraws slips that U3 records.
+**4e. What is missing.** Nothing for the undo decision. If a source
+later gives the practice item's encoding a declared dependence on undo
+(a narrower range than note 42 Q2 step 1's class, as 68 §5 gave for
+refusals), the comparison in 4d is rerun on it. Handed on: the
+compiler's account of 69 §4 carries the sort channel (4a). The game's
+runner (`ItemRunner.tsx`) does not show the budget that F1 reads as a
+published parameter (3c). `session.ts` offers undo today in every mode,
+so `durations.py` refuses every item until §5's rules are implemented,
+which is the right state under 2.1 (note 67 §4).
 
-    If every option's s and g stay in the declared range, the options'
-    worst cases on the verdict are equal. They then differ in the law of
-    what a scored item leaves observed, and in time, where U3 is
-    cheapest. Note 42 Q3 values "the improvement in the scheduler's next
-    decision from seeing the review", and "If one review is already
-    assigned, require at least one whole item". Here each undo option
-    gives the same whole item a different observation law, so what is
-    compared is the value of seeing one whole item under one law against
-    another. That is a whole item, Q3's unit (review 12 B2).
-    `game/src/core/review.ts` computes Q3's value on the engine's model,
-    but it lacks two things for this comparison (review 11 B2). It takes
-    each unit's outcome as its recall, with no channel g and s. And it
-    values a learned node's maintenance policy (note 41 eq. (3)), while a
-    lesson's scored item decides a pass or a fail (note 42 Q2 step 3). So
-    the test leg would need two inputs: s and g as functions of the
-    undo option, a learner quantity, and Q3's value for a scored item's
-    pass-or-fail decision, a computation on the planner. Neither is
-    needed for the decision: the objective never reaches the test leg
-    (*Together*), so the construction takes no A2 stop for them.
-  - *Together.* The options' worst case over both legs is the lesson's,
-    "never held" for every option. Maximin and minimax regret tie every
-    option, whatever the test leg's values, so the test leg is never
-    reached by the objective. This is A4's first exit (infinite or tie),
-    recorded by `ask.py` in
-    [`docs/ask-drafts/undo-lessons-tests.json`](../ask-drafts/undo-lessons-tests.json)
-    (A1–A4), as note 68 §4 recorded its own in `lesson-refusal-cap.json`.
-    The tool's A2 accounts for every unit of the governing rows and
-    quotes each constraint row.
-
-**4e. What is missing.** For the lesson leg, as 68 §4 named for N: a
-narrower declared range, with a stated source, for one learner quantity,
-namely how the practice item's encoding depends on whether the player
-may withdraw a right commit and switch method. With it, the lesson leg
-may stop tying, and the construction restarts at A1 with it (the
-draft's A4 exit). The test leg then needs two inputs:
-- how the channel's s and g depend on the undo option, a learner
-  quantity (4d);
-- note 42 Q3's value for a scored item's pass-or-fail decision, a
-  computation on the planner that `review.ts` does not yet make (4d).
-
-The learner quantities are research Claude does (CLAUDE.md rule 9), not
-asks. Handed on: the compiler's account of 69 §4 carries the sort
-channel (4a), and the game's runner (`ItemRunner.tsx`) does not show the
-budget that F1 reads as a published parameter (3c). Until then undo in lessons and tests stays as it is (U0), and
-`durations.py` refuses every item, which is the right state under 2.1
-(note 67 §4).
-
-## 5. The rule so far (§3)
+## 5. The rule (§3 and §4)
 
 1. No act is offered and then declined (F3 is excluded). A bound with
    no act to end takes F1: it shows the reason and logs nothing.
@@ -715,7 +748,9 @@ budget that F1 reads as a published parameter (3c). Until then undo in lessons a
    ended, Done is offered only once the walk is done. A passing submission
    ends the item in every mode (`cap.done_after_act = true`). An item the
    session has ended is outside this rule.
-7. A guided walk offers no undo (U3, 4d): `cap.undo.guide = 0`.
+7. No mode offers undo (U3, 4d): `cap.undo` is 0 for the guide, the
+   lesson and the test. So kept commits and commits made are the same,
+   and the budget of rule 3 counts both.
 8. An act at a step already done is wrong. On a compiled item this is
    69 §4 item 2 (it is on no enabled step of an alive method). On the
    game's stub and fallback items, which 69 does not govern, the case
@@ -726,8 +761,7 @@ budget that F1 reads as a published parameter (3c). Until then undo in lessons a
    are closed by compiling theory 69 §4, items 1 and 3, not by a rule
    here; 4a.)
 
-`cap.undo` for lessons and tests is not published until §4 is settled. `cap.tries_per_site`
-exists only if U1 is taken for lessons and tests. Round 1's rule ("every commit is a
+`cap.tries_per_site` is not published: U1 is excluded (4d). Round 1's rule ("every commit is a
 try") is no longer live elsewhere: the durations builder retired it from
 their decision, note 67 §4 and `durations.py` (`2bd350ba`).
 
@@ -735,14 +769,19 @@ their decision, note 67 §4 and `durations.py` (`2bd350ba`).
 (and on grade 4's stored laws, which make an act legal at a passing
 state at kept = budget on at least 169 of 172 items), on 2.5 binding at
 states both modes reach, on 68 §1 item 3 (a test keeps every commit, and
-its cap is enforced at commit), and on note 15 §7.9 item 4 (an item's
-success is its H_b event, settled at kept ≤ budget), which excludes F2
-and (iv) alike. F1 meets 69 §1 because the budget is a published
-parameter of the task (68 §1 item 1; note 44 item 1). 4a rests on
-reading note 42 Q2 step 1's "corrective reveal after the verdict" as a
-display that, given the player's acts, depends on the checker's verdict.
-The sort channel (m3, 31 items) is no reveal under that reading. If the
-reading fails, it is one on those items, under U1 and U2 and under U3
-as far as re-entry is open, and it reaches only the test leg. 3e rests on
-`grade` being a function of the state. The guide's U3 rests on the class
-naming only the first practice record as a dependence of encoding.
+its cap is enforced at commit and not reopened by undo), and on note 15
+§7.9 item 4 (an item's success is its H_b event, read on the last state
+at or under the cap). That excludes F2 and (iv) and, with undo, every
+budget an undo gives back (U1, U2). F1 meets 69 §1 because the budget is
+a published parameter of the task (68 §1 item 1; note 44 item 1). 4a
+rests on reading note 42 Q2 step 1's "corrective reveal after the
+verdict" as a display that, given the player's acts, depends on the
+checker's verdict. The sort channel (m3, 18 to 31 items) is no reveal
+under that reading. If the reading fails, it is one on those items, and
+it reaches only the test leg. U3 in lessons and tests rests on the class
+leaving encoding free in its dependence on the practice record, on bias
+counting attempt time at equal gain (note 75 §2; 68 §5), and on an undo
+being a timed move. A declared range under which undo raises encoding
+would reopen it. 3e rests on `grade` being a function of the state. The
+guide's U3 rests on the class naming only the first practice record as a
+dependence of encoding.

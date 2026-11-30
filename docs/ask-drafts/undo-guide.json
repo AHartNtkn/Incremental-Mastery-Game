@@ -27,7 +27,10 @@
       "one-commit lesson",
       "grade 4 course"
      ],
-     "family": null
+     "family": {
+      "parameter": "u",
+      "range": "the positive integers, in the value 'U2: an undo does not touch the tries at its site, and a site takes at most u undos'"
+     }
     }
    ],
    "options": [
@@ -71,6 +74,12 @@
      "kind": "objective",
      "quote": "So the criterion is lexicographic. First keep as much of the course as can be kept for good. Then, among the ways of doing that, minimize the total time spent not knowing it.",
      "source": "docs/theory/46-the-learning-objective.md#5-the-scheduler-maximizes-gain-first-then-bias"
+    },
+    {
+     "name": "bias at its own gain",
+     "kind": "model",
+     "quote": "the comparison is lexicographic in (g, h), with h each policy's bias relative to its own gain. At equal gain this equals the bias relative to the common gain.",
+     "source": "docs/theory/75-planner-objective-below-hold-resolution.md#2-the-objective-ranks-the-policies-it-can-expand"
     },
     {
      "name": "declared range only",
@@ -620,7 +629,7 @@
     },
     {
      "unit": "docs/theory/75-planner-objective-below-hold-resolution.md#2-the-objective-ranks-the-policies-it-can-expand",
-     "does_not_bear": "the planner's values and certificates; they price a node's recall and time, and undo reaches them only through encoding and U and H (rows 'encoding class', 'finite executions')"
+     "input": "bias at its own gain"
     },
     {
      "unit": "docs/theory/75-planner-objective-below-hold-resolution.md#3-the-basket-rule-has-a-bounded-relative-value",
@@ -711,9 +720,11 @@
      "finite": false
     }
    },
-   "family_arguments": {},
+   "family_arguments": {
+    "undo in the guided walk": "Over u, the positive integers: for every u >= 1 the walk's encoding law is the same as under U3 (no law in the class reads the walk's own record), and each undo the bound allows adds an undo and a re-commit to U and H, so U3 is at least as good as every member and strictly better wherever an undo is made."
+   },
    "free_guarantee": "every finite option gives finite U and H and keeps note 42's certificate, since the guide's undos enter no law of the class",
-   "derivation": "**Setting.** As in the draft for lessons and tests: the objective is gain, then bias (`objective`). The undo option acts on it through encoding and through U and H. A learner quantity enters only as a minimax over a declared range (`declared range only`), here the encoding class (`encoding class`).\n\n**U0 and U4.** Each undo restores the state before the commit (`undo restores`, `undo with previews`), so commit, undo and the same commit repeat without end. U and H are infinite (`finite executions`). U4 declares that time outside U and H, but the published protocol (`published protocol`) holds the undo and `one count per commit` counts the re-commit, so U4 has U0's executions. Both are infinite on both instances.\n\n**U1, U2 (each finite u) and U3.** The guide runs twice (`the two walks`).\n- \"Show me how\" follows a failed scored item. It is teaching after the verdict, which `no reveal before the verdict` places outside both of the class's opportunities (\"Make any further teaching or corrective reveal after the verdict\"). So no law in the class makes encoding depend on it.\n- The worked example precedes the practice item. The class allows any probability of encoding there and names the dependence it allows: \"including zero or one and dependence on the first practice record\". The first practice record comes after the example, and no other record is named. So a law that makes the example's encoding depend on the walk's own record, and so on its undos, is not one the class declares.\n\nSo in the class no law makes encoding depend on undo in either walk. Every finite option then has the same encoding law and differs only in time. Every accepted commit in a guided walk is the directed one, so an undo there withdraws a directed commit, and it adds an undo and a re-commit to the run. U3 offers none, so its U and H are the least: the walk's directed commits and its refusals (`three tries`). U1 and U2 add at least the undos their bounds allow to U. With the same gain, the option with less time has a bias at least as large, since lesson time is study time not spent elsewhere (note 44's U and H price it). U3 is at least as good as every finite option on both instances, and strictly better wherever an undo is possible.\n\n**Verdict.** Separated: the derivation decides U3 for the guided walk. If a source later gives the example's encoding a dependence on its own record, the worked example's leg reopens.",
+   "derivation": "**Setting.** As in the draft for lessons and tests: the objective is gain, then bias (`objective`). The undo option acts on it through encoding and through U and H. A learner quantity enters only as a minimax over a declared range (`declared range only`), here the encoding class (`encoding class`).\n\n**U0 and U4.** Each undo restores the state before the commit (`undo restores`, `undo with previews`), so commit, undo and the same commit repeat without end. U and H are infinite (`finite executions`). U4 declares that time outside U and H, but the published protocol (`published protocol`) holds the undo and `one count per commit` counts the re-commit, so U4 has U0's executions. Both are infinite on both instances.\n\n**U1, U2 (each finite u) and U3.** The guide runs twice (`the two walks`).\n- \"Show me how\" follows a failed scored item. It is teaching after the verdict, which `no reveal before the verdict` places outside both of the class's opportunities (\"Make any further teaching or corrective reveal after the verdict\"). So no law in the class makes encoding depend on it.\n- The worked example precedes the practice item. The class allows any probability of encoding there and names the dependence it allows: \"including zero or one and dependence on the first practice record\". The first practice record comes after the example, and no other record is named. So a law that makes the example's encoding depend on the walk's own record, and so on its undos, is not one the class declares.\n\nSo in the class no law makes encoding depend on undo in either walk. Every finite option then has the same encoding law and differs only in time. Every accepted commit in a guided walk is the directed one, so an undo there withdraws a directed commit, and it adds an undo and a re-commit to the run. U3 offers none, so its U and H are the least: the walk's directed commits and its refusals (`three tries`). U1 and U2 add at least the undos their bounds allow to U. With the same gain, the order is decided by bias, each policy's relative to its own gain (`bias at its own gain`), and the option with less time has a bias at least as large, since lesson time is study time not spent elsewhere (note 44's U and H price it). U3 is at least as good as every finite option on both instances, and strictly better wherever an undo is possible.\n\n**Verdict.** Separated: the derivation decides U3 for the guided walk. If a source later gives the example's encoding a dependence on its own record, the worked example's leg reopens.",
    "verdict": "separated",
    "unseparated": []
   }

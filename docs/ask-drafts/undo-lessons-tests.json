@@ -2,7 +2,7 @@
  "slug": "undo-lessons-tests",
  "steps": {
   "A1": {
-   "decided": "Whether, and with what bound, a player may undo a kept commit in a lesson (practice) item and in a test (scored) item, which take one option between them (the decision 2026-11-24 'Interfaces never perform a step that is a skill', Consequences: lessons and tests offer the same moves), so that every run is finite (note 44's finiteness paragraph)",
+   "decided": "Whether, and with what bound, a player may undo a kept commit in a lesson (practice) item and in a test (scored) item, which take one option between them (the decision 2026-11-24 'Interfaces never perform a step that is a skill', Consequences: lessons and tests offer the same moves), and what the item's budget counts when undo is offered, so that every run is finite (note 44's finiteness paragraph) and a test's cap bounds its length (note 68 §1 item 3)",
    "lands": [
     "interfaces/src/engine/session.ts",
     "interfaces/scripts/compile_items.ts",
@@ -14,15 +14,49 @@
    ],
    "components": [
     {
-     "name": "undo in lessons and tests",
+     "name": "undo offered",
      "values": [
-      "U0: undo free and unbounded",
-      "U1: every commit is a try, and an undo gives none back",
-      "U2: an undo does not touch the tries at its site, and a site takes at most u undos",
-      "U3: no undo",
-      "U4: undo free, its time declared outside note 44's U and H"
+      "none",
+      "at most u undos at each commit site",
+      "every commit is a try at its site, three a site, and an undo gives none back",
+      "unbounded"
      ],
      "excluded": [],
+     "scope": [
+      "one-commit lesson",
+      "grade 4 course"
+     ],
+     "family": {
+      "parameter": "u",
+      "range": "the positive integers, in the value 'at most u undos at each commit site'"
+     }
+    },
+    {
+     "name": "what the budget counts",
+     "values": [
+      "kept commits (an undo gives the cap back)",
+      "commits made (an undo does not give the cap back)",
+      "commits and undos made"
+     ],
+     "excluded": [],
+     "scope": [
+      "one-commit lesson",
+      "grade 4 course"
+     ],
+     "family": null
+    },
+    {
+     "name": "undo time",
+     "values": [
+      "inside note 44's U and H",
+      "outside note 44's U and H"
+     ],
+     "excluded": [
+      {
+       "value": "outside note 44's U and H",
+       "source": "docs/theory/44-standard-durations-resolution.md#what-the-builder-computes"
+      }
+     ],
      "scope": [
       "one-commit lesson",
       "grade 4 course"
@@ -34,31 +68,81 @@
     {
      "label": "U0",
      "setting": {
-      "undo in lessons and tests": "U0: undo free and unbounded"
+      "undo offered": "unbounded",
+      "what the budget counts": "kept commits (an undo gives the cap back)",
+      "undo time": "inside note 44's U and H"
      }
     },
     {
      "label": "U1",
      "setting": {
-      "undo in lessons and tests": "U1: every commit is a try, and an undo gives none back"
+      "undo offered": "every commit is a try at its site, three a site, and an undo gives none back",
+      "what the budget counts": "kept commits (an undo gives the cap back)",
+      "undo time": "inside note 44's U and H"
      }
     },
     {
      "label": "U2",
      "setting": {
-      "undo in lessons and tests": "U2: an undo does not touch the tries at its site, and a site takes at most u undos"
+      "undo offered": "at most u undos at each commit site",
+      "what the budget counts": "kept commits (an undo gives the cap back)",
+      "undo time": "inside note 44's U and H"
      }
     },
     {
      "label": "U3",
      "setting": {
-      "undo in lessons and tests": "U3: no undo"
+      "undo offered": "none",
+      "what the budget counts": "commits made (an undo does not give the cap back)",
+      "undo time": "inside note 44's U and H"
      }
     },
     {
-     "label": "U4",
+     "label": "U5",
      "setting": {
-      "undo in lessons and tests": "U4: undo free, its time declared outside note 44's U and H"
+      "undo offered": "unbounded",
+      "what the budget counts": "commits made (an undo does not give the cap back)",
+      "undo time": "inside note 44's U and H"
+     }
+    },
+    {
+     "label": "U5'",
+     "setting": {
+      "undo offered": "unbounded",
+      "what the budget counts": "commits and undos made",
+      "undo time": "inside note 44's U and H"
+     }
+    },
+    {
+     "label": "U6",
+     "setting": {
+      "undo offered": "at most u undos at each commit site",
+      "what the budget counts": "commits made (an undo does not give the cap back)",
+      "undo time": "inside note 44's U and H"
+     }
+    },
+    {
+     "label": "U6'",
+     "setting": {
+      "undo offered": "at most u undos at each commit site",
+      "what the budget counts": "commits and undos made",
+      "undo time": "inside note 44's U and H"
+     }
+    },
+    {
+     "label": "U7",
+     "setting": {
+      "undo offered": "every commit is a try at its site, three a site, and an undo gives none back",
+      "what the budget counts": "commits made (an undo does not give the cap back)",
+      "undo time": "inside note 44's U and H"
+     }
+    },
+    {
+     "label": "U7'",
+     "setting": {
+      "undo offered": "every commit is a try at its site, three a site, and an undo gives none back",
+      "what the budget counts": "commits and undos made",
+      "undo time": "inside note 44's U and H"
      }
     }
    ],
@@ -71,6 +155,18 @@
      "kind": "objective",
      "quote": "So the criterion is lexicographic. First keep as much of the course as can be kept for good. Then, among the ways of doing that, minimize the total time spent not knowing it.",
      "source": "docs/theory/46-the-learning-objective.md#5-the-scheduler-maximizes-gain-first-then-bias"
+    },
+    {
+     "name": "bias at its own gain",
+     "kind": "model",
+     "quote": "the comparison is lexicographic in (g, h), with h each policy's bias relative to its own gain. At equal gain this equals the bias relative to the common gain.",
+     "source": "docs/theory/75-planner-objective-below-hold-resolution.md#2-the-objective-ranks-the-policies-it-can-expand"
+    },
+    {
+     "name": "bias counts attempt time",
+     "kind": "model",
+     "quote": "Under gain, every bound that eventually encodes ties, so the comparison is in bias. Bias is node-days held, less the time spent on attempts.",
+     "source": "docs/theory/68-lesson-refusal-bound-resolution.md#5-the-declared-range-sourced-note-46-r3-and-a4-rerun"
     },
     {
      "name": "declared range only",
@@ -197,6 +293,12 @@
      "kind": "operating point",
      "value": "grade 4's compiled items (179 with a script; budgets of 1 to 88 commits), each run as the worked example (guide), the practice item (lesson) and the scored items (test)",
      "source": "interfaces/scripts/compile_items.ts"
+    },
+    {
+     "name": "deadline",
+     "kind": "constraint",
+     "quote": "With a move or time budget b it is forced exactly when d_m ≤ b < d₀ (cheapest solution with m, cheapest without). The response law with a budget is p = g + (1−s−g) Σ_X Pr(X) H_b(X), H_b the chance the search and execution succeed by the deadline from recalled set X.",
+     "source": "docs/theory/15-skill-structure-formulation.md#79-rules-from-the-first-trial-run"
     }
    ],
    "disposal": [
@@ -614,7 +716,7 @@
     },
     {
      "unit": "docs/theory/75-planner-objective-below-hold-resolution.md#2-the-objective-ranks-the-policies-it-can-expand",
-     "does_not_bear": "the planner's values and certificates; they price a node's recall and time, and undo reaches them only through encoding and U and H (rows 'encoding class', 'finite executions')"
+     "input": "bias at its own gain"
     },
     {
      "unit": "docs/theory/75-planner-objective-below-hold-resolution.md#3-the-basket-rule-has-a-bounded-relative-value",
@@ -659,7 +761,10 @@
      "punish",
      "harsh",
      "feedback",
-     "same moves"
+     "same moves",
+     "deadline",
+     "budget",
+     "cap"
     ]
    }
   },
@@ -685,36 +790,58 @@
   "A4": {
    "evaluations": {
     "U0": {
-     "value": "U = H = infinite (note 44): commit, undo and the same commit repeat without end; excluded by 'finite executions' on both instances",
+     "value": "U = H = infinite: commit, undo and the same commit repeat without end; excluded on both instances",
      "finite": false
     },
     "U1": {
-     "value": "minimax gain contribution of the node 0, minimax regret its full value (one unit), on both instances",
+     "value": "finite, but fails 'deadline' and 'test cap and undo': a test run passes with budget + 1 commits made on 172 of 179 items; excluded in tests, and by 'same moves' in lessons",
      "finite": true
     },
     "U2": {
-     "value": "same as U1 for every finite u: minimax gain contribution 0, regret one unit",
+     "value": "finite for every u, but fails 'deadline' and 'test cap and undo' as U1 does (one undo at one site suffices); excluded",
      "finite": true
     },
     "U3": {
-     "value": "same as U1: minimax gain contribution 0, regret one unit",
+     "value": "worst case: node never held, with the least attempt time of any option; largest regret one node plus the least time term; at least as good as every other feasible option at both levels, strictly in bias",
      "finite": true
     },
-    "U4": {
-     "value": "U0's executions (the published protocol counts every re-commit), so U = H = infinite; excluded on both instances",
-     "finite": false
+    "U5": {
+     "value": "worst case: node never held, with attempt time at least U3's and more by the undos; largest regret at least U3's, larger by the undos' time",
+     "finite": true
+    },
+    "U5'": {
+     "value": "as U5",
+     "finite": true
+    },
+    "U6": {
+     "value": "as U5 for every u",
+     "finite": true
+    },
+    "U6'": {
+     "value": "as U5 for every u",
+     "finite": true
+    },
+    "U7": {
+     "value": "as U5 (a try per site bounds the undos further but not to zero)",
+     "finite": true
+    },
+    "U7'": {
+     "value": "as U7",
+     "finite": true
     }
    },
-   "family_arguments": {},
-   "free_guarantee": "every finite option (U1, U2 for each finite u, U3) gives finite U and H once cap.undo is published (note 44), and none changes the three tries per site; no option guarantees that the unit is encoded",
-   "derivation": "**Setting.** The objective is gain, then bias (row `objective`). The undo option acts on it in two ways. It changes whether and when the lesson's new unit is encoded, and it changes lesson and review time (U and H, note 44). By `declared range only`, a learner quantity enters only as a sourced convention or as a minimax over a declared range. The range here is the encoding class (`encoding class`). It allows any probability of encoding at the example or the practice item, including dependence on the first practice record. `refusal range` narrows it only on tries after a refusal with its reason. A law that turns on undos stays inside it.\n\n**U0 (status quo).** Undo is free and unbounded. Each undo restores the state before the commit (`undo restores`, `undo with previews`), so commit, undo and the same commit again repeat without end in every mode. By `finite executions`, no finite U or H exists, and `undo bound published` refuses the item. Infinite on both instances.\n\n**U4.** U4 keeps U0's runs and declares their time outside U and H. `published protocol` expands \"the published task protocol into its possible executions\", and the undo is part of that protocol. `one count per commit` counts the re-commit after an undo. So U4's executions are U0's, and U and H are infinite. Infinite on both instances.\n\n**U1, U2 (each finite u) and U3: the lesson.** A lesson refuses a wrong commit (`three tries`), so an undo there withdraws a right commit. By `encoding class`, encoding may depend on the practice record, and the following laws are in the class:\n- For U2 with bound u: a law that encodes only on a practice record holding more than u undos at one site. Under U2 no record reaches that, so the unit is never encoded.\n- For U3: a law that encodes only on a record holding at least one undo. U3 produces none.\n- For U1: a law that encodes only on a record holding a re-commit after an undo that did not spend a try. U1 produces none. U1 also yields records that no U2 yields (an undo that spends a try), so U2 does not dominate U1 in the class.\n\nUnder each such law, each attempt fails or passes only by the channel with the unit absent (`channel`). Note 42 reschedules a failed lesson with the same profile, so the node contributes zero recall for ever. Its gain contribution is 0, and its bias is the most negative attainable.\n- *Maximin.* The law that encodes nothing gives every option the same value: 0 for the node on the one-commit lesson, and the course with that node never held at the operating point. Tie.\n- *Minimax regret.* For each option, the law above loses the node's whole value against another option. So the supremum of regret is the node's full value for every finite option. Tie.\n\n**The test.** In the class the unit is fixed before scoring and persists through it (`no reveal before the verdict`). So undo acts on a scored item only through its verdict, through what the engine observes (`engine observation`), and through time. Those values would need two inputs that no source gives: how the channel's s and g (`channel`, declared \"for this interface\") depend on the undo option, and Q3's value (`value of a review`) for a scored item's pass-or-fail decision. They are not needed here. The worst case over both legs is the lesson's, \"never held\" for every finite option, so maximin and minimax regret tie whatever the test leg's values. The objective never reaches the test leg or the time cost (U3 is cheapest) that would separate the options.\n\n**Verdict.** Two options are infinite (U0, U4). The objective ties every finite option (U1, U2 for every u, U3) on both instances. That is A4's first exit: the objective does not rank this decision where the game runs. The pending decision is a narrower declared range, with a stated source, for how the practice item's encoding depends on whether the player may withdraw a right commit and take another method. That is Claude's research (CLAUDE.md rule 9, note 46 R3), as note 68 §5 did for refusals, and the construction restarts at A1 with it. Until then U0 runs and procedure/durations.py refuses every item.",
-   "verdict": "infinite_or_tie",
+   "family_arguments": {
+    "undo offered": "Over u, the positive integers. Kept cap (U2): the run that passes past the deadline uses one undo at one site, which every u >= 1 allows, so every member fails `deadline` as U2 does. Made cap (U6, U6'): every u >= 1 allows a record with an undo, so L+ and L- and the time comparison apply to each member as to U5, and U3 is at least as good as each, strictly in bias."
+   },
+   "free_guarantee": "every option that meets the rows (U3 and the made-cap options) gives finite U and H with at most budget commits per run, and none changes the three tries per site; no option guarantees that the unit is encoded",
+   "derivation": "**Setting.** The objective is gain, then bias (`objective`), compared lexicographically, with each policy's bias taken relative to its own gain (`bias at its own gain`). Bias counts the time spent on attempts (`bias counts attempt time`). The option acts on the objective through whether and when the lesson's new unit is encoded, and through attempt time (U and H, note 44). A learner quantity enters only as a sourced convention or as \"a minimax over a declared range\" (`declared range only`). The range here is the encoding class (`encoding class`): any probability of encoding at the example or the practice item, \"including zero or one and dependence on the first practice record\". `refusal range` narrows it only on tries after a refusal with its reason, so a law that turns on undos stays inside it. The player's acts are not a declared quantity either, so the range covers every sequence of acts the item offers, as 68 §4's laws ranged over refusal records.\n\n**U0 (status quo).** Undo is unbounded and gives the cap back. Each undo restores the state before the commit (`undo restores`, `undo with previews`), so commit, undo and the same commit repeat without end in every mode. By `finite executions`, no finite U or H exists, and `undo bound published` refuses the item. Infinite on both instances.\n\n**What the budget counts: the kept-cap options fail `deadline`.** `deadline` makes an item's success H_b, \"the search and execution succeed by the deadline\", under \"a move or time budget b\". A deadline bounds the run, its search and its execution, not the length of what stays kept at the end. An undone commit was executed, and its time was spent: `moves logged` logs every drop \"as a named move with its time\". `test cap and undo` says the same of a test's cap: \"its length is bounded by its cap only if the cap is enforced at commit time and undo does not reopen it\". So a budget that an undo gives back is not the deadline. Under it a run can make more commits than b and pass. Measured on grade 4's 179 compiled items (theory review 18, check 1): a wrong commit at the first step, its undo, then the script passes on all 179, and on 172 it makes budget + 1 commits. So U1 and U2 (every u) pass test runs past the deadline. They are excluded in a test, as note 110 excludes the cap's forms F2 and (iv), which score runs past it. `same moves` gives lessons and tests one option, since whether undo is offered, and what F1 reads at the cap, are acts offered at a state. So U1 and U2 are excluded in lessons too. Whether the deadline counts the undos themselves (\"a move … budget\") is not decided here. Both made-cap values bound the run by b, and the comparison below ranks U3 above both.\n\n**The made-cap options are finite.** Under U5, U5′, U6, U6′, U7 and U7′ an undo withdraws a kept commit, kept ≤ commits made ≤ budget, so a run makes at most budget undos. U3 makes none.\n\n**U3 against each made-cap option M, on the class.** Under M a player may undo; under U3 they cannot. The class lets encoding depend on the practice record, so two laws are in it:\n- L+: encodes at the first attempt only on a practice record holding an undo. Under it M, with a player who undoes, holds the node. U3 never does.\n- L−: encodes at the first attempt only on a record with no undo. Under it U3 holds the node, and M, with a player who undoes, never does.\n\nTime: an undo is a timed move (`moves logged`), counted in U and H (`one count per commit`, `published protocol`), and commits made are at most budget under both. So an attempt under U3 takes no longer than the same commits under M, and strictly less wherever M's player undoes.\n\n- *Worst-case value (the minimax of the objective).* For every option the worst law leaves the node never held, and A3 reschedules the failed lesson with the same profile. Gain is then equal across options. At equal gain the bias decides, and bias counts attempt time. M's worst case includes a player who undoes, so each of its attempts costs at least U3's, and more by the undos. So U3's worst (gain, bias) is at least M's, and strictly larger in bias. (If the failed attempts recur at a positive rate, their time lowers gain instead, with the same sign.) The guide's draft `undo-guide` makes the same comparison.\n- *Minimax regret (the form the decision 2026-11-26 'A lesson item allows three tries at each commit site' applied to this class, note 68 §5).* Each option's largest gain regret is one node: U3's at L+, and M's at L−. Where the gain regrets are equal, the bias component decides. Pair the two laws. U3's regret at L+ is M holding the node after an attempt with an undo, against U3 never holding it, with U3's attempts. M's regret at L− is U3 holding the node after an attempt without an undo, against M never holding it, with M's attempts, which include undos. Each term of M's is at least the matching term of U3's: the holding option's attempt is cheaper at L− (no undo), and the never-held option's attempts are dearer (with undos). So M's largest regret is at least U3's, and larger by the undos' time.\n\nSo under either reading of note 46 R3's minimax, U3 is at least as good as every made-cap option at both levels, and strictly better in bias. The same holds on both instances. On the one-commit lesson, an undo can only withdraw the one right commit.\n\n**The test leg does not change this.** In the class the unit is fixed before scoring and persists through it (`no reveal before the verdict`), so a scored item cannot encode it. Undo acts on a test only through the verdict, what the engine observes (`engine observation`) and time. The worst case, and the largest regret, are set at laws where the node is never held, and no scored item changes that. Under a made cap, on the 172 items whose script is as long as the budget, a run with an undo has fewer than budget commits left for the script, so the undo never turns a slip into a pass there. The slip stays in the log with its mark under every option (decision 2026-11-26 'The session log marks each act on its actual inputs after a wrong commit in a test').\n\n**Verdict.** U0 is infinite. U1 and U2 (every u) fail `deadline` and `test cap and undo` in a test, and by `same moves` in a lesson. Among the finite options that meet every row, U3 is at least as good as each other option under the worst-case value and under minimax regret, and strictly better in bias. The derivation separates the options: **lessons and tests take U3, no undo** (cap.undo = 0 in lesson and test). A4's second exit: decide and record it as Claude's research note. No ask.",
+   "verdict": "separated",
    "unseparated": []
   }
  },
  "exit": {
   "step": "A4",
-  "reason": "A4 exit: the objective does not rank this decision where the game runs. The pending decision is the objective for that regime: Claude's research note, restarted at A1. No ask.",
+  "reason": "A4 exit: the derivation decides. Record it as Claude's research note and take the decision. No ask.",
   "date": "2026-11-30"
  }
 }
