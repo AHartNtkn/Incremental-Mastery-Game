@@ -3093,7 +3093,7 @@ objective has a source.
 
 ## 2026-11-30. Any thread may change a tool (note 92 C4)
 
-**Who:** Claude, by derivation (note 92 §4.3); adopted by Anthony on the decision card, 2026-11-30 01:08 UTC
+**Who:** proposed by Claude (note 92 §4.3); adopted by Anthony on the decision card, 2026-11-30 01:08 UTC
 
 **What.** Note 92's decision C4 (who may change a tool): any thread may change any tool. It runs the tool's tests, and if the tool's last builder in `procedure/owners.json` is an active thread, it tells that thread in one message. `owners.json` keeps each tool's files, stages, governing text and status. Its builder field now records who last built the tool, which is not a permission. Builder and reviewer of a change stay different threads (W8's independent review stands). CLAUDE.md rule 14 and workflow-correction.md W8 and step 3 are amended to match.
 
