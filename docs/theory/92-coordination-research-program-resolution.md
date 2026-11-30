@@ -167,7 +167,7 @@ measurement M1 that separates λ from ι comes first.
 | M7 | A blinded retrospective check of sampled fix diffs: its time t_d against t_r, its detection d_f of the record's fix-made defects, its non-defect findings | The unknowns of C9's F3 ([note 94](94-fixes-and-construction-resolution.md) §1) | Note 94 §1's protocol | Measured at ecddc453: `92-measurements/m7-checks.csv`, `m7-match.csv`, `python3 docs/theory/92-measurements/m7.py`; applied in note 94 §1 |
 | M8 | For each recurring kind: whether a function can decide it (note 56), its cost per occurrence c_k, and the cost C_k of a construction that removes it | The unknowns of C3 (note 94 §2) | Note 94 §2's protocol | Measured at 2a1a078c: `92-measurements/m8-kinds.csv`, `python3 docs/theory/92-measurements/m8.py`; applied in note 94 §2 |
 | M7b | M7's blind check on the 12 unsampled theory windows with fix-made defects | Narrows theory's d_f (note 94 §1) | M7's protocol, by a thread that has not seen the record or M7's matching | To be measured |
-| M9 | Detection d of full reviews, per class, by capture–recapture between the record's reviews and M7's blind checks, with its interval | d for C1, C9 and C2 | Matched and unmatched defects of `m7-match.csv` | To be measured |
+| M9 | Detection d of full reviews, per class, by capture–recapture between the record's reviews and M7's blind checks, with its interval | d for C1, C9 and C2 | Matched and unmatched defects of `m7-match.csv` | Measured at dd592143: `python3 docs/theory/92-measurements/m9.py`; theory d 0.26 [0.10, 0.48], content 0.40 [0.12, 0.74] (independence-meeting rows) |
 | M4 | How often two threads changed the same file in the same hour, and how long work waited on another tool's builder | The inputs of C4 | `git log` per file; thread messages asking a builder for a change, and the time to the change | Measured at ce0885c7: [`92-measurements/m4-waits.json`](92-measurements/m4-waits.json), summary printed by `python3 docs/theory/92-measurements/m4.py` |
 
 ## 3. The decisions
@@ -332,7 +332,9 @@ found. Rerun with d = 0.7 and d = 0.5, ι = 0.55 and everything else as
 above (`c1-kcap.py --d 0.5 0.7`), the status quo K = ∞ is still best for every t_p. At d = 0.5 the
 rates are 0.0130, 0.0090 and 0.0048 for t_p = 3, 10 and 30, against at
 most 0.0090, 0.0056 and 0.0027 for any cap. C1's verdict does not
-depend on d in this range.
+depend on d in this range. At M9's measured d (theory 0.26 and 0.42, `c1-kcap.py --d 0.26 0.42`)
+K = ∞ is still best for every t_p, though by little at d = 0.26 and t_p = 3
+(0.0021 against 0.0020).
 
 **What the derivation points at instead.** At the same point with ι = 0
 the rate roughly doubles (0.144 against 0.082 in §4's first table, row
@@ -390,7 +392,7 @@ as its unknown.
 | Decision | Inputs | Ask | Status |
 |---|---|---|---|
 | C1 when a review stops | I1, I3, M1, M3 | none (separated) | Status quo stands: re-review until clean is best at the measured point (§4.2) |
-| C2 what gets reviewed | C1, rule 3 reading | — | After C1 |
+| C2 what gets reviewed | C1, M9 | none (separated for theory, A2 exit for content) | [Note 96](96-review-detection-resolution.md): full review stays; two independent reviewers per theory round proposed, pending review; content waits on its d |
 | C3 construction against inspection | M5, M8 | none (the unknowns are this project's own costs) | Applied to M8 in [note 94](94-fixes-and-construction-resolution.md) §2: Note 94 §2 passed review 3: no new construction pays on the remaining work, so inspection (the status quo) stands; reopened on recurrence, a cheaper construction, or new subjects |
 | C4 who may change a tool | M4, M6 | — (quality term open) | Adopted by Anthony 2026-11-30 ("Any thread may change a tool (note 92 C4)"); M1's quality claim withdrawn after review 1 F2; M6 finds other threads' changes no more defective on the record; reopened if `m6.py` on later history shows them worse |
 | C5 what one thread holds | C4, M4 | — | After C4 |
