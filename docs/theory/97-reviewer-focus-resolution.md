@@ -1,6 +1,6 @@
 # 97. Whether paired reviewers should have different focus (note 92 C2, Anthony's question)
 
-**Status:** research (Claude, 2026-11-30); A4 reached, not separated. The cuts are derived below. The unknowns are how this project's reviewers detect defects with and without a focus, which no outside researcher can supply, so it is an A2 exit. Measuring on the record's known defects (M10′) would have power of about 0.2, so it is not run, and GG (two generalists) stands. A seeded-defect measurement (M10″, about 330 blind reads) could decide it; whether to spend that is put to Anthony. No ask is sent. Reviews 1 and 2 applied. Governs: the paired theory reviews of decision 2026-11-30 (note 96 R2); measurement M10′.
+**Status:** research (Claude, 2026-11-30); A4 reached, not separated. The cuts are derived below. The unknowns are how this project's reviewers detect defects with and without a focus, which no outside researcher can supply, so it is an A2 exit. Measuring on the record's known defects (M10′) would have power of about 0.2, so it is not run, and GG (two generalists) stands. A seeded-defect measurement (M10″) could decide it; its size depends on within-note correlation, so a 60-read pilot comes first, and whether to spend it is put to Anthony. No ask is sent. Reviews 1 to 3 applied. Governs: the paired theory reviews of decision 2026-11-30 (note 96 R2); measurement M10′.
 
 2026-11-30. Claude's research. Procedure only. From Anthony's question
 of 2026-11-30 03:19 UTC: "I wonder if it would be be better to give
@@ -77,50 +77,52 @@ project's reviewers read, so no outside researcher can supply them, and
 an ask may not take up experiments (decision "Research asks are about
 procedure only"). This is an A2 exit, settled by measuring.
 
-## 4. Measurement M10′: a paired, retrospective comparison on known defects
+## 4. Measurement M10′ (withdrawn) and what could decide it
 
-Review 1 showed that randomizing live pairs over the arms cannot decide
-this. Each arm's capture–recapture uses the arm's own two reviewers. Two
-generalists who share blind spots then overstate their own union, which
-biases the comparison against focus. And at a large focus effect, about
-600 rounds per arm would be needed, against 79 theory review rounds so
-far. So M10′ measures on defects already known, with every arm reading
-the same text. That removes both problems.
+> **Withdrawn** (review 2): M10′, below, is not run; see "Why M10′ is not run". Its design is kept struck for the record.
 
-- **The known defects.** For each theory review round on the record,
-  take the revision the review read, and every defect known to be in it:
-  those the record's reviews found (M1) and those M7 and M7b's blind
-  checks found. This is set K.
-- **The readers.** Each sampled revision is read blind by three fresh
-  threads: two generalists G1 and G2, and one focused reader F, whose
-  focus is group A or B, alternating by revision. None has seen the
-  record, M7's checks or the others' findings. Each records its findings
-  and minutes.
-- **What is computed, per defect of K, directly and with no
-  capture–recapture:**
-  - each reader's detection, both overall and by group: d for G, and d_f
-    and d_o for F;
-  - the observed union of G1 and G2 (GG) and of G1 and F (GF);
-  - for FF, the union of F's on-focus detection on one group and another
-    focused reader's off-focus detection there. This is computed only if
-    the GF arm shows d_f above FF's cut, since FF can only win then.
-- **The comparison is paired by defect:** GF's union against GG's on the
-  same defects, by McNemar's test on the discordant defects. The two
-  generalists' shared misses are observed directly, so their dependence
-  is measured, not assumed.
-- **A fixed end point.** All theory review rounds on the record are used
-  once. Their count is fixed now. The test runs once, at the end, at
-  α = 0.05. GF is adopted if its union is higher and the test rejects.
-  Otherwise GG stands, which is the A6 no-decision row. There are no
-  repeated looks.
-- **Its size.** The record has 79 theory review rounds, with about 5.7
-  known defects each (M1: 160 defects over 79 rounds), so K is roughly
-  450 defects, more with M7's. In a paired design, the power depends on
-  how often the two unions disagree on a defect. That rate is what M10′
-  measures, so the power is reported with the result, not assumed. If a
-  real effect of the size review 1 simulated (0.636 against 0.578) is
-  not separable at this K, the result lands in the no-decision row, and
-  GG stands.
+> ~~Review 1 showed that randomizing live pairs over the arms cannot decide~~
+> ~~this. Each arm's capture–recapture uses the arm's own two reviewers. Two~~
+> ~~generalists who share blind spots then overstate their own union, which~~
+> ~~biases the comparison against focus. And at a large focus effect, about~~
+> ~~600 rounds per arm would be needed, against 79 theory review rounds so~~
+> ~~far. So M10′ measures on defects already known, with every arm reading~~
+> ~~the same text. That removes both problems.~~
+>
+> ~~- **The known defects.** For each theory review round on the record,~~
+> ~~  take the revision the review read, and every defect known to be in it:~~
+> ~~  those the record's reviews found (M1) and those M7 and M7b's blind~~
+> ~~  checks found. This is set K.~~
+> ~~- **The readers.** Each sampled revision is read blind by three fresh~~
+> ~~  threads: two generalists G1 and G2, and one focused reader F, whose~~
+> ~~  focus is group A or B, alternating by revision. None has seen the~~
+> ~~  record, M7's checks or the others' findings. Each records its findings~~
+> ~~  and minutes.~~
+> ~~- **What is computed, per defect of K, directly and with no~~
+> ~~  capture–recapture:**~~
+> ~~  - each reader's detection, both overall and by group: d for G, and d_f~~
+> ~~    and d_o for F;~~
+> ~~  - the observed union of G1 and G2 (GG) and of G1 and F (GF);~~
+> ~~  - for FF, the union of F's on-focus detection on one group and another~~
+> ~~    focused reader's off-focus detection there. This is computed only if~~
+> ~~    the GF arm shows d_f above FF's cut, since FF can only win then.~~
+> ~~- **The comparison is paired by defect:** GF's union against GG's on the~~
+> ~~  same defects, by McNemar's test on the discordant defects. The two~~
+> ~~  generalists' shared misses are observed directly, so their dependence~~
+> ~~  is measured, not assumed.~~
+> ~~- **A fixed end point.** All theory review rounds on the record are used~~
+> ~~  once. Their count is fixed now. The test runs once, at the end, at~~
+> ~~  α = 0.05. GF is adopted if its union is higher and the test rejects.~~
+> ~~  Otherwise GG stands, which is the A6 no-decision row. There are no~~
+> ~~  repeated looks.~~
+> ~~- **Its size.** The record has 79 theory review rounds, with about 5.7~~
+> ~~  known defects each (M1: 160 defects over 79 rounds), so K is roughly~~
+> ~~  450 defects, more with M7's. In a paired design, the power depends on~~
+> ~~  how often the two unions disagree on a defect. That rate is what M10′~~
+> ~~  measures, so the power is reported with the result, not assumed. If a~~
+> ~~  real effect of the size review 1 simulated (0.636 against 0.578) is~~
+> ~~  not separable at this K, the result lands in the no-decision row, and~~
+> ~~  GG stands.~~
 
 **Why M10′ is not run (review 2).** Three findings:
 - K is about 196 defects, not 450: 160 from the record (2.0 per round)
@@ -153,16 +155,36 @@ The remaining doubt is whether planted defects are caught like natural
 ones. M10″ would score its readers on the natural defects of K as well,
 as a check.
 
-Whether that spend is worth it is a choice about agent time. The I3
-model gives the stakes:
-- GF's union of about 0.61 to 0.64 equals one reviewer at d ≈ 0.38 to
-  0.40 doing the work of GG's 0.35;
-- at the measured point, I1 rises by roughly a fifth to a half across
-  that step (note 96 §3's table), on every future theory review.
+**Independence within a note (review 3).** McNemar treats the planted
+defects as independent, but they sit about 20 to a note, read by the
+same readers. With a within-note correlation ρ, the power at 2,200
+defects is 0.77 at ρ = 0, 0.49 at ρ = 0.05 and 0.36 at ρ = 0.10. Twenty
+planted defects is also about 3.5 times a note's natural load, which may
+change the split-attention effect under test. Planting nearer the
+natural load (about 6 per note) means about 370 notes and 1,100 reads
+for the same defect count, or more if ρ > 0.
+
+**A pilot first.** Twenty notes with 6 planted defects each, read by G1,
+G2 and F (60 reads), estimate the focus effect and ρ. From those, M10″'s
+size is derived, or the pilot shows the effect is too small to be worth
+measuring.
+
+**The stakes.** Focus changes detection, not how many defects are made,
+so E[D₀] is held at 12.86 (= 4.5/0.35). With `c2-parallel.py`'s run() at
+r = 2, I1 ×10⁻⁴ at t_p = 3 / 30 (review 3):
+- d 0.35: 40.0 / 28.0;
+- d 0.375: 47.0 / 32.9, about +18%;
+- d 0.40: 54.4 / 38.0, about +36%.
+
+GF's union of 0.61 to 0.64 corresponds to GG at d 0.375 to 0.40. So the
+gain on every future theory review is about a sixth to a third. That
+holds only if focus works as assumed (0.55 on focus, 0.25 off it); the
+pilot measures that. Whether to spend the pilot, and then M10″, is a
+choice about agent time.
 
 ## 5. Residual
 
-- The grouping into A and B is a choice. M10′'s per-kind records let a
-  different grouping be evaluated afterwards.
+- The grouping into A and B is a choice. The pilot's and M10″'s per-kind
+  records let a different grouping be evaluated afterwards.
 - Defects outside M5's kinds have no group. In FF nobody focuses on
   them, which is one more reason GF is the myopia-safe form.
