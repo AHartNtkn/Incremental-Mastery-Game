@@ -76,7 +76,14 @@ export type TownFile = {
   flourishes?: Flourish[];
   /** Where the flourishes sit around a house, in the order they are bought. */
   flourishSpots?: Point[];
+  /** The monuments, each the diegetic place of exactly one puzzle (note 88 §4c), bought with coins. */
+  monuments?: Monument[];
 };
+
+/** A monument and its one puzzle. The puzzle is a chosen input (note 76 §4 item 5); what the schedule needs
+ *  from it is only its move set, as move kinds of the subject's catalog. The units those moves use, and so
+ *  when the monument opens, are derived from them (src/content/monuments.ts), never written here. */
+export type Monument = Point & { id: string; puzzle: { id: string; moves: string[] } };
 
 /** What the game needs from a content package. */
 export type ContentPackage = {

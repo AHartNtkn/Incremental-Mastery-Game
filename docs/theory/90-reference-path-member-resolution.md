@@ -178,6 +178,14 @@ The envelope would then also need a rule for opening returns: the latest
 opening over starts is the one at or below every member's open days, as
 above.
 
+*2026-11-30:* the contract now says it (decision 2026-11-30 "A monument
+opens when the units its puzzle's moves use are learned"). Monuments and
+their puzzles are town content (`game/content/<subject>/town.json`); the
+units a puzzle uses are the catalog owners of its moves (note 76 §4 item
+5), and each monument opens on the envelope at the latest opening over
+the starts, as this paragraph says. A DAG that declares them is still
+refused: they belong to the town file.
+
 ## 4. What the run computes and refuses
 
 - It reads the DAG with the game's `normalize`, builds the planner

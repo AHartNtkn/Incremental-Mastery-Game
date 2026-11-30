@@ -151,6 +151,8 @@ function buildItems(): { catalog: Catalog<S>; items: Record<string, Item<S>> } {
 const built = buildItems();
 
 export const STUB_LABEL = "stub (placeholder content)";
+/** The stub's catalog, exported as every subject's item module exports it (game/tools/subjects.ts reads it). */
+export const CATALOG = built.catalog;
 export const STUB_MODULE: ItemModule = {
   CATALOG: built.catalog, ITEMS: built.items,
   show: (_id, s: S) => (s.widget === "number" ? `${s.q} = ${s.value ?? "?"}` : `${s.w} by ${s.h}`),

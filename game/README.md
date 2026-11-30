@@ -111,7 +111,10 @@ These fill gaps no decision covers yet. None is settled design.
    `game/content/<subject>/town.json` (decision 2026-11-30 "The town is a
    content file per subject, and the coin stages run for every subject with
    a DAG") places the hall, the wonder and every plot, gives each building
-   its look, and lists the flourishes and where they sit. It is the
+   its look, and lists the flourishes and where they sit, and the
+   monuments with their puzzles' move sets (each opens when the units
+   those moves use are learned, `src/content/monuments.ts`; none is
+   authored yet, and the screen does not draw them yet). It is the
    authored layout of decision 2026-11-23; the stub's is seeded from the
    stopgap below, placeholder art. The stopgap, for whatever a town file
    leaves out: a fixed spiral around the town hall ordered by depth,

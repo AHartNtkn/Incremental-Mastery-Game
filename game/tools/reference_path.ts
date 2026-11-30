@@ -23,14 +23,16 @@
 
 process.env.TZ = "UTC";
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import type { Catalog } from "../../interfaces/src/engine/session";
+import { monumentNeeds } from "../src/content/monuments";
 import { join } from "node:path";
 import { subjects } from "./subjects";
 import { Model } from "../src/core/planner";
 import { courseSchedule, rotationPeriod } from "../src/core/course-schedule";
 import { DAY_MS, advance, completeToday, daySeed, meanLessonMin, newGame, type GameState } from "../src/core/game";
 import { amplifierDays } from "../src/core/coins";
-import { normalize, type DagFile, type Node } from "../src/content/schema";
+import { normalize, type DagFile, type Node, type TownFile } from "../src/content/schema";
 import type { ReferencePath } from "../src/core/coin-schedule";
 
 export class Refusal extends Error {}
@@ -107,10 +109,25 @@ export function seedPeriod(span: number): number {
 
 export type ReferenceOutput = { about: string; subject: string; Q: number; seedPeriod: number; rotationPeriods: number[]; path: ReferencePath; starts: StartRun[] };
 
-/** Note 90 Rule R: the envelope over every start residue modulo Q. */
-export function referencePath(dag: DagFile): ReferenceOutput {
+/** A monument as the run reads it: its id, its puzzle's id, and the nodes whose buildings must stand before it
+ *  opens (monumentNeeds of src/content/monuments.ts, from the town file and the subject's catalog). */
+export type MonumentNeeds = { id: string; puzzle: string; needs: string[] };
+
+/** One start's opening of a monument: the first return after the last node it needs is built (note 88 §4c), or
+ *  return 0 when it needs none. */
+export function openingOn(run: StartRun, needs: string[]): number {
+  return needs.length ? 1 + Math.max(...needs.map((id) => {
+    const k = run.order.indexOf(id);
+    if (k < 0) throw new Refusal(`start ${run.start}: node ${id} is never built, so a monument that needs it never opens`);
+    return run.at[k];
+  })) : 0;
+}
+
+/** Note 90 Rule R: the envelope over every start residue modulo Q. Monuments open, on the envelope, at the
+ *  latest opening over the starts (note 90 §3), and each holds its one puzzle (note 88 §4c). */
+export function referencePath(dag: DagFile, monuments: MonumentNeeds[] = []): ReferenceOutput {
   for (const k of ["puzzles", "monuments", "capstone"]) if ((dag as Record<string, unknown>)[k] !== undefined)
-    throw new Refusal(`the DAG declares ${k}, but the content contract does not say which units a puzzle uses, so its opening cannot be read (note 90 §3)`);
+    throw new Refusal(`the DAG declares ${k}; monuments and their puzzles are town content (game/content/<subject>/town.json, decision 2026-11-30 "A monument opens when the units its puzzle's moves use are learned")`);
   const nodes = normalize({ dag, catalog: null as never, items: {}, label: dag.subject });
   const m = new Model(nodes);
   const runs = new Map<number, StartRun>();
@@ -128,8 +145,8 @@ export function referencePath(dag: DagFile): ReferenceOutput {
   const path: ReferencePath = {
     returns: Array.from({ length: R }, (_, j) => ({ mbar: Math.min(...starts.map((r) => r.mbar[j])), L: Math.min(...starts.map((r) => r.L[j])) })),
     buildings: nodes.map((_, j) => ({ id: String(j + 1), at: Math.max(...starts.map((r) => r.at[j])) })),
-    monuments: [],
-    puzzles: [],
+    monuments: monuments.map((mo) => ({ id: mo.id, opens: Math.max(...starts.map((r) => openingOn(r, mo.needs))) })),
+    puzzles: monuments.map((mo) => ({ id: mo.puzzle, monument: mo.id })),
   };
   const rotationPeriods = [...new Set(starts.flatMap((r) => r.periods))].sort((a, b) => a - b);
   return {
@@ -138,12 +155,25 @@ export function referencePath(dag: DagFile): ReferenceOutput {
   };
 }
 
-if (process.argv[1] && process.argv[1].endsWith("reference_path.ts")) {
+/** Every subject with a DAG: its reference path, with the monuments its town file declares. */
+async function main() {
   // normalize warns about items with no module yet; that is the game's concern, not the path's.
   console.warn = () => {};
-  for (const { subject, dag, dir } of subjects()) {
+  for (const { subject, dag, dir, module } of subjects()) {
     try {
-      const out = referencePath(JSON.parse(readFileSync(dag, "utf8")) as DagFile);
+      const d = JSON.parse(readFileSync(dag, "utf8")) as DagFile;
+      const townFile = join(dir, "town.json");
+      const town = existsSync(townFile) ? (JSON.parse(readFileSync(townFile, "utf8")) as TownFile) : undefined;
+      let monuments: MonumentNeeds[] = [];
+      if (town?.monuments?.length) {
+        if (!module) throw new Refusal(`its town declares monuments, but it has no item module (interfaces/src/${subject}/index.ts) whose catalog says which units their puzzles' moves use`);
+        const { CATALOG } = (await import(module)) as { CATALOG: Catalog<any> };
+        const nodes = normalize({ dag: d, catalog: CATALOG, items: {}, label: subject });
+        try {
+          monuments = town.monuments.map((m) => ({ id: m.id, puzzle: m.puzzle.id, needs: monumentNeeds(m, CATALOG, nodes) }));
+        } catch (e) { throw new Refusal((e as Error).message); }
+      }
+      const out = referencePath(d, monuments);
       mkdirSync(dir, { recursive: true });
       writeFileSync(join(dir, "reference.json"), JSON.stringify(out, null, 1) + "\n");
     } catch (e) {
@@ -152,3 +182,5 @@ if (process.argv[1] && process.argv[1].endsWith("reference_path.ts")) {
     }
   }
 }
+
+if (process.argv[1] && process.argv[1].endsWith("reference_path.ts")) main();

@@ -3444,3 +3444,24 @@ Residual (W9): a prose file read by a test through a path no stage declares and 
 **Governs:** procedure/hooks/git_gate.py push; procedure/push.py
 
 **Licenses:** `procedure/hooks/git_gate.py`, `procedure/tests/test_git_gate.py`, `procedure/push.py`
+
+## 2026-11-30. A monument opens when the units its puzzle's moves use are learned
+
+**Who:** Claude (thread "Make the DAG and town data-driven"), at the coordinator's request of 2026-11-30 18:04 UTC, from notes 76, 88 and 90
+
+**What.** The content contract says which units a monument's puzzle uses, so monuments enter the reference path and the coin schedule. Nothing here is a new rule: it applies the texts that already settle it.
+
+- **Where they are declared.** Each monument is an entry of the subject's town file (`monuments` in `TownFile`, `game/src/content/schema.ts`): its id, its place, and its one puzzle (note 88 §4c), given as the puzzle's id and its move set, as move kinds of the subject's catalog. The puzzle is a chosen input (note 76 §4 item 5). A DAG file that declares puzzles, monuments or a capstone is still refused by the reference path: they are town content.
+- **Which units the puzzle uses** is derived, never written (note 76 §4 item 5: "the units its moves use, hence when it opens"): the unit that owns each of its moves in the catalog (`MoveSpec.unit`), `puzzleUnits` in `game/src/content/monuments.ts`. A move the catalog lacks is refused.
+- **When it opens** (note 76 §4 item 6; note 88 §4c): when those units are learned, and a unit is learned when the lesson that introduces it is passed (note 88 §4a), so when the building of the node whose new unit it is stands. A unit of the catalog's base modules is known before the course. `monumentNeeds` gives the nodes; a unit no node introduces and no base module owns is refused. On each start of the reference run the monument opens at the first return after the last of those nodes is built (coin-schedule.ts's reading of Rule M, "the first return after its puzzle's units are learned"); on the envelope at the latest opening over the starts (note 90 §3). Each monument's puzzle is listed with its monument, so it opens at the monument's purchase.
+- **The stage.** `game/pipeline.json` reference-path reads each subject's town file and, when it declares monuments, the subject's item module (`interfaces/src/<subject>/index.ts`, the stub's `game/src/content/stub.ts`), and refuses monuments on a subject with no module. The coin schedule reads the monuments from the path as it already did (Rules M, M″).
+
+No monument is authored yet. Puzzles are chosen after a subject's DAG and interfaces are complete (decision 2026-11-26 on the second currency; note 95 P3), and no toy stand-in is written for a computed coin value (decision 2026-11-26 "Game constants: no toy stand-ins for note 85's computed coin values"); the stub's town has none.
+
+**Why.** Note 90 §3 refused any monument "until the contract says which units each puzzle uses", and the coordinator asked for the contract instead of an open item. By CLAUDE.md "How to settle an open question" step 1 the governing texts settle it: note 76 §4 item 5 derives the units from the puzzle's moves, item 6 and note 88 §4c open a monument when they are learned, note 88 §4a reads a passed lesson as a mastered unit, and note 90 §3 already gives the envelope rule. So no note or ask is needed; this entry states the contract that implements them. Measured (W1): with a monument needing `add`, `sub` and `multf`, or `area_perim`, on the stub, the path opens it at returns 1, 6 and 8, and the coin schedule prices the first two and refuses the third by Rule M (the reference would buy it after completion), as note 88 intends.
+
+What it cannot enforce: that a puzzle's declared move set is the one the puzzle really plays (the puzzle's own module, when puzzles are built, should export its move set so the town file names it instead of listing it); and the game screen does not yet draw or sell monuments (game/src/ui), which is the game-ui builder's work.
+
+**Governs:** game/content/<subject>/town.json monuments; game/src/content/monuments.ts; game/tools/reference_path.ts; game/pipeline.json reference-path; note 90 §3
+
+**Licenses:** `game/pipeline.json`

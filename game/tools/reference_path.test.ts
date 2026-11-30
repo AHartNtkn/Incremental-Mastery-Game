@@ -1,7 +1,7 @@
 // Tests of the reference-path run (note 90). Reproduction checks of Rule R on the stub course, and its refusals.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { Refusal, referencePath } from "./reference_path";
+import { Refusal, openingOn, referencePath } from "./reference_path";
 import type { DagFile } from "../src/content/schema";
 
 const stub = JSON.parse(readFileSync(new URL("../content/stub/dag.json", import.meta.url), "utf8")) as DagFile;
@@ -34,5 +34,16 @@ describe("reference path (note 90 Rule R)", () => {
   });
   it("refuses a DAG that declares puzzles", () => {
     expect(() => referencePath({ ...stub, puzzles: [] } as DagFile)).toThrow(Refusal);
+  });
+  it("opens each monument at the first return after the last node it needs is built, latest over the starts (note 90 §3)", () => {
+    const withMon = referencePath(stub, [{ id: "w", puzzle: "q", needs: ["sub", "multf"] }, { id: "b", puzzle: "r", needs: [] }]);
+    const w = withMon.path.monuments.find((m) => m.id === "w")!;
+    expect(w.opens).toBe(Math.max(...withMon.starts.map((r) => 1 + Math.max(r.at[r.order.indexOf("sub")], r.at[r.order.indexOf("multf")]))));
+    expect(withMon.path.monuments.find((m) => m.id === "b")!.opens).toBe(0);
+    expect(withMon.path.puzzles).toEqual([{ id: "q", monument: "w" }, { id: "r", monument: "b" }]);
+    expect(withMon.path.returns).toEqual(out.path.returns);
+  });
+  it("refuses a monument that needs a node no start builds", () => {
+    expect(() => openingOn(out.starts[0], ["nowhere"])).toThrow(Refusal);
   });
 });

@@ -7,7 +7,7 @@
 // from a hash of its topic; the hall at the origin, the wonder past the last building. A subject whose town is
 // not authored yet still plays, and the loader says how many buildings are on the stopgap.
 
-import type { Look, Node, Point, TownFile } from "./schema";
+import type { Look, Monument, Node, Point, TownFile } from "./schema";
 
 export const TOWN_SCHEMA = "mastery-town/1";
 
@@ -18,6 +18,8 @@ export type Town = {
   plots: Record<string, Point & Look>;
   flourishes: NonNullable<TownFile["flourishes"]>;
   flourishSpots: Point[];
+  /** The monuments the town file places (their puzzles' openings are derived in src/content/monuments.ts). */
+  monuments: Monument[];
   /** Node ids the town file does not place (on the stopgap spiral). */
   unplaced: string[];
 };
@@ -52,6 +54,12 @@ export function townOf(nodes: Node[], file?: TownFile): Town {
   const authored = file?.plots ?? {};
   const ids = new Set(nodes.map((n) => n.id));
   for (const id of Object.keys(authored)) if (!ids.has(id)) throw new Error(`town file for ${file!.subject}: plot ${id} is not a node of the DAG`);
+  const monuments = file?.monuments ?? [];
+  const seen = new Set<string>();
+  for (const m of monuments) {
+    if (seen.has(m.id)) throw new Error(`town file for ${file!.subject}: monument ${m.id} is declared twice`);
+    seen.add(m.id);
+  }
   const hall = file?.hall ?? { x: 0, y: 0 };
   const plots: Town["plots"] = {};
   for (const n of nodes) if (authored[n.id]) {
@@ -74,6 +82,7 @@ export function townOf(nodes: Node[], file?: TownFile): Town {
     plots,
     flourishes: file?.flourishes ?? [],
     flourishSpots: file?.flourishSpots?.length ? file.flourishSpots : STOPGAP_SPOTS,
+    monuments,
     unplaced: unplaced.map((n) => n.id),
   };
 }

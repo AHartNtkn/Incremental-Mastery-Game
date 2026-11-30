@@ -11,13 +11,17 @@ import { fileURLToPath } from "node:url";
 export const GAME = join(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO = join(GAME, "..");
 
-export type Subject = { subject: string; dag: string; dir: string };
+/** A subject: its DAG, its game folder, and its item module (exporting CATALOG), when it has one. */
+export type Subject = { subject: string; dag: string; dir: string; module?: string };
 
 /** Every subject with a DAG, sorted by name, the stub last. */
 export function subjects(): Subject[] {
   const real = readdirSync(join(REPO, "content")).filter((s) => s !== "stub" && existsSync(join(REPO, "content", s, "dag.json"))).sort();
   return [
-    ...real.map((s) => ({ subject: s, dag: join(REPO, "content", s, "dag.json"), dir: join(GAME, "content", s) })),
-    { subject: "stub", dag: join(GAME, "content", "stub", "dag.json"), dir: join(GAME, "content", "stub") },
+    ...real.map((s) => {
+      const module = join(REPO, "interfaces", "src", s, "index.ts");
+      return { subject: s, dag: join(REPO, "content", s, "dag.json"), dir: join(GAME, "content", s), module: existsSync(module) ? module : undefined };
+    }),
+    { subject: "stub", dag: join(GAME, "content", "stub", "dag.json"), dir: join(GAME, "content", "stub"), module: join(GAME, "src", "content", "stub.ts") },
   ];
 }
