@@ -113,6 +113,14 @@ the same text. That removes both problems.
   α = 0.05. GF is adopted if its union is higher and the test rejects.
   Otherwise GG stands, which is the A6 no-decision row. There are no
   repeated looks.
+- **Its size.** The record has 79 theory review rounds, with about 5.7
+  known defects each (M1: 160 defects over 79 rounds), so K is roughly
+  450 defects, more with M7's. In a paired design, the power depends on
+  how often the two unions disagree on a defect. That rate is what M10′
+  measures, so the power is reported with the result, not assumed. If a
+  real effect of the size review 1 simulated (0.636 against 0.578) is
+  not separable at this K, the result lands in the no-decision row, and
+  GG stands.
 
 **Its bias.** K holds only defects someone found, so they are easier to
 catch than the defects nobody found, and every arm's detection is higher
@@ -125,7 +133,7 @@ Their own capture–recapture (note 96 R3) continues for d.
 
 ## 5. Residual
 
-- The grouping into A and B is a choice. M10's per-kind records let a
+- The grouping into A and B is a choice. M10′'s per-kind records let a
   different grouping be evaluated afterwards.
 - Defects outside M5's kinds have no group. In FF nobody focuses on
   them, which is one more reason GF is the myopia-safe form.
