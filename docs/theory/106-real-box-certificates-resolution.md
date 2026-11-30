@@ -1,6 +1,6 @@
 # 106. Certifying real parameter boxes
 
-**Status:** research (Claude, 2026-11-30); round 5, stopped at A2's exit (§9), for review. §§1–8 are rounds 1–4; each failed both of its reviews and is superseded by §9. Round 5 rederives from A1 (note 103 R2: round 4 patched). Its draft is docs/ask-drafts/real-box-certificates-5.json, with its exit record. Three inputs have no source, so no rule is proposed and no ask is built. Each input is settled first (§9.3), and the status quo runs meanwhile. The question is §9.1's A1. The title no longer names round 1's similarity reduction and interval cells. Governs: note 15 §7.18 rule 12 for families with real ranges; content/euclid-book1/procedure/domain/families.json params; content/euclid-book1/procedure/tools/record.py supports. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); round 6, stopped at A2's exit (§9), for review. §§1–8 are rounds 1–4; each failed both of its reviews and is superseded by §9. Round 5 rederived from A1; round 6 patches it (note 103 R2). Its draft is docs/ask-drafts/real-box-certificates-6.json, with its exit record. Two inputs have no source (`proof_reach`, `float_bound`), so no rule is proposed and no ask is built. §9.3 is the program index: `proof_reach` is settled first, then this note resumes at A1. The status quo runs meanwhile. The question is §9.1's A1. Governs: note 15 §7.18 rule 12 for families with real ranges; content/euclid-book1/procedure/domain/families.json params; content/euclid-book1/procedure/tools/record.py supports. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 15 §7.18 rule 12 certifies a family over its
 declared parameter set Θ. When a family's parameters are real ranges
@@ -567,31 +567,72 @@ The status quo O0 is dominated. The options are separated, and O13R is decided.
 
 ## 9. Round 5: rederived from A1; stopped at A2
 
-Built with `procedure/ask.py` from A1 (method (b), after round 4 patched). The draft is `docs/ask-drafts/real-box-certificates-5.json`. Its `exit` record is A2's: "['proof_reach', 'release_scope', 'float_bound'] have no source that resolves. Each is a pending decision: settle it first".
+Round 5 rederived from A1 (method (b)). Round 6 patches it (method (a); reviews 9 and 10). The draft is now `docs/ask-drafts/real-box-certificates-6.json`. Its `exit` record is A2's: "['proof_reach', 'float_bound'] have no source that resolves". Round 5's draft, `-5`, is kept as that round's record.
 
 ### 9.1 Decision record (A1)
 
-It is round 4's A1 (§8.1), with one value added to component 2. "Another realization: the failing cells sought under another template or layout" comes from resolution 38 §6's "Record it and seek another realization" (review 7 B1). It is set by option O13X: the replay, exact algebra and proof form, with another realization sought for failing cells.
+**Decided:** the certificate form by which rule 12 certifies the parameter support of a sampled family whose declared parameters are real ranges. There is one component, the certificate form. Its values are as in §8.1:
+- none;
+- interval cells;
+- symbolic and interval cells;
+- symbolic and interval cells, exact algebra, and a written proof only for what no function decides.
 
-Components:
-- **Certificate form.** None; interval cells; symbolic and interval cells; or symbolic and interval cells, exact algebra, and a written proof only for what no function decides. Four values are excluded as in §8.1.
-- **Failing cells.** Outstanding; restricted with the law conditioned; or another realization.
+The options are O0 (the status quo), O1, O1′ and O13.
 
-Options: O0 (the status quo), O1, O1R, O1′, O1′R, O13, O13R and O13X.
+**The three exclusions rest on an open input.** A1 excludes three values, sourced to CLAUDE.md rule 12: interval cells with a written proof for the rest; a written proof over one cell; and symbolic and interval cells with a written proof for the rest. Those exclusions read "no function can decide" as reading (P) of row `proof_reach`. Under reading (F) at least the first and third would stand. So when `proof_reach` is settled, the construction resumes at A1, not at A2 (reviews 9 B2, 10 B1).
+
+**Failing cells are split out (review 9 B1, review 10 B2).** Round 5's component 2 is no longer part of this decision. Rule 12 already sends a family it cannot certify to outstanding, so component 1 can land without it.
+- A cell **fails** when one of its obligations is refuted. An undecided cell is not failing: it keeps the family outstanding.
+- What follows a failing cell is its own decision, opened by the first certificate that refutes a cell.
+- Its order is partly sourced already. Rule 11 puts "parameter coverage (rule 12)" under "Feasibility first" in the joint selection, and resolution 38 §6 says "Record it and seek another realization. A release on Θ′ is a different declared scope". So another family-wide assignment, re-selected by `construct.select`, comes first.
+- What no row settles is whether a release on Θ′ is lawful at all instead of outstanding. That turns on whether Book I's declared boxes are "mandatory" in §6's sense. DOMAIN.md records its boxes as `restricted` from the wording and never says "mandatory". This is a term for "How to settle" step 2, and that decision's A2 will carry it.
 
 ### 9.2 Inputs (A2)
 
-Round 4's rows (§8.2), every one quoted and resolving, plus three that have no source:
+Round 4's rows (§8.2), every one quoted and resolving, and five rows round 6 adds that resolve (`workflow_decision`, `impossible`, `grade4_limit`, `numeric_guard`, `outward`). Two rows have no source. Round 5's `release_scope` is gone with component 2 (§9.1).
 
-| Input | Kind | What it must say | Why it has no source |
-|---|---|---|---|
-| `proof_reach` | constraint | Which obligations a written proof may discharge. Either those no function can decide at all, or those no function the build runs decides. | The texts conflict. CLAUDE.md rule 12 ("judgment and proof that no function can decide") reads as the first. Grade 4's adopted cell proofs read as the second: decision 2026-11-26 "Grade 4 certificates: what the checks implement"; `certify.py`, "too large to enumerate"; note 56 §3(c). Under the first reading grade 4's 10 cell certificates prove by hand what a function decides. Round 4 read it the first way without saying so (review 8 B1). |
-| `release_scope` | objective | Whether rule 12's "Certify the whole declared parameter set" is met, for a family whose box has a failing cell, by a release on Θ′ with rule 4's checks recomputed there. Also how that release ranks against seeking another realization. | Rule 12 and resolution 38 §6 allow both and rank neither. The release's losses (a separator, an anchor, a costlier gate) are named but not priced. Under the box reading the release ties the outstanding support, and under the Θ′ reading it beats it. A reading is not a point (review 8 B2; review 7 B2, B3). |
-| `float_bound` | model | The method that carries an exact relation (an incidence, or an identity in the parameters) to the code's tolerance tests. Either a computed float-error bound over the cell, or productions that test such relations exactly. It also covers angles, which the code takes in degrees through trigonometric functions, outside the algebra of the reals. | No source gives it. Round 1's F3 raised it, and round 4 dropped it (review 8 B4, review 7 E1). |
+**`proof_reach` (constraint): which obligations a written proof may discharge.** The texts, whole:
+- CLAUDE.md rule 12: "only chosen inputs (sampled items, taught methods, reasons, sourced conventions, proofs) are written … A check stays only as a reproduction of a construction, an independent oracle (a family's ✓), or judgment and proof that no function can decide".
+- Decision 2026-11-26 "The workflow is correct by construction": "A check stays only as (a) a reproduction of a construction, (b) an independent oracle, or (c) judgment or proof no function decides".
+- Note 56 §3: "Three kinds of check survive, each because construction is impossible for its property, not because it is easier." Its (c): "whether a cell's proof is valid: none of these is decidable by a function of the stored data … What can be constructed around them is constructed: the cell partition (P19), the replays that can refute a proof (grade 4 `prove.py`)."
+- Note 15 §7.18 rule 12: "Enumerate a finite Θ; for an infinite Θ give finitely many cells covering Θ with a bidirectional replay correspondence per cell (§6 items 1–4). No total algorithm exists, so an incomplete search reports the uncovered cell or unproved implication as an outstanding obligation".
+- Grade 4's `certify.py`: "Families whose support is too large to enumerate are certified by the symbolic proofs", with LIMIT = 2,000,000 choice paths per family (row `grade4_limit`).
 
-### 9.3 What settles each, and what runs meanwhile
+Two readings fit these words.
+- **(P)** A proof may discharge only what no function can decide at all.
+- **(F)** A proof may discharge what lies beyond a stated feasibility bound on what a function is asked to run, as grade 4's LIMIT is.
 
-- **`proof_reach`** is a conflict between adopted texts. "How to settle an open question" step 2: settle it from the results, and record the resolution where the conflict lives (CLAUDE.md rule 12 and the grade 4 certificates decision). It is settled first, because both other inputs are stated in its terms.
-- **`float_bound`** is a question of method. A well-defined question can settle it: what certifies a float tolerance test of an exact relation over a cell, for productions built from points, lines and circles, with angles in degrees. So it is built as its own ask from A1 (CLAUDE.md rule 2), after `proof_reach`.
-- **`release_scope`** binds only a family with a failing cell. No failing θ has been measured: the sweep's draws are evidence, not certificates, and none failed. So it is taken up when a certificate first finds a failing cell. Until then, component 2's status quo, "outstanding", runs.
-- **Meanwhile** O0 runs. Each kept family's support stays outstanding, and check.py reports it by name (rule 12), as now. No kernel file changes on this note.
+The texts do not fix which. Each of rule 12, the decision and note 56 says what survives as a check, not where a function's reach ends. Note 56's "not because it is easier" rules out cost as a reason for choosing a check over a construction, but grade 4's adopted proofs stand on exactly a size bound, and note 56 cites them (its P20). Under (P) those 10 certificates prove by hand what a function decides. Under (F) they are lawful, but Book I states no bound. Round 4 read (P) without saying so (review 8 B1), and A1's three exclusions read it the same way (§9.1).
+
+**`float_bound` (constraint): by what method a certificate decides the productions' float tolerance tests where exact algebra decides the exact relation beneath them.** It covers angles too, which the code takes in degrees through trigonometric functions. It bears on exact algebra only (value s₃ of the component). Outward-rounded intervals already enclose the code's own float values, so O1 and the interval half of O1′ meet the tests as the code computes them.
+
+The methods are in the literature, and the choice among them is open:
+- interval arithmetic with directed rounding, which is the method of row `outward`;
+- forward error analysis that bounds each test's float error over the cell;
+- robust geometric predicates with floating-point filters and exact fallback;
+- exact geometric computation, where the productions test exact relations exactly.
+
+The choice lands in `content/euclid-book1/procedure/productions.py`, a kernel file. Two decisions bear on it without settling it.
+- Row `numeric_guard` (decision 2026-11-26 "Book I's step builder and menu search after trace review 4"): "Its tolerance is the bound on the error that rounding the stored points puts into each term of a fact". It sets what the tolerance is for stored points, not how a certificate shows a test holds over a cell of points.
+- Row `outward` (decision 2026-11-26 "Reproduce the first-cap probability bounds from the C2 updates"): "Outward rounding on both calculations certifies the probability bounds used for L1 and L2." It adopts one method for one bound, not a method for exact relations in productions.
+
+Round 1's F3 raised the question, and round 4 dropped it (review 8 B4, review 7 E1). Round 5 classed it as a model row (review 9 E1). It is a constraint on what a certificate must show.
+
+### 9.3 Program: what settles each, and what runs meanwhile
+
+This list is the index of the work this note opens, in order.
+1. **`proof_reach`** is a conflict between adopted texts. It is settled by "How to settle an open question" step 2, from the texts in §9.2. The resolution is recorded by a `procedure/decide.py add` entry. That entry amends where the conflict lives: CLAUDE.md rule 12's "no function can decide"; the grade 4 certificates decision; and §7.18 rule 12, under rule 14 (whose "an unproved family" this bears on). If (F) is adopted, the entry states Book I's bound. It comes first, because A1's exclusions and the option set rest on it. Then this construction resumes at A1.
+2. **`float_bound`** is a question of method. It gets its own construction from A1 (CLAUDE.md rule 2), after `proof_reach`, and that construction may stop at A4 without an ask. It is needed only if the option taken uses exact algebra.
+3. **Failing cells** are their own decision, opened when a certificate first refutes a cell (§9.1). Until then every family with an undecided or refuted cell stays outstanding, as rule 12 says now.
+4. **This note** resumes at A1 with both inputs settled, under method (b) by note 103 R2's alternation.
+
+**O0's standing (note 111).** It is not derived while A2 is open. It fails no constraint row: each kept family's support stays outstanding, and check.py reports it by name (rule 12). On every reading of `proof_reach` it is weakly below O1: O1 certifies every family O0 does (none) and any family whose cells it decides. Whether O1 is strictly above it turns on `float_bound` and on the cost in row `interval_cost` (about 3.6e13 cells for the simplest family).
+
+**Meanwhile** O0 runs. No kernel file changes on this note.
+
+**Carried editorial items (review 10 E4).** These stay open until round 7 resumes at A1:
+- review 8 E1: the disposal of grade 4's DOMAIN.md S4/S5 unit gave "enumerable, so not this decision's case", though 10 grade 4 supports are certified by cells;
+- review 8 E2: row `grade4_precedent` was sourced to `prove.py`, while its counts (172, 4, 10) are `translation.json`'s, written by `content/grade4/procedure/tools/record.py`;
+- review 7 E4: decision 2026-11-30 "Grade 4's rank stage" was neither a row nor disposed.
+
+Round 6 fixes all three in draft `-6` in a commit of their own (note 103 R3). Round 5's O13X is gone with component 2. Its wording (review 10 E3) is taken up in §9.1 as "another family-wide assignment, re-selected by `construct.select`".
