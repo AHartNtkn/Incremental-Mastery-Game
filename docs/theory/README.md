@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **100**.
+Next free number: **101**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -100,6 +100,7 @@ Next free number: **100**.
 | [91](91-free-commits-carry-no-evidence-resolution.md) | Claude's research | Rule (decision 2026-11-30, "Note 91 adopted"; review 3 passed) | note 15 §7.18 rules 8-9 ("required commit context"); note 72 §5 second open item; the translate stage's selection over e |
 | [98](98-ranking-degenerate-contexts-resolution.md) | Claude's research | Adopted rule (decision 2026-11-30, after reviews 1–36; passed round 19): for |R_T| ≥ 2 a template ranks under rule 8's law only where the range condition holds at a required context and every selectable template is at 0 (§7.2's reason and consequence together); changes nothing on grade 4 | note 78 rule 4; note 15 §7.18 rule 11 (largest least e) |
 | [99](99-ranking-one-result-many-bindings-resolution.md) | Claude's research | In progress | note 78 §7.2 at contexts with more than one legal binding; grade 4's rank stage and record |
+| [100](100-binding-counts-grade4-resolution.md) | Claude's research | In progress | note 69 §4 rule 4 at grade 4's translate, certify, rank and record stages; note 99 §4 step 1 |
 
 ## Scheduler and memory (governs `game/src/core/`)
 
