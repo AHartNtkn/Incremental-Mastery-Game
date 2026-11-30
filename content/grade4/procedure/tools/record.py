@@ -96,6 +96,34 @@ def listed(rule, tpl, s, c, offer=None):
     return out
 
 
+def _route_bound(occ):
+    """{rule: reason} for the check types with whole-number responses whose check accepts more than one value
+    at some commit whose product a later step of the same worked solution reads."""
+    read = set()
+    for f in sorted((HERE / "bank").glob("*.json")):
+        q = json.loads(f.read_text())
+        for ti, t in enumerate(q.get("traces") or []):
+            st = []
+            TR.walk(t["steps"], st, q)
+            for x, _ in st:
+                for ref in x.get("inputs") or []:
+                    if ref.startswith("step:"):
+                        read.add((q["id"], ti, ref[5:].split("#")[0]))
+    out = {}
+    for rule, os_ in sorted(occ.items()):
+        pr = P.PRODUCTIONS[rule]
+        if "check" not in pr or not all(_ints(s["result"]) for s, _ in os_):
+            continue
+        for s, c in os_:
+            n = TR.accepted_in(rule, c["inputs"], 0, 10 ** TR.DIGITS)
+            if n > 1 and (c["problem"], c["trace"], s["id"]) in read:
+                out[rule] = (f"note 91 §2, note 69 §5: the check accepts {n:,} values at {c['problem']} {s['id']}, but a later step "
+                             f"reads the product, so the stored route goes on only from the trace's {s['result']}; an obstruction "
+                             "until the item can follow a route from any accepted value")
+                break
+    return out
+
+
 def commits(occ, types, R=None, families=None):
     """[problem][trace][step id] -> {size, listed}: the template's number of distinct responses at that
     commit, as the evidence counts it (candidates), and the responses an item lists (§7.18 rules 8, 9)."""
@@ -388,6 +416,13 @@ def record(only=None, out=None):
     ct = {}
     for rule in sorted(occ):
         ct[rule] = _rows(rule, occ[rule], certs, R.get(rule), resp, chk_in.get(rule, set()), trays, ranks)
+    # note 91 §2 with note 69 §5: a check type that accepts more than one whole number at a commit whose product
+    # a later step reads continues a stored route only from the trace's own value, so the item accepts one
+    # value where the production accepts several (rule 7(b)); until the item can follow a route from any
+    # accepted value (the production evaluator), every template of the type is ineligible
+    for rule, why in _route_bound(occ).items():
+        for row in ct[rule]:
+            row.update(e=0, e_declared=0, ineligible=why)
     layouts, families = {}, {}
     DOMAIN_FAMS = {f["id"]: f for f in json.loads((HERE / "domain" / "families.json").read_text())}
     for fid in fams:
