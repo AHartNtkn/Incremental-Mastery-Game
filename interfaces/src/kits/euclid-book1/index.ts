@@ -1,0 +1,117 @@
+// Book I's template kit: a chosen input of the interfaces stage, written by Book I's translate thread
+// (content/euclid-book1/TRANSLATE.md §5).
+//
+// responses: what a template offers at one commit, read from the translation record's `commits`
+// (content/euclid-book1/procedure/tools/translate.py), per bank problem, trace and trace step: the
+// listed responses, the template's number of distinct responses there (m, every card on every legal
+// binding for cite, note 69 §4 rule 4) and the listed response whose product is the step's result.
+//
+// product: the product a response sets on the step's inputs. Trace-restricted (note 69 §5): the right
+// response gives the step's result; any other gives undefined (no product) until the production
+// evaluator exists. For option-drop the right response is the result itself.
+//
+// face: the words a carrier shows: a fact in Book I's words, a card by its name and enunciation (the
+// record's conventions.faces, from domain/faces.json), an option chip by what it says.
+//
+// givenCarrier / productCarrier: the carriers of TRANSLATE.md §1 by the value's shape: a point
+// ({pt, at}), a line ({seg}, {ray}), a circle ({circle}), a fact-card (a fact, or a list of facts).
+import type { CompiledStep, Language, StepAt, TemplateKit } from "../../engine/compile";
+import record from "../../../../content/euclid-book1/procedure/translation.json";
+
+type Commit = { size: number; listed: string[]; right: string };
+const REC = record as unknown as { commits: Record<string, Record<string, Record<string, Commit>>>; conventions: { faces?: Record<string, string> } };
+const COMMITS = REC.commits;
+const CARDS = REC.conventions?.faces ?? {};
+
+// ---- faces: a fact in Book I's words (TRANSLATE.md §1, fact-card)
+const COUNT = ["", "", "two", "three", "four", "five", "six"];
+function term(t: string): string {
+  if (t === "R") return "a right angle";
+  const [k, n] = [t.slice(0, t.indexOf(":")), t.slice(t.indexOf(":") + 1)];
+  if (k === "a") return `the angle ${n}`;
+  if (k === "s") return n;
+  if (k === "t") return `the triangle ${n}`;
+  if (k === "S") return `the square on ${n}`;
+  if (k === "q") return `the figure ${n}`;
+  return t;
+}
+function side(ts: string[]): string {
+  const rights = ts.filter((t) => t === "R").length, rest = ts.filter((t) => t !== "R").map(term);
+  if (!rest.length) return rights === 1 ? "a right angle" : `${COUNT[rights] ?? rights} right angles`;
+  const parts = [...rest, ...(rights === 1 ? ["a right angle"] : rights > 1 ? [`${COUNT[rights] ?? rights} right angles`] : [])];
+  return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]} together`;
+}
+function sentence(f: unknown): string {
+  if (!Array.isArray(f)) return String(f);
+  const [k, a, b] = f as [string, unknown, unknown];
+  if (k === "=" || k === ">") {
+    const many = (a as string[]).length > 1;
+    const verb = k === "=" ? (many ? "are equal to" : "is equal to") : many ? "are greater than" : "is greater than";
+    return `${side(a as string[])} ${verb} ${side(b as string[])}`;
+  }
+  if (k === "par") return `${a} is parallel to ${b}`;
+  if (k === "line") return `${(a as string).split("").join(", ").replace(/, ([^,]*)$/, " and $1")} are in one straight line`;
+  if (k === "pg") return `${a} is a parallelogram`;
+  if (k === "sq") return `${a} is a square`;
+  if (k === "rh") return `${a} is a rhombus`;
+  if (k === "absurd") return "which is impossible";
+  if (k === "not") return `it is not so that ${sentence(a)}`;
+  return JSON.stringify(f);
+}
+const isFact = (v: unknown) => Array.isArray(v) && typeof v[0] === "string";
+const OPTION: Record<string, string> = { same: "on the same side", opposite: "on the other side" };
+
+function commitAt(at: StepAt, step: CompiledStep, template: string): Commit {
+  const c = COMMITS?.[at.problem]?.[String(at.trace)]?.[at.id];
+  if (!c) throw new Error(`euclid-book1 kit: the translation record has no commit ${at.problem} trace ${at.trace} ${at.id} (${step.rule}, ${template}); run the translate stage`);
+  return c;
+}
+
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+
+/** The carrier a value sits on in the figure layout. */
+function carrierOf(value: unknown): string {
+  if (isObj(value)) {
+    if ("pt" in value) return "point";
+    if ("seg" in value || "ray" in value) return "line";
+    if ("circle" in value) return "circle";
+    if ("facts" in value) return "fact-card";
+  }
+  if (Array.isArray(value)) return "fact-card"; // a fact, or a list of facts ([["=", ...], ...])
+  throw new Error(`euclid-book1 kit: no carrier for ${JSON.stringify(value)}`);
+}
+
+const PRODUCT: Record<string, string> = {
+  "option-drop": "option-chip",
+  state: "fact-card",
+  suppose: "fact-card",
+};
+
+export const KIT: TemplateKit = {
+  responses(template: string, step: CompiledStep, _givens: Record<string, unknown>, at: StepAt): Language {
+    const c = commitAt(at, step, template);
+    return { listed: c.listed, size: c.size };
+  },
+  product(template: string, step: CompiledStep, response: string, at: StepAt): string | undefined {
+    return response === commitAt(at, step, template).right ? step.result : undefined;
+  },
+  givenCarrier(_layoutId: string, _name: string, value: unknown): string {
+    return carrierOf(value);
+  },
+  face(carrier: string, value: unknown): string | undefined {
+    if (carrier === "proposition-card") return CARDS[String(value)];
+    if (carrier === "option-chip") {
+      const v = String(value);
+      return OPTION[v] ?? (CARDS[v] ? `by ${CARDS[v].split(":")[0]}` : undefined);
+    }
+    if (carrier === "fact-card") {
+      if (isFact(value)) return sentence(value);
+      if (Array.isArray(value) && value.every(isFact)) return value.map(sentence).join("; and ");
+      if (isObj(value) && Array.isArray(value.facts)) return (value.facts as unknown[]).map(sentence).join("; and ");
+    }
+    return undefined;
+  },
+  productCarrier(template: string, step: CompiledStep): string {
+    return PRODUCT[template] ?? carrierOf(JSON.parse(step.result));
+  },
+};
