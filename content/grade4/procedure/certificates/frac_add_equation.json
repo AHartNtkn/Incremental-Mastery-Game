@@ -11,8 +11,6 @@
  "least_evidence": {
   "add.decide_carry|option-drop": 0.5,
   "add.decide_carry|word-field": 0.5,
-  "add.decide_no_carry|option-drop": 0.5,
-  "add.decide_no_carry|word-field": 0.5,
   "add.fact|number-board": 0.997701,
   "add.fact|number-field": 0.999999,
   "eq.write_frac_sum|equation-field": 0.999999,
@@ -41,12 +39,103 @@
   "pv.ones": 0,
   "pv.tens": 1
  },
+ "results": {
+  "add.fact": [
+   [
+    2,
+    2
+   ],
+   [
+    4,
+    19
+   ]
+  ],
+  "frac.unit_count": [
+   [
+    2,
+    11
+   ]
+  ],
+  "pv.all_zero": [
+   [
+    0,
+    0
+   ]
+  ],
+  "pv.bring_down": [
+   [
+    1,
+    1
+   ]
+  ],
+  "pv.compose": [
+   [
+    20,
+    22
+   ]
+  ],
+  "pv.ones": [
+   [
+    0,
+    0
+   ]
+  ],
+  "pv.tens": [
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "responses": {},
+ "check_inputs": {},
+ "chart": {
+  "given_rows": 2,
+  "columns": 2,
+  "rows": {
+   "0|add.fact|0": "working",
+   "0|pv.all_zero|0": "answer",
+   "0|pv.bring_down|0": "answer",
+   "0|pv.ones|0": "answer",
+   "1|add.fact|0": "answer",
+   "1|pv.tens|0": "carry"
+  },
+  "reads": {
+   "0|add.fact|0": [
+    1,
+    3
+   ],
+   "0|pv.all_zero|0": [
+    2,
+    2
+   ],
+   "0|pv.bring_down|0": [
+    2,
+    2
+   ],
+   "0|pv.ones|0": [
+    2,
+    2
+   ],
+   "1|add.fact|0": [
+    7,
+    7
+   ],
+   "1|pv.tens|0": [
+    0,
+    2
+   ]
+  },
+  "cells": {
+   "0|answer": 1,
+   "0|working": 1,
+   "1|answer": 1,
+   "1|carry": 1
+  }
+ },
  "bank": {
   "problems": 1,
   "covered": 1
- },
- "scope": {
-  "restricted": false
  },
  "ranges": {
   "declared": {

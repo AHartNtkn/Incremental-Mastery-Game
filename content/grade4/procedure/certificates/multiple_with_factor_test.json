@@ -11,8 +11,6 @@
  "least_evidence": {
   "div.decide_divide|option-drop": 0.5,
   "div.decide_divide|word-field": 0.5,
-  "div.decide_zero|option-drop": 0.5,
-  "div.decide_zero|word-field": 0.5,
   "div.qdigit|number-board": 0.997701,
   "div.qdigit|number-field": 0.999999,
   "logic.and|option-drop": 0.5,
@@ -32,6 +30,8 @@
   "sub.self|number-field": 0.999999,
   "test.divides|option-drop": 0.5,
   "test.divides|word-field": 0.5,
+  "test.ends_0_or_5|option-drop": 0.5,
+  "test.ends_0_or_5|word-field": 0.5,
   "test.zero|option-drop": 0.5,
   "test.zero|word-field": 0.5
  },
@@ -43,41 +43,113 @@
   "sub.fact": 2,
   "sub.self": 0
  },
- "bank": {
-  "problems": 1,
-  "covered": 1
- },
- "scope": {
-  "restricted": true,
-  "lost": "instances whose worked solutions use a step type no sampled problem shows: test.ends_0_or_5",
-  "lost_instances": 3,
-  "lost_mass": 0.047619,
-  "lost_examples": [
-   {
-    "givens": {
-     "m": 56,
-     "of": 4,
-     "k": 5
-    },
-    "types": "test.ends_0_or_5"
-   },
-   {
-    "givens": {
-     "m": 56,
-     "of": 6,
-     "k": 5
-    },
-    "types": "test.ends_0_or_5"
-   },
-   {
-    "givens": {
-     "m": 56,
-     "of": 8,
-     "k": 5
-    },
-    "types": "test.ends_0_or_5"
-   }
+ "results": {
+  "div.qdigit": [
+   [
+    0,
+    2
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    8,
+    8
+   ]
+  ],
+  "mul.fact": [
+   [
+    6,
+    6
+   ],
+   [
+    8,
+    8
+   ],
+   [
+    16,
+    16
+   ],
+   [
+    18,
+    18
+   ],
+   [
+    24,
+    24
+   ]
+  ],
+  "mul.one": [
+   [
+    3,
+    4
+   ]
+  ],
+  "pv.count_units": [
+   [
+    2,
+    2
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    8,
+    8
+   ],
+   [
+    16,
+    16
+   ],
+   [
+    18,
+    18
+   ],
+   [
+    26,
+    26
+   ]
+  ],
+  "sub.fact": [
+   [
+    1,
+    2
+   ]
+  ],
+  "sub.self": [
+   [
+    0,
+    0
+   ]
   ]
+ },
+ "responses": {},
+ "check_inputs": {},
+ "chart": {
+  "given_rows": 2,
+  "columns": 2,
+  "rows": {
+   "0|sub.fact|0": "working"
+  },
+  "reads": {
+   "0|sub.fact|0": [
+    0,
+    3
+   ]
+  },
+  "cells": {
+   "0|working": 1
+  }
+ },
+ "bank": {
+  "problems": 2,
+  "covered": 2
  },
  "ranges": {
   "declared": {

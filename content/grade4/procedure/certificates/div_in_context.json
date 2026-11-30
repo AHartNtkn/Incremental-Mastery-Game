@@ -19,8 +19,6 @@
   "cnt.next|number-field": 0.999999,
   "div.decide_divide|option-drop": 0.5,
   "div.decide_divide|word-field": 0.5,
-  "div.decide_zero|option-drop": 0.5,
-  "div.decide_zero|word-field": 0.5,
   "div.qdigit|number-board": 0.997701,
   "div.qdigit|number-field": 0.999999,
   "mul.fact|number-board": 0.997701,
@@ -38,14 +36,10 @@
   "rel.how_many_groups|relation-field": 0.999999,
   "rem.decide_drop|option-drop": 0.5,
   "rem.decide_drop|word-field": 0.5,
-  "rem.decide_round_up|option-drop": 0.5,
-  "rem.decide_round_up|word-field": 0.5,
   "sub.decide_lend_here|option-drop": 0.5,
   "sub.decide_lend_here|word-field": 0.5,
   "sub.decide_no_regroup|option-drop": 0.5,
   "sub.decide_no_regroup|word-field": 0.5,
-  "sub.decide_regroup|option-drop": 0.5,
-  "sub.decide_regroup|word-field": 0.5,
   "sub.fact|number-board": 0.997701,
   "sub.fact|number-field": 0.999999,
   "sub.lend|number-board": 0.997701,
@@ -67,12 +61,215 @@
   "sub.lend": 7,
   "sub.self": 0
  },
+ "results": {
+  "ans.state": [
+   [
+    2,
+    499
+   ]
+  ],
+  "cnt.next": [
+   [
+    3,
+    500
+   ]
+  ],
+  "div.qdigit": [
+   [
+    0,
+    9
+   ]
+  ],
+  "mul.fact": [
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    18,
+    18
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    27,
+    28
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    32,
+    32
+   ],
+   [
+    35,
+    36
+   ],
+   [
+    40,
+    40
+   ],
+   [
+    42,
+    42
+   ],
+   [
+    45,
+    45
+   ],
+   [
+    48,
+    49
+   ],
+   [
+    54,
+    54
+   ],
+   [
+    56,
+    56
+   ],
+   [
+    63,
+    64
+   ],
+   [
+    72,
+    72
+   ],
+   [
+    81,
+    81
+   ]
+  ],
+  "mul.one": [
+   [
+    2,
+    9
+   ]
+  ],
+  "pv.add_ten": [
+   [
+    10,
+    16
+   ]
+  ],
+  "pv.bring_down": [
+   [
+    1,
+    7
+   ]
+  ],
+  "pv.compose": [
+   [
+    10,
+    499
+   ]
+  ],
+  "pv.count_units": [
+   [
+    0,
+    89
+   ]
+  ],
+  "sub.fact": [
+   [
+    1,
+    8
+   ]
+  ],
+  "sub.lend": [
+   [
+    1,
+    7
+   ]
+  ],
+  "sub.self": [
+   [
+    0,
+    0
+   ]
+  ]
+ },
+ "responses": {},
+ "check_inputs": {},
+ "chart": {
+  "given_rows": 3,
+  "columns": 3,
+  "rows": {
+   "0|pv.add_ten|0": "regroup",
+   "0|pv.bring_down|0": "working",
+   "0|sub.fact|0": "working",
+   "1|pv.add_ten|0": "regroup",
+   "1|sub.lend|0": "regroup",
+   "1|sub.self|0": "working",
+   "2|sub.lend|0": "regroup"
+  },
+  "reads": {
+   "0|pv.add_ten|0": [
+    0,
+    2030
+   ],
+   "0|pv.bring_down|0": [
+    0,
+    968
+   ],
+   "0|sub.fact|0": [
+    0,
+    6224
+   ],
+   "1|pv.add_ten|0": [
+    0,
+    1476
+   ],
+   "1|sub.lend|0": [
+    0,
+    152
+   ],
+   "1|sub.self|0": [
+    0,
+    478
+   ],
+   "2|sub.lend|0": [
+    0,
+    1332
+   ]
+  },
+  "cells": {
+   "0|regroup": 1,
+   "0|working": 1,
+   "1|regroup": 1,
+   "1|working": 1,
+   "2|regroup": 1
+  }
+ },
  "bank": {
   "problems": 1,
   "covered": 1
- },
- "scope": {
-  "restricted": false
  },
  "ranges": {
   "declared": {
@@ -105,5 +302,5 @@
   },
   "differ": []
  },
- "seconds": 2.1
+ "seconds": 2.3
 }

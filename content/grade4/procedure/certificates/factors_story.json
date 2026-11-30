@@ -14,18 +14,12 @@
   "cnt.next|number-field": 0.999999,
   "div.decide_divide|option-drop": 0.5,
   "div.decide_divide|word-field": 0.5,
-  "div.decide_zero|option-drop": 0.5,
-  "div.decide_zero|word-field": 0.5,
   "div.qdigit|number-board": 0.997701,
   "div.qdigit|number-field": 0.999999,
   "fac.decide_go_on|option-drop": 0.5,
   "fac.decide_go_on|word-field": 0.5,
-  "fac.decide_pair|option-drop": 0.5,
-  "fac.decide_pair|word-field": 0.5,
   "fac.decide_stop|option-drop": 0.5,
   "fac.decide_stop|word-field": 0.5,
-  "fac.decide_try|option-drop": 0.5,
-  "fac.decide_try|word-field": 0.5,
   "fac.one|pair-field": 0.999999,
   "mul.fact|number-board": 0.997701,
   "mul.fact|number-field": 0.999999,
@@ -45,8 +39,6 @@
   "sub.decide_lend_here|word-field": 0.5,
   "sub.decide_no_regroup|option-drop": 0.5,
   "sub.decide_no_regroup|word-field": 0.5,
-  "sub.decide_regroup|option-drop": 0.5,
-  "sub.decide_regroup|word-field": 0.5,
   "sub.fact|number-board": 0.997701,
   "sub.fact|number-field": 0.999999,
   "sub.lend|number-board": 0.997701,
@@ -55,6 +47,8 @@
   "sub.self|number-field": 0.999999,
   "test.divides|option-drop": 0.5,
   "test.divides|word-field": 0.5,
+  "test.ends_0_or_5|option-drop": 0.5,
+  "test.ends_0_or_5|word-field": 0.5,
   "test.even|option-drop": 0.5,
   "test.even|word-field": 0.5,
   "test.zero|option-drop": 0.5,
@@ -63,123 +57,790 @@
  "largest_result": {
   "cnt.next": 10,
   "div.qdigit": 9,
-  "mul.fact": 18,
+  "mul.fact": 27,
   "mul.missing_fact": 10,
-  "mul.one": 4,
+  "mul.one": 5,
   "pv.add_ten": 10,
-  "pv.compose": 25,
-  "pv.count_units": 20,
-  "rel.arrays": 50,
+  "pv.compose": 30,
+  "pv.count_units": 29,
+  "rel.arrays": 60,
   "sub.fact": 3,
   "sub.lend": 1,
   "sub.self": 0
  },
- "bank": {
-  "problems": 1,
-  "covered": 1
- },
- "scope": {
-  "restricted": true,
-  "lost": "instances whose worked solutions use a step type no sampled problem shows: test.ends_0_or_5",
-  "lost_instances": 10,
-  "lost_mass": 0.204082,
-  "lost_examples": [
-   {
-    "givens": {
-     "n": 51,
-     "story": [
-      {
-       "text": "51 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row.",
-       "asks": [
-        {
-         "situation": "arrays",
-         "q": [
-          51
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    "types": "test.ends_0_or_5"
-   },
-   {
-    "givens": {
-     "n": 52,
-     "story": [
-      {
-       "text": "52 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row.",
-       "asks": [
-        {
-         "situation": "arrays",
-         "q": [
-          52
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    "types": "test.ends_0_or_5"
-   },
-   {
-    "givens": {
-     "n": 53,
-     "story": [
-      {
-       "text": "53 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row.",
-       "asks": [
-        {
-         "situation": "arrays",
-         "q": [
-          53
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    "types": "test.ends_0_or_5"
-   },
-   {
-    "givens": {
-     "n": 54,
-     "story": [
-      {
-       "text": "54 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row.",
-       "asks": [
-        {
-         "situation": "arrays",
-         "q": [
-          54
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    "types": "test.ends_0_or_5"
-   },
-   {
-    "givens": {
-     "n": 55,
-     "story": [
-      {
-       "text": "55 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row.",
-       "asks": [
-        {
-         "situation": "arrays",
-         "q": [
-          55
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    "types": "test.ends_0_or_5"
-   }
+ "results": {
+  "cnt.next": [
+   [
+    2,
+    10
+   ]
+  ],
+  "div.qdigit": [
+   [
+    0,
+    9
+   ]
+  ],
+  "mul.fact": [
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    18,
+    18
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    24,
+    24
+   ],
+   [
+    27,
+    27
+   ]
+  ],
+  "mul.missing_fact": [
+   [
+    4,
+    10
+   ]
+  ],
+  "mul.one": [
+   [
+    2,
+    5
+   ]
+  ],
+  "pv.add_ten": [
+   [
+    10,
+    10
+   ]
+  ],
+  "pv.compose": [
+   [
+    11,
+    30
+   ]
+  ],
+  "pv.count_units": [
+   [
+    0,
+    29
+   ]
+  ],
+  "rel.arrays": [
+   [
+    12,
+    60
+   ]
+  ],
+  "sub.fact": [
+   [
+    1,
+    3
+   ]
+  ],
+  "sub.lend": [
+   [
+    1,
+    1
+   ]
+  ],
+  "sub.self": [
+   [
+    0,
+    0
+   ]
   ]
+ },
+ "responses": {},
+ "check_inputs": {
+  "rel.arrays": [
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        12
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "12 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        13
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "13 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        14
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "14 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        15
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "15 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        16
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "16 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        17
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "17 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        18
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "18 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        19
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "19 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        20
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "20 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        21
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "21 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        22
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "22 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        23
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "23 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        24
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "24 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        25
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "25 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        26
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "26 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        27
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "27 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        28
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "28 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        29
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "29 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        30
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "30 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        31
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "31 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        32
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "32 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        33
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "33 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        34
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "34 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        35
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "35 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        36
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "36 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        37
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "37 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        38
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "38 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        39
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "39 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        40
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "40 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        41
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "41 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        42
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "42 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        43
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "43 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        44
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "44 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        45
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "45 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        46
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "46 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        47
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "47 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        48
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "48 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        49
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "49 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        50
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "50 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        51
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "51 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        52
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "52 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        53
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "53 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        54
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "54 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        55
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "55 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        56
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "56 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        57
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "57 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        58
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "58 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        59
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "59 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ],
+   [
+    {
+     "asks": [
+      {
+       "q": [
+        60
+       ],
+       "situation": "arrays"
+      }
+     ],
+     "text": "60 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row."
+    }
+   ]
+  ]
+ },
+ "chart": {
+  "given_rows": 2,
+  "columns": 2,
+  "rows": {
+   "0|pv.add_ten|0": "regroup",
+   "0|sub.fact|0": "working"
+  },
+  "reads": {
+   "0|pv.add_ten|0": [
+    0,
+    1
+   ],
+   "0|sub.fact|0": [
+    0,
+    7
+   ]
+  },
+  "cells": {
+   "0|regroup": 1,
+   "0|working": 1
+  }
+ },
+ "bank": {
+  "problems": 2,
+  "covered": 2
  },
  "ranges": {
   "declared": {

@@ -11,8 +11,6 @@
  "least_evidence": {
   "add.decide_carry|option-drop": 0.5,
   "add.decide_carry|word-field": 0.5,
-  "add.decide_no_carry|option-drop": 0.5,
-  "add.decide_no_carry|word-field": 0.5,
   "add.digit_on|number-board": 0.997701,
   "add.digit_on|number-field": 0.999999,
   "add.fact|number-board": 0.997701,
@@ -70,12 +68,235 @@
   "pv.ones": 6,
   "pv.tens": 1
  },
- "bank": {
-  "problems": 1,
-  "covered": 1
+ "results": {
+  "add.digit_on": [
+   [
+    20,
+    28
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    32,
+    32
+   ],
+   [
+    34,
+    34
+   ],
+   [
+    36,
+    36
+   ]
+  ],
+  "add.fact": [
+   [
+    2,
+    19
+   ]
+  ],
+  "div.fact": [
+   [
+    2,
+    9
+   ]
+  ],
+  "geo.side_count": [
+   [
+    4,
+    4
+   ]
+  ],
+  "mul.fact": [
+   [
+    8,
+    8
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    16,
+    16
+   ],
+   [
+    20,
+    20
+   ],
+   [
+    24,
+    24
+   ],
+   [
+    28,
+    28
+   ],
+   [
+    32,
+    32
+   ],
+   [
+    36,
+    36
+   ]
+  ],
+  "mul.missing_fact": [
+   [
+    2,
+    9
+   ]
+  ],
+  "mul.square_fact": [
+   [
+    2,
+    9
+   ]
+  ],
+  "pv.all_zero": [
+   [
+    0,
+    0
+   ]
+  ],
+  "pv.bring_down": [
+   [
+    2,
+    2
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    8,
+    8
+   ]
+  ],
+  "pv.compose": [
+   [
+    20,
+    20
+   ],
+   [
+    22,
+    22
+   ],
+   [
+    24,
+    24
+   ],
+   [
+    26,
+    26
+   ],
+   [
+    28,
+    28
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    32,
+    32
+   ],
+   [
+    34,
+    34
+   ],
+   [
+    36,
+    36
+   ]
+  ],
+  "pv.ones": [
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    6
+   ]
+  ],
+  "pv.tens": [
+   [
+    1,
+    1
+   ]
+  ]
  },
- "scope": {
-  "restricted": false
+ "responses": {},
+ "check_inputs": {},
+ "chart": {
+  "given_rows": 2,
+  "columns": 2,
+  "rows": {
+   "0|add.fact|0": "working",
+   "0|pv.all_zero|0": "answer",
+   "0|pv.bring_down|0": "answer",
+   "0|pv.ones|0": "answer",
+   "1|add.fact|0": "working",
+   "1|add.fact|1": "answer",
+   "1|pv.tens|0": "carry"
+  },
+  "reads": {
+   "0|add.fact|0": [
+    512,
+    1120
+   ],
+   "0|pv.all_zero|0": [
+    128,
+    128
+   ],
+   "0|pv.bring_down|0": [
+    128,
+    128
+   ],
+   "0|pv.ones|0": [
+    608,
+    608
+   ],
+   "1|add.fact|0": [
+    1056,
+    1376
+   ],
+   "1|add.fact|1": [
+    320,
+    320
+   ],
+   "1|pv.tens|0": [
+    0,
+    608
+   ]
+  },
+  "cells": {
+   "0|answer": 1,
+   "0|working": 1,
+   "1|answer": 1,
+   "1|carry": 1,
+   "1|working": 1
+  }
+ },
+ "bank": {
+  "problems": 2,
+  "covered": 2
  },
  "ranges": {
   "declared": {

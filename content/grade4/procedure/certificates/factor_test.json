@@ -11,8 +11,6 @@
  "least_evidence": {
   "div.decide_divide|option-drop": 0.5,
   "div.decide_divide|word-field": 0.5,
-  "div.decide_zero|option-drop": 0.5,
-  "div.decide_zero|word-field": 0.5,
   "div.qdigit|number-board": 0.997701,
   "div.qdigit|number-field": 0.999999,
   "mul.fact|number-board": 0.997701,
@@ -30,8 +28,6 @@
   "sub.decide_lend_here|word-field": 0.5,
   "sub.decide_no_regroup|option-drop": 0.5,
   "sub.decide_no_regroup|word-field": 0.5,
-  "sub.decide_regroup|option-drop": 0.5,
-  "sub.decide_regroup|word-field": 0.5,
   "sub.fact|number-board": 0.997701,
   "sub.fact|number-field": 0.999999,
   "sub.lend|number-board": 0.997701,
@@ -40,6 +36,8 @@
   "sub.self|number-field": 0.999999,
   "test.divides|option-drop": 0.5,
   "test.divides|word-field": 0.5,
+  "test.ends_0_or_5|option-drop": 0.5,
+  "test.ends_0_or_5|word-field": 0.5,
   "test.even|option-drop": 0.5,
   "test.even|word-field": 0.5,
   "test.zero|option-drop": 0.5,
@@ -56,52 +54,138 @@
   "sub.lend": 2,
   "sub.self": 0
  },
- "bank": {
-  "problems": 1,
-  "covered": 1
- },
- "scope": {
-  "restricted": true,
-  "lost": "instances whose worked solutions use a step type no sampled problem shows: test.ends_0_or_5",
-  "lost_instances": 49,
-  "lost_mass": 0.068056,
-  "lost_examples": [
-   {
-    "givens": {
-     "n": 51,
-     "k": 5
-    },
-    "types": "test.ends_0_or_5"
-   },
-   {
-    "givens": {
-     "n": 52,
-     "k": 5
-    },
-    "types": "test.ends_0_or_5"
-   },
-   {
-    "givens": {
-     "n": 53,
-     "k": 5
-    },
-    "types": "test.ends_0_or_5"
-   },
-   {
-    "givens": {
-     "n": 54,
-     "k": 5
-    },
-    "types": "test.ends_0_or_5"
-   },
-   {
-    "givens": {
-     "n": 55,
-     "k": 5
-    },
-    "types": "test.ends_0_or_5"
-   }
+ "results": {
+  "div.qdigit": [
+   [
+    0,
+    9
+   ]
+  ],
+  "mul.fact": [
+   [
+    6,
+    6
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    18,
+    18
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    24,
+    24
+   ],
+   [
+    27,
+    28
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    32,
+    32
+   ],
+   [
+    36,
+    36
+   ]
+  ],
+  "mul.one": [
+   [
+    3,
+    4
+   ],
+   [
+    6,
+    9
+   ]
+  ],
+  "pv.add_ten": [
+   [
+    10,
+    13
+   ]
+  ],
+  "pv.bring_down": [
+   [
+    1,
+    5
+   ]
+  ],
+  "pv.count_units": [
+   [
+    0,
+    39
+   ]
+  ],
+  "sub.fact": [
+   [
+    1,
+    7
+   ]
+  ],
+  "sub.lend": [
+   [
+    1,
+    2
+   ]
+  ],
+  "sub.self": [
+   [
+    0,
+    0
+   ]
   ]
+ },
+ "responses": {},
+ "check_inputs": {},
+ "chart": {
+  "given_rows": 2,
+  "columns": 2,
+  "rows": {
+   "0|pv.add_ten|0": "regroup",
+   "0|pv.bring_down|0": "working",
+   "0|sub.fact|0": "working"
+  },
+  "reads": {
+   "0|pv.add_ten|0": [
+    0,
+    9
+   ],
+   "0|pv.bring_down|0": [
+    0,
+    8
+   ],
+   "0|sub.fact|0": [
+    0,
+    46
+   ]
+  },
+  "cells": {
+   "0|regroup": 1,
+   "0|working": 1
+  }
+ },
+ "bank": {
+  "problems": 2,
+  "covered": 2
  },
  "ranges": {
   "declared": {
@@ -134,5 +218,5 @@
   },
   "differ": []
  },
- "seconds": 0.1
+ "seconds": 0.2
 }

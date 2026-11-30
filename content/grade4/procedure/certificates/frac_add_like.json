@@ -19,8 +19,6 @@
  "least_evidence": {
   "add.decide_carry|option-drop": 0.5,
   "add.decide_carry|word-field": 0.5,
-  "add.decide_no_carry|option-drop": 0.5,
-  "add.decide_no_carry|word-field": 0.5,
   "add.digit_on|number-board": 0.997701,
   "add.digit_on|number-field": 0.999999,
   "add.fact|number-board": 0.997701,
@@ -53,12 +51,163 @@
   "pv.ones": 9,
   "pv.tens": 2
  },
+ "results": {
+  "add.digit_on": [
+   [
+    20,
+    36
+   ]
+  ],
+  "add.fact": [
+   [
+    2,
+    19
+   ]
+  ],
+  "copy": [
+   [
+    1,
+    1
+   ]
+  ],
+  "frac.unit_count": [
+   [
+    1,
+    12
+   ]
+  ],
+  "pv.all_zero": [
+   [
+    0,
+    0
+   ]
+  ],
+  "pv.bring_down": [
+   [
+    1,
+    9
+   ]
+  ],
+  "pv.compose": [
+   [
+    12,
+    48
+   ]
+  ],
+  "pv.ones": [
+   [
+    0,
+    9
+   ]
+  ],
+  "pv.tens": [
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "responses": {
+  "copy|slot-fill": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ "check_inputs": {},
+ "chart": {
+  "given_rows": 4,
+  "columns": 2,
+  "rows": {
+   "0|add.digit_on|0": "working",
+   "0|add.digit_on|1": "working",
+   "0|add.fact|0": "working",
+   "0|add.fact|1": "working",
+   "0|add.fact|2": "working",
+   "0|pv.all_zero|0": "answer",
+   "0|pv.bring_down|0": "answer",
+   "0|pv.ones|0": "answer",
+   "1|add.fact|0": "working",
+   "1|add.fact|1": "working",
+   "1|add.fact|2": "answer",
+   "1|copy|0": "answer",
+   "1|pv.tens|0": "carry"
+  },
+  "reads": {
+   "0|add.digit_on|0": [
+    0,
+    3727
+   ],
+   "0|add.digit_on|1": [
+    0,
+    393
+   ],
+   "0|add.fact|0": [
+    1436,
+    27363
+   ],
+   "0|add.fact|1": [
+    2673,
+    22784
+   ],
+   "0|add.fact|2": [
+    1265,
+    9247
+   ],
+   "0|pv.all_zero|0": [
+    9,
+    9
+   ],
+   "0|pv.bring_down|0": [
+    216,
+    216
+   ],
+   "0|pv.ones|0": [
+    21989,
+    21989
+   ],
+   "1|add.fact|0": [
+    19201,
+    25437
+   ],
+   "1|add.fact|1": [
+    5766,
+    6236
+   ],
+   "1|add.fact|2": [
+    470,
+    470
+   ],
+   "1|copy|0": [
+    2151,
+    2151
+   ],
+   "1|pv.tens|0": [
+    0,
+    21989
+   ]
+  },
+  "cells": {
+   "0|answer": 1,
+   "0|working": 3,
+   "1|answer": 1,
+   "1|carry": 1,
+   "1|working": 2
+  }
+ },
  "bank": {
   "problems": 1,
   "covered": 1
- },
- "scope": {
-  "restricted": false
  },
  "ranges": {
   "declared": {
@@ -79,5 +228,5 @@
   },
   "differ": []
  },
- "seconds": 4.1
+ "seconds": 5.7
 }

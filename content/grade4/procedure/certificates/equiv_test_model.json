@@ -9,8 +9,8 @@
  "failures": 0,
  "failed": [],
  "least_evidence": {
-  "add.decide_no_carry|option-drop": 0.5,
-  "add.decide_no_carry|word-field": 0.5,
+  "add.decide_carry|option-drop": 0.5,
+  "add.decide_carry|word-field": 0.5,
   "add.fact|number-board": 0.997701,
   "add.fact|number-field": 0.999999,
   "add.missing_fact|number-board": 0.997701,
@@ -27,12 +27,10 @@
   "div.one|number-field": 0.999999,
   "frac.cmp_like|option-drop": 0.666666,
   "frac.cmp_like|word-field": 0.666666,
-  "frac.decide_num_scale|option-drop": 0.666666,
-  "frac.decide_num_scale|word-field": 0.666666,
-  "frac.decide_num_scale_both|option-drop": 0.666666,
-  "frac.decide_num_scale_both|word-field": 0.666666,
-  "frac.decide_scale_one|option-drop": 0.666666,
-  "frac.decide_scale_one|word-field": 0.666666,
+  "frac.decide_num_same|option-drop": 0.666666,
+  "frac.decide_num_same|word-field": 0.666666,
+  "frac.decide_same|option-drop": 0.666666,
+  "frac.decide_same|word-field": 0.666666,
   "frac.meth_common|option-drop": 0.5,
   "frac.meth_common|word-field": 0.5,
   "frac.meth_gap|option-drop": 0.666666,
@@ -94,12 +92,259 @@
   "pv.times_pow10": 40,
   "sub.fact": 1
  },
- "bank": {
-  "problems": 2,
-  "covered": 2
+ "results": {
+  "add.fact": [
+   [
+    6,
+    6
+   ]
+  ],
+  "add.missing_fact": [
+   [
+    1,
+    1
+   ]
+  ],
+  "cnt.parts": [
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "cnt.shaded": [
+   [
+    2,
+    11
+   ]
+  ],
+  "div.fact": [
+   [
+    2,
+    6
+   ]
+  ],
+  "div.one": [
+   [
+    2,
+    7
+   ]
+  ],
+  "mul.double": [
+   [
+    2,
+    2
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    8,
+    8
+   ],
+   [
+    10,
+    10
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    14,
+    14
+   ]
+  ],
+  "mul.fact": [
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    18,
+    18
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    27,
+    28
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    35,
+    36
+   ],
+   [
+    42,
+    42
+   ],
+   [
+    45,
+    45
+   ],
+   [
+    54,
+    54
+   ]
+  ],
+  "mul.missing_fact": [
+   [
+    2,
+    6
+   ]
+  ],
+  "mul.one": [
+   [
+    2,
+    7
+   ]
+  ],
+  "pv.all_zero": [
+   [
+    0,
+    0
+   ]
+  ],
+  "pv.combine": [
+   [
+    24,
+    24
+   ],
+   [
+    36,
+    36
+   ],
+   [
+    48,
+    48
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    66,
+    66
+   ]
+  ],
+  "pv.compose": [
+   [
+    60,
+    60
+   ]
+  ],
+  "pv.term_tens": [
+   [
+    20,
+    20
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    40,
+    40
+   ],
+   [
+    50,
+    50
+   ],
+   [
+    60,
+    60
+   ]
+  ],
+  "pv.times_pow10": [
+   [
+    20,
+    20
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    40,
+    40
+   ]
+  ],
+  "sub.fact": [
+   [
+    1,
+    1
+   ]
+  ]
  },
- "scope": {
-  "restricted": false
+ "responses": {},
+ "check_inputs": {},
+ "chart": {
+  "given_rows": 4,
+  "columns": 2,
+  "rows": {
+   "0|pv.all_zero|0": "answer",
+   "1|add.fact|0": "answer"
+  },
+  "reads": {
+   "0|pv.all_zero|0": [
+    1,
+    1
+   ],
+   "1|add.fact|0": [
+    1,
+    1
+   ]
+  },
+  "cells": {
+   "0|answer": 1,
+   "1|answer": 1
+  }
+ },
+ "bank": {
+  "problems": 3,
+  "covered": 3
  },
  "ranges": {
   "declared": {
