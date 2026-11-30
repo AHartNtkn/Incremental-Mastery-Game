@@ -37,13 +37,13 @@ since two readers became the rule (judgments in `m13-findings.csv`).
 
 Few defects are present when review starts (2 to 9 on the question).
 Almost every later finding is in text a fix wrote. Most of it comes from
-fixes to defects on the question, each of which makes on average about
-one new finding of some class (0.95 pooled, 1.4 on notes 98 and 101). A series like that ends only when a round happens to find nothing,
+fixes to defects on the question, each of which makes on average 0.95
+new findings of some class pooled, and 1.4 on notes 98 and 101. A series like that ends only when a round happens to find nothing,
 so it runs long. Notes 98 and 101 took 19 and 13 rounds. The I3 model
 with the two kinds kept apart (`python3 docs/theory/92-measurements/n103-two-kind.py`, whose run() is
 review 1's) gives about 8 to 11 rounds at §1's rates for notes 98 and
 101, and 4.5 to 6 at the pooled rates. Note 98's one-class-round rates
-(7 of 8, which overstate every §1 rate) bound it at 14 to 21 (review 3, C1). (A total of X₀/(1 − g) matching the findings is an identity, not
+(7 of 8 defect-only rounds, with a side fix making no defect) put it at 14 to 21 (review 3, C1). (A total of X₀/(1 − g) matching the findings is an identity, not
 a test: reviews 1 and 2, F1 and B1.)
 
 So the review rounds are not inefficient because reviewers are noisy or
@@ -92,7 +92,9 @@ above that whole range.
 citation item makes a defect (c in the script), and M13 does not pin s
 down: 0.03 ± 0.17 on notes 98 and 101 and 0.05 ± 0.17 pooled by least
 squares, and 0 of 8 (1 of 11 pooled) in the side-only rounds (review 5,
-H1). With §1's other rates held, c* at t_p 30 for D₀, N₀ = (2, 1), (4, 1),
+H1). A bootstrap over the 26 answered rounds of notes 98 and 101 gives
+5–95% intervals of a 0.45–1.0, b 0.26–1.0, s 0–0.27 and e 0–0.51; the
+one-class rates lie inside them (review 6, D1). With §1's other rates held, c* at t_p 30 for D₀, N₀ = (2, 1), (4, 1),
 (2, 3) is (`n103-two-kind.py`, last block):
 
 | s | pooled | notes 98+101 |
@@ -107,7 +109,8 @@ removes no defect, A1 only shortens the series, and the lost re-reads cost
 more than the time saved. Against M3's top of 42 t_r, the cut lies near
 s = 0.02 to 0.035, well inside the measurement's error. (The one-class
 bound's low c* comes from its s = 0, not from its high a and b, so it is
-the s = 0 case above, not a separate one.) **A1 is not separated.** By
+the s = 0 case above, not a separate one. There A0 wins at every t_p
+for c in M3's range: review 6, D2.) **A1 is not separated.** By
 A6's no-decision row, **A0 stands**. s is a rate of this project's own
 process, so it is measured, not asked (A2):
 
