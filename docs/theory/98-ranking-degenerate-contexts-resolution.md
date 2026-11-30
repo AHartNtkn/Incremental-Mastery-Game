@@ -1,6 +1,6 @@
 # 98. Ranking evidence where every in-range response is correct
 
-**Status:** research (Claude, 2026-11-30); proposed rule, round 5 of its theory review (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Round 1 failed ([review 1](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) F1, F2; [review 2](../reviews/theory/98-ranking-degenerate-contexts-review-2.md) K1, K2); round 2 failed on [review 4](../reviews/theory/98-ranking-degenerate-contexts-review-4.md) L1, L2; round 3 failed on [review 5](../reviews/theory/98-ranking-degenerate-contexts-review-5.md) M1 (this status line) and [review 6](../reviews/theory/98-ranking-degenerate-contexts-review-6.md) M1, M2 ("accepted" is the item's verdict, note 91 §2); round 4 failed on [review 8](../reviews/theory/98-ranking-degenerate-contexts-review-8.md) N1 (under which template a context is required); this revision answers them. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); proposed rule, round 5 of its theory review (also answering round 4's first reader) (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Round 1 failed ([review 1](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) F1, F2; [review 2](../reviews/theory/98-ranking-degenerate-contexts-review-2.md) K1, K2); round 2 failed on [review 4](../reviews/theory/98-ranking-degenerate-contexts-review-4.md) L1, L2; round 3 failed on [review 5](../reviews/theory/98-ranking-degenerate-contexts-review-5.md) M1 (this status line) and [review 6](../reviews/theory/98-ranking-degenerate-contexts-review-6.md) M1, M2 ("accepted" is the item's verdict, note 91 §2); round 4 failed on [review 8](../reviews/theory/98-ranking-degenerate-contexts-review-8.md) N1 (under which template a context is required) and [review 7](../reviews/theory/98-ranking-degenerate-contexts-review-7.md) N1 (cnt.choose by the item's verdict); this revision answers them. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 78 rule 4 ranks a template, for rule 11's "largest
 minimum of e over required contexts", under a blind responder uniform on
@@ -13,24 +13,19 @@ what rule 4 means to compute?
 ## 1. What was measured
 
 Grade 4's record at 53b6114d (`content/grade4/procedure/translation.json`),
-with each value recomputed from the type's check (`productions.py`)
-rather than read off the record (round 1, F2/K1):
+with each value recomputed rather than read off the record (round 1,
+F2/K1). The table shows what the record computed, from each type's check
+(`productions.py`); the paragraphs below read "accepted" as the item's
+verdict (note 91 §2), which decides:
 
 | type | preferred mode | ranking e there | other templates | rule 8 (declared) |
 |---|---|---|---|---|
 | `card.largest_left`, `card.smallest_left` | drag, card-drop | 0 | number-field 0.888888 | card-drop 0.5 |
 | `fac.pick_side` | entry, number-field | 0 on the record, by the check; see below | board ineligible | 0.999999 (1 − 8/10⁷), by the check |
-| `cnt.choose` | entry, number-field | 0 | none | 10⁻⁷, floored to 0 |
+| `cnt.choose` | entry, number-field | 0 on the record, by the check; see below | none | 10⁻⁷, floored to 0, by the check |
 
-`cnt.choose`'s check accepts every whole number ≥ 1 whatever the inputs,
-so the field accepts 9,999,999 of its 10⁷ responses: e_declared is 10⁻⁷
-and the type is infeasible under rule 8. The record's 0.999956 counts
-accepted values over the 435 board cells and reuses that count for the
-field (`tools/translate.py` lines 309–313), a grade 4 tool defect handed
-to grade 4's builder by review 1. **`cnt.choose` is therefore not an
-instance of this note's question**: its zero is the item's under every
-law, and it belongs to rule 8 (an obstruction, or note 91 if no legal
-response is rejected).
+`cnt.choose` and `fac.pick_side` are settled by the item's verdict below,
+not by their checks (review 7, N1).
 
 **"Accepted" is the item's verdict, not the check's** (note 91 §2,
 adopted: a response is correct only if a stored method goes on from it;
@@ -47,7 +42,19 @@ verdict accepts a subset of what the check accepts, so reading by it can
 remove a zero the record shows but never create one: the check-based
 record bounds the instances from above (review 8). Either way no
 context of `fac.pick_side` accepts every value of R_T, so **it is not an
-instance of the exception either**. On grade 4's record, then, the only
+instance of the exception**.
+
+`cnt.choose` is in the same position. Its check accepts every whole
+number ≥ 1 whatever the inputs, but the stored route keeps one chosen
+number per instance (grade 4's `teacher.py`, `choose_checked`) and a later
+step (`cnt.decide_keep`) reads it. So by the item's verdict either one
+number is correct at each context (rule 8's e about 1 − 10⁻⁷, ranking e
+> 0, no zero) or item and production disagree, an obstruction (note 69
+§5); note 91 cannot apply, since a later step reads the result. The
+grade 4 thread has since measured both types: at every sampled commit a
+later step reads the product while the check accepts more than one
+value, so both are recorded as note 69 §5 obstructions and refused under
+rule 7(d). Neither is an instance of this note's exception. On grade 4's record, then, the only
 types the exception of §5 covers are those with |R_T| = 1 (review 5
 counts eleven), which note 78 already covers.
 
@@ -163,5 +170,5 @@ still ties every grade 4 build, by rule 4's verdict on card-drop.
   would change if e were compared otherwise) is measured once grade 4's
   record reruns; if it does, it is a question about rule 11's order for
   the researchers (research-asks.md), not for this note.
-- **`cnt.choose`** (§1): rule 8 or note 91, once grade 4's translate stage
-  counts the field's accepted responses over its own language.
+- **`cnt.choose` and `fac.pick_side`** (§1): obstructions under note 69
+  §5, refused by grade 4's record under rule 7(d); not this note's.
