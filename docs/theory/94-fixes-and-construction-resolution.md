@@ -1,6 +1,6 @@
 # 94. How a fix is made and when to construct (note 92 C9, C3)
 
-**Status:** research (Claude, 2026-11-30); A4 reached for both decisions, neither separated. Their unknowns are properties of this project's own process, which no outside researcher can supply, so each is an A2 exit: measurements M7 and M8 are commissioned, and each decision is applied by its cut below when they report. No ask is sent. Governs: docs/workflow-correction.md W5, W6; review procedure.
+**Status:** research (Claude, 2026-11-30); A4 reached for both decisions, neither separated by derivation alone. C3 is applied to M8's measurements in §2: two constructions are decided, one kind is re-evaluated at its next occurrence, and the partly decidable kinds wait on M8b. Their unknowns are properties of this project's own process, which no outside researcher can supply, so each is an A2 exit: measurements M7 and M8 are commissioned, and each decision is applied by its cut below when they report. No ask is sent. Governs: docs/workflow-correction.md W5, W6; review procedure.
 
 2026-11-30. Claude's research. Procedure only. Decisions C9 and C3 of
 [note 92](92-coordination-research-program-resolution.md), on the
@@ -139,7 +139,7 @@ whether a function can decide k.
 function can decide a kind is note 56's own test, applied per kind. Both
 come from the record, not from a researcher.
 
-**M8 (commissioned).**
+**M8 (measured at 2a1a078c; protocol below).**
 
 - For each kind with recurrence over 50%: classify it as decidable by a
   function or judgment-only (note 56 §§3, 6), with the reason.
@@ -157,6 +157,63 @@ come from the record, not from a researcher.
   review, for example the certification of ranges for domain-range. For
   a kind with none, the estimate is the builder's own, recorded before
   building and graded against the actual time.
+
+**M8's result** (`python3 docs/theory/92-measurements/m8.py` at
+2a1a078c; judgments with reasons in `m8-kinds.csv`). Every kind but
+dag-rule recurs in 89–99% of cases, so recurrence separates nothing. Of
+the 20 kinds, 5 are decidable by a function, 6 partly, and 9 are
+judgment-only. For the 5 decidable kinds, c_k uses the median review
+and fix minutes (the means are skewed by long gaps) divided by 1 − ι for
+the class where the kind occurs most (M5: theory 0.52, content 0.65,
+tool 0.11). N*_k = C_k / (c_k × rate) is how many more artefacts of that
+class make building worth it:
+
+| Kind | Class (rate per artefact) | c_k (min) | C_k (comparable construction) | N*_k |
+|---|---|---|---|---|
+| unreproducible | content (0.40) | 9.0 / 0.35 = 26 | 0.2 h (research-certificates, its pass later overturned) | 1.2 |
+| count | theory (0.73) | 1.6 / 0.48 = 3.3 | 0.2 h (game-constants) | 5 |
+| unconstructed | content (1.40) | 2.0 / 0.35 = 5.7 | 0.9 h (pipeline) | 7 |
+| domain-range | content (15.0) | 8.8 / 0.35 = 25 | ≥ 95 h (grade 4 certify, no pass yet) | ≥ 15 |
+| dag-rule | content (1.2) | no later review | — | — |
+
+Reading the table against the remaining work:
+
+- **unreproducible.** Building is worth it from the next content
+  artefact on. Decided: build.
+- **count.** Theory notes have come at about 3 a day (notes 75–94 over
+  2026-11-25 to 30, note 92 §2.2), so 5 notes is under two days of the
+  measured pace. Decided: build.
+- **unconstructed.** The remaining content stages (grade 4 certify,
+  items, gates and DAG; Book I translate, items, gates and DAG, per
+  `pipeline.py status`) are about 8 against N* = 7. That straddles the
+  cut within the uncertainty of the rate. Re-evaluate at its next
+  occurrence, as the rule says.
+- **domain-range.** The construction is already in flight: grade 4's
+  certification of ranges is the comparable construction. The decision
+  is moot.
+- **dag-rule.** Legacy only: the DAG is now built by builders that call
+  `guard.py`.
+
+The partly decidable kinds (choice-untraced, step-omitted, unsourced,
+step-not-taken, production-unsound, two-versions) are split into a
+decidable part and a judgment part before the rule can apply. That
+split is the next measurement in this section (M8b, commissioned).
+Their c_k are 1 to 3 minutes against constructions of 0.1 to 21 hours,
+so only the high-rate content kinds (choice-untraced 13, step-omitted
+9.4 per artefact) can pass their cut.
+
+**What gets built.** Two constructions are decided:
+
+- **unreproducible:** every content stage's outputs are rebuilt from
+  their inputs and compared before a review is requested. This is
+  `verify.py --full` put on the stage's path, not left to CI.
+- **count:** every number a theory note reports is printed by a stored
+  script that the note names. The tool's builder decides how; the rule
+  is only that a number is never typed.
+
+Implementation is handed to the pipeline tool's builder thread or any
+thread (decision 2026-11-30 "Any thread may change a tool (note 92 C4)"),
+with a decision entry naming the files it licenses.
 
 **Application.** When M8 reports, build a construction for each
 decidable kind whose C_k ≤ c_k E[F_k] holds at both ends of E[F_k]'s
