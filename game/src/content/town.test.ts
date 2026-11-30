@@ -62,3 +62,10 @@ describe("a subject's package is assembled from data alone", () => {
     expect(notes.join(" ")).toContain(`${nodes.length - 1} of ${nodes.length} buildings`);
   });
 });
+
+describe("a town file's monuments are checked when the package is assembled", () => {
+  it("refuses a monument whose puzzle names a move the subject lacks", () => {
+    const bad = file({}, { monuments: [{ id: "m", x: 0, y: 0, puzzle: { id: "p", moves: ["nope"] } }] });
+    expect(() => assemble("stub", STUB.dag, STUB_MODULE, bad)).toThrow(/not in the subject's catalog/);
+  });
+});

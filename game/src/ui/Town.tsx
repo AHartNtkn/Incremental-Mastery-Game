@@ -57,6 +57,8 @@ function House({ look, growth }: { look: Look; growth: number }) {
 export function Town(props: {
   plots: PlotView[];
   town: TownLayout;
+  /** Each monument of the town file and whether it is open (its puzzle's units learned); only open ones show. */
+  monuments: { id: string; open: boolean }[];
   wonder: { open: boolean; show: boolean; label?: string };
   hall?: Bubble;
   onBubble: (id: string | "hall" | "wonder") => void;
@@ -64,7 +66,9 @@ export function Town(props: {
   onGround: () => void;
 }) {
   const { hall, wonder, plots, flourishSpots: spots } = props.town;
-  const pts = [hall, ...props.plots.map((p) => plots[p.node.id]), ...(props.wonder.show ? [wonder] : [])];
+  const placeOf = new Map(props.town.monuments.map((m) => [m.id, m]));
+  const shown = props.monuments.filter((m) => m.open && placeOf.has(m.id)).map((m) => placeOf.get(m.id)!);
+  const pts = [hall, ...props.plots.map((p) => plots[p.node.id]), ...shown, ...(props.wonder.show ? [wonder] : [])];
   const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
   let x0 = Math.min(...xs) - 110, x1 = Math.max(...xs) + 110, y0 = Math.min(...ys) - 120, y1 = Math.max(...ys) + 80;
   // A phone held upright gets a narrower frame, so the town isn't drawn tiny.
@@ -107,6 +111,13 @@ export function Town(props: {
           </g>
         );
       })}
+      {shown.map((m) => (
+        <g key={m.id} className="monument" transform={`translate(${m.x},${m.y})`} role="button" aria-label="A monument"
+          onClick={(e) => { e.stopPropagation(); props.onBubble(`monument:${m.id}`); }}>
+          <ellipse cy={20} rx={34} ry={9} className="dirt" />
+          <path d="M-14 18 L-10 -34 L0 -46 L10 -34 L14 18 Z" className="monument-shape" />
+        </g>
+      ))}
       {props.wonder.show && (
         <g className={`wonder ${props.wonder.open ? "open" : ""}`} transform={`translate(${wonder.x},${wonder.y})`} onClick={(e) => { e.stopPropagation(); props.onBubble("wonder"); }}>
           <ellipse cy={24} rx={50} ry={12} className="dirt" />

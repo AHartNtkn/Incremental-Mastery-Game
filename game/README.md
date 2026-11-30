@@ -114,7 +114,8 @@ These fill gaps no decision covers yet. None is settled design.
    its look, and lists the flourishes and where they sit, and the
    monuments with their puzzles' move sets (each opens when the units
    those moves use are learned, `src/content/monuments.ts`; none is
-   authored yet, and the screen does not draw them yet). It is the
+   authored yet; the screen draws each once it opens, and buying it
+   with coins is not built yet). It is the
    authored layout of decision 2026-11-23; the stub's is seeded from the
    stopgap below, placeholder art. The stopgap, for whatever a town file
    leaves out: a fixed spiral around the town hall ordered by depth,

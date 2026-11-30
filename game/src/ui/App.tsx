@@ -9,6 +9,7 @@ import {
 } from "../core/game";
 import { Town, type Bubble, type PlotView } from "./Town";
 import { townOf } from "../content/town";
+import { monumentNeeds, monumentOpen } from "../content/monuments";
 import { Card, inspiration } from "./Card";
 import { BuildingCoins, CoinHud, coins, flourishIcons, lookOf, setFlourishes, workshop } from "./CoinShop";
 import { canBuy, coinsShown, setCoinSchedule, type CoinItem } from "../core/coins";
@@ -41,6 +42,8 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const nodes = useMemo(() => normalize(pkg), [pkg]);
   // The town is the subject's town file, with the stopgap for what it leaves out (src/content/town.ts).
   const town = useMemo(() => townOf(nodes, pkg.town), [nodes, pkg]);
+  // What each monument needs built before it opens, derived from its puzzle's moves (src/content/monuments.ts).
+  const monumentNeedsById = useMemo(() => new Map(town.monuments.map((m) => [m.id, monumentNeeds(m, pkg.catalog, nodes)])), [town, pkg, nodes]);
   useMemo(() => {
     setFlourishes(town.flourishes);
     setCoinSchedule(pkg.schedule ?? coinSchedule({}));
@@ -132,6 +135,10 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     setNote(null);
     if (id === "hall")
       return setNote({ title: "Town hall", text: `A new day starts in ${countdown(day.left)}. That's when the day's plots and research are chosen.` });
+    if (id.startsWith("monument:")) {
+      const needs = monumentNeedsById.get(id.slice(9)) ?? [];
+      return setNote({ title: "A monument", text: `Its puzzle is ready: the ${needs.length === 1 ? "building it needs stands" : `${needs.length} buildings it needs stand`}. Buying it with coins isn't in this version yet.` });
+    }
     if (id === "wonder")
       return setNote({ title: "The wonder", text: allBuilt ? "Everything is ready for it. It isn't in this version yet." : `It can rise once every building stands. ${built.length} of ${nodes.length} stand now.` });
     const n = byId.get(id)!;
@@ -178,6 +185,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       <Town
         plots={plots}
         town={town}
+        monuments={town.monuments.map((m) => ({ id: m.id, open: monumentOpen(monumentNeedsById.get(m.id) ?? [], g.sites) }))}
         wonder={{ open: allBuilt, show: built.length >= Math.min(3, nodes.length), label: `🏠 ${built.length} of ${nodes.length}` }}
         onBubble={onBubble}
         onBuilding={(id) => { setNote(null); setPeek(peek?.id === id ? null : { id, x: 0, y: 0 }); }}
