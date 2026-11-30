@@ -1,10 +1,10 @@
 """The binding alternatives at a context (note 69 §4 rules 1, 2 and 4; note 100).
 
 Not on the pipeline's path until note 100 passes review. A binding is a port function, counted as a
-class under the productions' declared port symmetries (note 100 §2 item 3; construct.port_symmetries),
-and the pick law is (H-) (§2 item 4): an ordered group, one carrier allowed at several single-input
-ports, otherwise each carrier at most once; so no length limit is needed. count() also takes "H" for
-comparison. The wiring into translate.candidates is kept beside the project's patches
+class under the productions' declared port symmetries (note 100 §2 item 3; construct.port_symmetries).
+Which ordered reading is published is note 104's (§§3-5: every port function at single-input and
+bounded ports, and (H) at `*` lists pending a size bound), so count() names no default: its caller
+passes the reading. The wiring into translate.candidates is kept beside the project's patches
 (grade4/translate-bindings.patch). The display at a context is the givens, the route's earlier
 products, and each component of either that some step of the problem reads (compile.ts lays a read
 component on its own carrier). The accepted bindings are those of the enabled steps of the type on
@@ -168,9 +168,9 @@ LAWS = {
 }
 
 
-def count(rule, sorts, syms=None, law="H-"):
+def count(rule, sorts, syms=None, law=None):
     """How many legal groups of display carriers the production has under an ordered reading of note
-    100 §2 item 4 (LAWS; "H-" is the declared one), with sorts[s] carriers of each sort s on the
+    100 §2 item 4 (LAWS; the published one is note 104's, passed by the caller), with sorts[s] carriers of each sort s on the
     display, counted as classes under the declared port symmetries (syms: one list of generators per
     signature, construct.port_symmetries; None counts ordered groups).
 
@@ -179,6 +179,8 @@ def count(rule, sorts, syms=None, law="H-"):
     assigned carriers by the set partitions of the cycles (a block per carrier; under "H2" a block
     fills at most two ports), and where the run avoids them, the blocks of the run's sort are the
     carriers it may not use. A symmetric run counts its k-subsets, or k-multisets where it repeats."""
+    if law is None:
+        raise SystemExit("bindings: count needs the reading (note 104 publishes it; no default)")
     if law not in LAWS:
         raise SystemExit(f"bindings: law {law!r} is not one of {sorted(LAWS)}")
     cap, avoid, (rep_star, rep_bounded), reach = LAWS[law]

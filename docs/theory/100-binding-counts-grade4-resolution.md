@@ -1,6 +1,6 @@
 # 100. Counting binding alternatives in grade 4's evidence
 
-**Status:** parked on [note 104](104-ordered-pick-objective-resolution.md) (2026-11-30): round 9 was failed by reviews 15 and 16 (the readings differ in recorded evidence and in the player's wrong acts; readings between the named ones; no tie exit by declaration). The research-asks construction for the ordered reading stops at A4's first exit, so the reading waits on the objective note 104 researches; §2 item 4's declaration of (H⁻) is withdrawn, and its set-against-ordered measurement stands as evidence. Earlier: research (Claude, grade 4 thread, 2026-11-30); round 9, after reviews 13 and 14 failed round 8 (reviews 11 and 12 round 7, 9 and 10 round 6, 7 and 8 round 5, 5 and 6 round 4, 1 to 4 rounds 1 and 2; note 102's answer was not determined). §2: a binding is a port function up to the productions' declared port symmetries; the pick is ordered, decided by what the set pick would refuse; grade 4 declares the ordered reading (H⁻) as a convention, which takes effect only if the five ordered readings agree on the record (§2 item 4). Governs: note 69 §4 rule 4 at grade 4's translate, certify, rank and record stages; grade 4's `ports` pick law (§7.18 rule 6); note 99 §4 step 1. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** parked on [note 104](104-ordered-pick-objective-resolution.md) (2026-11-30; note 104 round 2 decides the pick ordered and every port function at single-input and bounded ports by the adopted menus rule, with (H) at `*` lists pending a size bound): round 9 was failed by reviews 15 and 16 (the readings differ in recorded evidence and in the player's wrong acts; readings between the named ones; no tie exit by declaration). The research-asks construction for the ordered reading stops at A4's first exit, so the reading waits on the objective note 104 researches; §2 item 4's declaration of (H⁻) is withdrawn, and its set-against-ordered measurement stands as evidence. Earlier: research (Claude, grade 4 thread, 2026-11-30); round 9, after reviews 13 and 14 failed round 8 (reviews 11 and 12 round 7, 9 and 10 round 6, 7 and 8 round 5, 5 and 6 round 4, 1 to 4 rounds 1 and 2; note 102's answer was not determined). §2: a binding is a port function up to the productions' declared port symmetries; the pick is ordered, decided by what the set pick would refuse; grade 4 declares the ordered reading (H⁻) as a convention, which takes effect only if the five ordered readings agree on the record (§2 item 4). Governs: note 69 §4 rule 4 at grade 4's translate, certify, rank and record stages; grade 4's `ports` pick law (§7.18 rule 6); note 99 §4 step 1. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 69 §4 rule 4 says the m and a of G14, the guess rate and e (§7.18 rules
 8, 9, 11) count the binding alternatives as well as the responses. Grade 4's evidence counts
@@ -161,13 +161,14 @@ or an option set serves, and only for those.
    that record (research-asks.md), and (H⁻) does not take effect.
 
 Items 1 and 2 are the rules' text. Item 3 is the rules' text with one owed input, the productions'
-port symmetries. Item 4 decides, by the measured cost, that the pick is ordered, and declares (H⁻)
+port symmetries. Item 4 decides, by the measured cost, that the pick is ordered ~~, and declares (H⁻)
 as grade 4's ordered reading, a convention that takes effect only if the five readings agree on
-the record.
+the record~~. *(Withdrawn 2026-11-30: the ordered reading is note 104's §§3–5: every port function at
+single-input and bounded ports, and (H) at `*` lists pending a size bound.)*
 
 ## 3. The count
 
-At one context, with B the legal bindings under §2 item 4's declared reading (H⁻) (and under each ordered reading for its evaluation), taken as classes under the
+At one context, with B the legal bindings under ~~§2 item 4's declared reading (H⁻)~~ the published reading (note 104; (H) once its §§3–4 are entered) (and under each ordered reading for its evaluation), taken as classes under the
 production's declared port symmetries (§2 item 3; note 102 res. §8.4), and L the template's language:
 
 - m = |B| · |L| (every binding comes with every response, rule 1; L does not depend on the
@@ -200,7 +201,7 @@ readings, with and without the declared symmetries; not yet on the pipeline's pa
 
 ## 5. Where it lands
 
-- `tools/translate.py`: the conventions publish (H⁻) in the law's text; the contexts
+- `tools/translate.py`: the conventions publish ~~(H⁻)~~ the reading of note 104 (§6) in the law's text; the contexts
   carry the display and the alive methods' enabled steps; `candidates` multiplies m by |B| and
   counts a over the accepted bindings for every `ports` template.
 - `tools/certify.py`, `tools/rank.py` (the copy proof is slot-fill's, a `one` law, so unchanged),
@@ -208,8 +209,8 @@ readings, with and without the declared symmetries; not yet on the pipeline's pa
 - `procedure/check.py` reproduces m and a; procedure-p changes it to count bindings the same way.
 - The port grammar gains a symmetry field, and grade 4's productions declare their
   verified port symmetries (§2 item 3); the counter is switched on only after that.
-- `tools/bindings.py` counts (H⁻), and the other four readings for §2 item 4's evaluation, as classes
-  under the declared symmetries (it counts (H⁻) and (H) today).
+- `tools/bindings.py` counts ~~(H⁻), and the other four readings for §2 item 4's evaluation,~~ each named reading, the published one passed by its caller (note 104), as classes
+  under the declared symmetries.
 - The item compiler: the renderer's pick is an ordered group (today it is (S), §4).
 
 Then note 99 §4 step 2: evaluate its options 1 to 3 on that record.
