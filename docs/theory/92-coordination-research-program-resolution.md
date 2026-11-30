@@ -393,7 +393,7 @@ as its unknown.
 |---|---|---|---|
 | C1 when a review stops | I1, I3, M1, M3 | none (separated) | Status quo stands: re-review until clean is best at the measured point (§4.2) |
 | C2 what gets reviewed | C1, M9 | none (separated for theory, A2 exit for content) | [Note 96](96-review-detection-resolution.md): full review stays; review 4 passed: one reviewer separated against for theory; two independent reviewers per theory round put to Anthony (adds review time); content waits on its d |
-| C3 construction against inspection | M5, M8 | none (the unknowns are this project's own costs) | Applied to M8 in [note 94](94-fixes-and-construction-resolution.md) §2: Note 94 §2 passed review 3: no new construction pays on the remaining work, so inspection (the status quo) stands; reopened on recurrence, a cheaper construction, or new subjects |
+| C3 construction against inspection | M5, M8 | none (the unknowns are this project's own costs) | Applied to M8 in [note 94](94-fixes-and-construction-resolution.md) §2: Decided 2026-11-30 "Recurring defect kinds stay with review; no new automated guard on the remaining work" (note 94 §2, Anthony approved); reopened on recurrence, a cheaper construction, or new subjects |
 | C4 who may change a tool | M4, M6 | — (quality term open) | Adopted by Anthony 2026-11-30 ("Any thread may change a tool (note 92 C4)"); M1's quality claim withdrawn after review 1 F2; M6 finds other threads' changes no more defective on the record; reopened if `m6.py` on later history shows them worse |
 | C5 what one thread holds | C4, M4 | — | After C4 |
 | C6 how a long stage runs | I1, I2 | none (separated) | Decided by [note 93](93-long-stage-runs-resolution.md); R1 and R2 on main (review 21, 3e1b8a42); grade 4's certify wrap pending |
