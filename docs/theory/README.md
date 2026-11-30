@@ -23,10 +23,10 @@ changes it.
 - **Reference:** a formulation, summary or record. Read it for context.
 - **Superseded:** kept for the record; follow the pointer.
 
-The rulebook for building skill DAGs is **note 15 §7**, which collects the
-rules from notes 16–40. Read §7 itself, not the notes one by one: §7.17
-resolves conflicts between its earlier and later sections, and earlier
-text is struck where it was overridden. What the research established but
+The rulebook for building skill DAGs, once note 15 §7, is now
+[**procedure P**](../../procedure/P.md) (same numbering, §7.1 to §7.18;
+decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
+resolves conflicts between its earlier and later sections. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 

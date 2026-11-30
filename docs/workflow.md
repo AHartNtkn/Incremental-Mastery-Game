@@ -22,8 +22,9 @@ code, in the same commit.
   game, the items, the traces or a stage is implemented in code or data,
   with a test. Where a theory result justifies it, the code carries a
   one-line pointer to that note. Subject specifics live beside the
-  content (`content/<subject>/`). *Enforced:* the kernel (B3) for the
-  files it lists; judgment elsewhere.
+  content (`content/<subject>/`). The content-build rulebook is
+  [`procedure/P.md`](../procedure/P.md), once note 15 §7, with the same numbering.
+  *Enforced:* the kernel (B3) for the files it lists; judgment elsewhere.
 - **L3. Process notes are historical.** Notes 56, 66, 87, 92 to 97, 103,
   105, 107 to 109, 111 and 113 carry a banner and are not reviewed or
   extended. Their measurements are in `docs/process-measurements/`. Their
