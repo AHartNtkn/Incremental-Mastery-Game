@@ -233,6 +233,12 @@ monuments are only their puzzle's place or goals saved for:
 
 > It should be more expensive than a basic upgrade. Saving up for sounds right, but the player shouldn't have to save up excessively. Specifically, the player should be able to get one per gameplay session, if they desire. But it should be a meaningful cost.
 
+**Course length and the number of upgrades.** 2026-11-30 00:25,
+project chat, on the flag that a dozen levels per building fits only a
+short course (note 88 §4e):
+
+> This was discussed earlier. My understanding is that there was a way to set it up so the session length doesn't matter.
+
 **Harvest rate (decision card).** 2026-11-24 18:37, "Formalize economy pacing
 as a research problem": Anthony picked **"log(1 + interval)"**, described as
 "Longer intervals pay more, mildly; best at rewarding the right reviews, about
