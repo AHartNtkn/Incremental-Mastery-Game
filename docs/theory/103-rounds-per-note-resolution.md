@@ -1,6 +1,6 @@
 # 103. Why a theory note takes so many review rounds (note 92 C10)
 
-**Status:** research (Claude, 2026-11-30). The cause is measured: fixes to defects breed most later findings. Answering side claims by deletion and labels in place (A1) is not separated from the status quo, which stands; the rate that decides it is measured from the record (M15). How to fix a defect is measured going forward (M14). No ask is sent. Round 1 findings (reviews 1 and 2) round 2 findings (reviews 3 and 4) and round 3 findings (reviews 5 and 6) and round 4 findings (reviews 7 and 8) and round 5 reader B's (review 9) are applied. Governs: how an author answers review findings on a theory note; docs/workflow-correction.md W5.
+**Status:** research (Claude, 2026-11-30). The cause is measured: fixes to defects breed most later findings. Answering side claims by deletion and labels in place (A1) is not separated from the status quo, which stands; the rate that decides it is measured from the record (M15). How to fix a defect is measured going forward (M14). No ask is sent. Round 1 findings (reviews 1 and 2) round 2 findings (reviews 3 and 4) and round 3 findings (reviews 5 and 6) and round 4 findings (reviews 7 and 8) and round 5 findings (review 9; review 10 passed) are applied. Governs: how an author answers review findings on a theory note; docs/workflow-correction.md W5.
 
 2026-11-30. Claude's research. Procedure only. From Anthony's question
 of 2026-11-30 13:30 UTC: "Why so many rounds? I would not expect that
@@ -176,4 +176,9 @@ children per defect fix free of side fixes' children.
 
 - The side-claim and citation classes are one judge's (W9).
 - The two-kind rates rest on two long series (98 and 101) and a pooled
-  set. A1 against A0 turns on s, which M15 measures. Note 100 (two rounds, then parked) is too short to inform them.
+  set. A1 against A0 turns on s, which M15 measures.
+- Under R3 the author classes each item at fix time. A defect fix
+  misclassed as side would inflate s, which errs toward reopening A1
+  (review 10).
+- At about one side item per answered round, M15's 600 side fixes take
+  several hundred rounds (review 10). Until then A0 stands. Note 100 (two rounds, then parked) is too short to inform them.
