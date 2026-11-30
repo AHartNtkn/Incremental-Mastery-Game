@@ -1,6 +1,6 @@
 # 94. How a fix is made and when to construct (note 92 C9, C3)
 
-**Status:** research (Claude, 2026-11-30); A4 reached for both decisions, neither separated by derivation alone. C3 is applied to M8's measurements in §2: no construction is decided. The status quo of inspection stands until each kind's per-use cost and a sourced remaining artefact count are measured, and the partly decidable kinds wait on M8b. Their unknowns are properties of this project's own process, which no outside researcher can supply, so each is an A2 exit: measurements M7 and M8 are commissioned, and each decision is applied by its cut below when they report. No ask is sent. Governs: docs/workflow-correction.md W5, W6; review procedure.
+**Status:** research (Claude, 2026-11-30); A4 reached for both decisions, neither separated by derivation alone. C3 is applied to M8's measurements in §2: no construction is decided. The status quo of inspection stands until each kind's per-use cost and a sourced remaining artefact count are measured, and for the partly decidable kinds (M8b) a new construction for choice-untraced and step-omitted is decided against on the remaining work. Their unknowns are properties of this project's own process, which no outside researcher can supply, so each is an A2 exit: measurements M7 and M8 are commissioned, and each decision is applied by its cut below when they report. No ask is sent. Governs: docs/workflow-correction.md W5, W6; review procedure.
 
 2026-11-30. Claude's research. Procedure only. Decisions C9 and C3 of
 [note 92](92-coordination-research-program-resolution.md), on the
@@ -209,13 +209,41 @@ the medians, together under 20 minutes of expected defect cost per
 content artefact and under 3 minutes per theory note. They are measured
 after M8b, which may show larger stakes in the high-rate content kinds.
 
-The partly decidable kinds (choice-untraced, step-omitted, unsourced,
-step-not-taken, production-unsound, two-versions) are split into a
-decidable part and a judgment part before the rule can apply. That
-split is the next measurement in this section (M8b, commissioned).
-Their c_k are 1 to 3 minutes against constructions of 0.1 to 21 hours,
-so only the high-rate content kinds (choice-untraced 13, step-omitted
-9.4 per artefact) can pass their cut.
+**The partly decidable kinds (M8b, `python3
+docs/theory/92-measurements/m8b.py` at 0ad7d53e; one part per finding,
+with reasons, in `m8b-split.csv`).** Each kind's defects are split into
+the part a function could have refused and the part that needs
+judgment. The function parts, with c_k = median / (1 − 0.65) for
+content, the exact Poisson 95% interval of the rate per content series
+(5 series), and the comparable construction's C_k:
+
+| Function part of | Count | Rate per content artefact | c_k (min) | C_k | N*_k |
+|---|---|---|---|---|---|
+| choice-untraced | 35 | 4.9 – 9.7 | 6.3 | 21 h (procedure-p) | 21 – 41 |
+| step-omitted | 18 | 2.1 – 5.7 | 3.1 | 21 h (procedure-p) | 71 – 188 |
+| unsourced | 2 (1 content) | 0.01 – 1.1 | 44 | 0.2 h (game-constants) | 0.2 – 54 |
+| two-versions (banners) | 2 | 0.05 – 1.4 | 21 | 0.1 h (decide.py) | 0.2 – 5.9 |
+| step-not-taken | 14 | — | 2.3 | none has passed | — |
+| production-unsound | 11 | — | 6.3 | none has passed | — |
+
+The remaining content stages are 10 (`pipeline.py status` at 0ad7d53e:
+grade 4's certify, record, check-translate, interfaces, gates, durations
+and dag; Book I's translate, interfaces and dag).
+
+- **choice-untraced and step-omitted.** N* is above 10 at both ends of
+  the interval, and adding u_k ≥ 0 only raises it. So, by the rule
+  below, a new construction is not built for them on the remaining
+  work. Inspection stands. This holds only as far as procedure-p's 21
+  hours stands for what such a construction would cost. A builder who
+  can show a cheaper one reopens the comparison with that C_k.
+- **unsourced and two-versions.** Their intervals straddle the cut,
+  and u_k is unmeasured. That is an A2 exit, as for the decidable kinds
+  above.
+- **step-not-taken and production-unsound.** No comparable
+  construction has passed, so there is no C_k. That is an A2 exit.
+
+The judgment parts stay with review, and C9 governs how their fixes
+are made.
 
 **Application.** When M8 reports, build a construction for each
 decidable kind whose C_k ≤ c_k E[F_k] holds at both ends of E[F_k]'s
