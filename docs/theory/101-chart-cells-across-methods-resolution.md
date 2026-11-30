@@ -1,6 +1,6 @@
 # 101. Chart cells across an instance's methods
 
-**Status:** research (Claude, item compiler thread, 2026-11-30); round 3, awaiting review. Round 1 (reviews 1, 2) failed it: rule 7(a) is per state, and an option with fewer cells was left out. Round 2 (reviews 3, 4) failed it: the "adopted count" it separated by is a one-trace text read through a constructor's docstring, and first-fit is not a least colouring. Round 3 drops that argument, separates the options by the binding objective (study minutes) under the durations box's search term, and states the rule as a least colouring. Governs: a product's cell in a chart family when an instance has more than one worked solution (note 79 §2.2); interfaces/src/engine/compile.ts chart placement; grade 4 procedure/tools/chart.py (`Tally`'s counts) and its callers in certify.py and prove.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, item compiler thread, 2026-11-30); round 4, awaiting review. Rounds 1–3 (reviews 1–5) failed it. Round 4 takes research-asks.md A4's **first** exit (§7): under the declared durations box every option that builds the four refused problems ties, so the objective does not rank this decision. §3's comparison stands only as a conditional result, for a box with a destination term. Governs: a product's cell in a chart family when an instance has more than one worked solution (note 79 §2.2); interfaces/src/engine/compile.ts chart placement; grade 4 procedure/tools/chart.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 79 §2.2 keys each chart product by (column, production, its ordinal among
 that production's products in the column), and gives each (column, row) "the maximum over the
@@ -10,8 +10,8 @@ method alive until a commit leaves it. A commit two methods share is one commit 
 (compile.ts identifies a commit by its signature). Which cell does each product take, and how many
 cells does a (column, row) get?
 
-The grade 4 thread asked for this as a research ask. §3 separates the options under the binding
-objective, which is research-asks.md A4's second exit. Reviews 1 to 4 test that claim.
+The grade 4 thread asked for this as a research ask. Rounds 1–3 claimed A4's second exit. Round 4
+withdraws that claim (§7).
 
 ## 1. What is measured
 
@@ -82,14 +82,16 @@ Round 2's appeal to "the adopted count" is withdrawn (reviews 3 W1, 4 G1). That 
 text in the same way as the sentences above. Nothing in note 79 or note 15 §7.18 prices the number
 of cells.
 
-**The binding objective separates them.** The course is planned in study minutes (note 15 §7.6
+**What the binding objective would give, with a destination term (conditional; §7).** The course is planned in study minutes (note 15 §7.6
 Proposition 8; note 44, the durations stage). Note 81 §1 uses the same objective to price what rule
 11 left unpriced. A commit whose gesture targets its cell has the player locate that cell among the
 cells drawn. That gesture is a tile dropped on the cell (tile-to-cell), a value dragged into it
-(slot-fill), or a cell typed into (an entry template). The durations box prices locating as serial
-search with a positive per-item slope, shared by the player (note 78 §4; note 80 §3.1, which uses the
-worst-case count of inspected items because no law over positions is declared). With today's keys
-and rows:
+(slot-fill), or a cell typed into (an entry template). **The declared durations box has no term for
+that search.** Its `extra_options` source says so ("it has no term for locating a destination that
+grows with the number of destinations", note 78 review 2 M4). Note 78 §4 and note 80 §3.1 price
+searching among responses, not destinations (review 5 H1). So under the box as declared, O2′ and O4
+tie at every commit. The rest of this paragraph holds only for a box with a destination term that
+does not decrease with the number of destinations. With today's keys and rows:
 
 - At every such commit of every instance, the cells drawn in the commit's (column, row) under O4 are
   at most O2′'s, because O4's family counts are at most O2′'s in every (column, row). So O4's worst-case
@@ -102,8 +104,12 @@ and rows:
 Board commits put their product in the cell as an effect (note 79 §2.1). They search the board, not
 the cells, so they do not change this comparison.
 
-So O2′ never saves a minute against O4, and it costs minutes at some commits. Every other criterion
-ties. Under the binding objective O4 is preferred.
+So, under such a term, O2′ never saves a minute against O4, and it costs minutes at some commits.
+Renumbered keys with the least colouring (O5, review 5 H2) is mixed against C″ on one basis of rows:
+C″ draws fewer cells at 28 targeted commits and more at 16. O5 also moves an answer-row occurrence to
+the working row in MCAS-2025-29a with no `copy` in its trace, so it needs a trace change. Even with a
+destination term, C″ against O5 is not determined without that term's form and a price for the
+`copy` commits O5 adds.
 
 This is weak dominance, not note 80's rule 6. Rule 6 makes a template infeasible only when it is
 slower at every required commit, and it compares templates, not layouts. Here the objective ranks
@@ -112,16 +118,16 @@ tie-break "orders encodings, not players" (note 78 §7). Note 81 placed its crit
 for the same reason.
 
 **What is left free, and how it is fixed.**
-- **The count.** It is the least colouring, not first-fit. First-fit can use more colours, and more
-  colours cost minutes by the argument above (reviews 3 W2, 4 G2). On the bank, first-fit and the
+- **The count.** It is the least colouring, not first-fit. First-fit can use more colours, which
+  cost minutes under the conditional argument above (reviews 3 W2, 4 G2). On the bank, first-fit and the
   least colouring both give 551 cells, the same as O1.
-- **Which least colouring.** Several may exist, and they cost the same under the box, so the choice is
+- **Which least colouring.** Several may exist, and they cost the same under any destination term, so the choice is
   canonical: the lexicographically least assignment in first-occurrence order, traces in stored order.
   That is the order compile.ts already uses for a shared commit's size (decision 2026-11-30 "A
   commit's size is held per occurrence"). On the bank it changes no cell of any problem compile.ts
   builds today.
 
-## 4. Rule
+## 4. The candidate rule (not adopted; §7)
 
 **Rule C″ (chart cells across methods).** In a chart family, keys and rows are as note 79 §2.2 and
 `place_of` give them, per trace. In each (column, row) of an instance, the instance's distinct
@@ -137,7 +143,7 @@ A later occurrence of a commit takes its cell. A (column, row)'s count is the ma
 family's Θ of the indexes used there. A shared commit whose traces give it different rows is still
 refused (0 on the bank).
 
-## 5. Where it lands
+## 5. Where it would land, if adopted
 
 - **`interfaces/src/engine/compile.ts`.** The cell index is Rule C″'s, computed from the problem's
   methods with the session's own dependency data (inputs, `after`, each method's commits), in place of
@@ -161,3 +167,32 @@ refused (0 on the bank).
 - **The least colouring is exact search.** Its graphs on the bank are small (at most 22 commits in a
   (column, row)). The search is bounded below by one trace's commits there, which form a clique. A
   larger Θ could make it slow. That would be a finding for the tool, not a reason to change the rule.
+
+## 7. A4's first exit, and what runs meanwhile
+
+**The exit.** Every option that builds the four refused problems (O2′, O4 as C″, O5) meets 7(a),
+rule 10 and every rule 11 criterion equally. The binding objective, study minutes under the declared
+box, also ties them, because the box has no destination term. research-asks.md A4: "The objective
+is infinite, or ties, for every option at the operating point. Then the objective does not rank this
+decision where the game runs. The pending decision becomes the objective itself for that regime."
+That pending decision is the term the box already records as missing: how the time to locate a drag
+or entry destination grows with the number of destinations on the screen. It belongs to the
+durations stage, not to this note. Once the box has a sourced term, this note is re-evaluated: §3
+then decides C″ against O2′, and C″ against O5 needs the term's form and a price for O5's added
+`copy` commits.
+
+**What runs meanwhile.** Nothing decides, so the status quo runs (research-asks.md A1: the status quo
+is "the option that runs now and keeps running if nothing is learned"). That is O1. compile.ts keeps
+refusing a commit whose traces give it two cells, and the four problems stay unbuilt. The compiler
+refuses a whole run on any refused problem, so these problems would block the interfaces stage for
+every other grade 4 family. The record's own means of leaving a family out is `families[f].refused`
+(decision 2026-11-30 "The interfaces stage builds no family the record refuses, and the gate report
+lists it"). Whether to use it for `closest_left`, `equiv_test` and `estimate_total` until the box is
+settled is grade 4's call on its record.
+
+**What is settled here, and holds under any destination term.**
+- 7(a) is a per-state condition: two commits may share a cell exactly when they do not conflict (§3).
+- O1's only defect is in the four refused problems. The 114 shared cells elsewhere decode to one step
+  at every state (§1).
+- Any option that builds the four problems has at least the least colouring's count in each (column,
+  row), and C″ attains it.

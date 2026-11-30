@@ -230,7 +230,7 @@ for fam, qs in sorted(byfam.items()):
                 if not TARGETED(ru): continue
                 a, b = n4[cr], n2[(k[0], row2[k])]
                 fewer += a < b; more += a > b; same += a == b
-print('family cells, summed over the', len(byfam), 'families (bank as Θ): O2 under its own keys and rows', tot2, '| C″', tot4, '| per family:', dict(famcmp))
+print('[not one basis of rows: C″ on the record\'s rows, O2 on rows recomputed from the bank; review 5 H2] family cells over the', len(byfam), 'families: O2 under its own keys and rows', tot2, '| C″', tot4, '| per family:', dict(famcmp))
 print('commits whose gesture targets their cell (tile-to-cell, slot-fill, entry):',
       'fewer cells in their row under C″ than O2', fewer, '| equal', same, '| more', more)
 
