@@ -1,4 +1,4 @@
-"""Note 101's measurements on grade 4 (round 2). Run from the repo root:
+"""Note 101's measurements on grade 4 (round 3). Run from the repo root:
     python3 docs/theory/101-measurements/measure.py
 Population: bank problems of families whose record has layout "chart", a chart and rows, and no
 `refused` (square_side has layout "chart" but no chart record, so it is left out).
@@ -76,8 +76,41 @@ def conflict(x, y, held, deps):
     return False
 
 
+def least(nodes, adj, lo):
+    """The lexicographically least colouring, in the order of nodes, among those with the fewest colours.
+    lo is a lower bound (a trace's commits in the (column, row) form a clique)."""
+    for k in range(lo, len(nodes) + 1):
+        col = {}
+        def go(i):
+            if i == len(nodes): return True
+            for c in range(k):
+                if all(col.get(m) != c for m in adj[nodes[i]]):
+                    col[nodes[i]] = c
+                    if go(i + 1): return True
+                    del col[nodes[i]]
+            return False
+        if go(0): return col
+    return {}
+
+
+def o4min(per, held, deps):
+    """Rule C″: per (column, row), the fewest indexes such that conflicting commits differ; the
+    lexicographically least such assignment in first-occurrence order (traces in stored order)."""
+    order, crof = [], {}
+    for seq in per:
+        for s, cr, _ in seq:
+            if s not in crof: crof[s] = cr; order.append(s)
+    out = {}
+    for cr in dict.fromkeys(crof[s] for s in order):
+        nodes = [s for s in order if crof[s] == cr]
+        adj = {x: {y for y in nodes if y != x and conflict(x, y, held, deps)} for x in nodes}
+        lo = max(sum(1 for t, c, _ in seq if c == cr) for seq in per)
+        for x, i in least(nodes, adj, lo).items(): out[x] = (cr, i)
+    return out
+
+
 def o4(per, held, deps):
-    """Rule C′: first occurrence, traces in stored order; the lowest index in the (column, row) held by
+    """first-fit: first occurrence, traces in stored order; the lowest index in the (column, row) held by
     no conflicting commit."""
     cell, occ = {}, collections.defaultdict(dict)
     for seq in per:
@@ -109,18 +142,119 @@ for q in probs:
     shared_cells_o1 += len(multi)
     for c in multi:
         ss = sorted(occ[c]); coo += sum(conflict(a, b, held, deps) for i, a in enumerate(ss) for b in ss[i + 1:])
-    c4 = o4(per, held, deps); o4n = collections.Counter()
+    c4 = o4min(per, held, deps); o4n = collections.Counter()
+    ff = o4(per, held, deps); ffn = collections.Counter()
+    for x, (cr, i) in ff.items(): ffn[cr] = max(ffn[cr], i + 1)
+    tot['first-fit'] += sum(ffn.values())
     for s, (cr, i) in c4.items(): o4n[cr] = max(o4n[cr], i + 1)
-    tot['O1 (per trace)'] += sum(o1n.values()); tot['O2 (distinct commits)'] += sum(len(v) for v in o2n.values()); tot['C′ (O4)'] += sum(o4n.values())
+    tot['O1 (per trace)'] += sum(o1n.values()); tot["O2′ (distinct commits, today's keys)"] += sum(len(v) for v in o2n.values()); tot['C″ (least colouring)'] += sum(o4n.values())
     aff = {c[0] for c in multi}
     for cr in aff:
-        affected['O1'] += o1n[cr]; affected['O2'] += len(o2n[cr]); affected['C′'] += o4n[cr]
+        affected['O1'] += o1n[cr]; affected["O2′"] += len(o2n[cr]); affected['C″'] += o4n[cr]
     if q['id'] not in refused and any(c4[s] != (cr, i) for seq in per for s, cr, i in seq):
         changed.append(q['id'])
     big = max(((len(o2n[cr]), o4n[cr], o1n[cr], cr) for cr in o2n), default=None)
-    if big and big[0] > 10: print('  largest (column, row) by O2:', q['id'], big[3], 'O2', big[0], 'C′', big[1], 'O1', big[2])
+    if big and big[0] > 10: print('  largest (column, row) by O2:', q['id'], big[3], 'O2', big[0], 'C″', big[1], 'O1', big[2])
 print('problems compile.ts refuses under per-trace indexes (a commit with two cells):', len(refused), refused)
 print('cells holding two or more distinct commits under per-trace indexes:', shared_cells_o1, '| pairs of them that conflict (same trace or co-offered):', coo)
 print('cells over all problems, sum of (column, row) counts per instance:', dict(tot))
 print('cells in the (column, row)s that hold two or more distinct commits under per-trace indexes:', dict(affected))
-print("problems compile.ts builds today whose cells C′ changes:", len(changed), changed)
+print("problems compile.ts builds today whose cells C″ changes:", len(changed), changed)
+
+
+# --- Round 3: the review's counts (G3), O2 under its own keys and rows (V3), and the cells a player
+# searches for at a commit whose gesture targets its cell ---
+types = tr['types']
+d25 = 0; rowdiff = 0; split = collections.Counter()
+for q in probs:
+    per, held, deps = instance(q)
+    cells = collections.defaultdict(set); rws = collections.defaultdict(set)
+    for seq in per:
+        for s, cr, i in seq: cells[s].add((cr, i)); rws[s].add(cr[1])
+    d25 += sum(len(v) > 1 for v in cells.values()); rowdiff += sum(len(v) > 1 for v in rws.values())
+    occ = collections.defaultdict(set)
+    for s, cs in cells.items():
+        for c in cs: occ[c].add(s)
+    for c, ss in occ.items():
+        ss = sorted(ss); split[q['id']] += sum(conflict(a, b, held, deps) for i, a in enumerate(ss) for b in ss[i + 1:])
+print('distinct commits with two or more cells:', d25, '| shared commits whose traces give them different rows:', rowdiff)
+print('conflicting pairs sharing a cell, per problem:', {k: v for k, v in split.items() if v})
+
+
+def o2keys(q):
+    """O2's keys: ordinals among the instance's distinct products of the production in the column,
+    first occurrence, traces in stored order; per trace, [(sig, key, read by pv.compose, rule)]."""
+    ordn, keyof, out = collections.Counter(), {}, []
+    for trc in q['traces']:
+        steps = trc['steps']; so = sigs(steps); pl = chart.place_of(steps)
+        read = {r.partition(':')[2].partition('#')[0] for st in steps if st['rule'] == chart.READS for r in st.get('inputs') or []}
+        seq = []
+        for st in steps:
+            p = pl.get(st['id'])
+            if not p: continue
+            s = so[st['id']]
+            if s not in keyof: keyof[s] = (p[0], p[1], ordn[(p[0], p[1])]); ordn[(p[0], p[1])] += 1
+            seq.append((s, keyof[s], st['id'] in read, st['rule']))
+        out.append(seq)
+    return out
+
+
+byfam = collections.defaultdict(list)
+for q in probs: byfam[q['family']].append(q)
+TARGETED = lambda rule: types[rule]['template'] in ('tile-to-cell', 'slot-fill') or types[rule]['mode'] == 'entry'
+fewer = more = same = 0; tot2 = tot4 = 0; famcmp = collections.Counter()
+for fam, qs in sorted(byfam.items()):
+    rec = fams[fam]['rows']
+    # O2 rows by the Tally rule over the bank, under O2's keys
+    oc, rd = collections.Counter(), collections.Counter()
+    for q in qs:
+        for seq in o2keys(q):
+            for s, k, r, _ in {(s, k, r, ru) for s, k, r, ru in seq}: oc[k] += 1; rd[k] += r
+    row2 = {k: ('answer' if rd[k] == oc[k] else chart.FIXED_ROW.get(k[1], 'working')) for k in oc}
+    n2, n4 = collections.Counter(), collections.Counter()
+    for q in qs:
+        per, held, deps = instance(q)
+        c4 = o4min(per, held, deps); m = collections.Counter()
+        for s, (cr, i) in c4.items(): m[cr] = max(m[cr], i + 1)
+        for cr, v in m.items(): n4[cr] = max(n4[cr], v)
+        d = collections.defaultdict(set)
+        for seq in o2keys(q):
+            for s, k, _, _ in seq: d[(k[0], row2[k])].add(s)
+        for cr, v in d.items(): n2[cr] = max(n2[cr], len(v))
+    tot2 += sum(n2.values()); tot4 += sum(n4.values())
+    famcmp['C″ fewer' if sum(n4.values()) < sum(n2.values()) else 'equal' if sum(n4.values()) == sum(n2.values()) else 'C″ more'] += 1
+    for q in qs:
+        per, _, _ = instance(q); ks = o2keys(q)
+        for seq, kseq in zip(per, ks):
+            for (s, cr, _), (_, k, _, ru) in zip(seq, kseq):
+                if not TARGETED(ru): continue
+                a, b = n4[cr], n2[(k[0], row2[k])]
+                fewer += a < b; more += a > b; same += a == b
+print('family cells, summed over the', len(byfam), 'families (bank as Θ): O2 under its own keys and rows', tot2, '| C″', tot4, '| per family:', dict(famcmp))
+print('commits whose gesture targets their cell (tile-to-cell, slot-fill, entry):',
+      'fewer cells in their row under C″ than O2', fewer, '| equal', same, '| more', more)
+
+
+# O2′: today's keys and rows, one cell per distinct commit; against C″ per family and per commit
+f2 = f4 = 0; fam_lt = 0; c_lt = c_eq = c_gt = 0
+for fam, qs in sorted(byfam.items()):
+    n2, n4 = collections.Counter(), collections.Counter()
+    for q in qs:
+        per, held, deps = instance(q)
+        d = collections.defaultdict(set)
+        for seq in per:
+            for s_, cr, _ in seq: d[cr].add(s_)
+        for cr, v in d.items(): n2[cr] = max(n2[cr], len(v))
+        m = collections.Counter()
+        for s_, (cr, i) in o4min(per, held, deps).items(): m[cr] = max(m[cr], i + 1)
+        for cr, v in m.items(): n4[cr] = max(n4[cr], v)
+    assert all(n4[cr] <= n2[cr] for cr in n2)
+    f2 += sum(n2.values()); f4 += sum(n4.values()); fam_lt += sum(n4.values()) < sum(n2.values())
+    for q in qs:
+        for seq, trc in zip(instance(q)[0], q['traces']):
+            rule = {sigs(trc['steps'])[st['id']]: st['rule'] for st in trc['steps']}
+            for s_, cr, _ in seq:
+                if TARGETED(rule[s_]): c_lt += n4[cr] < n2[cr]; c_eq += n4[cr] == n2[cr]; c_gt += n4[cr] > n2[cr]
+print("O2′ (today's keys and rows, a cell per distinct commit) against C″, per family over the bank as Θ:",
+      'cells', f2, 'against', f4, '| families where C″ draws fewer:', fam_lt, 'of', len(byfam), '| C″ never draws more in any (column, row)')
+print('commits whose gesture targets their cell: fewer cells in their (column, row) under C″', c_lt, '| equal', c_eq, '| more', c_gt)
