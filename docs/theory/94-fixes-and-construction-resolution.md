@@ -129,11 +129,12 @@ and fix time) is compared with E[D₀] = 4.5/d (`n94-c9.py --i1 <d> <t_p>
 - **Theory: not separated.** At theory's most F3-favourable corner
   (t_d/t_r = 0.09, λ_d = 0.32), F3 overtakes F0 once d_f passes a cut.
   The cut falls as d falls and as t_p grows:
-  - at d = 0.9 it is about 0.41;
-  - at d = 0.7 it is 0.33 to 0.41;
   - at d = 0.5 it is 0.30 (t_p = 3), 0.28 (t_p = 10) and below 0.26
     (t_p = 30);
-  - at d = 0.4 it is 0.28 (t_p = 3).
+  - at d = 0.4 it is 0.28 (t_p = 3);
+  - at the theory point (t_d/t_r = 0.12, λ_d = 0.35) it is higher: about
+    0.41 at d = 0.9, 0.33 to 0.41 at d = 0.7 (0.25 to 0.33 at t_p = 30),
+    and 0.25 to 0.33 at d = 0.5.
 - The measured d_f is 0.15 [0.06, 0.30] once the findings that later
   text may have prompted are left out, and 0.25 [0.13, 0.41] with them.
   Both intervals straddle the cut where d is low. The unknowns are
