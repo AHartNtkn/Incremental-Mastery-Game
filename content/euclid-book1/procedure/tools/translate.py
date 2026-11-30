@@ -726,7 +726,10 @@ def responses(tpl, rule, st, ctx, m):
     if tpl == "option-drop":
         return [j(o) for o in st["options"]], m, j(st["result"])
     if tpl == "cite":
-        return sorted(set(ctx["palette"]) | {rule}, key=book_order), m, rule
+        # the item's response is a card dropped on the operands the player grouped: the palette is the
+        # whole language (m, over every binding, is the types stage's evidence count, not the item's)
+        cards = sorted(set(ctx["palette"]) | {rule}, key=book_order)
+        return cards, len(cards), rule
     if tpl == "tool":
         names = sorted(ctx["pts"])
         ins = [v["pt"] for v in ctx["vals"] if P.is_point(v)]
