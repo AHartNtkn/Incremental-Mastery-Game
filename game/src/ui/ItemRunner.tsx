@@ -50,8 +50,8 @@ export function ItemRunner(props: {
   };
 
   const submit = () => {
-    // A lesson item the session has already ended (its bound on refused commits reached) is over: Done hands
-    // its failed verdict on, so the corrective walk starts (session review 1).
+    // An item the session has already ended (its bound on refused commits reached, in a lesson or a guided
+    // walk) is over: Done hands its failed verdict on (session review 1; note 110 review 6).
     const ended = !!session.submitted;
     const v = session.submit();
     refresh();
@@ -97,7 +97,7 @@ export function ItemRunner(props: {
       <div className="actions">
         <button className="ghost" aria-label="Undo" title="Undo" onClick={() => { session.undo(); setMsg(null); refresh(); }} disabled={!session.kept || !!session.submitted || guideDone}>↶</button>
         {props.dev && !session.guide && <button className="ghost dev" onClick={devSolve}>solve</button>}
-        <button className="primary" onClick={submit} disabled={!!session.guide && !guideDone}>{props.submitLabel ?? "Done"}</button>
+        <button className="primary" onClick={submit} disabled={!!session.guide && !guideDone && !session.submitted}>{props.submitLabel ?? "Done"}</button>
       </div>
     </div>
   );
