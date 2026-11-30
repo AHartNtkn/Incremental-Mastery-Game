@@ -143,33 +143,45 @@ def _cycles(g):
     return out
 
 
-def _stirling2(n, k):
-    if n == k:
-        return 1
-    if k == 0 or k > n:
-        return 0
-    return k * _stirling2(n - 1, k) + _stirling2(n - 1, k - 1)
+def _partitions(items):
+    """Every set partition of a list, as lists of blocks."""
+    if not items:
+        yield []
+        return
+    first, rest = items[0], items[1:]
+    for part in _partitions(rest):
+        for i in range(len(part)):
+            yield part[:i] + [[first] + part[i]] + part[i + 1:]
+        yield [[first]] + part
 
 
-LAWS = ("H-", "H")
+# The ordered readings of note 100 §2 item 4, as (cap on a carrier's uses at single-input ports, the
+# run avoids carriers the single-input ports use, the run may repeat a carrier (a `*` port; a bounded
+# port), the most entries a `*` run may take: "sort" the display's carriers of its sort, "all" of
+# every sort).
+LAWS = {
+    "H2": (2, True, (False, False), "sort"),
+    "H-": (None, True, (False, False), "sort"),
+    "H": (None, False, (False, True), "sort"),
+    "H*": (None, False, (True, True), "sort"),
+    "H_D": (None, False, (True, True), "all"),
+}
 
 
 def count(rule, sorts, syms=None, law="H-"):
-    """How many legal groups of display carriers the production has, with sorts[s] carriers of each sort
-    s on the display, counted as classes under the declared port symmetries (syms: one list of
-    generators per signature, construct.port_symmetries; None counts ordered groups).
-
-    law "H-" (note 100 §2 item 4): one carrier may fill several single-input ports; otherwise each
-    carrier is used at most once, so a variadic run takes carriers none of the single-input ports use.
-    law "H": a carrier may also be in the run and at single-input ports, and repeat within a bounded
-    port; distinct within a `*` port.
+    """How many legal groups of display carriers the production has under an ordered reading of note
+    100 §2 item 4 (LAWS; "H-" is the declared one), with sorts[s] carriers of each sort s on the
+    display, counted as classes under the declared port symmetries (syms: one list of generators per
+    signature, construct.port_symmetries; None counts ordered groups).
 
     A single-input-port permutation group is counted by Burnside's lemma: a group fixed by g has one
-    carrier per cycle of g; under "H-" those cycles are counted by how many distinct carriers of the
-    run's sort they use (Stirling numbers), which the run then avoids. A symmetric run counts its
-    k-subsets (k-multisets where a bounded port repeats under "H")."""
+    carrier per cycle of g. A cycle's carrier fills all its ports, so the cycles of each sort are
+    assigned carriers by the set partitions of the cycles (a block per carrier; under "H2" a block
+    fills at most two ports), and where the run avoids them, the blocks of the run's sort are the
+    carriers it may not use. A symmetric run counts its k-subsets, or k-multisets where it repeats."""
     if law not in LAWS:
-        raise SystemExit(f"bindings: law {law!r} is not one of {LAWS}")
+        raise SystemExit(f"bindings: law {law!r} is not one of {sorted(LAWS)}")
+    cap, avoid, (rep_star, rep_bounded), reach = LAWS[law]
     key = (rule, tuple(sorted(sorts.items())), json.dumps(syms), law)
     if key in _COUNT:
         return _COUNT[key]
@@ -179,7 +191,7 @@ def count(rule, sorts, syms=None, law="H-"):
         gens = (syms or [[]] * len(sigs))[si]
         run_sym = "run" in gens
         G = _closure([tuple(g) for g in gens if g != "run"], len(toks))
-        var = [i for i, t in enumerate(toks) if t[3] is None or t[3] > 1]
+        var = [i for i, tk in enumerate(toks) if tk[3] is None or tk[3] > 1]
         if len(var) > 1:
             raise SystemExit(f"bindings: {rule} has a signature with two variadic ports; the count by sort is not written for it")
         fixed_at = [i for i in range(len(toks)) if i not in var]
@@ -187,21 +199,41 @@ def count(rule, sorts, syms=None, law="H-"):
             raise SystemExit(f"bindings: {rule} has an optional port; the count by sort is not written for it")
         rs = toks[var[0]][0] if var else None
         nr = sorts.get(rs, 0) if var else 0
-        # per g: (product over the cycles of other sorts, number of cycles of the run's sort)
+        # per g: {d: ways to fill the single-input ports fixed by g using d distinct carriers of the run's sort}
         per_g = []
         for g in G:
-            f, cr = 1, 0
+            by_sort = {}
             for c in _cycles(g):
                 if c[0] in fixed_at:
-                    if toks[c[0]][0] == rs:
-                        cr += 1
-                    else:
-                        f *= sorts.get(toks[c[0]][0], 0)
-            per_g.append((f, cr))
+                    by_sort.setdefault(toks[c[0]][0], []).append(len(c))
+            ways = {0: 1}
+            for srt, lens_ in by_sort.items():
+                n = sorts.get(srt, 0)
+                w_s = {}
+                for part in _partitions(lens_):
+                    if cap is not None and any(sum(b) > cap for b in part):
+                        continue
+                    k = len(part)
+                    dd = k if (srt == rs and avoid) else 0
+                    w_s[dd] = w_s.get(dd, 0) + _falling(n, k)
+                new = {}
+                for x, a in ways.items():
+                    for y, b in w_s.items():
+                        new[x + y] = new.get(x + y, 0) + a * b
+                ways = new
+            per_g.append(ways)
         lens = [0]
+        repeat = False
         if var:
             lo, hi = toks[var[0]][2], toks[var[0]][3]
-            lens = range(lo, (nr if hi is None else hi) + 1)
+            repeat = rep_star if hi is None else rep_bounded
+            if hi is not None:
+                top = hi
+            elif repeat:
+                top = nr if reach == "sort" else sum(sorts.values())
+            else:
+                top = nr
+            lens = range(lo, top + 1)
         for k in lens:
             word, at = [], None
             for i, tk in enumerate(toks):
@@ -212,18 +244,13 @@ def count(rule, sorts, syms=None, law="H-"):
                     word.append(tk[0])
             w = tuple(word)
 
-            def run(avail, repeat):
+            def run(avail):
                 if not var:
                     return 1
                 if repeat:
                     return math.comb(avail + k - 1, k) if run_sym else avail ** k
                 return math.comb(avail, k) if run_sym else _falling(avail, k)
-            s = 0
-            for f, cr in per_g:
-                if law == "H-":
-                    s += f * sum(_stirling2(cr, d) * _falling(nr, d) * run(nr - d, False) for d in range(cr + 1))
-                else:
-                    s += f * nr ** cr * run(nr, var and toks[var[0]][3] is not None)
+            s = sum(cnt * run(nr - d) for ways in per_g for d, cnt in ways.items())
             if s % len(G):
                 raise SystemExit(f"bindings: {rule}'s Burnside sum {s} is not a multiple of |G| = {len(G)}")
             g_count = s // len(G)
