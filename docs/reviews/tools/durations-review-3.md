@@ -11,9 +11,21 @@ are closed in the code.
 - Builder: "Build the skill graph and durations stages".
 - Reviewed: `ba9d7751` (decision 2026-11-30 "Durations price each mode as
   the engine runs it, and refuse unbounded items (durations review 2)";
-  note 67 §§4, 6 amended), on main at `ba9d7751`. Files:
-  - `procedure/durations.py` (sha256 `5c2e6b6c…`, blessed);
-  - `procedure/tests/test_durations.py` (`138de3b9…`, blessed).
+  note 67 §§4, 6 amended), on main at `ba9d7751`, and `8537690d`
+  (theory 110), which landed while this review was being written. The
+  verdict is recorded against the files as of `8537690d`:
+  - `procedure/durations.py` (sha256 `41e6b0d2…`, blessed);
+  - `procedure/tests/test_durations.py` (`a54071ca…`, blessed).
+
+  `8537690d` reads `cap.tries_per_site` when an item publishes it. It
+  then takes the smaller of that bound and the existing one in each
+  mode. Taking a minimum can only lower a bound, so it does not touch
+  R3-1: the test bound is still at most the distinct-step bound measured
+  below. Where T is published, the tries bound for a test is
+  `budget + undo` of the dearest tries with T per site, and that bound
+  is sound. Its minimum with a wrong bound is still wrong. The lesson and
+  walk changes are minimums with a tries count, and they hold under
+  theory 110's rule that every commit is a try at its site.
 
 Judged against the same texts as [review 2](durations-review-2.md):
 
@@ -25,7 +37,7 @@ Judged against the same texts as [review 2](durations-review-2.md):
   protocol being priced;
 - W1, W8 and W9.
 
-Own tests: 9 of 9 pass in `test_durations.py`, and `test_dag.py` passes.
+Own tests pass at both commits: `test_durations.py` and `test_dag.py`.
 
 ## How this was measured
 
@@ -105,12 +117,17 @@ Note 67 §6's sentence "an upper bound, exact when the budget covers the
 method" is false.
 
 **For a pass:** price the test as the engine runs it, from the
-reachable states. The exact search above is the dearest enabled step at
+reachable states. Do not take a minimum with the distinct-step bound. The exact search above is the dearest enabled step at
 each of up to `budget` commits, and it is cheap. A coarse bound,
 `budget` × the dearest step of any method, also holds. Amend the §6
 residual.
 
-### R3-2 (relayed, not this tool's). Nine items are refused because their script walks a step before it is enabled
+### R3-2 (relayed, not this tool's; the compiler has since changed). Nine items are refused because their script walks a step before it is enabled
+
+`3452866c` ("compile: answer cells wait only on earlier decisions") has
+since changed the rule that adds these edges. The figures below are from
+the compiler at `ba9d7751`, and the next run will show whether the
+refusals are gone.
 
 The tool refuses 9 items with "script step j … is not offered where the
 walk reaches it":
