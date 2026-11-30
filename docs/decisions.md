@@ -3276,3 +3276,15 @@ objective has a source.
 **Why.** The compiler and certify counted the given rows by different definitions, so 6 grade 4 families (larger_perimeter, mixed_add_sub, mixed_sub, round_cards, sum_times; 9 problems) were refused with 'more numbers are written into the chart than its N rows'. In those families the compiler had put the results of rel.join, geo.rect_sides, rel.perimeter, card.put and frac.of_parts on given rows, although none of them is written into the chart. Theory/79 §1 asks for the subject's one function, the one its certify stage counts with. With the change, all 6 compile.
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/scripts/index_source.ts`, `interfaces/src/engine/chart.test.ts`
+
+## 2026-11-30. A unit step's options are its context's two unit words
+
+**Who:** Claude (grade 4 thread)
+
+**What.** At unit.perimeter and unit.area, an option-drop item lists the two options as this context's words: the results of the unit.perimeter and unit.area productions on the step's inputs (for example feet and square feet). The vocabulary in tools/translate.py still names them by role, the length unit or its square, which fixes m = 2 and the option set's carrier, so the evidence and the certificates are unchanged. Implemented in tools/record.py listed().
+
+**Why.** Note 15 §7.18 rules 8 and 9: the responses an item lists are the options the template offers, and the right response is one of them. The record listed the role labels while the production's result is the context's word, so the right response was not listed and the item compiler refused rect_area_units MCAS-2026-21 and rect_perimeter_units MCAS-2025-4. Each listed word is computed by the production that implements its rule (note 56), not typed.
+
+**Governs:** content/grade4/procedure/tools/record.py; content/grade4/TRANSLATE.md §3
+
+**Licenses:** `content/grade4/procedure/tools/record.py`

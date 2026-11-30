@@ -84,7 +84,9 @@ commit of every instance of every family (§4).
   options, or a word-field on the same words.
 - **Signs, yes or no, names**: option-drop on the vocabulary: <, =, >;
   yes, no; square, not a square; the five figure names of 4.G.1; the
-  length unit or its square.
+  length unit or its square, which an item lists as the context's own
+  words (feet and square feet), each the result of the matching
+  production on the step's inputs.
 - **Written forms.** A step whose act is writing a form gets fields only.
   A board of finished values would supply a recognition response instead
   (resolution §3 (c)–(d)). These are the numeral (`pv.compose`,
