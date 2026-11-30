@@ -83,7 +83,14 @@ def push_gate(lines):
 
 def msg(path):
     lines = [l for l in pathlib.Path(path).read_text().splitlines() if not l.startswith("#")]
-    subject = next((l for l in lines if l.strip()), "")
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    para = []                       # git's subject (%s) is the first paragraph, its lines joined by spaces
+    for l in lines:
+        if not l.strip():
+            break
+        para.append(l.strip())
+    subject = " ".join(para)
     if len(subject) <= SUBJECT or subject.startswith(("Merge ", "Revert ")):
         return 0
     sys.stderr.write(f"Commit refused: the subject line is {len(subject)} characters; keep it to {SUBJECT}. Put the "

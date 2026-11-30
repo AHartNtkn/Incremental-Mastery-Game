@@ -89,6 +89,12 @@ class GitGateTest(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("subject line is 73 characters", r.stderr)
         sh(t, "git", *ID, "commit", "-q", "-m", "x" * 72, "-m", "y" * 500)
+        (t / "b.txt").write_text("b\n"); sh(t, "git", "add", "b.txt")
+        r = sh(t, "git", *ID, "commit", "-q", "-m", "x" * 60 + "\n" + "x" * 60, ok=False)   # hard-wrapped: %s is 121
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("subject line is 121 characters", r.stderr)
+        sh(t, "git", *ID, "commit", "-q", "-m", "x" * 60 + "\n\n" + "x" * 60)
+        self.assertEqual(sh(t, "git", "log", "-1", "--format=%s").stdout.strip(), "x" * 60)
 
     def test_a_sent_ask_is_snapshotted_after_the_commit(self):
         snaps = pathlib.Path(self.tmp.name) / "snaps" / "theory"

@@ -123,7 +123,7 @@ describe("a chart family (theory/79 §2)", () => {
   });
 
   it("writes each direction as the move to make, from the template's law and the inputs as shown (decision 2026-11-24 annotated solutions)", () => {
-    const laws = { "add.fact": undefined, "number-board": { pick: { binds: "ports", state: "any" }, drop: { on: "board-detent", among: "board" } },
+    const laws = { "number-board": { pick: { binds: "ports", state: "any" }, drop: { on: "board-detent", among: "board" } },
       "option-drop": { pick: { binds: "ports", state: "any" }, drop: { on: "option-chip", among: "vocabulary" } },
       "tile-to-cell": { pick: { binds: "one", state: "tray" }, drop: { on: "chart-cell", among: "cell-of-product" } } };
     const t3 = { ...tr, conventions: { ...tr.conventions, laws, field_templates: { "chart-field": { parse: "digits, lowest place first" } } } };
@@ -131,7 +131,7 @@ describe("a chart family (theory/79 §2)", () => {
     const dirs = c.item.script!.map((x) => x.direction);
     expect(dirs.slice(0, 5)).toEqual(["Pick 47, then type 47 in the chart field.", "Pick 38, then type 38 in the chart field.",
       "Drag 7 and 8 onto 15 on the number board.", "Drag 15 onto \"carry\".", "Drag the 5 tile onto its cell in the chart."]);
-    expect(dirs.every((d) => !/given:|product:/.test(d))).toBe(true);
+    expect(dirs.every((d) => !/given:|product:/.test(d ?? ""))).toBe(true);
   });
 
   it("refuses a chart family without its chart, its rows, a place for its steps, or room in a column", () => {
