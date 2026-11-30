@@ -159,10 +159,10 @@ measurement M1 that separates λ from ι comes first.
 
 | Id | Input | Why it is needed | How it is measured | Status |
 |---|---|---|---|---|
-| M1 | For each finding in the stored theory, trace and tool reviews: was it a defect (W1, note 87 R1), and was the defect present at the first review or introduced by a fix | Separates λ, d and ι (I3); without it no review ask has a finite answer at the operating point | Read each finding against the reviewed revision and the fix commit; one row per finding | To commission |
+| M1 | For each finding in the stored theory, trace and tool reviews: was it a defect (W1, note 87 R1), and was the defect present at the first review or introduced by a fix | Separates λ, d and ι (I3); without it no review ask has a finite answer at the operating point. Also attributes each defect to the commit that introduced it and whether that commit's author built the tool (C4) | Read each finding against the reviewed revision and the fix commit; one row per finding | To commission |
 | M2 | t_p, t_r and t_f for each artefact kind (theory note, trace bank, tool change) | The time terms of I1 | Session event times of the producing and reviewing threads, and commit times | Theory-note t_r and t_f measured above; t_p and the other kinds open |
 | M3 | I4: the time an accepted defect costs later, and how often a later stage finds one | The value of a defect against review time in I1 | Defects found after a pass (79 review 10; 88 reviews 6, 9, 11; others in later reviews and logs), traced to the time spent redoing the artefact and the work built on it | To commission |
-| M4 | How often two threads changed the same file in the same hour, and how long work waited on another tool's builder | The inputs of C4 | `git log` per file; thread messages asking a builder for a change, and the time to the change | To commission |
+| M4 | How often two threads changed the same file in the same hour, and how long work waited on another tool's builder | The inputs of C4 | `git log` per file; thread messages asking a builder for a change, and the time to the change | Measured at ce0885c7: [`92-measurements/m4-waits.json`](92-measurements/m4-waits.json), summary printed by `python3 docs/theory/92-measurements/m4.py` |
 
 ## 3. The decisions
 
@@ -201,8 +201,11 @@ M1 (recurrence by kind), M2. Route: ask.
 **C4. Who may change a tool.** Lands in `procedure/owners.json`,
 `docs/workflow-correction.md` W8. Options: one builder thread per tool,
 others ask it (status quo); any thread changes any tool and conflicts are
-merged; a short lease per change. Depends on M4. Route: ask (a waiting
-time against a conflict cost), unless M4 separates the options.
+merged; a short lease per change. Depends on M4, and on M1's attribution of each
+defect to the change that introduced it (a builder's change or another
+thread's), which is the quality term of I1 for this decision. Route: ask (a
+waiting time against a conflict and defect cost), unless M4 and M1
+separate the options.
 
 **C5. What one thread holds.** Which work shares one context and which is
 split across threads, and what a hand-off carries. Lands in the
@@ -266,7 +269,7 @@ be built once M1 to M3 give the operating point.
 | C1 when a review stops | I1, I3, M1, M2, M3 | — | Unseparated on the record (§4); waiting on M1–M3 |
 | C2 what gets reviewed | C1, rule 3 reading | — | After C1 |
 | C3 construction against inspection | M1, M2 | — | Waiting on M1, M2 |
-| C4 who may change a tool | M4 | — | Waiting on M4 |
+| C4 who may change a tool | M4, M1 | — | M4 measured (waits on builders and same-file changes). A4 also needs the defect rate of changes by a tool's builder against changes by other threads, added to M1; then A4 |
 | C5 what one thread holds | C4, M4 | — | After C4 |
 | C6 how a long stage runs | I1, I2 | none (separated) | Decided by [note 93](93-long-stage-runs-resolution.md); implementation with the pipeline builder |
 | C7 what a change must carry | C1, M3 | — | After C1 |
