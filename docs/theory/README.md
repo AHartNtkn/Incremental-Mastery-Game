@@ -153,7 +153,7 @@ The research program on how content work is coordinated across Claude threads (n
 | [92](92-coordination-research-program-resolution.md) | Claude's research | Program index, open | the program of questions on coordinating content work across Claude threads: its decisions, their order, the inputs the asks cite (objective, measured record, model class), and each ask status |
 | [93](93-long-stage-runs-resolution.md) | Claude's research | Rule, by derivation (no ask); implementation handed to the pipeline builder | note 92 C6: procedure/pipeline.py run (inputs recorded as read at the start; other files free to change) and every unit-by-unit stage tool (units kept with the stage input digest) |
 | [94](94-fixes-and-construction-resolution.md) | Claude's research | C3: review 3 passed, status quo (inspection) kept on the remaining work; C9: F0 stands (content separated; theory not separated, record exhausted) (no ask: the unknowns are this project's own process) | docs/workflow-correction.md W5, W6; review procedure |
-| [96](96-review-detection-resolution.md) | Claude's research | Proposed (pending review) | Note 92 C2 on M9: full review of every artefact stays; theory rounds read by two independent reviewers (one reviewer separated against; two vs three not separated); content not separated |
+| [96](96-review-detection-resolution.md) | Claude's research | Review 4 passed; R2 put to Anthony | Note 92 C2 on M9: full review of every artefact stays; theory rounds read by two independent reviewers (one reviewer separated against; two vs three not separated); content not separated |
 
 ## Other files
 
