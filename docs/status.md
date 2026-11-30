@@ -7,13 +7,13 @@ Generated; CLAUDE.md 'Status of the work' links here and `python3 procedure/pipe
 Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 - **euclid-book1:** · sample, ✓ trace, ✓ split-anchor, ✓ check, ✓ types, ✓ sweep, ✓ translate, · interfaces, · dag. Reviews: trace-review: covers the current outputs.
-- **game:** ✓ constants, ✱ reference-path, ✓ coin-schedule, ✓ literals. Reviews: constants-review: covers the current outputs.
+- **game:** ✓ constants, ✓ reference-path, ✓ coin-schedule, ✓ literals. Reviews: constants-review: covers the current outputs.
 - **grade4:** · sample, ✓ trace, ✓ check, ✱ types, ✱ certify, ✱ rank, ✱ record, ✓ check-translate, ○ interfaces, ○ gates, ○ durations, ○ dag. Reviews: trace-review: none recorded; translation-review: none recorded; item-review: none recorded.
 - **research:** ✓ 49-course-bounds, ✓ exponential, ✓ euclid-line-riders, ✓ fsrs, ✓ fsrs-average-gain, ✓ fsrs-average-gain-upper, ✓ fsrs-average-secants, ✓ fsrs-gain-comparison, ✓ fsrs-high-price, ✓ fsrs-stability-band, ✓ fsrs-stopped-comparison.
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-25.md): ['procedure/hooks/git_gate.py', 'procedure/push.py', 'procedure/tests/test_git_gate.py'].
+- `pipeline`: built; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/pipeline-review-26.md).
 - `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `theory-notes`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/theory-notes-review-2.md): ['procedure/tests/test_note.py'].
 - `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
@@ -29,7 +29,7 @@ Tools (procedure/owners.json):
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `reference-path`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-ui`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-16.md): ['game/src/ui/App.tsx'].
 - `game`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
 
 <!-- status:end -->
