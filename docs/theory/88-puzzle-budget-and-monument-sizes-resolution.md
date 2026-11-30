@@ -640,7 +640,7 @@ becomes a content fact, when that puzzle's units are learned, and the
 feasibility refusal of §4a still applies to it. §2's φ and D_j are
 withdrawn as inputs.
 
-## 4e. Course length does not decide the refusal (2026-11-30)
+## 4e. Course length and the refusal: the puzzles decide it (2026-11-30)
 
 **The question.** Rule M″ refuses a course with monuments unless a level
 due at each opening costs less than C_j, about d·F_ref(o_j) < δ₋ (§4c).
@@ -675,35 +675,73 @@ late must fit before t_c + δ₋). The course length enters only through
 c. ∎ This is a scale argument, not a bound; the calculation still
 computes d and refuses on the real path.
 
-**Measurement.** The builder's calculation (`game/src/core/coin-schedule.ts`
-at bca7f02) on flat paths (m̄ = 1), ℓ_max = 12, one building every
-1/b days, two monuments each holding one puzzle in the first half:
+**But the refusal is on d·F_ref(o_j), and F_ref depends on the puzzles
+(review 13, E1).** F_ref(o_j) is 1 plus the bonuses of the puzzles open
+at the monument's opening. Prop. 8 says nothing about it. It is at most
+the budget F_max = 1/(1 − Σ_p a_p) of rule (b) (§4a), and that is set by
+how many puzzles the course has and when they open, not by its days as
+such. Two premises then give two answers:
 
-| Course (days) | b (per day) | Buildings | d (days) | F_ref | d·F_ref | Result |
+- **A fixed set of puzzles.** If the puzzle count does not grow with the
+  course, F_max does not grow with it, and by Prop. 8 neither does d. The
+  refusal is then decided by b·ℓ_max against F_max, whatever the length.
+- **Puzzles at a fixed density ρ per day.** Each a_p = (h − δ₋)/(I_p + h)
+  (§4a), and I_p is about the days from o_p to the end, weighted by base
+  production. Summed over puzzles opening at density ρ through a course
+  of length T, Σ_p a_p grows like (h − δ₋)·ρ·ln(1 + T/h), without bound
+  (an estimate: puzzles near the end each add almost (h − δ₋)/h). So
+  F_max rises with the length, and rule (b) itself refuses once Σ a_p
+  reaches 1. Rule M″ refuses somewhat earlier, since d·F_ref(o_j) < δ₋ is
+  stricter than F_max finite. Review 13 measured both: at b = 1/2,
+  monuments on days 10, 20, 30, 40 of an 81-day course are refused by
+  Rule M″ (d = 0.475, F_ref = 2.218 at day 40, product 1.05), and four
+  monuments on days 5–20 of a 41-day course are refused by rule (b).
+
+So what decides the refusal is the puzzles against b·ℓ_max, and the
+course length matters only through how many puzzles it holds. The
+number of puzzles is content: the decision of 2026-11-26 has them
+"chosen from many candidates as a set (fewer than skills …; the
+set-level standard is open)". Rule (b) and Rule M″ are constraints that
+standard must meet, computed on the real path; this note does not fix
+the count.
+
+**Measurement (review 13, E2–E3).** The builder's calculation
+(`game/src/core/coin-schedule.ts` at bca7f02) on flat paths (m̄ = 1),
+ℓ_max = 12, one building every 1/b days from day 0, one puzzle per
+monument; the probe is stored as
+`docs/theory/88-measurements/course-length.ts`. F_max is the budget,
+an upper bound on F_ref(o_j) (at 41 days and b = 1, F_ref is about 1.59
+at the second monument, review 13):
+
+| Course (days) | b (per day) | Monument days | d (days) | F_max | d·F_max | Result |
 |---|---|---|---|---|---|---|
-| 41 | 1 | 40 | 0.180 | 2.267 | 0.41 | passes |
-| 81 | 1 | 80 | 0.214 | 1.452 | 0.31 | passes |
-| 41 | 1/2 | 20 | 0.383 | 2.218 | 0.85 | passes |
-| 81 | 1/2 | 40 | 0.431 | 1.447 | 0.62 | passes |
-| 121 | 1/2 | 60 | 0.494 | 1.274 | 0.63 | passes |
-| 41 (test town) | 3/41 | 3 | 1.316 | 1.315 | 1.73 | refused |
+| 41 | 1 | 10, 20 | 0.180 | 2.267 | 0.41 | passes |
+| 81 | 1 | 20, 40 | 0.214 | 1.452 | 0.31 | passes |
+| 41 | 1/2 | 10, 20 | 0.383 | 2.218 | 0.85 | passes |
+| 81 | 1/2 | 20, 40 | 0.431 | 1.447 | 0.62 | passes |
+| 121 | 1/2 | 30, 60 | 0.494 | 1.274 | 0.63 | passes |
+| 81 | 1/2 | 10, 20, 30, 40 | 0.475 | 2.218 | 1.05 | refused (Rule M″; review 13) |
+| 41 | 1/2 | 5, 10, 15, 20 | — | — | — | refused (rule (b); review 13) |
+| 41 (test town) | 3/41 | 20 | 1.316 | 1.315 | 1.73 | refused |
 
-Halving b doubles d (0.180 → 0.383 at 41 days). Doubling or tripling
-the course moves d by 12–29% at a fixed b, and F_ref falls with length
-here, so d·F_ref does not grow. With a building per lesson-day, or one
-per two, twelve levels per building pass with room.
+Halving b doubles d (0.180 → 0.383 at 41 days). With two puzzles,
+doubling or tripling the course moves d by 12–29% at a fixed b. With
+puzzles at a fixed density, a longer course is refused.
 
 **What this changes.** No rule. The refusal of §4c stays, computed on
 the real reference path. The flag that "a dozen levels fits only a
-short course" is withdrawn: what decides it is the number of levels per
-building times the rate buildings open, and that rate follows the
-lesson rate, whatever the course's length. The length of a play session
-does not matter either, as §4c already showed: a session spends the
-coins earned since the last one, and monuments open at most once a day.
+short course" is withdrawn as stated: the level side does not depend on
+the course's length, because buildings open at the lesson rate. It is
+replaced by this: a course is refused when its puzzles, against b·ℓ_max,
+push d·F_ref(o_j) to δ₋ or Σ a_p to 1, and with puzzles at a fixed
+density that happens in a long enough course. The length of a play
+session does not matter either, as §4c already showed: a session spends
+the coins earned since the last one, and monuments open at most once a
+day.
 
-**What it does not show.** The paths are flat (m̄ = 1) and their
-puzzles few. A real reference path from the planner simulator's class
-run replaces them, and the calculation decides on that path.
+**What it does not show.** The paths are flat (m̄ = 1). A real reference
+path from the planner simulator's class run replaces them, and the
+calculation decides on that path.
 
 ## 4d. The calculation, amended (game review 17, 2026-11-27)
 
