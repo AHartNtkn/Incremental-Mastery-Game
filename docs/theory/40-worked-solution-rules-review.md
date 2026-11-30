@@ -1,5 +1,7 @@
 # Does §7.16 apply as written?
 
+> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
+
 2026-11-25. Procedure only: no subject content. Note 15 §7.16 ("the worked
 solution comes first") was written the same day, and Anthony chose to
 review it before anything was rebuilt on it. Under the decision of

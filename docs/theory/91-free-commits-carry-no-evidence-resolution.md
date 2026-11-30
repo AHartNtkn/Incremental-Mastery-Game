@@ -1,5 +1,7 @@
 # 91. Commits where every response is right: route choices, not required contexts
 
+> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
+
 **Status:** rule (decision 2026-11-30 "Note 91 adopted: a commit where every legal response is a correct act that continues a route is free, not a required commit"; theory review 3 passed, docs/reviews/theory/91-free-commits-review-3.md). Research by Claude, 2026-11-29, thread "Build teaching interfaces for each skill"; amended after theory reviews 1 (F1-F3) and 2 (R2-1). Governs: note 15 §7.18 rules 8-9 ("required commit context"); the resolution of problem 38 §3; note 72 §5 second open item; the translate stage's selection over e.
 
 **The question.** The resolution of problem 38 §3 says which commits are

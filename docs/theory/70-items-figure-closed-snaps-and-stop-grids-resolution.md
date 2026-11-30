@@ -1,5 +1,7 @@
 # 70. The item's figure, closed snaps, the figure a move is measured on, and grids on the stops
 
+> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
+
 **Status:** research (Claude, 2026-11-26); applied. Governs: Book I box (productions.box_check, statement_figure; the snaps in tools/solve.py).
 
 > Note 71 reads L5's third remedy for a figure whose inside cannot be read (N2).

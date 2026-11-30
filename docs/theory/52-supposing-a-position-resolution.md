@@ -1,5 +1,7 @@
 # Supposing a position in an indirect proof
 
+> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
+
 > A positional fact is also an input where the item states it as a given (note 61 F2); see the decision "Book I: trace review 8 applied".
 
 2026-11-26. Claude's research. Procedure only: no subject content. It

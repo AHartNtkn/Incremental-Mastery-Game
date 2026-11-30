@@ -1,5 +1,7 @@
 # Which cards are rivals at an inference site
 
+> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
+
 2026-11-26. Claude's research. Procedure only: no subject content. It
 settles a question raised by an independent trace review: at an inference
 site, do the menu and its rivals include cards whose role is not inference

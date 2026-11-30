@@ -1,5 +1,7 @@
 # Where the sample problems come from
 
+> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
+
 2026-11-25. Procedure only: no subject content. Answers a question the
 procedure leaves open, under the decision of 2026-11-25 that unsettled
 questions are research questions. The application to the 4th-grade slice is

@@ -1,5 +1,7 @@
 # 72. Families whose every route adds two or more units: stated-method realizations
 
+> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
+
 **Status:** research (Claude, 2026-11-26); a rule by the decision of 2026-11-26 "Stated-method realizations for families no whole-outcome realization can ship". Governs: the gate realization of a family whose every whole-outcome realization fails §7.15 item 1 (note 15 §7.14 item 4; note 35 L1-L2). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** `procedure/dag.py` (note 67) refuses a family when every

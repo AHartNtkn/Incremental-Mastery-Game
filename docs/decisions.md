@@ -3831,3 +3831,29 @@ S2, S3, S4 and S5 are note 110 §3's derived rules. The guided walk's S1 is note
 **Supersedes:** `docs/decisions.md#2026-11-30. Interim item bounds while note 110 is open`
 
 **Licenses:** `interfaces/src/engine/session.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code
+
+**Who:** Claude, carrying out step 6 of decision 2026-11-30 "Theory holds mathematics; workflow rules live in docs/workflow.md" (the organiser's plan)
+
+**What.** The 26 theory notes classed as game or pipeline rules (classification of 2026-11-30, `docs/process-measurements/note-classification-2026-11-30.md`) are historical records. The rule each one states is in force where it is implemented, and each of those places already cites its note:
+
+| Notes | Where the rule lives now |
+|---|---|
+| 39, 40, 50 (sampling; §7.16 as written) | [`procedure/P.md`](../procedure/P.md) §7.2 and §7.16; `procedure/check.py`; `content/grade4/DOMAIN.md`, `content/euclid-book1/DOMAIN.md` and its `editions.py` |
+| 51, 52, 54 (indirect proofs, supposed positions, picks) | `procedure/check.py`, `procedure/construct.py`, `procedure/README.md` (step format) |
+| 55, 57, 58 (granted results, rivals, last step's goal) | `procedure/P.md` §7.12; `procedure/construct.py`; Book I's `productions.py` and `families.json` |
+| 59 to 65, 70, 71, 73, 74, 83 (Book I figure, snap and reading conventions) | Book I's `procedure/productions.py` (its step builder), `tools/menus.py`, `tools/solve.py`, `TRANSLATE.md` |
+| 67 (the DAG and durations stages) | `procedure/dag.py`, `procedure/durations.py`, the subjects' `pipeline.json` |
+| 69 (offers and wrong acts) | `interfaces/src/engine/compile.ts`, `procedure/construct.py`, the translate tools, both `TRANSLATE.md` |
+| 72 (stated-method realizations) | grade 4's `tools/extend.py`, `build.py` and `certify.py` |
+| 86 (menu exclusions) | `procedure/P.md` §7.18 |
+| 91 (free commits carry no evidence) | `procedure/check.py`, `procedure/construct.py`, the translate tools, `procedure/README.md` |
+
+These notes are not reviewed or extended. A change to one of these rules is made in its code (with its test) or in P.md, by `decide.py add`, never by editing the note. Where a rule's code reads differently from its note, the code is what runs, and a defect in it is fixed in the code (workflow.md W5). The mathematics in note 64 (one measure for every reading) and note 65 (a snap's move) stays citable as a record.
+
+**Why.** workflow.md L1 and L2. Each of these rules is already implemented in the code, data or spec named above, and that place already cites the note, so no rule text moves. What changes is which text is authoritative: the implementation, not the note.
+
+**Governs:** docs/theory notes 39, 40, 50 to 52, 54, 55, 57 to 65, 67, 69 to 74, 83, 86 and 91
+
+**Supersedes:** `docs/theory/39-sampling-the-domain-resolution.md`, `docs/theory/40-worked-solution-rules-review.md`, `docs/theory/50-sampling-from-historical-papers-resolution.md`, `docs/theory/51-indirect-proofs-in-traces-resolution.md`, `docs/theory/52-supposing-a-position-resolution.md`, `docs/theory/54-choices-at-inference-sites-resolution.md`, `docs/theory/55-granted-results-and-obligations-resolution.md`, `docs/theory/57-rivals-at-inference-sites-resolution.md`, `docs/theory/58-goal-of-the-last-step-resolution.md`, `docs/theory/59-degenerate-figures-resolution.md`, `docs/theory/60-degenerate-figures-names-resolution.md`, `docs/theory/61-reading-and-proving-coincidences-resolution.md`, `docs/theory/62-which-relations-snap-resolution.md`, `docs/theory/63-measuring-three-points-on-a-line-resolution.md`, `docs/theory/64-one-measure-for-every-reading-resolution.md`, `docs/theory/65-the-items-readings-and-the-snaps-move-resolution.md`, `docs/theory/67-dag-and-durations-stages-resolution.md`, `docs/theory/69-compiled-offers-and-wrong-acts-resolution.md`, `docs/theory/70-items-figure-closed-snaps-and-stop-grids-resolution.md`, `docs/theory/71-a-figures-inside-resolution.md`, `docs/theory/72-stated-method-gates-resolution.md`, `docs/theory/73-readings-through-known-lines-resolution.md`, `docs/theory/74-one-relation-one-reading-resolution.md`, `docs/theory/83-declared-relations-and-one-angle-stop-resolution.md`, `docs/theory/86-menu-exclusions-judged-rendered-resolution.md`, `docs/theory/91-free-commits-carry-no-evidence-resolution.md`
