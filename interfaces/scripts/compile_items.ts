@@ -67,8 +67,9 @@ const bank: BankProblem[] = readdirSync(join(PROC, "bank")).filter((n) => n.ends
 if (onlyFamily && !bank.length) refuse(`no bank problem of family ${onlyFamily}`);
 
 // a chart family's products are placed by the subject's one placing function (theory/79 §1), the one
-// its certify stage counts the chart with: procedure/tools/chart.py place_of(steps) -> {step id:
-// (column, production, ordinal)}. Called here, at compile time, and stored with the item. The numbers
+// its certify stage counts the chart with: procedure/tools/chart.py place_of(traces, keys) -> one
+// {step id: (column, production, ordinal)} per trace of the instance, under the family's kind of keys,
+// which the record writes (families[f].keys, theory/101 Rule K; "trace" where it writes none). Called here, at compile time, and stored with the item. The numbers
 // written into the chart, on its given rows, are the steps of chart.py's SPLIT production, the ones its
 // observe() counts as given_rows: the same module's definition, so the count and the rows agree.
 const chartFamilies = new Set(Object.entries(tr.families ?? {}).filter(([, f]) => f.layout_id === "chart").map(([k]) => k));
@@ -76,11 +77,12 @@ const places: Record<string, Record<string, [number, string, number]>[]> = {};
 const written: Record<string, string[][]> = {};
 if (chartFamilies.size) {
   if (!existsSync(join(PROC, "tools", "chart.py"))) refuse(`families ${[...chartFamilies].join(", ")} are laid out on a chart, but procedure/tools/chart.py (place_of) is missing (theory/79 §1)`);
-  const traces = Object.fromEntries(bank.filter((q) => chartFamilies.has(q.family)).map((q) => [q.id, q.traces.map((t) => t.steps)]));
+  const keysOf = (f: string) => ((tr.families?.[f] as { keys?: string } | undefined)?.keys ?? "trace");
+  const traces = Object.fromEntries(bank.filter((q) => chartFamilies.has(q.family)).map((q) => [q.id, { keys: keysOf(q.family), ts: q.traces.map((t) => t.steps) }]));
   const got = JSON.parse(execFileSync("python3", ["-c",
     "import json,sys; sys.path.insert(0, sys.argv[1]); from chart import place_of, SPLIT; d = json.load(sys.stdin); " +
-    "print(json.dumps({q: {'places': [{k: list(v) for k, v in place_of(steps).items()} for steps in ts], " +
-    "'written': [[s['id'] for s in steps if s['rule'] == SPLIT] for steps in ts]} for q, ts in d.items()}))",
+    "print(json.dumps({q: {'places': [{k: list(v) for k, v in p.items()} for p in place_of(x['ts'], x['keys'])], " +
+    "'written': [[s['id'] for s in steps if s['rule'] == SPLIT] for steps in x['ts']]} for q, x in d.items()}))",
     join(PROC, "tools")], { encoding: "utf8", input: JSON.stringify(traces), maxBuffer: 1 << 28 })) as Record<string, { places: Record<string, [number, string, number]>[]; written: string[][] }>;
   for (const [q, v] of Object.entries(got)) { places[q] = v.places; written[q] = v.written; }
 }
