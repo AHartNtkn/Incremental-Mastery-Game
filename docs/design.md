@@ -148,8 +148,12 @@ available, they should dominate the other options" (11-26 18:58).
 - **Prices are exponential in what has been bought.** Each purchase raises
   the price of the next, so a pile saved by waiting buys one ready topic,
   not all of them, and not building costs growth that compounds (12-01
-  20:47, above). The same rule he gave for coin upgrades: "exponentially
-  more expensive based on what's already purchased" (11-26 22:07).
+  20:47, above). He assumed it from the start: on 11-24 16:43 he discussed
+  "the issue of the doubling of cost with every layer" in note 11's
+  pricing, and on 11-26 22:07 "make each subsequent upgrade exponentially
+  more expensive based on what's already purchased ... adding an upgrade to
+  any part of town will always be more and more expensive over time". No
+  statement of his supports a flat price.
 - **The player chooses what to build.** "the player has to have some
   control. Them picking what to build when there are multiple options is
   natural" (11-24 19:55). The choice matters "because you can't have
@@ -441,8 +445,14 @@ each is open to replacement by research.
 - One town-wide rate summed over every learned unit, plus 1 for the town
   hall (`economy.ts rateOf`), instead of each building's own grow-and-harvest.
 - A building's price, one lesson's standard minutes × the current rate
-  (`priceAt`, notes 12–13): flat in what has been bought, against A4's
-  exponential prices (Part C, item 2).
+  (`priceAt`): flat in what has been bought, against A4 (Part C, item 2).
+  Its trail: note 11 (11-24) priced each layer at double the last;
+  brainstorm 03 B5 (Claude, 11-24) proposed posting prices at the start of
+  each session so an hour player's second lesson isn't blocked, which
+  Anthony accepted inside the 11-24 17:35 harvest proposal; the researchers'
+  answers (notes 12–13, the two-slot store) worked with unit prices; the
+  game then implemented one lesson's minutes × the rate with no growth in
+  purchases. Only the session-start posting has his assent.
 - The starting store (1.92 prices) and the freed share's size (0.08 of a
   price), and freeing on attempt rather than on completion (decision
   2026-11-24; Anthony asked for "an objectively correct answer" and didn't
