@@ -1,15 +1,15 @@
 # 112. Sources on undo and the practice item's encoding
 
-**Status:** research (Claude, 2026-11-30); round 3, in review. §2 reads
+**Status:** research (Claude, 2026-11-30); round 4, in review. §2 reads
 the studies nearest the quantity of §1: none varies the withdrawal of a
 right commit. §3 finds what a range must cover: how encoding depends on
 the kept record that an accepted cap lets differ from U3's (completion,
 method, order), not undo alone. §4 finds what the sources support: a
 null average, over learners who choose whether to use it, of freedoms
 next to §1's quantity. That is no range on 110 4d's states, so **no
-range is declared**. §5 records that even a per-state range would not
-separate the options, since the test leg trades off. 110 4e item 2 stays
-open. Governs: note 110 4e (the declared
+range is declared**. §5 derives that a per-state range would separate
+the options under 110 4d's order, U3 ahead under either reading of the
+regret, as 110 4e item 2 says. 110 4e item 2 stays open. Governs: note 110 4e (the declared
 range it needs). Update this line and the index row when it becomes a
 rule (CLAUDE.md, "How to settle an open question" step 4).
 
@@ -54,14 +54,32 @@ reader B):
   Mathan and Koedinger get rows (B E3, E4). The status line and index row
   say what each study bears on (A E4).
 
+**Round 4 re-derives §5 whole** (note 103 R2, method (b)), answering
+round 3 ([review 5](../reviews/theory/112-undo-encoding-sources-review-5.md),
+reader A; [review 6](../reviews/theory/112-undo-encoding-sources-review-6.md),
+reader B):
+- §5 ranks by 110 4d's criterion, minimax regret lexicographic in
+  (g, h), not by domination: a per-state range that keeps L− or Lc gives
+  U3 a largest regret of at most (0, b) and each accepted-cap option one
+  of (one node, ·), so U3 separates under R1 and R2. The test leg is
+  U3's cost, a term in b, and decides only under a range that makes
+  every gain equal. "Runs are not nested" is dropped as a reason. The
+  status line, the index row and "What would change it" follow, and
+  agree with 110 4e item 2 (A B1, B B1).
+- Corbett and Anderson 2001 is classed "No", as Kumar 2020 is, for the
+  same reason (B E1). §1 says the test leg does not touch the gain (B
+  E2). The CogSci report's citation and the marking of its quotes are a
+  citation fix, in a commit of their own (A E1; note 103 R3).
+
 ## 1. What the quantity is
 
 In a lesson a wrong commit is refused after it is made (68 §1; the
 decision on three tries). So every accepted commit in a lesson is a right
 one, and an undo there withdraws a right commit. In a test an undo can
 also withdraw a wrong commit, but a scored item cannot encode the unit
-(note 42 Q2 step 1), so the test leg does not touch this quantity (110
-4d, "The test leg"). The quantity is therefore **how the chance that the
+(note 42 Q2 step 1), so the test leg does not touch the gain (110 4d,
+"The test leg"); it enters 110 4d only as a bias term (§5).
+The quantity is therefore **how the chance that the
 practice item encodes the new unit depends on the player's being allowed
 to withdraw right commits**, with everything that permission changes in
 the record the player keeps (§3).
@@ -79,7 +97,7 @@ read where reachable.
 
 | Source | Where read | Setting | Finding | Bears on §1? |
 |---|---|---|---|---|
-| Corbett, A. T., & Anderson, J. R. (2001). Locus of feedback control in computer-based tutoring: impact on learning rate, achievement and attitudes. *Proc. CHI 2001*, 245–252. doi:10.1145/365024.365111 | Abstract (sciweavers.org, record 46687). The full text (pact.cs.cmu.edu) did not load here; the design details are review 1's reading of it | ACT Programming Tutor. Three tutor conditions with "different levels of control over error feedback and correction: (a) immediate feedback and immediate error correction; (b) immediate error flagging and student control of error correction; (c) feedback on demand and student control of error correction", and a no-tutor control | "the three tutor-supported groups performed equivalently on tests". "The immediate feedback group with greatest tutor control of problem solving yielded the most efficient learning. These students completed the tutor problems fastest" | **In direction only.** The variable is who controls the correction of errors, which by the test applied to Kumar 2020 is 68 §5's quantity. Students used the freedom "only … to go back and fix errors" (next row). Whatever editing of right entries the editor allowed rode along with it, unmeasured. |
+| Corbett, A. T., & Anderson, J. R. (2001). Locus of feedback control in computer-based tutoring: impact on learning rate, achievement and attitudes. *Proc. CHI 2001*, 245–252. doi:10.1145/365024.365111 | Abstract (sciweavers.org, record 46687). The full text (pact.cs.cmu.edu) did not load here; the design details are review 1's reading of it | ACT Programming Tutor. Three tutor conditions with "different levels of control over error feedback and correction: (a) immediate feedback and immediate error correction; (b) immediate error flagging and student control of error correction; (c) feedback on demand and student control of error correction", and a no-tutor control | "the three tutor-supported groups performed equivalently on tests". "The immediate feedback group with greatest tutor control of problem solving yielded the most efficient learning. These students completed the tutor problems fastest" | **No.** The variable is who controls the correction of errors, which by the test applied to Kumar 2020 is 68 §5's quantity. Students used the freedom "only … to go back and fix errors" (next row), so it measures nothing of the withdrawal of right entries. |
 | Corbett and Anderson's CogSci report of the same four conditions (as review 4 of this note reads it) | Not read here | The same design | Students "only deviate to go back and fix errors"; "learning is a function of the product of a problem solving episode and not the process" | **In direction only.** It shows what the freedom was used for (errors). Its conclusion points toward encoding read from the kept record, which bears on Lc and Li of §3 without bounding either. |
 | Waalkens, M., Aleven, V., & Taatgen, N. (2013). Does supporting multiple student strategies lead to greater learning and motivation? *Computers & Education* 60(1), 159–171. doi:10.1016/j.compedu.2012.07.016 | Author copy, ai.rug.nl/~niels/publications/Waalkens2012.pdf (abstract and §§1–4 read) | One equation-solving tutor in three versions: "(a) strict standard strategy, (b) flexible standard strategy or (c) multi strategy". 57 students in grades 7 and 8, randomly assigned | "the amount of freedom offered by the system did not affect students' learning outcomes"; "Students tended to use only the standard strategy and its minor variations" | **No, for §1.** It varies which strategies the tutor accepts as right. Under U3 and under every accepted-cap option every stored method is accepted from the first commit (69 §4 items 1 and 2); they differ only in whether a started method can be abandoned, which no arm varied. |
 | Star, J. R., & Rittle-Johnson, B. (2008). Flexibility in problem solving: the case of equation solving. *Learning and Instruction* 18(6), 565–579. doi:10.1016/j.learninstruc.2007.09.018 | Not reached. Waalkens et al. §1, verbatim: "prompting students to solve the same equation in different ways provides better results on items measuring students' strategic flexibility. However, students' procedural knowledge improved less." | Practice that re-solves a problem by another method | Procedural knowledge improved less | **In direction only** (secondhand). A second method in the practice record lowered procedural gain. Not used to set the range. |
@@ -178,36 +196,52 @@ So no range on the states of 110 4d is sourced, and **none is
 declared**. Read as its sources give it, (iv-avg) leaves Lc, Li, L+ and
 the method laws in the range, and 110 4d's tie stands.
 
-## 5. What a per-state range would and would not do
+## 5. What a per-state range would do
+
+110 4d compares the options by minimax regret, "lexicographic in (g, h)"
+(note 75 §2): an option's value is its largest regret over the declared
+range, and an option separates when its largest regret is below every
+other's. That does not need the option to be at least as good at every
+law.
 
 Suppose a source gave the per-state form: at each state, being allowed
 to withdraw kept commits does not raise the chance that the practice
-item encodes. Then at every law M's gain is at most U3's. That is still
-not a separation:
-- **The test leg trades off.** On the 12 items where a shorter method
-  fits, M can recover a test slip that U3 keeps (110 4d, "The test leg").
-  At a law where the gains are equal, that is a bias term in M's favour,
-  and whether U3's run still passes turns on 69 §4 item 3's open
-  question (110 3c). In lessons M pays undos and re-commits. The two
-  legs trade off at equal gain, and which is larger turns on the slip
-  rate on those items and the cost of a failed verdict, which nothing
-  here evaluates (review 4 B3).
-- **Runs are not nested.** A state fixes the player as a rule from offers
-  to acts. Where M offers an undo and U3 does not, the U3 player does
-  something else, so U3's runs are not M's runs with the undos removed.
-- **A forfeit is a verdict, not only time.** On the 167 items of §3 an
-  undo under an accepted cap makes the practice item fail, and note 42's
-  pass rule reschedules the lesson. That enters through the lesson's
-  verdict, in U3's favour, not as attempt time (review 3 E2).
+item encodes. Then:
+- **U3's gain is at least each M's at every law in the range**, so U3's
+  largest gain regret is 0. Its regret can arise only where gains are
+  equal. There the test leg, on the 12 items where a shorter method
+  fits, lets M recover a test slip that U3 keeps (110 4d, "The test
+  leg"), a bias term b in M's favour. So **U3's largest regret is at
+  most (0, b).**
+- **The range keeps L− and Lc.** A permission that "does not raise"
+  encoding is met by a law under which it lowers it, and §3 keeps both
+  in note 42's class. At L−, or at Lc with the player who undoes once,
+  U3 holds the node and M does not (the 167 items of §3). So **each M's
+  largest regret is at least (one node, ·).**
+- 110 4d: "Each such shortfall is (0, b), below (one node, ·) in the
+  lexicographic order, so these set no option's largest regret." So U3
+  has the smaller largest regret under R1. Under R2 the same holds: M's
+  shortfall at L− or Lc has the leading term node/(1 − β), and U3's at
+  equal gain is a constant term.
 
-So a per-state range would settle the lesson leg and leave the test leg
-to be evaluated. Corbett and Anderson's completion times are not used:
-their speed is confounded with feedback timing (review 3 E3, review 4
-E2).
+So **a per-state range separates the options, U3 ahead, under either
+reading of 110 4e item 1**, which is what 110 4e item 2 says. The test
+leg is U3's cost, a term in b: the slip rate on the 12 items, the cost
+of a failed verdict and 69 §4 item 3's open question (110 3c) set b, and
+b cannot reach one node. They would decide only under a narrower range
+that made every gain equal, which nothing here supposes, and no source of
+§2 points to it (those that point at all point toward a loss).
+
+A forfeit is a verdict, not only time: on the 167 items an undo under an
+accepted cap makes the practice item fail, and note 42's pass rule
+reschedules the lesson. That enters through the lesson's verdict, which
+is part of the gain comparison above (review 3 E2). Corbett and
+Anderson's completion times are not used: their speed is confounded with
+feedback timing (review 3 E3, review 4 E2).
 
 **What would change it.** A source that measures learning conditional on
 a learner's withdrawing a right step in practice (or switching method, or
 leaving the record incomplete), against matched learners who did not,
-would give a per-state range for the lesson leg. The test leg (§5) would
-still need its slip rate on the 12 items and the cost of a failed verdict
-evaluated before the options could separate.
+would give a per-state range. If that range keeps a law where the
+permission lowers encoding, it lands U3 in lessons and tests by 110's
+second exit, under either reading of the regret.
