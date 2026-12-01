@@ -160,16 +160,23 @@
  },
  "gates": {
   "by": "Review the item, gates and graph tools (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVEvs2HwqkU45T9ZnEngVZJ1)",
-  "file": "docs/reviews/tools/item-compiler-and-gates-review-3.md",
+  "file": "docs/reviews/tools/item-compiler-and-gates-review-4.md",
   "files": {
-   "interfaces/scripts/gates.ts": "8c78d2c749c7691b5733531f10320c09e1188f4388cd0afb4487df6770939404",
-   "interfaces/scripts/run_gates.ts": "45911eec7049f9f91a8fdac19fc3cb8332fd30cde36ca8824722e14d0d80dd32",
+   "interfaces/scripts/run_gates.ts": "b159d1f63bedeef346a6d44d20f23d0a7037c9ab2edd9fd109ef5484f8295740",
+   "interfaces/src/engine/conformance.test.ts": "d4fa15243a1b7dd8c17cbe4d73d13679fd8c43d293318a15028cd23976cbe58e",
    "interfaces/src/engine/conformance.ts": "9ec83f271b1b69c981bf40351950031fae60752c7a7e33c9ffe5bbe971dc8bdc",
    "interfaces/src/engine/enumerate.ts": "089c913f33852e8691c0855fe7324861c4e92b91c98c1ffec0dd50b0ba298845",
-   "interfaces/src/engine/gates.ts": "b51ce0e45f1fb2543b0d6888a6899bfe65ee5aa33fff03cbf683de83fb48ba18",
-   "interfaces/src/engine/presentation.ts": "d5196d6c302b235d8f3d8a8a8cd074052fa2127688b31a59355f76c7e68572ab"
+   "interfaces/src/engine/gates.test.ts": "c919a47a0a74bdf67eb536faa6df27d1345202e41ac7542464d4c3e1c46cf7a4",
+   "interfaces/src/engine/gates.ts": "11f71bcffcc1adeb5010fdc01b2552c95da70607face46eaa929f9ce52310b04",
+   "interfaces/src/engine/presentation.test.ts": "e2f106b23560d796b00583490427d607ea2593a8123f013bf0c77fee1e9a07f3",
+   "interfaces/src/engine/presentation.ts": "c9bac415410cd48c4ad262f3d725f18b04b7f2d28482ab0243c2ddea3d426d21"
   },
-  "recorded": "2026-11-26T15:49:28Z",
+  "looked": {
+   "docs/reviews/tools/img/item-compiler-and-gates-review-4-as-posed.png": "c3e15219373cfd21872097322ba7e5118a08848d862856276bbd570564e93a93",
+   "docs/reviews/tools/img/item-compiler-and-gates-review-4-nothing-happened.png": "2622bf17ada1fd5260da42d2e64693d1beea298465f1d964eb4bd1a9b79ecbed",
+   "docs/reviews/tools/img/item-compiler-and-gates-review-4-ordered-pick.png": "de6a5916f3d45d74daa11f9b3c43caa3153a7ba16ffc0373bc256b45e6efda9c"
+  },
+  "recorded": "2026-12-01T05:12:41Z",
   "verdict": "fail"
  },
  "grade4-tools": {
@@ -198,14 +205,28 @@
  },
  "item-compiler": {
   "by": "Review the item, gates and graph tools (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVEvs2HwqkU45T9ZnEngVZJ1)",
-  "file": "docs/reviews/tools/item-compiler-and-gates-review-3.md",
+  "file": "docs/reviews/tools/item-compiler-and-gates-review-4.md",
   "files": {
-   "interfaces/scripts/compile_items.ts": "2e85c12f3bbcff37398b525220bee1b4dba9c79f93ea443de36f27c7df8d4fd3",
-   "interfaces/src/engine/compile.test.ts": "2c261e173283bbb4410ebe0950c2a3c7db881b873aaad82949770caad60849bd",
-   "interfaces/src/engine/compile.ts": "9af7b87646196a3bbef151ddc2f56f8cb249cf8f86649ae7aeb7358d285361c1",
-   "interfaces/src/engine/types.ts": "4060b975dfed3de265265e29c3adaa95ec864aa301ce9cda174320db748df760"
+   "interfaces/preview.html": "2ccd32626635b170d53a834ee6b33f5812b09997e1bc97bf9494b6d6d3c3cfd7",
+   "interfaces/scripts/compile_items.ts": "a8f2245c3d8491e712dee50a1afe54a9d978e5adea12277ff48ea1c9639148c9",
+   "interfaces/scripts/index_source.ts": "8b82ac1d6fd2b55d267ab0631e169b69f4c6ab75eb620272bd52ce6f321899fa",
+   "interfaces/scripts/preview.ts": "979e53abb8aa24ee35dce16f94bd1cef812463d799f4f36b38380deadb8c79b9",
+   "interfaces/src/engine/chart.test.ts": "8b71a64a8c632b3815b8b4eaeb733d05d1c569b0985847a28529d691bac18ce6",
+   "interfaces/src/engine/compile.test.ts": "5073de934f79e0bbb284454409062b5afb09a978732a410a5d8440f2005d0ddd",
+   "interfaces/src/engine/compile.ts": "74c431698c1d32b07ca69687d657310d27cd4e6dc01d2f6e0f9ed923a469039f",
+   "interfaces/src/engine/types.ts": "d143571b86d323215b7376cceebd633d59b5c65e0d46d843bcae019aeb273bea",
+   "interfaces/src/main.tsx": "8757724fc7742fc5abe3f646a88b3ad88256cd69eb361ffca8d22cfb3385ec2d",
+   "interfaces/src/preview.tsx": "aa1dad9f57d7782a99d9c19c010ef0b1cdc40b92bea21de19bbb2c83417740dd",
+   "interfaces/src/render/ItemView.test.ts": "022f85ba92cc387feaa82ccfbded221d24fe8dc8f2028e5a817a345bbf71e85b",
+   "interfaces/src/render/ItemView.tsx": "7c72d97eddc20917469360298889c0fa08b9a297199dc8c0f595a9ba022de680",
+   "interfaces/src/style.css": "b3dd59d5e1f654b893eddfceab5249be505c5b1eff7c1f5031c305fdf30d52da"
   },
-  "recorded": "2026-11-26T15:47:17Z",
+  "looked": {
+   "docs/reviews/tools/img/item-compiler-and-gates-review-4-as-posed.png": "c3e15219373cfd21872097322ba7e5118a08848d862856276bbd570564e93a93",
+   "docs/reviews/tools/img/item-compiler-and-gates-review-4-nothing-happened.png": "2622bf17ada1fd5260da42d2e64693d1beea298465f1d964eb4bd1a9b79ecbed",
+   "docs/reviews/tools/img/item-compiler-and-gates-review-4-ordered-pick.png": "de6a5916f3d45d74daa11f9b3c43caa3153a7ba16ffc0373bc256b45e6efda9c"
+  },
+  "recorded": "2026-12-01T05:12:40Z",
   "verdict": "fail"
  },
  "pipeline": {
