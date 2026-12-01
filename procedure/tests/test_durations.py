@@ -19,7 +19,7 @@ def st(sig, mode="entry", deps=(), after=(), key=None, responses=3):
 def it(*methods, per=1, undo=(0, 0, 0), script=(), fb="No.", prompt=1, budget=2, at_commit=True):
     return {"methods": [{"method": f"m{i}", "steps": m} for i, m in enumerate(methods)], "budget": budget,
             "cap": {"kept": budget, "refused_per_site": per, "undo": dict(zip(("lesson", "guide", "test"), undo)),
-                    "kept_at_commit": at_commit, "done_after_act": True},
+                    "kept_at_commit": {"lesson": True, "guide": True, "test": at_commit}, "done_after_act": True},
             "prompt_sentences": prompt, "script": list(script), "feedback": {"lesson": fb, "test": None}}
 
 
@@ -62,7 +62,8 @@ class Durations(unittest.TestCase):
     def test_refusals(self):
         no_undo = it(S); no_undo["cap"]["undo"] = None
         no_undo_box = {k: v for k, v in BOX.items() if k != "undo"}
-        for bad, box in ((no_undo, BOX), (it(S, at_commit=False), BOX), (it(S, per=None), BOX),
+        one_flag = it(S); one_flag["cap"]["kept_at_commit"] = True    # 110 r16: published per mode, not one flag
+        for bad, box in ((no_undo, BOX), (it(S, at_commit=False), BOX), (one_flag, BOX), (it(S, per=None), BOX),
                          (it([st("s1", after=["s2"]), st("s2", after=["s1"])]), BOX),     # D5: never completes
                          (it(S, script=[{"goal": "G."}]), BOX),                            # script names no step
                          (it(S, undo=(1, 0, 0)), no_undo_box)):                            # undo with no box range
