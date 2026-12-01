@@ -4304,3 +4304,27 @@ The listed acts stay the search's space. Rule 5 needs the productions run on oth
 **Governs:** procedure/resume.py
 
 **Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-12-01. Note 114 round 9: every trace item recorded as the unit read it
+
+**Who:** Claude (research, note 114), on theory review 16 and pipeline review 36
+
+**What.** Note 114 round 9: every item of a trace describes the state the unit read, never a later one. Each item is either taken at the read, or taken after the run and bracketed back to the unit's start by a ctime.
+- A listing records each entry's name and its own kind. The folder's ctime brackets both.
+- An entry's answers about kinds (`is_symlink`, `is_dir`, `is_file`, `is_junction`, `stat`, with or without following) are recorded when the unit asks them. `os.scandir` yields entries that record an own-kind answer as an `lstat` of the path and a followed one as a `stat`.
+- An environment variable is recorded with the value the unit read, at the read.
+- The start-up environment is taken as the unit's interpreter starts.
+- Every file read has its own ctime bracket, including the files folded into a fully read folder's digest.
+- Every link on the way to a traced path is bracketed by its own ctime.
+
+**Why.** Theory review 16 K1 and pipeline review 36 found that a listing hashed after the run recorded the new kind of a listed link's target that changed during the run, a target outside the listed folder. Recording at the read makes it structurally impossible for a record to postdate the computation.
+
+Auditing every item for the same property found four more cases, each reproduced by a test that fails on round 8's helper:
+- an environment variable hashed after the unit set it;
+- the start-up environment taken after the run;
+- a file of a fully read folder written in place during the run;
+- a link on the way to a traced file retargeted during the run.
+
+**Governs:** procedure/resume.py
+
+**Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`

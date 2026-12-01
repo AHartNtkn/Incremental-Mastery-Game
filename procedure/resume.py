@@ -240,19 +240,27 @@ def file_hash(p):
     return h
 
 
-def entry(e):
-    """A directory entry as every DirEntry test can answer it: its name, its own kind (is_symlink,
-    is_dir and is_file without following) and its followed kind (is_dir, is_file; missing for a broken
-    link) (pipeline review 34 J1)."""
-    import stat as S
-    own = "link" if e.is_symlink() else "dir" if e.is_dir(follow_symlinks=False) else \
+def own_kind(e):
+    """A directory entry's own kind, as the listing gave it (no stat of a link's target)."""
+    return "link" if e.is_symlink() else "dir" if e.is_dir(follow_symlinks=False) else \
         "file" if e.is_file(follow_symlinks=False) else "other"
+
+
+def followed_kind(e):
+    """A directory entry's kind with a link followed (missing for a broken link)."""
+    import stat as S
     try:
         m = e.stat().st_mode
-        followed = "dir" if S.S_ISDIR(m) else "file" if S.S_ISREG(m) else "other"
     except OSError:
-        followed = "missing"
-    return (e.name, own, followed)
+        return "missing"
+    return "dir" if S.S_ISDIR(m) else "file" if S.S_ISREG(m) else "other"
+
+
+def entry(e):
+    """A listed entry as the listing itself gives it: its name and its own kind. Both are fixed by the
+    folder: any change to them moves the folder's ctime, which brackets the run (trace). What an entry
+    answers about a link's target is recorded when the unit asks it (Watch's scandir; note 114 round 9)."""
+    return (e.name, own_kind(e))
 
 
 def listing(p):
@@ -660,13 +668,109 @@ class Watch:
             return r
 
         os.readlink = readlink_
+        real_scandir = os.scandir
+
+        class Entry:
+            """A DirEntry that records each answer about its kinds when the unit asks it: an own-kind
+            question as an lstat of its path, a followed one (or stat) as a stat (pipeline review 36 K1)."""
+            __slots__ = ("_e",)
+
+            def __init__(self, e):
+                self._e = e
+
+            name = property(lambda self: self._e.name)
+            path = property(lambda self: self._e.path)
+
+            def __fspath__(self):
+                return self._e.__fspath__()
+
+            def __repr__(self):
+                return repr(self._e)
+
+            def __getattr__(self, a):
+                return getattr(self._e, a)
+
+            def _own(self):
+                watch.see(self._e.path, {}, own_kind(self._e), "L")
+
+            def _followed(self):
+                watch.see(self._e.path, {}, followed_kind(self._e), "s")
+
+            def inode(self):
+                return self._e.inode()
+
+            def is_symlink(self):
+                r = self._e.is_symlink()
+                self._own()
+                return r
+
+            def is_dir(self, *, follow_symlinks=True):
+                r = self._e.is_dir(follow_symlinks=follow_symlinks)
+                self._followed() if follow_symlinks else self._own()
+                return r
+
+            def is_file(self, *, follow_symlinks=True):
+                r = self._e.is_file(follow_symlinks=follow_symlinks)
+                self._followed() if follow_symlinks else self._own()
+                return r
+
+            def is_junction(self):
+                r = self._e.is_junction()
+                self._own()
+                return r
+
+            def stat(self, *, follow_symlinks=True):
+                try:
+                    r = self._e.stat(follow_symlinks=follow_symlinks)
+                finally:
+                    self._followed() if follow_symlinks else self._own()
+                return r
+
+        class Scan:
+            def __init__(self, it):
+                self._it = it
+
+            def __iter__(self):
+                return self
+
+            def __next__(self):
+                e = next(self._it)
+                return Entry(e) if watch.on and not getattr(watch.tls, "busy", False) else e
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                self._it.close()
+
+            def close(self):
+                self._it.close()
+
+            def __del__(self):
+                try:
+                    self._it.close()
+                except Exception:
+                    pass
+
+        def scandir_(path=None):
+            it = real_scandir(path) if path is not None else real_scandir()
+            if not watch.on or getattr(watch.tls, "busy", False):
+                return it
+            return Scan(it)
+
+        os.scandir = scandir_
         os.stat, os.lstat = stat_, lstat_
         E = type(os.environ)
         get, it = E.__getitem__, E.__iter__
 
         def getitem(self_, key):
-            watch.put("e", key)
-            return get(self_, key)
+            try:
+                v = get(self_, key)
+            except KeyError:
+                watch.put("e", key, None)
+                raise
+            watch.put("e", key, sha(v.encode()) if isinstance(v, str) else sha(bytes(v)))
+            return v
 
         def iter_(self_):
             watch.put("x", "the whole environment read")
@@ -688,9 +792,10 @@ class Watch:
         return [json.loads(x) for x in lines if x]
 
 
-def trace(events, unit, started, log=None):
+def trace(events, unit, started, log=None, start=None):
     """The unit's trace from its watch log, or (None, why) when it may not be kept."""
-    code, files, dirs, stats, env, imports, untraced = {}, {}, {}, {}, set(), {}, []
+    import stat as S
+    code, files, dirs, stats, env, imports, untraced = {}, {}, {}, {}, {}, {}, []
     lstats, links = {}, {}
     ran_std, loaded = set(), set()
     for e in events:
@@ -723,8 +828,8 @@ def trace(events, unit, started, log=None):
                     untraced.append(f"{p} changed while the unit ran")
             else:
                 {"o": files, "l": dirs}[t][p] = None
-        elif t == "e":
-            env.add(e[1])                # PIPELINE_ variables too (note 114 review 2 B4)
+        elif t == "e":                   # the value the unit read, when it read it; PIPELINE_ variables too
+            env.setdefault(e[1], e[2])   # (note 114 review 2 B4); a later read follows from the unit's own writes
         elif t == "i":
             imports.setdefault(e[1], e[2])
         elif t == "x":
@@ -749,7 +854,7 @@ def trace(events, unit, started, log=None):
     pos = any(tok in s for s in srcs.values() for tok in POS_TOKENS) \
         or any(any(m in f for m in POS_STDLIB) for f, _ in ran_std)
     full = any(tok in s for s in srcs.values() for tok in CODE_TOKENS)
-    out = {"rule": RULE, "unit": unit, "python": sys.version, "format": _format(), "startup": startup(),
+    out = {"rule": RULE, "unit": unit, "python": sys.version, "format": _format(), "startup": start,
            "docs": docs, "pos": pos,
            "full": full,
            "code": {}, "files": {}, "read_dirs": {}, "dirs": {}, "stats": {}, "lstats": {}, "links": {},
@@ -767,6 +872,7 @@ def trace(events, unit, started, log=None):
                 used[name] = defs[name]
         out["code"][rel(f)] = {"module": mod, "defs": dict(sorted(used.items()))}
     # a directory whose every file was read is recorded as one digest of their contents, by name
+    every_file = list(files)             # each one bracketed below, those folded into a directory too
     by_dir = {}
     for f in files:
         by_dir.setdefault(os.path.dirname(f), set()).add(os.path.basename(f))
@@ -786,7 +892,7 @@ def trace(events, unit, started, log=None):
     for p in sorted(links):
         out["links"][rel(p)] = links[p]          # the target readlink returned
     for k in sorted(env):
-        out["env"][k] = env_value(k)
+        out["env"][k] = env[k]
     paths = []
     for n, path in sorted(imports.items()):
         if "." in n:                     # a submodule is found along its package's __path__
@@ -809,12 +915,26 @@ def trace(events, unit, started, log=None):
     # a file's removal changes an entry of its directory, which moves that directory's ctime; a stat'ed
     # path's kind is kept as the unit saw it
     parents = {os.path.dirname(absolute(p)) for p, v in out["files"].items() if v is None}
-    for p in [*code, *files, *(absolute(d) for d in out["read_dirs"]), *dirs, *parents]:
+    # a link on the way to a path is replaced, never changed in place, so a new ctime of the link itself
+    # shows a link retargeted during the run (the stat above follows it to its target)
+    for p in [*code, *every_file, *files, *(absolute(d) for d in out["read_dirs"]), *dirs, *parents]:
         try:
             if os.stat(p).st_ctime_ns >= started:
                 return None, f"{rel(p)} changed while the unit ran"
         except OSError:
             pass
+        q = os.path.abspath(p)
+        while True:
+            try:
+                st = os.lstat(q)
+                if S.S_ISLNK(st.st_mode) and st.st_ctime_ns >= started:
+                    return None, f"{rel(q)}, a link on the way to {rel(p)}, changed while the unit ran"
+            except OSError:
+                pass
+            up = os.path.dirname(q)
+            if up == q:
+                break
+            q = up
     return out, None
 
 
@@ -842,6 +962,7 @@ def _unit_main(spec_file):
     # makes forkserver the default on Linux; note 114 review 2 B3)
     import multiprocessing
     multiprocessing.set_start_method("fork", force=True)
+    start = startup()                    # as the interpreter started, before the unit can change the environment
     w = Watch()
     w.start()
     import site
@@ -876,7 +997,7 @@ def _unit_main(spec_file):
         why = "a declared input changed during the run"
     tr = None
     if why is None:
-        tr, why = trace(events, unit, started, log)
+        tr, why = trace(events, unit, started, log, start)
     tp = trace_path(spec["out"])
     if tp.exists():
         tp.unlink()                      # first: a record written without a trace is never kept

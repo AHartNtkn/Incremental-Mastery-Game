@@ -1,6 +1,6 @@
 # 114. Keeping a unit's result while what it used is unchanged
 
-**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 7 failed (theory reviews 1 to 14, pipeline reviews 28 to 34), fixed in round 8; round 5 removed the carve-outs, round 6 records module searches at the file system rather than at an entry point, round 7 compares a link's kind and target by the call that read them, and round 8 records each listed entry's own and followed kind; awaiting review round 8. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; every file of code outside the repository, the standard library included, by content; the interpreter's binary; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 8 failed (theory reviews 1 to 16, pipeline reviews 28 to 36), fixed in round 9; round 5 removed the carve-outs, round 6 records module searches at the file system rather than at an entry point, round 7 compares a link's kind and target by the call that read them, round 8 records each listed entry's own and followed kind, and round 9 records every item as the unit read it (at the read, or bracketed by ctime from the unit's start); awaiting review round 9. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; every file of code outside the repository, the standard library included, by content; the interpreter's binary; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-12-01. Claude's research. Procedure only. From Anthony's question
 of 2026-12-01 03:21 UTC: "Was the full five-hour recheck actually
@@ -169,11 +169,15 @@ The **trace** of a run records the following:
   that the process holds (`sys.modules`, including those imported before
   the watch started), standard library included, by content.
 - *dirs*, *stats*, *env* and *imports*:
-  - each directory listed and its listing: every entry's name, its
-    own kind (link, directory, file, other) and its followed kind
-    (directory, file, other, missing for a broken link). Those are all
-    a `DirEntry` can answer from the listing (`is_symlink`, `is_dir`,
-    `is_file`, with or without following), with no stat the watch sees;
+  - each directory listed and its listing: every entry's name and its
+    own kind (link, directory, file, other), which the listing itself
+    gives;
+  - each answer a listed entry gave about a kind (`is_symlink`,
+    `is_dir`, `is_file`, `is_junction`, `stat`, with or without
+    following), recorded when the unit asked it: an own-kind answer as
+    an `lstat` of the entry's path, a followed one as a `stat` (missing
+    for a broken link). A link's target may lie outside the listed
+    folder, so its kind is not fixed by the folder;
   - each path stat'ed and the kind it had (file, directory, missing),
     by the call that made it: a `stat` follows links, an `lstat` (or a
     `stat` with `follow_symlinks=False`) sees the path itself, a link
@@ -181,7 +185,8 @@ The **trace** of a run records the following:
   - each link read and the target `readlink` returned, which
     `os.path.realpath` and `Path.resolve()` read for every link on a
     path;
-  - each environment variable read and its value;
+  - each environment variable read and the value it had at that read
+    (missing when unset);
   - each import with the file it resolved to along its search path. An
     import resolved outside the repository is also kept by its file's
     content, since an extension module runs no Python code. These are
@@ -203,13 +208,37 @@ The **trace** of a run records the following:
     executable and the shared `libpython` it loads, which hold the
     frozen and built-in modules);
   - the unit's module, function, arguments and working directory;
-  - the start-up environment: the interpreter, and every `PYTHON*`,
+  - the start-up environment, taken as the unit's interpreter starts,
+    before any step can change it: the interpreter, and every `PYTHON*`,
     `LANG`, `LANGUAGE` and `LC_*` variable the interpreter reads before
     any step runs (optimisation and asserts, UTF-8 mode, the hash seed,
     the locale's default text encoding);
   - the hash of the helper's own code (`resume.py`, by AST), which
     fixes how the run was watched, sorted and stored;
   - the hash of the record the run wrote.
+
+**When each item is recorded.** No item may describe the state after
+the unit read it. Each one is either taken at the read, or taken after
+the run and bracketed back to the unit's start by a ctime, which no
+writer can set back:
+- *at the read*: each stat, `lstat` and `readlink` (the value the call
+  returned); each answer a listed entry gave; each finder search's
+  candidates; each environment variable; the start-up environment (at
+  the interpreter's start);
+- *after the run, bracketed*: each file's content, each module's code,
+  and each fully read folder's digest. Each file has its own ctime
+  bracket, those folded into a folder included, since a write in place
+  leaves the folder's ctime alone. Each listing's names and own kinds
+  are bracketed by the folder's ctime, which any change to them moves.
+  Each link on the way to any of these paths is bracketed by its own
+  ctime: a link is replaced, never changed in place, and the check
+  after the run otherwise follows the link as it is then;
+- *fixed by the request*: the unit's module, function, arguments and
+  working directory, the Python version and the helper's code.
+
+The import resolutions recomputed after the run are an extra condition
+on top of the candidates recorded at the search. They can only make a
+unit recompute.
 
 **Hypotheses.**
 - **H1.** The unit is deterministic: no read of the clock, no unseeded
@@ -354,9 +383,10 @@ each unit through `procedure/resume.py`.
   - the run is outside the pipeline;
   - a declared input's stat moved since the run started (note 93 R1,
     pipeline reviews 18 and 19);
-  - a traced file, a fully read directory or a listed directory has a
-    ctime after the unit started, or the directory of a file that was
-    read and is now missing does;
+  - a traced file (each file of a fully read directory included), a
+    fully read directory, a listed directory, or a link on the way to
+    any of them has a ctime after the unit started, or the directory of
+    a file that was read and is now missing does;
   - a path's kind changed between two stats;
   - the unit started a process (exec, spawn, `fork_exec`), used a
     socket, called `ctypes.dlopen`, read the whole environment, or used
@@ -597,3 +627,15 @@ one editorial item.
 
 The test (a listed file becoming a broken link, a listed folder becoming
 a link to a folder) fails on round 7's helper and passes now.
+
+## 14. Round 8
+
+Round 8 failed on theory review 16 and pipeline review 36:
+
+| Finding | Closed by |
+|---|---|
+| A listed link's target outside the listed folder changed kind during the run, and the listing hashed after the run recorded the new kind | review 16 K1, pipeline review 36: an entry's answers are recorded when the unit asks them (§3), so the record cannot postdate the read. Probe R8-1 now recomputes the unit |
+| The same "record at the read" property for every item | audited (§3, "When each item is recorded"). It found and fixed three more ways a record could postdate the read. An environment variable was hashed after the run, after the unit may have set it. The start-up environment was taken after the run. A file folded into a fully read folder lost its own ctime bracket, which a write in place escapes. One more gap was a link on the way to a traced path retargeted during the run. Each has a test that fails on round 8's helper |
+
+The K1 test, the environment test, the fully read folder test and the
+link retarget test each fail on round 8's helper and pass now.

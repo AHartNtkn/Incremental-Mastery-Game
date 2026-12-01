@@ -933,6 +933,78 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(self.computed(), ["0", "1", "2"])
         self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["l"], ["sub"])
 
+    def test_what_a_listed_link_answers_is_recorded_when_the_unit_asks(self):
+        """pipeline review 36 K1, theory review 16: a listed link's target lies outside the listed folder.
+        Its kind is recorded when the unit asks, so a change during the run cannot be recorded instead."""
+        import os
+        self.traced()
+        (self.base / "d").mkdir()
+        (self.base / "x").write_text("x")
+        os.symlink("../x", self.base / "d" / "l")
+        self.edit("tools/make.py", "    return {'i': i,",
+                  "    seen = [(e.name, e.is_file()) for e in os.scandir('d')]\n"
+                  "    if os.environ.get('TOY_FLIP'):\n"
+                  "        try:\n            os.unlink('x'); os.mkdir('x')\n"
+                  "        except OSError:\n            pass\n"
+                  "    return {'seen': seen, 'i': i,")
+        self.run_traced()
+        self.computed()
+        self.run_traced(TOY_FLIP="1")            # unit 0 reads x as a file, then makes it a folder
+        self.computed()
+        self.run_traced(TOY_FLIP="1")
+        self.computed()
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["seen"], [["l", False]])
+
+    def test_a_link_retargeted_while_the_unit_runs_is_not_kept(self):
+        """note 114 round 9: a file read through a link is checked after the run through the link as it
+        is then; a link replaced during the run (to an older file) has a new ctime of its own."""
+        import os
+        self.traced()
+        for d, v in (("a", "A"), ("b", "B")):
+            (self.base / d).mkdir()
+            (self.base / d / "v.txt").write_text(v)
+        os.symlink("a", self.base / "cfg")
+        self.edit("tools/make.py", "    return {'i': i,",
+                  "    v = open('cfg/v.txt').read()\n"
+                  "    if i == 0:\n"
+                  "        os.unlink('cfg'); os.symlink('b', 'cfg')\n"
+                  "    return {'v': v, 'i': i,")
+        self.run_traced()                        # unit 0 reads A, then points cfg at b (no read recorded)
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["v"], "A")
+        self.computed()
+        self.run_traced()
+        self.assertIn("0", self.computed())
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["v"], "B")
+
+    def test_a_file_of_a_fully_read_folder_changed_while_the_unit_runs_is_not_kept(self):
+        """note 114 round 9: a folder whose every file was read is recorded as one digest after the run;
+        each of its files is bracketed by its own ctime, since a write in place leaves the folder's alone."""
+        self.traced()
+        (self.base / "t").mkdir()
+        (self.base / "t" / "a.txt").write_text("1")
+        (self.base / "t" / "b.txt").write_text("1")
+        self.edit("tools/make.py", "    return {'i': i,",
+                  "    v = [open(f't/{n}').read() for n in ('a.txt', 'b.txt')]\n"
+                  "    if i == 0:\n        open('t/a.txt', 'w').write('2')\n"
+                  "    return {'v': v, 'i': i,")
+        self.run_traced()                        # unit 0 reads 1, then writes 2 (no read recorded)
+        self.computed()
+        self.run_traced()
+        self.assertIn("0", self.computed())
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["v"], ["2", "1"])
+
+    def test_an_environment_variable_is_recorded_as_the_unit_read_it(self):
+        """note 114 round 9: a variable's value is recorded at the read, not after the run, when the unit
+        may have changed it."""
+        self.traced()
+        self.edit("tools/make.py", "    return {'i': i,",
+                  "    v = os.environ.get('TOY_V')\n    os.environ['TOY_V'] = 'set'\n    return {'v': v, 'i': i,")
+        self.run_traced()
+        self.computed()
+        self.run_traced(TOY_V="set")
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["v"], "set")
+
     def test_a_trace_written_by_another_version_of_the_helper_is_not_held(self):
         """note 114 round 4: a watcher that changed may record more than the one that wrote the trace."""
         self.traced()
