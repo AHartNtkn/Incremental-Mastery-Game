@@ -425,7 +425,8 @@ def holds(tr, unit):
 
 
 TRACER = ["strace", "-ff", "-qq", "--seccomp-bpf", "-y", "-xx", "-s", "65535",
-          "-e", "trace=%file,getdents,getdents64,fchdir,socket,connect,bind,io_uring_setup"]
+          "-e", "trace=%file,getdents,getdents64,fchdir,socket,connect,bind,io_uring_setup,"
+                "pidfd_open,pidfd_getfd,process_vm_readv,ptrace,open_by_handle_at"]
 
 
 def compute(out, fn, *args, unstamped_if=None):
@@ -608,9 +609,14 @@ def syscalls(calls, cwd, work):
                     make(p)                               # a file the unit made: it reads only its own writes
                 elif writes and p not in got["created"] and p not in DEVICES:
                     got["writes"].setdefault(p, "create" if "O_CREAT" in flags else "open")
-                if ok and not ("O_WRONLY" in flags):
+                if ok:
                     fresh[t.group(1)] = True              # its first listing starts one
-                    if "O_DIRECTORY" not in flags:
+                    # a descriptor answers what its file holds (its size through lseek or fstat, its bytes
+                    # through read or mmap), and those calls are not traced: so every open of a file is a
+                    # read of it, hashed and bracketed, unless the file is the unit's own (an exclusive
+                    # create) or emptied by the open (O_TRUNC on a write-only open). A unit's own write then
+                    # moves the ctime and leaves it untraced (note 114 reviews 21 B1, 22 N1)
+                    if "O_DIRECTORY" not in flags and not ("O_WRONLY" in flags and "O_TRUNC" in flags):
                         got["opens"][p] = got["opens"].get(p, 0) + 1
                 elif not ok:
                     note("stats", p, "missing")       # a failed open: the path is not a readable file

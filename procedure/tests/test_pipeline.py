@@ -13,6 +13,11 @@ def sh(cwd, *cmd, ok=True):
     return r
 
 
+# the tool's main loop logs each unit it computes, outside the unit: a unit that appended to a shared log
+# would read the log's size through its descriptor (note 114 reviews 21 B1, 22 N1), so it is never kept
+LOGGED = "open('computed.log', 'a').write(f'{i}\\n'); resume.compute(out, unit, i)\n"
+
+
 class PipelineTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -405,7 +410,6 @@ class PipelineTest(unittest.TestCase):
 
     RESUMABLE = ("import os, pathlib, sys, time\nsys.path.insert(0, '../../../procedure')\nimport resume\n"
                  "def unit(i):\n"
-                 "    with open('computed.log', 'a') as f: f.write(f'{i}\\n')\n"
                  "    src = pathlib.Path('src.txt')\n"
                  "    if i == 1 and os.path.exists('flip'):\n"
                  "        old = src.read_text(); src.write_text('9\\n'); v = int(src.read_text()); time.sleep(0.01); src.write_text(old)\n"
@@ -415,7 +419,7 @@ class PipelineTest(unittest.TestCase):
                  "if __name__ == '__main__':\n"
                  "    for i in range(int(pathlib.Path('src.txt').read_text())):\n"
                  "        out = pathlib.Path(f'out/{i}.json')\n"
-                 "        if not resume.kept(out, unit, i):\n            resume.compute(out, unit, i)\n")
+                 "        if not resume.kept(out, unit, i):\n            " + LOGGED)
 
     def resumable(self):
         (self.base / "tools" / "make.py").write_text(self.RESUMABLE)
@@ -439,7 +443,7 @@ class PipelineTest(unittest.TestCase):
         r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
         self.assertNotIn("so it is stale", r.stdout)
         self.assertNotIn("toy/make: stale", self.verify().stdout)
-        self.assertEqual((self.base / "computed.log").read_text().split(), ["0", "1", "2", "1", "2"])
+        self.assertEqual(self.log(), ["0", "1", "2", "1", "2"])
         self.assertEqual(self.values(), [3, 3, 3])
 
     def test_a_cut_off_run_keeps_no_unit_that_read_a_changed_input(self):
@@ -450,7 +454,7 @@ class PipelineTest(unittest.TestCase):
         self.assertNotEqual(sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make", ok=False).returncode, 0)
         (self.base / "flip").unlink(); (self.base / "crash").unlink()
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
-        self.assertEqual((self.base / "computed.log").read_text().split(), ["0", "1", "2", "1", "2"])
+        self.assertEqual(self.log(), ["0", "1", "2", "1", "2"])
         self.assertEqual(self.values(), [3, 3, 3])
         self.assertNotIn("toy/make: stale", self.verify().stdout)
 
@@ -463,15 +467,14 @@ class PipelineTest(unittest.TestCase):
         (self.base / "flip").unlink()
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make", ok=False)
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make", ok=False)
-        self.assertEqual((self.base / "computed.log").read_text().split(), ["0", "1", "2", "1", "2", "2"])
+        self.assertEqual(self.log(), ["0", "1", "2", "1", "2", "2"])
         (self.base / "crash").unlink()
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
-        self.assertEqual((self.base / "computed.log").read_text().split()[6:], ["2"])
+        self.assertEqual(self.log()[6:], ["2"])
         self.assertEqual(self.values(), [3, 3, 3])
 
     GLOBBED = ("import os, pathlib, sys, time\nsys.path.insert(0, '../../../procedure')\nimport resume\n"
                "def unit(i):\n"
-               "    with open('computed.log', 'a') as f: f.write(f'{i}\\n')\n"
                "    if i == 1 and os.path.exists('flip'):\n"
                "        pathlib.Path('in/b.txt').write_text('b'); seen = len(list(pathlib.Path('in').glob('*.txt')))\n"
                "        time.sleep(0.01); pathlib.Path('in/b.txt').unlink()\n"
@@ -481,7 +484,7 @@ class PipelineTest(unittest.TestCase):
                "if __name__ == '__main__':\n"
                "    for i in range(3):\n"
                "        out = pathlib.Path(f'out/{i}.json')\n"
-               "        if not resume.kept(out, unit, i):\n            resume.compute(out, unit, i)\n")
+               "        if not resume.kept(out, unit, i):\n            " + LOGGED)
 
     def globbed(self):
         (self.base / "in").mkdir()
@@ -503,7 +506,7 @@ class PipelineTest(unittest.TestCase):
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make", ok=False)
         (self.base / "flip").unlink(); (self.base / "crash").unlink()
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
-        self.assertEqual((self.base / "computed.log").read_text().split(), ["0", "1", "2", "1", "2"])
+        self.assertEqual(self.log(), ["0", "1", "2", "1", "2"])
         self.assertEqual(self.seen(), [1, 1, 1])
         for p in (self.base / "out").glob("*.json"):
             p.unlink()
@@ -532,13 +535,12 @@ class PipelineTest(unittest.TestCase):
         (self.base / "tools" / "make.py").write_text(
             "import os, pathlib, sys\nsys.path.insert(0, '../../../procedure')\nimport resume\n"
             "def unit(i):\n"
-            "    with open('computed.log', 'a') as f: f.write(f'{i}\\n')\n"
             "    if i == 2 and os.path.exists('crash'):\n        sys.exit(9)\n"
             "    return {'i': i, 'sq': i * i, 'n': int(pathlib.Path('src.txt').read_text())}\n"
             "if __name__ == '__main__':\n"
             "    for i in range(int(pathlib.Path('src.txt').read_text())):\n"
             "        out = pathlib.Path(f'out/{i}.json')\n"
-            "        if not resume.kept(out, unit, i):\n            resume.compute(out, unit, i)\n")
+            "        if not resume.kept(out, unit, i):\n            " + LOGGED)
         spec = json.loads((self.base / "pipeline.json").read_text())
         spec["stages"][0]["outputs"] = ["out/*.json"]
         (self.base / "pipeline.json").write_text(json.dumps(spec))
@@ -548,10 +550,10 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(sorted(p.name for p in (self.base / "out").glob("*.json")), ["0.json", "1.json"])
         (self.base / "crash").unlink()
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
-        self.assertEqual((self.base / "computed.log").read_text().split(), ["0", "1", "2", "2"])   # 0 and 1 kept
+        self.assertEqual(self.log(), ["0", "1", "2", "2"])   # 0 and 1 kept
         (self.base / "src.txt").write_text("4\n")
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
-        self.assertEqual((self.base / "computed.log").read_text().split()[4:], ["0", "1", "2", "3"])
+        self.assertEqual(self.log()[4:], ["0", "1", "2", "3"])
         # outside the pipeline nothing is kept and nothing traced
         env_free = sh(self.t, sys.executable, "-c", "import sys; sys.path.insert(0, 'procedure'); import resume; "
                       "print(resume.kept('content/toy/procedure/out/0.json', print, 0))")
@@ -566,14 +568,13 @@ class PipelineTest(unittest.TestCase):
     TRACED = ("import os, pathlib, sys, multiprocessing as mp\nsys.path.insert(0, '../../../procedure')\nimport resume, lib\n"
               "def work(i):\n    return lib.even(i) if i % 2 == 0 else lib.odd(i)\n"
               "def unit(i):\n"
-              "    with open('computed.log', 'a') as f: f.write(f'{i}\\n')\n"
               "    with mp.Pool(2) as pool:\n        v = pool.map(work, [i])[0]\n"
               "    return {'i': i, 'v': v, 'k': os.environ.get('TOY_K')}\n"
               "if __name__ == '__main__':\n"
               "    for i in range(3):\n"
               "        out = pathlib.Path(f'out/{i}.json')\n"
               "        if resume.kept(out, unit, i):\n            print(i, 'kept')\n"
-              "        else:\n            resume.compute(out, unit, i)\n")
+              "        else:\n            " + LOGGED)
 
     def traced(self):
         (self.base / "tools" / "lib.py").write_text(self.LIB)
@@ -593,10 +594,14 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         return r
 
+    def log(self, where="computed.log"):
+        """The units computed, in the order they were."""
+        p = self.base / where
+        return p.read_text().split() if p.exists() else []
+
     def computed(self):
-        p = self.base / "computed.log"
-        out = p.read_text().split() if p.exists() else []
-        p.unlink(missing_ok=True)
+        out = self.log()
+        (self.base / "computed.log").unlink(missing_ok=True)
         return out
 
     def edit(self, rel, old, new):
@@ -691,8 +696,7 @@ class PipelineTest(unittest.TestCase):
         self.run_traced()
         self.computed()
         self.run_traced(TOY_DIR="sub")
-        log = self.base / "sub" / "computed.log"
-        self.assertEqual(log.read_text().split(), ["0", "1", "2"])
+        self.assertEqual(self.log("sub/computed.log"), ["0", "1", "2"])
 
     def test_a_spawned_pool_is_never_kept(self):
         """pipeline review 28 F3: spawn starts its workers unwatched, so the unit is written untraced."""
@@ -1097,6 +1101,24 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(self.computed(), ["1"])
         self.assertFalse(json.loads((self.base / "out" / "1.json").read_text())["first"])
         os.rmdir(self.base / "m1")
+
+    def test_a_file_opened_for_appending_is_read(self):
+        """note 114 reviews 21 B1 and 22 N1: an append open's descriptor answers the file's size (Python's
+        append mode seeks to the end), through calls the tracer does not show. The open is a read of the
+        file, hashed and bracketed, so a file grown by another writer recomputes the unit."""
+        self.traced()
+        (self.base / "grow").write_text("abc")
+        self.edit("tools/make.py", "    return {'i': i,",
+                  "    with open('grow', 'a') as f:\n        size = f.tell()\n"
+                  "    return {'size': size, 'i': i,")
+        self.run_traced()
+        self.computed()
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+        (self.base / "grow").write_text("abcdefghij")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["size"], 10)
 
     def test_a_trace_written_by_another_version_of_the_helper_is_not_held(self):
         """note 114 round 4: a watcher that changed may record more than the one that wrote the trace."""

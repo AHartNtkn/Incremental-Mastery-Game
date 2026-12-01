@@ -4397,3 +4397,19 @@ The coordinator's instruction for round 11 is the default-deny principle through
 **Governs:** interfaces stage; item compiler; gates stage gate B
 
 **Licenses:** `interfaces/src/engine/bindings.ts`, `interfaces/src/engine/bindings.test.ts`, `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/scripts/check_bindings.ts`
+
+## 2026-12-01. Note 114 round 12: every open of a file is a read of it
+
+**Who:** Claude (research, note 114), on theory reviews 21 and 22
+
+**What.** Note 114 round 12 treats every open of a file as a read of it.
+- **Opens.** A file opened for writing without truncation is recorded in *files*, hashed and bracketed by ctime, like a read. The exceptions are a file the unit made (an exclusive create) and a write-only open that truncates. A unit that writes such a file moves its ctime and is untraced.
+- **Descriptor calls.** The tracer does not show calls on a descriptor (`read`, `pread`, `lseek`, `fstat`, `mmap`). H2 now states why each is safe, by where its descriptor came from. The calls that take a descriptor or memory from another process (`pidfd_open`, `pidfd_getfd`, `process_vm_readv`, `ptrace`) and `open_by_handle_at` are added to the tracer and make the unit untraced.
+- **The claim.** §16's "default deny throughout" is narrowed to the calls the tracer shows.
+- **Tests.** The toy tools in `test_pipeline.py` log each computed unit from their main loop, outside the unit. An append to a shared log inside the unit is a read of the log's size, so no unit could be kept.
+
+**Why.** Round 11 failed on theory reviews 21 (B1) and 22 (N1). A unit returned `open(f, 'a').tell()`, which is the file's size, read through the descriptor by an `lseek` the tracer does not show. It was kept after the file grew, because the open was recorded only as writable. The coordinator's instruction: record such a file by content and bracket it, or leave the unit untraced; trace the descriptor calls or justify in H2 why each is safe; and narrow §16's claim. One new test reproduces the probe. It fails on round 11's helper and passes now.
+
+**Governs:** procedure/resume.py
+
+**Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`
