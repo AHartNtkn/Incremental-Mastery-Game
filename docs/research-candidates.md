@@ -34,7 +34,7 @@ how much of the game it fixes) times how tractable it is.
 | 2 | Scheduling under a misspecified memory law | FSRS-4.5 default weights, fitted to Anki flashcards | to build |
 | 3 | The objective where some lesson does not fit | δ = 1/180, and a Math Academy-style continuation outside the certified regimes | to build |
 | 4 | Credit assignment from a composite item | the blame rule, a stand-in for note 25 C7's joint update | to build |
-| 5 | Undo, retries and the move cap as test design | no undo (interim U3), three tries a site (note 68) | to build |
+| 5 | Undo, retries and the move cap as test design | free undo (U0, status quo, excluded), three tries a site (note 68) | to build |
 | 6 | Pacing guarantees that cannot be gamed | frequency metrics of notes 11 to 13 | to build |
 | 7 | Error of the planner's computational limits | 7 candidates, 10-day 8-sample rollouts, uncertified leaf grid | to build |
 | 8 | The price of the hard wall-clock guarantee | every task charged at its worst case U | to build |
@@ -137,9 +137,14 @@ this rule. It is a stand-in by the README's own words.
 
 ## 5. Undo, retries and the move cap as test design
 
-**Where.** Decision 2026-11-30 "Interim item bounds while note 110 is
-open": no undo in lessons and tests is "U3, one member of 110 4d's unranked
-class, placed without a source". Note 68: three tries at each commit site.
+**Where.** In lessons and tests the status quo runs, excluded: free undo
+(U0), the cap checked at submission, Done retried with no act between, and
+stubs with no budget (decision 2026-12-01 "Interim item bounds withdrawn:
+the status quo runs (note 105 R8)", which withdrew the 2026-11-30 interim
+U3; note 110 round 15). It runs until the undo decision for lessons and
+tests (draft `undo-lessons-tests`) lands, and `durations.py` refuses every
+item until then. Once note 110 passes, the guide takes U3. Note 68: three
+tries at each commit site.
 
 **Why it is unranked now** (note 110 4d). The class of encoding laws that
 note 110 compares over is note 42 Q2's, and it lets encoding depend on the
@@ -167,8 +172,9 @@ standard duration, under a slip and guess model with sourced s and g
 (rule 11's e = 1 − s − g). Which undo and retry rules maximise it under the
 hard time bound (note 44 item 4)? Does undo lose information about slips?
 
-**Why it matters.** It turns three interims (undo in lessons, undo in
-tests, the per-site cap) into derived rules.
+**Why it matters.** It would turn the excluded status quo (undo in lessons
+and tests) and the per-site cap into derived rules, and let `durations.py`
+price items again.
 
 ## 6. Pacing guarantees that cannot be gamed
 
