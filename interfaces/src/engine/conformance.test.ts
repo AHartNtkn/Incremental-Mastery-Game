@@ -30,7 +30,7 @@ const bank: Record<string, BankProblem> = { p2: { id: "p2", family: "add2", give
   step("s1", "base.add_digits", ["given:a1", "given:b1"], 4), step("s2", "u.write_ones", ["step:s1"], 4),
   step("s3", "base.add_digits", ["given:a10", "given:b10"], 3), step("s4", "u.compose", ["step:s3", "step:s2"], 34)] }] } };
 
-describe("G10 trace conformance", () => {
+describe("G10 solvability", () => {
   it("passes when the interface poses exactly the stored worked solution", () => {
     const r = g10Conformance(item, enumerateRoutes(good, item), bank);
     expect(r.findings).toEqual([]);

@@ -1,15 +1,14 @@
-// G10: trace conformance (note 15 §7.16 rules 5, 8, 10, 11; brainstorm 08 §4).
+// G10: solvability (P §7.16 rules 5, 8, 10; decision 2026-12-01 "Items are playgrounds, not replays of
+// one stored method", rule 7; brainstorm 08 §4).
 //
-// The interface is derived from the stored worked solutions, never the
-// reverse. For an item and its bank problem's traces (one per admitted
-// method), every admitted route the enumerator found must be some trace's
-// steps in an order the trace allows, one commit per step: same production
-// (the commit's unit), same result, and the commits it consumes are the
-// commits matched to the step's step-inputs. A call step matches one commit
-// in compact form or its expansion's steps in expanded form (rule 8). Trace
-// decisions match the route's decision events (rule 10). Every trace must be
-// matched by some route (rule 11). Givens and declared readings have no commit
-// (rule 9). The step check of rule 2 is procedure/check.py's; G10 assumes it.
+// The interface is derived from the stored worked solutions, never the reverse, and it accepts every other
+// valid route as well. So G10 asks only that each stored method is posed: some route the enumerator found
+// is that trace's steps in an order the trace allows, one commit per step: same production (the commit's
+// unit), same result, and the commits it consumes are the commits matched to the step's step-inputs. A call
+// step matches one commit in compact form or its expansion's steps in expanded form (rule 8). Trace
+// decisions match the route's decision events (rule 10). Givens and declared readings have no commit (rule
+// 9). A route that matches no trace is another valid derivation (the end state judged it), reported in the
+// gate's data, never a failure. The step check of rule 2 is procedure/check.py's; G10 assumes it.
 
 import type { Enumeration, RouteStep } from "./enumerate";
 import { isDecisionEvent } from "./enumerate";
@@ -102,8 +101,9 @@ export function matchRoute(route: RouteStep[], flat: Flat[]): Map<number, Flat> 
   return new Map([...assign].map(([i, id]) => [i, steps.find((x) => x.id === id)!]));
 }
 
-export function g10Conformance<S>(item: Item<S>, e: Enumeration, bank: Record<string, BankProblem>): { gate: string; item: string; pass: boolean; findings: string[] } {
+export function g10Conformance<S>(item: Item<S>, e: Enumeration, bank: Record<string, BankProblem>): { gate: string; item: string; pass: boolean; findings: string[]; data?: { unstored: number } } {
   const f: string[] = [];
+  let unstored = 0;
   const q = item.problem ? bank[item.problem] : undefined;
   if (!q) f.push(`no stored worked solution: the item names ${item.problem ? `bank problem ${item.problem}, which is not in the bank` : "no bank problem"} (note 15 §7.16 rule 1)`);
   else if (!q.traces?.length) f.push(`bank problem ${q.id} has no traces`);
@@ -116,10 +116,10 @@ export function g10Conformance<S>(item: Item<S>, e: Enumeration, bank: Record<st
       // a route realizes every trace whose steps it matches (two methods can share a step set)
       const hits = traces.filter((t) => t.flats.some((fl) => matches(r.steps!, fl)));
       for (const h of hits) matched.add(h.method);
-      if (!hits.length) f.push(`route ${i} (${r.moves.join("; ")}) matches no stored trace: a commit with no step, a step with no commit, a wrong result, or an untraced method (§7.16 rules 5, 11)`);
+      if (!hits.length) unstored++;
     });
     // a bounded search that stopped early may not reach a long method; G4 replays every method's script
-    if (e.exhausted) for (const t of traces) if (!matched.has(t.method)) f.push(`trace ${q.id}/${t.method} is matched by no admitted route: the interface does not pose this method (§7.16 rule 11)`);
+    if (e.exhausted) for (const t of traces) if (!matched.has(t.method)) f.push(`trace ${q.id}/${t.method} is matched by no admitted route: the interface does not pose this method`);
   }
-  return { gate: "G10 trace conformance", item: item.id, pass: f.length === 0, findings: f };
+  return { gate: "G10 solvability", item: item.id, pass: f.length === 0, findings: f, data: { unstored } };
 }

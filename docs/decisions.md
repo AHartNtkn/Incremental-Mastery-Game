@@ -2344,7 +2344,7 @@ Measured on 2026-12-01 (note 116 B1): 322 of grade 4's 389 compiled items have e
 **Why the reversal is right on the project's own terms.** Containment edges are "executed on every admitted route" (P §7.13); a route the item refuses is not thereby not a route of the problem, so refusing unstored methods made the DAG depend on which traces were written. Per-skill evidence is better measured by time in each component (Anthony 2026-11-24 23:21) than by matching a script, which counted a correct alternative as a wrong move. And puzzles need components that run a skill on any values (note 116 B1), which a replay cannot do.
 
 
-**Open.** How a choose or recognize unit is observed when the player's choice shows only in which component they use (research candidate). Per-unit par on a route other than the stored one: today a unit's par counts its acts on the player's own derivation.
+**Open.** How a choose or recognize unit is observed when the player's choice shows only in which component they use (research candidate). Per-unit par on a route other than the stored one: today a unit's par prices each of its standing commits (pace.ts), so a dead end left standing adds par as well as time; pricing only the answer's derivation needs the derivation in the session log.
 
 ## 2026-12-01: Answers to standing questions are protected
 

@@ -36,12 +36,13 @@ are not proposed DAG content.
    are the parent's moves plus every hole filled, recursively. So a
    problem's components are fixed by its construction and read off the log,
    with no tagging.
-5. **Lessons and tests use the same interface.** *(The refusal in this item and in §5's table is withdrawn: no mode refuses a move. Decision 2026-12-01 "Items are playgrounds, not replays of one stored method".)* They differ in feedback
-   (a lesson refuses a broken move after it is made and explains why), in
-   worked examples, and in which problems are chosen. They never differ in
-   which moves are offered or what the interface computes. That removes the
-   lesson/test mismatch note 22 found, because both modes now leave the
-   learner the same steps.
+5. **Lessons and tests use the same interface.** They differ in feedback
+   (a lesson says after a move whether it was right, and why), in worked
+   examples, and in which problems are chosen. They never differ in which
+   moves are offered or what the interface computes, and no mode refuses a
+   move (decision 2026-12-01 "Items are playgrounds, not replays of one
+   stored method"). That removes the lesson/test mismatch note 22 found,
+   because both modes leave the learner the same steps.
 6. **Scaffold by choosing problems, never by computing.** To keep a unit out
    of a problem, pick numbers or figures in which its step never arises.
    That is allowed: the step is absent, not automated.
@@ -257,9 +258,9 @@ Under the framework:
 | Moves offered | same | same |
 | What the interface computes | floor only | floor only |
 | Holes | same | same |
-| After a move breaks a rule | refused, with the reason | accepted, consequences follow |
-| After a wrong hole value | refused, with the reason | accepted |
-| Submission | names the unmet requirement; retry | pass or fail; one submission |
+| After a move breaks a rule | kept, with the reason | kept, consequences follow |
+| After a wrong hole value | kept, with the reason | kept |
+| Submission | names the unmet requirement; retry, and the third wrong submission ends the lesson for the day | pass or fail; one submission |
 | Worked examples | yes (read, then do) | no |
 
 Feedback after a committed move doesn't do the step for the player: the
@@ -308,7 +309,7 @@ this framework does.
 | Issue | Framework |
 |---|---|
 | Intersections are computed by the interface (21 §1.5, 22 T5) | Marking an intersection is a player move: choose the two curves and which crossing. Whether the existence of the crossing must also be justified is a question about the target domain D, not the interface; if D requires it, it is its own committed step. |
-| Lessons filter legal moves; tests don't (22 T5) | Same moves in both modes; lessons refuse after the move (§5). |
+| Lessons filter legal moves; tests don't (22 T5) | Same moves in both modes; no mode refuses a move (§5). |
 | Lesson previews show computed results; the number line and area show readouts | Readouts of unit results are automation and are removed. Previews show only floor work (§5). |
 | The equation prototype reduces fractions and adds numbers for the player | Holes for addition and reduction, filled through those units' home interfaces (§3). |
 | Choosing the sign after a transposition was only asked in tests | The sign is part of the transposition step in every mode. |

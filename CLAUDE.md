@@ -316,7 +316,7 @@ and `python3 procedure/pipeline.py status <subject>` walks them (rule 13).
    the build jointly; record it in `procedure/translation.json`.
 5. **Interfaces**, compiled from the traces and the translation
    (`interfaces/src/engine/compile.ts`, note 56 §4), never written by hand.
-6. **Gates**, including P, G10 trace conformance and G11 presentation
+6. **Gates**, including P, G10 solvability and G11 presentation
    (`npm run gates` in `interfaces/`).
 7. **DAG** by containment, built only by builders that take their
    units from `construct.split` and call `procedure/guard.py` first.

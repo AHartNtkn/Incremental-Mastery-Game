@@ -5,6 +5,7 @@ import type { Instrument } from "../render/ItemView";
 import type { Catalog } from "../engine/session";
 import type { Ports, Reading, Sorted } from "../engine/bindings";
 import type { Item, Role } from "../engine/types";
+import { pythonRules, type RuleSources, type Rules } from "../engine/rules";
 import { KIT } from "../kits/grade4/index";
 import data from "./items.json";
 import instances from "./instances.json";
@@ -46,6 +47,22 @@ try {
   const dir = path.join(path.dirname(url.fileURLToPath(import.meta.url)), "../../../content/grade4/procedure/instances");
   files = fs.existsSync(dir) ? Object.fromEntries(fs.readdirSync(dir).filter((n) => n.endsWith(".json")).map((n) => [n, JSON.parse(fs.readFileSync(path.join(dir, n), "utf8")) as InstFile])) : {};
 }
+// The subject's rules, run on any inputs (engine/rules.ts; decision 2026-12-01 "Items are playgrounds, not
+// replays of one stored method", rule 2): the procedure's construct.py and the subject's productions.py, the
+// same files every stored worked solution is step-checked against. Where Pyodide cannot load, an act off a
+// stored step is judged by the bounds table where it lists the act, and is otherwise unscored.
+let ruleSources: RuleSources | undefined;
+try {
+  const raw = import.meta.glob<string>(["../../../procedure/construct.py", "../../../content/grade4/procedure/productions.py"], { eager: true, query: "?raw", import: "default" });
+  ruleSources = { construct: raw["../../../procedure/construct.py"], productions: raw["../../../content/grade4/procedure/productions.py"] };
+} catch { // under node: the same files from disk
+  const fsName = "node:fs", pathName = "node:path", urlName = "node:url";
+  const fs = (await import(/* @vite-ignore */ fsName)) as typeof import("node:fs"), path = (await import(/* @vite-ignore */ pathName)) as typeof import("node:path"), url = (await import(/* @vite-ignore */ urlName)) as typeof import("node:url");
+  const root = path.join(path.dirname(url.fileURLToPath(import.meta.url)), "../../..");
+  ruleSources = { construct: fs.readFileSync(path.join(root, "procedure/construct.py"), "utf8"), productions: fs.readFileSync(path.join(root, "content/grade4/procedure/productions.py"), "utf8") };
+}
+/** The subject's rules, or undefined where Pyodide could not load. */
+export const RULES: Rules | undefined = await pythonRules(ruleSources).catch((e) => { console.warn(`the subject's rules did not load: ${(e as Error).message}`); return undefined; });
 const PROBLEMS = new Map<string, Rec["problem"]>();
 for (const f of Object.values(files)) {
   for (const x of f.seeds) PROBLEMS.set(`${f.family}@${x.seed}`, { id: `${f.family}@${x.seed}`, family: f.family, givens: x.givens, traces: x.traces });
@@ -67,7 +84,7 @@ const build = (r: Rec, one: Rec["problem"], places?: Rec["places"], written?: Re
   const writtenIn = grouped && r.chart ? () => false : written ? (at: { trace: number; id: string }) => written[at.trace]?.includes(at.id) ?? false : undefined;
   const sorts = own?.sorts ?? r.sorts;
   const c = compileItem(problem, tr, kit, { prompt: r.prompt, base: new Set(own?.base ?? r.base), roles: own?.roles ?? r.roles, place, writtenIn,
-    ports: own?.ports ?? r.ports, sortOf: (v: string) => (v in sorts ? sorts[v] : undefined), reading: INSTR.reading, table: own ? undefined : tableOf(r.bounds) });
+    ports: own?.ports ?? r.ports, sortOf: (v: string) => (v in sorts ? sorts[v] : undefined), reading: INSTR.reading, table: own ? undefined : tableOf(r.bounds), rules: RULES });
   // a state names the problem it is posed on; a group's id joins its members' ids
   CATALOGS[problem.id] = c.catalog;
   return c;

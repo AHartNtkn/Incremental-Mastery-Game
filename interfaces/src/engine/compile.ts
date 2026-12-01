@@ -599,7 +599,9 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
       if (st && st.sig in after.done && !(st.sig in b.done)) return [st.sig];
       return after.acts.length > b.acts.length ? [`act:${after.acts.length - 1}`] : [];
     },
-    key: (_s, m) => `${m.args[0]}<-${m.args[1]}`,
+    // the rule is part of the key: two rules can act on one binding with one response (test.even and
+    // test.ends_0_or_5 on one digit, both false), and they are two moves
+    key: (_s, m) => `${rule}:${m.args[0]}<-${m.args[1]}`,
     describe: (_s, m) => `${kit.typeName?.(rule) ?? rule}: ${m.args[1]}`,
     // the product the response sets, as the trace stores it (G10)
     result: (b, _a, m) => {

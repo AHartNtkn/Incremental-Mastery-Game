@@ -1408,22 +1408,28 @@ with the unit list.
    trace and is performed by the player as a commit in the interface. It
    adds no unit and no edge, and the guide may mark it non-instructional
    (decision 2026-11-24), but it is not removed from the method.
-4. **The interface is derived from the trace, not the reverse.** *(Amended 2026-12-01, decision 2026-12-01 "Items are playgrounds, not replays of one stored method"; [`docs/vision/interfaces-in-anthonys-words.md`](../docs/vision/interfaces-in-anthonys-words.md): the trace fixes which components and givens the item offers and is its intended solution; the item accepts every valid derivation, not only the trace's steps.)* Every
-   trace step is one player commit, made on the step's inputs as the
-   interface lays them out (the thing worked on is the thing the step
-   reasons about). A decision on the trace is posed as a commit. This
-   replaces §7.15 item 8: what the interface poses follows the trace.
-   How the inputs are laid out, and which gesture or field performs each
+4. **The interface is derived from the trace, not the reverse.** The
+   trace fixes which components and givens the item offers and is its
+   intended solution (decision 2026-12-01 "Items are playgrounds, not
+   replays of one stored method";
+   [`docs/vision/interfaces-in-anthonys-words.md`](../docs/vision/interfaces-in-anthonys-words.md)).
+   Every trace step can be made as one player commit, on the step's inputs
+   as the interface lays them out (the thing worked on is the thing the
+   step reasons about), and a decision on the trace is posed as a commit.
+   The item accepts every valid derivation, not only the trace's steps:
+   an act is right when its production gives its response on its actual
+   inputs. How the inputs are laid out, and which gesture performs each
    step, is §7.18 (rules 7–10).
    Compact holes stay compact in the interface, but the callee's step is
    still on the trace, so the caller's reason can state it.
-5. **Trace conformance is a gate.** *(Amended 2026-12-01, decision 2026-12-01 "Items are playgrounds, not replays of one stored method"; [`docs/vision/interfaces-in-anthonys-words.md`](../docs/vision/interfaces-in-anthonys-words.md): the gate is now solvability. The stored trace, replayed, must be a valid derivation that reaches a passing end state. Other routes are not refused; an act is graded by its production on its actual inputs.)* For each item and seed, the
-   interface's admitted routes, replayed, must be the trace's steps in an
-   order the trace allows: each commit matched to one step, with the step's
-   result as its value. A trace step with no commit, or a graded commit with
-   no trace step, fails the gate. With rule 2 this makes an answer-only
-   interface impossible unless the method truly is one step, in which case
-   the step's rule and reason are still recorded and shown.
+5. **Solvability is a gate (G10).** For each item, some route the bounded
+   search finds is each stored trace's steps in an order the trace allows:
+   each commit matched to one step, with the step's result as its value.
+   So the stored trace, replayed, is a valid derivation that reaches a
+   passing end state. Other routes are not refused. With rule 2 this makes
+   an answer-only intended solution impossible unless the method truly is
+   one step, in which case the step's rule and reason are still recorded
+   and shown.
 6. **The worked example is the trace, walked through the interface.** The
    guide's goal for a step is the step's reason; its direction is the
    step's rule applied to its inputs. There is no separate annotation to
@@ -1444,7 +1450,7 @@ settled six unclear points:
    expansion. Conformance matches the call step to one commit in the
    compact form and the expansion's steps in the expanded form. A value a
    later step uses is the result of some step, so a step folded into
-   another commit, with no commit of its own, fails conformance.
+   another commit, with no commit of its own, fails G10.
 9. **Readings are not steps.** A declared free reading (§7.12 item 8)
    makes a displayed value a step's input and has no commit. Any input
    that is not literally displayed is the result of a step, base or not,
@@ -1453,12 +1459,13 @@ settled six unclear points:
     trace is written, by §7.12 item 3 and §7.15 items 10 and 13 applied to
     the item's declared palette (and declared mask), never to a built
     interface. A gate interface that supplies or fixes a trace decision
-    fails conformance; lessons may supply decisions (§7.13 item 4).
-11. ~~**One trace per admitted method.**~~ *(Withdrawn 2026-12-01, decision 2026-12-01 "Items are playgrounds, not replays of one stored method"; [`docs/vision/interfaces-in-anthonys-words.md`](../docs/vision/interfaces-in-anthonys-words.md): an untraced valid method is accepted, never refused. The route search still finds such methods, for containment over every valid derivation and for shortcuts that skip the unit a gate certifies, which are fixed by choosing the problem, never by refusing the route.)* Every admitted route matches some
-    stored trace and every stored trace is matched by some route. A route
-    matching none fails until its method's trace is written and checked,
-    or the interface refuses it. The route search finds untraced methods,
-    shortcuts and ties; it never supplies a trace.
+    fails G10; lessons may supply decisions (§7.13 item 4).
+11. **Untraced methods are accepted.** A valid derivation that matches no
+    stored trace passes. The route search still finds such methods, for
+    containment over every valid derivation (§7.13) and for shortcuts that
+    skip the unit a gate certifies, which are fixed by choosing the
+    problem, never by refusing the route. The route search never supplies
+    a trace.
 12. **Each step applies one registered production.** A base operation
     within the base's declared bounds, or one unit. A result another
     production computes is shown as an earlier step or a call step; a
@@ -1632,14 +1639,19 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
    the position the player chose may express a computed value in the same
    production; a scale that places the mark itself performs the
    computation. 𝒯 is empty.
-9. **Random input must rarely solve an item** *(measure amended 2026-12-01, decision 2026-12-01 "Items are playgrounds, not replays of one stored method"; [`docs/vision/interfaces-in-anthonys-words.md`](../docs/vision/interfaces-in-anthonys-words.md): the chance that random play reaches a passing end state, a valid derivation of the answer; bounded by the sum over valid derivations of each one's product of a/m, which the worked solution's product approximates when it is the shortest)* (amended 2026-12-01;
-   Anthony: "how likely is randomized input actually going to solve the
-   problem? And if it has a very high likelihood, that is an issue").
-   Along the item's worked solution, each commit offers m distinct
-   responses of which a are accepted; the item's guess rate is the product
-   of a/m. A commit where every response is accepted tests nothing, and an
-   item whose guess rate is above the bound (provisionally 0.05; no source
-   fixes the number yet) fails gate G14. The remedy is always to redesign
+9. **Random input must rarely solve an item** (Anthony, 2026-12-01: "how
+   likely is randomized input actually going to solve the problem? And if
+   it has a very high likelihood, that is an issue"). An attempt passes on
+   any valid derivation of the answer (decision 2026-12-01 "Items are
+   playgrounds, not replays of one stored method";
+   [`docs/vision/interfaces-in-anthonys-words.md`](../docs/vision/interfaces-in-anthonys-words.md)),
+   so the item's guess rate is the chance that random play reaches a
+   passing end state. Each commit offers m distinct responses of which a
+   are right; the rate is bounded by the sum, over the derivations the
+   bounded route search finds, of each one's product of a/m. A commit
+   where every response is right tests nothing, and an item whose guess
+   rate is above the bound (provisionally 0.05; no source fixes the number
+   yet) fails gate G14. The remedy is always to redesign
    the drag so a guess rarely succeeds, never to switch to typed input.
    One tool for that is extra interactable pieces that are not useful for
    the problem (more tiles, cards or marks than the solution uses), so a
@@ -1732,8 +1744,9 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
 **Enforced in code.** `procedure/check.py --stage translate` checks the
 record of rule 14 (published conventions, declared media, one mode and
 template per step type). In `interfaces/src/engine/`: G14 guess rate
-(rule 9; one replay per item), G10 conformance on
-the routes the bounded search finds (§7.16 rule 5, §7.15 item 12), G11
+(rule 9, over the derivations the bounded search finds), G10 solvability
+(every stored method is posed: some route the bounded search finds is its
+trace's steps; §7.16 rule 5, §7.15 item 12), G11
 (mode and template per move, prompt length), G12 carrier binding (rule
 7a, rule 13 parts 1–2) and G13 display timing (rule 7c). G15 (gate
 columns) is withdrawn with rule 4.

@@ -1,3 +1,4 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
-export default defineConfig({ plugins: [react()], base: "./", test: { setupFiles: ["./src/yield-between-tests.ts"] } });
+import { pyodideFiles } from "./vite-pyodide";
+export default defineConfig({ plugins: [react(), pyodideFiles()], base: "./", optimizeDeps: { exclude: ["pyodide"] }, test: { setupFiles: ["./src/yield-between-tests.ts"] } });

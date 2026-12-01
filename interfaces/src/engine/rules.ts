@@ -26,11 +26,12 @@ export type RuleSources = { construct: string; productions: string };
 
 type Py = { FS: { mkdirTree(p: string): void; writeFile(p: string, s: string): void }; runPython(code: string): unknown; globals: { get(name: string): unknown } };
 
-/** Load a subject's rules into Pyodide. `indexURL` is where Pyodide's own files are served (the browser);
- *  under node it is found from the package. */
+/** Load a subject's rules into Pyodide. `indexURL` is where Pyodide's own files are served: in the browser,
+ *  pyodide/ next to the page by default (vite-pyodide.ts serves and copies them); under node, the package. */
 export async function pythonRules(src: RuleSources, opts: { indexURL?: string } = {}): Promise<Rules> {
   const { loadPyodide } = await import("pyodide");
-  const py = (await loadPyodide(opts.indexURL ? { indexURL: opts.indexURL } : {})) as unknown as Py;
+  const indexURL = opts.indexURL ?? (isNode() ? await packageDir() : new URL("pyodide/", document.baseURI).href);
+  const py = (await loadPyodide(indexURL ? { indexURL } : {})) as unknown as Py;
   py.FS.mkdirTree("/rules/subject");
   py.FS.writeFile("/rules/construct.py", src.construct);
   py.FS.writeFile("/rules/subject/productions.py", src.productions);
@@ -57,3 +58,13 @@ export async function pythonRules(src: RuleSources, opts: { indexURL?: string } 
     },
   };
 }
+
+/** Under node, the pyodide package's own folder (its inference fails when a bundler such as Vitest moves it). */
+async function packageDir(): Promise<string> {
+  const moduleName = "node:module", pathName = "node:path";
+  const { createRequire } = (await import(/* @vite-ignore */ moduleName)) as typeof import("node:module");
+  const path = (await import(/* @vite-ignore */ pathName)) as typeof import("node:path");
+  return path.dirname(createRequire(import.meta.url).resolve("pyodide/package.json")) + path.sep;
+}
+
+const isNode = () => typeof process !== "undefined" && !!(process as { versions?: { node?: string } }).versions?.node;

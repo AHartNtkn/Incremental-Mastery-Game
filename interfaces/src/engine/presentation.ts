@@ -11,11 +11,14 @@
 //                           checker or an oracle.
 //   G14 guess rate          the chance that random input solves the item (Anthony, 2026-12-01: "how
 //                           likely is randomized input actually going to solve the problem? And if it
-//                           has a very high likelihood, that is an issue"). Along the item's script,
-//                           each commit offers m distinct responses of which a are accepted; the item's
-//                           guess rate is the product of a/m. A commit where every response is
-//                           accepted, or an item above the bound, fails: the drag must be redesigned
-//                           (never switched to typed input). One replay per item.
+//                           has a very high likelihood, that is an issue"). An attempt passes on any
+//                           valid derivation (decision 2026-12-01 "Items are playgrounds, not replays
+//                           of one stored method", rule 8), so random play passes with at most the sum,
+//                           over the derivations the route search finds, of each one's product of a/m,
+//                           where each commit offers m distinct responses of which a are right. The
+//                           search keys reorderings of one derivation as one route. With no search, the
+//                           script alone. A commit where every response is right, or an item above the
+//                           bound, fails: the drag must be redesigned (never switched to typed input).
 //   (G15 gate columns was withdrawn 2026-12-01 with §7.18 rule 4.)
 //   G16 parameter support   rule 12: the item replays at every instance of the posed pool with a
 //                           success found by the bounded route search.
@@ -193,22 +196,28 @@ export function contextCounts<S>(sp: MoveSpec<S>, s: S, m: Move): { m: number; a
  * the pass rule's tolerance for lucky passes is derived). */
 export const MAX_GUESS = 0.05;
 
-/** G14: the chance that uniform random responses along the item's script solve it (see the header). */
-export function g14GuessRate<S>(cat: Catalog<S>, item: Item<S>, maxGuess = MAX_GUESS): GateResult {
+/** G14: a bound on the chance that uniform random responses reach a passing end state (see the header). */
+export function g14GuessRate<S>(cat: Catalog<S>, item: Item<S>, maxGuess = MAX_GUESS, e?: Enumeration): GateResult {
   const G = "G14 guess rate";
   const f: string[] = [];
-  let s = item.givens(0), g = 1;
   const script = scriptOf(item, 0);
   if (!script.length) return ok(G, ["the item has no script to replay"], item.id);
-  for (const [i, st] of script.entries()) {
-    const sp = cat.spec(st.move.kind);
-    const { m, a } = contextCounts(sp, s, st.move);
-    if (m > 0 && a >= m) f.push(`step ${i} (${st.move.kind}): all ${m} responses are accepted, so it tests nothing`);
-    if (m > 0) g *= a / m;
-    s = sp.apply(s, st.move).state;
+  const derivations = e?.routes.length && e.routes.every((r) => r.moveList) ? e.routes.map((r) => r.moveList!) : [script.map((st) => st.move)];
+  let g = 0;
+  for (const moves of derivations) {
+    let s = item.givens(0), p = 1;
+    for (const [i, mv] of moves.entries()) {
+      const sp = cat.spec(mv.kind);
+      const { m, a } = contextCounts(sp, s, mv);
+      if (m > 0 && a >= m) f.push(`step ${i} (${mv.kind}): all ${m} responses are right, so it tests nothing`);
+      if (m > 0) p *= a / m;
+      s = sp.apply(s, mv).state;
+    }
+    g += p;
   }
-  if (g > maxGuess) f.push(`random input solves the item with probability ${g.toPrecision(3)}, above ${maxGuess}: redesign the drag so a guess rarely succeeds`);
-  return ok(G, f, item.id, { guess: g });
+  g = Math.min(1, g);
+  if (g > maxGuess) f.push(`random input reaches a passing end state with probability up to ${g.toPrecision(3)}, above ${maxGuess}: redesign the drag so a guess rarely succeeds`);
+  return ok(G, f, item.id, { guess: g, derivations: derivations.length });
 }
 
 /** G16: the item over its posed pool (§7.18 rule 12): a success at every recorded parameter, found by
@@ -238,7 +247,7 @@ export function presentationGates<S>(cat: Catalog<S>, items: Item<S>[], enums: M
   for (const it of items) {
     const e = enums.get(it.id);
     if (!e) { out.push(ok("G12–G16 presentation", ["no route enumeration for this item"], it.id)); continue; }
-    out.push(g12Carriers(cat, it, e, bank, tr), g13DisplayTiming(cat, it, e), g14GuessRate(cat, it), g16Support(cat, it, tr, opts));
+    out.push(g12Carriers(cat, it, e, bank, tr), g13DisplayTiming(cat, it, e), g14GuessRate(cat, it, MAX_GUESS, e), g16Support(cat, it, tr, opts));
   }
   return out;
 }
