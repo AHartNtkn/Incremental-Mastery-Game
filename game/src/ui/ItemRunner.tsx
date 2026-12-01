@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Session, type Catalog, type Mode } from "../../../interfaces/src/engine/session";
 import { scriptOf } from "../../../interfaces/src/engine/annotate";
-import type { Item, LogEntry, Move, Verdict } from "../../../interfaces/src/engine/types";
+import type { Item, LogEntry, Move, ScriptStep, Verdict } from "../../../interfaces/src/engine/types";
 import { Widget } from "./widgets";
 import type { Instrument } from "../../../interfaces/src/render/ItemView";
 
@@ -26,11 +26,13 @@ export function ItemRunner(props: {
   submitLabel?: string;
   /** How long the guide holds back each step's direction (note 25 C6b). The game passes 0. */
   guideDelayMs?: number;
+  /** A guided correction: the player's sound commits restored and the script from there (note 25 C5). */
+  resume?: { restore: Move[]; script: ScriptStep[] };
   onDone: (r: RunResult) => void;
 }) {
   const { catalog, item, mode, seed } = props;
   const delay = props.guideDelayMs ?? 0;
-  const session = useMemo(() => new Session(catalog, item, mode, () => Date.now(), seed, delay), [catalog, item, mode, seed, delay]);
+  const session = useMemo(() => new Session(catalog, item, mode, () => Date.now(), seed, delay, props.resume), [catalog, item, mode, seed, delay, props.resume]);
   const [, bump] = useState(0);
   const [msg, setMsg] = useState<{ text: string; tone?: "good" | "bad" } | null>(null);
   const [now, setNow] = useState(Date.now());
@@ -76,7 +78,8 @@ export function ItemRunner(props: {
   };
 
   const gv = session.guide?.view(now);
-  const directed = gv?.direction ? scriptOf(item, seed)[gv.step]?.move : undefined;
+  // the guide's own script: a correction's starts where the restored attempt left off
+  const directed = gv?.direction ? session.guide?.script[gv.step]?.move : undefined;
   const prompt = item.promptFor?.(seed) ?? item.prompt;
   const guideDone = !!session.guide?.done;
   // The goal is left out when it only repeats the prompt (at most two lines of text).
@@ -84,7 +87,7 @@ export function ItemRunner(props: {
   // When the current step began, for the countdown to its direction.
   const onset = useRef<{ step: number; t: number }>({ step: -1, t: 0 });
   if (gv && onset.current.step !== gv.step) onset.current = { step: gv.step, t: now };
-  const waiting = delay > 0 && gv && !gv.direction && !guideDone && !!scriptOf(item, seed)[gv.step]?.instructional;
+  const waiting = delay > 0 && gv && !gv.direction && !guideDone && !!session.guide?.script[gv.step]?.instructional;
   const hintLeft = waiting ? Math.max(0, onset.current.t + delay - now) : 0;
   // At most two lines of text: the prompt, and the guide's goal or (once shown) its direction.
   return (

@@ -475,3 +475,20 @@ export function nextReviewDays(m: Model, st: SimState, budget: number, today: Ac
 export function offerNodes(m: Model, st: SimState, budget: number, reviews: number[], k: number): number[] {
   return offerLessons(m, st, budget, reviews, k).map((x) => x.node);
 }
+
+/**
+ * Score first days under the planner's own objective at this budget (the declared scheduling loss): the
+ * evaluator planDay uses in the current regime (note 75's relative rollouts in regime L, note 49's
+ * undiscounted prefix midpoints in regime H, else the discounted note 41 score), on common random numbers.
+ * Note 42 Q3 compares remediating a prerequisite with retrying a failed lesson by it (game.ts remediation).
+ */
+export function scoreFirstDays(m: Model, st: SimState, budget: number, seed: number, plans: Action[][], H = PLANNER_HORIZON_DAYS, rollouts = PLANNER_ROLLOUTS): number[] {
+  const schedule = courseSchedule(m, budget);
+  const continueDay = continuation(m, budget);
+  if (schedule.regime === "rotate") return plans.map((p) => evaluateRelative(m, st, p, budget, H, rollouts, seed, continueDay, schedule));
+  if (schedule.regime === "hold") {
+    const flat = plans.map((p) => evaluateFlat(m, st, p, budget, H, rollouts, seed, continueDay));
+    if (flat.every((x) => x !== undefined)) return flat.map((x) => x!.value);
+  }
+  return plans.map((p) => evaluate(m, st, p, budget, H, rollouts, seed, continueDay));
+}

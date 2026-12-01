@@ -4,7 +4,7 @@
 import { S0, S_MAX, firstStability, observe, unitRecall, type Memory } from "./memory";
 import { gradeOf, type Paces } from "./pace";
 import { collect, priceAt, rateOf, ripen, TUNING, type Purse } from "./economy";
-import { Model, SimState, frontier, nextReviewDays, offerNodes, planDay } from "./planner";
+import { Model, SimState, frontier, nextReviewDays, offerNodes, planDay, scoreFirstDays, type Action } from "./planner";
 import { chooseReviewTree, minutePrice, type ReviewTree } from "./review";
 import { courseSchedule } from "./course-schedule";
 import { accrue, buyItem, collectKnowledge, income, newCoins, startKnowledge, type CoinItem, type Coins } from "./coins";
@@ -27,11 +27,16 @@ export type DayPlan = {
   reviewTrees: Record<string, ReviewTree>;
   /** Nodes the planner chose for today's lessons, in its order. */
   lessons: string[];
+  /** Failed lessons held today while a prerequisite is remediated first (note 42 Q3): lesson node → the
+   *  prerequisite nodes whose research comes first. The lesson returns the next day. */
+  remediate: Record<string, string[]>;
   candidate: string;
   rounds: number;
 };
 
-export type Event = { t: number; kind: "lesson" | "review" | "freed" | "day"; node?: string; ok?: boolean; minutes?: number; earned?: number; note?: string };
+export type Event = { t: number; kind: "lesson" | "review" | "freed" | "day"; node?: string; ok?: boolean; minutes?: number; earned?: number; note?: string;
+  /** A failed lesson's call-tree evidence: the earlier units it observed failing (note 42 Q3's remediation reads it). */
+  failed?: string[] };
 
 export type GameState = {
   content: string;
@@ -162,13 +167,20 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
   const price = priceAt(rateOf(g.mem), meanLessonMin(nodes));
   const st = SimState.from(model, g.mem, t);
   const plan = planDay(model, st, budget, daySeed(t - g.founded));
-  const lessonMinutes = plan.actions.filter((a) => a.kind === "lesson").reduce((a, x) => a + model.lessonMin[x.node], 0);
-  const sized = sizeReviews(model, st, nodes, plan.actions.filter((a) => a.kind === "review").map((a) => a.node), lessonMinutes, budget);
+  const remediate = remediation(g, nodes, model, st, budget, plan.actions, daySeed(t - g.founded));
+  const held = new Set(Object.keys(remediate));
+  const lessons = plan.actions.filter((a) => a.kind === "lesson" && !held.has(nodes[a.node].id));
+  const lessonMinutes = lessons.reduce((a, x) => a + model.lessonMin[x.node], 0);
+  const idx = new Map(nodes.map((n, i) => [n.id, i]));
+  const planned = plan.actions.filter((a) => a.kind === "review").map((a) => a.node);
+  const extra = [...new Set(Object.values(remediate).flat())].map((id) => idx.get(id)!).filter((i) => !planned.includes(i));
+  const sized = sizeReviews(model, st, nodes, [...planned, ...extra], lessonMinutes, budget);
   const day: DayPlan = {
     key, start: t, price, budget, candidate: plan.candidate, rounds: 1,
     reviews: sized.kept, reviewTrees: sized.trees,
-    lessonSlots: plan.actions.filter((a) => a.kind === "lesson").length,
-    lessons: plan.actions.filter((a) => a.kind === "lesson").map((a) => nodes[a.node].id),
+    lessonSlots: lessons.length,
+    lessons: lessons.map((a) => nodes[a.node].id),
+    remediate,
   };
   const bias = plan.biasLossLog2Upper === undefined
     ? (courseSchedule(model, budget).regime === "rotate" ? "equal-gain bias loss uncertified" : "equal-gain bias loss has no finite general bound")
@@ -179,6 +191,40 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
       : plan.leaves === "general" ? " (note 49 Q1(c) summed slack; leaves scored by the prefix midpoint where it applies, else the general continuation's, undiscounted)."
       : plan.leaves === "relative" ? " (note 75: rollouts undiscounted, leaves scored by the basket rule's relative value)." : ".");
   return { ...g, day, doneReviews: [], lessonsDone: 0, events: [...g.events, { t, kind: "day", note }] };
+}
+
+/**
+ * Note 42 Q3: after a failed lesson, "remediate a prerequisite first if its own call-tree evidence makes
+ * that intervention preferable to retrying the new unit under the declared scheduling loss". The evidence
+ * is the lesson's last failure: the earlier units it observed failing (Event.failed). The remediation is
+ * research on the built nodes that own those units, while none of them has been practised since that
+ * failure (a remediation is done once per failure). The two first days, today's planned reviews and other
+ * lessons plus the retry, or plus the remediation, are scored by the planner's own objective at today's
+ * budget (planner.ts scoreFirstDays); the remediation is chosen only when it scores strictly higher. The
+ * lesson is then held for the day and its prerequisites' research is offered. Math Academy's version
+ * (remedial reviews of key prerequisites after a second failure, The Math Academy Way, Remediation FAQ)
+ * is a fixed rule; note 42 decides by the scheduling loss instead, at any failure.
+ */
+export function remediation(g: GameState, nodes: Node[], model: Model, st: SimState, budget: number, planned: Action[], seed: number): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  for (const i of frontier(model, st)) {
+    const v = nodes[i];
+    if (g.sites[v.id] === "built") continue;
+    const last = [...g.events].reverse().find((e) => e.kind === "lesson" && e.node === v.id);
+    if (!last || last.ok !== false || !last.failed?.length) continue;
+    const stamp = latticeDay(last.t * DAY_MS) + 1;
+    const owners = nodes.map((n, k) => [n, k] as const).filter(([n]) => isBuilt(g, n) && last.failed!.includes(n.unit) && (g.mem[n.unit]?.last ?? Infinity) <= stamp);
+    if (!owners.length) continue;
+    const ws = new Set(owners.map(([, k]) => k));
+    const base = planned.filter((a) => !(a.kind === "lesson" && a.node === i) && !(a.kind === "review" && ws.has(a.node)));
+    let left = budget - base.reduce((x, a) => x + (a.kind === "lesson" ? model.lessonMin[a.node] : model.reviewMin[a.node]), 0);
+    const fix: Action[] = [];
+    for (const [, k] of owners) if (model.reviewMin[k] <= left) { fix.push({ kind: "review", node: k }); left -= model.reviewMin[k]; }
+    if (!fix.length) continue;
+    const [retry, remedy] = scoreFirstDays(model, st, budget, seed, [[...base, { kind: "lesson", node: i }], [...base, ...fix]]);
+    if (remedy > retry) out[v.id] = fix.map((a) => nodes[a.node].id);
+  }
+  return out;
 }
 
 /** The player keeps going after the day's plan: replan with one more standard day's minutes
@@ -224,6 +270,8 @@ export function lessonChoices(g: GameState, nodes: Node[], model: Model): string
   const order = [...ranked, ...ready.filter((i) => !ranked.includes(i))];
   const today = latticeDay(nowMs(g));
   const failed = new Set(g.events.filter((e) => e.kind === "lesson" && e.ok === false && latticeDay(e.t * DAY_MS) === today).map((e) => e.node));
+  // a lesson whose prerequisite is remediated first waits for the next day (note 42 Q3, remediation)
+  for (const id of Object.keys(g.day.remediate)) failed.add(id);
   return order.map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built" && !failed.has(id));
 }
 
@@ -301,7 +349,8 @@ export function finishLesson(g: GameState, n: Node, out: Outcome, firstAttempt: 
     const key = dayKey(nowMs(g));
     next = { ...next, minutes: { ...next.minutes, [key]: (next.minutes[key] ?? 0) + n.lessonMin } };
   }
-  next.events = [...next.events, { t, kind: "lesson", node: n.id, ok: out.pass, minutes: n.lessonMin, earned }];
+  const failedUnits = out.pass ? [] : Object.entries(out.units).filter(([u, ok]) => !ok && u !== n.unit).map(([u]) => u);
+  next.events = [...next.events, { t, kind: "lesson", node: n.id, ok: out.pass, minutes: n.lessonMin, earned, ...(failedUnits.length ? { failed: failedUnits } : {}) }];
   if (freed) next.events.push({ t, kind: "freed", node: n.id, earned: freed });
   return { g: next, freed, earned };
 }

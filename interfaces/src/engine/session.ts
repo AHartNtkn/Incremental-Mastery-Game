@@ -5,7 +5,7 @@
 // reason, tests keep it, guides accept only the directed move. What is
 // offered and what a move computes never depend on the mode (G2).
 
-import type { Frame, Item, LogEntry, Move, MoveSpec, SkillModule, UnitId, Verdict } from "./types";
+import type { Frame, Item, LogEntry, Move, MoveSpec, ScriptStep, SkillModule, UnitId, Verdict } from "./types";
 import { Guide } from "./guide";
 import { annotated } from "./annotate";
 
@@ -103,6 +103,9 @@ export class Session<S> {
     readonly clock: () => number = () => Date.now(),
     seed = 0,
     guideDelayMs = 4000,
+    /** A guided correction (note 25 C5, correction.ts): the player's own sound commits to restore, and the
+     *  script the guide directs from there. Restored commits are not this session's moves and cannot be undone. */
+    resume?: { restore: Move[]; script: ScriptStep[] },
   ) {
     // the item posed on the seed's stored instance, where its family has them (Item.at)
     this.item = seed && item.at ? item.at(seed) : item;
@@ -113,8 +116,10 @@ export class Session<S> {
     if (!Number.isInteger(item.budget) || item.budget < 1) throw new Error(`${item.id}: the item's budget is ${item.budget}; it must be a whole number of commits (theory/110 rule 4)`);
     if (mode !== "test" && !item.site) throw new Error(`${item.id}: a ${mode} needs the item's commit site for each move (theory/68 §5)`);
     this.state = item.givens(seed);
+    if (resume && mode !== "guide") throw new Error(`${item.id}: only a guide resumes from a restored state (note 25 C5)`);
+    for (const m of resume?.restore ?? []) this.state = catalog.spec(m.kind).apply(this.state, m).state;
     this.lastOnset = clock();
-    if (mode === "guide") this.guide = new Guide(annotated(catalog, item, seed), guideDelayMs, this.lastOnset);
+    if (mode === "guide") this.guide = new Guide(resume?.script ?? annotated(catalog, item, seed), guideDelayMs, this.lastOnset);
   }
 
   get frame(): number {
