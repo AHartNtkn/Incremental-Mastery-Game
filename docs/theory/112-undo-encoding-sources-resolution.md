@@ -1,15 +1,17 @@
 # 112. Sources on undo and the practice item's encoding
 
-**Status:** research (Claude, 2026-11-30); round 4, in review. §2 reads
+**Status:** research (Claude, 2026-11-30); round 5, in review. §2 reads
 the studies nearest the quantity of §1: none varies the withdrawal of a
 right commit. §3 finds what a range must cover: how encoding depends on
 the kept record that an accepted cap lets differ from U3's (completion,
 method, order), not undo alone. §4 finds what the sources support: a
 null average, over learners who choose whether to use it, of freedoms
 next to §1's quantity. That is no range on 110 4d's states, so **no
-range is declared**. §5 derives that a per-state range would separate
-the options under 110 4d's order, U3 ahead under either reading of the
-regret, as 110 4e item 2 says. 110 4e item 2 stays open. Governs: note 110 4e (the declared
+range is declared**. §5 derives that a per-state range that keeps a law
+where the permission lowers encoding would separate the options under
+110 4d's order, U3 ahead under either reading of the regret, as 110 4e
+item 2 says, on the condition that a retaken lesson can draw another
+item of the family. 110 4e item 2 stays open. Governs: note 110 4e (the declared
 range it needs). Update this line and the index row when it becomes a
 rule (CLAUDE.md, "How to settle an open question" step 4).
 
@@ -70,6 +72,18 @@ reader B):
   same reason (B E1). §1 says the test leg does not touch the gain (B
   E2). The CogSci report's citation and the marking of its quotes are a
   citation fix, in a commit of their own (A E1; note 103 R3).
+
+**Round 5 patches the named text** (note 103 R2, method (a)), answering
+round 4 ([review 7](../reviews/theory/112-undo-encoding-sources-review-7.md),
+reader A; [review 8](../reviews/theory/112-undo-encoding-sources-review-8.md),
+reader B), both editorial:
+- §5 counts the lesson switch of §3 as a second term of b, with its
+  condition: a retaken lesson can draw another item of the family (no
+  grade 4 family has every item among the 12; no adopted text says how a
+  retake draws) (A E1).
+- The status line and index row carry §5's condition, a per-state range
+  that keeps a law where the permission lowers encoding (B E1).
+- The CogSci row's year is a citation fix, in a commit of its own (A E2).
 
 ## 1. What the quantity is
 
@@ -209,10 +223,22 @@ to withdraw kept commits does not raise the chance that the practice
 item encodes. Then:
 - **U3's gain is at least each M's at every law in the range**, so U3's
   largest gain regret is 0. Its regret can arise only where gains are
-  equal. There the test leg, on the 12 items where a shorter method
-  fits, lets M recover a test slip that U3 keeps (110 4d, "The test
-  leg"), a bias term b in M's favour. So **U3's largest regret is at
-  most (0, b).**
+  equal, as a bias term b in M's favour with two parts:
+  - the test leg: on the 12 items where a shorter method fits, M can
+    recover a test slip that U3 keeps (110 4d, "The test leg");
+  - the lesson switch (§3): on the same 12 items a switch after an
+    undone commit finishes under M, while a U3 player who neither
+    finishes the first method nor switches submits short, and the
+    lesson fails. That failure is a delay, a term of b, and not a gain
+    term, only if a retaken lesson can draw another item of the family.
+    No grade 4 family has every item among the 12 (0 of 137; 9 families
+    have some; review 7), so a retake on another item meets no such
+    case. No adopted text yet says how a retake draws its item, so this
+    is a condition of the result: if a retake repeated the item, the
+    switch would recur on every attempt and give U3 a regret of one
+    node.
+
+  So, on that condition, **U3's largest regret is at most (0, b).**
 - **The range keeps L− and Lc.** A permission that "does not raise"
   encoding is met by a law under which it lowers it, and §3 keeps both
   in note 42's class. At L−, or at Lc with the player who undoes once,
@@ -224,8 +250,10 @@ item encodes. Then:
   shortfall at L− or Lc has the leading term node/(1 − β), and U3's at
   equal gain is a constant term.
 
-So **a per-state range separates the options, U3 ahead, under either
-reading of 110 4e item 1**, which is what 110 4e item 2 says. The test
+So **a per-state range that keeps a law where the permission lowers
+encoding separates the options, U3 ahead, under either reading of 110
+4e item 1**, on the retake condition above, which is what 110 4e item 2
+says. The test
 leg is U3's cost, a term in b: the slip rate on the 12 items, the cost
 of a failed verdict and 69 §4 item 3's open question (110 3c) set b, and
 b cannot reach one node. They would decide only under a narrower range
@@ -244,4 +272,5 @@ a learner's withdrawing a right step in practice (or switching method, or
 leaving the record incomplete), against matched learners who did not,
 would give a per-state range. If that range keeps a law where the
 permission lowers encoding, it lands U3 in lessons and tests by 110's
-second exit, under either reading of the regret.
+second exit, under either reading of the regret, provided a retaken
+lesson can draw another item of the family (§5).
