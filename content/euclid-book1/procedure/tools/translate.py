@@ -33,6 +33,7 @@ HERE = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE / "tools"))
 from trace import P  # noqa: E402
 import menus as M  # noqa: E402
+import bindings as BI  # noqa: E402
 sys.path.insert(0, str(HERE.parent.parent.parent / "procedure"))
 import construct as C  # noqa: E402
 
@@ -43,6 +44,11 @@ REGION = 640                    # the figure's square region, CSS px
 STATE_CAP = 10 ** 6             # a bound on the subsets counted for a statement (m is at least this when larger)
 
 TOOLS = ["join", "produce", "circle"]   # the tool tray (TRANSLATE.md §1): one tool-card per gesture of two points
+
+# The published reading of the ordered `ports` pick (note 104 §1; TRANSLATE.md §1): every ordered tuple of
+# visible carriers of the ports' sorts, a carrier repeatable anywhere (tools/bindings.py LAWS; decision
+# 2026-12-01 "Book I's ports pick is ordered, read as TRANSLATE.md §1's every ordered tuple").
+PORTS_LAW = "H*"
 
 CONVENTIONS = {
     "carriers": ["point", "line", "circle", "angle-mark", "fact-card", "proposition-card", "tool-card", "option-chip",
@@ -78,6 +84,9 @@ CONVENTIONS = {
         "pick.binds": {"ports": "one visible carrier per input port of the step type, of the port's declared sort "
                                 "(productions.py ports, construct.fits), picked as one group",
                        "one": "one visible carrier"},
+        "pick.order": {"ordered": "the group is a sequence: a click appends a carrier, a carrier may be in it more than "
+                                  "once, and every ordered tuple of visible carriers of the ports' sorts is legal "
+                                  "(TRANSLATE.md §1; the reading tools/bindings.py LAWS[PORTS_LAW])"},
         "pick.state": {"any": "any visible carrier", "tray": "the point-maker of the tray (never used up)",
                        "palette": "a proposition-card of the family's palette", "tools": "a tool-card of the tool tray"},
         "drop.on": "the carrier template every drop target is",
@@ -91,9 +100,9 @@ CONVENTIONS = {
         "tool": {"pick": {"binds": "one", "state": "tools"}, "drop": {"on": "operands", "among": "operands"}},
         "place-on": {"pick": {"binds": "one", "state": "tray"}, "drop": {"on": "line", "among": "places"}},
         "cite": {"pick": {"binds": "one", "state": "palette"}, "drop": {"on": "operands", "among": "operands"}},
-        "option-drop": {"pick": {"binds": "ports", "state": "any"}, "drop": {"on": "option-chip", "among": "vocabulary"}},
-        "state": {"pick": {"binds": "ports", "state": "any"}, "drop": {"on": "goal-card", "among": "goal"}},
-        "fact-field": {"pick": {"binds": "ports", "state": "any"}, "drop": None},
+        "option-drop": {"pick": {"binds": "ports", "order": "ordered", "state": "any"}, "drop": {"on": "option-chip", "among": "vocabulary"}},
+        "state": {"pick": {"binds": "ports", "order": "ordered", "state": "any"}, "drop": {"on": "goal-card", "among": "goal"}},
+        "fact-field": {"pick": {"binds": "ports", "order": "ordered", "state": "any"}, "drop": None},
     },
     "canvas": {**CANVAS, "min_target": TARGET},
     "error_model": "any legal response of the template: any tool on any two points, any place, any card on any operand group, "
@@ -192,6 +201,7 @@ def contexts(problems, fams):
         fam = fams[q["family"]]
         palette = M.palette_of(fam)
         flats = [list(M.walk(t["steps"], q["givens"])) for t in q["traces"]]
+        shown = BI.displays(q)
         top = [scopes_of(f).get(0, []) for f in flats]
         for ti, flat in enumerate(flats):
             sc = scopes_of(flat)
@@ -204,7 +214,7 @@ def contexts(problems, fams):
                 m = {k: tuple(v["at"]) for k, v in q["givens"].items() if P.is_point(v)}
                 lines = P.given_lines(q["givens"])
                 pars = [x for v in q["givens"].values() for x in P.pars_of(v)]
-                for st, vals, scope in flat:
+                for n, (st, vals, scope) in enumerate(flat):
                     a = acc.get(scope)
                     if a is None:
                         a = acc[scope] = {"pt": {}, "obj": [], "fact": []}
@@ -219,6 +229,7 @@ def contexts(problems, fams):
                     en.pop(rows[k][2], None)
                     ctx = {"problem": q["id"], "trace": ti, "scope": scope, "at": M.PATH[id(st)], "vals": vals, "palette": palette,
                            "pts": dict(a["pt"]), "objs": list(a["obj"]), "facts": list(a["fact"]),
+                           "carriers": [BI.sorted_(v) for _, v in shown[ti][n][2]],
                            "frame": frame_of([tuple(p["at"]) for p in a["pt"].values()]),
                            "known": (dict(m), copy.deepcopy(lines)) if scope == 0 else None, "pars": list(pars),
                            "enabled": list(en.values())}
@@ -291,27 +302,11 @@ def orderings(vals):
 
 
 def legal_bindings(rule, ctx):
-    """The legal bindings of the visible carriers to the ports of `rule` (note 69 §4 rule 1): ordered tuples
-    of visible carriers of the ports' sorts. A selection may hold a carrier twice (TRANSLATE.md §1), so a
-    point port takes any visible point; a fact port any visible fact of its kind; a drawn-object port any
-    drawn object of its kind; a `fact*` port takes every visible fact at once."""
-    pts, facts, objs = len(ctx["pts"]), ctx["facts"], ctx["objs"]
-    total = 0
-    for sig in M.signatures(rule, pts):
-        n = 1
-        for tok in sig:
-            base = tok.split("{")[0]
-            if base == "fact*":
-                n *= 1 if facts else 0
-            elif base == "pt":
-                n *= pts
-            elif base.startswith("fact"):
-                n *= sum(1 for f in facts if P.port_ok(base, f))
-            elif base.startswith("obj"):
-                kinds = base.split(":")[1].split("|") if ":" in base else None
-                n *= sum(1 for o in objs if kinds is None or P.REFINE["obj"](o) in kinds)
-        total += n
-    return total
+    """The legal bindings of the display's carriers to the ports of `rule` (note 69 §4 rules 1 and 4):
+    the published reading's legal groups (PORTS_LAW; TRANSLATE.md §1, every ordered tuple of visible
+    carriers of the ports' sorts, a carrier appended any number of times), each counted once, over the
+    display the compiler lays at the commit (tools/bindings.py displays, count)."""
+    return BI.count(rule, ctx["carriers"], law=PORTS_LAW)
 
 
 def gives(rs, result):
