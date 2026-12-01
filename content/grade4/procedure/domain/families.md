@@ -283,7 +283,7 @@ Find the measure of an angle that turns through n one-degree angles. Givens: n. 
 Find whether the angle between two rays (their directions in degrees) is a straight angle. Givens: figure. Checker: `straight_test`. Items: MCAS-2024-20.
 
 ## name_figure
-Find the name of a figure made of rays. Givens: figure. Checker: `figure_name`. Items: NYSTP-2025-36.
+Find the name of a figure: point, line, line segment, ray or angle (4.G.1). Givens: figure. Checker: `figure_name`. Items: NYSTP-2025-36.
 
 ## mul_then_div
 Find (a × b) ÷ c: groups of equal size, then shared equally. Givens: a, b, c, story. Checker: `chain_mul_div`. Items: MCAS-2024-32.

@@ -31,6 +31,20 @@ import itertools
 from fractions import Fraction as _F
 
 
+def _figure_name(f):
+    """The 4.G.1 name of a figure drawn as {rays, endpoints, common_endpoint}: a point is one endpoint alone,
+    a line segment two endpoints, a line neither, a ray one ray from an endpoint, an angle two rays from one
+    shared endpoint; None for any other drawing."""
+    r, e = f.get("rays", 0), f.get("endpoints", 1 if f.get("rays") else 0)
+    if r == 2 and f.get("common_endpoint"):
+        return "angle"
+    if r == 1:
+        return "ray"
+    if r == 0:
+        return {0: "line", 1: "point", 2: "line segment"}.get(e)
+    return None
+
+
 def _int(*xs):
     return all(isinstance(x, int) and not isinstance(x, bool) for x in xs)
 
@@ -627,8 +641,9 @@ PRODUCTIONS = {
                      in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2 and v[1] in ("inner scale", "outer scale")),
     "ang.count_degrees": dict(role="recognize", arity=1, run=lambda v: v[0], in_bounds=lambda v: _int(v[0]) and 0 < v[0] <= 360),
     "ang.is_straight": dict(role="recognize", arity=1, run=lambda v: abs(v[0][0] - v[0][1]) == 180, in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2),
-    "geo.name_angle": dict(role="recognize", arity=1, run=lambda v: "angle" if (v[0].get("rays") == 2 and v[0].get("common_endpoint")) else "not an angle",
-                           in_bounds=lambda v: isinstance(v[0], dict)),
+    # 4.G.1's named figures, from what the figure is drawn with (NYSTP-2025-36 offers these five names)
+    "geo.name_angle": dict(role="recognize", arity=1, run=lambda v: _figure_name(v[0]),
+                           in_bounds=lambda v: isinstance(v[0], dict) and _figure_name(v[0]) is not None),
     # the sides of a shape: from its name, or from its four sides written out when they are all equal (a square
     # found as a rectangle, LOG item 78)
     "geo.side_count": dict(role="recognize", arity=1, run=lambda v: {"triangle": 3, "square": 4, "rectangle": 4}.get(v[0]),
@@ -885,7 +900,7 @@ CHECKERS = {
     "turn_degrees": lambda g, p, r: r == 360 * g["n"] // g["d"],
     "count_degrees": lambda g, p, r: r == g["n"],
     "straight_test": lambda g, p, r: r == (abs(g["figure"][0] - g["figure"][1]) == 180),
-    "figure_name": lambda g, p, r: r == "angle",
+    "figure_name": lambda g, p, r: r == _figure_name(g["figure"]),
     "from_words": lambda g, p, r: r == _from_words(g["words"]) and _words(r) == g["words"],
     "words_relation_test": lambda g, p, r: r == (_rel(_from_words(g["words"]), g["b"]) == g["op"]),
     "expanded_words_test": lambda g, p, r: r == (sum(c * u for c, u in zip(g["coefs"], g["units"])) == _from_words(g["words"])),

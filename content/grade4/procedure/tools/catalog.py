@@ -2165,13 +2165,24 @@ class StraightTest:
         return ans(t, [t.step("ang.is_straight", [t.g("figure")], "a straight angle's rays point in opposite directions, along one line")])
 
 
-@family("name_figure", ["figure"], "the name of a figure made of rays", {"rays": {"values": [2]}}, "figure_name")
+FIGURES = {"point": {"rays": 0, "endpoints": 1}, "line": {"rays": 0, "endpoints": 0},
+           "line segment": {"rays": 0, "endpoints": 2}, "ray": {"rays": 1, "endpoints": 1},
+           "angle": {"rays": 2, "common_endpoint": True}}
+WHY_FIGURE = {"point": "one endpoint alone is a point", "line": "a straight path with no endpoints is a line",
+              "line segment": "a straight path between two endpoints is a line segment",
+              "ray": "a straight path from one endpoint going on without end is a ray",
+              "angle": "two rays from one shared endpoint make an angle"}
+
+
+@family("name_figure", ["figure"], "the name of a figure: point, line, line segment, ray or angle (4.G.1)",
+        {"figure": {"values": list(FIGURES)}}, "figure_name")
 class NameFigure:
-    def draw(r):
-        return {"figure": {"rays": 2, "common_endpoint": True}}
+    def draw(r, figure=None):
+        return {"figure": dict(FIGURES[figure or r.choice(list(FIGURES))])}
 
     def solve(t):
-        return ans(t, [t.step("geo.name_angle", [t.g("figure")], "two rays from one shared endpoint make an angle")])
+        f = t.g("figure")
+        return ans(t, [t.step("geo.name_angle", [f], WHY_FIGURE[next(k for k, v in FIGURES.items() if v == f.value)])])
 
 
 # ============================================================ several steps
