@@ -47,7 +47,7 @@ Does round 17 resolve reviews 31 and 32, and do its side commits state what is o
 |---|---|
 | Review 32 E1, review 31 E2 (`cap.kept_at_commit` per mode carried through) | Resolved. |
 | Review 32 E2, review 31 E1 (rule 8's first sentence) | Resolved. |
-| Handed on in reviews 28 to 32 (`research-candidates.md` entry 5's *Where*) | Not this note's text; still the entry author's. |
+| Handed on in reviews 28 to 32 (`research-candidates.md` entry 5's *Where*) | Done by that entry's author: it now names the status quo and the withdrawal decision. |
 
 ## Live instances
 
