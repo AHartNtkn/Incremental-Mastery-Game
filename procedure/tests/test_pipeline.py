@@ -790,11 +790,68 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(self.computed(), ["0", "1", "2"])
         self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["m"], "here")
 
+    def test_a_modules_source_read_through_get_source_is_part_of_the_unit(self):
+        """note 114 review 8 H1: a loader's get_source reaches get_data through importlib's own frames;
+        only the import machinery loading the file as a module is not a data read."""
+        self.traced()
+        (self.base / "tools" / "pkg").mkdir()
+        (self.base / "tools" / "pkg" / "__init__.py").write_text("# one\n")
+        self.edit("tools/make.py", "'k': os.environ.get('TOY_K')}",
+                  "'k': os.environ.get('TOY_K'), "
+                  "'s': __import__('pkg') and __import__('importlib.util').util.find_spec('pkg').loader.get_source('pkg')}")
+        self.run_traced()
+        self.computed()
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+        (self.base / "tools" / "pkg" / "__init__.py").write_text("# two\n")     # imported, so its code is traced too
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+
+    def test_the_standard_library_and_the_interpreter_are_kept_by_content(self):
+        """note 114 review 8 H2: nothing is covered by the Python version alone. A standard-library module
+        (json, imported before the watch starts; sitecustomize where the image has one) and the
+        interpreter's binary are in the trace by content, and a different content recomputes."""
+        import json as J, os
+        self.traced()
+        tp = self.base / "traces" / "out" / "0.json"
+        tr = json.loads(tp.read_text())
+        self.assertIn(os.path.abspath(J.__file__), tr["files"])
+        self.assertIn(os.path.realpath(sys.executable), tr["startup"]["binary"])
+        r = subprocess.run([sys.executable, "-c", "import sitecustomize; print(sitecustomize.__file__)"],
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            self.assertIn(os.path.abspath(r.stdout.strip()), tr["files"])
+        tr["files"][os.path.abspath(J.__file__)] = "0" * 64      # as if the file had other content
+        tp.write_text(json.dumps(tr))
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0"])
+
+    def test_a_module_resolved_by_import_module_that_is_now_shadowed_recomputes(self):
+        """note 114 round 5: importlib.import_module resolves a name with no import audit event; every
+        resolution passes through importlib's _find_spec, which the watch records."""
+        self.traced()
+        (self.base / "first").mkdir()
+        (self.base / "tools" / "extra.py").write_text("V = 1\n")
+        self.edit("tools/make.py", "sys.path.insert(0, '../../../procedure')\n",
+                  "sys.path.insert(0, '../../../procedure')\nsys.path.insert(0, 'first')\n")
+        self.edit("tools/make.py", "'k': os.environ.get('TOY_K')}",
+                  "'k': os.environ.get('TOY_K'), 'x': __import__('importlib').import_module('extra').V}")
+        self.run_traced()
+        self.computed()
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+        (self.base / "first" / "extra.py").write_text("V = 2\n")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["x"], 2)
+
     def test_a_trace_written_by_another_version_of_the_helper_is_not_held(self):
         """note 114 round 4: a watcher that changed may record more than the one that wrote the trace."""
         self.traced()
         p = self.t / "procedure" / "resume.py"
-        p.write_text(p.read_text().replace("def from_import(self):\n", "def from_import(self):\n        pass\n", 1))
+        text = p.read_text()
+        self.assertIn("    def stop(self):\n", text)
+        p.write_text(text.replace("    def stop(self):\n", "    def stop(self):\n        pass\n", 1))
         self.run_traced()
         self.assertEqual(self.computed(), ["0", "1", "2"])
         self.run_traced()

@@ -17,7 +17,8 @@ and wrappers), in that process and in every process it forks. It writes the func
 and beside it (trace_path, so an unchanged record keeps its bytes) a trace of what was used: each module's top-level code and each executed function's AST (comments
 and formatting dropped; docstrings and line positions dropped only where nothing that ran can read them),
 the content hash of each file read, the listing of each directory scanned, the kind of each path stat'ed,
-each variable read, where each import resolved, the Python version, the unit's function and arguments.
+each variable read, where each import resolved, every file of code outside the repository (the standard
+library included) and the interpreter by content, the Python version, the unit's function and arguments.
 `kept` recomputes each of those from the files as they are now and reuses the unit only when every one is
 equal. Note 114 Theorem 1: a deterministic computation whose recorded trace still holds would execute
 exactly as recorded, so its record would be the same; a change that can affect the record changes a
@@ -88,7 +89,8 @@ _STD = tuple(sorted({os.path.realpath(sysconfig.get_paths()[k]) + os.sep for k i
 
 
 def stdlib(p):
-    """A path of the interpreter's own library, which the Python version stands for."""
+    """A path of the interpreter's own library. Used only to find which standard-library readers of
+    docstrings and positions ran; its files are traced by content like any other (note 114 round 5)."""
     return os.path.realpath(p).startswith(_STD) and "site-packages" not in p and "dist-packages" not in p
 
 
@@ -190,27 +192,52 @@ _PARSED = {}
 
 def parsed(path, docs, pos, full=False):
     """code_units of a file as it is now, cached by its stat."""
-    k = (path, docs, pos, full, tuple(stat(path) or ()))
-    if k not in _PARSED:
+    st = stat(path)
+    k = (path, docs, pos, full, tuple(st or ()))
+    if k in _PARSED:
+        return _PARSED[k]
+    try:
+        src = pathlib.Path(path).read_bytes()
+    except OSError:
+        got = None
+    else:
         try:
-            src = pathlib.Path(path).read_bytes()
-        except OSError:
-            _PARSED[k] = None
-        else:
-            try:
-                _PARSED[k] = code_units(src, docs, pos, full)
-            except SyntaxError:
-                _PARSED[k] = ("syntax-error", {}, [])
-    return _PARSED[k]
+            got = code_units(src, docs, pos, full)
+        except SyntaxError:
+            got = ("syntax-error", {}, [])
+    if st is not None and time.time_ns() - max(st[0], st[1]) > SETTLED_NS:   # as file_hash
+        _PARSED[k] = got
+    return got
+
+
+_HASHED = {}
+SETTLED_NS = 2_000_000_000    # a file whose change time is older than this is cached by its stat
 
 
 def file_hash(p):
+    """A file's content hash. Within one process it is reused while the file's device, inode, size,
+    mtime and ctime are those it had when hashed, and only when its ctime was at least SETTLED_NS old then:
+    a write moves the ctime, which cannot be set back, and a write in the same clock tick as the hash is
+    excluded because the hash is not cached then."""
     try:
-        return sha(pathlib.Path(p).read_bytes())
+        st = os.stat(p)
+    except OSError:
+        st = None
+    import stat as S
+    key = None
+    if st is not None and S.S_ISREG(st.st_mode):
+        key = (p, st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+        if key in _HASHED:
+            return _HASHED[key]
+    try:
+        h = sha(pathlib.Path(p).read_bytes())
     except IsADirectoryError:
         return "dir"
     except OSError:
         return None
+    if key is not None and time.time_ns() - max(st.st_ctime_ns, st.st_mtime_ns) > SETTLED_NS:
+        _HASHED[key] = h
+    return h
 
 
 def listing(p):
@@ -267,7 +294,20 @@ def startup():
     encoding), with the interpreter itself. A variable added, removed or changed differs here."""
     keys = sorted(k for k in os.environ if (k.startswith(("PYTHON", "LC_")) or k in ("LANG", "LANGUAGE"))
                   and k not in STARTUP_SKIP)
-    return {"executable": sys.executable, "env": {k: sha(os.environ[k].encode()) for k in keys}}
+    return {"executable": sys.executable, "binary": {p: file_hash(p) for p in interpreter()},
+            "env": {k: sha(os.environ[k].encode()) for k in keys}}
+
+
+def interpreter():
+    """The files that hold the interpreter's own code: the executable and the shared libpython it may load
+    (its frozen and built-in modules live there). The system libraries they link are H4."""
+    out = [os.path.realpath(sys.executable)]
+    lib = sysconfig.get_config_var("LDLIBRARY")
+    if sysconfig.get_config_var("Py_ENABLE_SHARED") and lib:
+        p = os.path.join(sysconfig.get_config_var("LIBDIR") or "", lib)
+        if os.path.isfile(p):
+            out.append(os.path.realpath(p))
+    return sorted(set(out))
 
 
 def env_value(k):
@@ -394,17 +434,40 @@ class Watch:
         finally:
             self.tls.busy = False
 
-    def from_import(self):
-        """A read whose immediate caller is importlib. A module's top-level code read under an import is the
-        module's and is not one (review 28 F1). A file read this way is sorted at the end: a module the
-        import system loaded is covered by *code* and *imports*; anything else, such as a loader's
-        get_data of a data file (pkgutil.get_data), is a data read (note 114 reviews 3 B1 and 4 F2)."""
-        # the import system loading a module: get_data (or listdir) called by importlib itself (get_code,
-        # the finder). A loader's get_data called from outside importlib is a data read, even of a module's
-        # own file (pkgutil.get_data; note 114 review 6 G2)
+    def module_read(self, path):
+        """True only when this open is the import machinery loading `path` as a module: a source loader's
+        exec_module calls its get_code, which reads the module's source (or that source's bytecode, compiled
+        by this unit under its fresh cache) through get_data and executes what it compiled, so the code
+        that ran from it is traced by *code*. That holds whoever called exec_module (an import statement,
+        or a tool loading a file by spec). Every other read, through a loader or not (pkgutil.get_data,
+        get_source, linecache), is a data read (note 114 round 5)."""
+        try:
+            f2 = sys._getframe(2)        # 0 this, 1 audit, 2 the Python frame that called the open
+        except ValueError:
+            return False
+        frames = []
+        f = f2
+        while f is not None and len(frames) < 3:
+            frames.append(f)
+            f = f.f_back
+        if len(frames) < 3 or any(not x.f_code.co_filename.startswith("<frozen importlib") for x in frames):
+            return False
+        if [x.f_code.co_name for x in frames] != ["get_data", "get_code", "exec_module"]:
+            return False
+        loc = frames[1].f_locals
+        src = loc.get("source_path")
+        return isinstance(src, str) and path in (os.path.abspath(src),
+                                                 os.path.abspath(loc.get("bytecode_path") or src))
+
+    def finder_listing(self):
+        """True only when this listing is a FileFinder filling its cache inside a resolution that the
+        _find_spec wrapper records (and holds re-resolves): every frame between is importlib's."""
         f = sys._getframe(2)
-        return f.f_code.co_filename.startswith("<frozen importlib") and (
-            f.f_back is None or f.f_back.f_code.co_filename.startswith("<frozen importlib"))
+        if f.f_code.co_name != "_fill_cache":
+            return False
+        while f is not None and f.f_code.co_filename.startswith("<frozen importlib"):
+            f = f.f_back
+        return f is not None and f.f_code is self.find_spec_code
 
     def audit(self, event, args):
         if not self.on or getattr(self.tls, "busy", False):
@@ -416,15 +479,14 @@ class Watch:
                 write_only = (mode is not None and "r" not in mode and "+" not in mode) or \
                     (mode is None and isinstance(flags, int) and flags & os.O_ACCMODE == os.O_WRONLY)
                 if isinstance(p, (str, bytes, os.PathLike)) and not write_only:
-                    self.put("m" if self.from_import() else "o", os.path.abspath(os.fsdecode(p)))
+                    p = os.path.abspath(os.fsdecode(p))
+                    self.put("m" if self.module_read(p) else "o", p)
             elif event in ("os.listdir", "os.scandir"):
                 p = args[0] if args else None
                 if isinstance(p, int):
                     self.put("x", event + " by descriptor")
-                elif not self.from_import():
+                elif not self.finder_listing():
                     self.put("l", os.path.abspath(os.fsdecode(p) if p is not None else "."))
-            elif event == "import":
-                self.put("i", args[0], [os.path.abspath(x) for x in (args[2] or []) if isinstance(x, str)])
             elif event in ("subprocess.Popen", "os.posix_spawn", "os.exec", "os.spawn", "os.system",
                            "os.startfile", "socket.connect", "socket.bind", "socket.getaddrinfo", "ctypes.dlopen"):
                 self.put("x", event)
@@ -454,6 +516,19 @@ class Watch:
             return real_fork_exec(*a, **k)
 
         _posixsubprocess.fork_exec = fork_exec
+        # every resolution of a module name, by an import statement, importlib.import_module or
+        # importlib.util.find_spec, passes through _bootstrap._find_spec (looked up by name at each call)
+        import _frozen_importlib as B
+        real_find_spec = B._find_spec
+
+        def find_spec(name, path, target=None):
+            if watch.on and not getattr(watch.tls, "busy", False):
+                watch.put("i", name, [os.path.abspath(x) for x in (sys.path if path is None else path)
+                                      if isinstance(x, str)])
+            return real_find_spec(name, path, target)
+
+        self.find_spec_code = find_spec.__code__
+        B._find_spec = find_spec
         real_stat, real_lstat = os.stat, os.lstat
         import stat as S
 
@@ -518,18 +593,17 @@ def trace(events, unit, started, log=None):
                 lines = code.setdefault(f, set())
                 if e[3] != "<module>":           # a module's own code is its skeleton (note 114 review 1 E2)
                     lines.add(e[2])
-            elif stdlib(f):
-                if e[4]:                 # a function, not a module's or class's body run at import
-                    ran_std.add((f, e[3]))
             else:
-                files[f] = None
+                files[f] = None                  # code outside the repository, the standard library included,
+                if stdlib(f) and e[4]:           # is kept by its file's content (note 114 round 5)
+                    ran_std.add((f, e[3]))
         elif t == "m":
             loaded.add(e[1])
         elif t in ("o", "l", "s"):
             p = e[1]
             if not p:
                 untraced.append("a path given relative to a directory descriptor")
-            elif p == log or p == "/dev/null" or stdlib(p) or (t == "s" and e[2] == "dir" and
+            elif p == log or p == "/dev/null" or (t == "s" and e[2] == "dir" and
                                                                  (str(ROOT) + os.sep).startswith(p.rstrip(os.sep) + os.sep)):
                 pass                             # an ancestor of the checkout is a directory wherever it lives
             elif t == "s":
@@ -543,14 +617,18 @@ def trace(events, unit, started, log=None):
             imports.setdefault(e[1], e[2])
         elif t == "x":
             untraced.append(e[1])
-    # a file the import system read is a module's code (traced by *code*), its cached bytecode, or a module
-    # it loaded (traced by *imports*); any other is data read through a loader, and is a file read
-    modules = {os.path.abspath(o) for m in list(sys.modules.values())
-               for o in [getattr(getattr(m, "__spec__", None), "origin", None)] if isinstance(o, str)}
+    # a read the import machinery made to load a module is that module's source or its bytecode compiled
+    # from it: a repository module is traced by *code*, any other by its source's content
     for p in loaded:
-        if p in code or p in modules or p.endswith(".pyc") or stdlib(p) or p == log:     # .pyc: compiled from code
+        if p.endswith(".pyc") or p.startswith(str(ROOT) + os.sep):
             continue
         files[p] = None
+    # every module this process holds that is loaded from a file outside the repository, the standard
+    # library and modules imported before the watch started included, is kept by its file's content
+    for m in list(sys.modules.values()):
+        o = getattr(getattr(m, "__spec__", None), "origin", None)
+        if isinstance(o, str) and os.path.isabs(o) and os.path.isfile(o) and not o.startswith(str(ROOT) + os.sep):
+            files[os.path.abspath(o)] = None
     if untraced:
         return None, f"it cannot be watched: {sorted(set(untraced))[:3]}"
     srcs = {f: pathlib.Path(f).read_text(errors="replace") for f in code}
@@ -604,10 +682,10 @@ def trace(events, unit, started, log=None):
             paths.append(path)
         out["imports"][n] = [resolve(n, [absolute(p) for p in path]), paths.index(path)]
     out["paths"] = paths
-    # an import resolved outside the repository and the standard library (an extension module runs no
-    # Python code, so no code event names it) is kept by its file's content (note 114 review 2 B6)
+    # an import resolved outside the repository (an extension module runs no Python code, so no code event
+    # names it) is kept by its file's content (note 114 review 2 B6), the standard library's too
     for n, (o, _) in out["imports"].items():
-        if o and os.path.isabs(o) and not stdlib(o) and os.path.isfile(o):
+        if o and os.path.isabs(o) and os.path.isfile(o):
             files.setdefault(o, None)
             out["files"][o] = file_hash(o)
     # every file the trace names must be as it was when the unit started (ctime cannot be set back)

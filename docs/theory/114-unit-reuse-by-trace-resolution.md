@@ -1,6 +1,6 @@
 # 114. Keeping a unit's result while what it used is unchanged
 
-**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 3 failed (theory reviews 1 to 6, pipeline reviews 28 and 29), fixed in round 4; awaiting review round 4. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; the Python version; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 4 failed (theory reviews 1 to 8, pipeline reviews 28 to 31), fixed in round 5, which removes the carve-outs instead of patching them; awaiting review round 5. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; every file of code outside the repository, the standard library included, by content; the interpreter's binary; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-12-01. Claude's research. Procedure only. From Anthony's question
 of 2026-12-01 03:21 UTC: "Was the full five-hour recheck actually
@@ -143,25 +143,33 @@ The **trace** of a run records the following:
   - When a module that ran reads code objects (a `__code__`, `co_`,
     `gi_code`, `__wrapped__`, `dis.` or `getsource` token), no body is
     removed.
-- *files*: each file opened for reading, and its content hash. That
-  includes files read during a module's import and data read through a
-  loader (`pkgutil.get_data`), even of a module's own source file. A
-  directory all of whose files were read is recorded as one hash of them
-  by name. The only reads left out are the import system's reads of the
-  modules it loads (their sources, compiled bytecode and extension
-  files), made by importlib on behalf of importlib, which *code* and
-  *imports* cover.
+- *files*: each file opened for reading, and its content hash, wherever
+  it lies: the standard library and site-packages are not exempt. That
+  includes files read during a module's import and every read through a
+  loader (`pkgutil.get_data`, `get_source`), even of a module's own
+  source. A directory all of whose files were read is recorded as one
+  hash of them by name. Exactly one kind of read is left out: a source
+  loader's `exec_module` running its `get_code`, which reads the
+  module's source (or the bytecode this unit compiled from it) through
+  `get_data` and executes what it compiled. That source is covered by
+  *code* in the repository and by its content outside it.
+- *modules outside the repository*: the file of every module that ran or
+  that the process holds (`sys.modules`, including those imported before
+  the watch started), standard library included, by content.
 - *dirs*, *stats*, *env* and *imports*:
   - each directory listed and its listing;
   - each path stat'ed and the kind it had (file, directory, missing);
   - each environment variable read and its value;
   - each import with the file it resolved to along its search path. An
-    import resolved outside the repository and the standard library is
-    also kept by its file's content, since an extension module runs no
-    Python code.
+    import resolved outside the repository is also kept by its file's
+    content, since an extension module runs no Python code. Every
+    resolution is recorded, by an import statement,
+    `importlib.import_module` or `importlib.util.find_spec`, since all
+    of them pass through importlib's `_find_spec`.
 - *the rest*:
-  - the Python version, which stands for the standard library;
-  - any other code outside the repository by file content;
+  - the Python version, and the interpreter's own files by content (the
+    executable and the shared `libpython` it loads, which hold the
+    frozen and built-in modules);
   - the unit's module, function, arguments and working directory;
   - the start-up environment: the interpreter, and every `PYTHON*`,
     `LANG`, `LANGUAGE` and `LC_*` variable the interpreter reads before
@@ -191,7 +199,8 @@ unit's run on the new state executes the same steps and produces r.
 *Proof.* The two interpreters start equal. They are the same Python and
 the same executable. Their start-up environment is equal, and with H4
 it fixes the interpreter's configuration: flags, default encodings, hash
-seed and warnings. Both start without `site` and run it as their first
+seed and warnings. Their interpreter files are equal by content, so
+their frozen and built-in modules are equal. Both start without `site` and run it as their first
 watched step, so the `.pth` files, `sitecustomize` and `usercustomize`
 it reads and runs, and the search path it builds, are steps of the run
 like any other. Both were watched by the same helper, whose code is in
@@ -274,13 +283,16 @@ each unit through `procedure/resume.py`.
     Linux default).
   - It watches the run from the first instruction:
     - `sys.monitoring` reports each code object's first start;
-    - audit hooks report opens (write-only opens excluded; a read whose
-      immediate caller and that caller's caller are both importlib is
-      dropped at the end only when it is of a module the import system
-      loaded, or compiled bytecode; a loader's `get_data` called from
-      anywhere else is a data read), the
-      listings made outside importlib, imports, process starts and
-      sockets;
+    - audit hooks report opens (write-only opens excluded). An open is
+      dropped only when its frames are importlib's `get_data`, called
+      by a source loader's `get_code`, called by its `exec_module`, and
+      the file is that `get_code`'s source or its bytecode. Every other
+      read is a data read;
+    - audit hooks also report listings, except a `FileFinder` filling
+      its cache inside a resolution the watch records (only importlib
+      frames between them), process starts and sockets;
+    - a wrapper of importlib's `_find_spec` reports every resolution
+      with its search path;
     - wrappers report `os.stat` and `os.lstat` with the kind found,
       `os.environ` reads, and `_posixsubprocess.fork_exec`, which
       multiprocessing's spawn and forkserver use.
@@ -322,9 +334,17 @@ each unit through `procedure/resume.py`.
   (39bff8c9).
 - **Start-up state outside the environment (H4).** The interpreter's
   configuration also depends on two things the trace does not hash: the
-  system's locale data files, and the shared libraries an extension
-  module links, which the dynamic linker loads with no audit event. The
-  executable's path and the Python version are recorded.
+  system's locale data files, and the system libraries the interpreter
+  or an extension module links (`libc`, `libm`, `libssl`, …), which the
+  dynamic linker loads with no audit event. The interpreter's own files
+  and every Python and extension module file are hashed.
+- **The cost of hashing everything.** About 80 files outside the
+  repository per unit on grade 4 (30 KB of trace). A hash is reused
+  within one process while the file's device, inode, size, mtime and
+  ctime are those it had, and only when its ctime was more than two
+  seconds old when hashed, so a write in the same clock tick cannot
+  reuse it. `turn_degrees`: computed in 1.0 s, kept in 0.36 s for the
+  first check of a process, records identical to round 4's.
 - **Reads the hooks do not see (H2).** These include:
   - a C extension that reads a file without Python's `open`;
   - `getenv` called from C;
@@ -398,6 +418,11 @@ each unit through `procedure/resume.py`.
   - a module's own source read through `pkgutil.get_data`, and a
     `usercustomize` module appearing in the user site, recompute;
   - a trace written by another version of the helper is not held;
+  - a module's source read through its loader's `get_source`, and a
+    module that `importlib.import_module` loaded becoming shadowed,
+    recompute;
+  - a standard-library module and the interpreter are in the trace by
+    content, and a different content recomputes;
   - a unit that starts a process, or a spawn pool, is never kept;
   - a recomputed unit with the same result leaves its record's bytes;
   - a raising unit fails the run.
@@ -446,14 +471,32 @@ Editorial items are also applied:
 
 ## 9. Round 3
 
-Round 3 failed on theory reviews 5 and 6 (review 5 reported nothing;
-review 6 found G1 and G2). Both were reproduced with review 6's probes
-and are closed in round 4:
+Round 3 failed on theory reviews 5 and 6. Review 5 found B1 and
+review 6 found the same hole as G1, with G2. Both were reproduced with
+the reviews' probes and are closed in round 4:
 
 | Finding | Closed by |
 |---|---|
-| Start-up code that `site` runs is unwatched | review 6 G1: the unit starts with `-S` and runs `site.main()` under the watch (§4); probe R3-1 recomputes |
+| Start-up code that `site` runs is unwatched | review 5 B1, review 6 G1: the unit starts with `-S` and runs `site.main()` under the watch (§4); probe R3-1 recomputes |
 | A module's own source read as data is dropped | review 6 G2: an import-system read is one whose caller and caller's caller are importlib; probe R3-2 recomputes |
 | A trace written by an older helper is held | found while fixing G1: the trace now hashes the helper's whole code, not only its serialisation (§3, §5) |
 
 Each has a test that fails on round 3's helper and passes now.
+
+## 10. Round 4
+
+Round 4 failed on theory reviews 7 and 8 and pipeline review 31. They
+found two more holes, each a carve-out:
+
+| Finding | Closed by |
+|---|---|
+| `sitecustomize.py` in the library directory is traced by path only, as if the Python version fixed it | review 7 B1, review 8 H2, pipeline review 31: the standard-library carve-out is removed. Every file of code outside the repository is kept by content, and the interpreter's binary too (§3) |
+| A loader's `get_source` of a module's own source is dropped | review 8 H1, pipeline review 31: a read is the import machinery's only when `exec_module` → `get_code` → `get_data` reads that `get_code`'s source or bytecode (§4); probe R4-1 recomputes |
+| `importlib.import_module` and `find_spec` resolutions are unrecorded | found while fixing H1: a module newly shadowing one that `import_module` loaded was kept. Resolutions are recorded at `_find_spec` (§3) |
+| §9 said review 5 reported nothing | review 7 E1: corrected |
+
+Four rounds each found a new carve-out hole, so round 5 removes the
+carve-outs rather than adding another. The trace exempts nothing by
+location. The one read it leaves out is defined by what the
+interpreter does with it: compile and execute it as a module. Each
+finding has a test that fails on round 4's helper and passes now.

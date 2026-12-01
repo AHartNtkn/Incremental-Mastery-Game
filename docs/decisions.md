@@ -4195,3 +4195,23 @@ Each has a test that fails on round 3's helper and passes now.
 **Governs:** interfaces/src/engine/compile.ts (TemplateKit.typeName, directions); interfaces/scripts/compile_items.ts (instrument.names); interfaces/src/render/ItemView.tsx
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-12-01. Note 114 round 5: no carve-outs; everything outside the repo by content
+
+**Who:** Claude (research, note 114), on theory reviews 7 and 8 and pipeline review 31
+
+**What.** Note 114 round 5 removes the trace's carve-outs instead of adding another:
+- Nothing is exempt by location. Every file of code outside the repository that ran, or that the unit's process holds, is kept by content, the standard library and site-packages included. Every file read is hashed wherever it lies. The interpreter's executable and shared libpython are hashed by content in the start-up record.
+- A read is left out only when it is the import machinery loading a module: a source loader's `exec_module` calling its `get_code`, which reads that `get_code`'s source (or the bytecode this unit compiled from it) through `get_data`. Every other read, through a loader or not (`get_data`, `get_source`, linecache), is a data read.
+- Every resolution of a module name is recorded at importlib's `_find_spec`, whether it comes from an import statement, `importlib.import_module` or `importlib.util.find_spec`. A finder's listing is left out only inside such a recorded resolution.
+- Content hashes are reused within one process only while a file's device, inode, size, mtime and ctime are unchanged and its ctime was more than two seconds old when it was hashed.
+
+**Why.** Round 4 failed on theory reviews 7 and 8 and pipeline review 31:
+- Review 7 B1, review 8 H2: `sitecustomize.py` in the library directory was treated as standard library, so it was traced by path only.
+- Review 8 H1: a loader's `get_source` of a module's own source was dropped by the two-frame importlib test.
+- Found while fixing H1: `importlib.import_module` raises no import audit event, so a module it loaded that came to be shadowed was kept.
+Four rounds each found a new carve-out hole. Removing the carve-outs closes the class: the trace exempts nothing by location, and the one read it leaves out is defined by what the interpreter does with it. Each finding has a test that fails on round 4's helper and passes now.
+
+**Governs:** procedure/resume.py
+
+**Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`
