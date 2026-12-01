@@ -441,9 +441,7 @@ def bless(path, because, remove=False):
                      f"entry added in this commit that names the rule it implements (CLAUDE.md rule 12), or, when the "
                      f"change only carries out an existing entry's text, that entry with {p} on its **Licenses:** line "
                      f"(note 87 R3). '{because}' is already in HEAD and does not license {p}")
-        import hashlib    # until the verifier that ignores it is HEAD's (note 115 §6); removed in the next commit
-        k["files"][p] = {"sha256": hashlib.sha256((ROOT / p).read_bytes()).hexdigest(), "because": because,
-                         "class": cls, "blessed": now()}
+        k["files"][p] = {"because": because, "class": cls, "blessed": now()}
     write_json(ROOT / V.KERNEL, k)
     print(f"{p}: {'removed from' if remove else 'blessed in'} the kernel")
 
