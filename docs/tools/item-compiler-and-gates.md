@@ -177,15 +177,18 @@ to fix (the record, the kit, a trace).
   same binding, else on its type's product carrier (rule 3). A lesson
   refuses it and counts it at the site its type and binding name.
 - `counts`: m is the legal groups times the responses, a the accepted
-  (binding, response) pairs (rule 4). The groups are counted by sort where
-  each carrier is in one sort (`countOrdered`). Where a carrier is in two
-  (Book I's points with facts), they are counted exactly by
+  (binding, response) pairs (rule 4). Under a free reading (no cap,
+  repeats everywhere) the groups on any display are counted exactly by
   `countFree`: the words of carriers the signatures' automaton accepts,
   by subset construction over classes of carriers that fit the same
   ports, so a group with two parses counts once and the cost does not
-  grow with the number of groups. It counts only under a free reading (no
-  cap, repeats everywhere); a display with a carrier in two sorts under
-  any other reading is refused at compile, never enumerated or bounded.
+  grow with the number of groups. Under a reading with caps they are
+  counted by sort (`countOrdered`, grade 4's (H)) where each carrier is in
+  one sort; a display with a carrier in two sorts under such a reading is
+  refused at compile, never enumerated or bounded. A repeating `*` run is
+  no longer than the reading's reach both where the groups are counted
+  and where an act is accepted (`legalOrdered` takes the display), so the
+  session accepts exactly the groups it counts (tool review 7).
   `refused_in_lesson`'s sites are the same exact counts. Gate B reproduces
   either form: a subject's `bindings.annotate` gives a context's sorts as
   counts by sort or as each carrier's sorts, and `bindings.count` takes

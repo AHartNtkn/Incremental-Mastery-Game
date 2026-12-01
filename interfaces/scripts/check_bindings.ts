@@ -62,6 +62,8 @@ print(json.dumps({'law': BI.LAWS[law], 'ports': ports, 'cases': cases}))
 
 const [cap, repeaters, [repStar, repBounded], reach] = out.law;
 const reading: Reading = { cap, repeaters, repStar, repBounded, reach };
+// the display's carriers by their sorts, which bound a repeating `*` run's reach (legalOrdered)
+const display = (sorts: Case["sorts"]): Sorted[] => Array.isArray(sorts) ? sorts : Object.entries(sorts).flatMap(([s, k]) => Array.from({ length: k }, (): Sorted => [[s, null]]));
 const bad: string[] = [];
 let groups = 0;
 for (const c of out.cases) {
@@ -70,7 +72,7 @@ for (const c of out.cases) {
   if (n !== c.count && Math.abs(n - c.count) > 1e-9 * c.count) bad.push(`${c.problem} ${c.step} ${c.rule}: the session counts ${n} legal groups, bindings.count ${c.count}`);
   for (const g of c.groups) {
     groups++;
-    const got = legalOrdered(p, g.ids, g.vals, reading);
+    const got = legalOrdered(p, g.ids, g.vals, reading, display(c.sorts));
     if (got !== (g.decodes === true)) bad.push(`${c.problem} ${c.step} ${c.rule}: the session ${got ? "takes" : "refuses"} ${g.ids.join(" ")}, bindings.decodes says ${g.decodes}`);
   }
 }

@@ -61,9 +61,16 @@ export function* parses(p: Ports, vals: Sorted[]): Generator<[Tok[], number[][]]
   for (const toks of p.sigs) for (const runs of go(0, toks)) yield [toks, runs];
 }
 
+/** How far a `*` run that repeats may reach on a display (note 104 §1's reach): the display's carriers
+ *  of the port's sort ("sort") or every carrier ("all"). countOrdered, countFree and grade 4's
+ *  bindings.count bound such a run by it, and legalOrdered takes no longer run, so the session accepts
+ *  exactly the groups it counts (tool review 7, R7-1). */
+const reachOf = (tk: Tok, display: Sorted[], r: Reading) => (r.reach === "sort" ? display.filter((x) => x.some(([s]) => s === tk[0])).length : display.length);
+
 /** Is the ordered group `ids` (one carrier per input, in port order; `vals` their sorts) legal under
- *  the reading (bindings.decodes)? False on a mixed signature, where no reading is stated. */
-export function legalOrdered(p: Ports, ids: string[], vals: Sorted[], r: Reading): boolean {
+ *  the reading (bindings.decodes) on a display whose carriers have the sorts `display`? A repeating
+ *  `*` run is no longer than its reach there. False on a mixed signature, where no reading is stated. */
+export function legalOrdered(p: Ports, ids: string[], vals: Sorted[], r: Reading, display: Sorted[]): boolean {
   const mixed = mixedSigs(p);
   for (const [toks, runs] of parses(p, vals)) {
     if (mixed.includes(toks)) return false;
@@ -75,7 +82,8 @@ export function legalOrdered(p: Ports, ids: string[], vals: Sorted[], r: Reading
     const ok = toks.every((tk, k) => {
       if (tk[3] === 1) return true;
       const run = runs[k].map((i) => ids[i]);
-      return new Set(run).size === run.length || (tk[3] === null ? r.repStar : r.repBounded);
+      if (new Set(run).size === run.length) return true;
+      return tk[3] === null ? r.repStar && run.length <= reachOf(tk, display, r) : r.repBounded;
     });
     if (ok) return true;
   }
@@ -189,7 +197,7 @@ export function countFree(p: Ports, carriers: Sorted[], r: Reading): number {
   if (mixedSigs(p).length) throw new Error("a mixed signature has no stated reading (note 104 §1)");
   // NFA states: [signature, port, inputs taken at that port]; a state at port toks.length accepts
   const toks = p.sigs;
-  const top = (tk: Tok) => tk[3] !== null ? tk[3] : r.reach === "sort" ? carriers.filter((x) => x.some(([s]) => s === tk[0])).length : carriers.length;
+  const top = (tk: Tok) => (tk[3] !== null ? tk[3] : reachOf(tk, carriers, r));
   const key = (a: number, b: number, c: number) => `${a},${b},${c}`;
   const close = (states: Set<string>) => {
     const out = new Set(states), q = [...states];
@@ -263,7 +271,7 @@ export function countByEnumeration(p: Ports, carriers: Sorted[], ordered: Readin
     if (acc.length) {
       if (++tried > limit) return false;
       const vals = acc.map((i) => carriers[i]), xs = acc.map((i) => ids[i]);
-      if (ordered ? legalOrdered(p, xs, vals, ordered) : legalSet(p, xs, vals)) n++;
+      if (ordered ? legalOrdered(p, xs, vals, ordered, carriers) : legalSet(p, xs, vals)) n++;
     }
     if (acc.length === most) return true;
     for (let i = ordered ? 0 : from; i < carriers.length; i++) if (!go([...acc, i], i + 1)) return false;

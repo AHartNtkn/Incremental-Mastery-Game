@@ -4385,3 +4385,15 @@ The coordinator's instruction for round 11 is the default-deny principle through
 **Governs:** procedure/resume.py
 
 **Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-12-01. Acts accepted and groups counted share the reach (review 7)
+
+**Who:** Claude (item-compiler builder), from tool review 7
+
+**What.** Three fixes from tool review 7 of item-compiler (docs/reviews/tools/item-compiler-and-gates-review-7.md). R7-1: `legalOrdered` takes the display's carriers' sorts and refuses a repeating `*` run longer than the reading's reach, the bound `countOrdered`, `countFree` and grade 4's `bindings.count` put on it, so the session accepts exactly the groups it counts; the compiler's trace-step check and act acceptance and `check_bindings.ts` pass the display. R7-2: a free reading is counted by `countFree` on every display, not only where a carrier is in two sorts. R7-3: a ports type's site count is at least 1, as m is.
+
+**Why.** Note 69 §4 rule 4 makes m the legal groups times the responses, and rule 1 makes the item take an act on every legal group. These are the same set only if acceptance and counting share one reading. Review 7 found that the session accepted more groups than the count in 223 of 428 random star cases (R7-1). The reach is the bound note 104's reading states and that bindings.count applies, and bindings.decodes' docstring states it for a `*` run too. Review 7 also found that countOrdered's Bell-number partitions under H* left 2 Book I problems over 60 s each (R7-2). countFree is exact on single-sort displays and agrees with countOrdered there (bindings.test.ts; the review's 2,216 cases). R7-3 keeps the site count consistent with m's guard.
+
+**Governs:** interfaces stage; item compiler; gates stage gate B
+
+**Licenses:** `interfaces/src/engine/bindings.ts`, `interfaces/src/engine/bindings.test.ts`, `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/scripts/check_bindings.ts`

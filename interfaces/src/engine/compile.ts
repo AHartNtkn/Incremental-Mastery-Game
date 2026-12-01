@@ -453,27 +453,6 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     return part === undefined ? undefined : canon(part);
   };
   const sortOf = (v: string): Sorted | undefined => opts.sortOf?.(v);
-  // every value of a trace carrier has its sort (compile_items.ts computes them); a trace step's own
-  // binding is a legal group, so the pick decodes to its inputs (§7.18 rule 7(a))
-  if (byPorts.size) {
-    const s0: CState = { item: problem.id, done: {}, alive: methods.map((m) => m.method), wrong: [] };
-    for (const m of methods) {
-      const s: CState = { ...s0, done: {} };
-      for (const st of m.steps) {
-        if (byPorts.has(st.rule)) {
-          const vals = st.inputs.map((i) => valueOf(s, i));
-          if (vals.some((v) => v === undefined)) throw new Error(`${problem.id}: ${st.sig} reads a carrier the display does not hold`);
-          const sorted = vals.map((v) => sortOf(v!));
-          const miss = vals.find((v, k) => sorted[k] === undefined);
-          if (miss !== undefined) throw new Error(`${problem.id}: no sort was given for the value ${miss} (note 69 §4 rule 1)`);
-          const p = opts.ports![st.rule];
-          if (!(ordered(st.rule) ? legalOrdered(p, st.inputs, sorted as Sorted[], opts.reading!) : legalSet(p, st.inputs, sorted as Sorted[])))
-            throw new Error(`${problem.id}: ${st.rule} step ${st.sig}'s inputs are not a legal ${ordered(st.rule) ? "ordered group" : "set"} under its template's pick law, so no pick decodes to them (§7.18 rule 7(a); note 104)`);
-        }
-        s.done[st.sig] = st.result;
-      }
-    }
-  }
   // a step type's language where an act is not on an enabled step's binding: every response its steps
   // list, and the typed values any of their fields takes
   const stepsOf = new Map(rules.map((r) => [r, [...steps.values()].filter((x) => x.rule === r)]));
@@ -507,7 +486,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     const sorted = vals.map((v) => sortOf(v!));
     if (sorted.some((x) => x === undefined)) return undefined;
     const p = opts.ports![rule];
-    return (ordered(rule) ? legalOrdered(p, ids, sorted as Sorted[], opts.reading!) : legalSet(p, ids, sorted as Sorted[])) ? ids : undefined;
+    return (ordered(rule) ? legalOrdered(p, ids, sorted as Sorted[], opts.reading!, sortedAt(s)) : legalSet(p, ids, sorted as Sorted[])) ? ids : undefined;
   };
   // the legal groups on the display (rule 4): counted by sort where each carrier is in one sort (as
   // grade 4's tools/bindings.py counts them), else by bindings.countFree
@@ -515,14 +494,16 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   const groupsAt = (s: CState, rule: string): number => {
     const sorted = sortedAt(s);
     const p = opts.ports![rule];
+    // a free reading is counted by countFree on any display: countOrdered's partitions of the single
+    // ports are a Bell-number loop with nothing to cap (tool review 7, R7-2)
+    if (freeReading(opts.reading!)) return countFree(p, sorted, opts.reading!);
     if (sorted.every((x) => x.length <= 1)) {
       const sc: Record<string, number> = {};
       for (const x of sorted) if (x.length) sc[x[0][0]] = (sc[x[0][0]] ?? 0) + 1;
       return ordered(rule) ? countOrdered(p, sc, opts.reading!) : countSet(p, sc);
     }
-    // a carrier in two sorts: counted exactly by the signatures' automaton under a free reading; a
-    // reading with caps has no count written for it there, and refuseOverlap refused it at compile
-    return countFree(p, sorted, opts.reading!);
+    // a carrier in two sorts under a reading with caps: no count is written, and the compile refused it
+    throw new Error(`${problem.id}: ${rule}'s display has a carrier in two sorts under a reading with caps (theory/69 §4 rule 4)`);
   };
   const isPorts = (rule: string, m: Move) => byPorts.has(rule) && String(m.args[0]).startsWith("@");
   const stepOfMove = (s: CState, rule: string, m: Move) => (isPorts(rule, m) ? matchOf(s, rule, String(m.args[0]), String(m.args[1])) : steps.get(S(m)));
@@ -773,6 +754,27 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     for (const k of productParts.get(st.sig) ?? []) { const part = Array.isArray(v) ? v[k] : String(v)[k]; if (part !== undefined) values.add(canon(part)); }
     for (const p of productOf.get(st.sig)!.values()) if (p !== undefined) values.add(p);
   }
+  // every value of a trace carrier has its sort (compile_items.ts computes them); a trace step's own
+  // binding is a legal group, so the pick decodes to its inputs (§7.18 rule 7(a))
+  if (byPorts.size) {
+    const s0: CState = { item: problem.id, done: {}, alive: methods.map((m) => m.method), wrong: [] };
+    for (const m of methods) {
+      const s: CState = { ...s0, done: {} };
+      for (const st of m.steps) {
+        if (byPorts.has(st.rule)) {
+          const vals = st.inputs.map((i) => valueOf(s, i));
+          if (vals.some((v) => v === undefined)) throw new Error(`${problem.id}: ${st.sig} reads a carrier the display does not hold`);
+          const sorted = vals.map((v) => sortOf(v!));
+          const miss = vals.find((v, k) => sorted[k] === undefined);
+          if (miss !== undefined) throw new Error(`${problem.id}: no sort was given for the value ${miss} (note 69 §4 rule 1)`);
+          const p = opts.ports![st.rule];
+          if (!(ordered(st.rule) ? legalOrdered(p, st.inputs, sorted as Sorted[], opts.reading!, sortedAt(s)) : legalSet(p, st.inputs, sorted as Sorted[])))
+            throw new Error(`${problem.id}: ${st.rule} step ${st.sig}'s inputs are not a legal ${ordered(st.rule) ? "ordered group" : "set"} under its template's pick law, so no pick decodes to them (§7.18 rule 7(a); note 104)`);
+        }
+        s.done[st.sig] = st.result;
+      }
+    }
+  }
   // how many commit sites the item has at most (theory/68 §5, theory/69 §4 rule 3): each step whose drop
   // target names it, and each legal binding of a ports type on the largest display, the one holding every
   // product of every method (the display only grows, and more carriers make more groups), counted exactly
@@ -783,7 +785,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   if (fullSorted.some((x) => x.length > 1) && !freeReading(opts.reading!))
     throw new Error(`${problem.id}: a carrier is in two sorts and the published reading has caps or unrepeated runs, for which no count of the legal groups is written (theory/69 §4 rule 4; bindings.countFree)`);
   const sites = [...steps.values()].filter((x) => !byPorts.has(x.rule)).length + [...byPorts].reduce((a, r) =>
-    a + groupsAt(full, r), 0);
+    a + Math.max(groupsAt(full, r), 1), 0); // a signature with no ports is no pick, but the type still has its site (R7-3)
   return { catalog, item, methods, values: [...values].sort(), sites };
 }
 

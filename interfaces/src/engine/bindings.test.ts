@@ -48,9 +48,9 @@ describe("legal bindings (theory/69 §4)", () => {
 
   it("keeps the reading: (H) lets a single port's carrier repeat, never a * run's", () => {
     const p: Ports = { sigs: [[t("number"), t("number")]], extras: null }, r: Ports = { sigs: [[t("number", 1, null)]], extras: null };
-    expect(legalOrdered(p, ["a", "a"], [n, n], H)).toBe(true);
-    expect(legalOrdered(r, ["a", "a"], [n, n], H)).toBe(false);
-    expect(legalOrdered(r, ["a", "b"], [n, n], H)).toBe(true);
+    expect(legalOrdered(p, ["a", "a"], [n, n], H, [n, n])).toBe(true);
+    expect(legalOrdered(r, ["a", "a"], [n, n], H, [n, n])).toBe(false);
+    expect(legalOrdered(r, ["a", "b"], [n, n], H, [n, n])).toBe(true);
   });
 
   it("counts ordered groups over carriers in two sorts exactly, as enumerating them does (countFree)", () => {
@@ -84,6 +84,13 @@ describe("legal bindings (theory/69 §4)", () => {
     const star: Reading = { ...free, reach: "sort" };
     const q: Ports = { sigs: [[t("word"), t("word"), t("number", 1, null)], [t("number", 2, 3)]], extras: null };
     expect(countFree(q, [n, n, n, w, w], star)).toBe(countOrdered(q, { number: 3, word: 2 }, star));
+    // the session takes no repeating `*` run longer than its reach, so it accepts the groups it counts
+    // (tool review 7, R7-1): one `*` point port, two points, every word of length 1 or 2
+    const st: Ports = { sigs: [[t("pt", 1, null)]], extras: null }, two = [pt, pt];
+    expect(countFree(st, two, star)).toBe(6);
+    expect(legalOrdered(st, ["a", "b"], two, star, two)).toBe(true);
+    expect(legalOrdered(st, ["a", "a", "a"], [pt, pt, pt], star, two)).toBe(false);
+    expect(legalOrdered(st, ["a", "b", "a", "b"], [pt, pt, pt, pt], star, two)).toBe(false);
     // a reading with caps is not counted there
     expect(() => countFree(q, [n, w], H)).toThrow(/no caps/);
   });

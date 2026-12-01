@@ -445,6 +445,9 @@ describe("compiled items (note 56 §4)", () => {
       const { m } = g.catalog.spec("add.ones").counts!(g.item.givens(0), { kind: "add.ones", args: [ones, "12"] });
       expect(m).toBe(16 * 21);
       expect(Number.isFinite(g.sites)).toBe(true);
+      // a free reading on a display of one-sort carriers is counted by countFree too (tool review 7, R7-2)
+      const d = compileItem(problem, trF3, kit, { ...optsF3, reading: free });
+      expect(d.catalog.spec("add.ones").counts!(d.item.givens(0), { kind: "add.ones", args: [ones, "12"] }).m).toBe(16 * 21);
       expect(() => compileItem(problem, trF3, kit, { ...optsF3, sortOf: twoSorts })).toThrow(/two sorts/);
     });
   });
