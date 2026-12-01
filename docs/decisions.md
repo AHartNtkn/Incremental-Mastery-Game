@@ -3983,7 +3983,7 @@ Not redone here: moving the workflow rules out of theory notes into one rules fi
 - the stub and fallback items declare an unbounded budget;
 - the compiler publishes no `cap.undo`, `cap.kept_at_commit` or `cap.done_after_act`.
 
-Each of these status quos fails note 44 item 4 ("cannot support a hard wall-clock guarantee"), and note 110 records them as excluded. Cost: `procedure/durations.py` refuses every compiled item (no undo bound per mode, no test cap enforced at commit, no Done-after-act bound), so no item is priced. That lasts until note 110 passes and its second exits land §3's settings and the guide's U3, or until a sourced resolution lands a setting for lessons and tests.
+Each of these status quos fails note 44 item 4 ("cannot support a hard wall-clock guarantee"), and note 110 records them as excluded. Cost: `procedure/durations.py` refuses every compiled item (no undo bound per mode, no test cap enforced at commit, no Done-after-act bound), so no item is priced. That lasts until the undo decision for lessons and tests (`ask.py` draft `undo-lessons-tests`) lands, with its count and F1 there and `cap.undo` for those modes. Note 110's passing alone does not end it: in lessons and tests the count and F1 are components of that draft, so U0 runs there whole until it lands (note 110 4e, round 15; reviews 27 and 28 B1).
 
 **Why.** Reviews 25 and 26 of note 110 (round 13, both B1) found that no text in force licenses the interim.
 - Note 105 R8 brief 5 and research-asks.md A1 keep the excluded status quo running at a stopped draft.
@@ -3991,7 +3991,7 @@ Each of these status quos fails note 44 item 4 ("cannot support a hard wall-cloc
 - The route the interim named (note 109 §2 item 5, note 111 case 3) covers neither this draft (stopped at A2's exit) nor any review that will run. The decision 2026-12-01 "Process notes: open coordination questions go to the outside researchers" stops their in-house series and keeps the adopted rules, R8 brief 5 among them, in force.
 - The interim's only other authority was a request, which is not a source (CLAUDE.md rule 1; UNDERSTANDING.md §2).
 
-So the interim's undo setting, and its three other settings, which would land only once note 110 passes, are withdrawn. Whether an excluded status quo may be replaced before a ruling is the question `docs/research-candidates.md` entry 11 sends to the researchers under note 92's programme.
+So the interim's undo setting, and its three other settings, which would land only once note 110 passes, are withdrawn. Whether an excluded status quo may be replaced at a draft stopped at A2's exit is a coordination question, recorded by name in `docs/research-candidates.md` entry 11, which sends such questions to the researchers under note 92's programme.
 
 **Governs:** interfaces/src/engine/session.ts; items.json cap; procedure/durations.py
 
