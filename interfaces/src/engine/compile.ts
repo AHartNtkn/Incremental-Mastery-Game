@@ -459,6 +459,14 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     if (ordered(r) && !opts.reading) throw new Error(`${problem.id}: ${r}'s pick is ordered, but no published reading was given (note 104)`);
     if (ordered(r) && mixedSigs(p).length) throw new Error(`${problem.id}: ${r} has a mixed signature, where no ordered reading is stated (note 104 §1)`);
   }
+  // A template whose pick binds one carrier names a stored step by where the piece is dropped, and only a
+  // stored step has a place reserved. Its act off the stored steps names its inputs instead, as a ports act
+  // does: the carriers picked, read in the production's order on its own ports (productions.py `ports`),
+  // and the act is judged by its rule on them (decision 2026-12-01 "Items are playgrounds", rule 2: no mode
+  // refuses a move). Its product sits off the chart, on its type's product carrier. A rule whose ports mix
+  // sorts has no ordered reading (note 104 §1), so its acts stay at the stored steps.
+  const freeOne = new Set(opts.rules && opts.reading ? rules.filter((r) => !byPorts.has(r) && opts.ports?.[r] && !mixedSigs(opts.ports[r]).length) : []);
+  const inOrder = (rule: string) => !byPorts.has(rule) || ordered(rule);
   const bindOf = (st: CompiledStep) => (byPorts.has(st.rule) ? bindingKey(st.inputs, ordered(st.rule)) : st.key!);
   // a carrier's value, canonical: a given, a component a step reads, a product or its part, a wrong product
   const valueOf = (s: CState, id: string): string | undefined => {
@@ -518,7 +526,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     const sorted = vals.map((v) => sortOf(v!));
     if (sorted.some((x) => x === undefined)) return undefined;
     const p = opts.ports![rule];
-    return (ordered(rule) ? legalOrdered(p, ids, sorted as Sorted[], opts.reading!, sortedAt(s)) : legalSet(p, ids, sorted as Sorted[])) ? ids : undefined;
+    return (inOrder(rule) ? legalOrdered(p, ids, sorted as Sorted[], opts.reading!, sortedAt(s)) : legalSet(p, ids, sorted as Sorted[])) ? ids : undefined;
   };
   // the legal groups on the display (rule 4): counted by sort where each carrier is in one sort (as
   // grade 4's tools/bindings.py counts them), else by bindings.countFree
@@ -539,12 +547,12 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     if (sorted.every((x) => x.length <= 1)) {
       const sc: Record<string, number> = {};
       for (const x of sorted) if (x.length) sc[x[0][0]] = (sc[x[0][0]] ?? 0) + 1;
-      return ordered(rule) ? countOrdered(p, sc, opts.reading!) : countSet(p, sc);
+      return inOrder(rule) ? countOrdered(p, sc, opts.reading!) : countSet(p, sc);
     }
     // a carrier in two sorts under a reading with caps: no count is written, and the compile refused it
     throw new Error(`${problem.id}: ${rule}'s display has a carrier in two sorts under a reading with caps (theory/69 §4 rule 4)`);
   };
-  const isPorts = (rule: string, m: Move) => byPorts.has(rule) && String(m.args[0]).startsWith("@");
+  const isPorts = (rule: string, m: Move) => (byPorts.has(rule) || freeOne.has(rule)) && String(m.args[0]).startsWith("@");
   const stepOfMove = (s: CState, rule: string, m: Move) => (isPorts(rule, m) ? matchOf(s, rule, String(m.args[0]), String(m.args[1])) : steps.get(S(m)));
   const traceAct = (s: CState, rule: string, m: Move) => { const st = stepOfMove(s, rule, m); return !!st && st.rule === rule && String(m.args[1]) === rightOf.get(st.sig) && enabled(s).some((x) => x.sig === st.sig); };
   // an act is right when it is a stored step, or when its production gives its product on the act's actual

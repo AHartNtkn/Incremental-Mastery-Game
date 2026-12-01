@@ -205,7 +205,20 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
         const o = os.find((x) => item.cellOf?.(String(x.args[0])) === cell);
         if (o) return tryCommit(act(t, ids, tile ?? (card ? canonOf(card) : ""), String(o.args[0])), "That does not go there.");
       }
-      return setNote("Nothing happened: no step writes that cell now.");
+      // a tile dropped on a cell no step reserves, with the carriers it is made from picked first: the act on
+      // them (compile.ts freeOne), its product kept off the chart; the step types of tiles in turn
+      if (tile !== undefined && picked.length && !disabled && !session.submitted && !session.closed) {
+        // the step type the cell's row holds where the stored solution writes that row; any other next
+        const rowOf = (c?: string) => item.layout?.chart?.cells.find((x) => x.id === c)?.row;
+        const here = new Set(item.script.filter((st) => rowOf(item.cellOf?.(String(st.move.args[0]))) === rowOf(cell)).map((st) => st.move.kind));
+        const specs = cat.visible(item.palette).sort((a, b) => Number(here.has(b.kind)) - Number(here.has(a.kind)));
+        for (const sp of specs) {
+          if (lawOf(sp.template ?? "")?.drop?.on !== "chart-cell") continue;
+          const m: Move = { kind: sp.kind, args: [bindingKey(picked, true), tile] };
+          if (sp.accepts(s, m)) return tryCommit(m, "That does not go there.");
+        }
+      }
+      return setNote(picked.length ? "Nothing happened: no step takes those pieces and that tile." : "Nothing happened: no step writes that cell now. Pick the pieces it is made from first.");
     }
     const t = target.dataset.template!, r = target.dataset.response, place = target.dataset.place, kind = target.dataset.kind;
     if (target.dataset.strip !== undefined) {
