@@ -1,15 +1,15 @@
 # 112. Sources on undo and the practice item's encoding
 
-**Status:** research (Claude, 2026-11-30); round 2, in review. §2 reads
-the studies nearest the quantity of §1. §3 finds what a range must cover:
-how encoding depends on the kept record that an accepted cap lets differ
-from U3's (completion, method, order), not undo alone. §4 declares a
-range from §2 in the manner of 68 §5: being allowed to withdraw kept
-commits does not raise the chance that the practice item encodes. §5
-applies it to note 110 4d: U3 is at least as good as every
-accepted-cap option at every law in the range and strictly better where
-an undo is made, under either reading of the regret at unequal gain, so
-the derivation separates the options. Governs: note 110 4e (the declared
+**Status:** research (Claude, 2026-11-30); round 3, in review. §2 reads
+the studies nearest the quantity of §1: none varies the withdrawal of a
+right commit. §3 finds what a range must cover: how encoding depends on
+the kept record that an accepted cap lets differ from U3's (completion,
+method, order), not undo alone. §4 finds what the sources support: a
+null average, over learners who choose whether to use it, of freedoms
+next to §1's quantity. That is no range on 110 4d's states, so **no
+range is declared**. §5 records that even a per-state range would not
+separate the options, since the test leg trades off. 110 4e item 2 stays
+open. Governs: note 110 4e (the declared
 range it needs). Update this line and the index row when it becomes a
 rule (CLAUDE.md, "How to settle an open question" step 4).
 
@@ -34,6 +34,25 @@ a learner quantity only "as a declared convention with a stated source,
 or a minimax over a declared range". [Note 68](68-lesson-refusal-bound-resolution.md)
 §5 is the pattern: a table of studies, a range (i)–(iii) read from them,
 and the comparison rerun on it.
+
+**Round 3 patches the named text** (note 103 R2, method (a)), answering
+round 2 ([review 3](../reviews/theory/112-undo-encoding-sources-review-3.md),
+reader A; [review 4](../reviews/theory/112-undo-encoding-sources-review-4.md),
+reader B):
+- Corbett and Anderson and Waalkens et al. are reclassed by §1's own
+  test: the first varies the correction of errors (68 §5's quantity, as
+  Kumar 2020), the second which strategies count as right, which U3 and
+  the accepted-cap options hold fixed (A B1, B B2).
+- §4 states what the sources give, an average over learners who choose,
+  and finds it bounds no state of 110 4d; range (iv) is withdrawn (A B2,
+  B B1). Completion and order were extensions no source studied (A B3).
+- §5 records the test leg's bias term in the accepted-cap options'
+  favour, so even a per-state range would leave a trade-off (B B3).
+- The Waalkens quote is restored (A E1, B E1). Corbett and Anderson's
+  speed is dropped from the bias argument (A E3, B E2), and a forfeited
+  item enters through the lesson's verdict (A E2). The CogSci report and
+  Mathan and Koedinger get rows (B E3, E4). The status line and index row
+  say what each study bears on (A E4).
 
 ## 1. What the quantity is
 
@@ -60,8 +79,9 @@ read where reachable.
 
 | Source | Where read | Setting | Finding | Bears on §1? |
 |---|---|---|---|---|
-| Corbett, A. T., & Anderson, J. R. (2001). Locus of feedback control in computer-based tutoring: impact on learning rate, achievement and attitudes. *Proc. CHI 2001*, 245–252. doi:10.1145/365024.365111 | Abstract (sciweavers.org, record 46687). The full text (pact.cs.cmu.edu) did not load here; the design details are review 1's reading of it | ACT Programming Tutor. Three tutor conditions: "(a) immediate feedback and immediate error correction; (b) immediate error flagging and student control of error correction; (c) feedback on demand and student control of error correction", and a no-tutor control. By review 1's reading, in (a) the tutor deletes an error and requires a retry, with entry forced top-down and left to right; in (b) and (c) students correct in a full structure editor and may edit later | "the three tutor-supported groups performed equivalently on tests". "The immediate feedback group with greatest tutor control of problem solving yielded the most efficient learning. These students completed the tutor problems fastest" | **Yes, the nearest.** It compares practice in which the learner may go back and revise what they entered against practice in which they may not, with post-tests. No gain from the freedom, and it took longer. It is confounded with feedback timing, and the revisions were mostly of flagged errors. |
-| Waalkens, M., Aleven, V., & Taatgen, N. (2013). Does supporting multiple student strategies lead to greater learning and motivation? *Computers & Education* 60(1), 159–171. doi:10.1016/j.compedu.2012.07.016 | Author copy, ai.rug.nl/~niels/publications/Waalkens2012.pdf (abstract and §§1–4 read) | One equation-solving tutor in three versions: "(a) strict standard strategy, (b) flexible standard strategy or (c) multi strategy". 57 students in grades 7 and 8, randomly assigned | "the amount of freedom offered by the system did not affect learning outcomes"; "Students tended to use only the standard strategy and its minor variations" | **Yes, for method and order.** It varies which methods and step orders the practice record may follow, with a post-test. No gain from the freedom. Alternatives were rarely used, so it bounds the effect of permission as players use it, not of a forced switch. |
+| Corbett, A. T., & Anderson, J. R. (2001). Locus of feedback control in computer-based tutoring: impact on learning rate, achievement and attitudes. *Proc. CHI 2001*, 245–252. doi:10.1145/365024.365111 | Abstract (sciweavers.org, record 46687). The full text (pact.cs.cmu.edu) did not load here; the design details are review 1's reading of it | ACT Programming Tutor. Three tutor conditions with "different levels of control over error feedback and correction: (a) immediate feedback and immediate error correction; (b) immediate error flagging and student control of error correction; (c) feedback on demand and student control of error correction", and a no-tutor control | "the three tutor-supported groups performed equivalently on tests". "The immediate feedback group with greatest tutor control of problem solving yielded the most efficient learning. These students completed the tutor problems fastest" | **In direction only.** The variable is who controls the correction of errors, which by the test applied to Kumar 2020 is 68 §5's quantity. Students used the freedom "only … to go back and fix errors" (next row). Whatever editing of right entries the editor allowed rode along with it, unmeasured. |
+| Corbett and Anderson's CogSci report of the same four conditions (as review 4 of this note reads it) | Not read here | The same design | Students "only deviate to go back and fix errors"; "learning is a function of the product of a problem solving episode and not the process" | **In direction only.** It shows what the freedom was used for (errors). Its conclusion points toward encoding read from the kept record, which bears on Lc and Li of §3 without bounding either. |
+| Waalkens, M., Aleven, V., & Taatgen, N. (2013). Does supporting multiple student strategies lead to greater learning and motivation? *Computers & Education* 60(1), 159–171. doi:10.1016/j.compedu.2012.07.016 | Author copy, ai.rug.nl/~niels/publications/Waalkens2012.pdf (abstract and §§1–4 read) | One equation-solving tutor in three versions: "(a) strict standard strategy, (b) flexible standard strategy or (c) multi strategy". 57 students in grades 7 and 8, randomly assigned | "the amount of freedom offered by the system did not affect students' learning outcomes"; "Students tended to use only the standard strategy and its minor variations" | **No, for §1.** It varies which strategies the tutor accepts as right. Under U3 and under every accepted-cap option every stored method is accepted from the first commit (69 §4 items 1 and 2); they differ only in whether a started method can be abandoned, which no arm varied. |
 | Star, J. R., & Rittle-Johnson, B. (2008). Flexibility in problem solving: the case of equation solving. *Learning and Instruction* 18(6), 565–579. doi:10.1016/j.learninstruc.2007.09.018 | Not reached. Waalkens et al. §1, verbatim: "prompting students to solve the same equation in different ways provides better results on items measuring students' strategic flexibility. However, students' procedural knowledge improved less." | Practice that re-solves a problem by another method | Procedural knowledge improved less | **In direction only** (secondhand). A second method in the practice record lowered procedural gain. Not used to set the range. |
 | Kumar, A. N. (2020). Allowing revisions while providing error-flagging support: Is more better? *AIED 2020*, LNCS 12164, 147–151. doi:10.1007/978-3-030-52240-7_27 | Full text (link.springer.com; reviews 1 and 2 read the NSF copy, par.nsf.gov 10155952) | Code-tracing tutors with error flagging; the student may revise the solution of each problem 3 or 5 times; posttest right after practice, on the concepts mastered in practice; sessions of 30 and 32 minutes | While-loop tutor: with 5 revisions, fewer concepts learned (1.30 against 1.40, p = .02; "concepts learned" is a posttest measure), fewer problems solved (3.87 against 4.44, p = .003), more time per problem (F(1, 2683) = 8.29, p = .004); the pre/post score ANOVA on learned concepts showed no difference (p = .20). For-loop tutor: a "Significant between-subjects effect of treatment on score [F(1,2165) = 5.33, p = 0.02]", 0.75 with 3 revisions against 0.77 with 5, and a significant interaction, which the author discounted "because of ceiling effect" | **No.** Revising an error-flagged solution is more tries after an error, 68 §5's quantity (§1), not withdrawing a right commit. Its for-loop score effect, discounted by its author, is on that quantity. |
 | Große, C. S., & Renkl, A. (2006). Effects of multiple solution methods in mathematics learning. *Learning and Instruction* 16(2), 122–138. doi:10.1016/j.learninstruc.2006.02.001 | Abstract (sciencedirect.com, pii S0959475206000156), both quotes checked there | "presenting more than one solution method by means of worked-out examples" | Experiment 1: "Multiple solutions fostered learning." Experiment 2: "No effect of multiple solutions on learning was found. They even reduced some important spontaneous learning activities." | **No.** The methods were studied in examples, which in this game is the worked example (the first opportunity), not the practice record. Rittle-Johnson and Star (2009, doi:10.1037/a0014224, comparison of methods in studied example pairs) is in the same setting. |
@@ -69,20 +89,19 @@ read where reachable.
 | O'Hara, K. P., & Payne, S. J. (1998). The effects of operator implementation cost on planfulness of problem solving and learning. *Cognitive Psychology* 35(1), 34–70. doi:10.1006/cogp.1997.0676 | Not reached (no abstract here or in note 110's reviews 3 and 4) | Cost on every move | Unverified | **No** (unread). |
 | van Nimwegen, C., van Oostendorp, H., & Tabachneck-Schijf, H. The role of interface style in planning during problem solving (Utrecht University) | Not re-read; review 2 of this note read the full text | An interface that withholds legality information against one that shows it; no undo in either arm | More rule knowledge after the trials with legality withheld (M = 1.95 against 1.0, review 2) | **No.** No undo. It points the same way as O'Hara and Payne. |
 | Golightly, D. (1996). Harnessing the interface for domain learning. *CHI 96 Doctoral Consortium* | Not re-read; review 2 | Indirect manipulation of an 8-puzzle | Better transfer, no statistics | **No.** No undo, no statistics. |
+| Mathan, S. A., & Koedinger, K. R. (2005). Fostering the intelligent novice: learning from errors with metacognitive tutoring. *Educational Psychologist* 40(4), 257–265 | Not read; named by review 2 of this note | Learning from detecting and correcting one's own errors in a tutor | — | **No.** It concerns wrong steps, which a lesson refuses (§1). |
 | Kruger, J., Wirtz, D., & Miller, D. T. (2005). Counterfactual thinking and the first instinct fallacy. *JPSP* 88(5), 725–735. doi:10.1037/0022-3514.88.5.725 | Not read; in note 110's review record (review 4) | Changing answers on multiple-choice exams | — | **No.** An exam is a scored item, which cannot encode the unit (§1). |
 
-**What the table shows.** Two studies vary the learner's freedom to go
-back over or vary what the practice record holds, with post-tests:
-Corbett and Anderson (freedom to revise entered work) and Waalkens et al.
-(freedom of strategy and step order). Neither finds a gain from the
-freedom, and Corbett and Anderson find the constrained practice fastest.
-The studies of reversal cost and interface style, and Star and
-Rittle-Johnson secondhand, point the other way where they point at all:
-cheaper reversal, or a second method in practice, with less planning or
-less procedural gain. No study found shows a gain from being allowed to
-withdraw or revise a right step. The one measured gain from more revision
-(Kumar's for-loop score, discounted by its author) is on tries after an
-error, 68 §5's quantity.
+**What the table shows.** No study found varies the withdrawal of a
+right commit. The two nearest vary freedoms next to it: who corrects
+errors (Corbett and Anderson, 68 §5's quantity) and which strategies
+count as right (Waalkens et al., which U3 and the accepted-cap options
+hold fixed). Neither finds a gain from its freedom, and in both the
+learners rarely used it for anything but errors or the standard
+strategy. The studies of reversal cost and interface style, and Star and
+Rittle-Johnson secondhand, point toward a loss where they point at all.
+The one measured gain from more revision (Kumar's for-loop score,
+discounted by its author) is on tries after an error.
 
 ## 3. What a range must cover
 
@@ -126,67 +145,69 @@ So the range must bound the dependence on the kept record in every way an
 accepted cap lets it differ from U3's: whether it completes a method,
 which method it follows, and the order of its steps (B B1).
 
-## 4. The declared range
+## 4. What the sources support
 
-The studies of §2 measure the chance of learning under each permission,
-over randomly assigned learners acting as they choose. So the range is
-stated, as 68 §5's was, on the chance that the practice item encodes the
-new unit, here as a function of what the practice item allows:
+The studies of §2 compare randomly assigned groups. Each learner in a
+group chose whether to use the freedom, and few used it beyond fixing
+errors or the standard strategy. So the most they support is:
 
-- **(iv) Being allowed to withdraw kept commits does not raise the chance
-  that the practice item encodes the new unit**, through any change it
-  makes to the kept record (completion, method, order). Sources:
-  - Corbett and Anderson: practice with the freedom to revise entered
-    work and practice without it "performed equivalently on tests";
-  - Waalkens et al.: freedom of strategy and step order "did not affect
-    learning outcomes";
-  - no study found shows a gain from the permission, and the studies
-    that point at all point toward a loss (O'Hara and Payne 1999; Star
-    and Rittle-Johnson 2008, secondhand), as 68 §5 (iii) declared "no
-    gain" where no study showed one.
+- **(iv-avg)** Averaged over learners who choose whether to use it, a
+  freedom to correct errors (Corbett and Anderson) or to follow other
+  accepted strategies (Waalkens et al.) raised no measured learning.
 
-Every law in the range is otherwise free, as in note 42. In particular
-(iv) allows the permission to lower the chance (L−, Lc), which the
-direction-only sources suggest and which no source measures.
+Two steps separate (iv-avg) from a range on 110 4d's states, and neither
+has a source.
+- **The quantity.** (iv-avg) is about freedoms next to §1's, not the
+  withdrawal of a right commit. Completion and order are further from
+  it: in both studies the learners finished their problems, and no arm
+  varied step order within one accepted method, while under an accepted
+  cap any undo forfeits completion on 167 items (§3). Carrying (iv-avg)
+  to them would be an extension of the kind 68 §5 stated for its walk
+  ("This extends the range beyond what the sources studied"), and no
+  reason for it is found here (review 3 B3).
+- **The level.** 110 4d's states fix one law and one player (§3). A null
+  average over a population that mostly does not use the freedom is
+  consistent with a law that gives a large gain to the few who do, which
+  is L+ or Li for the player who undoes. 68 §5 does not license the step:
+  there a further try is given to every refused learner, and
+  Kortemeyer's measure is taken on the try itself, conditional on its
+  being made (review 3 B2, review 4 B1). No source here measures
+  learning conditional on a withdrawal or a switch being made.
 
-**What (iv) does not rest on.** It does not read Kumar 2020 or Große and
-Renkl 2006 (§2, last column). It does not claim that the two studies show
-equality: their samples are small (57 students; Corbett and Anderson's
-size is from the full text, which review 1 gives as 40), and a null
-result bounds a gain only as far as such studies can see one. That is the
-same standard 68 §5 (iii) applied to a fourth try.
+So no range on the states of 110 4d is sourced, and **none is
+declared**. Read as its sources give it, (iv-avg) leaves Lc, Li, L+ and
+the method laws in the range, and 110 4d's tie stands.
 
-## 5. The comparison rerun on (iv)
+## 5. What a per-state range would and would not do
 
-Under (iv), at every law in the range the chance that M's practice item
-encodes is at most U3's. So:
-- **Gain.** At every law, U3's gain is at least M's. Where (iv) holds
-  with equality, the gains are equal; where the permission lowers the
-  chance, U3's is higher.
-- **Bias, where the gains are equal.** U3's runs are M's runs with no
-  undo. Every undo M allows adds an undo and a re-commit to U and H
-  (note 44 item 2, "one count per kind of commit"), and on the 167 items
-  of §3 it also forfeits completion. Corbett and Anderson's constrained
-  condition was the fastest. So U3's bias is at least M's, and higher
-  wherever an undo is made.
-- **Regret.** U3's regret is 0 at every law: it is best on gain, and at
-  equal gain best on bias. Every accepted-cap option's regret is positive
-  wherever an undo is made. This holds under both readings of the regret
-  at unequal gain that note 110 4d records (R1, the gain-level shortfall;
-  R2, Blackwell's constant term): U3 is never behind, so no reading of
-  its shortfall is needed.
+Suppose a source gave the per-state form: at each state, being allowed
+to withdraw kept commits does not raise the chance that the practice
+item encodes. Then at every law M's gain is at most U3's. That is still
+not a separation:
+- **The test leg trades off.** On the 12 items where a shorter method
+  fits, M can recover a test slip that U3 keeps (110 4d, "The test leg").
+  At a law where the gains are equal, that is a bias term in M's favour,
+  and whether U3's run still passes turns on 69 §4 item 3's open
+  question (110 3c). In lessons M pays undos and re-commits. The two
+  legs trade off at equal gain, and which is larger turns on the slip
+  rate on those items and the cost of a failed verdict, which nothing
+  here evaluates (review 4 B3).
+- **Runs are not nested.** A state fixes the player as a rule from offers
+  to acts. Where M offers an undo and U3 does not, the U3 player does
+  something else, so U3's runs are not M's runs with the undos removed.
+- **A forfeit is a verdict, not only time.** On the 167 items of §3 an
+  undo under an accepted cap makes the practice item fail, and note 42's
+  pass rule reschedules the lesson. That enters through the lesson's
+  verdict, in U3's favour, not as attempt time (review 3 E2).
 
-**The derivation separates the options: U3 in lessons and tests.** For
-note 110 this is A4's second exit once its draft `undo-lessons-tests` is
-rebuilt from A1 with (iv) as an input row, which is note 110's next round
-after this note passes. Its A2 exit (the regret at unequal gain) no
-longer decides anything there, since U3's regret is 0 under both
-readings.
+So a per-state range would settle the lesson leg and leave the test leg
+to be evaluated. Corbett and Anderson's completion times are not used:
+their speed is confounded with feedback timing (review 3 E3, review 4
+E2).
 
-**What would change it.** A study showing that the freedom to withdraw or
-revise right steps in practice raises later performance, against its
-absence, would reopen (iv). Reading Corbett and Anderson's full text
-could change what its row sources (for example, if later editing in (b)
-and (c) were limited to flagged errors, its comparison would move toward
-68 §5's quantity, and (iv) would rest on Waalkens et al. and the
-absence of any gain).
+**What would change it.** A source that measures learning conditional on
+a learner's withdrawing a right step in practice (or switching method, or
+leaving the record incomplete), against matched learners who did not,
+would give a per-state range for the lesson leg. The test leg (§5) would
+still need its slip rate on the 12 items and the cost of a failed verdict
+evaluated before the options could separate.
