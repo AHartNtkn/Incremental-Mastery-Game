@@ -167,35 +167,10 @@ describe("compiled items (note 56 §4)", () => {
     const [wrong, after] = t.log;
     expect(wrong).toMatchObject({ accepted: true, right: false, unscored: false, inputs: [7, 5] });
     expect(after).toMatchObject({ right: true, unscored: false, inputs: [2, 4] });
-  });
-
-  it("bounds an item by its budget at commit, offers Done again only after an act, and offers no undo (theory/110 rules 3, 6, 7; interim)", () => {
-    const short = { ...item, budget: 1 };
-    const t = new Session(catalog, short, "test", () => 0);
-    expect(t.canUndo()).toBe(false);
-    const first = t.offers()[0];
-    t.commit(first);
-    expect(t.accepted).toBe(1);
-    expect(t.offers()).toEqual([]); // F1: no commit offered at the budget
-    const logged = t.log.length;
-    const r = t.commit(first); // a typed entry there is refused with the reason, nothing logged
-    expect(r.accepted).toBe(false);
-    expect(r.explanation).toMatch(/moves are used/);
-    expect(t.log.length).toBe(logged);
-    expect(t.undo()).toBe(false);
-    expect(t.log.length).toBe(logged);
-    // a lesson's failed Done is offered again only after a kept commit
-    const l = new Session(catalog, item, "lesson", () => 0);
-    expect(l.doneOffered()).toBe(true);
-    expect(l.submit().ok).toBe(false);
-    expect(l.doneOffered()).toBe(false);
-    const n = l.log.length;
-    l.submit();
-    expect(l.log.length).toBe(n);
-    l.commit(l.offers().find((m) => catalog.spec(m.kind).verdict(l.state, m).ok)!);
-    expect(l.doneOffered()).toBe(true);
-    // a budget that is not a whole number is refused (rule 4)
-    expect(() => new Session(catalog, { ...item, budget: Infinity }, "test", () => 0)).toThrow(/budget/);
+    // undo past the wrong commit: acts are marked by the verdict again
+    t.undo(); t.undo();
+    t.commit(tens);
+    expect(t.log[t.log.length - 1]).toMatchObject({ right: true, unscored: false });
   });
 
   it("takes a response that is not the product: right when the kit's product of it is the step's result", () => {

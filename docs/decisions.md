@@ -3724,6 +3724,8 @@ Residual (W9): two entries with the same heading appended on both sides are both
 
 ## 2026-11-30. Interim item bounds while note 110 is open
 
+> **Superseded** by [decisions.md, "2026-12-01. Interim item bounds withdrawn: the status quo runs (note 105 R8)"](decisions.md#2026-12-01-interim-item-bounds-withdrawn-the-status-quo-runs-note-105-r8) (2026-12-01). The text below no longer applies; follow the pointer.
+
 **Who:** Claude (research; the coordinator asked for a lawful interim)
 
 **What.** Until note 110 is adopted, the session runs these interim bounds. Each places a feasible option, which no other option dominates, where the status quo is infinite. None of them decides 110's question.
@@ -3965,3 +3967,32 @@ Not redone here: moving the workflow rules out of theory notes into one rules fi
 **Supersedes:** `docs/decisions.md#2026-11-30. Durations price budget + 1 kept test commits and no failed Done after a refusal (theory 110 round 4)`
 
 **Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`
+
+## 2026-12-01. Interim item bounds withdrawn: the status quo runs (note 105 R8)
+
+**Who:** Claude, on reviews 25 and 26 of note 110 (B1), from the texts in force
+
+**What.** The interim item bounds are withdrawn, and the status quo runs again, as the texts in force say (note 105 R8 brief 5: "Meanwhile the status quo runs, dominated or excluded, until note 111 lands a replacement or note 109 settles one"; `docs/research-asks.md` A1: the status quo is "the option that runs now and keeps running if nothing is learned").
+
+`interfaces/src/engine/session.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/src/engine/gates.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/src/main.tsx`, `game/src/ui/ItemRunner.tsx`, `game/src/content/stub.ts` and `game/src/content/fallback.ts` return to their text before `d882a4af`:
+- undo is free and unbounded in every mode;
+- the move cap counts kept commits and is checked at submit;
+- a lesson's Done can be retried with no act in between;
+- the stub and fallback items declare an unbounded budget;
+- the compiler publishes no `cap.undo`, `cap.kept_at_commit` or `cap.done_after_act`.
+
+Each of these status quos fails note 44 item 4 ("cannot support a hard wall-clock guarantee"), and note 110 records them as excluded. Cost: `procedure/durations.py` refuses every compiled item (no undo bound per mode, no test cap enforced at commit, no Done-after-act bound), so no item is priced. That lasts until note 110 passes and its second exits land §3's settings and the guide's U3, or until a sourced resolution lands a setting for lessons and tests.
+
+**Why.** Reviews 25 and 26 of note 110 (round 13, both B1) found that no text in force licenses the interim.
+- Note 105 R8 brief 5 and research-asks.md A1 keep the excluded status quo running at a stopped draft.
+- No adopted text replaces an excluded status quo with an unsourced member (note 105 §3 item 2).
+- The route the interim named (note 109 §2 item 5, note 111 case 3) covers neither this draft (stopped at A2's exit) nor any review that will run. The decision 2026-12-01 "Process notes: open coordination questions go to the outside researchers" stops their in-house series and keeps the adopted rules, R8 brief 5 among them, in force.
+- The interim's only other authority was a request, which is not a source (CLAUDE.md rule 1; UNDERSTANDING.md §2).
+
+So the interim's undo setting, and its three other settings, which would land only once note 110 passes, are withdrawn. Whether an excluded status quo may be replaced before a ruling is the question `docs/research-candidates.md` entry 11 sends to the researchers under note 92's programme.
+
+**Governs:** interfaces/src/engine/session.ts; items.json cap; procedure/durations.py
+
+**Supersedes:** `docs/decisions.md#2026-11-30. Interim item bounds while note 110 is open`
+
+**Licenses:** `interfaces/src/engine/session.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/src/engine/gates.ts`, `interfaces/src/engine/compile.test.ts`

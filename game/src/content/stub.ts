@@ -114,7 +114,7 @@ function buildItems(): { catalog: Catalog<S>; items: Record<string, Item<S>> } {
         return [1, 1];
       };
       items[id] = {
-        id, node: it.node, claim: unit, kind: it.kind === "lesson" ? "lesson" : "gate", palette: [unit], budget: 1, goalLeaves: 1, site: (_s, m) => m.kind, // one commit site per item
+        id, node: it.node, claim: unit, kind: it.kind === "lesson" ? "lesson" : "gate", palette: [unit], budget: Infinity, goalLeaves: 1, site: (_s, m) => m.kind, // one commit site per item
         prompt: withPerim ? "Draw a rectangle with the given area and perimeter." : "Draw a rectangle with the given area.",
         givens: (seed) => rectGiven(seed, withPerim),
         promptFor: (seed) => {
@@ -135,7 +135,7 @@ function buildItems(): { catalog: Catalog<S>; items: Record<string, Item<S>> } {
       const gen = GENS[fmt];
       const given = (seed: number): NumState => ({ widget: "number", ...gen(seed), value: null });
       items[id] = {
-        id, node: it.node, claim: unit, kind: it.kind === "lesson" ? "lesson" : "gate", palette: [unit], budget: 1, goalLeaves: 1, site: (_s, m) => m.kind, // one commit site per item
+        id, node: it.node, claim: unit, kind: it.kind === "lesson" ? "lesson" : "gate", palette: [unit], budget: Infinity, goalLeaves: 1, site: (_s, m) => m.kind, // one commit site per item
         prompt: "Work it out.", givens: given, promptFor: (seed) => `Work out ${given(seed).q}.`,
         grade: (s) => ((s as NumState).value === (s as NumState).expected ? { ok: true } : { ok: false, error: (s as NumState).value === null ? "No answer entered." : `${(s as NumState).q} is not ${(s as NumState).value}.` }),
         script: [],

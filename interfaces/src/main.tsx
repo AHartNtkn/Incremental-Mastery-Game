@@ -49,7 +49,7 @@ function Viewer({ c }: { c: Compiled }) {
             <button key={m} className={m === mode ? "on" : ""} onClick={() => setMode(m)}>{m}</button>
           ))}
         </div>
-        <span>{ses.accepted} of {item.budget} commits accepted · {ses.refused} refused{` · ${REFUSED_PER_SITE + 1} tries per step`}</span>
+        <span>{ses.kept} of {item.budget} commits kept · {ses.refused} refused{` · ${REFUSED_PER_SITE + 1} tries per step`}</span>
       </div>
       <h2>{item.prompt}</h2>
       {guide && <p><b>{guide.goal}</b>{guide.direction ? ` ${guide.direction}` : ""}</p>}
@@ -57,9 +57,8 @@ function Viewer({ c }: { c: Compiled }) {
       {ses.submitted && <p>{ses.submitted.ok ? "Passed." : `Ended: ${ses.submitted.error ?? "failed"}`}</p>}
       {note && <p className="bad">{note}</p>}
       <div className="row">
-        {ses.canUndo() && <button onClick={() => { ses.undo(); setN(n + 1); }}>Undo</button>}
-        <button onClick={() => { ses.submit(); setN(n + 1); }} disabled={!ses.doneOffered()}>Done</button>
-        {ses.closed && <span>{ses.closed}</span>}
+        <button onClick={() => { ses.undo(); setN(n + 1); }} disabled={!!ses.submitted}>Undo</button>
+        {mode === "test" && <button onClick={() => { ses.submit(); setN(n + 1); }} disabled={!!ses.submitted}>Submit</button>}
         <span>{grade.ok ? "A stored method is complete." : ""}</span>
       </div>
       <details><summary>What the session holds</summary>

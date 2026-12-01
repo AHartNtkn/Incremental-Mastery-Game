@@ -62,12 +62,6 @@ export type CommitResult = { accepted: boolean; verdict: Verdict; explanation?: 
  *  site"). The session holds it, so it binds every item it runs. */
 export const REFUSED_PER_SITE = 2;
 
-/** Undos allowed in each mode. The guide's 0 is theory/110 rule 7 (U3, 4d). The lesson's and test's 0
- *  is an interim placement, not a decision of 110's question (decision 2026-11-30 "Interim item bounds
- *  while note 110 is open"): an instance of the route notes 109 §2 item 5 and 111 ("What runs", case 3)
- *  research, holding only as far as they rule on it (theory/110 4e). */
-export const UNDO_CAP: Record<Mode, number> = { lesson: 0, guide: 0, test: 0 };
-
 export class Session<S> {
   state: S;
   readonly log: LogEntry[] = [];
@@ -85,12 +79,6 @@ export class Session<S> {
   refused = 0;
   /** Refusals so far at each commit site (theory/68 §5). */
   refusedAt = new Map<string, number>();
-  /** Commits accepted so far, kept or later undone: what the budget counts (theory/110 rule 3). */
-  accepted = 0;
-  /** Undos made so far (bounded by UNDO_CAP). */
-  undos = 0;
-  /** Whether a kept commit or an undo was made since the last failed submission (theory/110 rule 6). */
-  private actSinceFail = true;
 
   constructor(
     readonly catalog: Catalog<S>,
@@ -102,8 +90,6 @@ export class Session<S> {
   ) {
     // every lesson and guided session is bounded at each commit site (theory/68 §5; note 44 item 4):
     // an item that cannot name the site a move tries cannot be run there
-    // an item's budget is finite (theory/110 rule 4; note 44 item 4)
-    if (!Number.isInteger(item.budget) || item.budget < 1) throw new Error(`${item.id}: the item's budget is ${item.budget}; it must be a whole number of commits (theory/110 rule 4)`);
     if (mode !== "test" && !item.site) throw new Error(`${item.id}: a ${mode} needs the item's commit site for each move (theory/68 §5)`);
     this.state = item.givens(seed);
     this.lastOnset = clock();
@@ -114,35 +100,13 @@ export class Session<S> {
     return this.frameStack[this.frameStack.length - 1];
   }
 
-  /** Kept moves: the commits standing in the current state. */
+  /** Kept moves (the cap counts these; undo is free). */
   get kept(): number {
     return this.history.length;
   }
 
-  /** Why no commit is offered, or undefined while one is (theory/110 rules 3 and 5; F1: no act, a reason). */
-  get closed(): string | undefined {
-    if (this.submitted) return this.mode === "test" ? "This test has been submitted." : "This item has ended.";
-    if (this.guide?.done) return "The walk is done. Press Done.";
-    if (this.accepted >= this.item.budget) return `All ${this.item.budget} moves are used. Press Done.`;
-    return undefined;
-  }
-
   offers(): Move[] {
-    if (this.closed) return [];
     return this.catalog.visible(this.item.palette).flatMap((s) => s.offers(this.state));
-  }
-
-  /** Whether an undo is offered (UNDO_CAP; theory/110 rule 7). */
-  canUndo(): boolean {
-    return !this.submitted && this.history.length > 0 && this.undos < UNDO_CAP[this.mode];
-  }
-
-  /** Whether Done is offered (theory/110 rule 6): in a guide once the walk is done, in a lesson only
-   *  after a kept commit or an undo since the last failed submission, in a test until it is submitted. */
-  doneOffered(): boolean {
-    if (this.submitted) return false;
-    if (this.guide) return this.guide.done;
-    return this.mode === "lesson" ? this.actSinceFail : true;
   }
 
   private keyOf = (m: Move) => {
@@ -154,10 +118,7 @@ export class Session<S> {
   };
 
   commit(m: Move, timing: { dragStart?: number } = {}): CommitResult {
-    // no commit is offered here, and one made through a typed entry is refused with the reason and
-    // nothing logged (theory/110 rules 1, 3 and 5: F1)
-    const closed = this.closed;
-    if (closed) return { accepted: false, verdict: { ok: false, error: "closed" }, explanation: closed };
+    if (this.submitted) return { accepted: false, verdict: { ok: false, error: "submitted" }, explanation: this.mode === "test" ? "This test has been submitted." : "This item has ended." };
     const spec = this.catalog.spec(m.kind);
     const now = this.clock();
     const offered = this.offers().length;
@@ -194,8 +155,6 @@ export class Session<S> {
       if (!verdict.ok) this.afterWrong = true;
       this.history.push(this.state);
       this.state = r.state;
-      this.accepted++;
-      this.actSinceFail = true;
       effects = r.effects;
       if (this.guide) this.guide.advance(now);
     }
@@ -224,12 +183,10 @@ export class Session<S> {
     return { accepted, verdict, explanation };
   }
 
-  /** Withdraw the last kept commit, where an undo is offered; otherwise nothing is done or logged (F1). */
   undo(): boolean {
-    if (!this.canUndo()) return false;
-    const prev = this.history.pop()!;
-    this.undos++;
-    this.actSinceFail = true;
+    if (this.submitted) return false;
+    const prev = this.history.pop();
+    if (!prev) return false;
     this.state = prev;
     this.afterWrong = this.afterWrongHistory.pop() ?? false;
     if (this.guide) this.guide.back(this.clock());
@@ -260,12 +217,8 @@ export class Session<S> {
 
   submit(): Verdict {
     if (this.submitted) return this.submitted;
-    // Done where it is not offered does nothing and logs nothing (theory/110 rules 1 and 6)
-    if (!this.doneOffered()) return { ok: false, error: this.guide ? "The walk is not done yet." : "Make a move before trying Done again." };
-    const v: Verdict = this.item.grade(this.state);
-    // a test has one submission; a passing submission ends the item in every mode (theory/110 rule 6)
-    if (this.mode === "test" || v.ok) this.submitted = v;
-    else this.actSinceFail = false;
+    const v: Verdict = this.kept > this.item.budget ? { ok: false, error: `uses ${this.kept} moves; the cap is ${this.item.budget}` } : this.item.grade(this.state);
+    if (this.mode === "test") this.submitted = v;
     this.log.push({
       seq: this.log.length, move: { kind: "submit", args: [] }, unit: "glue", step: "submit", frame: this.frame, accepted: true,
       verdict: v, effects: [], onset: this.lastOnset, release: this.clock(), offered: 0,

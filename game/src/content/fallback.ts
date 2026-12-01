@@ -40,7 +40,7 @@ export function fallbackItems(dag: DagFile, skip: (id: string) => boolean): { ca
     }
     const given = (): TextState => ({ widget: "text", q: ex.prompt, expected: ex.answer, value: null });
     items[id] = {
-      id, node: it.node, claim: unit, kind: "gate", palette: [unit], budget: 1, goalLeaves: 1, site: (_s, m) => m.kind, // one commit site per item
+      id, node: it.node, claim: unit, kind: "gate", palette: [unit], budget: Infinity, goalLeaves: 1, site: (_s, m) => m.kind, // one commit site per item
       prompt: `${ex.prompt} (placeholder: the real ${it.format ?? ""} interface is still being built)`,
       givens: given,
       grade: (s) => (s.value !== null && normalizeAnswer(s.value) === normalizeAnswer(s.expected) ? { ok: true } : { ok: false, error: s.value === null ? "No answer entered." : `The answer is not ${s.value}.` }),

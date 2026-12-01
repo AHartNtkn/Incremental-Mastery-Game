@@ -41,7 +41,7 @@ export function ItemRunner(props: {
   const commit = (m: Move) => {
     try {
       const r = session.commit(m);
-      if (!r.accepted) setMsg({ text: mode === "guide" && r.verdict.error !== "closed" ? "Not that one." : r.explanation ?? "Not that move.", tone: "bad" });
+      if (!r.accepted) setMsg({ text: mode === "guide" ? "Not that one." : r.explanation ?? "Not that move.", tone: "bad" });
       else setMsg(null);
     } catch (e) {
       setMsg({ text: String((e as Error).message), tone: "bad" });
@@ -95,10 +95,9 @@ export function ItemRunner(props: {
       <Widget session={session} commit={commit} disabled={!!session.submitted || guideDone} show={props.show} directed={directed} widget={props.widget} />
       {msg && <p className="say">{msg.text}</p>}
       <div className="actions">
-        {session.canUndo() && <button className="ghost" aria-label="Undo" title="Undo" onClick={() => { session.undo(); setMsg(null); refresh(); }}>↶</button>}
-        <span className="budget">{session.closed ?? `${session.item.budget - session.accepted} of ${session.item.budget} moves left`}</span>
+        <button className="ghost" aria-label="Undo" title="Undo" onClick={() => { session.undo(); setMsg(null); refresh(); }} disabled={!session.kept || !!session.submitted || guideDone}>↶</button>
         {props.dev && !session.guide && <button className="ghost dev" onClick={devSolve}>solve</button>}
-        <button className="primary" onClick={submit} disabled={!session.doneOffered() && !session.submitted}>{props.submitLabel ?? "Done"}</button>
+        <button className="primary" onClick={submit} disabled={!!session.guide && !guideDone && !session.submitted}>{props.submitLabel ?? "Done"}</button>
       </div>
     </div>
   );

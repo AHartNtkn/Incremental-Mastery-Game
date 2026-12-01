@@ -213,10 +213,12 @@ export function g5Guide<S>(cat: Catalog<S>, it: Item<S>): GateResult {
     if (rec.directed !== (i % 2 === 0 && st.instructional)) f.push(`step ${i}: directed flag wrong`);
   }
   if (!g.done) f.push("guide did not finish");
-  // A done walk offers no commit and no undo, and logs nothing for either (theory/110 rules 5 and 7)
-  const logged = s.log.length;
-  if (s.offers().length) f.push("a done walk offers a commit");
-  if (s.undo() || s.log.length !== logged) f.push("a guided walk made an undo");
+  // Undo steps the guide back, and redoing the step is accepted again.
+  if (it.script.length) {
+    s.undo();
+    if (g.step !== it.script.length - 1) f.push("undo did not step the guide back");
+    if (!s.commit(it.script[it.script.length - 1].move).accepted) f.push("redo after undo refused");
+  }
   if (!s.submit().ok) f.push("guided run does not pass");
   return ok("G5 guide never plays", f, it.id);
 }
