@@ -74,11 +74,20 @@ available, they should dominate the other options" (11-26 18:58).
   you delayed reviews" (11-26 19:41). Anthony's confirmed summary: "Reviews
   work as a capped grow-and-harvest, sized by the time until the next
   review" (UNDERSTANDING.md §5).
-- **It is capped, and the player returns to collect it.** "A capped harvest
-  is a very good compromise. It prevents runaway from just waiting. ...
-  Having a cap so that the player has to return to harvest negates that.
-  ... the maximum size of the harvest and the rate at which money
-  accumulates can still be visible during gameplay" (11-24 17:35).
+- **Study sets how long the town works; knowledge sets how fast; the
+  player returns to harvest it, capped.** Anthony accepted (11-24 17:35)
+  the proposal "Study sets how long the town works, and what you know sets
+  how fast it earns. That work is then paid out over the next day": "A
+  capped harvest is a very good compromise. It prevents runaway from just
+  waiting. ... Having a cap so that the player has to return to harvest
+  negates that. ... the maximum size of the harvest and the rate at which
+  money accumulates can still be visible during gameplay." The cap is what
+  study funded: waiting longer never grows it. This is his answer to the
+  15-minute and hour-a-day question (11-24 16:51): paid by study time, the
+  gap per topic falls from 6–8× (calendar time) to about 1.2–1.5×. It is
+  built up and harvested, not a payment for finishing a lesson ("inspiration
+  currency doesn't come from lessons either. It's built up and harvested",
+  12-01 20:24).
 - **Its size is tied to each building's time until its next review.** "I
   think the amount you get per harvest should be explicitly tied to the
   amount of time until the next review. So that the longer the time, the
@@ -468,20 +477,16 @@ each is open to replacement by research.
 
 ## Part C. Contradictions found on 2026-12-01, and which side this file takes
 
-1. **Is inspiration paid for doing tasks?** The decision "Income is a
-   capped harvest funded by study", `economy.ts`, `game/README.md`, notes
-   12–14 and brainstorm 03 (A2/A3) credit each passed lesson and each
-   review at its standard minutes. Anthony on 11-24 17:35 accepted a
-   proposal that included "study sets how long the town works", but his
-   own words then and since describe growth that the player harvests and a
-   size "tied to the amount of time until the next review" (11-24 17:39),
-   "a grow and harvest mechanism" (11-26 19:41), and on 12-01 20:24:
-   "inspiration currency doesn't come from lessons either. It's built up
-   and harvested. Like, that was already agreed on." **This file takes
-   12-01:** inspiration grows from the buildings at the rate their review
-   intervals set and is harvested; it is not paid per lesson or per task
-   minute. The decision is bannered; the code is to be changed to match
-   (Part D, item 1, for what that leaves open).
+1. **Is inspiration paid for doing tasks?** No, and the mechanism in the
+   repo is not that either, though it was described that way on 12-01. The
+   code credits each study task's standard minutes × the town's rate, which
+   is "the town works for the study time, at the rate knowledge sets", the
+   harvest Anthony accepted on 11-24 17:35, ripening over a day and
+   collected. What was wrong was the framing ("lessons earn inspiration")
+   and anything built on it (note 117, the 12-01 card). **This file keeps
+   the study-funded capped harvest** and describes it as town production
+   harvested, never as a lesson reward. (An earlier version of this file
+   took the opposite reading; his 11-24 acceptance settles it.)
 2. **Is the harvest capped?** Decision 2026-12-01 "The storehouse has no
    capacity" and `economy.ts` removed the store's limit. Anthony: "A capped
    harvest" and "Having a cap so that the player has to return to harvest"
@@ -493,12 +498,14 @@ each is open to replacement by research.
    earn inspiration and that coins carry "money that matters". Both are
    against A2. **Note 117 is withdrawn** as framed; note 11 Q1 is restated
    against this file before any new answer (Part D, item 2).
-4. **What answers "15 minutes or an hour a day"?** The repo said the study
-   clock (item 1) answered it, and that the store's cap did not; Anthony
-   believed the storehouse answered it (12-01 20:18). With item 1 decided
-   his way, the study clock no longer answers it. **The question stands
-   and is open** (Part D, item 1). It is not answered by anything in the
-   game today.
+4. **What answers "15 minutes or an hour a day"?** The study-funded harvest
+   (item 1), as Anthony accepted on 11-24 17:35 and recalled on 11-27
+   01:26 ("there was a way to set it up so the session length doesn't
+   matter"). He also believed the storehouse limit answered it (12-01
+   20:18). The storehouse (note 13's two-slot store) answered a different
+   question, note 11 Q1: being able to afford an offered lesson but not all
+   of them. Its removal leaves Q1 unanswered (Part D, item 2), not the
+   playtime question.
 5. **How do coin prices grow?** Anthony: each upgrade is "exponentially
    more expensive based on what's already purchased", town-wide, with an
    implicit discount for new buildings (11-26 22:07, 22:20). Rule S (note
@@ -540,18 +547,10 @@ each is open to replacement by research.
 
 ## Part D. What Part A leaves open (research, not invention)
 
-1. **Fair progress for a 15-minute and an hour-a-day player under a
-   grow-and-harvest economy** (Anthony, 11-24 16:51). With income from the
-   town over time, a player who studies less per day holds more inspiration
-   per topic. What mechanism within A3 (cap size, ripening, rate in the
-   interval, prices) makes progress fair across daily playtimes, if any,
-   and what is the objectively best trade-off? This replaces the study
-   clock as the open question. Anthony holds that an answer was reached:
-   "there was a way to set it up so the session length doesn't matter"
-   (11-27 01:26, resent 11-30 00:25), and on whether inspiration should
-   ever stop a lesson beyond the day's plan, "we had a super solid ...
-   elegant answer" (12-01 20:26). Finding that answer in the record comes
-   before any new research.
+1. **The leftover playtime gap.** The study-funded harvest leaves about
+   1.2–1.5× more inspiration per topic for the slower-daily player (real
+   extra reviews). The 11-24 proposal soaked it up with extras that raise
+   no income; whether that, or anything, should close it is open.
 2. **The harvest's cap and collection under unlimited lessons.** Within A3
    and A4 (capped, harvested, buildings bought, "can afford at least one,
    not all", no lesson cap): the cap's size, whether a building's harvest
