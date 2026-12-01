@@ -4292,3 +4292,15 @@ The listed acts stay the search's space. Rule 5 needs the productions run on oth
 **Governs:** interfaces stage; item compiler
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/src/engine/chart.test.ts`, `interfaces/scripts/compile_items.ts`
+
+## 2026-12-01. Note 114 round 8: listings record each entry's own and followed kind
+
+**Who:** Claude (research, note 114), on pipeline review 34 and theory review 14
+
+**What.** Note 114 round 8: a directory listing records, for each entry, its name, its own kind (link, directory, file or other) and its followed kind (directory, file, other, or missing for a broken link). `holds` recomputes the listing the same way. Note 114 §4's watch list now names `os.readlink` with its target, and says that `os.lstat`, and `os.stat` with `follow_symlinks=False`, record the path's own kind.
+
+**Why.** Pipeline review 34 J1 found that a `DirEntry`'s `is_file()`, `is_symlink()` and `is_dir(follow_symlinks=False)` answer from the listing, with no stat the watch sees, while the listing recorded only the name and `is_dir()`. It reproduced two stale reuses. Those three kinds are everything a `DirEntry` can answer, so recording them makes each answer a function of the recorded listing. Theory review 14 E1 found that §4's list omitted the round 7 wrappers. The new test fails on round 7's helper and passes now.
+
+**Governs:** procedure/resume.py
+
+**Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`

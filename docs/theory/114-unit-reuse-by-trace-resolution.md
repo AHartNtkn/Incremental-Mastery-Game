@@ -1,6 +1,6 @@
 # 114. Keeping a unit's result while what it used is unchanged
 
-**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 6 failed (theory reviews 1 to 11, pipeline reviews 28 to 32), fixed in round 7; round 5 removed the carve-outs, round 6 records module searches at the file system rather than at an entry point, and round 7 compares a link's kind and target by the call that read them; awaiting review round 7. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; every file of code outside the repository, the standard library included, by content; the interpreter's binary; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 7 failed (theory reviews 1 to 14, pipeline reviews 28 to 34), fixed in round 8; round 5 removed the carve-outs, round 6 records module searches at the file system rather than at an entry point, round 7 compares a link's kind and target by the call that read them, and round 8 records each listed entry's own and followed kind; awaiting review round 8. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; every file of code outside the repository, the standard library included, by content; the interpreter's binary; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-12-01. Claude's research. Procedure only. From Anthony's question
 of 2026-12-01 03:21 UTC: "Was the full five-hour recheck actually
@@ -169,7 +169,11 @@ The **trace** of a run records the following:
   that the process holds (`sys.modules`, including those imported before
   the watch started), standard library included, by content.
 - *dirs*, *stats*, *env* and *imports*:
-  - each directory listed and its listing;
+  - each directory listed and its listing: every entry's name, its
+    own kind (link, directory, file, other) and its followed kind
+    (directory, file, other, missing for a broken link). Those are all
+    a `DirEntry` can answer from the listing (`is_symlink`, `is_dir`,
+    `is_file`, with or without following), with no stat the watch sees;
   - each path stat'ed and the kind it had (file, directory, missing),
     by the call that made it: a `stat` follows links, an `lstat` (or a
     `stat` with `follow_symlinks=False`) sees the path itself, a link
@@ -334,9 +338,12 @@ each unit through `procedure/resume.py`.
       binding bypasses it. Every finder's cache is invalidated as the
       watch starts, so a folder listed before the watch is searched
       again under it;
-    - wrappers report `os.stat` and `os.lstat` with the kind found,
-      `os.environ` reads, and `_posixsubprocess.fork_exec`, which
-      multiprocessing's spawn and forkserver use.
+    - wrappers report `os.stat` with the kind found, the link
+      followed; `os.lstat`, and `os.stat` with `follow_symlinks=False`,
+      with the path's own kind, a link included; `os.readlink` with the
+      target it returned; `os.environ` reads; and
+      `_posixsubprocess.fork_exec`, which multiprocessing's spawn and
+      forkserver use. Each is checked again by the same call.
 
     All of these reach forked workers through the shared log.
   - It writes the record, and then its trace beside it, each
@@ -577,3 +584,16 @@ Round 6 failed on theory review 11 alone. Review 12 and pipeline review
 
 The test (an unchanged link keeps the unit; the link retargeted to
 another file recomputes it) fails on round 6's helper and passes now.
+
+## 13. Round 7
+
+Round 7 failed on pipeline review 34. Review 14 passed it apart from
+one editorial item.
+
+| Finding | Closed by |
+|---|---|
+| A listing recorded each entry as its name and `is_dir()`, so `is_file()` and `is_symlink()` answered from the listing unrecorded | pipeline review 34 J1: a listing records each entry's name, own kind and followed kind (§3); both of the review's probes recompute |
+| §4's watch list omitted `readlink` and what `lstat` records | review 14 E1: listed |
+
+The test (a listed file becoming a broken link, a listed folder becoming
+a link to a folder) fails on round 7's helper and passes now.

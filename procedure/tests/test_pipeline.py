@@ -903,6 +903,36 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(self.computed(), ["0", "1", "2"])
         self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["d"], "b.txt")
 
+    def test_a_listed_entry_whose_kind_changes_recomputes(self):
+        """pipeline review 34 J1: DirEntry.is_file and is_symlink answer from the listing, so the listing
+        records each entry's own kind and its followed kind."""
+        import os
+        self.traced()
+        (self.base / "data").mkdir()
+        (self.base / "data" / "g.txt").write_text("g")
+        self.edit("tools/make.py", "'k': os.environ.get('TOY_K')}",
+                  "'k': os.environ.get('TOY_K'), 'f': sorted(e.name for e in os.scandir('data') if e.is_file()), "
+                  "'l': sorted(e.name for e in os.scandir('data') if e.is_symlink())}")
+        self.run_traced()
+        self.computed()
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+        (self.base / "data" / "g.txt").unlink()
+        os.symlink("missing.txt", self.base / "data" / "g.txt")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["f"], [])
+        (self.base / "data" / "g.txt").unlink()
+        (self.base / "real").mkdir()
+        (self.base / "data" / "sub").mkdir()
+        self.run_traced()
+        self.computed()
+        (self.base / "data" / "sub").rmdir()
+        os.symlink("../real", self.base / "data" / "sub")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["l"], ["sub"])
+
     def test_a_trace_written_by_another_version_of_the_helper_is_not_held(self):
         """note 114 round 4: a watcher that changed may record more than the one that wrote the trace."""
         self.traced()

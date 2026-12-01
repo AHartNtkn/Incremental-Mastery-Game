@@ -240,9 +240,24 @@ def file_hash(p):
     return h
 
 
+def entry(e):
+    """A directory entry as every DirEntry test can answer it: its name, its own kind (is_symlink,
+    is_dir and is_file without following) and its followed kind (is_dir, is_file; missing for a broken
+    link) (pipeline review 34 J1)."""
+    import stat as S
+    own = "link" if e.is_symlink() else "dir" if e.is_dir(follow_symlinks=False) else \
+        "file" if e.is_file(follow_symlinks=False) else "other"
+    try:
+        m = e.stat().st_mode
+        followed = "dir" if S.S_ISDIR(m) else "file" if S.S_ISREG(m) else "other"
+    except OSError:
+        followed = "missing"
+    return (e.name, own, followed)
+
+
 def listing(p):
     try:
-        return sha(json.dumps(sorted((e.name, e.is_dir()) for e in os.scandir(p))).encode())
+        return sha(json.dumps(sorted(entry(e) for e in os.scandir(p))).encode())
     except OSError:
         return None
 
