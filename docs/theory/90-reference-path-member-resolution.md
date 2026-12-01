@@ -155,6 +155,16 @@ reaches it. On the stub course it does not arise (B_lesson = 10 < 15).
 
 ## 3. The start day: every start is equally fast, so the reference is their envelope
 
+> **Amended 2026-12-01: the seed counts the town's days.** The planner's
+> rollout seed is now the town's own day number (days since it was
+> founded, `game.ts` daySeed), not the calendar day (decision 2026-12-01
+> "The planner's seed counts the town's days"). Two members with the same
+> history then get the same plan whatever day they started, so the seed
+> no longer splits the class, and Q is the lcm of the rotation periods
+> met (1 when none occurs). The envelope below is unchanged; it is taken
+> over fewer starts because fewer differ. On grade 4 one start takes
+> minutes, so daySeed's period of 100 start days made the run take hours.
+
 The planner's day depends on the calendar day t through the rollout seed
 (`daySeed(t)` in game.ts) and, in the "rotate" regime, through the
 basket phase t mod P (`phaseOf`). Measured on the stub course at 15

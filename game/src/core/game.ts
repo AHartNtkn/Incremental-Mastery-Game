@@ -48,6 +48,10 @@ export type GameState = {
   /** The second currency and the knowledge that gates it (coins.ts, README choice 14). */
   coins: Coins;
   wonderDone?: boolean;
+  /** The lattice day the town was founded. The planner's rollout seed counts days from it, not calendar days,
+   *  so the plan is a function of the town's own history (decision 2026-12-01 "The planner's seed counts the
+   *  town's days"). */
+  founded: number;
 };
 
 export const nowMs = (g: GameState) => Date.now() + g.offsetMs;
@@ -92,10 +96,11 @@ export function dayKey(ms: number): string {
 export function newGame(content: string, lessonMin = STUB_LESSON_MIN): GameState {
   const g: GameState = {
     content, offsetMs: 0, mem: {}, sites: {}, purse: { store: 0, ripe: 0, fields: [] }, tick: 0,
-    doneReviews: [], lessonsDone: 0, minutes: {}, events: [], coins: newCoins(0),
+    doneReviews: [], lessonsDone: 0, minutes: {}, events: [], coins: newCoins(0), founded: 0,
   };
   g.tick = nowDays(g);
   g.coins = newCoins(nowLattice(g));
+  g.founded = latticeDay(nowMs(g));
   g.purse.store = TUNING.startBuildings * priceAt(rateOf(g.mem), lessonMin);
   return g;
 }
@@ -143,8 +148,9 @@ function sizeReviews(model: Model, st: SimState, nodes: Node[], reviews: number[
 /** A review's standard duration: its tree's longest execution (theory/44: τ = U). */
 export const reviewMinutes = (g: GameState, n: Node) => (g.day?.reviewTrees[n.id]?.cap ?? 1) * n.reviewMin;
 
-/** The planner's random seed for the day starting at lattice time t: t in thousandths of a day, kept in a small integer range. */
-export const daySeed = (t: number) => Math.floor(t * 1000) % 100000;
+/** The planner's random seed for a day: the town's day number (days since it was founded), kept in a small
+ *  integer range. */
+export const daySeed = (day: number) => Math.floor(day * 1000) % 100000;
 
 function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameState {
   // The day is planned as of its start (local midnight), whenever the player
@@ -154,7 +160,7 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
   const budget = assumedBudget(g, key);
   const price = priceAt(rateOf(g.mem), meanLessonMin(nodes));
   const st = SimState.from(model, g.mem, t);
-  const plan = planDay(model, st, budget, daySeed(t));
+  const plan = planDay(model, st, budget, daySeed(t - g.founded));
   const lessonMinutes = plan.actions.filter((a) => a.kind === "lesson").reduce((a, x) => a + model.lessonMin[x.node], 0);
   const sized = sizeReviews(model, st, nodes, plan.actions.filter((a) => a.kind === "review").map((a) => a.node), lessonMinutes, budget);
   const day: DayPlan = {
@@ -183,7 +189,7 @@ export function studyMore(g: GameState, nodes: Node[], model: Model): GameState 
   const st = SimState.from(model, g.mem, t);
   // one more standard day, and never less than the longest single task, so any lesson or research fits a round
   const extra = Math.max(TUNING.standardDayMin, ...nodes.map((n) => Math.max(n.lessonMin, n.reviewMin)));
-  const plan = planDay(model, st, extra, Math.floor(t * 1000) % 100000 + g.day.rounds);
+  const plan = planDay(model, st, extra, daySeed(t - g.founded) + g.day.rounds);
   // A unit already practised today is not practised again today (as in the simulator).
   const planned = plan.actions.filter((a) => a.kind === "review" && !g.day!.reviews.includes(nodes[a.node].id)).map((a) => a.node);
   const slots = plan.actions.filter((a) => a.kind === "lesson").length;

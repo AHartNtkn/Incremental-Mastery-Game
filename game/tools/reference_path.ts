@@ -12,14 +12,15 @@
 // plan holds (no cap: note 90 §1 as amended 2026-12-01). On a day with a lesson open and none planned it takes
 // the offer's first lesson (note 90 §2 as amended); it refuses a day with a node unbuilt and the offer empty.
 //
-// The start day (note 90 §3): the planner reads the calendar through daySeed and the rotation phase, so
-// the run plays every start residue modulo Q, the lcm of daySeed's period and every rotation period that
-// occurs, and takes the envelope: each building at the latest return any start builds its j-th building,
-// and the pointwise least m̄ and L.
+// The start day (note 90 §3): the planner's seed counts the town's own days (game.ts daySeed, decision 2026-12-01
+// "The planner's seed counts the town's days"), so it reads the calendar only through the rotation phase. The
+// run plays every start residue modulo Q, the lcm of every rotation period that occurs (1 when none does), and
+// takes the envelope: each building at the latest return any start builds its j-th building, and the pointwise
+// least m̄ and L.
 //
 // Nothing here is a chosen number. Every rule it applies is the game's function that implements it:
 // normalize, Model, newGame, advance, completeToday, meanLessonMin, courseSchedule, rotationPeriod,
-// daySeed, DAY_MS, amplifierDays. The clock is the run's: the time zone is UTC and each return is at a
+// DAY_MS, amplifierDays. The clock is the run's: the time zone is UTC and each return is at a
 // lattice day's start, so the lattice day is the calendar day (residual, note 90 §5).
 
 process.env.TZ = "UTC";
@@ -31,7 +32,7 @@ import { join } from "node:path";
 import { subjects } from "./subjects";
 import { Model } from "../src/core/planner";
 import { courseSchedule, rotationPeriod } from "../src/core/course-schedule";
-import { DAY_MS, advance, buy, canAfford, completeToday, daySeed, finishLesson, lessonChoices, meanLessonMin, newGame, success, type GameState } from "../src/core/game";
+import { DAY_MS, advance, buy, canAfford, completeToday, finishLesson, lessonChoices, meanLessonMin, newGame, success, type GameState } from "../src/core/game";
 import { amplifierDays } from "../src/core/coins";
 import { normalize, type DagFile, type Monument, type Node } from "../src/content/schema";
 import type { ReferencePath } from "../src/core/coin-schedule";
@@ -109,17 +110,7 @@ export function runFrom(nodes: Node[], m: Model, subject: string, start: number,
 const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
 const lcm = (a: number, b: number) => (a / gcd(a, b)) * b;
 
-/** daySeed's least period p in whole days, checked over [0, 2p + span), the days a run reads from a start residue
- *  (note 90 §3; that it holds for every calendar day is daySeed's closed form, a residual). */
-export function seedPeriod(span: number): number {
-  for (let p = 1; ; p++) {
-    let ok = true;
-    for (let t = 0; ok && t < 2 * p + span; t++) ok = daySeed(t + p) === daySeed(t);
-    if (ok) return p;
-  }
-}
-
-export type ReferenceOutput = { about: string; subject: string; Q: number; seedPeriod: number; rotationPeriods: number[]; path: ReferencePath; starts: StartRun[] };
+export type ReferenceOutput = { about: string; subject: string; Q: number; rotationPeriods: number[]; path: ReferencePath; starts: StartRun[] };
 
 /** A monument as the run reads it: its id, its puzzle's id, and the nodes whose buildings must stand before it
  *  opens (monumentNeeds of src/content/monuments.ts, from the town file and the subject's catalog). */
@@ -143,11 +134,10 @@ export function referencePath(dag: DagFile, monuments: MonumentNeeds[] = []): Re
   const nodes = normalize({ dag, catalog: null as never, items: {}, label: dag.subject });
   const m = new Model(nodes);
   const runs = new Map<number, StartRun>();
-  const seed = seedPeriod(nodes.length + 1);
-  let Q = seed;
+  let Q = 1;
   for (;;) {
     for (let s = 0; s < Q; s++) if (!runs.has(s)) runs.set(s, runFrom(nodes, m, dag.subject, s));
-    const next = [...runs.values()].flatMap((r) => r.periods).reduce(lcm, seed);
+    const next = [...runs.values()].flatMap((r) => r.periods).reduce(lcm, 1);
     if (next === Q) break;
     Q = next;
   }
@@ -163,7 +153,7 @@ export function referencePath(dag: DagFile, monuments: MonumentNeeds[] = []): Re
   const rotationPeriods = [...new Set(starts.flatMap((r) => r.periods))].sort((a, b) => a - b);
   return {
     about: "Written by `python3 procedure/pipeline.py run game reference-path` (game/tools/reference_path.ts, note 90 Rule R); do not edit. `path` is the ReferencePath of game/src/core/coin-schedule.ts: the envelope over every start residue of the fastest member playing the game's loop (each building at the latest return any start builds its j-th, the least m̄ and L at each return); buildings carry their order of building as ids. `starts` are the per-start runs it is taken over.",
-    subject: dag.subject, Q, seedPeriod: seed, rotationPeriods, path, starts,
+    subject: dag.subject, Q, rotationPeriods, path, starts,
   };
 }
 

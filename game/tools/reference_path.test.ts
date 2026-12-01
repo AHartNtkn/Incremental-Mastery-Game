@@ -1,10 +1,15 @@
 // Tests of the reference-path run (note 90). Reproduction checks of Rule R on the stub course, and its refusals.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { Refusal, openingOn, referencePath } from "./reference_path";
+import { Refusal, openingOn, referencePath, runFrom } from "./reference_path";
+import { normalize } from "../src/content/schema";
+import { Model } from "../src/core/planner";
 import type { DagFile } from "../src/content/schema";
 
 const stub = JSON.parse(readFileSync(new URL("../test-fixtures/stub/dag.json", import.meta.url), "utf8")) as DagFile;
+
+const nodes = normalize({ dag: stub, catalog: null as never, items: {}, label: stub.subject });
+const model = new Model(nodes);
 
 describe("reference path (note 90 Rule R)", () => {
   const out = referencePath(stub);
@@ -20,9 +25,13 @@ describe("reference path (note 90 Rule R)", () => {
       expect(out.path.returns[j].L).toBeLessThanOrEqual(s.L[j]);
     });
   });
-  it("covers every start residue modulo Q, which daySeed's period divides", () => {
+  it("covers every start residue modulo Q, the lcm of the rotation periods met (1 when none)", () => {
     expect(out.starts.map((s) => s.start)).toEqual(Array.from({ length: out.Q }, (_, i) => i));
-    expect(out.Q % out.seedPeriod).toBe(0);
+    expect(out.Q).toBe(out.rotationPeriods.reduce((a, p) => (a % p === 0 ? a : a * p), 1));
+  });
+  it("gives the same member from every start day when no rotation period occurs (the seed counts the town's days)", () => {
+    const a = runFrom(nodes, model, stub.subject, 0), b = runFrom(nodes, model, stub.subject, 37);
+    if (!a.periods.length) expect({ ...b, start: 0 }).toEqual(a);
   });
   it("reproduces the stored stage output (the same on every run: no sampling outside the planner's seeded rollouts)", () => {
     const stored = JSON.parse(readFileSync(new URL("../test-fixtures/stub/reference.json", import.meta.url), "utf8"));

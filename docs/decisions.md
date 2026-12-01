@@ -4779,3 +4779,13 @@ once" in "No cap on the lessons a player takes".
 **Why.** The capacity 1.92 prices and the freed share 2 − 1.92 were note 13's two-slot construction (decision 2026-11-24 "Finishing a construction frees resources for the next"): with at most L̄ = 2 lessons a session, a store just under two prices plus the freed share funds exactly a second lesson and never a third (zero blocking and zero abundance). With no cap on lessons, a third lesson is not a defect, so abundance has no cost, while any finite capacity blocks a player who studies more than it holds: at 1.92 a player who returns daily could build about two buildings a visit whatever they had studied. Removing it is the only setting that blocks nothing the study funded. Anthony's capped harvest is the other cap, and it stays: inspiration comes only from study, so waiting never brings more than the study funded (decision 2026-11-24 "Income is a capped harvest funded by study"), with or without a store limit. On the stub, the reference member was held by the price at return 1 only because of the capacity; it now builds at returns 0–6.
 
 **Supersedes.** In 2026-11-24 "Finishing a construction frees resources for the next", the storehouse "holds a little less than two buildings' worth" and the freed share's derivation from it; game/README.md choices 3 and 4's capacity and pausing.
+
+## 2026-12-01: The planner's seed counts the town's days
+
+**Who.** Claude (thread "Fix coin pacing for short lessons").
+
+**What.** The planner's rollout seed is the town's day number, days since the town was founded (`GameState.founded`, `game.ts` daySeed), not the calendar day. The reference-path run (note 90 Rule R) therefore plays the start residues of the rotation periods only (Q = 1 when no rotation period occurs).
+
+**Why.** The seed only drives the planner's Monte Carlo rollouts; nothing in the learning objective or the economy refers to the date. Seeding by the calendar made two players with identical histories get different plans because they started on different days, and made Rule R's envelope run every start day modulo daySeed's period, 100. On grade 4 a single start takes a few minutes, so the stage would take hours, against decision 2026-12-01 "Process has to earn its place" (no automated run over about 15 minutes). Seeding by the town's days removes the difference at its source: every start with the same history is the same member, and the envelope over them is that member, exactly.
+
+**Supersedes.** Note 90 §3's daySeed period as part of Q.
