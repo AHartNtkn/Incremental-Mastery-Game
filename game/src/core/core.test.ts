@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { INSPIRATION_RATE_SCALE, collect, priceAt, rateOf, ripen, TUNING, unripe } from "./economy";
 import { recall, S0, S_MAX, sLapse, sSuccess, TARGET } from "./memory";
-import { Model, SimState, frontier, planDay } from "./planner";
-import { DAY_MS, advance, buy, finishLesson, finishReview, latticeDay, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs, pendingReviews, studyMore, type GameState } from "./game";
+import { Model, SimState, frontier, planDay, scoreFirstDays } from "./planner";
+import { DAY_MS, advance, buy, daySeed, finishLesson, finishReview, latticeDay, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs, pendingReviews, studyMore, type GameState } from "./game";
 import { normalize } from "../content/schema";
 import { STUB } from "../content/stub-package";
 
@@ -151,5 +151,60 @@ describe("lesson offer", () => {
     expect(today).not.toContain(id);
     g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
     expect(lessonChoices(g, nodes, model)).toContain(id);
+  });
+});
+
+describe("prerequisite remediation after a failed lesson (note 42 Q3)", () => {
+  // a town with add built; sub fails with add's commit wrong, and add is weak afterwards
+  const failSub = (sAdd: number, days = 1) => {
+    let g: GameState = newGame("stub", meanLessonMin(nodes));
+    g = advance({ ...g, purse: { ...g.purse, store: 1e9 } }, nodes, model);
+    const add = byId.get("add")!, sub = byId.get("sub")!;
+    g = finishLesson(buy(g, add), add, { pass: true, units: { add: true } }, true, nodes).g;
+    g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
+    g = finishLesson(buy(g, sub), sub, { pass: false, units: { add: false, sub: false } }, true, nodes).g;
+    expect(g.events.filter((e) => e.kind === "lesson").at(-1)!.failed).toEqual(["add"]);
+    g = { ...g, mem: { ...g.mem, add: { ...g.mem.add, s: sAdd } } };
+    return advance({ ...g, offsetMs: g.offsetMs + days * DAY_MS }, nodes, model);
+  };
+
+  it("holds the lesson and offers the prerequisite's research exactly when the planner's objective prefers it", () => {
+    const seen = new Set<boolean>();
+    for (const [s, days] of [[0.05, 1], [0.05, 4], [0.3, 4], [3, 4], [30, 4], [0.3, 12]]) {
+      const g = failSub(s, days);
+      const t = latticeDay(nowMs(g));
+      const st = SimState.from(model, g.mem, t);
+      const sub = nodes.findIndex((n) => n.id === "sub"), add = nodes.findIndex((n) => n.id === "add");
+      const [retry, remedy] = scoreFirstDays(model, st, g.day!.budget, daySeed(t - g.founded), [[{ kind: "lesson", node: sub }], [{ kind: "review", node: add }]]);
+      const held = "sub" in g.day!.remediate;
+      seen.add(held);
+      expect(held).toBe(remedy > retry);
+      expect(lessonChoices(g, nodes, model).includes("sub")).toBe(!held);
+      if (held) expect(pendingReviews(g)).toContain("add");
+    }
+    // On the planner's model a lesson attempt also practises every earlier unit of its node (applyDay), so a
+    // retry that fits the day does what the remediation would and may also teach the unit: the retry wins
+    // in every one of these towns, however weak the prerequisite or long ago the failure.
+    expect(seen).toEqual(new Set([false]));
+  });
+
+  it("a held lesson waits for the day; after the research the evidence is used up and it comes back", () => {
+    let g = failSub(0.05, 4);
+    g = { ...g, day: { ...g.day!, remediate: { sub: ["add"] } } };
+    expect(lessonChoices(g, nodes, model)).not.toContain("sub");
+    g = finishReview(g, byId.get("add")!, { pass: true, units: { add: true } }, nodes).g;
+    g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
+    expect(g.day!.remediate).toEqual({});
+    expect(lessonChoices(g, nodes, model)).toContain("sub");
+  });
+
+  it("never holds a lesson whose failure blamed no earlier unit", () => {
+    let g: GameState = newGame("stub", meanLessonMin(nodes));
+    g = advance(g, nodes, model);
+    const add = byId.get("add")!;
+    g = finishLesson(buy(g, add), add, { pass: false, units: { add: false } }, true, nodes).g;
+    g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
+    expect(g.day!.remediate).toEqual({});
+    expect(lessonChoices(g, nodes, model)).toContain("add");
   });
 });

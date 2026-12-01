@@ -16,6 +16,7 @@
 import { useMemo, useState } from "react";
 import { resolveItem, type ContentPackage, type Node } from "../content/schema";
 import { scriptOf } from "../../../interfaces/src/engine/annotate";
+import { correction, type Correction } from "../../../interfaces/src/engine/correction";
 import { ItemRunner, type RunResult } from "./ItemRunner";
 import { outcomeOf } from "../core/blame";
 import { pacesOf } from "../core/pace";
@@ -59,8 +60,12 @@ export function Card(props: {
   const instrument = (id: string) => (pkg.items[id] ? pkg.instrument : undefined);
   const show = (id: string) => (s: any) => pkg.show?.(id, s) ?? (resolveItem(pkg, id)?.item as { show?: (s: any) => string })?.show?.(s) ?? "";
 
+  // After a miss the guide resumes from the player's last scored attempt (note 25 C5): their sound commits
+  // stay, and it directs the rest, explaining the steps of the skills they got wrong.
+  const [fix, setFix] = useState<Correction | undefined>();
   const scoredDone = (r: RunResult) => {
     const all = [...results, r];
+    if (scored) setFix(correction(scored.catalog, scored.item, countSeed, r.log));
     let pass: boolean;
     if (kind === "build") {
       const v = lessonVerdict(all.map((x) => voteOf(node, x.verdict.ok, x.log)));
@@ -92,7 +97,7 @@ export function Card(props: {
   const caption = stage === "walk" ? "Follow the guide. This one doesn't count."
     : stage === "try" ? "Your turn. Mistakes here don't count."
     : stage === "count" ? (scoredSeeds.length > 1 ? "One more to decide. This one counts." : "This one counts.")
-    : stage === "show" ? "Here's how it goes." : "";
+    : stage === "show" ? (fix?.restore.length ? "Here's how it goes from where it went wrong." : "Here's how it goes.") : "";
 
   return (
     <div className="veil" onClick={() => !busy && props.onClose()}>
@@ -117,12 +122,12 @@ export function Card(props: {
             <p className="say">{props.missedText}</p>
             <div className="actions">
               <button className="ghost" onClick={props.onClose}>Later</button>
-              {scored && scriptOf(scored.item, countSeed).length > 0 && <button className="primary" onClick={() => setStage("show")}>Show me how</button>}
+              {scored && fix && fix.script.length > 0 && <button className="primary" onClick={() => setStage("show")}>Show me how</button>}
             </div>
           </>
         )}
         {stage === "show" && scored && (
-          <ItemRunner key="show" catalog={scored.catalog} item={scored.item} mode="guide" seed={countSeed} widget={widget(scored.item.id)} instrument={instrument(scored.item.id)} show={show(scored.item.id)} dev={props.dev} submitLabel="Close" onDone={props.onClose} />
+          <ItemRunner key="show" catalog={scored.catalog} item={scored.item} mode="guide" seed={countSeed} resume={fix} widget={widget(scored.item.id)} instrument={instrument(scored.item.id)} show={show(scored.item.id)} dev={props.dev} submitLabel="Close" onDone={props.onClose} />
         )}
       </section>
     </div>

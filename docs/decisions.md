@@ -4806,3 +4806,23 @@ once" in "No cap on the lessons a player takes".
 **Open.** These are recorded in `docs/research-candidates.md` §4. FSRS's weights were fitted where Good is the usual success and Easy is rare. Here a careful player gets Easy, and its 2.9× bonus may grow stability faster than the model predicts. This is the first thing to measure in a playtest. Time is attributed to the unit that commits next. Note 25 C7a's leakage weights (time spent planning another unit) and its speed intercept per player are not modelled. Units inside a compact call share its time, though no item has one. Time away from the screen counts as time. The box's speed σ = [1, 1] is unsourced for children. FSRS's Hard and Easy weights were fitted to self-reported Anki grades, not to timed grades.
 
 **Supersedes.** `game/README.md` choice 7's "Good on every success". Memory model: success transitions now take a grade.
+
+## 2026-12-01: A correction resumes where the attempt went wrong (note 25 C5)
+
+**Who.** Anthony (2026-11-24 23:16: the guide is used "as explanations for the correct solutions of failed problems", focused "specifically on those salient steps"); the rule is decision 2026-11-24 "Rules for composed skill tests (theory/25)", Corrections. Built by Claude (thread "Build missing mastery mechanics").
+
+**What.** "Show me how" after a missed scored item no longer replays the problem from its first step. `interfaces/src/engine/correction.ts` reads the attempt's kept commits (undo withdraws one) and keeps, in the attempt's order, each sound commit that is enabled on the state restored so far and matches a script step not yet matched; an unsound commit and everything that consumes its product are left out. The kept set is an ideal of the attempt compatible with the item's script up to reordering independent moves (C5a). The guide session (`Session`'s `resume`) restores those commits as the starting state (they are the player's own; the guide plays nothing) and directs the remaining script steps in script order. The restoration is checked by running the rest to a passing grade; if a reordering does not survive the moves' labels, the prefix is shortened from its end, and the empty prefix is the whole script. Explanations (C5c): every remaining step whose unit or compact hole the attempt observed wrong is directed; every other step keeps the graph's default marking. Each item has one stored script per seed, so C5b's choice of reference is trivial.
+
+**Why.** The decision adopted C5 as a build rule on 2026-11-24 and it was never built: `Card.tsx` started the guide from step 1 and `annotate.ts` marked steps by the graph only.
+
+**Open.** C5c's optional steps use the default marking, not the closed-form rule D < A + (1 − p)F, which needs declared explanation lengths no content supplies.
+
+## 2026-12-01: Prerequisite remediation is decided by the planner's objective (note 42 Q3)
+
+**Who.** Note 42 Q3 ("Remediate a prerequisite first if its own call-tree evidence makes that intervention preferable to retrying the new unit under the declared scheduling loss"); listed as not built in 2026-12-01 "A lesson ends after three tries at a step". Built by Claude (thread "Build missing mastery mechanics").
+
+**What.** A failed lesson records the earlier units its evidence observed failing (`Event.failed`). Each day, for a ready lesson whose last attempt failed with such units, and while no unit of them has been practised since, the game scores two first days with the planner's own evaluator at today's budget (`planner.ts` `scoreFirstDays`: today's planned actions plus the retry, or plus research on the built nodes that own the failed units). If the remediation scores strictly higher, the lesson is held for the day and that research joins the day's reviews (`DayPlan.remediate`, `remediation` in `game.ts`). Otherwise the lesson is offered as usual.
+
+**Result.** On the planner's model a lesson attempt also practises every earlier unit of its node (`applyDay`; the game's blame does the same), so a retry that fits the day does everything the remediation does and may also teach the new unit. In the stub towns tested (prerequisite stability 0.05 to 30 days, retry 1 to 12 days after the failure) the retry always scores higher, and nothing is held. Math Academy's fixed rule (remedial reviews after a second failure) is not adopted: it is the comparison baseline (decision 2026-11-24 "The scheduler is derived"), and under the declared loss it would cost the player a day's chance at the lesson for no model gain.
+
+**Open.** If a lesson model is adopted in which a failed attempt does not practise its prerequisites, or a retry that does not fit the day is compared, the same code decides with it.

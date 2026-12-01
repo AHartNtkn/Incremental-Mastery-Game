@@ -55,8 +55,13 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
   with hints, then the ones that count, on fresh numbers. Three dots and one
   short line show where you are and whether it counts. A miss leaves the
   plot laid out and says when trying again (free) comes. Research is one
-  problem that counts; after a miss the guide walks you through that same
-  problem, every direction showing at once.
+  problem that counts. After a miss, "Show me how" picks up that same
+  problem where it went wrong: your sound moves stay, and the guide directs
+  the rest, explaining the steps of the skills you got wrong (note 25 C5,
+  `interfaces/src/engine/correction.ts`). After a failed lesson whose
+  evidence blames an earlier skill, the planner compares researching that
+  skill first with retrying the lesson (note 42 Q3; `remediation` in
+  `src/core/game.ts`).
 - **Inspiration** (decision 2026-11-26 "The learning currency is
   inspiration, not timber"). Passed lessons and all research inspire the
   town at their standard minutes × the town rate; it comes in over a day
