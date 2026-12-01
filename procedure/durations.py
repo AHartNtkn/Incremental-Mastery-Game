@@ -296,7 +296,7 @@ def item_row(iid, it, box):
     # one commit of each unit's step at both ends, and the prompt's lines (item_par; the game's per-unit pace)
     per_unit = {}
     for x, st in steps.items():
-        lo_hi = per_unit.setdefault(st["rule"], [0.0, 0.0])
+        lo_hi = per_unit.setdefault(st.get("rule") or x.split("(")[0], [0.0, 0.0])   # the step's unit
         lo_hi[0], lo_hi[1] = max(lo_hi[0], clo[x]), max(lo_hi[1], chi[x])
     par = {"commit": per_unit, "read": [sl * prompt, sh * prompt]}
     return {"walk": walk, "lesson": lesson, "test": test, "test_any": [test_any, test_any], "typical": typical,
