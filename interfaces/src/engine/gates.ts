@@ -152,7 +152,10 @@ export function g3NoAutomation<S>(cat: Catalog<S>, items: Item<S>[], sources: Re
 }
 
 /** G4: the annotated script replays and passes, on the canonical givens and on fresh ones. */
-export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, fresh = 90): GateResult {
+export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, most = 90): GateResult {
+  // the fresh givens are the item's stored instances (a family stores about 10, P §7.3), not more: past
+  // them `at` repeats, and a repeat proves nothing new
+  const fresh = it.stored ? Math.min(most, it.stored) : most;
   const f: string[] = [];
   const steps = annotated(cat, it);
   steps.forEach((st, i) => { if (!st.goal || (st.instructional && !st.direction)) f.push(`step ${i}: missing goal or direction`); });

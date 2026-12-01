@@ -195,6 +195,8 @@ export interface Item<S> {
    *  grade, from that instance's stored, step-checked traces (the subject's instances stage). Seed 0 is
    *  the item itself. The session poses the item at its seed (G4's fresh seeds; the game's draws). */
   at?(seed: number): Item<S>;
+  /** How many stored instances `at` poses before it repeats (seeds 1..stored); G4 replays that many. */
+  stored?: number;
   /** The item posed on the stored instance at a recorded parameter θ (G16); undefined where the
    *  family's draw has no instance at θ, so there is nothing to replay. */
   atTheta?(theta: Record<string, string | number>): Item<S> | undefined;

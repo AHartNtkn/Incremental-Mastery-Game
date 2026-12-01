@@ -880,6 +880,7 @@ export function posedFamily(item: Item<CState>, seeds: (() => Item<CState>)[], t
   const self: Item<CState> = {
     ...item,
     at,
+    stored: seeds.length,
     atTheta: (t) => byTheta.get(key(t))?.(),
     answersOf: (seed) => at(seed).script.filter((st) => recognize.has(st.move.kind)).map((st) => `${st.move.kind}: ${String(st.move.args[1])}`).join("; "),
   };
