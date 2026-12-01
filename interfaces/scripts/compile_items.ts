@@ -308,7 +308,7 @@ const instrument = { laws: Object.fromEntries(used.map((t) => [t, conv.laws?.[t]
 
 if (refusals.length) {
   // a refusal names its problem first ("<id>: ...", "instance <id> of <id>: ..."); one problem can have several (tool review 5, I5-3)
-  const named = new Set(refusals.map((r) => /^(?:instance \S+ of )?(\S+?):/.exec(r)?.[1]).filter((x): x is string => !!x && bank.some((q) => q.id === x)));
+  const named = new Set(refusals.map((r) => /^(?:instance \S+ of )?([^\s:/]+)/.exec(r)?.[1]).filter((x): x is string => !!x && bank.some((q) => q.id === x)));
   console.error(`compile_items ${subject}: ${refusals.length} refusals, naming ${named.size} of ${bank.length} problems; nothing written. Fix the inputs (note 56 §6):`);
   for (const r of refusals) console.error(`  - ${r}`);
   process.exit(1);

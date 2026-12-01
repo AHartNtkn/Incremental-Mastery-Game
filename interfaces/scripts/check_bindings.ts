@@ -28,7 +28,7 @@ if (!existsSync(join(PROC, "tools", "bindings.py"))) { console.log(`check_bindin
 type Case = { problem: string; step: string; rule: string; sorts: Record<string, number> | Sorted[]; count: number;
   groups: { ids: string[]; vals: Sorted[]; decodes: boolean | null }[] };
 const out = JSON.parse(execFileSync("python3", ["-c", `
-import itertools, json, glob, sys
+import itertools, inspect, json, glob, sys
 sys.path.insert(0, sys.argv[1]); sys.path.insert(0, sys.argv[2] + '/tools')
 import construct as C, bindings as BI, translate as T, productions as P
 law = T.PORTS_LAW
@@ -55,9 +55,12 @@ for f in sorted(glob.glob(sys.argv[2] + '/bank/*.json')):
             if ids in seen: continue
             seen.add(ids)
             vs = [vals[i] for i in perm]
-            groups.append({'ids': list(ids), 'vals': [sorted_(v) for v in vs], 'decodes': BI.decodes(r, list(ids), vs, law)})
+            # the display bounds a repeating * run's reach, as legalOrdered reads it, where the subject's
+            # decodes takes it (a list-form subject); grade 4's (H) repeats no * run
+            kw = {'display': a['sorts']} if isinstance(a['sorts'], list) and 'display' in inspect.signature(BI.decodes).parameters else {}
+            groups.append({'ids': list(ids), 'vals': [sorted_(v) for v in vs], 'decodes': BI.decodes(r, list(ids), vs, law, **kw)})
         cases.append({'problem': q['id'], 'step': f"{t}:{sid}", 'rule': r, 'sorts': a['sorts'], 'count': BI.count(r, a['sorts'], None, law), 'groups': groups})
-print(json.dumps({'law': BI.LAWS[law], 'ports': ports, 'cases': cases}))
+print(json.dumps({'law': BI.LAWS[law], 'ports': ports, 'cases': cases}, default=lambda x: sorted(x)))  # refinements may be frozensets, as in compile_items
 `, join(ROOT, "procedure"), PROC], { encoding: "utf8", maxBuffer: 1 << 30 })) as { law: [number | null, number | null, [boolean, boolean], "sort" | "all"]; ports: Record<string, Ports>; cases: Case[] };
 
 const [cap, repeaters, [repStar, repBounded], reach] = out.law;

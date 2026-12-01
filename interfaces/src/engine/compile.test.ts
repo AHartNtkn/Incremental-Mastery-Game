@@ -2,7 +2,7 @@
 // exactly the orders the traces allow, its modes and templates are the record's, and compilation
 // refuses inputs that cannot give a conforming item.
 import { describe, expect, it } from "vitest";
-import { compileItem, linearExtensions, mergeCatalogs, posedFamily, type TemplateKit } from "./compile";
+import { compileItem, componentOf, linearExtensions, mergeCatalogs, posedFamily, type TemplateKit } from "./compile";
 import { flattenings, g10Conformance, matchRoute } from "./conformance";
 import { enumerateRoutes } from "./enumerate";
 import { g11Presentation } from "./gates";
@@ -455,5 +455,15 @@ describe("compiled items (note 56 §4)", () => {
   it("refuses a step kind it does not compile yet", () => {
     const withCall: BankProblem = { ...problem, traces: [{ method: "m", steps: [{ id: "c", rule: "node u", kind: "call", node: "u", inputs: [], result: 1, reason: "use u", expansion: [] }] }] };
     expect(() => compileItem(withCall, tr, kit, opts)).toThrow(/not compiled yet/);
+  });
+});
+
+describe("a component read `…#k` (procedure/check.py)", () => {
+  it("reads an element of a list or a fact a construction's result carries, and nothing off a number or a string", () => {
+    expect(componentOf([4, 5], 1)).toBe(5);
+    const made = { at: [0, 0], facts: [["on", "A", "BC"], ["eq", "AB", "AC"]] };
+    expect(componentOf(made, 1)).toEqual(["eq", "AB", "AC"]);
+    expect(componentOf(27, 0)).toBeUndefined();
+    expect(componentOf("27", 0)).toBeUndefined();
   });
 });

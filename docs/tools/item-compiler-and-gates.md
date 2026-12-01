@@ -192,7 +192,13 @@ to fix (the record, the kit, a trace).
   `refused_in_lesson`'s sites are the same exact counts. Gate B reproduces
   either form: a subject's `bindings.annotate` gives a context's sorts as
   counts by sort or as each carrier's sorts, and `bindings.count` takes
-  the same form.
+  the same form. Where the subject's `bindings.decodes` takes `display=`
+  (a list-form subject), gate B passes it, so the reach is reproduced
+  too.
+- A component input `…#k` is read as `procedure/check.py` reads it
+  (`componentOf`): an element of a list, or a fact of a construction's
+  result (an object carrying `facts`); never a character of a number or
+  a string.
 - After a wrong commit in a test, an act off a step's own binding is
   graded by the subject's bounds table (`bounds.json`); outside its bounds
   it is unscored, and where the table does not tabulate it (a typed input,

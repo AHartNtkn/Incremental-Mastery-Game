@@ -196,6 +196,16 @@ export type CompileOptions = {
 
 export { REFUSED_PER_SITE } from "./session";
 
+/** Component k of a value, read as the procedure reads an input `…#k` (procedure/check.py, the trace
+ *  checker every stored trace passes): an element of a list, or a fact of a construction's result (an
+ *  object carrying its `facts`); undefined otherwise. A number or a string has no components there, so
+ *  none is read off its characters here. */
+export function componentOf(v: unknown, k: number): unknown {
+  if (Array.isArray(v)) return v[k];
+  if (v !== null && typeof v === "object" && Array.isArray((v as { facts?: unknown }).facts)) return (v as { facts: unknown[] }).facts[k];
+  return undefined;
+}
+
 /** Compile one bank problem into an item and the catalog that runs it. */
 export function compileItem(problem: BankProblem, tr: Translation, kit: TemplateKit, opts: CompileOptions): { catalog: Catalog<CState>; item: Item<CState>; methods: CompiledMethod[]; values: string[]; sites: number } {
   if (!problem.traces?.length) throw new Error(`${problem.id}: no stored worked solution (§7.16 rule 1)`);
@@ -269,7 +279,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     const m = /^given:(.+)#(\d+)$/.exec(i);
     if (!m || components.has(i)) continue;
     const v = problem.givens[m[1]];
-    const part = Array.isArray(v) ? v[Number(m[2])] : typeof v === "string" || typeof v === "number" ? String(v)[Number(m[2])] : undefined;
+    const part = componentOf(v, Number(m[2]));
     if (part === undefined) throw new Error(`${problem.id}: input ${i} names no component of given ${m[1]}`);
     const c = kit.givenCarrier(layoutId, `${m[1]}#${m[2]}`, part);
     if (!published.has(c)) throw new Error(`${problem.id}: layout ${layoutId} puts ${i} on ${c}, which is not a published carrier (§7.18 rules 6, 10)`);
@@ -449,7 +459,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     if (sig === undefined) return id.slice(8) in s.done ? s.done[id.slice(8)] : undefined;
     if (k === undefined) return s.done[sig];
     if (!productParts.get(sig)?.includes(Number(k))) return undefined;
-    const v = JSON.parse(s.done[sig]) as unknown, part = Array.isArray(v) ? v[Number(k)] : String(v)[Number(k)];
+    const part = componentOf(JSON.parse(s.done[sig]), Number(k));
     return part === undefined ? undefined : canon(part);
   };
   const sortOf = (v: string): Sorted | undefined => opts.sortOf?.(v);
@@ -672,7 +682,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     ...Object.entries(s.done).flatMap(([sig, v]) => [
       { id: `product:${sig}`, template: productTemplate.get(sig)!, value: shown(v), origin: `product:${sig}`, ...(cellOfSig.has(sig) ? { at: atOf(s, sig) } : {}) },
       ...(productParts.get(sig) ?? []).map((k) => {
-        const w = JSON.parse(v) as unknown, part = Array.isArray(w) ? w[k] : String(w)[k];
+        const part = componentOf(JSON.parse(v), k);
         return { id: `product:${sig}#${k}`, template: productTemplate.get(sig)!, value: typeof part === "number" || typeof part === "string" ? part : canon(part), origin: `product:${sig}` };
       }),
     ]),
@@ -734,7 +744,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
         const base = i.replace(/^product:/, ""), sig = base in s.done ? base : base.replace(/#\d+$/, "");
         const v = JSON.parse(s.done[sig]);
         const k = Number(base.slice(sig.length + 1));
-        return sig === base ? v : Array.isArray(v) ? v[k] : String(v)[k];
+        return sig === base ? v : componentOf(v, k);
       });
       return { inputs, right: String(m.args[1]) === rightOf.get(st.sig), unscored: false };
     },
@@ -751,7 +761,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   for (const st of steps.values()) {
     values.add(st.result);
     const v = JSON.parse(st.result) as unknown;
-    for (const k of productParts.get(st.sig) ?? []) { const part = Array.isArray(v) ? v[k] : String(v)[k]; if (part !== undefined) values.add(canon(part)); }
+    for (const k of productParts.get(st.sig) ?? []) { const part = componentOf(v, k); if (part !== undefined) values.add(canon(part)); }
     for (const p of productOf.get(st.sig)!.values()) if (p !== undefined) values.add(p);
   }
   // every value of a trace carrier has its sort (compile_items.ts computes them); a trace step's own

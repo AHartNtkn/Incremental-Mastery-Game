@@ -4462,3 +4462,15 @@ No test, limit or suite the push gate runs is removed, shortened or skipped, and
 The setup file turns the event loop where Vitest does not, which is the step that let the failure through (W5), instead of lengthening limits or running suites one at a time (which would only make the window rarer and the gate slower). W2: the turn between tests is a construction (the reply cannot go unread across a test boundary); the per-test refusal names the one case it cannot construct away. Residual (W9): a single test that holds the worker 60 s still also raises the RPC error beside its named failure; a third Vitest package, or a config that drops `setupFiles`, has no turn, and nothing refuses that; a gate refusal recorded against code before this change stays recorded against that code (`git_gate.py` remembers failed keys), which a new commit clears. Also measured: the gate's suites took 552–583 s here, not the 30 s recorded in "The push gate runs the test suites; there is no CI"; that is not changed here.
 
 **Governs:** interfaces/src/yield-between-tests.ts; interfaces/vite.config.ts; game/vite.config.ts
+
+## 2026-12-01. Component reads follow check.py; gate B reads Book I (note 56 §3)
+
+**Who:** Claude (item-compiler builder), from Book I's translate builder's report
+
+**What.** The item compiler reads a component input `…#k` with one function, `componentOf`, which reads it the way procedure/check.py does: an element of a list, or the k-th fact of a construction's result (an object carrying `facts`), and nothing for any other value. It no longer reads the k-th character of a number or a string, at any of the five places it read a component. Gate B's check_bindings.ts serializes frozenset refinements (default=sorted, as compile_items does). It passes the display to a subject's `bindings.decodes` when that function takes `display=`, so the reach bound is reproduced. compile_items' refusal summary reads a problem id that is followed by `/` or a space.
+
+**Why.** Book I's translate builder reported that compile.ts read a product's component as String(value)[k]. That gives Book I's 34 `step:sN#k` reads in 19 problems the wrong value and sort on the display. procedure/check.py is the reader every stored trace passes, and it defines `#k` as a list element or a fact of a result carrying facts, with no character reading (§7.16 rule 9: reading a cell on display). On grade 4, all 3,803 `#k` reads are of lists, so nothing there changes. Gate B could not run on Book I: the port table's frozensets could not be serialized, and Book I's decodes needs the display for the reach that legalOrdered applies (decision "Acts accepted and groups counted share the reach (review 7)"). With both fixes, Book I agrees on 57 contexts and 643 groups, and grade 4 still agrees on 5,329 and 15,152. The summary missed Book I's "problem/method step" refusal form (I5-3 follow-up).
+
+**Governs:** interfaces stage; item compiler; gates stage gate B
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/scripts/check_bindings.ts`, `interfaces/scripts/compile_items.ts`
