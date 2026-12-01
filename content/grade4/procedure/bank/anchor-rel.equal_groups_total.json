@@ -1,0 +1,32 @@
+{
+ "id": "anchor-rel.equal_groups_total",
+ "family": "step:rel.equal_groups_total",
+ "numbers": "written (the inputs of GEN-stated-between_units step s2)",
+ "params": {},
+ "givens": {
+  "in0": 5,
+  "in1": 1000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": [
+      5,
+      1000
+     ],
+     "reason": "the clause reads: equal groups, 5 and 1,000, and the total is wanted: it is the product of the two"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "rel.equal_groups_total"
+}

@@ -57,6 +57,26 @@ def main():
     inputs = construct.decision_inputs([q for q in bank if not q.get("written_anchor")], P)
     an = construct.anchor_order(R, construct.atom_of(spl), write, P, inputs=inputs)
     written = an["problems"]
+    # Every atom gets a single-step problem, so each node of the DAG has an item to pose: where no bank problem
+    # does that atom's step alone, one is written from its first use on the traces (the DAG's C3 gate).
+    aof = construct.atom_of(spl)
+    base = set(P.BASE)
+    alone = set()
+    for q in bank + written:
+        for t in q.get("traces") or []:
+            us = {aof.get(st["rule"]) for st in t["steps"] if st["rule"] not in base}
+            if len(us) == 1:
+                alone |= us
+    for atom in sorted(spl["atoms"]):
+        if atom in alone:
+            continue
+        rules = set(spl["atoms"][atom]["steps"])
+        hit = next(((q["id"], t["method"], st["rule"]) for q in bank if not q.get("written_anchor")
+                    for t in q.get("traces") or [] for st in t["steps"] if st["rule"] in rules), None)
+        if hit:
+            w = write(atom, f"{hit[0]}/{hit[1]}", hit[2])
+            if all(x["id"] != w["id"] for x in written):
+                written.append(w)
     for q in written:
         (bdir / f"{q['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         rule = q["family"].split(":", 1)[1]
@@ -67,7 +87,8 @@ def main():
     fpath.write_text(json.dumps(fams, indent=1, ensure_ascii=False) + "\n")
     (PROC / "split.json").write_text(json.dumps(spl, indent=1) + "\n")
     (PROC / "anchors.json").write_text(json.dumps({"order": an["order"], "anchors": an["anchors"], "constant": an["constant"]}, indent=1) + "\n")
-    print(f"{len(spl['atoms'])} atoms, {len(an['order']) - len(written)} anchored by sampled problems, {len(written)} anchors written")
+    print(f"{len(spl['atoms'])} atoms, {len(an['order']) - len(an['problems'])} anchored by sampled problems, "
+          f"{len(written)} single-step problems written")
 
 
 # Anchor reasons in the learner's terms, from what the anchor shows (review 3 L1, review 4): v the inputs,
@@ -206,8 +227,12 @@ def single_step(key, st, bank):
     said = set(x.replace(",", "") for x in re.findall(r"\d[\d,]*(?:\.\d+)?", st["reason"]))
     vals = [givens[f"in{i}"] for i in range(len(st["inputs"]))]
     say = SAY.get(st["rule"]) or _BY_OPTION.get(st["rule"], {}).get(st["result"] if isinstance(st["result"], str) else None)
-    if say:
-        step["reason"] = say(vals, st["result"])
+    try:
+        said_here = say(vals, st["result"]) if say else None
+    except (TypeError, IndexError, KeyError):     # the table's reason reads another shape of inputs
+        said_here = None
+    if said_here:
+        step["reason"] = said_here
     elif st["rule"].startswith("rel.") and st["rule"][4:] in teacher.REL_WHY:
         step["reason"] = "the clause reads: " + teacher.REL_WHY[st["rule"][4:]](st["result"])
     elif said <= nums and not re.search(r"\b(the (total|candidate|number|area|parts|sides|wholes|terms|minutes|hours|best|first|second|third|lower|middle|upper|next|base)|that|these)\b", st["reason"]):

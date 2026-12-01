@@ -1,0 +1,37 @@
+{
+ "id": "anchor-meth.subtract_each",
+ "family": "step:meth.subtract_each",
+ "numbers": "written (the inputs of GEN-closest_left-cmp.decide_more_places step s2)",
+ "params": {},
+ "givens": {
+  "in0": 996,
+  "in1": 59,
+  "in2": 57
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.subtract_each",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2"
+     ],
+     "result": "take each away in turn",
+     "reason": "take each away in turn",
+     "kind": "decision",
+     "options": [
+      "take each away in turn",
+      "add the known parts first"
+     ],
+     "feature": "either works: taking the parts away one by one or together leaves the same"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "meth.subtract_each"
+}

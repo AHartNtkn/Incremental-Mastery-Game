@@ -1,6 +1,6 @@
-// The stub subject's item modules: a small stand-in course used until a real
-// DAG (content/<subject>/dag.json and interfaces/src/<subject>/) lands. Its
-// DAG, town and coin schedule are data in game/content/stub/, assembled like
+// The test fixture course's item modules: a small hand-written course the core tests run on (the game itself runs only
+// real subjects, grade 4 being the demo). Its
+// DAG, town and coin schedule are data in game/test-fixtures/stub/, assembled like
 // any subject's (src/content/package.ts; the package is stub-package.ts, so
 // this module, which the reference-path stage reads, imports no stage output). Its items are real engine modules, so
 // the game exercises the same code path it will use with the real content. The
@@ -9,7 +9,7 @@
 import { Catalog } from "../../../interfaces/src/engine/session";
 import type { Item, MoveSpec, SkillModule } from "../../../interfaces/src/engine/types";
 import { mulberry32 } from "../core/planner";
-import dag from "../../content/stub/dag.json";
+import dag from "../../test-fixtures/stub/dag.json";
 import type { DagFile } from "./schema";
 import type { ItemModule } from "./package";
 

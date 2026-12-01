@@ -1,0 +1,33 @@
+{
+ "id": "anchor-frac.cmp_like",
+ "family": "step:frac.cmp_like",
+ "numbers": "written (the inputs of GEN-dec_compare-gate step s4)",
+ "params": {},
+ "givens": {
+  "in0": 996,
+  "in1": 100,
+  "in2": 809,
+  "in3": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2",
+      "given:in3"
+     ],
+     "result": ">",
+     "reason": "same-size parts, so compare how many: 996 and 809"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "frac.cmp_like"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "anchor-rel.join",
+ "family": "step:rel.join",
+ "numbers": "written (the inputs of GEN-stated-estimate_total step s17)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "A store sells 976 and 534 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
+   "asks": [
+    {
+     "situation": "join",
+     "q": [
+      1000,
+      500
+     ]
+    }
+   ]
+  },
+  "in1": 1000,
+  "in2": 500
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.join",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2"
+     ],
+     "result": [
+      1000,
+      500
+     ],
+     "reason": "the clause reads: 1,000 and 500 are put together: the total is their sum"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "rel.join"
+}

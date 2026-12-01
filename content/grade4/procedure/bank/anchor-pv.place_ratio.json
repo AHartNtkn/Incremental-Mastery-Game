@@ -1,0 +1,29 @@
+{
+ "id": "anchor-pv.place_ratio",
+ "family": "step:pv.place_ratio",
+ "numbers": "written (the inputs of MCAS-2024-38 step s6)",
+ "params": {},
+ "givens": {
+  "in0": 60,
+  "in1": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": 10,
+     "reason": "60 is 10 times 6: the same digit, 1 place further left"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "pv.place_ratio"
+}

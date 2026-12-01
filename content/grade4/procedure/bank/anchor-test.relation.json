@@ -1,0 +1,29 @@
+{
+ "id": "anchor-test.relation",
+ "family": "step:test.relation",
+ "numbers": "written (the inputs of GEN-stated-frac_compare_test step s4)",
+ "params": {},
+ "givens": {
+  "in0": "<",
+  "in1": ">"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.relation",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": false,
+     "reason": "the statement says >; the fractions say <"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "test.relation"
+}

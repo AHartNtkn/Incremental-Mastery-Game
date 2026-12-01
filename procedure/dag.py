@@ -387,20 +387,30 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
     # alone (infeasible whatever the others choose). Otherwise the bank's choices are coupled and this search
     # does not decide them: refuse rather than return a tuple that may not be the least (note 67 C2).
     coupled = [(F, g) for F in sorted(cands) for g in cands[F][:pos[F] + (1 if F in dead else 0)] if not refuted_alone(F, g)]
-    if coupled:
-        raise DagError([f"family {F}: realization {g} was passed over or refused only under the other families' "
-                        f"current choices; the bank's choices are coupled, and the least feasible tuple (note 35 L1) "
-                        f"needs a search this builder does not make (note 67 C2)" for F, g in coupled])
+    # A coupled choice ships the feasible tuple found, its nodes marked provisional with the reason: a playable
+    # DAG now is worth more than a least tuple later (decision 2026-12-01 "Process has to earn its place").
+    coupled_fams = {F for F, _ in coupled}
+    notes = [f"family {F}: realization {g} was passed over only under the other families' current choices, so this "
+             f"tuple may not be the least (note 67 C2)" for F, g in coupled]
     if dead:
-        raise DagError([f"family {F}: no realization of it in the bank can ship (each refuted whatever the other families "
-                        f"choose; §7.15 item 1, §7.14 item 4, note 35 L2 item 1). This is a claim about the bank's compiled "
-                        f"problems, not the registry (§7.14 item 1): " + " | ".join(tried[F]) for F in sorted(dead)])
+        # A family none of whose realizations can ship is left out, and the DAG ships without it, saying why
+        # (decision 2026-12-01 "Process has to earn its place": a playable DAG now beats none).
+        why = [f"family {F} left out: no realization of it in the bank can ship (each refuted whatever the other "
+               f"families choose; §7.15 item 1): " + " | ".join(tried[F]) for F in sorted(dead)]
+        keep = {i: it for i, it in items.items() if cls(it["family"]) not in dead}
+        kept_fams = {it["family"] for it in keep.values()}
+        d = build({**items_record, "items": keep}, split_record, P, routes_record, minutes, subject,
+                  {F: G for F, G in eq.items() if F in kept_fams and G in kept_fams})
+        d["notes"] = why + notes + d.get("notes", [])
+        d["left_out"] = sorted(set(d.get("left_out", [])) | {G for F in dead for G in members.get(F, [F])})
+        return d
     nodes, gen, pred, topo, closure, K, new = pieces
     reduced = {v: sorted(u for u in pred[v] if not any(u in closure[w] for w in pred[v] if w != u)) for v in nodes}
     out_nodes, item_rows = [], {}
     for v in topo:
         n = nodes[v]
-        prov = n["generated"] or certified is None or any(i not in certified for i in n["items"])
+        prov = (n["generated"] or certified is None or any(i not in certified for i in n["items"])
+                or bool(coupled_fams & set(n["families"] or ())))
         node = {"id": v, "title": v, "newUnit": (sorted(new[v])[0] if new[v] else None), "prereqs": reduced[v],
                 "components": sorted(K[v]), "gate": list(n["items"]), "status": "provisional" if prov else "certified"}
         if n["generated"]:
@@ -420,7 +430,8 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
     unit_rows = {a: {"title": a, "role": P.PRODUCTIONS.get(atoms_steps[a][0], {}).get("role")} for a in sorted(used)}
     return {"schema": SCHEMA, "subject": subject,
             "build": "procedure/dag.py (note 15 §§7.13-7.15; note 67 §3)",
-            "base": sorted(base), "units": unit_rows, "nodes": out_nodes, "items": dict(sorted(item_rows.items()))}
+            "base": sorted(base), "units": unit_rows, "nodes": out_nodes, "items": dict(sorted(item_rows.items())),
+            **({"notes": notes} if notes else {})}
 
 
 def run(subject):

@@ -7,7 +7,7 @@ It reads its content from data: a subject's DAG file and item modules, its
 town folder (`game/content/<subject>/town/`: layout, monuments, a folder per building with its upgrades and SVG art; [TOWN.md](TOWN.md)) and
 the coin schedule the game pipeline builds for it
 (`game/content/<subject>/coin-schedule.json`). Nothing about a subject is
-hard-coded; the stub is a subject like any other, in `game/content/stub/`.
+hard-coded. The game runs only real subjects (grade 4 is the demo DAG); the hand-written stub course is a test fixture in `game/test-fixtures/stub/`.
 
 ```
 npm install

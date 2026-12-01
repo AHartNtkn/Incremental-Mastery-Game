@@ -1,0 +1,33 @@
+{
+ "id": "anchor-frac.via_numerators",
+ "family": "step:frac.via_numerators",
+ "numbers": "written (the inputs of GEN-stated-frac_compare_model step s7)",
+ "params": {},
+ "givens": {
+  "in0": 1,
+  "in1": 3,
+  "in2": 1,
+  "in3": 12
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2",
+      "given:in3"
+     ],
+     "result": ">",
+     "reason": "1/3 and 1/12 have the same number of parts: compare the sizes of the parts, >"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "frac.via_numerators"
+}

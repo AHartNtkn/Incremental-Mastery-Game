@@ -1,6 +1,6 @@
 // One subject's content package, assembled the same way for every subject, the stub included: its DAG
-// (content/<subject>/dag.json, the dag stage; the stub's is game/content/stub/dag.json), its item modules
-// (interfaces/src/<subject>/index.ts; the stub's are src/content/stub.ts), its town files
+// (content/<subject>/dag.json, the dag stage; the stub's is game/test-fixtures/stub/dag.json), its item modules
+// (interfaces/src/<subject>/index.ts; the test fixture's are src/content/stub.ts), its town files
 // (game/content/<subject>/town/, authored; game/TOWN.md) and its coin schedule (game/content/<subject>/coin-schedule.json,
 // the game pipeline's coin-schedule stage). Nothing here names a subject.
 

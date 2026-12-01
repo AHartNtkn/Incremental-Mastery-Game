@@ -1,0 +1,70 @@
+{
+ "id": "anchor-meth.each_then_add",
+ "family": "step:meth.each_then_add",
+ "numbers": "written (the inputs of MCAS-2025-29a step s1)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "A club buys 29 pens at $4 each",
+   "asks": [
+    {
+     "situation": "equal_groups_total",
+     "q": [
+      29,
+      4
+     ]
+    }
+   ]
+  },
+  "in1": {
+   "text": "and 29 notebooks at $2 each.",
+   "asks": [
+    {
+     "situation": "equal_groups_total",
+     "q": [
+      29,
+      2
+     ]
+    }
+   ]
+  },
+  "in2": {
+   "text": "How many dollars does it spend in all?",
+   "asks": [
+    {
+     "situation": "join",
+     "q": [
+      116,
+      58
+     ]
+    }
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.each_then_add",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2"
+     ],
+     "result": "multiply each, then add",
+     "reason": "two kinds bought in the same number: multiply each, then add",
+     "kind": "decision",
+     "options": [
+      "multiply each, then add",
+      "add the prices, then multiply once"
+     ],
+     "feature": "either works: the pens and notebooks are bought in the same number"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "meth.each_then_add"
+}

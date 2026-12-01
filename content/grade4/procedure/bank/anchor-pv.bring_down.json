@@ -1,0 +1,33 @@
+{
+ "id": "anchor-pv.bring_down",
+ "family": "step:pv.bring_down",
+ "numbers": "written (the inputs of GEN-equiv_test-gate step s19)",
+ "params": {},
+ "givens": {
+  "in0": 2,
+  "in1": 0,
+  "in2": 0,
+  "in3": 0
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2",
+      "given:in3"
+     ],
+     "result": 2,
+     "reason": "2 and only 0s in the ones: bring the 2 down"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "pv.bring_down"
+}

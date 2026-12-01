@@ -1,0 +1,38 @@
+{
+ "id": "anchor-rect.meth_one",
+ "family": "step:rect.meth_one",
+ "numbers": "written (the inputs of MCAS-2024-12c step s3)",
+ "params": {},
+ "givens": {
+  "in0": 16,
+  "in1": 2,
+  "in2": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rect.meth_one",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2"
+     ],
+     "result": "1 by the area",
+     "reason": "a rectangle with area 16, other than 2 by 8: take 1 by 16",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area always works; a recalled fact works when the area has another pair in the times tables; a chosen side works when the area has another pair with a side from 2 to 10"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "rect.meth_one"
+}

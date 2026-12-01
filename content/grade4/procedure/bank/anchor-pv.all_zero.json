@@ -1,0 +1,29 @@
+{
+ "id": "anchor-pv.all_zero",
+ "family": "step:pv.all_zero",
+ "numbers": "written (the inputs of GEN-closest_left-cmp.decide_more_places step s26)",
+ "params": {},
+ "givens": {
+  "in0": 0,
+  "in1": 0
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": 0,
+     "reason": "every digit in this column is 0: write 0"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "pv.all_zero"
+}

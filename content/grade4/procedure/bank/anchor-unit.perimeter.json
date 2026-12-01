@@ -1,0 +1,41 @@
+{
+ "id": "anchor-unit.perimeter",
+ "family": "step:unit.perimeter",
+ "numbers": "written (the inputs of MCAS-2025-4 step s20)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "A rectangle is 15 feet long and 12 feet wide. What is its perimeter, and in what unit?",
+   "asks": [
+    {
+     "situation": "perimeter",
+     "q": [
+      15,
+      12,
+      15,
+      12
+     ]
+    }
+   ],
+   "unit": "feet"
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.perimeter",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "feet",
+     "reason": "from the clause, the result is \"feet\""
+    }
+   ]
+  }
+ ],
+ "written_anchor": "unit.perimeter"
+}

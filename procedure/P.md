@@ -127,7 +127,7 @@ able to solve, with their frequencies), and a correctness checker ✓.
 Mastering the domain means solving draws from D reliably over time (§2).
 
 Source material is used only to estimate D: its exercises, worked examples
-and exam problems are samples, and a generator can extend them. Its headings
+and exam problems are samples. Its headings
 and named concepts are never input to the construction below. That is a
 deliberate choice, and it is the whole fix for §7.1 at the level of inputs:
 the named partition cannot be reproduced if it is never read.
@@ -261,8 +261,16 @@ case, and the gap between them is a leap. The unnamed nodes are the gaps.
 
 **Procedure P.**
 
-1. *Sample.* Draw a bank Q₀ from D (the source's exercises and worked
-   examples, extended by a generator).
+1. *Sample.* Draw a bank Q₀ from D: the source's exercises and worked
+   examples. **The content unit is a stored set of about ten concrete
+   worked problems per skill** (Anthony, 11-24 and 12-01). Every item,
+   lesson, review and gate poses only stored problems, and nothing
+   downstream assumes a problem has a generator. A generator is an optional
+   authoring aid, for a skill whose problems suit one. Its best use is
+   exploring the problem space so that the stored ten can be picked to be
+   as different from each other as possible, rather than ten that feel the
+   same. A generated problem enters the content only once it is stored,
+   with its worked solution.
 2. *Trace.* Write τ(q) for every q in the bank, at the grain of a person's
    steps, and verify each.
 3. *Split.* Group the steps in Σ_D into candidate atoms by co-occurrence in

@@ -1,0 +1,31 @@
+{
+ "id": "anchor-eq.write_missing_addend",
+ "family": "step:eq.write_missing_addend",
+ "numbers": "written (the inputs of GEN-stated-angle_equation step s3)",
+ "params": {},
+ "givens": {
+  "in0": 52,
+  "in1": "x",
+  "in2": 120
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "eq.write_missing_addend",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2"
+     ],
+     "result": "52 + x = 120",
+     "reason": "write the equation, with the letter x for the unknown angle"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "eq.write_missing_addend"
+}

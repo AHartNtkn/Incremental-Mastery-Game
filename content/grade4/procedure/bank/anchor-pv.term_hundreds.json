@@ -1,0 +1,29 @@
+{
+ "id": "anchor-pv.term_hundreds",
+ "family": "step:pv.term_hundreds",
+ "numbers": "written (the inputs of GEN-equiv_test-gate step s9)",
+ "params": {},
+ "givens": {
+  "in0": 1,
+  "in1": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": 100,
+     "reason": "from 1, 100, the result is 100"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "pv.term_hundreds"
+}

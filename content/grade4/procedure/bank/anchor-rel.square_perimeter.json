@@ -1,0 +1,73 @@
+{
+ "id": "anchor-rel.square_perimeter",
+ "family": "step:rel.square_perimeter",
+ "numbers": "written (the inputs of GEN-stated-larger_perimeter step s12)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "What is the perimeter of each shape, and which perimeter is greater?",
+   "asks": [
+    {
+     "situation": "perimeter",
+     "q": [
+      3,
+      2,
+      3,
+      2
+     ]
+    },
+    {
+     "situation": "square_perimeter",
+     "q": [
+      4,
+      3
+     ]
+    }
+   ]
+  },
+  "in1": {
+   "text": "Rectangle A covers 6 square units and is 3 units long, and square B covers 9 square units.",
+   "asks": [
+    {
+     "situation": "area_side",
+     "q": [
+      6,
+      3
+     ]
+    },
+    {
+     "situation": "square_area",
+     "q": [
+      9
+     ]
+    }
+   ]
+  },
+  "in2": 4,
+  "in3": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.square_perimeter",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2",
+      "given:in3"
+     ],
+     "result": [
+      4,
+      3
+     ],
+     "reason": "the clause reads: a square has 4 equal sides of 3: the distance around is 4 times the side"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "rel.square_perimeter"
+}

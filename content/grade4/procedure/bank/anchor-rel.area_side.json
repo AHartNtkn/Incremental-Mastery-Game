@@ -1,0 +1,47 @@
+{
+ "id": "anchor-rel.area_side",
+ "family": "step:rel.area_side",
+ "numbers": "written (the inputs of GEN-stated-larger_perimeter step s1)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "Rectangle A covers 6 square units and is 3 units long, and square B covers 9 square units.",
+   "asks": [
+    {
+     "situation": "area_side",
+     "q": [
+      6,
+      3
+     ]
+    },
+    {
+     "situation": "square_area",
+     "q": [
+      9
+     ]
+    }
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.area_side",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "the clause reads: a rectangle covers 6 square units and one side is 3: that side times the other makes the area, so the other side is the missing factor"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "rel.area_side"
+}

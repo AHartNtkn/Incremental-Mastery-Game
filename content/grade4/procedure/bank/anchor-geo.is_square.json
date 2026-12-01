@@ -1,0 +1,29 @@
+{
+ "id": "anchor-geo.is_square",
+ "family": "step:geo.is_square",
+ "numbers": "written (the inputs of MCAS-2024-12c step s12)",
+ "params": {},
+ "givens": {
+  "in0": 4,
+  "in1": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.is_square",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "square",
+     "reason": "the new rectangle is 4 by 4: length and width are equal, so it is a square"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "geo.is_square"
+}

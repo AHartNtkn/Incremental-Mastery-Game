@@ -1,0 +1,27 @@
+{
+ "id": "anchor-pv.zero_out",
+ "family": "step:pv.zero_out",
+ "numbers": "written (the inputs of GEN-stated-estimate_total step s7)",
+ "params": {},
+ "givens": {
+  "in0": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "pv.zero_out"
+}

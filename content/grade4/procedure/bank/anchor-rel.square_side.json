@@ -1,0 +1,43 @@
+{
+ "id": "anchor-rel.square_side",
+ "family": "step:rel.square_side",
+ "numbers": "written (the inputs of NYSTP-2024-30 step s2)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "A square is 120 units around. How many units long is each side?",
+   "asks": [
+    {
+     "situation": "square_side",
+     "q": [
+      120,
+      4
+     ]
+    }
+   ]
+  },
+  "in1": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.square_side",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": [
+      120,
+      4
+     ],
+     "reason": "the clause reads: a square's 4 equal sides make 120 around: 4 times the side makes 120, so the side is the missing factor"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "rel.square_side"
+}

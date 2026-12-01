@@ -1,0 +1,68 @@
+{
+ "id": "anchor-rel.same_count",
+ "family": "step:rel.same_count",
+ "numbers": "written (the inputs of GEN-stated-mul_then_add step s2)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "A club buys 32 pens at $7 each",
+   "asks": [
+    {
+     "situation": "equal_groups_total",
+     "q": [
+      32,
+      7
+     ]
+    }
+   ]
+  },
+  "in1": {
+   "text": "and 32 notebooks at $3 each.",
+   "asks": [
+    {
+     "situation": "equal_groups_total",
+     "q": [
+      32,
+      3
+     ]
+    }
+   ]
+  },
+  "in2": {
+   "text": "How many dollars does it spend in all?",
+   "asks": [
+    {
+     "situation": "join",
+     "q": [
+      224,
+      96
+     ]
+    }
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.same_count",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2"
+     ],
+     "result": [
+      32,
+      7,
+      3
+     ],
+     "reason": "32 pens and 32 notebooks: 32 groups of one pen and one notebook"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "rel.same_count"
+}

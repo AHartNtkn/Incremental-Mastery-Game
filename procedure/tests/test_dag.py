@@ -69,10 +69,12 @@ class Build(unittest.TestCase):
         n = {x["id"]: x for x in d["nodes"]}
         self.assertEqual(n["F"]["gate"], ["pab"])                 # least by constructor count (C2)
 
-    def test_method_specific_steps_refused(self):
-        with self.assertRaises(dag.DagError) as e:
-            self.build({"q": item("F", *TWO)})
-        self.assertIn("no realization of it in the bank can ship", e.exception.args[0][0])
+    def test_method_specific_steps_left_out(self):
+        # a family none of whose realizations can ship is left out with its reason; the rest still ships
+        d = self.build({"q": item("F", *TWO), "p": item("G", AB)})
+        self.assertEqual(d["left_out"], ["F"])
+        self.assertIn("no realization of it in the bank can ship", d["notes"][0])
+        self.assertNotIn("q", d["items"])
 
     def test_alternative_realization(self):
         d = self.build({"q1": item("F", *TWO), "q2": item("F", ABBS)})

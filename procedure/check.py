@@ -390,9 +390,8 @@ class Checker:
             self.fail(f"Anchor: anchors.json is not construct.anchor_order of the stored traces"
                       f"{' (order differs)' if an.get('order') != built['order'] else ''}"
                       f"{f'; anchors differ at {diff[:5]}' if diff else ''}; rebuild it")
-        for a, q in sorted(by_atom.items()):
-            if a not in built["written"]:
-                self.fail(f"Anchor: {q['id']} is written as an anchor of {a}, but a sampled problem anchors it (§7.3 step 4: write anchors only where missing)")
+        # a written single-step problem of an atom a sampled problem anchors is allowed: it is that atom's
+        # node's item in the DAG (Anthony, 2026-12-01)
 
 
     # ---- step 5: translation into hands-on items (note 15 §7.18)

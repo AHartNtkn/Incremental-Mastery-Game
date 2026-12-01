@@ -1,0 +1,29 @@
+{
+ "id": "anchor-fac.is_prime",
+ "family": "step:fac.is_prime",
+ "numbers": "written (the inputs of GEN-prime_test-test.ends_0_or_5 step s59)",
+ "params": {},
+ "givens": {
+  "in0": 1,
+  "in1": 53
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.is_prime",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": true,
+     "reason": "the only factors written are 1 and 53, so 53 is prime"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "fac.is_prime"
+}

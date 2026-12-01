@@ -1,0 +1,29 @@
+{
+ "id": "anchor-pv.count_units",
+ "family": "step:pv.count_units",
+ "numbers": "written (the inputs of GEN-factors-test.ends_0_or_5 step s13)",
+ "params": {},
+ "givens": {
+  "in0": 2,
+  "in1": 9
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.count_units",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": 29,
+     "reason": "2 tens left and 9 ones make 29 ones"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "pv.count_units"
+}

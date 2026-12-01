@@ -1,0 +1,43 @@
+{
+ "id": "anchor-mix.meth_convert",
+ "family": "step:mix.meth_convert",
+ "numbers": "written (the inputs of GEN-mixed_sum_test-gate step s1)",
+ "params": {},
+ "givens": {
+  "in0": 0,
+  "in1": 1,
+  "in2": 1,
+  "in3": 4,
+  "in4": 0,
+  "in5": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.meth_convert",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2",
+      "given:in3",
+      "given:in4",
+      "given:in5"
+     ],
+     "result": "turn each into parts",
+     "reason": "turn each mixed number into parts first",
+     "kind": "decision",
+     "options": [
+      "wholes and parts separately",
+      "turn each into parts"
+     ],
+     "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "mix.meth_convert"
+}

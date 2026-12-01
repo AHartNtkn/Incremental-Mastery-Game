@@ -1,0 +1,32 @@
+{
+ "id": "anchor-rel.share_equally",
+ "family": "step:rel.share_equally",
+ "numbers": "written (the inputs of GEN-scale_read-gate step s2)",
+ "params": {},
+ "givens": {
+  "in0": 4,
+  "in1": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.share_equally",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "the clause reads: 4 shared equally among 4: one share times 4 makes 4, so the share is the missing factor"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "rel.share_equally"
+}

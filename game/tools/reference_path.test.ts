@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { Refusal, openingOn, referencePath } from "./reference_path";
 import type { DagFile } from "../src/content/schema";
 
-const stub = JSON.parse(readFileSync(new URL("../content/stub/dag.json", import.meta.url), "utf8")) as DagFile;
+const stub = JSON.parse(readFileSync(new URL("../test-fixtures/stub/dag.json", import.meta.url), "utf8")) as DagFile;
 
 describe("reference path (note 90 Rule R)", () => {
   const out = referencePath(stub);
@@ -25,7 +25,7 @@ describe("reference path (note 90 Rule R)", () => {
     expect(out.Q % out.seedPeriod).toBe(0);
   });
   it("reproduces the stored stage output (the same on every run: no sampling outside the planner's seeded rollouts)", () => {
-    const stored = JSON.parse(readFileSync(new URL("../content/stub/reference.json", import.meta.url), "utf8"));
+    const stored = JSON.parse(readFileSync(new URL("../test-fixtures/stub/reference.json", import.meta.url), "utf8"));
     expect(JSON.parse(JSON.stringify(out.path))).toEqual(stored.path);
   });
   it("refuses a course for which the planner plans no lesson at the game's budget", () => {

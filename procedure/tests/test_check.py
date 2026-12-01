@@ -237,9 +237,9 @@ class PlantedViolations(unittest.TestCase):
         self.edit("translation.json", lambda d: d["families"]["add2"].update(support={"status": "sampled"}))
         self.assertFails("outstanding obligation", "translate")
 
-    def test_seed_sampling_is_not_a_certificate(self):
+    def test_support_method_must_be_known(self):
         self.edit("translation.json", lambda d: d["families"]["add2"].update(support={"status": "certified", "method": "seeds"}))
-        self.assertFails("not by sampled seeds", "translate")
+        self.assertFails("must be a certified posed pool", "translate")
 
     def test_choice_as_medium(self):
         self.edit("translation.json", lambda d: d.update(media=["u.carry"]))

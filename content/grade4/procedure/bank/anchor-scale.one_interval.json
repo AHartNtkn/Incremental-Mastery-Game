@@ -1,0 +1,29 @@
+{
+ "id": "anchor-scale.one_interval",
+ "family": "step:scale.one_interval",
+ "numbers": "written (the inputs of GEN-scale_read-gate step s5)",
+ "params": {},
+ "givens": {
+  "in0": 1,
+  "in1": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "scale.one_interval",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": 1,
+     "reason": "the level is 1 interval up, and one interval is worth 1"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "scale.one_interval"
+}

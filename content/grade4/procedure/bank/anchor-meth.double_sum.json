@@ -1,0 +1,39 @@
+{
+ "id": "anchor-meth.double_sum",
+ "family": "step:meth.double_sum",
+ "numbers": "written (the inputs of GEN-area_perimeter-gate step s5)",
+ "params": {},
+ "givens": {
+  "in0": [
+   5,
+   4,
+   5,
+   4
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "double a length plus a width",
+     "reason": "the sides are 5, 4, 5, 4: add a length and a width, then double",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "meth.double_sum"
+}

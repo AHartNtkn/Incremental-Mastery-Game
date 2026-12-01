@@ -1,0 +1,41 @@
+{
+ "id": "anchor-rel.how_many_groups",
+ "family": "step:rel.how_many_groups",
+ "numbers": "written (the inputs of GEN-stated-equation_div step s1)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "Pens cost $5 each, and Sam spends $15 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+   "asks": [
+    {
+     "situation": "how_many_groups",
+     "q": [
+      15,
+      5
+     ]
+    }
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.how_many_groups",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": [
+      15,
+      5
+     ],
+     "reason": "the clause reads: 15 in groups of 5: 5 times the number of groups makes 15, so that number is the missing factor"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "rel.how_many_groups"
+}

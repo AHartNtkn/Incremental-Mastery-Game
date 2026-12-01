@@ -4,6 +4,8 @@ import { loadContent } from "./content/load";
 import { App } from "./ui/App";
 import "./style.css";
 
-loadContent().then(({ pkg }) => {
-  createRoot(document.getElementById("root")!).render(<StrictMode><App pkg={pkg} /></StrictMode>);
-});
+const root = createRoot(document.getElementById("root")!);
+loadContent().then(
+  ({ pkg }) => root.render(<StrictMode><App pkg={pkg} /></StrictMode>),
+  (e: Error) => root.render(<p style={{ padding: 16 }}>The course could not load: {e.message}</p>),
+);

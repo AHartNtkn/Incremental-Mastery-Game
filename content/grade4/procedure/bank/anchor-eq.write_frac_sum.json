@@ -1,0 +1,33 @@
+{
+ "id": "anchor-eq.write_frac_sum",
+ "family": "step:eq.write_frac_sum",
+ "numbers": "written (the inputs of MCAS-2025-39 step s6)",
+ "params": {},
+ "givens": {
+  "in0": 2,
+  "in1": 3,
+  "in2": 5,
+  "in3": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "eq.write_frac_sum",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2",
+      "given:in3"
+     ],
+     "result": "2/4 + 3/4 = 5/4",
+     "reason": "same-size parts: 2/4 + 3/4 = 5/4"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "eq.write_frac_sum"
+}

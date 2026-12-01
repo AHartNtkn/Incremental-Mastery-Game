@@ -1,0 +1,35 @@
+{
+ "id": "anchor-meth.subtract",
+ "family": "step:meth.subtract",
+ "numbers": "written (the inputs of MCAS-2024-25 step s6)",
+ "params": {},
+ "givens": {
+  "in0": 4,
+  "in1": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.subtract",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "−",
+     "reason": "subtract: 4 − 1",
+     "kind": "decision",
+     "options": [
+      "−",
+      "+"
+     ],
+     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "meth.subtract"
+}

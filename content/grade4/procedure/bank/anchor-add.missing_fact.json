@@ -1,0 +1,29 @@
+{
+ "id": "anchor-add.missing_fact",
+ "family": "step:add.missing_fact",
+ "numbers": "written (the inputs of GEN-stated-mixed_missing step s8)",
+ "params": {},
+ "givens": {
+  "in0": 5,
+  "in1": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.missing_fact",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": 3,
+     "reason": "5 + what is 8? 3"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "add.missing_fact"
+}

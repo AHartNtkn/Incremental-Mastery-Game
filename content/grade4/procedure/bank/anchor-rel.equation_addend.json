@@ -1,0 +1,45 @@
+{
+ "id": "anchor-rel.equation_addend",
+ "family": "step:rel.equation_addend",
+ "numbers": "written (the inputs of GEN-stated-mixed_missing_eq step s1)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "4 2/5 + □ = 6 2/5. What goes in the box?",
+   "asks": [
+    {
+     "situation": "equation_addend",
+     "q": [
+      6,
+      2,
+      4,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.equation_addend",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": [
+      6,
+      2,
+      4,
+      2
+     ],
+     "reason": "the clause reads: the equation: 2 and the unknown make 6, so the unknown is the missing part"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "rel.equation_addend"
+}

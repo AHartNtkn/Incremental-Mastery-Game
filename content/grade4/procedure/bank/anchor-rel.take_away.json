@@ -1,0 +1,56 @@
+{
+ "id": "anchor-rel.take_away",
+ "family": "step:rel.take_away",
+ "numbers": "written (the inputs of GEN-stated-mixed_add_sub step s2)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "The baker uses 2 6/8 cups. How many cups of flour are left?",
+   "asks": [
+    {
+     "situation": "take_away",
+     "q": [
+      2,
+      6
+     ]
+    }
+   ]
+  },
+  "in1": {
+   "text": "A baker has 5 2/8 cups of flour and buys 1 4/8 cups more.",
+   "asks": [
+    {
+     "situation": "join",
+     "q": [
+      5,
+      2,
+      1,
+      4
+     ]
+    }
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.take_away",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": [
+      2,
+      6
+     ],
+     "reason": "the clause reads: 6 taken from 2: what is left is the other part of 2"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "rel.take_away"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "anchor-pv.times_pow10",
+ "family": "step:pv.times_pow10",
+ "numbers": "written (the inputs of GEN-equiv_test-gate step s2)",
+ "params": {},
+ "givens": {
+  "in0": 12,
+  "in1": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": 120,
+     "reason": "12 × 10: each digit moves 1 place up"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "pv.times_pow10"
+}

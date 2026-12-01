@@ -1,0 +1,27 @@
+{
+ "id": "anchor-test.is_less",
+ "family": "step:test.is_less",
+ "numbers": "written (the inputs of GEN-between_test-gate step s3)",
+ "params": {},
+ "givens": {
+  "in0": ">"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.is_less",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": false,
+     "reason": "the relation is >: not less"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "test.is_less"
+}

@@ -1,0 +1,31 @@
+{
+ "id": "anchor-eq.write_missing_factor",
+ "family": "step:eq.write_missing_factor",
+ "numbers": "written (the inputs of GEN-stated-equation_div step s3)",
+ "params": {},
+ "givens": {
+  "in0": 5,
+  "in1": "b",
+  "in2": 15
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "eq.write_missing_factor",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2"
+     ],
+     "result": "5 × b = 15",
+     "reason": "from 5, \"b\", 15, the result is \"5 × b = 15\""
+    }
+   ]
+  }
+ ],
+ "written_anchor": "eq.write_missing_factor"
+}

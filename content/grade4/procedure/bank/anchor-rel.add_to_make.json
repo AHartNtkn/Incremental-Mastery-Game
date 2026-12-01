@@ -1,0 +1,45 @@
+{
+ "id": "anchor-rel.add_to_make",
+ "family": "step:rel.add_to_make",
+ "numbers": "written (the inputs of GEN-stated-to_whole step s3)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "Which fraction can be added to 7/9 to make 1 whole?",
+   "asks": [
+    {
+     "situation": "add_to_make",
+     "q": [
+      9,
+      7
+     ]
+    }
+   ]
+  },
+  "in1": 9,
+  "in2": 7
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.add_to_make",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2"
+     ],
+     "result": [
+      9,
+      7
+     ],
+     "reason": "the clause reads: what is added to 7 to make 9 is the missing part"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "rel.add_to_make"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "anchor-logic.and",
+ "family": "step:logic.and",
+ "numbers": "written (the inputs of GEN-between_test-gate step s7)",
+ "params": {},
+ "givens": {
+  "in0": false,
+  "in1": true
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "logic.and",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": false,
+     "reason": "between means both"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "logic.and"
+}
