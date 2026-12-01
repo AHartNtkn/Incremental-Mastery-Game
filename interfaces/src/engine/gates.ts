@@ -142,7 +142,8 @@ export function g3NoAutomation<S>(cat: Catalog<S>, items: Item<S>[], sources: Re
   // A module's oracle defined as forwarding to another oracle on the same state (a merged catalog's
   // dispatch to the item's own module) is that oracle, not a caller: it runs only when search or a
   // gate calls it (decision 2026-12-01 "G3: an oracle that forwards to another oracle is not a call").
-  const forward = /^\s*oracle\s*:\s*\(\s*(\w+)\s*\)\s*=>[^\n]*\.oracle\?*\.?\(\s*\1\s*\)\s*(\?\?\s*\[\])?\s*,?\s*$/gm;
+  // The forward is matched by its whole form: nothing before it on the line may name an oracle (review 4, G3-1).
+  const forward = /^\s*oracle\s*:\s*\(\s*(\w+)\s*\)\s*=>\s*(?:(?!oracle)[^\n])*\.oracle\??\.?\(\s*\1\s*\)\s*(\?\?\s*\[\])?\s*,?\s*$/gm;
   for (const [path, src] of Object.entries(sources))
     if (/\.oracle\s*\(|\.oracle\?\.\(|oracle\?\.\(|\boracle\(/.test(src.replace(forward, "")) && !/engine\/(enumerate|gates)\.ts$/.test(path)) f.push(`${path}: calls an oracle`);
   const guideSrc = Object.entries(sources).find(([p]) => p.endsWith("engine/guide.ts"))?.[1] ?? "";

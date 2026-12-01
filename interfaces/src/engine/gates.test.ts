@@ -91,6 +91,10 @@ describe("gates catch planted violations", () => {
     expect(g3("      oracle: (s) => of(s, unit)?.oracle?.(s) ?? [], offers: () => mod.oracle?.(t),")).toBe(false);
     expect(g3("      oracle: (s) => of(s, unit)?.oracle?.(t) ?? [],")).toBe(false);
     expect(g3("      offers: (s) => of(s, unit)?.oracle?.(s) ?? [],")).toBe(false);
+    // review 4, G3-1: an oracle call before the forward on the same line
+    expect(g3("      oracle: (s) => session.commit(mod.oracle(s)[0]) && of(s, unit)?.oracle?.(s) ?? [],")).toBe(false);
+    expect(g3("      oracle: (s) => autoplay(kit.oracle(s)) || of(s, unit).oracle(s)")).toBe(false);
+    expect(g3("      oracle: (s) => (commit(other.oracle(s)[0]), of(s, unit)?.oracle?.(s) ?? []),")).toBe(false);
   });
   it("G3: a view that calls an oracle", () => {
     expect(g3NoAutomation(catalog, [item], { "ui/view.tsx": "const xs = mod.oracle?.(s);" }).pass).toBe(false);
