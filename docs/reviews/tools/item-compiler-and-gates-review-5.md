@@ -200,7 +200,7 @@ lines and cards" (I5-2).
 
 ## Would I be proud of it?
 
-Not yet.
+No, though it is close.
 
 - **What is good.**
   - The ordered pick now behaves as the record says: a different order

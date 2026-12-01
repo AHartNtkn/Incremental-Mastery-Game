@@ -21,9 +21,9 @@ Tools (procedure/owners.json):
 - `grade4-tools`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/grade4-tools-review-5.md): ['content/grade4/procedure/pipeline.json'].
 - `book1-tools`: partial; builder assigned, reviewer assigned; files changed since the pass (content/euclid-book1/reviews/book1-tools-review-3.md): ['content/euclid-book1/procedure/productions.py', 'content/euclid-book1/procedure/tools/test_menus.py', 'content/euclid-book1/procedure/tools/translate.py'].
 - `book1-translate`: partial; builder assigned, reviewer assigned; files changed since the pass (content/euclid-book1/reviews/book1-translate-review-5.md): ['content/euclid-book1/TRANSLATE.md', 'interfaces/src/kits/euclid-book1/index.ts'].
-- `item-compiler`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-4.md).
+- `item-compiler`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-5.md).
 - `session`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/session-review-1.md).
-- `gates`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-4.md).
+- `gates`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-5.md).
 - `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-review-3.md).
 - `durations`: missing; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
