@@ -7,7 +7,7 @@ construction"), rule 12 of [`CLAUDE.md`](../../CLAUDE.md),
 [`procedure/README.md`](../../procedure/README.md) and
 [`interfaces/src/engine/compile.ts`](../../interfaces/src/engine/compile.ts).
 
-> **Amended by [note 115](115-staleness-without-byte-checks-resolution.md)** (decision 2026-12-01 "No byte-for-byte checks"). Where this note says files are reproduced byte for byte, that was a measurement at the time; no check compares bytes now. `check.py`'s reproduction compares the parsed values a construction computes (note 115 §7).
+> **Amended by note 115** (decision 2026-12-01 "No byte-for-byte checks"). Where this note says files are reproduced byte for byte, that was a measurement at the time; no check compares bytes now. `check.py`'s reproduction compares the parsed values a construction computes (note 115 §7).
 
 **Extended by [note 66](66-tools-as-the-only-write-path-resolution.md):** its audit found the constructions here unconnected (no declared order, no record of what made what, nothing enforcing §6). Note 66 makes each subject's stages the only write path, records provenance, and enforces §6 by kernel blessing.
 
@@ -21,7 +21,7 @@ The decision this settles: for every property the workflow now enforces by
 a check after the artefact is made, either produce the artefact by a
 construction whose steps give the property, or record why no construction
 exists and what kind of check stays. The research-ask half of this is
-settled separately by [`research-asks.md`](../research-asks.md) (asks built
+settled separately by `research-asks.md` (asks built
 by steps A1–A9; decision "Research asks are constructed, not checked").
 
 ## 1. Definitions, and why construction is the right default
@@ -146,7 +146,7 @@ those items are compiled (§5 item 7).
 
 ### Elsewhere
 
-- `procedure/check_ask.py`: by [`research-asks.md`](../research-asks.md),
+- `procedure/check_ask.py`: by `research-asks.md`,
   asks are constructed by A1–A9 and the script only shows the trail.
 - The game's `core/*.test.ts` compare the scheduler and economy code with
   results computed independently in the theory notes. They are oracles

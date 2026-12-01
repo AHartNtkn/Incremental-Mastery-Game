@@ -11,12 +11,11 @@ Each entry names a place where the game or the pipeline runs a heuristic,
 a convention, an interim or an unsourced parameter, and the mathematical
 question whose answer would say what optimal means there.
 
-An entry is a candidate, not an ask. It becomes an ask by the construction
-of [`research-asks.md`](research-asks.md) (A1 to A9, `procedure/ask.py`):
-the heuristic in force is the ask's status quo (A1), and "the rule the
-model makes optimal" is the option it is compared with. A candidate whose
-A4 derivation settles it becomes Claude's research note instead. One
-whose inputs have no source stops at A2 until they have one.
+An entry is a candidate, not an ask. It becomes an ask under CLAUDE.md
+rule 11: the heuristic in force is the status quo, and "the rule the model
+makes optimal" is the option it is compared with. A candidate Claude's own
+derivation settles becomes Claude's research note instead. One whose inputs
+have no source waits until they have one.
 
 Candidates 2, 3, 4 and 7 build on the finished mastery, credit-assignment
 and scheduling research (`UNDERSTANDING.md` §3: "a result to build on, not
@@ -392,9 +391,3 @@ Questions recorded here by name:
   and `durations.py` refuses every item until the draft lands (note 110
   4e; decision 2026-12-01 "Interim item bounds withdrawn: the status quo
   runs (note 105 R8)").
-
-## Not research
-
-Real-box certificates (drafts `real-box-certificates-5` to `-8`) stop at A2
-on `proof_reach` and `float_bound`: those inputs need a source before an
-ask can be built (research-asks.md A2).

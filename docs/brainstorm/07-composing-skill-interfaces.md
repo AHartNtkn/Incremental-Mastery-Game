@@ -1,8 +1,8 @@
 # Brainstorm 07: one interface per skill, composed by holes
 
 2026-11-24. Anthony's ask, after the Euclid trial
-([`theory/21`](../theory/21-trial-run-euclid-book-one.md), answered in
-[`theory/22`](../theory/22-euclid-book-one-resolution.md)) found problems with
+([`theory/21`](../theory/archive/21-trial-run-euclid-book-one.md), answered in
+[`theory/22`](../theory/archive/22-euclid-book-one-resolution.md)) found problems with
 the dragging interfaces of [brainstorm 06](06-declarative-dragging-for-skill-tests.md):
 
 > If there's a skill somewhere corresponding to a particular step, then that
@@ -15,7 +15,7 @@ This note is that framework, at the level of design. The prototypes stay as
 they are: they were sketches of what a dragging interface looks like, and
 they break several of the rules below on purpose or by accident (listed in
 §6). The research questions the framework leaves open are in
-[`theory/23`](../theory/23-open-problem-interface-composition.md). The examples
+[`theory/23`](../theory/archive/23-open-problem-interface-composition.md). The examples
 here (fractions, linear equations, Euclid) only illustrate the rules. They
 are not proposed DAG content.
 
@@ -49,7 +49,7 @@ are not proposed DAG content.
 The open questions (theory/23) were about how to choose the grain of what is
 observed, which wrong options a choice must offer, how to score moves made
 after an earlier error, and how a hole's two forms relate. The researchers'
-answers are in [`theory/25`](../theory/25-interface-composition-resolution.md);
+answers are in [`theory/25`](../theory/archive/25-interface-composition-resolution.md);
 §9 below turns them into rules, and the interim working rules in §3, §4
 and §8 now point there.
 
@@ -455,7 +455,7 @@ the gate certifies) and makes it exact; see §9, "Fast guides".
 ## 9. What theory/25 settles
 
 The researchers answered theory/23 in
-[`theory/25`](../theory/25-interface-composition-resolution.md). The rules
+[`theory/25`](../theory/archive/25-interface-composition-resolution.md). The rules
 below are the parts the builder applies; the proofs and the worked
 counterexamples are in the note. Everything here is about procedure. None
 of it needs learner data, but several rules need the designer to *state* a

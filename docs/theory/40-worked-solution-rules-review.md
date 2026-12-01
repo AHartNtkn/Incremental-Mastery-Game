@@ -7,7 +7,7 @@ review it before anything was rebuilt on it. Under the decision of
 checks §7.16 against the documents that govern it: the decision "The worked
 solution comes first", procedure P (§7.3), the rules of §§7.9–7.15,
 brainstorms 07 and 08, and the audit of 2026-11-25
-([`docs/audit-research-vs-workflow.md`](../audit-research-vs-workflow.md)).
+(`docs/audit-research-vs-workflow.md`).
 
 ## Result
 
@@ -162,7 +162,7 @@ pointer at both places.
 - **Problems to tasks.** Rule 4 says each step is a commit "made on the
   step's inputs as the interface lays them out". How a sampled problem's
   givens become objects to lay out is open problem
-  [note 38](38-open-problem-hands-on-tasks.md). §7.16 constrains its answer
+  [note 38](archive/38-open-problem-hands-on-tasks.md). §7.16 constrains its answer
   (one commit per trace step, decisions posed, base steps shown) but does
   not depend on it for the first steps of the order of work. Sample, trace,
   split and anchor can follow §7.16 now; interfaces wait for note 38.

@@ -3,7 +3,7 @@
 Each entry records what came up while writing `traces.py` and running
 `build.py`, then the general procedure question it raises. The questions are
 stated without Euclid and need no learner data; they are collected,
-subject-free, in [theory note 24](../../docs/theory/24-open-problem-procedure-inputs.md).
+subject-free, in [theory note 24](../../docs/theory/archive/24-open-problem-procedure-inputs.md).
 
 ## 1. The format choice decides whether there is a DAG at all
 

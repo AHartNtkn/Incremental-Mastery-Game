@@ -1,6 +1,6 @@
 # 86. When a look finds a wrong template: the source's assessed act, judged on rendered previews
 
-**Status:** adopted 2026-11-26 (decision "A look that finds a wrong template prompts a reading of the source's assessed act"), after [review 1](../reviews/theory/86-menu-exclusions-review-1.md), [review 2](../reviews/theory/86-menu-exclusions-review-2.md), [review 3](../reviews/theory/86-menu-exclusions-review-3.md) and [review 4](../reviews/theory/86-menu-exclusions-review-4.md) (pass). Governs: what a subject does when a rendered look finds a step's selected template wrong (CLAUDE.md rule 5, note 15 §7.18 rules 1, 6, 8, 11, 14), and how a proposal that changes what a player sees is judged.
+**Status:** adopted 2026-11-26 (decision "A look that finds a wrong template prompts a reading of the source's assessed act"), after review 1, review 2, review 3 and review 4 (pass). Governs: what a subject does when a rendered look finds a step's selected template wrong (CLAUDE.md rule 5, note 15 §7.18 rules 1, 6, 8, 11, 14), and how a proposal that changes what a player sees is judged.
 
 2026-11-26. Claude's research. Procedure only. Opened from the second
 common-sense review of the content workflow (thread "Re-inspect content

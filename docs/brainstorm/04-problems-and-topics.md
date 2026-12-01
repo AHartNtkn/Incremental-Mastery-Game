@@ -83,7 +83,7 @@ for Anthony.
 
 > Follow-up (2026-11-24): [`theory/15`](../theory/15-skill-structure-formulation.md)
 > turns these rules into a formal model and asks, in
-> [`theory/16`](../theory/16-open-problem-skill-structure.md), what an
+> [`theory/16`](../theory/archive/16-open-problem-skill-structure.md), what an
 > objectively best breakdown and test problem would be.
 
 A working rule, consistent with the model:

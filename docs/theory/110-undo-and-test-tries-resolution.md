@@ -50,16 +50,16 @@ adopting commit strikes (4d, "Note 68 §4"; struck 2026-12-01).
 
 **Round 2 is re-derived whole** (note 103 R2, method (b)). Round 1's rule
 counted every commit as a try, read as 68 §5's unit. Both round-1 readers
-showed that the reading is not in 68 §5's sources ([review
-1](../reviews/theory/110-undo-and-test-tries-review-1.md) B2, [review
-2](../reviews/theory/110-undo-and-test-tries-review-2.md) B1). They also
+showed that the reading is not in 68 §5's sources (review
+1 B2, review
+2 B1). They also
 showed that the rule's bounds leak in tests and on hand-written items
 (A B1, B B3), and that the acts it declined were themselves unbounded
 (B B2). Nothing of round 1's rule is kept.
 
 **Round 3 patches the named text** (note 103 R2, method (a)), answering
-round 2 ([review 3](../reviews/theory/110-undo-and-test-tries-review-3.md),
-reader A; [review 4](../reviews/theory/110-undo-and-test-tries-review-4.md),
+round 2 (review 3,
+reader A; review 4,
 reader B): 2.5 is quoted from the decision, and §4 runs per mode (A B1,
 B B1); 3b is dropped (B B2); the lesson's submission joins §1 and §3 (B
 B3); U4 is read against note 44 and excluded, so no ask is planned (A B2,
@@ -67,9 +67,9 @@ B B4); the extension resting on O'Hara and Payne is dropped with the
 1998 claim (A B3).
 
 **Round 4 re-derives 2.5, 3a, 3c and §4 whole** (note 103 R2, method
-(b)), answering round 3 ([review
-5](../reviews/theory/110-undo-and-test-tries-review-5.md), reader A;
-[review 6](../reviews/theory/110-undo-and-test-tries-review-6.md), reader
+(b)), answering round 3 (review
+5, reader A;
+review 6, reader
 B):
 - the decision's "differing only in feedback after a move" is read, and
   undo per mode becomes an open input (B B2);
@@ -79,8 +79,8 @@ B):
   each mode states its exit (A B1).
 
 **Round 5 patches the named text** (note 103 R2, method (a)), answering
-round 4 ([review 7](../reviews/theory/110-undo-and-test-tries-review-7.md),
-reader A; [review 8](../reviews/theory/110-undo-and-test-tries-review-8.md),
+round 4 (review 7,
+reader A; review 8,
 reader B):
 - 2.5 drops brainstorm 07 §5, which no decision adopts, and reads the
   decision alone. Acts offered at a state are the same in lessons and
@@ -96,9 +96,9 @@ reader B):
 - U1 joins the lesson's tie (B B3).
 
 **Round 6 re-derives 3c, 4a and §4's test leg whole** (note 103 R2,
-method (b)), answering round 5 ([review
-9](../reviews/theory/110-undo-and-test-tries-review-9.md), reader A;
-[review 10](../reviews/theory/110-undo-and-test-tries-review-10.md),
+method (b)), answering round 5 (review
+9, reader A;
+review 10,
 reader B):
 - 3c lists every form a commit at kept = budget can take. No lesson
   state of a conforming item reaches one, so 2.5 does not bind the form,
@@ -113,9 +113,9 @@ reader B):
   B2, B B2).
 
 **Round 7 patches the named text** (note 103 R2, method (a)), answering
-round 6 ([review
-11](../reviews/theory/110-undo-and-test-tries-review-11.md), reader A;
-[review 12](../reviews/theory/110-undo-and-test-tries-review-12.md),
+round 6 (review
+11, reader A;
+review 12,
 reader B):
 - 3c quotes 68 §1 item 3 whole, and 4a takes the test's cap form and
   undo as one setting, six pairs (A B1, B B1).
@@ -129,9 +129,9 @@ reader B):
   B B2).
 
 **Round 8 re-derives 3c, 4a and rules 3, 8 and 9 whole** (note 103 R2,
-method (b)), answering round 7 ([review
-13](../reviews/theory/110-undo-and-test-tries-review-13.md), reader A;
-[review 14](../reviews/theory/110-undo-and-test-tries-review-14.md),
+method (b)), answering round 7 (review
+13, reader A;
+review 14,
 reader B):
 - 3c derives under theory 69 §4, the decided offer rule, quoted. Under
   it, acts are offered at a passing state at kept = budget on 169 of 172
@@ -144,8 +144,8 @@ reader B):
   B1, B B2).
 
 **Round 9 patches the named text** (note 103 R2, method (a)), answering
-round 8 ([review 15](../reviews/theory/110-undo-and-test-tries-review-15.md),
-reader A; [review 16](../reviews/theory/110-undo-and-test-tries-review-16.md),
+round 8 (review 15,
+reader A; review 16,
 reader B):
 - The undo decisions are built with `procedure/ask.py`, and the tool
   records their exits: `docs/ask-drafts/undo-lessons-tests.json` (A1–A4,
@@ -167,8 +167,8 @@ reader B):
 against R2's alternation (review 20 B3). It patched 3c and 4a and
 rewrote 4c, 4d and the draft whole, so its children mix both methods;
 M14 should leave it out or count it as labelled. It answered
-round 9 ([review 17](../reviews/theory/110-undo-and-test-tries-review-17.md),
-reader A; [review 18](../reviews/theory/110-undo-and-test-tries-review-18.md),
+round 9 (review 17,
+reader A; review 18,
 reader B):
 - The draft `undo-lessons-tests` is rebuilt with `ask.py` and now stops
   at A4's second exit. A2 adds note 15 §7.9 item 4 (`deadline`), note 75
@@ -186,9 +186,9 @@ reader B):
   on 18 to 31 items (A E2, B E3). The R5 citation is moved (B E4).
 
 **Round 11 re-derives the budget's count, 4c, 4d, 4e and rules 3 and
-7 whole** (note 103 R2, method (b)), answering round 10 ([review
-19](../reviews/theory/110-undo-and-test-tries-review-19.md), reader A;
-[review 20](../reviews/theory/110-undo-and-test-tries-review-20.md),
+7 whole** (note 103 R2, method (b)), answering round 10 (review
+19, reader A;
+review 20,
 reader B):
 - What the budget counts is derived for every kind of commit: accepted
   commits, kept or later undone. A lesson's refused commits are not
@@ -210,9 +210,9 @@ reader B):
   undo is 0 (B E5).
 
 **Round 12 patches the named text** (note 103 R2, method (a)),
-answering round 11 ([review
-21](../reviews/theory/110-undo-and-test-tries-review-21.md), reader A;
-[review 22](../reviews/theory/110-undo-and-test-tries-review-22.md),
+answering round 11 (review
+21, reader A;
+review 22,
 reader B):
 - 4d: note 75 §2 defines each policy's bias at its own gain, so the
   regret's second level has a reading in which it is defined at unequal
@@ -232,9 +232,9 @@ reader B):
   bound (B E2). The Governs line names 68 §4 item 1 (A E6, B E3).
 
 **Round 13 re-derives 4e's "What runs" whole** (note 103 R2, method
-(b)), answering round 12 ([review
-23](../reviews/theory/110-undo-and-test-tries-review-23.md), reader A,
-editorial only; [review 24](../reviews/theory/110-undo-and-test-tries-review-24.md),
+(b)), answering round 12 (review
+23, reader A,
+editorial only; review 24,
 reader B), after the revert of 2026-12-01 restored both verdicts:
 - The interim no longer claims to rest on note 44 item 4 and domination
   alone. The adopted texts say the excluded status quo runs at a stopped
@@ -250,9 +250,9 @@ reader B), after the revert of 2026-12-01 restored both verdicts:
   M14.
 
 **Round 14 patches the named text** (note 103 R2, method (a)), answering
-round 13 ([review
-25](../reviews/theory/110-undo-and-test-tries-review-25.md), reader A;
-[review 26](../reviews/theory/110-undo-and-test-tries-review-26.md),
+round 13 (review
+25, reader A;
+review 26,
 reader B):
 - 4e's *What runs*: the status quo runs, as note 105 R8 brief 5 and A1
   say, with the row each part fails and the cost (A B1, B B1). The
@@ -273,9 +273,9 @@ reader B):
   entry's author's and is handed to them.
 
 **Round 15 re-derives 4e's *What runs* and rules 3 and 7 whole** (note
-103 R2, method (b)), answering round 14 ([review
-27](../reviews/theory/110-undo-and-test-tries-review-27.md), reader A;
-[review 28](../reviews/theory/110-undo-and-test-tries-review-28.md),
+103 R2, method (b)), answering round 14 (review
+27, reader A;
+review 28,
 reader B):
 - What the budget counts is an A1 component of `undo-lessons-tests`, and
   F1 there needs a count. Both land in lessons and tests only with that
@@ -294,9 +294,9 @@ reader B):
   item of the family (A E3). The durations bullet records `2034d1fa`.
 
 **Round 16 patches the named text** (note 103 R2, method (a)), answering
-round 15 ([review
-29](../reviews/theory/110-undo-and-test-tries-review-29.md), reader A;
-[review 30](../reviews/theory/110-undo-and-test-tries-review-30.md),
+round 15 (review
+29, reader A;
+review 30,
 reader B):
 - Rule 8's stub clause, 3c's *hand-written items* and 3d are scoped as
   rule 3 is: in the guide with this note, in lessons and tests with
@@ -312,9 +312,9 @@ reader B):
   keyed as `cap.undo` is (A E2, B E2).
 
 **Round 17 patches the named text** (note 103 R2, method (a)), answering
-round 16 ([review
-31](../reviews/theory/110-undo-and-test-tries-review-31.md), reader A;
-[review 32](../reviews/theory/110-undo-and-test-tries-review-32.md),
+round 16 (review
+31, reader A;
+review 32,
 reader B), both editorial: rule 8's first sentence is scoped as its stub
 clause is, and before the draft lands nothing judges that act at the
 commit on a stub in lessons and tests (A E1, B E2). Rule 3 and the index
@@ -324,9 +324,9 @@ method (a) out of turn**: round 16 was (a), so R2 called for (b). The
 findings were editorial and were patched; M14 does not count round 17
 as an alternating round (review 33 E1).
 
-**Round 18** answers round 17 ([review
-33](../reviews/theory/110-undo-and-test-tries-review-33.md), reader A, E1
-only; [review 34](../reviews/theory/110-undo-and-test-tries-review-34.md),
+**Round 18** answers round 17 (review
+33, reader A, E1
+only; review 34,
 reader B, pass). Its one change is the record above, a side item (note
 103 R3) with no defect fix, so R2's method does not apply to it. The next
 round that fixes a defect takes method (b).
@@ -831,7 +831,7 @@ equals the bias relative to the common gain." Bias is read only at equal
 gain.
 
 - **The guide** (draft
-  [`docs/ask-drafts/undo-guide.json`](../ask-drafts/undo-guide.json),
+  `docs/ask-drafts/undo-guide.json`,
   A1–A4, A4's exit "separated"). A guided walk runs at three points: the
   worked example before the practice item; "Show me how" after a failed
   scored item (`Card.tsx` runs both); and the corrective walk that the
@@ -864,7 +864,7 @@ gain.
   reopens.
 
 - **Lessons and tests** (draft
-  [`docs/ask-drafts/undo-lessons-tests.json`](../ask-drafts/undo-lessons-tests.json),
+  `docs/ask-drafts/undo-lessons-tests.json`,
   A1 and A2, A2's exit: the regret at unequal gain has no defining
   source).
   - *What the budget counts, in a test.* Note 15 §7.9 item 4 makes an

@@ -88,7 +88,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   between harvest and review time is what makes the system coherent.
 - **Was open (now settled below):** *how much* the rate should grow with the interval. Anthony
   wants this derived from what we are optimizing, not tuned by feel. Posed as
-  Q5 in [`theory/11`](theory/11-open-problem-economy-pacing.md). Also open:
+  Q5 in [`theory/11`](theory/archive/11-open-problem-economy-pacing.md). Also open:
   how failed lessons are credited. See
   [`brainstorm/03-fair-progress-across-playtimes.md`](brainstorm/03-fair-progress-across-playtimes.md).
   Research answers (2026-11-24): no g is derivable from the objectives alone;
@@ -184,7 +184,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   unit opens. The true-model guarantee depends on the search and its terminal
   error. Validation on real learners remains open, since FSRS weights come
   from flashcards.
-  [Derivation and rollout bounds](theory/41-learned-unit-value-resolution.md)
+  [Derivation and rollout bounds](theory/archive/41-learned-unit-value-resolution.md)
 
 ## 2026-11-24: Prototype scope
 
@@ -268,7 +268,7 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   topic grouping that note 20 R2 found has the bounded price; the cost of
   fixed topics is the one note 20 already gives for topics fixed before a
   player's speed is known (review overhead returns). Surfaced by the trial
-  run in [`theory/21`](theory/21-trial-run-euclid-book-one.md) §4.
+  run in [`theory/21`](theory/archive/21-trial-run-euclid-book-one.md) §4.
 
 ## 2026-11-24: Research asks are about procedure only
 
@@ -300,7 +300,7 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   include wrong options where recognising the right move is a skill; units
   are kept out of a problem only by choosing the problem, never by computing
   them. Open questions are in
-  [`theory/23`](theory/23-open-problem-interface-composition.md).
+  [`theory/23`](theory/archive/23-open-problem-interface-composition.md).
 
 ## 2026-11-24: Every problem carries an annotated solution
 
@@ -326,7 +326,7 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   after a short delay, so a correct move before the direction appears counts
   as unaided; only unaided moves count, they can speed a player along, and a
   gate still certifies mastery. How to weigh the timing is
-  [`theory/23`](theory/23-open-problem-interface-composition.md) C6.)
+  [`theory/23`](theory/archive/23-open-problem-interface-composition.md) C6.)
   *(2026-11-26: the delay's length is set by note 25 C6b; in the game it is
   zero until something reads guide timing, and any positive delay shows a
   countdown. See "The game's guide shows each direction at once".)*
@@ -340,7 +340,7 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   in full, directed steps practise execution but not the choice. How much
   that moves the schedule is an engine question, open until settled. Where to start a correction,
   and which solution to follow, is
-  [`theory/23`](theory/23-open-problem-interface-composition.md) C5.
+  [`theory/23`](theory/archive/23-open-problem-interface-composition.md) C5.
 
 ## 2026-11-24: Blame is attributed per skill through the call tree
 
@@ -354,13 +354,13 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   [`brainstorm/04`](brainstorm/04-problems-and-topics.md) §3. Details in
   [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md) §4; how to
   turn per-interface times and errors into per-skill evidence is
-  [`theory/23`](theory/23-open-problem-interface-composition.md) C7.
+  [`theory/23`](theory/archive/23-open-problem-interface-composition.md) C7.
 
 ## 2026-11-24: Rules for composed skill tests (theory/25)
 
 The researchers' answers to
-[`theory/23`](theory/23-open-problem-interface-composition.md) are in
-[`theory/25`](theory/25-interface-composition-resolution.md). Adopted as
+[`theory/23`](theory/archive/23-open-problem-interface-composition.md) are in
+[`theory/25`](theory/archive/25-interface-composition-resolution.md). Adopted as
 build rules; details in
 [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md) §9.
 
@@ -569,7 +569,7 @@ decision requires (no new choice of Anthony's is involved).
 - **Rule (Claude, on Anthony's question whether the research questions are
   well-posed enough to be useful):** every open problem written from now on
   meets Q1–Q12 of
-  [`reviews/research-question-quality.md`](reviews/research-question-quality.md#the-standard-for-future-open-problems)
+  `reviews/research-question-quality.md`
   and ends with a recorded latitude check. When an answer is applied, every
   parameter its rule depends on cites where its value comes from; a value
   copied from an example in the answer is not a derivation, and an unowned
@@ -589,7 +589,7 @@ decision requires (no new choice of Anthony's is involved).
   regret of an infinite objective.
 - **Replaced 2026-11-26** by "Research asks are constructed, not
   checked" below: the items are now properties that the construction in
-  [`research-asks.md`](research-asks.md) guarantees.
+  `research-asks.md` guarantees.
 
 ## 2026-11-25: The scheduler's objective is gain first, then bias
 
@@ -625,7 +625,7 @@ ready lesson is offered at all times.*
   player chooses what to build (2026-11-24) and makes the economy's
   non-abundance test ("the offered lessons and one more") impossible to
   fail. ℓ + 1 is the least offer that meets both, and by 41 §5 the best
-  one under that constraint. [Note 47](theory/47-lesson-menu-size.md).
+  one under that constraint. Note 47.
 - **Code:** `game/src/core/game.ts` (`lessonChoices`), test in
   `core.test.ts`. The exact joint selection for ℓ ≥ 2 is not built; the
   game uses top single scores.
@@ -642,11 +642,11 @@ zero gain loss and the applicable bias bound at the stated budget.
 Gain first, then bias continues to govern. The geometric-quit payoff is
 infinite on a learned root throughout the declared range, so the specified
 relative regret cannot select either percentage decision. [Research note
-and proofs](theory/48-bias-terminal-value-resolution.md)
+and proofs](theory/archive/48-bias-terminal-value-resolution.md)
 
 ## 2026-11-25: The deficit form holds only at the hold budget; problem 49 posed
 
-- **Finding (Claude, [note 49](theory/49-open-problem-planner-certificates-and-quitting.md) §2):**
+- **Finding (Claude, [note 49](theory/archive/49-open-problem-planner-certificates-and-quitting.md) §2):**
   keeping every node at its ceiling needs a daily review of every maximal
   node, B_hold = Σ_{v maximal} (1.5 + 0.5|K(v)|) minutes. Below B_hold
   every policy loses at least a fixed positive amount each day, so its
@@ -665,14 +665,14 @@ and proofs](theory/48-bias-terminal-value-resolution.md)
 
 - **At the hold budget**, a stationary optimizer has finite total ceiling deficit. The computed upper-to-lower ratios exceed ten on S1, H1 and H2. The planner keeps its provisional discount for scoring. It constrains the daily action to acquire one lesson, train all units with spaced reviews, and cover them daily once capped. Under repeated daily play at the stated budget this attains the ceiling gain. The day event bounds its bias loss in node-days.
 - **Below the hold budget**, when every lesson fits, the planner uses a cyclic basket of maximal reviews with a rest day between baskets during maintenance. Both the real first action and its rollout continuation observe the schedule. The gain-loss bounds on L1, L2 and L3 are 0.05, 0.20 and 0.15 nodes. A gain-optimal policy with finite bias exists from empty. Attainment of a finite maximum in Q2(b) is still open.
-- **For quitting in regime H**, use the finite retention payoff and minimax relative regret across all allowed courses, horizons and start states. Its value is one for every positive hazard in the three ranges, for every delay-blind policy. Choose the full-gain continuation among the ties. From empty its C2 gains on S1, H1 and H2 are 0.999985, 6.999772 and 19.996804 nodes, with certified total deficits below $10^{13.12147}$, $10^{86.48342}$ and $10^{237.32713}$ node-days. These are conservative bounds on continuing play. The class supremum permits starts unreachable from empty and courses of unbounded finite size. [Derivations and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md)
+- **For quitting in regime H**, use the finite retention payoff and minimax relative regret across all allowed courses, horizons and start states. Its value is one for every positive hazard in the three ranges, for every delay-blind policy. Choose the full-gain continuation among the ties. From empty its C2 gains on S1, H1 and H2 are 0.999985, 6.999772 and 19.996804 nodes, with certified total deficits below $10^{13.12147}$, $10^{86.48342}$ and $10^{237.32713}$ node-days. These are conservative bounds on continuing play. The class supremum permits starts unreachable from empty and courses of unbounded finite size. [Derivations and numerical certificate](theory/archive/49-planner-certificates-and-quitting-resolution.md)
 
 ## 2026-11-26: Research asks are constructed, not checked
 
 - **Rule (Claude, on Anthony's request that the episode of problems 45,
   48 and 49 become permanent guidance, and his challenge to the first
   version):** a research ask is built by the construction A1–A9 of
-  [`research-asks.md`](research-asks.md). It starts from a pending
+  `research-asks.md`. It starts from a pending
   decision and the status quo, fixes every input from a source, builds the
   domain from reachable states of named instances including the operating
   point, and has Claude evaluate every option first. Only then does it
@@ -772,7 +772,7 @@ and proofs](theory/48-bias-terminal-value-resolution.md)
 
 ## 2026-11-26. Reproduce the first-cap probability bounds from the C2 updates
 
-For note 49's physical recurrence calculation, the numerical certificate multiplies the age-one Good probabilities until the first capped successor. It encloses the upper probability by the strength-growth inequality proved for every review age. Outward rounding on both calculations certifies the probability bounds used for L1 and L2. [Derivation](theory/49-planner-certificates-and-quitting-resolution.md#physical-recurrence) · [Certificate](theory/certificates/49-course-bounds.py)
+For note 49's physical recurrence calculation, the numerical certificate multiplies the age-one Good probabilities until the first capped successor. It encloses the upper probability by the strength-growth inequality proved for every review age. Outward rounding on both calculations certifies the probability bounds used for L1 and L2. [Derivation](theory/archive/49-planner-certificates-and-quitting-resolution.md#physical-recurrence) · [Certificate](theory/certificates/49-course-bounds.py)
 ## 2026-11-26: Grade 4 stores only irredundant methods
 
 - **Decided by:** Claude (grade 4 DAG thread), applying §7.16 rule 11 and
@@ -789,19 +789,19 @@ For note 49's physical recurrence calculation, the numerical certificate multipl
 
 ## 2026-11-26. Price a common lapse by the stability actually lost
 
-For the five-root gain comparison, the certificate integrates the recall advantage over the days before the review and bounds the negative derivative of log lapse strength at that review. Taking their ratio on outward-rounded cells gives the reward available per expected unit of reversed log strength. This is the quantity the calibrated continuation spends when its simulated strength is corrected. [Derivation](theory/49-planner-certificates-and-quitting-resolution.md#cap-exchange-tail) · [Certificate](theory/certificates/49-course-bounds.py)
+For the five-root gain comparison, the certificate integrates the recall advantage over the days before the review and bounds the negative derivative of log lapse strength at that review. Taking their ratio on outward-rounded cells gives the reward available per expected unit of reversed log strength. This is the quantity the calibrated continuation spends when its simulated strength is corrected. [Derivation](theory/archive/49-planner-certificates-and-quitting-resolution.md#cap-exchange-tail) · [Certificate](theory/certificates/49-course-bounds.py)
 
 ## 2026-11-26. Check the five-root gain comparison against observed grades
 
-For note 49, Codex used the C2 probabilities of the grades actually observed to bound the cost a controller could foresee while a root went unreviewed. The numerical certificate also checks how much a matched review contracts an initial strength difference. In the two-root residual problem it combines that contraction with the recall lost while the single slot keeps serving one root. It verifies the resulting 7129 node-day threshold for the range of the bias and the 175 node-day bound at a capped state. [Derivation](theory/49-planner-certificates-and-quitting-resolution.md#cap-exchange-tail) · [Certificate](theory/certificates/49-course-bounds.py)
+For note 49, Codex used the C2 probabilities of the grades actually observed to bound the cost a controller could foresee while a root went unreviewed. The numerical certificate also checks how much a matched review contracts an initial strength difference. In the two-root residual problem it combines that contraction with the recall lost while the single slot keeps serving one root. It verifies the resulting 7129 node-day threshold for the range of the bias and the 175 node-day bound at a capped state. [Derivation](theory/archive/49-planner-certificates-and-quitting-resolution.md#cap-exchange-tail) · [Certificate](theory/certificates/49-course-bounds.py)
 
 ## 2026-11-26. Require at least three rotating roots in the five-root gain comparison
 
-Codex proved that two fully learned roots sharing one slot have a bias range below 1120 node-days. The certificate tracks the probability of each successful review as the roots reach the stability cap, then bounds the cost of matching the ages and the bias error from the remaining difficulty differences. Combined with the gain comparison in note 49, this rules out a maximizing five-root stationary component with only two rotating roots. The remaining comparisons must allow three or more roots to rotate. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#two-root-bias-range) · [Certificate](theory/certificates/49-course-bounds.py)
+Codex proved that two fully learned roots sharing one slot have a bias range below 1120 node-days. The certificate tracks the probability of each successful review as the roots reach the stability cap, then bounds the cost of matching the ages and the bias error from the remaining difficulty differences. Combined with the gain comparison in note 49, this rules out a maximizing five-root stationary component with only two rotating roots. The remaining comparisons must allow three or more roots to rotate. [Proof](theory/archive/49-planner-certificates-and-quitting-resolution.md#two-root-bias-range) · [Certificate](theory/certificates/49-course-bounds.py)
 
 ## 2026-11-26. Use the one-slot pair bias to price joint reviews
 
-Codex located the maximum two-root bias at two fresh capped roots of anchor difficulty. The certificate bounds the expected deficit of reaching the age-zero, age-one pair and the effect of its residual difficulty, giving a bias range below 50 node-days. Charging a simultaneous review against this one-slot value proves that every pair must share review dates at positive lower expected frequency on L1. The certificate also checks the maximum surplus over a run of such reviews on three roots. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#two-root-review-price) · [Numerical certificate](theory/certificates/49-course-bounds.py)
+Codex located the maximum two-root bias at two fresh capped roots of anchor difficulty. The certificate bounds the expected deficit of reaching the age-zero, age-one pair and the effect of its residual difficulty, giving a bias range below 50 node-days. Charging a simultaneous review against this one-slot value proves that every pair must share review dates at positive lower expected frequency on L1. The certificate also checks the maximum surplus over a run of such reviews on three roots. [Proof](theory/archive/49-planner-certificates-and-quitting-resolution.md#two-root-review-price) · [Numerical certificate](theory/certificates/49-course-bounds.py)
 
 ## 2026-11-26: Book I's step builder and menu search after trace review 4
 
@@ -842,7 +842,7 @@ Codex located the maximum two-root bias at two fresh capped roots of anchor diff
 
 ## 2026-11-26. Distinguish the raw cap crossing from a confirmed common cap
 
-For note 49, Codex bounded the cost of repeated near-threshold returns generated by a finite list of review histories after cooling at the cap. The proof uses the ratio of the two difficulty offsets during shared practice and counts the possible lapse before observing a proposed cap return. The numerical certificate evaluates the FSRS update before clipping. It verifies that a first Good after any lapse stays below the cap, and brackets a departure difficulty where two Goods just reach it. These margins determine which histories can require a private repair in the comparison. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#cap-threshold-difficulty) · [Certificate](theory/certificates/49-course-bounds.py)
+For note 49, Codex bounded the cost of repeated near-threshold returns generated by a finite list of review histories after cooling at the cap. The proof uses the ratio of the two difficulty offsets during shared practice and counts the possible lapse before observing a proposed cap return. The numerical certificate evaluates the FSRS update before clipping. It verifies that a first Good after any lapse stays below the cap, and brackets a departure difficulty where two Goods just reach it. These margins determine which histories can require a private repair in the comparison. [Proof](theory/archive/49-planner-certificates-and-quitting-resolution.md#cap-threshold-difficulty) · [Certificate](theory/certificates/49-course-bounds.py)
 
 ## 2026-11-26: Book I's step builder after trace review 5
 
@@ -871,15 +871,15 @@ For note 49, Codex bounded the cost of repeated near-threshold returns generated
 
 ## 2026-11-26. Test the five-root gain by returning to capped roots
 
-For problem 49 Q2(b), Codex derived an exact comparison between the five-root gain and the gain from reserving daily reviews for capped roots. If they tie, some residual starts admit no gain from any finite-mean excursion that restores the caps, after accounting for the residual bias at return. If the five-root gain is higher, that improvement is unbounded from every residual start. The arithmetic certificate prices the extra review capacity and the recovery of capped roots using the C2 update. The comparison still requires identifying which case holds on L1. [Proof and empty-start consequence](theory/49-planner-certificates-and-quitting-resolution.md#capped-excursions) · [Certificate](theory/certificates/49-course-bounds.py)
+For problem 49 Q2(b), Codex derived an exact comparison between the five-root gain and the gain from reserving daily reviews for capped roots. If they tie, some residual starts admit no gain from any finite-mean excursion that restores the caps, after accounting for the residual bias at return. If the five-root gain is higher, that improvement is unbounded from every residual start. The arithmetic certificate prices the extra review capacity and the recovery of capped roots using the C2 update. The comparison still requires identifying which case holds on L1. [Proof and empty-start consequence](theory/archive/49-planner-certificates-and-quitting-resolution.md#capped-excursions) · [Certificate](theory/certificates/49-course-bounds.py)
 
 ## 2026-11-26. Compare the two grades of a capped review on L1
 
-For problem 49, Codex bounded the bias difference between review outcomes by assigning the same capped test to two independent roots and continuing with the more valuable outcome. At a five-root gain tie, this gives an alternative for exact memory preparation. If the common finite-age anchor is absent from the calibrated residual set, very late tests must recur even under ordinary grades. The cutoff is 8000 days for four residual roots and 12000 for three. The certificate checks the separate frequency bounds on paths of Goods using the C2 integral and lapse recovery price. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#paired-cap-tests) · [Certificate](theory/certificates/49-course-bounds.py)
+For problem 49, Codex bounded the bias difference between review outcomes by assigning the same capped test to two independent roots and continuing with the more valuable outcome. At a five-root gain tie, this gives an alternative for exact memory preparation. If the common finite-age anchor is absent from the calibrated residual set, very late tests must recur even under ordinary grades. The cutoff is 8000 days for four residual roots and 12000 for three. The certificate checks the separate frequency bounds on paths of Goods using the C2 integral and lapse recovery price. [Proof](theory/archive/49-planner-certificates-and-quitting-resolution.md#paired-cap-tests) · [Certificate](theory/certificates/49-course-bounds.py)
 
 ## 2026-11-26. Test periodic review paths when joint preparation fails on L1
 
-For problem 49, Codex proved that failure of joint preparation under a five-root gain tie has a finite periodic witness on the all-Good path. If just one root on that period receives reviews at positive age, each such review occurs after more than 231 million days and the residual bias varies by more than 230 million node-days. The certificate checks the age bound and the implied change in bias between two possible lapse outcomes. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#periodic-cap-tests) · [Certificate](theory/certificates/49-course-bounds.py)
+For problem 49, Codex proved that failure of joint preparation under a five-root gain tie has a finite periodic witness on the all-Good path. If just one root on that period receives reviews at positive age, each such review occurs after more than 231 million days and the residual bias varies by more than 230 million node-days. The certificate checks the age bound and the implied change in bias between two possible lapse outcomes. [Proof](theory/archive/49-planner-certificates-and-quitting-resolution.md#periodic-cap-tests) · [Certificate](theory/certificates/49-course-bounds.py)
 
 ## 2026-11-26: Book I's step builder after trace review 6
 
@@ -916,11 +916,11 @@ For problem 49, Codex proved that failure of joint preparation under a five-root
 
 ## 2026-11-26. Price a shared pair of review slots on L1
 
-For problem 49, Codex bounded the expected cost of keeping two roots when their joint allocation changes between one and two slots. Each one-slot day costs at most 0.00008050 node-days after accounting for recovery. The C2 five-root gain exceeds 4.9998434 nodes. A tie with the residual three- or four-root schedule requires every maximizing residual law to fill its slots on more than 62.37% of days. The five-root bias maximum from empty remains open. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#shared-review-slots) · [Certificate](theory/certificates/49-course-bounds.py)
+For problem 49, Codex bounded the expected cost of keeping two roots when their joint allocation changes between one and two slots. Each one-slot day costs at most 0.00008050 node-days after accounting for recovery. The C2 five-root gain exceeds 4.9998434 nodes. A tie with the residual three- or four-root schedule requires every maximizing residual law to fill its slots on more than 62.37% of days. The five-root bias maximum from empty remains open. [Proof](theory/archive/49-planner-certificates-and-quitting-resolution.md#shared-review-slots) · [Certificate](theory/certificates/49-course-bounds.py)
 
 ## 2026-11-26. Distinguish a possible difficulty reset from one the scheduler actually reaches
 
-For problem 49, Codex proved that the three- and four-root optimal review calendars both contain finite windows that would reset a tagged difficulty under successive lapses. The scheduler can change the calendar after seeing a grade. On the actual stochastic process a rotating label either resets or repeatedly holds a root of stability below 12 fresh for fourteen days. Under strict five-root gain separation, every calibrated policy returns in uniformly bounded mean time to one of those weak-root runs or to a finite set of exact memory states. Whether the reachable continuations attain the greatest bias remains open. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#clamp-calendars) · [Certificate](theory/certificates/49-course-bounds.py)
+For problem 49, Codex proved that the three- and four-root optimal review calendars both contain finite windows that would reset a tagged difficulty under successive lapses. The scheduler can change the calendar after seeing a grade. On the actual stochastic process a rotating label either resets or repeatedly holds a root of stability below 12 fresh for fourteen days. Under strict five-root gain separation, every calibrated policy returns in uniformly bounded mean time to one of those weak-root runs or to a finite set of exact memory states. Whether the reachable continuations attain the greatest bias remains open. [Proof](theory/archive/49-planner-certificates-and-quitting-resolution.md#clamp-calendars) · [Certificate](theory/certificates/49-course-bounds.py)
 
 ## 2026-11-26: Book I's step builder after trace review 7
 
@@ -953,11 +953,11 @@ For problem 49, Codex proved that the three- and four-root optimal review calend
 
 ## 2026-11-26. Price lapse recovery when comparing five-root review calendars
 
-For problem 49, Codex derived bounds on both the cost of an omitted slot and the recovery deficit incurred by a positive-age test. On unrestricted C2 benchmark L1 the certified gain exceeds 4.9998589 nodes per day. A scheduler that avoids every thirteen-test calendar capable of resetting difficulty loses at least 0.00000055 nodes per day. A scheduler can still react to observed grades by changing the dates, so this gain bound alone leaves the maximum bias from empty undetermined. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#clamp-calendars) · [Certificate](theory/certificates/49-course-bounds.py)
+For problem 49, Codex derived bounds on both the cost of an omitted slot and the recovery deficit incurred by a positive-age test. On unrestricted C2 benchmark L1 the certified gain exceeds 4.9998589 nodes per day. A scheduler that avoids every thirteen-test calendar capable of resetting difficulty loses at least 0.00000055 nodes per day. A scheduler can still react to observed grades by changing the dates, so this gain bound alone leaves the maximum bias from empty undetermined. [Proof](theory/archive/49-planner-certificates-and-quitting-resolution.md#clamp-calendars) · [Certificate](theory/certificates/49-course-bounds.py)
 
 ## 2026-11-26. Charge a finite prefix against its best continuation on the same reporting clock
 
-For problem 49, Codex proved that a finite bias supremum on L1 or L2 permits a policy that preserves the entire supremum through every finite prefix. The boundary value is evaluated on the distribution of the endpoint states because all branches contribute to the same reporting date. Attainment still requires the terminal average in (PL) to vanish. On L1 a day spent reviewing the sole fresh first root has a certified cost above 4.01452 node-days whenever the supremum is finite. Whether a gain-optimal policy attains a finite maximum bias from empty on L1 is still open. [Proof and interval check](theory/49-planner-certificates-and-quitting-resolution.md#prefix-bias)
+For problem 49, Codex proved that a finite bias supremum on L1 or L2 permits a policy that preserves the entire supremum through every finite prefix. The boundary value is evaluated on the distribution of the endpoint states because all branches contribute to the same reporting date. Attainment still requires the terminal average in (PL) to vanish. On L1 a day spent reviewing the sole fresh first root has a certified cost above 4.01452 node-days whenever the supremum is finite. Whether a gain-optimal policy attains a finite maximum bias from empty on L1 is still open. [Proof and interval check](theory/archive/49-planner-certificates-and-quitting-resolution.md#prefix-bias)
 
 ## 2026-11-26. Book I: every reading is held to the margin (notes 62, 63)
 
@@ -982,19 +982,19 @@ For problem 49, Codex proved that a finite bias supremum on L1 or L2 permits a p
 
 ## 2026-11-26. Price a capped lapse in the five-root gain comparison
 
-For problem 49, Codex proved that every four-root maximizer with three review slots has more than 0.00000478 capped lapses per day. If adding the fifth root and fourth slot earns exactly one additional daily cap, the mean difficulty offset at those lapses must be below $2.3\times10^{-23}$. The tail estimate charges preparation only on days a fresh cap is omitted and permits review dates to depend on the grades. The actual maximizing law's mean and the existence of a finite bias maximum from empty are still open. [Proof and interval certificate](theory/49-planner-certificates-and-quitting-resolution.md#difficulty-at-cap-lapses)
+For problem 49, Codex proved that every four-root maximizer with three review slots has more than 0.00000478 capped lapses per day. If adding the fifth root and fourth slot earns exactly one additional daily cap, the mean difficulty offset at those lapses must be below $2.3\times10^{-23}$. The tail estimate charges preparation only on days a fresh cap is omitted and permits review dates to depend on the grades. The actual maximizing law's mean and the existence of a finite bias maximum from empty are still open. [Proof and interval certificate](theory/archive/49-planner-certificates-and-quitting-resolution.md#difficulty-at-cap-lapses)
 
 ## 2026-11-26. Count isolated capped omissions on the five-root benchmark
 
-For problem 49, Codex bounded the cost per omitted review by integrating the recovery cost after a lapse on strength intervals. Combining that lower bound with the time the alternating pair spends below the cap proves that every gain-optimal L1 scheduler from empty, against each player, has more than 0.1854 isolated age-one cap tests per day in lower limiting expectation. Each occurs in three days of full slot use. On a course with a bounded Bellman bias, the waiting estimate applies from each calibrated history of this one-slot-short independent-root model. If the five-root gain comparison is strict, attainment can be tested at the physical states just after a lapse in this pattern. Attainment there remains open. [Proof and arithmetic certificate](theory/49-planner-certificates-and-quitting-resolution.md#isolated-cap-omissions)
+For problem 49, Codex bounded the cost per omitted review by integrating the recovery cost after a lapse on strength intervals. Combining that lower bound with the time the alternating pair spends below the cap proves that every gain-optimal L1 scheduler from empty, against each player, has more than 0.1854 isolated age-one cap tests per day in lower limiting expectation. Each occurs in three days of full slot use. On a course with a bounded Bellman bias, the waiting estimate applies from each calibrated history of this one-slot-short independent-root model. If the five-root gain comparison is strict, attainment can be tested at the physical states just after a lapse in this pattern. Attainment there remains open. [Proof and arithmetic certificate](theory/archive/49-planner-certificates-and-quitting-resolution.md#isolated-cap-omissions)
 
 ## 2026-11-26. Bound stopped surplus through the first isolated capped lapse
 
-On L1, Codex bounded expected reward above optimal gain by 5.312 node-days through any bounded stop up to the first isolated capped lapse, with an additional cost proportional to elapsed time. Every gain-optimal policy from empty sees these lapses infinitely often almost surely. The first-lapse recursion tests finiteness on physical post-lapse states and gives an explicit deadline error for each bounded terminal payment. The full bias maximum still depends on behavior across repeated returns. The interval check reproduces the endpoint, time and cross-grade price bounds from the C2 recovery calculation. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#first-isolated-lapse)
+On L1, Codex bounded expected reward above optimal gain by 5.312 node-days through any bounded stop up to the first isolated capped lapse, with an additional cost proportional to elapsed time. Every gain-optimal policy from empty sees these lapses infinitely often almost surely. The first-lapse recursion tests finiteness on physical post-lapse states and gives an explicit deadline error for each bounded terminal payment. The full bias maximum still depends on behavior across repeated returns. The interval check reproduces the endpoint, time and cross-grade price bounds from the C2 recovery calculation. [Proof](theory/archive/49-planner-certificates-and-quitting-resolution.md#first-isolated-lapse)
 
 ## 2026-11-26. Locate capped lapses with four strong peers on L1
 
-For problem 49, Codex proved that every gain-optimal L1 scheduler from empty revisits a state with one newly lapsed capped root and four peers of strength above 1215 days. The interval certificate prices the recovery of the lapsed root and sums the available reward on tests below the cap between consecutive lapses. A bounded reporting tree needs a positive-probability path to at least 32 such marks to earn positive expected excess from empty. This localizes the return calculation for maximum bias; the unrestricted limit remains open. [Proof and numerical bounds](theory/49-planner-certificates-and-quitting-resolution.md#strong-peers)
+For problem 49, Codex proved that every gain-optimal L1 scheduler from empty revisits a state with one newly lapsed capped root and four peers of strength above 1215 days. The interval certificate prices the recovery of the lapsed root and sums the available reward on tests below the cap between consecutive lapses. A bounded reporting tree needs a positive-probability path to at least 32 such marks to earn positive expected excess from empty. This localizes the return calculation for maximum bias; the unrestricted limit remains open. [Proof and numerical bounds](theory/archive/49-planner-certificates-and-quitting-resolution.md#strong-peers)
 
 ## 2026-11-26. Book I: trace review 8 applied
 
@@ -1041,11 +1041,11 @@ For problem 49, Codex proved that every gain-optimal L1 scheduler from empty rev
 
 ## 2026-11-26. Compare the fifth root at consecutive cap losses
 
-For problem 49, Codex certified the minimum recovery time in omitted unit-days. A cap lapse needs more than 2485 such days before the unit can cap again, even with the easiest difficulty and all subsequent grades Good. The five-root comparison uses that time to cool the spare. A gain tie now requires long four-root omissions with at least twelve realized peer lapses and 79 vacant-slot days before a potentially order-reversing lapse. The arithmetic check covers the recovery bound, the two intervention prices and the resulting frequency and difficulty bounds. The maximizing law's rates and the maximum bias from empty remain open. [Proof and certificate](theory/49-planner-certificates-and-quitting-resolution.md#cap-recovery-omissions)
+For problem 49, Codex certified the minimum recovery time in omitted unit-days. A cap lapse needs more than 2485 such days before the unit can cap again, even with the easiest difficulty and all subsequent grades Good. The five-root comparison uses that time to cool the spare. A gain tie now requires long four-root omissions with at least twelve realized peer lapses and 79 vacant-slot days before a potentially order-reversing lapse. The arithmetic check covers the recovery bound, the two intervention prices and the resulting frequency and difficulty bounds. The maximizing law's rates and the maximum bias from empty remain open. [Proof and certificate](theory/archive/49-planner-certificates-and-quitting-resolution.md#cap-recovery-omissions)
 
 ## 2026-11-26. Count recent simultaneous caps in the low-budget bias comparison
 
-For problem 49, Codex bounded the gain earned before two recently reviewed roots reach maximum stability together. The certificate charges each omitted review against the strength gained on success and the cost of recovery after a lapse. On L1 every gain-optimal schedule from empty has a fresh cap alongside a fresh or age-one cap on more than 0.29% of mornings in lower limiting expectation. The same stopping bound locates near-maximal bias states on the three- and four-root residual courses. [Proof and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md#recent-cap-pair)
+For problem 49, Codex bounded the gain earned before two recently reviewed roots reach maximum stability together. The certificate charges each omitted review against the strength gained on success and the cost of recovery after a lapse. On L1 every gain-optimal schedule from empty has a fresh cap alongside a fresh or age-one cap on more than 0.29% of mornings in lower limiting expectation. The same stopping bound locates near-maximal bias states on the three- and four-root residual courses. [Proof and numerical certificate](theory/archive/49-planner-certificates-and-quitting-resolution.md#recent-cap-pair)
 
 ## 2026-11-26. Book I: trace review 9 applied
 
@@ -1139,7 +1139,7 @@ For problem 49, Codex bounded the gain earned before two recently reviewed roots
 
 ## 2026-11-26. Quantify the gain from a third rotating root
 
-For problem 49, Codex used the two-root bias to price an exchange of fresh caps before a proposed omission. Counting the exercises between cap losses gives a certified three-root gain advantage above $7.9\times10^{-238}$ nodes. This supplies a finite bound from the model parameters on the three-root bias range and strengthens the necessary clustered-lapse rate for a five-root gain tie. The five-root maximum bias from empty remains open. [Proof, recursions and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md#priced-cap-loss)
+For problem 49, Codex used the two-root bias to price an exchange of fresh caps before a proposed omission. Counting the exercises between cap losses gives a certified three-root gain advantage above $7.9\times10^{-238}$ nodes. This supplies a finite bound from the model parameters on the three-root bias range and strengthens the necessary clustered-lapse rate for a five-root gain tie. The five-root maximum bias from empty remains open. [Proof, recursions and numerical certificate](theory/archive/49-planner-certificates-and-quitting-resolution.md#priced-cap-loss)
 ## 2026-11-26: Grade 4 certificates: what the checks implement
 
 - **Decided by:** Claude (grade 4 DAG thread), after translation reviews
@@ -1176,7 +1176,7 @@ For problem 49, Codex used the two-root bias to price an exchange of fresh caps 
 
 ## 2026-11-26 — Gain certificates for replayed review schedules
 
-For problem 49, Codex derived the exact gain loss of an optimal independent-root schedule replayed from different memories. Only roots eventually reviewed daily can contribute. Their physical strengths on the daily tail determine the loss. The interval check enumerates all sixteen histories of a four-test C2 calendar because a single reversed lapse leaves the terminal cap probabilities undetermined. It also verifies the gain loss of the grade-based schedule from two initially capped roots. Whether the five-root optimal gain admits a daily root, and whether the greatest bias is attained from empty, remain open. [Proof and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md#daily-replay-gain)
+For problem 49, Codex derived the exact gain loss of an optimal independent-root schedule replayed from different memories. Only roots eventually reviewed daily can contribute. Their physical strengths on the daily tail determine the loss. The interval check enumerates all sixteen histories of a four-test C2 calendar because a single reversed lapse leaves the terminal cap probabilities undetermined. It also verifies the gain loss of the grade-based schedule from two initially capped roots. Whether the five-root optimal gain admits a daily root, and whether the greatest bias is attained from empty, remain open. [Proof and numerical certificate](theory/archive/49-planner-certificates-and-quitting-resolution.md#daily-replay-gain)
 ## 2026-11-26: A route's success includes the method's scored work; decisions come first
 
 - **Decided by:** Claude (grade 4 DAG thread), after translation reviews
@@ -1211,11 +1211,11 @@ For problem 49, Codex derived the exact gain loss of an optimal independent-root
 
 ## 2026-11-26 — At most two roots can stay on daily review on L2
 
-For problem 49, Codex compared a feasible seven-slot rotation with a bound on what seventeen roots can earn in four slots. Holding the other three daily loses at least 0.000022176 nodes of gain. The outward interval certificate covers every protected strength, difficulty and integer review age. It supplies an explicit positive lower frequency for intervals in which eighteen distinct roots reach the cap under a gain-optimal policy from empty. Whether some policy attains a finite maximum bias remains open. [Proof and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md#twenty-root-rotation)
+For problem 49, Codex compared a feasible seven-slot rotation with a bound on what seventeen roots can earn in four slots. Holding the other three daily loses at least 0.000022176 nodes of gain. The outward interval certificate covers every protected strength, difficulty and integer review age. It supplies an explicit positive lower frequency for intervals in which eighteen distinct roots reach the cap under a gain-optimal policy from empty. Whether some policy attains a finite maximum bias remains open. [Proof and numerical certificate](theory/archive/49-planner-certificates-and-quitting-resolution.md#twenty-root-rotation)
 
 ## 2026-11-26 — Pricing forecast errors during long omissions on five roots
 
-For problem 49, Codex bounded unrestricted stopped reward on L1 by a finite constant plus any positive price times the expected number of wrong forecasts on three selected roots. The forecast asks whether one long omission will last through a specified age. Its answer can be recorded without altering the scheduler's actions. The certificate checks the trigger ages over the protected stability range. Any policy with bias above negative infinity at the optimal gain and summable expected forecast errors must produce cap-reaching strings on all five physical roots at positive lower frequency. Whether the unrestricted bias ceiling stays finite as the error price tends to zero, and whether the greatest bias is attained, remain open. [Proof and arithmetic](theory/49-planner-certificates-and-quitting-resolution.md#long-gap-forecast)
+For problem 49, Codex bounded unrestricted stopped reward on L1 by a finite constant plus any positive price times the expected number of wrong forecasts on three selected roots. The forecast asks whether one long omission will last through a specified age. Its answer can be recorded without altering the scheduler's actions. The certificate checks the trigger ages over the protected stability range. Any policy with bias above negative infinity at the optimal gain and summable expected forecast errors must produce cap-reaching strings on all five physical roots at positive lower frequency. Whether the unrestricted bias ceiling stays finite as the error price tends to zero, and whether the greatest bias is attained, remain open. [Proof and arithmetic](theory/archive/49-planner-certificates-and-quitting-resolution.md#long-gap-forecast)
 
 ## 2026-11-26. Tools are the only write path (note 66)
 
@@ -1264,7 +1264,7 @@ judge the change, and leaves the record in git (note 66 §4).
 
 ## 2026-11-26 — The last root before full cap attainment
 
-For problem 49, Codex bounded unrestricted stopped excess on L1 and L2 by a constant times the cube of the iterated logarithm of the horizon. Before all first caps, a separate bound charges only the last root's terminal precision. The interval certificate checks whether a root still at lesson strength can be prepared arbitrarily close to its first cap with probability bounded away from zero, using the actual lapse clip and two positive-age Goods. It can, so a bound for optimizing policies must account for the reward earned during preparation. [Proof and certificate](theory/49-planner-certificates-and-quitting-resolution.md#last-root-excess)
+For problem 49, Codex bounded unrestricted stopped excess on L1 and L2 by a constant times the cube of the iterated logarithm of the horizon. Before all first caps, a separate bound charges only the last root's terminal precision. The interval certificate checks whether a root still at lesson strength can be prepared arbitrarily close to its first cap with probability bounded away from zero, using the actual lapse clip and two positive-age Goods. It can, so a bound for optimizing policies must account for the reward earned during preparation. [Proof and certificate](theory/archive/49-planner-certificates-and-quitting-resolution.md#last-root-excess)
 
 ## 2026-11-26. Workflow changes follow docs/workflow-correction.md; one builder per tool
 
@@ -1275,14 +1275,14 @@ workflow will keep being edited, so permanent meta-principles for correcting
 it are needed, and each tool should have one responsible thread at a time,
 built and then checked independently.
 
-**What.** [`workflow-correction.md`](workflow-correction.md) holds the
+**What.** `workflow-correction.md` holds the
 principles W1–W11 and an eight-step procedure for any change to a stage,
 tool, constructor, check, gate, guard, verifier, `CLAUDE.md` rule or the
 research-ask construction. Each principle is derived from a failure this
 project had (note 66 §1, the research-ask history), not from convention.
 Grades of past and future workflow changes go in
-[`reviews/workflow-changes.md`](reviews/workflow-changes.md); rule 12 is
-graded there first. [`procedure/owners.json`](../procedure/owners.json)
+`reviews/workflow-changes.md`; rule 12 is
+graded there first. `procedure/owners.json`
 names each tool's files and stages, its single builder thread and a separate
 reviewer; the coordinator assigns. `procedure/verify.py` parses it (an input
 parse: one tool per file and per stage, reviewer not the builder) and
@@ -1300,12 +1300,12 @@ W6). Builder and reviewer in one thread certify their own list (rule 3).
 and have published substantial partial results.
 
 **What was checked.** The research note
-[`49-planner-certificates-and-quitting-resolution.md`](theory/49-planner-certificates-and-quitting-resolution.md)
+[`49-planner-certificates-and-quitting-resolution.md`](theory/archive/49-planner-certificates-and-quitting-resolution.md)
 as it stood at commit `c3a0992` (2026-11-26 14:09 UTC), a draft that may
 still be revised. Every result added since the decision "Course guarantees
 at and below the hold budget" (2026-11-25) was read against the outcome
-table of [problem 49](theory/49-open-problem-planner-certificates-and-quitting.md)
-§1, cell by cell as [`research-asks.md`](research-asks.md) A6 reads a
+table of [problem 49](theory/archive/49-open-problem-planner-certificates-and-quitting.md)
+§1, cell by cell as `research-asks.md` A6 reads a
 partial answer. Problem 49 is the only open research ask in the
 [theory index](theory/README.md); note 14's pacing question is unposed.
 
@@ -1341,7 +1341,7 @@ unchanged.
 
 **Who:** Claude (thread 'Build tools that make right work easy'), assigned by the coordinator from the sweep in docs/audit-workflow-tools.md, following Anthony's advice that tools should make the right thing easy and the wrong thing hard.
 
-**What.** Seven items of the sweep ([`audit-workflow-tools.md`](audit-workflow-tools.md) §4) are built. Each is a tool that guides and a refusal at the point of action (W2):
+**What.** Seven items of the sweep (`audit-workflow-tools.md` §4) are built. Each is a tool that guides and a refusal at the point of action (W2):
 
 1. **Theory notes (T5).** `procedure/note.py new` is the one allocator of note numbers. It takes "Next free number", writes the skeleton and the index row, and moves the counter. `ask.py send` numbers through it. The guard refuses creating `docs/theory/NN-*.md` any other way, and refuses editing the counter. `verify.py` re-derives the index (rows, files, duplicate numbers, counter).
 2. **Decisions (T6).** `procedure/decide.py add` writes an entry in one heading format, "## YYYY-MM-DD. Title", with **Who/What/Why**, and optionally **Governs** and **Supersedes**. It writes a banner pointing back in each superseded text, in the same run. The guard refuses adding, changing or removing a `decisions.md` heading by hand; body edits pass. `verify.py` reports a Supersedes target without its banner.
@@ -1443,8 +1443,8 @@ edit `game/constants.inputs.json` (or the rule in `game/tools/constants.py`) and
 `python3 procedure/pipeline.py run game constants`; the guard refuses a hand edit of the
 generated file and verify reports one.
 
-**Why.** Builds items T7 and T8 of [`audit-workflow-tools.md`](audit-workflow-tools.md) §4, by the procedure of
-[`workflow-correction.md`](workflow-correction.md). Governing rules: CLAUDE.md rule 12 (a
+**Why.** Builds items T7 and T8 of `audit-workflow-tools.md` §4, by the procedure of
+`workflow-correction.md`. Governing rules: CLAUDE.md rule 12 (a
 value the procedure determines is computed by the function that implements its rule, never
 typed) and rule 13 / [note 66](theory/66-tools-as-the-only-write-path-resolution.md) §3 (one
 write path per derived artefact, with its provenance in a ledger).
@@ -1587,7 +1587,7 @@ rather than chosen from the cost side alone (theory/68 §2).
 
 **Who:** Claude (thread 'Build tools that make right work easy', builder of pipeline, ask-builder, theory-notes, decisions), answering the reviews by the thread 'Review the pipeline and records tools'.
 
-**What.** The first independent reviews of four tools ([pipeline](reviews/tools/pipeline-review-1.md) and [ask-builder](reviews/tools/ask-builder-review-1.md) failed; [theory-notes](reviews/tools/theory-notes-review-1.md) and [decisions](reviews/tools/decisions-review-1.md) passed, with findings) are answered at the step that let each failure through (W5):
+**What.** The first independent reviews of four tools (pipeline and ask-builder failed; theory-notes and decisions passed, with findings) are answered at the step that let each failure through (W5):
 
 1. **The commit gate is git's, not the editor's** (pipeline F1, F2). `procedure/githooks` holds pre-commit, pre-merge-commit, pre-push and post-commit hooks that run `procedure/hooks/git_gate.py`. Every procedure tool installs them by setting `core.hooksPath`. Commit and merge verify the staged tree, not the working tree, with HEAD's verifier. Push verifies the pushed commit with the remote's verifier, against the remote's commit (`VERIFY_BASE`), which catches cherry-picks, reverts and rebases. The editor guard's own commit check is removed.
 2. **A run sees writes anywhere in the repository** (F3). The snapshot covers every file that differs from HEAD, ~~and a refused run undoes the stray writes that git can restore~~ (superseded: a refused run lists them and touches nothing, decision 2026-11-26 "A refused stage run lists stray changes and never undoes them").
@@ -1678,7 +1678,7 @@ the shape this reader knows") until the reader is updated with a decision.
 
 **Who:** Claude (builder of the pipeline tool), on the coordinator's request after tool reviews 2.
 
-**What.** The three residuals of the second tool reviews ([pipeline](reviews/tools/pipeline-review-2.md), [ask-builder](reviews/tools/ask-builder-review-2.md)), all passed, are answered:
+**What.** The three residuals of the second tool reviews (pipeline, ask-builder), all passed, are answered:
 
 1. **A gate independent of clones (R1).** `.github/workflows/verify.yml` runs on every push to main. It first runs the verifier as it was before the push, with `--commit` against that commit, which is the pre-push judgment for pushes made where no hook ran. It then runs `verify.py --full`. The workflow joins the kernel's procedure class. `verify --full`'s clean export links installed `node_modules`, the toolchain, so npm stages rebuild there.
 2. **Licences name files (R2).** `decide.py add --licenses` refuses `**`, a bare `*` and a name without an extension. `verify.licenses` ignores such a pattern in an existing entry.
@@ -2249,14 +2249,14 @@ Grade 4 writes no such file and is unchanged: its check passes.
 
 **Who:** Claude, on Anthony's question whether anything would help the researchers still working on problem 49; Anthony chose to send it as an addendum
 
-**What.** - An addendum to [problem 49](theory/49-open-problem-planner-certificates-and-quitting.md#addendum-2026-11-26-the-model-the-game-runs-and-which-part-of-q2b-still-decides-anything) (research-asks.md A8) corrects two things. First, its outcome table is applied in the model the game runs: fixed difficulty D = 5 and the game's square-root curve (game/src/core/memory.ts), not C2's variable difficulty and rational curve. Second, Q2(b) is split into three unknowns by A5: existence, finiteness of the bias supremum, and attainment.
+**What.** - An addendum to [problem 49](theory/archive/49-open-problem-planner-certificates-and-quitting.md#addendum-2026-11-26-the-model-the-game-runs-and-which-part-of-q2b-still-decides-anything) (research-asks.md A8) corrects two things. First, its outcome table is applied in the model the game runs: fixed difficulty D = 5 and the game's square-root curve (game/src/core/memory.ts), not C2's variable difficulty and rational curve. Second, Q2(b) is split into three unknowns by A5: existence, finiteness of the bias supremum, and attainment.
 - By A4, attainment separates no option once a gain-optimal policy exists and the bias supremum is finite. Either way the criterion ranks policies (note 46 R4), every finite bias below the supremum is attained, and at fixed difficulty the research note gives the bounded potential that the follow-up request for terminal values would ask for.
 - The research note (commit 082a5a6) proves existence and a finite supremum from empty on every finite regime-L course at fixed difficulty, on either curve. So Q2(b) lands in its positive row: note 46 stands in regime L, and a further request for bias terminal values there follows, built by research-asks.md A1 to A9. The row for the 2026-11-26 check of problem 49's draft that showed Q2(b) attainment as not determined no longer applies; its other rows stand.
 - δ = 1/180 stays provisional until that request is answered or Q1's row is applied. The draft's Q1 ratios now meet the factor-of-ten target (2.844, 9.227 and 5.377 under C2; 2.852, 9.240 and 5.433 on the game's curve). Applying Q1's positive row in game/src/core/value.ts is separate work.
 
 **Why.** Research-asks.md A3 requires the operating point to be the model the game runs, and A5 requires one unknown per quantity. Note 49 was written to Q1-Q13 before the construction existed, and research-asks.md already lists its bundled Q2(b) as a past failure. Sent requests change only by a dated addendum (A8), so the correction was appended there and nothing above it changed.
 
-**Governs:** docs/theory/49-open-problem-planner-certificates-and-quitting.md; docs/theory/46-the-learning-objective.md §5
+**Governs:** docs/theory/archive/49-open-problem-planner-certificates-and-quitting.md; docs/theory/46-the-learning-objective.md §5
 
 ## 2026-11-26. Book I: trace review 13 applied
 
@@ -2287,7 +2287,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **Why.** research-asks.md A9: locate the answer in the outcome table and take each row's action. The rows and their parameters were fixed in the ask and its addendum, and the certificate is the independent oracle for every number used (rule 12). The game's core modules and its constants stage belong to other builders (procedure/owners.json, rule 14), so this entry fixes what they implement rather than editing their files.
 
-**Governs:** docs/theory/49-open-problem-planner-certificates-and-quitting.md; game/src/core/value.ts; game/src/core/planner.ts; game/constants.inputs.json
+**Governs:** docs/theory/archive/49-open-problem-planner-certificates-and-quitting.md; game/src/core/value.ts; game/src/core/planner.ts; game/constants.inputs.json
 
 **Supersedes:** `docs/decisions.md#2026-11-26: Problem 49's draft results checked against its outcome table; nothing new applied`
 
@@ -3109,7 +3109,7 @@ objective has a source.
 
 **Who:** Anthony (project chat, 2026-11-30 00:35 UTC)
 
-**What.** A decision or an ambiguity that a well-defined question can clear up is sent to the outside researchers as an open-problem note, built by [`research-asks.md`](research-asks.md) A1–A9 with `procedure/ask.py`. It is not put to Anthony, and it is not settled by improvisation or by a familiar convention. Claude's part is to orchestrate: decompose the question into the decisions it rests on, settle the inputs that are measurements, derive what can be derived (A4), send the rest as asks, apply each answer by its outcome table, and send follow-up questions until the decision is taken. A question that spans many decisions is run as a program with an index note, as [note 92](theory/92-coordination-research-program-resolution.md) does for how content work is coordinated. CLAUDE.md rule 2 and "How to settle an open question" carry this rule.
+**What.** A decision or an ambiguity that a well-defined question can clear up is sent to the outside researchers as an open-problem note, built by `research-asks.md` A1–A9 with `procedure/ask.py`. It is not put to Anthony, and it is not settled by improvisation or by a familiar convention. Claude's part is to orchestrate: decompose the question into the decisions it rests on, settle the inputs that are measurements, derive what can be derived (A4), send the rest as asks, apply each answer by its outcome table, and send follow-up questions until the decision is taken. A question that spans many decisions is run as a program with an index note, as [note 92](theory/92-coordination-research-program-resolution.md) does for how content work is coordinated. CLAUDE.md rule 2 and "How to settle an open question" carry this rule.
 
 **Why.** Anthony, 2026-11-30 00:35 UTC: "You are the orchestrator; orchestrate the research. Just know that if a decision or ambiguity can be cleared up by a well-defined question, it can be sent to external researchers for clarification and possibly full resolution. You need to take note of how this is supposed to work." ([his words](vision/anthony-in-his-own-words.md#how-the-work-is-coordinated)). Project memory is off, so the rule lives in the repository's standing guidance, where every coordinator and thread reads it.
 
@@ -3119,7 +3119,7 @@ objective has a source.
 
 **Who:** Claude, by derivation (note 93), for note 92 C6
 
-**What.** Note 92's decision C6 is taken by derivation ([note 93](theory/93-long-stage-runs-resolution.md), research-asks.md A4 second exit; no ask): `procedure/pipeline.py run` records a stage's inputs as hashed before its commands run, passes their digest as `PIPELINE_INPUTS_DIGEST`, lists without refusing changes to files the stage does not own, and leaves the stage stale when an input changed during the run (R1). A unit-by-unit stage tool keeps each unit's output stamped with that digest and skips units already stamped, through a shared helper `procedure/resume.py` (R2). The pipeline tool's builder implements R1 and the helper; grade 4's builder wraps `tools/certify.py`. Until then the old behaviour runs.
+**What.** Note 92's decision C6 is taken by derivation (note 93, research-asks.md A4 second exit; no ask): `procedure/pipeline.py run` records a stage's inputs as hashed before its commands run, passes their digest as `PIPELINE_INPUTS_DIGEST`, lists without refusing changes to files the stage does not own, and leaves the stage stale when an input changed during the run (R1). A unit-by-unit stage tool keeps each unit's output stamped with that digest and skips units already stamped, through a shared helper `procedure/resume.py` (R2). The pipeline tool's builder implements R1 and the helper; grade 4's builder wraps `tools/certify.py`. Until then the old behaviour runs.
 
 **Why.** Measured (note 92 §2.2): grade 4's certify stage (about 2.5 hours, 108 families) was cut off twice, by a 2-hour job limit and a stopped container, losing all progress each time, and the thread could not change its own inputs during runs because `run` refuses any other change in the tree. Note 93 §3 shows kept units strictly shorten the expected time to finish whenever runs can be cut off (and make a stage longer than a job limit finishable at all), keep the ledger's meaning, and that the tree lock protects nothing the edit guard and verify.py do not. Anthony asked for a setup where session length does not matter (2026-11-30 00:25).
 
@@ -3789,7 +3789,7 @@ This entry does not decide which member of the class runs. 110's restart takes U
 **What.** The project's rules are moved out of the theory notes into the places where they are enforced.
 
 1. **`docs/theory/` holds mathematics only.** It holds models, definitions, theorems and derivations, plus the asks to the outside researchers and their answers. Its purpose is to organise the mathematical theory the project needs. It is not a rulebook.
-2. **Workflow and process rules are stated once, in [`docs/workflow.md`](workflow.md)**, each as a rule with no derivation, and enforced by `procedure/` tools where possible. CLAUDE.md points there. `decisions.md` stays as the dated log of how rules came to be, and rules are not read from it.
+2. **Workflow and process rules are stated once, in `docs/workflow.md`**, each as a rule with no derivation, and enforced by `procedure/` tools where possible. CLAUDE.md points there. `decisions.md` stays as the dated log of how rules came to be, and rules are not read from it.
 3. **Game and pipeline rules live in code and data with tests**, with a one-line pointer to the theory note that justifies them, where one exists. The rules in notes classed R (39, 40, 50 to 52, 54, 55, 57 to 65, 67, 69 to 74, 83, 86, 91) and note 15 §7 move there incrementally. §7 goes to `procedure/P.md`, and the tests cite rule ids.
 4. **Process notes are historical:** 56, 66, 87, 92 to 97, 103, 105, 107 to 109, 111 and 113. Their in-flight review series stop (111 at round 11, 113 at round 1, 109). Their measurement scripts move to `docs/process-measurements/` (with this classification). Their rules in force are restated in workflow.md. Dropped and not carried over: 92 C1's "review until clean" and 96's re-review of the whole note, 97, 103 R2 and R3, 94, 107, 108, 109 and 111. 113 R2 survives as V2's "states its live instance".
 5. **Theory review** (workflow.md V2) is two independent readers per round. A finding blocks only under V1 (note 87 R1's measured-defect test) and states its live instance. Other findings are recorded as follow-ups in the note. Once the blocking findings are fixed, one reader verifies the fixes, with no re-review of the whole note.

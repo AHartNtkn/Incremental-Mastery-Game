@@ -1,6 +1,6 @@
 # 81. Learning cost in template selection: time before practice
 
-**Status:** adopted rule (decision 2026-11-26 "Template selection breaks remaining ties by the fewest response carriers in the build", after [review 1](../reviews/theory/81-learning-cost-review-1.md) and [review 2](../reviews/theory/81-learning-cost-review-2.md)). Governs: whether and where note 15 §7.18 rule 11 counts the interface rules a player must learn (notes 78 §6, 79 §6, 80 §3.3).
+**Status:** adopted rule (decision 2026-11-26 "Template selection breaks remaining ties by the fewest response carriers in the build", after review 1 and review 2). Governs: whether and where note 15 §7.18 rule 11 counts the interface rules a player must learn (notes 78 §6, 79 §6, 80 §3.3).
 
 2026-11-26. Claude's research. Procedure only. Opened from note 80
 §3.3. Notes 78 §6 item 4 and 79 §6 point here for time before practice.

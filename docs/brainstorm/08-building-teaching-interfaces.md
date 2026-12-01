@@ -173,7 +173,7 @@ registry or base changes. A module ships only when all pass.
 ### 4.1 Certifying a route set (theory 37)
 
 G6 and G7 rest on the route set, so the route search is itself gated.
-The rules taken from [theory 37](../theory/37-certifying-route-sets-resolution.md):
+The rules taken from [theory 37](../theory/archive/37-certifying-route-sets-resolution.md):
 
 - **Admitted** means a success with no smaller successful subset. The
   search checks this over sets of commits, so a commit's key must not

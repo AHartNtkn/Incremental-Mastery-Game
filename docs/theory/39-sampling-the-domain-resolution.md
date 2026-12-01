@@ -94,7 +94,7 @@ problem's givens and its requested result. The source's answer format
 (multiple-choice options, a blank, a grid) is the publisher's way of
 scoring it and is not part of the family. How a family becomes a task in
 the game is the separate step posed as open problem
-[note 38](38-open-problem-hands-on-tasks.md).
+[note 38](archive/38-open-problem-hands-on-tasks.md).
 
 *Why.* Distractors are written to catch errors on a paper or screen test.
 Kept, they would put a recognition among foils on every trace, a step the

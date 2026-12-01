@@ -3,7 +3,7 @@
 **Status:** resolution (Claude, 2026-11-26). The texts are settled below; the
 compiler does not yet follow §4, and §5 names the inputs it waits on.
 Governs: interfaces/src/engine/compile.ts (what a compiled item offers and what a wrong act does). Raised by
-[item-compiler and gates review 1](../reviews/tools/item-compiler-and-gates-review-1.md) F3.
+item-compiler and gates review 1 F3.
 
 **The question.** A compiled item (note 56 §4, `compile.ts` at `f1c6a76`)
 offers at each state only the steps of the stored methods still alive.

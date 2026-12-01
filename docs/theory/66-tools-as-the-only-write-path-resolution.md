@@ -8,13 +8,13 @@
 [`decisions.md`](../decisions.md) ("Tools are the only write path"),
 rules 12 and 13 of [`CLAUDE.md`](../../CLAUDE.md),
 [`procedure/pipeline.py`](../../procedure/pipeline.py),
-[`procedure/verify.py`](../../procedure/verify.py),
-[`procedure/kernel.json`](../../procedure/kernel.json),
+`procedure/verify.py`,
+`procedure/kernel.json`,
 [`procedure/hooks/protect.py`](../../procedure/hooks/protect.py),
-[`procedure/ask.py`](../../procedure/ask.py) and each subject's
+`procedure/ask.py` and each subject's
 `procedure/pipeline.json`.
 
-> **Amended by [note 115](115-staleness-without-byte-checks-resolution.md)** (decision 2026-12-01 "No byte-for-byte checks"). Where this note records hashes of inputs and outputs, reproduction byte for byte, `verify.py --full` or adoption by rebuild, those are gone: staleness and reuse are decided by git's record of what changed and the form that affects results, and nothing rebuilds a stage to compare it with what is stored. The tools-as-write-path rules stand.
+> **Amended by note 115** (decision 2026-12-01 "No byte-for-byte checks"). Where this note records hashes of inputs and outputs, reproduction byte for byte, `verify.py --full` or adoption by rebuild, those are gone: staleness and reuse are decided by git's record of what changed and the form that affects results, and nothing rebuilds a stage to compare it with what is stored. The tools-as-write-path rules stand.
 
 **The question.** Anthony, 2026-11-26, offered as advice and explicitly not
 as a ruling: a good design should at once make doing the right thing easy

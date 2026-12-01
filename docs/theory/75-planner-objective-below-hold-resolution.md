@@ -3,7 +3,7 @@
 **Status:** rule (Claude, 2026-11-26), adopted after independent reviews 1 (fail) and 2 (pass) in `docs/reviews/theory/`; decision "The planner scores rollouts without a discount below the hold budget (note 75)". The rule is in §6. Governs: game/src/core/value.ts and planner.ts rollout scoring in regime L; DELTA in regime L.
 
 **The question.** Below the hold budget (regime L of
-[problem 49](49-open-problem-planner-certificates-and-quitting.md):
+[problem 49](archive/49-open-problem-planner-certificates-and-quitting.md):
 B_lesson ≤ B < B_hold), what should the multi-node planner's rollout
 scores optimize? The question arose when the follow-up research request
 for regime-L terminal values stopped at its A4 step (decision "No research
@@ -52,7 +52,7 @@ bound exists.
   (L + U)/2 (`evaluate` in `planner.ts`, `value.ts`).
 
 Review 1 of this note
-([docs/reviews/theory/75-planner-objective-below-hold-review-1.md](../reviews/theory/75-planner-objective-below-hold-review-1.md))
+(docs/reviews/theory/75-planner-objective-below-hold-review-1.md)
 found F1–F8. §§2–6 below answer F1–F7. F8 belongs to the adopting commit.
 
 ## 2. The objective ranks the policies it can expand

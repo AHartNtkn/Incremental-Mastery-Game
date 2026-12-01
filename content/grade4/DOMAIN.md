@@ -6,7 +6,7 @@ deleted to start over). It applies
 S1–S5) to the prototype's content decision of 2026-11-24 ("4th-grade math,
 the simulator's toy-graph slice"). The bank itself (procedure P step 1) is
 pending. Translation of its sampled families follows the
-[resolution of problem 38](../../docs/theory/38-hands-on-task-resolution.md).
+[resolution of problem 38](../../docs/theory/archive/38-hands-on-task-resolution.md).
 
 ## Sources (S1, S2)
 

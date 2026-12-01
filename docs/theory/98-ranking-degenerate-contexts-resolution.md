@@ -1,6 +1,6 @@
 # 98. Ranking evidence where every in-range response is correct
 
-**Status:** resolution (Claude, 2026-11-30); rule adopted (decision 2026-11-30 "Ranking e: the range exception for |R_T| ≥ 2 needs both §7.2's reason and its consequence (note 98)") after its theory review passed in round 19 ([review 35](../reviews/theory/98-ranking-degenerate-contexts-review-35.md), [review 36](../reviews/theory/98-ranking-degenerate-contexts-review-36.md); decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Rounds 1–18 failed; their findings, in [reviews 1–34](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) (one file per review, numbered 1 to 34), are answered in the text where they are cited. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e).
+**Status:** resolution (Claude, 2026-11-30); rule adopted (decision 2026-11-30 "Ranking e: the range exception for |R_T| ≥ 2 needs both §7.2's reason and its consequence (note 98)") after its theory review passed in round 19 (review 35, review 36; decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Rounds 1–18 failed; their findings, in reviews 1–34 (one file per review, numbered 1 to 34), are answered in the text where they are cited. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e).
 
 **The question.** Note 78 rule 4 ranks a template, for rule 11's "largest
 minimum of e over required contexts", under a blind responder uniform on

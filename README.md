@@ -32,7 +32,7 @@ Nothing in the repo is kept as a historical record (Anthony, 2026-12-01): supers
 
 | Path | What it holds |
 | --- | --- |
-| [`content/grade4/`](content/grade4/) | The 4th-grade subject under procedure P: domain plan (`DOMAIN.md`), bank, traces and translation. Tasks follow the [task construction from note 38](docs/theory/38-hands-on-task-resolution.md). |
+| [`content/grade4/`](content/grade4/) | The 4th-grade subject under procedure P: domain plan (`DOMAIN.md`), bank, traces and translation. Tasks follow the [task construction from note 38](docs/theory/archive/38-hands-on-task-resolution.md). |
 | [`content/euclid-book1/`](content/euclid-book1/) | Book I under procedure P (note 15 §7.16). Subject content: Anthony does not read it. |
 | [`interfaces/`](interfaces/) | The teaching-interface engine, subject kits, item compiler and the gate suite (`npm run gates`). |
 | [`game/`](game/) | The playable dev prototype: town, harvest economy, day planner, lessons and reviews on the interfaces engine. Runs a built-in stub until a DAG produced by P exists. |
@@ -45,8 +45,6 @@ Nothing in the repo is kept as a historical record (Anthony, 2026-12-01): supers
 | --- | --- |
 | [`docs/brainstorm/`](docs/brainstorm/) | Open-ended design rounds 01–09. Nothing here is decided unless `decisions.md` or note 15 adopts it. Brainstorm 08 (§§2–5) is used as procedure for interfaces, as amended by its banner and note 15 §7.16. |
 | [`docs/prototype-blockers.md`](docs/prototype-blockers.md) | Historical: the decisions that blocked the first prototype. Decisions and the task construction in note 38 settle the blockers. |
-| [`docs/mastery-model.md`](docs/mastery-model.md) | Round-1 summary of the inner loop's data concepts. Its Math Academy rules are superseded. |
-| [`docs/mastery-engine-sourcing.md`](docs/mastery-engine-sourcing.md) | Historical: what Math Academy publishes about its engine. |
 
 ## Status
 

@@ -24,22 +24,22 @@ export const RHO = 0.9;
 /** sourced: Declared cost ratio C_P : C_F between a false pass and a false fail (note 42 Q1; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44'). Source: 2026-11-25: Lesson offers, pass rules, the base and standard durations follow notes 41–44. */
 export const LESSON_COST_RATIO = [9, 1];
 
-/** sourced: Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides. Source: docs/theory/42-pass-rules-resolution.md. */
+/** sourced: Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides. Source: docs/theory/archive/42-pass-rules-resolution.md. */
 export const LESSON_AGREEING_SCORED = 2;
 
-/** sourced: Note 49 day-log bound: the doubling stages start from the floor .001. Source: docs/theory/49-planner-certificates-and-quitting-resolution.md. */
+/** sourced: Note 49 day-log bound: the doubling stages start from the floor .001. Source: docs/theory/archive/49-planner-certificates-and-quitting-resolution.md. */
 export const HOLD_BASE_FLOOR = 0.001;
 
-/** sourced: Note 49 day-log bound uses e^1.6474 > 5 (checked by the generator). Source: docs/theory/49-planner-certificates-and-quitting-resolution.md. */
+/** sourced: Note 49 day-log bound uses e^1.6474 > 5 (checked by the generator). Source: docs/theory/archive/49-planner-certificates-and-quitting-resolution.md. */
 export const HOLD_GROWTH_LOWER = 5;
 
-/** sourced: Note 49 day-log bound uses C^-0.1367 > 1/4 (checked by the generator). Source: docs/theory/49-planner-certificates-and-quitting-resolution.md. */
+/** sourced: Note 49 day-log bound uses C^-0.1367 > 1/4 (checked by the generator). Source: docs/theory/archive/49-planner-certificates-and-quitting-resolution.md. */
 export const HOLD_CAP_POWER_LOWER = 0.25;
 
-/** sourced: Note 49 rotation bound: the per-incidence gain loss is at most 1/100 for every review interval the certificate covers; the generator checks it against the game curve's certified values in the 49-course-bounds transcript. Source: docs/theory/49-planner-certificates-and-quitting-resolution.md. */
+/** sourced: Note 49 rotation bound: the per-incidence gain loss is at most 1/100 for every review interval the certificate covers; the generator checks it against the game curve's certified values in the 49-course-bounds transcript. Source: docs/theory/archive/49-planner-certificates-and-quitting-resolution.md. */
 export const ROTATE_INCIDENCE_BOUND = 0.01;
 
-/** sourced: Note 49 'Which courses can use the continuation': every initially learned memory needs stability at least 1/20 for the prefix continuation; the game-curve check starts its cells at a = 0.05. Source: docs/theory/49-planner-certificates-and-quitting-resolution.md. */
+/** sourced: Note 49 'Which courses can use the continuation': every initially learned memory needs stability at least 1/20 for the prefix continuation; the game-curve check starts its cells at a = 0.05. Source: docs/theory/archive/49-planner-certificates-and-quitting-resolution.md. */
 export const PREFIX_STABILITY_FLOOR = 0.05;
 
 /** sourced: Note 75 §3 (from note 49 Q2(a) 'A common floor for maintenance'): under the basket rule every unit's stability stays at or above the protected floor 1/20; note 75 §5 tabulates each unit's chain on [1/20, C]. Source: docs/theory/75-planner-objective-below-hold-resolution.md. */

@@ -52,7 +52,7 @@ mechanic that partly determines that rate.**
 
 ## 5. The inner loop is mastery learning
 
-See [`mastery-model.md`](mastery-model.md). A universal skill DAG, a
+See [`design.md`](design.md) A5–A6. A universal skill DAG, a
 per-player competency frontier on it, and a spaced-repetition model of
 forgetting for every learned skill. Math Academy was the starting reference;
 the scheduler itself is now derived from a model of forgetting and skill overlap

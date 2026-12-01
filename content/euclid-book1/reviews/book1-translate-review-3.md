@@ -1,7 +1,7 @@
 # Tool review: `book1-translate` (review 3)
 
 **Verdict: fail.** R2-1 and R2-2 of
-[review 2](../../../docs/reviews/tools/book1-translate-review-2.md) are
+review 2 are
 fixed, and the tool change holds. Three things keep the verdict at fail:
 
 - **R3-1** (new): the record and the builder's account understate `plan`'s

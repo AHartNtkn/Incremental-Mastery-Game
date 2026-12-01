@@ -1,6 +1,6 @@
 # 104. What ranks the readings of an ordered pick
 
-**Status:** adopted rule (Claude, 2026-11-30; decision 2026-11-30 "Grade 4's ports pick is ordered, with (H) on unmixed signatures (note 104)"), after round 9 passed reviews [17](../reviews/theory/104-ordered-pick-objective-review-17.md) and [18](../reviews/theory/104-ordered-pick-objective-review-18.md).
+**Status:** adopted rule (Claude, 2026-11-30; decision 2026-11-30 "Grade 4's ports pick is ordered, with (H) on unmixed signatures (note 104)"), after round 9 passed reviews 17 and 18.
 
 **Earlier rounds and their reviews.**
 
@@ -8,15 +8,15 @@
 |---|---|---|
 | 1 | reviews 1 and 2 | — |
 | 2 | reviews 3 and 4 | — |
-| 3 | reviews [5](../reviews/theory/104-ordered-pick-objective-review-5.md) and [6](../reviews/theory/104-ordered-pick-objective-review-6.md) | — |
-| 4 | reviews [7](../reviews/theory/104-ordered-pick-objective-review-7.md) and [8](../reviews/theory/104-ordered-pick-objective-review-8.md) | Rederived from the steps (note 103 R2's "rederiving the affected step"). Round 3 was patched |
-| 5 | reviews [9](../reviews/theory/104-ordered-pick-objective-review-9.md) and [10](../reviews/theory/104-ordered-pick-objective-review-10.md) | Patched: the texts reviews 7 and 8 name. Round 4 was rederived |
-| 6 | reviews [11](../reviews/theory/104-ordered-pick-objective-review-11.md) and [12](../reviews/theory/104-ordered-pick-objective-review-12.md) | Rederived (note 103 R2): the step that settles the cross-reuse clause. Round 5 was patched |
-| 7 | reviews [13](../reviews/theory/104-ordered-pick-objective-review-13.md) and [14](../reviews/theory/104-ordered-pick-objective-review-14.md) (editorial only) | Patched: the texts reviews 11 and 12 name. Round 6 was rederived |
-| 8 | reviews [15](../reviews/theory/104-ordered-pick-objective-review-15.md) and [16](../reviews/theory/104-ordered-pick-objective-review-16.md) (editorial only) | Rederived (note 103 R2): the step that says what a mixed signature does to a type's candidates, and the clause's A1 record. Round 7 was patched |
+| 3 | reviews 5 and 6 | — |
+| 4 | reviews 7 and 8 | Rederived from the steps (note 103 R2's "rederiving the affected step"). Round 3 was patched |
+| 5 | reviews 9 and 10 | Patched: the texts reviews 7 and 8 name. Round 4 was rederived |
+| 6 | reviews 11 and 12 | Rederived (note 103 R2): the step that settles the cross-reuse clause. Round 5 was patched |
+| 7 | reviews 13 and 14 (editorial only) | Patched: the texts reviews 11 and 12 name. Round 6 was rederived |
+| 8 | reviews 15 and 16 (editorial only) | Rederived (note 103 R2): the step that says what a mixed signature does to a type's candidates, and the clause's A1 record. Round 7 was patched |
 | 9 | passed: reviews 17 and 18 | Patched: the texts reviews 15 and 16 name. Round 8 was rederived |
 
-**Each part is built by [`research-asks.md`](../research-asks.md) A1–A4 with `procedure/ask.py`.** The drafts are committed in `docs/ask-drafts/`.
+**Each part is built by `research-asks.md` A1–A4 with `procedure/ask.py`.** The drafts are committed in `docs/ask-drafts/`.
 
 | Part | Draft | Where the construction stops | Result |
 |---|---|---|---|
@@ -181,7 +181,7 @@ The error model's "Use all eligible error slots" and the rubric's "Every plausib
 
 So no ordered option attains the objective's supremum.
 
-**Which exit.** A4's first exit names an objective that "is infinite, or ties, for every option". Here every option's information is finite and the options are strictly ordered. What fails is that the supremum is not attained. That is C3(a)'s case, and it has the first exit's consequence: the objective does not select an option, so the pending decision becomes what would make it select one, a bound. `research-asks.md` does not name this case. It is handed on to the research-asks construction (review 5 S5), whose A4 exits [note 111](111-a4-comparison-exits-resolution.md) amends (moved there from note 105 R6); it is note 111's first exit with an unbounded part.
+**Which exit.** A4's first exit names an objective that "is infinite, or ties, for every option". Here every option's information is finite and the options are strictly ordered. What fails is that the supremum is not attained. That is C3(a)'s case, and it has the first exit's consequence: the objective does not select an option, so the pending decision becomes what would make it select one, a bound. `research-asks.md` does not name this case. It is handed on to the research-asks construction (review 5 S5), whose A4 exits note 111 amends (moved there from note 105 R6); it is note 111's first exit with an unbounded part.
 
 **Free guarantee.** Every ordered option decodes every step (no step repeats a carrier in a list) and refuses nothing beyond 1.917. Every one keeps rule 8's build least e at 0.5 and the feasible templates:
 - measured for (H), (H*) and (H_D);

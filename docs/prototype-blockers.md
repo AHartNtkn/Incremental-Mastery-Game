@@ -2,7 +2,7 @@
 
 > **Historical (2026-11-25).** The current answers are in
 > [`decisions.md`](decisions.md) and the
-> [task construction for problem 38](theory/38-hands-on-task-resolution.md).
+> [task construction for problem 38](theory/archive/38-hands-on-task-resolution.md).
 
 Written 2026-11-24, after reading everything in `docs/`. **Update:** 1, 2
 and 5 are settled (decisions.md, "Prototype scope"): 4th-grade math first,
@@ -107,7 +107,7 @@ saves synced across devices, which needs a small server.
   validated component, per principle 12 as revised 2026-11-24.
 - The long-horizon value has a derivation. The prototype can still run its
   existing rollout planner and collect the data for real-learner validation.
-  [Research note](theory/41-learned-unit-value-resolution.md)
+  [Research note](theory/archive/41-learned-unit-value-resolution.md)
 - One wording fix: decisions.md says g uses "the time until the topic's next
   review". The simulator used the **full interval assigned at the last
   review**, not the countdown. The prototype should do the same; a countdown

@@ -1003,7 +1003,7 @@ recorded.
 
     Each family is certified over its whole support: by enumeration
     (`tools/certify.py`), or by proof over cells
-    ([`proofs/`](proofs/README.md), `tools/prove.py`) where the support is
+    (`proofs/`, `tools/prove.py`) where the support is
     too large to enumerate.
 
 83. **Θ contains every sampled problem** (§7.18 rule 12; note 15 §7.2).
@@ -1050,7 +1050,7 @@ recorded.
     to 9 and b 24 to 60, and `other_rectangle` A 6 to 72.
 
     Those two supports are too large to enumerate and are certified by
-    proof ([`proofs/`](proofs/README.md)). A generated (not released)
+    proof (`proofs/`). A generated (not released)
     bank problem of a widened family is drawn again from the new draw.
 
     The wider draws reached three solver gaps, fixed at their causes:
@@ -1102,7 +1102,7 @@ failed the translation. Each finding was fixed at its cause.
       proof names its step types and any witnesses; the replays must
       reach exactly those types; a pair the proof does not bound must
       have the same least e in every replay of a cell; every bound is at
-      least 0.5 ([`proofs/README.md`](proofs/README.md)).
+      least 0.5 (`proofs/README.md`).
     - *L-1 (tables narrower than claimed).* The tables were widened to
       the claims: 14,121 tuples, all accepted by the productions.
     - *L-2 (rounding).* e is floored to six places.

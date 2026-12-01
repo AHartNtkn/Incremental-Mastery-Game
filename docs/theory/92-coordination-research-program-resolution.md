@@ -10,7 +10,7 @@ inefficient, and correcting it failure by failure will never settle "a
 design that we should actually believe in". The design is to be settled
 by research: every decision or ambiguity a well-defined question can clear
 up goes to the outside researchers as an open-problem note, built by
-[`research-asks.md`](../research-asks.md) A1–A9, and the answers are
+`research-asks.md` A1–A9, and the answers are
 applied by their outcome tables.
 
 This note is not a design. It is the index of the program: the decisions
@@ -363,7 +363,7 @@ recurrence of defect kinds), and their inputs are measurement M5.
   0.02 per other thread's change) divide by changes that could almost
   never receive a defect, so they say nothing about who makes fewer
   defects (independent review of this section,
-  [review 1](../reviews/theory/92-coordination-research-program-review-1.md),
+  review 1,
   F2). Measurement M6 (§2.4) attributes each defect by the authorship of
   the hunk its fix changed.
   M6 (at 54b354a6) assigns each defect by blame, at the fix's parent, of the lines the fix changed.
@@ -392,13 +392,13 @@ as its unknown.
 | Decision | Inputs | Ask | Status |
 |---|---|---|---|
 | C1 when a review stops | I1, I3, M1, M3 | none (separated) | Status quo stands: re-review until clean is best at the measured point (§4.2) |
-| C2 what gets reviewed | C1, M9 | none (separated for theory, A2 exit for content) | [Note 96](96-review-detection-resolution.md): full review stays; review 4 passed: one reviewer separated against for theory; two independent reviewers per theory round, decided 2026-11-30 (Anthony adopted); content waits on its d |
-| C2b reviewer focus (Anthony, 03:19) | M9, M10′ | none (project property) | [Note 97](97-reviewer-focus-resolution.md): not separated; the record cannot decide it (power 0.13–0.24), and a seeded test (≈2,800 reads) does not repay on any sourced horizon, so GG stands |
+| C2 what gets reviewed | C1, M9 | none (separated for theory, A2 exit for content) | Note 96: full review stays; review 4 passed: one reviewer separated against for theory; two independent reviewers per theory round, decided 2026-11-30 (Anthony adopted); content waits on its d |
+| C2b reviewer focus (Anthony, 03:19) | M9, M10′ | none (project property) | Note 97: not separated; the record cannot decide it (power 0.13–0.24), and a seeded test (≈2,800 reads) does not repay on any sourced horizon, so GG stands |
 | C3 construction against inspection | M5, M8 | none (the unknowns are this project's own costs) | Applied to M8 in [note 94](94-fixes-and-construction-resolution.md) §2: Decided 2026-11-30 "Recurring defect kinds stay with review; no new automated guard on the remaining work" (note 94 §2, Anthony approved); reopened on recurrence, a cheaper construction, or new subjects |
 | C4 who may change a tool | M4, M6 | — (quality term open) | Adopted by Anthony 2026-11-30 ("Any thread may change a tool (note 92 C4)"); M1's quality claim withdrawn after review 1 F2; M6 finds other threads' changes no more defective on the record; reopened if `m6.py` on later history shows them worse |
 | C5 what one thread holds | C4, M4 | — | After C4 |
-| C6 how a long stage runs | I1, I2 | none (separated) | Decided by [note 93](93-long-stage-runs-resolution.md); R1 and R2 on main (review 21, 3e1b8a42); grade 4's certify wrap pending |
+| C6 how a long stage runs | I1, I2 | none (separated) | Decided by note 93; R1 and R2 on main (review 21, 3e1b8a42); grade 4's certify wrap pending |
 | C7 what a change must carry | C1, M3 | — | After C1 |
 | C8 where an open question goes | — | — | Decided 2026-11-30 |
 | C9 how a fix is made | M5, M7 | none (the unknowns are this project's own process) | M7 measured ([note 94](94-fixes-and-construction-resolution.md) §1): content F0 stands; theory not separated after M7b and M9 exhausted the record, so F0 stands (no-decision) |
-| C10 why a theory note takes so many rounds (Anthony, 2026-11-30 13:30) | I3, M9, M13 | — | Model (`92-measurements/rounds.py`) predicts 19.7 rounds at the measured point with two reviewers, against note 98's 19; M13 measured: defect fixes breed most later findings (0.95–1.4 children per defect fixed); [note 103](103-rounds-per-note-resolution.md): answering side claims by deletion not separated, status quo stands, its deciding rate measured from the record (M15); defect-fix method measured going forward (M14); side and defect fixes committed apart so M15 can attribute; passed reviews 13 and 14 |
+| C10 why a theory note takes so many rounds (Anthony, 2026-11-30 13:30) | I3, M9, M13 | — | Model (`92-measurements/rounds.py`) predicts 19.7 rounds at the measured point with two reviewers, against note 98's 19; M13 measured: defect fixes breed most later findings (0.95–1.4 children per defect fixed); note 103: answering side claims by deletion not separated, status quo stands, its deciding rate measured from the record (M15); defect-fix method measured going forward (M14); side and defect fixes committed apart so M15 can attribute; passed reviews 13 and 14 |

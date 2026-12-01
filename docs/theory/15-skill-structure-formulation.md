@@ -8,7 +8,7 @@ without judging plain-language descriptions? What theorems or conjectures
 would settle the best process for building and extending the DAG?
 
 The self-contained research ask is
-[16-open-problem-skill-structure.md](16-open-problem-skill-structure.md).
+[archive/16-open-problem-skill-structure.md](archive/16-open-problem-skill-structure.md).
 This note is the reasoning behind it, and what it already means for us.
 
 Tags, as in [01](01-formulation.md): **[Lit]** established in the cited
@@ -268,7 +268,7 @@ addition (the learning gate is made explicit) and one change of viewpoint
   (implicit repetition).
 - **Learning gate.** A lesson that introduces component u succeeds with
   probability ρ_u ∏_{v∈G(u)} R_v, where G(u) is u's gate set (a strictly
-  positive gate, as [08](08-realistic-laws-resolution.md) requires).
+  positive gate, as [08](archive/08-realistic-laws-resolution.md) requires).
 - **Breakdown.** The tuple 𝔅 = (U, K, G, memory parameters). The words used
   to describe the components play no role in any criterion below.
 
@@ -604,7 +604,7 @@ fallbacks.
   a proof that a proposer which can only name concepts cannot recover the
   atoms, while one asked about pairs of problems can.
 - **S8. Trace atoms are behavioural atoms** (added with the §7 revision;
-  answered in [note 18](18-skill-atoms-and-granularity.md)). Anchored Boolean factorizations of transfer are unique
+  answered in [note 18](archive/18-skill-atoms-and-granularity.md)). Anchored Boolean factorizations of transfer are unique
   and recoverable in polynomial time; production-system learners with local
   updates satisfy the bridge; and no domain-only criterion (MDL included)
   can certify that a solver's step types are the learner's units.

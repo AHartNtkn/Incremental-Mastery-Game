@@ -1,5 +1,5 @@
 // How many items a review poses: the value-of-information rule of
-// docs/theory/42-pass-rules-resolution.md Q3, on the engine's model.
+// docs/theory/archive/42-pass-rules-resolution.md Q3, on the engine's model.
 //
 // The review buys information for a scheduling decision. Here the decision
 // is the reviewed node's next maintenance policy, chosen from the families

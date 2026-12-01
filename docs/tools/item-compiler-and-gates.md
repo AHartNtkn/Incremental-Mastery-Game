@@ -3,10 +3,10 @@
 2026-11-26. Builder: the thread "Build the item compiler and gates
 stages" (`procedure/owners.json`, tools `item-compiler` and `gates`).
 Written by the procedure of
-[`workflow-correction.md`](../workflow-correction.md); each section is one
+`workflow-correction.md`; each section is one
 of its steps. Governing: note 56 §§4–6, note 66 §6 item 1, note 15 §7.16
 rules 4–6 and 8–11, §7.18 rules 7–14, brainstorm 08 §§2–5 as amended,
-[`audit-workflow-tools.md`](../audit-workflow-tools.md) T1 and T2.
+`audit-workflow-tools.md` T1 and T2.
 
 ## 1. Defect (W1)
 
@@ -69,7 +69,7 @@ measured on the same run, see the stage report):
 
 ## 9. Review 1 and what changed
 
-[Review 1](../reviews/tools/item-compiler-and-gates-review-1.md) failed
+Review 1 failed
 both tools. Under the decision "Compiled items lay out their givens on the
 family's carriers and run on one catalog":
 
@@ -288,7 +288,7 @@ By the reviewer `owners.json` names, from a clean export.
 
 ## 8. Grade later
 
-A row in [`reviews/workflow-changes.md`](../reviews/workflow-changes.md)
+A row in `reviews/workflow-changes.md`
 once both subjects' items have gone through the stages.
 
 ## Items posed together (G14, 2026-12-01)

@@ -2,15 +2,15 @@
 
 **Status:** resolution (Claude, 2026-11-26), written by the builder of the
 `dag-builder` and `durations` tools (`procedure/owners.json`; T3 and T4 of
-[`audit-workflow-tools.md`](../audit-workflow-tools.md) §4) under
-[`workflow-correction.md`](../workflow-correction.md) steps 1–4. It settles
+`audit-workflow-tools.md` §4) under
+`workflow-correction.md` steps 1–4. It settles
 what §§7.13–7.15 of [note 15](15-skill-structure-formulation.md) and
-[note 44](44-standard-durations-resolution.md) leave to the builder, so that
+[note 44](archive/44-standard-durations-resolution.md) leave to the builder, so that
 `procedure/dag.py` and `procedure/durations.py` implement written rules
 rather than choices made in code. Carried into `decisions.md` ("The DAG and
 the standard durations are built by shared stages (note 67)").
 
-> **Amended by [note 115](115-staleness-without-byte-checks-resolution.md)** (decision 2026-12-01 "No byte-for-byte checks"). C12's fresh-start declaration names a commit that holds the previous `dag.json`, not its sha256: it covers that graph while git reports it unchanged since the commit by its parsed value (`procedure/dag.py`).
+> **Amended by note 115** (decision 2026-12-01 "No byte-for-byte checks"). C12's fresh-start declaration names a commit that holds the previous `dag.json`, not its sha256: it covers that graph while git reports it unchanged since the commit by its parsed value (`procedure/dag.py`).
 
 ## 1. Defect (W1)
 
@@ -79,12 +79,12 @@ item 1 forbids it.
 ## 2. Governing text
 
 - Nodes, gates and edges: note 15 §7.13 items 1–5, §7.14 items 1–4, §7.15
-  items 1–5, 7, 9–13; [note 35](35-containment-gate-resolution.md) L1–L3;
-  [note 37](37-certifying-route-sets-resolution.md) (route sets).
-- Base: [note 43](43-declaring-the-base-resolution.md) (B = G,
+  items 1–5, 7, 9–13; [note 35](archive/35-containment-gate-resolution.md) L1–L3;
+  [note 37](archive/37-certifying-route-sets-resolution.md) (route sets).
+- Base: [note 43](archive/43-declaring-the-base-resolution.md) (B = G,
   `construct.base_of`).
 - Durations: note 44; the lesson and review protocols of
-  [note 42](42-pass-rules-resolution.md) Q2–Q3; game README choices 9, 10
+  [note 42](archive/42-pass-rules-resolution.md) Q2–Q3; game README choices 9, 10
   and 12.
 - Write paths: [note 66](66-tools-as-the-only-write-path-resolution.md);
   [note 56](56-correct-by-construction-resolution.md).

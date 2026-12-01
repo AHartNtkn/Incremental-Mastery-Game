@@ -32,8 +32,7 @@ and only two of them are things you can be right or wrong about:
 The key modelling move (section 2): represent skill overlap as **shared
 components**, not as weighted edges between topics. Math Academy's
 encompassing graph then falls out as a *projection* of the component model,
-and most of the 11 unpublished functions listed in
-[`mastery-engine-sourcing.md`](../mastery-engine-sourcing.md) stop being
+and most of the unpublished functions of Math Academy's engine stop being
 functions anyone has to invent (section 4).
 
 ## 1. Literature map
@@ -436,10 +435,10 @@ Anthony's call, and the principle should be updated to say which.
 
 ## 7. Sent out for external research
 
-[`02-open-problem-index-coverage.md`](02-open-problem-index-coverage.md)
+[`archive/02-open-problem-index-coverage.md`](archive/02-open-problem-index-coverage.md)
 states T1 (as Conjecture A) and T2/T3 (as Conjecture B) as one
 self-contained open problem.
 
 For this discrete-time review model, the universal T1 and T2/T3 conjectures
 have counterexamples. The proofs and the attainable replication benchmark
-are in the [resolution](03-index-coverage-resolution.md).
+are in the [resolution](archive/03-index-coverage-resolution.md).

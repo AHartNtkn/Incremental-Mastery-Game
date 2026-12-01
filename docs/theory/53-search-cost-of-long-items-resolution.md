@@ -1,7 +1,7 @@
 # The search cost of long items
 
 2026-11-26. Claude's research. Procedure only: no subject content. Derived
-from [note 37](37-certifying-route-sets-resolution.md) (certifying route
+from [note 37](archive/37-certifying-route-sets-resolution.md) (certifying route
 sets), applied to interfaces whose moves read only their own inputs. It
 answers the question the Book I restart raised: whole-task items whose
 worked solutions run to tens or hundreds of commits must have their

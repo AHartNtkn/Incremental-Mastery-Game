@@ -2,7 +2,7 @@
 
 2026-11-26. Draft, in progress. How the Book I families become hands-on
 items. The governing text is note 15 §7.18 and the
-[resolution of problem 38](../../docs/theory/38-hands-on-task-resolution.md),
+[resolution of problem 38](../../docs/theory/archive/38-hands-on-task-resolution.md),
 with [note 69](../../docs/theory/69-compiled-offers-and-wrong-acts-resolution.md)
 (offers from legal bindings; pick and drop laws as predicates). The step types'
 candidates are `procedure/translation_types.json`, written by the types stage

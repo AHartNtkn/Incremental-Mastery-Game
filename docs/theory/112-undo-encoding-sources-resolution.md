@@ -14,9 +14,9 @@ item 2 says. 110 4e item 2 stays open. Governs: note 110 4e (the declared
 range it needs).
 
 **Round 2 re-derives §§2 to 5 whole** (note 103 R2, method (b)),
-answering round 1 ([review
-1](../reviews/theory/112-undo-encoding-sources-review-1.md), reader A;
-[review 2](../reviews/theory/112-undo-encoding-sources-review-2.md),
+answering round 1 (review
+1, reader A;
+review 2,
 reader B). Kumar 2020 is reported whole and read as bearing on 68 §5's
 quantity (A B1, B E1). Corbett and Anderson 2001 and Waalkens, Aleven
 and Taatgen 2013 are added (A B2, B3), with O'Hara and Payne 1998 and
@@ -36,8 +36,8 @@ or a minimax over a declared range". [Note 68](68-lesson-refusal-bound-resolutio
 and the comparison rerun on it.
 
 **Round 3 patches the named text** (note 103 R2, method (a)), answering
-round 2 ([review 3](../reviews/theory/112-undo-encoding-sources-review-3.md),
-reader A; [review 4](../reviews/theory/112-undo-encoding-sources-review-4.md),
+round 2 (review 3,
+reader A; review 4,
 reader B):
 - Corbett and Anderson and Waalkens et al. are reclassed by §1's own
   test: the first varies the correction of errors (68 §5's quantity, as
@@ -55,8 +55,8 @@ reader B):
   say what each study bears on (A E4).
 
 **Round 4 re-derives §5 whole** (note 103 R2, method (b)), answering
-round 3 ([review 5](../reviews/theory/112-undo-encoding-sources-review-5.md),
-reader A; [review 6](../reviews/theory/112-undo-encoding-sources-review-6.md),
+round 3 (review 5,
+reader A; review 6,
 reader B):
 - §5 ranks by 110 4d's criterion, minimax regret lexicographic in
   (g, h), not by domination: a per-state range that keeps L− or Lc gives
@@ -72,8 +72,8 @@ reader B):
   citation fix, in a commit of their own (A E1; note 103 R3).
 
 **Round 5 patches the named text** (note 103 R2, method (a)), answering
-round 4 ([review 7](../reviews/theory/112-undo-encoding-sources-review-7.md),
-reader A; [review 8](../reviews/theory/112-undo-encoding-sources-review-8.md),
+round 4 (review 7,
+reader A; review 8,
 reader B), both editorial:
 - §5 counts the lesson switch of §3 as a second term of b, with its
   condition: a retaken lesson can draw another item of the family (no
@@ -84,8 +84,8 @@ reader B), both editorial:
 - The CogSci row's year is a citation fix, in a commit of its own (A E2).
 
 **Round 6 re-derives §5 whole** (note 103 R2, method (b)), answering
-round 5 ([review 9](../reviews/theory/112-undo-encoding-sources-review-9.md),
-reader A, pass; [review 10](../reviews/theory/112-undo-encoding-sources-review-10.md),
+round 5 (review 9,
+reader A, pass; review 10,
 reader B):
 - The practice item sets no lesson verdict: the verdict is the scored
   items' majority (note 42 Q2 step 3; the decision 2026-11-24 that

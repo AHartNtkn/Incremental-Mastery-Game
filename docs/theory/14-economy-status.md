@@ -1,10 +1,10 @@
 # Where the economy theory stands (after 11–13)
 
 Summary written 2026-11-24 for whoever picks this up next, in the style of
-[09](09-status-after-three-rounds.md). [11](11-open-problem-economy-pacing.md)
+[09](09-status-after-three-rounds.md). [11](archive/11-open-problem-economy-pacing.md)
 is the question; the researchers' answers are
-[12](12-economy-pacing-resolution.md) (Q1–Q3) and
-[13](13-performance-currencies-harvest.md) (expanded Q1, Q4, Q5). This note
+[12](archive/12-economy-pacing-resolution.md) (Q1–Q3) and
+[13](archive/13-performance-currencies-harvest.md) (expanded Q1, Q4, Q5). This note
 says what they settled, what we checked, and what it means for the game.
 
 ## The headline
