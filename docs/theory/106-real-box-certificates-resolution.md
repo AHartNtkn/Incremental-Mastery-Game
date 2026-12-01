@@ -931,6 +931,12 @@ Round 11 rederives from A1 (method (b); note 103 R2, round 10 patched). It answe
 - **The box errs in both directions, and the fix is stated as moving its fault** (19 B2). The box-fix decision fixed the reject direction at the declared parameter edges. Its slacks open the admit direction: `param_bounds` holds 5e-10 outside every declared parameter edge, and `stated_bounds` and the 1/5 ratio stop widen every bound by `FLOAT` beyond the rounding error (row `box_slack`). Which direction a sound box may err in is left to the split decision and `float_bound`, which both name both directions.
 - **The edge measurements are the note's own script** (20 E1). `docs/theory/106-measurements/edges.py` measures both directions; review 17's check no longer runs at this commit, since it splits the note on round 9's heading.
 
+**Round 11's side fixes** (note 103 R3; committed apart from the defect fixes):
+- row `code_trace` says `pt` rounds given points to 9 places and `Trace.tool` constructed points to 12, and row `code_solve` names the 12-place rounding of a free point (19 E1);
+- §12.3 item 4 says why the next method is (a) (20 E2);
+- row `grade4_rank` is a model row with its quote, not a constraint: it is evidence that a written proof can escape, not a limit on the form (20 E3);
+- 19 E2 (the "A look that finds a wrong template …" disposition) and 19 E3 (the order of §12.1's code-fault point) were done in the defect commit, inside the search rerun and B2's rewrite that replaced those texts.
+
 ### 12.1 Decision record (A1)
 
 **Decided:** the certificate form by which P §7.18 rule 12 (`procedure/P.md`) certifies the parameter support of a sampled family whose declared parameters are real ranges.
@@ -1028,7 +1034,7 @@ The conflict lies inside adopted texts, including inside note 56 (§3 against P2
 **`float_bound` (constraint): restated with a scope, not a count.**
 - **The certified path** is every computation a §6 obligation reads from θ:
   - the solver (row `code_solve`, `tools/solve.py`);
-  - the trace (row `code_trace`, `tools/trace.py`: `pt` rounds given points to 9 places, `tool` rounds constructed points to 12);
+  - the trace (row `code_trace`, `tools/trace.py`: `pt` rounds given points to 9 places, `Trace.tool` rounds constructed points to 12);
   - the productions and the box (row `code_productions`, `productions.py`);
   - translate's evidence and places (row `code_translate`, `tools/translate.py`, with the count in `tools/bindings.py`: m and a, which rule 8 and note 91 rule 5 read).
 - **What lies on it** is not listed here. Rounds 7 and 8 typed counts, and round 9 typed classes; each list was found to say more than its source computes. No file the setup reads pins the interpreter or the platform library, so no row sources an error bound for any computation on the path.
@@ -1064,7 +1070,7 @@ The conflict lies inside adopted texts, including inside note 56 (§3 against P2
    - **Book I's bound.** If (F) is adopted, Book I's bound needs its own source. Grade 4's LIMIT is not a precedent. Its route is a measurement: the cost per cell of each form over the path in rows `code_*`, and the time the build may spend on the translate stage, which no decision states.
 2. **`float_bound`.** It gets its own construction from A1. Its first artefact is the script-made inventory of the path. It lands in `productions.py`, `tools/solve.py`, `tools/trace.py`, `tools/translate.py` and `tools/bindings.py`, together with every consumer of `same_place`. It may stop at A4 without an ask, and it bears on every option except O0. Its candidate sources are a pinned interpreter and library with stated bounds, or a correctly rounded library (row `decimal_precedent`).
 3. **The split decision.** Its subjects are code faults in both directions (the box's slacks and margins among them) against P(θ) failing, the order of re-selection and restriction, "mandatory" (by step 3), and a family no candidate covers (§12.1). It is taken before component 1 lands.
-4. **This note** resumes at A1 once items 1 and 2 are settled, under method (a) by note 103 R2's alternation. Its landing waits on item 3.
+4. **This note** resumes at A1 once items 1 and 2 are settled, under method (a): round 11 is (b), and note 103 R2 alternates. Its landing waits on item 3.
 
 **O0's standing (note 111 "What runs").** O0 is what runs. It fails no constraint row: each kept family's support is outstanding, and check.py names it. Its standing against the other options is not derived while A2 is open. Whether O1, O1′ or O13 certifies any family turns on `float_bound` for all three. For O1 it also turns on a cost that row `interval_cost` measured on part of the path only.
 

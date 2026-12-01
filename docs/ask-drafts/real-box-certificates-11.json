@@ -202,13 +202,13 @@
     {
      "name": "code_solve",
      "kind": "model",
-     "value": "the solver: the given figure computed from θ (rotations, snaps, free points), the first computation on the certified path",
+     "value": "the solver: the given figure computed from θ (rotations, snaps, free points), the first computation on the certified path; a free point's coordinates are rounded to 12 places",
      "source": "content/euclid-book1/procedure/tools/solve.py"
     },
     {
      "name": "code_trace",
      "kind": "model",
-     "value": "the trace: pt rounds a given point's coordinates to 9 places, and a constructed point's to 12, before any production reads them",
+     "value": "the trace: pt rounds a given point's coordinates to 9 places, and Trace.tool rounds a constructed point's to 12, before any production reads them",
      "source": "content/euclid-book1/procedure/tools/trace.py"
     },
     {
@@ -303,7 +303,7 @@
     },
     {
      "name": "grade4_rank",
-     "kind": "constraint",
+     "kind": "model",
      "quote": "Review 1 found the stated 2/3 refuted by instances of Θ, the stated values unargued (replays are a sample, rule 12), and a refused run that a rerun with the same inputs would pass as kept.",
      "source": "2026-11-30. Grade 4's rank stage states proof families' least in proofs/rank, never stamps a refused family, and certify declares the tools it runs"
     },
