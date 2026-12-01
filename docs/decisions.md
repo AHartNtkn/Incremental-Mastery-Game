@@ -4090,3 +4090,15 @@ Note 68 §4 item 1's two halves are struck with a pointer to 110 4d. The decisio
 **Governs:** procedure/resume.py; grade 4 certify and rank stages
 
 **Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`, `content/grade4/procedure/pipeline.json`
+
+## 2026-12-01. G3: an oracle that forwards to another oracle is not a call
+
+**Who:** Claude (thread: Build the item compiler and gates stages), on the grade 4 gates run of 2026-12-01
+
+**What.** G3's static test of the sources ignores a module's oracle defined as forwarding to another oracle on the same state (a line 'oracle: (s) => ….oracle?.(s) ?? []'). Every other call of an oracle outside engine/enumerate.ts and engine/gates.ts still fails G3. gates.test.ts plants the forward (passes), a forward with a different argument, a call after a forward on the same line, and a call under another key (all fail).
+
+**Why.** G3 implements 'only search and the gates may call an oracle' (gates.ts, G3; brainstorm 08 §4 G3: no automation). The merged catalog of compiled items (compile.ts mergeCatalogs) defines each unit's oracle as a dispatch to the item's own module; that definition runs only when search or a gate calls the merged oracle, so it is the oracle, not a caller. Measured: G3 failed all 287 grade 4 items on that one line (gates report 2026-12-01), and no play path calls it. What it cannot enforce: a forward is recognised by its text on one line; a forward written another way still fails, which errs toward refusing.
+
+**Governs:** interfaces/src/engine/gates.ts (G3)
+
+**Licenses:** `interfaces/src/engine/gates.ts`, `interfaces/src/engine/gates.test.ts`

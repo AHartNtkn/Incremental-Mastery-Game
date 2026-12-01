@@ -85,6 +85,13 @@ describe("gates catch planted violations", () => {
     expect(g2("const sp = { mode: tr.types[rule].mode, other: ctx.mode };")).toBe(false);
     expect(g2("type G = { mode?: \"drag\" | \"entry\" };")).toBe(true);
   });
+  it("G3: an oracle defined as forwarding to another oracle is not a call; any other call still is", () => {
+    const g3 = (src: string) => g3NoAutomation(catalog, [item], { "engine/compile.ts": src }).pass;
+    expect(g3("    return {\n      oracle: (s) => of(s, unit)?.oracle?.(s) ?? [],\n    };")).toBe(true);
+    expect(g3("      oracle: (s) => of(s, unit)?.oracle?.(s) ?? [], offers: () => mod.oracle?.(t),")).toBe(false);
+    expect(g3("      oracle: (s) => of(s, unit)?.oracle?.(t) ?? [],")).toBe(false);
+    expect(g3("      offers: (s) => of(s, unit)?.oracle?.(s) ?? [],")).toBe(false);
+  });
   it("G3: a view that calls an oracle", () => {
     expect(g3NoAutomation(catalog, [item], { "ui/view.tsx": "const xs = mod.oracle?.(s);" }).pass).toBe(false);
   });

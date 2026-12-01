@@ -139,8 +139,12 @@ export function g3NoAutomation<S>(cat: Catalog<S>, items: Item<S>[], sources: Re
     }
   }
   // Only search and the gates may call an oracle; everything else, kit and skills included, may not.
+  // A module's oracle defined as forwarding to another oracle on the same state (a merged catalog's
+  // dispatch to the item's own module) is that oracle, not a caller: it runs only when search or a
+  // gate calls it (decision 2026-12-01 "G3: an oracle that forwards to another oracle is not a call").
+  const forward = /^\s*oracle\s*:\s*\(\s*(\w+)\s*\)\s*=>[^\n]*\.oracle\?*\.?\(\s*\1\s*\)\s*(\?\?\s*\[\])?\s*,?\s*$/gm;
   for (const [path, src] of Object.entries(sources))
-    if (/\.oracle\s*\(|\.oracle\?\.\(|oracle\?\.\(|\boracle\(/.test(src) && !/engine\/(enumerate|gates)\.ts$/.test(path)) f.push(`${path}: calls an oracle`);
+    if (/\.oracle\s*\(|\.oracle\?\.\(|oracle\?\.\(|\boracle\(/.test(src.replace(forward, "")) && !/engine\/(enumerate|gates)\.ts$/.test(path)) f.push(`${path}: calls an oracle`);
   const guideSrc = Object.entries(sources).find(([p]) => p.endsWith("engine/guide.ts"))?.[1] ?? "";
   if (/\.apply\(|from "\.\/session"/.test(guideSrc)) f.push("engine/guide.ts can reach apply or the session");
   return ok("G3 no automation", f);
