@@ -13,8 +13,8 @@ Pipelines (✓ current, ✱ stale, ○ not run, · no tool):
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/pipeline-review-42.md).
-- `ask-builder`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/ask-builder-review-5.md): ['procedure/ask.py', 'procedure/check_ask.py', 'procedure/tests/test_ask.py'].
+- `pipeline`: built; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/pipeline-review-43.md).
+- `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `theory-notes`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/theory-notes-review-2.md): ['procedure/note.py', 'procedure/tests/test_note.py'].
 - `decisions`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/decisions-review-3.md): ['procedure/decide.py', 'procedure/tests/test_decide.py'].
 - `procedure-p`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/procedure-p-review-14.md): ['procedure/check.py', 'procedure/construct.py', 'procedure/guard.py'].
