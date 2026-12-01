@@ -4102,3 +4102,22 @@ Note 68 §4 item 1's two halves are struck with a pointer to 110 4d. The decisio
 **Governs:** interfaces/src/engine/gates.ts (G3)
 
 **Licenses:** `interfaces/src/engine/gates.ts`, `interfaces/src/engine/gates.test.ts`
+
+## 2026-12-01. Note 114 round 3: start-up environment, loader data reads, traces as provenance
+
+**Who:** Claude (research, note 114), on theory reviews 3-4 and pipeline review 29
+
+**What.** Note 114 round 3 amends the note 114 rule:
+- The trace records the start-up environment: the interpreter, and every `PYTHON*`, `LANG`, `LANGUAGE` and `LC_*` variable except the per-unit bytecode cache.
+- A read whose immediate caller is importlib is dropped only when it is a module the import system loaded, or compiled bytecode. Data read through a loader (`pkgutil.get_data`) is traced.
+- Stats of folders above the checkout are not recorded.
+- `verify.py --full` does not compare a pipeline's `traces/` files, which are provenance like the ledger.
+
+**Why.** Round 2 failed:
+- Theory review 4 F1 reproduced a unit kept across `PYTHONOPTIMIZE`. Grade 4's `teacher.py` asserts, and its text reads use the locale's encoding.
+- Theory reviews 3 B1 and 4 F2 reproduced a unit kept across a change to `pkgutil.get_data` data.
+- Pipeline review 29 F4 showed that a clean rebuild cannot reproduce the traces: it runs outside the pipeline, and traces held folders above the checkout. The records stay compared.
+
+**Governs:** procedure/resume.py; procedure/verify.py --full
+
+**Licenses:** `procedure/resume.py`, `procedure/verify.py`, `procedure/tests/test_pipeline.py`

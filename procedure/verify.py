@@ -567,7 +567,11 @@ def reproduce(subject, upto, root=ROOT):
             if st.get("reproducible", True):
                 a = hashes(expand(base_t, st["outputs"], t), t)
                 b = hashes(expand(base, st["outputs"], root), root)
-                out[st["id"]] = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+                # a unit's trace (procedure/resume.py trace_path: <base>/traces/...) is provenance, like the
+                # ledger: the rebuild recomputes every unit outside the pipeline and writes none, so the
+                # traces are not compared; the records they name are (pipeline review 29 F4)
+                tr = rel(base, root) + "/traces/"
+                out[st["id"]] = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k) and not k.startswith(tr))
             if st["id"] == upto:
                 break
     return out

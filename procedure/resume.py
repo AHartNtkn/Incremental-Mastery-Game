@@ -258,6 +258,18 @@ def resolve(name, path):
     return rel(o) if o else None
 
 
+STARTUP_SKIP = ("PYTHONPYCACHEPREFIX",)   # set fresh for every unit by compute; it changes no result
+
+
+def startup():
+    """The environment the interpreter reads before any step runs (note 114 review 4 F1): every PYTHON*
+    variable (-O, UTF-8 mode, hash seed, warnings, ...), LANG, LANGUAGE and LC_* (the default text
+    encoding), with the interpreter itself. A variable added, removed or changed differs here."""
+    keys = sorted(k for k in os.environ if (k.startswith(("PYTHON", "LC_")) or k in ("LANG", "LANGUAGE"))
+                  and k not in STARTUP_SKIP)
+    return {"executable": sys.executable, "env": {k: sha(os.environ[k].encode()) for k in keys}}
+
+
 def env_value(k):
     v = os.environ.get(k)
     return None if v is None else sha(v.encode())
@@ -309,7 +321,8 @@ def kept(out, fn, *args):
 
 def holds(tr, unit):
     """Every item of the trace recomputed from the files as they are now equals the recorded one."""
-    if tr.get("unit") != unit or tr.get("python") != sys.version or tr.get("format") != _format():
+    if tr.get("unit") != unit or tr.get("python") != sys.version or tr.get("format") != _format() \
+            or tr.get("startup") != startup():
         return False
     docs, pos, full = tr.get("docs", True), tr.get("pos", True), tr.get("full", True)
     for p, rec in tr.get("code", {}).items():
@@ -382,8 +395,10 @@ class Watch:
             self.tls.busy = False
 
     def from_import(self):
-        """The import system's own read (a source, a directory cache): its immediate caller is importlib.
-        A module's top-level code read under an import is the module's, and is traced (review 28 F1)."""
+        """A read whose immediate caller is importlib. A module's top-level code read under an import is the
+        module's and is not one (review 28 F1). A file read this way is sorted at the end: a module the
+        import system loaded is covered by *code* and *imports*; anything else, such as a loader's
+        get_data of a data file (pkgutil.get_data), is a data read (note 114 reviews 3 B1 and 4 F2)."""
         return sys._getframe(2).f_code.co_filename.startswith("<frozen importlib")
 
     def audit(self, event, args):
@@ -395,8 +410,8 @@ class Watch:
                 p, mode, flags = (list(args) + [None, None])[:3]
                 write_only = (mode is not None and "r" not in mode and "+" not in mode) or \
                     (mode is None and isinstance(flags, int) and flags & os.O_ACCMODE == os.O_WRONLY)
-                if isinstance(p, (str, bytes, os.PathLike)) and not write_only and not self.from_import():
-                    self.put("o", os.path.abspath(os.fsdecode(p)))
+                if isinstance(p, (str, bytes, os.PathLike)) and not write_only:
+                    self.put("m" if self.from_import() else "o", os.path.abspath(os.fsdecode(p)))
             elif event in ("os.listdir", "os.scandir"):
                 p = args[0] if args else None
                 if isinstance(p, int):
@@ -486,7 +501,7 @@ class Watch:
 def trace(events, unit, started, log=None):
     """The unit's trace from its watch log, or (None, why) when it may not be kept."""
     code, files, dirs, stats, env, imports, untraced = {}, {}, {}, {}, set(), {}, []
-    ran_std = set()
+    ran_std, loaded = set(), set()
     for e in events:
         t = e[0]
         if t == "c":
@@ -503,12 +518,15 @@ def trace(events, unit, started, log=None):
                     ran_std.add((f, e[3]))
             else:
                 files[f] = None
+        elif t == "m":
+            loaded.add(e[1])
         elif t in ("o", "l", "s"):
             p = e[1]
             if not p:
                 untraced.append("a path given relative to a directory descriptor")
-            elif p == log or p == "/dev/null" or stdlib(p):
-                pass
+            elif p == log or p == "/dev/null" or stdlib(p) or (t == "s" and e[2] == "dir" and
+                                                                 (str(ROOT) + os.sep).startswith(p.rstrip(os.sep) + os.sep)):
+                pass                             # an ancestor of the checkout is a directory wherever it lives
             elif t == "s":
                 if stats.setdefault(p, e[2]) != e[2]:
                     untraced.append(f"{p} changed kind while the unit ran")
@@ -520,6 +538,14 @@ def trace(events, unit, started, log=None):
             imports.setdefault(e[1], e[2])
         elif t == "x":
             untraced.append(e[1])
+    # a file the import system read is a module's code (traced by *code*), its cached bytecode, or a module
+    # it loaded (traced by *imports*); any other is data read through a loader, and is a file read
+    modules = {os.path.abspath(o) for m in list(sys.modules.values())
+               for o in [getattr(getattr(m, "__spec__", None), "origin", None)] if isinstance(o, str)}
+    for p in loaded:
+        if p in code or p in modules or p.endswith(".pyc") or stdlib(p) or p == log:     # .pyc: compiled from code
+            continue
+        files[p] = None
     if untraced:
         return None, f"it cannot be watched: {sorted(set(untraced))[:3]}"
     srcs = {f: pathlib.Path(f).read_text(errors="replace") for f in code}
@@ -528,7 +554,8 @@ def trace(events, unit, started, log=None):
     pos = any(tok in s for s in srcs.values() for tok in POS_TOKENS) \
         or any(any(m in f for m in POS_STDLIB) for f, _ in ran_std)
     full = any(tok in s for s in srcs.values() for tok in CODE_TOKENS)
-    out = {"rule": RULE, "unit": unit, "python": sys.version, "format": _format(), "docs": docs, "pos": pos,
+    out = {"rule": RULE, "unit": unit, "python": sys.version, "format": _format(), "startup": startup(),
+           "docs": docs, "pos": pos,
            "full": full,
            "code": {}, "files": {}, "read_dirs": {}, "dirs": {}, "stats": {}, "env": {}, "imports": {}}
     for f, lines in sorted(code.items()):

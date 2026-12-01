@@ -730,6 +730,32 @@ class PipelineTest(unittest.TestCase):
         self.run_traced()
         self.assertEqual(self.computed(), ["0", "1", "2"])
 
+    def test_the_interpreters_start_up_settings_are_part_of_the_unit(self):
+        """note 114 review 4 F1: -O drops asserts, a locale changes the default encoding."""
+        self.traced()
+        self.run_traced(PYTHONOPTIMIZE="1")
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.run_traced(PYTHONOPTIMIZE="1")
+        self.assertEqual(self.computed(), [])
+        self.run_traced(PYTHONOPTIMIZE="1", LC_ALL="C")
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+
+    def test_package_data_read_through_a_loader_is_part_of_the_unit(self):
+        """note 114 review 4 F2: pkgutil.get_data reads through importlib's FileLoader.get_data."""
+        self.traced()
+        (self.base / "tools" / "pkg").mkdir()
+        (self.base / "tools" / "pkg" / "__init__.py").write_text("")
+        (self.base / "tools" / "pkg" / "d.txt").write_text("1")
+        self.edit("tools/make.py", "'k': os.environ.get('TOY_K')}",
+                  "'k': os.environ.get('TOY_K'), 'd': __import__('pkgutil').get_data('pkg', 'd.txt').decode()}")
+        self.run_traced()
+        self.computed()
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+        (self.base / "tools" / "pkg" / "d.txt").write_text("2")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+
     def test_a_unit_that_raises_fails_the_run_and_writes_nothing(self):
         self.traced()
         self.edit("tools/lib.py", "return i + K", "raise ValueError('no')")

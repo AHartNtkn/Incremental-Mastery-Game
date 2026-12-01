@@ -1,6 +1,6 @@
 # 114. Keeping a unit's result while what it used is unchanged
 
-**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; round 1 failed (theory reviews 1 and 2, pipeline review 28), fixed in round 2; awaiting review round 2. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; the Python version; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 and 2 failed (theory reviews 1 to 4, pipeline reviews 28 and 29), fixed in round 3; awaiting review round 3. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; the Python version; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-12-01. Claude's research. Procedure only. From Anthony's question
 of 2026-12-01 03:21 UTC: "Was the full five-hour recheck actually
@@ -65,22 +65,40 @@ identical (the DAG thread's comparison, 2026-12-01 03:22).
   but the trace is a separate file and the record holds only the result.
 
 **Soundness first.** Theorem 1 (§3) holds for T and T′ under its stated
-hypotheses (H1–H3). Their residuals are §5's, each one a read outside
-the model. S's residual is a changed undeclared file. T and T′ trace
-every file the unit opens, declared or not, so they have no such
-residual. Every input a stage declares is a file, so S keeps no stale
-unit that T′ recomputes unless the cause is one of §5's reads. §5's
-reads also escape S whenever the file involved is not declared, and S's
-digest covers no clock, no working directory and no environment.
+hypotheses (H1–H4). Their residuals are §5's: the items outside the
+model or the trace. S's residual is a changed undeclared file. T and T′
+trace every file the unit opens, declared or not, so they have no such
+residual. The claim the choice needs: T′ keeps no stale unit that S
+recomputes, unless the cause is one of §5's items. S recomputes only
+when a declared file changes, and T′ traces every file a step opens
+together with the start-up environment. So a declared file the unit
+used is in T′'s trace, and T′ recomputes too. Two of §5's items escape
+T′ but not S, because S hashes their file as a declared input:
+- a change to `resume.py`'s watching code;
+- a change to a declared file that the unit reads only by a route §5
+  names (a C library's own open, for example).
+
+The converse fails. S keeps a stale unit whenever an undeclared file it
+read changes, and T′ recomputes it. S's digest also covers no working
+directory and no environment.
 
 **Then the least recomputation.**
 - T′ against S. When a declared file changes, T′ recomputes only the
   units whose trace holds that file or the code that ran. S recomputes
   all of them.
-- T′ recomputes more than S in one case: a unit R2 writes untraced (it
-  starts a process, uses a socket or the whole environment, or is a
-  refusal). T′ recomputes such a unit on every run, while S keeps it
-  until a declared file changes.
+- T′ recomputes more than S in one case: a unit R2 writes untraced
+  while S would have kept it. That happens when the unit:
+  - starts a process (exec, spawn, `fork_exec`);
+  - uses a socket;
+  - calls `ctypes.dlopen`;
+  - reads the whole environment;
+  - uses a path relative to a directory descriptor;
+  - sees a path's kind change between two stats;
+  - or when a traced undeclared file's ctime moves during the run.
+
+  T′ recomputes such a unit on every run, while S keeps it until a
+  declared file changes. A refusal is no difference: note 93's rank
+  stage also wrote refusals unstamped.
 - No grade 4 unit is untraced, so on the stored work T′ never recomputes
   more than S.
 - T′ against T. A unit recomputed with an unchanged result leaves T′'s
@@ -125,10 +143,13 @@ The **trace** of a run records the following:
   - When a module that ran reads code objects (a `__code__`, `co_`,
     `gi_code`, `__wrapped__`, `dis.` or `getsource` token), no body is
     removed.
-- *files*: each file opened for reading, including during a module's
-  import, and its content hash. A directory all of whose files were read
-  is recorded as one hash of them by name. The import system's own
-  reads of sources are covered by *code* and *imports*.
+- *files*: each file opened for reading, and its content hash. That
+  includes files read during a module's import and data read through a
+  loader (`pkgutil.get_data`). A directory all of whose files were read
+  is recorded as one hash of them by name. The only reads left out are
+  the import system's reads of the modules it loads (their sources,
+  compiled bytecode and extension files), which *code* and *imports*
+  cover.
 - *dirs*, *stats*, *env* and *imports*:
   - each directory listed and its listing;
   - each path stat'ed and the kind it had (file, directory, missing);
@@ -141,6 +162,10 @@ The **trace** of a run records the following:
   - the Python version, which stands for the standard library;
   - any other code outside the repository by file content;
   - the unit's module, function, arguments and working directory;
+  - the start-up environment: the interpreter, and every `PYTHON*`,
+    `LANG`, `LANGUAGE` and `LC_*` variable the interpreter reads before
+    any step runs (optimisation and asserts, UTF-8 mode, the hash seed,
+    the locale's default text encoding);
   - the hash of the helper's own serialisation code;
   - the hash of the record the run wrote.
 
@@ -153,14 +178,19 @@ The **trace** of a run records the following:
   by a route §4's scans miss. That route would need a token the scan
   looks for, or a standard-library function it lists.
 
-**Theorem 1.** Assume H1–H3. Let a unit's run produce record r and trace
+- **H4.** The system's locale data and the shared libraries an
+  extension module links are unchanged (§5).
+
+**Theorem 1.** Assume H1–H4. Let a unit's run produce record r and trace
 T. Suppose the code, files, environment, working directory and arguments
 change, and every item of T still has its recorded value. Then the
 unit's run on the new state executes the same steps and produces r.
 
-*Proof.* The two interpreters start equal. They are the same Python, and
-they get the same arguments, working directory and environment for
-every variable a step reads. By induction on steps, the two runs are in
+*Proof.* The two interpreters start equal. They are the same Python and
+the same executable. Their start-up environment is equal, and with H4
+it fixes the interpreter's configuration: flags, default encodings, hash
+seed and warnings. They get the same arguments, working directory and
+environment for every variable a step reads. By induction on steps, the two runs are in
 equal states before step k. Step k executes code that ran in the old
 run: a function body recorded in T, or top-level code covered by a
 skeleton recorded in T.
@@ -230,9 +260,11 @@ each unit through `procedure/resume.py`.
     Linux default).
   - It watches the run from the first instruction:
     - `sys.monitoring` reports each code object's first start;
-    - audit hooks report opens (write-only opens and the import
-      system's own reads excluded), listings, imports, process starts
-      and sockets;
+    - audit hooks report opens (write-only opens excluded; a read whose
+      immediate caller is importlib is dropped at the end only when it is
+      of a module the import system loaded, or compiled bytecode), the
+      listings made outside importlib, imports, process starts and
+      sockets;
     - wrappers report `os.stat` and `os.lstat` with the kind found,
       `os.environ` reads, and `_posixsubprocess.fork_exec`, which
       multiprocessing's spawn and forkserver use.
@@ -272,6 +304,11 @@ each unit through `procedure/resume.py`.
   model. `verify.py --full`, a clean rebuild, shows a unit that is not a
   function of its inputs. The grade 4 certificates are reproducible
   (39bff8c9).
+- **Start-up state outside the environment (H4).** The interpreter's
+  configuration also depends on two things the trace does not hash: the
+  system's locale data files, and the shared libraries an extension
+  module links, which the dynamic linker loads with no audit event. The
+  executable's path and the Python version are recorded.
 - **Reads the hooks do not see (H2).** These include:
   - a C extension that reads a file without Python's `open`;
   - `getenv` called from C;
@@ -302,6 +339,9 @@ each unit through `procedure/resume.py`.
     written untraced.
   - Their traces are declared outputs of the same stages
     (`traces/certificates/*.json`, `traces/ranks/*.json`).
+  - `verify.py --full` treats the traces as provenance, like the ledger.
+    Its clean rebuild runs outside the pipeline and writes no traces, so
+    it compares the records and not the traces.
   - `tools/prove.py` still recomputes its 10 proof families on every run,
     as before (it never used R2).
 - **Measured on the stored work** (grade 4, 2026-12-01). The
@@ -364,3 +404,21 @@ Editorial items are also applied:
 - hypotheses H1–H3;
 - the scan wording;
 - the module's own code no longer marking its first def as run.
+
+## 8. Round 2
+
+Round 2 failed on pipeline review 29 and theory reviews 3 and 4. Each
+blocking finding was reproduced and is closed in round 3:
+
+| Finding | Closed by |
+|---|---|
+| `verify --full` cannot rebuild the traces | review 29 F4: traces are provenance, not compared; folders above the checkout are no longer recorded |
+| Interpreter start-up configuration untraced | review 4 F1: the start-up environment and the executable are in the trace (H4 for what is not) |
+| `pkgutil.get_data` reads dropped | review 3 B1, review 4 F2: only the import system's reads of the modules it loaded are dropped |
+| §2's comparison stated backwards | review 3 E1, review 4 F3: restated as "T′ keeps no stale unit that S recomputes" |
+
+Editorial items are also applied:
+- §2's list of untraced cases, with refusals noted as no difference
+  (review 4 E1);
+- §5 is now "outside the model or the trace" (review 3 E2);
+- the libraries an extension module links are under H4 (review 3 E3).
