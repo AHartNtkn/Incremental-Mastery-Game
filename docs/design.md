@@ -691,13 +691,6 @@ the authority)
    meet A8's completion, leave-one-out and incentive rules, and does Rule S
    already meet his pricing words?
 
-[Note 118](theory/118-prices-in-what-has-been-bought-resolution.md) works
-on all three: item 1 is derived (nothing closes the gap: it is real study,
-§4); item 3 derives Rule S′, prices in the count of coin upgrades bought
-town-wide, with the per-building split open (§3); item 2 is narrowed to
-p = b·ρ^h with h counting purchases study has not caught up with, and its
-residue is asked (§2.5).
-
 Each goes to [`research-candidates.md`](research-candidates.md) and, where a
 well-defined question can settle it, to a theory note for the researchers.
 The question registry ([`questions.md`](questions.md)) records each with
