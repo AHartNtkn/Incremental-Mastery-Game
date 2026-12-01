@@ -15,7 +15,7 @@ def decide(tool, path, **inp):
 class ProtectTest(unittest.TestCase):
     def test_derived_and_records_are_refused(self):
         for p in ("content/grade4/procedure/split.json", "content/euclid-book1/procedure/bank/cop1889_8.json",
-                  "procedure/kernel.json", "content/grade4/procedure/ledger.json", "docs/ask-drafts/x.json",
+                  "content/grade4/procedure/ledger.json", "docs/ask-drafts/x.json",
                   "docs/theory/999-open-problem-x.md", "content/grade4/dag.json"):
             self.assertEqual(decide("Edit" if "999" not in p else "Write", p), "deny", p)
 

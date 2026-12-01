@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Decisions: the one writer of docs/decisions.md entries and of the banners they put on what they
-supersede (sweep item T6; CLAUDE.md "Repo conventions"; rule 13's blessings cite these headings; W7).
+supersede (sweep item T6; CLAUDE.md "Repo conventions"; rule 13's licences cite these headings; W7).
 
     python3 procedure/decide.py add --title '<what was decided>' --who '<who decided, and on what>' \\
         --what '<Markdown>' | --what-file <file.md>   --why '<Markdown>' | --why-file <file.md> \\
@@ -8,15 +8,15 @@ supersede (sweep item T6; CLAUDE.md "Repo conventions"; rule 13's blessings cite
 
 `add` writes one entry at the end of docs/decisions.md in one heading format,
 "## YYYY-MM-DD. <title>", with **Who:**, **What.**, **Why.**, and optionally **Governs:** and
-**Supersedes:**, and **Licenses:** (the kernel files the entry licenses: `pipeline.py bless --because`
-with this heading is refused for a file the line does not name). For each superseded target it puts a banner under the named heading (or under the
+**Supersedes:**, and **Licenses:** (the kernel files the entry licenses: a commit that changes a kernel
+file adds such an entry, or cites one with 'Licensed-by: <heading>' in its message; note 115 R7). For each superseded target it puts a banner under the named heading (or under the
 file's title when no heading is named) that points back to the entry, in the same run, so the old
 text and the new one are never both live. It refuses a title already used, a target that does not
 exist, and a heading the target does not have.
 
 The author writes the judgments (what, why); the tool writes the form. The edit guard refuses adding,
 changing or removing a decisions.md heading any other way; procedure/verify.py reports a Supersedes
-target without its banner. Existing headings stay as they are: blessings cite them.
+target without its banner. Existing headings stay as they are: licences cite them.
 """
 import argparse, datetime, os, pathlib, re, sys
 
@@ -96,7 +96,7 @@ def add(title, who, what, why, governs=None, supersedes=(), date=None, decisions
     for t in supersedes:
         place_banner(t, heading, date, decisions)
     print(f"docs/decisions.md: added '## {heading}'" + (f"; banners in {list(supersedes)}" if supersedes else ""))
-    print(f"cite it as: --because '{heading}'")
+    print(f"cite it in a later commit message as: Licensed-by: {heading}")
     return heading
 
 

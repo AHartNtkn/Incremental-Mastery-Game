@@ -24,12 +24,11 @@ class GitGateTest(unittest.TestCase):
         shutil.copy(PROC / "hooks" / "git_gate.py", t / "procedure" / "hooks" / "git_gate.py")
         shutil.copytree(PROC / "githooks", t / "procedure" / "githooks")
         (t / "docs" / "theory").mkdir(parents=True)
-        (t / "docs" / "decisions.md").write_text("# Decisions\n\n## 2026-01-01. Old rule\n\n**Licenses:** `procedure/*.py`\n")
-        (t / "procedure" / "kernel.json").write_text(json.dumps({"classes": {"procedure": ["procedure/*.py"]}, "files": {}}))
+        (t / "docs" / "decisions.md").write_text("# Decisions\n\n## 2026-01-01. Old rule\n\n**Licenses:** `procedure/*.py`, `procedure/kernel.json`\n")
+        (t / "procedure" / "kernel.json").write_text(json.dumps({"classes": {"procedure": ["procedure/*.py"]}}))
         sh(t, "git", "init", "-q", "-b", "main")
         sh(t, "git", *ID, "commit", "-q", "--allow-empty", "--no-verify", "-m", "0")
-        for f in ("procedure/verify.py", "procedure/pipeline.py"):
-            sh(t, sys.executable, "procedure/pipeline.py", "bless", f, "--because", "2026-01-01. Old rule")
+        sh(t, sys.executable, "procedure/verify.py")                  # any procedure tool installs the hooks
         sh(t, "git", "add", "-A")
         sh(t, "git", *ID, "commit", "-q", "-m", "1")
         self.assertEqual(sh(t, "git", "config", "core.hooksPath").stdout.strip(), "procedure/githooks")
@@ -47,7 +46,12 @@ class GitGateTest(unittest.TestCase):
         sh(self.t, "git", "checkout", "--", "procedure/pipeline.py")      # working tree clean again
         r = sh(self.t, "git", *ID, "commit", "-q", "-m", "sneak", ok=False)
         self.assertNotEqual(r.returncode, 0)
-        self.assertIn("changed since it was blessed", r.stderr)
+        self.assertIn("changed with no licence", r.stderr)
+
+    def test_a_licensed_kernel_change_passes(self):
+        self.weaken()
+        sh(self.t, "git", "add", "-A")
+        sh(self.t, "git", *ID, "commit", "-q", "-m", "strengthen", "-m", "Licensed-by: 2026-01-01. Old rule")
 
     def test_a_clean_commit_passes(self):
         (self.t / "docs" / "note.md").write_text("x")

@@ -223,14 +223,62 @@ def parsed(path, docs, pos, full=False):
 SETTLED_NS = 2_000_000_000    # a file whose change time is older than this is cached by its stat
 
 
+_OWNERS = {}
+
+
+def _owner(r):
+    """The installed distribution that owns the real path r, by the installer's own record: the
+    *.dist-info folders of the site folder r is in, named '<name>-<version>.dist-info', and the first
+    component of each path their RECORD lists. None for a file in no site folder or owned by none."""
+    parts = r.split(os.sep)
+    i = next((k for k in range(len(parts) - 1, -1, -1) if parts[k] in ("site-packages", "dist-packages")), None)
+    if i is None or i + 1 >= len(parts):
+        return None
+    site = os.sep.join(parts[:i + 1])
+    if site not in _OWNERS:
+        top = {}
+        try:
+            infos = [e for e in os.listdir(site) if e.endswith(".dist-info")]
+        except OSError:
+            infos = []
+        for e in infos:
+            name, _, version = e[:-len(".dist-info")].partition("-")
+            try:
+                with open(os.path.join(site, e, "RECORD"), encoding="utf-8") as f:
+                    for line in f:
+                        first = line.split(",", 1)[0].split("/", 1)[0]
+                        if first and not first.startswith(".."):
+                            top.setdefault(first, (name, version))
+            except OSError:
+                continue
+        _OWNERS[site] = top
+    return _OWNERS[site].get(parts[i + 1])
+
+
 def outside(p):
-    """A file outside the repository as [size, mtime_ns], or None if it is missing (note 115 R2): the
-    container image fixes both, and an edit or a reinstall moves them."""
+    """What a file outside the repository is held by, or None if it is missing (note 115 R2; theory review
+    2 of note 115, F1). Installed files carry clamped times (a wheel's 1980, a build's fixed date), so no
+    stat survives an upgrade that keeps a file's size. Instead:
+      - a file an installed distribution owns: that distribution's name and version, which the installer
+        changes on any upgrade or reinstall of another version;
+      - a file of the interpreter's own installation (the standard library, the executable, libpython):
+        the interpreter's build (sys.version), which a rebuilt or upgraded Python changes;
+      - any other file: its full stat (size, mtime, ctime, inode), which holds only in this container;
+        a fresh container recomputes, which costs time, never a wrong result.
+    An edit in place of an installed file that keeps its version is H5 (note 115 §5)."""
     try:
         s = os.stat(p)
     except OSError:
         return None
-    return [s.st_size, s.st_mtime_ns]
+    r = os.path.realpath(p)
+    own = _owner(r)
+    if own is not None:
+        return ["dist", own[0], own[1]]
+    lib = {os.path.realpath(sysconfig.get_paths()[k]) for k in ("stdlib", "platstdlib")}
+    if (r in {os.path.realpath(x) for x in interpreter()} or any(r.startswith(d + os.sep) for d in lib)) \
+            and "-packages" + os.sep not in r:
+        return ["python", sys.version]
+    return ["stat", s.st_size, s.st_mtime_ns, s.st_ctime_ns, s.st_ino]
 
 
 def own_kind(e):
@@ -800,6 +848,10 @@ def syscalls(calls, cwd, work, outs=frozenset()):
         if name == "fcntl" and args.split(",")[1].strip().split(")")[0] not in FCNTL_OK \
                 or name == "ioctl" and args.split(",")[1].strip().split(")")[0] not in IOCTL_OK:
             got["untraced"].append(f"a {name} {args.split(',')[1].strip()}")
+        elif name == "lseek" and ("SEEK_HOLE" in args or "SEEK_DATA" in args):
+            # its answer is the file's allocation, which git's record and the file's form do not hold (note 114
+            # review 25 B1, reachable on a committed file under note 115 R2): such a unit is not traced
+            got["untraced"].append(f"an lseek by allocation ({'SEEK_HOLE' if 'SEEK_HOLE' in args else 'SEEK_DATA'})")
         elif not ok and name not in ("lseek", "ioctl", "fcntl") and any(cls(d) in ("file", "out") for d in ds):
             got["untraced"].append(f"a failed {name} call")    # a write's ENOSPC, a read's EIO: outside state
         elif any(cls(d) not in DESC_CALLS[name] for d in ds) or name == "fstat" and not ds:

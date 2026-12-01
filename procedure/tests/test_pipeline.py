@@ -40,10 +40,8 @@ class PipelineTest(unittest.TestCase):
         (t / "docs" / "decisions.md").write_text("# Decisions\n\n## 2026-01-01. Old rule\n\n"
                                                  "**Licenses:** `procedure/*.py`, `content/*/procedure/pipeline.json`\n")
         (t / "procedure" / "kernel.json").write_text(json.dumps(
-            {"classes": {"procedure": ["procedure/*.py"], "subject": ["content/*/procedure/pipeline.json"]}, "files": {}}))
+            {"classes": {"procedure": ["procedure/*.py"], "subject": ["content/*/procedure/pipeline.json"]}}))
         sh(t, "git", "init", "-q"); sh(t, "git", "-c", "user.email=a@b", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "0")
-        for f in ("procedure/verify.py", "procedure/pipeline.py", "procedure/resume.py", "content/toy/procedure/pipeline.json"):
-            sh(t, sys.executable, "procedure/pipeline.py", "bless", f, "--because", "2026-01-01. Old rule")
         sh(t, "git", "add", "-A"); sh(t, "git", "-c", "user.email=a@b", "-c", "user.name=t", "commit", "-q", "-m", "1")
 
     def tearDown(self):
@@ -120,33 +118,75 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
         self.assertIn("stale", r.stdout)
 
-    def test_kernel_edit_needs_a_new_decision(self):
+    def licence(self, message=""):
+        m = self.t / "msg"
+        m.write_text(message)
+        return sh(self.t, sys.executable, "procedure/verify.py", "--license", str(m), ok=False)
+
+    def test_flagged_and_filtered_paths_count_as_changed(self):
+        """note 115 H3 (theory review 2, F2): git answers from the index for a flagged path, and compares a
+        filtered path's cleaned form, so such a path counts as changed."""
+        code = ("import sys; sys.path.insert(0, 'procedure'); import verify as V; "
+                "print(sorted(V.differs(V.head(), ['content/toy/procedure/src.txt'])))")
+        self.assertEqual(sh(self.t, sys.executable, "-c", code).stdout.strip(), "[]")
+        for flag in ("--skip-worktree", "--assume-unchanged"):
+            sh(self.t, "git", "update-index", flag, "content/toy/procedure/src.txt")
+            self.assertIn("src.txt", sh(self.t, sys.executable, "-c", code).stdout)
+            sh(self.t, "git", "update-index", flag.replace("--", "--no-"), "content/toy/procedure/src.txt")
+        (self.t / ".gitattributes").write_text("*.txt filter=x\n")
+        self.assertIn("src.txt", sh(self.t, sys.executable, "-c", code).stdout)
+
+    def test_outside_files_are_held_by_their_owner(self):
+        """note 115 R2 (theory review 2, F1): installed files carry clamped times, so they are held by
+        the distribution that owns them or the interpreter's build, and anything else by its full stat."""
+        import importlib.metadata as md, json as j, pytest as pt
+        sys.path.insert(0, str(self.t / "procedure"))
+        import resume
+        self.assertEqual(resume.outside(pt.__file__), ["dist", "pytest", md.version("pytest")])
+        self.assertEqual(resume.outside(j.__file__), ["python", sys.version])
+        f = self.t / "outside.txt"
+        f.write_text("a")
+        self.assertEqual(resume.outside(str(f))[0], "stat")
+        self.assertIsNone(resume.outside(str(self.t / "missing")))
+
+    def test_kernel_edit_needs_a_licence(self):
+        """note 115 R7: the commit that changes a kernel file licenses it; nothing is stamped."""
         p = self.t / "procedure" / "pipeline.py"
-        p.write_text(p.read_text() + "\n# a comment is no change (note 115 R5: by syntax tree)\n")
-        self.assertEqual(self.verify().returncode, 0)
+        p.write_text(p.read_text() + "\n# a comment is no change (note 115 R2: by syntax tree)\n")
+        self.assertEqual(self.licence().returncode, 0)
         p.write_text(p.read_text() + "\nWEAKENED = True\n")
-        self.assertEqual(self.verify().returncode, 1)
+        r = self.licence()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("procedure/pipeline.py (procedure) changed with no licence", r.stdout)
+        self.assertIn("Licensed-by:", r.stdout)                 # the refusal names the way to the right step
+        self.assertEqual(self.verify().returncode, 0)           # an uncommitted edit is not an error by itself
         with open(self.t / "docs" / "decisions.md", "a") as f:
             f.write("\n## 2026-01-02. Unrelated rule\n\n**Licenses:** `procedure/verify.py`\n")
-        sh(self.t, "git", "add", "-A"); sh(self.t, "git", "-c", "user.email=a@b", "-c", "user.name=t", "commit", "-q", "-m", "2")
+        self.git_commit()
         p.write_text(p.read_text() + "\nWEAKENED_AGAIN = True\n")
-        r = sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "procedure/pipeline.py",
-               "--because", "2026-01-02. Unrelated rule", ok=False)
-        self.assertIn("needs a decisions.md", r.stderr)
-        # a Licenses line added to an existing entry in this commit does not license the change
+        self.assertEqual(self.licence("x\n\nLicensed-by: 2026-01-02. Unrelated rule\n").returncode, 1)
+        # a Licenses line added to an existing entry in this change does not license it
         d = self.t / "docs" / "decisions.md"
         d.write_text(d.read_text().replace("`procedure/verify.py`", "`procedure/verify.py`, `procedure/pipeline.py`"))
-        r = sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "procedure/pipeline.py",
-               "--because", "2026-01-02. Unrelated rule", ok=False)
-        self.assertIn("needs a decisions.md", r.stderr)
+        self.assertEqual(self.licence("x\n\nLicensed-by: 2026-01-02. Unrelated rule\n").returncode, 1)
         d.write_text(d.read_text().replace("`procedure/verify.py`, `procedure/pipeline.py`", "`procedure/verify.py`"))
-        # note 87 R3: an existing entry that already licenses the file may bless a change carrying out its text
-        sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "procedure/pipeline.py", "--because", "2026-01-01. Old rule")
-        self.assertEqual(self.verify("--commit").returncode, 0)
-        with open(self.t / "docs" / "decisions.md", "a") as f:
+        # note 87 R3: an existing entry that already licenses the file may be cited
+        self.assertEqual(self.licence("x\n\nLicensed-by: 2026-01-01. Old rule\n").returncode, 0)
+        self.assertEqual(self.licence("x\n\nLicensed-by: '2026-01-01. Old rule'\n").returncode, 0)
+        # an entry added in this change that names the file licenses it without a citation
+        with open(d, "a") as f:
             f.write("\n## 2026-02-02. Why the pipeline changed\n\n**Licenses:** `procedure/pipeline.py`\n")
-        sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "procedure/pipeline.py", "--because", "2026-02-02. Why the pipeline changed")
-        self.assertEqual(self.verify("--commit").returncode, 0)
+        self.assertEqual(self.licence().returncode, 0)
+
+    def test_kernel_list_change_needs_a_licence(self):
+        k = self.t / "procedure" / "kernel.json"
+        spec = json.loads(k.read_text())
+        spec["classes"]["subject"].append("game/pipeline.json")
+        k.write_text(json.dumps(spec))
+        self.assertIn("procedure/kernel.json", self.licence().stdout)
+        with open(self.t / "docs" / "decisions.md", "a") as f:
+            f.write("\n## 2026-02-02. Game pipeline is kernel\n\n**Licenses:** `procedure/kernel.json`\n")
+        self.assertEqual(self.licence().returncode, 0)
 
     def test_review_binds_to_outputs(self):
         """note 115 R5: a review records the commit it was made at; it covers the outputs while git reports
@@ -160,7 +200,7 @@ class PipelineTest(unittest.TestCase):
         self.assertNotIn("rev:", self.verify().stdout)
         (self.base / "src.txt").write_text("5\n")
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
-        self.assertIn("outputs changed since the pass", self.verify().stdout)
+        self.assertIn("changed since, for the next review to read", self.verify().stdout)
 
     @staticmethod
     def form(verdict, findings="", handed=""):
@@ -325,7 +365,7 @@ class PipelineTest(unittest.TestCase):
         rec = json.loads((t / "procedure" / "tool-reviews.json").read_text())["maker"]
         self.assertEqual(rec["files"], {"content/toy/procedure/tools/make.py": None})
         p.write_text(p.read_text() + "n += 1\n")
-        self.assertIn("files changed since the pass", self.verify().stdout)
+        self.assertIn("changed since, for the next review to read", self.verify().stdout)
 
     def test_status_block_is_generated(self):
         # note 87 R6: the generated status lives in docs/status.md, not in CLAUDE.md
@@ -339,18 +379,6 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("✓ make", (self.t / "docs" / "status.md").read_text())
         # note 115 R6: nothing compares the stored block with a fresh one
         self.assertNotIn("docs/status.md", self.verify().stdout)
-    def test_classify_needs_a_new_decision(self):
-        r = sh(self.t, sys.executable, "procedure/pipeline.py", "classify", "subject", "game/pipeline.json",
-               "--because", "2026-01-01. Old rule", ok=False)
-        self.assertIn("added in this commit", r.stderr)
-        with open(self.t / "docs" / "decisions.md", "a") as f:
-            f.write("\n## 2026-02-02. Game pipeline is kernel\n")
-        sh(self.t, sys.executable, "procedure/pipeline.py", "classify", "subject", "game/pipeline.json",
-           "--because", "2026-02-02. Game pipeline is kernel")
-        k = json.loads((self.t / "procedure" / "kernel.json").read_text())
-        self.assertIn("game/pipeline.json", k["classes"]["subject"])
-        self.assertEqual(self.verify("--commit").returncode, 0)
-
     def test_coverage_warns_about_unclaimed_files(self):
         (self.t / "procedure" / "coverage.json").write_text(json.dumps({"roots": ["content/"], "documents": ["content/*/*.md"],
                                                                      "code": ["content/*/procedure/tools/*.py"], "chosen": ["content/*/procedure/*.txt"]}))
@@ -385,21 +413,19 @@ class PipelineTest(unittest.TestCase):
                "--file", "docs/rev.md", "--by", "B", ok=False)
         self.assertIn("builds the reviewed stages' tool", r.stderr)
 
-    def test_blessing_reasons(self):
+    def test_licence_reasons(self):
         p = self.t / "content" / "toy" / "procedure" / "pipeline.json"
-        r = sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "content/toy/procedure/pipeline.json",
-               "--because", "content/toy/procedure/pipeline.json", ok=False)
-        self.assertIn("governing file", r.stderr)
+        p.write_text(json.dumps({**json.loads(p.read_text()), "about": "x"}))
+        self.assertEqual(self.licence("x\n\nLicensed-by: content/toy/procedure/pipeline.json\n").returncode, 1)
         (self.t / "docs" / "reviews").mkdir()
         (self.t / "docs" / "reviews" / "r.md").write_text("ok")
-        p.write_text(p.read_text() + " ")
-        sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "content/toy/procedure/pipeline.json", "--because", "docs/reviews/r.md")
+        self.assertEqual(self.licence("x\n\nLicensed-by: docs/reviews/r.md\n").returncode, 0)   # subject: a governing file
+        q = self.t / "procedure" / "pipeline.py"
+        q.write_text(q.read_text() + "\nX = 1\n")
+        self.assertEqual(self.licence("x\n\nLicensed-by: docs/reviews/r.md\n").returncode, 1)  # procedure: an entry only
         with open(self.t / "docs" / "decisions.md", "a") as f:
             f.write("\n## 2026-03-03. x\n\n**Who:** x\n")
-        q = self.t / "procedure" / "pipeline.py"
-        q.write_text(q.read_text() + "\n# x\n")
-        r = sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "procedure/pipeline.py", "--because", "2026-03-03. x", ok=False)
-        self.assertIn("Licenses", r.stderr)
+        self.assertIn("procedure/pipeline.py", self.licence("x\n\nLicensed-by: docs/reviews/r.md\n").stdout)
 
     def test_a_stale_gate_refuses_the_commit(self):
         spec = json.loads((self.base / "pipeline.json").read_text())
@@ -407,7 +433,6 @@ class PipelineTest(unittest.TestCase):
         (self.base / "pipeline.json").write_text(json.dumps(spec))
         with open(self.t / "docs" / "decisions.md", "a") as f:
             f.write("\n## 2026-02-02. A gate\n\n**Licenses:** `content/*/procedure/pipeline.json`\n")
-        sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "content/toy/procedure/pipeline.json", "--because", "2026-02-02. A gate")
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "gate")
         self.assertEqual(self.verify("--commit").returncode, 0)
         (self.base / "src.txt").write_text("7\n")
@@ -962,22 +987,21 @@ class PipelineTest(unittest.TestCase):
         self.run_traced()
         self.assertEqual(self.computed(), ["0", "1", "2"])
 
-    def test_the_standard_library_and_the_interpreter_are_kept_by_size_and_time(self):
-        """note 114 review 8 H2, note 115 R2: nothing is covered by the Python version alone. A standard-library
+    def test_the_standard_library_and_the_interpreter_are_kept_by_their_owner(self):
+        """note 115 R2 (theory reviews 1 B1 and 2 F1): installed files carry clamped times, so a standard-library
         module (json, imported before the watch starts; sitecustomize where the image has one) and the
-        interpreter's binary are in the trace by size and modification time, and a different one recomputes."""
+        interpreter's binary are in the trace by the interpreter's build, and a different one recomputes."""
         import json as J, os
         self.traced()
         tp = self.base / "traces" / "out" / "0.json"
         tr = json.loads(tp.read_text())
-        st = os.stat(J.__file__)
-        self.assertEqual(tr["outside"][os.path.abspath(J.__file__)], [st.st_size, st.st_mtime_ns])
+        self.assertEqual(tr["outside"][os.path.abspath(J.__file__)], ["python", sys.version])
         self.assertIn(os.path.realpath(sys.executable), tr["startup"]["binary"])
         r = subprocess.run([sys.executable, "-c", "import sitecustomize; print(sitecustomize.__file__)"],
                            capture_output=True, text=True)
         if r.returncode == 0:
             self.assertIn(os.path.abspath(r.stdout.strip()), tr["outside"])
-        tr["outside"][os.path.abspath(J.__file__)] = [st.st_size, st.st_mtime_ns + 1]   # as if it were reinstalled
+        tr["outside"][os.path.abspath(J.__file__)] = ["python", sys.version + " (another build)"]   # as if rebuilt
         tp.write_text(json.dumps(tr))
         self.run_traced()
         self.assertEqual(self.computed(), ["0"])

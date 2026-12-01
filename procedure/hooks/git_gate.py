@@ -15,7 +15,10 @@ core.hooksPath to procedure/githooks). Pipeline review 1, F1-F2; ask-builder rev
                          (decision 2026-11-30 "The push gate runs the test suites; there is no CI").
     git_gate.py msg F    commit-msg: refuse a subject line longer than SUBJECT characters; the detail
                          goes in the body after a blank line (decision 2026-11-30 "Packages are installed,
-                         not tracked, and CI is split by cost": subjects averaged 316 characters).
+                         not tracked, and CI is split by cost": subjects averaged 316 characters). Then
+                         refuse a kernel change that no added decision and no 'Licensed-by:' line in the
+                         message licenses (note 115 R7); the push gate checks the same over the pushed
+                         commits' messages.
     git_gate.py sent     post-commit: on main, copy each research ask the commit added to
                          /mnt/project-files/theory/ (committing sends it, A8).
 
@@ -43,7 +46,7 @@ def git(*a, **kw):
     return subprocess.run(["git", *a], capture_output=True, text=True, **kw)
 
 
-def run_verifier(tree, verifier_rev, base, index=None, treeish=None):
+def run_verifier(tree, verifier_rev, base, index=None, treeish=None, args=("--commit",), message=None):
     """Run verify.py as it was at verifier_rev on the files in tree, comparing against base. The checkout
     (VERIFY_WORKTREE) and what tree exports from it (VERIFY_TREEISH: the pushed commit; unset, the index)
     let it judge a file a stage read before it was committed by its stat there (note 115 R4)."""
@@ -57,7 +60,9 @@ def run_verifier(tree, verifier_rev, base, index=None, treeish=None):
         env["VERIFY_TREEISH"] = treeish
     if index:
         env["GIT_INDEX_FILE"] = os.path.abspath(index)    # git may name it relative to the top (a cherry-pick does)
-    r = subprocess.run([sys.executable, "-", "--commit"], input=src.stdout, cwd=tree, env=env,
+    if message:
+        env["VERIFY_MESSAGE"] = os.path.abspath(message)   # the messages that license kernel changes (note 115 R7)
+    r = subprocess.run([sys.executable, "-", *args], input=src.stdout, cwd=tree, env=env,
                        capture_output=True, text=True)
     return r.returncode, (r.stdout + r.stderr)
 
@@ -66,7 +71,7 @@ def report(code, out, what):
     errs = [l for l in out.splitlines() if l.startswith("ERROR") or "Traceback" in l or l.startswith("verify:")]
     if code != 0:
         sys.stderr.write(f"{what} refused by procedure/verify.py (the verifier before this change):\n" + "\n".join(errs[-30:]) +
-                         "\nFix the inputs, rerun the stages, or bless the kernel change with its decision (CLAUDE.md rule 13).\n")
+                         "\nFix the inputs, rerun the stages, or license the kernel change with its decision (CLAUDE.md rule 13).\n")
     return code
 
 
@@ -258,7 +263,10 @@ def push_gate(lines):
             env = dict(os.environ, GIT_INDEX_FILE=str(idx))
             git("read-tree", local, env=env)
             git("checkout-index", "-a", "-f", f"--prefix={tree}/", env=env)
-            code, out = run_verifier(tree, base, base, str(idx), local)
+            msgs = pathlib.Path(t) / "messages"
+            msgs.write_text(git("log", "--format=%B", local if base == f"{local}^" else f"{base}..{local}",
+                                *(["-1"] if base == f"{local}^" else [])).stdout)
+            code, out = run_verifier(tree, base, base, str(idx), local, message=str(msgs))
             worst = max(worst, report(code, out, f"Push of {parts[2]} ({local[:8]})"))
             if code == 0 and needs_suites(tree, base, local):
                 key = code_key(tree, local)
@@ -295,11 +303,25 @@ def msg(path):
             break
         para.append(l.strip())
     subject = " ".join(para)
-    if len(subject) <= SUBJECT or subject.startswith(("Merge ", "Revert ")):
+    if len(subject) > SUBJECT and not subject.startswith(("Merge ", "Revert ")):
+        sys.stderr.write(f"Commit refused: the subject line is {len(subject)} characters; keep it to {SUBJECT}. Put the "
+                         f"detail in the body after a blank line:\n  git commit -m '<short subject>' -m '<detail>'\n")
+        return 1
+    return licence(path)
+
+
+def licence(path):
+    """commit-msg: a kernel file the commit changes is licensed by an entry it adds or by a 'Licensed-by:'
+    line in its message (note 115 R7), judged by HEAD's verifier on what is staged."""
+    if git("rev-parse", "--verify", "-q", "HEAD").returncode != 0:
         return 0
-    sys.stderr.write(f"Commit refused: the subject line is {len(subject)} characters; keep it to {SUBJECT}. Put the "
-                     f"detail in the body after a blank line:\n  git commit -m '<short subject>' -m '<detail>'\n")
-    return 1
+    with tempfile.TemporaryDirectory() as t:
+        r = git("checkout-index", "-a", "-f", f"--prefix={t}/")
+        if r.returncode != 0:
+            sys.stderr.write(r.stderr); return 1
+        code, out = run_verifier(pathlib.Path(t), "HEAD", "HEAD", os.environ.get("GIT_INDEX_FILE"),
+                                 args=("--license", os.path.abspath(path)))
+        return report(code, out, "Commit")
 
 
 def sent():

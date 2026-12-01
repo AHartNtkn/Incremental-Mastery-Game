@@ -9,8 +9,10 @@ what each read and wrote, and show where the work stands.
     python3 procedure/pipeline.py tools                      # each tool: status, builder, reviewer, review state
     python3 procedure/pipeline.py review-tool <tool> --verdict pass|fail --file <review> --by '<reviewer thread>'
     python3 procedure/pipeline.py status --write             # regenerate docs/status.md
-    python3 procedure/pipeline.py bless <path> --because '<decisions.md heading or file>'   [--remove]
-    python3 procedure/pipeline.py classify <class> <glob> --because '<decisions.md heading new in this commit>' [--remove]
+
+A kernel file (procedure/kernel.json lists them) is changed by editing it in a commit that licenses it:
+the commit adds a decisions.md entry naming it on its **Licenses:** line, or its message cites one with
+'Licensed-by: <heading>' (note 115 R7). Nothing is blessed or stamped; the commit-msg and push gates check.
 
 Pipelines: every content/<subject>/procedure/pipeline.json, and each folder named in
 procedure/pipelines.json (pipelines that are not a subject's: research certificates, the game). A
@@ -419,37 +421,6 @@ def review(subject, rid, verdict, file, by):
     refresh_block()
 
 
-def bless(path, because, remove=False):
-    k = V.kernel()
-    p = V.rel(ROOT / path)
-    if remove:
-        k["files"].pop(p, None)
-    else:
-        cls = next((c for c, fs in V.kernel_files(k).items() if p in fs), None)
-        if cls is None:
-            sys.exit(f"{p} is not a kernel file (procedure/kernel.json 'classes')")
-        if not V.resolves(because, path=p):
-            sys.exit(f"'{because}' is neither a '## ' heading of docs/decisions.md nor a governing file "
-                     f"(a review or a theory note, not {p} itself)")
-        dec = (ROOT / "docs" / "decisions.md").read_text()
-        fresh = because not in V.headings(V.git("show", "HEAD:docs/decisions.md"))
-        if because in V.headings(dec) and fresh and not V.licenses(because, p, dec):
-            sys.exit(f"'{because}' does not name {p} on its **Licenses:** line. The entry that licenses a kernel change "
-                     f"names the files it governs: python3 procedure/decide.py add ... --licenses {p}")
-        if cls == "procedure" and not fresh and not V.licenses(because, p, V.git("show", "HEAD:docs/decisions.md") or ""):
-            sys.exit(f"{p} is procedure: changing it changes what counts as correct, so it needs a decisions.md "
-                     f"entry added in this commit that names the rule it implements (CLAUDE.md rule 12), or, when the "
-                     f"change only carries out an existing entry's text, that entry with {p} on its **Licenses:** line "
-                     f"(note 87 R3). '{because}' is already in HEAD and does not license {p}")
-        # the commit the blessing was made at: an entry committed in BASE was made before BASE, so a blessing
-        # made now always differs from it, which is how verify sees the change was blessed (a time to the
-        # second did not, when two blessings fell in one second; decision "A blessing records the commit it
-        # was made at")
-        k["files"][p] = {"because": because, "class": cls, "blessed": now(), "at": (V.git("rev-parse", "HEAD") or "").strip()}
-    write_json(ROOT / V.KERNEL, k)
-    print(f"{p}: {'removed from' if remove else 'blessed in'} the kernel")
-
-
 def tools():
     """Each tool of procedure/owners.json: status, builder, reviewer, and whether its review is current."""
     for t in V.owners():
@@ -483,11 +454,6 @@ def review_tool(tid, verdict, file, by):
     files = V.tool_files(t)
     if not files:
         sys.exit(f"{tid} has no files yet; there is nothing to review")
-    head_k = json.loads(V.git("show", f"HEAD:{V.KERNEL}") or '{"files": {}}')["files"]
-    k = V.kernel()["files"]
-    unblessed = [f for f in V.moved_kernel([f for f in files if f in k]) if k.get(f) == head_k.get(f)]
-    if unblessed:
-        sys.exit(f"{tid}: {unblessed[:3]} changed since blessed; a verdict binds to blessed files")
     recs = V.tool_reviews()
     recs[tid] = {"verdict": verdict, "file": file, "by": by, "recorded": now(), **V.binding(files),
                  **({"looked": looked} if looked else {}), **({"look_warnings": lwarn} if lwarn else {})}
@@ -507,28 +473,6 @@ def refresh_block(force=False):
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(new)
         print(f"{V.STATUS}: regenerated")
-
-
-def classify(cls, pattern, because, remove=False):
-    """Add or remove a glob in a kernel class. Changing the classes changes what counts as correct, so
-    it needs a decisions.md heading added in this commit (verify --commit checks classes_because)."""
-    k = V.kernel()
-    if cls not in k["classes"]:
-        sys.exit(f"no kernel class {cls}; classes: {sorted(k['classes'])}")
-    if because in V.headings(V.git("show", "HEAD:docs/decisions.md")) or because not in V.headings((ROOT / "docs" / "decisions.md").read_text()):
-        sys.exit(f"'{because}' must be a '## ' heading of docs/decisions.md added in this commit")
-    globs = k["classes"][cls]
-    if remove:
-        if pattern not in globs:
-            sys.exit(f"{pattern} is not in class {cls}")
-        globs.remove(pattern)
-    elif pattern not in globs:
-        globs.append(pattern)
-    k["classes_because"] = because
-    write_json(ROOT / V.KERNEL, k)
-    new = [f for f in V.kernel_files(k)[cls] if f not in k["files"]]
-    print(f"class {cls}: {'removed' if remove else 'added'} {pattern}" +
-          (f"; now bless {new}" if new and not remove else ""))
 
 
 def preview(subject, family, out=None):
@@ -629,10 +573,6 @@ def main(argv):
     a.add_argument("--by", required=True, help="the reviewing thread; refused if it builds the reviewed stages' tool")
     a = sub.add_parser("preview"); a.add_argument("subject"); a.add_argument("family")
     a.add_argument("--out", help="folder for the images (default: a new temporary folder)")
-    a = sub.add_parser("bless"); a.add_argument("path"); a.add_argument("--because", default="")
-    a.add_argument("--remove", action="store_true")
-    a = sub.add_parser("classify"); a.add_argument("cls"); a.add_argument("pattern")
-    a.add_argument("--because", required=True); a.add_argument("--remove", action="store_true")
     o = ap.parse_args(argv)
     if o.cmd == "status":
         if o.write:
@@ -652,12 +592,6 @@ def main(argv):
         review(o.subject, o.review, o.verdict, o.file, o.by)
     elif o.cmd == "preview":
         preview(o.subject, o.family, o.out)
-    elif o.cmd == "bless":
-        if not o.remove and not o.because:
-            sys.exit("--because '<decisions.md heading or file>' is required")
-        bless(o.path, o.because, o.remove)
-    elif o.cmd == "classify":
-        classify(o.cls, o.pattern, o.because, o.remove)
 
 
 if __name__ == "__main__":

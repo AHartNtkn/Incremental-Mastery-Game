@@ -66,10 +66,15 @@ Every check above answers one of two questions.
   - only a file git reports changed is compared, and then by what affects
     results: code by the AST of what ran (old source from `git show B:path`),
     JSON by its parsed value; anything else is changed;
-  - a file outside the repository (the interpreter, the standard library,
-    system libraries) is identified by its stat (size and mtime), which
-    the container image fixes and which any reinstall or edit moves. The
-    Python version string identifies the interpreter;
+  - a file outside the repository is identified by who installed it, not
+    by its stat: installed files carry clamped times (a wheel's 1980, a
+    build's fixed date; theory review 2, F1), so an upgrade that keeps a
+    file's size keeps its stat too. A file a distribution owns is held by
+    that distribution's name and version (the installer's own record); a
+    file of the interpreter's installation (its executable, libpython, the
+    standard library) by the interpreter's build (`sys.version`); any other
+    file by its full stat (size, mtime, ctime, inode), which holds only in
+    the same container, so a new container recomputes it;
   - a file under the repository that differs from the commit when it is
     read (edited, untracked or ignored) has no record in git of the form
     that was read. It is judged by its stat (mtime, ctime, size, inode),
@@ -89,19 +94,41 @@ Every check above answers one of two questions.
 - **Q2. Is what is stored exactly what the tools would make?** (C2's
   record binding, C3's "hand-edited", C7, C9, C10, C11.) This guards
   against a hand edit or a tampered file. Within this repository the only
-  writers are the project's own sessions, which rule 13 (tools are the
-  only write path) and the edit guard already bind; checking afterwards,
-  byte for byte, that they obeyed is the security theater the decision
-  names, and the full rebuild is the waste it names (about five hours for
-  grade 4). These checks are removed, not replaced. Determinism stays a
-  hypothesis (note 114 H1), not something rebuilt to prove.
+  writers are the project's own sessions, bound by rule 13 (tools are the
+  only write path). The edit guard refuses a hand edit where it is made
+  only for the editor tools in a session started in the repository; a
+  shell write, or a session started elsewhere, gets past it (theory
+  review 2, F3). The byte comparison caught those afterwards, at the cost
+  of hashing every output at every check and of the full rebuild (about
+  five hours for grade 4). By W1 a failure that only a broken rule can
+  produce is a residual, not a reason for a standing check: none of the
+  writes it would catch has happened in ordinary use. These checks are
+  removed, not replaced, and the residual is stated in §5. Determinism
+  stays a hypothesis (note 114 H1), not something rebuilt to prove.
+
+### 2a. Invalidation that asks for revalidation
+
+The same test applies to every mechanism that marks a record invalid and
+asks for it to be made again (Anthony's question, 2026-12-01 15:00: why
+would the repository ever benefit from that?). Each one, with what it
+prevents and what it cost:
+
+| Mechanism | Prevents | Cost measured | Verdict |
+|---|---|---|---|
+| Stage staleness (R4) and unit reuse (R3) | building on outputs made from inputs that have since changed | none beyond the rerun the change needs | keep: it is caching, a rerun only when an input changed |
+| A record missing or in an older format reads "not run" or "recorded before note 115", and the stage, the unit or the review must be made again | nothing: the outputs and reviewed files were what they were | 2026-12-01: about 40 minutes of reruns (Book I, grade 4, game, eleven certificates), every output identical; six review records re-recorded that nobody re-read; grade 4's certify would have cost hours | remove (R8): a record is read at the commit it was made at |
+| Kernel blessings: a stamp per kernel file in `kernel.json`, renewed with `pipeline.py bless` after every change | nothing the commit itself does not show: the licence is the decision, and git holds the change | 67 re-stamps on 2026-12-01 with no file changed, a conflict on every concurrent kernel change, and a two-push transition each time the stamp's format changes | remove (R7): the commit that changes a kernel file licenses it |
+| A review "no longer covers" a changed file until it is recorded again | that a change nobody has read is taken as read | a re-record that reads nothing | keep as information (R5): the review's commit and what changed since, for the next review to read; never a stamp to renew |
+| Readings of an ask's draft, theory review rounds, the freeze of a sent ask | that a text is sent or settled on judgment of another text | a reading of the changed text | keep: judgment of a specific text |
 
 ## 3. Rules
 
 - **R1 (anchor).** A run records the commit `B` it ran on (`git rev-parse
-  HEAD`). A run whose `B` is not on the remote's main when it is checked
-  (rebased away) is treated as changed, so long runs are made from a
-  pushed commit; `pipeline.py run` says so when HEAD is not on
+  HEAD`). A run whose `B` is absent from the clone where it is checked is
+  treated as changed; a `B` present in the clone is sound to diff against
+  whether or not it is on main (theory review 2, F4). A commit never
+  pushed, or rebased away, is absent from a fresh clone, so long runs are
+  made from a pushed commit; `pipeline.py run` warns when HEAD is not on
   `origin/main`.
 - **R2 (changed).** A tracked file `f` is unchanged since `B` when git
   reports no change to `f` between `B` and the working tree. If git
@@ -111,12 +138,15 @@ Every check above answers one of two questions.
   `.json` file, the parsed value, with its types and key order (a reader
   iterates a dict in file order), layout dropped; otherwise it is changed.
   A repository file that differed from `B` when it was read is unchanged
-  while its stat is. A file outside the repository is unchanged while its
-  size and mtime are. A value read from `/proc/sys` or `/sys` is asked
+  while its stat is. A file outside the repository is unchanged while
+  its owner is (§2: its distribution's version, the interpreter's build,
+  or else its full stat). A path git answers about from the index rather
+  than the file (flagged assume-unchanged or skip-worktree) or through a
+  clean filter counts as changed. A value read from `/proc/sys` or `/sys` is asked
   again (note 114 H4).
 - **R3 (unit reuse, replaces note 114's C1 and C2).** A unit's trace
   holds `B`, the repository files it read (as code or as data), the
-  files outside the repository it read (with their size and mtime), and
+  files outside the repository it read (with their owner, R2), and
   the answers it got (listings, kinds, links, access, writes, environment
   values, start-up state), as note 114 records them, with the values
   themselves (a unit that reads a variable whose name marks a secret is
@@ -144,10 +174,9 @@ Every check above answers one of two questions.
 - **R5 (bindings, replaces C5, C6, C7, C8).** A review or a tool review
   records the commit it was made at and its files (each with its stat
   when it differed from that commit). It covers them while R2 finds no
-  change to them since. A kernel file changed since `BASE` (HEAD, or the
-  remote in the push gate) by what affects results needs its blessing
-  changed in the same change, with its decision; the blessing holds no
-  digest. A reading of an ask's draft records the draft's version, which
+  change to them since; what changed since is information for the next
+  review to read, not a state to clear by recording the same review again.
+  A reading of an ask's draft records the draft's version, which
   every `set` moves, and each quoted paragraph as its source reads now
   (values, like an environment variable's); the text handed to the
   reader must name that version and hold those paragraphs. A sent ask
@@ -164,7 +193,23 @@ Every check above answers one of two questions.
   removed. A unit whose new record has the same parsed value as the stored
   one leaves the file untouched; that is a write policy, tested by the
   file's mtime, as is "a refused command writes nothing".
-- **R7 (none added).** No new check compares bytes or a digest of bytes.
+- **R7 (licence, replaces the blessings).** `procedure/kernel.json` lists
+  the kernel files and stores nothing about them. A commit that changes a
+  kernel file by what affects results (R2), or changes the list itself,
+  licenses the change: it adds a `decisions.md` entry whose **Licenses:**
+  line names the file, or its message carries `Licensed-by: <heading>`
+  citing an entry that already named the file before the change (note 87
+  R3; for a subject file, also a governing file, a review or a theory
+  note). The commit-msg hook checks it on what is staged, with HEAD's
+  verifier; the push gate checks it over the pushed commits' messages,
+  with the remote's. Nothing is stamped, so nothing is renewed.
+- **R8 (no record format voids a record).** A ledger entry or a review
+  recorded before this note, which holds digests and no commit, is read at
+  the commit HEAD's history held at its recorded time (`git rev-list
+  --before`), with every file it names read at that commit. A stage, a
+  review or a downstream tool acts on a record only when R2 finds a real
+  change; a missing commit is the only case that counts as changed.
+- **R9 (none added).** No new check compares bytes or a digest of bytes.
 
 ## 4. Order of work
 
@@ -184,7 +229,28 @@ Note 114's §3 and §4 R2 are amended to R3 when it lands.
   tool that reads its own comments as data breaks this.
 - **H3.** Git's answer is right: the index's stat cache is refreshed when
   a stat differs, and a racily clean entry is compared by content. This
-  is git's design, not something the pipeline checks.
+  is git's design, not something the pipeline checks. Git answers about
+  the index instead of the file for a path flagged assume-unchanged or
+  skip-worktree, and compares a filtered path's cleaned form: R2 counts
+  such paths as changed (`verify.differs`). An end-of-line conversion set
+  by `core.autocrlf` or `.gitattributes` would also compare a converted
+  form; the repository sets none, and a reader of such a file is H1's
+  defect.
+- **Allocation (note 114 review 25 B1; theory review 1 of this note).**
+  `lseek` with `SEEK_HOLE` or `SEEK_DATA` answers a file's allocation,
+  which neither git's record nor the file's form holds, so rewriting the
+  same bytes changes the answer while R2 finds no change. A unit that asks
+  it is not traced (`resume.py`), so it recomputes every run; a mapping
+  ioctl (`FS_IOC_FIEMAP`) was already untraced.
+- **H5.** An installed file edited in place without a new version of its
+  distribution is held (R2). No installer does that; a hand edit of an
+  installed package is outside ordinary use (W1).
+- **Shell writes (theory review 2, F3).** A derived file written by a
+  shell command, or in a session started outside the repository, where
+  the edit guard is not loaded, is refused by nothing and found by
+  nothing: rule 13 forbids it, and the byte comparison that found it
+  afterwards is gone (§2, Q2). Who catches it: the next run of its stage,
+  which rewrites it, and a review that reads it.
 - A run on uncommitted repository files holds only in the checkout that
   made it (R2); a fresh clone recomputes those units and shows the stage
   stale. Long runs are made from a pushed commit (R1).
@@ -221,6 +287,24 @@ Note 114's §3 and §4 R2 are amended to R3 when it lands.
   covers that graph while git reports no change since that commit by its
   parsed value (R2). A graph the ledger recorded but that is no longer
   stored is read from the run's commit instead of being reported lost.
+
+- **R1, R2 (outside files, flags), R7, R8** (2026-12-01, after theory
+  review 2 and pipeline review 43): `procedure/resume.py` (`outside` by
+  owner), `procedure/verify.py` (`differs` counts flagged and filtered
+  paths; `before`; `stage_state` and `uncovered` read older records at
+  their commit; `license_findings` replaces `check_kernel`),
+  `procedure/hooks/git_gate.py` (`licence` at commit-msg; the push gate
+  passes the pushed messages), `procedure/pipeline.py` (`bless` and
+  `classify` removed; `review-tool` no longer refuses an unblessed file),
+  `procedure/kernel.json` (the stamps dropped), `procedure/hooks/protect.py`
+  (`kernel.json` is edited by hand; its docstring states the shell-write
+  residual), `procedure/decide.py`, and their tests. Theory review 1's
+  B1 (a writer sets an outside file's mtime back) is closed by the same
+  change: an owned file is held by its version, any other by a stat that
+  includes the ctime, which no writer sets back. B3 (a blessing equal to
+  `BASE`'s when made in the same second, the push gate's intermittent
+  failure) goes with the blessings. `lseek` by allocation is untraced
+  (§5).
 
 ## 7. What is not a byte check and stays
 

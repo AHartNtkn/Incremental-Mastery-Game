@@ -6,8 +6,8 @@ Edit, Write, MultiEdit, NotebookEdit:
     anchors, translation records, certificates, compiled items, the DAG): those are written only by
     `python3 procedure/pipeline.py run <subject> <stage>`; the message names the stage and its inputs,
     which are where a change belongs;
-  - refuses procedure/kernel.json, any pipeline's ledger.json and procedure/tool-reviews.json (written
-    only by procedure/pipeline.py);
+  - refuses any pipeline's ledger.json and procedure/tool-reviews.json (written only by
+    procedure/pipeline.py);
   - refuses creating a numbered theory note (docs/theory/NN-*.md) and changing the index's "Next free
     number" (procedure/note.py new, or ask.py send, allocate numbers);
   - refuses changing the generated status block of docs/status.md (pipeline.py status --write), a
@@ -19,9 +19,10 @@ Bash running git: installs the git hooks (procedure/githooks) if they are not se
   and push gates are those hooks (procedure/hooks/git_gate.py), which check what is committed or
   pushed with the verifier from before the change, and bind sessions that never load this file.
 
-Anything else passes. The guard is in the kernel; it is a convenience that puts the refusal at the
-moment of the wrong action, and procedure/verify.py finds whatever gets past it (a file written by a
-shell command instead of an editor tool).
+Anything else passes. The guard is in the kernel; it puts the refusal at the moment of the wrong
+action for the editor tools only. Residual (W9; note 115 §5): a derived file written by a shell command,
+or in a session started outside the repository (where .claude/settings.json is not loaded), is refused
+by nothing; rule 13 forbids it, and nothing compares stored outputs with a rebuild (rule 16).
 """
 import json, pathlib, re, subprocess, sys
 
@@ -74,9 +75,8 @@ def guard_path(path, tool, inp=None):
         return
     ledgers = {V.rel(V.base_dir(s) / "ledger.json") for s in V.subjects()} | \
         {d.rstrip("/") + "/ledger.json" for d in V.registry().values()}
-    if r in (V.KERNEL, "procedure/tool-reviews.json") or r in ledgers or r.endswith("procedure/ledger.json"):
-        deny(f"{r} is written only by procedure/pipeline.py (run, review, review-tool, bless, classify). "
-             f"To change a kernel file, edit it and run: python3 procedure/pipeline.py bless <file> --because '<decisions.md heading>'")
+    if r == "procedure/tool-reviews.json" or r in ledgers or r.endswith("procedure/ledger.json"):
+        deny(f"{r} is written only by procedure/pipeline.py (run, review, review-tool).")
     if re.fullmatch(r"docs/ask-drafts/[^/]+\.json", r):
         deny(f"{r} is kept by procedure/ask.py: write the step's artefact to a scratch file and run "
              f"python3 procedure/ask.py set <slug> A<n> <file.json>, which parses it and drops the steps built from the old one.")
@@ -109,7 +109,7 @@ def guard_path(path, tool, inp=None):
         if new is not None and old != regions(new, r"^## .*$"):
             deny("docs/decisions.md: this edit adds, changes or removes a '## ' heading. Entries are written by "
                  "python3 procedure/decide.py add --title ... --who ... --what ... --why ... [--supersedes <file#heading> ...], "
-                 "which writes the banner in each superseded file; existing headings are what blessings cite and stay as they are. "
+                 "which writes the banner in each superseded file; existing headings are what licences cite and stay as they are. "
                  "Edits inside an entry's body pass.")
 
 

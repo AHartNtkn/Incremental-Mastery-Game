@@ -141,7 +141,7 @@ is a pointer to it.
     editing, and neither do constructors: a refusal or failure is fixed in
     the inputs, and changing a constructor, check, test or gate needs a
     `decisions.md` entry naming the rule it implements, never "to make it
-    pass". That clause is enforced by the kernel blessing of rule 13.
+    pass". That clause is enforced by the kernel licence of rule 13.
 13. **Tools are the only write path** (2026-11-26,
     [note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md)).
     Start every piece of subject work with
@@ -161,15 +161,15 @@ is a pointer to it.
     `procedure/decide.py add`, which writes the banner on what they
     supersede. A file listed in `procedure/kernel.json`
     (constructors, checks, tests, gates, productions, pipelines, the
-    guard, the verifier) is changed only together with
-    `python3 procedure/pipeline.py bless <file> --because '<heading>'`:
-    a procedure file needs a `decisions.md` entry added in the same
-    commit, whose entry names the file on its **Licenses:** line
-    (`decide.py add --licenses`), unless the change only brings the file
-    into line with the text of an existing entry that already licenses it,
-    which it may then cite (decision 2026-11-26 "A blessing may cite the
-    existing decision whose text the change implements", note 87 R3; the
-    verifier asks for a new entry until the pipeline builder lands it). Git hooks in `procedure/githooks`
+    guard, the verifier) is changed only by a commit that licenses it
+    (note 115 R7): the commit adds a `decisions.md` entry that names the
+    file on its **Licenses:** line (`decide.py add --licenses`), or, when
+    the change only brings the file into line with the text of an existing
+    entry that already licenses it, its message cites that entry with a
+    line `Licensed-by: <heading>` (note 87 R3; a subject file may also cite
+    a review or a theory note). Nothing is stamped or blessed: the
+    commit-msg hook and the push gate check the change and its message.
+    `procedure/kernel.json` itself is edited by hand under the same rule. Git hooks in `procedure/githooks`
     (installed by any procedure tool) refuse a commit or merge whose
     staged tree HEAD's `procedure/verify.py` rejects, and a push that the
     remote's verifier rejects; the edit guard (`.claude/settings.json`)
@@ -215,7 +215,10 @@ is a pointer to it.
     already records what changed. Whether something is stale or may be
     reused is decided by git and by what affects results. More generally,
     a check whose cost is real and whose verdict decides nothing that
-    matters is waste: find it and remove it without being told. Decision
+    matters is waste: find it and remove it without being told. The same
+    goes for invalidation: nothing is stamped to be renewed, and no record
+    is voided by its format (note 115 R7, R8). Reuse an output while
+    nothing it depends on changed, rerun it when something did. Decision
     2026-12-01 "No byte-for-byte checks"; the checks still in the tools are
     being replaced one by one ([note 115](docs/theory/115-staleness-without-byte-checks-resolution.md)).
     Add none.
@@ -301,7 +304,7 @@ and `python3 procedure/check.py content/<subject> --stage translate`
 before step 5 (the pipeline's `check` and `check-translate` stages).
 `python3 procedure/verify.py` shows whether each stage is current (git
 reports no change to its inputs since its run, by what affects results;
-note 115) and whether every kernel change is blessed.
+note 115); the commit-msg and push gates check that every kernel change is licensed.
 
 ## Status of the work
 

@@ -3,7 +3,8 @@
 
 Usage:
     python3 procedure/verify.py            # every subject's ledger and the kernel
-    python3 procedure/verify.py --commit   # the same, plus: kernel changes since HEAD carry a new decision
+    python3 procedure/verify.py --commit   # the same, plus the commit gate's errors
+    python3 procedure/verify.py --license F  # the commit-msg gate: kernel changes are licensed (note 115 R7)
 
 It knows only four things, and implements no rule of procedure P:
 
@@ -11,20 +12,22 @@ It knows only four things, and implements no rule of procedure P:
      declares, per stage, the commands
      that make it, the files it reads (inputs) and the files it alone writes (outputs).
   2. The ledger (content/<s>/procedure/ledger.json) records, for the last run of each stage through
-     procedure/pipeline.py, the commit it ran on, its inputs and its outputs (note 115 R4).
+     procedure/pipeline.py, the commit it ran on, its inputs and its outputs (note 115 R4). A record
+     made before that is read at the commit HEAD held when it ran: a record's format voids nothing.
   3. The kernel (procedure/kernel.json) lists the files whose edits change what counts as correct
-     (constructors, checks, gates, productions, pipelines, this file) and, for each, the governing
-     text that blessed it.
+     (constructors, checks, gates, productions, pipelines, this file). It stores no stamp: the commit
+     that changes one licenses it (note 115 R7).
   4. Git: what changed since a commit (note 115 R2). Nothing is hashed and no bytes are compared
      (decision 2026-12-01 "No byte-for-byte checks").
 
 Findings:
-  error   a kernel file changed since BASE (HEAD, or the remote in the push gate) whose blessing did not
-          change with it; a blessing whose reason does not resolve; with --commit, a kernel file changed
-          whose blessing is not a decisions.md heading added since BASE (procedure class), and a change
-          that touches a gate stage's inputs when the gate has not passed on them.
+  error   with --commit, a change that touches a gate stage's inputs when the gate has not passed on
+          them; with --license (commit-msg) or VERIFY_MESSAGE (push), a kernel file changed since BASE
+          (HEAD, or the remote in the push gate) that no decisions.md entry added since BASE licenses and
+          no 'Licensed-by:' line of the commit messages cites.
   warn    a stage whose inputs changed since it ran (stale: rerun it), or never run through the
-          pipeline, or a review that does not cover the stage's current outputs.
+          pipeline; a review recorded at a commit since which the files it read changed (information:
+          what the next review reads, never a stamp to renew).
 
 This file is in the kernel. The commit hook runs HEAD's copy of it, not the working tree's, so an
 edit to it is judged by the version before the edit.
@@ -161,9 +164,17 @@ def differs(b, paths, root=ROOT):
         chunk = paths[i:i + 400]
         d = git("diff", "--name-only", "--no-renames", "-z", b, "--", *(":(literal)" + p for p in chunk), root=root)
         t = git("ls-tree", "-r", "--name-only", "-z", "--full-tree", b, "--", *chunk, root=root)
-        if d is None or t is None:
+        v = git("ls-files", "-v", "-z", "--", *(":(literal)" + p for p in chunk), root=root)
+        a = git("check-attr", "-z", "filter", "--", *chunk, root=root)
+        if d is None or t is None or v is None or a is None:
             return set(paths)
         out |= set(filter(None, d.split("\0"))) | (set(chunk) - set(filter(None, t.split("\0"))))
+        # git answers about the index, not the file, for a path flagged assume-unchanged (a lower-case tag)
+        # or skip-worktree (S), and compares a filtered path's cleaned form: such a path counts as changed
+        # (note 115 H3; theory review 2 of note 115, F2)
+        out |= {e[2:] for e in v.split("\0") if len(e) > 2 and (e[0].islower() or e[0] == "S")}
+        f = a.split("\0")
+        out |= {f[i] for i in range(0, len(f) - 2, 3) if f[i + 2] not in ("unspecified", "unset", "")}
     return out
 
 
@@ -229,6 +240,13 @@ def changed(b, files, root=ROOT):
     return sorted(out)
 
 
+def before(when, root=ROOT):
+    """The commit HEAD's history held at a recorded time: the base of a record made before note 115 (which
+    stored digests, not the commit). Taken from git, so a record's format never voids what it records."""
+    out = git("rev-list", "-1", f"--before={when}", "HEAD", root=root) if when else None
+    return out.strip() or None if out else None
+
+
 def binding(files, root=ROOT):
     """What a review, a tool review or a reading records of the files it covers (note 115 R5): the commit it
     was made at, and each file, with its stat when it differed from that commit."""
@@ -239,9 +257,13 @@ def binding(files, root=ROOT):
 
 def uncovered(rec, files, root=ROOT):
     """The files a binding no longer covers: added or removed since, or changed by what affects results."""
-    if "base" not in rec or not isinstance(rec.get("files"), dict):
-        return sorted(files) or ["(recorded before note 115)"]
-    return sorted(set(files) ^ set(rec["files"]) | set(changed(rec["base"], rec["files"], root)))
+    base, held = rec.get("base"), rec.get("files")
+    if base is None:                       # recorded before note 115: the commit HEAD held then, every file at it
+        base = before(rec.get("recorded"), root)
+        held = {p: None for p in (held or files)}
+        if base is None:
+            return ["(recorded before note 115, at no commit in this clone)"]
+    return sorted(set(files) ^ set(held) | set(changed(base, held, root)))
 
 
 def stage_state(subject, stage, led, root=ROOT):
@@ -253,14 +275,19 @@ def stage_state(subject, stage, led, root=ROOT):
         outs = expand(base, stage.get("outputs", []), root)
         return ("no tool", outs) if outs else ("no tool", [])
     rec = led["stages"].get(stage["id"])
-    if rec is None or "base" not in rec:
+    if rec is None:
         return "not run", []
+    b, held = rec.get("base"), rec["inputs"]
+    if b is None:                          # recorded before note 115: the commit HEAD held when it ran
+        b, held = before(rec.get("ran"), root), {p: None for p in rec["inputs"]}
+        if b is None:
+            return "stale", ["(ran before note 115, at no commit in this clone)"]
     gone = sorted(set(rec["outputs"]) - set(expand(base, stage["outputs"], root)))
-    diff = set(expand(base, stage["inputs"], root)) ^ set(rec["inputs"])
+    diff = set(expand(base, stage["inputs"], root)) ^ set(held)
     diff |= set(rec.get("moved", [])) | set(gone)
     if diff:
         return "stale", sorted(diff)
-    ch = changed(rec["base"], rec["inputs"], root)
+    ch = changed(b, held, root)
     return ("stale", ch) if ch else ("current", [])
 
 
@@ -274,7 +301,8 @@ def review_state(subject, rv, led, root=ROOT):
     if rec["verdict"] != "pass":
         return f"last verdict {rec['verdict']} ({rec['file']})"
     gone = uncovered(rec, sorted({p for s in rv["of"] for p in expand(base, stages[s]["outputs"], root)}), root)
-    return "covers the current outputs" if not gone else f"outputs changed since the pass ({rec['file']}): {gone[:3]}"
+    return "covers the current outputs" if not gone else \
+        f"reviewed ({rec['file']}); changed since, for the next review to read: {gone[:3]}"
 
 
 # ---------------------------------------------------------------- the kernel
@@ -296,7 +324,7 @@ GOVERNING = ("docs/reviews/*", "docs/reviews/**/*", "docs/theory/*.md", "content
 
 def resolves(because, root=ROOT, path=None):
     """A reason resolves if it is a '## ' heading of docs/decisions.md, or a governing file (a review or
-    a theory note, note 66 §4 item 2) other than the blessed file itself."""
+    a theory note, note 66 §4 item 2) other than the licensed file itself."""
     dec = (root / "docs" / "decisions.md").read_text()
     if because in headings(dec):
         return True
@@ -311,7 +339,7 @@ def entry(heading, text):
 
 def licenses(heading, path, text):
     """Whether the decisions.md entry names path (or a glob matching it) on its '**Licenses:**' line
-    (procedure/decide.py add --licenses), so a blessing is tied to the entry that licenses it."""
+    (procedure/decide.py add --licenses), so a change is tied to the entry that licenses it."""
     body = entry(heading, text)
     m = re.search(r"^\*\*Licenses:\*\* (.+)$", body or "", re.M)
     return bool(m) and any(fnmatch.fnmatch(path, g) for g in re.findall(r"`([^`]+)`", m.group(1)) if names_files(g))
@@ -335,49 +363,40 @@ def moved_kernel(files, root=ROOT):
     return set(changed(BASE, {f: None for f in files}, root))
 
 
-def check_kernel(commit, root=ROOT):
-    """A kernel file changed since BASE carries a blessing made in the same change (its entry in
-    kernel.json differs from BASE's), whose reason resolves; nothing is hashed (note 115 R5)."""
-    errs = []
+CITE = re.compile(r"^Licensed-by:\s*['\"]?(.+?)['\"]?\s*$", re.M)
+
+
+def license_findings(message, root=ROOT):
+    """Each kernel file changed since BASE, and the kernel's own list (procedure/kernel.json), is licensed
+    by the change itself (note 115 R7): a decisions.md entry added since BASE whose **Licenses:** line
+    names it, or a 'Licensed-by: <reason>' line in the commit messages that cites one. A procedure file
+    may cite only an entry that already licensed it at BASE (note 87 R3); a subject file may also cite a
+    governing file (a review or a theory note). Nothing is stored, so nothing is stamped or re-stamped:
+    git holds the change and its message."""
     k = kernel(root)
-    blessed = k["files"]
-    head = json.loads(git("show", f"{BASE}:{KERNEL}", root=root) or '{"files": {}}')
-    head_k = head["files"]
-    head_text = git("show", f"{BASE}:docs/decisions.md", root=root) or ""
-    head_dec = headings(head_text)
-    dec_text = (root / "docs" / "decisions.md").read_text() if (root / "docs" / "decisions.md").is_file() else ""
-    if commit and head.get("classes") is not None and head["classes"] != k["classes"] \
-            and (k.get("classes_because") in head_dec or not resolves(k.get("classes_because", ""), root)):
-        errs.append("kernel: the kernel's classes changed; set classes_because to a decisions.md heading added in this commit")
-    seen = set()
-    classes = kernel_files(k, root)
-    moved = moved_kernel([f for fs in classes.values() for f in fs], root)
-    for cls, files in classes.items():
-        for f in files:
-            seen.add(f)
-            b = blessed.get(f)
-            if b is None:
-                errs.append(f"kernel: {f} is not blessed (python3 procedure/pipeline.py bless {f} --because '<decision heading>')")
-                continue
-            if f in moved and head_k.get(f) == b:
-                errs.append(f"kernel: {f} changed since it was blessed ({b['because']}); bless the change with its governing text")
-                continue
-            if not resolves(b["because"], root, f):
-                errs.append(f"kernel: {f}'s blessing '{b['because']}' is neither a decisions.md heading nor a governing "
-                            f"file (a review or a theory note other than {f})")
-            new = f in moved
-            # the existing entry must license f as it stood in BASE: a Licenses line edited in this commit does not count
-            if commit and cls == "procedure" and new and b["because"] in head_dec and not licenses(b["because"], f, head_text):
-                # note 87 R3: an existing entry may bless a change that carries out its text, if it already licenses f
-                errs.append(f"kernel: {f} is procedure; its change needs a decisions.md entry added in this commit, or an "
-                            f"existing entry whose text the change carries out and whose **Licenses:** line names it "
-                            f"('{b['because']}' was already in {BASE} and does not)")
-            elif commit and new and b["because"] in headings(dec_text) and not licenses(b["because"], f, dec_text):
-                errs.append(f"kernel: {f} is blessed by '{b['because']}', whose **Licenses:** line does not name it "
-                            f"(procedure/decide.py add --licenses {f})")
-    for f in blessed:
-        if f not in seen:
-            errs.append(f"kernel: {f} is blessed but no longer exists or is no longer kernel (bless --remove it)")
+    cls = {f: c for c, fs in kernel_files(k, root).items() for f in fs}
+    old = json.loads(git("show", f"{BASE}:{KERNEL}", root=root) or "{}")
+    for c, fs in (kernel_files(old, root) if old.get("classes") else {}).items():
+        for f in fs:
+            cls.setdefault(f, c)               # a file removed from the kernel, or deleted, is a change too
+    cls[KERNEL] = "procedure"
+    base_text = git("show", f"{BASE}:docs/decisions.md", root=root) or ""
+    text = (root / "docs" / "decisions.md").read_text() if (root / "docs" / "decisions.md").is_file() else ""
+    added = headings(text) - headings(base_text)
+    cited = CITE.findall(message or "")
+    errs = []
+    for f in sorted(moved_kernel(list(cls), root)):
+        if any(licenses(h, f, text) for h in added):
+            continue
+        if cls[f] == "procedure":
+            ok = any(c in headings(base_text) and licenses(c, f, base_text) for c in cited)
+        else:
+            ok = any(licenses(c, f, text) if c in headings(text) else resolves(c, root, f) for c in cited)
+        if not ok:
+            errs.append(f"kernel: {f} ({cls[f]}) changed with no licence: add a decisions.md entry that licenses it "
+                        f"(python3 procedure/decide.py add ... --licenses {f}), or cite one in the commit message as "
+                        f"'Licensed-by: <decisions.md heading>'" + ("" if cls[f] == "procedure" else " or a governing file")
+                        + (" whose **Licenses:** line named it before this change" if cls[f] == "procedure" else ""))
     return errs
 
 
@@ -419,7 +438,7 @@ def check_owners(root=ROOT):
 TOOL_REVIEWS = "procedure/tool-reviews.json"
 
 
-RECORDS = {KERNEL, "procedure/tool-reviews.json"}   # written by the tool as records, not part of what is reviewed
+RECORDS = {"procedure/tool-reviews.json"}   # written by the tool as records, not part of what is reviewed
 
 
 def tool_files(tool, root=ROOT):
@@ -440,7 +459,7 @@ def tool_review_state(tool, root=ROOT):
         return f"last verdict {rec['verdict']} ({rec['file']})"
     gone = uncovered(rec, tool_files(tool, root), root)
     return "reviewed; covers the current files" if not gone else \
-        f"files changed since the pass ({rec['file']}): {gone[:3]}"
+        f"reviewed ({rec['file']}); changed since, for the next review to read: {gone[:3]}"
 
 
 # ---------------------------------------------------------------- theory notes (the index and the files agree)
@@ -633,9 +652,18 @@ def main(argv):
     commit = "--commit" in argv
     errs, warns = [], []
     install_hooks()
-    errs += check_kernel(commit) + check_owners() + theory_findings() + decision_findings() + frozen_ask_findings()
+    if "--license" in argv:                 # the commit-msg hook: only the licence, with the message
+        msg = pathlib.Path(argv[argv.index("--license") + 1]).read_text()
+        errs = license_findings(msg)
+        for e in errs:
+            print("ERROR", e)
+        print(f"verify: {len(errs)} error(s), 0 warning(s)")
+        return 1 if errs else 0
+    errs += check_owners() + theory_findings() + decision_findings() + frozen_ask_findings()
     if commit:
         errs += new_heading_findings()
+        if os.environ.get("VERIFY_MESSAGE"):   # the push gate: the messages of the pushed commits
+            errs += license_findings(pathlib.Path(os.environ["VERIFY_MESSAGE"]).read_text())
     for r, left in coverage_findings().items():
         warns.append(f"coverage: {len(left)} file(s) under {r} claimed by no stage, kernel class or procedure/coverage.json, "
                      f"e.g. {left[:3]}")

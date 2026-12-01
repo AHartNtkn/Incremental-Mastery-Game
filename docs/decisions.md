@@ -4532,6 +4532,8 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 
 ## 2026-12-01. A blessing records the commit it was made at
 
+> **Superseded** by [2026-12-01. Kernel changes are licensed by their commit, and no record is voided by its format (note 115 R7, R8)](#2026-12-01-kernel-changes-are-licensed-by-their-commit-and-no-record-is-voided-by-its-format-note-115-r7-r8): blessings, and with them the `at` field and the one-second collision it fixed, are removed.
+
 **Who:** Claude (procedure-p / pipeline builder thread), on the push gate refusing every push on main at ce08e103
 
 **What.** pipeline.py bless writes `at`, the HEAD commit id at which the blessing is made, in the file's kernel.json entry beside `because`, `class` and `blessed`. verify's kernel check is unchanged: a kernel file changed since BASE needs its entry to differ from BASE's.
@@ -4551,3 +4553,19 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 **Why.** C12 compared a stored sha256 of the previous graph with the digest the declaration states, which is a byte-identity check (decision 2026-12-01 "No byte-for-byte checks"), and after note 115 R5 it called verify.sha, which no longer exists, so a dag run would have crashed (measured: verify has no sha; procedure/dag.py line 491). What C12 needs is that the declaration covers exactly the previous graph; a commit that holds it, checked by git's record and the parsed value, says that without a digest, and lets a removed graph be read back instead of being reported lost. The first sweep of note 115 §1 missed it.
 
 **Licenses:** `procedure/dag.py`, `procedure/tests/test_dag.py`, `docs/theory/certificates/pipeline.json`
+
+## 2026-12-01. Kernel changes are licensed by their commit, and no record is voided by its format (note 115 R7, R8)
+
+**Who:** Claude (note 115), on the measurement in note 115 §2a
+
+**What.** Kernel files are licensed by the commit that changes them, and no record is voided by its format (note 115 R7, R8).
+
+- `procedure/kernel.json` lists the kernel files and stores nothing about them; `pipeline.py bless` and `classify` are removed. A commit that changes a kernel file by what affects results, or the list itself, adds a decisions.md entry whose **Licenses:** line names the file, or cites in its message, as `Licensed-by: <heading>`, an entry that already named the file before the change (note 87 R3; a subject file may also cite a review or a theory note). The commit-msg hook checks it with HEAD's verifier on what is staged; the push gate checks it over the pushed commits' messages with the remote's.
+- A ledger entry or a review recorded before note 115 is read at the commit HEAD's history held at its recorded time, not voided; only a real change (R2) or a commit missing from the clone makes it stale or uncovered. What changed since a review is shown as information for the next review, never as a stamp to renew.
+- With these, from theory review 2 of note 115 and tool review 43 of the pipeline: a file outside the repository is held by the distribution that owns it, or the interpreter's build, or else its full stat (installed files carry clamped times, F1); a path flagged assume-unchanged or skip-worktree, or under a clean filter, counts as changed (F2); the edit guard's docstring and note 115 state the shell-write residual (F3); R1 says what the code does (F4).
+
+**Why.** Measured on 2026-12-01 (note 115 §2a). The stamps and the voiding prevented nothing: once note 115 changed the record format, about 40 minutes of stage reruns all produced identical outputs, six review records were re-recorded with nobody reading anything, and grade 4's certify would have cost hours. Stripping the blessing digest took 67 re-stamps with no file changed, plus a two-push transition, and every concurrent kernel change conflicts on `kernel.json`. A licence's substance is the decision entry and the change it covers, and git already holds both: the commit, its diff and its message. A stamp only copies them and then has to be renewed. A record's base is a fact about the past that git can answer (`rev-list --before`), so a format change can't make it false. Caching stays, because rerunning when an input changed is the point. Judgment of a specific text stays (reviews, readings, frozen asks), as information about what has not been read yet.
+
+**Governs:** procedure/kernel.json; the commit-msg and push gates; stage and review records
+
+**Licenses:** `procedure/verify.py`, `procedure/pipeline.py`, `procedure/resume.py`, `procedure/hooks/git_gate.py`, `procedure/hooks/protect.py`, `procedure/decide.py`, `procedure/tests/test_pipeline.py`, `procedure/tests/test_git_gate.py`, `procedure/tests/test_protect.py`, `procedure/kernel.json`

@@ -128,8 +128,10 @@ behind it.
 `procedure/kernel.json` needs:
 
 - a `decisions.md` entry in the same commit, naming the rule the code
-  implements and showing that the old code misread it;
-- a blessing with `pipeline.py bless` that cites that entry.
+  implements and showing that the old code misread it, with the file on
+  its **Licenses:** line, or a `Licensed-by:` line in the commit message
+  citing an existing entry that already licenses the file (note 115 R7;
+  nothing is stamped).
 
 "To make it pass" is never the reason. The verifier from before the change
 judges the change.
@@ -215,8 +217,8 @@ argued.
    coordinator for it. Do not change a tool another thread builds (W8).
 4. **Mechanism.** Choose by W6. Write down what guides and what blocks
    (W2), and the residual (W9).
-5. **Build and wire.** Declare the stage, close the old path, and bless the
-   kernel files with the decision added in this commit (W3, W4, W7).
+5. **Build and wire.** Declare the stage, close the old path, and license
+   the kernel files with the decision added in this commit (W3, W4, W7).
 6. **Migrate.** Rerun the stored work, tell the affected threads,
    and list what is not migrated (W10).
 7. **Review.** The reviewer named in `owners.json` checks the change from a
