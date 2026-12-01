@@ -183,11 +183,12 @@ def _size_key(iid, it):
             json.dumps(sorted(s["sig"] for m in ms for s in m["steps"])), iid)
 
 
-def build(items_record, split_record, P, routes_record=None, minutes=None, subject="?", equivalences=None):
+def build(items_record, split_record, P, routes_record=None, minutes=None, subject="?", equivalences=None, names=None):
     """The DAG dict, or DagError listing every refusal.
 
     `equivalences` is the declared registry equivalence (note 35 L1; note 67 C5): {family: family it is the same
     task as}. Declared-equivalent families are one problem class: one node, whose realizations are both families'."""
+    names = names or {}
     base = set(P.BASE)
     aof = construct.atom_of(split_record)
     atoms_steps = {a: blk["steps"] for a, blk in split_record["atoms"].items()}
@@ -400,7 +401,7 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
         keep = {i: it for i, it in items.items() if cls(it["family"]) not in dead}
         kept_fams = {it["family"] for it in keep.values()}
         d = build({**items_record, "items": keep}, split_record, P, routes_record, minutes, subject,
-                  {F: G for F, G in eq.items() if F in kept_fams and G in kept_fams})
+                  {F: G for F, G in eq.items() if F in kept_fams and G in kept_fams}, names)
         d["notes"] = why + notes + d.get("notes", [])
         d["left_out"] = sorted(set(d.get("left_out", [])) | {G for F in dead for G in members.get(F, [F])})
         return d
@@ -411,7 +412,9 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
         n = nodes[v]
         prov = (n["generated"] or certified is None or any(i not in certified for i in n["items"])
                 or bool(coupled_fams & set(n["families"] or ())))
-        node = {"id": v, "title": v, "newUnit": (sorted(new[v])[0] if new[v] else None), "prereqs": reduced[v],
+        fam_title = next((names["families"][F]["title"] for F in n["families"] if F in names.get("families", {})), None)
+        step_name = names.get("types", {}).get(v)
+        node = {"id": v, "title": fam_title or (step_name[:1].upper() + step_name[1:] if step_name else v), "newUnit": (sorted(new[v])[0] if new[v] else None), "prereqs": reduced[v],
                 "components": sorted(K[v]), "gate": list(n["items"]), "status": "provisional" if prov else "certified"}
         if n["generated"]:
             node["generated_gate"] = {"forms": [{"rule": r[0][1], "kind": r[0][2], "arity": len(r[0][3])} for r in gen[v]]}
@@ -427,7 +430,7 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
         for i in n["items"]:
             item_rows[i] = {"node": v, "kind": "gate", "format": items[i].get("layout_id"), "status": node["status"]}
     used = set().union(*K.values()) if K else set()
-    unit_rows = {a: {"title": a, "role": P.PRODUCTIONS.get(atoms_steps[a][0], {}).get("role")} for a in sorted(used)}
+    unit_rows = {a: {"title": names.get("types", {}).get(a, a), "role": P.PRODUCTIONS.get(atoms_steps[a][0], {}).get("role")} for a in sorted(used)}
     return {"schema": SCHEMA, "subject": subject,
             "build": "procedure/dag.py (note 15 §§7.13-7.15; note 67 §3)",
             "base": sorted(base), "units": unit_rows, "nodes": out_nodes, "items": dict(sorted(item_rows.items())),
@@ -457,7 +460,9 @@ def run(subject):
     for F in eq:
         if not str(tr["families"][F].get("why") or "").strip():
             raise DagError([f"translation.json: families[{F!r}] declares same_task without a 'why' (note 67 C5)"])
-    dag = build(rec, json.loads((proc / "split.json").read_text()), P, routes_rec, mins, name, eq)
+    names_path = subject / "names.json"            # player-facing titles, when the subject writes them
+    names = json.loads(names_path.read_text()) if names_path.exists() else {}
+    dag = build(rec, json.loads((proc / "split.json").read_text()), P, routes_rec, mins, name, eq, names)
     out = subject / "dag.json"
     out.write_text(json.dumps(dag, indent=1) + "\n")
     return dag

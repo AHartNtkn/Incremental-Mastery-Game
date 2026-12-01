@@ -68,6 +68,9 @@ const tr: Translation = JSON.parse(readFileSync(TR, "utf8"));
   const published = existsSync(join(PROC, "tools", "bindings.py")) && existsSync(join(PROC, "tools", "translate.py")) && /^PORTS_LAW\s*=/m.test(readFileSync(join(PROC, "tools", "translate.py"), "utf8"));
   if (published) for (const l of Object.values(laws)) if (l.pick?.binds === "ports" && !l.pick.order) l.pick.order = "ordered";
 }
+const NAMES_PATH = join(PROC, "..", "names.json");
+const NAMES: { families?: Record<string, { title?: string; goal?: string }>; types?: Record<string, string> } | undefined =
+  existsSync(NAMES_PATH) ? JSON.parse(readFileSync(NAMES_PATH, "utf8")) : undefined;
 const families: { id: string; requested?: string | null; goal?: unknown }[] = JSON.parse(readFileSync(join(PROC, "domain", "families.json"), "utf8"));
 // a subject's anchor families (written by its split-anchor stage) state their requested result as a
 // value, `goal`, with `requested: null`; the kit's goal() gives its words (§7.18 rule 1)
@@ -223,7 +226,11 @@ for (const q of bank) {
   // value reads as the kit's sentence for it
   const req = fam?.requested || (fam?.goal !== undefined ? kit.goal?.(fam.goal) : undefined);
   if (!req) { refusals.push(`${q.id}: family ${q.family} declares no requested result in domain/families.json, and no goal the kit's goal() phrases in anchor_families.json (§7.18 rule 1)`); continue; }
-  const prompt = req;
+  // the player-facing goal sentence where the subject names its families (content/<subject>/names.json):
+  // a family's own goal, or a one-step family's step name
+  const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+  const prompt = NAMES?.families?.[q.family]?.goal
+    ?? (q.family.startsWith("step:") && NAMES?.types?.[q.family.slice(5)] ? `${cap(NAMES.types[q.family.slice(5)])}.` : req);
   let c;
   const place = places[q.id] ? (at: { trace: number; id: string }) => places[q.id][at.trace]?.[at.id] : undefined;
   const writtenIn = written[q.id] ? (at: { trace: number; id: string }) => written[q.id][at.trace]?.includes(at.id) ?? false : undefined;

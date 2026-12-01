@@ -31,7 +31,7 @@ import translate as TR       # noqa: E402
 import chart as CH           # noqa: E402
 
 OUT = PROC / "pool"
-SEEDS = 90          # fresh instances per family: gates.ts g4Solvable's fresh seeds, 1..fresh
+SEEDS = 10          # fresh instances per family: about ten stored problems per skill (P.md §7.3)
 TRIES = 10_000      # draws tried for one instance
 
 

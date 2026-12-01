@@ -1692,7 +1692,7 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     pool, which is enumerated in full, so nothing below arises. Grade 4's
     pool (`content/grade4/procedure/tools/pool.py`) is a family's bank
     problems, one instance at each declared θ where the draw has one, and
-    90 seeded draws (the gates' fresh seeds). The text
+    10 seeded draws (about ten stored problems per skill). The text
     that follows applied to the whole support of the draw and is kept
     for reference only:
     ~~Certify the whole declared parameter set.~~ Sampled seeds prove

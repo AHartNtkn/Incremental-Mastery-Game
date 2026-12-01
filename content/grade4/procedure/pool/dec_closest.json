@@ -3,119 +3,136 @@
  "grid": [
   {}
  ],
- "instances": 92,
+ "instances": 12,
  "failures": 0,
  "failed": [],
  "least_evidence": {
-  "ans.state|answer-field": 1.0,
-  "cmp.decide_keep|option-drop": 0.9,
-  "cmp.decide_keep|word-field": 0.9,
+  "cmp.decide_keep|option-drop": 0.916666,
   "copy|slot-fill": 0.916666,
-  "dec.read|count-unit-field": 0.999999,
   "dist.decide_from_candidate|option-drop": 0.5,
-  "dist.decide_from_candidate|word-field": 0.5,
   "frac.cmp_like|option-drop": 0.998697,
-  "frac.cmp_like|word-field": 0.998697,
-  "pv.add_ten|number-board": 0.999489,
-  "pv.add_ten|number-field": 0.999999,
-  "pv.all_zero|number-board": 0.999999,
-  "pv.all_zero|number-field": 0.999999,
+  "pv.add_ten|number-board": 0.999744,
   "pv.bring_down|number-board": 0.999999,
-  "pv.bring_down|number-field": 0.999999,
-  "pv.compose|number-field": 0.999999,
-  "pv.split|chart-field": 0.983333,
-  "sub.decide_lend_here|option-drop": 0.875,
-  "sub.decide_lend_here|word-field": 0.875,
+  "sub.decide_lend_here|option-drop": 0.9375,
   "sub.decide_no_regroup|option-drop": 0.984375,
-  "sub.decide_no_regroup|word-field": 0.984375,
-  "sub.fact|number-board": 0.999856,
-  "sub.fact|number-field": 0.999999,
-  "sub.lend|number-board": 0.999425,
-  "sub.lend|number-field": 0.999999,
-  "sub.self|number-board": 0.999953,
-  "sub.self|number-field": 0.999999
+  "sub.fact|number-board": 0.999928,
+  "sub.lend|number-board": 0.999712,
+  "sub.self|number-board": 0.999953
  },
  "largest_result": {
-  "copy": 9,
-  "pv.add_ten": 18,
-  "pv.all_zero": 0,
+  "copy": 8,
+  "pv.add_ten": 17,
   "pv.bring_down": 9,
-  "pv.compose": 93,
-  "sub.fact": 15,
+  "pv.compose": 84,
+  "sub.fact": 9,
   "sub.lend": 8,
   "sub.self": 0
  },
  "results": {
   "copy": [
    [
-    1,
-    9
+    2,
+    6
+   ],
+   [
+    8,
+    8
    ]
   ],
   "pv.add_ten": [
    [
     10,
-    18
-   ]
-  ],
-  "pv.all_zero": [
+    15
+   ],
    [
-    0,
-    0
+    17,
+    17
    ]
   ],
   "pv.bring_down": [
    [
-    1,
-    2
-   ],
-   [
-    4,
-    6
-   ],
-   [
-    8,
+    9,
     9
    ]
   ],
   "pv.compose": [
    [
     10,
-    56
+    12
+   ],
+   [
+    15,
+    15
+   ],
+   [
+    19,
+    19
+   ],
+   [
+    23,
+    23
+   ],
+   [
+    25,
+    28
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    38,
+    38
+   ],
+   [
+    43,
+    43
+   ],
+   [
+    46,
+    46
+   ],
+   [
+    48,
+    50
+   ],
+   [
+    52,
+    52
+   ],
+   [
+    55,
+    55
    ],
    [
     58,
+    58
+   ],
+   [
+    63,
     65
    ],
    [
     67,
-    74
+    67
    ],
    [
-    76,
-    77
+    73,
+    73
    ],
    [
-    79,
-    82
+    80,
+    80
    ],
    [
     84,
-    85
-   ],
-   [
-    92,
-    93
+    84
    ]
   ],
   "sub.fact": [
    [
     1,
     9
-   ],
-   [
-    14,
-    15
    ]
   ],
   "sub.lend": [
@@ -143,160 +160,89 @@
    7,
    8,
    9,
-   10,
    11,
-   12,
-   13,
    14,
-   15,
    16,
-   17,
-   18,
    19,
-   22,
    23,
-   24,
    26,
-   27,
    28,
    29,
    30,
-   31,
-   32,
    34,
-   35,
-   36,
    38,
    39,
-   40,
-   41,
-   43,
    44,
-   46,
-   47,
    48,
-   49,
    50,
-   51,
-   52,
-   53,
-   54,
-   55,
-   58,
-   59,
    61,
-   62,
    64,
    65,
-   66,
-   68,
    69,
-   70,
-   71,
-   72,
-   73,
-   75,
-   76,
-   77,
    80,
    81,
-   82,
    85,
-   86,
-   87,
-   88,
-   92,
-   93,
-   95,
-   96,
    100
   ]
  },
  "check_inputs": {},
  "ineligible": {},
  "templates": {
-  "ans.state": [
-   "answer-field"
-  ],
+  "ans.state": [],
   "cmp.decide_keep": [
-   "option-drop",
-   "word-field"
+   "option-drop"
   ],
   "copy": [
    "slot-fill"
   ],
-  "dec.read": [
-   "count-unit-field"
-  ],
+  "dec.read": [],
   "dist.decide_from_candidate": [
-   "option-drop",
-   "word-field"
+   "option-drop"
   ],
   "frac.cmp_like": [
-   "option-drop",
-   "word-field"
+   "option-drop"
   ],
   "pv.add_ten": [
    "number-board",
-   "number-field",
-   "tile-to-cell"
-  ],
-  "pv.all_zero": [
-   "number-board",
-   "number-field",
    "tile-to-cell"
   ],
   "pv.bring_down": [
    "number-board",
-   "number-field",
    "tile-to-cell"
   ],
-  "pv.compose": [
-   "number-field"
-  ],
-  "pv.split": [
-   "chart-field"
-  ],
+  "pv.compose": [],
+  "pv.split": [],
   "sub.decide_lend_here": [
-   "option-drop",
-   "word-field"
+   "option-drop"
   ],
   "sub.decide_no_regroup": [
-   "option-drop",
-   "word-field"
+   "option-drop"
   ],
   "sub.fact": [
-   "number-board",
-   "number-field"
+   "number-board"
   ],
   "sub.lend": [
    "number-board",
-   "number-field",
    "tile-to-cell"
   ],
   "sub.self": [
    "number-board",
-   "number-field",
    "tile-to-cell"
   ]
  },
  "chart": {
   "keys": "trace",
-  "given_rows": 6,
+  "given_rows": 5,
   "columns": 2,
   "rows": {
    "0|pv.add_ten|0": "regroup",
    "0|pv.add_ten|1": "regroup",
    "0|pv.add_ten|2": "regroup",
-   "0|pv.all_zero|0": "answer",
-   "0|pv.bring_down|0": "working",
-   "0|pv.bring_down|1": "answer",
-   "0|pv.bring_down|2": "answer",
+   "0|pv.bring_down|0": "answer",
    "0|sub.fact|0": "working",
    "0|sub.fact|1": "working",
-   "0|sub.fact|2": "working",
+   "0|sub.fact|2": "answer",
    "0|sub.self|0": "answer",
-   "0|sub.self|1": "answer",
    "1|copy|0": "answer",
    "1|copy|1": "answer",
    "1|copy|2": "answer",
@@ -306,110 +252,89 @@
    "1|sub.lend|0": "regroup",
    "1|sub.lend|1": "regroup",
    "1|sub.lend|2": "regroup",
-   "1|sub.self|0": "working",
-   "1|sub.self|1": "working"
+   "1|sub.self|0": "working"
   },
   "reads": {
    "0|pv.add_ten|0": [
     0,
-    65
+    7
    ],
    "0|pv.add_ten|1": [
     0,
-    36
+    4
    ],
    "0|pv.add_ten|2": [
     0,
-    12
-   ],
-   "0|pv.all_zero|0": [
-    1,
-    1
-   ],
-   "0|pv.bring_down|0": [
-    10,
-    13
-   ],
-   "0|pv.bring_down|1": [
-    2,
     2
    ],
-   "0|pv.bring_down|2": [
+   "0|pv.bring_down|0": [
     1,
     1
    ],
    "0|sub.fact|0": [
-    77,
-    91
+    10,
+    12
    ],
    "0|sub.fact|1": [
-    69,
-    84
+    11,
+    12
    ],
    "0|sub.fact|2": [
-    42,
-    51
+    6,
+    6
    ],
    "0|sub.self|0": [
-    22,
-    22
-   ],
-   "0|sub.self|1": [
-    1,
-    1
+    4,
+    4
    ],
    "1|copy|0": [
-    34,
-    34
+    6,
+    6
    ],
    "1|copy|1": [
-    13,
-    13
+    3,
+    3
    ],
    "1|copy|2": [
-    5,
-    5
+    2,
+    2
    ],
    "1|sub.fact|0": [
-    79,
-    79
+    9,
+    9
    ],
    "1|sub.fact|1": [
-    65,
-    65
+    8,
+    8
    ],
    "1|sub.fact|2": [
-    29,
-    29
+    4,
+    4
    ],
    "1|sub.lend|0": [
     0,
-    65
+    7
    ],
    "1|sub.lend|1": [
     0,
-    36
+    4
    ],
    "1|sub.lend|2": [
     0,
-    12
+    2
    ],
    "1|sub.self|0": [
     0,
-    36
-   ],
-   "1|sub.self|1": [
-    0,
-    5
+    3
    ]
   },
   "cells": {
-   "0|answer": 2,
+   "0|answer": 1,
    "0|regroup": 3,
-   "0|working": 3,
+   "0|working": 2,
    "1|answer": 3,
    "1|regroup": 3,
-   "1|working": 2
+   "1|working": 1
   }
  },
  "bank": {
@@ -560,966 +485,6 @@
       "0.29",
       "0.65",
       "0.44"
-     ]
-    }
-   },
-   {
-    "seed": 11,
-    "theta": {},
-    "givens": {
-     "x": "0.91",
-     "cands": [
-      "0.38",
-      "0.18",
-      "0.14"
-     ]
-    }
-   },
-   {
-    "seed": 12,
-    "theta": {},
-    "givens": {
-     "x": "0.49",
-     "cands": [
-      "0.91",
-      "0.40",
-      "0.31"
-     ]
-    }
-   },
-   {
-    "seed": 13,
-    "theta": {},
-    "givens": {
-     "x": "0.15",
-     "cands": [
-      "0.19",
-      "0.12",
-      "0.67"
-     ]
-    }
-   },
-   {
-    "seed": 14,
-    "theta": {},
-    "givens": {
-     "x": "0.28",
-     "cands": [
-      "0.45",
-      "0.31",
-      "0.83"
-     ]
-    }
-   },
-   {
-    "seed": 15,
-    "theta": {},
-    "givens": {
-     "x": "0.77",
-     "cands": [
-      "0.43",
-      "0.71",
-      "0.08"
-     ]
-    }
-   },
-   {
-    "seed": 16,
-    "theta": {},
-    "givens": {
-     "x": "0.64",
-     "cands": [
-      "0.75",
-      "0.10",
-      "0.03"
-     ]
-    }
-   },
-   {
-    "seed": 17,
-    "theta": {},
-    "givens": {
-     "x": "0.22",
-     "cands": [
-      "0.18",
-      "0.65",
-      "0.19"
-     ]
-    }
-   },
-   {
-    "seed": 18,
-    "theta": {},
-    "givens": {
-     "x": "0.43",
-     "cands": [
-      "0.50",
-      "0.37",
-      "0.55"
-     ]
-    }
-   },
-   {
-    "seed": 19,
-    "theta": {},
-    "givens": {
-     "x": "0.58",
-     "cands": [
-      "0.07",
-      "0.08",
-      "0.64"
-     ]
-    }
-   },
-   {
-    "seed": 20,
-    "theta": {},
-    "givens": {
-     "x": "0.39",
-     "cands": [
-      "0.44",
-      "0.97",
-      "0.54"
-     ]
-    }
-   },
-   {
-    "seed": 21,
-    "theta": {},
-    "givens": {
-     "x": "0.46",
-     "cands": [
-      "0.43",
-      "0.64",
-      "0.35"
-     ]
-    }
-   },
-   {
-    "seed": 22,
-    "theta": {},
-    "givens": {
-     "x": "0.56",
-     "cands": [
-      "0.80",
-      "0.90",
-      "0.62"
-     ]
-    }
-   },
-   {
-    "seed": 23,
-    "theta": {},
-    "givens": {
-     "x": "0.05",
-     "cands": [
-      "0.76",
-      "0.44",
-      "0.82"
-     ]
-    }
-   },
-   {
-    "seed": 24,
-    "theta": {},
-    "givens": {
-     "x": "0.79",
-     "cands": [
-      "0.21",
-      "0.97",
-      "0.88"
-     ]
-    }
-   },
-   {
-    "seed": 25,
-    "theta": {},
-    "givens": {
-     "x": "0.30",
-     "cands": [
-      "0.02",
-      "0.15",
-      "0.55"
-     ]
-    }
-   },
-   {
-    "seed": 26,
-    "theta": {},
-    "givens": {
-     "x": "0.47",
-     "cands": [
-      "0.63",
-      "0.86",
-      "0.79"
-     ]
-    }
-   },
-   {
-    "seed": 27,
-    "theta": {},
-    "givens": {
-     "x": "0.58",
-     "cands": [
-      "0.32",
-      "0.89",
-      "0.20"
-     ]
-    }
-   },
-   {
-    "seed": 28,
-    "theta": {},
-    "givens": {
-     "x": "0.27",
-     "cands": [
-      "0.85",
-      "0.01",
-      "0.88"
-     ]
-    }
-   },
-   {
-    "seed": 29,
-    "theta": {},
-    "givens": {
-     "x": "0.03",
-     "cands": [
-      "0.75",
-      "0.96",
-      "0.73"
-     ]
-    }
-   },
-   {
-    "seed": 30,
-    "theta": {},
-    "givens": {
-     "x": "0.13",
-     "cands": [
-      "0.37",
-      "0.73",
-      "0.94"
-     ]
-    }
-   },
-   {
-    "seed": 31,
-    "theta": {},
-    "givens": {
-     "x": "0.20",
-     "cands": [
-      "0.39",
-      "0.31",
-      "0.99"
-     ]
-    }
-   },
-   {
-    "seed": 32,
-    "theta": {},
-    "givens": {
-     "x": "0.82",
-     "cands": [
-      "0.41",
-      "0.71",
-      "0.95"
-     ]
-    }
-   },
-   {
-    "seed": 33,
-    "theta": {},
-    "givens": {
-     "x": "0.36",
-     "cands": [
-      "0.59",
-      "0.98",
-      "0.31"
-     ]
-    }
-   },
-   {
-    "seed": 34,
-    "theta": {},
-    "givens": {
-     "x": "0.24",
-     "cands": [
-      "0.88",
-      "0.07",
-      "0.78"
-     ]
-    }
-   },
-   {
-    "seed": 35,
-    "theta": {},
-    "givens": {
-     "x": "0.70",
-     "cands": [
-      "0.30",
-      "0.06",
-      "0.09"
-     ]
-    }
-   },
-   {
-    "seed": 36,
-    "theta": {},
-    "givens": {
-     "x": "0.24",
-     "cands": [
-      "0.70",
-      "0.82",
-      "0.19"
-     ]
-    }
-   },
-   {
-    "seed": 37,
-    "theta": {},
-    "givens": {
-     "x": "0.99",
-     "cands": [
-      "0.97",
-      "0.31",
-      "0.82"
-     ]
-    }
-   },
-   {
-    "seed": 38,
-    "theta": {},
-    "givens": {
-     "x": "0.46",
-     "cands": [
-      "0.68",
-      "0.93",
-      "0.76"
-     ]
-    }
-   },
-   {
-    "seed": 39,
-    "theta": {},
-    "givens": {
-     "x": "0.82",
-     "cands": [
-      "0.01",
-      "0.88",
-      "0.68"
-     ]
-    }
-   },
-   {
-    "seed": 40,
-    "theta": {},
-    "givens": {
-     "x": "0.72",
-     "cands": [
-      "0.82",
-      "0.11",
-      "0.89"
-     ]
-    }
-   },
-   {
-    "seed": 41,
-    "theta": {},
-    "givens": {
-     "x": "0.74",
-     "cands": [
-      "0.11",
-      "0.36",
-      "0.66"
-     ]
-    }
-   },
-   {
-    "seed": 42,
-    "theta": {},
-    "givens": {
-     "x": "0.28",
-     "cands": [
-      "0.07",
-      "0.19",
-      "0.64"
-     ]
-    }
-   },
-   {
-    "seed": 43,
-    "theta": {},
-    "givens": {
-     "x": "0.23",
-     "cands": [
-      "0.12",
-      "0.30",
-      "0.87"
-     ]
-    }
-   },
-   {
-    "seed": 44,
-    "theta": {},
-    "givens": {
-     "x": "0.09",
-     "cands": [
-      "0.11",
-      "0.77",
-      "0.22"
-     ]
-    }
-   },
-   {
-    "seed": 45,
-    "theta": {},
-    "givens": {
-     "x": "0.01",
-     "cands": [
-      "0.51",
-      "0.05",
-      "0.35"
-     ]
-    }
-   },
-   {
-    "seed": 46,
-    "theta": {},
-    "givens": {
-     "x": "0.16",
-     "cands": [
-      "0.40",
-      "0.72",
-      "0.66"
-     ]
-    }
-   },
-   {
-    "seed": 47,
-    "theta": {},
-    "givens": {
-     "x": "0.58",
-     "cands": [
-      "0.02",
-      "0.54",
-      "0.36"
-     ]
-    }
-   },
-   {
-    "seed": 48,
-    "theta": {},
-    "givens": {
-     "x": "0.60",
-     "cands": [
-      "0.62",
-      "0.95",
-      "0.19"
-     ]
-    }
-   },
-   {
-    "seed": 49,
-    "theta": {},
-    "givens": {
-     "x": "0.98",
-     "cands": [
-      "0.65",
-      "0.75",
-      "0.79"
-     ]
-    }
-   },
-   {
-    "seed": 50,
-    "theta": {},
-    "givens": {
-     "x": "0.62",
-     "cands": [
-      "0.30",
-      "0.51",
-      "0.13"
-     ]
-    }
-   },
-   {
-    "seed": 51,
-    "theta": {},
-    "givens": {
-     "x": "0.01",
-     "cands": [
-      "0.32",
-      "0.49",
-      "0.64"
-     ]
-    }
-   },
-   {
-    "seed": 52,
-    "theta": {},
-    "givens": {
-     "x": "0.23",
-     "cands": [
-      "0.94",
-      "0.19",
-      "0.25"
-     ]
-    }
-   },
-   {
-    "seed": 53,
-    "theta": {},
-    "givens": {
-     "x": "0.18",
-     "cands": [
-      "0.25",
-      "0.21",
-      "0.70"
-     ]
-    }
-   },
-   {
-    "seed": 54,
-    "theta": {},
-    "givens": {
-     "x": "0.01",
-     "cands": [
-      "0.86",
-      "0.69",
-      "0.15"
-     ]
-    }
-   },
-   {
-    "seed": 55,
-    "theta": {},
-    "givens": {
-     "x": "0.60",
-     "cands": [
-      "0.85",
-      "0.43",
-      "0.54"
-     ]
-    }
-   },
-   {
-    "seed": 56,
-    "theta": {},
-    "givens": {
-     "x": "0.32",
-     "cands": [
-      "0.71",
-      "0.49",
-      "0.41"
-     ]
-    }
-   },
-   {
-    "seed": 57,
-    "theta": {},
-    "givens": {
-     "x": "0.75",
-     "cands": [
-      "0.80",
-      "0.28",
-      "0.29"
-     ]
-    }
-   },
-   {
-    "seed": 58,
-    "theta": {},
-    "givens": {
-     "x": "0.53",
-     "cands": [
-      "0.51",
-      "0.24",
-      "0.36"
-     ]
-    }
-   },
-   {
-    "seed": 59,
-    "theta": {},
-    "givens": {
-     "x": "0.53",
-     "cands": [
-      "0.77",
-      "0.09",
-      "0.16"
-     ]
-    }
-   },
-   {
-    "seed": 60,
-    "theta": {},
-    "givens": {
-     "x": "0.16",
-     "cands": [
-      "0.77",
-      "0.27",
-      "0.85"
-     ]
-    }
-   },
-   {
-    "seed": 61,
-    "theta": {},
-    "givens": {
-     "x": "0.34",
-     "cands": [
-      "0.72",
-      "0.79",
-      "0.24"
-     ]
-    }
-   },
-   {
-    "seed": 62,
-    "theta": {},
-    "givens": {
-     "x": "0.54",
-     "cands": [
-      "0.73",
-      "0.41",
-      "0.81"
-     ]
-    }
-   },
-   {
-    "seed": 63,
-    "theta": {},
-    "givens": {
-     "x": "0.43",
-     "cands": [
-      "0.96",
-      "0.57",
-      "0.37"
-     ]
-    }
-   },
-   {
-    "seed": 64,
-    "theta": {},
-    "givens": {
-     "x": "0.49",
-     "cands": [
-      "0.83",
-      "0.29",
-      "0.33"
-     ]
-    }
-   },
-   {
-    "seed": 65,
-    "theta": {},
-    "givens": {
-     "x": "0.06",
-     "cands": [
-      "0.59",
-      "0.12",
-      "0.07"
-     ]
-    }
-   },
-   {
-    "seed": 66,
-    "theta": {},
-    "givens": {
-     "x": "0.24",
-     "cands": [
-      "0.03",
-      "0.50",
-      "0.69"
-     ]
-    }
-   },
-   {
-    "seed": 67,
-    "theta": {},
-    "givens": {
-     "x": "0.98",
-     "cands": [
-      "0.71",
-      "0.64",
-      "0.16"
-     ]
-    }
-   },
-   {
-    "seed": 68,
-    "theta": {},
-    "givens": {
-     "x": "0.48",
-     "cands": [
-      "0.59",
-      "0.47",
-      "0.03"
-     ]
-    }
-   },
-   {
-    "seed": 69,
-    "theta": {},
-    "givens": {
-     "x": "0.26",
-     "cands": [
-      "0.30",
-      "0.76",
-      "0.20"
-     ]
-    }
-   },
-   {
-    "seed": 70,
-    "theta": {},
-    "givens": {
-     "x": "0.52",
-     "cands": [
-      "0.09",
-      "0.62",
-      "0.57"
-     ]
-    }
-   },
-   {
-    "seed": 71,
-    "theta": {},
-    "givens": {
-     "x": "0.81",
-     "cands": [
-      "0.26",
-      "0.41",
-      "0.05"
-     ]
-    }
-   },
-   {
-    "seed": 72,
-    "theta": {},
-    "givens": {
-     "x": "0.82",
-     "cands": [
-      "0.36",
-      "0.06",
-      "0.33"
-     ]
-    }
-   },
-   {
-    "seed": 73,
-    "theta": {},
-    "givens": {
-     "x": "0.74",
-     "cands": [
-      "0.12",
-      "0.96",
-      "0.14"
-     ]
-    }
-   },
-   {
-    "seed": 74,
-    "theta": {},
-    "givens": {
-     "x": "0.43",
-     "cands": [
-      "0.87",
-      "0.05",
-      "0.68"
-     ]
-    }
-   },
-   {
-    "seed": 75,
-    "theta": {},
-    "givens": {
-     "x": "0.03",
-     "cands": [
-      "0.95",
-      "0.18",
-      "0.64"
-     ]
-    }
-   },
-   {
-    "seed": 76,
-    "theta": {},
-    "givens": {
-     "x": "0.07",
-     "cands": [
-      "0.01",
-      "0.62",
-      "0.31"
-     ]
-    }
-   },
-   {
-    "seed": 77,
-    "theta": {},
-    "givens": {
-     "x": "0.42",
-     "cands": [
-      "0.52",
-      "0.65",
-      "0.63"
-     ]
-    }
-   },
-   {
-    "seed": 78,
-    "theta": {},
-    "givens": {
-     "x": "0.32",
-     "cands": [
-      "0.94",
-      "0.20",
-      "0.11"
-     ]
-    }
-   },
-   {
-    "seed": 79,
-    "theta": {},
-    "givens": {
-     "x": "0.96",
-     "cands": [
-      "0.37",
-      "0.36",
-      "0.38"
-     ]
-    }
-   },
-   {
-    "seed": 80,
-    "theta": {},
-    "givens": {
-     "x": "0.59",
-     "cands": [
-      "0.91",
-      "0.95",
-      "0.72"
-     ]
-    }
-   },
-   {
-    "seed": 81,
-    "theta": {},
-    "givens": {
-     "x": "0.82",
-     "cands": [
-      "0.58",
-      "0.71",
-      "0.97"
-     ]
-    }
-   },
-   {
-    "seed": 82,
-    "theta": {},
-    "givens": {
-     "x": "0.43",
-     "cands": [
-      "0.04",
-      "0.15",
-      "0.69"
-     ]
-    }
-   },
-   {
-    "seed": 83,
-    "theta": {},
-    "givens": {
-     "x": "0.54",
-     "cands": [
-      "0.20",
-      "0.44",
-      "0.49"
-     ]
-    }
-   },
-   {
-    "seed": 84,
-    "theta": {},
-    "givens": {
-     "x": "0.24",
-     "cands": [
-      "0.12",
-      "0.98",
-      "0.61"
-     ]
-    }
-   },
-   {
-    "seed": 85,
-    "theta": {},
-    "givens": {
-     "x": "0.66",
-     "cands": [
-      "0.34",
-      "0.30",
-      "0.03"
-     ]
-    }
-   },
-   {
-    "seed": 86,
-    "theta": {},
-    "givens": {
-     "x": "0.76",
-     "cands": [
-      "0.53",
-      "0.86",
-      "0.83"
-     ]
-    }
-   },
-   {
-    "seed": 87,
-    "theta": {},
-    "givens": {
-     "x": "0.72",
-     "cands": [
-      "0.25",
-      "0.27",
-      "0.87"
-     ]
-    }
-   },
-   {
-    "seed": 88,
-    "theta": {},
-    "givens": {
-     "x": "0.52",
-     "cands": [
-      "0.72",
-      "0.45",
-      "0.62"
-     ]
-    }
-   },
-   {
-    "seed": 89,
-    "theta": {},
-    "givens": {
-     "x": "0.59",
-     "cands": [
-      "0.13",
-      "0.70",
-      "0.74"
-     ]
-    }
-   },
-   {
-    "seed": 90,
-    "theta": {},
-    "givens": {
-     "x": "0.81",
-     "cands": [
-      "0.78",
-      "0.25",
-      "0.54"
      ]
     }
    }

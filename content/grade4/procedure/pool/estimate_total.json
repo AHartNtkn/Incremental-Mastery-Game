@@ -8,57 +8,36 @@
    "terms": 3
   }
  ],
- "instances": 94,
+ "instances": 14,
  "failures": 0,
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.972222,
-  "add.decide_carry|word-field": 0.972222,
   "add.digit_on|number-board": 0.999998,
-  "add.digit_on|number-field": 0.999999,
   "add.fact|number-board": 0.999992,
-  "add.fact|number-field": 0.999999,
   "cmp.whole|option-drop": 0.997685,
-  "cmp.whole|word-field": 0.997685,
-  "copy|slot-fill": 0.9,
+  "copy|slot-fill": 0.90909,
   "pv.all_zero|number-board": 0.999999,
-  "pv.all_zero|number-field": 1.0,
-  "pv.bring_down|number-board": 1.0,
-  "pv.bring_down|number-field": 1.0,
-  "pv.combine|number-field": 0.999999,
-  "pv.compose|number-field": 0.999999,
   "pv.digit_up|number-board": 0.999616,
-  "pv.digit_up|number-field": 0.999999,
   "pv.half_unit|number-board": 0.99977,
-  "pv.half_unit|number-field": 0.999999,
   "pv.ones|number-board": 0.999671,
-  "pv.ones|number-field": 0.999999,
-  "pv.split|chart-field": 0.999,
   "pv.tens|number-board": 0.999712,
-  "pv.tens|number-field": 0.999999,
   "pv.zero_out|number-board": 0.999233,
-  "pv.zero_out|number-field": 0.999999,
-  "rel.join|relation-field": 1.0,
   "rnd.decide_down|option-drop": 0.916666,
-  "rnd.decide_down|word-field": 0.916666,
   "rnd.decide_down_half|option-drop": 0.75,
-  "rnd.decide_down_half|word-field": 0.75,
   "rnd.meth_digit|option-drop": 0.888888,
-  "rnd.meth_digit|word-field": 0.888888,
-  "rnd.meth_halfway|option-drop": 0.888888,
-  "rnd.meth_halfway|word-field": 0.888888
+  "rnd.meth_halfway|option-drop": 0.888888
  },
  "largest_result": {
-  "add.digit_on": 25,
-  "add.fact": 19,
+  "add.digit_on": 23,
+  "add.fact": 18,
   "copy": 9,
   "pv.all_zero": 0,
-  "pv.bring_down": 8,
-  "pv.combine": 1800,
-  "pv.compose": 2800,
+  "pv.combine": 1500,
+  "pv.compose": 2300,
   "pv.digit_up": 10,
   "pv.half_unit": 50,
-  "pv.ones": 9,
+  "pv.ones": 8,
   "pv.tens": 2,
   "pv.zero_out": 0
  },
@@ -66,17 +45,25 @@
   "add.digit_on": [
    [
     20,
-    23
+    21
    ],
    [
-    25,
-    25
+    23,
+    23
    ]
   ],
   "add.fact": [
    [
     2,
-    19
+    5
+   ],
+   [
+    7,
+    15
+   ],
+   [
+    17,
+    18
    ]
   ],
   "copy": [
@@ -89,12 +76,6 @@
    [
     0,
     0
-   ]
-  ],
-  "pv.bring_down": [
-   [
-    8,
-    8
    ]
   ],
   "pv.combine": [
@@ -137,10 +118,6 @@
    [
     1500,
     1500
-   ],
-   [
-    1800,
-    1800
    ]
   ],
   "pv.compose": [
@@ -193,10 +170,6 @@
     1200
    ],
    [
-    1300,
-    1300
-   ],
-   [
     1400,
     1400
    ],
@@ -205,20 +178,8 @@
     1500
    ],
    [
-    1600,
-    1600
-   ],
-   [
-    1700,
-    1700
-   ],
-   [
     1800,
     1800
-   ],
-   [
-    1900,
-    1900
    ],
    [
     2000,
@@ -229,29 +190,17 @@
     2100
    ],
    [
-    2200,
-    2200
-   ],
-   [
     2300,
     2300
-   ],
-   [
-    2500,
-    2500
-   ],
-   [
-    2600,
-    2600
-   ],
-   [
-    2800,
-    2800
    ]
   ],
   "pv.digit_up": [
    [
-    2,
+    3,
+    5
+   ],
+   [
+    7,
     10
    ]
   ],
@@ -264,7 +213,11 @@
   "pv.ones": [
    [
     0,
-    9
+    5
+   ],
+   [
+    8,
+    8
    ]
   ],
   "pv.tens": [
@@ -298,236 +251,62 @@
    13,
    14,
    15,
-   16,
    17,
    18,
-   19,
    20,
    21,
-   22,
    23,
-   25,
    50,
    100,
    105,
-   107,
-   116,
-   118,
-   119,
-   121,
-   130,
-   134,
-   135,
    150,
-   151,
-   156,
-   165,
-   166,
-   168,
-   169,
-   173,
-   175,
-   181,
-   182,
-   183,
-   188,
-   192,
-   193,
    200,
-   201,
-   203,
-   212,
-   218,
-   223,
-   224,
-   230,
-   234,
-   238,
    240,
-   247,
    250,
-   255,
-   262,
-   268,
-   270,
-   271,
-   272,
-   277,
-   278,
    280,
-   281,
-   282,
-   292,
    300,
-   301,
    303,
    310,
-   321,
-   327,
    330,
-   332,
    335,
-   343,
-   345,
    350,
-   351,
-   365,
    368,
    378,
-   379,
-   385,
-   390,
-   394,
-   395,
-   398,
    400,
-   401,
-   402,
-   406,
-   410,
-   411,
-   415,
-   419,
-   424,
-   426,
-   437,
    438,
-   440,
-   442,
-   445,
    450,
-   453,
    455,
-   459,
    465,
-   470,
-   472,
-   479,
-   484,
-   489,
-   491,
    497,
    500,
-   506,
-   511,
-   513,
-   532,
    534,
-   543,
-   545,
    549,
    550,
-   551,
-   557,
-   558,
-   559,
-   560,
-   561,
-   574,
-   579,
-   582,
-   583,
-   586,
-   589,
-   591,
-   592,
-   595,
    600,
-   603,
-   609,
-   612,
    613,
-   615,
-   622,
-   623,
-   632,
-   640,
    643,
-   644,
-   648,
    650,
-   651,
    652,
-   655,
-   662,
-   667,
-   671,
-   672,
-   691,
    698,
    700,
-   704,
-   706,
-   708,
-   718,
-   720,
-   725,
-   736,
-   737,
    738,
-   741,
    747,
-   749,
    750,
-   751,
-   756,
-   757,
-   759,
    765,
-   768,
-   770,
-   771,
-   772,
-   780,
-   785,
-   787,
    794,
    800,
    801,
    806,
-   816,
-   819,
-   824,
    833,
-   834,
-   838,
-   842,
-   847,
-   849,
    850,
    856,
-   864,
-   866,
-   867,
-   868,
-   874,
-   880,
-   882,
-   889,
-   891,
-   892,
    893,
    900,
-   904,
-   907,
-   909,
-   917,
    918,
    927,
-   931,
-   935,
-   944,
-   945,
-   948,
    950,
    954,
-   957,
-   960,
-   969,
    976,
-   992,
-   995,
-   997,
    1000
   ]
  },
@@ -535,91 +314,64 @@
  "ineligible": {},
  "templates": {
   "add.decide_carry": [
-   "option-drop",
-   "word-field"
+   "option-drop"
   ],
   "add.digit_on": [
    "number-board",
-   "number-field",
    "tile-to-cell"
   ],
   "add.fact": [
    "number-board",
-   "number-field",
    "tile-to-cell"
   ],
   "cmp.whole": [
-   "option-drop",
-   "word-field"
+   "option-drop"
   ],
   "copy": [
    "slot-fill"
   ],
   "pv.all_zero": [
    "number-board",
-   "number-field",
    "tile-to-cell"
   ],
-  "pv.bring_down": [
-   "number-board",
-   "number-field",
-   "tile-to-cell"
-  ],
-  "pv.combine": [
-   "number-field"
-  ],
-  "pv.compose": [
-   "number-field"
-  ],
+  "pv.combine": [],
+  "pv.compose": [],
   "pv.digit_up": [
    "number-board",
-   "number-field",
    "tile-to-cell"
   ],
   "pv.half_unit": [
-   "number-board",
-   "number-field"
+   "number-board"
   ],
   "pv.ones": [
    "number-board",
-   "number-field",
    "tile-to-cell"
   ],
-  "pv.split": [
-   "chart-field"
-  ],
+  "pv.split": [],
   "pv.tens": [
    "number-board",
-   "number-field",
    "tile-to-cell"
   ],
   "pv.zero_out": [
    "number-board",
-   "number-field",
    "tile-to-cell"
   ],
-  "rel.join": [
-   "relation-field"
-  ],
+  "rel.join": [],
   "rnd.decide_down": [
-   "option-drop",
-   "word-field"
+   "option-drop"
   ],
   "rnd.decide_down_half": [
-   "option-drop",
-   "word-field"
+   "option-drop"
   ],
   "rnd.meth_digit": [
-   "option-drop",
-   "word-field"
+   "option-drop"
   ],
   "rnd.meth_halfway": [
-   "option-drop",
-   "word-field"
+   "option-drop"
   ]
  },
  "chart": {
-  "keys": "trace",
+  "keys": "instance",
   "given_rows": 7,
   "columns": 4,
   "rows": {
@@ -627,6 +379,13 @@
    "0|pv.all_zero|1": "answer",
    "0|pv.all_zero|2": "answer",
    "0|pv.all_zero|3": "answer",
+   "0|pv.all_zero|4": "answer",
+   "0|pv.all_zero|5": "answer",
+   "0|pv.all_zero|6": "answer",
+   "0|pv.all_zero|7": "answer",
+   "0|pv.all_zero|8": "answer",
+   "0|pv.all_zero|9": "answer",
+   "0|pv.all_zero|10": "answer",
    "0|pv.zero_out|0": "answer",
    "0|pv.zero_out|1": "answer",
    "0|pv.zero_out|2": "answer",
@@ -634,174 +393,392 @@
    "1|pv.all_zero|1": "answer",
    "1|pv.all_zero|2": "answer",
    "1|pv.all_zero|3": "answer",
+   "1|pv.all_zero|4": "answer",
+   "1|pv.all_zero|5": "answer",
+   "1|pv.all_zero|6": "answer",
+   "1|pv.all_zero|7": "answer",
+   "1|pv.all_zero|8": "answer",
+   "1|pv.all_zero|9": "answer",
+   "1|pv.all_zero|10": "answer",
    "1|pv.zero_out|0": "answer",
    "1|pv.zero_out|1": "answer",
    "1|pv.zero_out|2": "answer",
    "2|add.digit_on|0": "working",
+   "2|add.digit_on|1": "working",
+   "2|add.digit_on|2": "working",
+   "2|add.digit_on|3": "working",
+   "2|add.digit_on|4": "working",
+   "2|add.digit_on|5": "working",
+   "2|add.digit_on|6": "working",
+   "2|add.digit_on|7": "working",
    "2|add.fact|0": "working",
    "2|add.fact|1": "working",
    "2|add.fact|2": "working",
    "2|add.fact|3": "working",
    "2|add.fact|4": "working",
+   "2|add.fact|5": "working",
+   "2|add.fact|6": "working",
+   "2|add.fact|7": "working",
+   "2|add.fact|8": "working",
+   "2|add.fact|9": "working",
+   "2|add.fact|10": "working",
    "2|copy|0": "answer",
    "2|copy|1": "answer",
    "2|copy|2": "answer",
-   "2|pv.bring_down|0": "answer",
    "2|pv.digit_up|0": "working",
-   "2|pv.digit_up|1": "working",
-   "2|pv.digit_up|2": "working",
+   "2|pv.digit_up|1": "answer",
+   "2|pv.digit_up|2": "answer",
    "2|pv.ones|0": "answer",
    "2|pv.ones|1": "answer",
+   "2|pv.ones|2": "answer",
+   "2|pv.ones|3": "answer",
+   "2|pv.ones|4": "answer",
+   "2|pv.ones|5": "answer",
+   "2|pv.ones|6": "answer",
+   "2|pv.ones|7": "answer",
    "3|add.fact|0": "answer",
+   "3|add.fact|1": "answer",
    "3|copy|0": "answer",
    "3|copy|1": "answer",
+   "3|copy|2": "answer",
+   "3|copy|3": "answer",
+   "3|copy|4": "answer",
+   "3|copy|5": "answer",
+   "3|copy|6": "answer",
+   "3|copy|7": "answer",
    "3|pv.tens|0": "carry",
-   "3|pv.tens|1": "carry"
+   "3|pv.tens|1": "carry",
+   "3|pv.tens|2": "carry",
+   "3|pv.tens|3": "carry",
+   "3|pv.tens|4": "carry",
+   "3|pv.tens|5": "carry",
+   "3|pv.tens|6": "carry",
+   "3|pv.tens|7": "carry"
   },
   "reads": {
    "0|pv.all_zero|0": [
-    560,
-    560
+    44,
+    44
    ],
    "0|pv.all_zero|1": [
-    300,
-    300
+    32,
+    32
    ],
    "0|pv.all_zero|2": [
-    70,
-    70
+    26,
+    26
    ],
    "0|pv.all_zero|3": [
-    8,
-    8
+    10,
+    10
+   ],
+   "0|pv.all_zero|4": [
+    4,
+    4
+   ],
+   "0|pv.all_zero|5": [
+    4,
+    4
+   ],
+   "0|pv.all_zero|6": [
+    4,
+    4
+   ],
+   "0|pv.all_zero|7": [
+    1,
+    1
+   ],
+   "0|pv.all_zero|8": [
+    1,
+    1
+   ],
+   "0|pv.all_zero|9": [
+    1,
+    1
+   ],
+   "0|pv.all_zero|10": [
+    1,
+    1
    ],
    "0|pv.zero_out|0": [
-    564,
-    564
+    84,
+    84
    ],
    "0|pv.zero_out|1": [
-    564,
-    564
+    84,
+    84
    ],
    "0|pv.zero_out|2": [
-    376,
-    376
+    56,
+    56
    ],
    "1|pv.all_zero|0": [
-    560,
-    560
+    44,
+    44
    ],
    "1|pv.all_zero|1": [
-    300,
-    300
+    32,
+    32
    ],
    "1|pv.all_zero|2": [
-    70,
-    70
+    26,
+    26
    ],
    "1|pv.all_zero|3": [
-    8,
-    8
+    10,
+    10
+   ],
+   "1|pv.all_zero|4": [
+    4,
+    4
+   ],
+   "1|pv.all_zero|5": [
+    4,
+    4
+   ],
+   "1|pv.all_zero|6": [
+    4,
+    4
+   ],
+   "1|pv.all_zero|7": [
+    1,
+    1
+   ],
+   "1|pv.all_zero|8": [
+    1,
+    1
+   ],
+   "1|pv.all_zero|9": [
+    1,
+    1
+   ],
+   "1|pv.all_zero|10": [
+    1,
+    1
    ],
    "1|pv.zero_out|0": [
-    564,
-    564
+    84,
+    84
    ],
    "1|pv.zero_out|1": [
-    564,
-    564
+    84,
+    84
    ],
    "1|pv.zero_out|2": [
-    376,
-    376
+    56,
+    56
    ],
    "2|add.digit_on|0": [
     0,
-    64
+    9
+   ],
+   "2|add.digit_on|1": [
+    0,
+    9
+   ],
+   "2|add.digit_on|2": [
+    0,
+    1
+   ],
+   "2|add.digit_on|3": [
+    0,
+    1
+   ],
+   "2|add.digit_on|4": [
+    0,
+    1
+   ],
+   "2|add.digit_on|5": [
+    0,
+    1
+   ],
+   "2|add.digit_on|6": [
+    0,
+    1
+   ],
+   "2|add.digit_on|7": [
+    0,
+    1
    ],
    "2|add.fact|0": [
-    329,
-    559
+    6,
+    44
    ],
    "2|add.fact|1": [
-    102,
-    426
+    20,
+    38
    ],
    "2|add.fact|2": [
-    13,
-    178
+    10,
+    28
    ],
    "2|add.fact|3": [
-    0,
-    42
+    6,
+    12
    ],
    "2|add.fact|4": [
     0,
-    5
+    8
+   ],
+   "2|add.fact|5": [
+    4,
+    6
+   ],
+   "2|add.fact|6": [
+    4,
+    6
+   ],
+   "2|add.fact|7": [
+    0,
+    3
+   ],
+   "2|add.fact|8": [
+    0,
+    3
+   ],
+   "2|add.fact|9": [
+    0,
+    3
+   ],
+   "2|add.fact|10": [
+    0,
+    1
    ],
    "2|copy|0": [
-    540,
-    540
+    78,
+    78
    ],
    "2|copy|1": [
-    414,
-    414
+    66,
+    66
    ],
    "2|copy|2": [
-    164,
-    164
+    32,
+    32
    ],
-   "2|pv.bring_down|0": [
+   "2|pv.digit_up|0": [
+    28,
+    34
+   ],
+   "2|pv.digit_up|1": [
+    10,
+    10
+   ],
+   "2|pv.digit_up|2": [
+    4,
+    4
+   ],
+   "2|pv.ones|0": [
+    38,
+    38
+   ],
+   "2|pv.ones|1": [
+    26,
+    26
+   ],
+   "2|pv.ones|2": [
     8,
     8
    ],
-   "2|pv.digit_up|0": [
-    287,
-    306
-   ],
-   "2|pv.digit_up|1": [
-    66,
-    72
-   ],
-   "2|pv.digit_up|2": [
-    7,
+   "2|pv.ones|3": [
+    8,
     8
    ],
-   "2|pv.ones|0": [
-    488,
-    488
+   "2|pv.ones|4": [
+    1,
+    1
    ],
-   "2|pv.ones|1": [
-    24,
-    24
+   "2|pv.ones|5": [
+    1,
+    1
+   ],
+   "2|pv.ones|6": [
+    1,
+    1
+   ],
+   "2|pv.ones|7": [
+    1,
+    1
    ],
    "3|add.fact|0": [
-    24,
-    24
+    4,
+    4
+   ],
+   "3|add.fact|1": [
+    4,
+    4
    ],
    "3|copy|0": [
-    472,
-    472
+    38,
+    38
    ],
    "3|copy|1": [
-    6,
-    6
+    20,
+    20
+   ],
+   "3|copy|2": [
+    4,
+    4
+   ],
+   "3|copy|3": [
+    4,
+    4
+   ],
+   "3|copy|4": [
+    1,
+    1
+   ],
+   "3|copy|5": [
+    1,
+    1
+   ],
+   "3|copy|6": [
+    1,
+    1
+   ],
+   "3|copy|7": [
+    1,
+    1
    ],
    "3|pv.tens|0": [
-    22,
-    488
+    6,
+    38
    ],
    "3|pv.tens|1": [
-    4,
-    24
+    0,
+    26
+   ],
+   "3|pv.tens|2": [
+    0,
+    8
+   ],
+   "3|pv.tens|3": [
+    0,
+    8
+   ],
+   "3|pv.tens|4": [
+    0,
+    1
+   ],
+   "3|pv.tens|5": [
+    0,
+    1
+   ],
+   "3|pv.tens|6": [
+    0,
+    1
+   ],
+   "3|pv.tens|7": [
+    0,
+    1
    ]
   },
   "cells": {
    "0|answer": 7,
    "1|answer": 7,
-   "2|answer": 6,
+   "2|answer": 5,
    "2|working": 5,
-   "3|answer": 3,
+   "3|answer": 2,
    "3|carry": 2
   }
  },
@@ -1191,2246 +1168,6 @@
          "q": [
           800,
           600
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 11,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      850,
-      640,
-      718
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 850, 640 and 718 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          900,
-          600,
-          700
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 12,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      130,
-      455
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 130 and 455 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          100,
-          500
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 13,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      957,
-      655,
-      864
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 957, 655 and 864 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          1000,
-          700,
-          900
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 14,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      223,
-      459
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 223 and 459 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          200,
-          500
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 15,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      671,
-      134,
-      559
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 671, 134 and 559 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          700,
-          100,
-          600
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 16,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      156,
-      907
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 156 and 907 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          200,
-          900
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 17,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      648,
-      255,
-      270
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 648, 255 and 270 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          600,
-          300,
-          300
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 18,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      768,
-      415
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 768 and 415 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          800,
-          400
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 19,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      557,
-      437,
-      780
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 557, 437 and 780 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          600,
-          400,
-          800
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 20,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      135,
-      579
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 135 and 579 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          100,
-          600
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 21,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      706,
-      351,
-      945
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 706, 351 and 945 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          700,
-          400,
-          900
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 22,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      224,
-      365
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 224 and 365 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          200,
-          400
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 23,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      551,
-      169,
-      472
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 551, 169 and 472 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          600,
-          200,
-          500
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 24,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      750,
-      960
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 750 and 960 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          800,
-          1000
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 25,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      426,
-      882,
-      489
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 426, 882 and 489 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          400,
-          900,
-          500
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 26,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      107,
-      765
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 107 and 765 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          100,
-          800
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 27,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      623,
-      612,
-      655
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 623, 612 and 655 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          600,
-          600,
-          700
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 28,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      909,
-      785
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 909 and 785 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          900,
-          800
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 29,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      609,
-      720,
-      168
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 609, 720 and 168 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          600,
-          700,
-          200
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 30,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      560,
-      175
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 560 and 175 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          600,
-          200
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 31,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      282,
-      561,
-      411
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 282, 561 and 411 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          300,
-          600,
-          400
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 32,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      379,
-      268
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 379 and 268 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          400,
-          300
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 33,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      398,
-      615,
-      445
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 398, 615 and 445 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          400,
-          600,
-          400
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 34,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      603,
-      589
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 603 and 589 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          600,
-          600
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 35,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      582,
-      402,
-      105
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 582, 402 and 105 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          600,
-          400,
-          100
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 36,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      479,
-      708
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 479 and 708 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          500,
-          700
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 37,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      787,
-      969,
-      997
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 787, 969 and 997 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          800,
-          1000,
-          1000
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 38,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      484,
-      992
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 484 and 992 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          500,
-          1000
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 39,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      401,
-      770,
-      534
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 401, 770 and 534 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          400,
-          800,
-          500
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 40,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      880,
-      834
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 880 and 834 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          900,
-          800
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 41,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      995,
-      218,
-      644
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 995, 218 and 644 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          1000,
-          200,
-          600
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 42,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      691,
-      662
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 691 and 662 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          700,
-          700
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 43,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      948,
-      583,
-      234
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 948, 583 and 234 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          900,
-          600,
-          200
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 44,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      867,
-      385
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 867 and 385 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          900,
-          400
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 45,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      332,
-      904,
-      401
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 332, 904 and 401 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          300,
-          900,
-          400
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 46,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      181,
-      272
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 181 and 272 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          200,
-          300
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 47,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      402,
-      725,
-      321
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 402, 725 and 321 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          400,
-          700,
-          300
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 48,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      121,
-      856
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 121 and 856 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          100,
-          900
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 49,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      944,
-      212,
-      491
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 944, 212 and 491 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          900,
-          200,
-          500
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 50,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      741,
-      406
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 741 and 406 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          700,
-          400
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 51,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      410,
-      868,
-      756
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 410, 868 and 756 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          400,
-          900,
-          800
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 52,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      327,
-      816
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 327 and 816 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          300,
-          800
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 53,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      667,
-      271,
-      867
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 667, 271 and 867 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          700,
-          300,
-          900
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 54,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      866,
-      182
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 866 and 182 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          900,
-          200
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 55,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      749,
-      842,
-      419
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 749, 842 and 419 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          700,
-          800,
-          400
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 56,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      156,
-      757
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 156 and 757 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          200,
-          800
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 57,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      151,
-      787,
-      395
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 151, 787 and 395 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          200,
-          800,
-          400
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 58,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      756,
-      543
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 756 and 543 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          800,
-          500
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 59,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      889,
-      927,
-      671
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 889, 927 and 671 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          900,
-          900,
-          700
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 60,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      751,
-      230
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 751 and 230 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          800,
-          200
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 61,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      892,
-      105,
-      591
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 892, 105 and 591 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          900,
-          100,
-          600
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 62,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      847,
-      442
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 847 and 442 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          800,
-          400
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 63,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      513,
-      345,
-      595
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 513, 345 and 595 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          500,
-          300,
-          600
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 64,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      395,
-      116
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 395 and 116 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          400,
-          100
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 65,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      301,
-      192,
-      736
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 301, 192 and 736 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          300,
-          200,
-          700
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 66,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      188,
-      704
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 188 and 704 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          200,
-          700
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 67,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      632,
-      506,
-      455
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 632, 506 and 455 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          600,
-          500,
-          500
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 68,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      453,
-      262
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 453 and 262 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          500,
-          300
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 69,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      819,
-      201,
-      622
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 819, 201 and 622 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          800,
-          200,
-          600
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 70,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      281,
-      545
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 281 and 545 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          300,
-          500
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 71,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      737,
-      651,
-      390
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 737, 651 and 390 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          700,
-          700,
-          400
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 72,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      247,
-      173
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 247 and 173 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          200,
-          200
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 73,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      891,
-      672,
-      166
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 891, 672 and 166 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          900,
-          700,
-          200
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 74,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      532,
-      203
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 532 and 203 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          500,
-          200
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 75,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      230,
-      277,
-      558
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 230, 277 and 558 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          200,
-          300,
-          600
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 76,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      278,
-      394
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 278 and 394 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          300,
-          400
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 77,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      119,
-      907,
-      165
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 119, 907 and 165 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          100,
-          900,
-          200
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 78,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      759,
-      188
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 759 and 188 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          800,
-          200
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 79,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      238,
-      849,
-      378
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 238, 849 and 378 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          200,
-          800,
-          400
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 80,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      824,
-      586
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 824 and 586 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          800,
-          600
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 81,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      183,
-      931,
-      771
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 183, 931 and 771 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          200,
-          900,
-          800
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 82,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      192,
-      874
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 192 and 874 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          200,
-          900
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 83,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      592,
-      193,
-      574
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 592, 193 and 574 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          600,
-          200,
-          600
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 84,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      511,
-      838
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 511 and 838 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          500,
-          800
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 85,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      772,
-      343,
-      935
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 772, 343 and 935 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          800,
-          300,
-          900
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 86,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      453,
-      756
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 453 and 756 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          500,
-          800
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 87,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      632,
-      440,
-      706
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 632, 440 and 706 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          600,
-          400,
-          700
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 88,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      545,
-      424
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 545 and 424 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          500,
-          400
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 89,
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      118,
-      281,
-      917
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 118, 281 and 917 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          100,
-          300,
-          900
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 90,
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      470,
-      292
-     ],
-     "unit": 100,
-     "story": [
-      {
-       "text": "A store sells 470 and 292 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          500,
-          300
          ]
         }
        ]

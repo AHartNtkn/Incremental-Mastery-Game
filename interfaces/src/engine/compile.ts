@@ -581,7 +581,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
       return after.wrong.length > b.wrong.length ? [`wrong:${after.wrong.length - 1}`] : [];
     },
     key: (_s, m) => `${m.args[0]}<-${m.args[1]}`,
-    describe: (_s, m) => `${rule}: ${m.args[1]}`,
+    describe: (_s, m) => `${kit.typeName?.(rule) ?? rule}: ${m.args[1]}`,
     // the product the response sets, as the trace stores it (G10)
     result: (b, _a, m) => {
       const st = stepOfMove(b, rule, m), r = String(m.args[1]);
