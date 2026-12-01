@@ -16,7 +16,10 @@ its text matches the component's pattern below:
 docs/principles.md is read with the same patterns (A2 searches it too); it names none of the
 components, and the script prints its hits if that changes.
 A hit is a row when some A2 input's source is that entry's heading. Otherwise it must be in
-DISPOSED below, with the reason it does not bear. The reasons are judgments, written here.
+DISPOSED below, with the reason it does not bear. The reasons are judgments, written here. A
+reason that says the entry reads no parameter, or states nothing a certificate of Θ must hold, is
+refused when the entry itself speaks of Θ, a certified support or every parameter, and a reason that
+says it governs only grade 4's files is refused when the entry adopts its rule into §7.18 (review 25 B2).
 """
 import json
 import pathlib
@@ -24,7 +27,7 @@ import re
 import sys
 
 ROOT = pathlib.Path.cwd()
-slug = sys.argv[1] if len(sys.argv) > 1 else "real-box-certificates-13"
+slug = sys.argv[1] if len(sys.argv) > 1 else "real-box-certificates-14"
 A2 = json.loads((ROOT / "docs/ask-drafts" / f"{slug}.json").read_text())["steps"]["A2"]
 ROWS = {i["source"]: i["name"] for i in A2["inputs"]}
 DEC = (ROOT / "docs/decisions.md").read_text()
@@ -65,10 +68,8 @@ DISPOSED = {
         G4,
     "2026-11-26. A compiled field's editor follows the record's parse":
         'a §7.18 rule on templates, layouts or compiled items for a given instance; it reads no parameter range and states nothing a certificate of Θ must hold',
-    '2026-11-26. Template selection counts only functional foils and sizes number boards to the type':
-        G4,
-    '2026-11-26. Column digits are committed at their chart cell; acts after a wrong commit are graded on their actual inputs':
-        'a §7.18 rule on templates, layouts or compiled items for a given instance; it reads no parameter range and states nothing a certificate of Θ must hold',
+    '2026-12-01. Component reads follow check.py; gate B reads Book I (note 56 §3)':
+        "the compiler's reading of a `#k` component and gate B's reproduction of Book I's count; it reads no parameter, and m reaches this note only through rows ports_reading and compiled_counts",
     "2026-11-26. A chart cell's tray offers its digits, and a faster drag of equal evidence dominates":
         'a §7.18 rule on templates, layouts or compiled items for a given instance; it reads no parameter range and states nothing a certificate of Θ must hold',
     '2026-11-26. Template selection breaks remaining ties by the fewest response carriers in the build':
@@ -151,6 +152,18 @@ if __name__ == "__main__":
           if any(re.search(p, s) for p in COMPONENTS.values()) or (re.search(BOOK, s) and any(re.search(p, s) for p in BOOK_FILES.values()))]
     print("docs/principles.md sections naming a component:", pr or "none")
     bad += len(pr)
+    # A disposition that says the entry reads no parameter, or states nothing a certificate of Θ must
+    # hold, is refused when the entry's own text speaks of Θ, a certified support or every parameter
+    # (review 25 B2): such an entry is a row, or its disposition must give another reason.
+    THETA = r"Θ|\bcertified (support|Θ|range)|every parameter|over the certified"
+    contra = [h for h in hits if h in DISPOSED and re.search(r"reads no parameter|nothing a certificate", DISPOSED[h])
+              and re.search(THETA, dict(SECS)[h])]
+    # A disposition that says the entry governs only grade 4's files is refused when the entry adopts its
+    # rule into §7.18, which binds every subject (review 25 B2, applied to that reason too).
+    contra += [h for h in hits if h in DISPOSED and DISPOSED[h].startswith("governs grade 4's own files")
+               and re.search(r"adopted into (note 15 )?§7\.18", dict(SECS)[h])]
+    print("dispositions its own entry contradicts:", contra or "none")
+    bad += len(contra)
     both = [h for h in hits if h in ROWS and h in DISPOSED]
     print("rows also disposed of:", both or "none")
     bad += len(both)

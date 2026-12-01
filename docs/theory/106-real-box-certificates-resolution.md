@@ -1,6 +1,6 @@
 # 106. Certifying real parameter boxes
 
-**Status:** research (Claude, 2026-11-30); round 13, stopped at A2's exit (§13), for review. §§1–12 are rounds 1–12; each failed both of its reviews and is superseded by §13. Round 13 rederives from A1. Its draft is docs/ask-drafts/real-box-certificates-13.json, with its exit record. Two inputs have no source: `proof_reach`, and `float_bound` (an error bound or exact decision for every computation on the certified path, on a fixed interpreter and library). So no rule is proposed and no ask is built. What follows a refuted cell is a separate decision, taken before this one lands. §13.3 is the program index. The status quo runs meanwhile. The question is §13.1's A1. Governs: P §7.18 rule 12 for families with real ranges; content/euclid-book1/procedure/domain/families.json params; content/euclid-book1/procedure/tools/record.py supports. Update this line and the index row when it becomes a rule.
+**Status:** research (Claude, 2026-11-30); round 14, stopped at A2's exit (§13), for review. §§1–12 are rounds 1–12; each failed both of its reviews and is superseded by §13. Round 13 rederived from A1 and round 14 patches it. Its draft is docs/ask-drafts/real-box-certificates-14.json, with its exit record. Two inputs have no source: `proof_reach`, and `float_bound` (an error bound or exact decision for every computation on the certified path, on a fixed interpreter and library). So no rule is proposed and no ask is built. What follows a refuted cell is a separate decision, taken before this one lands. §13.3 is the program index. The status quo runs meanwhile. The question is §13.1's A1. Governs: P §7.18 rule 12 for families with real ranges; content/euclid-book1/procedure/domain/families.json params; content/euclid-book1/procedure/tools/record.py supports. Update this line and the index row when it becomes a rule.
 
 **The question.** P §7.18 rule 12 (`procedure/P.md`) certifies a family over its
 declared parameter set Θ. When a family's parameters are real ranges
@@ -1087,9 +1087,13 @@ The conflict lies inside adopted texts, including inside note 56 (§3 against P2
 
 **Meanwhile** O0 runs, and no kernel file changes on this note. The box fix of row `edge_fixed` is its own decision and does not depend on this one; its admit direction (row `box_slack`) is item 3's and item 2's.
 
-## 13. Round 13: rederived from A1; stopped at A2
+## 13. Rounds 13 and 14: rederived from A1, then patched; stopped at A2
 
-Round 13 rederives from A1 (method (b); note 103 R2, round 12 patched). It answers reviews 23 and 24, which have no editorial findings, so it is one commit. Its draft is `docs/ask-drafts/real-box-certificates-13.json`. Its `exit` record is A2's: "['proof_reach', 'float_bound'] have no source that resolves". The drafts `-5` to `-12` are kept as those rounds' records. §13 is whole: it carries every text it relies on from §§10–12.
+Round 13 rederived from A1 (method (b); note 103 R2, round 12 patched) and answered reviews 23 and 24. Round 14 patches it (method (a)) and answers reviews 25 and 26. Neither pair has editorial findings, so each round is one commit. Its draft is `docs/ask-drafts/real-box-certificates-14.json`, with A1 unchanged and A2 set again. Its `exit` record is A2's: "['proof_reach', 'float_bound'] have no source that resolves". The drafts `-5` to `-13` are kept as those rounds' records. §13 is whole: it carries every text it relies on from §§10–12.
+
+**Round 14's changes** (reviews 25 and 26, blocking items):
+- **The search passes at the commit that cites it** (25 B1, 26 B1). Round 13 counted before it was rebased onto the decision "Component reads follow check.py; gate B reads Book I (note 56 §3)", which names `check.py`, so `search.py` exited 1 at that commit. The script now disposes of it: the entry is the compiler's reading of a `#k` component and gate B's reproduction of Book I's count, and m reaches this note only through rows `ports_reading` and `compiled_counts`. §13.2's counts are the script's output at the commit that carries this round.
+- **A disposition its own entry contradicts is refused** (25 B2). "Column digits are committed at their chart cell …" was disposed of as reading no parameter range, but it sizes a layout from "maxima over the certified Θ, recorded by certify.py or stated by proof cells". It is now row `layout_maxima`. The script now refuses a reason that says an entry reads no parameter, or states nothing a certificate of Θ must hold, when the entry itself speaks of Θ, a certified support or every parameter. Rechecking every entry that shared that reason, and every other reason, found one more. "Template selection counts only functional foils …" was disposed of as governing grade 4's files only, but it adopts its rules into §7.18, and its rule 4 reads "R_T, the type's certified result set". It is now row `certified_results`, and the script refuses a grade-4-only reason on an entry that adopts its rule into §7.18. The other nine entries with the layout reason name no Θ, certified support or parameter.
 
 **Round 13's changes:**
 - **P §7.18 is searched whole** (23 B1). A1 lands in the section, so `search.py`'s P component is §7.18, not rule 12. Of its 44 hits, three bear and are rows: "A route's success includes the method's scored work …" (`support_not_narrowed`), "A look that finds a wrong template …" (`look_template`, whose round 11 disposition round 12 dropped) and "The interfaces stage builds no family the record refuses …" (`refused_not_built`).
@@ -1149,7 +1153,9 @@ The landing of component 1 must record a refuted cell apart from an undecided on
 
 ### 13.2 Inputs (A2)
 
-The draft has 89 rows. Every row but two is quoted, or is a summary sourced to the code or script that computes it. The two are `proof_reach` and `float_bound`. Past the exit, ask.py's quote, summary and unit tests report nothing (`docs/theory/106-measurements/a2_past_exit.py real-box-certificates-13`; ask.py takes the exit before those tests, and that order is with its builder).
+The draft has 91 rows. Every row but two is quoted, or is a summary sourced to the code or script that computes it. The two are `proof_reach` and `float_bound`. Past the exit, ask.py's quote, summary and unit tests report nothing (`docs/theory/106-measurements/a2_past_exit.py real-box-certificates-14`; ask.py takes the exit before those tests, and that order is with its builder).
+
+**Rows added in round 14.** `layout_maxima` and `certified_results` state what a certificate must give beyond the support itself, beside rows `masses` (§6's ranking extrema) and `computed_unit` (25 B2). Where Θ is not enumerated, the proof cells must state a layout's maxima over Θ and a type's result set R_T.
 
 **Rows added in round 13.** `boxes_tr4`, `boxes_tr5`, `support_not_narrowed`, `look_template` and `refused_not_built`: the hits of P §7.18 searched whole, and the trace review 4 and 5 entries' sentence on Book I's boxes (reviews 23 B1, 24 B1).
 
@@ -1172,14 +1178,15 @@ The draft has 89 rows. Every row but two is quoted, or is a summary sourced to t
 - *The evidence over Θ* (round 9 put `tools/translate.py` in the landing; round 10 entered its hits): `freeness_over_theta`, `free_def`, `ranking_switch`, `evidence_decision`, `joint_feasibility`, `select_code`, `cite_counts`, `blind_law`, `frame`, `free_point`, `compiled_counts`, `ports_reading`.
 - *The box and its margins:* `numeric_guard`, `same_place`, `exact_checked`, `margin`, `every_reading`, `margin_tr7` to `margin_tr13`, `half_bend`, `outward`, `sweep_input`, `sweep`, `box_to_translate`.
 - *Decision units' anchors, which read a certified support:* `computed_unit`, `anchor_support_read`.
+- *What a certificate states beyond the support* (round 14): `layout_maxima`, `certified_results`.
 - *Grade 4's precedent:* `grade4_check`, `grade4_precedent`, `grade4_limit`, `grade4_rank`, `grade4_by_proof`.
 - *The split decision:* `another_realization`, `feasibility_first`, `common_assignment`, `record_stage`, `record_refuses`, `refused_family`, `obstruction`.
 
 **The search** (A2) is `docs/theory/106-measurements/search.py`. Its components are A1's landing, each as A1 names it: P §7.18, the whole section; `procedure/construct.py` and `procedure/check.py`, each whole; and Book I's `tools/record.py`, `families.json`, `productions.py`, `TRANSLATE.md`, `tools/translate.py` and `tools/bindings.py`. An entry names a component when it matches the pattern the script states (for a Book I file, its name in an entry that also says Book I). Its output at this round:
-- 73 entries of `decisions.md` name a component: 35 are rows and 38 are disposed of, each with its reason in the script; none is left, and none is both.
-- By component: P §7.18, 44 entries (22 rows, 22 disposed); `construct.py`, 16 (10, 6); `check.py`, 25 (12, 13); `families.json`, 12 (7, 5); `productions.py`, 12 (8, 4); `TRANSLATE.md`, 12 (7, 5); `tools/translate.py`, 6 (6, 0); `tools/bindings.py`, 2 (2, 0); `tools/record.py`, 1 (1, 0).
+- 74 entries of `decisions.md` name a component: 37 are rows and 37 are disposed of, each with its reason in the script; none is left, none is both, and no disposition is one its own entry contradicts.
+- By component: P §7.18, 44 entries (24 rows, 20 disposed); `construct.py`, 16 (10, 6); `check.py`, 26 (12, 14); `families.json`, 12 (7, 5); `productions.py`, 12 (8, 4); `TRANSLATE.md`, 12 (7, 5); `tools/translate.py`, 6 (6, 0); `tools/bindings.py`, 2 (2, 0); `tools/record.py`, 1 (1, 0).
 - `docs/principles.md` names none of them.
-- Most of §7.18's disposed hits are rules on templates, layouts and compiled items for a given instance, which read no parameter range; the script gives each its reason. The trace review 5 entry, disposed of in round 12, is now row `boxes_tr5` (review 24 B1).
+- Most of §7.18's disposed hits are rules on templates, layouts and compiled items for a given instance, which read no parameter range; the script gives each its reason, and refuses that reason where the entry speaks of Θ (round 14). The trace review 5 entry, disposed of in round 12, is now row `boxes_tr5` (review 24 B1).
 - The draft's terms are the earlier rounds' term searches, whose hits are the rows from earlier rounds.
 
 **`proof_reach` (constraint): which obligations a written proof may discharge.** It is unchanged from round 8, which reviews 15 to 20 confirm. Its texts, whole where they bear:
@@ -1237,7 +1244,7 @@ The conflict lies inside adopted texts, including inside note 56 (§3 against P2
    - **Book I's bound.** If (F) is adopted, Book I's bound needs its own source. Grade 4's LIMIT is not a precedent. Its route is a measurement: the cost per cell of each form over the path in rows `code_*`, and the time the build may spend on the translate stage, which no decision states.
 2. **`float_bound`.** It gets its own construction from A1. Its first artefact is the script-made inventory of the path. It lands in `productions.py`, `tools/solve.py`, `tools/trace.py`, `tools/translate.py` and `tools/bindings.py`, together with every consumer of `same_place`. It may stop at A4 without an ask, and it bears on every option except O0. Its candidate sources are a pinned interpreter and library with stated bounds, or a correctly rounded library (row `decimal_precedent`).
 3. **The split decision.** Its subjects are code faults in both directions (the box's slacks and margins among them) against P(θ) failing, the order of re-selection and restriction, "mandatory" (by step 3), and a family no candidate covers (§13.1). It is taken before component 1 lands.
-4. **This note** resumes at A1 once items 1 and 2 are settled, under method (a): round 13 is (b), and note 103 R2 alternates. Its landing waits on item 3.
+4. **This note** resumes at A1 once items 1 and 2 are settled, under method (b): round 14 is (a), and note 103 R2 alternates. Its landing waits on item 3.
 
 **O0's standing (note 111 "What runs").** O0 is what runs. It fails no constraint row: each kept family's support is outstanding, and check.py names it. Its standing against the other options is not derived while A2 is open. Whether O1, O1′ or O13 certifies any family turns on `float_bound` for all three. For O1 it also turns on a cost that row `interval_cost` measured on part of the path only.
 
