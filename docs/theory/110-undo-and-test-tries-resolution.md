@@ -1006,7 +1006,7 @@ gain.
    the practice item's encoding depends on the kept record that undo
    makes reachable. That is Claude's research (CLAUDE.md rule 9; note 46
    R3), as 68 §5 was for refusals. [Note 112](112-undo-encoding-sources-resolution.md)
-   does it (in review). Its §3 finds that a range on the undo alone does
+   does it, and finds none sourced (adopted 2026-12-01). Its §3 finds that a range on the undo alone does
    not separate the options. A per-state range that keeps a law where
    the permission lowers encoding (L− or Lc) would settle the comparison
    under either reading of item 1 (review 23 E1; note 112 §5); one that
