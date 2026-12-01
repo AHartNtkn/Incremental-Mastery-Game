@@ -888,7 +888,7 @@ general rules are recorded here.
 
 ### 7.10 Rules for the inputs the procedure takes on trust
 
-> **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): items 1, 2 and 4 (pricing gates and edges, flat-versus-structure gain, tool-unlock pricing) and 7 (distraction levels) are withdrawn. Containment fixes the edges; no source or failure asked for distraction levels.
+> **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): items 1, 2 and 4 (pricing gates and edges, flat-versus-structure gain, tool-unlock pricing) and 7 are withdrawn. Containment fixes the edges. Distraction levels are not a required field on every problem; extra pieces that are not useful for the problem are an optional way to lower the guess rate (§7.18 rule 9).
 
 [Note 24](../docs/theory/24-open-problem-procedure-inputs.md) asked how to set the inputs
 §7.9 assumes; [note 26](../docs/theory/26-procedure-inputs-resolution.md) answers. The
@@ -1615,21 +1615,31 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
    no preview of a unit's product before commit; (d) one parametrized
    template per step type, used in every occurrence (practice, gates,
    holes), never switched by family.
-8. **Drag by default; a field where the act is writing** (amended
-   2026-12-01, decision 2026-12-01 "Process has to earn its place"). Every step is a drag commit on its input
-   carriers (decision 2026-11-24: skill tests use declarative dragging by
-   default), except where the act the family assesses is producing a
-   written string, which is committed in a field. A numeric or lexical
-   result alone does not make the act writing. A scale that decodes the
-   position the player chose may express a computed value in the same
+8. **Every commit is a drag; there is no text input** (amended
+   2026-12-01; Anthony: "I'm going to be against text input... in the
+   long run, in the grand scheme of mathematics, what we really want are,
+   like, formula builders"). Every step is committed by dragging on its
+   input carriers. Writing a number, a word or a formula is done by
+   building it from draggable pieces, not by typing. A scale that decodes
+   the position the player chose may express a computed value in the same
    production; a scale that places the mark itself performs the
-   computation. 𝒯 is the set of step types committed in fields.
-9. **A drag must not give the answer away.** Its targets must not single
-   out the correct one (rule 7c covers display); beyond that no evidence
-   score, guessing model or bound ε, N is required. The withdrawn rules 8
-   and 9 (evidence e = P_able − P_blind, bounded one-drag existence) and
-   the amendments of notes 78, 80, 81 and 91 came from a question Claude
-   posed, not from a need anyone recorded; they are history.
+   computation. 𝒯 is empty.
+9. **Random input must rarely solve an item** (amended 2026-12-01;
+   Anthony: "how likely is randomized input actually going to solve the
+   problem? And if it has a very high likelihood, that is an issue").
+   Along the item's worked solution, each commit offers m distinct
+   responses of which a are accepted; the item's guess rate is the product
+   of a/m. A commit where every response is accepted tests nothing, and an
+   item whose guess rate is above the bound (provisionally 0.05; no source
+   fixes the number yet) fails gate G14. The remedy is always to redesign
+   the drag so a guess rarely succeeds, never to switch to typed input.
+   One tool for that is extra interactable pieces that are not useful for
+   the problem (more tiles, cards or marks than the solution uses), so a
+   random pick is likely wrong. Use them where they help and keep them
+   reasonable; they are a design tool, not a required field, and never a
+   multiple-choice list of wrong answers, which is a textbook format. The
+   withdrawn evidence score e, the bounds ε and N, and the amendments of
+   notes 78, 80, 81 and 91 are history.
 10. **Initial layout.** Place the public givens and the goal on available
     sites, reserve empty places for products, carry the same object
     forward (or through an audited transport). Every initially filled role
@@ -1657,8 +1667,8 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     otherwise (resolution of problem 38 §3).*
 11. **One template per step type, chosen once** (amended 2026-12-01,
     decision 2026-12-01 "Process has to earn its place"). Families sharing a step type share its template (rule 7d).
-    Choose it by rule 8, check rules 1–7 and 10 and the containment rules,
-    and if two templates both pass, take the one with fewer moves for the
+    Choose a drag template (rule 8) that passes rules 1–7, 9 and 10 and the
+    containment rules; if two pass, take the one with fewer moves for the
     player, then the one already used elsewhere. No joint lexicographic
     selection, evidence ranking or canonical tie-break is required; those
     (and the note 86 restriction on changing a template that looks wrong)
@@ -1712,8 +1722,9 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
 
 **Enforced in code.** `procedure/check.py --stage translate` checks the
 record of rule 14 (published conventions, declared media, one mode and
-template per step type). In `interfaces/src/engine/`: G10 conformance on
+template per step type). In `interfaces/src/engine/`: G14 guess rate
+(rule 9; one replay per item), G10 conformance on
 the routes the bounded search finds (§7.16 rule 5, §7.15 item 12), G11
 (mode and template per move, prompt length), G12 carrier binding (rule
-7a, rule 13 parts 1–2) and G13 display timing (rule 7c). G14 (evidence
-counts) and G15 (gate columns) are withdrawn with rules 8, 9 and 4.
+7a, rule 13 parts 1–2) and G13 display timing (rule 7c). G15 (gate
+columns) is withdrawn with rule 4.

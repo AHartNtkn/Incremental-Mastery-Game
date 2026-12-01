@@ -106,8 +106,9 @@ is a pointer to it.
    target distribution (P §7.2). Construct tasks using the
    rules of P §7.18 (from the
    [resolution of problem 38](docs/theory/38-hands-on-task-resolution.md)).
-   Steps are dragged by default and typed only where the assessed act is
-   writing (P §7.18 rule 8). A template that looks wrong when rendered is
+   Every step is a drag; there is no text input (P §7.18 rule 8). Random
+   input must rarely solve an item (gate G14, P §7.18 rule 9); a high
+   guess rate means redesigning the drag. A template that looks wrong when rendered is
    changed: "would you be proud of this?" is the test.
 6. **The worked solution comes first.** The stored trace (every step a
    learner takes, with inputs, rule, result and reason) is the primary

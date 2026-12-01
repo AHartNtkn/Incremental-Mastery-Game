@@ -29,7 +29,7 @@ import type { CState } from "../src/engine/compile";
 import { g10Conformance } from "../src/engine/conformance";
 import { enumerateRoutes, type Enumeration } from "../src/engine/enumerate";
 import { g1Contract, g11Presentation, g2ModeBlind, g3NoAutomation, g4Solvable, g5Guide, g8WrongOptions, g9Log, type GateResult, type Registry } from "../src/engine/gates";
-import { g12Carriers, g13DisplayTiming, g16Support } from "../src/engine/presentation";
+import { g12Carriers, g13DisplayTiming, g14GuessRate, g16Support } from "../src/engine/presentation";
 import type { Catalog } from "../src/engine/session";
 import type { BankProblem, Item, Translation } from "../src/engine/types";
 
@@ -107,7 +107,7 @@ for (const [k, id] of ids.entries()) {
     run("G1", () => g1Contract(cat, [it], reg, [])), run("G2", () => g2ModeBlind(cat, [it], 20, sources)),
     run("G3", () => g3NoAutomation(cat, [it], sources)), run("G4", () => g4Solvable(cat, it)), run("G5", () => g5Guide(cat, it)),
     run("G8", () => g8WrongOptions(cat, it)), run("G9", () => g9Log(cat, [it])), g10, run("G11", () => g11Presentation(cat, it, e, tr)),
-    run("G12", () => g12Carriers(cat, it, e, bank, tr)), run("G13", () => g13DisplayTiming(cat, it, e)), run("G16", () => g16Support(cat, it, tr)),
+    run("G12", () => g12Carriers(cat, it, e, bank, tr)), run("G13", () => g13DisplayTiming(cat, it, e)), run("G14", () => g14GuessRate(cat, it)), run("G16", () => g16Support(cat, it, tr)),
   ].map((r) => ({ ...r, item: id }));
   results.push(...itemResults);
   const methods = compiled.items[id].methods.map((m) => ({ method: m.method, sigs: m.steps.map((s) => s.sig).sort() }));

@@ -2,7 +2,7 @@
 // subject-free kit: two given numbers shown as tiles, one step that drops them on a slot.
 import { describe, expect, it } from "vitest";
 import { enumerateRoutes } from "./enumerate";
-import { g12Carriers, g13DisplayTiming, g16Support } from "./presentation";
+import { g12Carriers, g13DisplayTiming, g14GuessRate, g16Support } from "./presentation";
 import { Catalog } from "./session";
 import type { BankProblem, Carrier, Item, MoveSpec, SkillModule, Translation } from "./types";
 
@@ -84,6 +84,17 @@ describe("presentation gates catch planted violations (note 15 §7.18)", () => {
   it("G13: display code that consults the checker", () => {
     const x = make(spec(), { display: (s) => { const it = { grade: (_: T) => ({ ok: true }) }; void it.grade(s); return display(s); } });
     expect(g13DisplayTiming(x.cat, x.item, x.e).pass).toBe(false);
+  });
+  it("G14: the toy item's guess rate is 1/19, and a guard that offers only the correct target fails", () => {
+    const script = [{ move: { kind: "sum", args: [7] }, step: "drop", instructional: true }] as Item<T>["script"];
+    const g = make(spec(), { script });
+    expect(g14GuessRate(g.cat, g.item).data?.guess).toBeCloseTo(1 / 19, 12);
+    expect(g14GuessRate(g.cat, g.item).pass).toBe(false);
+    expect(g14GuessRate(g.cat, g.item, 0.1).pass).toBe(true);
+    const sp = spec();
+    const x = make(spec({ offers: (s) => sp.offers(s).filter((m) => sp.verdict(s, m).ok) }), { script });
+    expect(g14GuessRate(x.cat, x.item, 1).pass).toBe(false);
+    expect(g14GuessRate(make(spec()).cat, make(spec()).item).pass).toBe(false);   // no script to replay
   });
   it("G16: a recorded parameter at which the item has no success", () => {
     expect(g16Support(good.cat, good.item, tr({ families: { sum: { support: { method: "enumerated", thetas: [{ a: 9, b: 12 }] } } } })).pass).toBe(false);
