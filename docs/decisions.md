@@ -4164,3 +4164,22 @@ The Session poses the item at its seed (Item.at), with that instance's givens, b
 **Governs:** content/grade4/procedure/pipeline.json
 
 **Licenses:** `content/grade4/procedure/pipeline.json`
+
+## 2026-12-01. Note 114 round 4: site under the watch, own-source data reads, helper hash
+
+**Who:** Claude (research, note 114), on theory review 6
+
+**What.** Note 114 round 4 amends the note 114 rule:
+- A unit's interpreter starts without `site` (`-S`) and runs `site.main()` as its first watched step, so the `.pth` files, `sitecustomize`, `usercustomize` and the search path they build are read, run and imported under the watch.
+- A read is the import system's own only when its caller and that caller's caller are both importlib. A loader's `get_data` called from anywhere else is a data read, even of a module's own source.
+- The trace hashes the helper's whole code by AST, not only its serialisation, so a trace written by another version of `resume.py` is never held.
+
+**Why.** Round 3 failed on theory review 6:
+- G1: probe R3-1 kept a unit across a `usercustomize` module appearing in the user site, because `site` ran before the watch started.
+- G2: probe R3-2 kept a unit across a change to a module's own source read through `pkgutil.get_data`, because that read's immediate caller was importlib's `get_data`.
+- While fixing G1: a trace written by round 3's helper records no `site` reads, yet it was held under round 4's, since only the serialisation code was hashed. When in doubt, recompute.
+Each has a test that fails on round 3's helper and passes now.
+
+**Governs:** procedure/resume.py
+
+**Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`

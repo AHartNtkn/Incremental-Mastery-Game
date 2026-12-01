@@ -756,6 +756,50 @@ class PipelineTest(unittest.TestCase):
         self.run_traced()
         self.assertEqual(self.computed(), ["0", "1", "2"])
 
+    def test_a_modules_own_source_read_as_data_is_part_of_the_unit(self):
+        """note 114 review 6 G2: pkgutil.get_data of a module's own file is a data read, not an import."""
+        self.traced()
+        (self.base / "tools" / "pkg").mkdir()
+        (self.base / "tools" / "pkg" / "__init__.py").write_text("# one\n")
+        self.edit("tools/make.py", "'k': os.environ.get('TOY_K')}",
+                  "'k': os.environ.get('TOY_K'), 's': __import__('pkgutil').get_data('pkg', '__init__.py').decode()}")
+        self.run_traced()
+        self.computed()
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+        (self.base / "tools" / "pkg" / "__init__.py").write_text("# two\n")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+
+    def test_what_site_runs_at_start_up_is_part_of_the_unit(self):
+        """note 114 review 6 G1: the unit starts without site and runs it under the watch, so a
+        usercustomize module that appears in the user site recomputes."""
+        import os, sysconfig
+        user = self.base / "userbase"
+        site_dir = pathlib.Path(sysconfig.get_path("purelib", f"{os.name}_user", vars={"userbase": str(user)}))
+        self.traced()
+        self.edit("tools/make.py", "'k': os.environ.get('TOY_K')}",
+                  "'k': os.environ.get('TOY_K'), 'm': getattr(__import__('builtins'), 'SITE_MARK', None)}")
+        self.run_traced(PYTHONUSERBASE=str(user))
+        self.computed()
+        self.run_traced(PYTHONUSERBASE=str(user))
+        self.assertEqual(self.computed(), [])
+        site_dir.mkdir(parents=True)
+        (site_dir / "usercustomize.py").write_text("import builtins\nbuiltins.SITE_MARK = 'here'\n")
+        self.run_traced(PYTHONUSERBASE=str(user))
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["m"], "here")
+
+    def test_a_trace_written_by_another_version_of_the_helper_is_not_held(self):
+        """note 114 round 4: a watcher that changed may record more than the one that wrote the trace."""
+        self.traced()
+        p = self.t / "procedure" / "resume.py"
+        p.write_text(p.read_text().replace("def from_import(self):\n", "def from_import(self):\n        pass\n", 1))
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+
     def test_a_unit_that_raises_fails_the_run_and_writes_nothing(self):
         self.traced()
         self.edit("tools/lib.py", "return i + K", "raise ValueError('no')")

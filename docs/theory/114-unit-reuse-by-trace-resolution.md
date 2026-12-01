@@ -1,6 +1,6 @@
 # 114. Keeping a unit's result while what it used is unchanged
 
-**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 and 2 failed (theory reviews 1 to 4, pipeline reviews 28 and 29), fixed in round 3; awaiting review round 3. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; the Python version; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 3 failed (theory reviews 1 to 6, pipeline reviews 28 and 29), fixed in round 4; awaiting review round 4. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; the Python version; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-12-01. Claude's research. Procedure only. From Anthony's question
 of 2026-12-01 03:21 UTC: "Was the full five-hour recheck actually
@@ -145,11 +145,12 @@ The **trace** of a run records the following:
     removed.
 - *files*: each file opened for reading, and its content hash. That
   includes files read during a module's import and data read through a
-  loader (`pkgutil.get_data`). A directory all of whose files were read
-  is recorded as one hash of them by name. The only reads left out are
-  the import system's reads of the modules it loads (their sources,
-  compiled bytecode and extension files), which *code* and *imports*
-  cover.
+  loader (`pkgutil.get_data`), even of a module's own source file. A
+  directory all of whose files were read is recorded as one hash of them
+  by name. The only reads left out are the import system's reads of the
+  modules it loads (their sources, compiled bytecode and extension
+  files), made by importlib on behalf of importlib, which *code* and
+  *imports* cover.
 - *dirs*, *stats*, *env* and *imports*:
   - each directory listed and its listing;
   - each path stat'ed and the kind it had (file, directory, missing);
@@ -166,7 +167,8 @@ The **trace** of a run records the following:
     `LANG`, `LANGUAGE` and `LC_*` variable the interpreter reads before
     any step runs (optimisation and asserts, UTF-8 mode, the hash seed,
     the locale's default text encoding);
-  - the hash of the helper's own serialisation code;
+  - the hash of the helper's own code (`resume.py`, by AST), which
+    fixes how the run was watched, sorted and stored;
   - the hash of the record the run wrote.
 
 **Hypotheses.**
@@ -189,7 +191,11 @@ unit's run on the new state executes the same steps and produces r.
 *Proof.* The two interpreters start equal. They are the same Python and
 the same executable. Their start-up environment is equal, and with H4
 it fixes the interpreter's configuration: flags, default encodings, hash
-seed and warnings. They get the same arguments, working directory and
+seed and warnings. Both start without `site` and run it as their first
+watched step, so the `.pth` files, `sitecustomize` and `usercustomize`
+it reads and runs, and the search path it builds, are steps of the run
+like any other. Both were watched by the same helper, whose code is in
+T. They get the same arguments, working directory and
 environment for every variable a step reads. By induction on steps, the two runs are in
 equal states before step k. Step k executes code that ran in the old
 run: a function body recorded in T, or top-level code covered by a
@@ -255,14 +261,24 @@ each unit through `procedure/resume.py`.
   - That interpreter imports the tool by name, so its
     `if __name__ == "__main__"` block never runs there. The skeleton
     drops that block's body unless the module rebinds `__name__`.
+  - It starts that interpreter without `site` (`-S`) and runs
+    `site.main()` as the first watched step. Everything start-up adds
+    beyond the interpreter's own configuration (the `.pth` files and
+    the `import` lines they execute, `sitecustomize`, `usercustomize`,
+    the user site that `HOME` or `PYTHONUSERBASE` locates, and the
+    search path built from them) is then read, run and imported under
+    the watch. `sys.flags.no_site` stays set; nothing in grade 4 reads
+    it.
   - It makes `fork` multiprocessing's default start method, so a pool
     that takes the default is watched (Python 3.14 makes forkserver the
     Linux default).
   - It watches the run from the first instruction:
     - `sys.monitoring` reports each code object's first start;
     - audit hooks report opens (write-only opens excluded; a read whose
-      immediate caller is importlib is dropped at the end only when it is
-      of a module the import system loaded, or compiled bytecode), the
+      immediate caller and that caller's caller are both importlib is
+      dropped at the end only when it is of a module the import system
+      loaded, or compiled bytecode; a loader's `get_data` called from
+      anywhere else is a data read), the
       listings made outside importlib, imports, process starts and
       sockets;
     - wrappers report `os.stat` and `os.lstat` with the kind found,
@@ -321,8 +337,10 @@ each unit through `procedure/resume.py`.
   docstring, line number or code object read without any scanned token,
   for example through a name built at run time, or through a
   standard-library reader not listed in §4.
-- **The helper itself.** `resume.py`'s watching code is not in the
-  trace; its serialisation code is. A change to how it calls the unit is
+- **The helper itself.** `resume.py`'s whole code is in the trace, so
+  a trace written by another version of it is never held, and a change
+  to the helper recomputes every unit once. Its correctness (that it
+  sees what H2 says it sees) is not something the trace can show; it is
   a kernel change reviewed under W7.
 - **Stage-level staleness still reads declared inputs** (note 93 §6). A
   change to an undeclared file leaves the stage `current`, and `run`
@@ -377,6 +395,9 @@ each unit through `procedure/resume.py`.
     - another working directory;
     - a never-started generator becoming a function, or its docstring
       changing;
+  - a module's own source read through `pkgutil.get_data`, and a
+    `usercustomize` module appearing in the user site, recompute;
+  - a trace written by another version of the helper is not held;
   - a unit that starts a process, or a spawn pool, is never kept;
   - a recomputed unit with the same result leaves its record's bytes;
   - a raising unit fails the run.
@@ -422,3 +443,17 @@ Editorial items are also applied:
   (review 4 E1);
 - §5 is now "outside the model or the trace" (review 3 E2);
 - the libraries an extension module links are under H4 (review 3 E3).
+
+## 9. Round 3
+
+Round 3 failed on theory reviews 5 and 6 (review 5 reported nothing;
+review 6 found G1 and G2). Both were reproduced with review 6's probes
+and are closed in round 4:
+
+| Finding | Closed by |
+|---|---|
+| Start-up code that `site` runs is unwatched | review 6 G1: the unit starts with `-S` and runs `site.main()` under the watch (§4); probe R3-1 recomputes |
+| A module's own source read as data is dropped | review 6 G2: an import-system read is one whose caller and caller's caller are importlib; probe R3-2 recomputes |
+| A trace written by an older helper is held | found while fixing G1: the trace now hashes the helper's whole code, not only its serialisation (§3, §5) |
+
+Each has a test that fails on round 3's helper and passes now.

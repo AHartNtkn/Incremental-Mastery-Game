@@ -276,11 +276,9 @@ def env_value(k):
 
 
 def _format():
-    """The hash of the code that turns a record into the stored file: a change to it changes every output."""
-    src = pathlib.Path(__file__).read_text()
-    tree = ast.parse(src)
-    keep = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in ("_dump", "_write")]
-    return sha("".join(ast.dump(n) for n in keep).encode())
+    """The hash of this helper's code, by AST: how it watches, sorts, records and stores. A trace written by
+    another version of it is never held, since that version may have recorded less (note 114 round 4)."""
+    return sha(ast.dump(ast.parse(pathlib.Path(__file__).read_text())).encode())
 
 
 # ---------------------------------------------------------------- the parent side
@@ -354,7 +352,9 @@ def compute(out, fn, *args, unstamped_if=None):
     try:
         with tempfile.TemporaryDirectory(prefix="unit-pycache-") as cache:
             # compiled from the source it traces: a stale .pyc (same mtime second and size) is never read
-            r = subprocess.run([sys.executable, __file__, "--unit", spec_file],
+            # -S: site's start-up (.pth files, sitecustomize, usercustomize, the user site) runs inside the
+            # unit, under the watch, not before it (note 114 review 5 B1, review 6 G1, pipeline review 30 G1)
+            r = subprocess.run([sys.executable, "-S", __file__, "--unit", spec_file],
                                env=dict(os.environ, PYTHONPYCACHEPREFIX=cache))
         try:
             result = json.loads(pathlib.Path(res).read_text())
@@ -399,7 +399,12 @@ class Watch:
         module's and is not one (review 28 F1). A file read this way is sorted at the end: a module the
         import system loaded is covered by *code* and *imports*; anything else, such as a loader's
         get_data of a data file (pkgutil.get_data), is a data read (note 114 reviews 3 B1 and 4 F2)."""
-        return sys._getframe(2).f_code.co_filename.startswith("<frozen importlib")
+        # the import system loading a module: get_data (or listdir) called by importlib itself (get_code,
+        # the finder). A loader's get_data called from outside importlib is a data read, even of a module's
+        # own file (pkgutil.get_data; note 114 review 6 G2)
+        f = sys._getframe(2)
+        return f.f_code.co_filename.startswith("<frozen importlib") and (
+            f.f_back is None or f.f_back.f_code.co_filename.startswith("<frozen importlib"))
 
     def audit(self, event, args):
         if not self.on or getattr(self.tls, "busy", False):
@@ -644,6 +649,8 @@ def _unit_main(spec_file):
     multiprocessing.set_start_method("fork", force=True)
     w = Watch()
     w.start()
+    import site
+    site.main()                          # what -S held back, now watched: its files, code and variables
     try:
         sys.argv = [mod_path]
         sys.path[0] = os.path.dirname(mod_path)       # as when the module is run as a script
