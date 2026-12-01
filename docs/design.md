@@ -579,8 +579,9 @@ becomes a research note.
   11-24 economy discussion had cost doubling with every layer (Anthony
   16:43); brainstorm 03 B5 (Claude) posted prices at each session's start,
   which he accepted inside the 11-24 17:35 harvest proposal and replaced on
-  12-01 (Part C, item 11); notes 12–13 worked with unit prices; the game
-  implemented minutes × rate.
+  12-01 (Part C, item 11); the researchers' answers (notes 12–13) derived
+  exponential prices P_n = κ^(n−1); the game implemented minutes × rate
+  instead, which no research derived.
 - One town-wide rate summed over every learned unit, plus 1 for the town
   hall (`rateOf`), as the form of each building's grow-and-harvest.
 - Hiding the coin side until a level past the opening exists.
@@ -719,6 +720,8 @@ authority)
    cannot buy them all, and whether a building's harvest is collected with
    its review or separately. This is note 11 Q1 on his model, and the same
    question for inspiration as item 3 is for coins.
+   In progress: [note 118](theory/118-exponential-prices-on-the-study-clock-resolution.md)
+   applies notes 12–13's P_n = κ^(n−1) under the study-funded harvest.
 3. **Coin prices as a function of upgrades bought.** Does a price rule in
    the count of upgrades the player has bought, town-wide and per building,
    meet A8's completion, leave-one-out and incentive rules, and does Rule S
