@@ -818,51 +818,19 @@
    ]
   },
   {
-   "id": "sub.decide_lend_here",
-   "title": "sub.decide_lend_here",
-   "newUnit": "sub.decide_lend_here",
+   "id": "rel.equation_addend",
+   "title": "rel.equation_addend",
+   "newUnit": "rel.equation_addend",
    "prereqs": [],
    "components": [
-    "sub.decide_lend_here"
+    "rel.equation_addend"
    ],
    "gate": [
-    "anchor-sub.decide_lend_here"
+    "anchor-rel.equation_addend"
    ],
    "status": "provisional",
    "families": [
-    "step:sub.decide_lend_here"
-   ]
-  },
-  {
-   "id": "pv.split",
-   "title": "pv.split",
-   "newUnit": "pv.split",
-   "prereqs": [],
-   "components": [
-    "pv.split"
-   ],
-   "gate": [
-    "anchor-pv.split"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.split"
-   ]
-  },
-  {
-   "id": "sub.decide_no_regroup",
-   "title": "sub.decide_no_regroup",
-   "newUnit": "sub.decide_no_regroup",
-   "prereqs": [],
-   "components": [
-    "sub.decide_no_regroup"
-   ],
-   "gate": [
-    "anchor-sub.decide_no_regroup"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:sub.decide_no_regroup"
+    "step:rel.equation_addend"
    ]
   },
   {
@@ -882,19 +850,51 @@
    ]
   },
   {
-   "id": "rel.equation_addend",
-   "title": "rel.equation_addend",
-   "newUnit": "rel.equation_addend",
+   "id": "sub.fact",
+   "title": "sub.fact",
+   "newUnit": "sub.fact",
    "prereqs": [],
    "components": [
-    "rel.equation_addend"
+    "sub.fact"
    ],
    "gate": [
-    "anchor-rel.equation_addend"
+    "anchor-sub.fact"
    ],
    "status": "provisional",
    "families": [
-    "step:rel.equation_addend"
+    "step:sub.fact"
+   ]
+  },
+  {
+   "id": "sub.decide_no_regroup",
+   "title": "sub.decide_no_regroup",
+   "newUnit": "sub.decide_no_regroup",
+   "prereqs": [],
+   "components": [
+    "sub.decide_no_regroup"
+   ],
+   "gate": [
+    "anchor-sub.decide_no_regroup"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:sub.decide_no_regroup"
+   ]
+  },
+  {
+   "id": "pv.split",
+   "title": "pv.split",
+   "newUnit": "pv.split",
+   "prereqs": [],
+   "components": [
+    "pv.split"
+   ],
+   "gate": [
+    "anchor-pv.split"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.split"
    ]
   },
   {
@@ -914,19 +914,19 @@
    ]
   },
   {
-   "id": "sub.fact",
-   "title": "sub.fact",
-   "newUnit": "sub.fact",
+   "id": "sub.decide_lend_here",
+   "title": "sub.decide_lend_here",
+   "newUnit": "sub.decide_lend_here",
    "prereqs": [],
    "components": [
-    "sub.fact"
+    "sub.decide_lend_here"
    ],
    "gate": [
-    "anchor-sub.fact"
+    "anchor-sub.decide_lend_here"
    ],
    "status": "provisional",
    "families": [
-    "step:sub.fact"
+    "step:sub.decide_lend_here"
    ]
   },
   {
@@ -1138,38 +1138,6 @@
    ]
   },
   {
-   "id": "test.is_less",
-   "title": "test.is_less",
-   "newUnit": "test.is_less",
-   "prereqs": [],
-   "components": [
-    "test.is_less"
-   ],
-   "gate": [
-    "anchor-test.is_less"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:test.is_less"
-   ]
-  },
-  {
-   "id": "mix.decide_wholes_differ",
-   "title": "mix.decide_wholes_differ",
-   "newUnit": "mix.decide_wholes_differ",
-   "prereqs": [],
-   "components": [
-    "mix.decide_wholes_differ"
-   ],
-   "gate": [
-    "anchor-mix.decide_wholes_differ"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:mix.decide_wholes_differ"
-   ]
-  },
-  {
    "id": "logic.and",
    "title": "logic.and",
    "newUnit": "logic.and",
@@ -1186,6 +1154,22 @@
    ]
   },
   {
+   "id": "test.is_less",
+   "title": "test.is_less",
+   "newUnit": "test.is_less",
+   "prereqs": [],
+   "components": [
+    "test.is_less"
+   ],
+   "gate": [
+    "anchor-test.is_less"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:test.is_less"
+   ]
+  },
+  {
    "id": "cmp.whole",
    "title": "cmp.whole",
    "newUnit": "cmp.whole",
@@ -1199,6 +1183,22 @@
    "status": "provisional",
    "families": [
     "step:cmp.whole"
+   ]
+  },
+  {
+   "id": "mix.decide_wholes_differ",
+   "title": "mix.decide_wholes_differ",
+   "newUnit": "mix.decide_wholes_differ",
+   "prereqs": [],
+   "components": [
+    "mix.decide_wholes_differ"
+   ],
+   "gate": [
+    "anchor-mix.decide_wholes_differ"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:mix.decide_wholes_differ"
    ]
   },
   {
@@ -1346,22 +1346,6 @@
    ]
   },
   {
-   "id": "dist.decide_from_candidate",
-   "title": "dist.decide_from_candidate",
-   "newUnit": "dist.decide_from_candidate",
-   "prereqs": [],
-   "components": [
-    "dist.decide_from_candidate"
-   ],
-   "gate": [
-    "anchor-dist.decide_from_candidate"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:dist.decide_from_candidate"
-   ]
-  },
-  {
    "id": "pv.count_places",
    "title": "pv.count_places",
    "newUnit": "pv.count_places",
@@ -1375,22 +1359,6 @@
    "status": "provisional",
    "families": [
     "step:pv.count_places"
-   ]
-  },
-  {
-   "id": "sub.self",
-   "title": "sub.self",
-   "newUnit": "sub.self",
-   "prereqs": [],
-   "components": [
-    "sub.self"
-   ],
-   "gate": [
-    "anchor-sub.self"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:sub.self"
    ]
   },
   {
@@ -1410,6 +1378,22 @@
    ]
   },
   {
+   "id": "dist.decide_from_candidate",
+   "title": "dist.decide_from_candidate",
+   "newUnit": "dist.decide_from_candidate",
+   "prereqs": [],
+   "components": [
+    "dist.decide_from_candidate"
+   ],
+   "gate": [
+    "anchor-dist.decide_from_candidate"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:dist.decide_from_candidate"
+   ]
+  },
+  {
    "id": "cmp.decide_keep",
    "title": "cmp.decide_keep",
    "newUnit": "cmp.decide_keep",
@@ -1423,6 +1407,22 @@
    "status": "provisional",
    "families": [
     "step:cmp.decide_keep"
+   ]
+  },
+  {
+   "id": "sub.self",
+   "title": "sub.self",
+   "newUnit": "sub.self",
+   "prereqs": [],
+   "components": [
+    "sub.self"
+   ],
+   "gate": [
+    "anchor-sub.self"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:sub.self"
    ]
   },
   {
@@ -1826,22 +1826,6 @@
    ]
   },
   {
-   "id": "pv.place_ratio",
-   "title": "pv.place_ratio",
-   "newUnit": "pv.place_ratio",
-   "prereqs": [],
-   "components": [
-    "pv.place_ratio"
-   ],
-   "gate": [
-    "anchor-pv.place_ratio"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.place_ratio"
-   ]
-  },
-  {
    "id": "pv.place_of",
    "title": "pv.place_of",
    "newUnit": "pv.place_of",
@@ -1855,6 +1839,22 @@
    "status": "provisional",
    "families": [
     "step:pv.place_of"
+   ]
+  },
+  {
+   "id": "pv.place_ratio",
+   "title": "pv.place_ratio",
+   "newUnit": "pv.place_ratio",
+   "prereqs": [],
+   "components": [
+    "pv.place_ratio"
+   ],
+   "gate": [
+    "anchor-pv.place_ratio"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.place_ratio"
    ]
   },
   {
@@ -1938,6 +1938,22 @@
    ]
   },
   {
+   "id": "mul.fact",
+   "title": "mul.fact",
+   "newUnit": "mul.fact",
+   "prereqs": [],
+   "components": [
+    "mul.fact"
+   ],
+   "gate": [
+    "anchor-mul.fact"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:mul.fact"
+   ]
+  },
+  {
    "id": "mul.one",
    "title": "mul.one",
    "newUnit": "mul.one",
@@ -1970,19 +1986,19 @@
    ]
   },
   {
-   "id": "mul.fact",
-   "title": "mul.fact",
-   "newUnit": "mul.fact",
+   "id": "rem.decide_drop",
+   "title": "rem.decide_drop",
+   "newUnit": "rem.decide_drop",
    "prereqs": [],
    "components": [
-    "mul.fact"
+    "rem.decide_drop"
    ],
    "gate": [
-    "anchor-mul.fact"
+    "anchor-rem.decide_drop"
    ],
    "status": "provisional",
    "families": [
-    "step:mul.fact"
+    "step:rem.decide_drop"
    ]
   },
   {
@@ -1999,22 +2015,6 @@
    "status": "provisional",
    "families": [
     "step:rel.how_many_groups"
-   ]
-  },
-  {
-   "id": "rem.decide_drop",
-   "title": "rem.decide_drop",
-   "newUnit": "rem.decide_drop",
-   "prereqs": [],
-   "components": [
-    "rem.decide_drop"
-   ],
-   "gate": [
-    "anchor-rem.decide_drop"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:rem.decide_drop"
    ]
   },
   {
@@ -2162,22 +2162,6 @@
    ]
   },
   {
-   "id": "pv.unit_product",
-   "title": "pv.unit_product",
-   "newUnit": "pv.unit_product",
-   "prereqs": [],
-   "components": [
-    "pv.unit_product"
-   ],
-   "gate": [
-    "anchor-pv.unit_product"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.unit_product"
-   ]
-  },
-  {
    "id": "pv.bring_down",
    "title": "pv.bring_down",
    "newUnit": "pv.bring_down",
@@ -2194,19 +2178,19 @@
    ]
   },
   {
-   "id": "pv.term_hundreds",
-   "title": "pv.term_hundreds",
-   "newUnit": "pv.term_hundreds",
+   "id": "pv.unit_product",
+   "title": "pv.unit_product",
+   "newUnit": "pv.unit_product",
    "prereqs": [],
    "components": [
-    "pv.term_hundreds"
+    "pv.unit_product"
    ],
    "gate": [
-    "anchor-pv.term_hundreds"
+    "anchor-pv.unit_product"
    ],
    "status": "provisional",
    "families": [
-    "step:pv.term_hundreds"
+    "step:pv.unit_product"
    ]
   },
   {
@@ -2226,19 +2210,19 @@
    ]
   },
   {
-   "id": "frac.meth_half",
-   "title": "frac.meth_half",
-   "newUnit": "frac.meth_half",
+   "id": "pv.term_hundreds",
+   "title": "pv.term_hundreds",
+   "newUnit": "pv.term_hundreds",
    "prereqs": [],
    "components": [
-    "frac.meth_half"
+    "pv.term_hundreds"
    ],
    "gate": [
-    "anchor-frac.meth_half"
+    "anchor-pv.term_hundreds"
    ],
    "status": "provisional",
    "families": [
-    "step:frac.meth_half"
+    "step:pv.term_hundreds"
    ]
   },
   {
@@ -2255,6 +2239,22 @@
    "status": "provisional",
    "families": [
     "step:frac.via_benchmark"
+   ]
+  },
+  {
+   "id": "frac.meth_half",
+   "title": "frac.meth_half",
+   "newUnit": "frac.meth_half",
+   "prereqs": [],
+   "components": [
+    "frac.meth_half"
+   ],
+   "gate": [
+    "anchor-frac.meth_half"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:frac.meth_half"
    ]
   },
   {
@@ -2290,38 +2290,6 @@
    ]
   },
   {
-   "id": "rnd.meth_digit",
-   "title": "rnd.meth_digit",
-   "newUnit": "rnd.meth_digit",
-   "prereqs": [],
-   "components": [
-    "rnd.meth_digit"
-   ],
-   "gate": [
-    "anchor-rnd.meth_digit"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:rnd.meth_digit"
-   ]
-  },
-  {
-   "id": "rnd.decide_down",
-   "title": "rnd.decide_down",
-   "newUnit": "rnd.decide_down",
-   "prereqs": [],
-   "components": [
-    "rnd.decide_down"
-   ],
-   "gate": [
-    "anchor-rnd.decide_down"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:rnd.decide_down"
-   ]
-  },
-  {
    "id": "rel.join",
    "title": "rel.join",
    "newUnit": "rel.join",
@@ -2338,19 +2306,19 @@
    ]
   },
   {
-   "id": "pv.combine",
-   "title": "pv.combine",
-   "newUnit": "pv.combine",
+   "id": "rnd.meth_digit",
+   "title": "rnd.meth_digit",
+   "newUnit": "rnd.meth_digit",
    "prereqs": [],
    "components": [
-    "pv.combine"
+    "rnd.meth_digit"
    ],
    "gate": [
-    "anchor-pv.combine"
+    "anchor-rnd.meth_digit"
    ],
    "status": "provisional",
    "families": [
-    "step:pv.combine"
+    "step:rnd.meth_digit"
    ]
   },
   {
@@ -2370,6 +2338,38 @@
    ]
   },
   {
+   "id": "rnd.decide_down",
+   "title": "rnd.decide_down",
+   "newUnit": "rnd.decide_down",
+   "prereqs": [],
+   "components": [
+    "rnd.decide_down"
+   ],
+   "gate": [
+    "anchor-rnd.decide_down"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:rnd.decide_down"
+   ]
+  },
+  {
+   "id": "pv.combine",
+   "title": "pv.combine",
+   "newUnit": "pv.combine",
+   "prereqs": [],
+   "components": [
+    "pv.combine"
+   ],
+   "gate": [
+    "anchor-pv.combine"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.combine"
+   ]
+  },
+  {
    "id": "pv.term_thousands",
    "title": "pv.term_thousands",
    "newUnit": "pv.term_thousands",
@@ -2386,22 +2386,6 @@
    ]
   },
   {
-   "id": "pv.term_ten_thousands",
-   "title": "pv.term_ten_thousands",
-   "newUnit": "pv.term_ten_thousands",
-   "prereqs": [],
-   "components": [
-    "pv.term_ten_thousands"
-   ],
-   "gate": [
-    "anchor-pv.term_ten_thousands"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:pv.term_ten_thousands"
-   ]
-  },
-  {
    "id": "pv.decide_no_term",
    "title": "pv.decide_no_term",
    "newUnit": "pv.decide_no_term",
@@ -2415,6 +2399,22 @@
    "status": "provisional",
    "families": [
     "step:pv.decide_no_term"
+   ]
+  },
+  {
+   "id": "pv.term_ten_thousands",
+   "title": "pv.term_ten_thousands",
+   "newUnit": "pv.term_ten_thousands",
+   "prereqs": [],
+   "components": [
+    "pv.term_ten_thousands"
+   ],
+   "gate": [
+    "anchor-pv.term_ten_thousands"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:pv.term_ten_thousands"
    ]
   },
   {
@@ -2898,6 +2898,22 @@
    ]
   },
   {
+   "id": "rel.square_perimeter",
+   "title": "rel.square_perimeter",
+   "newUnit": "rel.square_perimeter",
+   "prereqs": [],
+   "components": [
+    "rel.square_perimeter"
+   ],
+   "gate": [
+    "anchor-rel.square_perimeter"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:rel.square_perimeter"
+   ]
+  },
+  {
    "id": "meth.double_sum",
    "title": "meth.double_sum",
    "newUnit": "meth.double_sum",
@@ -2914,35 +2930,19 @@
    ]
   },
   {
-   "id": "rel.perimeter",
-   "title": "rel.perimeter",
-   "newUnit": "rel.perimeter",
+   "id": "rel.area_side",
+   "title": "rel.area_side",
+   "newUnit": "rel.area_side",
    "prereqs": [],
    "components": [
-    "rel.perimeter"
+    "rel.area_side"
    ],
    "gate": [
-    "anchor-rel.perimeter"
+    "anchor-rel.area_side"
    ],
    "status": "provisional",
    "families": [
-    "step:rel.perimeter"
-   ]
-  },
-  {
-   "id": "rel.square_perimeter",
-   "title": "rel.square_perimeter",
-   "newUnit": "rel.square_perimeter",
-   "prereqs": [],
-   "components": [
-    "rel.square_perimeter"
-   ],
-   "gate": [
-    "anchor-rel.square_perimeter"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:rel.square_perimeter"
+    "step:rel.area_side"
    ]
   },
   {
@@ -2962,19 +2962,19 @@
    ]
   },
   {
-   "id": "rel.area_side",
-   "title": "rel.area_side",
-   "newUnit": "rel.area_side",
+   "id": "rel.perimeter",
+   "title": "rel.perimeter",
+   "newUnit": "rel.perimeter",
    "prereqs": [],
    "components": [
-    "rel.area_side"
+    "rel.perimeter"
    ],
    "gate": [
-    "anchor-rel.area_side"
+    "anchor-rel.perimeter"
    ],
    "status": "provisional",
    "families": [
-    "step:rel.area_side"
+    "step:rel.perimeter"
    ]
   },
   {
@@ -3570,22 +3570,6 @@
    ]
   },
   {
-   "id": "unit.area",
-   "title": "unit.area",
-   "newUnit": "unit.area",
-   "prereqs": [],
-   "components": [
-    "unit.area"
-   ],
-   "gate": [
-    "anchor-unit.area"
-   ],
-   "status": "provisional",
-   "families": [
-    "step:unit.area"
-   ]
-  },
-  {
    "id": "rel.area",
    "title": "rel.area",
    "newUnit": "rel.area",
@@ -3599,6 +3583,22 @@
    "status": "provisional",
    "families": [
     "step:rel.area"
+   ]
+  },
+  {
+   "id": "unit.area",
+   "title": "unit.area",
+   "newUnit": "unit.area",
+   "prereqs": [],
+   "components": [
+    "unit.area"
+   ],
+   "gate": [
+    "anchor-unit.area"
+   ],
+   "status": "provisional",
+   "families": [
+    "step:unit.area"
    ]
   },
   {
@@ -4340,6 +4340,27 @@
    ]
   },
   {
+   "id": "equiv_numerator",
+   "title": "equiv_numerator",
+   "newUnit": null,
+   "prereqs": [
+    "div.one",
+    "mul.fact"
+   ],
+   "components": [
+    "div.one",
+    "mul.fact"
+   ],
+   "gate": [
+    "GEN-equiv_denominator-gate"
+   ],
+   "status": "provisional",
+   "families": [
+    "equiv_denominator",
+    "equiv_numerator"
+   ]
+  },
+  {
    "id": "div_1digit",
    "title": "div_1digit",
    "newUnit": null,
@@ -4437,27 +4458,6 @@
    "status": "provisional",
    "families": [
     "div_word"
-   ]
-  },
-  {
-   "id": "equiv_numerator",
-   "title": "equiv_numerator",
-   "newUnit": null,
-   "prereqs": [
-    "div.one",
-    "mul.fact"
-   ],
-   "components": [
-    "div.one",
-    "mul.fact"
-   ],
-   "gate": [
-    "GEN-equiv_denominator-gate"
-   ],
-   "status": "provisional",
-   "families": [
-    "equiv_denominator",
-    "equiv_numerator"
    ]
   },
   {
@@ -4588,6 +4588,28 @@
    ]
   },
   {
+   "id": "mul_tens_by_ones",
+   "title": "mul_tens_by_ones",
+   "newUnit": null,
+   "prereqs": [
+    "mul.fact",
+    "pv.split",
+    "pv.term_tens"
+   ],
+   "components": [
+    "mul.fact",
+    "pv.split",
+    "pv.term_tens"
+   ],
+   "gate": [
+    "NYSTP-2026-32"
+   ],
+   "status": "provisional",
+   "families": [
+    "mul_tens_by_ones"
+   ]
+  },
+  {
    "id": "equiv_test",
    "title": "equiv_test",
    "newUnit": null,
@@ -4630,28 +4652,6 @@
    ]
   },
   {
-   "id": "mul_tens_by_ones",
-   "title": "mul_tens_by_ones",
-   "newUnit": null,
-   "prereqs": [
-    "mul.fact",
-    "pv.split",
-    "pv.term_tens"
-   ],
-   "components": [
-    "mul.fact",
-    "pv.split",
-    "pv.term_tens"
-   ],
-   "gate": [
-    "NYSTP-2026-32"
-   ],
-   "status": "provisional",
-   "families": [
-    "mul_tens_by_ones"
-   ]
-  },
-  {
    "id": "frac_compare_half",
    "title": "frac_compare_half",
    "newUnit": null,
@@ -4671,6 +4671,31 @@
    "status": "provisional",
    "families": [
     "frac_compare_half"
+   ]
+  },
+  {
+   "id": "round",
+   "title": "round",
+   "newUnit": "pv.compose",
+   "prereqs": [
+    "pv.split",
+    "pv.zero_out",
+    "rnd.decide_down",
+    "rnd.meth_digit"
+   ],
+   "components": [
+    "pv.compose",
+    "pv.split",
+    "pv.zero_out",
+    "rnd.decide_down",
+    "rnd.meth_digit"
+   ],
+   "gate": [
+    "GEN-stated-round"
+   ],
+   "status": "provisional",
+   "families": [
+    "round"
    ]
   },
   {
@@ -4710,31 +4735,6 @@
    ]
   },
   {
-   "id": "round",
-   "title": "round",
-   "newUnit": "pv.compose",
-   "prereqs": [
-    "pv.split",
-    "pv.zero_out",
-    "rnd.decide_down",
-    "rnd.meth_digit"
-   ],
-   "components": [
-    "pv.compose",
-    "pv.split",
-    "pv.zero_out",
-    "rnd.decide_down",
-    "rnd.meth_digit"
-   ],
-   "gate": [
-    "GEN-stated-round"
-   ],
-   "status": "provisional",
-   "families": [
-    "round"
-   ]
-  },
-  {
    "id": "from_units",
    "title": "from_units",
    "newUnit": null,
@@ -4754,31 +4754,6 @@
    "status": "provisional",
    "families": [
     "from_units"
-   ]
-  },
-  {
-   "id": "expanded",
-   "title": "expanded",
-   "newUnit": "pv.term_hundreds",
-   "prereqs": [
-    "pv.decide_no_term",
-    "pv.split",
-    "pv.term_ten_thousands",
-    "pv.term_thousands"
-   ],
-   "components": [
-    "pv.decide_no_term",
-    "pv.split",
-    "pv.term_hundreds",
-    "pv.term_ten_thousands",
-    "pv.term_thousands"
-   ],
-   "gate": [
-    "MCAS-2024-7b"
-   ],
-   "status": "provisional",
-   "families": [
-    "expanded"
    ]
   },
   {
@@ -4814,6 +4789,31 @@
    "status": "provisional",
    "families": [
     "forms_compare"
+   ]
+  },
+  {
+   "id": "expanded",
+   "title": "expanded",
+   "newUnit": "pv.term_hundreds",
+   "prereqs": [
+    "pv.decide_no_term",
+    "pv.split",
+    "pv.term_ten_thousands",
+    "pv.term_thousands"
+   ],
+   "components": [
+    "pv.decide_no_term",
+    "pv.split",
+    "pv.term_hundreds",
+    "pv.term_ten_thousands",
+    "pv.term_thousands"
+   ],
+   "gate": [
+    "MCAS-2024-7b"
+   ],
+   "status": "provisional",
+   "families": [
+    "expanded"
    ]
   },
   {

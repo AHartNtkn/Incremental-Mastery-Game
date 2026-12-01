@@ -31,7 +31,30 @@ const tableOf = (b?: Bounds) => {
     return t.get(JSON.stringify(inputs)) ?? "out";
   };
 };
-const INSTANCES = instances as unknown as Record<string, { seeds: Inst[]; thetas: { theta: Record<string, string | number>; instance?: Inst }[] }>;
+// a family's instances share its record rows, ports and sorts, stored once (compile_items.ts shareOf); each
+// instance's problem is read from the subject's stored instances (content/<subject>/procedure/instances),
+// not copied into this package
+type Shared = Pick<Inst, "base" | "roles" | "types" | "ports" | "sorts">;
+type Own = { id: string; places?: Rec["places"]; written?: Rec["written"] };
+type InstFile = { family: string; seeds: { seed: number; givens: Record<string, unknown>; traces: Rec["problem"]["traces"] }[]; thetas: { givens?: Record<string, unknown>; traces?: Rec["problem"]["traces"] }[] };
+let files: Record<string, InstFile>;
+try {
+  files = import.meta.glob<InstFile>("../../../content/grade4/procedure/instances/*.json", { eager: true, import: "default" });
+} catch { // under node (the gates, the tests): read the same files from disk
+  const fsName = "node:fs", pathName = "node:path", urlName = "node:url";
+  const fs = (await import(/* @vite-ignore */ fsName)) as typeof import("node:fs"), path = (await import(/* @vite-ignore */ pathName)) as typeof import("node:path"), url = (await import(/* @vite-ignore */ urlName)) as typeof import("node:url");
+  const dir = path.join(path.dirname(url.fileURLToPath(import.meta.url)), "../../../content/grade4/procedure/instances");
+  files = fs.existsSync(dir) ? Object.fromEntries(fs.readdirSync(dir).filter((n) => n.endsWith(".json")).map((n) => [n, JSON.parse(fs.readFileSync(path.join(dir, n), "utf8")) as InstFile])) : {};
+}
+const PROBLEMS = new Map<string, Rec["problem"]>();
+for (const f of Object.values(files)) {
+  for (const x of f.seeds) PROBLEMS.set(`${f.family}@${x.seed}`, { id: `${f.family}@${x.seed}`, family: f.family, givens: x.givens, traces: x.traces });
+  f.thetas.forEach((x, i) => { if (x.traces) PROBLEMS.set(`${f.family}@θ${i}`, { id: `${f.family}@θ${i}`, family: f.family, givens: x.givens!, traces: x.traces }); });
+}
+const STORED = instances as unknown as Record<string, { shared: Shared; seeds: Own[]; thetas: { theta: Record<string, string | number>; instance?: Own }[] }>;
+const inst = (sh: Shared, x: Own): Inst[] => { const problem = PROBLEMS.get(x.id); return problem ? [{ ...sh, problem, places: x.places, written: x.written }] : []; };
+const INSTANCES: Record<string, { seeds: Inst[]; thetas: { theta: Record<string, string | number>; instance?: Inst }[] }> = Object.fromEntries(Object.entries(STORED).map(([f, v]) => [f, {
+  seeds: v.seeds.flatMap((x) => inst(v.shared, x)), thetas: v.thetas.map((t) => { const i = t.instance ? inst(v.shared, t.instance)[0] : undefined; return { theta: t.theta, ...(i ? { instance: i } : {}) }; }) }]));
 const build = (r: Rec, problem: Rec["problem"], places?: Rec["places"], written?: Rec["written"], own?: Pick<Inst, "base" | "roles" | "types" | "ports" | "sorts">) => {
   const tr = { types: own?.types ?? r.types, conventions: { carriers: r.carriers, laws: INSTR.laws }, families: { [r.problem.family]: { layout_id: r.layout_id, chart: r.chart, rows: r.rows, tray: r.tray } } };
   const place = places ? (at: { trace: number; id: string }) => places[at.trace]?.[at.id] : undefined;
@@ -44,7 +67,12 @@ const build = (r: Rec, problem: Rec["problem"], places?: Rec["places"], written?
 const POSED: Record<string, Item<CState>> = {};
 const posed = (r: Rec, x: Inst) => () => {
   const id = x.problem.id;
-  if (!POSED[id]) { const c = build(r, x.problem, x.places, x.written, x); CATALOGS[id] = c.catalog; POSED[id] = c.item; }
+  if (!POSED[id]) {
+    // only a sample of each family's instances is compiled at build: one that does not compile here is
+    // posed as the family's own bank item instead
+    try { const c = build(r, x.problem, x.places, x.written, x); CATALOGS[id] = c.catalog; POSED[id] = c.item; }
+    catch { const b = build(r, r.problem, r.places, r.written); CATALOGS[id] = b.catalog; POSED[id] = b.item; }
+  }
   return POSED[id];
 };
 for (const [id, r] of Object.entries(data.items as unknown as Record<string, Rec>)) {
