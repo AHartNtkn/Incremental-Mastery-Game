@@ -233,6 +233,13 @@ is a pointer to it.
     objective and the options, evaluate them yourself as far as you can,
     and send only what that leaves undecided, saying what each possible
     answer would change. If your own derivation decides it, don't send.
+    **An ask is self-contained** (Anthony, 2026-12-01 23:24: "Researchers
+    are external. If a request is not fully self contained, it CANNOT BE
+    RESOLVED."). The researchers see only the ask. State inline every
+    definition, assumption, prior result, rule and constant it uses, with
+    the numbers; never point at repo files, notes, design sections (A3, M7),
+    rule numbers or other labels. Asks 118, 121 and 122 came back with
+    their game-specific parts unresolved for exactly this reason.
     Write it at the next free number (`procedure/note.py new`) and say it
     is there. No construction tool, no readers, no freezing: amend an ask
     if it was wrong.
