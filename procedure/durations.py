@@ -44,10 +44,10 @@ of durations). An item is priced in each mode the game runs it in (game/src/ui/C
           cap.refused_per_site refusals, each with feedback.lesson; one refusal more ends the item. No
           item-wide total is enforced, so none is applied. Exact by search; past LIMIT states, or with
           undo allowed, the bound that prices every site of the item at its per-site bound.
-  test    a scored item: every commit kept, right or wrong, at most `budget` (the session refuses a
-          commit past it: cap.kept_at_commit; priced at budget + 1 while theory 110 §4a leaves open
-          whether the first commit past budget is kept and ends the item); a wrong commit leaves its step on offer, so it can be
-          repeated. Exact by search; past LIMIT, budget times the dearest step. Plus cap.undo.test
+  test    a scored item: every commit kept, right or wrong, at most `budget`: the session runs F1 (theory
+          110 rule 3, placed by the decision 2026-11-30 "Interim item bounds while note 110 is open"),
+          so once the accepted commits reach budget no commit is offered (cap.kept_at_commit); a wrong
+          commit leaves its step on offer, so it can be repeated. Exact by search; past LIMIT, budget times the dearest step. Plus cap.undo.test
           undos and redos.
   walk    the guided walk of the script (the worked example; "Show me how" after a miss): the directed
           commits, and at each script step up to cap.refused_per_site refused moves, priced at the dearest
@@ -247,12 +247,12 @@ def item_row(iid, it, box):
     # scored item (test mode): every commit kept; a wrong one leaves `done` as it was, so its step stays on offer
     ct = {x: chi[x] + sh * fb_t for x in steps}
     wrongable = {x for x, st in steps.items() if (st.get("responses") or 2) > 1}   # a step with a wrong response
-    kept = budget + 1   # theory 110 §4a open: no commit past budget (F1), or the first one kept and ending (F2)
-    t_hi = _test_max(ms, ct, kept, wrongable)
+    # F1 (interim item bounds while note 110 is open): no commit is offered once budget are accepted
+    t_hi = _test_max(ms, ct, budget, wrongable)
     if t_hi is None:
-        t_hi = kept * max(ct.values())                        # past LIMIT: every kept commit at the dearest step
+        t_hi = budget * max(ct.values())                        # past LIMIT: every kept commit at the dearest step
     t_hi += undo["test"] * (uh + max(ct.values()))
-    test = [shortest + dl + sl * prompt, t_hi + dh + sh * prompt]   # a run ends with its Done (110 F1; F2 is covered)
+    test = [shortest + dl + sl * prompt, t_hi + dh + sh * prompt]   # a run ends with its Done (110 F1)
     test_any = dl + sl * prompt                              # Done is offered before any commit
 
     # guided walk (guide mode) along the script: refusals at the directed step's site, any offered move

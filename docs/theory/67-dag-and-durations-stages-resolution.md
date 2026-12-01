@@ -271,9 +271,9 @@ Not derived here, and left as stated gaps:
   `commit:<mode>:<template>`, and it then takes precedence;
 - `extra_options`, the options at a decision minus one;
 - `done`, one per Done (Next, Close) a run ends with, and one per failed
-  Done in a practice item. Under theory 110 §4a (open), a test ends with a
-  Done (F1) or with the first commit past budget (F2), so a test is priced
-  at `budget` + 1 commits plus a Done, which covers both;
+  Done in a practice item. The session runs F1 (theory 110 rule 3, placed
+  by decision 2026-11-30 "Interim item bounds while note 110 is open"), so
+  a test is priced at `budget` commits plus a Done;
 - `undo`, one per undo the session allows;
 - `sentences`, the sentence presentations displayed: the item screen's
   `prompt_sentences`, one per non-empty goal and direction line of the
@@ -296,9 +296,8 @@ and `after`, as `compile.ts` does.
   200,000 states, or when undo is allowed, every site of the item is priced
   at its per-site bound, which is again an upper bound.
 - **Scored item (test mode).** Every commit is kept, right or wrong. There
-  are at most `budget` + 1 commits in all. Theory 110 §4a leaves open
-  whether the session offers no commit at `budget` (F1), or keeps the first
-  commit past it and ends the item (F2); either way, at most `budget` + 1. A wrong commit leaves its step
+  are at most `budget` commits in all: under F1 (the interim item bounds)
+  no commit is offered once the accepted commits reach `budget`. A wrong commit leaves its step
   undone (`compile.ts` `apply`), so the step stays on offer and can be
   committed again, and no method dies (durations review 3, R3-1). The
   maximum is exact, by search over the states (done steps, the dearest

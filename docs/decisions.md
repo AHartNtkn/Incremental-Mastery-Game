@@ -3662,6 +3662,8 @@ Residual (W9): two entries with the same heading appended on both sides are both
 
 ## 2026-11-30. Durations price budget + 1 kept test commits and no failed Done after a refusal (theory 110 round 4)
 
+> **Superseded** by [decisions.md, "2026-12-01. Durations price a scored item at its budget (interim F1)"](decisions.md#2026-12-01-durations-price-a-scored-item-at-its-budget-interim-f1) (2026-12-01). The text below no longer applies; follow the pointer.
+
 **Who:** Claude (builder of durations), on the session owner's report of theory 110 round 4
 
 **What.** procedure/durations.py prices a scored item at budget + 1 kept commits while theory 110 §4a leaves the cap's form open between F1 (no commit at kept = budget) and F2 (the first commit past budget is kept, logged and ends the item). A practice item's failed Done line is priced at the start and after each accepted commit or undo, never after a refused commit, per 110 rule 6 (cap.done_after_act). The entry 'Durations price a scored item's repeated wrong commits exactly' is amended: 110 3b, the rule it waited on, was dropped.
@@ -3951,3 +3953,15 @@ Not redone here: moving the workflow rules out of theory notes into one rules fi
 **Governs:** docs/research-asks.md A1, A4's banner, A5, A6; CLAUDE.md rule 11; procedure/ask.py
 
 **Licenses:** `procedure/ask.py`, `procedure/tests/test_ask.py`
+
+## 2026-12-01. Durations price a scored item at its budget (interim F1)
+
+**Who:** Claude (durations builder)
+
+**What.** durations.py prices a test at budget kept commits plus its Done, not budget + 1. Docstring, tests and note 67 §4 cite F1 as placed by the interim item bounds.
+
+**Why.** The decision 2026-11-30 'Interim item bounds while note 110 is open' runs F1 (theory 110 rule 3): once the accepted commits reach budget, no commit is offered (session.ts). budget + 1 priced a commit the session never offers, which inflated tau and H. This re-lands be151c64, which c204fdac reverted with the S2 decision it cited; the cause is now the interim's F1.
+
+**Supersedes:** `docs/decisions.md#2026-11-30. Durations price budget + 1 kept test commits and no failed Done after a refusal (theory 110 round 4)`
+
+**Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`
