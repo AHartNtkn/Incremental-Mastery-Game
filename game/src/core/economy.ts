@@ -12,8 +12,7 @@
 //   2026-12-01 "The storehouse has no capacity").
 // - Each building's price is posted at the start of the day.
 // - Attempting a building's first lesson frees a small share of its price.
-// The tunable numbers are below, all marked "tune in playtest" in
-// prototype-blockers.md.
+// The tunable numbers are below; each names its source in game/constants.inputs.json.
 
 import type { Memory } from "./memory";
 import { INSPIRATION_RATE_SCALE, TUNING } from "./constants.generated";

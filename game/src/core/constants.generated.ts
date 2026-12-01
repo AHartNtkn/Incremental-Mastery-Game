@@ -90,7 +90,7 @@ export const MA_MIN_READINESS = 0.45;
 /** provisional: PROVISIONAL (game/README.md choice 12). Bisection steps for the minute price lambda of note 41 §2 equation (6) (a computational limit of the review-length rule). Source: game/README.md. */
 export const LAMBDA_BISECTIONS = 30;
 
-/** provisional: PROVISIONAL (game/README.md choice 5). Days of recent study the planner averages for the day's budget ('How it plays': the study time of your recent days); prototype-blockers 3 recommends a player-set goal instead. Source: game/README.md. */
+/** provisional: PROVISIONAL (game/README.md choice 5). Days of recent study the planner averages for the day's budget ('How it plays': the study time of your recent days). Source: game/README.md. */
 export const RECENT_DAYS = 7;
 
 /** provisional: PROVISIONAL (game/README.md choice 12). Declared computational limit of the review-length rule: first dates up to 14 days. Source: game/README.md. */
@@ -167,9 +167,9 @@ export const TUNING = {
   freedShare: 0.08,
   /** provisional: PROVISIONAL (game/README.md choice 3). Price = one mean standard lesson's minutes times the rate at day start. Source: game/README.md. */
   priceLessons: 1,
-  /** provisional: PROVISIONAL (game/README.md choice 4). Ripening window, about a day ('Not blocking: tune in the prototype'). Source: docs/prototype-blockers.md. */
+  /** provisional: PROVISIONAL (game/README.md choice 4). Ripening window, about a day (design.md A3: Anthony accepted one town-wide window of about a day, 11-24 17:39). Source: docs/design.md. */
   ripenDays: 1,
-  /** provisional: PROVISIONAL (game/README.md choice 5). The study time the planner assumes for a new player, minutes per day (blocker 3; game/README.md 'How it plays': 15 minutes at first). Source: docs/prototype-blockers.md. */
+  /** provisional: PROVISIONAL (game/README.md choice 5). The study time the planner assumes for a new player, minutes per day (design.md A10: no daily goal; the planner assumes recent study time, at least 15 minutes). Source: docs/design.md. */
   standardDayMin: 15,
   /** provisional: PROVISIONAL (game/README.md choice 3). The inspiration a new town starts with, in buildings' worth at the posted price: enough for the first lessons before any study has ripened. It was the storehouse capacity, which is withdrawn (decision 2026-12-01 'The storehouse has no capacity'); the value is kept as a stopgap. Source: game/README.md. */
   startBuildings: 1.92,

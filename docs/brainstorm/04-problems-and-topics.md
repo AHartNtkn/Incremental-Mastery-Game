@@ -1,6 +1,6 @@
 # Brainstorm 04: where problems come from, and what a topic is
 
-2026-11-24. Anthony's questions after [`prototype-blockers.md`](../prototype-blockers.md):
+2026-11-24. Anthony's questions (11-24 19:55):
 where do review questions come from (about 10 per skill, one picked at
 random?), can a problem have prerequisites its skill doesn't, and how should
 topics be broken down and tested. Nothing here is decided.

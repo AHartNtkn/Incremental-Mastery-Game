@@ -122,8 +122,7 @@ This matters. On the stub course the lesson order differs between the
 and up), so a budget chosen by the run would choose the path.
 
 **Where the sources stop (flagged, not filled).** TUNING.standardDayMin
-= 15 is a provisional stopgap (game/README.md choice 5,
-docs/prototype-blockers.md 3), and so are the planner's own
+= 15 is a provisional stopgap (game/README.md choice 5), and so are the planner's own
 PLANNER_HORIZON_DAYS and PLANNER_ROLLOUTS. The path inherits them: it is
 the reference for the planner as it stands. When any of them changes,
 the stage that writes the path is stale and reruns (it lists
