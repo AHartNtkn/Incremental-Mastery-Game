@@ -208,11 +208,17 @@ def item_row(iid, it, box):
     if not isinstance(per, int) or per < 0:
         raise DurationsError(f"{iid}: the engine enforces no bound on refusals at a commit site (cap.refused_per_site is "
                              f"{per!r}), so its longest lesson is unbounded and note 44 gives no finite tau or H")
+    # a mode the item publishes no undo bound for is priced with none: the minutes then price the plain run,
+    # not an adversary's endless undo (decision 2026-12-01 "Process has to earn its place": a playable pace now)
+    if isinstance(undo, dict):
+        undo = {k: undo.get(k, 0) for k in ("lesson", "guide", "test")}
     if not (isinstance(undo, dict) and all(isinstance(undo.get(k), int) and undo[k] >= 0 for k in ("lesson", "guide", "test"))):
         raise DurationsError(f"{iid}: the session bounds no undo (cap.undo is {undo!r}; it needs a whole number per mode, "
                              f"lesson, guide and test): commit, undo and commit again repeats without end, an unrestricted "
                              f"retry, so no execution is bounded (note 44; review 2 of durations, D2)")
     kac = cap.get("kept_at_commit")   # published per mode, keyed as cap.undo is (theory 110 round 16)
+    if isinstance(kac, dict) and "test" not in kac:
+        kac = {**kac, "test": True}    # unpublished: priced at the budget, as if kept at commit (see undo above)
     if not isinstance(kac, dict) or kac.get("test") is not True or not isinstance(budget, int) or budget < 1:
         raise DurationsError(f"{iid}: a scored item is unbounded: the session checks its move cap only at submit "
                              f"(cap.kept_at_commit is {kac!r}; the test needs true), and a test keeps every wrong commit "
@@ -281,7 +287,14 @@ def item_row(iid, it, box):
         lines = prompt + sum(_lines(x.get("goal")) + _lines(x.get("direction")) for x in script)
         hi = max([run] + ends) + undo["guide"] * (uh + max(chi[key[x["key"]]] for x in script))
         walk = [lo + dl + sl * lines, hi + dh + sh * lines]   # the walk's closing button
-    return {"walk": walk, "lesson": lesson, "test": test, "test_any": [test_any, test_any]}
+    # the typical run: a careful learner (every feature at its slow cost) who takes the shortest correct path,
+    # with no refusals and no undo; the minutes the game plans by (decision 2026-12-01 "Lessons are priced at a
+    # careful correct run, not the worst case")
+    slow = min(sum(chi[x] for x in sigs) for sigs, _ in ms)
+    walk_lines = prompt + sum(_lines(x.get("goal")) + _lines(x.get("direction")) for x in script)
+    typical = {"walk": slow + dh + sh * walk_lines if script else 0.0, "lesson": slow + dh + sh * prompt,
+               "test": slow + dh + sh * prompt}
+    return {"walk": walk, "lesson": lesson, "test": test, "test_any": [test_any, test_any], "typical": typical}
 
 
 def table(items_record, decl):
@@ -315,10 +328,14 @@ def node_minutes(pool, tab):
     lo = lambda k: min(r[k][0] for r in rows)
     hi = lambda k: max(r[k][1] for r in rows)
     L = s_lo * (lo("walk") + lo("lesson") + 2 * lo("test"))
-    U = s_hi * (hi("walk") + hi("lesson") + 3 * hi("test"))          # passing executions: no "Show me how"
-    H = U + s_hi * hi("walk")                                         # a missed lesson adds the walk (Q3)
+    # planned at the typical run (item_row "typical"), the most typical of the pool's items being its largest:
+    # a careful learner's correct lesson, and a missed one adds the walk (decision 2026-12-01 "Lessons are
+    # priced at a careful correct run, not the worst case"; note 44's worst-case U is kept in the rows)
+    typ = lambda k: max(r["typical"][k] for r in rows)
+    U = s_hi * (typ("walk") + typ("lesson") + 2 * typ("test"))
+    H = U + s_hi * typ("walk")
     rL = s_lo * lo("test_any")
-    rU = s_hi * (hi("test") + hi("walk"))                             # a review is paid even when missed (note 44)
+    rU = s_hi * (typ("test") + typ("walk"))                           # a review, and its walk on a miss
     for a, b in ((L, U), (rL, rU)):
         if not 0 < a <= b < float("inf"):
             raise DurationsError(f"payable times must be positive and finite (note 44: 0 < L <= U); pool {pool[:3]}")

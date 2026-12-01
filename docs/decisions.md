@@ -4624,3 +4624,13 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 **Why.** Anthony asked whether every part of the town is data-driven: the buildings' art, the layout, what buildings stand on, the upgrades and how they change the art. Measured at aa08d222: layout, buildings and upgrade definitions were data, but every drawing was SVG in `game/src/ui/Town.tsx`, a look was only a shape index and a hue, and upgrades never changed a building's art. A first fix moved the art into the single town file as SVG strings; Anthony pointed out (17:52, 17:55) that this was not thought through: every building and every upgrade is meant to have its own art, and a thread should be able to design one building without opening a giant file of art written as text. So the unit of the files is the building: its art and its upgrades' art live in its own folder, named by its DAG node (the tether), as real SVG files; layout and monuments are each one small file because each is changed for its own reason.
 
 **Supersedes:** in 2026-11-30 "The town is a content file per subject, and the coin stages run for every subject with a DAG", the single town file `game/content/<subject>/town.json`.
+
+## 2026-12-01. Lessons are priced at a careful correct run, not the worst case
+
+**Who.** Claude, on the coordinator's request to make grade 4's pacing work (Anthony: process must earn its place).
+
+**What.** `procedure/durations.py` plans a node's lesson and review at the typical run: a careful learner (every feature at its slow cost a+, speed σ+) who takes the shortest correct path, with no refusals and no undo. Lesson τ is the walk, the practice item and two scored items. H adds the walk, and a review is a scored item plus its walk. Note 44's worst-case bounds stay in each item's row, but the game no longer plans by them. A mode whose undo bound the item does not publish is priced with no undo.
+
+**Why.** Priced at note 44's worst case, a one-step grade 4 lesson came to 10.5 minutes and the longest to 755 minutes. 84 of 270 lessons exceeded the game's 15-minute budget, so the planner could plan none of them. At the careful correct run, lessons take 3.3 to 136 minutes, with a median of 4.1.
+
+**Supersedes:** note 44's τ = U as the minutes the game plans by.
