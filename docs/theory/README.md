@@ -106,8 +106,9 @@ Next free number: **121**.
 | [90](90-reference-path-member.md) | Claude's research | Rule (decision 2026-11-29, review 2 passed) | the reference path of note 88 §4 (ReferencePath in game/src/core/coin-schedule.ts): which planner run it is and how it is read |
 | [95](95-puzzle-set-objective.md) | Claude's research | Decided 2026-11-30 (Anthony approved) | What ranks a course's puzzle count: at least one, opening early (P1); above that a maximal set feasible under rule (b), Rule M″, Prop. 8 and "fewer than skills", which maximal set being a chosen content input (P2); applied once a DAG produced by P exists (P3). No ask. |
 | [116](116-puzzle-procedure-stress-test.md) | Claude's research | In progress | how monument puzzles are generated, measured and chosen (note 76 §5, note 95) |
-| [118](118-exponential-prices-on-the-study-clock.md) | Claude's research | In progress | design Part D item 2: applying note 12/13's P_n = kappa^(n-1) construction under the study-funded harvest |
+| [118](archive/118-exponential-prices-on-the-study-clock-ask.md) | Claude's research | In progress | design Part D item 2: applying note 12/13's P_n = kappa^(n-1) construction under the study-funded harvest |
 | [119](119-puzzle-bonus-epsilon.md) | Claude's research | Open: ask for the outside researchers (R3 against the least budget; leave-one-out for a player who beats the curation) | ε of note 85 §1's B_p(g); game/src/core/puzzles.ts puzzleBonus; interfaces/src/engine/puzzle.ts epsilon |
+| [118 answer](archive/118-exponential-prices-on-the-study-clock-answer.md) | Answer | In progress | design Part D item 2: topic prices P_i = P1 q^(i-1), the calibration and the planner's funding-epoch bound |
 
 ## Coordinating the work
 

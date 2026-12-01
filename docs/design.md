@@ -561,6 +561,7 @@ this table is the summary by area and must agree with it.
 | Skills and the DAG | Procedure P ([`procedure/P.md`](../procedure/P.md)) from notes 15–37, 39, 43, 50–65 | Skills from worked solutions; containment edges; one new unit per lesson. |
 | Tasks and interfaces | Note [38](theory/archive/38-hands-on-task-answer.md) (P §7.18), notes 56, 69, 78–81, 91, 98, 101, 104 | Hands-on drag tasks, the guess-rate gate, template selection. |
 | Coins | Notes [76](theory/76-side-currency-gated-by-learning.md), [82](theory/82-side-currency-incentives.md), [85](theory/85-coin-parameters-from-the-balance-objective.md), [88](theory/88-puzzle-budget-and-monument-sizes.md), [90](theory/90-reference-path-member.md) | Coins gated by knowledge held; the memory amplifier; the puzzle bonus summed into one multiplier; the budget, k and level spacing from his completion, leave-one-out and balance rules; monument prices; the reference path. |
+| Topic prices | Notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md); [118 answer](theory/archive/118-exponential-prices-on-the-study-clock-answer.md) | Prices P_i = P₁·q^(i−1) in what has been bought, income per credited minute s·q^n·h with the reward factor h ∈ [m, M], s = P₁/(m·ℓ_min), q ≥ (M/m)(2ℓ_max + r_max)/ℓ_min, and credited study per purchase epoch bounded (one funding lesson's worth of reviews, one may cross, then the funding lesson). Proven: the all-pass player affords the newly eligible topic and never holds the next price after buying (single-slot), when credit is spendable as it is credited. |
 | Puzzles | Notes [95](theory/95-puzzle-set-objective.md), [116](theory/116-puzzle-procedure-stress-test.md) | The puzzle count; how puzzles are generated and chosen. |
 
 ---
@@ -747,8 +748,13 @@ authority)
    cannot buy them all, and whether a building's harvest is collected with
    its review or separately. This is note 11 Q1 on his model, and the same
    question for inspiration as item 3 is for coins.
-   In progress: [note 118](theory/118-exponential-prices-on-the-study-clock.md)
-   applies notes 12–13's P_n = κ^(n−1) under the study-funded harvest.
+   The curve is settled (Part R, "Topic prices"; [note 118's answer](theory/archive/118-exponential-prices-on-the-study-clock-answer.md)).
+   Two things it does not cover remain: (a) its proofs take credit as
+   spendable when credited, while A3 ripens credit over about a day, so a
+   player earning only the lesson floor would wait up to a ripening window
+   for each next topic; (b) whether the game's planner can keep the credit
+   bound per purchase epoch alongside the reviews note 46's objective asks
+   for (the answer's last section: it needs notes 46 and 75).
 3. **Coin prices as a function of upgrades bought.** Does a price rule in
    the count of upgrades the player has bought, town-wide and per building,
    meet A8's completion, leave-one-out and incentive rules, and does Rule S

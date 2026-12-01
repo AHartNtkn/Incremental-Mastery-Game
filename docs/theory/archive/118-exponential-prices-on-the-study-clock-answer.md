@@ -1,3 +1,9 @@
+# 118. Exponential prices on the study clock: the researchers' answer
+
+Posted by Anthony 2026-12-01 22:04 as the researchers' message (verbatim below). The revised note it links (a sandbox file) was not supplied; the verifier is [118-exponential-prices-on-the-study-clock-verification.py](118-exponential-prices-on-the-study-clock-verification.py). Ask: [118-exponential-prices-on-the-study-clock-ask.md](118-exponential-prices-on-the-study-clock-ask.md).
+
+---
+
 **The attachment’s proposed conclusion is false as written.** I updated it with counterexamples, proofs, and an explicit sufficient planner/economy rule. Certifying that rule for the existing game still requires the referenced planner definitions, which the attachment does not supply.
 
 Files:
