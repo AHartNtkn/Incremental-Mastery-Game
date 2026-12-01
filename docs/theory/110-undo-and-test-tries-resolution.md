@@ -1,6 +1,6 @@
 # 110. Bounding every act at a commit site: undo and the test's cap
 
-**Status:** research (Claude, 2026-11-30); round 13, in review. §3
+**Status:** research (Claude, 2026-11-30); round 14, in review. §3
 derives a finite budget, the submissions and the finished guide, and,
 under theory 69 §4's offers, the cap's form: no commit at the cap in
 every mode (F1), with its reason shown on every state there. F2 is
@@ -20,10 +20,12 @@ U2 and U8, and U0 is infinite. U3 and every option whose budget counts
 accepted commits tie at the gain level of minimax regret, the form
 adopted for this class. Whether the regret's second level is defined at
 unequal gain has two readings in the sources (review 21 B1), so the
-draft stops at A2's exit. Meanwhile U3 runs in lessons and tests too,
-as an interim placed without a source, an instance of notes 109 and 111
-(in review), holding only as far as they rule on it (decision 2026-11-30 "Interim item
-bounds while note 110 is open"; 4e).
+draft stops at A2's exit. Meanwhile the status quo runs in every mode,
+excluded, as note 105 R8 brief 5 says: free undo (U0), the budget
+checked at submission, Done always offered, stubs with no budget. Each
+fails note 44 item 4, and `durations.py` refuses every item (decision
+2026-12-01 "Interim item bounds withdrawn: the status quo runs (note
+105 R8)"; 4e).
 Governs: interfaces/src/engine/session.ts (offers at a bound, undo,
 test commits, submissions); game/src/content/stub.ts and fallback.ts
 (rule 4); items.json cap.kept_at_commit, cap.done_after_act, cap.undo
@@ -235,6 +237,29 @@ reader B), after the revert of 2026-12-01 restored both verdicts:
   comment cites the route (A E4, B E3). Round 12's defect commit carried
   one side item, the decision entry's reasons (A E5), recorded here for
   M14.
+
+**Round 14 patches the named text** (note 103 R2, method (a)), answering
+round 13 ([review
+25](../reviews/theory/110-undo-and-test-tries-review-25.md), reader A;
+[review 26](../reviews/theory/110-undo-and-test-tries-review-26.md),
+reader B):
+- 4e's *What runs*: the status quo runs, as note 105 R8 brief 5 and A1
+  say, with the row each part fails and the cost (A B1, B B1). The
+  interim is withdrawn by the decision 2026-12-01 "Interim item bounds
+  withdrawn: the status quo runs (note 105 R8)", which supersedes the
+  interim's entry and returns the code to its text before `d882a4af`
+  (`20cab288`). The claims that the interim is an instance of notes 109
+  and 111 are removed; their review is stopped by the decision 2026-12-01
+  "Process notes: open coordination questions go to the outside
+  researchers", and neither note's scope reaches this draft (B B1).
+- The line added to note 109 §1 is reverted in a commit of its own
+  (`979f891b`; A S1, B S1).
+- 4e item 2 gives the reason a per-state range settles either reading (A
+  E2). "The leaf over all readings" is said of both readings only (A
+  E3). The durations bullet names `be4ad38b` and its premise (A E1, B
+  E1). 4d's *Decisions that assume undo* and rule 7 read the code as it
+  now runs. B E2 (`research-candidates.md` entry 5's reason) is that
+  entry's author's and is handed to them.
 
 ## The question
 
@@ -880,7 +905,7 @@ gain.
   - **So the draft stops at A2's exit** (`ask.py stop`): the regret's
     second level at unequal gain, the term the comparison turns on, has
     no defining source. U0 is out: it is infinite, and it fails the
-    deadline. What runs meanwhile is 4e's interim.
+    deadline. It runs meanwhile, excluded (4e).
   - *Note 68 §4.* Its item 1 states the same structure for refusals:
     "Maximin and minimax regret then tie every finite N, and the time
     cost that separates them is never reached". Both halves follow from
@@ -906,14 +931,13 @@ gain.
     before the wrong commit". Neither requires undo to be offered. The
     first records moves and leaves their use as evidence "an engine
     question", and the second says what an undo does when one is made.
-    Where `cap.undo` is 0, they have no object: in the guide by rule 7,
-    and in lessons and tests while 4e's interim runs, so in every mode
-    today (review 23 E3). The test of the second decision's clause (acts
-    marked by the verdict again after an undo past a wrong commit) left
-    `compile.test.ts` with the interim and returns with any option that
-    offers undo. The Governs
-    line names both, so that the adopting commit points them at the
-    rule.
+    Where `cap.undo` is 0 they have no object: in the guide once rule 7
+    is adopted, and in lessons and tests under U3 if it lands. Today
+    the status quo offers undo in every mode, so both are live, and the
+    test of the second decision's clause (acts marked by the verdict
+    again after an undo past a wrong commit) is back in
+    `compile.test.ts` (`20cab288`). The Governs line names both, so that
+    the adopting commit points them at the rule.
 
 **4e. What is missing, and what runs.** For lessons and tests:
 1. The regret's second level at unequal gain (R1 or R2, 4d). It is a
@@ -926,7 +950,12 @@ gain.
    does it (in review). Its §3 finds that a range on the undo alone does
    not separate the options. A range that held at each state of 4d would
    settle the comparison under either reading of item 1 (review 23 E1);
-   one that holds only on average over players would not.
+   one that holds only on average over players would not. The reason:
+   with each accepted-cap option's gain at most U3's at every state, L−
+   stays in such a range, so each one's largest regret is one node,
+   while U3's is at most (0, b), the test leg's bias at equal gain; 4d
+   ranks (0, b) below (one node, ·) under R1, and under R2 the leading
+   term node/(1 − β) decides.
 
 With either, the construction restarts at A1.
 
@@ -941,54 +970,46 @@ item 2). Note 44 item 4 excludes U0; it does not stop U0 from running,
 and note 109 §2 holds both ("Keeping an excluded S breaks a sourced
 constraint"; "While no setting is landed, S runs").
 
-The decision 2026-11-30 "Interim item bounds while note 110 is open"
-nevertheless places U3 in lessons and tests, at the coordinator's
-request, by the route that note 109 §2 item 5 and note 111 ("What
-runs", case 3) research. So **the interim is an instance of notes 109
-and 111, and it holds only as far as they are adopted and rule on it**
-(review 24 B1). It is listed in note 109 §1 as a stored instance, so
-that their review rules on it.
-- *Which of their cases.* Under R1 the leaf over all readings is a tied
-  class with S out, which is 111 case 3 (land one member, "stated as one
-  of" the class). Under R2 the constant terms are not derived, so the
-  leaf is not known and case 3 is not shown. 109 §2 item 5 covers a
-  status quo that another decision's landing removes. The durations
-  decision refuses to price U0 but removes nothing, so that case is not
-  shown either. What 109 and 111 say for a draft stopped at A2's exit with
-  its status quo excluded is the ruling the interim waits on.
-- *The bound they set is met.* U3 is feasible: finite, and it meets
-  3c's deadline. No option dominates it under either reading: at L−,
-  with the player who undoes, U3 holds a node that every accepted-cap
-  option loses, and gain comes first in both.
-- *Which member runs is not derived.* It is chosen without a source
-  (review 22 B1).
-- *Its cost.* Each accepted-cap option attains at most one node over
-  it, at a law on the kept record: L+, a law on the method the record
-  follows, or a law that encodes on an incomplete or reordered record
-  (note 112 §3's Li; review 23 E2, review 24 E2). In a test, on the 12
-  items where a shorter method fits, U3 cannot recover a slip, which at
-  laws of equal gain is a bias term in their favour.
-- *The other interim settings.* F1 at the budget, Done after an act and
-  a finite budget are each the one finite option §3 derives, so A4's
-  second exit would land them once this note passes. They run now under
-  the same interim, before the note is adopted.
-- With no undo, the budget's count is the kept commits, so rule 3's
-  open choice of count does not arise.
-
-If note 109 or 111 rules that an excluded status quo keeps running at a
-draft stopped at A2's exit, the interim is withdrawn: U0 runs, excluded,
-and `durations.py` refuses every item. The restart at A1 takes whatever
-runs as its status quo.
+So **the status quo runs, excluded, in every mode**, until note 111
+lands a replacement, note 109 settles one, or this note passes and lands
+what it derives. The interim U3 of the decision 2026-11-30 "Interim item
+bounds while note 110 is open" rested on a request and on notes 109 and
+111, whose in-house review the decision 2026-12-01 "Process notes: open
+coordination questions go to the outside researchers" stops and whose
+scope does not reach a draft stopped at A2's exit (109's question sends a
+tied class with S out to 111 case 3; 111 sorts options at A4, which this
+draft does not reach). It is withdrawn by the decision 2026-12-01
+"Interim item bounds withdrawn: the status quo runs (note 105 R8)".
+- *What runs.* The session as it was before `d882a4af`: undo free in
+  every mode, the guide included (U0); the budget checked when a
+  solution is submitted, not at commit (the status quo of F1, which 3c
+  excludes); Done offered whatever was done since the last failed
+  submission (the status quo of rule 6); the game's stub and fallback
+  items with no finite budget (the status quo of rule 4).
+- *The row each fails.* U0 is infinite (2.1). With undo free, a
+  budget checked at submission does not end a run, so neither is finite
+  (note 44 item 4). An infinite budget is not finite by definition.
+- *Its cost.* No run is bounded, so `durations.py` refuses every
+  compiled item and no duration is priced, until a bound lands.
+- *Where the question goes.* What runs at a draft stopped at A2's exit
+  whose status quo is excluded is a coordination question, which the
+  decision of 2026-12-01 sends to the outside researchers
+  (`research-candidates.md` entry 11). The answer to 4e item 1 or item 2
+  restarts this draft at A1, and §3's settings land with this note.
+- Under R1 the leaf is a tied class with S out; over both readings it is
+  not derived (R2's constant terms are not), so 111 case 3 is not shown
+  even if 111 were in force.
 
 Handed on:
 - The compiler's account of 69 §4 carries the sort channel (4a).
-- `durations.py` prices under the published caps (`cap.undo` 0,
-  `cap.kept_at_commit`, `cap.done_after_act`), and prices a test at
-  budget + 1 (restored by the revert of 2026-12-01). Under the interim's
-  F1 the price at the budget is the one that runs; the durations builder
-  re-lands it with the interim as its cause.
-- `session.ts` and the game's runner carry the interim, and the runner
-  shows the moves left (3c).
+- `durations.py` was set by `be4ad38b` (decision 2026-12-01
+  "Durations price a scored item at its budget (interim F1)") to price a
+  scored item at its budget, with the interim's F1 as its premise. That
+  premise is withdrawn; with `cap.undo` and the caps unpublished,
+  `durations.py` refuses every item, and its builder restates the
+  decision's footing.
+- When this note lands, `session.ts` and the game's runner carry §3's
+  settings and the runner shows the moves left (3c).
 - The commit that adopts 110 strikes or banners 68 §4 item 1's two
   halves.
 
@@ -1016,8 +1037,8 @@ Handed on:
    session has ended is outside this rule.
 7. A guided walk offers no undo (U3, 4d): `cap.undo.guide = 0`. Undo
    here is the withdrawal of a kept commit; cancelling a drag before its
-   drop is not undo. In lessons and tests undo is not settled (4d, 4e). 4e's interim runs
-   U3 there, as a placement rather than this rule.
+   drop is not undo. In lessons and tests undo is not settled (4d, 4e); the status quo,
+   free undo, runs there meanwhile.
    Where an undo can be made, rules 3, 6 and 3f count it; in the guide
    those terms read zero.
 8. An act at a step already done is wrong. On a compiled item this is
@@ -1030,8 +1051,8 @@ Handed on:
    are closed by compiling theory 69 §4, items 1 and 3, not by a rule
    here; 4a.)
 
-`cap.undo` for lessons and tests is published as 0 under 4e's interim,
-not under a rule of this note. `cap.tries_per_site` is not published: U1 is excluded (4d). Round 1's rule ("every commit is a
+`cap.undo` for lessons and tests is not published: undo there is not
+settled (4e). `cap.tries_per_site` is not published: U1 is excluded (4d). Round 1's rule ("every commit is a
 try") is no longer live elsewhere: the durations builder retired it from
 their decision, note 67 §4 and `durations.py` (`2bd350ba`).
 
