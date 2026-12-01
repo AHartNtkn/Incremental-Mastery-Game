@@ -547,6 +547,9 @@ goals of Part A. The notes are in [`theory/`](theory/); the researchers'
 answers are in [`theory/archive/`](theory/archive/). Where Part A states a
 specific mechanism and a result here computes a different one from his
 goals, the result governs and the conflict is listed in Part C.
+The full list of researched answers per governing question, in force or
+not, is [`questions.md` "Research behind each question"](questions.md#research-behind-each-question);
+this table is the summary by area and must agree with it.
 
 | Area | Result | What it settles |
 |---|---|---|
