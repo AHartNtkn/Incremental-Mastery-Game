@@ -1,6 +1,6 @@
 # 112. Sources on undo and the practice item's encoding
 
-**Status:** research (Claude, 2026-11-30); round 5, in review. §2 reads
+**Status:** research (Claude, 2026-11-30); round 6, in review. §2 reads
 the studies nearest the quantity of §1: none varies the withdrawal of a
 right commit. §3 finds what a range must cover: how encoding depends on
 the kept record that an accepted cap lets differ from U3's (completion,
@@ -10,8 +10,7 @@ next to §1's quantity. That is no range on 110 4d's states, so **no
 range is declared**. §5 derives that a per-state range that keeps a law
 where the permission lowers encoding would separate the options under
 110 4d's order, U3 ahead under either reading of the regret, as 110 4e
-item 2 says, on the condition that a retaken lesson can draw another
-item of the family. 110 4e item 2 stays open. Governs: note 110 4e (the declared
+item 2 says. 110 4e item 2 stays open. Governs: note 110 4e (the declared
 range it needs). Update this line and the index row when it becomes a
 rule (CLAUDE.md, "How to settle an open question" step 4).
 
@@ -84,6 +83,19 @@ reader B), both editorial:
 - The status line and index row carry §5's condition, a per-state range
   that keeps a law where the permission lowers encoding (B E1).
 - The CogSci row's year is a citation fix, in a commit of its own (A E2).
+
+**Round 6 re-derives §5 whole** (note 103 R2, method (b)), answering
+round 5 ([review 9](../reviews/theory/112-undo-encoding-sources-review-9.md),
+reader A, pass; [review 10](../reviews/theory/112-undo-encoding-sources-review-10.md),
+reader B):
+- The practice item sets no lesson verdict: the verdict is the scored
+  items' majority (note 42 Q2 step 3; the decision 2026-11-24 that
+  adopts it), and the practice record reaches it only through encoding
+  (step 1), which the range bounds. So the lesson switch and the forfeit
+  are time, terms of b, and round 5's retake condition is dropped from
+  §5, its conclusion, "What would change it", the status line and the
+  index row. Round 3's forfeit paragraph, which put the forfeit through
+  the lesson's verdict, is withdrawn with it (B B1).
 
 ## 1. What the quantity is
 
@@ -218,27 +230,32 @@ range, and an option separates when its largest regret is below every
 other's. That does not need the option to be at least as good at every
 law.
 
+*Where the practice record enters.* A lesson gives a worked example and
+one whole practice item with feedback, then scores two whole items and a
+third only if they disagree; its verdict is the scored items' majority,
+and "a fail stops the lesson and reschedules it" (note 42 Q2 steps 1
+and 3; the decision 2026-11-24 that adopts the rule). The practice
+item's own verdict is not one of those votes; its record reaches the
+lesson's verdict only through encoding, which may depend on "the first
+practice record" (step 1). So whatever a short, forfeited or switched
+practice record does, it does to the gain through the encoding law,
+which is what the range bounds, and otherwise it costs time.
+
 Suppose a source gave the per-state form: at each state, being allowed
 to withdraw kept commits does not raise the chance that the practice
 item encodes. Then:
 - **U3's gain is at least each M's at every law in the range**, so U3's
   largest gain regret is 0. Its regret can arise only where gains are
-  equal, as a bias term b in M's favour with two parts:
-  - the test leg: on the 12 items where a shorter method fits, M can
-    recover a test slip that U3 keeps (110 4d, "The test leg");
-  - the lesson switch (§3): on the same 12 items a switch after an
-    undone commit finishes under M, while a U3 player who neither
-    finishes the first method nor switches submits short, and the
-    lesson fails. That failure is a delay, a term of b, and not a gain
-    term, only if a retaken lesson can draw another item of the family.
-    No grade 4 family has every item among the 12 (0 of 137; 9 families
-    have some; review 7), so a retake on another item meets no such
-    case. No adopted text yet says how a retake draws its item, so this
-    is a condition of the result: if a retake repeated the item, the
-    switch would recur on every attempt and give U3 a regret of one
-    node.
+  equal, as a bias term b in M's favour. b has two parts, both on the
+  12 items where a shorter method fits:
+  - the test leg: M can recover a test slip that U3 keeps (110 4d, "The
+    test leg");
+  - the lesson switch (§3): a switch after an undone commit finishes
+    under M, while a U3 player who neither finishes the first method nor
+    switches submits short. That sets no lesson verdict, so what is left
+    of it at equal gain is time.
 
-  So, on that condition, **U3's largest regret is at most (0, b).**
+  So **U3's largest regret is at most (0, b).**
 - **The range keeps L− and Lc.** A permission that "does not raise"
   encoding is met by a law under which it lowers it, and §3 keeps both
   in note 42's class. At L−, or at Lc with the player who undoes once,
@@ -252,25 +269,23 @@ item encodes. Then:
 
 So **a per-state range that keeps a law where the permission lowers
 encoding separates the options, U3 ahead, under either reading of 110
-4e item 1**, on the retake condition above, which is what 110 4e item 2
-says. The test
-leg is U3's cost, a term in b: the slip rate on the 12 items, the cost
-of a failed verdict and 69 §4 item 3's open question (110 3c) set b, and
-b cannot reach one node. They would decide only under a narrower range
-that made every gain equal, which nothing here supposes, and no source of
-§2 points to it (those that point at all point toward a loss).
+4e item 1**, which is what 110 4e item 2 says. The test leg and the
+lesson switch are U3's cost, b: the slip rate on the 12 items, the time
+of a switch, the cost of a failed test verdict and 69 §4 item 3's open
+question (110 3c) set it, and it cannot reach one node. They would
+decide only under a narrower range that made every gain equal, which
+nothing here supposes, and no source of §2 points to it (those that
+point at all point toward a loss).
 
-A forfeit is a verdict, not only time: on the 167 items an undo under an
-accepted cap makes the practice item fail, and note 42's pass rule
-reschedules the lesson. That enters through the lesson's verdict, which
-is part of the gain comparison above (review 3 E2). Corbett and
-Anderson's completion times are not used: their speed is confounded with
-feedback timing (review 3 E3, review 4 E2).
+A forfeit under an accepted cap (the 167 items of §3) leaves the
+practice record short. It reaches the lesson's verdict only through
+encoding, as Lc does, which the range bounds; otherwise it is time.
+Corbett and Anderson's completion times are not used: their speed is
+confounded with feedback timing (review 3 E3, review 4 E2).
 
 **What would change it.** A source that measures learning conditional on
 a learner's withdrawing a right step in practice (or switching method, or
 leaving the record incomplete), against matched learners who did not,
 would give a per-state range. If that range keeps a law where the
 permission lowers encoding, it lands U3 in lessons and tests by 110's
-second exit, under either reading of the regret, provided a retaken
-lesson can draw another item of the family (§5).
+second exit, under either reading of the regret (§5).
