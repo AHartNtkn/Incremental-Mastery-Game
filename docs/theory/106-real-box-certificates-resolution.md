@@ -1,6 +1,6 @@
 # 106. Certifying real parameter boxes
 
-**Status:** research (Claude, 2026-11-30); round 8, stopped at A2's exit (§10), for review. §§1–9 are rounds 1–6; each failed both of its reviews and is superseded by §10. Round 7 rederived from A1; round 8 patches it (note 103 R2). Its draft is docs/ask-drafts/real-box-certificates-8.json, with its exit record. Two inputs have no source: `proof_reach`, and `float_bound` (the library bounds, and tests the margin does not reach). So no rule is proposed and no ask is built. A rounding defect at Θ's edges is handed to Book I's trace stage. §10.3 is the program index. The status quo runs meanwhile. The question is §10.1's A1. Governs: note 15 §7.18 rule 12 for families with real ranges; content/euclid-book1/procedure/domain/families.json params; content/euclid-book1/procedure/tools/record.py supports. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); round 9, stopped at A2's exit (§11), for review. §§1–10 are rounds 1–8; each failed both of its reviews and is superseded by §11. Round 9 rederives from A1. Its draft is docs/ask-drafts/real-box-certificates-9.json, with its exit record. Two inputs have no source: `proof_reach`, and `float_bound` (an error bound or exact decision for every computation on the certified path, on a fixed interpreter and library). So no rule is proposed and no ask is built. What follows a refuted cell is a separate decision, taken before this one lands. §11.3 is the program index. The status quo runs meanwhile. The question is §11.1's A1. Governs: P §7.18 rule 12 for families with real ranges; content/euclid-book1/procedure/domain/families.json params; content/euclid-book1/procedure/tools/record.py supports. Update this line and the index row when it becomes a rule.
 
 **The question.** Note 15 §7.18 rule 12 certifies a family over its
 declared parameter set Θ. When a family's parameters are real ranges
@@ -641,6 +641,8 @@ Round 6 fixes all three in draft `-6` in a commit of their own (note 103 R3): `g
 
 ## 10. Rounds 7 and 8: rederived from A1, then patched; stopped at A2
 
+> **Superseded by §11 (round 9).** Rounds 7 and 8 (reviews 13–16) failed both readers each. Their open findings are answered in §11. They are: an inventory that typed counts and missed computations on the path; no interim for a refuted cell; a realization-independent refutation sent to the trace stage, against the decisions that send the box to translate's certification; and two `select` hits not entered. The drafts real-box-certificates-7 and -8 are kept as those rounds' records.
+
 Round 7 rederived from A1 (method (b)). Round 8 patches it (method (a); note 103 R2) and answers reviews 13 and 14. Its draft is `docs/ask-drafts/real-box-certificates-8.json`, with A1 unchanged and A2 set again. Its `exit` record is A2's: "['proof_reach', 'float_bound'] have no source that resolves". The drafts `-5` to `-7` are kept as those rounds' records.
 
 ### 10.1 Decision record (A1)
@@ -764,3 +766,116 @@ Both bear on O1, O1′ and O13 alike.
 **O0's standing (note 111 "What runs").** O0 is what runs. It fails no constraint row: each kept family's support is outstanding, and check.py names it (rule 12, row `record_stage`). Its standing against the other options is not derived while A2 is open. On every reading, O1 certifies every family O0 does (none). Whether O1, O1′ or O13 certifies any family at all turns on `float_bound` for all three, and for O1 also on row `interval_cost`.
 
 **Meanwhile** O0 runs, and no kernel file changes on this note.
+
+## 11. Round 9: rederived from A1; stopped at A2
+
+Round 9 rederives from A1 (method (b); note 103 R2, round 8 patched). It answers reviews 15 and 16. Its draft is `docs/ask-drafts/real-box-certificates-9.json`. Its `exit` record is A2's: "['proof_reach', 'float_bound'] have no source that resolves". The drafts `-5` to `-8` are kept as those rounds' records.
+
+### 11.1 Decision record (A1)
+
+**Decided:** the certificate form by which note 15 §7.18 rule 12 certifies the parameter support of a sampled family whose declared parameters are real ranges.
+
+**Lands in:**
+- note 15 §7.18;
+- Book I's `tools/record.py`, `tools/translate.py`, `TRANSLATE.md` and `productions.py`;
+- `procedure/check.py`;
+- `procedure/construct.py`.
+
+`tools/translate.py` is new in this list. A certificate must bound the evidence counts m and a over Θ: resolution 38 §6 item 3, and row `freeness_over_theta`.
+
+**Rows of CLAUDE.md's table:** "Turn sampled problems into game tasks", "Sample the domain", "Change the workflow".
+
+**One component, the certificate form.** It has eight values. Four are excluded:
+- "the stored instances as Θ", by §7.18 (rule 14);
+- "interval cells, written proof for the rest", by CLAUDE.md rule 12;
+- "written proof, one cell", by CLAUDE.md rule 12;
+- "symbolic and interval cells, written proof for the rest", by CLAUDE.md rule 12.
+
+The options are:
+- **O0**, none (outstanding), which is the status quo;
+- **O1**, interval cells;
+- **O1′**, symbolic and interval cells;
+- **O13**, symbolic and interval cells, exact algebra for what they leave, and a written proof only for what no function decides.
+
+**The three CLAUDE.md exclusions rest on an open input.** They read "judgment and proof that no function can decide" as reading (P) of row `proof_reach`. Under (F), at least the first and third values would be admitted, not excluded. Even then, nothing is admitted for Book I until its bound is sourced. So when `proof_reach` is settled, this construction resumes at A1.
+
+**What follows a refuted cell is a separate decision, and it is taken before component 1 lands.** Moving it out leaves this comparison unchanged. Row `rule12` counts the families whose whole declared Θ is certified. A release on Θ′ "is a different declared scope", and re-selection replaces the realization. Neither changes which form certifies a family's Θ.
+
+It must be taken first (review 15 B2). Once a form lands, it can record a refuted cell. A family would then stay in the selected tuple with a refuted support, a state no row governs:
+- row `record_stage` holds a support outstanding only "until its cell proofs … exist";
+- `construct.select` applies no coverage criterion (rows `select_code`, `joint_feasibility`).
+
+So the split decision is a precondition of landing component 1 (§11.3 item 3). Until component 1 lands, O0 runs. O0 decides no cell, so no refuted cell exists.
+
+Its A1 starts from these, each left open here.
+- **Code faults against P(θ) failing.** DOMAIN.md declares each family's box, so a θ in the declared Θ meets the box's exact predicate. A computed test that rejects such a θ is a fault of the code. Its fix keeps the declared Θ. Row `edge_fixed` is one, already fixed. A cell where P(θ) itself fails at a declared θ is different: for example, a method's reading inside the margin there (row `every_reading`), or the sweep's two-point reading (row `sweep_input`). Its fixes are another method or a narrower box. A narrower box is a restriction of Θ, so whether it is lawful is the "mandatory" question.
+- **Where they are found.** The box and its coverage are the translate stage's certification (rows `box_to_translate`, `sweep_input`), whichever file the fix edits.
+- **The order of re-selection and restriction.** "Restriction of Θ" ends: "If Θ is mandatory, any omitted parameter is a coverage failure. Record it and seek another realization. A release on Θ′ is a different declared scope" (row `another_realization`). For a Θ that is not mandatory it says "keep the passing cells" (row `keep_passing`) and "Evaluate each common assignment separately and then test the retained family jointly" (row `common_assignment`). Rule 11 puts parameter coverage under "Feasibility first" (row `feasibility_first`). "Mandatory" has no definition for Book I, so it goes by "How to settle" step 3.
+- **A family no candidate covers.** The texts that bear:
+  - the record stage already "refuses each type with no feasible candidate, and each family using one, with lost mass" (row `record_refuses`);
+  - resolution 38's Result line says "A problem for which this construction fails has a reportable obstruction. It need not have a hands-on translation" (row `obstruction`);
+  - the rule 7(d) refusal is reported "not a pass and not a reason to withhold what is covered" (row `refused_family`);
+  - feasibility in the joint selection is on `e_declared` (row `joint_feasibility`).
+
+The landing of component 1 must record a refuted cell apart from an undecided one, with the refuted obligation. Rows `keep_passing`, `support_format`, `restriction`, `conditioning`, `scope_first` and `no_new_law` serve the split decision. They stay here because they also bound what component 1 may certify.
+
+### 11.2 Inputs (A2)
+
+The draft has 67 rows. Every row but two is quoted or valued from a source that resolves.
+
+**Rows added since round 8.**
+- `freeness_over_theta` and `evidence_decision` are note 91 §5 rule 5 and the decision that puts it in force. Both are hits on `construct.py select` (review 16 B2).
+- `joint_feasibility` is the other `select` hit.
+- `box_to_translate`, `obstruction`, `common_assignment` and `record_refuses` are the split decision's sources.
+- `edge_fixed` is the box's measured fault and its fix.
+- `float_path` is the certified path's computations, as reviews 13–16 found them.
+
+**Rows removed.** `libm` and `edge_rounding` are replaced by `float_path` and `edge_fixed`.
+
+**Rows changed.**
+- Row `code` now names the whole path: solver, trace, productions and box, and translate's evidence.
+- Row `interval_cost` now says it was measured on the productions alone, with a 1-ulp widening that no row sources (review 15 E3). That limits its use in O0's standing and as a model for Book I's bound.
+
+**`proof_reach` (constraint): which obligations a written proof may discharge.** It is unchanged from round 8, which reviews 15 and 16 confirm. The readings are (P), "no function can decide at all", and (F), "beyond a stated feasibility bound". The texts on each side are quoted in §10.2. The conflict sits inside adopted texts, note 56 §3 against P20 among them. Grade 4's LIMIT is a run setting, not a measured bound, so it is weak support for (F).
+
+**`float_bound` (constraint): restated with a scope, not a count.**
+- **The certified path** is every computation a §6 obligation reads from θ (row `code`):
+  - the solver (`tools/solve.py`: `rot`, the snaps, free points);
+  - the trace (`tools/trace.py`: `pt` rounds givens to 9 places, `tool` rounds constructed points to 12);
+  - the productions and the box (`productions.py`);
+  - translate's evidence and places (`tools/translate.py`: m and a, which rule 8 and note 91 rule 5 read).
+- **What lies on it.** Reviews 13–16 found library calls, complex arithmetic, a compensated `sum`, roundings used as identities, tolerances from 1e-15 to 1e-6, a computed guard tolerance, sign tests with no slack, and orders taken by float keys (row `float_path`). No file the setup reads pins the interpreter or the platform library. So no row sources an error bound for any of these, not even `hypot`'s documented one, which holds only from CPython 3.10.
+- **What is pending.** For every computation on that path: an error bound or an exact decision over a cell, on an interpreter and library the build fixes.
+- **Where the count goes.** The inventory is the first artefact of `float_bound`'s own construction, made there by a script and sourced to it (CLAUDE.md rule 12). Rounds 7 and 8 typed counts here, and each count was found wrong. Round 9 gives the path and the classes, not counts.
+
+**The box's measured fault is fixed.** Row `edge_fixed`: the box refused declared θ at 4 of 168 declared parameter edges in 2 families, because a stated bound read the rounded figure with a fixed 1e-9 slack. The box now reads each bound on the stored figure with the error rounding puts into its measure, and 0 of 168 edges refuse (decision 2026-11-30 "Book I: the box reads a stated bound with the stored figure's rounding error").
+- That decision names its home as the translate stage's certification, the stage the trace review 14 decision hands box findings to.
+- Its rule is §7.18 rule 12 with §6's P(θ) read at θ.
+- `numeric_guard` is only its nearest precedent.
+- Its residual (the margin and incidence tests) is part of `float_bound`.
+
+**What runs, and the sweep.** As in §10.2.
+- Row `record_stage` put O0 in place.
+- The sweep is the certification's input (row `sweep_input`).
+- Row `sweep` counts no draw the box leaves out, so it cannot show that Θ's edges are covered. Row `edge_fixed` measures those edges directly.
+
+### 11.3 Program index: what settles each, in order
+
+§11.3 is the index of the decisions this note opens (CLAUDE.md rule 2). Each item reports back here.
+
+1. **`proof_reach`.** It goes by "How to settle" step 2, recorded by a `procedure/decide.py add` entry. The entry amends:
+   - CLAUDE.md rule 12;
+   - the decision "Grade 4 certificates: what the checks implement";
+   - grade 4's `TRANSLATE.md` "By proof";
+   - note 56 §3 and P20;
+   - §7.18 rule 12 and resolution 38 §6.
+
+   It is a workflow change under CLAUDE.md rule 14, and it bears on §7.18 rule 14.
+   - **Book I's bound.** If (F) is adopted, Book I's bound needs its own source. Grade 4's LIMIT is not a precedent. Its route is a measurement: the cost per cell of each form over the path in row `code`, and the time the build may spend on the translate stage, which no decision states.
+2. **`float_bound`.** It gets its own construction from A1. Its first artefact is the script-made inventory of the path. It lands in `productions.py`, `tools/solve.py`, `tools/trace.py` and `tools/translate.py`, together with every consumer of `same_place`. It may stop at A4 without an ask, and it bears on every option except O0. Its candidate sources are a pinned interpreter and library with stated bounds, or a correctly rounded library (row `decimal_precedent`).
+3. **The split decision.** Its subjects are code faults against P(θ) failing, the order of re-selection and restriction, "mandatory" (by step 3), and a family no candidate covers (§11.1). It is taken before component 1 lands.
+4. **This note** resumes at A1 once items 1 and 2 are settled, under method (a) by note 103 R2's alternation. Its landing waits on item 3.
+
+**O0's standing (note 111 "What runs").** O0 is what runs. It fails no constraint row: each kept family's support is outstanding, and check.py names it. Its standing against the other options is not derived while A2 is open. Whether O1, O1′ or O13 certifies any family turns on `float_bound` for all three. For O1 it also turns on a cost that row `interval_cost` measured on part of the path only.
+
+**Meanwhile** O0 runs, and no kernel file changes on this note. The box fix of row `edge_fixed` is its own decision and does not depend on this one.
