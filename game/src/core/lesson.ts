@@ -11,11 +11,12 @@
 // conditional errors are at most 3e^2 - 2e^3 <= 0.028, with at most four
 // whole items including practice (mean 3 to 3.18).
 //
-// Each scored item gives one vote for the new unit: its designated
-// (first) unaided commit owned by that unit. A node whose items have no
-// commit owned by its unit votes with the whole item's checker instead.
+// Each scored item gives one vote for the new unit: the unit's outcome in
+// the item's end state (blame.ts; decision 2026-12-01 "Items are
+// playgrounds, not replays of one stored method", rule 5), so a wrong act
+// the player undid or abandoned does not vote. A unit the end state does
+// not observe votes with the whole item's verdict.
 
-import type { LogEntry } from "../../../interfaces/src/engine/types";
 import type { Node } from "../content/schema";
 import type { Outcome } from "./game";
 import { sumPaces } from "./pace";
@@ -24,9 +25,8 @@ import { LESSON_AGREEING_SCORED as AGREE, MAX_SCORED, P_STAR } from "./constants
 // P_STAR = C_P / (C_P + C_F) and MAX_SCORED = 2a - 1 are derived by the game-constants stage.
 export { MAX_SCORED, P_STAR };
 
-export function voteOf(node: Node, pass: boolean, log: LogEntry[]): boolean {
-  const own = log.find((e) => e.accepted && e.unit === node.unit);
-  return own ? own.verdict.ok : pass;
+export function voteOf(node: Node, out: Outcome): boolean {
+  return out.units[node.unit] ?? out.pass;
 }
 
 /** "pass" | "fail" once decided, "more" while another scored item is needed. */

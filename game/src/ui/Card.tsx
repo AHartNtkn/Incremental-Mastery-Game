@@ -2,7 +2,11 @@
 // reward) opens it straight into the problem; it closes when it's over.
 // Building (theory/42): walk through one with the guide (the worked example),
 // try one with feedback (practice), then scored items: two, and a third only
-// if they disagree; the majority decides. Research: one that counts. Stages
+// if they disagree; the majority decides. Every item is a playground (decision
+// 2026-12-01 "Items are playgrounds, not replays of one stored method"): any
+// valid route passes, every move is kept and undo is free. A practice item that
+// ends failed (its third wrong answer) fails the lesson, which waits for a later
+// day, and blames the units its end state names. Research: one that counts. Stages
 // show as dots, with one short line saying whether the current one counts
 // (the player must be able to tell what happens next).
 //
@@ -16,7 +20,7 @@
 import { useMemo, useState } from "react";
 import { resolveItem, type ContentPackage, type Node } from "../content/schema";
 import { scriptOf } from "../../../interfaces/src/engine/annotate";
-import { correction, leftUndone, type Correction } from "../../../interfaces/src/engine/correction";
+import { correction, type Correction } from "../../../interfaces/src/engine/correction";
 import { ItemRunner, type RunResult } from "./ItemRunner";
 import { outcomeOf } from "../core/blame";
 import { pacesOf } from "../core/pace";
@@ -46,9 +50,11 @@ export function Card(props: {
   const lesson = resolveItem(pkg, node.lessonItems[0]);
   const scoredId = (kind === "build" ? node.gateItems : node.reviewItems)[0];
   const scored = resolveItem(pkg, scoredId);
-  // in a passed scored item, each skill's time against its par grades its success (src/core/pace.ts)
-  const outcome = (x: RunResult, seedOf: number) => outcomeOf(node, x.verdict.ok, x.log, pacesOf(x.verdict.ok, x.log, pkg.dag.items?.[scoredId]?.par),
-    scored && !x.verdict.ok ? leftUndone(scored.catalog, scored.item, seedOf, x.log) : undefined);
+  // in a passed item, each skill's time against its par grades its success (src/core/pace.ts); a failed one
+  // blames the units its end state names (src/core/blame.ts)
+  const outcomeIn = (r: NonNullable<typeof scored>, id: string) => (x: RunResult) => outcomeOf(node, x.verdict.ok, x.log,
+    pacesOf(x.verdict.ok, x.log, pkg.dag.items?.[id]?.par), x.verdict.ok ? undefined : r.item.judge?.(x.state));
+  const outcome = scored ? outcomeIn(scored, scoredId) : (x: RunResult) => outcomeOf(node, x.verdict.ok, x.log);
   const seeds = useMemo(() => ({ walk: seed(), try: seed() }), []);
   const [scoredSeeds, setScoredSeeds] = useState<number[]>(() => [seed()]);
   const [results, setResults] = useState<RunResult[]>([]);
@@ -61,24 +67,32 @@ export function Card(props: {
   const instrument = (id: string) => (pkg.items[id] ? pkg.instrument : undefined);
   const show = (id: string) => (s: any) => pkg.show?.(id, s) ?? (resolveItem(pkg, id)?.item as { show?: (s: any) => string })?.show?.(s) ?? "";
 
-  // After a miss the guide resumes from the player's last scored attempt (note 25 C5): their sound commits
+  // After a miss the guide resumes from the player's last failed attempt (note 25 C5): their sound commits
   // stay, and it directs the rest, explaining the steps of the skills they got wrong.
-  const [fix, setFix] = useState<Correction | undefined>();
+  const [fix, setFix] = useState<{ on: NonNullable<typeof scored>; seed: number; c: Correction } | undefined>();
+  // a practice item ended failed: the lesson fails and waits for a later day (decision 2026-12-01 "A lesson
+  // ends after three tries at a step and waits for a later day", tries counted as wrong answers)
+  const tryDone = (r: RunResult) => {
+    if (r.verdict.ok || !lesson) return setStage("count");
+    setFix({ on: lesson, seed: seeds.try, c: correction(lesson.catalog, lesson.item, seeds.try, r.log) });
+    props.onScored(outcomeIn(lesson, node.lessonItems[0])(r));
+    setStage("missed");
+  };
   const scoredDone = (r: RunResult) => {
     const all = [...results, r];
-    if (scored) setFix(correction(scored.catalog, scored.item, countSeed, r.log));
+    if (scored) setFix({ on: scored, seed: countSeed, c: correction(scored.catalog, scored.item, countSeed, r.log) });
     let pass: boolean;
     if (kind === "build") {
-      const v = lessonVerdict(all.map((x) => voteOf(node, x.verdict.ok, x.log)));
+      const v = lessonVerdict(all.map((x) => voteOf(node, outcome(x))));
       if (v === "more") {
         setResults(all);
         setScoredSeeds((xs) => [...xs, seed()]);
         return;
       }
       pass = v === "pass";
-      props.onScored(mergeOutcomes(pass, all.map((x, k) => outcome(x, scoredSeeds[k]))));
+      props.onScored(mergeOutcomes(pass, all.map(outcome)));
     } else {
-      const outs = all.map((x, k) => outcome(x, scoredSeeds[k]));
+      const outs = all.map(outcome);
       const sound = outs.map((o) => o.pass && Object.values(o.units).every(Boolean));
       if (props.reviewTree && reviewContinues(props.reviewTree, sound)) {
         setResults(all);
@@ -100,9 +114,9 @@ export function Card(props: {
   // errors uniformly over every teaching outcome, so it holds with the worked example and practice skipped.
   const skippable = kind === "build" && !!scored && (stage === "walk" || stage === "try");
   const caption = stage === "walk" ? "Follow the guide. This one doesn't count."
-    : stage === "try" ? "Your turn. Mistakes here don't count."
+    : stage === "try" ? "Your turn. Undo anything; three wrong answers end it for today."
     : stage === "count" ? (scoredSeeds.length > 1 ? "One more to decide. This one counts." : "This one counts.")
-    : stage === "show" ? (fix?.restore.length ? "Here's how it goes from where it went wrong." : "Here's how it goes.") : "";
+    : stage === "show" ? (fix?.c.restore.length ? "Here's how it goes from where it went wrong." : "Here's how it goes.") : "";
 
   return (
     <div className="veil" onClick={() => !busy && props.onClose()}>
@@ -117,7 +131,7 @@ export function Card(props: {
           <ItemRunner key="walk" catalog={lesson.catalog} item={lesson.item} mode="guide" seed={seeds.walk} widget={widget(lesson.item.id)} instrument={instrument(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={() => setStage("try")} />
         )}
         {stage === "try" && lesson && (
-          <ItemRunner key="try" catalog={lesson.catalog} item={lesson.item} mode="lesson" seed={seeds.try} widget={widget(lesson.item.id)} instrument={instrument(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={() => setStage("count")} />
+          <ItemRunner key="try" catalog={lesson.catalog} item={lesson.item} mode="lesson" seed={seeds.try} widget={widget(lesson.item.id)} instrument={instrument(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={tryDone} />
         )}
         {stage === "count" && scored && (
           <ItemRunner key={`count${scoredSeeds.length}`} catalog={scored.catalog} item={scored.item} mode="test" seed={countSeed} widget={widget(scored.item.id)} instrument={instrument(scored.item.id)} show={show(scored.item.id)} dev={props.dev} onDone={scoredDone} />
@@ -127,12 +141,12 @@ export function Card(props: {
             <p className="say">{props.missedText}</p>
             <div className="actions">
               <button className="ghost" onClick={props.onClose}>Later</button>
-              {scored && fix && fix.script.length > 0 && <button className="primary" onClick={() => setStage("show")}>Show me how</button>}
+              {fix && fix.c.script.length > 0 && <button className="primary" onClick={() => setStage("show")}>Show me how</button>}
             </div>
           </>
         )}
-        {stage === "show" && scored && (
-          <ItemRunner key="show" catalog={scored.catalog} item={scored.item} mode="guide" seed={countSeed} resume={fix} widget={widget(scored.item.id)} instrument={instrument(scored.item.id)} show={show(scored.item.id)} dev={props.dev} submitLabel="Close" onDone={props.onClose} />
+        {stage === "show" && fix && (
+          <ItemRunner key="show" catalog={fix.on.catalog} item={fix.on.item} mode="guide" seed={fix.seed} resume={fix.c} widget={widget(fix.on.item.id)} instrument={instrument(fix.on.item.id)} show={show(fix.on.item.id)} dev={props.dev} submitLabel="Close" onDone={props.onClose} />
         )}
       </section>
     </div>

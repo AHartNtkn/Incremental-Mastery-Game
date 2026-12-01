@@ -117,35 +117,3 @@ export function correction<S>(catalog: Catalog<S>, item: Item<S>, seed: number, 
     limit = restore.length - 1;
   }
 }
-
-/**
- * The units an attempt left undone where it stopped with no wrong commit (note 25 C6a and C6c: the score is
- * fixed "including errors or failure to respond"; note 43 Q3: "Timeouts count as failures"). At the restored
- * state of the attempt's correction, each remaining script step that was open (enabled and sound) was an
- * opportunity the player did not take; a kept right commit that no script step uses was a wasted move. Their
- * units are the failures the attempt observed. Empty when the attempt completed the script with nothing extra.
- */
-export function leftUndone<S>(catalog: Catalog<S>, item: Item<S>, seed: number, log: LogEntry[]): UnitId[] {
-  const c = correction(catalog, item, seed, log);
-  const posed = seed && item.at ? item.at(seed) : item;
-  let s = posed.givens(seed);
-  for (const m of c.restore) s = catalog.spec(m.kind).apply(s, m).state;
-  const out = new Set<UnitId>();
-  for (const st of c.script) {
-    const spec = catalog.spec(st.move.kind);
-    try {
-      if (spec.accepts(s, st.move) && spec.verdict(s, st.move).ok) out.add(spec.unit);
-    } catch {
-      /* not open at the restored state */
-    }
-  }
-  const kept = keptCommits(log).filter((e) => !e.unscored && (e.right ?? e.verdict.ok));
-  const restored = [...c.restore];
-  for (const e of kept) {
-    const k = restored.findIndex((m) => m.kind === e.move.kind && m.args.length === e.move.args.length && m.args.every((x, i) => String(x) === String(e.move.args[i])));
-    if (k >= 0) restored.splice(k, 1);
-    else out.add(e.unit);
-  }
-  return [...out];
-}
-
