@@ -4,6 +4,45 @@
 Anthony's confirmed statement of what this project is and how to work on
 it, and it overrides any conflicting instruction below.
 
+**[`docs/design.md`](docs/design.md) is the game's one design**, built
+only from Anthony's own words (Part A), with what he never agreed to
+(Part B), the contradictions found and which side it takes (Part C), and
+what is open (Part D). It governs every mechanic, number, screen and
+interface. Check every note, decision, registry answer, brief and piece
+of work against it before you rely on it or call it done; where anything
+contradicts Part A, Part A wins and the other text is fixed. Part A
+changes only by quoting a new statement of Anthony's. When briefing a
+thread, name the design.md sections that govern its work.
+
+**What governs what, in order:** `UNDERSTANDING.md` (how to work);
+`docs/design.md` (the game, with `docs/vision/` as his verbatim words and
+`docs/vision/interfaces-in-anthonys-words.md` as its interfaces part);
+`docs/questions.md` (each governing question and its current answer, each
+agreeing with design.md); `procedure/P.md` (how content is built); then
+`docs/theory/` (research that supports them; external researchers'
+responses are references in `docs/theory/archive/`, never documentation
+themselves).
+
+## No outdated information (read first)
+
+Anthony, 2026-12-01 20:29: "I don't really see a good reason to keep any
+outdated information at all in the repo. The only exception ... is
+responses from external researchers ... those should be kept in an
+archive. Those responses should never themselves be part of the
+documentation ... Things that are actual documentation, our own personal
+notes, should just be kept up to date. This isn't a historical record.
+And if we ever do need the history of something, this is a GitHub
+project. You can use the Git history."
+
+- When something is superseded or found wrong, rewrite the current text
+  and delete the old. No banners, struck text, "superseded" rows or
+  historical sections; git keeps the history.
+- External researchers' responses live in `docs/theory/archive/`, cited
+  by the documents that use them.
+- An answer still in force is rewritten into the current docs before its
+  old text goes, and its row in `docs/questions.md` follows it (next
+  section).
+
 An incremental game whose growth is driven by real mastery learning. Claude
 owns this repo's contents: commit and push straight to `main`, no pull
 requests, no asking Anthony for permission to change it.
@@ -214,8 +253,8 @@ is a pointer to it.
 ## Find what governs your task
 
 Before starting, read every document in the row for your task, then the
-decisions in `docs/decisions.md` that mention it. Struck text (`~~…~~`)
-and "Superseded" banners mark what no longer applies; follow the pointer.
+decisions in `docs/decisions.md` that mention it, and check all of it
+against `docs/design.md`.
 
 | Task | Governing documents | Open questions you must not settle by invention |
 |---|---|---|
@@ -327,9 +366,9 @@ it prevents. Anything not listed here has no standing; remove it if found.
   thread look at it at the moment of removal. Trial: removed if its first
   20 refusals catch no real removal (decision 2026-12-01 "Answers to
   standing questions are protected").
-- **Superseding banners and one live version of each rule**: two live
-  versions of a rule have repeatedly sent threads in different
-  directions.
+- **One live version of each rule**: two live versions of a rule have
+  repeatedly sent threads in different directions. Old versions are
+  deleted, not bannered ("No outdated information").
 
 ## Repo conventions
 
@@ -339,8 +378,9 @@ it prevents. Anything not listed here has no standing; remove it if found.
   note 15 adopts it); Anthony's own words in `docs/vision/`; subject
   content under `content/<subject>/`; the procedure's checks in
   `procedure/`; interfaces in `interfaces/`; the game in `game/`.
-- When a new rule supersedes old text, strike or banner the old text with
-  a pointer in the same commit. Never leave two live versions.
+- When a new rule supersedes old text, rewrite or delete the old text in
+  the same commit. Never leave two live versions, and never keep the old
+  one as a record.
 - Record decisions by hand at the end of `docs/decisions.md`: date, who
   decided, what, why, and what it supersedes.
 - Keep commit subjects short; detail goes in the body.

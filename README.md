@@ -13,17 +13,20 @@ rules, and which documents govern which task.
 
 ## Layout
 
-### What governs the work
+### What governs the work, in order
 
 | Path | What it holds |
 | --- | --- |
-| [`CLAUDE.md`](CLAUDE.md) | The binding rules, the task-to-governing-documents map, the order of work, and the current status. |
-| [`docs/questions.md`](docs/questions.md) | Every governing question, its current answer and the code that implements it. An answer is replaced, never removed, while its question stands. |
-| [`docs/decisions.md`](docs/decisions.md) | Everything agreed, with dates and reasons. Struck text is superseded. |
-| [`docs/theory/`](docs/theory/) | Research notes. [`README.md`](docs/theory/README.md) indexes every note with its status and what it governs. Note 15 §7 is the rulebook for building skill DAGs. |
-| [`procedure/`](procedure/) | Procedure P made binding: the artefacts every subject must store, the constructions, the check every DAG build runs first, and `pipeline.py`, which runs a subject's stages. |
-| [`docs/principles.md`](docs/principles.md) | Anthony's founding motivations and design principles. |
-| [`docs/vision/`](docs/vision/) | Anthony's own words on the game and on gameplay, verbatim, and the writing-style references for player-facing text. |
+| [`UNDERSTANDING.md`](UNDERSTANDING.md) | Anthony's confirmed statement of what the project is and how to work on it. |
+| [`docs/design.md`](docs/design.md) | **The game's one design**, from Anthony's own words: currencies, lessons, reviews, grading, town, coins, monuments and puzzles, screen. Anything that contradicts it is wrong. |
+| [`docs/vision/`](docs/vision/) | Anthony's words verbatim. [`interfaces-in-anthonys-words.md`](docs/vision/interfaces-in-anthonys-words.md) is design.md's interfaces part. |
+| [`docs/questions.md`](docs/questions.md) | Every governing question, its current answer (agreeing with design.md) and the code that implements it. An answer is replaced, never removed, while its question stands. |
+| [`CLAUDE.md`](CLAUDE.md) | The binding working rules and which documents govern which task. |
+| [`procedure/`](procedure/) | Procedure P (`P.md`): how a subject's skills, traces, items and DAG are built, with the tools that build them. |
+| [`docs/decisions.md`](docs/decisions.md) | Decisions in force, with dates and reasons. |
+| [`docs/theory/`](docs/theory/) | Research that supports the above; [`README.md`](docs/theory/README.md) indexes it. External researchers' responses are references in `docs/theory/archive/`. |
+
+Nothing in the repo is kept as a historical record (Anthony, 2026-12-01): superseded text is deleted, and git holds the history.
 
 ### What is built
 
