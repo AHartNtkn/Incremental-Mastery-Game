@@ -755,6 +755,12 @@ authority)
    for each next topic; (b) whether the game's planner can keep the credit
    bound per purchase epoch alongside the reviews note 46's objective asks
    for (the answer's last section: it needs notes 46 and 75).
+   [Ask 121](theory/121-ripening-and-exponential-prices-ask.md) works both:
+   with ripening, R1 at eligibility and single-slot R2 cannot both hold, a
+   floor player chains about 1 + log_q ρ lessons per window under any R2,
+   and the credit cap is needed only for single-slot R2, which is stronger
+   than his "no longer all affordable" and conflicts with A3 and his 20:47
+   stance on caps; the frontier is asked.
 3. **Coin prices as a function of upgrades bought.** Does a price rule in
    the count of upgrades the player has bought, town-wide and per building,
    meet A8's completion, leave-one-out and incentive rules, and does Rule S
