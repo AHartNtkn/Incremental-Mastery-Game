@@ -8,7 +8,7 @@ Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 - **euclid-book1:** · sample, ✓ trace, ✓ split-anchor, ✓ check, ✓ types, ✓ sweep, ✓ translate, · interfaces, · dag. Reviews: trace-review: covers the current outputs.
 - **game:** ✓ constants, ✱ reference-path, ✓ coin-schedule, ✓ literals. Reviews: constants-review: covers the current outputs.
-- **grade4:** · sample, ✓ trace, ✓ check, ✱ types, ✱ certify, ✱ rank, ✱ record, ✓ check-translate, ✱ interfaces, ○ gates, ○ durations, ○ dag. Reviews: trace-review: none recorded; translation-review: none recorded; item-review: none recorded.
+- **grade4:** · sample, ✓ trace, ✓ check, ✓ types, ✱ certify, ✱ rank, ✱ record, ✓ check-translate, ○ instances, ✱ interfaces, ○ gates, ○ durations, ○ dag. Reviews: trace-review: none recorded; translation-review: none recorded; item-review: none recorded.
 - **research:** ✓ 49-course-bounds, ✓ exponential, ✓ euclid-line-riders, ✓ fsrs, ✓ fsrs-average-gain, ✓ fsrs-average-gain-upper, ✓ fsrs-average-secants, ✓ fsrs-gain-comparison, ✓ fsrs-high-price, ✓ fsrs-stability-band, ✓ fsrs-stopped-comparison.
 
 Tools (procedure/owners.json):
@@ -18,7 +18,7 @@ Tools (procedure/owners.json):
 - `theory-notes`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/theory-notes-review-2.md): ['procedure/tests/test_note.py'].
 - `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `procedure-p`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `grade4-tools`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/grade4-tools-review-2.md): ['content/grade4/procedure/pipeline.json', 'content/grade4/procedure/productions.py', 'content/grade4/procedure/tools/bindings.py'].
+- `grade4-tools`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/grade4-tools-review-3.md).
 - `book1-tools`: partial; builder assigned, reviewer assigned; files changed since the pass (content/euclid-book1/reviews/book1-tools-review-3.md): ['content/euclid-book1/procedure/productions.py', 'content/euclid-book1/procedure/tools/test_menus.py', 'content/euclid-book1/procedure/tools/translate.py'].
 - `book1-translate`: partial; builder assigned, reviewer assigned; files changed since the pass (content/euclid-book1/reviews/book1-translate-review-5.md): ['content/euclid-book1/TRANSLATE.md', 'interfaces/src/kits/euclid-book1/index.ts'].
 - `item-compiler`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-3.md).
