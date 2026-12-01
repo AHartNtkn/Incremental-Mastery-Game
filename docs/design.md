@@ -53,7 +53,7 @@ There are exactly two, and they are different mechanics on purpose.
 |---|---|---|
 | Name | "something like inspiration or ambition. And then once you collect enough of that, then you can expand the town" (11-26 19:52). Not a physical good: "trying to physicalize the unit into something like timber is probably misguided" (same). | "think of coins as being the secondary currency, since you're just purchasing things outright with it. It's just growing steadily over time" (11-26 19:45). |
 | Where it comes from | Built up by the town and harvested (A3). Not earned by doing lessons: "inspiration currency doesn't come from lessons either. It's built up and harvested. Like, that was already agreed on" (12-01 20:24). | Real-time production from coin upgrades, multiplied by puzzle bonuses (A8, A9). "The secondary currency has nothing to do with lessons" (12-01 20:24). |
-| How it arrives | Grow, cap, harvest (A3). | Continuously, no harvest: "it would make sense not to use bubbles and harvesting for the secondary currency ... You can just have a real-time game, and that gives a cleaner separation in the player's mind between how they interact with the two currencies" (11-26 19:26). |
+| How it arrives | Grow and harvest (A3). | Continuously, no harvest: "it would make sense not to use bubbles and harvesting for the secondary currency ... You can just have a real-time game, and that gives a cleaner separation in the player's mind between how they interact with the two currencies" (11-26 19:26). |
 | What it buys | New topics, that is, new buildings and the town's expansion (A4). "new buildings and essential infrastructure are tied to learning" (11-26 19:29). | Upgrades of buildings (mostly aesthetic flourishes) and monuments (A8, A9). |
 
 The secondary currency must not become the same mechanic as the first:
@@ -75,19 +75,27 @@ available, they should dominate the other options" (11-26 18:58).
   work as a capped grow-and-harvest, sized by the time until the next
   review" (UNDERSTANDING.md §5).
 - **Study sets how long the town works; knowledge sets how fast; the
-  player returns to harvest it, capped.** Anthony accepted (11-24 17:35)
-  the proposal "Study sets how long the town works, and what you know sets
-  how fast it earns. That work is then paid out over the next day": "A
-  capped harvest is a very good compromise. It prevents runaway from just
-  waiting. ... Having a cap so that the player has to return to harvest
-  negates that. ... the maximum size of the harvest and the rate at which
-  money accumulates can still be visible during gameplay." The cap is what
-  study funded: waiting longer never grows it. This is his answer to the
+  player returns to harvest it.** Anthony accepted (11-24 17:35) the
+  proposal "Study sets how long the town works, and what you know sets how
+  fast it earns. That work is then paid out over the next day": "A capped
+  harvest is a very good compromise. It prevents runaway from just waiting.
+  ... Having a cap so that the player has to return to harvest negates
+  that. ... the maximum size of the harvest and the rate at which money
+  accumulates can still be visible during gameplay." What bounds it is that
+  study funds it: waiting longer never grows it. This is his answer to the
   15-minute and hour-a-day question (11-24 16:51): paid by study time, the
   gap per topic falls from 6–8× (calendar time) to about 1.2–1.5×. It is
   built up and harvested, not a payment for finishing a lesson ("inspiration
   currency doesn't come from lessons either. It's built up and harvested",
   12-01 20:24).
+- **No storage cap: exponential prices do that job.** "why would there be a
+  cap? The student has to play the game to do the harvest, so they will see
+  the available lessons. The exponential curve should be what discourages
+  idle behavior; if they idled long enough to harvest enough to pay for all
+  available lessons, the price on all the other lessons would jump after
+  the first purchase so they are no longer all affordable. ... idling
+  without buying anything costs a LOT in terms of opportunity cost" (12-01
+  20:47).
 - **Its size is tied to each building's time until its next review.** "I
   think the amount you get per harvest should be explicitly tied to the
   amount of time until the next review. So that the longer the time, the
@@ -137,6 +145,11 @@ available, they should dominate the other options" (11-26 18:58).
   feel a sunk cost" and "does it really make sense for proper progress,
   real true progress, to not be bound by the number that progress is
   helping you build up faster?" (11-23 21:00).
+- **Prices are exponential in what has been bought.** Each purchase raises
+  the price of the next, so a pile saved by waiting buys one ready topic,
+  not all of them, and not building costs growth that compounds (12-01
+  20:47, above). The same rule he gave for coin upgrades: "exponentially
+  more expensive based on what's already purchased" (11-26 22:07).
 - **The player chooses what to build.** "the player has to have some
   control. Them picking what to build when there are multiple options is
   natural" (11-24 19:55). The choice matters "because you can't have
@@ -428,7 +441,8 @@ each is open to replacement by research.
 - One town-wide rate summed over every learned unit, plus 1 for the town
   hall (`economy.ts rateOf`), instead of each building's own grow-and-harvest.
 - A building's price, one lesson's standard minutes × the current rate
-  (`priceAt`, notes 12–13).
+  (`priceAt`, notes 12–13): flat in what has been bought, against A4's
+  exponential prices (Part C, item 2).
 - The starting store (1.92 prices) and the freed share's size (0.08 of a
   price), and freeing on attempt rather than on completion (decision
   2026-11-24; Anthony asked for "an objectively correct answer" and didn't
@@ -483,15 +497,17 @@ each is open to replacement by research.
    harvest Anthony accepted on 11-24 17:35, ripening over a day and
    collected. What was wrong was the framing ("lessons earn inspiration")
    and anything built on it (note 117, the 12-01 card). **This file keeps
-   the study-funded capped harvest** and describes it as town production
+   the study-funded harvest** and describes it as town production
    harvested, never as a lesson reward. (An earlier version of this file
    took the opposite reading; his 11-24 acceptance settles it.)
-2. **Is the harvest capped?** Decision 2026-12-01 "The storehouse has no
-   capacity" and `economy.ts` removed the store's limit. Anthony: "A capped
-   harvest" and "Having a cap so that the player has to return to harvest"
-   (11-24 17:35), and "Why was the storehouse limit removed?" (12-01
-   20:18). **This file takes his words: the harvest is capped.** The
-   decision is bannered. The cap's size is open (Part D, item 2).
+2. **Is the harvest capped, and how are topics priced?** Anthony settled
+   it on 12-01 20:47: no storage cap; prices exponential in what has been
+   bought do its work. The storehouse (note 13's two-slot store, removed
+   12-01) existed because `priceAt` prices a building flat (one lesson's
+   minutes × the town rate), so nothing else stopped a saved pile from
+   buying every ready topic. **This file takes his words: no cap, and the
+   flat price is to be replaced by one exponential in what has been
+   bought.** The exact curve is Part D, item 2.
 3. **Does inspiration block lessons beyond a plan, and does each lesson pay
    for the next?** Note 117 and the 12-01 decision card assumed lessons
    earn inspiration and that coins carry "money that matters". Both are
@@ -503,8 +519,8 @@ each is open to replacement by research.
    matter"). He also believed the storehouse limit answered it (12-01
    20:18). The storehouse (note 13's two-slot store) answered a different
    question, note 11 Q1: being able to afford an offered lesson but not all
-   of them. Its removal leaves Q1 unanswered (Part D, item 2), not the
-   playtime question.
+   of them. Anthony's 12-01 20:47 answer replaces it with exponential
+   prices (item 2).
 5. **How do coin prices grow?** Anthony: each upgrade is "exponentially
    more expensive based on what's already purchased", town-wide, with an
    implicit discount for new buildings (11-26 22:07, 22:20). Rule S (note
@@ -550,11 +566,13 @@ each is open to replacement by research.
    1.2–1.5× more inspiration per topic for the slower-daily player (real
    extra reviews). The 11-24 proposal soaked it up with extras that raise
    no income; whether that, or anything, should close it is open.
-2. **The harvest's cap and collection under unlimited lessons.** Within A3
-   and A4 (capped, harvested, buildings bought, "can afford at least one,
-   not all", no lesson cap): the cap's size, whether a building's harvest
-   is collected with its review or separately, and note 11 Q1 restated on
-   this model.
+2. **The topic price curve.** Within A3–A4 (harvest funded by study, no
+   cap, no lesson cap, "can afford at least one, not all"): the price as a
+   function of what has been bought, so that a player who harvests and
+   buys can always afford one newly ready topic but a pile saved by waiting
+   cannot buy them all, and whether a building's harvest is collected with
+   its review or separately. This is note 11 Q1 on his model, and the same
+   question for inspiration as item 3 is for coins.
 3. **Coin prices as a function of upgrades bought.** Does a price rule in
    the count of upgrades the player has bought, town-wide and per building,
    meet A8's completion, leave-one-out and incentive rules, and does Rule S
