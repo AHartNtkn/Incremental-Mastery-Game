@@ -27,7 +27,7 @@ import re
 import sys
 
 ROOT = pathlib.Path.cwd()
-slug = sys.argv[1] if len(sys.argv) > 1 else "real-box-certificates-14"
+slug = sys.argv[1] if len(sys.argv) > 1 else "real-box-certificates-15"
 A2 = json.loads((ROOT / "docs/ask-drafts" / f"{slug}.json").read_text())["steps"]["A2"]
 ROWS = {i["source"]: i["name"] for i in A2["inputs"]}
 DEC = (ROOT / "docs/decisions.md").read_text()
@@ -101,13 +101,13 @@ DISPOSED = {
     '2026-11-26. Book I: port sorts for every production':
         "Book I's port declarations; they reach m only through rows ports_reading and compiled_counts",
     "2026-11-26. Book I: anchor families are the split-anchor stage's own output":
-        "anchor families lie outside D's support and have no declared Θ to certify",
+        "anchor families lie outside D's support; an anchor's Θ is its one stored instance, certified by enumeration in Book I's tools/record.py, with no real range",
     '2026-11-26. The procedure check reads written anchor families from the split-anchor output':
-        "anchor families lie outside D's support and have no declared Θ to certify",
+        "anchor families lie outside D's support; an anchor's Θ is its one stored instance, certified by enumeration in Book I's tools/record.py, with no real range",
     "2026-11-26. Book I: an anchor problem carries its source's figure":
-        "an anchor problem's figure, outside D's support, with no declared Θ",
+        "an anchor problem's figure, outside D's support; an anchor's Θ is its one stored instance, certified by enumeration in Book I's tools/record.py, with no real range",
     '2026-11-26. A problem is a written anchor exactly when its family is outside the domain support; the session setup is kernel':
-        "ties the written-anchor mark to D's support; anchors have no declared Θ to certify",
+        "ties the written-anchor mark to D's support; an anchor's Θ is its one stored instance, certified by enumeration in Book I's tools/record.py, with no real range",
     "2026-11-30. Grade 4's record is its own tool, writes rule 8's e as min_evidence, and refuses a record without a selection":
         G4,
     "2026-11-30. Grade 4's record refuses a type with no feasible template and its families, and selects over the rest":
