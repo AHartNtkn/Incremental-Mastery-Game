@@ -60,6 +60,14 @@ const TR = join(PROC, "translation.json");
 if (!existsSync(TR)) refuse("no translation record (procedure/translation.json): run the translate stages first (§7.18 rule 14)");
 if (!existsSync(KIT)) refuse(`no template kit at ${KIT.slice(ROOT.length + 1)}: the subject's thread writes it (each published template's responses at a step, resolution of problem 38 §3)`);
 const tr: Translation = JSON.parse(readFileSync(TR, "utf8"));
+// a subject that publishes its ports reading (tools/translate.py PORTS_LAW, an ordered reading of note 104
+// in tools/bindings.py LAWS) has stated how its ports picks are read: a ports law whose record entry does
+// not yet carry pick.order is read under it, so items need not wait for the record to be rerun
+{
+  const laws = (tr.conventions?.laws ?? {}) as Record<string, { pick: { binds?: string; order?: string } }>;
+  const published = existsSync(join(PROC, "tools", "bindings.py")) && existsSync(join(PROC, "tools", "translate.py")) && /^PORTS_LAW\s*=/m.test(readFileSync(join(PROC, "tools", "translate.py"), "utf8"));
+  if (published) for (const l of Object.values(laws)) if (l.pick?.binds === "ports" && !l.pick.order) l.pick.order = "ordered";
+}
 const families: { id: string; requested?: string | null; goal?: unknown }[] = JSON.parse(readFileSync(join(PROC, "domain", "families.json"), "utf8"));
 // a subject's anchor families (written by its split-anchor stage) state their requested result as a
 // value, `goal`, with `requested: null`; the kit's goal() gives its words (§7.18 rule 1)
@@ -161,12 +169,20 @@ if (chartFamilies.size) {
   for (const [q, v] of Object.entries(got)) { places[q] = v.places; written[q] = v.written; }
 }
 
+// every value the bank problems and their families' instances can show, sorted by the subject's SORTS in one
+// call: one call per instance took most of a 5-minute compile
+sortAll([...bank.flatMap((q) => universe(q)), ...[...new Set(bank.map((q) => q.family))].flatMap((f) => {
+  const inst = instancesOf(f);
+  return inst ? [...inst.seeds, ...inst.thetas.filter((x): x is Extract<typeof x, { traces: unknown }> => "traces" in x)].flatMap((x) => universe(x)) : [];
+})]);
+
 const refusals: string[] = [];
 const items: Record<string, unknown> = {};
 // per family: its stored instances, each compiled once here (a refusal is a finding about the instance's
 // stored trace or the record, as for a bank problem) and stored for the module to pose at load
 type InstRec = { problem: BankProblem; base: string[]; roles: Record<string, Role>; types: Record<string, unknown>; places?: Record<string, [number, string, number]>[]; written?: string[][]; ports: Record<string, Ports>; sorts: Record<string, Sorted> };
 const instances: Record<string, { seeds: InstRec[]; thetas: { theta: Record<string, string | number>; instance?: InstRec }[]; budget_max: number }> = {};
+const SAMPLE = 3; // instances compiled per family at build (the first seeds)
 const compileInstances = (q: BankProblem, prompt: string): number | undefined => {
   const f = q.family;
   if (instances[f]) return instances[f].budget_max;
@@ -177,15 +193,20 @@ const compileInstances = (q: BankProblem, prompt: string): number | undefined =>
     const problem: BankProblem = { id, family: f, givens, traces };
     const place = places[id] ? (at: { trace: number; id: string }) => places[id][at.trace]?.[at.id] : undefined;
     const writtenIn = written[id] ? (at: { trace: number; id: string }) => written[id][at.trace]?.includes(at.id) ?? false : undefined;
-    let c;
-    try { c = compileItem(problem, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place, writtenIn, ...portOpts(problem) }); }
-    catch (e) { refusals.push(`instance ${id} of ${q.id}: ${(e as Error).message}`); return undefined; }
-    max = Math.max(max, c.item.budget);
-    // what the module needs to compile it again at load: the rows of the record its steps use
-    const rules = [...new Set(c.methods.flatMap((m) => m.steps.map((s) => s.rule)))].sort();
+    // the module compiles an instance when it is first posed; here only a sample of each family is
+    // compiled, to find a family whose instances do not compile, and the rest are stored as their traces
+    // give them (compiling all 9,608 of grade 4's took 10 minutes; Anthony 2026-12-01: no run past ~15)
+    const rules = [...new Set(traces.flatMap((t) => t.steps.map((s) => s.rule)))].filter((r) => tr.types[r]).sort();
+    max = Math.max(max, ...traces.map((t) => t.steps.length));
+    let values = universe(problem);
+    if (sampled++ < SAMPLE) {
+      try { values = compileItem(problem, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place, writtenIn, ...portOpts(problem) }).values; }
+      catch (e) { refusals.push(`instance ${id} of ${q.id}: ${(e as Error).message}`); return undefined; }
+    }
     return { problem, base: base.filter((b) => rules.includes(b)), roles: Object.fromEntries(rules.filter((r) => sig.roles[r]).map((r) => [r, sig.roles[r]])),
-      types: Object.fromEntries(rules.map((r) => [r, tr.types[r]])), ...(places[id] ? { places: places[id], written: written[id] } : {}), ...portRecord(rules, c.values) };
+      types: Object.fromEntries(rules.map((r) => [r, tr.types[r]])), ...(places[id] ? { places: places[id], written: written[id] } : {}), ...portRecord(rules, values) };
   };
+  let sampled = 0;
   const seeds = inst.seeds.map((x) => one(seedId(f, x.seed), x.givens, x.traces)).filter((x): x is InstRec => !!x);
   const thetas = inst.thetas.map((x, i) => ({ theta: x.theta, ...("traces" in x ? { instance: one(thetaId(f, i), x.givens, x.traces) } : {}) }));
   instances[f] = { seeds, thetas, budget_max: max };
@@ -282,7 +303,20 @@ for (const [r, t] of [...usedTypes].sort()) {
 }
 for (const t of used) if ((conv.laws?.[t] as { drop?: unknown } | undefined)?.drop === null && !conv.field_templates?.[t]?.parse)
   refusals.push(`field template ${t} has no parse in the translation record (conventions.field_templates)`);
-const fields = Object.fromEntries(used.filter((t) => conv.field_templates?.[t]?.parse).map((t) => [t, { parse: conv.field_templates![t].parse! }]));
+// the tiles a field is built from beyond the digits (Anthony 2026-12-01: no text input): the signs, words and
+// marks the subject's stored results for that template are written with. A sign between spaces is one tile
+// with its spaces, as the field's language writes it (an equation string)
+const tilesFor = (t: string): string[] => {
+  const parse = conv.field_templates![t].parse!;
+  const out = new Set<string>();
+  for (const q of bank) for (const tc of q.traces) for (const st of tc.steps) {
+    if (tr.types[st.rule]?.template !== t) continue;
+    const text = typeof st.result === "string" && /string$/.test(parse) ? st.result : JSON.stringify(st.result);
+    for (const m of text.matchAll(/ [^\sA-Za-z0-9] |[A-Za-z?]+|[^\sA-Za-z0-9]| /g)) out.add(m[0]);
+  }
+  return [...out].sort();
+};
+const fields = Object.fromEntries(used.filter((t) => conv.field_templates?.[t]?.parse).map((t) => [t, { parse: conv.field_templates![t].parse!, tiles: tilesFor(t) }]));
 // the chart's place labels belong to the declared chart template (note 79 §3): the chart-field's
 const placeLabels = conv.field_templates?.["chart-field"]?.places;
 if (chartFamilies.size && Object.values(items).some((it) => (it as { layout_id: string }).layout_id === "chart") && !placeLabels?.length)
@@ -306,19 +340,31 @@ for (const [id, it] of Object.entries(items) as [string, { types: Record<string,
 }
 const instrument = { laws: Object.fromEntries(used.map((t) => [t, conv.laws?.[t]])), boards, fields, ...(placeLabels ? { places: placeLabels } : {}), ...(Object.keys(names).length ? { names } : {}), ...(READING ? { reading: READING } : {}) };
 
+// a refused problem is left out and listed; the items that compiled are written (Anthony 2026-12-01: output
+// now, with what exists). Nothing is written only when no item compiled.
 if (refusals.length) {
   // a refusal names its problem first ("<id>: ...", "instance <id> of <id>: ..."); one problem can have several (tool review 5, I5-3)
   const named = new Set(refusals.map((r) => /^(?:instance \S+ of )?([^\s:/]+)/.exec(r)?.[1]).filter((x): x is string => !!x && bank.some((q) => q.id === x)));
-  console.error(`compile_items ${subject}: ${refusals.length} refusals, naming ${named.size} of ${bank.length} problems; nothing written. Fix the inputs (note 56 §6):`);
+  console.error(`compile_items ${subject}: ${refusals.length} refusals, naming ${named.size} of ${bank.length} problems; those are left out. Fix the inputs (note 56 §6):`);
   for (const r of refusals) console.error(`  - ${r}`);
-  process.exit(1);
+  if (!Object.keys(items).length) { console.error(`compile_items ${subject}: no item compiled; nothing written`); process.exit(1); }
 }
 
 mkdirSync(outFile ? join(outFile, "..") : OUT, { recursive: true });
 // one item per line: compact, and a change to one item is a one-line diff
-writeFileSync(outFile ?? join(OUT, "items.json"), `{"schema": "compiled-items/1", "subject": ${JSON.stringify(subject)}, "instrument": ${JSON.stringify(instrument)}, "refused": ${JSON.stringify(notBuilt)}, "items": {\n${Object.entries(items).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}}\n`);
+writeFileSync(outFile ?? join(OUT, "items.json"), `{"schema": "compiled-items/1", "subject": ${JSON.stringify(subject)}, "instrument": ${JSON.stringify(instrument)}, "refused": ${JSON.stringify(notBuilt)}, "not_compiled": ${JSON.stringify(refusals)}, "items": {\n${Object.entries(items).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}}\n`);
 if (outFile) { console.log(`compile_items ${subject}: ${Object.keys(items).length} items of ${onlyFamily} compiled into ${outFile}${notBuilt.length ? `; ${notBuilt.length} not built, refused by the record` : ""}`); process.exit(0); }
-writeFileSync(join(OUT, "instances.json"), `{\n${Object.entries(instances).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}\n`);
+// what a family's instances share (the record's rows, the ports, every value's sorts) is stored once per
+// family, and each instance keeps only its problem and layout: storing them per instance made 9,608 grade 4
+// instances 72 MB
+const shareOf = (v: (typeof instances)[string]) => {
+  const all = [...v.seeds, ...v.thetas.flatMap((t) => (t.instance ? [t.instance] : []))];
+  const shared = { base: [...new Set(all.flatMap((x) => x.base))].sort(), roles: Object.assign({}, ...all.map((x) => x.roles)), types: Object.assign({}, ...all.map((x) => x.types)),
+    ports: Object.assign({}, ...all.map((x) => x.ports)), sorts: Object.assign({}, ...all.map((x) => x.sorts)) };
+  const own = (x: InstRec) => ({ id: x.problem.id, ...(x.places ? { places: x.places, written: x.written } : {}) });
+  return { shared, seeds: v.seeds.map(own), thetas: v.thetas.map((t) => ({ theta: t.theta, ...(t.instance ? { instance: own(t.instance) } : {}) })), budget_max: v.budget_max };
+};
+writeFileSync(join(OUT, "instances.json"), `{\n${Object.entries(instances).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(shareOf(v))}`).join(",\n")}\n}\n`);
 writeFileSync(join(OUT, "index.ts"), indexSource(subject));
 
 console.log(`compile_items ${subject}: ${Object.keys(items).length} items compiled into interfaces/src/${subject}/${notBuilt.length ? `; ${notBuilt.length} problems not built, their families refused by the record: ${[...new Set(notBuilt.map((r) => r.family))].join(", ")}` : ""}`);

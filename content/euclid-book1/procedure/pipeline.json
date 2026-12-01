@@ -94,9 +94,23 @@
   {
    "id": "interfaces",
    "governs": "note 56 §4; interfaces/src/engine/compile.ts",
-   "note": "No tool yet: Book I's hand-written modules (interfaces/src/euclid/skills) are the blocked old build; items are to be compiled (note 56 §5 item 7).",
+   "note": "Every bank problem compiled by compileItem; a problem that does not compile is left out and listed in items.json not_compiled. The kit (interfaces/src/kits/euclid-book1/) is a chosen input written by the Book I thread.",
    "outputs": [
-    "/interfaces/src/euclid/skills/*"
+    "/interfaces/src/euclid-book1/items.json",
+    "/interfaces/src/euclid-book1/instances.json",
+    "/interfaces/src/euclid-book1/index.ts"
+   ],
+   "run": [
+    [
+     "npm",
+     "--prefix",
+     "../../../interfaces",
+     "run",
+     "-s",
+     "compile",
+     "--",
+     "euclid-book1"
+    ]
    ]
   },
   {

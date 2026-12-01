@@ -39,7 +39,7 @@ export type Law = { pick: { binds: "ports" | "one"; order?: "ordered"; state: st
 /** `boards`: each number-board type's detents, its certified results R_T (note 78 rule 5); `fields`:
  *  each field template's parse; `places`: the chart's place labels, lowest place first (note 79 §3),
  *  all from the record's conventions. */
-export type Instrument = { laws: Record<string, Law>; boards: Record<string, number[]>; fields?: Record<string, { parse: string }>; places?: string[]; names?: Record<string, string> };
+export type Instrument = { laws: Record<string, Law>; boards: Record<string, number[]>; fields?: Record<string, { parse: string; tiles?: string[] }>; places?: string[]; names?: Record<string, string> };
 
 const canon = (v: unknown) => JSON.stringify(v);
 /** A carrier's value as the move language writes it: canonical JSON. A whole given's display value
@@ -337,8 +337,8 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
             {name && <div className="caption">{name}</div>}
             {boxes.map((b, i) => b.keys
               ? <span key={i} className="seg">{b.keys.map((w) => <button key={w} type="button" className={val(i) === w ? "on" : ""} onClick={() => setTyped({ ...typed, [`${at}#${i}`]: w })} disabled={disabled}>{w}</button>)}</span>
-              : <input key={i} aria-label={`${name ?? t} ${b.label}`} placeholder={b.cell ? "" : b.label} className={b.cell ? "cell" : ""} inputMode={b.numeric ? "numeric" : "text"} maxLength={b.cell ? 1 : undefined}
-                  value={val(i)} onChange={(e) => setTyped({ ...typed, [`${at}#${i}`]: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") go(); }} disabled={disabled} />)}
+              : <TileBox key={i} label={`${name ?? t} ${b.label}`} tiles={tilesOf(parse, b, instrument.fields?.[t]?.tiles)} value={val(i)}
+                  onChange={(v) => setTyped({ ...typed, [`${at}#${i}`]: v })} disabled={disabled} />)}
             <button type="button" onClick={go} disabled={disabled}>Enter</button>
           </div>
         );
@@ -445,7 +445,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       </div>}
       {chart && <Chart chart={chart} places={instrument.places} write={rowField && !disabled ? {
         value: (col) => typed[`${rowField}#${col}`] ?? "",
-        set: (col, v) => setTyped({ ...typed, [`${rowField}#${col}`]: v }),
+        set: (col, v) => setTyped((cur) => ({ ...cur, [`${rowField}#${col}`]: v })),
         enter: () => tryCommit(act(rowField, picked, fieldResponse(CHART_PARSE, Array.from({ length: PLACES }, (_, k) => typed[`${rowField}#${PLACES - 1 - k}`] ?? ""))),
           picked.length ? "Nothing happened: no step writes those cards with that." : "Pick the number first."),
       } : undefined} display={display} carrier={carrier} onCell={(el) => picked.length && drop(el, picked)} />}
@@ -573,13 +573,21 @@ function Chart({ chart, display, carrier, onCell, places, write }: { places?: st
   const free = Array.from({ length: givenRows(chart) }, (_, k) => k).find((k) => !at(`row:${k}`));
   const numberRow = (k: number) => {
     const here = at(`row:${k}`);
-    if (!here && write && k === free) return (
-      <tr key={`n${k}`} className="r-number r-write">
-        {cols.map((col) => <td key={col} className="digit"><input aria-label={`${places?.[col] ?? `place ${col + 1}`} digit`} className="cell" inputMode="numeric" maxLength={1}
-          value={write.value(col)} onChange={(e) => write.set(col, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") write.enter(); }} /></td>)}
-        <td><button type="button" onClick={write.enter}>Enter</button></td>
-      </tr>
-    );
+    if (!here && write && k === free) {
+      // the number is built from digit tiles, never typed (Anthony 2026-12-01: no text input): each tile is
+      // the next lower place, so the number fills the row from the highest place the player starts at
+      const shown = cols.map((col) => write.value(col));
+      const top = shown.findIndex((d) => d !== "");
+      const digits = top < 0 ? "" : shown.slice(top).join("");
+      const setDigits = (ds: string) => { for (let col = 0; col < chart.columns; col++) write.set(col, ds[ds.length - 1 - col] ?? ""); };
+      return (
+        <tr key={`n${k}`} className="r-number r-write">
+          {cols.map((col) => <td key={col} className="digit">{write.value(col)}</td>)}
+          <td><TileBox label="number" tiles={DIGITS} value={digits} max={chart.columns} onChange={setDigits} hideValue />
+            <button type="button" onClick={write.enter}>Enter</button></td>
+        </tr>
+      );
+    }
     let digits: unknown[] = [];
     try { digits = here ? (JSON.parse(String(here.value)) as unknown[]) : []; } catch { digits = []; }
     const part = (col: number) => here && display.find((c) => c.id === `${here.id}#${col}`);
@@ -594,6 +602,35 @@ function Chart({ chart, display, carrier, onCell, places, write }: { places?: st
       {(["working", "answer"] as const).flatMap((r) => Array.from({ length: rowsOf(r) }, (_, i) => cellRow(r, i)))}
     </tbody></table>
   );
+}
+
+const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+/** The tiles a box is built from (Anthony 2026-12-01: no text input; every answer is placed, not typed):
+ *  digits for a number, a point for a decimal, and for an equation or a list the signs and words the
+ *  record's field language uses (compile_items.ts collects them from the subject's stored results). */
+function tilesOf(parse: string, b: Box, extra?: string[]): string[] {
+  if (parse === "decimal string") return [...DIGITS, "."];
+  if (b.numeric) return DIGITS;
+  return [...DIGITS, ...(extra ?? [])];
+}
+/** A box built by placing tiles: click a tile to put it at the end, click the box's last tile to take it back. */
+function TileBox({ label: name, tiles, value, onChange, disabled, max, hideValue }: { label: string; tiles: string[]; value: string; onChange: (v: string) => void; disabled?: boolean; max?: number; hideValue?: boolean }) {
+  const placed = splitTiles(value, tiles);
+  return (
+    <span className="tilebox" role="group" aria-label={name}>
+      {!hideValue && <span className="built" aria-label={`${name}: ${value || "empty"}`}>
+        {placed.length ? placed.map((x, i) => <button key={i} type="button" className="tile placed" disabled={disabled || i !== placed.length - 1} onClick={() => onChange(placed.slice(0, -1).join(""))}>{x === " " ? "␣" : x}</button>) : <span className="empty">{name}</span>}
+      </span>}
+      {hideValue && placed.length > 0 && <button type="button" className="tile placed" disabled={disabled} onClick={() => onChange(placed.slice(0, -1).join(""))} aria-label="take back the last digit">⌫</button>}
+      <span className="tiles">{tiles.map((x) => <button key={x} type="button" className="tile" disabled={disabled || (max !== undefined && placed.length >= max)} onClick={() => onChange(value + x)}>{x === " " ? "␣" : x.trim() || x}</button>)}</span>
+    </span>
+  );
+}
+/** A built value back into its tiles, longest tile first (a sign tile carries its spaces). */
+function splitTiles(v: string, tiles: string[]): string[] {
+  const by = [...tiles].sort((a, b) => b.length - a.length), out: string[] = [];
+  for (let i = 0; i < v.length;) { const t = by.find((x) => x && v.startsWith(x, i)) ?? v[i]; out.push(t); i += t.length; }
+  return out;
 }
 
 const CHART_PARSE = "digits, lowest place first";
