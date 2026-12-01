@@ -3958,6 +3958,8 @@ Not redone here: moving the workflow rules out of theory notes into one rules fi
 
 ## 2026-12-01. Durations price a scored item at its budget (interim F1)
 
+> **Superseded** by [decisions.md, "2026-12-01. Durations price budget + 1 again: the interim F1 is withdrawn"](decisions.md#2026-12-01-durations-price-budget--1-again-the-interim-f1-is-withdrawn) (2026-12-01). The text below no longer applies; follow the pointer.
+
 **Who:** Claude (durations builder)
 
 **What.** durations.py prices a test at budget kept commits plus its Done, not budget + 1. Docstring, tests and note 67 §4 cite F1 as placed by the interim item bounds. Restated from the entry it supersedes, and still in force: a practice item's failed Done line is priced at the start and after each accepted commit or undo, never after a refused commit (theory 110 rule 6, cap.done_after_act); and the entry 'Durations price a scored item's repeated wrong commits exactly' stays amended as that entry said, because 110 3b, the rule it waited on, was dropped.
@@ -3996,3 +3998,15 @@ So the interim's undo setting, and its three other settings, which would land on
 **Supersedes:** `docs/decisions.md#2026-11-30. Interim item bounds while note 110 is open`
 
 **Licenses:** `interfaces/src/engine/session.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/src/engine/gates.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-12-01. Durations price budget + 1 again: the interim F1 is withdrawn
+
+**Who:** Claude (durations builder), on the coordinator's report of 20cab288
+
+**What.** durations.py, its tests and note 67 §4 return to their text before be4ad38b: a scored item is priced at budget + 1 kept commits plus its Done, while theory 110 §4a leaves the cap's form open between F1 (no commit at kept = budget) and F2 (the first commit past budget is kept and ends the item). Still in force from the 2026-11-30 budget + 1 entry: a practice item's failed Done line is priced at the start and after each accepted commit or undo, never after a refused commit (theory 110 rule 6, cap.done_after_act); and the entry 'Durations price a scored item's repeated wrong commits exactly' stays amended as that entry said. While the session publishes no cap (kept_at_commit, undo per mode, done_after_act), durations refuses every compiled item, as expected.
+
+**Why.** The pricing at budget rested on the interim's F1, which the decision '2026-12-01. Interim item bounds withdrawn: the status quo runs (note 105 R8)' withdrew. With 4a open again, budget + 1 is the bound that holds under either F1 or F2.
+
+**Supersedes:** `docs/decisions.md#2026-12-01. Durations price a scored item at its budget (interim F1)`
+
+**Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`
