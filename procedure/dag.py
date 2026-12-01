@@ -302,6 +302,12 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
                 prov[v] = [(f"g:{v}:{k}", r) for k, r in enumerate(gen[v])]
             else:
                 prov[v] = [(f"i:{i}:{k}", strip_base(r, base)) for i in n["items"] for k, r in enumerate(routes[i])]
+                if n["kind"] == "step" and v in forms:
+                    # a step node teaches its step in every form the bank uses (pv.compose has one input per
+                    # digit; its stored instances span the arities), so it is called wherever any form runs,
+                    # as a generated gate is (C3); otherwise each arity re-introduces the unit
+                    prov[v] += [(f"g:{v}:{r}:{kind}:{m}", [(f"gen:{v}", r, kind, [f"given:{k}" for k in range(m)], [])])
+                                for r, kind, m in sorted(forms[v])]
         pred = {}
         for v, n in nodes.items():
             ps = set()
@@ -309,6 +315,13 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
                 per = [{u for u, prs in prov.items() if u != v and any(emb(key, p, i, k) for key, p in prs)}
                        for k in range(len(routes[i]))]
                 ps |= set.intersection(*per)
+            # a step that runs on some of a gate's routes but not all (a method choice and what only one method
+            # does) is not called on every route, yet a lesson taken by that route would introduce it again
+            # though its own step node teaches it; that step node is a predecessor too
+            if n["kind"] == "composition":
+                for i in n["items"]:
+                    some = set().union(*U[i]) - frozenset.intersection(*U[i])
+                    ps |= {a for a in some if a in nodes and nodes[a]["kind"] == "step" and a != v}
             pred[v] = ps
         # Any cycle of distinct nodes is a construction error (§7.13 item 2; note 35 L2). Two families that
         # are one task are a registry equivalence the subject declares; the tool never infers it (L1).

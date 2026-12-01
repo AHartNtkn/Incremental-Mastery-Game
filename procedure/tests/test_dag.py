@@ -69,16 +69,27 @@ class Build(unittest.TestCase):
         n = {x["id"]: x for x in d["nodes"]}
         self.assertEqual(n["F"]["gate"], ["pab"])                 # least by constructor count (C2)
 
-    def test_method_specific_steps_left_out(self):
-        # a family none of whose realizations can ship is left out with its reason; the rest still ships
+    def test_method_specific_steps_are_predecessors(self):
+        # a step that runs on only some of a gate's routes (here each method's own steps) is taught by its own
+        # step node first, so the family ships as a composition and introduces no unit twice
         d = self.build({"q": item("F", *TWO), "p": item("G", AB)})
-        self.assertEqual(d["left_out"], ["F"])
-        self.assertIn("no realization of it in the bank can ship", d["notes"][0])
-        self.assertNotIn("q", d["items"])
+        F = {x["id"]: x for x in d["nodes"]}["F"]
+        self.assertEqual(sorted(F["prereqs"]), ["a", "c", "d", "e"])
+        self.assertIsNone(F["newUnit"])
+        units = [x["newUnit"] for x in d["nodes"] if x["newUnit"]]
+        self.assertEqual(len(units), len(set(units)))
 
     def test_alternative_realization(self):
+        # with both realizations feasible, the least is the gate (L1)
         d = self.build({"q1": item("F", *TWO), "q2": item("F", ABBS)})
-        self.assertEqual({x["id"]: x for x in d["nodes"]}["F"]["gate"], ["q2"])   # the least feasible one (L1)
+        self.assertEqual({x["id"]: x for x in d["nodes"]}["F"]["gate"], ["q1"])
+
+    def test_step_node_provides_every_form(self):
+        # a step node is called wherever its step runs, in any arity (pv.compose takes one input per digit)
+        two = [st("b1", "b", ["given:x", "given:y"]), st("s", "ans", ["product:b1"])]
+        three = [st("b1", "b", ["given:x", "given:y", "given:z"]), st("a1", "a", ["product:b1"]), st("s", "ans", ["product:a1"])]
+        d = self.build({"pb": item("step:b", two), "q": item("H", three), "pa": item("step:a", A)})
+        self.assertIn("b", {x["id"]: x for x in d["nodes"]}["H"]["prereqs"])
 
     def test_mutual_containment_is_refused(self):
         # two families with one body: a cycle of distinct nodes, refused (§7.13 item 2; note 35 L1, L2)
