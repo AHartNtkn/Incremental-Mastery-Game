@@ -463,10 +463,13 @@ each unit through `procedure/resume.py`.
 - **The cost of hashing everything and tracing system calls.** About
   110 files per unit on grade 4 (61 KB of trace). `forms_compare`:
   29.1 and 28.6 s bare, 29.3 and 28.9 s as a traced unit, about 1%
-  (review 19; round 10's single pair, 30.8 and 33.3 s, was within
-  run-to-run spread). Each unit pays a fixed cost of about 1 s for its
-  own process, the tracer and the hashing, which matters only for units
-  that compute in well under a second. A hash is reused
+  (review 19); 20.6 and 20.7 s bare, 22.5 and 22.4 s traced, about 8%
+  (pipeline review 38, on another load); 30.8 and 33.3 s in round 10.
+  The overhead does not grow with the work: it is a fixed cost of 1 to
+  2 s per unit (its own process, the tracer, reading the call logs and
+  hashing), and `round_cards` (278 s) shows none beyond noise. Over the
+  roughly 98 certified families that is about 3 to 4 minutes on a run
+  of about five hours. A hash is reused
   within one process while the file's device, inode, size, mtime and
   ctime are those it had, and only when its ctime was more than two
   seconds old when hashed, so a write in the same clock tick cannot
@@ -723,7 +726,7 @@ Round 10 failed on theory reviews 19 and 20:
 |---|---|
 | Every path under `/proc/self/` and `/proc/<digits>/` was dropped from *files*: the environment (`/proc/self/environ`), any file (`/proc/self/root/…`, `/proc/self/cwd/…`) and another process's state were read and not kept | reviews 19 B1, 20 M1. Only the process's own `maps` and `stat`, for a pid the tracer logged, are left out; any other read under `/proc` (an open, a stat, a listing, an `access`, a `readlink`), or one that reaches it through a link, makes the unit untraced. An opened file must be the one the tool's process resolves by the same path (`-y`), which also catches `/dev/stdin` and a descriptor's name (§3) |
 | A write call's answer was discarded: a failed `mkdir`, `unlink` or `rename` tells whether a name exists | reviews 19 B2, 20 M2. A failed write call makes the unit untraced. A name made is recorded as free, and a file opened for writing as writable (*writes*), checked by the same test at the next run. A call that changes or removes a name is allowed only on a name the unit made in the run |
-| The overhead was reported as 8% | review 19: about 1% on `forms_compare` (§5) |
+| The overhead was reported as 8% | review 19: about 1% on `forms_compare`; pipeline review 38 measured 8% there on another load. §5 now gives the overhead as what it is, a fixed 1 to 2 s per unit |
 
 The rule is now default deny throughout: a call is left out of the
 trace only when the model names it (the process's own state, a
