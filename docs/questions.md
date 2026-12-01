@@ -4,7 +4,7 @@ This project is driven by questions. Each row below is a question that governs s
 game, its content or its research, with its current answer, where that answer is written, and the
 code or content that carries it out.
 
-**Where this sits.** [`design.md`](design.md) (Anthony's words) governs first; a registry answer that contradicts its Part A is wrong and is fixed to agree with it. Rows cite the design section they rest on (A1–A11 for his design, Part D for what it leaves open). The theory notes are the supporting research.
+**Where this sits.** Research is the main authority for the design (Anthony, 12-01 21:08: "the research is a much bigger authority than me; it is what reduces ambiguity in the design space"). His words in [`design.md`](design.md) give the high-level goals; the research turns them into answers by calculating from the constraints, never by guess-and-check, and where no research covers a question it goes up as a research note. A registry answer that contradicts design.md is fixed to agree with it. Rows cite the design section they rest on, and [Research behind each question](#research-behind-each-question) lists every answer the research has produced for each one, in force or not.
 
 **The rule** (Anthony, 2026-12-01 20:18 UTC): "as long as the question is there, the answer to that
 question can't be removed." An answer can be **replaced** by a better one. It is never just removed
@@ -133,6 +133,131 @@ Columns: **ID**, **Question**, **Asked** (who and when; "Anthony" quotes are in
 | Q-ASKS | How is a research ask written so that any answer is useful? | Anthony 11-23 21:30, 22:01; 11-25 | CLAUDE.md rule 11: state the objective and options, evaluate them, send only what stays undecided, saying what each answer would change. Replaced notes 105, 109 and 111's construction on 12-01 (Anthony's "Process has to earn its place"). | `CLAUDE.md::A research ask is worked out before it is written` | Answered |
 | Q-COORD | How should the work of many Claude threads be coordinated? | Anthony 11-30 00:25–00:35 | A research programme, open ([note 92](theory/92-coordination-research-program-resolution.md)); any process must earn its place. | `docs/decisions.md::Process has to earn its place`; [note 92](theory/92-coordination-research-program-resolution.md) | Open |
 | Q-CANDIDATES | Which ambitious research questions would most reduce ambiguity in the project? | Anthony 11-23, 11-30 | The standing search. | `docs/research-candidates.md` | Open (standing) |
+
+## Research behind each question
+
+Every answer or construction the research has produced for each question, including the ones not in
+force, with its source. Researchers' responses are in [`theory/archive/`](theory/archive/). **Before
+deriving anything for a question, read its rows here and the research they cite**: a construction
+that already exists is applied or replaced with a reason, never re-derived from scratch or missed.
+(Note 13's P_n = κ^(n−1) was missed on 12-01 because this table did not exist; the registry listed
+only answers in force.)
+
+**Standing**: *In force* (the registry's current answer, or part of it); *Not in force* (with the
+reason, and what would bring it back); *Open* (research in progress). A new research result gets its
+row here in the commit that writes it. Brainstorms are listed only where they compared options.
+
+Columns: **ID** (the registry row), **Answer or construction**, **Source**, **Standing**.
+
+### The outer loop: money, pacing and fairness
+
+| ID | Answer or construction | Source | Standing |
+|---|---|---|---|
+| Q-LOOP | Static (knowledge-indexed) and adaptive (history-indexed, posted, wealth-neutral) design classes: time income with a cap, lump payments, topic prices, sinks | [11](theory/archive/11-open-problem-economy-pacing.md) §1.2 | The frame every later result uses |
+| Q-LOOP | Log-potential income r = a·exp(c·knowledge): fails, bounded income makes quitting as good as learning | [12](theory/archive/12-economy-pacing-resolution.md) Q3; [14](theory/14-economy-status.md) | Not in force (refuted) |
+| Q-LOOP | Adaptive alignment: post the first price at k·exp(c·∫recall dt) with small refunds; log-wealth growth then equals c × the learning objective for every policy. Static designs cannot align discounted learning | 12 Q3; 14 | Not in force: needs prices tied to the scheduler's modelled recall, which no decision adopted |
+| Q-LOOP | Study-funded harvest: income credited by study at standard minutes, rate set by knowledge, delivered over about a day (brainstorm 03 A3) | [brainstorm 03](brainstorm/03-fair-progress-across-playtimes.md); 13; decision "Income is a capped harvest funded by study" | In force (design A2–A3; its cap is replaced, Q-PACING) |
+| Q-LOOP | Under the harvest no rate g aligns money with learning under log-growth: "earn one harvest and quit" is money-optimal. Alignment can only be judged on total harvest, by an exact LP test per finite problem | 13 Q5(a) | In force as a limit; the LP test has not been run |
+| Q-PLAYTIME | Clocks compared on the simulator, 15-min ÷ 60-min player per topic: calendar 5.9–7.3×, calendar × rate 6.3–8.0×, tasks 2.0–2.2×, study minutes 1.2–1.5×, study minutes × rate 1.4–1.6× | brainstorm 03 (`sim/budget_clock.py`) | In force as the measurement behind the study clock |
+| Q-PLAYTIME | Options compared: wall-clock active income (A1), study clock (A2), harvest (A3), battery (A4), offline trickle (A5); two currencies by source (B1), surplus sinks (B2), momentum income (B3), seasons (B4), prices posted per session (B5); long-session content (C). Offline caps and lesson limits don't help | brainstorm 03 | A3 in force; B2 and B5 were adopted as companions in its leaning; the others not adopted |
+| Q-PLAYTIME | Adaptive posted funding with vanishing same-session refunds meets every gap and burst (Theorem 4), with an incentive condition | 12 Q2 | Not in force: needs pace-adapted prices |
+| Q-PLAYTIME | The leftover 1.2–1.5× is real extra review work; whether to close it, and how, is design Part D item 1. Brainstorm 03 open question 2: pay reviews by stability gained instead of minutes might narrow it | brainstorm 03; [design](design.md) Part D | Open |
+| Q-PACING | Proposition 1 and Corollary 1: slower players are richer per lesson, so money binds only if prices outgrow the pace ratio κ | 11 §2 | In force as the reason prices must grow |
+| Q-PACING | Single-slot pointwise threshold: prices must grow at least as κ per topic, and P_n = κ^(n−1) with income growing by the same factor attains it; the slower player then holds a share 1 − 1/κ unspent | 12 "Single-slot pointwise threshold"; 13 Q4(a); 14 | In force as Anthony's rule (design A4, 12-01 20:47); κ and the curve open (Part D item 2, [note 118](theory/118-exponential-prices-on-the-study-clock-resolution.md)) |
+| Q-PACING | Obstruction with no payments at purchase time: blocking B ≥ (1 − A)/(2 − A), best worst case (3 − √5)/2 ≈ 38% of sessions when the scheduler gives one or two lessons after a gap; holds for any number of currencies | 12 Theorem 2; 13; 14 | In force as a limit; it binds a second topic in a session, not Anthony's "at least one" (note 118 §1) |
+| Q-PACING | Store capped just under two prices, every topic costing 1, a small refund on purchase: attains the target with one currency; costs 25/31 of calendar income on the worst path (moot on the study clock) | 13 "One currency attains the literal target"; 14 | Not in force: the cap was removed 12-01 (ae1e3b19), and Anthony rejected a cap (20:47); the freed share stays (Q-REFUND) |
+| Q-PACING | Several currencies replace steep growth only pointwise, needing ⌈N/k(h, κ)⌉ of them; pricing topics in prerequisites' currencies has no uniform guarantee | 11 Q4; 13 | Not in force (not needed for pacing; a flavour choice, 14) |
+| Q-PACING | On the study clock: κ is the sup of an all-pass player's receipts over the lesson-only floor; the guarantee covers players who pass every task (failed reviews may delay a purchase); least income form R_n = s·κ^n·ḡ_n | [118](theory/118-exponential-prices-on-the-study-clock-resolution.md) §§2–3 | Open: §4 asks whether κ* is finite and computable from the DAG |
+| Q-RATE | Rates compared: constant, log(1 + I), √I, I, a threshold at the first interval. Learning loss in an exact test 6.0%, 0.07%, 0.9%, 2.7%, 5.9%; ability spread at 40 topics 1.87, 2.04, 2.26, 2.93; budget spread 2.19, 3.98, 5.36, 15.3. No exact equalizer across ability exists | 13 Q5; 14 | log(1 + I) in force (Anthony's pick); the others not |
+| Q-RIPEN | Harvest delivered over the next day (brainstorm 03 A3) | brainstorm 03; decision "Income is a capped harvest funded by study" | In force; no alternative researched |
+| Q-FAILCREDIT | Failed lessons: full minutes, reduced, or nothing (brainstorm 03 open question 3); no credit lowers the ability spread | brainstorm 03; 13; 14 | Nothing: in force |
+| Q-REFUND | A small same-session payment on purchase removes the 38% obstruction; it can be a vanishing share of income | 12 Theorem 4; 13; 14 | In force as the freed share |
+| Q-PAY, Q-PICK, Q-LESSONS-PER-DAY, Q-GOAL | Researched only as design: Anthony's statements, decisions of 11-23 to 12-01. Lesson offer ℓ + 1 (note 41) was replaced by every ready lesson (decision 12-01 "No cap on the lessons a player takes"); limiting lessons per day was rejected as artificial waiting (brainstorm 03) | decisions; [41](theory/archive/41-learned-unit-value-resolution.md) | Current answers in force |
+
+### The second currency, puzzles and monuments
+
+| ID | Answer or construction | Source | Standing |
+|---|---|---|---|
+| Q-SIDE | "Learning dominates" made a definition (D1–D5); a second currency gated by collected node-days L, never convertible, real time, shallow upgrades U_i·m_i, flourishes on learning-built foundations, puzzles and monuments | [76](theory/76-side-currency-gated-by-learning-resolution.md) | In force |
+| Q-SIDE | Two currencies by source with an idle "gold" (brainstorm 03 B1) | brainstorm 03 | Not in force (76 replaced it) |
+| Q-COINPRICE | Town-wide price index b·Î^β, the ladder condition R2, θ, the h-hour rung R4 | [82](theory/82-side-currency-incentives-resolution.md) | Not in force: replaced by note 85 |
+| Q-COINPRICE | Incentive and ceiling trade-off (Prop. 5); geometric costs, milestones, prestige and offline caps checked against D1–D5; the buy button shows the wait before and after | 82 Props. 1–5, §5, §5a | In force |
+| Q-COINPRICE | No finite investment supply holds property I below the ceiling (Prop. 1); I′ with R5 (r ≤ k^(1−β)) and R6 (price ∝ ln f) | [84](theory/84-coin-investment-ceiling-resolution.md) | Prop. 1 in force; I′, R5, R6 not (note 85 replaced the town-wide design) |
+| Q-COINPRICE | Rule S: per-building lines, a level priced by its index on the reference path; openings free; lessons never move coin prices | [85](theory/85-coin-parameters-from-the-balance-objective-resolution.md) §§2–3 | In force in code; may not meet Anthony's "exponentially more expensive based on what's already purchased" (design Part C item 5, Part D item 3) |
+| Q-REWARDS | Puzzle bonuses add, then multiply coin income (Anthony 11-26 22:10); budget F_max = κ split in equal steps | 85 §1 | Bonus form in force; the budget and split replaced by note 88 |
+| Q-REWARDS | Rule B′: the least budget keeping every puzzle the best upgrade at a given k; then Anthony's three rules (completion, leave-one-out, balance) compute the budget and k | [88](theory/88-puzzle-budget-and-monument-sizes-resolution.md) §§1–4 | In force (§4) |
+| Q-PUZZLESCORE | Rate from the hypervolume of all the player's solutions, bounded; a log gap scale for scores (82 R3) | 76 Prop. 8; 82 R3 | In force |
+| Q-LEVELS | ℓ_max from the balance objective | 85 | Not in force: twelve per building, spacing computed (88 §4b) |
+| Q-ABSENCE | δ₊ = 7 days | 88 §4 (Anthony) | In force |
+| Q-MONUMENT | Monuments hold puzzles (76 Prop. 9); sizes D_j open (88 §2); one puzzle each, Rule M″ (88 §4c) | 76; 88 | Rule M″ in force |
+| Q-PUZZLESET | P1–P3: at least one, opening early; a maximal feasible set as content input; applied once P's DAG exists | [95](theory/95-puzzle-set-objective-resolution.md) | In force; generation and choice open in [116](theory/116-puzzle-procedure-stress-test-resolution.md) |
+| Q-REFPATH | Rule R: the plan follower, one lesson at each daily return, its budget the game's, the envelope over start days | [90](theory/90-reference-path-member-resolution.md) | In force |
+| Q-SESSIONLEN | The lesson rate varied; the puzzles decide the refusal | 88 §4e | In force; the tail's length open |
+
+### What the player sees and does
+
+| ID | Answer or construction | Source | Standing |
+|---|---|---|---|
+| Q-TIMER, Q-TOWN, Q-HONEST, Q-SCREEN, Q-DRAG, Q-TEXT, Q-AUTOMATE, Q-SKIP, Q-POOL | Researched as design, not in theory notes: Anthony's words, [brainstorms 01, 02, 06, 09](brainstorm/), decisions | design.md A1, A5, A7, A10 | Current answers in force |
+| Q-GUESS | G14: random play's chance of a passing end state, bounded by the derivations the route search finds | [38](theory/archive/38-hands-on-task-resolution.md) | In force |
+| Q-PLAYGROUND | Items replay one stored method (the compiled trace, wrong acts refused) | [69](theory/69-compiled-offers-and-wrong-acts-resolution.md) as first built | Not in force: decision 12-01 "Items are playgrounds" (Anthony) |
+| Q-GUIDE | Guide resumes where the attempt went wrong (25 C5); guide bounded at commit with no undo | [25](theory/archive/25-interface-composition-resolution.md); [110](theory/110-undo-and-test-tries-resolution.md) | C5 in force; 110's guide bound in force as adopted |
+| Q-TRIES | Three refused tries at one commit site end a lesson | [68](theory/68-lesson-refusal-bound-resolution.md) | Not in force: no move is refused now; three wrong submitted end states (decision 12-01) |
+| Q-TRIES, Q-UNDO | Finite try budget counting accepted commits and submissions; no study varies withdrawing a right commit, so no range on undo | 110; [112](theory/112-undo-encoding-sources-resolution.md) | In force as findings; undo is free (Anthony) |
+| Q-SPEED | Par from the Keystroke-Level Model box; graded Easy, Good, Hard | decisions; [86](theory/86-menu-exclusions-judged-rendered-resolution.md) | In force |
+| Q-BLAME | Blame by the stored method's steps (note 15) | [15](theory/15-skill-structure-formulation.md) | Not in force: blame follows the end state (decision 12-01 "Items are playgrounds") |
+| Q-PLACEMENT | Placement without learner data | [43](theory/archive/43-declaring-the-base-resolution.md) Q3 | Not built: out of scope (Anthony) |
+
+### The learning engine
+
+| ID | Answer or construction | Source | Standing |
+|---|---|---|---|
+| Q-SCHED | Whittle index plus greedy covering: not optimal, can be arbitrarily bad | [03](theory/archive/03-index-coverage-resolution.md) | Refuted |
+| Q-SCHED | No efficient constant-factor scheduler for laws satisfying M; exact planning PSPACE-complete; 1 − 1/e sharp for fixed stability, equal costs | [05](theory/archive/05-approximability-resolution.md) | In force as limits |
+| Q-SCHED | Band-limited LP over task rates with randomized daily rounding, (1 − 1/e)/(2⌈K⌉) of optimal; strictly positive prerequisite gates; joint prerequisite state; capped stability | [08](theory/archive/08-realistic-laws-resolution.md); [09](theory/09-status-after-three-rounds.md) | Constraints in force; the LP is a candidate plan, not the scheduler |
+| Q-SCHED | Policies simulated: Math Academy-style rules (ma, ma95), the LP (lp), a rollout planner; ma last in every condition, rollout near the top everywhere | [10](theory/10-simulation-results.md) | Rollout in force; ma and lp not |
+| Q-SCHED | Learned memory models as a later layer | [07](theory/07-learned-models.md) | Not adopted |
+| Q-OBJECTIVE | Discounting at a chosen rate (no admissible source); long-run average alone (under-selective); gain first, then bias (Blackwell) | [46](theory/46-the-learning-objective.md) | Gain then bias in force |
+| Q-VALUE | 30-day decay estimate at the rollout's end (10); note 41's terminal value and lesson scores | 10; 41 | 41 in force |
+| Q-PASS | Votes of two agreeing scored items; review trees | [42](theory/archive/42-pass-rules-resolution.md) | In force |
+| Q-REMEDIATE | Remediate the weakest prerequisite when success < 0.45 (the ma rule) | 10 | Not in force: the planner's objective decides |
+| Q-DURATIONS | τ = U (worst case) with day-budget certificate H | [44](theory/archive/44-standard-durations-resolution.md) | Not in force (see Answers removed) |
+| Q-DURATIONS | Duration features per commit mode, per-item tables, lesson and review composition | [67](theory/67-dag-and-durations-stages-resolution.md) | In force where applied |
+| Q-BIAS | No all-state discount threshold; certified singleton continuation with logged bounds; the quit payoff diverges | [48](theory/archive/48-bias-terminal-value-resolution.md) | In force |
+| Q-HIGHBUDGET | Certified prefix midpoint, undiscounted; low-budget maintenance rule; worst relative quit loss 100% | [49](theory/archive/49-planner-certificates-and-quitting-resolution.md) | In force |
+| Q-BELOWHOLD | Discounted rollouts (δ as a device); undiscounted rollouts with the basket rule's relative value at the leaf | 46; [75](theory/75-planner-objective-below-hold-resolution.md) | 75 in force; the discount only below B_lesson |
+
+### Content: skills, the DAG and items
+
+| ID | Answer or construction | Source | Standing |
+|---|---|---|---|
+| Q-SKILLS | Data identification of skills from learner responses | [17](theory/archive/17-skill-structure-resolution.md) | Not in force: the DAG is fixed up front |
+| Q-SKILLS | Named concepts cannot recover atoms (Q7(d)); atoms and grain | [18](theory/archive/18-skill-atoms-and-granularity.md) | In force (behind CLAUDE.md rule 4) |
+| Q-SKILLS | Procedure P on stored, step-checked worked solutions | 15 §7 | In force |
+| Q-AMBIG | R1–R6 for ambiguous constructions | [20](theory/archive/20-construction-ambiguity-resolution.md) | R1–R3 in force; R4 replaced by 43; R5–R6 not applied |
+| Q-BASE | Base by expected cost (20 R4); direct gesture primitives | 20; 43 | 43 in force |
+| Q-SAMPLE | S1–S5; H1–H4 for historical papers | [39](theory/39-sampling-the-domain-resolution.md); [50](theory/50-sampling-from-historical-papers-resolution.md) | In force |
+| Q-EDGES, Q-FIXEDDAG, Q-ONEUNIT | Containment in execution; the containment gate | 15 §7.13; [35](theory/archive/35-containment-gate-resolution.md) | In force |
+| Q-DAGCHOICE | DAG and realizations priced by expected learner cost (P §7.9–§7.14); content-blind pricing K1–K3; least realization per family (67 C1); a fully specified theory (89) | [31](theory/archive/31-scale-delays-decisions-resolution.md); [34](theory/archive/34-content-blind-pricing-resolution.md); 67; [89](theory/89-dag-from-a-specified-theory-resolution.md) | 67 C1 in force; expected-cost pricing removed 12-01 (Answers removed) |
+| Q-FORCING | Forcing with coupled givens (32); two-distance forcing test; move budgets; search cost of long items (53); stated-method gates (72); bounded route search | [32](theory/archive/32-rigid-realization-resolution.md); 31; [53](theory/53-search-cost-of-long-items-resolution.md); [72](theory/72-stated-method-gates-resolution.md) | Bounded search in force; the rest removed 12-01 (Answers removed) |
+| Q-ROUTES | Exhaustive certificate of a gate's route set (37); bounded search | [37](theory/archive/37-certifying-route-sets-resolution.md) | Bounded search in force; 37 removed 12-01 (Answers removed) |
+| Q-TASKS | P §7.18 rules from the resolution of 38 | 38 | In force as amended 12-01 |
+| Q-TEMPLATE | Evidence score e (38 rule 11); gesture time (78); column digits and slips (79); carriers per item (80); fewest carriers (81); menu exclusions judged rendered (86); free commits carry no evidence (91); ranking degenerate contexts (98); one result, many bindings (99) | 38; [78](theory/78-gesture-time-in-template-selection-resolution.md); [79](theory/79-column-digits-and-slips-resolution.md); [80](theory/80-response-carriers-per-item-resolution.md); [81](theory/81-learning-cost-in-template-selection-resolution.md); 86; [91](theory/91-free-commits-carry-no-evidence-resolution.md); [98](theory/98-ranking-degenerate-contexts-resolution.md); [99](theory/99-ranking-one-result-many-bindings-resolution.md) | Least guessable drag, then 81's criterion, in force; e and the 78/80/86/91 amendments removed 12-01 (Answers removed); 99 in progress |
+| Q-THETA | Whole-support certificates (the certify and rank stages); the posed pool | 37; 78; P §7.18 rule 12 | Posed pool in force |
+| Q-PICK-LAW | Set pick against ordered (100); not determined by production equality (102); ordered with (H) on unmixed signatures (104) | [100](theory/100-binding-counts-grade4-resolution.md); [102](theory/102-pick-law-resolution.md); [104](theory/104-ordered-pick-objective-resolution.md) | 104 in force |
+| Q-CHART | A chart cell per column product (79); cells by Rule C″, keys by Rule K (101) | 79; [101](theory/101-chart-cells-across-methods-resolution.md) | In force |
+| Q-OFFERS | Offers from the display; a wrong act sets its product | 69 | In force |
+| Q-COMPOSE | Rules C1–C7 for composed skill tests | 25; [brainstorm 07](brainstorm/07-composing-skill-interfaces.md) | In force, partly built |
+| Q-CONSTRUCT | Correct by construction; tools as the only write path (ledger, kernel, edit guard) | [56](theory/56-correct-by-construction-resolution.md); [66](theory/66-tools-as-the-only-write-path-resolution.md) | 56 in force; 66's ledger, blessing and guard removed 12-01 (process) |
+| Q-GEOMETRY | Indirect proofs (51, 52); inference-site choices (54, 57, 58); grants (55); degenerate figures (59, 60); coincidences and snaps (61, 62, 70); measures (63, replaced in part by 64; 65, 73, 74, 83) | notes 51–65, 70, 73, 74, 83 | In force as applied in Book I's tools |
+
+### Research and coordination
+
+| ID | Answer or construction | Source | Standing |
+|---|---|---|---|
+| Q-ASKS | A construction tool with readers and freezing (notes 105, 109, 111); rule 11's three lines | CLAUDE.md rule 11 | Rule 11 in force; the tool removed 12-01 |
+| Q-COORD | A programme of questions (92); fixes and construction, C3 and C9 (94) | [92](theory/92-coordination-research-program-resolution.md); [94](theory/94-fixes-and-construction-resolution.md) | Open |
+| Q-CANDIDATES | The standing search | [`research-candidates.md`](research-candidates.md) | In force |
 
 ## Answers removed
 

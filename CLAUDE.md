@@ -298,7 +298,12 @@ is [`docs/theory/README.md`](docs/theory/README.md).
 
 ## How to settle an open question
 
-1. Search the governing documents first (`docs/decisions.md`, P §7,
+1. Read the question's rows in [`docs/questions.md`](docs/questions.md), its
+   current answer and every researched answer under "Research behind each
+   question", and the notes they cite, before deriving anything. A
+   construction that exists is applied or replaced with a reason, never
+   missed (note 13's exponential prices were, on 12-01).
+   Then search the governing documents (`docs/decisions.md`, P §7,
    the theory index). Many "open" questions are already answered in a
    later section or a resolution note.
 2. If the texts conflict, settle it from the results themselves, not by
