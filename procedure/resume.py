@@ -13,8 +13,8 @@ A stage tool that works unit by unit (a family, a rank record) runs each unit th
 `compute` runs the unit's function in a fresh Python process that watches the computation from its first
 instruction (note 114 §3): every function body that starts executing (sys.monitoring), every file opened,
 directory listed and path stat'ed, every environment variable read and every module imported (audit hooks
-and wrappers), in that process and in every process it forks. It writes the function's returned record
-with a trace of what was used: each module's top-level code and each executed function's AST (comments
+and wrappers), in that process and in every process it forks. It writes the function's returned record,
+and beside it (trace_path, so an unchanged record keeps its bytes) a trace of what was used: each module's top-level code and each executed function's AST (comments
 and formatting dropped; docstrings and line positions dropped only where nothing that ran can read them),
 the content hash of each file read, the listing of each directory scanned, the kind of each path stat'ed,
 each variable read, where each import resolved, the Python version, the unit's function and arguments.
@@ -29,14 +29,13 @@ PIPELINE_INPUTS_DIGEST), when a declared input's stat moved since the run starte
 reviews 18-19), when a file it used was changed after the unit started, when it started a process by exec
 or spawn, opened a socket or read the whole environment (it cannot be watched there), or when its record
 is a refusal (`unstamped_if`). Residuals (note 114 §5): nondeterminism (the clock, unseeded randomness,
-hash-seed order), state outside files and the environment, file metadata other than kind and size used
+hash-seed order), state outside files and the environment, file metadata other than kind used
 as data, and code that reads its own docstrings or line numbers by a route the token scan does not see.
 `verify.py --full`, a clean rebuild, shows any of these.
 """
 import ast, hashlib, json, os, pathlib, re, subprocess, sys, sysconfig, tempfile, threading, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-KEY = "unit_trace"
 RULE = "note 114"
 
 
@@ -97,6 +96,8 @@ DOC_TOKENS = ("__doc__", "getdoc", "pydoc", "help(")
 POS_TOKENS = ("lineno", "co_positions", "co_lines", "__code__", "co_code", "co_consts", "_getframe", "currentframe",
               "__traceback__", "tb_frame", "f_back", "exc_info", "traceback", "getsourcelines", "findsource", "dis.",
               "inspect.stack", "inspect.trace", "getframeinfo", "getouterframes", "getinnerframes")
+DOC_STDLIB = (("functools.py", {"update_wrapper"}), ("inspect.py", {"getdoc", "_finddoc", "cleandoc"}),
+              ("dataclasses.py", {"_process_class"}), ("pydoc.py", {"getdoc", "_getdoc", "render_doc", "help"}))
 POS_STDLIB = ("traceback.py", "linecache.py", "warnings.py", "logging", "pdb.py", "bdb.py", "dis.py", "cProfile.py",
               "profile.py", "trace.py")
 
@@ -110,7 +111,29 @@ def _strip_docs(tree):
                 node.body = b[1:] or [ast.Pass()]
 
 
-def code_units(source, docs, pos):
+CODE_TOKENS = ("__code__", "co_", "gi_code", "cr_code", "ag_code", "__wrapped__", "dis.", "getsource")
+
+
+def _kind(fn):
+    """What calling fn does before its body starts: a generator, coroutine or async generator returns an
+    object at once. Read from the def's own body, not from functions nested in it."""
+    found = set()
+
+    def visit(n):
+        for c in ast.iter_child_nodes(n):
+            if isinstance(c, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
+                continue
+            if isinstance(c, (ast.Yield, ast.YieldFrom)):
+                found.add("yield")
+            visit(c)
+
+    visit(fn)
+    if isinstance(fn, ast.AsyncFunctionDef):
+        return "async generator" if found else "coroutine"
+    return "generator" if found else "function"
+
+
+def code_units(source, docs, pos, full=False):
     """The module's hash with every function body at module or class level replaced by `pass` (what runs
     at import), and each such function's own hash by dotted name, with its span of lines. A function nested
     in a function is part of the enclosing one."""
@@ -122,8 +145,12 @@ def code_units(source, docs, pos):
     def dump(n):
         return sha(ast.dump(n, include_attributes=pos).encode())
 
-    def walk(body, prefix):
-        for n in body:
+    found = []
+
+    def walk(node, prefix):
+        # every def not inside another function: at module or class level, also under if, try, with or a
+        # loop (pipeline review 28 F2); a def inside a function is part of that function
+        for n in ast.iter_child_nodes(node):
             if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 name = prefix + n.name
                 seen[name] = seen.get(name, 0) + 1
@@ -132,15 +159,20 @@ def code_units(source, docs, pos):
                 defs[name] = dump(n)
                 first = min([n.lineno] + [d.lineno for d in n.decorator_list])
                 spans.append((first, n.end_lineno, name))
+                found.append(n)
             elif isinstance(n, ast.ClassDef):
-                walk(n.body, prefix + n.name + ".")
+                walk(n, prefix + n.name + ".")
+            elif isinstance(n, ast.stmt) or isinstance(n, (ast.excepthandler, ast.match_case)):
+                walk(n, prefix)
 
-    walk(tree.body, "")
-    for n in ast.walk(tree):
-        if isinstance(n, (ast.ClassDef, ast.Module)):
-            for c in n.body:
-                if isinstance(c, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                    c.body = [ast.Pass()]
+    walk(tree, "")
+    # the skeleton: exactly the bodies hashed on their own are removed, keeping what the function shows
+    # without starting: its kind and, when docstrings are read, its docstring (note 114 review 1 B1).
+    # When a module that ran reads code objects (full), no body is removed.
+    for n in ([] if full else found):
+        doc = n.body[:1] if docs and n.body and isinstance(n.body[0], ast.Expr) \
+            and isinstance(n.body[0].value, ast.Constant) and isinstance(n.body[0].value.value, str) else []
+        n.body = doc + [ast.Expr(ast.Constant("kind: " + _kind(n)))]
     # a unit's modules are never __main__ (it imports even the tool by name), so a script block's body
     # never runs in it, unless the module rebinds __name__
     src = source.decode(errors="replace") if isinstance(source, bytes) else source
@@ -156,9 +188,9 @@ def code_units(source, docs, pos):
 _PARSED = {}
 
 
-def parsed(path, docs, pos):
+def parsed(path, docs, pos, full=False):
     """code_units of a file as it is now, cached by its stat."""
-    k = (path, docs, pos, tuple(stat(path) or ()))
+    k = (path, docs, pos, full, tuple(stat(path) or ()))
     if k not in _PARSED:
         try:
             src = pathlib.Path(path).read_bytes()
@@ -166,7 +198,7 @@ def parsed(path, docs, pos):
             _PARSED[k] = None
         else:
             try:
-                _PARSED[k] = code_units(src, docs, pos)
+                _PARSED[k] = code_units(src, docs, pos, full)
             except SyntaxError:
                 _PARSED[k] = ("syntax-error", {}, [])
     return _PARSED[k]
@@ -250,28 +282,38 @@ class UnitFailed(Exception):
 
 def _spec(fn, args):
     mod = fn.__code__.co_filename
-    return {"module": rel(mod), "fn": fn.__qualname__, "args": json.loads(json.dumps(list(args), default=str))}
+    # the working directory names what a relative path reads (note 114 review 2 B4)
+    return {"module": rel(mod), "fn": fn.__qualname__, "args": json.loads(json.dumps(list(args), default=str)),
+            "cwd": rel(os.getcwd())}
+
+
+def trace_path(out):
+    """Where a unit's trace is kept: beside its record, never in it, so a recomputed unit whose record is
+    unchanged leaves the record's bytes, and every reader downstream, as they were (note 114 review 1 B2).
+    <dir>/<name> has its trace at <dir>/../traces/<dir name>/<name>."""
+    out = pathlib.Path(out)
+    return out.parent.parent / "traces" / out.parent.name / out.name
 
 
 def kept(out, fn, *args):
-    """True when out holds this unit's record with a trace that still holds (note 114 R2). Outside the
+    """True when out holds the record its trace names and the trace still holds (note 114 R2). Outside the
     pipeline, never."""
     if digest() is None:
         return False
     try:
-        tr = json.loads(pathlib.Path(out).read_text()).get(KEY)
-    except (OSError, ValueError, AttributeError):
+        tr = json.loads(trace_path(out).read_text())
+    except (OSError, ValueError):
         return False
-    return isinstance(tr, dict) and holds(tr, _spec(fn, args))
+    return isinstance(tr, dict) and tr.get("record") == file_hash(out) and holds(tr, _spec(fn, args))
 
 
 def holds(tr, unit):
     """Every item of the trace recomputed from the files as they are now equals the recorded one."""
     if tr.get("unit") != unit or tr.get("python") != sys.version or tr.get("format") != _format():
         return False
-    docs, pos = tr.get("docs", True), tr.get("pos", True)
+    docs, pos, full = tr.get("docs", True), tr.get("pos", True), tr.get("full", True)
     for p, rec in tr.get("code", {}).items():
-        got = parsed(absolute(p), docs, pos)
+        got = parsed(absolute(p), docs, pos, full)
         if got is None or got[0] != rec["module"]:
             return False
         if any(got[1].get(d) != h for d, h in rec["defs"].items()):
@@ -312,9 +354,7 @@ def compute(out, fn, *args, unstamped_if=None):
                 os.unlink(p)
     if "error" in result:
         raise UnitFailed(result["error"], result["message"], result.get("traceback", ""))
-    rec = json.loads(out.read_text())
-    rec.pop(KEY, None)
-    return rec
+    return json.loads(out.read_text())
 
 
 # ---------------------------------------------------------------- the unit's process
@@ -342,12 +382,9 @@ class Watch:
             self.tls.busy = False
 
     def from_import(self):
-        f = sys._getframe(2)
-        while f is not None:
-            if f.f_code.co_filename.startswith("<frozen importlib"):
-                return True
-            f = f.f_back
-        return False
+        """The import system's own read (a source, a directory cache): its immediate caller is importlib.
+        A module's top-level code read under an import is the module's, and is traced (review 28 F1)."""
+        return sys._getframe(2).f_code.co_filename.startswith("<frozen importlib")
 
     def audit(self, event, args):
         if not self.on or getattr(self.tls, "busy", False):
@@ -387,6 +424,16 @@ class Watch:
         M.register_callback(self.tool, M.events.PY_START, self.code)
         M.set_events(self.tool, M.events.PY_START)
         watch = self
+        # multiprocessing's spawn and forkserver start their processes here with no audit event; such a
+        # process is not watched, so the unit is not kept (pipeline review 28 F3)
+        import _posixsubprocess
+        real_fork_exec = _posixsubprocess.fork_exec
+
+        def fork_exec(*a, **k):
+            watch.put("x", "a process started by fork_exec (multiprocessing spawn or forkserver)")
+            return real_fork_exec(*a, **k)
+
+        _posixsubprocess.fork_exec = fork_exec
         real_stat, real_lstat = os.stat, os.lstat
         import stat as S
 
@@ -448,10 +495,12 @@ def trace(events, unit, started, log=None):
                 continue
             f = os.path.abspath(f)
             if f.startswith(str(ROOT) + os.sep):
-                code.setdefault(f, set()).add(e[2])
+                lines = code.setdefault(f, set())
+                if e[3] != "<module>":           # a module's own code is its skeleton (note 114 review 1 E2)
+                    lines.add(e[2])
             elif stdlib(f):
                 if e[4]:                 # a function, not a module's or class's body run at import
-                    ran_std.add(f)
+                    ran_std.add((f, e[3]))
             else:
                 files[f] = None
         elif t in ("o", "l", "s"):
@@ -466,8 +515,7 @@ def trace(events, unit, started, log=None):
             else:
                 {"o": files, "l": dirs}[t][p] = None
         elif t == "e":
-            if not e[1].startswith("PIPELINE_"):
-                env.add(e[1])
+            env.add(e[1])                # PIPELINE_ variables too (note 114 review 2 B4)
         elif t == "i":
             imports.setdefault(e[1], e[2])
         elif t == "x":
@@ -476,12 +524,15 @@ def trace(events, unit, started, log=None):
         return None, f"it cannot be watched: {sorted(set(untraced))[:3]}"
     srcs = {f: pathlib.Path(f).read_text(errors="replace") for f in code}
     docs = any(tok in s for s in srcs.values() for tok in DOC_TOKENS)
+    docs = docs or any(os.path.basename(f) == m and q.split(".")[-1] in qs for f, q in ran_std for m, qs in DOC_STDLIB)
     pos = any(tok in s for s in srcs.values() for tok in POS_TOKENS) \
-        or any(any(m in f for m in POS_STDLIB) for f in ran_std)
+        or any(any(m in f for m in POS_STDLIB) for f, _ in ran_std)
+    full = any(tok in s for s in srcs.values() for tok in CODE_TOKENS)
     out = {"rule": RULE, "unit": unit, "python": sys.version, "format": _format(), "docs": docs, "pos": pos,
+           "full": full,
            "code": {}, "files": {}, "read_dirs": {}, "dirs": {}, "stats": {}, "env": {}, "imports": {}}
     for f, lines in sorted(code.items()):
-        got = parsed(f, docs, pos)
+        got = parsed(f, docs, pos, full)
         if got is None or got[0] == "syntax-error":
             return None, f"{rel(f)} cannot be read back"
         mod, defs, spans = got
@@ -521,6 +572,12 @@ def trace(events, unit, started, log=None):
             paths.append(path)
         out["imports"][n] = [resolve(n, [absolute(p) for p in path]), paths.index(path)]
     out["paths"] = paths
+    # an import resolved outside the repository and the standard library (an extension module runs no
+    # Python code, so no code event names it) is kept by its file's content (note 114 review 2 B6)
+    for n, (o, _) in out["imports"].items():
+        if o and os.path.isabs(o) and not stdlib(o) and os.path.isfile(o):
+            files.setdefault(o, None)
+            out["files"][o] = file_hash(o)
     # every file the trace names must be as it was when the unit started (ctime cannot be set back)
     # a file's removal changes an entry of its directory, which moves that directory's ctime; a stat'ed
     # path's kind is kept as the unit saw it
@@ -551,9 +608,13 @@ def _write(path, rec):
 def _unit_main(spec_file):
     started = time.time_ns() - 50_000_000     # a margin for the file system's coarser clock
     spec = json.loads(pathlib.Path(spec_file).read_text())
-    unit = {k: spec[k] for k in ("module", "fn", "args")}
+    unit = {k: spec[k] for k in ("module", "fn", "args", "cwd")}
     mod_path = absolute(spec["module"])
     import importlib.util, traceback
+    # a pool that takes the default start method is forked, so its workers are watched (Python 3.14
+    # makes forkserver the default on Linux; note 114 review 2 B3)
+    import multiprocessing
+    multiprocessing.set_start_method("fork", force=True)
     w = Watch()
     w.start()
     try:
@@ -587,8 +648,12 @@ def _unit_main(spec_file):
     tr = None
     if why is None:
         tr, why = trace(events, unit, started, log)
-    rec = {k: v for k, v in rec.items() if k != KEY}
-    _write(spec["out"], {**rec, KEY: tr} if tr else rec)
+    tp = trace_path(spec["out"])
+    if tp.exists():
+        tp.unlink()                      # first: a record written without a trace is never kept
+    _write(spec["out"], rec)
+    if tr:
+        _write(tp, {**tr, "record": file_hash(spec["out"])})
     if why and digest() is not None:
         print(f"{unit['fn']}{tuple(unit['args'])}: written without a trace, so the next run recomputes it: {why}",
               flush=True)

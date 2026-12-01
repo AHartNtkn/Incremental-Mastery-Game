@@ -4068,3 +4068,25 @@ Note 68 §4 item 1's two halves are struck with a pointer to 110 4d. The decisio
 **Governs:** interfaces/src/engine/session.ts; items.json cap; game/src/content/stub.ts and fallback.ts; procedure/durations.py
 
 **Licenses:** `interfaces/src/engine/session.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/src/engine/gates.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-12-01. Note 114 round 2: traces beside the record, and the reads round 1 found
+
+**Who:** Claude (research, note 114), on theory reviews 1-2 and pipeline review 28
+
+**What.** Note 114 round 2 amends the rule of "2026-12-01. A unit is kept while everything its computation used is unchanged (note 114)":
+- The trace is kept beside the record, at `<dir>/../traces/<dir name>/<name>`, and names the record's hash. A unit recomputed with an unchanged result therefore leaves its record's bytes, and every downstream reader, as they were. Grade 4's certify and rank stages declare their traces as outputs.
+- The trace also records:
+  - reads made while a module is imported (only the import system's own reads are excluded);
+  - every def not nested in a function, including methods of a class under `if`, `try`, `with` or a loop;
+  - a never-started function's kind and docstring (full bodies when a module that ran reads code objects);
+  - the working directory;
+  - every environment variable read;
+  - an extension module's content.
+- A unit whose process starts another through `fork_exec` (multiprocessing's spawn or forkserver) is written untraced, and pools in a unit default to `fork`.
+- Counting as note 114 §1 does: taking 939ff2c6 as the baseline, four comparisons recomputed 432 certificates, of which 75 changed.
+
+**Why.** Round 1 failed. Theory reviews 1 and 2 and pipeline review 28 each reproduced a unit kept with a stale record: a read during import, a method under `if`, a spawn pool, the working directory or a `PIPELINE_` variable, a never-started function's docstring or kind, and an extension module. Each is now in the trace or makes the unit untraced. Review 1 B2 showed that storing the trace in the record recomputes every downstream rank record whenever any certificate recomputes. Note 114 §2's option T′ (the trace beside the record) is sound wherever T is, and recomputes a subset of what T recomputes.
+
+**Governs:** procedure/resume.py; grade 4 certify and rank stages
+
+**Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`, `content/grade4/procedure/pipeline.json`

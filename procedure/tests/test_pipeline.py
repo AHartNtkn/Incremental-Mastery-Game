@@ -656,6 +656,80 @@ class PipelineTest(unittest.TestCase):
         self.run_traced()
         self.assertEqual(self.computed(), ["0", "1", "2"])
 
+    def test_a_file_read_while_a_module_is_imported_is_part_of_the_unit(self):
+        """pipeline review 28 F1: lib's top level reads a table under the import system's frames."""
+        self.traced()
+        (self.base / "tools" / "table.txt").write_text("1")
+        self.edit("tools/lib.py", "K = 1\n", "K = int((pathlib.Path(__file__).parent / 'table.txt').read_text())\n")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        (self.base / "tools" / "table.txt").write_text("4")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["v"], 4)
+
+    def test_a_method_of_a_class_under_an_if_is_hashed(self):
+        """pipeline review 28 F2: methods of a class under a compound statement are code units too."""
+        self.traced()
+        self.edit("tools/lib.py", "def even(i):\n    return i + K\n",
+                  "if True:\n    class E:\n        def f(self, i):\n            return i + K\ndef even(i):\n    return E().f(i)\n")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.edit("tools/lib.py", "            return i + K\n", "            return i + K + 10\n")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "2"])
+
+    def test_a_unit_in_another_working_directory_recomputes(self):
+        """note 114 review 2 B4: a relative path names a different file from another directory."""
+        self.traced()
+        self.edit("tools/make.py", "sys.path.insert(0, '../../../procedure')\n",
+                  "sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4] / 'procedure'))\n"
+                  "sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))\n")
+        self.edit("tools/make.py", "if __name__ == '__main__':\n",
+                  "if __name__ == '__main__':\n    os.chdir(os.environ.get('TOY_DIR', '.'))\n")
+        (self.base / "sub").mkdir()
+        self.run_traced()
+        self.computed()
+        self.run_traced(TOY_DIR="sub")
+        log = self.base / "sub" / "computed.log"
+        self.assertEqual(log.read_text().split(), ["0", "1", "2"])
+
+    def test_a_spawned_pool_is_never_kept(self):
+        """pipeline review 28 F3: spawn starts its workers unwatched, so the unit is written untraced."""
+        self.traced()
+        self.edit("tools/make.py", "mp.Pool(2)", "mp.get_context('spawn').Pool(2)")
+        r = self.run_traced()
+        self.assertIn("fork_exec", r.stdout)
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+
+    def test_a_recomputed_unit_with_the_same_record_leaves_its_bytes(self):
+        """note 114 review 1 B2: the trace is kept beside the record, so a unit recomputed because code it
+        ran changed, with the same result, leaves the record's bytes for every reader downstream."""
+        self.traced()
+        before = (self.base / "out" / "0.json").read_bytes()
+        self.assertTrue((self.base / "traces" / "out" / "0.json").is_file())
+        self.edit("tools/lib.py", "return i + K", "return K + i")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "2"])
+        self.assertEqual((self.base / "out" / "0.json").read_bytes(), before)
+
+    def test_a_function_never_started_is_held_by_its_kind_and_docstring(self):
+        """note 114 review 1 B1: a generator called but never started, and a docstring read, recompute."""
+        self.traced()
+        self.edit("tools/lib.py", "def spare(i):\n    return 0\n", "def spare(i):\n    \"\"\"one\"\"\"\n    yield 0\n")
+        self.edit("tools/make.py", "'k': os.environ.get('TOY_K')}", "'k': os.environ.get('TOY_K'), "
+                  "'g': type(lib.spare(0)).__name__, 'd': lib.spare.__doc__}")
+        self.run_traced()
+        self.computed()
+        self.edit("tools/lib.py", "    yield 0\n", "    return 0\n")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.edit("tools/lib.py", "one", "two")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+
     def test_a_unit_that_raises_fails_the_run_and_writes_nothing(self):
         self.traced()
         self.edit("tools/lib.py", "return i + K", "raise ValueError('no')")

@@ -1,6 +1,6 @@
 # 114. Keeping a unit's result while what it used is unchanged
 
-**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; awaiting review round 1. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; each directory listed; each path's kind; each environment variable; each import's resolution; the Python version; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; round 1 failed (theory reviews 1 and 2, pipeline review 28), fixed in round 2; awaiting review round 2. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; the Python version; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-12-01. Claude's research. Procedure only. From Anthony's question
 of 2026-12-01 03:21 UTC: "Was the full five-hour recheck actually
@@ -18,7 +18,7 @@ see. Second, among sound rules, the least recomputation.
 
 Note 93 R2 keeps a unit while one digest of every declared input of
 its stage is unchanged. The certify stage of grade 4 declares 11 inputs,
-5 of them tool sources. Any byte change in any of them, a comment
+8 of them Python sources. Any byte change in any of them, a comment
 included, recomputes all 108 families (about 5 hours on 4 processes),
 and the rank stage, which declares the same tools, recomputes all 40 rank
 records.
@@ -36,16 +36,17 @@ previous run's, with the stamp and the stored run time set aside
 | eaa1d06e | 70 of 108 | 0 of 40 | chart.py (Rule K, Rule C″), prove.py, proofs |
 | 22:15 run | 0 of 108 | 0 of 40 | certify, prove, rank stopped storing the run time (39bff8c9) |
 
-So 75 of 432 recomputed certificates changed, and none of the 120
-recomputed rank records. The last run changed nothing: the hygiene
+Taking 939ff2c6 as the baseline, the four comparisons recomputed 432
+certificates, of which 75 changed, and 120 rank records, none of
+which changed. The last run changed nothing: the hygiene
 commit removed the `"seconds"` field, and the records were otherwise
 identical (the DAG thread's comparison, 2026-12-01 03:22).
 
 ## 2. The options
 
-- **S, status quo (note 93 R2).** Sound up to note 93 §6's residual (an
-  undeclared input). Every change to a declared file recomputes every
-  unit.
+- **S, status quo (note 93 R2).** Every change to a declared file
+  recomputes every unit. It keeps a stale unit only when the changed file
+  is undeclared (note 93 §6).
 - **D, a declared computation core.** Key the stamp on the files or
   functions a builder declares as the computation, so reporting code
   does not count. A declaration can be wrong, and the change it misses
@@ -57,105 +58,190 @@ identical (the DAG thread's comparison, 2026-12-01 03:22).
   changes one certificate (run 9c702926 changed 2). A sample misses it
   with probability (n − k)/n and then keeps a stale certificate. So P is
   unsound.
-- **T, the observed trace (this note).** Run each unit in a process that
-  records what its computation actually used, and keep it while all of
-  that is unchanged.
+- **T, the observed trace, stored in the record.** Run each unit in a
+  process that records what its computation used, and keep it while all
+  of that is unchanged. The trace is a field of the output file.
+- **T′, the observed trace, stored beside the record (this note).** As T,
+  but the trace is a separate file and the record holds only the result.
 
-S is sound but coarse, and D and P are unsound. T is sound by Theorem 1
-below and is never coarser than S on the files S hashes, so T is taken.
-The options are separated, so no ask is sent (research-asks A4, second
-exit).
+**Soundness first.** Theorem 1 (§3) holds for T and T′ under its stated
+hypotheses (H1–H3). Their residuals are §5's, each one a read outside
+the model. S's residual is a changed undeclared file. T and T′ trace
+every file the unit opens, declared or not, so they have no such
+residual. Every input a stage declares is a file, so S keeps no stale
+unit that T′ recomputes unless the cause is one of §5's reads. §5's
+reads also escape S whenever the file involved is not declared, and S's
+digest covers no clock, no working directory and no environment.
+
+**Then the least recomputation.**
+- T′ against S. When a declared file changes, T′ recomputes only the
+  units whose trace holds that file or the code that ran. S recomputes
+  all of them.
+- T′ recomputes more than S in one case: a unit R2 writes untraced (it
+  starts a process, uses a socket or the whole environment, or is a
+  refusal). T′ recomputes such a unit on every run, while S keeps it
+  until a declared file changes.
+- No grade 4 unit is untraced, so on the stored work T′ never recomputes
+  more than S.
+- T′ against T. A unit recomputed with an unchanged result leaves T′'s
+  record bytes as they were. That covers a change to code the unit ran
+  that does not change its result. T rewrites them with the new trace.
+  Every reader of the record then sees a changed input: in grade 4,
+  every rank unit reads every certificate, so all 40 rank records
+  recompute. Theorem 1 keeps a downstream unit whose read bytes are
+  unchanged, so T′ recomputes a subset of what T recomputes, and in this
+  case strictly fewer.
+
+D and P are unsound. T′ is at least as sound as S, and recomputes no
+more than T. It recomputes no more than S except for untraced units. So
+T′ is taken. The options are separated, so no ask is sent
+(research-asks A4, second exit).
 
 ## 3. The formulation and the theorem
 
-A unit is a call `f(a)` of a function in a tool module, run in a fresh
-Python interpreter. The interpreter's execution is a sequence of steps.
-Each step executes one instruction of some code object: a function's
-body, or the top-level code of a module or class run at import. A step's
-effect is a function of three things: the instruction, the interpreter
-state before it, and the value of any read the step makes from outside
-the process. Those reads are a file's content, a directory's listing, a
-path's kind, an environment variable, and which file an import loads.
-Forked processes are the same model, one sequence per process.
+A unit is a call `f(a)` of a function in a tool module. It runs in a
+fresh Python interpreter that `resume.compute` starts from the tool's
+process, in that process's working directory and environment. The
+interpreter's execution is a sequence of steps. Each step executes one
+instruction of some code object: a function's body, or the top-level
+code of a module or class run at import. A step's effect is a function
+of three things: the instruction, the interpreter state before it, and
+the value of any read the step makes from outside the process. Those
+reads are a file's content, a directory's listing, a path's kind, an
+environment variable, and which file an import loads. Forked processes
+are the same model, one sequence per process.
 
 The **trace** of a run records the following:
 
-- *code*: for each module of the repository that ran, the hash of its
-  AST with every module- or class-level function body replaced by
-  `pass` (its skeleton: imports, constants, class bodies, decorators,
-  default arguments and the def headers that bind names), and the hash
-  of the full AST of each module- or class-level function whose code
-  started executing, any nested function counting as its enclosing one;
-- *files*: each file opened for reading and its content hash (a
-  directory all of whose files were read is recorded as one hash of
-  them by name);
-- *dirs*, *stats*, *env* and *imports*: each directory listed and its
-  listing, each path stat'ed and the kind it had (file, directory,
-  missing), each environment variable read and its value, and each
-  import with the file it resolved to along its search path;
-- *the rest*: the Python version (it stands for the standard library),
-  any code outside the repository and the standard library by file
-  content, the unit's module, function and arguments, and the hash of
-  the helper's own serialisation code.
+- *code*: for each module of the repository that ran, two kinds of hash.
+  - The skeleton: the module's AST with the body of every function not
+    nested in a function replaced, at module or class level or under
+    `if`, `try`, `with` or a loop. The skeleton keeps what a function
+    shows without starting: its header (name, arguments, defaults,
+    decorators), its kind (function, generator, coroutine or async
+    generator), and its docstring when docstrings are read.
+  - The full AST of each such function whose code started executing. A
+    nested function counts as its enclosing one.
+  - When a module that ran reads code objects (a `__code__`, `co_`,
+    `gi_code`, `__wrapped__`, `dis.` or `getsource` token), no body is
+    removed.
+- *files*: each file opened for reading, including during a module's
+  import, and its content hash. A directory all of whose files were read
+  is recorded as one hash of them by name. The import system's own
+  reads of sources are covered by *code* and *imports*.
+- *dirs*, *stats*, *env* and *imports*:
+  - each directory listed and its listing;
+  - each path stat'ed and the kind it had (file, directory, missing);
+  - each environment variable read and its value;
+  - each import with the file it resolved to along its search path. An
+    import resolved outside the repository and the standard library is
+    also kept by its file's content, since an extension module runs no
+    Python code.
+- *the rest*:
+  - the Python version, which stands for the standard library;
+  - any other code outside the repository by file content;
+  - the unit's module, function, arguments and working directory;
+  - the hash of the helper's own serialisation code;
+  - the hash of the record the run wrote.
 
-**Theorem 1.** Let a deterministic unit run produce record r and trace
-T. Suppose the code, files, environment and arguments change, and every
-item of T still has its recorded value. Then the unit's run on the new
-state executes the same steps and produces r.
+**Hypotheses.**
+- **H1.** The unit is deterministic: no read of the clock, no unseeded
+  randomness, and no order of a set of strings under hash randomisation.
+- **H2.** Every read from outside the process is one of the kinds above,
+  made through Python's watched calls (§5 lists the rest).
+- **H3.** No step reads a docstring, a line position or a code object
+  by a route §4's scans miss. That route would need a token the scan
+  looks for, or a standard-library function it lists.
 
-*Proof.* By induction on steps, the two runs are in equal states before
-step k. Step k executes code that ran in the old run. That code is a
-function body recorded in T, or top-level code covered by a skeleton
-recorded in T. Equal AST hashes give equal instructions: the interpreter
-version is equal, and compilation is a function of the AST. Line
-positions and docstrings are excluded from the hash only when §4's scan
-finds that nothing that ran can read them. Any read the step makes is of
-an item in T, so it returns the same value. So step k has the same
-effect. Code that never ran in the old run is never reached in the new
-one: reaching it would need a first step that differs, and there is
+**Theorem 1.** Assume H1–H3. Let a unit's run produce record r and trace
+T. Suppose the code, files, environment, working directory and arguments
+change, and every item of T still has its recorded value. Then the
+unit's run on the new state executes the same steps and produces r.
+
+*Proof.* The two interpreters start equal. They are the same Python, and
+they get the same arguments, working directory and environment for
+every variable a step reads. By induction on steps, the two runs are in
+equal states before step k. Step k executes code that ran in the old
+run: a function body recorded in T, or top-level code covered by a
+skeleton recorded in T.
+
+Equal AST hashes give equal instructions, because the interpreter
+version is equal and compilation is a function of the AST. Top-level
+code also builds the code objects of functions that never start, from
+their full bodies. A step can read such a code object without running
+it in three ways:
+- calling it, which returns an object at once if it is a generator or
+  coroutine; that kind is in the skeleton;
+- reading its docstring, which is in the skeleton when docstrings are
+  read (H3);
+- reading its other attributes, which needs a code-object token, and
+  then the whole body is in the skeleton (H3).
+
+Line positions and docstrings are left out of the hashes only when the
+scans find that nothing that ran can read them (H3). Any read the step
+makes is of an item in T (H2), so it returns the same value. So step k
+has the same effect.
+
+Code that never started in the old run is never started in the new
+one: starting it would need a first step that differs, and there is
 none. The import system's choice of file is a read in T. Each forked
-process starts from an equal state and the induction applies to it. ∎
+process starts from an equal state, and the induction applies to it. ∎
 
-**Corollary.** A change that touches nothing in a unit's trace keeps the
-unit and is sound to keep. That covers a comment, formatting, a
-docstring nobody reads, a print in the tool's main loop (the main loop
-runs in the parent, which passes only the recorded arguments), a body of
-a function the unit never called, another family's generator, and a
-file the unit never opened. A change that touches the trace recomputes
-the unit, even when it would not change the record (the removal of the
-`"seconds"` field from `certify()` itself is such a change). Whether a
-code change preserves a function's output is undecidable in general
-(Rice), so recomputing is the only sound answer there. After this note,
-the tools compute their run times only in their main loops, outside
-every unit.
+**Corollary.** A change that touches nothing in a unit's trace keeps
+the unit, and keeping it is sound. That covers:
+- a comment or formatting;
+- a docstring that nothing reads;
+- a print in the tool's main loop (the main loop runs in the parent,
+  which passes only the recorded arguments, working directory and
+  environment);
+- the body of a function the unit never started;
+- another family's generator;
+- a file the unit never opened.
+
+A change that touches the trace recomputes the unit, even when it would
+not change the record. The removal of the `"seconds"` field from
+`certify()` itself is such a change. Whether a code change preserves a
+function's output is undecidable in general (Rice), so recomputing is
+the only sound answer there. The record's bytes are then unchanged, and
+so is every reader downstream (§2, T′). After this note, the tools
+compute their run times only in their main loops, outside every unit.
 
 ## 4. Rule
 
-**R1** (note 93 R1, kept; one addition). `pipeline.py run` gives each
-stage's commands a fresh bytecode cache (`PYTHONPYCACHEPREFIX`), so a
-stage always executes its source as it is, and never a stale `.pyc`
+**R1** (note 93 R1 is kept, with one addition). `pipeline.py run` gives
+each stage's commands a fresh bytecode cache (`PYTHONPYCACHEPREFIX`). A
+stage then always executes its source as it is, never a stale `.pyc`
 whose source changed within the same second at the same size.
 
 **R2** (replaces note 93 R2). A stage tool that works unit by unit runs
-each unit through `procedure/resume.py`:
+each unit through `procedure/resume.py`.
 
-- `resume.kept(out, f, *a)` is true when `out` holds a record whose
-  trace still holds (§3). It is always false outside the pipeline (no
-  `PIPELINE_INPUTS_DIGEST`).
-- `resume.compute(out, f, *a)` runs `f(*a)` in its own interpreter, with
-  its own fresh bytecode cache. That interpreter imports the tool by
-  name, so its `if __name__ == "__main__"` block never runs there, and
-  the skeleton drops that block's body unless the module rebinds
-  `__name__`. It watches the run from the first instruction:
-  - `sys.monitoring` reports each code object's first start;
-  - audit hooks report opens (write-only opens excluded), listings,
-    imports, process starts and sockets;
-  - wrappers report `os.stat` and `os.lstat` with the kind found, and
-    `os.environ` reads.
+- **`resume.kept(out, f, *a)`** is true when the trace at
+  `resume.trace_path(out)` names `out`'s current content and still
+  holds (§3). The trace path is `<dir>/../traces/<dir name>/<name>`. It
+  is always false outside the pipeline (no `PIPELINE_INPUTS_DIGEST`).
+- **`resume.compute(out, f, *a)`** runs `f(*a)` in its own interpreter,
+  with its own fresh bytecode cache, in the caller's working directory.
+  - That interpreter imports the tool by name, so its
+    `if __name__ == "__main__"` block never runs there. The skeleton
+    drops that block's body unless the module rebinds `__name__`.
+  - It makes `fork` multiprocessing's default start method, so a pool
+    that takes the default is watched (Python 3.14 makes forkserver the
+    Linux default).
+  - It watches the run from the first instruction:
+    - `sys.monitoring` reports each code object's first start;
+    - audit hooks report opens (write-only opens and the import
+      system's own reads excluded), listings, imports, process starts
+      and sockets;
+    - wrappers report `os.stat` and `os.lstat` with the kind found,
+      `os.environ` reads, and `_posixsubprocess.fork_exec`, which
+      multiprocessing's spawn and forkserver use.
 
-  All of these reach forked workers through the shared log. `compute`
-  writes the record with its trace, atomically.
-- A record is written **without** a trace, so the next run recomputes
+    All of these reach forked workers through the shared log.
+  - It writes the record, and then its trace beside it, each
+    atomically. It removes any old trace first, so a record written
+    without a trace is never kept.
+- **A record is written without a trace**, so the next run recomputes
   it, in any of these cases:
   - the run is outside the pipeline;
   - a declared input's stat moved since the run started (note 93 R1,
@@ -164,72 +250,117 @@ each unit through `procedure/resume.py`:
     ctime after the unit started, or the directory of a file that was
     read and is now missing does;
   - a path's kind changed between two stats;
-  - the unit started a process by exec or spawn, used a socket, loaded
-    a C library, read the whole environment, or used a path relative to
-    a directory descriptor;
+  - the unit started a process (exec, spawn, `fork_exec`), used a
+    socket, called `ctypes.dlopen`, read the whole environment, or used
+    a path relative to a directory descriptor;
   - the tool marks the record as a refusal (`unstamped_if`).
-- Docstrings are hashed when any module that ran contains `__doc__`,
-  `getdoc`, `pydoc` or `help(`. Line positions are hashed when one
+- **Docstrings** are hashed when any repository module that ran contains
+  `__doc__`, `getdoc`, `pydoc` or `help(`. They are also hashed when a
+  standard-library reader of docstrings ran: `functools.update_wrapper`,
+  `inspect.getdoc`, `inspect.cleandoc`, dataclasses' class processing,
+  or `pydoc`.
+- **Line positions** are hashed when a repository module that ran
   contains a line-number or frame token (`lineno`, `_getframe`,
-  `__traceback__`, `traceback`, …), or when a function of `traceback`,
-  `linecache`, `warnings`, `logging`, `pdb`, `dis` or the profilers ran.
+  `__traceback__`, `traceback`, …). They are also hashed when a
+  function of `traceback`, `linecache`, `warnings`, `logging`, `pdb`,
+  `dis` or the profilers ran.
 
 ## 5. Residual (W9)
 
-- **Nondeterminism.** The clock, unseeded randomness, and the order of a
-  set of strings under hash randomisation are not reads in the model.
-  `verify.py --full`, a clean rebuild, shows a unit that is not a
+- **Nondeterminism (H1).** The clock, unseeded randomness, and the order
+  of a set of strings under hash randomisation are not reads in the
+  model. `verify.py --full`, a clean rebuild, shows a unit that is not a
   function of its inputs. The grade 4 certificates are reproducible
   (39bff8c9).
-- **I/O the hooks do not see.** A C extension that reads a file without
-  Python's `open`, `getenv` called from C, and a stat's fields other
-  than its kind (size or time used as data). Grade 4's tools use none of
-  these.
-- **Introspection by an unscanned route.** A docstring or a line number
-  read without any of the scanned tokens, for example through a name
-  built at run time.
+- **Reads the hooks do not see (H2).** These include:
+  - a C extension that reads a file without Python's `open`;
+  - `getenv` called from C;
+  - a stat's fields other than its kind (size or time used as data);
+  - state the unit inherits other than its working directory and
+    environment, such as open descriptors and resource limits.
+
+  Grade 4's tools use none of these.
+- **Introspection by a route the scans miss (H3).** This means a
+  docstring, line number or code object read without any scanned token,
+  for example through a name built at run time, or through a
+  standard-library reader not listed in §4.
 - **The helper itself.** `resume.py`'s watching code is not in the
   trace; its serialisation code is. A change to how it calls the unit is
   a kernel change reviewed under W7.
 - **Stage-level staleness still reads declared inputs** (note 93 §6). A
   change to an undeclared file leaves the stage `current`, and `run`
   skips it. The traces name every file the units used, so `verify` could
-  compare them with the declared inputs; that is a follow-up, not part
+  compare them with the declared inputs. That is a follow-up, not part
   of this rule.
 
 ## 6. How it is applied
 
 - **certify and rank.** `tools/certify.py` and `tools/rank.py` (grade 4)
-  run each family through `resume.compute`. `certify()` returns its
-  certificate instead of writing it; `rank_family()` builds a family's
-  rank record, and its refusals are written untraced. `tools/prove.py`
-  still recomputes its 12 proof families on every run, as before (it
-  never used R2).
-- **Measured on the stored work** (grade 4, 2026-12-01; certificates
-  identical to the stored ones apart from the removed run time). Each of
-  these kept `turn_degrees` and `regroup_units` with no recomputation:
+  run each family through `resume.compute`.
+  - `certify()` returns its certificate instead of writing it.
+  - `rank_family()` builds a family's rank record, and its refusals are
+    written untraced.
+  - Their traces are declared outputs of the same stages
+    (`traces/certificates/*.json`, `traces/ranks/*.json`).
+  - `tools/prove.py` still recomputes its 10 proof families on every run,
+    as before (it never used R2).
+- **Measured on the stored work** (grade 4, 2026-12-01). The
+  certificates were identical to the stored ones apart from the removed
+  run time. Each of these kept `turn_degrees` and `regroup_units` with no
+  recomputation:
   - a changed print in `certify.py`'s main loop;
   - a comment added to `catalog.py`;
   - a change to another family's generator (`AddMulti.draw`).
 
   A change to `TurnDegrees.draw` recomputed `turn_degrees` alone.
-  Watching costs about 6% (`forms_compare`, 53,618 instances: 10.5 s
+  Watching costs about 7% (`forms_compare`, 53,618 instances: 10.5 s
   bare, 11.2 s as a unit).
 - **Migration (W10).** The stored certificates and rank records carry
-  note 93's digest stamp, not a trace, so the first run under R2
-  recomputes every unit once. The grade 4 thread's next certify run
-  (note 104's translate change, which changes code every family runs)
-  recomputes them anyway and writes their traces. The grade 4 thread
-  agreed on 2026-12-01 to start that run after this lands.
-- **Tests.** `procedure/tests/test_pipeline.py`:
+  note 93's digest stamp and no trace beside them, so the first run under
+  R2 recomputes every unit once. That run writes the records without the
+  stamp field. The grade 4 thread's next certify run (note 104's
+  translate change, which changes code every family runs) recomputes
+  them anyway. The grade 4 thread agreed on 2026-12-01 to start that run
+  after this lands.
+- **Tests** (`procedure/tests/test_pipeline.py`):
   - note 93's resume, cut-off and changed-during-run tests, on the new
     API;
   - a comment, a docstring, a main-loop print and an unused body keep
     every unit;
   - a function run only in a pool worker for unit 1 recomputes unit 1
-    alone;
-  - a module constant recomputes all;
-  - an environment variable read;
-  - a module that comes to shadow an import;
-  - a unit that starts a process is never kept;
+    alone, and a module constant recomputes all;
+  - each of the following recomputes:
+    - an environment variable read;
+    - a module that comes to shadow an import;
+    - a file read while a module is imported;
+    - a method of a class under `if`;
+    - another working directory;
+    - a never-started generator becoming a function, or its docstring
+      changing;
+  - a unit that starts a process, or a spawn pool, is never kept;
+  - a recomputed unit with the same result leaves its record's bytes;
   - a raising unit fails the run.
+
+## 7. Round 1
+
+Round 1 failed on theory reviews 1 and 2 and pipeline review 28. Each
+blocking finding was reproduced and is closed in round 2:
+
+| Finding | Closed by |
+|---|---|
+| Reads during import dropped | review 28 F1, review 2 B1: only the import system's own reads are excluded (immediate caller) |
+| Methods of a class under a compound statement | review 28 F2, review 2 B2: every def not inside a function is a unit |
+| Spawn workers unwatched | review 28 F3, review 2 B3: `fork_exec` makes the unit untraced; pools default to fork |
+| Working directory and `PIPELINE_` variables | review 2 B4: both in the trace |
+| Soundness claim of §2 | review 2 B5, review 1 E3: §2 orders soundness, then recomputation |
+| Extension modules by path only | review 2 B6, review 1 B3: kept by content |
+| A never-started function's docstring and kind | review 1 B1: in the skeleton, full bodies when code objects are read |
+| Trace inside the record | review 1 B2: kept beside it (T′) |
+
+Editorial items are also applied:
+- §1's count of Python inputs and of the comparisons;
+- the 10 proof families;
+- about 7% overhead;
+- hypotheses H1–H3;
+- the scan wording;
+- the module's own code no longer marking its first def as run.

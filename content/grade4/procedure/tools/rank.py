@@ -174,6 +174,7 @@ def main():
     stale = sorted(p.stem for p in OUT.glob("*.json") if p.stem not in tg) if OUT.exists() else []
     for s in stale:
         (OUT / f"{s}.json").unlink()
+        resume.trace_path(OUT / f"{s}.json").unlink(missing_ok=True)
     if bad:
         raise SystemExit("rank: " + "; ".join(bad))
 
