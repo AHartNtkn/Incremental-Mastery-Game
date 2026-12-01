@@ -7,6 +7,8 @@ construction"), rule 12 of [`CLAUDE.md`](../../CLAUDE.md),
 [`procedure/README.md`](../../procedure/README.md) and
 [`interfaces/src/engine/compile.ts`](../../interfaces/src/engine/compile.ts).
 
+> **Amended by [note 115](115-staleness-without-byte-checks-resolution.md)** (decision 2026-12-01 "No byte-for-byte checks"). Where this note says files are reproduced byte for byte, that was a measurement at the time; no check compares bytes now. `check.py`'s reproduction compares the parsed values a construction computes (note 115 §7).
+
 **Extended by [note 66](66-tools-as-the-only-write-path-resolution.md):** its audit found the constructions here unconnected (no declared order, no record of what made what, nothing enforcing §6). Note 66 makes each subject's stages the only write path, records provenance, and enforces §6 by kernel blessing.
 
 **The question (Anthony, 2026-11-26).** "Are checks really the best way to

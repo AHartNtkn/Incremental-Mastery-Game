@@ -4541,3 +4541,13 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 **Governs:** procedure/pipeline.py bless; procedure/kernel.json entries
 
 **Licenses:** `procedure/pipeline.py`
+
+## 2026-12-01. The fresh-start declaration names a commit, not a digest (note 115 C12)
+
+**Who:** Claude (note 115)
+
+**What.** procedure/dag.py's fresh-start declaration (note 67 C12) names a commit that holds the previous dag.json, and covers that graph while git reports no change to it since that commit by its parsed value (note 115 R2). A graph the ledger's last run recorded but that is no longer stored is read from that run's commit. The certificates pipeline's description stops promising hashes and a byte-for-byte rerun.
+
+**Why.** C12 compared a stored sha256 of the previous graph with the digest the declaration states, which is a byte-identity check (decision 2026-12-01 "No byte-for-byte checks"), and after note 115 R5 it called verify.sha, which no longer exists, so a dag run would have crashed (measured: verify has no sha; procedure/dag.py line 491). What C12 needs is that the declaration covers exactly the previous graph; a commit that holds it, checked by git's record and the parsed value, says that without a digest, and lets a removed graph be read back instead of being reported lost. The first sweep of note 115 §1 missed it.
+
+**Licenses:** `procedure/dag.py`, `procedure/tests/test_dag.py`, `docs/theory/certificates/pipeline.json`

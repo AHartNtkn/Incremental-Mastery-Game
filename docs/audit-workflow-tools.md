@@ -8,6 +8,8 @@ name who writes it now, and propose one tool per gap, sized so each can go
 to its own builder thread. Read-only: no tool, stage or kernel file was
 changed to write this.
 
+> **Amended by [note 115](theory/115-staleness-without-byte-checks-resolution.md)** (decision 2026-12-01 "No byte-for-byte checks"). `verify --full` and every byte-for-byte reproduction this audit mentions are removed; read those cells as history.
+
 How to use it. Ownership is assigned in
 [`procedure/owners.json`](../procedure/owners.json) by the coordinator
 ([`workflow-correction.md`](workflow-correction.md) W8). §4 below is the

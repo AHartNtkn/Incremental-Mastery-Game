@@ -10,6 +10,8 @@ what §§7.13–7.15 of [note 15](15-skill-structure-formulation.md) and
 rather than choices made in code. Carried into `decisions.md` ("The DAG and
 the standard durations are built by shared stages (note 67)").
 
+> **Amended by [note 115](115-staleness-without-byte-checks-resolution.md)** (decision 2026-12-01 "No byte-for-byte checks"). C12's fresh-start declaration names a commit that holds the previous `dag.json`, not its sha256: it covers that graph while git reports it unchanged since the commit by its parsed value (`procedure/dag.py`).
+
 ## 1. Defect (W1)
 
 Measured at `7dffec7` (main, 2026-11-26 14:35 UTC).

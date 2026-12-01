@@ -42,6 +42,7 @@ check in `interfaces/` or `game/` compares file bytes):
 | C9 | `git_gate.py` status hash | sha256 of the status rows | the status block is regenerated |
 | C10 | `verify.py --full`, `pipeline.py adopt` (`reproduce`) | a clean rebuild of every stage, byte for byte against what is stored | the stored outputs are what the tools make |
 | C11 | `test_pipeline.py` | a recomputed unit leaves its record's bytes; other byte-identity asserts | tests of C1 to C10 |
+| C12 | `dag.py` (note 67 C12, `fresh-start.json`'s `abandons`) | sha256 of the previous `dag.json` against the digest the declaration states | a fresh start covers exactly the previous graph |
 
 `certify.py`'s instance digest is a key that deduplicates instances, not a
 check, and stays (decision "No byte-for-byte checks").
@@ -214,6 +215,12 @@ Note 114's §3 and §4 R2 are amended to R3 when it lands.
   writing it and blesses every kernel file again without it. Review
   records written before this read "recorded before note 115" until they
   are recorded again.
+- **C12** (2026-12-01; missed by the first sweep of §1, found when
+  `dag.py` still called the verifier's removed `sha`): the fresh-start
+  declaration names a commit that holds the previous `dag.json`, and it
+  covers that graph while git reports no change since that commit by its
+  parsed value (R2). A graph the ledger recorded but that is no longer
+  stored is read from the run's commit instead of being reported lost.
 
 ## 7. What is not a byte check and stays
 

@@ -103,18 +103,20 @@ class Build(unittest.TestCase):
         old = self.build({"pa": item("FA", A), "pab": item("FAB", AB)})
         grown = self.build({"pa": item("FA", A), "pab": item("FAB", AB), "pabb": item("FABB", ABB)})
         self.assertEqual(dag.continuity(old, grown), [])
-        dag.publish_check(old, "h0", grown, None)
+        h0 = lambda c: c == "h0"                                     # the commit that holds the previous graph
+        dag.publish_check(old, h0, grown, None)
         dag.publish_check(None, None, old, None)                    # no previous graph
         shrunk = self.build({"pa": item("FA", A)})
         lost = dag.continuity(old, shrunk)
         self.assertTrue(any("unit b" in x for x in lost))
         for decl in (None, {"abandons": "other", "why": "re-split"}, {"abandons": "h0", "why": " "}):
             with self.assertRaises(dag.DagError) as e:
-                dag.publish_check(old, "h0", shrunk, decl)
+                dag.publish_check(old, h0, shrunk, decl, "h0")
             self.assertIn("strand saved towns", e.exception.args[0][0])
-        dag.publish_check(old, "h0", shrunk, {"abandons": "h0", "why": "re-split of b"})
+            self.assertIn('"abandons": "h0"', e.exception.args[0][0])
+        dag.publish_check(old, h0, shrunk, {"abandons": "h0", "why": "re-split of b"})
         with self.assertRaises(dag.DagError):
-            dag.publish_check(None, "h0", old, None)                 # recorded but no longer stored
+            dag.publish_check(None, h0, old, None)                   # recorded but no longer readable
         moved = {**old, "nodes": [{**n, "components": n["components"] + ["z"]} for n in old["nodes"]]}
         self.assertTrue(any("components change" in x for x in dag.continuity(old, moved)))
 
