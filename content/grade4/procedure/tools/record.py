@@ -199,6 +199,11 @@ def _rows(rule, os_, certs, Rt, resp, ins, trays, ranks):
         if len(c) == 3 and c[2] is not None and at:
             # the pick law fails at an instance of a family's Θ (rule 7(a); note 104 §6 step 5)
             c = (c[0], tpl, None, f"{at[0][1]['reason']} (in {at[0][0]} at {json.dumps(at[0][1]['givens'], sort_keys=True)})")
+        lack = [fid for fid, cert in sorted(certs.items()) if rule in (cert.get("templates") or {}) and tpl not in cert["templates"][rule]]
+        if len(c) == 3 and c[2] is not None and lack:
+            # the template cannot commit the step at some instance of a family's Θ: one template per step type
+            # serves every occurrence (rule 7(d)), over the whole support (tools/certify.py "templates")
+            c = (c[0], tpl, None, f"rule 7(d): it cannot commit the step at some instance of {', '.join(lack[:3])}'s Θ")
         if len(c) == 4 or c[2] is None:
             rows.append({"mode": c[0], "template": tpl, "e": 0, "ineligible": c[3] if len(c) == 4 else "none"})
             continue
@@ -568,6 +573,9 @@ def record(only=None, out=None):
     for r in obstructed:
         for _, c in occ[r]:
             refused.setdefault(c["family"], set()).add(r)
+        for f, cert in certs.items():           # a type its Θ uses at some instance, though no bank problem of it does
+            if r in (cert.get("templates") or {}):
+                refused.setdefault(f, set()).add(r)
     for f in refused:
         if f in families:
             families[f]["refused"] = f"rule 7(d): its worked solutions use {', '.join(sorted(refused[f]))}, which has no feasible template"
@@ -598,6 +606,9 @@ def record(only=None, out=None):
         for r, os_ in occ_sel.items():
             for _, c in os_:
                 fam_types.setdefault(c["family"], set()).add(r)
+        for f, cert in certs.items():          # the types its whole Θ uses, not only its bank problems' (rule 7(d))
+            if f not in refused:
+                fam_types.setdefault(f, set()).update(r for r in (cert.get("templates") or {}) if r in types)
         for f, l in bl.items():
             families[f]["layout_id"] = l["id"]
             if l["id"] == "chart" and f in ANCHOR_CHARTS:

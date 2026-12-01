@@ -175,13 +175,14 @@ def run_instance(fid, g):
         # sampled problem, or it has no unit and no template. The bank is extended by the generator
         # (§7.3 step 1; tools/extend.py), never the support narrowed.
         return False, "a step type no sampled problem shows: " + ", ".join(unsampled) + " (extend the bank: tools/extend.py)", {}, {}, {}
-    least, top, resp, chk_in, inel = {}, {}, {}, {}, {}
+    least, top, resp, chk_in, inel, avail = {}, {}, {}, {}, {}, {}
     for rule, os_ in occ.items():
         for c in TR.candidates(rule, os_):
             if len(c) == 4 and c[3].startswith(TR.BINDING_REFUSALS):
                 inel.setdefault(f"{rule}|{c[1]}", c[3])    # the pick law fails at this instance (note 104 §6 step 5)
             if len(c) == 4 or c[2] is None:
                 continue
+            avail.setdefault(rule, set()).add(c[1])
             if c[1] != "tile-to-cell":       # its m is the family's tray, which the record sets (note 79 §2.1)
                 least[(rule, c[1])] = TR.evidence(c[2])
             for _, ctx in os_:
@@ -195,7 +196,8 @@ def run_instance(fid, g):
                 chk_in[rule] = {json.dumps(ctx["inputs"], sort_keys=True, default=str) for _, ctx in os_}
     tally = CH.Tally()
     tally.add([tr["steps"] for tr in traces])      # one instance, all its worked solutions (note 101)
-    return True, "", least, top, {"responses": resp, "check_inputs": chk_in, "chart": tally, "ineligible": inel}
+    return True, "", least, top, {"responses": resp, "check_inputs": chk_in, "chart": tally, "ineligible": inel,
+                          "templates": {r: avail.get(r, set()) for r in occ}}
 
 
 _BANK_TYPES = None
@@ -316,7 +318,7 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
         for _ in support(cls.draw, kw, limit):
             pass
     least, top, results, fails, n = {}, {}, {}, [], 0
-    resp, chk_in, tally, inel = {}, {}, CH.Tally(), {}
+    resp, chk_in, tally, inel, tpls = {}, {}, CH.Tally(), {}, {}
     bank, seen_bank = bank_of(fid), set()
     seen_vals = {k: set() for k in cls.ranges}
     with mp.Pool(procs) as pool:
@@ -345,6 +347,8 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
                     chk_in.setdefault(k, set()).update(v)
                 for k, v in more["ineligible"].items():
                     inel.setdefault(k, {"reason": v, "givens": g})
+                for r, v in more["templates"].items():
+                    tpls[r] = tpls[r] & v if r in tpls else set(v)
                 tally.merge(more["chart"])
     for h, qid in bank.items():
         if h not in seen_bank:
@@ -368,6 +372,9 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
            # no ports law on a mixed signature, or a binding that is not a legal ordered group under (H), so
            # the pick does not decode to the step's inputs (rule 7(a); note 104 §6 step 5)
            "ineligible": dict(sorted(inel.items())),
+           # each step type the support uses, with the templates that can commit it at every instance where it
+           # occurs: one template per step type serves every occurrence (rule 7(d)), over the whole of Θ
+           "templates": {r: sorted(v) for r, v in sorted(tpls.items())},
            # the place-value chart: each key's row and the cells per column and row over Θ (note 79 §2.2;
            # decision "Column digits are committed at their chart cell; ...")
            "chart": tally.derive(),

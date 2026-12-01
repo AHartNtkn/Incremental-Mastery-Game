@@ -211,10 +211,15 @@
     "tools/catalog.py",
     "tools/teacher.py",
     "tools/certify.py",
-    "tools/instances.py"
+    "tools/instances.py",
+    "tools/record.py",
+    "tools/translate.py",
+    "tools/bindings.py",
+    "tools/chart.py"
    ],
    "outputs": [
-    "instances/*.json"
+    "instances/*.json",
+    "instance_commits.json"
    ]
   },
   {
@@ -236,6 +241,7 @@
    "inputs": [
     "bank/*.json",
     "instances/*.json",
+    "instance_commits.json",
     "translation.json",
     "domain/families.json",
     "productions.py",

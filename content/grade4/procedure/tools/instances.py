@@ -5,7 +5,7 @@
 A compiled item poses its bank problem. The gates replay an item at other seeds (G4: the worked example
 must not pass them, and an item must solve at each) and at every parameter the record lists (G16), so
 the compiler needs those instances with their worked solutions (docs/tools/item-compiler-and-gates.md
-§5, "G16 and G4's copy test need instances other than the bank problem"). Only the subject's trace
+§1, "G16 and G4's copy test need instances other than the bank problem"). Only the subject's trace
 builder writes worked solutions, so this stage writes them, by the same taught methods and the same
 checks as tools/build.py and tools/certify.py, for every family the record keeps:
 
@@ -22,6 +22,12 @@ Each instance's traces are in the bank's format ({method, answer, steps}), every
 admits. The construction refuses, writing nothing, where the solver changes the givens, a trace does not
 end with the answer, the checker rejects the answer, or no draw gives an instance. The written anchors
 (step:<rule>) have one instance, the bank's, and get no file.
+
+Each instance's commits (what an item lists and counts at each step, keyed as the record keys a bank
+problem's: [problem][trace][step id] -> {size, listed}) are written to COMMITS by the record's own
+function (tools/record.py commits) under the record's selected templates, R_T and trays, with the item
+compiler's problem ids: <family>@<seed> and <family>@θ<i>, i the θ's index in "thetas". The record
+cannot write them, since it comes before this stage; the grade 4 kit reads both.
 """
 import json, pathlib, random, sys
 
@@ -36,6 +42,7 @@ import certify as CE        # noqa: E402
 SEEDS = 90          # gates.ts g4Solvable's fresh seeds, 1..fresh
 TRIES = 10_000      # draws tried for one instance (tools/build.py instance)
 OUT = PROC / "instances"
+COMMITS = PROC / "instance_commits.json"
 
 
 def solved(fid, g, at):
@@ -111,12 +118,27 @@ def main():
         if fid.startswith("step:") or f.get("refused"):
             continue
         out[fid] = family(fid, f["support"])
+    import record as RC
+    R = {r: {x for lo, hi in v for x in range(lo, hi + 1)} for r, v in rec["results"].items()}
+    types = {r: t for r, t in rec["types"].items() if t.get("template")}
+    probs = []
+    for fid, d in out.items():
+        probs += [{"id": f"{fid}@{e['seed']}", "family": fid, "givens": e["givens"], "traces": e["traces"]} for e in d["seeds"]]
+        probs += [{"id": f"{fid}@θ{i}", "family": fid, "givens": e["givens"], "traces": e["traces"]}
+                  for i, e in enumerate(d["thetas"]) if "givens" in e]
+    occ = RC.contexts_of(probs)
+    missing = sorted(r for r in occ if r not in types)
+    if missing:
+        raise SystemExit(f"instances: the record selects no template for {', '.join(missing)}, which an instance's worked solution uses")
+    commits = RC.commits(occ, types, R, rec["families"])
     OUT.mkdir(exist_ok=True)
     for p in OUT.glob("*.json"):
         if p.stem not in out:
             p.unlink()
     for fid, d in out.items():
         (OUT / f"{fid}.json").write_text(json.dumps(d, separators=(",", ":"), ensure_ascii=False) + "\n")
+    COMMITS.write_text("{\n" + ",\n".join(f"{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, separators=(',', ':'), ensure_ascii=False)}"
+                                           for k, v in sorted(commits.items())) + "\n}\n")
     print(f"instances: {len(out)} families, {sum(len(d['seeds']) + len(d['thetas']) for d in out.values())} instances")
 
 
