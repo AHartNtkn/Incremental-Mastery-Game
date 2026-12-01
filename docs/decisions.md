@@ -4448,3 +4448,17 @@ Three tests reproduce the probes. They fail on round 12's helper and pass now. T
 **Governs:** procedure/resume.py
 
 **Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-12-01. Vitest suites turn the worker's event loop after every test
+
+**Who:** Claude (thread "Stop push gate timing out on game tests"), on the item-compiler thread's report of refused pushes
+
+**What.** The interfaces and game Vitest suites share one setup file, `interfaces/src/yield-between-tests.ts` (`test.setupFiles` in each package's `vite.config.ts`). After every test it waits one turn of the worker's event loop (`setImmediate`, the check phase, which comes after the poll phase that reads Vitest's RPC replies), so the worker reads the main process's reply to its progress report between tests. A single test that holds the worker for Vitest's 60 s RPC timeout by itself is failed by name, with the instruction to split it, since it has broken the worker's RPC whatever its own result.
+
+No test, limit or suite the push gate runs is removed, shortened or skipped, and the gate itself (`procedure/hooks/git_gate.py`) is unchanged.
+
+**Why.** Measured first (W1), at 7207860b. The item-compiler thread's last five pushes were refused four times by the push gate with Vitest's unhandled "[vitest-worker]: Timeout calling "onTaskUpdate"", never a failing test. Cause, read from Vitest 3.2.7 and reproduced: the worker sends a test's progress over birpc with a 60 s timeout (`DEFAULT_TIMEOUT`), and the reply is read only when its event loop turns; the runner moves from test to test on promise continuations alone, so a file of synchronous tests never turns it, and once the reply has waited 60 s the timer fires first. A scratch file of three synchronous 25 s tests, run alone, reproduces the error with all three passing (75 s, 1 error); with the setup file it passes with no error. `game/src/core/forecast.test.ts` holds three such tests (12–13 s each alone, 17–29 s under the gate's parallel suites), so on a loaded machine the file holds the loop past 60 s. On this machine the gate's suites passed both before (552 s) and after (583 s) the change, so the gate failure depends on load; the mechanism does not.
+
+The setup file turns the event loop where Vitest does not, which is the step that let the failure through (W5), instead of lengthening limits or running suites one at a time (which would only make the window rarer and the gate slower). W2: the turn between tests is a construction (the reply cannot go unread across a test boundary); the per-test refusal names the one case it cannot construct away. Residual (W9): a single test that holds the worker 60 s still also raises the RPC error beside its named failure; a third Vitest package, or a config that drops `setupFiles`, has no turn, and nothing refuses that; a gate refusal recorded against code before this change stays recorded against that code (`git_gate.py` remembers failed keys), which a new commit clears. Also measured: the gate's suites took 552–583 s here, not the 30 s recorded in "The push gate runs the test suites; there is no CI"; that is not changed here.
+
+**Governs:** interfaces/src/yield-between-tests.ts; interfaces/vite.config.ts; game/vite.config.ts
