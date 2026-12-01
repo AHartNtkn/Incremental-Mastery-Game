@@ -196,6 +196,28 @@
    "outputs": []
   },
   {
+   "id": "instances",
+   "governs": "docs/tools/item-compiler-and-gates.md §1 (G16 and G4's copy test need instances other than the bank problem); note 15 §7.16 rules 1-3 (worked solutions written by the taught methods, step-checked)",
+   "run": [
+    [
+     "python3",
+     "tools/instances.py"
+    ]
+   ],
+   "note": "Stored worked solutions of each kept family's other instances: seeds 1-90 of the family's draw and every parameter the record lists, read by the item compiler for givens(seed), givensAt(θ) and answersOf(seed).",
+   "inputs": [
+    "translation.json",
+    "productions.py",
+    "tools/catalog.py",
+    "tools/teacher.py",
+    "tools/certify.py",
+    "tools/instances.py"
+   ],
+   "outputs": [
+    "instances/*.json"
+   ]
+  },
+  {
    "id": "interfaces",
    "governs": "note 56 §4; note 15 §7.16 rules 4-6, §7.18 rules 7-10; docs/tools/item-compiler-and-gates.md",
    "run": [
@@ -213,6 +235,7 @@
    "note": "Every bank problem compiled by compileItem; refuses, writing nothing, if any does not compile. The kit (interfaces/src/kits/grade4/) is a chosen input written by the grade 4 thread.",
    "inputs": [
     "bank/*.json",
+    "instances/*.json",
     "translation.json",
     "domain/families.json",
     "productions.py",

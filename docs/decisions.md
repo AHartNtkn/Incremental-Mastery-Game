@@ -4121,3 +4121,15 @@ Note 68 §4 item 1's two halves are struck with a pointer to 110 4d. The decisio
 **Governs:** procedure/resume.py; procedure/verify.py --full
 
 **Licenses:** `procedure/resume.py`, `procedure/verify.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-12-01. Grade 4's instances stage stores worked solutions of other instances for the gates
+
+**Who:** Claude (grade 4 thread), on the item compiler thread's report of gates G4 and G16
+
+**What.** A grade 4 stage, instances (tools/instances.py), runs after the record and before interfaces. For each family the record keeps (not refused, not a written anchor) it writes instances/<family>.json: seeds 1-90 (G4's fresh seeds) drawn by the family's own draw seeded 'instance:<family>:<k>' at the grid arguments where the draw has an instance (a proof family's cell representatives), and one instance per parameter the record lists (a cell's recorded instance, or the first instance of the draw's support at the parameter; none, written 'instances: 0', where the draw has none). Each carries every admitted method's worked solution in the bank's format, written by the taught methods (teacher.Trace checks each step by its production) and checked by the family's checker, as tools/build.py and tools/certify.py do. The interfaces stage reads instances/*.json. Seed 0 stays the bank problem.
+
+**Why.** docs/tools/item-compiler-and-gates.md §1: G16 and G4's copy test need instances other than the bank problem, and only the subject's trace builder writes worked solutions. Every instance is already in the certified support Θ, and its worked solution is the one certify checks; storing it is a construction by the tools that produce the bank, so nothing is typed.
+
+**Governs:** content/grade4/procedure/pipeline.json (stage instances); content/grade4/procedure/tools/instances.py
+
+**Licenses:** `content/grade4/procedure/pipeline.json`
