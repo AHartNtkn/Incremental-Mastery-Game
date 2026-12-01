@@ -29,6 +29,7 @@
 // `at` (y up, in the frame of the points visible now, TRANSLATE.md §1), a segment between its named
 // points, a ray from its first point through its second to the frame's edge, a circle by centre and
 // a point on it. A carrier shows the subject's words for its value where the kit gives them (face).
+import "./ItemView.css";
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent, type ReactElement } from "react";
 import { bindingKey } from "../engine/bindings";
 import type { Session } from "../engine/session";

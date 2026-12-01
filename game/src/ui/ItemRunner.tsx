@@ -10,6 +10,7 @@ import { Session, type Catalog, type Mode } from "../../../interfaces/src/engine
 import { scriptOf } from "../../../interfaces/src/engine/annotate";
 import type { Item, LogEntry, Move, Verdict } from "../../../interfaces/src/engine/types";
 import { Widget } from "./widgets";
+import type { Instrument } from "../../../interfaces/src/render/ItemView";
 
 export type RunResult = { verdict: Verdict; log: LogEntry[] };
 
@@ -19,6 +20,7 @@ export function ItemRunner(props: {
   mode: Mode;
   seed: number;
   widget?: string;
+  instrument?: Instrument;
   show?: (s: any) => string;
   dev?: boolean;
   submitLabel?: string;
@@ -92,7 +94,7 @@ export function ItemRunner(props: {
         <p className="guide">{goal && <span className="goal">{goal}</span>}{goal && gv?.direction ? " " : ""}{gv?.direction}</p>
       )}
       {waiting && <div className="hint"><i><b style={{ width: `${100 * (1 - hintLeft / delay)}%` }} /></i>Hint in {Math.ceil(hintLeft / 1000)}s</div>}
-      <Widget session={session} commit={commit} disabled={!!session.submitted || guideDone} show={props.show} directed={directed} widget={props.widget} />
+      <Widget session={session} commit={commit} disabled={!!session.submitted || guideDone} show={props.show} directed={directed} widget={props.widget} instrument={props.instrument} />
       {msg && <p className="say">{msg.text}</p>}
       <div className="actions">
         {session.canUndo() && <button className="ghost" aria-label="Undo" title="Undo" onClick={() => { session.undo(); setMsg(null); refresh(); }}>↶</button>}

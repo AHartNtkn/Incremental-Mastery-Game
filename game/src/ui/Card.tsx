@@ -51,6 +51,8 @@ export function Card(props: {
     kind === "build" && lesson && scriptOf(lesson.item, seeds.walk).length ? "walk" : kind === "build" && lesson ? "try" : "count");
   const stages: Stage[] = kind === "build" ? ["walk", "try", "count"] : ["count"];
   const widget = (id: string) => pkg.dag.items?.[id]?.widget ?? pkg.dag.items?.[id]?.format;
+  // a compiled item is drawn by the interfaces' renderer; a placeholder keeps the generic view
+  const instrument = (id: string) => (pkg.items[id] ? pkg.instrument : undefined);
   const show = (id: string) => (s: any) => pkg.show?.(id, s) ?? (resolveItem(pkg, id)?.item as { show?: (s: any) => string })?.show?.(s) ?? "";
 
   const scoredDone = (r: RunResult) => {
@@ -98,13 +100,13 @@ export function Card(props: {
         </header>
         {caption && <p className="stage">{caption}</p>}
         {stage === "walk" && lesson && (
-          <ItemRunner key="walk" catalog={lesson.catalog} item={lesson.item} mode="guide" seed={seeds.walk} widget={widget(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={() => setStage("try")} />
+          <ItemRunner key="walk" catalog={lesson.catalog} item={lesson.item} mode="guide" seed={seeds.walk} widget={widget(lesson.item.id)} instrument={instrument(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={() => setStage("try")} />
         )}
         {stage === "try" && lesson && (
-          <ItemRunner key="try" catalog={lesson.catalog} item={lesson.item} mode="lesson" seed={seeds.try} widget={widget(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={() => setStage("count")} />
+          <ItemRunner key="try" catalog={lesson.catalog} item={lesson.item} mode="lesson" seed={seeds.try} widget={widget(lesson.item.id)} instrument={instrument(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={() => setStage("count")} />
         )}
         {stage === "count" && scored && (
-          <ItemRunner key={`count${scoredSeeds.length}`} catalog={scored.catalog} item={scored.item} mode="test" seed={countSeed} widget={widget(scored.item.id)} show={show(scored.item.id)} dev={props.dev} onDone={scoredDone} />
+          <ItemRunner key={`count${scoredSeeds.length}`} catalog={scored.catalog} item={scored.item} mode="test" seed={countSeed} widget={widget(scored.item.id)} instrument={instrument(scored.item.id)} show={show(scored.item.id)} dev={props.dev} onDone={scoredDone} />
         )}
         {stage === "missed" && (
           <>
@@ -116,7 +118,7 @@ export function Card(props: {
           </>
         )}
         {stage === "show" && scored && (
-          <ItemRunner key="show" catalog={scored.catalog} item={scored.item} mode="guide" seed={countSeed} widget={widget(scored.item.id)} show={show(scored.item.id)} dev={props.dev} submitLabel="Close" onDone={props.onClose} />
+          <ItemRunner key="show" catalog={scored.catalog} item={scored.item} mode="guide" seed={countSeed} widget={widget(scored.item.id)} instrument={instrument(scored.item.id)} show={show(scored.item.id)} dev={props.dev} submitLabel="Close" onDone={props.onClose} />
         )}
       </section>
     </div>

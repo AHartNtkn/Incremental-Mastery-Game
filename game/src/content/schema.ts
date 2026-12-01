@@ -6,6 +6,7 @@
 import type { Catalog } from "../../../interfaces/src/engine/session";
 import type { Item } from "../../../interfaces/src/engine/types";
 import type { CoinSchedule } from "../core/coin-schedule";
+import type { Instrument } from "../../../interfaces/src/render/ItemView";
 import { STUB_LESSON_MIN, STUB_MIN_PER_UNIT, STUB_REVIEW_MIN } from "../core/constants.generated";
 
 export type UnitDecl = { title: string; role?: string };
@@ -94,6 +95,9 @@ export type ContentPackage = {
   schedule?: CoinSchedule;
   /** The subject's town (game/content/<subject>/town/), if any of it is authored. */
   town?: TownFiles;
+  /** The subject's compiled instrument (its pick and drop laws, boards, fields): compiled items are drawn with
+   *  the interfaces' own renderer, ItemView, when it is present. */
+  instrument?: Instrument;
   /** Plain-text rendering of an item's state, for the generic view. */
   show?: (itemId: string, s: any) => string;
   /** Placeholder items for DAG items whose module hasn't landed (content/fallback.ts). */

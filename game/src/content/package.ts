@@ -11,13 +11,13 @@ import { townOf } from "./town";
 import { monumentNeeds } from "./monuments";
 import { normalize } from "./schema";
 
-export type ItemModule = { CATALOG?: ContentPackage["catalog"]; ITEMS?: ContentPackage["items"]; show?: ContentPackage["show"] };
+export type ItemModule = { CATALOG?: ContentPackage["catalog"]; ITEMS?: ContentPackage["items"]; show?: ContentPackage["show"]; INSTRUMENT?: ContentPackage["instrument"] };
 
 export function assemble(subject: string, dag: DagFile, mod: ItemModule, town?: TownFiles, schedule?: CoinSchedule & { subject?: string }, label?: string): { pkg: ContentPackage; notes: string[] } {
   const items = mod.ITEMS ?? {};
   const fallback = fallbackItems(dag, (id) => !!items[id]);
   const pkg: ContentPackage = {
-    dag, catalog: mod.CATALOG ?? fallback.catalog, items, show: mod.show, fallback,
+    dag, catalog: mod.CATALOG ?? fallback.catalog, items, show: mod.show, instrument: mod.INSTRUMENT, fallback,
     // A schedule built for another DAG's subject is not this one's (game review 19 F2: never computed at load).
     schedule: schedule && schedule.subject === dag.subject ? schedule : undefined,
     town,

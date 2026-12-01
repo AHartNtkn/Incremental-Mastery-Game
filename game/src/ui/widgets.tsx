@@ -7,6 +7,7 @@ import { DraggableRenderer, inOrder, param, translate, type Draggable } from "dr
 import { useMemo, useState } from "react";
 import type { Move } from "../../../interfaces/src/engine/types";
 import type { Session } from "../../../interfaces/src/engine/session";
+import { ItemView, type Instrument } from "../../../interfaces/src/render/ItemView";
 
 export type WidgetProps = {
   session: Session<any>;
@@ -119,7 +120,9 @@ function GenericWidget({ session, commit, disabled, show, directed }: WidgetProp
 
 const WIDGETS: Record<string, (p: WidgetProps) => React.JSX.Element> = { number: NumberWidget, text: NumberWidget, rect: RectWidget };
 
-export function Widget(p: WidgetProps & { widget?: string }) {
+export function Widget(p: WidgetProps & { widget?: string; instrument?: Instrument }) {
+  // a compiled item draws with the interfaces' own renderer (drag and drop on its layout)
+  if (p.instrument) return <ItemView session={p.session} instrument={p.instrument} commit={p.commit} disabled={p.disabled} />;
   // The state's own widget tag wins (a placeholder item declares "text" whatever the DAG's format).
   const st = p.session.state as { widget?: string; g?: unknown; v?: unknown };
   const W = WIDGETS[st?.widget ?? ""] || (p.widget && WIDGETS[p.widget]) || GenericWidget;
