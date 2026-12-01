@@ -42,53 +42,29 @@ export function researchBar(g: GameState, last: number, day: number): { fill: nu
 
 /**
  * Where the inspiration coming in is going: each task's share comes in at total / ripenDays until it
- * is used up, and everything stops when store + ripe reaches the cap
- * (core/economy.ts ripen). Exact for the tasks credited so far.
+ * is used up (core/economy.ts ripen). Exact for the tasks credited so far. `left` is when the last
+ * of it is in, `end` what the town then holds.
  */
-export function inflowForecast(p: Purse, cap: number): { left: number; end: number; full: boolean } {
-  let held = p.store + p.ripe;
-  if (held >= cap - 1e-6) return { left: 0, end: held, full: true };
-  const fields = p.fields.filter((b) => b.left > 1e-9).map((b) => ({ rate: b.total / TUNING.ripenDays, left: b.left }));
-  let t = 0;
-  while (fields.length) {
-    const flow = fields.reduce((a, b) => a + b.rate, 0);
-    const next = Math.min(...fields.map((b) => b.left / b.rate));
-    const room = cap - held;
-    if (flow * next >= room) return { left: (t + room / flow) * DAY_MS, end: cap, full: true };
-    held += flow * next;
-    t += next;
-    for (const b of fields) b.left -= b.rate * next;
-    for (let i = fields.length - 1; i >= 0; i--) if (fields[i].left <= 1e-9) fields.splice(i, 1);
-  }
-  return { left: t * DAY_MS, end: held, full: false };
+export function inflowForecast(p: Purse): { left: number; end: number } {
+  const fields = p.fields.filter((b) => b.left > 1e-9);
+  const left = fields.reduce((a, b) => Math.max(a, (b.left / b.total) * TUNING.ripenDays), 0);
+  return { left: left * DAY_MS, end: p.store + p.ripe + fields.reduce((a, b) => a + b.left, 0) };
 }
 
 /** Milliseconds until the inspiration that has come in covers `need` more (Infinity if what is coming in won't). */
-export function untilRipe(p: Purse, cap: number, need: number): number {
-  const ripe = p.ripe;
-  if (ripe >= need) return 0;
-  const f = inflowForecast(p, cap);
+export function untilRipe(p: Purse, need: number): number {
+  if (p.ripe >= need) return 0;
+  const f = inflowForecast(p);
   if (f.end - p.store < need - 1e-6) return Infinity;
   // bisection on the exact forecast: the ripe pile grows monotonically
   let lo = 0, hi = f.left;
   for (let k = 0; k < 40; k++) {
     const mid = (lo + hi) / 2;
-    const held = ripeAfter(p, cap, mid);
-    if (held - p.store >= need) hi = mid; else lo = mid;
+    if (ripeAfter(p, mid) >= need) hi = mid; else lo = mid;
   }
   return hi;
 }
 
-function ripeAfter(p: Purse, cap: number, ms: number): number {
-  let held = p.store + p.ripe, t = ms / DAY_MS;
-  const fields = p.fields.filter((b) => b.left > 1e-9).map((b) => ({ rate: b.total / TUNING.ripenDays, left: b.left }));
-  while (fields.length && t > 0 && held < cap) {
-    const flow = fields.reduce((a, b) => a + b.rate, 0);
-    const step = Math.min(t, ...fields.map((b) => b.left / b.rate));
-    held = Math.min(cap, held + flow * step);
-    t -= step;
-    for (const b of fields) b.left -= b.rate * step;
-    for (let i = fields.length - 1; i >= 0; i--) if (fields[i].left <= 1e-9) fields.splice(i, 1);
-  }
-  return held;
-}
+/** The ripe pile `ms` from now: each field still coming in adds total / ripenDays a day until used up. */
+const ripeAfter = (p: Purse, ms: number) =>
+  p.ripe + p.fields.reduce((a, b) => a + Math.min(b.left, (b.total / TUNING.ripenDays) * (ms / DAY_MS)), 0);

@@ -329,9 +329,6 @@ def derive(v, kind):
     period = rotate_certificate(certificate("49-course-bounds"), v["ROTATE_INCIDENCE_BOUND"])
     put("ROTATE_CERTIFIED_PERIOD", Fraction(period), "note 49 rotation bound: the longest review interval the certificate covers (docs/theory/certificates/runs/49-course-bounds.out)", ["ROTATE_INCIDENCE_BOUND"])
     put("ROTATE_INCIDENCE_SCALE", 1 / v["ROTATE_INCIDENCE_BOUND"], "note 49 rotation bound: 1 / the per-incidence bound", ["ROTATE_INCIDENCE_BOUND"])
-    store = v["TUNING.storeBuildings"]
-    put("TUNING.freedShare", 2 - store, "theory/13: a full storehouse plus the freed share covers exactly a second building", ["TUNING.storeBuildings"])
-    put("TUNING.startBuildings", store, "a new town starts with a full storehouse", ["TUNING.storeBuildings"])
     rules = {"PREFIX_FRAME_COST": "price per capped frame (node-days), upper bound",
              "PREFIX_MEAN_FRAMES": "mean number of frames, upper bound",
              "PREFIX_V_FLOOR": "initial potential from the floor, upper bound",

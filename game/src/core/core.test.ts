@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { INSPIRATION_RATE_SCALE, collect, capacity, priceAt, rateOf, ripen, TUNING } from "./economy";
+import { INSPIRATION_RATE_SCALE, collect, priceAt, rateOf, ripen, TUNING, unripe } from "./economy";
 import { recall, S0, S_MAX, sLapse, sSuccess, TARGET } from "./memory";
 import { Model, SimState, frontier, planDay } from "./planner";
 import { DAY_MS, advance, buy, finishLesson, finishReview, latticeDay, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs, pendingReviews, studyMore, type GameState } from "./game";
@@ -18,19 +18,17 @@ describe("memory", () => {
 
 describe("inspiration coming in", () => {
   it("ripens over the window and never beyond what was funded", () => {
-    const p = ripen({ store: 0, ripe: 0, fields: [{ total: 100, left: 100, start: 0 }] }, 0, 0.5, 1000);
+    const p = ripen({ store: 0, ripe: 0, fields: [{ total: 100, left: 100, start: 0 }] }, 0, 0.5);
     expect(p.ripe).toBeCloseTo(50);
-    const q = ripen(p, 0.5, 30, 1000);
+    const q = ripen(p, 0.5, 30);
     expect(q.ripe).toBeCloseTo(100);
     expect(collect(q).store).toBeCloseTo(100);
     expect(q.fields).toHaveLength(0);
   });
-  it("pauses while the storehouse is full and loses nothing", () => {
-    const p = ripen({ store: 0, ripe: 0, fields: [{ total: 100, left: 100, start: 0 }] }, 0, 5, 40);
-    expect(p.ripe).toBeCloseTo(40);
-    expect(p.fields[0].left).toBeCloseTo(60);
-    const q = ripen({ ...p, ripe: 0 }, 5, 10, 1000);
-    expect(q.ripe).toBeCloseTo(60);
+  it("has no capacity: a large harvest all comes in over the window", () => {
+    const p = ripen({ store: 500, ripe: 0, fields: [{ total: 1000, left: 1000, start: 0 }] }, 0, 30);
+    expect(p.ripe).toBeCloseTo(1000);
+    expect(p.fields).toHaveLength(0);
   });
 });
 
@@ -95,7 +93,8 @@ describe("a few days of play", () => {
   it("runs the loop: buy, build, collect, review", () => {
     let g: GameState = newGame("stub", meanLessonMin(nodes));
     g = advance(g, nodes, model);
-    expect(g.purse.store).toBeCloseTo(TUNING.startBuildings * priceAt(INSPIRATION_RATE_SCALE, meanLessonMin(nodes)));
+    const start = TUNING.startBuildings * priceAt(INSPIRATION_RATE_SCALE, meanLessonMin(nodes));
+    expect(g.purse.store).toBeCloseTo(start);
     let built = 0, reviews = 0;
     for (let day = 0; day < 30; day++) {
       for (let k = 0; k < 6; k++) {
@@ -121,7 +120,9 @@ describe("a few days of play", () => {
       }
       g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
       g = { ...g, purse: collect(g.purse) };
-      expect(g.purse.store).toBeLessThanOrEqual(capacity(g.day!.price) + TUNING.freedShare * g.day!.price + 1e-6);
+      // the capped harvest: what the town holds and has coming never exceeds the start plus what study and building funded
+      const funded = g.events.reduce((a, e) => a + (e.earned ?? 0), 0);
+      expect(g.purse.store + g.purse.ripe + unripe(g.purse)).toBeLessThanOrEqual(start + funded + 1e-6);
     }
     expect(built).toBe(nodes.length);
     expect(reviews).toBeGreaterThan(0);

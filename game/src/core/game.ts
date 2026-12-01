@@ -2,7 +2,7 @@
 // so the state saves as JSON and the rules can be tested without a browser.
 
 import { S0, S_MAX, observe, unitRecall, type Memory } from "./memory";
-import { capacity, collect, priceAt, rateOf, ripen, TUNING, type Purse } from "./economy";
+import { collect, priceAt, rateOf, ripen, TUNING, type Purse } from "./economy";
 import { Model, SimState, frontier, nextReviewDays, offerNodes, planDay } from "./planner";
 import { chooseReviewTree, minutePrice, type ReviewTree } from "./review";
 import { courseSchedule } from "./course-schedule";
@@ -114,8 +114,7 @@ export function assumedBudget(g: GameState, today: string): number {
 /** Bring the state up to the current time: ripen the fields and, on a new day, post prices and plan. */
 export function advance(g: GameState, nodes: Node[], model: Model): GameState {
   const t = nowDays(g);
-  const price = g.day?.price ?? priceAt(rateOf(g.mem), meanLessonMin(nodes));
-  g = { ...g, purse: ripen(g.purse, g.tick, t, capacity(price)), tick: t, coins: accrue(g.coins, g.mem, nodes, nowLattice(g)) };
+  g = { ...g, purse: ripen(g.purse, g.tick, t), tick: t, coins: accrue(g.coins, g.mem, nodes, nowLattice(g)) };
   const key = dayKey(nowMs(g));
   if (g.day?.key !== key) g = startDay(g, nodes, model, key);
   return g;

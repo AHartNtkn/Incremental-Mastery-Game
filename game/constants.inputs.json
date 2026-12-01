@@ -229,11 +229,18 @@
    "why": "The study time the planner assumes for a new player, minutes per day (blocker 3; game/README.md 'How it plays': 15 minutes at first)."
   },
   {
-   "name": "TUNING.storeBuildings",
+   "name": "TUNING.startBuildings",
    "value": "48/25",
    "readme_choice": 3,
    "source": "game/README.md",
-   "why": "Storehouse capacity in buildings' worth at the posted price, just under two (prototype-blockers 'tune in the prototype')."
+   "why": "The inspiration a new town starts with, in buildings' worth at the posted price: enough for the first lessons before any study has ripened. It was the storehouse capacity, which is withdrawn (decision 2026-12-01 'The storehouse has no capacity'); the value is kept as a stopgap."
+  },
+  {
+   "name": "TUNING.freedShare",
+   "value": "2/25",
+   "readme_choice": 3,
+   "source": "docs/decisions.md",
+   "why": "Share of a building's price freed when its first lesson is attempted, a reward ('on the order of 5-10% of the price, to be tuned in a prototype'). Its old derivation, 2 - storeBuildings, went with the storehouse capacity."
   },
   {
    "name": "STUB_LESSON_MIN",

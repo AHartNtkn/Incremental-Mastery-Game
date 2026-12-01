@@ -108,6 +108,10 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 
 ## 2026-11-24: Finishing a construction frees resources for the next
 
+> **Superseded in part (2026-12-01, "The storehouse has no capacity"):** the storehouse holds no
+> fixed amount any more, and the freed share is no longer derived from it. The freed share itself,
+> as a reward when a construction finishes, stands.
+
 - The harvest storehouse holds a little less than two buildings' worth at
   current prices. When a building's first lesson is done, the resources tied
   up in its construction are **freed**, a small amount (on the order of
@@ -4765,3 +4769,13 @@ Academy's second-failure reviews).
 **Supersedes:** the tries part of 2026-12-01 "No limits on tries or undo
 inside a lesson or walkthrough", and "A failed lesson can be retried at
 once" in "No cap on the lessons a player takes".
+
+## 2026-12-01: The storehouse has no capacity
+
+**Who.** Claude (thread "Fix coin pacing for short lessons"), on the coordinator's relay of the limits audit and Anthony's rule of 2026-12-01 18:41 UTC ("The student should be allowed to do as many lessons as they want per day").
+
+**What.** The town's inspiration store has no capacity: what study credits comes in over the ripening window in full and nothing pauses it (game/src/core/economy.ts ripen). TUNING.storeBuildings is gone. TUNING.startBuildings (1.92) and TUNING.freedShare (0.08) keep their values as their own provisional inputs (game/README.md choice 3); neither is derived from a capacity any more.
+
+**Why.** The capacity 1.92 prices and the freed share 2 − 1.92 were note 13's two-slot construction (decision 2026-11-24 "Finishing a construction frees resources for the next"): with at most L̄ = 2 lessons a session, a store just under two prices plus the freed share funds exactly a second lesson and never a third (zero blocking and zero abundance). With no cap on lessons, a third lesson is not a defect, so abundance has no cost, while any finite capacity blocks a player who studies more than it holds: at 1.92 a player who returns daily could build about two buildings a visit whatever they had studied. Removing it is the only setting that blocks nothing the study funded. Anthony's capped harvest is the other cap, and it stays: inspiration comes only from study, so waiting never brings more than the study funded (decision 2026-11-24 "Income is a capped harvest funded by study"), with or without a store limit. On the stub, the reference member was held by the price at return 1 only because of the capacity; it now builds at returns 0–6.
+
+**Supersedes.** In 2026-11-24 "Finishing a construction frees resources for the next", the storehouse "holds a little less than two buildings' worth" and the freed share's derivation from it; game/README.md choices 3 and 4's capacity and pausing.

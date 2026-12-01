@@ -145,7 +145,7 @@ export const PREFIX_V_FLOOR = 9.774253254717213;
 export const PREFIX_V_LESSON = 1.7629188051228863;
 
 export const TUNING = {
-  /** provisional: PROVISIONAL (derived from provisional TUNING.storeBuildings). theory/13: a full storehouse plus the freed share covers exactly a second building. From TUNING.storeBuildings. */
+  /** provisional: PROVISIONAL (game/README.md choice 3). Share of a building's price freed when its first lesson is attempted, a reward ('on the order of 5-10% of the price, to be tuned in a prototype'). Its old derivation, 2 - storeBuildings, went with the storehouse capacity. Source: docs/decisions.md. */
   freedShare: 0.08,
   /** provisional: PROVISIONAL (game/README.md choice 3). Price = one mean standard lesson's minutes times the rate at day start. Source: game/README.md. */
   priceLessons: 1,
@@ -153,11 +153,9 @@ export const TUNING = {
   ripenDays: 1,
   /** provisional: PROVISIONAL (game/README.md choice 5). The study time the planner assumes for a new player, minutes per day (blocker 3; game/README.md 'How it plays': 15 minutes at first). Source: docs/prototype-blockers.md. */
   standardDayMin: 15,
-  /** provisional: PROVISIONAL (derived from provisional TUNING.storeBuildings). a new town starts with a full storehouse. From TUNING.storeBuildings. */
+  /** provisional: PROVISIONAL (game/README.md choice 3). The inspiration a new town starts with, in buildings' worth at the posted price: enough for the first lessons before any study has ripened. It was the storehouse capacity, which is withdrawn (decision 2026-12-01 'The storehouse has no capacity'); the value is kept as a stopgap. Source: game/README.md. */
   startBuildings: 1.92,
-  /** provisional: PROVISIONAL (game/README.md choice 3). Storehouse capacity in buildings' worth at the posted price, just under two (prototype-blockers 'tune in the prototype'). Source: game/README.md. */
-  storeBuildings: 1.92,
 } as const;
 
 /** Every constant marked provisional above. */
-export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "DELTA", "FIRST_DATES", "INSPIRATION_RATE_SCALE", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "MAX_LEAVES", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.freedShare", "TUNING.priceLessons", "TUNING.ripenDays", "TUNING.standardDayMin", "TUNING.startBuildings", "TUNING.storeBuildings"] as const;
+export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "DELTA", "FIRST_DATES", "INSPIRATION_RATE_SCALE", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "MAX_LEAVES", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.freedShare", "TUNING.priceLessons", "TUNING.ripenDays", "TUNING.standardDayMin", "TUNING.startBuildings"] as const;

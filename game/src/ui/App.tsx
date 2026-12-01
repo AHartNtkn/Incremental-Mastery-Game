@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { ContentPackage } from "../content/schema";
 import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
-import { capacity, collect, ripeningPerDay } from "../core/economy";
+import { collect, ripeningPerDay } from "../core/economy";
 import {
   DAY_MS, advance, buildReward, latticeDay, buy, buyCoins, canAfford, finishLesson, finishReview, lessonChoices, meanLessonMin, newGame, nowMs,
   pendingReviews, studyMore, researchForecast, reviewReward, type GameState,
@@ -80,15 +80,14 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   };
 
   const price = g.day?.price ?? 0;
-  const cap = capacity(price);
   const reviews = pendingReviews(g);
   const choices = lessonChoices(g, nodes, model);
   const built = nodes.filter((n) => g.sites[n.id] === "built");
   const builtOn = builtDays(g.events);
   const allBuilt = built.length === nodes.length;
   const ripe = g.purse.ripe;
-  const forecast = inflowForecast(g.purse, cap);
-  const perHour = ripeningPerDay(g.purse, cap) / 24;
+  const forecast = inflowForecast(g.purse);
+  const perHour = ripeningPerDay(g.purse) / 24;
   const day = dayBar(g);
   // When each building's research next comes (core/game.ts researchForecast): replayed one
   // day per slice whenever the state the planner reads changes; the last answer stays up meanwhile.
@@ -144,7 +143,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     const n = byId.get(id)!;
     if (g.sites[id] === "built") return setOpen({ id, kind: "research", first: false });
     if (!canAfford(g, n)) {
-      const wait = untilRipe(g.purse, cap, price - g.purse.store);
+      const wait = untilRipe(g.purse, price - g.purse.store);
       return setNote({
         title: n.title,
         text: wait === 0 ? "Collect the inspiration that has come in to pay for it."
@@ -201,12 +200,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           )}
         </div>
         <div className="meter" title="Inspiration">
-          <b style={{ width: `${Math.min(100, (100 * forecast.end) / Math.max(cap, 1))}%` }} />
-          <i style={{ width: `${Math.min(100, (100 * (g.purse.store + ripe)) / Math.max(cap, 1))}%` }} />
+          <b style={{ width: "100%" }} />
+          <i style={{ width: `${Math.min(100, (100 * (g.purse.store + ripe)) / Math.max(forecast.end, 1))}%` }} />
         </div>
         <div className="rate">
-          {forecast.full && forecast.left === 0 ? "Full. Building makes room."
-            : forecast.left > 0 ? `${ICON.incoming} +${inspiration(Math.max(1, perHour))} an hour, ${forecast.full ? `full in ${countdown(forecast.left)}` : `stops at ${inspiration(forecast.end)} in ${countdown(forecast.left)}`}`
+          {forecast.left > 0 ? `${ICON.incoming} +${inspiration(Math.max(1, perHour))} an hour, all in (${inspiration(forecast.end)}) in ${countdown(forecast.left)}`
             : "Nothing coming in. Building and research inspire more."}
         </div>
         <div className="daybar" title="A new day brings the day's new plots and research">
