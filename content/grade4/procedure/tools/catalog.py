@@ -19,7 +19,7 @@ on it; a protractor reading is the pair [inner scale, outer scale] where
 the ray crosses. A story is a list of sentences, each with its text and
 the situation it describes; recognising what a sentence asks for is a
 step of the trace. Revised after the first trace review
-(content/grade4/reviews/trace-review-1.md).
+(the first trace review).
 """
 import inspect
 import json

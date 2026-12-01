@@ -78,7 +78,7 @@ reference; nothing here is a rule beyond this subject.
     reviewer should test against "a learner does it in one step" (§7.3):
     `card.greatest`/`card.least` (choosing a card for a place under
     rounding bounds), `name.read` (reading the name of a number up to 999),
-    `rnd.up`/`rnd.down`, `dec.hundredths`, `unit.factor`, `pv.combine`.~~ Reviewed in [trace review 1](reviews/trace-review-1.md): the card
+    `rnd.up`/`rnd.down`, `dec.hundredths`, `unit.factor`, `pv.combine`.~~ Reviewed in trace review 1: the card
     choices, `rnd.up`, `dec.hundredths` and `pv.combine` were too coarse and
     are replaced; `name.read` stands (one step for a name up to 999, inner
     zeros included: reading "eight hundred one" as 801 is the recall the
@@ -143,7 +143,7 @@ reference; nothing here is a rule beyond this subject.
 ## Trace rework after review 2 (P step 2)
 
 The findings and their dispositions are in
-[reviews/trace-review-2.md](reviews/trace-review-2.md). The rules adopted:
+reviews/trace-review-2.md. The rules adopted:
 
 26. **The answer step.** When the answer is the one value the last step
     produced, that step's output place is the answer place and no
@@ -251,7 +251,7 @@ The findings and their dispositions are in
 
 ## Trace rework after review 3 (P step 2)
 
-Review 3 ([reviews/trace-review-3.md](reviews/trace-review-3.md)) found
+Review 3 (reviews/trace-review-3.md) found
 that the bank does not pass. These rules answer it.
 
 38. **Stories** (replaces item 27). Reading a clause is one recognition,
@@ -314,7 +314,7 @@ that the bank does not pass. These rules answer it.
 
 ## Trace rework after review 4 (P step 2)
 
-Review 4 ([reviews/trace-review-4.md](reviews/trace-review-4.md)) found
+Review 4 (reviews/trace-review-4.md) found
 that the bank does not pass. These rules answer it.
 
 45. **Story recognitions keyed by situation** (amends item 38). Each
@@ -363,7 +363,7 @@ that the bank does not pass. These rules answer it.
 
 ## Trace rework after review 5 (P step 2)
 
-Review 5 ([reviews/trace-review-5.md](reviews/trace-review-5.md)) found
+Review 5 (reviews/trace-review-5.md) found
 one severe and three medium findings.
 
 50. **Choices of route are always steps** (amends item 39). A different
@@ -397,7 +397,7 @@ one severe and three medium findings.
 
 ## Trace rework after review 6 (P step 2)
 
-Review 6 ([reviews/trace-review-6.md](reviews/trace-review-6.md)) found no
+Review 6 (reviews/trace-review-6.md) found no
 severe findings and three medium ones.
 
 52. **More second methods** (§7.16 rule 11). A whole less several known
@@ -426,7 +426,7 @@ severe findings and three medium ones.
 
 ## Trace rework after review 7 (P step 2)
 
-Review 7 ([reviews/trace-review-7.md](reviews/trace-review-7.md)) found
+Review 7 (reviews/trace-review-7.md) found
 one severe and one medium finding.
 
 54. **Every choice of method is a step, in every family** (extends item
@@ -448,7 +448,7 @@ one severe and one medium finding.
 
 ## Trace rework after review 8 (P step 2)
 
-Review 8 ([reviews/trace-review-8.md](reviews/trace-review-8.md)) found
+Review 8 (reviews/trace-review-8.md) found
 two medium findings and five low ones.
 
 56. **Word problems and pictures are read, never given as bare numbers**
@@ -486,7 +486,7 @@ two medium findings and five low ones.
 
 ## Trace rework after review 9 (P step 2)
 
-Review 9 ([reviews/trace-review-9.md](reviews/trace-review-9.md)) found
+Review 9 (reviews/trace-review-9.md) found
 one severe and five medium findings. Three New York items were checked
 against the released test (nysedregents.org, 2024–2026 grade 4 released
 items); only the facts used are recorded here.
@@ -543,7 +543,7 @@ items); only the facts used are recorded here.
 
 ## Trace rework after review 10 (P step 2)
 
-Review 10 ([reviews/trace-review-10.md](reviews/trace-review-10.md)) found
+Review 10 (reviews/trace-review-10.md) found
 three severe and three medium findings.
 
 62. **Equations, all of them** (extends item 58). An item that asks for an
@@ -583,7 +583,7 @@ three severe and three medium findings.
 
 ## Trace rework after review 11 (P step 2)
 
-Review 11 ([reviews/trace-review-11.md](reviews/trace-review-11.md)) found
+Review 11 (reviews/trace-review-11.md) found
 two severe and four medium findings.
 
 64. **A fraction is read as parts of a unit fraction, and a count of parts
@@ -617,7 +617,7 @@ two severe and four medium findings.
 
 ## Trace rework after review 12 (P step 2)
 
-Review: [`reviews/trace-review-12.md`](reviews/trace-review-12.md).
+Review: `reviews/trace-review-12.md`.
 
 66. **Every comparison route a learner can take is traced or refused**
     (§7.16 rule 11; withdraws the item 65 reason). Comparing two
@@ -678,7 +678,7 @@ Review: [`reviews/trace-review-12.md`](reviews/trace-review-12.md).
 
 ## Trace rework after review 13 (P step 2)
 
-Review: [`reviews/trace-review-13.md`](reviews/trace-review-13.md).
+Review: `reviews/trace-review-13.md`.
 
 70. **Taught routes added, one key per recognition** (review 13 S-1, M-3,
     M-4). *Common numerators*: 4.NF.2 says "creating common denominators
@@ -735,7 +735,7 @@ Review: [`reviews/trace-review-13.md`](reviews/trace-review-13.md).
 
 ## Trace rework after review 14 (P step 2)
 
-Review: [`reviews/trace-review-14.md`](reviews/trace-review-14.md).
+Review: `reviews/trace-review-14.md`.
 
 73. **Smaller rules from review 14.** *A missing factor within the facts*
     is found by dividing or by recalling the times fact wherever it
@@ -760,7 +760,7 @@ Review: [`reviews/trace-review-14.md`](reviews/trace-review-14.md).
 
 ## Trace rework after review 15 (P step 2)
 
-Review: [`reviews/trace-review-15.md`](reviews/trace-review-15.md).
+Review: `reviews/trace-review-15.md`.
 
 74. **Rules from review 15.** *Every route of `other_rectangle` is traced at
     every instance* (S-1): choosing a side and dividing always applies,
@@ -791,7 +791,7 @@ Review: [`reviews/trace-review-15.md`](reviews/trace-review-15.md).
 
 ## Trace rework after review 16 (P step 2)
 
-Review: [`reviews/trace-review-16.md`](reviews/trace-review-16.md).
+Review: `reviews/trace-review-16.md`.
 
 75. **Rules from review 16.** *No recall choice before ÷ 1 or a number by
     itself* (M-1): the bound of a recalled missing factor (`_missing_mul`)
@@ -822,7 +822,7 @@ Review: [`reviews/trace-review-16.md`](reviews/trace-review-16.md).
 
 ## Trace rework after review 17 (P step 2)
 
-Review: [`reviews/trace-review-17.md`](reviews/trace-review-17.md).
+Review: `reviews/trace-review-17.md`.
 
 76. **Rules from review 17.** *Tenths as hundredths* (item 75) is one
     helper wherever a count of tenths is written as hundredths
@@ -856,7 +856,7 @@ Review: [`reviews/trace-review-17.md`](reviews/trace-review-17.md).
 
 ## Trace rework after review 18 (P step 2)
 
-Review: [`reviews/trace-review-18.md`](reviews/trace-review-18.md).
+Review: `reviews/trace-review-18.md`.
 
 77. **Rules from review 18.** *A missing part found within the facts poses
     subtract-or-recall wherever it is found* (M-2; withdraws the item 76
@@ -889,7 +889,7 @@ Review: [`reviews/trace-review-18.md`](reviews/trace-review-18.md).
 
 ## Trace rework after review 19 (P step 2)
 
-Review: [`reviews/trace-review-19.md`](reviews/trace-review-19.md).
+Review: `reviews/trace-review-19.md`.
 
 78. **Rules from review 19.** *Hundredths as tenths has its own key*
     (S-1): "ten hundredths make a tenth" is `pv.tenths_of`, the reverse
@@ -917,7 +917,7 @@ Review: [`reviews/trace-review-19.md`](reviews/trace-review-19.md).
 
 ## Trace rework after review 20 (P step 2)
 
-Review: [`reviews/trace-review-20.md`](reviews/trace-review-20.md).
+Review: `reviews/trace-review-20.md`.
 
 79. **Rules from review 20.** *A rectangle found to be a square is its own
     recognition* (S-1): `geo.is_square` takes the length and width and,
@@ -934,7 +934,7 @@ Review: [`reviews/trace-review-20.md`](reviews/trace-review-20.md).
 
 ## Trace rework after review 21 (P step 2)
 
-Review: [`reviews/trace-review-21.md`](reviews/trace-review-21.md). The
+Review: `reviews/trace-review-21.md`. The
 review passed the bank; its Low findings were fixed before Split.
 
 80. **Rules from review 21.** *A decimal already written in the unit it
@@ -1069,7 +1069,7 @@ recorded.
 
 ## Translation rework after review 22 (P step 4)
 
-Review: [`reviews/trace-review-22.md`](reviews/trace-review-22.md). It
+Review: `reviews/trace-review-22.md`. It
 failed the translation. Each finding was fixed at its cause.
 
 84. **Response to review 22.**
@@ -1142,7 +1142,7 @@ failed the translation. Each finding was fixed at its cause.
 
 ## Translation rework after review 23 (P step 4)
 
-Review: [`reviews/trace-review-23.md`](reviews/trace-review-23.md). It
+Review: `reviews/trace-review-23.md`. It
 failed the translation on two high findings and two medium ones.
 
 86. **Response to review 23.**
@@ -1209,7 +1209,7 @@ failed the translation on two high findings and two medium ones.
 
 ## Translation rework after review 24 (P step 4)
 
-Review: [`reviews/trace-review-24.md`](reviews/trace-review-24.md). It
+Review: `reviews/trace-review-24.md`. It
 failed the translation on one high finding and three medium ones.
 
 87. **Response to review 24.**

@@ -11,7 +11,7 @@ them. Multiplication and division use the grade 4 place-value strategies
 subtraction the column methods (4.NBT.4). Every choice a method makes on
 the way is a decision step with its options and the feature that settles
 it (§7.16 rule 10). Revised after the first trace review
-(content/grade4/reviews/trace-review-1.md).
+(the first trace review).
 """
 import re
 import importlib.util, pathlib

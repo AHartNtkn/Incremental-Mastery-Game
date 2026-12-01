@@ -256,11 +256,11 @@ Book I run (`tag_kept = no`).
 
 ## Reviews
 
-- [Domain review 1](reviews/domain-review-1.md), 2026-11-26: not accepted
+- Domain review 1, 2026-11-26: not accepted
   (2 blocking, 6 should fix, 10 minor). Addressed: note 50 H3 and H4
   amended (versions, editions per publisher, corollary proofs, pointer-only
   requests, alternatives); findings 4–18 applied as described above.
-- [Domain review 2](reviews/domain-review-2.md), 2026-11-26: not accepted
+- Domain review 2, 2026-11-26: not accepted
   (1 blocking, 4 should fix, 4 minor). Addressed: H4 (d) corrected to read
   a pointer in each admissible edition, and admissible editions defined;
   H3's wording narrowed to tags covering the declared scope; COP 1888 3b

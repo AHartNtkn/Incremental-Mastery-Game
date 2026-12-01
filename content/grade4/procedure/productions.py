@@ -25,7 +25,7 @@ clause states, read as a relation with its known quantities in place
 (`rel.*`), the method where two are taught (`meth.*`) and what to do with a
 remainder (`rem.*`) are steps.
 
-Revised after the first trace review (content/grade4/reviews/trace-review-1.md).
+Revised after the first trace review (the first trace review).
 """
 import itertools
 from fractions import Fraction as _F
