@@ -3958,7 +3958,7 @@ Not redone here: moving the workflow rules out of theory notes into one rules fi
 
 **Who:** Claude (durations builder)
 
-**What.** durations.py prices a test at budget kept commits plus its Done, not budget + 1. Docstring, tests and note 67 §4 cite F1 as placed by the interim item bounds.
+**What.** durations.py prices a test at budget kept commits plus its Done, not budget + 1. Docstring, tests and note 67 §4 cite F1 as placed by the interim item bounds. Restated from the entry it supersedes, and still in force: a practice item's failed Done line is priced at the start and after each accepted commit or undo, never after a refused commit (theory 110 rule 6, cap.done_after_act); and the entry 'Durations price a scored item's repeated wrong commits exactly' stays amended as that entry said, because 110 3b, the rule it waited on, was dropped.
 
 **Why.** The decision 2026-11-30 'Interim item bounds while note 110 is open' runs F1 (theory 110 rule 3): once the accepted commits reach budget, no commit is offered (session.ts). budget + 1 priced a commit the session never offers, which inflated tau and H. This re-lands be151c64, which c204fdac reverted with the S2 decision it cited; the cause is now the interim's F1.
 
