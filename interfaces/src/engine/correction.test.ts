@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CATALOG, ITEMS } from "../grade4/index";
 import { Session } from "./session";
-import { correction, keptCommits } from "./correction";
+import { correction, keptCommits, leftUndone } from "./correction";
 import { scriptOf } from "./annotate";
 import type { Move } from "./types";
 
@@ -52,5 +52,22 @@ describe("a correction resumes at the first wrong step (note 25 C5)", () => {
     t.commit(script[1].move);
     t.undo();
     expect(keptCommits(t.log).map((e) => e.move)).toEqual([script[0].move]);
+  });
+
+  it.each(Object.keys(ITEMS).filter((_, i) => i % 11 === 0))("an attempt stopped early leaves the open step's unit undone: %s", (id) => {
+    const item = ITEMS[id];
+    const seed = item.at ? 1 : 0;
+    const script = scriptOf(item, seed);
+    const k = Math.floor(script.length / 2);
+    const t = new Session(CATALOG, item, "test", () => 0, seed, 0);
+    script.slice(0, k).forEach((st) => t.commit(st.move));
+    t.submit();
+    const left = leftUndone(CATALOG, item, seed, t.log);
+    expect(left).toContain(CATALOG.spec(script[k].move.kind).unit);
+    // the whole script, nothing extra: nothing is left undone
+    const w = new Session(CATALOG, item, "test", () => 0, seed, 0);
+    script.forEach((st) => w.commit(st.move));
+    w.submit();
+    expect(leftUndone(CATALOG, item, seed, w.log)).toEqual([]);
   });
 });

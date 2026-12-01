@@ -17,3 +17,14 @@ describe("blame after a wrong commit (note 79 §2.2)", () => {
     expect(out.units).toEqual({ "add.fact": false });
   });
 });
+
+describe("a failure with no wrong commit (note 25 C6c: failure to respond)", () => {
+  it("fails the units left undone, not the node's own unit", () => {
+    const out = outcomeOf(node, false, [entry("pv.ones", true)], undefined, ["pv.tens"]);
+    expect(out.units).toEqual({ "pv.ones": true, "pv.tens": false });
+  });
+  it("falls back to the node's own unit when nothing is named", () => {
+    expect(outcomeOf(node, false, [entry("pv.ones", true)]).units).toEqual({ "pv.ones": true, "col.add": false });
+  });
+});
+

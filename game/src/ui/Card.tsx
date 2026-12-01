@@ -16,7 +16,7 @@
 import { useMemo, useState } from "react";
 import { resolveItem, type ContentPackage, type Node } from "../content/schema";
 import { scriptOf } from "../../../interfaces/src/engine/annotate";
-import { correction, type Correction } from "../../../interfaces/src/engine/correction";
+import { correction, leftUndone, type Correction } from "../../../interfaces/src/engine/correction";
 import { ItemRunner, type RunResult } from "./ItemRunner";
 import { outcomeOf } from "../core/blame";
 import { pacesOf } from "../core/pace";
@@ -47,7 +47,8 @@ export function Card(props: {
   const scoredId = (kind === "build" ? node.gateItems : node.reviewItems)[0];
   const scored = resolveItem(pkg, scoredId);
   // in a passed scored item, each skill's time against its par grades its success (src/core/pace.ts)
-  const outcome = (x: RunResult) => outcomeOf(node, x.verdict.ok, x.log, pacesOf(x.verdict.ok, x.log, pkg.dag.items?.[scoredId]?.par));
+  const outcome = (x: RunResult, seedOf: number) => outcomeOf(node, x.verdict.ok, x.log, pacesOf(x.verdict.ok, x.log, pkg.dag.items?.[scoredId]?.par),
+    scored && !x.verdict.ok ? leftUndone(scored.catalog, scored.item, seedOf, x.log) : undefined);
   const seeds = useMemo(() => ({ walk: seed(), try: seed() }), []);
   const [scoredSeeds, setScoredSeeds] = useState<number[]>(() => [seed()]);
   const [results, setResults] = useState<RunResult[]>([]);
@@ -75,9 +76,9 @@ export function Card(props: {
         return;
       }
       pass = v === "pass";
-      props.onScored(mergeOutcomes(pass, all.map(outcome)));
+      props.onScored(mergeOutcomes(pass, all.map((x, k) => outcome(x, scoredSeeds[k]))));
     } else {
-      const outs = all.map(outcome);
+      const outs = all.map((x, k) => outcome(x, scoredSeeds[k]));
       const sound = outs.map((o) => o.pass && Object.values(o.units).every(Boolean));
       if (props.reviewTree && reviewContinues(props.reviewTree, sound)) {
         setResults(all);

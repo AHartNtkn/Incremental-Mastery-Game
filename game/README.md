@@ -166,10 +166,15 @@ These fill gaps no decision covers yet. None is settled design.
    its own coming shows "🔬 –".
 7. **Blame**: a passed scored problem is success on every unit of K(node);
    a failed one is failure on each unit with a wrong commit, success on
-   units whose commits were all right, failure on the node's own unit if no
-   unit took the blame, and no update for units with no commit. A commit's
-   compact holes (a times-table fact inside a column digit) share its outcome. A stand-in
-   for the joint per-unit update of theory/25 (an engine question). *Graded since
+   units whose commits were all right, and no update for units with no
+   commit. A failure with no wrong commit fails the units the attempt left
+   undone: the steps open where it stopped and any wasted commit
+   (`leftUndone` in `interfaces/src/engine/correction.ts`), and the node's
+   own unit only if none can be named. With one owner per commit and no
+   compact holes in any compiled item this is note 25 C7b's joint update
+   (decision 2026-12-01 "Per-unit outcomes are note 25 C7b's update on items
+   without compact holes"). A commit's compact holes would share its outcome,
+   which C7b does not allow; no item has one. *Graded since
    2026-12-01* (decision "Lessons and reviews are graded by time against par",
    `src/core/pace.ts`): in a passed item each unit's success is FSRS Easy, Good or
    Hard by its own commits' time (each since the commit before it; undo takes none
