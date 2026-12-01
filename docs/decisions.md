@@ -98,12 +98,11 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 
 ## 2026-11-24: Finishing a construction frees resources for the next
 
-- The harvest storehouse holds a little less than two buildings' worth at
-  current prices. When a building's first lesson is done, the resources tied
-  up in its construction are **freed**, a small amount (on the order of
-  5–10% of the price, to be tuned in a prototype). A player who has just
-  built one therefore holds exactly enough for a second, if the scheduler
-  offers another lesson that day.
+- When a building's first lesson is attempted, the resources tied up in its
+  construction are **freed**: a small share of its price (a
+  stopgap until the price curve of design.md Part D item 2 fixes it). There
+  is no storage cap (Anthony 2026-12-01 20:47); prices rising with each
+  purchase keep a saved pile from buying every ready topic.
 - **Framing (Anthony):** it must read as a reward, never as a refund.
   Diegetically, the crews and materials used for construction come free once
   it's finished. It should appear as a gain at the moment the construction
@@ -112,7 +111,9 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   economy can't know which. Without a payment at that moment, about 38% of
   sessions either leave money to spare or block an offered lesson (proved
   sharp; see [`theory/14-economy-status.md`](theory/14-economy-status.md)).
-  The cap plus the freed resources clears both cases.
+  The freed resources pay for the second lesson in that case; whether the
+  exponential price curve still needs them is part of design.md Part D
+  item 2.
 - **Depends on:** a building can't be bought without starting its lesson
   (decided 2026-11-23). If sites could be bought ahead and left idle, the
   player could buy two outright and the problem would return.
