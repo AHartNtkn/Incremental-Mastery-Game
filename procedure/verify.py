@@ -138,24 +138,123 @@ def ledger(subject, root=ROOT):
     return json.loads(p.read_text()) if p.exists() else {"stages": {}, "reviews": {}}
 
 
+# ---------------------------------------------------------------- what changed since a commit (note 115 R2)
+
+def stat(path):
+    """A file's stat as [mtime_ns, ctime_ns, size, inode], or None if it is missing. A write changes it
+    even when the content is put back; ctime cannot be set back by the writer."""
+    try:
+        s = os.stat(path)
+    except OSError:
+        return None
+    return [s.st_mtime_ns, s.st_ctime_ns, s.st_size, s.st_ino]
+
+
+def head(root=ROOT):
+    """The commit checked out, or None outside a git checkout or before the first commit."""
+    out = git("rev-parse", "--verify", "-q", "HEAD^{commit}", root=root)
+    return out.strip() if out else None
+
+
+def has_commit(b, root=ROOT):
+    """Whether commit b is in this clone (one made and never pushed is not in a fresh clone)."""
+    return bool(b) and git("cat-file", "-e", f"{b}^{{commit}}", root=root) is not None
+
+
+def differs(b, paths, root=ROOT):
+    """Of the repo-relative paths, those git reports different between commit b and the working tree:
+    changed, removed, or not in b. Git's record of what changed, never a digest of ours (note 115 R2)."""
+    paths, out = sorted(set(paths)), set()
+    for i in range(0, len(paths), 400):
+        chunk = paths[i:i + 400]
+        d = git("diff", "--name-only", "--no-renames", "-z", b, "--", *(":(literal)" + p for p in chunk), root=root)
+        t = git("ls-tree", "-r", "--name-only", "-z", "--full-tree", b, "--", *chunk, root=root)
+        if d is None or t is None:
+            return set(paths)
+        out |= set(filter(None, d.split("\0"))) | (set(chunk) - set(filter(None, t.split("\0"))))
+    return out
+
+
+def blob(b, p, root=ROOT):
+    """The file p as commit b holds it, or None."""
+    r = subprocess.run(["git", "cat-file", "blob", f"{b}:{p}"], cwd=root, capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def form(p, data):
+    """What a reader of p is affected by (note 115 R2): a .json file's parsed value (types and key order
+    kept, layout dropped), a .py file's syntax tree (comments and layout dropped). None for any other file,
+    whose every change counts."""
+    import ast
+    try:
+        if p.endswith(".json"):
+            return json.dumps(json.loads(data))
+        if p.endswith(".py"):
+            return ast.dump(ast.parse(data))
+    except (ValueError, SyntaxError):
+        return None
+    return None
+
+
+def same_form(b, p, root=ROOT):
+    """Whether p, which git reports changed since b, is still equal to b's by what affects results."""
+    old = blob(b, p, root)
+    try:
+        new = (root / p).read_bytes()
+    except OSError:
+        return False
+    if old is None:
+        return False
+    a = form(p, old)
+    return a is not None and a == form(p, new)
+
+
+def stat_holds(p, v, root=ROOT):
+    """Whether p, which was not committed when it was read, is as it was read: its stat is unchanged. In
+    the commit and push gates the tree verified is an export, so the stat is the checkout's (VERIFY_WORKTREE)
+    and git must report the checkout's file equal to the staged one (or the pushed commit's,
+    VERIFY_TREEISH)."""
+    wt = os.environ.get("VERIFY_WORKTREE")
+    if not wt:
+        return stat(root / p) == v
+    if stat(pathlib.Path(wt) / p) != v:
+        return False
+    tree = os.environ.get("VERIFY_TREEISH")
+    r = subprocess.run(["git", "diff", "--quiet", *([tree] if tree else []), "--", ":(literal)" + p], cwd=root,
+                       env=dict(os.environ, GIT_WORK_TREE=wt), capture_output=True)
+    return r.returncode == 0
+
+
+def changed(b, files, root=ROOT):
+    """files maps a repo-relative path to None (read as commit b holds it) or to its stat when read (it was
+    not committed then). The ones changed since by what affects results (note 115 R2), all of them when b
+    is not in this clone."""
+    if not has_commit(b, root):
+        return sorted(files)
+    at_b = [p for p, v in files.items() if v is None]
+    out = [p for p in differs(b, at_b, root) if not same_form(b, p, root)]
+    out += [p for p, v in files.items() if v is not None and not stat_holds(p, v, root)]
+    return sorted(out)
+
+
 def stage_state(subject, stage, led, root=ROOT):
-    """'no tool' | 'not run' | 'hand-edited' | 'stale' | 'current', and the differing files."""
+    """'no tool' | 'not run' | 'stale' | 'current', and the files that make it stale (note 115 R4): the
+    matched inputs differ from those it ran on, one changed since by what affects results, one changed
+    while it ran, or an output it wrote is gone. Outputs are compared with nothing."""
     base = base_dir(subject, root)
     if not stage.get("run"):
         outs = expand(base, stage.get("outputs", []), root)
         return ("no tool", outs) if outs else ("no tool", [])
     rec = led["stages"].get(stage["id"])
-    if rec is None:
+    if rec is None or "base" not in rec:
         return "not run", []
-    now_out = hashes(expand(base, stage["outputs"], root), root)
-    diff = sorted(k for k in set(now_out) | set(rec["outputs"]) if now_out.get(k) != rec["outputs"].get(k))
+    gone = sorted(set(rec["outputs"]) - set(expand(base, stage["outputs"], root)))
+    diff = set(expand(base, stage["inputs"], root)) ^ set(rec["inputs"])
+    diff |= set(rec.get("moved", [])) | set(gone)
     if diff:
-        return "hand-edited", diff
-    now_in = hashes(expand(base, stage["inputs"], root), root)
-    diff = sorted(k for k in set(now_in) | set(rec["inputs"]) if now_in.get(k) != rec["inputs"].get(k))
-    if diff:
-        return "stale", diff
-    return "current", []
+        return "stale", sorted(diff)
+    ch = changed(rec["base"], rec["inputs"], root)
+    return ("stale", ch) if ch else ("current", [])
 
 
 def review_state(subject, rv, led, root=ROOT):
@@ -466,14 +565,14 @@ def coverage_findings(root=ROOT):
 STATUS = "docs/status.md"
 
 BLOCK = re.compile(r"<!-- status:begin.*?<!-- status:end -->", re.S)
-MARK = {"current": "✓", "stale": "✱", "hand-edited": "✗", "not run": "○", "no tool": "·"}
+MARK = {"current": "✓", "stale": "✱", "not run": "○", "no tool": "·"}
 
 
 def status_block(root=ROOT):
     """The block between the markers in docs/status.md: each pipeline's stages and reviews, and each tool's
     review state. Generated by pipeline.py; verify compares it."""
     out = ["<!-- status:begin: generated by `python3 procedure/pipeline.py status --write`; do not edit -->",
-           "", "Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):", ""]
+           "", "Pipelines (✓ current, ✱ stale, ○ not run, · no tool):", ""]
     for s in subjects(root):
         _, spec = pipeline(s, root)
         led = ledger(s, root)
@@ -593,18 +692,19 @@ def main(argv):
     for t in owners():
         if t["status"] == "built" and tool_review_state(t) != "reviewed; covers the current files":
             warns.append(f"tool {t['id']}: built, {tool_review_state(t)} (python3 procedure/pipeline.py review-tool)")
+    # the files this change touches: a gate is judged by the commit that changes its inputs (note 115 R4)
+    touched = set(filter(None, (git("diff", "--name-only", "--no-renames", "-z", BASE) or "").split("\0"))) \
+        if commit else set()
     for s in subjects():
         _, spec = pipeline(s)
         led = ledger(s)
         for st in spec["stages"]:
             state, files = stage_state(s, st, led)
             where = f"{s}/{st['id']}"
-            if state == "hand-edited":
-                errs.append(f"{where}: {len(files)} output(s) differ from what the stage's last run wrote, e.g. {files[:3]}; "
-                            f"rerun it: python3 procedure/pipeline.py run {s} {st['id']}")
-            elif state == "stale" and commit and st.get("gate"):
-                errs.append(f"{where}: a gate whose inputs changed since it last passed ({len(files)}, e.g. {files[:3]}); "
-                            f"run it before committing: python3 procedure/pipeline.py run {s} {st['id']}")
+            if state == "stale" and commit and st.get("gate") and set(files) & touched:
+                errs.append(f"{where}: a gate whose inputs this change touches and that has not passed on them "
+                            f"({len(files)}, e.g. {files[:3]}); run it before committing: "
+                            f"python3 procedure/pipeline.py run {s} {st['id']}")
             elif state == "stale":
                 warns.append(f"{where}: stale ({len(files)} input(s) changed, e.g. {files[:3]}); python3 procedure/pipeline.py run {s} {st['id']}")
             elif state == "not run":

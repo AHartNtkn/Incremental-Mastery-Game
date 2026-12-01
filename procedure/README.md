@@ -99,14 +99,13 @@ command's output is written there) and `"requires": ["<program>"]`.
 | Command | What it does |
 |---|---|
 | `python3 procedure/pipeline.py status [subject]` | The order of work, each stage's state (current, stale, hand-edited, not run, no tool), the reviews, the next command |
-| `python3 procedure/pipeline.py run <subject> <stage>\|all` | Runs the stage from the subject's procedure folder, rerunning stale stages before it; refuses a run that writes outside the stage's outputs; records input and output hashes in `ledger.json` |
-| `python3 procedure/pipeline.py adopt <subject> <stage>` | Records stored outputs only if a clean rebuild reproduces them byte for byte |
+| `python3 procedure/pipeline.py run <subject> <stage>\|all` | Runs the stage from the subject's procedure folder, rerunning stale stages before it; refuses a run that writes outside the stage's outputs; records in `ledger.json` the commit it ran on, its matched inputs and its outputs; a stage is stale once git reports an input changed since by what affects results (note 115 R4) |
 | `python3 procedure/pipeline.py review <subject> <review> --verdict pass\|fail --file <review>` | Binds a reviewer's verdict to the reviewed outputs' hashes |
 | `python3 procedure/pipeline.py bless <file> --because '<heading>'` | Accepts a changed kernel file (`kernel.json`): a procedure file needs a decisions.md heading added in this commit |
 | `python3 procedure/verify.py [--commit] [--full]` | The small checker: outputs equal their stage's last run, kernel hashes blessed; `--full` rebuilds in a clean export and compares |
 | `python3 procedure/pipeline.py tools` | Each tool of `owners.json`: status, builder, reviewer, whether its review covers its current files |
 | `python3 procedure/pipeline.py review-tool <tool> --verdict pass\|fail --file <review> --by '<reviewer>'` | Binds the named reviewer's verdict to the hashes of the tool's files (W8) |
-| `python3 procedure/pipeline.py status --write` | Regenerates docs/status.md, the status of every pipeline and tool (run, adopt and reviews also do; note 87 R6) |
+| `python3 procedure/pipeline.py status --write` | Regenerates docs/status.md, the status of every pipeline and tool (run and reviews also do; note 87 R6) |
 | `python3 procedure/pipeline.py classify <class> <glob> --because '<new heading>'` | Adds a glob to a kernel class |
 | `python3 procedure/ask.py new\|next\|set\|render\|send\|grade` | Builds a research ask by A1–A7 of `docs/research-asks.md`; `send` also writes the researchers' snapshot; `grade` files an answered ask in the grade table (C and D need the amended step) |
 | `python3 procedure/note.py new <slug> --title … --section … --governs … [--kind …\|--resolves NN]` | The one allocator of theory-note numbers: skeleton, index row, counter |

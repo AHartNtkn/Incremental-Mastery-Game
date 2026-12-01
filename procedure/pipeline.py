@@ -4,7 +4,6 @@ what each read and wrote, and show where the work stands.
 
     python3 procedure/pipeline.py status [subject]           # the order of work, each step's state, what to do next
     python3 procedure/pipeline.py run <subject> <stage>|all  # run the stage (and any stale stage before it)
-    python3 procedure/pipeline.py adopt <subject> <stage>    # record outputs already stored, if a clean rebuild reproduces them
     python3 procedure/pipeline.py review-form <subject> <review>   # the review's question and the form its file takes
     python3 procedure/pipeline.py review <subject> <review> --verdict pass|fail --file <review file> --by '<thread>'
     python3 procedure/pipeline.py tools                      # each tool: status, builder, reviewer, review state
@@ -20,21 +19,22 @@ stage may declare "stdout": "<output>" (one command; run writes its stdout there
 
 A stage is declared in content/<subject>/procedure/pipeline.json: its commands, the files it reads and
 the files it alone writes. `run` executes the commands from the subject's procedure folder in the
-declared order and records in ledger.json the hash of every input as it was when the run started
-and of every output after it (note 93 R1). Other files may change while a stage runs (another thread's
-edits): they are listed, never refused or undone. An input changed during the run leaves the stage
-stale, so the ledger never claims an input the run may not have read. The commands get
-PIPELINE_INPUTS_DIGEST, one hash of all the inputs as they were at the start, which tells procedure/resume.py
-it runs in the pipeline: a tool that works unit by unit runs each unit through it, and a unit is kept while
-everything its computation used is unchanged (note 114, replacing note 93 R2), so a run that is cut off
-resumes where it stopped and a change that no unit used recomputes nothing. Commands run with a fresh
-bytecode cache, so they execute their source as it is. Outputs are never edited by hand (the edit guard refuses
-it); a stored output that differs from its stage's last run is reported by procedure/verify.py.
+declared order and records in ledger.json the commit it ran on (HEAD), the inputs it matched (each with
+its stat when it was not committed then) and the outputs it wrote (note 115 R4). A stage is stale once git
+reports an input changed since that commit by what affects results (verify.changed); nothing is hashed or
+compared byte for byte. Other files may change while a stage runs (another thread's edits): they are
+listed, never refused or undone. An input whose stat moved during the run leaves the stage stale, so the
+ledger never claims an input the run may not have read. The commands get PIPELINE_BASE, the commit, which
+tells procedure/resume.py it runs in the pipeline: a tool that works unit by unit runs each unit through
+it, and a unit is kept while everything its computation used is unchanged (notes 114 and 115), so a run
+that is cut off resumes where it stopped and a change that no unit used recomputes nothing. Commands run
+with a fresh bytecode cache, so they execute their source as it is. Outputs are never edited by hand (the
+edit guard refuses it) and are compared with nothing (note 115 R6).
 
 What this tool decides is only the bookkeeping. What each stage computes is the subject's tools and
 procedure/construct.py; whether a stage's result is right is the reviews and check.py.
 """
-import argparse, datetime, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile
+import argparse, datetime, json, os, pathlib, shutil, subprocess, sys, tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import verify as V  # noqa: E402  (one implementation of what a stage owns and how it is hashed)
@@ -55,17 +55,17 @@ def ledger_path(subject):
 
 
 def snapshot(base):
-    """Hashes of every file a run could have touched: the pipeline's folder (ignored files included) and
-    every file of the repository that differs from HEAD or is untracked (a clean tracked file that a
-    run changes shows up in the second snapshot and not the first)."""
-    out = {V.rel(p): V.sha(p) for p in base.rglob("*")
+    """The stat of every file a run could have touched: the pipeline's folder (ignored files included) and
+    every file of the repository that differs from HEAD or is untracked (a clean tracked file that a run
+    changes shows up in the second snapshot and not the first). A write moves a stat; nothing is hashed."""
+    out = {V.rel(p): V.stat(p) for p in base.rglob("*")
            if p.is_file() and "__pycache__" not in p.parts and "node_modules" not in p.parts}
     st = V.git("status", "--porcelain", "-z", "-uall") or ""
     for ent in filter(None, st.split("\0")):
         f = ent[3:]
         if "__pycache__" in f or "node_modules" in f:
             continue
-        out[f] = V.sha(ROOT / f) if (ROOT / f).is_file() else "deleted"
+        out[f] = V.stat(ROOT / f) if (ROOT / f).is_file() else "deleted"
     return out
 
 
@@ -78,18 +78,18 @@ def status(subject):
     nxt = None
     for i, st in enumerate(spec["stages"], 1):
         state, files = V.stage_state(subject, st, led)
-        mark = {"current": "✓", "stale": "✱", "hand-edited": "✗", "not run": "○", "no tool": "·"}[state]
+        mark = {"current": "✓", "stale": "✱", "not run": "○", "no tool": "·"}[state]
         need = V.missing_tools(st) if st.get("run") else []
         print(f" {mark} {i}. {st['id']:14} {state:12} {st.get('governs', '')}" + (f"   (needs {', '.join(need)})" if need else ""))
         own = V.owner_of_stage(subject, st["id"])
         if own is not None:
             print(f"      tool {own['id']} ({own['status']}): builder {own.get('builder') or 'unassigned'}; "
                   f"reviewer {own.get('reviewer') or 'unassigned'}")
-        if files and state in ("stale", "hand-edited"):
+        if files and state == "stale":
             print(f"      {', '.join(files[:4])}{' …' if len(files) > 4 else ''}")
         if state == "no tool" and st.get("note"):
             print(f"      {st['note']}")
-        if nxt is None and state in ("stale", "hand-edited", "not run") and not need:
+        if nxt is None and state in ("stale", "not run") and not need:
             nxt = st
     for rv in spec.get("reviews", []):
         print(f"   review {rv['id']:14} {V.review_state(subject, rv, led)}   ({rv.get('governs', '')})")
@@ -116,6 +116,7 @@ def run(subject, target, force=False):
             continue
         state, files = V.stage_state(subject, st, led)
         if state == "current" and not (force and st["id"] == target):
+            anchor(subject, st, led)
             continue
         need = V.missing_tools(st)
         if need:
@@ -124,16 +125,22 @@ def run(subject, target, force=False):
             out = V.stdout_target(base, st)
         except ValueError as e:
             sys.exit(f"{subject}/{e}; fix pipeline.json (a kernel change)")
-        if state == "hand-edited":
-            print(f"{subject}/{st['id']}: overwriting outputs that differ from its last run: {files[:5]}")
+        b = V.head()
+        if b is None:
+            sys.exit(f"{subject}/{st['id']}: no commit is checked out; a run records the commit it ran on (note 115 R1)")
         before = snapshot(base)
-        import resume  # noqa: E402  (one implementation of an input's stat, note 93 R1/R2; only run needs it)
         paths = V.expand(base, st["inputs"])
-        stats = {k: resume.stat(ROOT / k) for k in paths}
+        stats = {k: V.stat(ROOT / k) for k in paths}
         dirs = scanned_dirs(base, st)                                 # pipeline review 20 F1: a file added
-        dir_stats = {d: resume.stat(d) for d in dirs}                 # and removed under a glob moves its dir                                   # before the hashes, so a change while
-        ins = V.hashes(paths)                                         # hashing shows at the end (note 93 R1)
-        digest = hashlib.sha256(json.dumps(ins, sort_keys=True).encode()).hexdigest()
+        dir_stats = {d: V.stat(d) for d in dirs}                      # and removed under a glob moves its dir
+        loose = V.differs(b, paths)               # not committed as read: judged by their stat (note 115 R2)
+        if loose:
+            print(f"{subject}/{st['id']}: {len(loose)} input(s) are not committed, e.g. {sorted(loose)[:3]}: the stage "
+                  f"and its units hold for them only in this checkout until it runs again after a commit")
+        if V.git("merge-base", "--is-ancestor", b, "origin/main") is None and V.git("rev-parse", "-q", "--verify",
+                                                                                     "origin/main") is not None:
+            print(f"{subject}/{st['id']}: HEAD {b[:12]} is not on origin/main; a clone without it recomputes what "
+                  f"this run keeps (note 115 R1). Push first for a long run")
         # procedure/resume.py stamps a unit only while every input's stat is still its start stat, so a unit
         # that may have read a changed input is never kept, in a run that finishes or one cut off (review 19 F1)
         fd, stats_file = tempfile.mkstemp(prefix="pipeline-inputs-", suffix=".json")
@@ -145,7 +152,7 @@ def run(subject, target, force=False):
         try:
             for cmd in st["run"]:
                 r = subprocess.run(cmd, cwd=base, stdout=subprocess.PIPE if out else None, text=True,
-                                   env=dict(os.environ, PIPELINE_STAGE=st["id"], PIPELINE_INPUTS_DIGEST=digest,
+                                   env=dict(os.environ, PIPELINE_STAGE=st["id"], PIPELINE_BASE=b,
                                             PIPELINE_INPUTS_STATS=stats_file,
                                             PYTHONDONTWRITEBYTECODE="1", PYTHONPYCACHEPREFIX=cache))
                 if r.returncode != 0:
@@ -167,18 +174,19 @@ def run(subject, target, force=False):
         outs = V.expand(base, st["outputs"])
         if not outs and not st.get("gate"):
             sys.exit(f"{subject}/{st['id']}: the stage wrote no outputs; the ledger is unchanged")
-        # note 93 R1: an input that changed during the run, even one changed and put back (its stat differs),
-        # leaves the stage stale: its ledger hash is marked so it never equals a stored file. Units are safe
-        # without more: resume.py stamped none after the change began.
-        now_ins = V.hashes(V.expand(base, st["inputs"]))
-        moved = sorted(k for k in set(ins) | set(now_ins) if ins.get(k) != now_ins.get(k))
-        moved += sorted(k for k in ins if k not in moved and resume.stat(ROOT / k) != stats[k])
-        moved += sorted(V.rel(pathlib.Path(d)) + "/" for d in dirs if resume.stat(d) != dir_stats[d])
-        moved_dirs = [m for m in moved if m.endswith("/")]
-        stale = {k for k in ins if k in moved or any(k.startswith(m) for m in moved_dirs)} \
-            or (set(ins) if moved_dirs else set())   # a moved directory with no input left marks them all
-        rec_ins = {k: (f"changed-during-run:{v}" if k in stale else v) for k, v in ins.items()}
-        led["stages"][st["id"]] = {"ran": now(), "commands": st["run"], "inputs": rec_ins, "outputs": V.hashes(outs)}
+        # note 93 R1: an input whose stat moved during the run, even one changed and put back, or a file added
+        # or removed under a scanned folder, leaves the stage stale. Units are safe without more: resume.py
+        # stamped none after the change began.
+        now_paths = V.expand(base, st["inputs"])
+        moved = sorted(set(paths) ^ set(now_paths))
+        moved += sorted(k for k in paths if k not in moved and V.stat(ROOT / k) != stats[k])
+        moved_dirs = [V.rel(pathlib.Path(d)) + "/" for d in dirs if V.stat(d) != dir_stats[d]]
+        moved += moved_dirs
+        stale = sorted({k for k in paths if k in moved or any(k.startswith(m) for m in moved_dirs)}
+                       or (set(paths) if moved_dirs else set()))   # a moved folder with no input left marks them all
+        led["stages"][st["id"]] = {"ran": now(), "commands": st["run"], "base": b,
+                                   "inputs": {k: (stats[k] if k in loose else None) for k in paths},
+                                   "outputs": outs, "moved": stale}
         write_json(ledger_path(subject), led)
         print(f"{subject}/{st['id']}: recorded {len(outs)} outputs ({len(changed)} changed)")
         if moved:
@@ -186,11 +194,22 @@ def run(subject, target, force=False):
     refresh_block()
 
 
+def anchor(subject, st, led):
+    """A current stage that holds an input by its stat (not committed when it ran) is anchored at HEAD once
+    every input is as HEAD holds it, so it then holds in any clone of HEAD (note 115 R4)."""
+    rec = led["stages"][st["id"]]
+    b = V.head()
+    if b and b != rec["base"] and any(v is not None for v in rec["inputs"].values()) and not V.differs(b, rec["inputs"]):
+        rec.update(base=b, inputs={k: None for k in rec["inputs"]})
+        write_json(ledger_path(subject), led)
+        print(f"{subject}/{st['id']}: current; its inputs are now committed, so it is anchored at {b[:12]}")
+
+
 def scanned_dirs(base, st):
     """The directories a stage's glob inputs scan (every subdirectory for **), as absolute paths, so a
     file added there and removed again during a run is seen (pipeline review 20 F1). A directory that also
     receives the stage's outputs is left out: its own writes would move it on every run. There only the
-    set of matched inputs is compared, by the hashes at the end, a residual. Python's bytecode caches are
+    set of matched inputs is compared, at the end, a residual. Python's bytecode caches are
     kept out of input directories by PYTHONDONTWRITEBYTECODE in the commands' environment."""
     out_dirs = {str((ROOT / o[1:]) if o.startswith("/") else (base / o)).rsplit("/", 1)[0]
                 for o in st.get("outputs", []) if not o.startswith("!")}
@@ -209,34 +228,6 @@ def scanned_dirs(base, st):
             if "**" in parent:
                 dirs.add(str(b / parent.split("**")[0]).rstrip("/"))
     return sorted(d for d in dirs if d not in out_dirs and not any(d.startswith(o + "/") for o in out_dirs if "**" in o))
-
-
-def adopt(subject, target):
-    """Record already-stored outputs only when a clean rebuild of HEAD's working tree reproduces them."""
-    base, spec = V.pipeline(subject)
-    st = next((s for s in spec["stages"] if s["id"] == target), None)
-    if st is None or not st.get("run"):
-        sys.exit(f"{subject}/{target}: no such stage with a tool")
-    led = V.ledger(subject)
-    for prev in spec["stages"]:
-        if prev["id"] == target:
-            break
-        if prev.get("run") and V.stage_state(subject, prev, led)[0] != "current":
-            sys.exit(f"{subject}/{target}: adopt {prev['id']} first (stages are recorded in order)")
-    diff = V.reproduce(subject, target).get(target)
-    if diff is None:
-        need = V.missing_tools(st)
-        sys.exit(f"{subject}/{target}: " + (f"needs {', '.join(need)} to be rebuilt" if need else
-                 "not reproducible by declaration; run it instead"))
-    if diff:
-        sys.exit(f"{subject}/{target}: a clean rebuild differs in {len(diff)} file(s), e.g. {diff[:5]}; "
-                 f"the stored outputs are not what the tools make. Run the stage instead")
-    led["stages"][target] = {"ran": now(), "adopted": True, "commands": st["run"],
-                             "inputs": V.hashes(V.expand(base, st["inputs"])),
-                             "outputs": V.hashes(V.expand(base, st["outputs"]))}
-    write_json(ledger_path(subject), led)
-    print(f"{subject}/{target}: reproduced byte for byte in a clean export; recorded")
-    refresh_block()
 
 
 # A review answers one declared question (note 15 §7.16 rule 2 for the trace review: "would a careful
@@ -631,7 +622,6 @@ def main(argv):
     a.add_argument("--verdict", choices=["pass", "fail"], required=True); a.add_argument("--file", required=True)
     a.add_argument("--by", required=True, help="the reviewer thread, exactly as owners.json names it")
     a = sub.add_parser("run"); a.add_argument("subject"); a.add_argument("stage"); a.add_argument("--force", action="store_true")
-    a = sub.add_parser("adopt"); a.add_argument("subject"); a.add_argument("stage")
     a = sub.add_parser("review-form"); a.add_argument("subject"); a.add_argument("review")
     a = sub.add_parser("review"); a.add_argument("subject"); a.add_argument("review")
     a.add_argument("--verdict", choices=["pass", "fail"], required=True); a.add_argument("--file", required=True)
@@ -655,8 +645,6 @@ def main(argv):
         review_tool(o.tool, o.verdict, o.file, o.by)
     elif o.cmd == "run":
         run(o.subject, o.stage, o.force)
-    elif o.cmd == "adopt":
-        adopt(o.subject, o.stage)
     elif o.cmd == "review-form":
         review_form(o.subject, o.review)
     elif o.cmd == "review":

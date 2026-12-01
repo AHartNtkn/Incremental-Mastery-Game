@@ -71,8 +71,9 @@ gates blocked only.
 that has four parts:
 
 - declare the tool as a stage in the subject's `pipeline.json`;
-- run it on the stored work, or adopt the stored outputs, so the ledger
-  records its provenance;
+- run it on the stored work, so the ledger records its provenance
+  (adopting stored outputs by a byte-for-byte rebuild was removed by
+  note 115 R6);
 - put it in `pipeline.py status`, so the next worker sees it;
 - name what it replaces and close the old path (the guard, a struck text).
 
@@ -176,7 +177,7 @@ makes it unlikely sets up the next silent failure.
 
 **W10. Migrate the work in flight with the change.** In the same commit:
 
-- the stored outputs are adopted or rerun;
+- the stored outputs are rerun;
 - the threads whose work changes are told what changes for them, naming
   the governing documents;
 - what is not migrated yet is listed with its owner.
@@ -213,7 +214,7 @@ argued.
    (W2), and the residual (W9).
 5. **Build and wire.** Declare the stage, close the old path, and bless the
    kernel files with the decision added in this commit (W3, W4, W7).
-6. **Migrate.** Rerun or adopt the stored work, tell the affected threads,
+6. **Migrate.** Rerun the stored work, tell the affected threads,
    and list what is not migrated (W10).
 7. **Review.** The reviewer named in `owners.json` checks the change from a
    clean export against the governing text (W8).

@@ -1,5 +1,5 @@
 """Unit-by-unit stages that keep a unit's result exactly as long as nothing it used has changed (note 93 R1,
-and note 114, which replaces note 93 R2).
+note 114, which replaces note 93 R2, and note 115 R3, which decides "changed" without comparing bytes).
 
 A stage tool that works unit by unit (a family, a rank record) runs each unit through this helper:
 
@@ -15,43 +15,54 @@ every file-system call of that process and of every process it forks is seen as 
 from the interpreter's exec on (note 114 §3, round 10). At the Python level it records only what no system
 call shows: each code object's first start (sys.monitoring), which opens are the import machinery loading
 a module, what a finder answered from its cache, and each environment variable read. It writes the
-function's returned record, and beside it (trace_path, so an unchanged record keeps its bytes) a trace:
-each repository module's top-level code and each executed function's AST (comments and formatting
-dropped; docstrings and line positions dropped only where nothing that ran can read them), the content
-hash of every other file read (the standard library, the interpreter's libraries and the helper itself
-included), the listing of each directory read, the kind each stat and lstat found, each link's target,
-each access answer, each variable's value, the Python version, the unit's function and arguments.
-`kept` recomputes each of those from the files as they are now and reuses the unit only when every one is
-equal. Note 114 Theorem 1: a deterministic computation whose recorded trace still holds would execute
-exactly as recorded, so its record would be the same; a change that can affect the record changes a
-traced item, and a change that touches nothing the unit used (a comment, a docstring, a print in the
-tool's main loop, another family's generator) recomputes nothing.
+function's returned record, and beside it (trace_path) a trace: the commit the run was made on
+(PIPELINE_BASE), each repository module that ran with the names of the definitions that ran in it, every
+other repository file read, every file outside the repository read with its size and modification time,
+the listing of each directory read, the kind each stat and lstat found, each link's target, each access
+answer, each variable's value, the start-up state, the Python version, the unit's function and arguments.
+
+`kept` holds the unit while every one of those is unchanged (note 115 R2, R3). A repository file is
+unchanged while git reports no change to it since the commit; one git reports changed is still unchanged
+when what affects results is: for a module that ran, its skeleton and each definition that ran, by syntax
+tree, as that commit holds them and as they are now; for a .json file, its parsed value; for this helper,
+its syntax tree. A repository file that was not committed when the unit read it is judged by its stat, so
+it holds only in the same checkout. A file outside the repository is unchanged while its size and
+modification time are. Nothing is hashed and no bytes are compared. Note 114 Theorem 1: a deterministic
+computation whose recorded trace still holds would execute exactly as recorded, so its record would be the
+same; a change that touches nothing the unit used (a comment, a docstring, a print in the tool's main
+loop, another family's generator) recomputes nothing.
 
 A unit is written without a trace, so the next run recomputes it, when it runs outside the pipeline (no
-PIPELINE_INPUTS_DIGEST), when no tracer is installed, when a declared input's stat moved since the run
-started (note 93 R1), when a file it used was changed after the unit's process was created, when it
-started a process by exec, changed directory, used a socket or read the whole environment, when it made a
-system call the reader does not model, or when its record is a refusal (`unstamped_if`). Residuals (note
-114 §5): nondeterminism (the clock, unseeded randomness, hash-seed order), getenv from C, file metadata
-other than kind used as data, kernel tunables during a run, and code that reads its own docstrings or line
-numbers by a route the token scan does not see. `verify.py --full`, a clean rebuild, shows any of these.
+PIPELINE_BASE), when no tracer is installed, when a declared input's stat moved since the run started
+(note 93 R1), when a file it used was changed after the unit's process was created, when it started a
+process by exec, changed directory, used a socket, read the whole environment or a variable whose name
+marks a secret, when it made a system call the reader does not model, or when its record is a refusal
+(`unstamped_if`). Residuals (note 114 §5): nondeterminism (the clock, unseeded randomness, hash-seed
+order), getenv from C, file metadata other than kind used as data, kernel tunables during a run, code that
+reads its own docstrings or line numbers by a route the token scan does not see, and (note 115) a reader
+of a .json file that is affected by its layout rather than its value.
 """
-import ast, hashlib, json, os, pathlib, re, shutil, subprocess, sys, sysconfig, tempfile, threading, time
+import ast, json, os, pathlib, re, shutil, subprocess, sys, sysconfig, tempfile, threading, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RULE = "note 114"
+RULE = "note 115"
+HELPER = "procedure/resume.py"
+
+
+def _V():
+    """procedure/verify.py: the one implementation of git's answers and of what affects results (note 115
+    R2). Imported only by the process that runs and keeps units, never inside a unit's process."""
+    here = str(pathlib.Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import verify
+    return verify
 
 
 # ---------------------------------------------------------------- shared with the pipeline (note 93 R1)
 
 def stat(path):
-    """An input's stat as [mtime_ns, ctime_ns, size, inode], or None if it is missing. A write changes it
-    even when the content is put back; ctime cannot be set back by the writer."""
-    try:
-        s = os.stat(path)
-    except OSError:
-        return None
-    return [s.st_mtime_ns, s.st_ctime_ns, s.st_size, s.st_ino]
+    return _V().stat(path)
 
 
 def inputs_unchanged():
@@ -66,16 +77,13 @@ def inputs_unchanged():
     return all(stat(p) == v for p, v in start.items())
 
 
-def digest():
-    """The stage's input digest, or None outside a pipeline run (then nothing is kept or traced)."""
-    return os.environ.get("PIPELINE_INPUTS_DIGEST") or None
+def base():
+    """The commit the pipeline run was made on, or None outside a pipeline run (then nothing is kept or
+    traced; note 115 R1)."""
+    return os.environ.get("PIPELINE_BASE") or None
 
 
-# ---------------------------------------------------------------- hashing what a unit used
-
-def sha(b):
-    return hashlib.sha256(b).hexdigest()
-
+# ---------------------------------------------------------------- what a unit used
 
 def rel(p):
     p = os.path.abspath(p)
@@ -92,7 +100,7 @@ _STD = tuple(sorted({os.path.realpath(sysconfig.get_paths()[k]) + os.sep for k i
 
 def stdlib(p):
     """A path of the interpreter's own library. Used only to find which standard-library readers of
-    docstrings and positions ran; its files are traced by content like any other (note 114 round 5)."""
+    docstrings and positions ran; its files are read like any other (note 114 round 5)."""
     return os.path.realpath(p).startswith(_STD) and "site-packages" not in p and "dist-packages" not in p
 
 
@@ -138,8 +146,8 @@ def _kind(fn):
 
 
 def code_units(source, docs, pos, full=False):
-    """The module's hash with every function body at module or class level replaced by `pass` (what runs
-    at import), and each such function's own hash by dotted name, with its span of lines. A function nested
+    """The module's syntax tree with every function body at module or class level replaced by `pass` (what runs
+    at import), and each such function's own tree by dotted name, with its span of lines. A function nested
     in a function is part of the enclosing one."""
     tree = ast.parse(source)
     if not docs:
@@ -147,7 +155,7 @@ def code_units(source, docs, pos, full=False):
     defs, spans, seen = {}, [], {}
 
     def dump(n):
-        return sha(ast.dump(n, include_attributes=pos).encode())
+        return ast.dump(n, include_attributes=pos)
 
     found = []
 
@@ -170,7 +178,7 @@ def code_units(source, docs, pos, full=False):
                 walk(n, prefix)
 
     walk(tree, "")
-    # the skeleton: exactly the bodies hashed on their own are removed, keeping what the function shows
+    # the skeleton: exactly the bodies traced on their own are removed, keeping what the function shows
     # without starting: its kind and, when docstrings are read, its docstring (note 114 review 1 B1).
     # When a module that ran reads code objects (full), no body is removed.
     for n in ([] if full else found):
@@ -207,39 +215,22 @@ def parsed(path, docs, pos, full=False):
             got = code_units(src, docs, pos, full)
         except SyntaxError:
             got = ("syntax-error", {}, [])
-    if st is not None and time.time_ns() - max(st[0], st[1]) > SETTLED_NS:   # as file_hash
+    if st is not None and time.time_ns() - max(st[0], st[1]) > SETTLED_NS:   # a write in the same tick is not cached
         _PARSED[k] = got
     return got
 
 
-_HASHED = {}
 SETTLED_NS = 2_000_000_000    # a file whose change time is older than this is cached by its stat
 
 
-def file_hash(p):
-    """A file's content hash. Within one process it is reused while the file's device, inode, size,
-    mtime and ctime are those it had when hashed, and only when its ctime was at least SETTLED_NS old then:
-    a write moves the ctime, which cannot be set back, and a write in the same clock tick as the hash is
-    excluded because the hash is not cached then."""
+def outside(p):
+    """A file outside the repository as [size, mtime_ns], or None if it is missing (note 115 R2): the
+    container image fixes both, and an edit or a reinstall moves them."""
     try:
-        st = os.stat(p)
-    except OSError:
-        st = None
-    import stat as S
-    key = None
-    if st is not None and S.S_ISREG(st.st_mode):
-        key = (p, st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
-        if key in _HASHED:
-            return _HASHED[key]
-    try:
-        h = sha(pathlib.Path(p).read_bytes())
-    except IsADirectoryError:
-        return "dir"
+        s = os.stat(p)
     except OSError:
         return None
-    if key is not None and time.time_ns() - max(st.st_ctime_ns, st.st_mtime_ns) > SETTLED_NS:
-        _HASHED[key] = h
-    return h
+    return [s.st_size, s.st_mtime_ns]
 
 
 def own_kind(e):
@@ -254,27 +245,21 @@ def entry(e):
     return (e.name, own_kind(e))
 
 
+def tunable(p):
+    """The value a kernel tunable under /proc/sys or /sys answers, as text, or None; it has no size or
+    time of its own, so its answer is what the unit read (note 114 H4)."""
+    try:
+        return pathlib.Path(p).read_text(errors="surrogateescape")
+    except OSError:
+        return None
+
+
 def listing(p):
+    """A directory's listing as the listing gives it: each entry's name and own kind, sorted."""
     try:
-        return sha(json.dumps(sorted(entry(e) for e in os.scandir(p))).encode())
+        return sorted([*entry(e)] for e in os.scandir(p))
     except OSError:
         return None
-
-
-def whole_dir(d):
-    """The names of the regular files in d, or None if it cannot be listed."""
-    try:
-        return sorted(e.name for e in os.scandir(d) if e.is_file())
-    except OSError:
-        return None
-
-
-def dir_digest(d):
-    """One hash of every regular file in d, by name and content."""
-    names = whole_dir(d)
-    if names is None:
-        return None
-    return sha(json.dumps([[n, file_hash(os.path.join(d, n))] for n in names]).encode())
 
 
 def kind(p):
@@ -314,8 +299,8 @@ def startup():
     encoding), with the interpreter itself. A variable added, removed or changed differs here."""
     keys = sorted(k for k in os.environ if (k.startswith(("PYTHON", "LC_")) or k in ("LANG", "LANGUAGE"))
                   and k not in STARTUP_SKIP)
-    return {"executable": sys.executable, "binary": {p: file_hash(p) for p in interpreter()},
-            "env": {k: sha(os.environ[k].encode()) for k in keys}}
+    return {"executable": sys.executable, "binary": {p: outside(p) for p in interpreter()},
+            "env": {k: os.environ[k] for k in keys}}
 
 
 def interpreter():
@@ -330,21 +315,14 @@ def interpreter():
     return sorted(set(out))
 
 
-def env_value(k):
-    v = os.environ.get(k)
-    return None if v is None else sha(v.encode())
-
-
-def _format_now():
-    """The hash of this helper's code, by AST: how it watches, sorts, records and stores. A trace written by
-    another version of it is never held, since that version may have recorded less (note 114 round 4)."""
-    return sha(ast.dump(ast.parse(pathlib.Path(__file__).read_text())).encode())
+# a variable whose name marks a secret: its value is never written into a trace, so a unit that reads one
+# is not kept (note 115 R3)
+SECRET = re.compile(r"TOKEN|SECRET|PASSW|KEY|CREDENTIAL|AUTH|COOKIE|SESSION", re.I)
 
 
 # ---------------------------------------------------------------- the parent side
 
-_FORMAT = _format_now()    # the helper as this process loaded it (note 114 review 17 B1); the unit's process
-#                           reads resume.py too, and that read is in its trace by content, bracketed
+_LOADED = pathlib.Path(__file__).read_bytes()     # the helper as this process loaded it (note 114 review 17 B1)
 
 
 class UnitFailed(Exception):
@@ -370,15 +348,24 @@ def trace_path(out):
 
 
 def kept(out, fn, *args):
-    """True when out holds the record its trace names and the trace still holds (note 114 R2). Outside the
-    pipeline, never."""
-    if digest() is None:
+    """True when out is there and its trace still holds (note 115 R3). Outside the pipeline, never. A kept
+    trace that holds a file by its stat (not committed when read) is anchored at this run's commit once
+    every repository file it names is as that commit holds it, so it then holds in any clone of it."""
+    if base() is None or not pathlib.Path(out).is_file():
         return False
+    tp = trace_path(out)
     try:
-        tr = json.loads(trace_path(out).read_text())
+        tr = json.loads(tp.read_text())
     except (OSError, ValueError):
         return False
-    return isinstance(tr, dict) and tr.get("record") == file_hash(out) and holds(tr, _spec(fn, args))
+    if not (isinstance(tr, dict) and holds(tr, _spec(fn, args))):
+        return False
+    code, repo = tr.get("code", {}), tr.get("repo", {})
+    loose = any(v.get("stat") is not None for v in code.values()) or any(v is not None for v in repo.values())
+    if loose and tr["base"] != base() and not _V().differs(base(), {*code, *repo}, ROOT):
+        _write(tp, {**tr, "base": base(), "code": {p: {"defs": v["defs"]} for p, v in code.items()},
+                    "repo": {p: None for p in repo}})
+    return True
 
 
 def access(p, mode):
@@ -400,20 +387,46 @@ def writable(p, how):
     return {"new": free, "create": there or free, "open": there}[how]
 
 
+def same_code(b, p, defs, docs, pos, full):
+    """Whether module p, which git reports changed since commit b, runs the same: its skeleton and each
+    definition in defs are the same syntax tree in b and now (note 115 R2; note 114 §3)."""
+    old = _V().blob(b, p, ROOT)
+    if old is None:
+        return False
+    try:
+        was = code_units(old, docs, pos, full)
+    except SyntaxError:
+        return False
+    now = parsed(absolute(p), docs, pos, full)
+    if now is None or now[0] == "syntax-error" or now[0] != was[0]:
+        return False
+    return all(d in was[1] and now[1].get(d) == was[1][d] for d in defs)
+
+
 def holds(tr, unit):
-    """Every item of the trace recomputed from the files as they are now equals the recorded one."""
-    if tr.get("unit") != unit or tr.get("python") != sys.version or tr.get("format") != _FORMAT \
+    """Every item of the trace is unchanged (note 115 R3): git's answer for the repository's files, then
+    their form where git reports a change; the stat of files that were not committed; the size and time of
+    files outside the repository; every other answer asked again."""
+    V = _V()
+    if tr.get("rule") != RULE or tr.get("unit") != unit or tr.get("python") != sys.version \
             or tr.get("startup") != startup():
         return False
+    b = tr.get("base")
+    if not V.has_commit(b, ROOT):
+        return False
     docs, pos, full = tr.get("docs", True), tr.get("pos", True), tr.get("full", True)
-    for p, rec in tr.get("code", {}).items():
-        got = parsed(absolute(p), docs, pos, full)
-        if got is None or got[0] != rec["module"]:
+    code, repo = tr.get("code", {}), tr.get("repo", {})
+    at_b = {p for p, v in code.items() if v.get("stat") is None} | {p for p, v in repo.items() if v is None}
+    for p in V.differs(b, at_b, ROOT):
+        if p in code and code[p].get("stat") is None and not same_code(b, p, code[p]["defs"], docs, pos, full):
             return False
-        if any(got[1].get(d) != h for d, h in rec["defs"].items()):
+        if p in repo and repo[p] is None and not ((p.endswith(".json") or p == HELPER) and V.same_form(b, p, ROOT)):
             return False
-    checks = (("files", file_hash), ("read_dirs", dir_digest), ("dirs", listing), ("stats", kind),
-              ("lstats", lkind), ("links", link_target))
+    if any(v.get("stat") is not None and V.stat(absolute(p)) != v["stat"] for p, v in code.items()):
+        return False
+    if any(v is not None and V.stat(absolute(p)) != v for p, v in repo.items()):
+        return False
+    checks = (("outside", outside), ("kernel", tunable), ("dirs", listing), ("stats", kind), ("lstats", lkind), ("links", link_target))
     for field, f in checks:
         if any(f(absolute(p)) != v for p, v in tr.get(field, {}).items()):
             return False
@@ -421,7 +434,7 @@ def holds(tr, unit):
         return False
     if not all(writable(absolute(p), how) for p, how in tr.get("writes", {}).items()):
         return False
-    return all(env_value(k) == v for k, v in tr.get("env", {}).items())
+    return all(os.environ.get(k) == v for k, v in tr.get("env", {}).items())
 
 
 TRACER = ["strace", "-ff", "-qq", "--seccomp-bpf", "-y", "-xx", "-s", "4096",
@@ -486,7 +499,8 @@ def compute(out, fn, *args, unstamped_if=None):
         text = result["record"]
         rec = json.loads(text)
         why = None
-        if digest() is None:
+        b = base()
+        if b is None:
             why = "outside the pipeline"
         elif not tracer:
             why = "no system-call tracer (strace) is installed"
@@ -494,14 +508,22 @@ def compute(out, fn, *args, unstamped_if=None):
             why = f"its record is a refusal ({unstamped_if})"
         elif not inputs_unchanged():
             why = "a declared input changed during the run"
+        elif _V().form(HELPER, _LOADED) != _V().form(HELPER, pathlib.Path(__file__).read_bytes()):
+            why = f"{HELPER} changed after this run loaded it"
         tr = None
         if why is None:
             events = [json.loads(x) for x in pathlib.Path(log).read_text().splitlines() if x]
-            tr, why = trace(events, syscalls(calls, unit["cwd"], work, outs), unit, started, start, work)
-    _write_text(out, text)
+            tr, why = trace(events, syscalls(calls, unit["cwd"], work, outs), unit, started, start, work, b)
+    # a record whose value is the stored one leaves the file as it is (note 115 R6: a write policy)
+    try:
+        same = json.dumps(json.loads(out.read_text())) == json.dumps(rec)
+    except (OSError, ValueError):
+        same = False
+    if not same:
+        _write_text(out, text)
     if tr:
-        _write(tp, {**tr, "record": file_hash(out)})
-    if why and digest() is not None:
+        _write(tp, tr)
+    if why and b is not None:
         print(f"{unit['fn']}{tuple(unit['args'])}: written without a trace, so the next run recomputes it: {why}",
               flush=True)
     return rec
@@ -540,7 +562,7 @@ ACCESS_MODES = {"F_OK": 0, "R_OK": 4, "W_OK": 2, "X_OK": 1}
 
 # calls on a descriptor (note 114 round 13, review 24 P1). A descriptor's answer is allowed only where the
 # trace holds it or the unit's own processes made it: by the kernel's name for the descriptor (-y), its
-# class is "file" (a file the unit opened, hashed or its own, and bracketed; a constant device; the
+# class is "file" (a file the unit opened, traced or its own, and bracketed; a constant device; the
 # process's own /proc state), "own" (the helper's scratch), "pipe" or "epoll" or "eventfd" (made by the
 # unit's own processes), or "out" (the output pipes compute gives the unit, which it can only write). Each
 # call is allowed on the classes named here, and any other call on a descriptor, or one on any other
@@ -678,7 +700,7 @@ def syscalls(calls, cwd, work, outs=frozenset()):
                 if ok:
                     fresh[t.group(1)] = True              # its first listing starts one
                     # a descriptor answers what its file holds (its size through lseek or fstat, its bytes
-                    # through read or mmap): every open of a file is a read of it, hashed and bracketed,
+                    # through read or mmap): every open of a file is a read of it, traced and bracketed,
                     # unless the file is the unit's own (an exclusive create, bracketed too). A unit's own
                     # write then moves the ctime and leaves it untraced (note 114 reviews 21 B1, 22 N1, 24 P2)
                     if "O_DIRECTORY" not in flags:
@@ -808,7 +830,7 @@ def syscalls(calls, cwd, work, outs=frozenset()):
 
 
 def own_exe(p, ids):
-    """The process's own interpreter link, whose binary `startup` keeps by content."""
+    """The process's own interpreter link, whose binary `startup` keeps by its size and time."""
     return p == "/proc/self/exe" or re.fullmatch(r"/proc/(\d+)/exe", p) is not None \
         and re.fullmatch(r"/proc/(\d+)/exe", p).group(1) in ids
 
@@ -936,7 +958,7 @@ class Watch:
             except KeyError:
                 watch.put("e", os.fsdecode(key), None)
                 raise
-            watch.put("e", os.fsdecode(key), sha(v.encode()) if isinstance(v, str) else sha(bytes(v)))
+            watch.put("e", os.fsdecode(key), v if isinstance(v, str) else os.fsdecode(bytes(v)))
             return v
 
         def iter_(self_):
@@ -959,7 +981,7 @@ class Watch:
 DEVICES = {"/dev/null", "/dev/zero", "/dev/full", "/dev/urandom", "/dev/random"}   # constant, or randomness (H1)
 
 
-def trace(events, calls, unit, started, start, work):
+def trace(events, calls, unit, started, start, work, b):
     """The unit's trace from its Python-level events and its system calls, or (None, why) when it may not be
     kept. Every item is taken at the read, or after the run and bracketed back to `started` by ctime."""
     import stat as S
@@ -997,11 +1019,13 @@ def trace(events, calls, unit, started, start, work):
                 untraced.append(f"{e[1]} changed while the unit ran")
         elif t == "e":                   # the value the unit read, when it read it; PIPELINE_ variables too
             env.setdefault(e[1], e[2])   # (note 114 review 2 B4); a later read follows from the unit's own writes
+            if e[2] is not None and SECRET.search(e[1]):
+                untraced.append(f"a read of {e[1]}, whose value no trace holds")
         elif t == "x":
             untraced.append(e[1])
     # every file opened for reading is a read, except a repository module's source the import machinery
     # loaded as a module (its code is traced by AST) for as many opens as it loaded; outside the repository
-    # every file, module sources included, is kept by its content
+    # every file, module sources included, is a read kept by its size and time
     files, opened_dirs = {}, []
     for p, n in calls["opens"].items():
         if own(p) or p in calls["created"] or p in DEVICES:
@@ -1033,34 +1057,34 @@ def trace(events, calls, unit, started, start, work):
     pos = any(tok in s for s in srcs.values() for tok in POS_TOKENS) \
         or any(any(m in f for m in POS_STDLIB) for f, _ in ran_std)
     full = any(tok in s for s in srcs.values() for tok in CODE_TOKENS)
-    out = {"rule": RULE, "unit": unit, "python": sys.version, "format": _FORMAT, "startup": start,
+    V = _V()
+    inside = str(ROOT) + os.sep
+    loose = V.differs(b, [rel(f) for f in [*code, *files] if f.startswith(inside)], ROOT)
+
+    def at(f):                           # None: as commit b holds it; else its stat (note 115 R3)
+        return V.stat(f) if rel(f) in loose else None
+    out = {"rule": RULE, "unit": unit, "python": sys.version, "startup": start, "base": b,
            "docs": docs, "pos": pos, "full": full,
-           "code": {}, "files": {}, "read_dirs": {}, "dirs": {}, "stats": {}, "lstats": {}, "links": {},
+           "code": {}, "repo": {}, "outside": {}, "kernel": {}, "dirs": {}, "stats": {}, "lstats": {}, "links": {},
            "access": {}, "writes": {}, "env": {}}
     for f, lines in sorted(code.items()):
         got = parsed(f, docs, pos, full)
         if got is None or got[0] == "syntax-error":
             return None, f"{rel(f)} cannot be read back"
         mod, defs, spans = got
-        used = {}
+        used = set()
         for ln in lines:
             inner = [s for s in spans if s[0] <= ln <= s[1]]
             if inner:
-                name = min(inner, key=lambda s: s[1] - s[0])[2]
-                used[name] = defs[name]
-        out["code"][rel(f)] = {"module": mod, "defs": dict(sorted(used.items()))}
-    # a directory whose every file was read is recorded as one digest of their contents, by name
-    every_file = list(files)             # each one bracketed below, those folded into a directory too
-    by_dir = {}
-    for f in files:
-        by_dir.setdefault(os.path.dirname(f), set()).add(os.path.basename(f))
-    for d, names in sorted(by_dir.items()):
-        whole = whole_dir(d)
-        if whole is not None and len(names) > 1 and set(whole) == names:
-            out["read_dirs"][rel(d)] = dir_digest(d)
-            files = {f: v for f, v in files.items() if os.path.dirname(f) != d}
+                used.add(min(inner, key=lambda s: s[1] - s[0])[2])
+        out["code"][rel(f)] = {"defs": sorted(used), **({"stat": at(f)} if at(f) is not None else {})}
     for f in sorted(files):
-        out["files"][rel(f)] = file_hash(f)
+        if f.startswith(inside):
+            out["repo"][rel(f)] = at(f)
+        elif f.startswith(("/proc/", "/sys/")):
+            out["kernel"][f] = tunable(f)        # a kernel tunable: the value it answers (H4)
+        else:
+            out["outside"][f] = outside(f)
     for d in sorted(dirs):
         out["dirs"][rel(d)] = listing(d)
     for field, vals in (("stats", stats), ("lstats", lstats), ("links", links)):
@@ -1078,9 +1102,9 @@ def trace(events, calls, unit, started, start, work):
     # a file the unit made is bracketed too: once made, another process could write it (review 24 P2); one
     # still there has the unit's own ctime, so the unit is untraced, and one it removed has none left (H5)
     made = [p for p in calls["created"] if not own(p)]
-    for p in [*code, *every_file, *(absolute(d) for d in out["read_dirs"]), *dirs, *opened_dirs, *made]:
+    for p in [*code, *files, *dirs, *opened_dirs, *made]:
         if p.startswith(("/proc/", "/sys/")):
-            continue                     # kernel state: no ctime; its content is compared (H4)
+            continue                     # kernel state: no ctime; its answer is asked again (H4)
         try:
             if os.stat(p).st_ctime_ns >= started:
                 return None, f"{rel(p)} changed while the unit ran"

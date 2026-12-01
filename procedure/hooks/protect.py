@@ -58,7 +58,7 @@ GENERATED = [
     ("docs/theory/README.md", r"Next free number: \*\*\d+\*\*",
      "the counter moves only when a number is allocated: python3 procedure/note.py new <slug> ... (or ask.py send)"),
     ("docs/status.md", r"<!-- status:begin.*?<!-- status:end -->",
-     "the block is generated: python3 procedure/pipeline.py status --write (run, adopt and review also refresh it)"),
+     "the block is generated: python3 procedure/pipeline.py status --write (run and review also refresh it)"),
     ("docs/reviews/research-question-quality.md", r"^\| [A-D] \| .*$",
      "the grade table is written by: python3 procedure/ask.py grade <note> --grade A-D [--amends <changed step file>]"),
 ]
@@ -75,7 +75,7 @@ def guard_path(path, tool, inp=None):
     ledgers = {V.rel(V.base_dir(s) / "ledger.json") for s in V.subjects()} | \
         {d.rstrip("/") + "/ledger.json" for d in V.registry().values()}
     if r in (V.KERNEL, "procedure/tool-reviews.json") or r in ledgers or r.endswith("procedure/ledger.json"):
-        deny(f"{r} is written only by procedure/pipeline.py (run, adopt, review, review-tool, bless, classify). "
+        deny(f"{r} is written only by procedure/pipeline.py (run, review, review-tool, bless, classify). "
              f"To change a kernel file, edit it and run: python3 procedure/pipeline.py bless <file> --because '<decisions.md heading>'")
     if re.fullmatch(r"docs/ask-drafts/[^/]+\.json", r):
         deny(f"{r} is kept by procedure/ask.py: write the step's artefact to a scratch file and run "

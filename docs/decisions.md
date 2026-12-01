@@ -4493,3 +4493,15 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 **Why.** Anthony's instruction, relayed by the coordinator with his message attached (2026-12-01 13:02). It bears on note 114, which keeps a unit by hashing every file it read (the interpreter's binary and the system libraries included), and on the pipeline's staleness, provenance and review bindings, which all rest on stored sha256 hashes. His earlier question in this line of work ("Was the full five-hour recheck actually justified? It seems to me unlikely that the only way to detect breaks is by doing that.") asked the same thing of the rebuild-and-compare check.
 
 **Governs:** every check in the repository: procedure/, interfaces/, game/, tests
+
+## 2026-12-01. Unit reuse and stage staleness by git and parsed form (note 115 R3, R4)
+
+**Who:** Claude, carrying out Anthony's rule of 2026-12-01 (decision "No byte-for-byte checks")
+
+**What.** Note 115 R2, R3 and R4 replace the content hashes of unit traces and stage ledgers. A run records the commit it was made on (PIPELINE_BASE replaces PIPELINE_INPUTS_DIGEST). A repository file is unchanged while git reports no change to it since that commit, or, where git reports one, while what affects results is the same: a module's skeleton and the definitions that ran by syntax tree, a .json file's parsed value (types and key order kept), a stage's .py input by its syntax tree, procedure/resume.py by its syntax tree. A repository file that differed from the commit when it was read is held by its stat, in that checkout only, until a later run anchors it at a commit that holds it. A file outside the repository is held by its size and modification time, a kernel tunable by its answer, an environment variable by its value (a unit that reads a variable whose name marks a secret is not traced). Traces hold no record or helper hash; a stage's outputs are compared with nothing, so "hand-edited" is no longer a state, and one it wrote that is gone leaves it stale. `pipeline.py adopt` is removed with the byte-for-byte rebuild it relied on. The commit gate refuses a commit that touches a gate stage's inputs when the gate has not passed on them; in the commit and push gates an input read before it was committed is judged by its stat in the checkout, which git must report equal to what is committed. Old ledger records read "not run" and old traces are not held: each stage reruns once (docs/workflow-correction.md step 6).
+
+**Why.** Anthony, 2026-12-01: "You should never use byte-for-byte checks for anything in this repo. It's completely inappropriate. That's security theater, and it's wasteful." Hashing about 107 files per unit at every check was the cost behind the five-hour recheck; git already records which files changed, for free, and survives a fresh clone (note 115 §2).
+
+**Governs:** procedure/resume.py, procedure/pipeline.py run and status, procedure/verify.py stage_state and its commit gate
+
+**Licenses:** `procedure/resume.py`, `procedure/verify.py`, `procedure/pipeline.py`, `procedure/hooks/git_gate.py`, `procedure/hooks/protect.py`, `procedure/tests/test_pipeline.py`

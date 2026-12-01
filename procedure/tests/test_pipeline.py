@@ -58,14 +58,60 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertIn("rev: none recorded", r.stdout)
 
-    def test_hand_edit_is_an_error_and_rerun_repairs_it(self):
+    def test_outputs_are_compared_with_nothing_but_a_removed_one_is_stale(self):
+        """note 115 R4, R6: an output is not compared with what the run wrote (the guard and rule 13 bind
+        the writers); one the run wrote that is gone leaves the stage stale, and a rerun repairs it."""
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
         (self.base / "out" / "2.txt").write_text("5")
         r = self.verify()
-        self.assertEqual(r.returncode, 1)
-        self.assertIn("differ from what the stage's last run wrote", r.stdout)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertNotIn("toy/make", r.stdout)
+        (self.base / "out" / "2.txt").unlink()
+        self.assertIn("toy/make: stale", self.verify().stdout)
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
-        self.assertEqual(self.verify().returncode, 0)
+        self.assertNotIn("toy/make", self.verify().stdout)
+
+    def test_a_stage_is_stale_by_what_affects_results_since_its_commit(self):
+        """note 115 R2, R4: an input committed when the stage ran is judged by git since that commit, then by
+        its form (a .json file's value, a .py file's syntax tree); one not committed then, by its stat."""
+        spec = json.loads((self.base / "pipeline.json").read_text())
+        spec["stages"][0]["inputs"] = ["src.txt", "tools/make.py", "conf.json"]
+        (self.base / "pipeline.json").write_text(json.dumps(spec))
+        (self.base / "conf.json").write_text('{"a": 1, "b": [1, 2]}')
+        self.git_commit()
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.assertNotIn("not committed", r.stdout)
+        led = json.loads((self.base / "ledger.json").read_text())["stages"]["make"]
+        self.assertEqual(set(led["inputs"].values()), {None})
+        self.assertFalse(any(len(str(v)) == 64 for v in json.dumps(led).split('"')))   # no digest anywhere
+        (self.base / "conf.json").write_text('{\n  "a": 1,\n  "b": [\n    1,\n    2\n  ]\n}\n')  # layout only
+        self.edit("tools/make.py", "import pathlib\n", "import pathlib  # the toy tool\n")      # a comment only
+        self.assertNotIn("toy/make", self.verify().stdout)
+        (self.base / "conf.json").write_text('{"b": [1, 2], "a": 1}')                     # key order is read
+        self.assertIn("toy/make: stale", self.verify().stdout)
+        (self.base / "conf.json").write_text('{"a": 1.0, "b": [1, 2]}')                   # a float is not an int
+        self.assertIn("toy/make: stale", self.verify().stdout)
+        (self.base / "conf.json").write_text('{"a": 1, "b": [1, 2]}')
+        self.assertNotIn("toy/make", self.verify().stdout)
+        # an input not committed when the stage ran: its stat, so a touch with the same content is a change
+        (self.base / "src.txt").write_text("2\n")
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.assertIn("input(s) are not committed", r.stdout)
+        self.assertNotIn("toy/make", self.verify().stdout)
+        (self.base / "src.txt").write_text("2\n")
+        self.assertIn("toy/make: stale", self.verify().stdout)
+        # once committed, a current stage is anchored at the commit by its next run
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.git_commit()
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.assertIn("anchored at", r.stdout)
+        self.assertEqual(set(json.loads((self.base / "ledger.json").read_text())["stages"]["make"]["inputs"].values()), {None})
+        self.assertNotIn("toy/make", self.verify().stdout)
+        # a commit the run was made on that this clone does not have: every input is changed
+        led = json.loads((self.base / "ledger.json").read_text())
+        led["stages"]["make"]["base"] = "0" * 40
+        (self.base / "ledger.json").write_text(json.dumps(led))
+        self.assertIn("toy/make: stale", self.verify().stdout)
 
     def test_changed_input_is_stale(self):
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
@@ -252,9 +298,8 @@ class PipelineTest(unittest.TestCase):
         r = sh(t, sys.executable, "procedure/pipeline.py", "run", "res", "jl", ok=False)
         self.assertIn("needs no-such-program-xyz", r.stderr)
         self.assertEqual(self.verify().returncode, 0)
-        (d / "cert.out").write_text("verified 41\n")
-        self.assertIn("res/cert", self.verify().stdout)
-        self.assertEqual(self.verify().returncode, 1)
+        (d / "cert.py").write_text("print('verified 41')\n")
+        self.assertIn("res/cert: stale", self.verify().stdout)
 
     def test_stdout_must_be_a_declared_output(self):
         (self.base / "pipeline.json").write_text(json.dumps({"stages": [
@@ -363,8 +408,21 @@ class PipelineTest(unittest.TestCase):
         (self.base / "src.txt").write_text("7\n")
         r = self.verify("--commit")
         self.assertEqual(r.returncode, 1)
-        self.assertIn("a gate whose inputs changed", r.stdout)
+        self.assertIn("a gate whose inputs this change touches", r.stdout)
         self.assertEqual(self.verify().returncode, 0)     # without --commit it is the stale warning
+        # note 115 R4: a gate stale for a reason the change does not touch (its run's commit is not in this
+        # clone) is a warning; the change that touches its inputs is refused until it runs
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "gate")
+        self.git_commit()
+        led = json.loads((self.base / "ledger.json").read_text())
+        led["stages"]["gate"]["base"] = "0" * 40
+        (self.base / "ledger.json").write_text(json.dumps(led))
+        self.git_commit()
+        r = self.verify("--commit")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertIn("toy/gate: stale", r.stdout)
+        (self.base / "src.txt").write_text("8\n")
+        self.assertEqual(self.verify("--commit").returncode, 1)
 
     def test_a_tools_own_records_are_not_what_its_review_binds(self):
         t = self.t
@@ -583,6 +641,7 @@ class PipelineTest(unittest.TestCase):
         spec["stages"][0]["inputs"] = ["src.txt", "tools/*.py"]
         spec["stages"][0]["outputs"] = ["out/*.json"]
         (self.base / "pipeline.json").write_text(json.dumps(spec))
+        self.git_commit()       # note 115 R1: a run anchored at a commit holds across a change git reports
         self.run_traced()
         self.assertEqual(self.computed(), ["0", "1", "2"])
 
@@ -620,6 +679,88 @@ class PipelineTest(unittest.TestCase):
         self.edit("tools/lib.py", "    return 0\n", "    return 1  # never called\n")
         self.run_traced()
         self.assertEqual(self.computed(), [])
+
+    DATA = ("import json, os, pathlib, sys\nsys.path.insert(0, '../../../procedure')\nimport resume\n"
+            "def unit(i):\n"
+            "    extra = pathlib.Path('extra.txt').read_text() if os.path.exists('extra.txt') else ''\n"
+            "    return {'i': i, 'a': json.loads(pathlib.Path('conf.json').read_text())['a'] + i, 'extra': extra,\n"
+            "            'token': os.environ.get('TOY_TOKEN')}\n"
+            "if __name__ == '__main__':\n"
+            "    for i in range(2):\n"
+            "        out = pathlib.Path(f'out/{i}.json')\n"
+            "        if not resume.kept(out, unit, i):\n            " + LOGGED)
+
+    def data_tool(self):
+        (self.base / "tools" / "make.py").write_text(self.DATA)
+        (self.base / "conf.json").write_text('{"a": 1, "b": 2}')
+        spec = json.loads((self.base / "pipeline.json").read_text())
+        spec["stages"][0]["outputs"] = ["out/*.json"]
+        (self.base / "pipeline.json").write_text(json.dumps(spec))
+        self.git_commit()
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1"])
+
+    def test_a_json_file_is_read_by_its_value_since_the_commit(self):
+        """note 115 R2, R3: a .json file git reports changed since the run's commit is unchanged while its
+        value is (types and key order kept); a trace holds no digest, and one whose commit this clone lacks
+        is not held."""
+        import re
+        self.data_tool()
+        tr = (self.base / "traces" / "out" / "0.json").read_text()
+        self.assertIsNone(re.search(r"\b[0-9a-f]{64}\b", tr))
+        self.assertIn('"content/toy/procedure/conf.json": null', tr)
+        (self.base / "conf.json").write_text('{\n "a": 1,\n "b": 2\n}\n')
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+        (self.base / "conf.json").write_text('{"b": 2, "a": 1}')
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1"])
+        self.git_commit()
+        self.run_traced()
+        self.assertEqual(self.computed(), [])             # kept, and anchored at the new commit
+        self.assertEqual(json.loads((self.base / "traces" / "out" / "0.json").read_text())["base"],
+                         sh(self.t, "git", "rev-parse", "HEAD").stdout.strip())
+        tp = self.base / "traces" / "out" / "1.json"
+        tr = json.loads(tp.read_text())
+        tr["base"] = "0" * 40
+        tp.write_text(json.dumps(tr))
+        self.run_traced()
+        self.assertEqual(self.computed(), ["1"])
+
+    def test_a_file_not_committed_when_read_is_held_by_its_stat(self):
+        """note 115 R2: a repository file that differs from the run's commit is held while its stat is, so a
+        write with the same content recomputes, and once it is committed the next run anchors the trace there."""
+        import os
+        self.data_tool()
+        (self.base / "extra.txt").write_text("e")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1"])
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+        tr = json.loads((self.base / "traces" / "out" / "0.json").read_text())
+        self.assertEqual(tr["repo"]["content/toy/procedure/extra.txt"][2], 1)    # [mtime, ctime, size, inode]
+        (self.base / "extra.txt").write_text("e")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1"])
+        self.git_commit()
+        self.run_traced()                                  # kept, and anchored at the commit that holds it
+        self.assertEqual(self.computed(), [])
+        tr = json.loads((self.base / "traces" / "out" / "0.json").read_text())
+        self.assertIsNone(tr["repo"]["content/toy/procedure/extra.txt"])
+        os.utime(self.base / "extra.txt", ns=(1, 1))       # committed: its stat no longer counts
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+
+    def test_a_variable_whose_name_marks_a_secret_is_never_written(self):
+        """note 115 R3: values are written into the trace, so a unit that reads a secret's value is not traced."""
+        self.data_tool()
+        r = self.run_traced(TOY_TOKEN="s3cr3t")
+        self.assertIn("whose value no trace holds", r.stdout)
+        self.assertEqual(self.computed(), ["0", "1"])
+        for p in (self.base / "traces").rglob("*.json"):
+            self.assertNotIn("s3cr3t", p.read_text())
+        self.run_traced(TOY_TOKEN="s3cr3t")
+        self.assertEqual(self.computed(), ["0", "1"])
 
     def test_a_change_recomputes_exactly_the_units_that_ran_it(self):
         """odd() ran (in a pool worker) only for unit 1; a module constant is part of every unit."""
@@ -680,6 +821,9 @@ class PipelineTest(unittest.TestCase):
                   "if True:\n    class E:\n        def f(self, i):\n            return i + K\ndef even(i):\n    return E().f(i)\n")
         self.run_traced()
         self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.git_commit()
+        self.run_traced()                # kept, and anchored at the commit that holds the new lib.py (note 115 R1)
+        self.assertEqual(self.computed(), [])
         self.edit("tools/lib.py", "            return i + K\n", "            return i + K + 10\n")
         self.run_traced()
         self.assertEqual(self.computed(), ["0", "2"])
@@ -811,21 +955,22 @@ class PipelineTest(unittest.TestCase):
         self.run_traced()
         self.assertEqual(self.computed(), ["0", "1", "2"])
 
-    def test_the_standard_library_and_the_interpreter_are_kept_by_content(self):
-        """note 114 review 8 H2: nothing is covered by the Python version alone. A standard-library module
-        (json, imported before the watch starts; sitecustomize where the image has one) and the
-        interpreter's binary are in the trace by content, and a different content recomputes."""
+    def test_the_standard_library_and_the_interpreter_are_kept_by_size_and_time(self):
+        """note 114 review 8 H2, note 115 R2: nothing is covered by the Python version alone. A standard-library
+        module (json, imported before the watch starts; sitecustomize where the image has one) and the
+        interpreter's binary are in the trace by size and modification time, and a different one recomputes."""
         import json as J, os
         self.traced()
         tp = self.base / "traces" / "out" / "0.json"
         tr = json.loads(tp.read_text())
-        self.assertIn(os.path.abspath(J.__file__), tr["files"])
+        st = os.stat(J.__file__)
+        self.assertEqual(tr["outside"][os.path.abspath(J.__file__)], [st.st_size, st.st_mtime_ns])
         self.assertIn(os.path.realpath(sys.executable), tr["startup"]["binary"])
         r = subprocess.run([sys.executable, "-c", "import sitecustomize; print(sitecustomize.__file__)"],
                            capture_output=True, text=True)
         if r.returncode == 0:
-            self.assertIn(os.path.abspath(r.stdout.strip()), tr["files"])
-        tr["files"][os.path.abspath(J.__file__)] = "0" * 64      # as if the file had other content
+            self.assertIn(os.path.abspath(r.stdout.strip()), tr["outside"])
+        tr["outside"][os.path.abspath(J.__file__)] = [st.st_size, st.st_mtime_ns + 1]   # as if it were reinstalled
         tp.write_text(json.dumps(tr))
         self.run_traced()
         self.assertEqual(self.computed(), ["0"])
@@ -1043,8 +1188,8 @@ class PipelineTest(unittest.TestCase):
         import os, json as J
         self.traced()
         tr = json.loads((self.base / "traces" / "out" / "0.json").read_text())
-        self.assertIn(os.path.abspath(J.__file__), tr["files"])
-        self.assertIn("procedure/resume.py", tr["files"])
+        self.assertIn(os.path.abspath(J.__file__), tr["outside"])
+        self.assertIn("procedure/resume.py", tr["repo"])
         src = (self.t / "procedure" / "resume.py").read_text()
         self.assertIn("started = time.time_ns() - 50_000_000     # before the process exists", src)
 

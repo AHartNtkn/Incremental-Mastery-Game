@@ -43,13 +43,18 @@ def git(*a, **kw):
     return subprocess.run(["git", *a], capture_output=True, text=True, **kw)
 
 
-def run_verifier(tree, verifier_rev, base, index=None):
-    """Run verify.py as it was at verifier_rev on the files in tree, comparing against base."""
+def run_verifier(tree, verifier_rev, base, index=None, treeish=None):
+    """Run verify.py as it was at verifier_rev on the files in tree, comparing against base. The checkout
+    (VERIFY_WORKTREE) and what tree exports from it (VERIFY_TREEISH: the pushed commit; unset, the index)
+    let it judge a file a stage read before it was committed by its stat there (note 115 R4)."""
     src = git("show", f"{verifier_rev}:procedure/verify.py")
     if src.returncode != 0:
         src = git("show", ":procedure/verify.py")          # the first commit that adds it
     env = dict(os.environ, GIT_DIR=os.path.abspath(git("rev-parse", "--git-dir").stdout.strip()),
-               GIT_WORK_TREE=str(tree), VERIFY_BASE=base)
+               GIT_WORK_TREE=str(tree), VERIFY_BASE=base,
+               VERIFY_WORKTREE=git("rev-parse", "--show-toplevel").stdout.strip())
+    if treeish:
+        env["VERIFY_TREEISH"] = treeish
     if index:
         env["GIT_INDEX_FILE"] = index
     r = subprocess.run([sys.executable, "-", "--commit"], input=src.stdout, cwd=tree, env=env,
@@ -249,7 +254,7 @@ def push_gate(lines):
             env = dict(os.environ, GIT_INDEX_FILE=str(idx))
             git("read-tree", local, env=env)
             git("checkout-index", "-a", "-f", f"--prefix={tree}/", env=env)
-            code, out = run_verifier(tree, base, base, str(idx))
+            code, out = run_verifier(tree, base, base, str(idx), local)
             worst = max(worst, report(code, out, f"Push of {parts[2]} ({local[:8]})"))
             if code == 0 and needs_suites(tree, base, local):
                 key = code_key(tree, local)
