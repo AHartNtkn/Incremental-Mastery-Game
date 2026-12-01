@@ -136,6 +136,22 @@ rule's worst-case loss on the named items?
 **Why it matters.** Every scored item's outcome reaches the memory through
 this rule. It is a stand-in by the README's own words.
 
+**Where the loss can come from today** (checked 2026-12-01). No compiled
+item declares compact holes or recognitions (`MoveSpec.holes` and
+`recognition` are declared in `interfaces/src/engine/types.ts` and produced
+nowhere), so every commit is graded alone and owned by one unit: C7(b)'s
+point-mass case, where the blame rule and the posterior agree. A failed
+lesson does lapse each learned unit that made a wrong move and credits
+those whose moves were right (`blame.ts`, `game.ts` `finishLesson`). The
+rule departs from a full posterior only in four places, which bound the
+question for now: a lesson's scored items are merged into one grade per
+unit, failed if any item failed (`lesson.ts` `mergeOutcomes`; note 01 §2.4
+multiplies per-item likelihoods); a unit already practised that day is not
+updated again (README choice 13, FSRS-4.5's day lattice), so a later
+failure the same day is dropped; a failed item with no wrong commit (early
+Done, or the move cap) is put on the node's own unit; and commit times
+(C7(a)) are logged but not read.
+
 ## 5. Undo, retries and the move cap as test design
 
 **Where.** In lessons and tests the status quo runs, excluded: free undo
