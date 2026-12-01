@@ -1,5 +1,5 @@
 // Terminal values and lesson scores from the resolution of problem 41
-// (docs/theory/archive/41-learned-unit-value-resolution.md), on the planner's daily
+// (docs/theory/archive/41-learned-unit-value-answer.md), on the planner's daily
 // clock (§1: a day's batch exercises each covered unit once and its updates
 // are fresh the next morning).
 //

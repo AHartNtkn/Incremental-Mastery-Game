@@ -2,8 +2,8 @@
 
 2026-11-26. The first input of the Book I restart under procedure P (the
 earlier build is blocked, see `README.md`). It applies
-[note 39](../../docs/theory/39-sampling-the-domain-resolution.md) (S1–S5)
-and [note 50](../../docs/theory/50-sampling-from-historical-papers-resolution.md)
+[note 39](../../docs/theory/39-sampling-the-domain.md) (S1–S5)
+and [note 50](../../docs/theory/50-sampling-from-historical-papers.md)
 (H1–H4) to the mastery target Anthony chose on 2026-11-24: *use Book I's
 results and solve new riders; Euclid's own proofs are practice material,
 not things to memorize* (`docs/vision/anthony-in-his-own-words.md` §10).
@@ -223,7 +223,7 @@ the one slot's weight, ½ each (H4, as amended).
   the figure on that relation and states it. The item's figure is the
   given points and lines with the construction the statement fixes, never
   what a method draws. No other reading cuts the box: a figure's inside
-  is read only through its points ([note 73](../../docs/theory/73-readings-through-known-lines-resolution.md) P1).
+  is read only through its points ([note 73](../../docs/theory/73-readings-through-known-lines.md) P1).
   Every bound a family states on its figure or its parameters (a ratio of
   lengths, two angles the statement makes unequal, a convex or simple
   figure, the angles round a point) is declared in `families.json`
@@ -241,7 +241,7 @@ the one slot's weight, ½ each (H4, as amended).
   "assuming Proposition XXXII") is in the family's palette and recorded as
   `granted`; a statement it does not name, such as a corollary of the
   granted proposition, is masked when it contains the requested result
-  ([note 55](../../docs/theory/55-granted-results-and-obligations-resolution.md)).
+  ([note 55](../../docs/theory/55-granted-results-and-obligations.md)).
 - `procedure/domain/dropped.csv`: every form seen and left out, with the
   rule.
 

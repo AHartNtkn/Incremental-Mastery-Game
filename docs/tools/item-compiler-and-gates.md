@@ -108,7 +108,7 @@ family's carriers and run on one catalog":
   `Session` or quoted mode name. gates.test.ts plants each leak, including
   review 3's destructured and computed `mode:` keys. Measured: 40 of 40
   grade 4 items pass G2 on the merged catalog.
-- F3: settled in [theory 69](../theory/69-compiled-offers-and-wrong-acts-resolution.md).
+- F3: settled in [theory 69](../theory/69-compiled-offers-and-wrong-acts.md).
   Offers must come from the display: every legal binding, with every
   response. The verdict alone uses the traces, and a wrong act sets the
   product it expresses. The compiler follows it once three inputs exist:

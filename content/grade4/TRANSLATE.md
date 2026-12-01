@@ -2,7 +2,7 @@
 
 2026-11-26. How the grade-4 families become hands-on items. The governing
 text is note 15 §7.18 and the
-[resolution of problem 38](../../docs/theory/archive/38-hands-on-task-resolution.md).
+[resolution of problem 38](../../docs/theory/archive/38-hands-on-task-answer.md).
 The build's record is `procedure/translation.json`, and
 `python3 procedure/check.py content/grade4 --stage translate` checks it.
 The tools are `procedure/tools/translate.py` (the instrument, the

@@ -10,7 +10,7 @@ Out of scope, on purpose: this note does not propose a skill breakdown or a
 DAG for Euclid or anything else. The move names in the prototypes ("postulate
 3", "transpose", "modus ponens") are the rules of each interface, not
 proposed nodes. Which of them are separate skills is the open question of
-[`theory/16`](../theory/archive/16-open-problem-skill-structure.md) Q7.
+[`theory/16`](../theory/archive/16-skill-structure-ask.md) Q7.
 
 > **Follow-up (2026-11-24):** the lesson/test switches of §2.2 automate
 > skill steps and are superseded by

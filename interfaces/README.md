@@ -5,7 +5,7 @@ The engine, subject kits and skill modules described in
 
 | Path | What it holds |
 |---|---|
-| `src/engine/` | Subject-free: the skill-module contract, sessions (moves never depend on the mode), the guide, route enumeration, the gates, and `compile.ts`, which compiles an item from a bank problem's stored traces, the translation record and a template kit ([note 56](../docs/theory/56-correct-by-construction-resolution.md) §4) |
+| `src/engine/` | Subject-free: the skill-module contract, sessions (moves never depend on the mode), the guide, route enumeration, the gates, and `compile.ts`, which compiles an item from a bank problem's stored traces, the translation record and a template kit ([note 56](../docs/theory/56-correct-by-construction.md) §4) |
 | `src/euclid/` | Book I kit and skill modules. **Subject content**: the learner does not read it (decision 2026-11-25) |
 | `scripts/compile_items.ts` | The `interfaces` stage: compiles every bank problem of a subject into `src/<subject>/items.json` and `index.ts` (ITEMS, CATALOG), or refuses and writes nothing |
 | `scripts/run_gates.ts` | The `gates` stage: gate P (`procedure/check.py`), G1–G5, G8–G14 and G16 on every compiled item, against the subject's `procedure/translation.json`; writes the subject's `procedure/gates/report.md` and `routes.json` ([`docs/tools/item-compiler-and-gates.md`](../docs/tools/item-compiler-and-gates.md)) |

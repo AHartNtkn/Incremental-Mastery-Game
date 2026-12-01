@@ -78,7 +78,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   between harvest and review time is what makes the system coherent.
 - **Was open (now settled below):** *how much* the rate should grow with the interval. Anthony
   wants this derived from what we are optimizing, not tuned by feel. Posed as
-  Q5 in [`theory/11`](theory/archive/11-open-problem-economy-pacing.md). Also open:
+  Q5 in [`theory/11`](theory/archive/11-economy-pacing-ask.md). Also open:
   how failed lessons are credited. See
   [`brainstorm/03-fair-progress-across-playtimes.md`](brainstorm/03-fair-progress-across-playtimes.md).
   Research answers (2026-11-24): no g is derivable from the objectives alone;
@@ -171,7 +171,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   unit opens. The true-model guarantee depends on the search and its terminal
   error. Validation on real learners remains open, since FSRS weights come
   from flashcards.
-  [Derivation and rollout bounds](theory/archive/41-learned-unit-value-resolution.md)
+  [Derivation and rollout bounds](theory/archive/41-learned-unit-value-answer.md)
 
 ## 2026-11-24: Prototype scope
 
@@ -233,7 +233,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   topic grouping that note 20 R2 found has the bounded price; the cost of
   fixed topics is the one note 20 already gives for topics fixed before a
   player's speed is known (review overhead returns). Surfaced by the trial
-  run in [`theory/21`](theory/archive/21-trial-run-euclid-book-one.md) §4.
+  run in [`theory/21`](theory/archive/21-trial-run-euclid-book-one-ask.md) §4.
 
 ## 2026-11-24: Research asks are about procedure only
 
@@ -265,7 +265,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   include wrong options where recognising the right move is a skill; units
   are kept out of a problem only by choosing the problem, never by computing
   them. Open questions are in
-  [`theory/23`](theory/archive/23-open-problem-interface-composition.md).
+  [`theory/23`](theory/archive/23-interface-composition-ask.md).
 
 ## 2026-11-24: Every problem carries an annotated solution
 
@@ -291,7 +291,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   after a short delay, so a correct move before the direction appears counts
   as unaided; only unaided moves count, they can speed a player along, and a
   gate still certifies mastery. How to weigh the timing is
-  [`theory/23`](theory/archive/23-open-problem-interface-composition.md) C6.)
+  [`theory/23`](theory/archive/23-interface-composition-ask.md) C6.)
   *(2026-11-26: the delay's length is set by note 25 C6b; in the game it is
   zero until something reads guide timing, and any positive delay shows a
   countdown. See "The game's guide shows each direction at once".)*
@@ -305,7 +305,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   in full, directed steps practise execution but not the choice. How much
   that moves the schedule is an engine question, open until settled. Where to start a correction,
   and which solution to follow, is
-  [`theory/23`](theory/archive/23-open-problem-interface-composition.md) C5.
+  [`theory/23`](theory/archive/23-interface-composition-ask.md) C5.
 
 ## 2026-11-24: Blame is attributed per skill through the call tree
 
@@ -319,13 +319,13 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   [`brainstorm/04`](brainstorm/04-problems-and-topics.md) §3. Details in
   [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md) §4; how to
   turn per-interface times and errors into per-skill evidence is
-  [`theory/23`](theory/archive/23-open-problem-interface-composition.md) C7.
+  [`theory/23`](theory/archive/23-interface-composition-ask.md) C7.
 
 ## 2026-11-24: Rules for composed skill tests (theory/25)
 
 The researchers' answers to
-[`theory/23`](theory/archive/23-open-problem-interface-composition.md) are in
-[`theory/25`](theory/archive/25-interface-composition-resolution.md). Adopted as
+[`theory/23`](theory/archive/23-interface-composition-ask.md) are in
+[`theory/25`](theory/archive/25-interface-composition-answer.md). Adopted as
 build rules; details in
 [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md) §9.
 
@@ -557,13 +557,13 @@ zero gain loss and the applicable bias bound at the stated budget.
 Gain first, then bias continues to govern. The geometric-quit payoff is
 infinite on a learned root throughout the declared range, so the specified
 relative regret cannot select either percentage decision. [Research note
-and proofs](theory/archive/48-bias-terminal-value-resolution.md)
+and proofs](theory/archive/48-bias-terminal-value-answer.md)
 
 ## 2026-11-25: Course guarantees at and below the hold budget
 
 - **At the hold budget**, a stationary optimizer has finite total ceiling deficit. The computed upper-to-lower ratios exceed ten on S1, H1 and H2. The planner keeps its provisional discount for scoring. It constrains the daily action to acquire one lesson, train all units with spaced reviews, and cover them daily once capped. Under repeated daily play at the stated budget this attains the ceiling gain. The day event bounds its bias loss in node-days.
 - **Below the hold budget**, when every lesson fits, the planner uses a cyclic basket of maximal reviews with a rest day between baskets during maintenance. Both the real first action and its rollout continuation observe the schedule. The gain-loss bounds on L1, L2 and L3 are 0.05, 0.20 and 0.15 nodes. A gain-optimal policy with finite bias exists from empty. Attainment of a finite maximum in Q2(b) is still open.
-- **For quitting in regime H**, use the finite retention payoff and minimax relative regret across all allowed courses, horizons and start states. Its value is one for every positive hazard in the three ranges, for every delay-blind policy. Choose the full-gain continuation among the ties. From empty its C2 gains on S1, H1 and H2 are 0.999985, 6.999772 and 19.996804 nodes, with certified total deficits below $10^{13.12147}$, $10^{86.48342}$ and $10^{237.32713}$ node-days. These are conservative bounds on continuing play. The class supremum permits starts unreachable from empty and courses of unbounded finite size. [Derivations and numerical certificate](theory/archive/49-planner-certificates-and-quitting-resolution.md)
+- **For quitting in regime H**, use the finite retention payoff and minimax relative regret across all allowed courses, horizons and start states. Its value is one for every positive hazard in the three ranges, for every delay-blind policy. Choose the full-gain continuation among the ties. From empty its C2 gains on S1, H1 and H2 are 0.999985, 6.999772 and 19.996804 nodes, with certified total deficits below $10^{13.12147}$, $10^{86.48342}$ and $10^{237.32713}$ node-days. These are conservative bounds on continuing play. The class supremum permits starts unreachable from empty and courses of unbounded finite size. [Derivations and numerical certificate](theory/archive/49-planner-certificates-and-quitting-answer.md)
 
 ## 2026-11-26: Book I target weights (note 15 §7.9 item 7)
 
@@ -596,7 +596,7 @@ and proofs](theory/archive/48-bias-terminal-value-resolution.md)
   (a) a reproduction of a construction, (b) an independent oracle, or (c)
   judgment or proof no function decides, and the commit that adds one says
   which and why. The inventory of every check, its construction and what
-  stays is [note 56](theory/56-correct-by-construction-resolution.md).
+  stays is [note 56](theory/56-correct-by-construction.md).
 - **Built:** [`procedure/construct.py`](../procedure/construct.py) derives
   B from the gestures, the split, the anchor order (sampled problems
   first, written anchors only where missing, each verified as written), the
@@ -739,7 +739,7 @@ and proofs](theory/archive/48-bias-terminal-value-resolution.md)
 **Who:** Claude, on Anthony's advice (offered as advice, not a ruling) that a
 design should make the right thing easy and the wrong thing hard at once.
 
-**What.** [Note 66](theory/66-tools-as-the-only-write-path-resolution.md)
+**What.** [Note 66](theory/66-tools-as-the-only-write-path.md)
 audited rule 12 and found it mostly a rule about checks: the item compiler
 is unused, no file says which tool runs when, a stale derived file
 (`content/grade4/procedure/translation_types.json`) sits on main
@@ -867,7 +867,7 @@ generated file and verify reports one.
 **Why.** Builds items T7 and T8 of `audit-workflow-tools.md` §4, by the procedure of
 `workflow-correction.md`. Governing rules: CLAUDE.md rule 12 (a
 value the procedure determines is computed by the function that implements its rule, never
-typed) and rule 13 / [note 66](theory/66-tools-as-the-only-write-path-resolution.md) §3 (one
+typed) and rule 13 / [note 66](theory/66-tools-as-the-only-write-path.md) §3 (one
 write path per derived artefact, with its provenance in a ledger).
 
 **Defect measured (W1, at `6dcb8c2`).**
@@ -1228,7 +1228,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **Why.** research-asks.md A9: locate the answer in the outcome table and take each row's action. The rows and their parameters were fixed in the ask and its addendum, and the certificate is the independent oracle for every number used (rule 12). The game's core modules and its constants stage belong to other builders (procedure/owners.json, rule 14), so this entry fixes what they implement rather than editing their files.
 
-**Governs:** docs/theory/archive/49-open-problem-planner-certificates-and-quitting.md; game/src/core/value.ts; game/src/core/planner.ts; game/constants.inputs.json
+**Governs:** docs/theory/archive/49-planner-certificates-and-quitting-ask.md; game/src/core/value.ts; game/src/core/planner.ts; game/constants.inputs.json
 
 
 ## 2026-11-26. Game constants: note 49 Q1 prefix-continuation bounds read from the certificate transcript
@@ -1254,7 +1254,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 - **Monuments are bought with the second currency** and hold puzzles under the conditions above, never graded tasks: a graded task behind the side currency would make learning depend on side play (note 76 Prop. 9).
 - Cadence, threshold spacing, production rates and costs are prototype stopgaps, tuned by playtest. Code waits for an implementation thread.
 
-**Why.** Note 76 defines 'learning dominates' (separation of money and time, a learning-only ceiling, an index that ranks policies like gain-then-bias, nothing breaks) and derives: inspiration cannot fund a side sink without blocking offered lessons (Prop. 1); inspiration multipliers are void or break non-abundance (Prop. 2); side progress without a learning ceiling is decoupled from learning (Prop. 3); a separate currency leaves every economy and planner guarantee unchanged (Prop. 4); per-topic upgrade thresholds distort the lesson choice, while a puzzle's necessary per-topic unlock costs at most the offer's certified loss (Prop. 5); an interval-only multiplier gives no reason to review on time in real-time production and recall alone does not reward building memory, so memory amplifies what coins bought (interval held while current), never paying an income of its own, which keeps the two currencies distinct mechanics (Prop. 7); puzzles keep dominance under five conditions (Prop. 8). Of five candidate indices only collected node-days never falls, moves for reviews and lessons, and orders policies by the scheduler's objective. Residual: compounding side growth weights earlier node-days where a ceiling binds (Prop. 6), a simulator measurement. [Note 76](theory/76-side-currency-gated-by-learning-resolution.md)
+**Why.** Note 76 defines 'learning dominates' (separation of money and time, a learning-only ceiling, an index that ranks policies like gain-then-bias, nothing breaks) and derives: inspiration cannot fund a side sink without blocking offered lessons (Prop. 1); inspiration multipliers are void or break non-abundance (Prop. 2); side progress without a learning ceiling is decoupled from learning (Prop. 3); a separate currency leaves every economy and planner guarantee unchanged (Prop. 4); per-topic upgrade thresholds distort the lesson choice, while a puzzle's necessary per-topic unlock costs at most the offer's certified loss (Prop. 5); an interval-only multiplier gives no reason to review on time in real-time production and recall alone does not reward building memory, so memory amplifies what coins bought (interval held while current), never paying an income of its own, which keeps the two currencies distinct mechanics (Prop. 7); puzzles keep dominance under five conditions (Prop. 8). Of five candidate indices only collected node-days never falls, moves for reviews and lessons, and orders policies by the scheduler's objective. Residual: compounding side growth weights earlier node-days where a ceiling binds (Prop. 6), a simulator measurement. [Note 76](theory/76-side-currency-gated-by-learning.md)
 
 **Governs:** Any outer-loop mechanism other than lessons and reviews
 
@@ -1312,7 +1312,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** Note 77's rules 1-5 are adopted. A choose production with a run is typed by (choose, goal, feature, option set); the option picked is its result. It declares no picks, and construct refuses a choose production with both a run and picks. Its unit's anchor is constructed by anchor_order in three steps: a sampled row only if its family's certified support, restricted to the parameters where the trace's atoms are the unit plus earlier ones, gives every outcome the run returns on the bank (applies where Θ is enumerated or proof cells state the atoms); else the family step:<production> over the bank's input tuples plus the production's declared input domain; else, with no declared domain and one outcome on the bank, the decision is committed but is not a unit. construct refuses a declared domain on which in_bounds or run fails, or that omits an outcome the bank shows. An item whose Θ gives the decision one outcome is not evidence for it and cannot be its gate. §7.15 item 13's key stays for picks among rival productions and choices among admitted methods; note 15 §7.15 item 13 carries the pointer.
 
-**Why.** Note 77 (docs/theory/77-two-way-decisions-are-one-unit-resolution.md): keyed by outcome, 41 of 55 grouped decision units had anchors a constant responder passes (note 38 C4); the key and the anchor construction remove that by construction. Passed theory review 6 (docs/reviews/theory/77-two-way-decisions-review-6.md). Implementation: procedure-p (construct.split typing, anchor_order, the refusals) and grade4-tools (drop picks, merge the 26 groups, declare the sign domains of cnt.decide_keep and card.decide_places_free). Residual: a computed decision written as a check falls outside the scope; the trace review catches it.
+**Why.** Note 77 (docs/theory/77-two-way-decisions-are-one-unit.md): keyed by outcome, 41 of 55 grouped decision units had anchors a constant responder passes (note 38 C4); the key and the anchor construction remove that by construction. Passed theory review 6 (docs/reviews/theory/77-two-way-decisions-review-6.md). Implementation: procedure-p (construct.split typing, anchor_order, the refusals) and grade4-tools (drop picks, merge the 26 groups, declare the sign domains of cnt.decide_keep and card.decide_places_free). Residual: a computed decision written as a check falls outside the scope; the trace review catches it.
 
 **Governs:** procedure/construct.py split and anchor_order; content/grade4/procedure/productions.py decision productions; note 15 §7.15 item 13
 
@@ -1322,7 +1322,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** Note 78's rules 2, 4 and 5 are adopted into note 15 §7.18 (pointer under rule 11). Rule 2: a drag template is infeasible at a step type when, at every required commit, the entry template has e at least the drag's and is faster for every operator vector of the durations box, operators shared. Rule 4: rule 11's largest least e uses g under the blind law uniform over the template's responses in R_T, the type's certified result set, where |R_T| >= 2, and rule 8's declared law where |R_T| = 1; rule 8's feasibility is unchanged. Rule 5: a number board for type T has one detent per value of R_T at hundred-chart positions (hundreds, tens, ones as chart, row, column), cells outside R_T not drawn; it is infeasible when R_T has a value outside 0-199 (two charts on grade 4's canvas) or one value. R_T is recorded: certify.py records each type's sorted whole-number results; prove.py's proofs declare them and replays refuse a result outside them.
 
-**Why.** Note 78 (docs/theory/78-gesture-time-in-template-selection-resolution.md): grade 4 put every one of 47 number-board types on a 435-cell board although 31 never exceed 20, because rule 11 ranked e computed over padding. Passed theory review 6 with V1's wording (docs/reviews/theory/78-gesture-time-review-6.md). Applying rule 5 waits on the certify stage recording results and being re-run: the certificates predate the families (rel.arrays 60 vs 50, cnt.prev 10,499 vs 9,949). Implementation: grade4-tools (certify.py, prove.py, translate.py, TRANSLATE.md §1 board convention). Residual: the hundred-chart layout's last step over a 29-wide grid is a chosen convention; slips and fit to the written form are in note 79.
+**Why.** Note 78 (docs/theory/78-gesture-time-in-template-selection.md): grade 4 put every one of 47 number-board types on a 435-cell board although 31 never exceed 20, because rule 11 ranked e computed over padding. Passed theory review 6 with V1's wording (docs/reviews/theory/78-gesture-time-review-6.md). Applying rule 5 waits on the certify stage recording results and being re-run: the certificates predate the families (rel.arrays 60 vs 50, cnt.prev 10,499 vs 9,949). Implementation: grade4-tools (certify.py, prove.py, translate.py, TRANSLATE.md §1 board convention). Residual: the hundred-chart layout's last step over a 29-wide grid is a chosen convention; slips and fit to the written form are in note 79.
 
 **Governs:** note 15 §7.18 rules 9 and 11; content/grade4/procedure/tools/certify.py, prove.py, translate.py; content/grade4/TRANSLATE.md §1
 
@@ -1342,7 +1342,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** Note 79's results are adopted (pointer under note 15 §7.18 rule 10). In a family whose traces use pv.split and pv.compose, the layout is a chart: each product with a computed place (traced back to pv.split components) has a cell; each key's row (answer row if pv.compose reads it at every parameter, carry, regroup, else working) and the cell counts per column and row are maxima over the certified Θ, recorded by certify.py or stated by proof cells, and drawn at every parameter. A new carrier, the tray tile, and template, tile-to-cell (one tray per item, the union of R_T over its tray types; decoded by the cell), are declared for types whose every occurrence has a cell. A no-carry answer digit read by pv.compose under a key read only sometimes is a missing copy step (trace review). An answer cell waiting on a carry decision takes no gesture until it is committed, then the gesture of the committed outcome. In a test, after any wrong commit, acts stay available: out of bounds they are unscored, in bounds they are graded on their actual inputs; the session sets the right/wrong mark and a boolean unscored, and blame.ts skips unscored entries. The bounds table covers drag-carried inputs only; typed inputs need in_bounds and run as code or a declared field-language bound.
 
-**Why.** Note 79 (docs/theory/79-column-digits-and-slips-resolution.md): the traces give every column digit a place, but all 108 grade 4 families took the neutral rack, so 503 bank commits put answer digits on a board apart from the numbers, failing rule 10. Passed theory review 9 (docs/reviews/theory/79-column-digits-and-slips-review-9.md) with EE1 applied. Owners: grade4-tools (chart layout, rows and counts, tray, bounds table, copy steps via the trace review), item-compiler and session (tray template, unscored and grading on actual inputs), game (blame.ts skips unscored). Open: the physical-size premise of the slip bound, put-back, long-division bring-down, time before practice.
+**Why.** Note 79 (docs/theory/79-column-digits-and-slips.md): the traces give every column digit a place, but all 108 grade 4 families took the neutral rack, so 503 bank commits put answer digits on a board apart from the numbers, failing rule 10. Passed theory review 9 (docs/reviews/theory/79-column-digits-and-slips-review-9.md) with EE1 applied. Owners: grade4-tools (chart layout, rows and counts, tray, bounds table, copy steps via the trace review), item-compiler and session (tray template, unscored and grading on actual inputs), game (blame.ts skips unscored). Open: the physical-size premise of the slip bound, put-back, long-division bring-down, time before practice.
 
 **Governs:** note 15 §7.18 rule 10; content/grade4 translation layouts; interfaces/src/engine/session.ts log marks; game/src/core/blame.ts
 
@@ -1392,7 +1392,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** Note 80's results are adopted (pointer under note 15 §7.18 rule 11). (1) The tile-to-cell tray of note 79 offers a chart cell's declared language, 0-9 (as the chart-field's one digit per place), not the union of R_T; a tray is a cell's response language shared by every type writing into the cell, unlike a type's board (note 78 rule 5). So pv.zero_out and pv.all_zero take the tray in every family; pv.add_ten and pv.digit_up keep boards. (2) Rule 6: a drag template A is infeasible at a step type when another drag template B with the same drag count and ranking e at least A's has the lower worst-case count of inspected items (carriers plus values, serial search) at every required commit of every instance; under the durations box with shared operators and a positive slope B is then faster for every operator vector. For the chart digit types the board's bound exceeds the tray's by n_t + r - 11, which gives boards for pv.ones and pv.tens jointly.
 
-**Why.** Note 80 (docs/theory/80-response-carriers-per-item-resolution.md): under note 79 the zero types were typed in all 12 families (177 bank commits) inside otherwise dragged charts, and tray against board tied under rule 11. Passed theory review 3 (docs/reviews/theory/80-response-carriers-review-3.md). Implementation: grade4-tools (tray language in TRANSLATE.md §1 and the record; rule 6 in the selection). Open: whether rule 11 counts interface rules to learn (note 81), which decides the carry case.
+**Why.** Note 80 (docs/theory/80-response-carriers-per-item.md): under note 79 the zero types were typed in all 12 families (177 bank commits) inside otherwise dragged charts, and tray against board tied under rule 11. Passed theory review 3 (docs/reviews/theory/80-response-carriers-review-3.md). Implementation: grade4-tools (tray language in TRANSLATE.md §1 and the record; rule 6 in the selection). Open: whether rule 11 counts interface rules to learn (note 81), which decides the carry case.
 
 **Governs:** note 15 §7.18 rule 11; content/grade4/TRANSLATE.md §1; the grade 4 record's template selection
 
@@ -1402,7 +1402,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** Note 81's rule 7 is adopted (pointer under note 15 §7.18 rule 11 (vi)). The last criterion of rule 11, before the canonical tie-break, is the smallest C, the number of distinct response carriers in the whole build, each counted once (an interface rule is learned once). Under it the carry case is pv.ones on the 0-9 tray and pv.tens on its board (rule 6 still decides pv.tens). A per-rule learning time that could place the criterion above rule 6 is an optional ask, which exits at A2 until the course plan counts carrying-column commits.
 
-**Why.** Note 81 (docs/theory/81-learning-cost-in-template-selection-resolution.md): under notes 78-80 tray and board tied for pv.ones and the canonical tie-break decided it; cognitive complexity theory (Bovair, Kieras and Polson 1990) gives the direction that each distinct rule costs learning time before practice. Passed theory review 2 (docs/reviews/theory/81-learning-cost-review-2.md). Implementation: grade4-tools (rule 7 in the record's template selection).
+**Why.** Note 81 (docs/theory/81-learning-cost-in-template-selection.md): under notes 78-80 tray and board tied for pv.ones and the canonical tie-break decided it; cognitive complexity theory (Bovair, Kieras and Polson 1990) gives the direction that each distinct rule costs learning time before practice. Passed theory review 2 (docs/reviews/theory/81-learning-cost-review-2.md). Implementation: grade4-tools (rule 7 in the record's template selection).
 
 **Governs:** note 15 §7.18 rule 11; the grade 4 record's template selection
 
@@ -1460,9 +1460,9 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **Who:** Claude, from Anthony's 2026-11-26 requirements (22:10, 22:20) and the 2026-11-24 balance target; note 85 passed review 5
 
-**What.** The coin economy follows [note 85](theory/85-coin-parameters-from-the-balance-objective-resolution.md) (reviews 1–5; review 5 passed):
+**What.** The coin economy follows [note 85](theory/85-coin-parameters-from-the-balance-objective.md) (reviews 1–5; review 5 passed):
 
-- **Puzzle bonuses are summed, then multiply income (rule B).** Income is Y = X·F with X the base production and F = 1 + Σ_p B_p. No price depends on F. (Amended 2026-11-26, [note 88](theory/88-puzzle-budget-and-monument-sizes-resolution.md) §1.) Each puzzle's full-score step B̄_p is at least the floor of note 88's Rule B′ (the least vector with B̄_p ≥ (k − 1)·s_max(t)·(1 + Σ_{q≠p open at t} B̄_q) at every t on the reference path), which keeps it the best upgrade. Above that floor, the budget and k are computed by note 88 §4 Prop. 4 from Anthony's 2026-11-27 rules (completion, leave one out with horizon δ₊, equal log shares k^(ℓ_max−1) = F_max), on a reference path with every puzzle at the curated best; puzzles that open too late for the leave-one-out rule are refused by name pending the question in note 88 §4. B_p(g) = B̄_p·log((1+ε)/(g+ε))/log((1+ε)/(g_best+ε)), with 0 < ε ≤ g_best where g_best > 0. Monument puzzles count in P_total, ordered by the reference's purchase time.
+- **Puzzle bonuses are summed, then multiply income (rule B).** Income is Y = X·F with X the base production and F = 1 + Σ_p B_p. No price depends on F. (Amended 2026-11-26, [note 88](theory/88-puzzle-budget-and-monument-sizes.md) §1.) Each puzzle's full-score step B̄_p is at least the floor of note 88's Rule B′ (the least vector with B̄_p ≥ (k − 1)·s_max(t)·(1 + Σ_{q≠p open at t} B̄_q) at every t on the reference path), which keeps it the best upgrade. Above that floor, the budget and k are computed by note 88 §4 Prop. 4 from Anthony's 2026-11-27 rules (completion, leave one out with horizon δ₊, equal log shares k^(ℓ_max−1) = F_max), on a reference path with every puzzle at the curated best; puzzles that open too late for the leave-one-out rule are refused by name pending the question in note 88 §4. B_p(g) = B̄_p·log((1+ε)/(g+ε))/log((1+ε)/(g_best+ε)), with 0 < ε ≤ g_best where g_best > 0. Monument puzzles count in P_total, ordered by the reference's purchase time.
 - **Each building has its own line of levels.** (Amended 2026-11-27, Anthony 00:36: a building's level is the count of its upgrades bought, not a specific item. The player chooses which of the building's flourishes each upgrade buys, in any order; they are mechanically identical, and price, gate and production depend only on the count.) Level ℓ multiplies that building's base production by k, is that building's flourish, costs p(ℓ) (the same on every building), and needs L ≥ τ(ℓ). Level 1 opens the building. There is no town-wide index.
 - **Rule S (the schedule).** On the reference path (amended 2026-11-27, note 88 §4: the fastest member following the planner with every open puzzle at the curated best, from the planner simulator; before, ; note 88 §4 lists which guarantees then hold only for members at least as rich): p(ℓ) = δ₋·Y_ref(t_ℓ), τ(ℓ) = L_ref(t_ℓ − δ₊) (0 when t_ℓ < δ₊), ℓ_max = the reference frontier at completion t_c; δ₋ = 1 day (derived from the day lattice, decision "The game stamps practice on the memory model's day lattice"). δ₊ = 7 days (amended 2026-11-27: sourced from Anthony's statement of the longest absence to serve, `docs/vision/anthony-in-his-own-words.md` §6; note 88 §2 item 4). So every opening is free.
 - **Rule M (monuments).** Monuments open by the units their puzzles use (note 76 §4 item 6). (Amended 2026-11-27, note 88 §4c, review 7 passed: each monument holds exactly one puzzle and is its diegetic place, Anthony 00:42. (superseded by Rule M″ below, Anthony 2026-11-27 01:09). Its price is the coins the reference's base production earns over the return after its opening, p_j = C_j = ∫_{o_j}^{o_j+δ₋} X_ref dt, fixed then: more than a level (d·Y_ref), at most what a player earns in one daily session when its puzzle bonus makes up for its lag behind the reference's levels (players who skip puzzles need about 1.3 sessions), and the largest such, since "saving up for sounds right" and "a meaningful cost" (note 88 §4c Rule M″, review 12 passed with AH1–AH3 applied); the calculation refuses when d·Y_ref(o_j) ≥ C_j, where no price is both, and when the reference has not bought a monument by o_j + δ₋. (Earlier, note 88 §4c Rule M′, review 10 passed: zero is not always the least-budget price, but Prop. 7 shows the least budget is not the rule for a monument's price, since a price moves d, every member's coins and possibly the puzzle's opening, which Prop. 1's premise excludes; a monument whose only role is the place of its puzzle takes the one price that leaves the coin economy as it is without it. the other reading, a goal saved for, rests on the 2026-11-26 entry and its striking of "costs nothing"; Anthony is asked which he means, and the game runs on p = 0 meanwhile; the saving reading would need a saving length no source gives): it is bought, and its puzzle opens, at o_j or the next return; . The rest of Rule M stands.) The reference path saves for each open monument until bought, and Rule S's times are computed with them bought. A monument the reference would buy after t_c is refused. No member has purchases left after its content is complete.
@@ -1488,7 +1488,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **Who:** Anthony's rules of 2026-11-27 00:20 and 00:12; note 88 §4 by Claude, review 4 passed
 
-**What.** The coin budget and the level factor k follow [note 88](theory/88-puzzle-budget-and-monument-sizes-resolution.md) §4, from Anthony's 2026-11-27 rules (completion, leave one out, balance in the limit; `docs/vision/anthony-in-his-own-words.md` §6):
+**What.** The coin budget and the level factor k follow [note 88](theory/88-puzzle-budget-and-monument-sizes.md) §4, from Anthony's 2026-11-27 rules (completion, leave one out, balance in the limit; `docs/vision/anthony-in-his-own-words.md` §6):
 
 - **Reference.** Rule S's reference path is the fastest member following the planner with every open puzzle at the curated best (B_p = B̄_p). Members at least as rich keep all of note 85's guarantees. A member with F below F_ref waits up to F_ref/F_member returns for a level and has a post-content tail, both shortened by any puzzle improvement (note 88 §4 table).
 - **Balance (c).** Equal log shares in the limit: k^(ℓ_max − 1) = F_max. (Amended 2026-11-27, note 88 §4b, review 5 passed: ℓ_max = 12 is a content input from Anthony's 00:33 message; levels cost d days of reference income with d computed by bisection so the reference finishes at t_c + δ₋, refusing if finish times are not ordered as d, O1 needs d ≤ δ₋, and k = F_max^(1/11) by monotone iteration.)
@@ -1555,7 +1555,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **Who:** Anthony (project chat, 2026-11-30 00:35 UTC)
 
-**What.** A decision or an ambiguity that a well-defined question can clear up is sent to the outside researchers as an open-problem note, built by `research-asks.md` A1–A9 with `procedure/ask.py`. It is not put to Anthony, and it is not settled by improvisation or by a familiar convention. Claude's part is to orchestrate: decompose the question into the decisions it rests on, settle the inputs that are measurements, derive what can be derived (A4), send the rest as asks, apply each answer by its outcome table, and send follow-up questions until the decision is taken. A question that spans many decisions is run as a program with an index note, as [note 92](theory/92-coordination-research-program-resolution.md) does for how content work is coordinated. CLAUDE.md rule 2 and "How to settle an open question" carry this rule.
+**What.** A decision or an ambiguity that a well-defined question can clear up is sent to the outside researchers as an open-problem note, built by `research-asks.md` A1–A9 with `procedure/ask.py`. It is not put to Anthony, and it is not settled by improvisation or by a familiar convention. Claude's part is to orchestrate: decompose the question into the decisions it rests on, settle the inputs that are measurements, derive what can be derived (A4), send the rest as asks, apply each answer by its outcome table, and send follow-up questions until the decision is taken. A question that spans many decisions is run as a program with an index note, as [note 92](theory/92-coordination-research-program.md) does for how content work is coordinated. CLAUDE.md rule 2 and "How to settle an open question" carry this rule.
 
 **Why.** Anthony, 2026-11-30 00:35 UTC: "You are the orchestrator; orchestrate the research. Just know that if a decision or ambiguity can be cleared up by a well-defined question, it can be sent to external researchers for clarification and possibly full resolution. You need to take note of how this is supposed to work." ([his words](vision/anthony-in-his-own-words.md#how-the-work-is-coordinated)). Project memory is off, so the rule lives in the repository's standing guidance, where every coordinator and thread reads it.
 

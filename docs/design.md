@@ -553,15 +553,15 @@ this table is the summary by area and must agree with it.
 
 | Area | Result | What it settles |
 |---|---|---|
-| Fair progress across playtimes | [Brainstorm 03](brainstorm/03-fair-progress-across-playtimes.md) measurement; notes [12](theory/archive/12-economy-pacing-resolution.md), [13](theory/archive/13-performance-currencies-harvest.md), [14](theory/14-economy-status.md) | Paying by study time cuts the per-topic gap from 6–8× to 1.2–1.5×; g(I) = log(1 + I) has the least fairness cost of the increasing rates; failed lessons earn nothing (narrows the ability spread). |
+| Fair progress across playtimes | [Brainstorm 03](brainstorm/03-fair-progress-across-playtimes.md) measurement; notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md), [14](theory/14-economy-status.md) | Paying by study time cuts the per-topic gap from 6–8× to 1.2–1.5×; g(I) = log(1 + I) has the least fairness cost of the increasing rates; failed lessons earn nothing (narrows the ability spread). |
 | Scheduler | Notes [01](theory/01-formulation.md), [02–08](theory/archive/), [09](theory/09-status-after-three-rounds.md), [10](theory/10-simulation-results.md) | A rollout planner over capped component FSRS, not Math Academy's rules. |
-| Objective and lesson value | Notes [41](theory/archive/41-learned-unit-value-resolution.md), [46](theory/46-the-learning-objective.md), [48](theory/archive/48-bias-terminal-value-resolution.md), [49](theory/archive/49-planner-certificates-and-quitting-resolution.md), [75](theory/75-planner-objective-below-hold-resolution.md) | Gain first, then bias; terminal values; planner certificates. |
-| Pass rules and durations | Notes [42](theory/archive/42-pass-rules-resolution.md), [44](theory/archive/44-standard-durations-resolution.md) | Lesson pass rule, review sizing, a failed lesson stops and is rescheduled; standard durations. |
-| Credit assignment | Note [25](theory/archive/25-interface-composition-resolution.md) | Per-unit blame through the call tree; joint updates only where compact holes exist. |
+| Objective and lesson value | Notes [41](theory/archive/41-learned-unit-value-answer.md), [46](theory/46-the-learning-objective.md), [48](theory/archive/48-bias-terminal-value-answer.md), [49](theory/archive/49-planner-certificates-and-quitting-answer.md), [75](theory/75-planner-objective-below-hold.md) | Gain first, then bias; terminal values; planner certificates. |
+| Pass rules and durations | Notes [42](theory/archive/42-pass-rules-answer.md), [44](theory/archive/44-standard-durations-answer.md) | Lesson pass rule, review sizing, a failed lesson stops and is rescheduled; standard durations. |
+| Credit assignment | Note [25](theory/archive/25-interface-composition-answer.md) | Per-unit blame through the call tree; joint updates only where compact holes exist. |
 | Skills and the DAG | Procedure P ([`procedure/P.md`](../procedure/P.md)) from notes 15–37, 39, 43, 50–65 | Skills from worked solutions; containment edges; one new unit per lesson. |
-| Tasks and interfaces | Note [38](theory/archive/38-hands-on-task-resolution.md) (P §7.18), notes 56, 69, 78–81, 91, 98, 101, 104 | Hands-on drag tasks, the guess-rate gate, template selection. |
-| Coins | Notes [76](theory/76-side-currency-gated-by-learning-resolution.md), [82](theory/82-side-currency-incentives-resolution.md), [85](theory/85-coin-parameters-from-the-balance-objective-resolution.md), [88](theory/88-puzzle-budget-and-monument-sizes-resolution.md), [90](theory/90-reference-path-member-resolution.md) | Coins gated by knowledge held; the memory amplifier; the puzzle bonus summed into one multiplier; the budget, k and level spacing from his completion, leave-one-out and balance rules; monument prices; the reference path. |
-| Puzzles | Notes [95](theory/95-puzzle-set-objective-resolution.md), [116](theory/116-puzzle-procedure-stress-test-resolution.md) | The puzzle count; how puzzles are generated and chosen. |
+| Tasks and interfaces | Note [38](theory/archive/38-hands-on-task-answer.md) (P §7.18), notes 56, 69, 78–81, 91, 98, 101, 104 | Hands-on drag tasks, the guess-rate gate, template selection. |
+| Coins | Notes [76](theory/76-side-currency-gated-by-learning.md), [82](theory/82-side-currency-incentives.md), [85](theory/85-coin-parameters-from-the-balance-objective.md), [88](theory/88-puzzle-budget-and-monument-sizes.md), [90](theory/90-reference-path-member.md) | Coins gated by knowledge held; the memory amplifier; the puzzle bonus summed into one multiplier; the budget, k and level spacing from his completion, leave-one-out and balance rules; monument prices; the reference path. |
+| Puzzles | Notes [95](theory/95-puzzle-set-objective.md), [116](theory/116-puzzle-procedure-stress-test.md) | The puzzle count; how puzzles are generated and chosen. |
 
 ---
 
@@ -641,7 +641,7 @@ authority)
   against each other: note 82 R3 wants ε small, the least budget (note 85
   Prop. 1) wants it large, and the leave-one-out rule (A8 (b)) is proved
   only for a player at the curated best. Nothing stated weighs them; the
-  ask is [note 119](theory/119-puzzle-bonus-epsilon-resolution.md) (Part
+  ask is [note 119](theory/119-puzzle-bonus-epsilon.md) (Part
   D, item 5).
 - The planner's discount δ = 1/180, horizon of 10 days and 8 rollouts.
   The objective (note 46: gain, then bias) is undiscounted, so δ is a
@@ -651,7 +651,7 @@ authority)
   fit the day and the longest takes 103 minutes, while the day's budget
   starts at 15. The horizon and rollout count are computational
   limits whose error is measured against that score. The ask is [note
-  120](theory/120-planner-discount-horizon-rollouts-resolution.md) (Part
+  120](theory/120-planner-discount-horizon-rollouts.md) (Part
   D, item 4).
 
 ---
@@ -747,7 +747,7 @@ authority)
    cannot buy them all, and whether a building's harvest is collected with
    its review or separately. This is note 11 Q1 on his model, and the same
    question for inspiration as item 3 is for coins.
-   In progress: [note 118](theory/118-exponential-prices-on-the-study-clock-resolution.md)
+   In progress: [note 118](theory/118-exponential-prices-on-the-study-clock.md)
    applies notes 12–13's P_n = κ^(n−1) under the study-funded harvest.
 3. **Coin prices as a function of upgrades bought.** Does a price rule in
    the count of upgrades the player has bought, town-wide and per building,
@@ -758,8 +758,8 @@ authority)
    gain-optimal policies there have finite bias and a Blackwell-optimal
    one exists, so that δ can be removed as notes 49 and 75 removed it in
    their regimes, and how the horizon and rollout count are then set by
-   the error they allow ([note 120](theory/120-planner-discount-horizon-rollouts-resolution.md)).
-5. **A puzzle's ε** ([note 119](theory/119-puzzle-bonus-epsilon-resolution.md)).
+   the error they allow ([note 120](theory/120-planner-discount-horizon-rollouts.md)).
+5. **A puzzle's ε** ([note 119](theory/119-puzzle-bonus-epsilon.md)).
 
 Each is a constraint-satisfaction problem, so each becomes a research note
 (`procedure/note.py new`) whose answer is a procedure that calculates the

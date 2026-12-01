@@ -1,7 +1,7 @@
 # Brainstorm 03: fair progress for 15-minute and 1-hour players
 
 Round four (2026-11-24). Prompted by the economy-pacing ask
-([`theory/11`](../theory/archive/11-open-problem-economy-pacing.md)), which found
+([`theory/11`](../theory/archive/11-economy-pacing-ask.md)), which found
 that income indexed by how well topics are known can even out differences in
 *ability*, but can't tell apart players with different *daily time budgets*.
 Anthony's view: this is a design problem for the outer loop, not something

@@ -1,7 +1,7 @@
 # Simulations (recorded evidence, not a pipeline)
 
 The scripts here and their outputs in `results/` come from before
-[note 66](../docs/theory/66-tools-as-the-only-write-path-resolution.md) (tools are the only
+[note 66](../docs/theory/66-tools-as-the-only-write-path.md) (tools are the only
 write path). No stage declares them: most outputs were made with command-line arguments
 that were never stored, and the scripts need numpy and scipy, which the pipeline does not
 install. Read `results/` as the record of past runs cited by notes 10–14, not as files a

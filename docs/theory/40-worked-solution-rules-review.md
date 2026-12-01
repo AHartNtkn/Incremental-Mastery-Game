@@ -162,7 +162,7 @@ pointer at both places.
 - **Problems to tasks.** Rule 4 says each step is a commit "made on the
   step's inputs as the interface lays them out". How a sampled problem's
   givens become objects to lay out is open problem
-  [note 38](archive/38-open-problem-hands-on-tasks.md). §7.16 constrains its answer
+  [note 38](archive/38-hands-on-tasks-ask.md). §7.16 constrains its answer
   (one commit per trace step, decisions posed, base steps shown) but does
   not depend on it for the first steps of the order of work. Sample, trace,
   split and anchor can follow §7.16 now; interfaces wait for note 38.

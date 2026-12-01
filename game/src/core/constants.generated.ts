@@ -24,28 +24,28 @@ export const RHO = 0.9;
 /** sourced: Declared cost ratio C_P : C_F between a false pass and a false fail (note 42 Q1; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44'). Source: 2026-11-25: Lesson offers, pass rules, the base and standard durations follow notes 41–44. */
 export const LESSON_COST_RATIO = [9, 1];
 
-/** sourced: Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides. Source: docs/theory/archive/42-pass-rules-resolution.md. */
+/** sourced: Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides. Source: docs/theory/archive/42-pass-rules-answer.md. */
 export const LESSON_AGREEING_SCORED = 2;
 
 /** sourced: Math Academy's published window: 'If a student is unable to demonstrate mastery of a KP within 2-5 questions, then they “fail” the lesson' (The Math Academy Way FAQ, justinmath.com/the-math-academy-way-faq/). Anthony: 'we can copy what Math Academy does' (2026-12-01 19:02). Source: 2026-12-01: A lesson ends at its third wrong answer, from Math Academy's question window. */
 export const MA_KP_QUESTIONS = 5;
 
-/** sourced: Note 49 day-log bound: the doubling stages start from the floor .001. Source: docs/theory/archive/49-planner-certificates-and-quitting-resolution.md. */
+/** sourced: Note 49 day-log bound: the doubling stages start from the floor .001. Source: docs/theory/archive/49-planner-certificates-and-quitting-answer.md. */
 export const HOLD_BASE_FLOOR = 0.001;
 
-/** sourced: Note 49 day-log bound uses e^1.6474 > 5 (checked by the generator). Source: docs/theory/archive/49-planner-certificates-and-quitting-resolution.md. */
+/** sourced: Note 49 day-log bound uses e^1.6474 > 5 (checked by the generator). Source: docs/theory/archive/49-planner-certificates-and-quitting-answer.md. */
 export const HOLD_GROWTH_LOWER = 5;
 
-/** sourced: Note 49 day-log bound uses C^-0.1367 > 1/4 (checked by the generator). Source: docs/theory/archive/49-planner-certificates-and-quitting-resolution.md. */
+/** sourced: Note 49 day-log bound uses C^-0.1367 > 1/4 (checked by the generator). Source: docs/theory/archive/49-planner-certificates-and-quitting-answer.md. */
 export const HOLD_CAP_POWER_LOWER = 0.25;
 
-/** sourced: Note 49 rotation bound: the per-incidence gain loss is at most 1/100 for every review interval the certificate covers; the generator checks it against the game curve's certified values in the 49-course-bounds transcript. Source: docs/theory/archive/49-planner-certificates-and-quitting-resolution.md. */
+/** sourced: Note 49 rotation bound: the per-incidence gain loss is at most 1/100 for every review interval the certificate covers; the generator checks it against the game curve's certified values in the 49-course-bounds transcript. Source: docs/theory/archive/49-planner-certificates-and-quitting-answer.md. */
 export const ROTATE_INCIDENCE_BOUND = 0.01;
 
-/** sourced: Note 49 'Which courses can use the continuation': every initially learned memory needs stability at least 1/20 for the prefix continuation; the game-curve check starts its cells at a = 0.05. Source: docs/theory/archive/49-planner-certificates-and-quitting-resolution.md. */
+/** sourced: Note 49 'Which courses can use the continuation': every initially learned memory needs stability at least 1/20 for the prefix continuation; the game-curve check starts its cells at a = 0.05. Source: docs/theory/archive/49-planner-certificates-and-quitting-answer.md. */
 export const PREFIX_STABILITY_FLOOR = 0.05;
 
-/** sourced: Note 75 §3 (from note 49 Q2(a) 'A common floor for maintenance'): under the basket rule every unit's stability stays at or above the protected floor 1/20; note 75 §5 tabulates each unit's chain on [1/20, C]. Source: docs/theory/75-planner-objective-below-hold-resolution.md. */
+/** sourced: Note 75 §3 (from note 49 Q2(a) 'A common floor for maintenance'): under the basket rule every unit's stability stays at or above the protected floor 1/20; note 75 §5 tabulates each unit's chain on [1/20, C]. Source: docs/theory/75-planner-objective-below-hold.md. */
 export const ROTATE_STABILITY_FLOOR = 0.05;
 
 /** sourced: delta_- of note 85 Rule S, derived: the game plans and stamps practice on whole days, so a return more often than daily finds no new work and one day is the shortest gap that changes anything (note 88 §2, 798d907). Source: 2026-11-26. The game stamps practice on the memory model's day lattice. */
@@ -66,16 +66,16 @@ export const LP_GROUPS = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512];
 /** sourced: The simulator's eps in round_rates: a rate within it of 0 or 1 is at that bound. Source: sim/mastery_sim.py. */
 export const LP_TOLERANCE = 0.000000001;
 
-/** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it. It scores the plan wherever some lesson does not fit the day (on grade 4, 169 of the reference path's 172 days); the ask is docs/theory/119-planner-discount-horizon-rollouts-resolution.md. Source: docs/decisions.md. */
+/** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it. It scores the plan wherever some lesson does not fit the day (on grade 4, 169 of the reference path's 172 days); the ask is docs/theory/120-planner-discount-horizon-rollouts.md. Source: docs/decisions.md. */
 export const DELTA = 1 / 180;
 
 /** provisional: PROVISIONAL (game/README.md choice 5). Midpoint-rule cells for every daily integral the planner scores: of equal discount mass in the discounted integrals below B_lesson, of equal width in the undiscounted ones of regimes L and H (a computational limit of choice 5). Source: game/README.md. */
 export const CELLS = 24;
 
-/** provisional: PROVISIONAL (game/README.md choice 5). Rollout length: 'ten-day, eight-sample rollouts'. A computational limit; how to set it by the error it allows is asked in docs/theory/119-planner-discount-horizon-rollouts-resolution.md. Source: game/README.md. */
+/** provisional: PROVISIONAL (game/README.md choice 5). Rollout length: 'ten-day, eight-sample rollouts'. A computational limit; how to set it by the error it allows is asked in docs/theory/120-planner-discount-horizon-rollouts.md. Source: game/README.md. */
 export const PLANNER_HORIZON_DAYS = 10;
 
-/** provisional: PROVISIONAL (game/README.md choice 5). Rollout samples per candidate. A computational limit; how to set it by the error it allows is asked in docs/theory/119-planner-discount-horizon-rollouts-resolution.md. Source: game/README.md. */
+/** provisional: PROVISIONAL (game/README.md choice 5). Rollout samples per candidate. A computational limit; how to set it by the error it allows is asked in docs/theory/120-planner-discount-horizon-rollouts.md. Source: game/README.md. */
 export const PLANNER_ROLLOUTS = 8;
 
 /** provisional: PROVISIONAL (game/README.md choice 5). Recall threshold of the Math Academy-style continuation and candidate policies, outside the certified regimes. Source: game/README.md. */
@@ -102,10 +102,10 @@ export const FIRST_DATES = 14;
 /** provisional: PROVISIONAL (game/README.md choice 12). Declared computational limit: at most 1,024 records per review tree. Source: game/README.md. */
 export const MAX_LEAVES = 1024;
 
-/** provisional: PROVISIONAL (game/README.md choice 5). Stability grid points per doubling from the floor to C for note 75 §5's per-unit tables (a computational limit: note 75 §5 says the grid error has no certified bound yet). Source: docs/theory/75-planner-objective-below-hold-resolution.md. */
+/** provisional: PROVISIONAL (game/README.md choice 5). Stability grid points per doubling from the floor to C for note 75 §5's per-unit tables (a computational limit: note 75 §5 says the grid error has no certified bound yet). Source: docs/theory/75-planner-objective-below-hold.md. */
 export const LEAF_GRID_PER_DOUBLING = 8;
 
-/** provisional: PROVISIONAL (game/README.md choice 5). Truncation of note 75 §5's maintenance series at 32 basket cycles (T = 32 P days), a computational limit with no certified bound (note 75 §5). Source: docs/theory/75-planner-objective-below-hold-resolution.md. */
+/** provisional: PROVISIONAL (game/README.md choice 5). Truncation of note 75 §5's maintenance series at 32 basket cycles (T = 32 P days), a computational limit with no certified bound (note 75 §5). Source: docs/theory/75-planner-objective-below-hold.md. */
 export const LEAF_CYCLES = 32;
 
 /** provisional: PROVISIONAL (game/README.md choice 2). Display scale of the inspiration rate (the learning currency, decision 'The learning currency is inspiration, not timber'; coins name the side currency of note 76). Source: game/README.md. */
@@ -120,7 +120,7 @@ export const STUB_REVIEW_MIN = 1.5;
 /** provisional: PROVISIONAL (game/README.md choice 10). Stopgap minutes per unit of K in both durations. Source: game/README.md. */
 export const STUB_MIN_PER_UNIT = 0.5;
 
-/** provisional: PROVISIONAL (game/README.md choice 14). u in note 85's x_i = u k^(l_i - 1) m_i, the coin unit: every Rule S price scales with it, so it sets only the display scale. Source: docs/theory/85-coin-parameters-from-the-balance-objective-resolution.md. */
+/** provisional: PROVISIONAL (game/README.md choice 14). u in note 85's x_i = u k^(l_i - 1) m_i, the coin unit: every Rule S price scales with it, so it sets only the display scale. Source: docs/theory/85-coin-parameters-from-the-balance-objective.md. */
 export const COIN_BASE_PRODUCTION = 240;
 
 /** derived: R(S, S) = (1 + FACT)^DECAY: the interval at this target equals the stability. From FACT, DECAY. */

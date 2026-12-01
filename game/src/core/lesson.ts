@@ -1,4 +1,4 @@
-// The lesson's pass rule and its scored items (docs/theory/archive/42-pass-rules-resolution.md, Q1–Q2).
+// The lesson's pass rule and its scored items (docs/theory/archive/42-pass-rules-answer.md, Q1–Q2).
 //
 // Target: the new unit's first spaced use. A unit is released when its
 // retrieval at the first nominal interval S0 has probability at least

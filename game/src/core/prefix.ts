@@ -1,6 +1,6 @@
 // Rollout leaf values in regime H (B at least max(B_hold, B_lesson)): note 49's
 // "Holding a capped prefix meets the factor-of-ten target"
-// (docs/theory/archive/49-planner-certificates-and-quitting-resolution.md#prefix-hold),
+// (docs/theory/archive/49-planner-certificates-and-quitting-answer.md#prefix-hold),
 // applied by decision 2026-11-26 "Problem 49 answered". The objective there is
 // the expected total deficit, undiscounted; a leaf is scored by the midpoint of
 // [L*, U_pref], whose error is at most (U_pref - L*)/2.

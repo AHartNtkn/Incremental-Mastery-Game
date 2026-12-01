@@ -8,7 +8,7 @@ decision says which one the project optimizes. This note settles the
 is note 48 Q1(d) (note 45 is withdrawn
 into it). The parts
 that existing results cannot settle are posed in
-[note 48](archive/48-open-problem-bias-terminal-value.md).
+[note 48](archive/48-bias-terminal-value-ask.md).
 
 ## 1. The question and what currently governs it
 
@@ -21,7 +21,7 @@ on that objective:
 |---|---|
 | [01 §2.5](01-formulation.md#25-objective-value-choice-literature-standard-form) | E ∫ e^(−δt) Σ v_T P_T(t) dt, "or use long-run average reward instead"; δ and v are called "the only places a human judgement enters" |
 | 02, 04, 16, 17, 41 | Discounted (β or δ free, or "either is acceptable if the answer says which") |
-| [06 §1 R3](archive/06-open-problem-realistic-laws.md), 08 | Long-run average, called "the natural objective" for long-term learning, without an argument |
+| [06 §1 R3](archive/06-realistic-laws-ask.md), 08 | Long-run average, called "the natural objective" for long-term learning, without an argument |
 | `sim/mastery_sim.py`, note 10 | The undiscounted mean of daily scores over 180 days |
 | `game/src/core/value.ts` | Discounted, δ = 1/180 per day, labelled a provisional convention |
 
@@ -143,12 +143,12 @@ Finite total deficit implies the greatest gain, so maximizing bias among
 gain-optimal policies is minimizing total deficit, and a policy with
 infinite deficit has bias −∞. ~~This form is defined on every state, where
 a Blackwell policy need not exist and the relative value need not be
-finite.~~ *(2026-11-25, [note 49](archive/49-open-problem-planner-certificates-and-quitting.md)
+finite.~~ *(2026-11-25, [note 49](archive/49-planner-certificates-and-quitting-ask.md)
 §2.)* The ceiling Σ G is attainable only when the budget reaches
 B_hold, the review time of every maximal node. This form is the
 objective at those budgets. Below B_hold every policy has infinite deficit, so the form
 ranks nothing there. ~~The bias must be taken relative to the optimal
-gain.~~ *(2026-11-26, [note 75](75-planner-objective-below-hold-resolution.md) §2: Blackwell's order compares policies by their own gain and then their own bias, so it ranks the planner's basket class without centring on the optimal gain.)* A gain-optimal policy with finite bias exists from empty in regime L. Whether any policy attains the greatest bias at this gain remains open. [Proofs for problem 49](archive/49-planner-certificates-and-quitting-resolution.md)
+gain.~~ *(2026-11-26, [note 75](75-planner-objective-below-hold.md) §2: Blackwell's order compares policies by their own gain and then their own bias, so it ranks the planner's basket class without centring on the optimal gain.)* A gain-optimal policy with finite bias exists from empty in regime L. Whether any policy attains the greatest bias at this gain remains open. [Proofs for problem 49](archive/49-planner-certificates-and-quitting-answer.md)
 
 ## 6. Limits of this derivation
 
@@ -160,7 +160,7 @@ gain.~~ *(2026-11-26, [note 75](75-planner-objective-below-hold-resolution.md) �
   and start-state domain includes states with infinite bias.
 - **Quitting.** The passive recall integral of a learned root diverges.
   The specified relative regret is undefined throughout the hazard range.
-  [Research note and proofs](archive/48-bias-terminal-value-resolution.md)
+  [Research note and proofs](archive/48-bias-terminal-value-answer.md)
 
 ## 7. Consequences
 
@@ -170,8 +170,8 @@ gain.~~ *(2026-11-26, [note 75](75-planner-objective-below-hold-resolution.md) �
 - **δ is a computational device, not part of the objective.** A
   discounted planner is acceptable only as an approximation of the bias
   criterion, with a stated bound on its loss against it. ~~δ = 1/180 stays
-  provisional for the multi-node planner.~~ *(2026-11-26: above the hold budget the planner uses the certified prefix midpoint (decision "Problem 49 answered"), and below it the undiscounted improvement step of [note 75](75-planner-objective-below-hold-resolution.md); δ = 1/180 stays provisional only outside both regimes.)* The resolution of 48 Q1(d)
-  rules out a positive all-state safe rate. In regime H the continuing-player rule attains full gain with finite deficit. It also attains the class-wide minimax quit loss of one, a score shared by every delay-blind policy. In regime L the planner has certified gain gaps on all three benchmarks. [Problem 49 results](archive/49-planner-certificates-and-quitting-resolution.md)
+  provisional for the multi-node planner.~~ *(2026-11-26: above the hold budget the planner uses the certified prefix midpoint (decision "Problem 49 answered"), and below it the undiscounted improvement step of [note 75](75-planner-objective-below-hold.md); δ = 1/180 stays provisional only outside both regimes.)* The resolution of 48 Q1(d)
+  rules out a positive all-state safe rate. In regime H the continuing-player rule attains full gain with finite deficit. It also attains the class-wide minimax quit loss of one, a score shared by every delay-blind policy. In regime L the planner has certified gain gaps on all three benchmarks. [Problem 49 results](archive/49-planner-certificates-and-quitting-answer.md)
 - **Simulation reports** state the knowledge held at the end of the run
   (a proxy for gain) together with the total node-days of knowledge over
   the run (a proxy for bias), and not only a 180-day mean.

@@ -50,7 +50,7 @@ enters only as a fixed declared convention or as evaluation after release;
 none of it changes an edge. The edges are fixed by containment in
 execution (§7.13); the pricing rules decide only what containment leaves
 open. For the lesson availability check and the review price of feasible
-choices, see [note 34](../docs/theory/archive/34-content-blind-pricing-resolution.md).
+choices, see [note 34](../docs/theory/archive/34-content-blind-pricing-answer.md).
 
 ### 7.1 What the theory must exclude
 
@@ -142,7 +142,7 @@ Choosing the skills bundles two further choices that should be kept apart.
 
 Which source material to sample, how to weight it, how a declared scope
 restricts D, and what a build stores as the domain are settled in
-[note 39](../docs/theory/39-sampling-the-domain-resolution.md) (rules S1–S5: sample from
+[note 39](../docs/theory/39-sampling-the-domain.md) (rules S1–S5: sample from
 instruments built to sample the target, pool independent forms, filter a
 scope by the publisher's tags, store the domain, and keep the source's
 answer format out of the problem).
@@ -151,7 +151,7 @@ After the source methods are checked and their units anchored, bind the
 givens to visible objects and choose a shared gesture for each step type.
 Lay out the givens and pose the family's pool (§7.18 rule 12) before
 selecting gates. The rules are §7.18 (from the
-[resolution of problem 38](../docs/theory/archive/38-hands-on-task-resolution.md)).
+[resolution of problem 38](../docs/theory/archive/38-hands-on-task-answer.md)).
 
 ### 7.3 The procedure
 
@@ -204,7 +204,7 @@ what it guarantees.
   schemas generalize to a common one with the problem-specific values
   abstracted away; the least general such schema is unique (anti-unification,
   Plotkin 1970). That makes the *candidate* step types a computation, but
-  not a certified one: [note 18](../docs/theory/archive/18-skill-atoms-and-granularity.md) (Q9) shows that no computation on domain texts,
+  not a certified one: [note 18](../docs/theory/archive/18-skill-atoms-and-granularity-answer.md) (Q9) shows that no computation on domain texts,
   checked solutions and traces, anti-unification included, can decide
   whether learners share a step across two contexts or learn it separately
   in each. Two correct solvers, one with a shared rule and one with a
@@ -218,7 +218,7 @@ what it guarantees.
   description of solver plus traces over D (minimum description length;
   Grünwald 2007), the criterion library-learning systems use to find
   reusable subroutines in a corpus of programs (Ellis et al. 2021). By the
-  same result in [note 18](../docs/theory/archive/18-skill-atoms-and-granularity.md), MDL is a tie-breaking convention for the candidate,
+  same result in [note 18](../docs/theory/archive/18-skill-atoms-and-granularity-answer.md), MDL is a tie-breaking convention for the candidate,
   not a guarantee: it certifies the learner's units only if the solver
   language already excludes the wrong alternatives.
 
@@ -324,7 +324,7 @@ Hypotheses, each a stated assumption that can be tested (§7.5):
 - **(Acc) Accessibility.** Every atom set that a problem in 𝒬 has, other
   than the empty one, contains an atom whose removal leaves an atom set
   that some problem in 𝒬 has. This is the "learning smoothness" axiom of
-  learning spaces (§1.2) applied to atom sets. [note 18](../docs/theory/archive/18-skill-atoms-and-granularity.md) gives the counterexample
+  learning spaces (§1.2) applied to atom sets. [note 18](../docs/theory/archive/18-skill-atoms-and-granularity-answer.md) gives the counterexample
   without it: with admissible sets ∅, {a}, {a,b}, {c}, {a,b,c}, every atom
   has an anchor, yet the step from {c} to {a,b,c} cannot be split.
 
@@ -406,7 +406,7 @@ with the information per item of Proposition 6.
 from earlier stages or earlier topics. ∎
 
 **Theorem 6 (the grain).** [Derived for the state grain; the lesson grain
-from [note 18](../docs/theory/archive/18-skill-atoms-and-granularity.md), Q7(c)] The state grain cannot be coarser than the atoms without
+from [note 18](../docs/theory/archive/18-skill-atoms-and-granularity-answer.md), Q7(c)] The state grain cannot be coarser than the atoms without
 merging blocks some problem separates (Theorem 1), and finer tracking than
 the atoms changes no decision (atoms are inseparable, so no action can
 affect their parts differently). The lesson grain has an exact optimum,
@@ -443,7 +443,7 @@ impossible by Theorems 1–6 or a violation of a named hypothesis:
 | Transfer that doesn't follow shared steps | a violation of (H); detected by the cone test of §7.5 |
 
 The choices the procedure still leaves open, and what would settle each,
-are the research ask in [note 19](../docs/theory/archive/19-open-problem-construction-ambiguity.md).
+are the research ask in [note 19](../docs/theory/archive/19-construction-ambiguity-ask.md).
 
 The last four rows are what remains, and they are the right residue: each is
 an empirical claim about learners or about a trace, testable with data, not
@@ -478,7 +478,7 @@ makes practice effects add. In an additive-logit model (below) it is the
 log-odds. In the conjunctive model of §2 it is the *log calibrated
 success* log w_q with w_q = (p_q − g_q)/(1 − s_q − g_q): there the log-odds
 kernel is asymmetric even for two problems using the same single atom, and
-has no Boolean factorization at all ([note 18](../docs/theory/archive/18-skill-atoms-and-granularity.md), Q7(a) and Q9), while the log
+has no Boolean factorization at all ([note 18](../docs/theory/archive/18-skill-atoms-and-granularity-answer.md), Q7(a) and Q9), while the log
 calibrated success kernel is Σ_{u∈K(r)∩K(q)} log(r_u¹/r_u⁰), the shared
 atoms' mean log gains in recall. Item slip and guess are calibrated out
 either way, so item difficulty does not leak into the structure.
@@ -495,7 +495,7 @@ T(r → q) = Σ_{u ∈ K(r) ∩ K(q)} γ_u, so T = K Γ Kᵀ, with K the problem
 component incidence. Types are classes of equal K(q), whatever s_q and g_q.
 The same form holds in the conjunctive model on the log calibrated success
 scale, with γ_u the mean log recall gain, when the update depends only on
-the exercised atom's state ([note 18](../docs/theory/archive/18-skill-atoms-and-granularity.md), Q9). ∎
+the exercised atom's state ([note 18](../docs/theory/archive/18-skill-atoms-and-granularity-answer.md), Q9). ∎
 
 So in the component model, transfer between two problems is the weighted
 count of shared components: Singley & Anderson's (1989) identical elements,
@@ -505,7 +505,7 @@ datasets than models that separate them (as summarized in Koedinger &
 McLaughlin 2016), which is evidence for this form.
 
 **Bridge hypothesis (H).** The trace atoms of §7.3 are the behavioural atoms:
-T = M_τ Γ M_τᵀ, with M_τ the trace incidence, for some Γ ≥ 0. [note 18](../docs/theory/archive/18-skill-atoms-and-granularity.md) (Q9)
+T = M_τ Γ M_τᵀ, with M_τ the trace incidence, for some Γ ≥ 0. [note 18](../docs/theory/archive/18-skill-atoms-and-granularity-answer.md) (Q9)
 proves this follows when learners are production systems in which each
 practice changes only the exercised productions' scores and scores add in
 the response; cross-production effects can break it.
@@ -513,7 +513,7 @@ the response; cross-production effects can break it.
 **The test of H is the whole matrix.** Reject the proposed incidence M_τ
 when the estimated kernel is farther than a calibrated threshold from the
 cone {M_τ diag(x) M_τᵀ : x ≥ 0}; the distance is a linear program, and the
-test has explicit size and power ([note 18](../docs/theory/archive/18-skill-atoms-and-granularity.md), Q9). It checks symmetry, gain sizes
+test has explicit size and power ([note 18](../docs/theory/archive/18-skill-atoms-and-granularity-answer.md), Q9). It checks symmetry, gain sizes
 and overlaps at once. The three single signatures below are weaker, and each
 has a precise limit:
 
@@ -538,7 +538,7 @@ has a precise limit:
    by itself say which atom is missing.
 
 A flat or non-monotone learning curve is the weakest signature. A pooled
-curve can have *zero* power: [note 18](../docs/theory/archive/18-skill-atoms-and-granularity.md) constructs a node with two atoms and a node
+curve can have *zero* power: [note 18](../docs/theory/archive/18-skill-atoms-and-granularity-answer.md) constructs a node with two atoms and a node
 with one whose pooled score sequences are identical in law. Curves can also
 drop from a shift in item difficulty, and stay flat with a tiny real gain.
 The geometry case's flat curve was a hint, not a proof; the reliable test of
@@ -564,7 +564,7 @@ Xu's identity-submatrix condition (§1.3) relaxed to survive a
 hierarchy. Proposition 1 says a problem using B *alone* may not exist when B
 executes A; an anchor only needs B *on top of things already known*, which
 is exactly what a mastery curriculum's first stage of each topic provides.
-**Theorem ([note 18](../docs/theory/archive/18-skill-atoms-and-granularity.md), Q8).** If the atoms have some order in which each has a
+**Theorem ([note 18](../docs/theory/archive/18-skill-atoms-and-granularity-answer.md), Q8).** If the atoms have some order in which each has a
 problem containing it and only earlier atoms, then the Boolean
 factorization of T is unique among *all* positive representations (not only
 anchored ones), has rank T atoms, and is recovered in O(k m²) operations by
@@ -579,7 +579,7 @@ of atoms (split it) or a part of one (merge it).
 
 The transfer kernel identifies the incidence and the gains. It does not
 identify the gate relation (an introduction order fits several gate DAGs),
-and it does not certify the learner's dynamics; [note 18](../docs/theory/archive/18-skill-atoms-and-granularity.md) gives the full
+and it does not certify the learner's dynamics; [note 18](../docs/theory/archive/18-skill-atoms-and-granularity-answer.md) gives the full
 moment-inequality test for that.
 
 ### 7.6 Granularity: two grains, two criteria
@@ -638,7 +638,7 @@ With C₀ = 2c:
    "k atoms" is not the right control variable. The measurable one is a
    stage's first-try success and its completion within the cap, and it must
    be measured jointly: two atoms with the same marginal success can favour
-   opposite cuts depending on whether their successes are correlated. [note 18](../docs/theory/archive/18-skill-atoms-and-granularity.md)
+   opposite cuts depending on whether their successes are correlated. [note 18](../docs/theory/archive/18-skill-atoms-and-granularity-answer.md)
    (Q7(c)) gives the exact optimum as a shortest path over cut points with a
    pass-target constraint. Choosing the target itself needs a price for a
    failed sitting or an external requirement; Math Academy's 94–95% is one
@@ -691,8 +691,8 @@ breakdown of those subjects.
 
 ### 7.8 What the follow-up results settle
 
-The choices the procedure left open went out as [note 19](../docs/theory/archive/19-open-problem-construction-ambiguity.md)
-and are answered in [note 20](../docs/theory/archive/20-construction-ambiguity-resolution.md). Each answer turns an open choice into a rule.
+The choices the procedure left open went out as [note 19](../docs/theory/archive/19-construction-ambiguity-ask.md)
+and are answered in [note 20](../docs/theory/archive/20-construction-ambiguity-answer.md). Each answer turns an open choice into a rule.
 
 1. **Certify units with a linear number of experiments.** Testing that one
    candidate atom used in n contexts is really one unit, against every way
@@ -732,7 +732,7 @@ and are answered in [note 20](../docs/theory/archive/20-construction-ambiguity-r
    Θ(d Δ⁻² log(d/δ)) individually scored probes. For pre-release
    construction use §7.15 item 6. Compare complete designs over the
    declared cost horizon and population intervals.
-   [Regret calculation, note 43](../docs/theory/archive/43-declaring-the-base-resolution.md#q2-the-cost-of-a-fixed-declaration)
+   [Regret calculation, note 43](../docs/theory/archive/43-declaring-the-base-answer.md#q2-the-cost-of-a-fixed-declaration)
 5. **Repairing accessibility is a directed Steiner tree.** A repair exists
    exactly when every needed atom set is reachable from the empty set by
    one-atom additions through sets real problems could have. The smallest
@@ -772,8 +772,8 @@ attempts within a stage, and a known calibration.
 
 > **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): items 2 (choosing the DAG by expected cost) and 4 (move budgets that force a derived move) are withdrawn. Edges are containment in the worked solution (§7.13), which leaves nothing to price, and no item carries a move or time cap: nobody asked for one and no failure called for it.
 
-A trial of P on a real subject ([note 21](../docs/theory/archive/21-trial-run-euclid-book-one.md),
-answered in [note 22](../docs/theory/archive/22-euclid-book-one-resolution.md)) found choices P left
+A trial of P on a real subject ([note 21](../docs/theory/archive/21-trial-run-euclid-book-one-ask.md),
+answered in [note 22](../docs/theory/archive/22-euclid-book-one-answer.md)) found choices P left
 open. The answers turn each into a rule that needs no researcher. Only the
 general rules are recorded here.
 
@@ -898,8 +898,8 @@ general rules are recorded here.
 
 > **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): items 1, 2 and 4 (pricing gates and edges, flat-versus-structure gain, tool-unlock pricing) and 7 are withdrawn. Containment fixes the edges. Distraction levels are not a required field on every problem; extra pieces that are not useful for the problem are an optional way to lower the guess rate (§7.18 rule 9).
 
-[Note 24](../docs/theory/archive/24-open-problem-procedure-inputs.md) asked how to set the inputs
-§7.9 assumes; [note 26](../docs/theory/archive/26-procedure-inputs-resolution.md) answers. The
+[Note 24](../docs/theory/archive/24-procedure-inputs-ask.md) asked how to set the inputs
+§7.9 assumes; [note 26](../docs/theory/archive/26-procedure-inputs-answer.md) answers. The
 rules, each applied by the builder alone:
 
 1. **Gates are not in the traces.** No trace-only rule can identify a
@@ -964,8 +964,8 @@ rules, each applied by the builder alone:
 
 > **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): items 1, 2 and 4 (pricing every ordered pair, self-pricing edges, choosing tool dates with the DAG) and 5's forcing condition are withdrawn, for the reasons given at §7.9. Items 8 and 9 hold over the routes a bounded search finds (§7.15 item 12).
 
-[Note 27](../docs/theory/archive/27-open-problem-gates-generators-ties.md) asked what §7.10 left
-open; [note 28](../docs/theory/archive/28-gates-generators-ties-resolution.md) answers. The rules:
+[Note 27](../docs/theory/archive/27-gates-generators-ties-ask.md) asked what §7.10 left
+open; [note 28](../docs/theory/archive/28-gates-generators-ties-answer.md) answers. The rules:
 
 1. **Price every ordered pair.** Every ordered pair of distinct learnable
    atoms is a possible gate; data flow may order the search for evidence
@@ -1031,10 +1031,10 @@ open; [note 28](../docs/theory/archive/28-gates-generators-ties-resolution.md) a
 
 > **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): items 1 and 2 (DAG search and the reference play law) and 6 and 7 (the two-distance forcing test and its remedies) are withdrawn. Items 3, 4, 5 and 8 stand.
 
-[Note 29](../docs/theory/archive/29-open-problem-scale-delays-decisions.md) and
-[note 30](../docs/theory/archive/30-open-problem-rigid-realization.md) asked what §7.11 left open;
-[note 31](../docs/theory/archive/31-scale-delays-decisions-resolution.md) and
-[note 32](../docs/theory/archive/32-rigid-realization-resolution.md) answer. The rules:
+[Note 29](../docs/theory/archive/29-scale-delays-decisions-ask.md) and
+[note 30](../docs/theory/archive/30-rigid-realization-ask.md) asked what §7.11 left open;
+[note 31](../docs/theory/archive/31-scale-delays-decisions-answer.md) and
+[note 32](../docs/theory/archive/32-rigid-realization-answer.md) answer. The rules:
 
 1. **Choosing the DAG is NP-complete in general; use exact blocks or a
    certified search.** Exact choice with anchors and a width cap is
@@ -1081,7 +1081,7 @@ open; [note 28](../docs/theory/archive/28-gates-generators-ties-resolution.md) a
    weakening, guards hold). Then forbid every citation that reaches an
    obligation in the justification graph, on every route the checker
    accepts. A result the statement grants by name is a premise, not an
-   obligation ([note 55](../docs/theory/55-granted-results-and-obligations-resolution.md)). For a family, check per realization, or prove no realization
+   obligation ([note 55](../docs/theory/55-granted-results-and-obligations.md)). For a family, check per realization, or prove no realization
    both matches r and cites some u ⇝* r.
 5. **A plan is keyed by its fully expanded typed body.** Splice each
    transparent tool's registered body at its call site, with fresh local
@@ -1153,7 +1153,7 @@ The rule:
    Otherwise its teaching home is the smallest gate requiring it on every
    route, if one exists. Count a use elsewhere as execution of that host
    only with a witness for the host’s whole skill. Other uses are local
-   practice. [Construction, host test and proofs](../docs/theory/archive/35-containment-gate-resolution.md)
+   practice. [Construction, host test and proofs](../docs/theory/archive/35-containment-gate-answer.md)
 2. **Edges.** a → b iff a's node is executed on **every** admitted route
    of b's gate problem, with transparent tools expanded (§7.12 item 5).
    A sub-skill used on only some routes is not an edge; the gate
@@ -1182,9 +1182,9 @@ The rule:
 
 > **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): item 2's required-method gates (forcing a method by a cap) and item 5 (pricing the open choices) are withdrawn. Edges are the calls common to the routes the bounded search finds.
 
-[Note 33](../docs/theory/archive/33-open-problem-content-blind-pricing.md) asked what §7.13 leaves
-open; [note 34](../docs/theory/archive/34-content-blind-pricing-resolution.md) and
-[note 35](../docs/theory/archive/35-containment-gate-resolution.md) answer. The rules:
+[Note 33](../docs/theory/archive/33-content-blind-pricing-ask.md) asked what §7.13 leaves
+open; [note 34](../docs/theory/archive/34-content-blind-pricing-answer.md) and
+[note 35](../docs/theory/archive/35-containment-gate-answer.md) answer. The rules:
 
 1. **Generate the gate bank from the registry.** One candidate class per
    registered whole task (root production or registered plan, with its
@@ -1272,7 +1272,7 @@ rules that close them:
    supplies a displayed input (§7.16 item 9). Account for every other
    active production when splitting and assigning units. Players who
    already hold units can demonstrate them on the fixed graph.
-   [Base rule and placement guarantees, note 43](../docs/theory/archive/43-declaring-the-base-resolution.md)
+   [Base rule and placement guarantees, note 43](../docs/theory/archive/43-declaring-the-base-answer.md)
 7. **Generated gates are provisional until realized.** A gate generated
    from the registry needs one concrete item that replays, has a success,
    and passes the dedicated-gate test (and the two-distance test where a
@@ -1309,7 +1309,7 @@ rules that close them:
     pick among any sub-menu, because the extra options only add foils.
     A choice gate realized at a smaller menu than some caller presents is
     provisional until it is rebuilt at the union.
-    *Limited by [note 77](../docs/theory/77-two-way-decisions-are-one-unit-resolution.md)
+    *Limited by [note 77](../docs/theory/77-two-way-decisions-are-one-unit.md)
     (adopted 2026-11-26): a `choose` production with a `run` (a decision
     whose correct option is computed from its inputs) is keyed by goal,
     feature and option set, not by the option picked, and its anchor shows
@@ -1351,7 +1351,7 @@ rules that close them:
     all is real: a shortcut lets a player pass without the skill. The
     reason it was exhaustive was not: no recorded failure needed it, and it
     made one gates run take over 16 minutes. The original text, for
-    reference: ~~Certifying a gate's route set ([note 37](../docs/theory/archive/37-certifying-route-sets-resolution.md)).~~
+    reference: ~~Certifying a gate's route set ([note 37](../docs/theory/archive/37-certifying-route-sets-answer.md)).~~
     An admitted route is a successful history with no successful history
     on a proper subset of its commits. Exhaustive search can need one
     inspection per reachable construction set; the savings come from
@@ -1546,9 +1546,9 @@ the source of the trace) is settled by §7.16 rule 13.
 
 ### 7.18 From a sampled family to a hands-on item (rules from note 38)
 
-[Note 38](../docs/theory/archive/38-open-problem-hands-on-tasks.md) asked how a sampled problem,
+[Note 38](../docs/theory/archive/38-hands-on-tasks-ask.md) asked how a sampled problem,
 usually a short statement with an answer blank, becomes the hands-on item
-the game poses; [its resolution](../docs/theory/archive/38-hands-on-task-resolution.md) answers.
+the game poses; [its resolution](../docs/theory/archive/38-hands-on-task-answer.md) answers.
 This is P's *Translate* step: it runs after *Anchor* and before gates are
 selected, and it produces the interfaces of §7.16 rule 4. Cited sections
 (§1–§7 of the resolution) hold the proofs and the exact tests.
@@ -1674,7 +1674,7 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     act requires establishing the relation; otherwise it is a declared
     transport. "Some wrong arrangement is rejected" is not a valid test
     (§4).
-    *Applied by [note 79](../docs/theory/79-column-digits-and-slips-resolution.md)
+    *Applied by [note 79](../docs/theory/79-column-digits-and-slips.md)
     (adopted 2026-11-26): where a trace writes numbers into a chart
     (`pv.split`) and reads the answer off it (`pv.compose`), each
     product with a computed place goes in a chart cell whose row and

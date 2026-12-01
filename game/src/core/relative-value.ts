@@ -1,5 +1,5 @@
 // The basket rule's relative value h below the hold budget (regime L): note 75
-// (docs/theory/75-planner-objective-below-hold-resolution.md §5), applied by
+// (docs/theory/75-planner-objective-below-hold.md §5), applied by
 // decision 2026-11-26 "The planner scores rollouts without a discount below
 // the hold budget (note 75)".
 //

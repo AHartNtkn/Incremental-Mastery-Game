@@ -20,7 +20,8 @@ script refuses, in well under a second:
 
 Runs as the pre-commit hook (procedure/githooks/pre-commit). It reads the working tree, not the index.
 A moved file is followed: an anchor whose file name and quoted text reappear at a new path in the
-same row is a move, not a removal.
+same row, or whose file git reports renamed with the row pointing at the new name, is a move, not a
+removal.
 Trial: removed if it refuses nothing real in its first 20 refusals (decision 2026-12-01
 "Answers to standing questions are protected").
 """
@@ -112,6 +113,18 @@ def moved_key(anchor: str) -> tuple[str, str]:
     return Path(path).name, needle
 
 
+def renames(rev: str) -> dict[str, str]:
+    """Files git sees as renamed between rev and the working tree (old path -> new path)."""
+    r = subprocess.run(["git", "-C", str(ROOT), "diff", "-M", "--name-status", rev],
+                       capture_output=True, text=True)
+    out = {}
+    for line in r.stdout.splitlines():
+        parts = line.split("\t")
+        if parts[0].startswith("R") and len(parts) == 3:
+            out[parts[1]] = parts[2]
+    return out
+
+
 def base_registry(rev: str) -> str | None:
     r = subprocess.run(["git", "-C", str(ROOT), "show", f"{rev}:{REGISTRY}"], capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else None
@@ -136,6 +149,7 @@ def check(base: str = "HEAD") -> list[str]:
     old_text = base_registry(base)
     if old_text:
         old = {r[0]: r for r in sections(old_text).get("registry", [])}
+        renamed = renames(base)
         for qid, row in old.items():
             if qid not in current:
                 w = withdrawn.get(qid)
@@ -149,6 +163,9 @@ def check(base: str = "HEAD") -> list[str]:
             for a in sorted(gone):
                 if moved_key(a) in moved:
                     continue  # the same file name and text at a new path: a move, not a removal
+                path, sep, needle = a.partition("::")
+                if path in renamed and renamed[path] + sep + needle in now:
+                    continue  # git renamed the file and the row follows it: a move, not a removal
                 ok = [r for r in removed if r[0] == qid and a in " ".join(r[1:2])
                       and len(r) > 3 and not vacant(r[3])]
                 if not ok:

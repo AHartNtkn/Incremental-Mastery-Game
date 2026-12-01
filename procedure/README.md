@@ -39,7 +39,7 @@ A trace step (§7.16 rules 1, 8–12):
 - `kind: "decision"` adds `options` (at least two) and `feature` (what
   settles the choice); the result must be one of the options.
 - `pick: {goal, menu}` on an inference, recognition or taught construction
-  step ([note 54](../docs/theory/54-choices-at-inference-sites-resolution.md)):
+  step ([note 54](../docs/theory/54-choices-at-inference-sites.md)):
   the step is also a choice, because its menu (the palette's productions
   with a binding at that point concluding a statement of the same kind)
   holds a rival. `goal` is that kind, `menu` the computed menu with the
@@ -53,7 +53,7 @@ A trace step (§7.16 rules 1, 8–12):
 - `kind: "call"` adds `node` (the callee) and `expansion` (the callee's
   trace on these inputs); the call's result must equal the expansion's last
   result (rule 8).
-- `kind: "suppose"` (an indirect proof, [note 51](../docs/theory/51-indirect-proofs-in-traces-resolution.md))
+- `kind: "suppose"` (an indirect proof, [note 51](../docs/theory/51-indirect-proofs-in-traces.md))
   adds `supposed` (the fact supposed), `figure` (named points at which the
   supposition and the argument's recognitions hold) and `expansion` (the
   argument). Inside it, `arg:0` is the supposed fact, `arg:k` the step's
@@ -61,11 +61,11 @@ A trace step (§7.16 rules 1, 8–12):
   outside may be an input. The expansion ends in a production registered
   with `contradiction=True`, and the step's result is `["not", supposed]`.
   When the supposed fact is a position the figure cannot show
-  ([note 52](../docs/theory/52-supposing-a-position-resolution.md)), a recognition
+  ([note 52](../docs/theory/52-supposing-a-position.md)), a recognition
   inside may take it as `arg:0` instead of reading the figure; a value of a
   kind in the subject's `POSITIONAL_FACTS` is accepted from no other input.
 
-## The constructions ([note 56](../docs/theory/56-correct-by-construction-resolution.md))
+## The constructions ([note 56](../docs/theory/56-correct-by-construction.md))
 
 Every value P determines from earlier artefacts is computed, never typed
 by hand, by the one function that implements its rule
