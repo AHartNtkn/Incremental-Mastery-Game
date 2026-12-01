@@ -224,6 +224,35 @@ objective value? A grain that the model makes optimal.
 **Tractability.** Low; the decision that the DAG comes from content
 analysis stands either way.
 
+## 12. Certifying an item whose play tree or route search is too large to walk
+
+**Where.** Gates G10 and G14 (`interfaces/src/engine/enumerate.ts`,
+`presentation.ts` `itemGuessRate`; P §7.18 rule 11, §7.15 item 12). On
+grade 4's 287 compiled items (gates run of 2026-12-01), 5 items' guess
+rate was not computed within 2,000,000 distinct (state, depth) nodes,
+and one item's route search stopped at depth 18 of 47. A probe at
+8,000,000 nodes did not finish one of them in 15 minutes. The states are
+the order ideals of the steps done, and on these items each method is
+one connected poset of 27 to 88 steps, so the count does not factor by
+components.
+
+**Question.** For a compiled item (offers bound to the trace steps; a
+wrong commit sets nothing and leaves its step offered; acceptance is
+monotone in the steps done), give a proved upper bound on the item's
+guess rate (accepted over all leaves of the capped play tree) computable
+in time polynomial in the number of steps, and a certificate of route
+conformance that does not enumerate the order ideals. Rule 11 asks for
+"a proved bound, not a cutoff"; what is the tightest bound that is
+polynomial?
+
+**Why it is not trivial.** The per-commit bound (the largest a/m at one
+commit) does not carry to the whole tree: once a method completes, later
+commits keep the leaf accepted, so the accepted leaves of a response
+family are not at most a of m.
+
+**Tractability.** Medium; the poset structure and the offer law are
+fixed by the compiler, so it is a counting problem on a known class.
+
 ## 11. How the AI work is coordinated
 
 **Where.** The workflow rules in force: CLAUDE.md, `docs/workflow-correction.md`
