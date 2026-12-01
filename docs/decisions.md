@@ -4017,7 +4017,7 @@ So the interim's undo setting, and its three other settings, which would land on
 
 **What.** durations.py reads cap.kept_at_commit as a per-mode map keyed as cap.undo is (lesson, guide, test), and requires its test entry to be true before it prices a scored item. A single flag is refused. Pricing is unchanged: budget + 1 while 110 §4a's form is not in force. Tests and note 67 §4 follow.
 
-**Why.** Theory 110 round 16 publishes cap.kept_at_commit per mode (its rule 3 and the paragraph after its rules). The single-True check would refuse every item, even once every mode holds the bound. Only the test's bound enters the pricing: a lesson keeps only accepted commits, and the walk follows its script.
+**Why.** Theory 110 round 16, a draft round still in review and not adopted, writes cap.kept_at_commit per mode (its rule 3 and the paragraph after its rules); this entry follows that draft, so a later round that changes the shape reopens it. The single-True check would refuse every item, even once every mode holds the bound. Only the test's bound enters the pricing: a lesson keeps only accepted commits, and the walk follows its script.
 
 **Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`
 
