@@ -1,30 +1,46 @@
 # The game's design
 
-This is the one design of the game. Every statement in Part A is
-Anthony's own words, or follows directly from them, with the date and time
-(UTC) he said it. The sources, read in full on 2026-12-01:
-`understanding/anthony-chat-verbatim.md` and
-`understanding/anthony-threads-verbatim.md` in the project folder (everything
-he wrote to 2026-11-30), his project-chat messages of 2026-12-01, and
-[`vision/`](vision/). Where his words are quoted, the quote is exact.
+**How the design is made.** Anthony, 2026-12-01 21:08: "The research is
+what the design is supposed to be based on. I have a few high level goals,
+but the research is a much bigger authority than me; it is what reduces
+ambiguity in the design space and can tell us the right thing to do
+without having to guess and check. If we do find ourselves guessing and
+checking to try satisfying a set of constraints, what we really want is a
+procedure to calculate FROM those constraints. If it's not already covered
+by research, it needs to go up as a research note."
 
-**How this file governs.** It comes first, after
-[`UNDERSTANDING.md`](../UNDERSTANDING.md) (how to work). A decision, note,
-question-registry answer or piece of code that contradicts Part A is wrong,
-whatever its date, and is fixed to agree with this file. Part B lists the
-mechanisms in use that Anthony never stated (kept only while they don't
-contradict Part A), and sorts every constant by whether it is derived from
-Part A's constraints: constants are derived, never his to judge (12-01
-20:54). Part C lists every contradiction found on 2026-12-01 and which side
-this file takes. Part D lists what Part A leaves open, which is research
-(CLAUDE.md rule 2), never something to invent.
+So the design is built in three layers, and this file has one part for
+each:
 
-To change Part A, quote a new statement of Anthony's. Nothing else changes
-it.
+1. **Goals** (Part A): what Anthony wants the game to be and do, in his
+   words with the date and time (UTC). They set the constraints.
+2. **Research** (Part R): the resolved results that settle the design
+   within those goals, Claude's notes and the outside researchers'
+   answers (archived in [`theory/archive/`](theory/archive/), cited as
+   references). Where a result applies, it governs: his words are not a
+   higher authority than a derivation from his goals.
+3. **The design**: every mechanism and number is a goal stated by him or
+   something computed from the goals by a procedure the research gives.
+   Part B lists what is in use with neither. Part C lists contradictions
+   and how each is settled. Part D lists what no research covers yet; each
+   becomes a research note (`procedure/note.py new`), never a guess and
+   never a question put to Anthony.
+
+Nothing is settled by guess and check. Where a set of constraints has to
+be satisfied, the work is a procedure that calculates from them.
+
+Sources for Part A, read in full on 2026-12-01: his project-chat and
+thread messages (`understanding/anthony-project-chat-complete.md`,
+`understanding/anthony-threads-complete.md` in the project folder) and
+[`vision/`](vision/). Quotes are exact. A decision, note, registry answer
+or piece of code that contradicts this file is fixed to agree with it,
+after [`UNDERSTANDING.md`](../UNDERSTANDING.md) (how to work). Part A
+changes by a new statement of his goals; the design changes by a resolved
+result.
 
 ---
 
-## Part A. The design, from Anthony's words
+## Part A. Goals, from Anthony's words
 
 ### A1. What the game is
 
@@ -524,24 +540,40 @@ checked against them. Each is his.
 
 ---
 
-## Part B. Mechanisms he never stated, and constants without a derivation
+## Part R. The research the design rests on
+
+Each row is a resolved result that settles part of the design within the
+goals of Part A. The notes are in [`theory/`](theory/); the researchers'
+answers are in [`theory/archive/`](theory/archive/). Where Part A states a
+specific mechanism and a result here computes a different one from his
+goals, the result governs and the conflict is listed in Part C.
+
+| Area | Result | What it settles |
+|---|---|---|
+| Fair progress across playtimes | [Brainstorm 03](brainstorm/03-fair-progress-across-playtimes.md) measurement; notes [12](theory/archive/12-economy-pacing-resolution.md), [13](theory/archive/13-performance-currencies-harvest.md), [14](theory/14-economy-status.md) | Paying by study time cuts the per-topic gap from 6–8× to 1.2–1.5×; g(I) = log(1 + I) has the least fairness cost of the increasing rates; failed lessons earn nothing (narrows the ability spread). |
+| Scheduler | Notes [01](theory/01-formulation.md), [02–08](theory/archive/), [09](theory/09-status-after-three-rounds.md), [10](theory/10-simulation-results.md) | A rollout planner over capped component FSRS, not Math Academy's rules. |
+| Objective and lesson value | Notes [41](theory/archive/41-learned-unit-value-resolution.md), [46](theory/46-the-learning-objective.md), [48](theory/archive/48-bias-terminal-value-resolution.md), [49](theory/archive/49-planner-certificates-and-quitting-resolution.md), [75](theory/75-planner-objective-below-hold-resolution.md) | Gain first, then bias; terminal values; planner certificates. |
+| Pass rules and durations | Notes [42](theory/archive/42-pass-rules-resolution.md), [44](theory/archive/44-standard-durations-resolution.md) | Lesson pass rule, review sizing, a failed lesson stops and is rescheduled; standard durations. |
+| Credit assignment | Note [25](theory/archive/25-interface-composition-resolution.md) | Per-unit blame through the call tree; joint updates only where compact holes exist. |
+| Skills and the DAG | Procedure P ([`procedure/P.md`](../procedure/P.md)) from notes 15–37, 39, 43, 50–65 | Skills from worked solutions; containment edges; one new unit per lesson. |
+| Tasks and interfaces | Note [38](theory/archive/38-hands-on-task-resolution.md) (P §7.18), notes 56, 69, 78–81, 91, 98, 101, 104 | Hands-on drag tasks, the guess-rate gate, template selection. |
+| Coins | Notes [76](theory/76-side-currency-gated-by-learning-resolution.md), [82](theory/82-side-currency-incentives-resolution.md), [85](theory/85-coin-parameters-from-the-balance-objective-resolution.md), [88](theory/88-puzzle-budget-and-monument-sizes-resolution.md), [90](theory/90-reference-path-member-resolution.md) | Coins gated by knowledge held; the memory amplifier; the puzzle bonus summed into one multiplier; the budget, k and level spacing from his completion, leave-one-out and balance rules; monument prices; the reference path. |
+| Puzzles | Notes [95](theory/95-puzzle-set-objective-resolution.md), [116](theory/116-puzzle-procedure-stress-test-resolution.md) | The puzzle count; how puzzles are generated and chosen. |
+
+---
+
+## Part B. In use with neither a goal nor a derivation
 
 **Constants are derived, never judged.** Anthony: "I agreed that they
 should be determined by specific constraints. Their exact values are not
 something I should be passing judgement on, as that would be meaningless"
-(12-01 20:54). So a number in the game is valid exactly when it is computed
-from constraints this file states (his rules in Part A), and its derivation
-is cited. A number with no such derivation is a gap to derive, not
-something to put to him. Rules and mechanisms are different: those are his
-to state, so a mechanism he never stated is listed here, kept only while it
-agrees with Part A, and open to replacement by research.
+(12-01 20:54). The same holds for mechanisms: a mechanism or number is in
+the design when it is one of his goals or is computed from them by a
+result in Part R, with the derivation cited. What has neither is listed
+here; it stays only while it contradicts nothing above, and each gap
+becomes a research note.
 
-**Mechanisms in use that he never stated**
-- Counting the harvest's study time at each task's standard minutes, not
-  the minutes taken (notes 12–13, `economy.ts`). His words: "study sets how
-  long the town works".
-- One town-wide rate summed over every learned unit, plus 1 for the town
-  hall (`rateOf`), as the form of each building's grow-and-harvest.
+**Mechanisms with no goal and no derivation**
 - A topic's price as one lesson's minutes × the current rate (`priceAt`),
   flat in what has been bought: against A4 (Part C, item 2). Its trail: the
   11-24 economy discussion had cost doubling with every layer (Anthony
@@ -549,25 +581,26 @@ agrees with Part A, and open to replacement by research.
   which he accepted inside the 11-24 17:35 harvest proposal and replaced on
   12-01 (Part C, item 11); notes 12–13 worked with unit prices; the game
   implemented minutes × rate.
-- The freed share on a construction's first attempt (decision 2026-11-24,
-  derived from his ask for "an objectively correct answer"); whether it is
-  still needed under exponential prices is Part D, item 2.
-- Coins: a knowledge index that gates levels (collected node-days, note 76
-  §3); Rule S, pricing a level by its index on a reference path (notes 85,
-  88, 90), against his "exponentially more expensive based on what's
-  already purchased" (Part C, item 5); hiding the coin side until a level
-  past the opening exists.
-- A monument opening when the units its puzzle's moves use are learned
-  (decision 2026-11-30); it fits his "unlocked after we have a certain
-  number of lessons".
-- Learning: the planner and memory model in detail (notes 41–49, 75), the
-  day plan and "study more", the "skip to the ones that count" button and
-  the remediation rule.
+- One town-wide rate summed over every learned unit, plus 1 for the town
+  hall (`rateOf`), as the form of each building's grow-and-harvest.
+- Hiding the coin side until a level past the opening exists.
 - Screen and town: every specific icon, label, bar and counter, the town
   hall, and the town's folder layout (`game/TOWN.md`).
 
-**Constants derived from stated constraints** (valid; the derivation is
-the authority)
+**Derivations whose premises no longer hold** (to be redone from the
+goals as they stand)
+- The freed share and the starting store (decision 2026-11-24, note 14's
+  burst result): derived under flat prices and the two-slot store, both
+  gone. Part D, item 2.
+- Rule S for coin levels (notes 85, 88, 90): derived from his completion,
+  leave-one-out and balance rules, but without his "exponentially more
+  expensive based on what's already purchased" as a constraint. Part D,
+  item 3.
+- Note 11's Q1 targets (blocking and abundance per session): posed for
+  flat prices and one lesson a day.
+
+**Constants derived from the goals** (valid; the derivation is the
+authority)
 - g(I) = log(1 + I): his pick among note 13's computed candidates (A3).
 - The one-day ripening window and the 15 assumed minutes: from his
   accepted rules (A3, A10).
@@ -595,7 +628,7 @@ the authority)
 
 ---
 
-## Part C. Contradictions found on 2026-12-01, and which side this file takes
+## Part C. Contradictions found on 2026-12-01, and how each is settled
 
 1. **Is inspiration paid for doing tasks?** No, and the mechanism in the
    repo is not that either, though it was described that way on 12-01. The
@@ -612,9 +645,9 @@ the authority)
    bought do its work. The storehouse (note 13's two-slot store, removed
    12-01) existed because `priceAt` prices a building flat (one lesson's
    minutes × the town rate), so nothing else stopped a saved pile from
-   buying every ready topic. **This file takes his words: no cap, and the
-   flat price is to be replaced by one exponential in what has been
-   bought.** The exact curve is Part D, item 2.
+   buying every ready topic. **Settled by his goal: no cap, and the flat price
+   (which no research derived) is to be replaced by one exponential in
+   what has been bought.** The exact curve is Part D, item 2.
 3. **Does inspiration block lessons beyond a plan, and does each lesson pay
    for the next?** Note 117 and the 12-01 decision card assumed lessons
    earn inspiration and that coins carry "money that matters". Both are
@@ -635,9 +668,9 @@ the authority)
    the reference player's income at the time the reference buys it, the
    same on every building whatever the player has bought. It gives new
    buildings cheap early levels, but a price does not depend on what this
-   player has already bought. **This file takes his words.** Whether Rule S
-   meets them, or must be replaced by a price in the count of upgrades
-   bought, is Part D, item 3.
+   player has already bought. **Rule S is research, but it was derived
+   without that goal as a constraint**, so it is redone with it: Part D,
+   item 3.
 6. **Puzzle scoring: convex hull or dominated area?** Settled by Anthony on
    12-01 20:02 in favour of the dominated area (A9). No longer a
    contradiction.
@@ -673,7 +706,7 @@ the authority)
 
 ---
 
-## Part D. What Part A leaves open (research, not invention)
+## Part D. What no research covers yet
 
 1. **The leftover playtime gap.** The study-funded harvest leaves about
    1.2–1.5× more inspiration per topic for the slower-daily player (real
@@ -691,7 +724,10 @@ the authority)
    meet A8's completion, leave-one-out and incentive rules, and does Rule S
    already meet his pricing words?
 
-Each goes to [`research-candidates.md`](research-candidates.md) and, where a
-well-defined question can settle it, to a theory note for the researchers.
+Each is a constraint-satisfaction problem, so each becomes a research note
+(`procedure/note.py new`) whose answer is a procedure that calculates the
+mechanism or number from the goals; never guess and check, never a
+question for Anthony. Where a well-defined question can settle it, the
+note goes to the outside researchers.
 The question registry ([`questions.md`](questions.md)) records each with
 this file's section.

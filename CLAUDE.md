@@ -4,24 +4,44 @@
 Anthony's confirmed statement of what this project is and how to work on
 it, and it overrides any conflicting instruction below.
 
-**[`docs/design.md`](docs/design.md) is the game's one design**, built
-only from Anthony's own words (Part A), with what he never agreed to
-(Part B), the contradictions found and which side it takes (Part C), and
-what is open (Part D). It governs every mechanic, number, screen and
-interface. Check every note, decision, registry answer, brief and piece
-of work against it before you rely on it or call it done; where anything
-contradicts Part A, Part A wins and the other text is fixed. Part A
-changes only by quoting a new statement of Anthony's. When briefing a
+## Research decides the design (read first)
+
+Anthony, 2026-12-01 21:08: "The research is what the design is supposed to
+be based on. I have a few high level goals, but the research is a much
+bigger authority than me; it is what reduces ambiguity in the design space
+and can tell us the right thing to do without having to guess and check.
+If we do find ourselves guessing and checking to try satisfying a set of
+constraints, what we really want is a procedure to calculate FROM those
+constraints. If it's not already covered by research, it needs to go up as
+a research note. This is a guiding principle for the design of this
+project."
+
+- His words give the goals. Resolved research settles the design within
+  them, and governs where it applies; it is never "not agreed by Anthony".
+- Never guess and check to satisfy constraints. Write, or find, the
+  procedure that calculates from them. If no research covers it, write a
+  research note (`procedure/note.py new`) before building.
+- Constants are derived, never put to Anthony ("Their exact values are not
+  something I should be passing judgement on", 12-01 20:54).
+
+**[`docs/design.md`](docs/design.md) is the game's one design**, in three
+layers: the goals in Anthony's words (Part A), the resolved research that
+settles the design within them (Part R, citing the notes and the archived
+researcher answers), and what is in use with neither (Part B), the
+contradictions and how each is settled (Part C), and what no research
+covers yet (Part D). It governs every mechanic, number, screen and
+interface. Check every note, decision, registry answer, brief and piece of
+work against it before you rely on it or call it done. When briefing a
 thread, name the design.md sections that govern its work.
 
 **What governs what, in order:** `UNDERSTANDING.md` (how to work);
-`docs/design.md` (the game, with `docs/vision/` as his verbatim words and
+`docs/design.md` (goals, research, and the design derived from both, with
+`docs/vision/` as his verbatim words and
 `docs/vision/interfaces-in-anthonys-words.md` as its interfaces part);
 `docs/questions.md` (each governing question and its current answer, each
-agreeing with design.md); `procedure/P.md` (how content is built); then
-`docs/theory/` (research that supports them; external researchers'
-responses are references in `docs/theory/archive/`, never documentation
-themselves).
+agreeing with design.md); `procedure/P.md` (how content is built); and
+`docs/theory/`, the research itself (external researchers' responses are
+references in `docs/theory/archive/`).
 
 ## No outdated information (read first)
 
