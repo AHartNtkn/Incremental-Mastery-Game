@@ -1,0 +1,535 @@
+# The game's design
+
+This is the one design of the game. Every statement in Part A is
+Anthony's own words, or follows directly from them, with the date and time
+(UTC) he said it. The sources, read in full on 2026-12-01:
+`understanding/anthony-chat-verbatim.md` and
+`understanding/anthony-threads-verbatim.md` in the project folder (everything
+he wrote to 2026-11-30), his project-chat messages of 2026-12-01, and
+[`vision/`](vision/). Where his words are quoted, the quote is exact.
+
+**How this file governs.** It comes first, after
+[`UNDERSTANDING.md`](../UNDERSTANDING.md) (how to work). A decision, note,
+question-registry answer or piece of code that contradicts Part A is wrong,
+whatever its date, and is fixed to agree with this file. Part B lists what
+the repo uses that Anthony never stated or agreed to: those things may stay
+only while they don't contradict Part A, and they carry no authority of
+his. Part C lists every contradiction found on 2026-12-01 and which side
+this file takes. Part D lists what Part A leaves open, which is research
+(CLAUDE.md rule 2), never something to invent.
+
+To change Part A, quote a new statement of Anthony's. Nothing else changes
+it.
+
+---
+
+## Part A. The design, from Anthony's words
+
+### A1. What the game is
+
+- An incremental game whose shallow outer loop is driven by an inner
+  mastery-learning loop. The player "can learn a new topic that's just past
+  the competency frontier that they're waiting for, or they can review a
+  topic that has come up based on the spaced repetition system. And we want
+  to make sure that those two options hook in to the outer incremental game
+  loop in such a way that they have a strong determinant for the rate at
+  which the number goes up" (11-23 20:28).
+- The model is the racing game: doing the activity itself well is the best
+  way to raise income, which gives "intrinsic encouragement to do the
+  activity over and over again" (11-23 20:28).
+- The outer loop is a town. "you build up a town. The town gives you
+  different resources, and you can use that resource to upgrade stuff in
+  the town and then further build on it" (11-23 20:48).
+- "There should be an obvious reward to actually performing well" (11-24
+  16:47).
+- "we don't necessarily want to be harsh. What we want is to be honest"
+  (11-23 21:08).
+
+### A2. Two currencies
+
+There are exactly two, and they are different mechanics on purpose.
+
+| | Inspiration (the learning currency) | Coins (the secondary currency) |
+|---|---|---|
+| Name | "something like inspiration or ambition. And then once you collect enough of that, then you can expand the town" (11-26 19:52). Not a physical good: "trying to physicalize the unit into something like timber is probably misguided" (same). | "think of coins as being the secondary currency, since you're just purchasing things outright with it. It's just growing steadily over time" (11-26 19:45). |
+| Where it comes from | Built up by the town and harvested (A3). Not earned by doing lessons: "inspiration currency doesn't come from lessons either. It's built up and harvested. Like, that was already agreed on" (12-01 20:24). | Real-time production from coin upgrades, multiplied by puzzle bonuses (A8, A9). "The secondary currency has nothing to do with lessons" (12-01 20:24). |
+| How it arrives | Grow, cap, harvest (A3). | Continuously, no harvest: "it would make sense not to use bubbles and harvesting for the secondary currency ... You can just have a real-time game, and that gives a cleaner separation in the player's mind between how they interact with the two currencies" (11-26 19:26). |
+| What it buys | New topics, that is, new buildings and the town's expansion (A4). "new buildings and essential infrastructure are tied to learning" (11-26 19:29). | Upgrades of buildings (mostly aesthetic flourishes) and monuments (A8, A9). |
+
+The secondary currency must not become the same mechanic as the first:
+"It fundamentally just makes the first and the secondary currency like more
+closer to the same mechanic. And for the same reason that it doesn't make
+sense to harvest the secondary currency, it doesn't make sense to have it
+tied to learning that way" (11-26 19:47). Learning still dominates:
+"actually learning material and reviewing material, when those options are
+available, they should dominate the other options" (11-26 18:58).
+
+### A3. Inspiration: built up and harvested
+
+- **It grows over time and is harvested.** "The way that reviews work, the
+  way that we agreed they worked, is that you would have a grow and harvest
+  mechanism. If you skipped reviews, the only thing that would lead to is
+  something being harvestable for a long period of time. You wouldn't get
+  anything from that. In fact, you would be losing in opportunity cost if
+  you delayed reviews" (11-26 19:41). Anthony's confirmed summary: "Reviews
+  work as a capped grow-and-harvest, sized by the time until the next
+  review" (UNDERSTANDING.md §5).
+- **It is capped, and the player returns to collect it.** "A capped harvest
+  is a very good compromise. It prevents runaway from just waiting. ...
+  Having a cap so that the player has to return to harvest negates that.
+  ... the maximum size of the harvest and the rate at which money
+  accumulates can still be visible during gameplay" (11-24 17:35).
+- **Its size is tied to each building's time until its next review.** "I
+  think the amount you get per harvest should be explicitly tied to the
+  amount of time until the next review. So that the longer the time, the
+  more you harvest. I think that that link is really necessary for the
+  system to be coherent as a whole" (11-24 17:39). The rate is
+  **g(I) = log(1 + I)**, I the time until the topic's next review in days
+  (Anthony's pick on a decision card, 11-24 18:37).
+- **Reviews are its upgrades.** "reviews should be treated as kind of
+  upgrades that increase the rate at which you gain things from a harvest.
+  Failed reviews could actually do the opposite ... they shorten the time
+  until the next review, obviously, but they might also decrease the amount
+  you get per harvest" (11-24 17:39). So performing well raises income and
+  performing badly lowers it, honestly in both directions: "you can set it
+  in such a way that a fast player does actually have 3 times the rate as
+  the slow player" (11-24 16:47).
+- **It ripens over about a day.** Anthony accepted one town-wide ripening
+  window of about a day (11-24 17:39, "I'll accept your recommendation").
+- **A building stops being worth wringing.** "as you get more and more
+  boosts ... the research bar fills up slower and slower. And so
+  intrinsically, you have to move on to new things in order to get more
+  number" (11-23 20:48).
+- **Failed lessons earn nothing.** "whether failed lessons earn harvest
+  credit ... intuitively, I would expect them not to" (11-24 19:24); "We can
+  accept that as a design decision" (19:40). A building whose first lesson
+  has not passed is not built, so it grows nothing.
+
+### A4. Buying topics: buildings and lessons
+
+- **Topics are bought.** "it is actually important that players have to
+  purchase the topics" (11-23 21:00). A topic becomes buyable once its
+  prerequisites are mastered (11-23 20:48).
+- **The first lesson is the construction.** "your idea of the initial
+  lesson being the construction process, I think that's actually a really
+  good idea. I definitely want to do that" (11-23 21:00).
+- **Money should matter, and waiting should be rare.** "at any given time,
+  they should always be able to afford to purchase at least one new skill
+  when they become available. But if they have multiple skills available
+  for purchase, they may not be able to purchase all of them" (11-23 21:00).
+  He named the cost of paying and accepted it: a player short of money
+  "will essentially not be able to do anything except review until enough
+  builds up", which balance makes rare (same message). The balance is an
+  optimization with "an objectively correct answer, or perhaps, a Pareto
+  front" (11-24 15:59).
+- **Why pay:** "The player is sacrificing something so that they get it ...
+  purchasing something means that they are affirming that what they have
+  gotten is valuable before they even have access to it ... we want them to
+  feel a sunk cost" and "does it really make sense for proper progress,
+  real true progress, to not be bound by the number that progress is
+  helping you build up faster?" (11-23 21:00).
+- **The player chooses what to build.** "the player has to have some
+  control. Them picking what to build when there are multiple options is
+  natural" (11-24 19:55). The choice matters "because you can't have
+  everything" (11-25 15:00).
+- **No cap on lessons.** "The student should be allowed to do as many
+  lessons as they want per day" (12-01 18:41). So nothing but the
+  prerequisites, what the player can pay for (above), and a failed lesson's
+  wait (A6) limits which lessons they take.
+- **One skill per lesson.** "lessons can bundle several skills into one
+  sitting" "defeats the point of mastery learning" (11-25 01:04).
+- **Finishing a construction frees resources, shown as a reward.** "the
+  player should perceive it as a reward rather than a refund. Or framing it
+  as 'freeing up resources being used for construction' would make
+  diegetic sense" (11-24 19:11).
+
+### A5. Reviews: research bars at each building
+
+- **The player doesn't control when reviews happen.** "It's very important
+  that the player doesn't have full control over when reviews are
+  available" (11-23 20:48).
+- **A review is a bar that fills at its building.** "a little bar that
+  fills up that says, oh, when this fills up, that's when you have a new
+  task to do. And we know, as the designers, that task is a review. The
+  player doesn't necessarily need to be consciously aware of this" (11-23
+  20:48). It belongs to "the same building" as the lesson it reviews, framed
+  as researchers working the topic: "it takes a little while for the
+  research bar to fill up. And this is just the time till the next review
+  bar" (same).
+- **Positive framing, no decay metaphor.** "the concept of repair ...
+  doesn't actually make sense to try and turn the game state into a
+  metaphor for the player forgetting things" (11-23 20:48).
+- **Honest scoring, overdue included.** "should overdue reviews be scored
+  honestly or gently? I think the answer is honestly" (11-23 21:08).
+- **Where review problems come from.** "I suggest 10 or so per skill, with
+  the selected one being random? It's also conceivable that some problems
+  for a skill can have prerequisites the skill doesn't itself have, and
+  these enter the pool of possible problems when its prerequisites are met"
+  (11-24 19:55).
+
+### A6. Mastery, grading and scheduling
+
+- **The skill graph is fixed, the frontier is the player's.** "We are
+  building the DAG in advance, and it will not vary from person to person.
+  What will is there competency frontier on that DAG" (11-24 22:28). "We
+  CANNOT form the DAG in a data driven manner" (11-25 00:27).
+- **Prerequisites are containment only.** He agreed: "assume only
+  containment edges, and the apparent usage of other kinds of edges points
+  to a trace deficiency" (11-25 00:54, "Yes" at 00:54:50).
+- **Skills come from worked examples.** "the only real way to do it was to
+  find an example of the skill being exercised ... diagram out ... all of
+  the different steps and try and identify what those skills are" (11-24
+  21:10). Skills are finer than textbook names: "most skill nodes are not
+  something that have common names" (11-24 20:43).
+- **The scheduler is derived, not copied.** "The mathematical research has
+  settled the design. I don't believe what math academy does is actually
+  the correct thing, and we were able to derive what the correct thing is"
+  (11-24 19:44). Success on a skill feeds its prerequisites' schedules
+  (11-23 21:13).
+- **Grading is by time against par.** "the speed and the efficiency with
+  which a player does a particular lesson should be used to calculate how
+  well they did, mapping onto analogs of, easy, medium, and hard Anki
+  ratings ... relative to the expected amount of time that going through
+  the intended solution should take ... If they get within a small multiple
+  of that, or better, it's considered easy ... the usage of undo ...
+  wouldn't undo the amount of time that's taken" (12-01 19:07).
+- **Blame goes to the skill whose part was slow or wrong.** "we can
+  distribute blame across the different skill interfaces, indicating which
+  things the player is actually weak on" (11-24 23:21). "if you fail a
+  particular lesson, that should act as negative assignment for sub-skills
+  as well" (12-01 19:02).
+- **A failed lesson ends after a few tries and waits.** "it actually does
+  make sense to end a lesson after a certain amount of tries. Forcing the
+  player to wait for another lesson ... we can copy what Math Academy does
+  ... a bad idea to give a player infinite retries" (12-01 19:02). The
+  purchase is not lost.
+- **A player who already knows a skill moves through quickly.** "if the
+  player encounters a skill that they've already mastered, they can quickly
+  go through the instructions by actually just solving it very quickly ...
+  making sure the player isn't stuck on revisions for stuff that they've
+  clearly already mastered" (11-24 23:18).
+
+### A7. Interfaces, lessons, tests and puzzles
+
+Governed by [`vision/interfaces-in-anthonys-words.md`](vision/interfaces-in-anthonys-words.md),
+which is part of this file. In short: one library of declarative-dragging
+components for every lesson, test and puzzle; every item a playground where
+any valid route counts, wrong moves are kept and cost only time, and undo is
+free; no step a skill covers is ever done for the player; components nest;
+the intended solution is a guide the player walks with their own hands, at
+their own pace; problems are hands-on, not textbook word problems; and the
+common-sense test, "Would you be proud of this?" (11-26 20:17).
+
+### A8. Coins: the real-time secondary currency
+
+- **Why it exists:** downtime. "it would also be good to have some other
+  kinds of interaction which are separate from the learning system, but
+  also more frequently available" (11-26 18:58).
+- **Standard incremental upgrades.** "some of this I think can be sort of
+  standard, somewhat shallow, incremental game type stuff, like just buying
+  upgrades to buildings that will increase the rate at which the secondary
+  currency is gained" (11-26 19:26).
+- **Learning sets its ceilings and amplifies it, but never pays it.**
+  "ensure that all upgrades related to this secondary currency always end
+  up bottoming out at some point, requiring learning or reviewing in order
+  to get past that threshold" (11-26 19:00); "the regular shallow upgrades
+  are maybe blocked or hindered by the review times being small ... doing
+  reviews either unlocks new upgrades or just makes those upgrades more
+  effective" (11-26 19:26). After first rejecting any tie to memory, he
+  approved a building's coin rate scaling with its review interval as an
+  amplifier of what upgrades bought: "having it be tied to something that
+  amplifies upgrades, that makes more sense ... I approve of it. But your
+  previous description just made it sound like it was working the same way
+  that the main currency works" (11-26 19:49). Coins are never paid for a
+  lesson or a review.
+- **Mostly flourishes on what learning built.** "it may be a good idea to
+  have the majority of purchasable things for a town be small aesthetic
+  things, gardens, trees, road upgrades ... Whereas like new buildings and
+  essential infrastructure are tied to learning ... it's progress, but
+  limited by the foundations of the first currency" (11-26 19:29).
+- **Upgrades per building, any order, a dozen each.** "a dozen minor
+  upgrades per building is reasonable?" (11-27 00:33); "I actually like the
+  idea of the player choosing the upgrade order ... it's the number of
+  upgrades that matter, mechanically" (11-27 00:36).
+- **Prices grow with what is bought; new buildings are cheap to catch up.**
+  "make each subsequent upgrade exponentially more expensive based on what's
+  already purchased. And in fact, this can also influence upgrades for other
+  parts of town ... a uniform cost multiplier for subsequent upgrades based
+  on what's already been purchased" (11-26 22:07). "when I buy a new
+  building, I should be able to immediately buy several of its upgrades ...
+  upgrade penalties apply more to buildings that are already upgraded ...
+  outpaced somewhat by a discount or an implicit discount that exists for
+  new buildings" (11-26 22:20).
+- **Everything is bought about when the content ends.** "around the time
+  that the player finishes mastering all of the skills and has decent
+  scores on all of the problems, then it shouldn't take that long to finish
+  buying all of the upgrades ... the player doesn't feel like they have a
+  bunch of busy work to do when the game is essentially over" (11-26
+  22:20). "you generally cannot purchase everything before them, not
+  without waiting an exceptionally long period of time" (11-27 00:20).
+  "Completing every puzzle but [one] and mastering every skill but one
+  shouldn't be sufficient for everything (without waiting an unreasonable
+  amount of time)" (11-27 00:31). In the limit, "the minor upgrades are of
+  equal importance to the puzzles" (11-27 00:20); "The last few can
+  contribute marginally" (11-27 00:33).
+- **Always an incentive to build up.** "there's always some incentive to
+  build them up ... regardless of what state they might be in" (11-26
+  21:42).
+- **Seven days away is served.** "if you can guarantee at least 7 days,
+  that's better than I would actually ask for" (11-27 00:12).
+- **Numbers are calculated, not typed.** "Those should be calculated, not
+  hard coded" (11-26 23:08); "the coin economy ... has to be calculated from
+  the town data model" (11-30 18:03).
+
+### A9. Monuments and puzzles
+
+- **Puzzles are open-ended optimization problems in a drag slot.** "what we
+  actually have is basically a little slot to put in a declarative dragging
+  interface. And then the API for that declarative dragging interface is
+  basically a puzzle that could be solved in a bunch of different ways. And
+  then based on the solution, you get a number out ... the better the
+  solution, the higher the rate of return" (11-26 19:26). A puzzle opens
+  with the skills it uses: "it's tied to a construction, which is unlocked
+  after we have a certain number of lessons" (same).
+- **Hand-made and curated as a set, Zachtronics style, after the skill
+  graph.** "we do want the puzzles to become handwork per topic" (11-26
+  19:32); "complete the full mastery DAG so that we have a complete kit of
+  declarative dragging interfaces ... The standards really are the
+  collection of puzzles as a whole" (11-26 19:35).
+- **Several scores, combined so no solution undoes another.** "the income
+  from a puzzle be, in some sense, like the convex hull of the different
+  solutions ... you can fixate on one particular aspect ... without undoing
+  previous progress" (11-26 19:38). On 12-01 20:02 he accepted the area of
+  the region the solutions dominate in its place, shown as a radial chart:
+  "I'm actually perfectly fine with that. That's intuitive and fairly
+  easily viewable". A hint of how much better a solution can get is welcome
+  (11-26 19:38).
+- **Puzzle bonuses add, then multiply coin income.** "the multipliers from
+  all of the different problems add together, but it's a fixed multiplier
+  over the coin economy, which gives the problems an outsized effect ... We
+  want them to be the best upgrades possible" (11-26 22:10). Every puzzle's
+  contribution is "of the same nature", so old puzzles stay worth
+  revisiting (11-26 22:07).
+- **One puzzle per monument; a monument is its place.** "'it's puzzles'
+  should be one per monument. That was my idea. Monuments were just a
+  diegetic location for puzzles that's distinct from other kinds of
+  buildings" (11-27 00:43).
+- **Monuments are bought with coins, saved for, at most about one a
+  session.** "Having the monuments with their associated problems
+  purchasable only through the secondary currency, I think makes sense"
+  (11-26 19:29). "It should be more expensive than a basic upgrade. Saving
+  up for sounds right, but the player shouldn't have to save up
+  excessively. Specifically, the player should be able to get one per
+  gameplay session, if they desire. But it should be a meaningful cost"
+  (11-27 01:09).
+- **The wonder is replaced by these.** The single capstone project (11-23
+  21:08) gave way: "this Zach-like open-ended problem idea, I think it has
+  more legs ... I'm less and less enthusiastic" about the project monument
+  (11-26 19:26).
+
+### A10. The town and the screen
+
+- **A fixed, authored town; the player chooses what, never where.** "Should
+  buildings be part of the gameplay? I'm going to say no ... we can have a
+  lot of very fine control over the art" (11-23 21:08). Most buildings are
+  skill buildings that look like "standard households, workshops" (11-26
+  19:52). New territory to discover suits the town: "the fog of war idea, I
+  think, has more potential" (11-23 20:48). Roads showing the graph are
+  "aesthetic nice-to-haves which don't need to be in the first prototype"
+  (11-25 15:00).
+- **The town and the skill graph are data, separate from the game.** "the
+  leaning DAG should be disentangled from the game interface itself, with a
+  separate component tethering these together" (11-24 19:55); make "the DAG
+  and the city itself data-driven" (11-30 17:56).
+- **Tasks are bubbles over the town; a problem opens in a card.** "These
+  bubbles should build up and be on top of the town. The player should have
+  an intuitive sensation of cleaning up the bubbles from the town by doing
+  the reviews and learning new material" (11-25 15:00). "The problem
+  interface itself can appear in a window/card on top of the town interface.
+  And it closes when the problem is over" (11-25 15:08). One button to
+  build, not two (11-25 16:07).
+- **Only essential text; countdowns; rewards known beforehand.** "ALL text
+  should be short and sweet. Two sentences at once *at most*" (11-25 15:00),
+  restated as "only essential text. If the player can't predict what will
+  happen, there's missing indicators" (11-26 16:01). "A countdown is
+  essential for communicating that the bar is moving" (same). "The player
+  *should* be told beforehand which rewards they will get prior to reviews,
+  buildings, harvesting, etc." (11-25 15:01).
+- **The memory model is framed, not shown.** "frame it in such a way that
+  the player doesn't know their forgetting curves are being modeled.
+  Information relevant to player attention should be available to the
+  player, but it should be presented diagnostically" (11-25 15:00).
+- **Not on the screen:** a visible log ("The fact that there's a log
+  visible to the player is insane", 11-25 14:37), fake ranks (11-23 20:28),
+  a daily goal ("I'm not sure that's a feature I want", 11-24 19:55), and
+  contextual mechanics standing in for dev tools ("There should simply be a
+  fast forward button", 11-25 16:09).
+- **Platform.** A browser game for the prototype; "In the long run ... a
+  desktop companion, a la Rusty's Retirement" (11-24 19:55).
+
+### A11. Saves and scope
+
+- **No backwards compatibility** for mechanic changes; content growth keeps
+  progress because the design is data-driven (11-26 19:19, 19:20).
+- **First prototype:** 4th-grade math with a dev fast-forward, playtested
+  by Anthony, to validate the outer loop; then a subject he doesn't know
+  (Euclid Book I) to test real learning (11-24 19:55, 20:38).
+
+---
+
+## Part B. In use, but never stated or agreed by Anthony
+
+These are Claude's constructions or research results. They have no
+authority of Anthony's. Each may stay only while it agrees with Part A, and
+each is open to replacement by research.
+
+**Economy**
+- How a harvest is filled. The repo credits inspiration per task done
+  (each passed lesson and review at its standard minutes × a town-wide rate)
+  and ripens that over a day (decision 2026-11-24 "Income is a capped
+  harvest funded by study", `game/src/core/economy.ts`). This contradicts
+  A2/A3 (Part C, item 1).
+- One town-wide rate summed over every learned unit, plus 1 for the town
+  hall (`economy.ts rateOf`), instead of each building's own grow-and-harvest.
+- A building's price, one lesson's standard minutes × the current rate
+  (`priceAt`, notes 12–13).
+- The starting store (1.92 prices) and the freed share's size (0.08 of a
+  price), and freeing on attempt rather than on completion (decision
+  2026-11-24; Anthony asked for "an objectively correct answer" and didn't
+  object to the one given).
+- The storehouse capacity of just under two prices (note 13's two-slot
+  construction) and its removal on 2026-12-01 (Part C, item 2).
+- Note 11's model of the economy, its Q1 "blocking and abundance" targets
+  per session, and note 117's restatement of them.
+
+**Coins**
+- The memory amplifier's exact form, U × log(1 + S) × min(1, R/0.9) (note
+  76 Prop. 7). The idea is agreed (A8); the formula is not his.
+- The knowledge index that gates levels (collected node-days, note 76 §3)
+  and the gate schedule τ(ℓ).
+- Rule S: a level's price p(ℓ) = one day of the reference player's income
+  when the reference buys it, the same on every building (note 85, note
+  88); the reference path itself (note 90); k, F_max and d as computed by
+  note 88 §4; ℓ_max = 12 taken from his question "a dozen ... What do you
+  think?" (11-27 00:33).
+- The monument price Rule M″ (one return of the reference's base coins
+  after the monument opens), which is note 88's reading of his 11-27 01:09
+  answer.
+- A puzzle's bonus formula (log of the hypervolume gap with ε, note 82 R3)
+  and the leave-one-out budget a_p.
+- A monument opening when the units its puzzle's moves use are learned
+  (decision 2026-11-30); it fits his "unlocked after we have a certain
+  number of lessons".
+- Hiding the coin side until a level past the opening exists.
+
+**Learning**
+- The planner and its memory model in detail (notes 41–49, 75, LP rounding
+  candidate), the day plan and "study more".
+- Three tries before a lesson waits (note 68's number; he asked to copy
+  Math Academy, whose number is unpublished).
+- The pace bands: par from the Keystroke-Level Model, Easy within the box,
+  Good up to r² times par (decision 2026-12-01).
+- The "skip to the ones that count" button and the remediation rule.
+- Lesson pricing at a careful correct run.
+
+**Screen and town**
+- Every specific icon, label, bar and counter, the town hall, and the
+  folder layout of a town (`game/TOWN.md`).
+
+---
+
+## Part C. Contradictions found on 2026-12-01, and which side this file takes
+
+1. **Is inspiration paid for doing tasks?** The decision "Income is a
+   capped harvest funded by study", `economy.ts`, `game/README.md`, notes
+   12–14 and brainstorm 03 (A2/A3) credit each passed lesson and each
+   review at its standard minutes. Anthony on 11-24 17:35 accepted a
+   proposal that included "study sets how long the town works", but his
+   own words then and since describe growth that the player harvests and a
+   size "tied to the amount of time until the next review" (11-24 17:39),
+   "a grow and harvest mechanism" (11-26 19:41), and on 12-01 20:24:
+   "inspiration currency doesn't come from lessons either. It's built up
+   and harvested. Like, that was already agreed on." **This file takes
+   12-01:** inspiration grows from the buildings at the rate their review
+   intervals set and is harvested; it is not paid per lesson or per task
+   minute. The decision is bannered; the code is to be changed to match
+   (Part D, item 1, for what that leaves open).
+2. **Is the harvest capped?** Decision 2026-12-01 "The storehouse has no
+   capacity" and `economy.ts` removed the store's limit. Anthony: "A capped
+   harvest" and "Having a cap so that the player has to return to harvest"
+   (11-24 17:35), and "Why was the storehouse limit removed?" (12-01
+   20:18). **This file takes his words: the harvest is capped.** The
+   decision is bannered. The cap's size is open (Part D, item 2).
+3. **Does inspiration block lessons beyond a plan, and does each lesson pay
+   for the next?** Note 117 and the 12-01 decision card assumed lessons
+   earn inspiration and that coins carry "money that matters". Both are
+   against A2. **Note 117 is withdrawn** as framed; note 11 Q1 is restated
+   against this file before any new answer (Part D, item 2).
+4. **What answers "15 minutes or an hour a day"?** The repo said the study
+   clock (item 1) answered it, and that the store's cap did not; Anthony
+   believed the storehouse answered it (12-01 20:18). With item 1 decided
+   his way, the study clock no longer answers it. **The question stands
+   and is open** (Part D, item 1). It is not answered by anything in the
+   game today.
+5. **How do coin prices grow?** Anthony: each upgrade is "exponentially
+   more expensive based on what's already purchased", town-wide, with an
+   implicit discount for new buildings (11-26 22:07, 22:20). Rule S (note
+   85/88, `coin-schedule.ts`) prices a level by its index alone, one day of
+   the reference player's income at the time the reference buys it, the
+   same on every building whatever the player has bought. It gives new
+   buildings cheap early levels, but a price does not depend on what this
+   player has already bought. **This file takes his words.** Whether Rule S
+   meets them, or must be replaced by a price in the count of upgrades
+   bought, is Part D, item 3.
+6. **Puzzle scoring: convex hull or dominated area?** Settled by Anthony on
+   12-01 20:02 in favour of the dominated area (A9). No longer a
+   contradiction.
+7. **The wonder.** Decisions 2026-11-23 "The first prototype has exactly one
+   project (wonder)" and 2026-11-26 ("Monuments, the wonder included") and
+   the game's wonder still describe a single capstone. Anthony moved to
+   monuments holding puzzles (11-26 19:26, 11-27 00:43). **This file takes
+   monuments with puzzles; the single wonder as a capstone of graded
+   problems is not part of the design.**
+8. **Coins and learning.** Note 76 and decision 2026-11-26 "A second
+   currency ..." tie coin production to memory and gate levels on a
+   knowledge index. That agrees with A8 (amplified by review interval,
+   bottoming out on learning) and with "nothing to do with lessons" (no
+   coins are paid for any task). **No contradiction**, recorded because the
+   two statements look opposed when read alone.
+9. **Already reversed on 12-01, listed for completeness:** a cap on lessons
+   per day (note 47, note 90's λ₊ = 1, the lesson menu of one more than
+   planned) against A4; lessons that refuse wrong moves and accept one
+   stored route (P §7.16 rules 4, 5, 11, notes 68, 110) against A7. Both
+   now agree with this file.
+10. **Ripening length.** Anthony first read ripening as "the time till the
+    next review" (11-24 17:36), then accepted a town-wide window of about a
+    day (11-24 17:39). His later words (11-26 19:41) fit either. **This
+    file keeps the accepted day-long window** and ties the amount to the
+    interval; whether the harvest is collected as its own tap or with the
+    building's review is not fixed by his words (Part D, item 2).
+
+---
+
+## Part D. What Part A leaves open (research, not invention)
+
+1. **Fair progress for a 15-minute and an hour-a-day player under a
+   grow-and-harvest economy** (Anthony, 11-24 16:51). With income from the
+   town over time, a player who studies less per day holds more inspiration
+   per topic. What mechanism within A3 (cap size, ripening, rate in the
+   interval, prices) makes progress fair across daily playtimes, if any,
+   and what is the objectively best trade-off? This replaces the study
+   clock as the open question.
+2. **The harvest's cap and collection under unlimited lessons.** Within A3
+   and A4 (capped, harvested, buildings bought, "can afford at least one,
+   not all", no lesson cap): the cap's size, whether a building's harvest
+   is collected with its review or separately, and note 11 Q1 restated on
+   this model.
+3. **Coin prices as a function of upgrades bought.** Does a price rule in
+   the count of upgrades the player has bought, town-wide and per building,
+   meet A8's completion, leave-one-out and incentive rules, and does Rule S
+   already meet his pricing words?
+
+Each goes to [`research-candidates.md`](research-candidates.md) and, where a
+well-defined question can settle it, to a theory note for the researchers.
+The question registry ([`questions.md`](questions.md)) records each with
+this file's section.
