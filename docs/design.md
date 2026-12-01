@@ -765,6 +765,10 @@ authority)
    the count of upgrades the player has bought, town-wide and per building,
    meet A8's completion, leave-one-out and incentive rules, and does Rule S
    already meet his pricing words?
+   [Ask 122](theory/122-coin-prices-in-what-has-been-bought-ask.md): note
+   82's index of bought production, with openings excluded, on Rule S's
+   per-level base, p_i(ℓ) = δ₋Y_ref(t_ℓ)(Î/Î_ref(t_ℓ))^β; β = 0 is Rule S;
+   β is asked.
 
 4. **The planner's score where some lesson does not fit a day.** Whether
    gain-optimal policies there have finite bias and a Blackwell-optimal

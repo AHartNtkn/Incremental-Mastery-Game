@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **122**.
+Next free number: **123**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -110,6 +110,7 @@ Next free number: **122**.
 | [119](119-puzzle-bonus-epsilon.md) | Claude's research | Open: ask for the outside researchers (R3 against the least budget; leave-one-out for a player who beats the curation) | ε of note 85 §1's B_p(g); game/src/core/puzzles.ts puzzleBonus; interfaces/src/engine/puzzle.ts epsilon |
 | [118 answer](archive/118-exponential-prices-on-the-study-clock-answer.md) | Answer | In progress | design Part D item 2: topic prices P_i = P1 q^(i-1), the calibration and the planner's funding-epoch bound |
 | [121](121-ripening-and-exponential-prices-ask.md) | Open ask | Open | design Part D item 2 (a)-(b): the ripening window against note 118's answer, and its per-epoch credit cap |
+| [122](122-coin-prices-in-what-has-been-bought-ask.md) | Open ask | Open | design Part D item 3 and Part C item 5: coin prices as a function of upgrades bought |
 
 ## Coordinating the work
 
