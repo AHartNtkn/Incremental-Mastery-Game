@@ -34,7 +34,7 @@ Quoted from `understanding/anthony-chat-verbatim.md` (project files) and the not
 
 **B3. Random generation does not produce trade-offs.** In both runs 98 to 99% of candidates have a single best point: one solution is best on every metric at once. Then the second and third metrics add nothing, and "fixate on one aspect… without undoing previous progress" (915) never arises: there is one thing to find. "Reach a target" makes the metrics move together (fewer moves means fewer skills and smaller numbers). A trade-off has to be built into the puzzle's structure, as Zachtronics' cycles against cost come from parallel parts that cost to place. That is a property of the family and its metrics, which are authored (note 76 §4 item 5: the puzzle and its metrics are chosen inputs), not of the instance a generator draws.
 
-**B4. The count cannot yet be computed exactly.** Note 95 P2 tests maximality with the coin calculation on the real path. On grade 4 one evaluation with four monuments did not finish in 600 s (the nested least-sufficient searches of note 88 §4d run the reference about 10⁴ to 10⁵ times at 75 ms each). The coin-schedule builder is cutting that now (thread "Fix coin pacing for short lessons").
+**B4. The count was slow to compute.** Note 95 P2 tests maximality with the coin calculation on the real path. One evaluation with four monuments first did not finish in 600 s; after bf2ee282 it takes 4 to 7 minutes, enough for §5's count.
 
 ## 4. What a candidate is judged on, from the stated purposes
 
@@ -76,7 +76,7 @@ M5 keeps one puzzle per family: two division puzzles ask for the same thought. M
 
 ## 5. The count, and what is open
 
-**The count.** Rule (b) (note 88 §4a) on the real path, first order at k = 1: a_p = (h − δ₋)/(I_p + h) is 0.083 for a puzzle opening at return 1, 0.084 at 40, 0.095 at 80, 0.130 at 120, 0.356 at 160 and 0.750 at 169. With at most one monument opening per return (Rule M″ buys each within one return), Σ a_p < 1 admits at most **12** monuments, all opening early, or **8** spread evenly over the course. Rule M″ and Rule B′ can only lower that. The exact maximal set waits on B4.
+**The count.** First order, rule (b) (note 88 §4a) at k = 1 gives a_p = (h − δ₋)/(I_p + h): 0.083 for a puzzle opening at return 1, 0.095 at 80, 0.130 at 120, 0.356 at 160, 0.750 at 169, so at most 12 early or 8 spread. The exact calculation (game/src/core/coin-schedule.ts `coinSchedule` on grade 4's reference path, ℓ_max = 12, hypothetical monuments at chosen openings) is tighter, because Rule M″ binds before rule (b) does: late in the course the level due at a monument's opening costs more than the monument may. Evenly spread openings (returns 1 + ⌊168 i / n⌋): 4 and 5 are feasible, 6 is refused by Rule M″ at the fifth. All opening at once early (returns 1 to n): 6 and 7 are feasible, 8 is refused by Rule M″. So grade 4's demo holds **at most 7 monuments**, and **5** if their openings are spread over the course; the maximal set for real puzzles is computed on their own openings, about 4 to 7 minutes per evaluation.
 
 **Open.**
 - *Families.* Which board, moves and metrics give built-in trade-offs (B3) is authored content; this note does not choose it. A family is admitted when instances drawn from it pass M1 to M4 at a useful rate, which the generators here measure.
