@@ -1,6 +1,6 @@
 # 110. Bounding every act at a commit site: undo and the test's cap
 
-**Status:** research (Claude, 2026-11-30); round 16, in review. §3
+**Status:** research (Claude, 2026-11-30); round 17, in review. §3
 derives a finite budget, the submissions and the finished guide, and,
 under theory 69 §4's offers, the cap's form: no commit at the cap in
 every mode (F1), with its reason shown on every state there. F2 is
@@ -304,6 +304,16 @@ reader B):
 - F1 is said to land with the count, which is the draft's, not to be a
   component (A E1, B E1). `cap.kept_at_commit` is published per mode,
   keyed as `cap.undo` is (A E2, B E2).
+
+**Round 17 patches the named text** (note 103 R2, method (a)), answering
+round 16 ([review
+31](../reviews/theory/110-undo-and-test-tries-review-31.md), reader A;
+[review 32](../reviews/theory/110-undo-and-test-tries-review-32.md),
+reader B), both editorial: rule 8's first sentence is scoped as its stub
+clause is, and before the draft lands nothing judges that act at the
+commit on a stub in lessons and tests (A E1, B E2). Rule 3 and the index
+row give `cap.kept_at_commit` per mode, and its shape change is handed
+to the durations builder and the compiler (A E2, B E1).
 
 ## The question
 
@@ -1095,6 +1105,14 @@ Handed on:
   rules 4 and 6; when `undo-lessons-tests` lands, it and the game's
   runner carry the count and F1 in lessons and tests, and the runner
   shows the moves left (3c).
+- `cap.kept_at_commit` becomes an object per mode, keyed as
+  `cap.undo` is (rule 3). `compile_items.ts` publishes one `cap` per
+  item, and `durations.py` line 215 refuses unless
+  `cap.get("kept_at_commit") is True`, so both change shape when this
+  note lands: the compiler to publish the per-mode key, `durations.py`
+  to read it per mode. Handed to the durations builder; it refuses every
+  item until lessons and tests are published anyway, so nothing is
+  mispriced meanwhile.
 - The commit that adopts 110 strikes or banners 68 §4 item 1's two
   halves.
 
@@ -1111,8 +1129,9 @@ Handed on:
    the budget no commit is offered, and the session refuses one made
    there through a typed entry (F1, 3c). F1 shows its reason on every
    such state alike. So accepted commits are at most budget
-   (`cap.kept_at_commit = true`, meaning that bound), and a run that
-   reaches it ends with a Done. This rule lands in the guide with this
+   (`cap.kept_at_commit.<mode> = true`, meaning that bound in that
+   mode, keyed as `cap.undo` is), and a run that reaches it ends with a
+   Done. This rule lands in the guide with this
    note, and in lessons and tests only with `undo-lessons-tests` (4e).
 4. The session refuses an item whose budget is not finite. The game's
    stub and fallback items declare budget 1.
@@ -1130,15 +1149,17 @@ Handed on:
    then.
    Where an undo can be made, rules 3, 6 and 3f count it; in the guide
    those terms read zero.
-8. An act at a step already done is wrong. On a compiled item this is
-   69 §4 item 2 (it is on no enabled step of an alive method). On the
+8. An act at a step already done is wrong, on a compiled item in every
+   mode and on a stub or fallback item where rule 3 applies. On a
+   compiled item this is 69 §4 item 2 (it is on no enabled step of an
+   alive method). On the
    game's stub and fallback items, which 69 does not govern, the case
    cannot arise where rule 3 applies: rules 3 and 4 offer nothing at
    kept = 1. That is the guide with this note, and lessons and tests
    once `undo-lessons-tests` lands. Before then, in lessons and tests, a
    second right commit on a stub is offered and kept, and the status
-   quo judges it at submission: kept 2 exceeds the budget of 1, and the
-   submission fails on the count (`session.ts` `submit`). (Round 9: the
+   quo does not judge the act at the commit: kept 2 exceeds the budget
+   of 1, and the submission fails on the count (`session.ts` `submit`). (Round 9: the
    clause that judged it there by a gate's route search is dropped, since
    no trace or gate exists for those items; reviews 15 E2 and 16 E6.)
 9. (Withdrawn in round 8: L8 and the other channels through the offers
