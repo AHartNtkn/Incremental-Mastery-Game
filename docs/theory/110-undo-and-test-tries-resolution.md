@@ -1,6 +1,6 @@
 # 110. Bounding every act at a commit site: undo and the test's cap
 
-**Status:** research (Claude, 2026-11-30); round 17, in review. §3
+**Status:** research (Claude, 2026-11-30); round 18, in review. §3
 derives a finite budget, the submissions and the finished guide, and,
 under theory 69 §4's offers, the cap's form: no commit at the cap in
 every mode (F1), with its reason shown on every state there. F2 is
@@ -313,7 +313,17 @@ reader B), both editorial: rule 8's first sentence is scoped as its stub
 clause is, and before the draft lands nothing judges that act at the
 commit on a stub in lessons and tests (A E1, B E2). Rule 3 and the index
 row give `cap.kept_at_commit` per mode, and its shape change is handed
-to the durations builder and the compiler (A E2, B E1).
+to the durations builder and the compiler (A E2, B E1). **Round 17 used
+method (a) out of turn**: round 16 was (a), so R2 called for (b). The
+findings were editorial and were patched; M14 does not count round 17
+as an alternating round (review 33 E1).
+
+**Round 18** answers round 17 ([review
+33](../reviews/theory/110-undo-and-test-tries-review-33.md), reader A, E1
+only; [review 34](../reviews/theory/110-undo-and-test-tries-review-34.md),
+reader B, pass). Its one change is the record above, a side item (note
+103 R3) with no defect fix, so R2's method does not apply to it. The next
+round that fixes a defect takes method (b).
 
 ## The question
 
