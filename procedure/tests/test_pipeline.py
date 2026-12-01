@@ -699,7 +699,7 @@ class PipelineTest(unittest.TestCase):
         self.traced()
         self.edit("tools/make.py", "mp.Pool(2)", "mp.get_context('spawn').Pool(2)")
         r = self.run_traced()
-        self.assertIn("fork_exec", r.stdout)
+        self.assertIn("a process started by exec", r.stdout)
         self.assertEqual(self.computed(), ["0", "1", "2"])
         self.run_traced()
         self.assertEqual(self.computed(), ["0", "1", "2"])
@@ -1004,6 +1004,45 @@ class PipelineTest(unittest.TestCase):
         self.run_traced(TOY_V="set")
         self.assertEqual(self.computed(), ["0", "1", "2"])
         self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["v"], "set")
+
+    def test_reads_through_bindings_taken_before_the_watch_are_seen(self):
+        """pipeline review 37 L1: glob holds os.lstat and os.scandir bound before the unit starts. The watch
+        is the system calls, which no binding can skip: a link that becomes a folder, and a literal name
+        that appears, both recompute."""
+        import os
+        self.traced()
+        (self.base / "d").mkdir()
+        (self.base / "x").write_text("x")
+        os.symlink("../x", self.base / "d" / "s")
+        self.edit("tools/make.py", "'k': os.environ.get('TOY_K')}",
+                  "'k': os.environ.get('TOY_K'), 'g': sorted(str(p) for p in pathlib.Path('d').glob('*/f.txt')), "
+                  "'h': sorted(str(p) for p in pathlib.Path('d').glob('lit.txt'))}")
+        self.run_traced()
+        self.computed()
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+        (self.base / "x").unlink()
+        (self.base / "x").mkdir()
+        (self.base / "x" / "f.txt").write_text("f")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["g"], ["d/s/f.txt"])
+        (self.base / "d" / "lit.txt").write_text("l")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["h"], ["d/lit.txt"])
+
+    def test_the_bracket_starts_before_the_interpreter_does(self):
+        """note 114 review 18 L1: the interpreter, libpython and the modules the helper imports are read
+        before its first line runs; the bracket starts in the parent, before the process exists, and the
+        trace holds those files by content."""
+        import os, json as J
+        self.traced()
+        tr = json.loads((self.base / "traces" / "out" / "0.json").read_text())
+        self.assertIn(os.path.abspath(J.__file__), tr["files"])
+        self.assertIn("procedure/resume.py", tr["files"])
+        src = (self.t / "procedure" / "resume.py").read_text()
+        self.assertIn("started = time.time_ns() - 50_000_000     # before the process exists", src)
 
     def test_a_trace_written_by_another_version_of_the_helper_is_not_held(self):
         """note 114 round 4: a watcher that changed may record more than the one that wrote the trace."""

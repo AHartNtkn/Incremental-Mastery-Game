@@ -4328,3 +4328,29 @@ Auditing every item for the same property found four more cases, each reproduced
 **Governs:** procedure/resume.py
 
 **Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-12-01. Note 114 round 10: the watch moves to the system-call layer
+
+**Who:** Claude (research, note 114), on theory reviews 17 and 18 and pipeline review 37
+
+**What.** Note 114 round 10 moves the watch below Python, to the system calls.
+- Each unit runs under `strace -ff`. The tool's process reads the per-process logs (`resume.syscalls`) after the run. From them it takes:
+  - every file opened for reading, hashed by content (the interpreter's libraries, the standard library and the helper included);
+  - every listing;
+  - the kind each `stat` and `lstat` returned;
+  - each `readlink` target;
+  - each `access` answer.
+- A call the reader does not model makes the unit untraced: an exec, a chdir, a socket, `io_uring`, or a read of a pipe, socket or terminal. A missing tracer does too.
+- The Python level keeps only what no system call shows: code by AST, which opens are module loads, a finder's cache answers, and environment reads. The `stat`, `lstat`, `readlink`, `scandir`, `_path_stat`, `PathFinder` and `fork_exec` wrappers are removed.
+- The bracket start, the start-up environment and the helper's hash are taken in the tool's process before the unit's process exists. The tool's process builds and writes the record and the trace.
+
+**Why.** Round 9 failed on three findings:
+- Pipeline review 37 L1: `glob` holds `os.lstat` and `os.scandir` bound before the watch, and two stale reuses were reproduced. This is the same class as I1: any Python-level wrapper is skipped by a binding taken before it.
+- Theory review 18 L1: the bracket started after the interpreter's start-up reads.
+- Theory review 17 B1: the helper's hash was taken after the run.
+
+The system-call layer has no binding to skip, and it sees the start-up reads. `strace` is installed here and `ptrace` is allowed. fanotify does not report stats, and a seccomp-notify supervisor would need C. Two new tests fail on round 9's helper and pass now. Overhead on grade 4's `forms_compare` is 8%.
+
+**Governs:** procedure/resume.py
+
+**Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`

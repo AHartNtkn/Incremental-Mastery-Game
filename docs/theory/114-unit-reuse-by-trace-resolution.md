@@ -1,6 +1,6 @@
 # 114. Keeping a unit's result while what it used is unchanged
 
-**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 8 failed (theory reviews 1 to 16, pipeline reviews 28 to 36), fixed in round 9; round 5 removed the carve-outs, round 6 records module searches at the file system rather than at an entry point, round 7 compares a link's kind and target by the call that read them, round 8 records each listed entry's own and followed kind, and round 9 records every item as the unit read it (at the read, or bracketed by ctime from the unit's start); awaiting review round 9. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; every file of code outside the repository, the standard library included, by content; the interpreter's binary; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 9 failed (theory reviews 1 to 18, pipeline reviews 28 to 37), fixed in round 10; round 5 removed the carve-outs, round 6 records module searches at the file system rather than at an entry point, round 7 compares a link's kind and target by the call that read them, round 8 records each listed entry's own and followed kind, round 9 records every item as the unit read it, and round 10 moves the watch to the system-call layer; awaiting review round 10. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; every file of code outside the repository, the standard library included, by content; the interpreter's binary; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-12-01. Claude's research. Procedure only. From Anthony's question
 of 2026-12-01 03:21 UTC: "Was the full five-hour recheck actually
@@ -136,10 +136,22 @@ interpreter's execution is a sequence of steps. Each step executes one
 instruction of some code object: a function's body, or the top-level
 code of a module or class run at import. A step's effect is a function
 of three things: the instruction, the interpreter state before it, and
-the value of any read the step makes from outside the process. Those
-reads are a file's content, a directory's listing, a path's kind, an
-environment variable, and which file an import loads. Forked processes
-are the same model, one sequence per process.
+the value of any read the step makes from outside the process. A read
+from outside the process is either a system call that asks the kernel
+about the file system (an open, a stat, a `readlink`, an `access`, a
+directory listing), or a read of the process's environment, which lies
+in its own memory and no system call reads. Forked processes are the
+same model, one sequence per process.
+
+**Where the reads are seen** (round 10). Every system call of the
+unit's process and of every process it forks is seen by a system-call
+tracer (`strace -f`, by `ptrace`), from the interpreter's `exec` on. No
+binding a Python module took before the watch, and no C code, can make a
+file-system read without a system call. The Python level records only
+what no system call shows: which code ran (`sys.monitoring`), which
+opens are the import machinery loading a module whose code is then
+traced by AST, what a finder answered from its cache, and the
+environment reads.
 
 The **trace** of a run records the following:
 
@@ -155,105 +167,104 @@ The **trace** of a run records the following:
   - When a module that ran reads code objects (a `__code__`, `co_`,
     `gi_code`, `__wrapped__`, `dis.` or `getsource` token), no body is
     removed.
-- *files*: each file opened for reading, and its content hash, wherever
-  it lies: the standard library and site-packages are not exempt. That
-  includes files read during a module's import and every read through a
-  loader (`pkgutil.get_data`, `get_source`), even of a module's own
-  source. A directory all of whose files were read is recorded as one
-  hash of them by name. Exactly one kind of read is left out: a source
-  loader's `exec_module` running its `get_code`, which reads the
-  module's source (or the bytecode this unit compiled from it) through
-  `get_data` and executes what it compiled. That source is covered by
-  *code* in the repository and by its content outside it.
-- *modules outside the repository*: the file of every module that ran or
-  that the process holds (`sys.modules`, including those imported before
-  the watch started), standard library included, by content.
-- *dirs*, *stats*, *env* and *imports*:
-  - each directory listed and its listing: every entry's name and its
-    own kind (link, directory, file, other), which the listing itself
-    gives;
-  - each answer a listed entry gave about a kind (`is_symlink`,
-    `is_dir`, `is_file`, `is_junction`, `stat`, with or without
-    following), recorded when the unit asked it: an own-kind answer as
-    an `lstat` of the entry's path, a followed one as a `stat` (missing
-    for a broken link). A link's target may lie outside the listed
-    folder, so its kind is not fixed by the folder;
-  - each path stat'ed and the kind it had (file, directory, missing),
-    by the call that made it: a `stat` follows links, an `lstat` (or a
-    `stat` with `follow_symlinks=False`) sees the path itself, a link
-    included, and each is checked again by the same call;
-  - each link read and the target `readlink` returned, which
-    `os.path.realpath` and `Path.resolve()` read for every link on a
-    path;
-  - each environment variable read and the value it had at that read
-    (missing when unset);
-  - each import with the file it resolved to along its search path. An
-    import resolved outside the repository is also kept by its file's
-    content, since an extension module runs no Python code. These are
-    the lookups that reach `PathFinder.find_spec`.
-  - the search itself, at the file system, whatever route asked for
-    it (an import statement, `importlib.import_module`,
-    `importlib.util.find_spec`, or a finder called directly). A folder
-    is searched by `FileFinder.find_spec`, which answers from its
-    cache of the folder's names. Its answer is a function of which of
-    the name's candidates are in the folder (the name as a package
-    folder, the name with each loader suffix) and of the paths it then
-    stats. Each candidate is recorded with the kind the search saw
-    (missing when not in the cache), and every stat a finder or loader
-    makes is recorded with its kind. So a module that comes to shadow
-    another changes a recorded kind ("not in `first/`" becomes "a file
-    in `first/`").
+- *files*: each file the unit's processes opened for reading (an
+  `open` or `openat` that is not write-only), with its content hash,
+  wherever it lies. That includes the interpreter's own start-up reads
+  (`libpython`, `libc` and the other system libraries the dynamic
+  linker opens, the standard library, `resume.py` itself), every
+  module's source outside the repository, data read through a loader,
+  and locale data. A directory all of whose files were read is recorded
+  as one hash of them by name. Three kinds of open are left out:
+  - a repository module's source the import machinery loaded as a
+    module (a source loader's `exec_module` running its `get_code`), for
+    as many opens as the Python level saw it load; its code is traced by
+    AST under *code*;
+  - a file the unit created itself (`O_CREAT|O_EXCL`), which holds only
+    its own writes;
+  - the helper's own scratch for this unit (its request, its fresh
+    bytecode cache, its log), and the unit process's own `/proc/self`.
+
+  `/dev/null`, `/dev/zero` and `/dev/full` are constant; `/dev/urandom`
+  and `/dev/random` are randomness (H1). A read of any other file that
+  is neither regular nor a directory (a pipe, a socket, a terminal) makes
+  the unit untraced.
+- *dirs*: each directory listed (a `getdents` on a descriptor the tracer
+  names), with its listing: every entry's name and its own kind (link,
+  directory, file, other), which the listing itself gives. A listing is
+  left out only when the Python level saw it as a `FileFinder` filling
+  its cache for the wrapped `find_spec`, which records instead what the
+  search used from the cache (below).
+- *stats*, *lstats*, *links* and *access*, each as the call returned it:
+  - each `stat` (the link followed) and the kind it found (file,
+    directory, other, missing on any error);
+  - each `lstat`, or `stat` with `AT_SYMLINK_NOFOLLOW`, and the path's
+    own kind, a link included;
+  - each `readlink` and the target it returned;
+  - each `access` and its answer, with its mode and whether it asked
+    for the effective ids.
+
+  A `DirEntry`'s kind answers are these calls too: its own kind comes
+  from the listing, and a followed kind of a link is a `stat`.
+- *searches*: a folder is searched by `FileFinder.find_spec`, which
+  answers from its cache of the folder's names with no system call. Its
+  answer is a function of which of the name's candidates are in the
+  folder (the name as a package folder, the name with each loader
+  suffix) and of the paths it then stats (which the tracer sees). Each
+  candidate is recorded with the kind the search saw (missing when not
+  in the cache). Every finder's cache is invalidated as the watch starts,
+  so each search is made under it. A finder reached without the wrapper
+  fills its cache by a listing that is recorded whole.
+- *env*: each environment variable read through `os.environ` or
+  `os.environb` (and so `os.getenv`), with the value it had at that read
+  (missing when unset). Reading the environment whole makes the unit
+  untraced.
+- *code*: as above.
 - *the rest*:
   - the Python version, and the interpreter's own files by content (the
-    executable and the shared `libpython` it loads, which hold the
-    frozen and built-in modules);
+    executable and `libpython`);
   - the unit's module, function, arguments and working directory;
-  - the start-up environment, taken as the unit's interpreter starts,
-    before any step can change it: the interpreter, and every `PYTHON*`,
-    `LANG`, `LANGUAGE` and `LC_*` variable the interpreter reads before
-    any step runs (optimisation and asserts, UTF-8 mode, the hash seed,
-    the locale's default text encoding);
-  - the hash of the helper's own code (`resume.py`, by AST), which
-    fixes how the run was watched, sorted and stored;
+  - the start-up environment, taken in the tool's process before the
+    unit's process exists: the interpreter, and every `PYTHON*`, `LANG`,
+    `LANGUAGE` and `LC_*` variable the interpreter reads before any step
+    runs;
+  - the hash of the helper's code (`resume.py`, by AST) as the tool's
+    process loaded it; the unit's process reads `resume.py` too, and
+    that read is in *files*;
   - the hash of the record the run wrote.
 
 **When each item is recorded.** No item may describe the state after
-the unit read it. Each one is either taken at the read, or taken after
-the run and bracketed back to the unit's start by a ctime, which no
-writer can set back:
-- *at the read*: each stat, `lstat` and `readlink` (the value the call
-  returned); each answer a listed entry gave; each finder search's
-  candidates; each environment variable; the start-up environment (at
-  the interpreter's start);
-- *after the run, bracketed*: each file's content, each module's code,
-  and each fully read folder's digest. Each file has its own ctime
-  bracket, those folded into a folder included, since a write in place
-  leaves the folder's ctime alone. Each listing's names and own kinds
-  are bracketed by the folder's ctime, which any change to them moves.
-  Each link on the way to any of these paths is bracketed by its own
-  ctime: a link is replaced, never changed in place, and the check
-  after the run otherwise follows the link as it is then;
+the unit read it. `started` is taken in the tool's process before the
+unit's process is created, less 50 ms for the file system's coarser
+clock. Each item is taken at the read, or after the run and bracketed
+back to `started` by a ctime, which no writer can set back:
+- *at the read*: each `stat`, `lstat`, `readlink` and `access` (the
+  tracer records the value the kernel returned); each finder search's
+  candidates; each environment variable; the start-up environment and
+  the helper's hash (before the process exists);
+- *after the run, bracketed*: each file's content, each repository
+  module's code, and each fully read folder's digest, each file by its
+  own ctime, those folded into a folder included; each listing's names
+  and own kinds by the folder's ctime, which any change to them moves;
+  and each link on the way to any of these paths by its own ctime (a
+  link is replaced, never changed in place, and the check after the run
+  otherwise follows the link as it is then). Files under `/proc` and
+  `/sys` have no meaningful ctime; their content is compared (H4);
 - *fixed by the request*: the unit's module, function, arguments and
-  working directory, the Python version and the helper's code.
-
-The import resolutions recomputed after the run are an extra condition
-on top of the candidates recorded at the search. They can only make a
-unit recompute.
+  working directory, and the Python version.
 
 **Hypotheses.**
 - **H1.** The unit is deterministic: no read of the clock, no unseeded
   randomness, and no order of a set of strings under hash randomisation.
-- **H2.** Every read from outside the process is one of the kinds above,
-  made through Python's watched calls (§5 lists the rest). A link's
-  target is such a read: it is recorded when read by `os.readlink`,
-  and a path opened through a link is read at its target, whose
-  content is hashed.
+- **H2.** Every read from outside the process is a system call the
+  tracer sees, or a read of `os.environ` (§5 lists the rest). The
+  kernel answers a system call from the file system's state, which the
+  trace records as the call returned it or brackets by ctime.
 - **H3.** No step reads a docstring, a line position or a code object
   by a route §4's scans miss. That route would need a token the scan
   looks for, or a standard-library function it lists.
-
-- **H4.** The system's locale data and the shared libraries an
-  extension module links are unchanged (§5).
+- **H4.** Kernel state that is not in a file with a ctime is unchanged
+  during a run: tunables under `/proc/sys` and `/sys`, whose content is
+  compared between runs but cannot be bracketed (§5).
 
 **Theorem 1.** Assume H1–H4. Let a unit's run produce record r and trace
 T. Suppose the code, files, environment, working directory and arguments
@@ -261,13 +272,15 @@ change, and every item of T still has its recorded value. Then the
 unit's run on the new state executes the same steps and produces r.
 
 *Proof.* The two interpreters start equal. They are the same Python and
-the same executable. Their start-up environment is equal, and with H4
-it fixes the interpreter's configuration: flags, default encodings, hash
+the same executable. Their start-up environment is equal, and it fixes
+the interpreter's configuration: flags, default encodings, hash
 seed and warnings. Their interpreter files are equal by content, so
 their frozen and built-in modules are equal. Both start without `site` and run it as their first
 watched step, so the `.pth` files, `sitecustomize` and `usercustomize`
 it reads and runs, and the search path it builds, are steps of the run
 like any other. Both were watched by the same helper, whose code is in
+T. Every file either reads before its first Python step (the
+executable's libraries, the standard library, locale data) is a read in
 T. They get the same arguments, working directory and
 environment for every variable a step reads. By induction on steps, the two runs are in
 equal states before step k. Step k executes code that ran in the old
@@ -346,38 +359,32 @@ each unit through `procedure/resume.py`.
   - It makes `fork` multiprocessing's default start method, so a pool
     that takes the default is watched (Python 3.14 makes forkserver the
     Linux default).
-  - It watches the run from the first instruction:
+  - It runs that interpreter under `strace -ff` (`--seccomp-bpf`, `-y`
+    to name every descriptor by its path, `-xx` so every path is
+    printed exactly), tracing every file-system call, `getdents`,
+    `fchdir`, `socket`, `connect`, `bind` and `io_uring_setup`. After
+    the process exits, the tool's process reads the per-process logs
+    from the interpreter's `exec` on (`resume.syscalls`). A call it does
+    not model makes the unit untraced. Calls that only write (unlink,
+    rename, mkdir, chmod, …) are left out; their effect on anything the
+    unit read shows in that item's ctime bracket.
+  - At the Python level it records only what no system call shows:
     - `sys.monitoring` reports each code object's first start;
-    - audit hooks report opens (write-only opens excluded). An open is
-      dropped only when its frames are importlib's `get_data`, called
-      by a source loader's `get_code`, called by its `exec_module`, and
-      the file is that `get_code`'s source or its bytecode. Every other
-      read is a data read;
-    - audit hooks also report listings, process starts and sockets. A
-      listing is left out only when it is a `FileFinder` filling its
-      cache directly for the wrapped `find_spec` below, which records
-      instead what the search used from it;
-    - wrappers of the import system's own file-system calls, which no
-      audit event reports: `_bootstrap_external._path_stat` (every
-      stat a finder or loader makes, with the kind found, except in the
-      unit's own fresh bytecode cache), `FileFinder.find_spec` (each
-      candidate's kind, as above) and `PathFinder.find_spec` (the
-      lookup and its search path, which holds re-resolves). Each is
-      looked up by name or on its class at every call, so no earlier
-      binding bypasses it. Every finder's cache is invalidated as the
-      watch starts, so a folder listed before the watch is searched
-      again under it;
-    - wrappers report `os.stat` with the kind found, the link
-      followed; `os.lstat`, and `os.stat` with `follow_symlinks=False`,
-      with the path's own kind, a link included; `os.readlink` with the
-      target it returned; `os.environ` reads; and
-      `_posixsubprocess.fork_exec`, which multiprocessing's spawn and
-      forkserver use. Each is checked again by the same call.
+    - an audit hook reports an open as a module load only when its
+      frames are importlib's `get_data`, called by a source loader's
+      `get_code`, called by its `exec_module`, and the file is that
+      `get_code`'s source or its bytecode;
+    - an audit hook reports a listing as a finder's cache fill only
+      when it is `FileFinder._fill_cache` called by the wrapped
+      `FileFinder.find_spec`, which records each candidate's kind;
+    - a wrapper of `os.environ`'s class reports each variable read with
+      its value.
 
-    All of these reach forked workers through the shared log.
-  - It writes the record, and then its trace beside it, each
-    atomically. It removes any old trace first, so a record written
-    without a trace is never kept.
+    All of these reach forked workers through a shared log.
+  - The tool's process then builds the trace (`resume.trace`), writes
+    the record, and then the trace beside it, each atomically. It
+    removes any old trace first, so a record written without a trace is
+    never kept.
 - **A record is written without a trace**, so the next run recomputes
   it, in any of these cases:
   - the run is outside the pipeline;
@@ -387,10 +394,15 @@ each unit through `procedure/resume.py`.
     fully read directory, a listed directory, or a link on the way to
     any of them has a ctime after the unit started, or the directory of
     a file that was read and is now missing does;
-  - a path's kind changed between two stats;
-  - the unit started a process (exec, spawn, `fork_exec`), used a
-    socket, called `ctypes.dlopen`, read the whole environment, or used
-    a path relative to a directory descriptor;
+  - a path's kind, a link's target or an `access` answer changed
+    between two calls;
+  - no system-call tracer is installed (`strace`);
+  - the unit started a process by `exec` (spawn and forkserver
+    included), changed its working directory, used a socket (`glibc`'s
+    user lookup through `nscd` included, which `site` makes when `HOME`
+    is unset), set up `io_uring`, read a file that is neither regular
+    nor a directory, read the whole environment, or made any system
+    call the reader does not model;
   - the tool marks the record as a refusal (`unstamped_if`).
 - **Docstrings** are hashed when any repository module that ran contains
   `__doc__`, `getdoc`, `pydoc` or `help(`. They are also hashed when a
@@ -410,33 +422,37 @@ each unit through `procedure/resume.py`.
   model. `verify.py --full`, a clean rebuild, shows a unit that is not a
   function of its inputs. The grade 4 certificates are reproducible
   (39bff8c9).
-- **Start-up state outside the environment (H4).** The interpreter's
-  configuration also depends on two things the trace does not hash: the
-  system's locale data files, and the system libraries the interpreter
-  or an extension module links (`libc`, `libm`, `libssl`, …), which the
-  dynamic linker loads with no audit event. The interpreter's own files
-  and every Python and extension module file are hashed.
-- **The cost of hashing everything.** About 90 files outside the
-  repository per unit on grade 4 (54 KB of trace with the searches'
-  candidate kinds). A hash is reused
+- **Kernel state without a ctime (H4).** Files under `/proc/sys` and
+  `/sys` (glibc reads `/proc/sys/vm/overcommit_memory`) are compared by
+  content between runs but cannot be bracketed during one. The system
+  libraries and locale data, which the dynamic linker and glibc open,
+  are now ordinary reads in *files*.
+- **The cost of hashing everything and tracing system calls.** About
+  110 files per unit on grade 4 (61 KB of trace). `forms_compare`:
+  30.8 s bare, 33.3 s as a traced unit (8%). A hash is reused
   within one process while the file's device, inode, size, mtime and
   ctime are those it had, and only when its ctime was more than two
   seconds old when hashed, so a write in the same clock tick cannot
-  reuse it. `turn_degrees`: computed in 1.1 s, kept in 0.42 s for the
+  reuse it. `turn_degrees`: computed in 1.6 s, kept in 0.47 s for the
   first check of a process, records identical to round 4's. A comment
   added to `catalog.py` keeps it.
-- **Reads the hooks do not see (H2).** These include:
-  - a C extension that reads a file without Python's `open`;
-  - `getenv` called from C;
+- **Reads the tracer does not see (H2).** These include:
+  - `getenv` called from C, and the environment read through a
+    reference to its dictionary taken before the watch;
   - a stat's fields other than its kind (size or time used as data);
-  - state the unit inherits other than its working directory and
-    environment, such as open descriptors and resource limits.
+  - a read through a descriptor the unit inherited, and other state it
+    inherits, such as resource limits;
+  - memory shared with another process.
 
-  Grade 4's tools use none of these.
+  A Python binding taken before the watch is no longer a route: every
+  file-system read is a system call. Grade 4's tools use none of these.
 - **Introspection by a route the scans miss (H3).** This means a
   docstring, line number or code object read without any scanned token,
   for example through a name built at run time, or through a
   standard-library reader not listed in §4.
+- **The tracer.** `strace` is the watch. Where it is not installed, or
+  `ptrace` is not allowed, every unit is written untraced. The reader of
+  its logs is part of the helper.
 - **The helper itself.** `resume.py`'s whole code is in the trace, so
   a trace written by another version of it is never held, and a change
   to the helper recomputes every unit once. Its correctness (that it
@@ -639,3 +655,25 @@ Round 8 failed on theory review 16 and pipeline review 36:
 
 The K1 test, the environment test, the fully read folder test and the
 link retarget test each fail on round 8's helper and pass now.
+
+## 15. Round 9
+
+Round 9 failed on theory reviews 17 and 18 and pipeline review 37:
+
+| Finding | Closed by |
+|---|---|
+| `glob` holds `os.lstat` and `os.scandir` bound before the watch, so a link that became a folder and a literal name that appeared were both kept | pipeline review 37 L1. This is the class of I1: a Python wrapper is skipped by any binding taken before it. The watch moves below Python, to the system calls (§3, §4), which no binding skips. The `stat`, `lstat`, `readlink`, `scandir`, `_path_stat` and `fork_exec` wrappers are removed |
+| The bracket started 140 to 190 ms after the interpreter had read its binary, `libpython` and the helper's imports | review 18 L1: `started` is taken in the tool's process before the unit's process exists, and the tracer records every read from the `exec` on, so those files are in *files*, bracketed |
+| The helper's hash was taken after the run | review 17 B1: it is taken once, as the tool's process loads `resume.py`. The unit's process reads `resume.py` too, and that read is in *files*, bracketed |
+
+Of the options for a lower layer, `strace` is installed here and
+`ptrace` is allowed, so the system calls are traced. fanotify reports
+opens and not stats or listings' callers, and seccomp user notification
+needs a supervisor written in C. Two tests (review 37's two probes, and
+the start-up reads in *files*) fail on round 9's helper and pass now.
+Reviews 5, 7, 11, 13 and 15's probe scripts delete `HOME` in one probe
+and leave it unset. Under the tracer, the following probes then see
+`site`'s user lookup open a socket to `nscd`, so they are untraced (sound).
+With `HOME` restored they pass, as does every other probe from reviews
+4 to 16. Review 18's script times the old in-process start and does not
+apply.
