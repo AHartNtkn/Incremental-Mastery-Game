@@ -10,10 +10,8 @@ settle an open question" steps 3-4; docs/theory/README.md).
 `new` takes the number from the index's "Next free number", writes the note's skeleton at
 docs/theory/NN-<slug>.md (a resolution of open problem NN gets NN-<slug>-resolution.md and keeps NN),
 adds its row to the index section named, and moves the counter. It refuses a number already in use,
-except the one legitimate pair: an open problem and its resolution. Research asks are numbered by the
-same allocator through `procedure/ask.py send`. The edit guard refuses creating docs/theory/NN-*.md any
-other way, and procedure/verify.py (theory_findings, its own re-derivation) reports an index row with
-no file, a file with no row, a duplicate number, or a counter at or below a number in use.
+except the one legitimate pair: an open problem and its resolution. It exists because threads work at
+the same time and two of them picking the same number by hand has happened; research asks use it too.
 """
 import argparse, datetime, pathlib, re, sys
 
@@ -110,9 +108,6 @@ def new(slug, title, kind, section, governs, resolves=None):
 
 
 def main(argv):
-    sys.path.insert(0, str(ROOT / "procedure"))
-    import verify
-    verify.install_hooks()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("new"); a.add_argument("slug"); a.add_argument("--title", required=True)

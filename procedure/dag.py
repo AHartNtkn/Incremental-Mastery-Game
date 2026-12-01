@@ -11,7 +11,6 @@ It calls guard.require_procedure_p first (C11), then builds from:
   content/<subject>/procedure/productions.py the base (construct.base_of) and roles
   content/<subject>/procedure/durations.out.json  per-item minutes (procedure/durations.py)
   content/<subject>/procedure/translation.json  declared registry equivalences (families[F].same_task)
-  content/<subject>/procedure/fresh-start.json  optional: a declared fresh start (C12)
 and writes content/<subject>/dag.json in schema mastery-dag/1 (game/src/content/schema.ts).
 
 The construction, by note 67's clauses:
@@ -26,11 +25,8 @@ The construction, by note 67's clauses:
   C7 at most one new unit on the witness route (a reproduction: C3-C4 make it hold);
   C8 every gate item has a route doable with the predecessors' units plus the new one;
   C9 provisional marks; C10 minutes from durations.node_minutes;
-  C12 no publish drops or renames a node id or unit id, or changes a node's components, that the
-     previous graph had (CLAUDE.md rule 15), unless procedure/fresh-start.json declares a fresh
-     start: {"abandons": "<a commit that holds the previous dag.json>", "why": "..."}, which covers only
-     that one previous graph: git reports it unchanged since that commit by what affects results
-     (note 115 R2; never a stored digest, CLAUDE.md rule 16).
+  (C12, which refused a publish that dropped ids a saved town used, is withdrawn: CLAUDE.md rule 15
+     erases towns on such a change; decision 2026-12-01 "Process has to earn its place").
 Every refusal is collected and reported together; nothing is written on a refusal.
 """
 import graphlib, json, pathlib, sys
@@ -427,46 +423,6 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
             "base": sorted(base), "units": unit_rows, "nodes": out_nodes, "items": dict(sorted(item_rows.items()))}
 
 
-def continuity(prev, new):
-    """What publishing `new` takes from towns built on `prev`: every node id, unit id or node's components that
-    `prev` had and `new` drops, renames or changes (CLAUDE.md rule 15; rule-15 review 1 F1; note 67 C12)."""
-    lost = []
-    pn = {n["id"]: n for n in prev.get("nodes") or []}
-    nn = {n["id"]: n for n in new["nodes"]}
-    lost += [f"node {v} is dropped or renamed" for v in sorted(set(pn) - set(nn))]
-    lost += [f"unit {u} is dropped or renamed" for u in sorted(set(prev.get("units") or {}) - set(new["units"]))]
-    for v in sorted(set(pn) & set(nn)):
-        a, b = sorted(pn[v].get("components") or []), sorted(nn[v].get("components") or [])
-        if a != b:
-            lost.append(f"node {v}'s components change from {a} to {b}")
-    return lost
-
-
-def publish_check(prev, holds, new, decl, ref=None):
-    """Refuse a publish that loses an id a saved town uses, unless `decl` declares a fresh start that abandons
-    exactly the previous graph with a reason (note 67 C12): `decl["abandons"]` names a commit, and holds(c)
-    says whether commit c holds the previous graph as it is (git's record and the parsed value, note 115 R2).
-    holds is None when there is no previous graph; prev is None when the previous graph recorded in the
-    ledger can no longer be read. ref is a commit to suggest in the refusal."""
-    if holds is None:
-        return
-    lost = ["the previous graph recorded in the ledger is no longer stored, so nothing shows which ids towns keep"] \
-        if prev is None else continuity(prev, new)
-    if not lost:
-        return
-    decl = decl or {}
-    covered = bool(decl.get("abandons")) and holds(str(decl["abandons"]))
-    if covered and str(decl.get("why") or "").strip():
-        return
-    why = "" if not decl else (" (fresh-start.json abandons " + str(decl.get("abandons"))[:12] + "…, which does not hold "
-                               "this graph as it is)" if not covered else " (fresh-start.json gives no why)")
-    name = ref or "<a commit that holds the previous dag.json>"
-    raise DagError([f"this graph would strand saved towns{why}: {'; '.join(lost)}. Growth must keep every node id, unit id "
-                    f"and node's components (CLAUDE.md rule 15). If this rebuild is meant to start towns over, commit the "
-                    f"previous graph and declare it in procedure/fresh-start.json as "
-                    f"{{\"abandons\": \"{name}\", \"why\": \"...\"}} (note 67 C12)"])
-
-
 def run(subject):
     subject = pathlib.Path(subject)
     from guard import require_procedure_p
@@ -491,24 +447,7 @@ def run(subject):
         if not str(tr["families"][F].get("why") or "").strip():
             raise DagError([f"translation.json: families[{F!r}] declares same_task without a 'why' (note 67 C5)"])
     dag = build(rec, json.loads((proc / "split.json").read_text()), P, routes_rec, mins, name, eq)
-    out = subject / "dag.json"                                     # C12: the previous graph, stored or recorded
-    import verify as V
-    path, ref = V.rel(out), None
-    if out.exists():                       # the stored graph: a commit holds it when git reports no change since
-        prev = json.loads(out.read_text())
-        holds = lambda c: V.has_commit(c) and V.blob(c, path) is not None and not V.changed(c, {path: None})
-        h = V.head()
-        ref = h if h and holds(h) else None
-    else:                                  # removed: the graph the ledger's last run recorded, read from git
-        base = ((V.ledger(name).get("stages") or {}).get("dag") or {}).get("base")
-        old = V.blob(base, path) if base and V.has_commit(base) else None
-        prev = json.loads(old) if old is not None else None
-        holds = None if not base else (
-            lambda c: old is not None and V.has_commit(c) and V.blob(c, path) is not None
-            and V.form(path, V.blob(c, path)) == V.form(path, old))
-        ref = base if old is not None else None
-    fs = proc / "fresh-start.json"
-    publish_check(prev, holds, dag, json.loads(fs.read_text()) if fs.exists() else None, ref)
+    out = subject / "dag.json"
     out.write_text(json.dumps(dag, indent=1) + "\n")
     return dag
 

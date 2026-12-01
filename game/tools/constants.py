@@ -18,16 +18,13 @@ Three kinds of constant, each marked in the generated file:
 
 It refuses, writing nothing, when an input's source does not resolve to a file or a decisions.md
 heading, when a provisional value names no README choice that exists, when a bound a derivation
-uses does not hold, or when the certificate a value depends on is not current in the research
-ledger. A refusal is fixed in the inputs or the research, never by editing the output.
+uses does not hold, or when the research script a value depends on has no transcript. A refusal is fixed in the inputs or the research, never by editing the output.
 """
 import ast, json, math, pathlib, re, sys
 from decimal import Decimal, getcontext
 from fractions import Fraction
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "procedure"))
-import verify as V  # noqa: E402  (what resolves as a source; the research pipeline's ledger state)
 
 GAME = ROOT / "game"
 INPUTS = GAME / "constants.inputs.json"
@@ -88,7 +85,7 @@ def source_resolves(source):
     """A source is a '## ' heading of docs/decisions.md or a file in the repository (optionally path#anchor)."""
     if not source:
         return False
-    if source in V.headings((ROOT / "docs" / "decisions.md").read_text()):
+    if source in {m.strip() for m in re.findall(r"^##\s+(.+)$", (ROOT / "docs" / "decisions.md").read_text(), re.M)}:
         return True
     return (ROOT / source.split("#")[0]).is_file()
 
@@ -300,16 +297,16 @@ UPPER = set()
 
 
 def certificate(stage):
-    """A certificate's transcript, refused unless the research ledger records the stage as current."""
-    base, spec = V.pipeline("research")
+    """A research script's transcript, as its last run wrote it (docs/theory/certificates/pipeline.json)."""
+    base = ROOT / "docs" / "theory" / "certificates"
+    spec = json.loads((base / "pipeline.json").read_text())
     st = next((s for s in spec["stages"] if s["id"] == stage), None)
     if st is None:
         raise Refuse(f"the research pipeline declares no stage {stage}")
-    state, files = V.stage_state("research", st, V.ledger("research"))
-    if state != "current":
-        raise Refuse(f"research/{stage} is {state} {files[:3]}: run `python3 procedure/pipeline.py run research "
-                     f"{stage}` first, so the values below come from a recorded run of the certificate")
-    return (base / st["stdout"]).read_text()
+    out = base / st["stdout"]
+    if not out.is_file():
+        raise Refuse(f"{out} is missing: run `python3 procedure/pipeline.py run research {stage}` first")
+    return out.read_text()
 
 
 def derive(v, kind):

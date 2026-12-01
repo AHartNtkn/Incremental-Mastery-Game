@@ -5,7 +5,7 @@ import pathlib, sys, tempfile, unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import note, verify  # noqa: E402
+import note  # noqa: E402
 
 INDEX = """# Theory
 
@@ -49,13 +49,11 @@ class NoteTest(unittest.TestCase):
         self.assertIn("Next free number: **4**", idx)
         self.assertIn(f"| [3]({path.name}) | Claude's research | In progress | the c rule |", idx)
         self.assertLess(idx.index(path.name), idx.index("## Reviews"))   # in the section named
-        self.assertEqual(verify.theory_findings(self.root), [])
 
     def test_resolution_keeps_the_problems_number_once(self):
         n, path = note.new("b", "B answered", "research", "Research", "b", resolves=2)
         self.assertEqual((n, path.name), (2, "2-b-resolution.md"))
         self.assertIn("Next free number: **3**", (self.th / "README.md").read_text())
-        self.assertEqual(verify.theory_findings(self.root), [])
         with self.assertRaises(note.NoteError):
             note.new("b2", "again", "research", "Research", "b", resolves=2)
         with self.assertRaises(note.NoteError):
@@ -69,20 +67,6 @@ class NoteTest(unittest.TestCase):
         (self.th / "3-squatter.md").write_text("# 3\n")       # written around the allocator
         with self.assertRaises(note.NoteError):
             note.new("ok", "t", "research", "Research", "g")
-
-    def test_verify_finds_disagreements(self):
-        (self.th / "5-stray.md").write_text("# 5\n")
-        (self.th / "1-dup.md").write_text("# 1\n")
-        errs = " ".join(verify.theory_findings(self.root))
-        self.assertIn("5-stray.md has no row", errs)
-        self.assertIn("number 1 is used by", errs)
-        self.assertIn("not above the highest note, 5", errs)
-
-    def test_verify_finds_a_note_with_two_rows(self):
-        idx = self.th / "README.md"
-        idx.write_text(idx.read_text().replace("| [1](1-a.md) | Reference | Done | a |\n",
-                                               "| [1](1-a.md) | Reference | Done | a |\n| [1](1-a.md) | Reference | Superseded | a |\n"))
-        self.assertIn("notes: 1-a.md has 2 rows in docs/theory/README.md", " ".join(verify.theory_findings(self.root)))
 
 
 if __name__ == "__main__":

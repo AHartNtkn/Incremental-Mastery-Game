@@ -1,5 +1,7 @@
 # 106. Certifying real parameter boxes
 
+> **Withdrawn 2026-12-01** by decision "Process has to earn its place" (docs/decisions.md). The process this note designs or tunes is removed; kept as history only. Do not apply it or continue its rounds.
+
 **Status:** research (Claude, 2026-11-30); round 15, stopped at A2's exit (§14), for review. §§1–13 are rounds 1–14; each failed at least one of its reviews and is superseded by §14. Round 15 rederives from A1. Its draft is docs/ask-drafts/real-box-certificates-15.json, with its exit record. Two inputs have no source: `proof_reach`, and `float_bound` (an error bound or exact decision for every computation on the certified path, on a fixed interpreter and library). So no rule is proposed and no ask is built. What follows a refuted cell is a separate decision, taken before this one lands. §14.3 is the program index. The status quo runs meanwhile. The question is §14.1's A1. Governs: P §7.18 rule 12 for families with real ranges; content/euclid-book1/procedure/domain/families.json params; content/euclid-book1/procedure/tools/record.py supports. Update this line and the index row when it becomes a rule.
 
 **The question.** P §7.18 rule 12 (`procedure/P.md`) certifies a family over its

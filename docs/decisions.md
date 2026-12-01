@@ -3,6 +3,10 @@
 Things agreed on, with the date and a one-line reason. Brainstorm files are
 exploration; this file is the record of what we have committed to.
 
+> **2026-12-01:** the last entry, "Process has to earn its place", removes most of the workflow process
+> recorded below (reviews, gates, kernel licensing, ledgers, certificates as stage requirements, the
+> research-ask construction). Where an entry here requires any of that, that entry no longer applies.
+
 ## 2026-11-23: Topics are purchased, and the first lesson is the construction
 
 - Once a topic's prerequisites are mastered, it becomes **available to buy**
@@ -4569,3 +4573,44 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 **Governs:** procedure/kernel.json; the commit-msg and push gates; stage and review records
 
 **Licenses:** `procedure/verify.py`, `procedure/pipeline.py`, `procedure/resume.py`, `procedure/hooks/git_gate.py`, `procedure/hooks/protect.py`, `procedure/decide.py`, `procedure/tests/test_pipeline.py`, `procedure/tests/test_git_gate.py`, `procedure/tests/test_protect.py`, `procedure/kernel.json`
+
+## 2026-12-01: Process has to earn its place
+
+- **Decided by:** Anthony (thread "Strip unjustified bureaucracy from the workflow", 2026-12-01); argued
+  on its merits below.
+- **What:** Every piece of process (a review requirement, a gate, a hook, a certificate, a ledger, a
+  licence, a form a document must take) must show, before it is added and while it stays, the concrete
+  failure it prevents, with evidence, a proof or at least a sound argument, and that the failure costs
+  more than the process does. Process that cannot is presumed harmful and removed. No automated run
+  should take more than about 15 minutes; a longer one means the procedure is wrong, not that it needs
+  resuming machinery.
+- **Why:** Process has costs that are easy to see after the fact and hard to see when adding it: each
+  check slows every change it touches, and checks compound. The record shows it. Before this entry the
+  repo held 723 review files (note 105 alone had 63, note 106 had 58 over 15 rounds, note 114 had 52);
+  the push gate ran about 9 minutes of tests and the verifier on every code push and retried when main
+  moved; of the last 50 commits on main, 8 touched content, game or interface source, and most of those
+  were answers to reviews or licensing. Anthony: before, "the quality of the output was bad, but there
+  was still output being made. Now, I'm waiting days on end for nothing to happen, which is worse than
+  poor quality outputs." UNDERSTANDING.md §6 already said to make the right thing easy and cut checks
+  that only make the wrong thing hard.
+- **Removed:** the commit, merge and push gates (`procedure/githooks`, `procedure/hooks/git_gate.py`)
+  and `procedure/push.py`; the edit guard (`protect.py` is a no-op left for old settings); the kernel
+  list and licensing (`procedure/kernel.json`, Licenses lines, `Licensed-by:`); the verifier
+  (`procedure/verify.py`); ledgers, staleness and unit reuse (`ledger.json`, `procedure/resume.py`,
+  notes 93, 114, 115); tool ownership and tool reviews (`procedure/owners.json`,
+  `procedure/tool-reviews.json`, `docs/reviews/tools`); mandatory two-reader theory review rounds and
+  their records (`docs/reviews/theory`, notes 96, 97, 103, 107, 113); the research-ask construction
+  A1–A9, `procedure/ask.py`, `procedure/check_ask.py`, ask readings and freezing (notes 105, 109, 111);
+  `procedure/decide.py`; the coverage list; `docs/status.md`, `docs/workflow-correction.md` and the two
+  audits; the DAG builder's C12 refusal to drop ids a saved town used (rule 15 already erases towns);
+  grade 4's certify and rank stages (whole-support certificates; note 106 withdrawn), replaced by P §7.18
+  rule 12 as amended: Θ is the small pool the game poses, enumerated in full; the game's stage-inputs
+  closure test.
+- **Kept, each for its stated reason:** see CLAUDE.md "What stays and why".
+- **Supersedes:** every earlier entry, wherever it is, that requires something listed under Removed:
+  among them 2026-11-26 "Research asks are constructed, not checked", "Tools are the only write path"
+  (its guard, ledger and kernel parts), "Change the workflow by its own procedure", 2026-11-30 "Two
+  independent reviewers read each review round of a theory note", "Reviews run until clean", "The push
+  gate runs the test suites; there is no CI", "Any thread may change a tool", and 2026-12-01 "No
+  byte-for-byte checks" (its aim stands, as part of this entry). Where an older entry conflicts with this
+  one, this one holds.

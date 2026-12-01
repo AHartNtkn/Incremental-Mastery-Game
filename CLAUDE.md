@@ -11,6 +11,27 @@ requests, no asking Anthony for permission to change it.
 Read this file before any work. It does not replace the governing
 documents. It tells you which ones govern your task and how to follow them.
 
+## Process has to earn its place (read first)
+
+Decision 2026-12-01 "Process has to earn its place". Every piece of process
+(a review requirement, a gate, a hook, a certificate, a ledger, a licence,
+a required form) must show the concrete failure it prevents, with
+evidence, a proof or a sound argument, and that the failure costs more
+than the process. Anything that cannot is presumed harmful: don't add it,
+and remove it when you find it. No automated run should take more than
+about 15 minutes; a longer one means the procedure is wrong.
+
+The argument, not just the say-so: process costs are paid on every change
+and compound, while the failures they guard against are often
+hypothetical. The record shows the trade going wrong here. By 2026-12-01
+the repo held 723 review files (58 for one note over 15 rounds), every
+code push waited about 9 minutes on a gate, and 8 of the last 50 commits
+touched content or game source. Output went from imperfect to none, and
+no output is worse than imperfect output. A defect in content is found
+and fixed by looking at the content; a missing lesson is never found.
+Prefer making the right thing easy (a script that produces the artefact)
+over making the wrong thing hard (a check that refuses).
+
 ## The binding rules
 
 These come from [`docs/decisions.md`](docs/decisions.md) (2026-11-25
@@ -42,9 +63,8 @@ is a pointer to it.
    clear what perfection looks like yet" (2026-11-30). Ask "the most
    ambitious/ideally resolvable conjecture that would most benefit the
    project" (2026-11-23), not the most optimistic one. An ask is
-   well-defined enough that any answer is useful, is built by
-   `procedure/ask.py`, and asks for procedure only (rule 9); write it and
-   say it is there. Orchestrate the research as a programme of many notes,
+   well-defined enough that any answer is useful (rule 11), and asks for
+   procedure only (rule 9); write it and say it is there. Orchestrate the research as a programme of many notes,
    not one note at a time (2026-11-30). How the AI work is coordinated is
    itself such a programme for the researchers ([note 92](docs/theory/92-coordination-research-program-resolution.md)).
    Keep the standing search in [`docs/research-candidates.md`](docs/research-candidates.md).
@@ -53,13 +73,11 @@ is a pointer to it.
    research is a result to build on, not the project's ongoing
    description ([`UNDERSTANDING.md`](UNDERSTANDING.md) §3).
    See [How to settle an open question](#how-to-settle-an-open-question).
-3. **Done means the governing procedure produced the work** and the work
-   was checked against the governing documents. Passing your own checks is
-   not done: certification against a hand-written list certifies the list.
-   Each review round of a theory note is read by two independent reviewer
-   threads, and passes only when both report nothing (decision 2026-11-30
-   "Two independent reviewers read each review round of a theory note
-   (note 96, note 92 C2)").
+3. **Done means the governing procedure produced the work** and you
+   checked it against the governing documents yourself. No review
+   requirement exists. Ask another thread for a read only when you have a
+   specific doubt that a fresh read would settle; one read, and its
+   findings are advice, not a gate.
 4. **Skills come only from procedure P** (P §7.3, in the order of
    work of §7.16) run on stored, step-checked worked solutions of sampled
    problems. Never from topic lists, standards, syllabus headings, chapter
@@ -94,101 +112,30 @@ is a pointer to it.
     procedure and numbers only: no Book I theorems, constructions, proof
     strategies or problem content. He does not review or playtest Book I
     content. Subject specifics live beside the content, not in `docs/`.
-11. **Research asks are constructed, not checked**
-    ([`docs/research-asks.md`](docs/research-asks.md), 2026-11-26). Build
-    an ask by steps A1–A9, each producing the artefact the next one reads,
-    and write the questions last:
-    - start from a place where it is not yet clear what optimal is, pending
-      or already running, its options and its status quo, and take the one
-      whose answer would most benefit the project;
-    - fix every input from a source, which stops the ask while any input
-      (objective, premise, parameter) is still open;
-    - build the domain from reachable states of named instances, including
-      the operating point where the game runs;
-    - evaluate every option yourself first, which stops the ask if the
-      objective is infinite or ties there, or if the derivation already
-      decides;
-    - name one unknown for each unseparated comparison, with a cut derived
-      from that comparison or one proposition, and its terms quoted from
-      their sources;
-    - derive the outcome table, with a "not determined" row and labelled
-      no-decision rows;
-    - write each question from one unknown;
-    - have the rendered draft read by two independent readers, and send
-      it only when both report nothing (`ask.py review`; note 105 R8).
-
-    Committing sends the ask and freezes it. When an answer shows an ask
-    was ill-posed, amend the step that let it through, in the same commit
-    that grades the ask in
-    [`docs/reviews/research-question-quality.md`](docs/reviews/research-question-quality.md).
-    `procedure/check_ask.py` only shows that the construction's trail is
-    present. It cannot judge the steps, and editing it to pass is a
-    decision that needs a `decisions.md` entry.
-12. **Construct, don't check** (2026-11-26,
-    [note 56](docs/theory/56-correct-by-construction-resolution.md)).
-    Make every artefact by a construction whose steps give its property:
-    a value the procedure determines (a step's result, B, the atoms, the
-    anchors, the selected template, a certificate's parameter set, an
-    item's interface) is computed by the one function that implements its
-    rule (`procedure/construct.py`, the subject step builders,
-    `interfaces/src/engine/compile.ts`) and never typed by hand; only
-    chosen inputs (sampled items, taught methods, reasons, sourced
-    conventions, proofs) are written. A construction refuses bad inputs
-    instead of writing a failing artefact. A check stays only as a
-    reproduction of a construction, an independent oracle (a family's ✓),
-    or judgment and proof that no function can decide, and the commit
-    that adds one says which and why. Checks do not constrain their own
-    editing, and neither do constructors: a refusal or failure is fixed in
-    the inputs, and changing a constructor, check, test or gate needs a
-    `decisions.md` entry naming the rule it implements, never "to make it
-    pass". That clause is enforced by the kernel licence of rule 13.
-13. **Tools are the only write path** (2026-11-26,
-    [note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md)).
-    Start every piece of subject work with
-    `python3 procedure/pipeline.py status <subject>`: it shows the order
-    of work, where each stage stands and the next command. Derived
-    artefacts (bank traces, split, anchors, translation records,
-    certificates, items, the DAG) are written only by
-    `python3 procedure/pipeline.py run <subject> <stage>`, which records
-    their provenance in the subject's `ledger.json`; change their inputs,
-    never the outputs. A stage with no tool yet means build the tool and
-    declare it in `pipeline.json`, never write its outputs by hand.
-    Reviews are recorded with `pipeline.py review` (bound to the reviewed
-    outputs), and a tool's review with `pipeline.py review-tool`. Research
-    asks are built with `procedure/ask.py`, sent with `ask.py send` and
-    graded with `ask.py grade`; other theory notes are numbered by
-    `procedure/note.py new`; decisions are entered by
-    `procedure/decide.py add`, which writes the banner on what they
-    supersede. A file listed in `procedure/kernel.json`
-    (constructors, checks, tests, gates, productions, pipelines, the
-    guard, the verifier) is changed only by a commit that licenses it
-    (note 115 R7): the commit adds a `decisions.md` entry that names the
-    file on its **Licenses:** line (`decide.py add --licenses`), or, when
-    the change only brings the file into line with the text of an existing
-    entry that already licenses it, its message cites that entry with a
-    line `Licensed-by: <heading>` (note 87 R3; a subject file may also cite
-    a review or a theory note). Nothing is stamped or blessed: the
-    commit-msg hook and the push gate check the change and its message.
-    `procedure/kernel.json` itself is edited by hand under the same rule. Git hooks in `procedure/githooks`
-    (installed by any procedure tool) refuse a commit or merge whose
-    staged tree HEAD's `procedure/verify.py` rejects, and a push that the
-    remote's verifier rejects; the edit guard (`.claude/settings.json`)
-    refuses hand edits of derived files in sessions started in the repo.
-    Never work around either with a shell write or `--no-verify`; if a
-    gate is wrong, that is a kernel change with a decision.
-14. **Change the workflow by its own procedure** (2026-11-26,
-    [`docs/workflow-correction.md`](docs/workflow-correction.md)). Before
-    changing a stage, tool, constructor, check, gate, the guard, the
-    verifier, a rule here or the research-ask construction, read
-    workflow-correction.md and follow its eight steps: measure the defect
-    first, implement a governing rule, change the tool (any thread may:
-    run its tests and tell its last builder in
-    [`procedure/owners.json`](procedure/owners.json) if that thread is
-    active; a different thread reviews; decision 2026-11-30 "Any thread
-    may change a tool (note 92 C4)"), make one object both
-    guide and refuse, put the tool on the path and migrate the work in
-    flight, state what it cannot enforce, and grade the change later in
-    `docs/reviews/workflow-changes.md`.
+11. **A research ask is worked out before it is written.** Notes 48 and
+    49 asked questions whose answers were useless because the quantities
+    had not been worked out first. So, before writing an ask: state the
+    objective and the options, evaluate them yourself as far as you can,
+    and send only what that leaves undecided, saying what each possible
+    answer would change. If your own derivation decides it, don't send.
+    Write it at the next free number (`procedure/note.py new`) and say it
+    is there. No construction tool, no readers, no freezing: amend an ask
+    if it was wrong.
+12. **Construct, don't check** ([note 56](docs/theory/56-correct-by-construction-resolution.md)).
+    A value a rule determines is computed by the function that implements
+    the rule (`procedure/construct.py`, the subject step builders,
+    `interfaces/src/engine/compile.ts`) and never typed by hand. A
+    refusal is fixed in the inputs. Changing a constructor or a check
+    needs a reason in the commit message, nothing more.
+13. **Derived files are written by their scripts.** Run a subject's stages
+    with `python3 procedure/pipeline.py run <subject> <stage>|all`
+    (`status` lists them). Change the inputs and rerun; don't hand-edit
+    outputs, since the next run overwrites them. Nothing is recorded:
+    git says what changed. A stage with no tool yet means build the tool
+    and declare it in the pipeline's `pipeline.json`.
+14. **Changing the workflow** is ordinary work under the rule at the top:
+    measure the failure first, and remove process as readily as you add
+    it.
 15. **No backwards compatibility** (2026-11-26, Anthony's standing rule,
     until the game is more or less final). A mechanic change assumes every
     town is deleted and play starts from scratch. Never write save
@@ -204,24 +151,9 @@ is a pointer to it.
     be derived from the content, except the current day's plan (`day`),
     which fixes the day's work and is replanned each day.
 
-16. **No byte-for-byte checks** (decision 2026-12-01). No check compares
-    bytes for identity, directly or through a stored digest of them: no
-    content hashes compared later, no rebuild compared byte for byte, no
-    test asserting two files are byte-identical. The question a check has
-    to answer is whether something that affects a result changed; byte
-    identity stands in for it badly (a comment, a reformat or a fresh clone
-    recomputes everything), guards only against hand edits the guard
-    already refuses, and costs real compute and review time, while git
-    already records what changed. Whether something is stale or may be
-    reused is decided by git and by what affects results. More generally,
-    a check whose cost is real and whose verdict decides nothing that
-    matters is waste: find it and remove it without being told. The same
-    goes for invalidation: nothing is stamped to be renewed, and no record
-    is voided by its format (note 115 R7, R8). Reuse an output while
-    nothing it depends on changed, rerun it when something did. Decision
-    2026-12-01 "No byte-for-byte checks"; the checks still in the tools are
-    being replaced one by one ([note 115](docs/theory/115-staleness-without-byte-checks-resolution.md)).
-    Add none.
+16. **No byte-for-byte checks** (decision 2026-12-01). Nothing compares
+    bytes or stored digests to decide staleness or reuse; git records what
+    changed.
 
 ## Find what governs your task
 
@@ -241,16 +173,12 @@ and "Superseded" banners mark what no longer applies; follow the pointer.
 | Economy and pacing | Notes [11](docs/theory/11-open-problem-economy-pacing.md), [12](docs/theory/12-economy-pacing-resolution.md), [13](docs/theory/13-performance-currencies-harvest.md), [14](docs/theory/14-economy-status.md); decisions on [income](docs/decisions.md#2026-11-24-income-is-a-capped-harvest-funded-by-study), [completion](docs/decisions.md#2026-11-24-finishing-a-construction-frees-resources-for-the-next), [failed lessons](docs/decisions.md#2026-11-24-failed-lessons-earn-no-harvest-credit); notes [76](docs/theory/76-side-currency-gated-by-learning-resolution.md), [82](docs/theory/82-side-currency-incentives-resolution.md) and [85](docs/theory/85-coin-parameters-from-the-balance-objective-resolution.md) for the second currency (note 85's Rules S, B, M and k*, [decision 2026-11-26 “Coin levels per building, priced on the reference path, and puzzle bonuses summed”](docs/decisions.md#2026-11-26-coin-levels-per-building-priced-on-the-reference-path-and-puzzle-bonuses-summed)) | [Note 14](docs/theory/14-economy-status.md#still-open)'s ungameable-pacing question (unposed until a playtest). [Note 88 §4](docs/theory/88-puzzle-budget-and-monument-sizes-resolution.md#4-anthonys-three-rules-2026-11-27-0020) computes the puzzle budget and k from Anthony's 2026-11-27 rules ([decision 2026-11-27 “Coin budget and level factor from the completion, leave-one-out and balance rules”](docs/decisions.md#2026-11-27-coin-budget-and-level-factor-from-the-completion-leave-one-out-and-balance-rules); δ₊ = 7 days sourced from him); twelve levels per building are content and their spacing d is computed ([§4b](docs/theory/88-puzzle-budget-and-monument-sizes-resolution.md#4b-a-fixed-number-of-levels-2026-11-27-0033)); monuments hold one puzzle each and cost the reference's base coins over the return after their opening, more than a level and at most one session's earnings for players whose puzzle bonus makes up their level lag (non-puzzlers need about 1.3 sessions; [§4c](docs/theory/88-puzzle-budget-and-monument-sizes-resolution.md#4c-one-puzzle-per-monument-2026-11-27-0042) Rule M″, Anthony 01:09); open: the tail's length if content makes the rules infeasible ([§4a](docs/theory/88-puzzle-budget-and-monument-sizes-resolution.md#4a-anthonys-answer-2026-11-27-0031)); never typed as stand-ins. Every other coin value is computed from the reference path, which [note 90](docs/theory/90-reference-path-member-resolution.md) Rule R defines and the stage `game/reference-path` ([`game/pipeline.json`](game/pipeline.json)) writes |
 | What the player sees, any player-facing text | [`docs/vision/gameplay-in-anthonys-words.md`](docs/vision/gameplay-in-anthonys-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/principles.md`](docs/principles.md) | — |
 | Game prototype code | [`game/README.md`](game/README.md) (its "choices made here" are labelled stopgaps, not derivations) plus the rows above | — |
-| Write a research ask (an open problem for the researchers) | [`docs/research-asks.md`](docs/research-asks.md) (the construction A1–A9, the note's sections, what it guarantees), built with [`procedure/ask.py`](procedure/ask.py) ([note 66 §5](docs/theory/66-tools-as-the-only-write-path-resolution.md#5-research-asks-a-tool-for-a1a7)); decisions [“Research asks are about procedure only”](docs/decisions.md#2026-11-24-research-asks-are-about-procedure-only), [“Research questions go straight into the docs”](docs/decisions.md#2026-11-24-research-questions-go-straight-into-the-docs) and [“Research asks are constructed, not checked”](docs/decisions.md#2026-11-26-research-asks-are-constructed-not-checked) | — |
-| Change the workflow (a stage, tool, constructor, check, gate, guard, rule, or the ask construction) | [`docs/workflow-correction.md`](docs/workflow-correction.md) (W1–W11 and the procedure); [`procedure/owners.json`](procedure/owners.json) (each tool's files, last builder and reviewer; any thread may change a tool); [note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md); note 56 [§3](docs/theory/56-correct-by-construction-resolution.md#3-what-stays-a-check-and-why), [§6](docs/theory/56-correct-by-construction-resolution.md#6-checks-constructors-and-their-editing) | — |
-| Review someone else's work | The rows above for that work; [brainstorm 08 §5](docs/brainstorm/08-building-teaching-interfaces.md#5-independent-review-and-playtest) (reviewer brief) | — |
+| Write a research ask (an open problem for the researchers) | Rules 9 and 11 above; decisions [“Research asks are about procedure only”](docs/decisions.md#2026-11-24-research-asks-are-about-procedure-only) and [“Research questions go straight into the docs”](docs/decisions.md#2026-11-24-research-questions-go-straight-into-the-docs) | — |
+| Change the workflow | [“Process has to earn its place”](#process-has-to-earn-its-place-read-first) and its decision | — |
+| Read someone else's work (when asked) | The rows above for that work; [brainstorm 08 §5](docs/brainstorm/08-building-teaching-interfaces.md#5-independent-review-and-playtest) (reviewer brief) | — |
 
 The full map of theory notes, with each one's status and what it governs,
-is [`docs/theory/README.md`](docs/theory/README.md). What the research
-established but the workflow does not yet enforce is
-[`docs/audit-research-vs-workflow.md`](docs/audit-research-vs-workflow.md):
-read its open gaps before building, because nothing will stop you from
-violating them.
+is [`docs/theory/README.md`](docs/theory/README.md).
 
 ## How to settle an open question
 
@@ -264,15 +192,13 @@ violating them.
    `python3 procedure/note.py new <slug> --title ... --section ... --governs ...`
    (it takes the next free number and writes the index row), stating the question and working it out
    from the existing results and literature. If a well-defined question
-   can clear it up, it goes to the outside researchers: build it as an
-   open problem by [`docs/research-asks.md`](docs/research-asks.md) with
-   `procedure/ask.py` (rule 2). Do not settle by your own design what a
+   can clear it up, it goes to the outside researchers (rules 2, 9, 11). Do not settle by your own design what a
    researcher can settle by a well-defined question; if it rests on
    several decisions, open a program index note (note 92 is the pattern).
 4. When the result settles a rule, update the note's index row and carry the rule into
-   P §7 (`procedure/P.md`), `procedure/`, or `docs/decisions.md` (`procedure/decide.py
-   add`), and into
-   a check where one can enforce it.
+   P §7 (`procedure/P.md`), `procedure/`, or `docs/decisions.md` (by hand:
+   date, who decided, what, why). Add a check only under the rule at the
+   top.
 
 Do not stop to ask Anthony; do not pick a convention because it is
 familiar.
@@ -284,16 +210,16 @@ Each subject's `procedure/pipeline.json` declares these steps as stages,
 and `python3 procedure/pipeline.py status <subject>` walks them (rule 13).
 
 1. **Sample** the domain (note 39) into `content/<subject>/procedure/domain/`.
-2. **Trace** every bank problem as a stored worked solution, step-checked,
-   and have the traces reviewed (would a careful teacher accept this?).
+2. **Trace** every bank problem as a stored worked solution, step-checked.
+   Read them yourself: would a careful teacher accept this?
 3. **Split** and **anchor**: units are labels on trace steps.
 4. **Translate** each family into hands-on items (P §7.18): publish
    the instrument conventions, choose one mode and template per step type
-   by evidence, lay out the givens, certify the parameter range, select
+   by evidence, lay out the givens, pose a small pool of instances per
+   family and compute its properties (P §7.18 rule 12 as amended), select
    the build jointly; record it in `procedure/translation.json`.
 5. **Interfaces**, compiled from the traces and the translation
-   (`interfaces/src/engine/compile.ts`, note 56 §4), never written by hand
-   and then gated.
+   (`interfaces/src/engine/compile.ts`, note 56 §4), never written by hand.
 6. **Gates**, including P, G10 trace conformance and G11 presentation
    (`npm run gates` in `interfaces/`).
 7. **DAG** by containment, built only by builders that take their
@@ -302,17 +228,41 @@ and `python3 procedure/pipeline.py status <subject>` walks them (rule 13).
 `python3 procedure/check.py content/<subject>` must pass before step 4,
 and `python3 procedure/check.py content/<subject> --stage translate`
 before step 5 (the pipeline's `check` and `check-translate` stages).
-`python3 procedure/verify.py` shows whether each stage is current (git
-reports no change to its inputs since its run, by what affects results;
-note 115); the commit-msg and push gates check that every kernel change is licensed.
+Both run in seconds.
 
 ## Status of the work
 
-The state of every pipeline and tool is generated in
-[`docs/status.md`](docs/status.md) (`python3 procedure/pipeline.py status`
-prints it; note 87 R6). No status is kept by hand here or in `README.md`,
-so the two cannot drift apart (decision 2026-11-30 "Packages are
-installed, not tracked, and CI is split by cost").
+`python3 procedure/pipeline.py status` lists every pipeline's stages; git
+log says what ran last. No status file is kept.
+
+## What stays and why
+
+Each piece of process that survived decision 2026-12-01, with the failure
+it prevents. Anything not listed here has no standing; remove it if found.
+
+- **`procedure/check.py`** (seconds): refuses a DAG built on traces whose
+  steps don't run, or units that don't partition the traces. That failure
+  would ship wrong lessons, and it has happened (a hand-written unit list
+  was "certified" before procedure P; decision 2026-11-25).
+- **`procedure/guard.py`**: the DAG builder runs check.py first. Same
+  reason, one line.
+- **The Python tests and the `game/` and `interfaces/` Vitest suites**:
+  run by whoever changes the code they cover, before pushing. Not a gate.
+  They catch regressions in code other threads rely on, at the cost of
+  seconds to a minute or two.
+- **`procedure/note.py`**: allocates theory-note numbers, because
+  concurrent threads picking numbers by hand collided.
+- **`procedure/pipeline.py`**: runs a stage's commands in order. A
+  Makefile, nothing more.
+- **Rule 11's three lines for research asks**: notes 48 and 49 got
+  useless answers to questions asked before the quantities were worked
+  out.
+- **`game/tools/literals.py`** (the game's `literals` stage): refuses
+  numbers typed into core modules instead of computed, which Anthony asked
+  for ("Those should be calculated, not hard coded", 11-26).
+- **Superseding banners and one live version of each rule**: two live
+  versions of a rule have repeatedly sent threads in different
+  directions.
 
 ## Repo conventions
 
@@ -324,24 +274,14 @@ installed, not tracked, and CI is split by cost").
   `procedure/`; interfaces in `interfaces/`; the game in `game/`.
 - When a new rule supersedes old text, strike or banner the old text with
   a pointer in the same commit. Never leave two live versions.
-- Record decisions with `python3 procedure/decide.py add` (date, who
-  decided, what, why; `--supersedes <file#heading>` writes the banner on
-  the old text). Edit an entry's body by hand if needed; its heading stays.
-- Commit subjects are at most 72 characters; the detail (a review's
-  findings, the counts) goes in the body after a blank line. The
-  `commit-msg` hook refuses a longer subject.
-- `procedure/env-setup.sh` sets `pull.rebase` and installs the game's and
-  the interfaces' npm packages; `node_modules/` is never tracked.
-- There is no CI (decision 2026-11-30 "The push gate runs the test
-  suites; there is no CI"). The pre-push hook is the gate: it runs the
-  verifier and, on pushes that change code or prose the tests read, the
-  Python tests and the typecheck and Vitest suites of `interfaces/` and
-  `game/` (about 30 s), unless they already passed on the same code
-  (decision 2026-11-30 "The push gate retries itself over a busy main and
-  reads what the tests read"). Push with `python3 procedure/push.py`,
-  which pulls, pushes and retries when another thread pushed first. A
-  refused push is fixed, never pushed past with `--no-verify`. Nothing
-  rebuilds a stage to compare it with what is stored (rule 16).
+- Record decisions by hand at the end of `docs/decisions.md`: date, who
+  decided, what, why, and what it supersedes.
+- Keep commit subjects short; detail goes in the body.
+- `procedure/env-setup.sh` sets `pull.rebase`, removes the withdrawn hooks
+  from older clones, and installs the game's and the interfaces' npm
+  packages; `node_modules/` is never tracked.
+- There is no CI and no push gate. Run the tests for what you changed,
+  then `git pull --rebase && git push`.
 - The project folder (`/mnt/project-files/`) holds snapshots of documents
   as sent to researchers. The repo is canonical; brief from the repo.
 - Other threads work in this repo at the same time: pull before you

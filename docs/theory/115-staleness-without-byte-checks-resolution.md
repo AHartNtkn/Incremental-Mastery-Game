@@ -1,5 +1,7 @@
 # 115. Deciding staleness and reuse without byte-for-byte checks
 
+> **Withdrawn 2026-12-01** by decision "Process has to earn its place" (docs/decisions.md). The process this note designs or tunes is removed; kept as history only. Do not apply it or continue its rounds.
+
 **Status:** research (Claude, 2026-12-01); in progress. Governs: procedure/resume.py (unit reuse), procedure/pipeline.py and procedure/verify.py (stage staleness, ledger, review and tool-review bindings, kernel blessings, reproduction), procedure/ask.py (frozen asks), procedure/hooks/git_gate.py; replaces note 114's file hashes. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Decision 2026-12-01 "No byte-for-byte checks"

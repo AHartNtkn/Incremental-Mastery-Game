@@ -1,6 +1,6 @@
 {
  "pipeline": "research",
- "about": "The research certificates (docs/audit-workflow-tools.md T7; note 66 §3). Each stage runs one certificate script from this folder and records its transcript (stdout) in runs/, with the commit it ran at, which holds the script and every witness file it reads (note 115 R4). The scripts and witnesses are research inputs, written by the research commits and never by a stage; the transcripts are written only by `python3 procedure/pipeline.py run research <stage>`. A script's assertions are the certificate: a run that fails leaves the ledger unchanged. Every script here is deterministic (exact or outward-rounded arithmetic, no clock, no randomness), so every stage is reproducible by rerunning it; nothing reruns a stage to compare it byte for byte (CLAUDE.md rule 16). A new certificate script gets its stage in the same commit (W4). This file is in the kernel (procedure/kernel.json, subject class). Julia stages pin the platform-dependent arithmetic: OpenBLAS on one thread with its generic x86-64 kernel (OPENBLAS_CORETYPE=Prescott), since three scripts print floats from sparse solves whose last digits otherwise depend on the thread count and the CPU's kernel; with that pin the transcripts recorded under Julia 1.10.5 reproduce under 1.10.14, which CI pins.",
+ "about": "Stages run in order by `python3 procedure/pipeline.py run <name> <stage>|all`. 'outputs' documents what a stage writes; rerun a stage when what it reads changed (git shows that).",
  "stages": [
   {
    "id": "49-course-bounds",
@@ -12,9 +12,6 @@
     ]
    ],
    "stdout": "runs/49-course-bounds.out",
-   "inputs": [
-    "49-course-bounds.py"
-   ],
    "outputs": [
     "runs/49-course-bounds.out"
    ]
@@ -29,9 +26,6 @@
     ]
    ],
    "stdout": "runs/exponential.out",
-   "inputs": [
-    "exponential.py"
-   ],
    "outputs": [
     "runs/exponential.out"
    ]
@@ -46,9 +40,6 @@
     ]
    ],
    "stdout": "runs/euclid-line-riders.out",
-   "inputs": [
-    "euclid_line_riders.py"
-   ],
    "outputs": [
     "runs/euclid-line-riders.out"
    ]
@@ -70,9 +61,6 @@
     "julia"
    ],
    "stdout": "runs/fsrs.out",
-   "inputs": [
-    "fsrs.jl"
-   ],
    "outputs": [
     "runs/fsrs.out"
    ]
@@ -94,9 +82,6 @@
     "julia"
    ],
    "stdout": "runs/fsrs-average-gain.out",
-   "inputs": [
-    "fsrs_average_gain.jl"
-   ],
    "outputs": [
     "runs/fsrs-average-gain.out"
    ]
@@ -118,11 +103,6 @@
     "julia"
    ],
    "stdout": "runs/fsrs-average-gain-upper.out",
-   "inputs": [
-    "fsrs_average_gain_upper.jl",
-    "fsrs_gain_upper_5000.txt",
-    "fsrs_gain_upper_100000.txt"
-   ],
    "outputs": [
     "runs/fsrs-average-gain-upper.out"
    ]
@@ -144,12 +124,6 @@
     "julia"
    ],
    "stdout": "runs/fsrs-average-secants.out",
-   "inputs": [
-    "fsrs_average_secants.jl",
-    "fsrs_average_gain_upper.jl",
-    "fsrs_gain_upper_5000.txt",
-    "fsrs_gain_upper_100000.txt"
-   ],
    "outputs": [
     "runs/fsrs-average-secants.out"
    ]
@@ -171,12 +145,6 @@
     "julia"
    ],
    "stdout": "runs/fsrs-gain-comparison.out",
-   "inputs": [
-    "fsrs_gain_comparison.jl",
-    "fsrs_average_gain_upper.jl",
-    "fsrs_gain_lower_control.txt.gz",
-    "fsrs_gain_cap_upper.txt.gz"
-   ],
    "outputs": [
     "runs/fsrs-gain-comparison.out"
    ]
@@ -198,11 +166,6 @@
     "julia"
    ],
    "stdout": "runs/fsrs-high-price.out",
-   "inputs": [
-    "fsrs_high_price.jl",
-    "fsrs_average_gain_upper.jl",
-    "fsrs_high_price_potential.txt"
-   ],
    "outputs": [
     "runs/fsrs-high-price.out"
    ]
@@ -224,13 +187,6 @@
     "julia"
    ],
    "stdout": "runs/fsrs-stability-band.out",
-   "inputs": [
-    "fsrs_stability_band.jl",
-    "fsrs_high_price.jl",
-    "fsrs_average_gain_upper.jl",
-    "fsrs_high_price_potential.txt",
-    "fsrs_repair_435.txt"
-   ],
    "outputs": [
     "runs/fsrs-stability-band.out"
    ]
@@ -252,16 +208,9 @@
     "julia"
    ],
    "stdout": "runs/fsrs-stopped-comparison.out",
-   "inputs": [
-    "fsrs_stopped_comparison.jl",
-    "fsrs_high_price.jl",
-    "fsrs_average_gain_upper.jl",
-    "fsrs_high_price_potential.txt"
-   ],
    "outputs": [
     "runs/fsrs-stopped-comparison.out"
    ]
   }
- ],
- "reviews": []
+ ]
 }

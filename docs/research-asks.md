@@ -1,5 +1,10 @@
 # Constructing a research ask
 
+> **Superseded 2026-12-01** by decision "Process has to earn its place". The A1–A9 construction,
+> `procedure/ask.py`, the two-reader review and freezing are removed. What stays is the lesson in
+> "Why a construction and not a checklist" below (notes 48 and 49 asked ill-posed questions because
+> the quantities were not worked out first), now three lines in CLAUDE.md rule 11. The rest is history.
+
 Binding (`decisions.md`, 2026-11-25 "Open problems meet the question
 standard", replaced 2026-11-26 by "Research asks are constructed, not
 checked"; amended 2026-11-30 by "Research asks meet note 105's usability

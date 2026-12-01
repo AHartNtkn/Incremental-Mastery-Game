@@ -88,46 +88,23 @@ A refusal or a failing reproduction is fixed in the inputs or in the tool
 that made them. Changing a constructor or a check is a change of procedure
 and needs a `docs/decisions.md` entry (rule 12 of `CLAUDE.md`).
 
-## The write path ([note 66](../docs/theory/66-tools-as-the-only-write-path-resolution.md))
+## Running the stages
 
 Each subject declares its stages in `content/<subject>/procedure/pipeline.json`
-(commands, the files each reads, the files it alone writes, the governing text).
-Pipelines that are not a subject's (research certificates, the game) are folders
-named in `pipelines.json`. A stage may declare `"stdout": "<output>"` (its one
-command's output is written there) and `"requires": ["<program>"]`.
+(commands, the files each writes, the governing text). Pipelines that are not a
+subject's (research certificates, the game) are folders named in
+`pipelines.json`. A stage may declare `"stdout": "<output>"` and
+`"requires": ["<program>"]`.
 
 | Command | What it does |
 |---|---|
-| `python3 procedure/pipeline.py status [subject]` | The order of work, each stage's state (current, stale, not run, no tool), the reviews, the next command |
-| `python3 procedure/pipeline.py run <subject> <stage>\|all` | Runs the stage from the subject's procedure folder, rerunning stale stages before it; refuses a run that writes outside the stage's outputs; records in `ledger.json` the commit it ran on, its matched inputs and its outputs; a stage is stale once git reports an input changed since by what affects results (note 115 R4) |
-| `python3 procedure/pipeline.py review <subject> <review> --verdict pass\|fail --file <review>` | Binds a reviewer's verdict to the reviewed outputs at the commit it was made at; it covers them while git reports no change to them since, by what affects results (note 115 R5) |
-| `Licensed-by: <heading>` in a commit message | Licenses a changed kernel file (`kernel.json` lists them) by an existing `decisions.md` entry that already names it; otherwise the commit adds an entry naming it (`decide.py add --licenses`). The commit-msg hook and the push gate check it; nothing is stamped (note 115 R7) |
-| `python3 procedure/verify.py [--commit]` | The small checker: each stage's and review's state, and, at commit-msg and push, every kernel change licensed by its decision; nothing is hashed (note 115) |
-| `python3 procedure/pipeline.py tools` | Each tool of `owners.json`: status, builder, reviewer, whether its review covers its current files |
-| `python3 procedure/pipeline.py review-tool <tool> --verdict pass\|fail --file <review> --by '<reviewer>'` | Binds the named reviewer's verdict to the tool's files at the commit it was made at (W8; note 115 R5) |
-| `python3 procedure/pipeline.py status --write` | Regenerates docs/status.md, the status of every pipeline and tool (run and reviews also do; note 87 R6) |
-| `python3 procedure/pipeline.py classify <class> <glob> --because '<new heading>'` | Adds a glob to a kernel class |
-| `python3 procedure/ask.py new\|next\|set\|render\|send\|grade` | Builds a research ask by A1–A7 of `docs/research-asks.md`; `send` also writes the researchers' snapshot; `grade` files an answered ask in the grade table (C and D need the amended step) |
-| `python3 procedure/note.py new <slug> --title … --section … --governs … [--kind …\|--resolves NN]` | The one allocator of theory-note numbers: skeleton, index row, counter |
-| `python3 procedure/decide.py add --title … --who … --what … --why … [--supersedes <file#heading>]` | Writes a decisions.md entry in one format and the banner on each superseded text |
+| `python3 procedure/pipeline.py status [subject]` | Lists the stages in order |
+| `python3 procedure/pipeline.py run <subject> <stage>\|all` | Runs the stage's commands (or every stage, in order) from the pipeline's folder |
+| `python3 procedure/pipeline.py preview <subject> <family>` | Renders one family's items for a look |
+| `python3 procedure/note.py new <slug> --title … --section … --governs … [--kind …\|--resolves NN]` | Allocates a theory-note number: skeleton, index row, counter |
 
-`owners.json` names each tool's single builder thread and its separate reviewer
-(`docs/workflow-correction.md` W8); `status` prints them and `verify.py` parses it.
-
-`hooks/protect.py`, wired in `.claude/settings.json`, refuses editor edits of
-declared outputs, ledgers, `kernel.json`, `tool-reviews.json` and ask drafts;
-refuses creating a numbered theory note other than by `note.py` or `ask.py
-send`; refuses hand changes to the index counter, a decisions.md heading, the
-grade table's rows and docs/status.md's status block. It binds only sessions
-started in the repository. The commit gate is git's own: `githooks/`
-(installed by every procedure tool through `core.hooksPath`) runs
-`hooks/git_gate.py`, which verifies the staged tree at commit and merge with
-HEAD's `verify.py --commit`, verifies the pushed commit at push with the
-remote's verifier, and writes a sent ask's snapshot to the project folder
-after the commit on main. `verify.py` also re-derives the
-theory index, checks every Supersedes target has its banner, and warns about
-files nothing claims (`coverage.json`), stale status blocks and built tools
-without a covering review.
+Nothing is recorded and nothing is gated (decision 2026-12-01 "Process has to
+earn its place"). Rerun a stage when what it reads changed.
 
 ## The checks
 
@@ -152,28 +129,6 @@ without a covering review.
 - `procedure/guard.py`: every DAG builder calls `require_procedure_p(...)`
   first and refuses to run when the check fails.
 - Gate **P**, gate **G10** and gate **G11** in `interfaces/scripts/run_gates.ts` (the `gates` stage).
-- `python3 procedure/check_ask.py [draft]`: not part of P. It shows
-  whether a research ask carries the trail of the construction in
-  [`docs/research-asks.md`](../docs/research-asks.md): its sections in
-  order, a source for every input, a derived cut for every unknown, one
-  unknown per question, a not-determined row, and the freeze of a
-  committed ask. It cannot judge the steps. With no argument it checks
-  every ask numbered 54 and above.
-  P runs the check above with `--stage translate`. G10
-  (`interfaces/src/engine/conformance.ts`) requires each item to name its
-  bank problem (`Item.problem`) and each move spec to report its result
-  (`MoveSpec.result`). It then matches every admitted route to a stored
-  trace and every trace to a route (§7.16 rules 5, 8, 10 and 11). G11
-  (`g11Presentation` in `interfaces/src/engine/gates.ts`) checks each
-  move's declared mode and template (`MoveSpec.mode`, `MoveSpec.template`)
-  against `translation.json` and the two-sentence prompt (§7.18 rule 13).
-  G12–G16 (`interfaces/src/engine/presentation.ts`; one call,
-  `presentationGates`, for any subject's runner) check carrier binding,
-  display timing, per-commit and whole-item guess-rate counts, gate
-  columns against the record and the DAG, and replay over the recorded
-  parameter support. They need each item to give `display`, `family` and
-  `givensAt`, and each move spec `operands`, `productCarrier` and, if it
-  previews, `preview`.
 
 ## Standard durations
 

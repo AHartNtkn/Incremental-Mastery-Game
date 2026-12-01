@@ -1,6 +1,6 @@
 {
  "pipeline": "game",
- "about": "The game's derived files (docs/audit-workflow-tools.md T8; CLAUDE.md rule 12; note 66). Commands run from game/. constants.generated.ts is written only by `python3 procedure/pipeline.py run game constants`; core modules import their constants from it and type none themselves. Its chosen inputs are constants.inputs.json (sourced values, and provisional stopgaps tied to a game/README.md choice); its derived values are computed by tools/constants.py from those and from the research certificates' transcripts, which must be current in the research ledger. The literals gate refuses any other number typed into a core module (tools/literals.py, literals.allow.json). This file is in the kernel (procedure/kernel.json, subject class).",
+ "about": "Stages run in order by `python3 procedure/pipeline.py run <name> <stage>|all`. 'outputs' documents what a stage writes; rerun a stage when what it reads changed (git shows that).",
  "stages": [
   {
    "id": "constants",
@@ -10,15 +10,6 @@
      "python3",
      "tools/constants.py"
     ]
-   ],
-   "inputs": [
-    "constants.inputs.json",
-    "tools/constants.py",
-    "README.md",
-    "/sim/mastery_sim.py",
-    "/docs/theory/certificates/49-course-bounds.py",
-    "/docs/theory/certificates/runs/49-course-bounds.out",
-    "/procedure/verify.py"
    ],
    "outputs": [
     "src/core/constants.generated.ts"
@@ -37,20 +28,6 @@
    "requires": [
     "npx"
    ],
-   "inputs": [
-    "/content/*/dag.json",
-    "content/stub/dag.json",
-    "content/*/town.json",
-    "tools/reference_path.ts",
-    "tools/subjects.ts",
-    "src/core/*.ts",
-    "!src/core/*.test.ts",
-    "src/content/*.ts",
-    "!src/content/*.test.ts",
-    "/interfaces/src/**/*.ts",
-    "/interfaces/src/**/*.tsx",
-    "!/interfaces/src/**/*.test.ts"
-   ],
    "outputs": [
     "content/*/reference.json"
    ]
@@ -68,24 +45,12 @@
    "requires": [
     "npx"
    ],
-   "inputs": [
-    "/content/*/dag.json",
-    "content/stub/dag.json",
-    "content/*/reference.json",
-    "content/*/town.json",
-    "tools/coin_schedule.ts",
-    "tools/subjects.ts",
-    "src/core/*.ts",
-    "!src/core/*.test.ts",
-    "src/content/schema.ts"
-   ],
    "outputs": [
     "content/*/coin-schedule.json"
    ]
   },
   {
    "id": "literals",
-   "gate": true,
    "governs": "CLAUDE.md rule 12; decision 'Research certificates and game constants are written by stages (T7, T8)': no numeric literal in a core module except a generated constant or an allowlisted one with its reason",
    "run": [
     [
@@ -93,24 +58,7 @@
      "tools/literals.py"
     ]
    ],
-   "inputs": [
-    "src/core/*.ts",
-    "!src/core/*.test.ts",
-    "src/content/schema.ts",
-    "literals.allow.json",
-    "tools/literals.py"
-   ],
    "outputs": []
-  }
- ],
- "reviews": [
-  {
-   "id": "constants-review",
-   "of": [
-    "constants"
-   ],
-   "governs": "docs/workflow-correction.md W8: recorded with `pipeline.py review game constants-review` by the game-constants reviewer named in procedure/owners.json, never its builder (the pipeline does not yet check who records it); checks each derivation against its note and each stopgap against its README choice",
-   "question": "Is every value in game/src/core/constants.generated.ts what its kind requires: 'a value the procedure determines is computed by the one function that implements its rule' (CLAUDE.md rule 12) and matches its note, a sourced value is the one its source fixes, and a provisional value is a stopgap named by its game/README.md choice?"
   }
  ]
 }

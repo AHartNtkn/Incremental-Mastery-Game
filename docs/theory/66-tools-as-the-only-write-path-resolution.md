@@ -1,5 +1,9 @@
 # 66. Tools as the only write path: making the right work easy and the wrong work hard
 
+> **Withdrawn in part 2026-12-01** (decision "Process has to earn its place"): the ledger, edit guard,
+> kernel list and licensing, commit and push gates, verifier and tool reviews are removed. What stays:
+> derived files are written by the script that derives them, run through `procedure/pipeline.py run`.
+
 **Status:** resolution (Claude, 2026-11-26). Carried into
 [`decisions.md`](../decisions.md) ("Tools are the only write path"),
 rules 12 and 13 of [`CLAUDE.md`](../../CLAUDE.md),

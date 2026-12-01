@@ -1686,7 +1686,16 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     rule 10, and a relation the signature lacks goes to the trace stage
     under rule 2); an unstated act changes nothing; a rerun that changes
     what a player sees attaches before and after previews.*
-12. **Certify the whole declared parameter set.** Sampled seeds prove
+12. **Pose a small pool and compute its properties.** (Amended
+    2026-12-01, decision "Process has to earn its place".) A family's
+    declared parameter set Θ is the finite pool of instances the game
+    actually poses (about ten per skill, §4 of UNDERSTANDING.md), drawn
+    once and stored. Every per-template property the build needs
+    (evidence, results, responses, chart sizes) is computed over that
+    pool, which is enumerated in full, so nothing below arises. The text
+    that follows applied to the whole support of the draw and is kept
+    for reference only:
+    ~~Certify the whole declared parameter set.~~ Sampled seeds prove
     nothing about Θ. Enumerate a finite Θ; for an infinite Θ give finitely
     many cells covering Θ with a bidirectional replay correspondence per
     cell (§6 items 1–4). No total algorithm exists, so an incomplete search

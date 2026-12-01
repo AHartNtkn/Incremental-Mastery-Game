@@ -1,6 +1,6 @@
 {
  "subject": "grade4",
- "about": "Procedure P's order of work for grade 4 (CLAUDE.md 'Order of work for a subject'; note 15 §7.16; note 66). Each stage's outputs are written only by its commands, run from this folder by procedure/pipeline.py. This file is in the kernel (procedure/kernel.json): changing what a stage reads or writes is blessed like a check.",
+ "about": "Stages run in order by `python3 procedure/pipeline.py run <name> <stage>|all`. 'outputs' documents what a stage writes; rerun a stage when what it reads changed (git shows that).",
  "stages": [
   {
    "id": "sample",
@@ -21,18 +21,6 @@
      "tools/split_anchor.py"
     ]
    ],
-   "inputs": [
-    "domain/items.csv",
-    "domain/sources.csv",
-    "domain/extend.json",
-    "productions.py",
-    "tools/build.py",
-    "tools/catalog.py",
-    "tools/teacher.py",
-    "tools/mapping.py",
-    "tools/split_anchor.py",
-    "/procedure/construct.py"
-   ],
    "outputs": [
     "domain/families.json",
     "domain/families.md",
@@ -43,7 +31,6 @@
   },
   {
    "id": "check",
-   "gate": true,
    "governs": "procedure/check.py: steps 1-4 must pass before step 5",
    "run": [
     [
@@ -51,15 +38,6 @@
      "../../../procedure/check.py",
      "../../grade4"
     ]
-   ],
-   "inputs": [
-    "domain/*",
-    "bank/*.json",
-    "split.json",
-    "anchors.json",
-    "productions.py",
-    "/procedure/check.py",
-    "/procedure/construct.py"
    ],
    "outputs": []
   },
@@ -72,80 +50,8 @@
      "tools/translate.py"
     ]
    ],
-   "inputs": [
-    "bank/*.json",
-    "productions.py",
-    "tools/translate.py",
-    "tools/chart.py",
-    "tools/bindings.py",
-    "/procedure/construct.py"
-   ],
    "outputs": [
     "translation_types.json"
-   ]
-  },
-  {
-   "id": "certify",
-   "governs": "note 15 §7.18 rule 12 (parameter certificates); content/grade4/TRANSLATE.md",
-   "run": [
-    [
-     "python3",
-     "tools/certify.py"
-    ],
-    [
-     "python3",
-     "tools/prove.py"
-    ]
-   ],
-   "inputs": [
-    "bank/*.json",
-    "domain/items.csv",
-    "productions.py",
-    "tools/catalog.py",
-    "tools/certify.py",
-    "tools/chart.py",
-    "tools/prove.py",
-    "tools/teacher.py",
-    "tools/translate.py",
-    "/content/grade4/proofs/*.md",
-    "/procedure/resume.py",
-    "tools/bindings.py",
-    "/procedure/construct.py"
-   ],
-   "outputs": [
-    "certificates/*.json",
-    "traces/certificates/*.json"
-   ]
-  },
-  {
-   "id": "rank",
-   "governs": "note 78 rule 4 (ranking evidence over the responses in R_T); content/grade4/TRANSLATE.md §4",
-   "run": [
-    [
-     "python3",
-     "tools/rank.py"
-    ]
-   ],
-   "inputs": [
-    "certificates/*.json",
-    "bank/*.json",
-    "domain/items.csv",
-    "productions.py",
-    "tools/catalog.py",
-    "tools/certify.py",
-    "tools/chart.py",
-    "tools/prove.py",
-    "tools/teacher.py",
-    "tools/translate.py",
-    "tools/rank.py",
-    "/content/grade4/proofs/rank/*.md",
-    "/procedure/resume.py",
-    "tools/bindings.py",
-    "/procedure/construct.py"
-   ],
-   "outputs": [
-    "ranks/*.json",
-    "traces/ranks/*.json"
    ]
   },
   {
@@ -157,28 +63,14 @@
      "tools/record.py"
     ]
    ],
-   "inputs": [
-    "certificates/*.json",
-    "ranks/*.json",
-    "bank/*.json",
-    "domain/items.csv",
-    "productions.py",
-    "tools/translate.py",
-    "tools/record.py",
-    "tools/catalog.py",
-    "tools/chart.py",
-    "/procedure/check.py",
-    "/procedure/construct.py",
-    "tools/bindings.py"
-   ],
    "outputs": [
     "translation.json",
     "bounds.json"
-   ]
+   ],
+   "note": "Reads the certificates/ and ranks/ files already committed. The certify and rank stages (exhaustive certificates over the whole draw support) are withdrawn by decision 2026-12-01 \"Process has to earn its place\"; their replacement is a small posed pool per family with per-template properties computed over it."
   },
   {
    "id": "check-translate",
-   "gate": true,
    "governs": "procedure/check.py --stage translate: must pass before step 5 (interfaces)",
    "run": [
     [
@@ -188,17 +80,6 @@
      "--stage",
      "translate"
     ]
-   ],
-   "inputs": [
-    "domain/*",
-    "bank/*.json",
-    "split.json",
-    "anchors.json",
-    "translation.json",
-    "certificates/*.json",
-    "productions.py",
-    "/procedure/check.py",
-    "/procedure/construct.py"
    ],
    "outputs": []
   },
@@ -212,19 +93,6 @@
     ]
    ],
    "note": "Stored worked solutions of each kept family's other instances: seeds 1-90 of the family's draw and every parameter the record lists, read by the item compiler for givens(seed), givensAt(θ) and answersOf(seed).",
-   "inputs": [
-    "translation.json",
-    "productions.py",
-    "tools/catalog.py",
-    "tools/teacher.py",
-    "tools/certify.py",
-    "tools/instances.py",
-    "tools/record.py",
-    "tools/translate.py",
-    "tools/bindings.py",
-    "tools/chart.py",
-    "/procedure/construct.py"
-   ],
    "outputs": [
     "instances/*.json",
     "instance_commits.json"
@@ -246,22 +114,6 @@
     ]
    ],
    "note": "Every bank problem compiled by compileItem; refuses, writing nothing, if any does not compile. The kit (interfaces/src/kits/grade4/) is a chosen input written by the grade 4 thread.",
-   "inputs": [
-    "bank/*.json",
-    "instances/*.json",
-    "instance_commits.json",
-    "translation.json",
-    "domain/families.json",
-    "productions.py",
-    "tools/translate.py",
-    "tools/bindings.py",
-    "bounds.json",
-    "/interfaces/src/kits/grade4/**/*",
-    "/interfaces/scripts/compile_items.ts",
-    "/interfaces/scripts/index_source.ts",
-    "/interfaces/src/engine/*.ts",
-    "/procedure/construct.py"
-   ],
    "outputs": [
     "/interfaces/src/grade4/items.json",
     "/interfaces/src/grade4/instances.json",
@@ -284,21 +136,6 @@
     ]
    ],
    "note": "Item gates P, G1-G5, G8-G14, G16 on the compiled items; routes.json is what the dag stage reads. G6, G7 and G15 read the DAG and run after it.",
-   "inputs": [
-    "bank/*.json",
-    "translation.json",
-    "productions.py",
-    "/interfaces/scripts/check_bindings.ts",
-    "tools/translate.py",
-    "tools/bindings.py",
-    "/interfaces/src/grade4/items.json",
-    "/interfaces/src/grade4/index.ts",
-    "/interfaces/src/kits/grade4/**/*",
-    "/interfaces/scripts/run_gates.ts",
-    "/interfaces/src/engine/*.ts",
-    "/procedure/check.py",
-    "/procedure/construct.py"
-   ],
    "outputs": [
     "gates/report.md",
     "gates/routes.json"
@@ -315,11 +152,6 @@
     ]
    ],
    "note": "durations.json (box per feature and speed, note 44 item 3) is a chosen input the grade 4 thread declares from a source; until it exists this stage refuses.",
-   "inputs": [
-    "durations.json",
-    "/interfaces/src/grade4/items.json",
-    "/procedure/durations.py"
-   ],
    "outputs": [
     "durations.out.json"
    ]
@@ -334,52 +166,9 @@
      "../../grade4"
     ]
    ],
-   "inputs": [
-    "/interfaces/src/grade4/items.json",
-    "gates/routes.json",
-    "fresh-start.json",
-    "translation.json",
-    "split.json",
-    "productions.py",
-    "durations.out.json",
-    "/procedure/dag.py",
-    "/procedure/durations.py",
-    "/procedure/construct.py",
-    "/procedure/guard.py"
-   ],
    "outputs": [
     "/content/grade4/dag.json"
    ]
-  }
- ],
- "reviews": [
-  {
-   "id": "trace-review",
-   "of": [
-    "trace"
-   ],
-   "governs": "note 15 §7.16 rule 2; brainstorm 08 §5 (reviewer brief)",
-   "question": "Would a careful teacher accept this as showing every step a learner takes?"
-  },
-  {
-   "id": "translation-review",
-   "of": [
-    "types",
-    "certify",
-    "record"
-   ],
-   "governs": "note 15 §7.18; brainstorm 08 §5",
-   "question": "Does each family's record make its sampled problems into \"the hands-on item the game poses\" (note 15 §7.18), preserving the givens, the requested result and the checked methods (rule 1), with every step committed by evidence-selected templates (rules 7-11), a layout of the givens (rule 10) and a certified parameter range (rule 12)?"
-  },
-  {
-   "id": "item-review",
-   "of": [
-    "interfaces",
-    "gates"
-   ],
-   "look": true,
-   "governs": "note 15 §7.16 rules 4-6, §7.18; decision 'Reviews of what a player handles look at it rendered'",
-   "question": "Seen rendered, does each compiled item pose its family's problem as a hands-on task in which the player commits every step of a stored method (note 15 §7.16 rules 4-6, §7.18 rule 1)?"
   }
  ]
 }

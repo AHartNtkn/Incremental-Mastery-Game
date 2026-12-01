@@ -1,5 +1,7 @@
 # 93. How a long stage runs: kept units and no tree lock
 
+> **Withdrawn 2026-12-01** by decision "Process has to earn its place" (docs/decisions.md). The process this note designs or tunes is removed; kept as history only. Do not apply it or continue its rounds.
+
 **Status:** research (Claude, 2026-11-30); rule, decided by derivation (research-asks.md A4, second exit), so no ask is sent. Settles decision C6 of [note 92](92-coordination-research-program-resolution.md). Implementation is handed to the pipeline tool's builder (`procedure/owners.json`, the status quo of note 92 C4). Governs: `procedure/pipeline.py run` and every unit-by-unit stage tool.
 
 > **Amended by [note 115](115-staleness-without-byte-checks-resolution.md)** (decision 2026-12-01 "No byte-for-byte checks"). The ledger no longer records hashes of inputs and outputs, and `verify.py --full` is removed: a stage is current while git reports no change to its inputs since the run's commit by what affects results (note 115 R4), and a unit is kept by the same test (R3). The kept-units design stands.

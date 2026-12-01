@@ -1,6 +1,6 @@
 {
  "subject": "euclid-book1",
- "about": "Procedure P's order of work for Book I (CLAUDE.md 'Order of work for a subject'; note 15 §7.16; note 66). Each stage's outputs are written only by its commands, run from this folder by procedure/pipeline.py. This file is in the kernel (procedure/kernel.json).",
+ "about": "Stages run in order by `python3 procedure/pipeline.py run <name> <stage>|all`. 'outputs' documents what a stage writes; rerun a stage when what it reads changed (git shows that).",
  "stages": [
   {
    "id": "sample",
@@ -16,14 +16,6 @@
      "python3",
      "tools/solve.py"
     ]
-   ],
-   "inputs": [
-    "domain/families.json",
-    "tools/bank_params.json",
-    "productions.py",
-    "tools/solve.py",
-    "tools/trace.py",
-    "tools/menus.py"
    ],
    "outputs": [
     "bank/*.json",
@@ -44,19 +36,10 @@
      "python3",
      "tools/anchors.py"
     ]
-   ],
-   "inputs": [
-    "bank/*.json",
-    "!bank/anchor.*.json",
-    "productions.py",
-    "tools/anchors.py",
-    "tools/trace.py",
-    "/procedure/construct.py"
    ]
   },
   {
    "id": "check",
-   "gate": true,
    "governs": "procedure/check.py: steps 1-4 must pass before step 5",
    "run": [
     [
@@ -64,18 +47,6 @@
      "../../../procedure/check.py",
      "../../euclid-book1"
     ]
-   ],
-   "inputs": [
-    "domain/families.json",
-    "domain/items.csv",
-    "domain/sources.csv",
-    "bank/*.json",
-    "split.json",
-    "anchors.json",
-    "productions.py",
-    "/procedure/check.py",
-    "/procedure/construct.py",
-    "anchor_families.json"
    ],
    "outputs": []
   },
@@ -88,17 +59,6 @@
      "python3",
      "tools/translate.py"
     ]
-   ],
-   "inputs": [
-    "domain/families.json",
-    "domain/faces.json",
-    "anchor_families.json",
-    "bank/*.json",
-    "productions.py",
-    "tools/trace.py",
-    "tools/menus.py",
-    "tools/translate.py",
-    "/procedure/construct.py"
    ],
    "outputs": [
     "translation_types.json"
@@ -113,15 +73,6 @@
      "tools/sweep.py"
     ]
    ],
-   "inputs": [
-    "domain/families.json",
-    "productions.py",
-    "tools/solve.py",
-    "tools/trace.py",
-    "tools/menus.py",
-    "tools/sweep.py",
-    "/procedure/check.py"
-   ],
    "outputs": [
     "sweep.json"
    ]
@@ -135,19 +86,6 @@
      "python3",
      "tools/record.py"
     ]
-   ],
-   "inputs": [
-    "translation_types.json",
-    "domain/families.json",
-    "domain/items.csv",
-    "anchor_families.json",
-    "bank/*.json",
-    "productions.py",
-    "tools/trace.py",
-    "tools/menus.py",
-    "tools/translate.py",
-    "tools/record.py",
-    "/procedure/construct.py"
    ],
    "outputs": [
     "translation.json"
@@ -168,16 +106,6 @@
    "outputs": [
     "/content/euclid-book1/dag.json"
    ]
-  }
- ],
- "reviews": [
-  {
-   "id": "trace-review",
-   "of": [
-    "trace"
-   ],
-   "governs": "note 15 §7.16 rule 2; brainstorm 08 §5 (reviewer brief)",
-   "question": "Would a careful teacher accept this as showing every step a learner takes?"
   }
  ]
 }

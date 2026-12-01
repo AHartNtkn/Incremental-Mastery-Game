@@ -1,5 +1,7 @@
 # 108. A cap on workflow notes, and splitting decisions.md (audit items)
 
+> **Withdrawn 2026-12-01** by decision "Process has to earn its place" (docs/decisions.md). The process this note designs or tunes is removed; kept as history only. Do not apply it or continue its rounds.
+
 **Status:** research (Claude, 2026-11-30); passed round 2 (reviews 3 and 4); reviews 1 and 2 applied. D3 (cap workflow notes until a subject ships) ties with the status quo at the operating point, so W1 stands and no cap is added. D4 (split decisions.md) has no measured defect, so W1 opens no change. Governs: docs/workflow-correction.md W1; docs/decisions.md's layout; procedure/decide.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-30. Claude's research. Procedure only. Anthony's audit of
