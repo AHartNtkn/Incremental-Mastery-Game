@@ -459,15 +459,13 @@ class Watch:
         return isinstance(src, str) and path in (os.path.abspath(src),
                                                  os.path.abspath(loc.get("bytecode_path") or src))
 
-    def finder_listing(self):
-        """True only when this listing is a FileFinder filling its cache inside a resolution that the
-        _find_spec wrapper records (and holds re-resolves): every frame between is importlib's."""
+    def finder_fill(self):
+        """True only when this listing is a FileFinder filling its cache for the find_spec the watch wraps,
+        which records, for the name it searches, the kind of every candidate path it could load (§4)."""
         f = sys._getframe(2)
-        if f.f_code.co_name != "_fill_cache":
-            return False
-        while f is not None and f.f_code.co_filename.startswith("<frozen importlib"):
-            f = f.f_back
-        return f is not None and f.f_code is self.find_spec_code
+        return (f.f_code.co_name == "_fill_cache" and f.f_back is not None
+                and f.f_back.f_code.co_name == "find_spec" and f.f_back.f_back is not None
+                and f.f_back.f_back.f_code is self.ff_code)
 
     def audit(self, event, args):
         if not self.on or getattr(self.tls, "busy", False):
@@ -485,7 +483,7 @@ class Watch:
                 p = args[0] if args else None
                 if isinstance(p, int):
                     self.put("x", event + " by descriptor")
-                elif not self.finder_listing():
+                elif not self.finder_fill():
                     self.put("l", os.path.abspath(os.fsdecode(p) if p is not None else "."))
             elif event in ("subprocess.Popen", "os.posix_spawn", "os.exec", "os.spawn", "os.system",
                            "os.startfile", "socket.connect", "socket.bind", "socket.getaddrinfo", "ctypes.dlopen"):
@@ -509,6 +507,8 @@ class Watch:
         # multiprocessing's spawn and forkserver start their processes here with no audit event; such a
         # process is not watched, so the unit is not kept (pipeline review 28 F3)
         import _posixsubprocess
+        import stat as S
+        real_stat, real_lstat = os.stat, os.lstat
         real_fork_exec = _posixsubprocess.fork_exec
 
         def fork_exec(*a, **k):
@@ -516,21 +516,69 @@ class Watch:
             return real_fork_exec(*a, **k)
 
         _posixsubprocess.fork_exec = fork_exec
-        # every resolution of a module name, by an import statement, importlib.import_module or
-        # importlib.util.find_spec, passes through _bootstrap._find_spec (looked up by name at each call)
-        import _frozen_importlib as B
-        real_find_spec = B._find_spec
+        # the import system's own reads of the file system, which no audit event reports: every stat a
+        # finder or loader makes passes through _bootstrap_external._path_stat (looked up by name at each
+        # call), and every listing a FileFinder makes is an os.listdir audit event (note 114 round 6). A
+        # name resolved by any route (import, import_module, util.find_spec, a finder called directly)
+        # leaves in the trace the listing of each folder it searched and the kind of each path it tried.
+        import _frozen_importlib_external as BE
+        real_path_stat = BE._path_stat
+        prefix = os.path.abspath(sys.pycache_prefix) if sys.pycache_prefix else None
 
-        def find_spec(name, path, target=None):
+        def path_stat(path):
+            if not watch.on or getattr(watch.tls, "busy", False):
+                return real_path_stat(path)
+            p = os.path.abspath(os.fsdecode(path) if path else os.getcwd())
+            own = prefix is not None and (p == prefix or p.startswith(prefix + os.sep))   # this unit's own,
+            # fresh bytecode cache (compute makes a new one for each unit): what it holds is compiled from code
+            try:
+                r = real_path_stat(path)
+            except OSError:
+                if not own:
+                    watch.see(p, {}, "missing")
+                raise
+            if not own:
+                watch.see(p, {}, "dir" if S.S_ISDIR(r.st_mode) else "file" if S.S_ISREG(r.st_mode) else "other")
+            return r
+
+        BE._path_stat = path_stat
+        # and the resolution itself, which holds re-resolves: every path-based lookup reaches
+        # PathFinder.find_spec through sys.meta_path, looked up on the class at each call
+        real_pf = BE.PathFinder.find_spec
+
+        def pf_find_spec(cls, fullname, path=None, target=None):
             if watch.on and not getattr(watch.tls, "busy", False):
-                watch.put("i", name, [os.path.abspath(x) for x in (sys.path if path is None else path)
-                                      if isinstance(x, str)])
-            return real_find_spec(name, path, target)
+                watch.put("i", fullname, [os.path.abspath(x) for x in (sys.path if path is None else path)
+                                          if isinstance(x, str)])
+            return real_pf(fullname, path, target)
 
-        self.find_spec_code = find_spec.__code__
-        B._find_spec = find_spec
-        real_stat, real_lstat = os.stat, os.lstat
-        import stat as S
+        BE.PathFinder.find_spec = classmethod(pf_find_spec)
+        # a folder's search: FileFinder.find_spec answers from its cache of the folder's names, so its
+        # result is a function of which of the name's candidates (the name as a package folder, the name
+        # with each loader suffix) are in the folder, and of the paths it then stats (_path_stat above).
+        # Each candidate is recorded with its kind as the search saw it (missing when not in the cache),
+        # whoever called the finder; the cache's listing itself is then not a read of its own
+        real_ff = BE.FileFinder.find_spec
+
+        def ff_find_spec(self_, fullname, target=None):
+            spec = real_ff(self_, fullname, target)
+            if watch.on and not getattr(watch.tls, "busy", False):
+                tail = fullname.rpartition(".")[2]
+                base = os.path.abspath(self_.path or os.getcwd())
+                names = getattr(self_, "_path_cache", set())
+                for n in [tail] + [tail + suffix for suffix, _ in self_._loaders]:
+                    k = "missing"
+                    if n in names:
+                        try:
+                            m = real_stat(os.path.join(base, n)).st_mode
+                            k = "dir" if S.S_ISDIR(m) else "file" if S.S_ISREG(m) else "other"
+                        except OSError:
+                            pass
+                    watch.see(os.path.join(base, n), {}, k)
+            return spec
+
+        self.ff_code = ff_find_spec.__code__
+        BE.FileFinder.find_spec = ff_find_spec
 
         def stat_(path, *a, **k):
             if not watch.on or getattr(watch.tls, "busy", False) or not isinstance(path, (str, bytes, os.PathLike)):
@@ -567,6 +615,10 @@ class Watch:
             return it(self_)
 
         E.__getitem__, E.__iter__ = getitem, iter_
+        # a finder's cache filled before the watch would hide its listing: every finder lists again at its
+        # next search, under the watch (invalidating reads nothing itself, so it runs before the watch)
+        import importlib
+        importlib.invalidate_caches()
         self.on = True
 
     def stop(self):

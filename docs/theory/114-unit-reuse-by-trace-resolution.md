@@ -1,6 +1,6 @@
 # 114. Keeping a unit's result while what it used is unchanged
 
-**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 4 failed (theory reviews 1 to 8, pipeline reviews 28 to 31), fixed in round 5, which removes the carve-outs instead of patching them; awaiting review round 5. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; every file of code outside the repository, the standard library included, by content; the interpreter's binary; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 5 failed (theory reviews 1 to 10, pipeline reviews 28 to 32), fixed in round 6; round 5 removed the carve-outs, and round 6 records module searches at the file system rather than at an entry point; awaiting review round 6. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; every file of code outside the repository, the standard library included, by content; the interpreter's binary; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-12-01. Claude's research. Procedure only. From Anthony's question
 of 2026-12-01 03:21 UTC: "Was the full five-hour recheck actually
@@ -162,10 +162,20 @@ The **trace** of a run records the following:
   - each environment variable read and its value;
   - each import with the file it resolved to along its search path. An
     import resolved outside the repository is also kept by its file's
-    content, since an extension module runs no Python code. Every
-    resolution is recorded, by an import statement,
-    `importlib.import_module` or `importlib.util.find_spec`, since all
-    of them pass through importlib's `_find_spec`.
+    content, since an extension module runs no Python code. These are
+    the lookups that reach `PathFinder.find_spec`.
+  - the search itself, at the file system, whatever route asked for
+    it (an import statement, `importlib.import_module`,
+    `importlib.util.find_spec`, or a finder called directly). A folder
+    is searched by `FileFinder.find_spec`, which answers from its
+    cache of the folder's names. Its answer is a function of which of
+    the name's candidates are in the folder (the name as a package
+    folder, the name with each loader suffix) and of the paths it then
+    stats. Each candidate is recorded with the kind the search saw
+    (missing when not in the cache), and every stat a finder or loader
+    makes is recorded with its kind. So a module that comes to shadow
+    another changes a recorded kind ("not in `first/`" becomes "a file
+    in `first/`").
 - *the rest*:
   - the Python version, and the interpreter's own files by content (the
     executable and the shared `libpython` it loads, which hold the
@@ -229,7 +239,8 @@ has the same effect.
 
 Code that never started in the old run is never started in the new
 one: starting it would need a first step that differs, and there is
-none. The import system's choice of file is a read in T. Each forked
+none. The import system's choice of file is a function of the
+candidate kinds and stats its searches saw, which are reads in T. Each forked
 process starts from an equal state, and the induction applies to it. ∎
 
 **Corollary.** A change that touches nothing in a unit's trace keeps
@@ -288,11 +299,20 @@ each unit through `procedure/resume.py`.
       by a source loader's `get_code`, called by its `exec_module`, and
       the file is that `get_code`'s source or its bytecode. Every other
       read is a data read;
-    - audit hooks also report listings, except a `FileFinder` filling
-      its cache inside a resolution the watch records (only importlib
-      frames between them), process starts and sockets;
-    - a wrapper of importlib's `_find_spec` reports every resolution
-      with its search path;
+    - audit hooks also report listings, process starts and sockets. A
+      listing is left out only when it is a `FileFinder` filling its
+      cache directly for the wrapped `find_spec` below, which records
+      instead what the search used from it;
+    - wrappers of the import system's own file-system calls, which no
+      audit event reports: `_bootstrap_external._path_stat` (every
+      stat a finder or loader makes, with the kind found, except in the
+      unit's own fresh bytecode cache), `FileFinder.find_spec` (each
+      candidate's kind, as above) and `PathFinder.find_spec` (the
+      lookup and its search path, which holds re-resolves). Each is
+      looked up by name or on its class at every call, so no earlier
+      binding bypasses it. Every finder's cache is invalidated as the
+      watch starts, so a folder listed before the watch is searched
+      again under it;
     - wrappers report `os.stat` and `os.lstat` with the kind found,
       `os.environ` reads, and `_posixsubprocess.fork_exec`, which
       multiprocessing's spawn and forkserver use.
@@ -338,13 +358,15 @@ each unit through `procedure/resume.py`.
   or an extension module links (`libc`, `libm`, `libssl`, …), which the
   dynamic linker loads with no audit event. The interpreter's own files
   and every Python and extension module file are hashed.
-- **The cost of hashing everything.** About 80 files outside the
-  repository per unit on grade 4 (30 KB of trace). A hash is reused
+- **The cost of hashing everything.** About 90 files outside the
+  repository per unit on grade 4 (54 KB of trace with the searches'
+  candidate kinds). A hash is reused
   within one process while the file's device, inode, size, mtime and
   ctime are those it had, and only when its ctime was more than two
   seconds old when hashed, so a write in the same clock tick cannot
-  reuse it. `turn_degrees`: computed in 1.0 s, kept in 0.36 s for the
-  first check of a process, records identical to round 4's.
+  reuse it. `turn_degrees`: computed in 1.1 s, kept in 0.42 s for the
+  first check of a process, records identical to round 4's. A comment
+  added to `catalog.py` keeps it.
 - **Reads the hooks do not see (H2).** These include:
   - a C extension that reads a file without Python's `open`;
   - `getenv` called from C;
@@ -423,6 +445,9 @@ each unit through `procedure/resume.py`.
     recompute;
   - a standard-library module and the interpreter are in the trace by
     content, and a different content recomputes;
+  - a module that comes to shadow one `importlib.util.find_spec` found,
+    or that appears in a folder a finder was asked about directly,
+    recomputes;
   - a unit that starts a process, or a spawn pool, is never kept;
   - a recomputed unit with the same result leaves its record's bytes;
   - a raising unit fails the run.
@@ -500,3 +525,22 @@ carve-outs rather than adding another. The trace exempts nothing by
 location. The one read it leaves out is defined by what the
 interpreter does with it: compile and execute it as a module. Each
 finding has a test that fails on round 4's helper and passes now.
+
+## 11. Round 5
+
+Round 5 failed on theory reviews 9 and 10 and pipeline review 32, all on
+one hole:
+
+| Finding | Closed by |
+|---|---|
+| `importlib.util.find_spec` holds its own binding of `_find_spec`, so its resolutions were not recorded, and a cache filled earlier hid the folder's listing | review 9 B1, review 10 I1, pipeline review 32: searches are recorded at the file system (§3, §4). Each folder search records the kind of every candidate it could load, and every finder stat is recorded. Every finder's cache is invalidated as the watch starts. Probe R5-1 recomputes, and so does a test with the finder called directly. The candidate kinds alone close the probe, with the recorded lookups switched off |
+| §3 named entry points that do not all pass through `_find_spec` | review 10: §3 now names the file-system record and what reaches `PathFinder.find_spec` |
+
+Recording whole folder listings was the other way to put the evidence
+at the file system. It is sound too, but any new file in a searched
+folder would then recompute every unit, the tool's own outputs
+included when they sit beside it. A folder search uses only its
+candidates' presence, so recording those is the exact read. The I1 test
+fails on round 5's helper. The direct-finder test passes on both
+helpers, since round 5 traced that listing too, and stays as a
+regression test.

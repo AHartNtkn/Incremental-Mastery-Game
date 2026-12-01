@@ -845,6 +845,43 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(self.computed(), ["0", "1", "2"])
         self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["x"], 2)
 
+    def test_a_module_found_by_util_find_spec_that_is_now_shadowed_recomputes(self):
+        """note 114 review 10 I1: importlib.util.find_spec holds its own binding of _find_spec. The watch
+        records the search at the file system: each folder a finder lists and each path it tries."""
+        self.traced()
+        (self.base / "first").mkdir()
+        (self.base / "tools" / "extra.py").write_text("V = 1\n")
+        self.edit("tools/make.py", "sys.path.insert(0, '../../../procedure')\n",
+                  "sys.path.insert(0, '../../../procedure')\nsys.path.insert(0, 'first')\n")
+        self.edit("tools/make.py", "'k': os.environ.get('TOY_K')}",
+                  "'k': os.environ.get('TOY_K'), "
+                  "'x': os.path.basename(os.path.dirname(__import__('importlib.util').util.find_spec('extra').origin))}")
+        self.run_traced()
+        self.computed()
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+        (self.base / "first" / "extra.py").write_text("V = 2\n")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["x"], "first")
+
+    def test_a_folder_searched_by_a_finder_called_directly_is_part_of_the_unit(self):
+        """note 114 round 6: a finder asked directly (pkgutil.get_importer) bypasses every import entry
+        point; its search records each candidate's kind, so a module appearing in that folder recomputes."""
+        self.traced()
+        (self.base / "first").mkdir()
+        self.edit("tools/make.py", "'k': os.environ.get('TOY_K')}",
+                  "'k': os.environ.get('TOY_K'), "
+                  "'x': __import__('pkgutil').get_importer('first').find_spec('extra') is not None}")
+        self.run_traced()
+        self.computed()
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+        (self.base / "first" / "extra.py").write_text("V = 2\n")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.assertTrue(json.loads((self.base / "out" / "0.json").read_text())["x"])
+
     def test_a_trace_written_by_another_version_of_the_helper_is_not_held(self):
         """note 114 round 4: a watcher that changed may record more than the one that wrote the trace."""
         self.traced()

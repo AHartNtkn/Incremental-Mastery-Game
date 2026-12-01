@@ -4215,3 +4215,22 @@ Four rounds each found a new carve-out hole. Removing the carve-outs closes the 
 **Governs:** procedure/resume.py
 
 **Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-12-01. Note 114 round 6: module searches recorded at the file system
+
+**Who:** Claude (research, note 114), on theory reviews 9 and 10 and pipeline review 32
+
+**What.** Note 114 round 6 records module searches at the file system instead of at an import entry point:
+- `FileFinder.find_spec`, the search of one folder, is wrapped. For the name it searches, it records the kind of every candidate the name could load: the name as a package folder, and the name with each loader suffix. The kind is the one the search saw, or missing when the name is not in its cache. This holds whoever called it: an import statement, `importlib.import_module`, `importlib.util.find_spec`, or a finder called directly.
+- `_bootstrap_external._path_stat` is wrapped, so every stat a finder or loader makes is recorded with its kind. The one exception is the unit's own fresh bytecode cache.
+- `PathFinder.find_spec` records the lookup and its search path, which `holds` re-resolves. It replaces the `_find_spec` wrapper.
+- Every finder's cache is invalidated as the watch starts.
+- A FileFinder's cache-filling listing is left out only when made for the wrapped `find_spec`, which records what the search used from it.
+
+**Why.** Round 5 failed on theory reviews 9 and 10 and pipeline review 32. `importlib.util.find_spec` holds its own binding of `_find_spec`, so wrapping that name missed it, and a finder cache filled earlier hid the folder's listing. Patching one more entry point would leave the next binding open, so the record moves to the layer every route reaches.
+
+The alternative was whole listings of searched folders. That is also sound, but a search uses only its candidates' presence, and whole listings would recompute every unit whenever any file appeared in a searched folder. The candidate kinds alone close probe R5-1 even with the lookup records switched off.
+
+**Governs:** procedure/resume.py
+
+**Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`
