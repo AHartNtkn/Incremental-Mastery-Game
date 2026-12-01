@@ -124,19 +124,25 @@ export function referenceRun(path: ReferencePath, k: number, bonus: Record<strin
   if (path.returns.length <= 1) throw new Refusal("the reference path needs its returns through t_c + δ₋");
   const order = [...path.buildings].sort((a, b) => a.at - b.at);
   const mons = [...path.monuments].sort((a, b) => a.opens - b.opens);
-  const level = new Map<string, number>();
   const prices: number[] = [], times: number[] = [];
   const monumentBought: Record<string, number> = {};
   const monumentAt: Record<string, { price: number; level: number; F: number }> = {};
   const returns: RunReturn[] = [];
   let coins = 0, finish = Infinity;
-  // The weights change only when a level is bought, so they are kept until then (the same values, computed once).
-  let held: number[] | undefined;
-  const weights = () => (held ??= order.filter((b) => (level.get(b.id) ?? 0) > 0).map((b) => Math.pow(k, (level.get(b.id) ?? 0) - 1)));
+  // The town by level: waiting[l] holds the built buildings at level l in building order (the order the purchase
+  // rule below breaks ties by), count[l] how many buildings are at level l. A purchase takes the first building
+  // of a level, so each queue stays in building order. The production weight Σ k^(ℓ−1) is summed by level.
+  const waiting: number[][] = Array.from({ length: lmax + 1 }, () => []);
+  const levelOf = new Array<number>(order.length).fill(0);
+  const head = new Array<number>(lmax + 1).fill(0);
+  const count = new Array<number>(lmax + 1).fill(0);
+  const weightOf = Array.from({ length: lmax + 1 }, (_, l) => (l > 0 ? Math.pow(k, l - 1) : 0));
+  let next = 0, top = 0, W = 0;
   for (let j = 0; j < path.returns.length; j++) {
     const t = timeOf(j), mbar = path.returns[j].mbar;
+    while (next < order.length && order[next].at <= j) { waiting[0].push(next++); count[0]++; }
     const open = () => path.puzzles.filter((p) => ("monument" in p ? monumentBought[p.monument] !== undefined : p.opens <= j));
-    const base = () => COIN_BASE_PRODUCTION * mbar * weights().reduce((a, w) => a + w, 0);
+    const base = () => COIN_BASE_PRODUCTION * mbar * W;
     const income = () => base() * open().reduce((f, p) => f + (bonus[p.id] ?? 0), 1);
     for (const m of mons) if (m.opens <= j && monumentAt[m.id] === undefined) {
       const x = base(), y = income();
@@ -149,24 +155,29 @@ export function referenceRun(path: ReferencePath, k: number, bonus: Record<strin
         monumentBought[saving.id] = t;
         continue;
       }
-      const built = order.filter((b) => b.at <= j && (level.get(b.id) ?? 0) < lmax);
-      let best: { id: string; l: number; p: number } | undefined;
-      let due: number | undefined; // d·Y before this purchase: the same for every building, so computed once
-      for (const b of built) {
-        const l = (level.get(b.id) ?? 0) + 1;
+      // The cheapest next level among built buildings below ℓ_max, the lower level on a tie, the earlier building
+      // within a level. A new level's price d·Y before this purchase is the same for every building.
+      let best: { l: number; p: number } | undefined;
+      let due: number | undefined;
+      for (let l = 1; l <= lmax; l++) {
+        if (head[l - 1] >= waiting[l - 1].length) continue;
         const p = l <= prices.length ? prices[l - 1] : (due ??= d * income());
-        if (!best || p < best.p || (p === best.p && l < best.l)) best = { id: b.id, l, p };
+        if (!best || p < best.p) best = { l, p };
       }
       if (!best || coins < best.p || (saving && best.p > 0)) break;
       if (best.l > prices.length) { prices.push(best.p); times.push(t); }
       coins -= best.p;
-      level.set(best.id, best.l);
-      held = undefined;
+      const i = waiting[best.l - 1][head[best.l - 1]++];
+      waiting[best.l].push(i);
+      levelOf[i] = best.l;
+      count[best.l - 1]--; count[best.l]++;
+      top = Math.max(top, best.l);
+      W = 0;
+      for (let l = 1; l <= lmax; l++) W += count[l] * weightOf[l];
     }
-    if (finish === Infinity && order.every((b) => b.at <= j && level.get(b.id) === lmax)) finish = t;
-    const w = weights(), total = w.reduce((a, x) => a + x, 0);
+    if (finish === Infinity && count[lmax] === order.length) finish = t;
     const y = income();
-    returns.push({ t, income: y, base: base(), puzzles: open().length, coins, shareMax: total > 0 ? Math.max(...w) / total : 0, levels: order.map((b) => level.get(b.id) ?? 0) });
+    returns.push({ t, income: y, base: base(), puzzles: open().length, coins, shareMax: W > 0 ? weightOf[top] / W : 0, levels: levelOf.slice() });
     coins += y * COIN_RETURN_DAYS;
   }
   for (const m of mons) if (!(monumentBought[m.id] <= completion(path))) throw new Refusal(`the reference would buy monument ${m.id} after completion (Rule M refuses it)`);
