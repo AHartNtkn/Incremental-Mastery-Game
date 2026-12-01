@@ -75,13 +75,13 @@ const groupOf = (r: Rec, x: Inst): Rec["problem"][] | undefined => {
   const all = INSTANCES[r.problem.family]?.seeds ?? [];
   const k = all.findIndex((y) => y.problem.id === x.problem.id);
   if (k < 0) return undefined;
-  // the n - 1 next instances whose givens differ from those already taken (one problem is not posed twice)
-  const out: Rec["problem"][] = [], seen = new Set<string>();
-  for (let i = 0; i < all.length && out.length < n; i++) {
+  // the instances from this one on whose givens differ, repeated in turn up to n (compile_items.ts)
+  const distinct: Rec["problem"][] = [], seen = new Set<string>();
+  for (let i = 0; i < all.length; i++) {
     const p = all[(k + i) % all.length].problem, key = JSON.stringify(p.givens);
-    if (!seen.has(key)) { seen.add(key); out.push(p); }
+    if (!seen.has(key)) { seen.add(key); distinct.push(p); }
   }
-  return out.length < n ? undefined : out;
+  return distinct.length < 2 ? undefined : Array.from({ length: n }, (_, i) => distinct[i % distinct.length]);
 };
 // a family's stored instance, compiled when first posed and run against the one CATALOG like any item
 const POSED: Record<string, Item<CState>> = {};

@@ -296,10 +296,14 @@ once both subjects' items have gone through the stages.
 An item whose guess rate (the product of a/m along its script) is over
 MAX_GUESS is posed as n of its family's problems side by side, n the
 fewest with g^n ≤ MAX_GUESS (`together` in `engine/compile.ts`, chosen in
-`scripts/compile_items.ts`). The members are the bank problem and the next
-instances of the family whose givens differ, so no problem appears twice;
-each member keeps its own steps and traces, renamed with a `~k` suffix.
-A chart family is not grouped (its layout places one problem). A family
-whose stored instances are all one problem cannot be grouped and stays
-over the bound until its draw varies; so does a family with no stored
-instances (the anchor items until their `step:` families get instances).
+`scripts/compile_items.ts`). The members are the family's distinct problems, the bank problem first;
+where there are fewer than n (a decision whose whole input is a sign or a
+flag) they repeat in turn, since each is still a response a guess must get
+right, as in a row of drills. A family with one distinct problem is not
+grouped. A chart family is grouped only where its chart places none of the
+members' steps (an anchor's one step), since a chart lays out one problem.
+Each member keeps its own steps and traces, renamed with a `~k` suffix.
+
+The renderer draws a template only where one of the item's moves can use
+it along the worked solution: the one catalog holds every item's base
+steps, and drawing the rest put a keyboard on items that type nothing.

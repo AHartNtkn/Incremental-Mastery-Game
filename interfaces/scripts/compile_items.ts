@@ -246,22 +246,28 @@ for (const q of bank) {
   const writtenIn = written[q.id] ? (at: { trace: number; id: string }) => written[q.id][at.trace]?.includes(at.id) ?? false : undefined;
   try { c = compileItem(q, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place, writtenIn, ...portOpts(q) }); } catch (e) { refusals.push((e as Error).message); continue; }
   // an item a random guess solves too often (G14) is posed as n of its family's problems side by side,
-  // n the fewest that bring the guess rate to MAX_GUESS (engine/compile.ts together); a chart family keeps
-  // one problem (its layout places one problem's steps)
+  // n the fewest that bring the guess rate to MAX_GUESS (engine/compile.ts together). The members are the
+  // family's distinct problems, the bank problem first; where the family has fewer distinct problems than
+  // n (a decision whose whole input is a sign or a flag), they repeat in turn: each is still a response a
+  // guess must get right, as a row of drills is. A family with one distinct problem is not grouped (one
+  // problem posed n times is not a drill). A chart family is grouped only where its chart places none of
+  // the members' steps (an anchor's one step): a chart lays out one problem.
   let members: BankProblem[] | undefined;
   {
     const g = guessOf(c.catalog, c.item);
     const inst = instancesOf(q.family);
-    if (g > MAX_GUESS && !chartFamilies.has(q.family) && inst?.seeds.length) {
+    const blank = (id: string) => (places[id] ?? []).every((x) => !Object.keys(x).length) && (written[id] ?? []).every((x) => !x.length);
+    if (g > MAX_GUESS && inst?.seeds.length) {
       const n = Math.ceil(Math.log(MAX_GUESS) / Math.log(g));
-      // distinct problems only: two side by side with the same givens pose one problem twice
       const seen = new Set([JSON.stringify(q.givens)]);
-      const pool = inst.seeds.map((x) => ({ id: seedId(q.family, x.seed), family: q.family, givens: x.givens, traces: x.traces }) as BankProblem)
-        .filter((p) => { const k = JSON.stringify(p.givens); return seen.has(k) ? false : (seen.add(k), true); });
-      if (pool.length >= n - 1) {
-        members = [q, ...pool.slice(0, n - 1)];
+      const distinct = [q, ...inst.seeds.map((x) => ({ id: seedId(q.family, x.seed), family: q.family, givens: x.givens, traces: x.traces }) as BankProblem)
+        .filter((p) => { const k = JSON.stringify(p.givens); return seen.has(k) ? false : (seen.add(k), true); })];
+      const chart = chartFamilies.has(q.family);
+      if (distinct.length >= 2 && (!chart || distinct.every((p) => blank(p.id)))) {
+        members = Array.from({ length: n }, (_, i) => distinct[i % distinct.length]);
         const T = together(members, kit);
-        try { c = compileItem(T.problem, tr, T.kit, { prompt, base: new Set(base), roles: sig.roles, ...portOpts(T.problem) }); }
+        const none = chart ? { place: () => undefined, writtenIn: () => false } : {};
+        try { c = compileItem(T.problem, tr, T.kit, { prompt, base: new Set(base), roles: sig.roles, ...none, ...portOpts(T.problem) }); }
         catch (e) { refusals.push(`${q.id} posed ${n} together: ${(e as Error).message}`); continue; }
       }
     }
