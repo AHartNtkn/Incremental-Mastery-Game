@@ -13,7 +13,7 @@ Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-27.md): ['procedure/pipeline.py', 'procedure/resume.py', 'procedure/tests/test_pipeline.py'].
+- `pipeline`: built; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/pipeline-review-28.md).
 - `ask-builder`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/ask-builder-review-5.md): ['procedure/ask.py', 'procedure/tests/test_ask.py'].
 - `theory-notes`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/theory-notes-review-2.md): ['procedure/tests/test_note.py'].
 - `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
@@ -25,7 +25,7 @@ Tools (procedure/owners.json):
 - `session`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/session-review-1.md).
 - `gates`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-3.md).
 - `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-review-3.md).
-- `durations`: missing; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/durations-review-5.md): ['procedure/durations.py', 'procedure/tests/test_durations.py'].
+- `durations`: missing; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `reference-path`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
