@@ -188,6 +188,13 @@ export interface Item<S> {
   /** The sampled family this item realizes, and its instance at a parameter θ (G16). */
   family?: string;
   givensAt?(theta: Record<string, string | number>): S;
+  /** The item posed on a seed's stored instance of its family: its own givens, budget, script and
+   *  grade, from that instance's stored, step-checked traces (the subject's instances stage). Seed 0 is
+   *  the item itself. The session poses the item at its seed (G4's fresh seeds; the game's draws). */
+  at?(seed: number): Item<S>;
+  /** The item posed on the stored instance at a recorded parameter θ (G16); undefined where the
+   *  family's draw has no instance at θ, so there is nothing to replay. */
+  atTheta?(theta: Record<string, string | number>): Item<S> | undefined;
   /** The declared bound on refused commits in a lesson or guided session of this item (note 44
    *  item 4; theory/68): the session ends the item at the N-th refusal. Undefined while N is not
    *  declared (theory/68 §4), in which case nothing bounds refusals. */

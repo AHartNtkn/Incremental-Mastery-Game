@@ -615,3 +615,23 @@ export function mergeCatalogs(parts: Record<string, Catalog<CState>>): Catalog<C
   const audit = (before: CState, after: CState) => parts[after.item]?.audit?.(before, after) ?? [];
   return new Catalog<CState>(merged.filter((m) => m.role === "base"), merged.filter((m) => m.role !== "base"), audit);
 }
+
+/** A compiled item posed on its family's stored instances (Item.at, Item.atTheta, Item.answersOf).
+ *  Each instance is a problem of its own, with stored, step-checked traces written by the subject's
+ *  instances stage, compiled by compileItem like the bank problem: `seeds[k]` gives seed k's instance
+ *  (seed 0 is the bank problem itself), `thetas` the instance at each recorded parameter, or none where
+ *  the family's draw has no instance there. Seeds past the stored ones wrap round them. The right
+ *  decisions of a recognition item are its recognize steps' responses on the posed instance's script,
+ *  so a pattern remembered from one instance does not pass another (G4). */
+export function posedFamily(item: Item<CState>, seeds: (() => Item<CState>)[], thetas: { theta: Record<string, string | number>; item?: () => Item<CState> }[], recognize: Set<string>): Item<CState> {
+  const key = (t: Record<string, string | number>) => JSON.stringify(Object.keys(t).sort().map((k) => [k, t[k]]));
+  const byTheta = new Map(thetas.map((t) => [key(t.theta), t.item]));
+  const at = (seed: number): Item<CState> => (seed === 0 || !seeds.length ? self : seeds[(seed - 1) % seeds.length]());
+  const self: Item<CState> = {
+    ...item,
+    at,
+    atTheta: (t) => byTheta.get(key(t))?.(),
+    answersOf: (seed) => at(seed).script.filter((st) => recognize.has(st.move.kind)).map((st) => `${st.move.kind}: ${String(st.move.args[1])}`).join("; "),
+  };
+  return self;
+}

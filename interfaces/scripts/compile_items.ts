@@ -16,6 +16,10 @@
 //                                         problem, prompt, base, the translation rows it uses, and per
 //                                         method the compiled steps with their mode, template and
 //                                         counts; read by the gates and the dag and durations stages;
+//   interfaces/src/<subject>/instances.json  each compiled family's stored instances (procedure/instances,
+//                                         the subject's instances stage): per seed and per recorded θ
+//                                         the instance's problem, each compiled here so that a refusal
+//                                         is found at the stage, and posed at load (Item.at, atTheta);
 //   interfaces/src/<subject>/index.ts     the game's module: ITEMS and CATALOGS, made by compileItem at
 //                                         load from items.json and the kit (no item is written by hand).
 //
@@ -40,6 +44,9 @@ const [subject, ...flags] = process.argv.slice(2);
 const flag = (name: string) => { const i = flags.indexOf(`--${name}`); return i < 0 ? undefined : resolve(flags[i + 1] ?? ""); };
 const onlyFamily = flags.includes("--family") ? flags[flags.indexOf("--family") + 1] : undefined;
 const outFile = flag("out");
+// a family's stored instances, from the subject's instances stage (procedure/instances/<family>.json);
+// --instances <dir> reads them from elsewhere (a preview of that stage's output)
+const INST = flag("instances") ?? "";
 if (!subject || (onlyFamily === undefined) !== (outFile === undefined)) {
   console.error("usage: compile_items.ts <subject> [--family <id> --out <items.json>]"); process.exit(2);
 }
@@ -67,6 +74,11 @@ const base = sig.base;
 const kit: TemplateKit = (await import(pathToFileURL(KIT).href)).KIT;
 if (!kit?.responses || !kit.givenCarrier || !kit.productCarrier) refuse(`${KIT.slice(ROOT.length + 1)} exports no KIT with responses(), givenCarrier() and productCarrier() (§7.18 rules 7-10)`);
 
+type InstanceFile = { family: string; seeds: { seed: number; givens: Record<string, unknown>; traces: BankProblem["traces"] }[]; thetas: ({ theta: Record<string, string | number>; givens: Record<string, unknown>; traces: BankProblem["traces"] } | { theta: Record<string, string | number>; instances: 0 })[] };
+const instDir = INST || join(PROC, "instances");
+const instancesOf = (f: string): InstanceFile | undefined => { const p = join(instDir, `${f}.json`); return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : undefined; };
+// each instance is a problem of its own: the family's id and the seed or the θ's index
+const seedId = (f: string, k: number) => `${f}@${k}`, thetaId = (f: string, i: number) => `${f}@θ${i}`;
 const bank: BankProblem[] = readdirSync(join(PROC, "bank")).filter((n) => n.endsWith(".json")).sort()
   .map((n) => JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")) as BankProblem).filter((q) => !onlyFamily || q.family === onlyFamily);
 if (onlyFamily && !bank.length) refuse(`no bank problem of family ${onlyFamily}`);
@@ -84,6 +96,12 @@ if (chartFamilies.size) {
   if (!existsSync(join(PROC, "tools", "chart.py"))) refuse(`families ${[...chartFamilies].join(", ")} are laid out on a chart, but procedure/tools/chart.py (place_of) is missing (theory/79 §1)`);
   const keysOf = (f: string) => ((tr.families?.[f] as { keys?: string } | undefined)?.keys ?? "trace");
   const traces = Object.fromEntries(bank.filter((q) => chartFamilies.has(q.family)).map((q) => [q.id, { keys: keysOf(q.family), ts: q.traces.map((t) => t.steps) }]));
+  // the families' stored instances are placed by the same function
+  for (const f of new Set(bank.map((q) => q.family).filter((f) => chartFamilies.has(f)))) {
+    const inst = instancesOf(f);
+    for (const x of inst?.seeds ?? []) traces[seedId(f, x.seed)] = { keys: keysOf(f), ts: x.traces.map((t) => t.steps) };
+    for (const [i, x] of (inst?.thetas ?? []).entries()) if ("traces" in x) traces[thetaId(f, i)] = { keys: keysOf(f), ts: x.traces.map((t) => t.steps) };
+  }
   const got = JSON.parse(execFileSync("python3", ["-c",
     "import json,sys; sys.path.insert(0, sys.argv[1]); from chart import place_of, SPLIT; d = json.load(sys.stdin); " +
     "print(json.dumps({q: {'places': [{k: list(v) for k, v in p.items()} for p in place_of(x['ts'], x['keys'])], " +
@@ -94,6 +112,34 @@ if (chartFamilies.size) {
 
 const refusals: string[] = [];
 const items: Record<string, unknown> = {};
+// per family: its stored instances, each compiled once here (a refusal is a finding about the instance's
+// stored trace or the record, as for a bank problem) and stored for the module to pose at load
+type InstRec = { problem: BankProblem; base: string[]; roles: Record<string, Role>; types: Record<string, unknown>; places?: Record<string, [number, string, number]>[]; written?: string[][] };
+const instances: Record<string, { seeds: InstRec[]; thetas: { theta: Record<string, string | number>; instance?: InstRec }[]; budget_max: number }> = {};
+const compileInstances = (q: BankProblem, prompt: string): number | undefined => {
+  const f = q.family;
+  if (instances[f]) return instances[f].budget_max;
+  const inst = instancesOf(f);
+  if (!inst) return undefined;
+  let max = 0;
+  const one = (id: string, givens: Record<string, unknown>, traces: BankProblem["traces"]): InstRec | undefined => {
+    const problem: BankProblem = { id, family: f, givens, traces };
+    const place = places[id] ? (at: { trace: number; id: string }) => places[id][at.trace]?.[at.id] : undefined;
+    const writtenIn = written[id] ? (at: { trace: number; id: string }) => written[id][at.trace]?.includes(at.id) ?? false : undefined;
+    let c;
+    try { c = compileItem(problem, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place, writtenIn }); }
+    catch (e) { refusals.push(`instance ${id} of ${q.id}: ${(e as Error).message}`); return undefined; }
+    max = Math.max(max, c.item.budget);
+    // what the module needs to compile it again at load: the rows of the record its steps use
+    const rules = [...new Set(c.methods.flatMap((m) => m.steps.map((s) => s.rule)))].sort();
+    return { problem, base: base.filter((b) => rules.includes(b)), roles: Object.fromEntries(rules.filter((r) => sig.roles[r]).map((r) => [r, sig.roles[r]])),
+      types: Object.fromEntries(rules.map((r) => [r, tr.types[r]])), ...(places[id] ? { places: places[id], written: written[id] } : {}) };
+  };
+  const seeds = inst.seeds.map((x) => one(seedId(f, x.seed), x.givens, x.traces)).filter((x): x is InstRec => !!x);
+  const thetas = inst.thetas.map((x, i) => ({ theta: x.theta, ...("traces" in x ? { instance: one(thetaId(f, i), x.givens, x.traces) } : {}) }));
+  instances[f] = { seeds, thetas, budget_max: max };
+  return max;
+};
 // a family the record refuses (no feasible joint build, §7.18 rule 11; the resolution of problem 38's
 // "reportable obstruction") is not built: its problems are listed with the record's reason, not compiled
 const notBuilt: { problem: string; family: string; reason: string }[] = [];
@@ -110,6 +156,7 @@ for (const q of bank) {
   const place = places[q.id] ? (at: { trace: number; id: string }) => places[q.id][at.trace]?.[at.id] : undefined;
   const writtenIn = written[q.id] ? (at: { trace: number; id: string }) => written[q.id][at.trace]?.includes(at.id) ?? false : undefined;
   try { c = compileItem(q, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place, writtenIn }); } catch (e) { refusals.push((e as Error).message); continue; }
+  const instanceMax = compileInstances(q, prompt);
   const rules = [...new Set(c.methods.flatMap((m) => m.steps.map((s) => s.rule)))].sort();
   const lang = (sp: string, rule: string) => {
     const spec = c.catalog.spec(rule);
@@ -129,6 +176,9 @@ for (const q of bank) {
     roles: Object.fromEntries(rules.filter((r) => sig.roles[r]).map((r) => [r, sig.roles[r]])),
     types: Object.fromEntries(rules.map((r) => [r, tr.types[r]])),
     budget: c.item.budget,
+    // the largest budget over the family's stored instances, where it has them (each instance's budget
+    // is its own methods' length; the item posed at a seed runs that one)
+    ...(instanceMax !== undefined ? { budget_max: Math.max(c.item.budget, instanceMax) } : {}),
     goal_leaves: c.item.goalLeaves,
     // what the session enforces (interfaces/src/engine/session.ts), per mode where it differs: no commit
     // is offered once the accepted commits reach the budget, in the modes where rule 3 has landed
@@ -193,6 +243,7 @@ mkdirSync(outFile ? join(outFile, "..") : OUT, { recursive: true });
 // one item per line: compact, and a change to one item is a one-line diff
 writeFileSync(outFile ?? join(OUT, "items.json"), `{"schema": "compiled-items/1", "subject": ${JSON.stringify(subject)}, "instrument": ${JSON.stringify(instrument)}, "refused": ${JSON.stringify(notBuilt)}, "items": {\n${Object.entries(items).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}}\n`);
 if (outFile) { console.log(`compile_items ${subject}: ${Object.keys(items).length} items of ${onlyFamily} compiled into ${outFile}${notBuilt.length ? `; ${notBuilt.length} not built, refused by the record` : ""}`); process.exit(0); }
+writeFileSync(join(OUT, "instances.json"), `{\n${Object.entries(instances).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}\n`);
 writeFileSync(join(OUT, "index.ts"), indexSource(subject));
 
 console.log(`compile_items ${subject}: ${Object.keys(items).length} items compiled into interfaces/src/${subject}/${notBuilt.length ? `; ${notBuilt.length} problems not built, their families refused by the record: ${[...new Set(notBuilt.map((r) => r.family))].join(", ")}` : ""}`);

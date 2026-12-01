@@ -294,11 +294,14 @@ export function g16Support<S>(cat: Catalog<S>, item: Item<S>, tr: Translation | 
   const sup = tr?.families?.[item.family]?.support;
   const thetas = sup?.thetas ?? sup?.cells?.map((c) => c.representative);
   if (!thetas?.length) return ok(G, [`family ${item.family}: no recorded parameters or cell representatives to replay`], item.id);
-  if (!item.givensAt) return ok(G, ["the item cannot be instantiated at a parameter (Item.givensAt)"], item.id);
+  if (!item.atTheta && !item.givensAt) return ok(G, ["the item cannot be instantiated at a parameter (Item.atTheta, Item.givensAt)"], item.id);
   const sig = (e: Enumeration) => [...new Set(e.routes.map((r) => [...new Set(r.units)].sort().join(" ")))].sort().join(" | ");
   const canon = enumerateRoutes(cat, item, { stateLimit: opts.stateLimit });
   for (const th of thetas) {
-    const at: Item<S> = { ...item, givens: () => item.givensAt!(th) };
+    // the stored instance at θ, posed whole (its own budget and grade); a θ at which the family's draw
+    // has no instance has nothing to replay
+    const at: Item<S> | undefined = item.atTheta ? item.atTheta(th) : { ...item, givens: () => item.givensAt!(th) };
+    if (!at) continue;
     const label = JSON.stringify(th);
     let e: Enumeration;
     try { e = enumerateRoutes(cat, at, { stateLimit: opts.stateLimit }); } catch (x) { f.push(`θ=${label}: ${(x as Error).message}`); continue; }

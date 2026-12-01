@@ -23,6 +23,7 @@ if (data.schema !== "compiled-items/1" || !data.subject || !data.items) { consol
 const DIR = join(HERE, "src", "__preview__");
 mkdirSync(DIR, { recursive: true });
 copyFileSync(file, join(DIR, "items.json"));
+writeFileSync(join(DIR, "instances.json"), "{}\n"); // a preview poses the bank problems only
 writeFileSync(join(DIR, "index.ts"), indexSource(data.subject));
 mkdirSync(out, { recursive: true });
 

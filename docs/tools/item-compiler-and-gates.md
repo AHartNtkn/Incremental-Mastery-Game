@@ -56,6 +56,10 @@ measured on the same run, see the stage report):
   so a copied worked example passes the scored item (G4), and no other
   parameter can be replayed (G16). Instances need their own stored,
   step-checked traces, which only the subject's trace builder can write.
+  Since 2026-12-01 the compiler poses each item on the family's stored
+  instances (the subject's instances stage; decision "Compiled items are
+  posed on their family's stored instances"): `Item.at(seed)`,
+  `atTheta(θ)` and `answersOf(seed)`, each instance compiled at the stage.
 - **G14 on fields.** A field's language (10^7 strings) cannot be listed
   as offers. Fixed in §5 by a declared language size.
 - **The play tree for the guess rate** grows as 435^k. Fixed in §5 by

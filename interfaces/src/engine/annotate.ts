@@ -3,7 +3,8 @@
 import type { Catalog } from "./session";
 import type { Item, ScriptStep } from "./types";
 
-export const scriptOf = <S,>(item: Item<S>, seed = 0): ScriptStep[] => (seed && item.scriptFor ? item.scriptFor(seed) : item.script);
+// an item posed on its family's stored instances (Item.at) solves each seed's instance by its own script
+export const scriptOf = <S,>(item: Item<S>, seed = 0): ScriptStep[] => (seed && item.at ? item.at(seed).script : seed && item.scriptFor ? item.scriptFor(seed) : item.script);
 
 export function annotated<S>(catalog: Catalog<S>, item: Item<S>, seed = 0): ScriptStep[] {
   return scriptOf(item, seed).map((st) => {

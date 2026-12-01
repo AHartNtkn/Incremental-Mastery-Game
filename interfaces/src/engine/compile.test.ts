@@ -2,7 +2,7 @@
 // exactly the orders the traces allow, its modes and templates are the record's, and compilation
 // refuses inputs that cannot give a conforming item.
 import { describe, expect, it } from "vitest";
-import { compileItem, linearExtensions, mergeCatalogs, type TemplateKit } from "./compile";
+import { compileItem, linearExtensions, mergeCatalogs, posedFamily, type TemplateKit } from "./compile";
 import { flattenings, g10Conformance, matchRoute } from "./conformance";
 import { enumerateRoutes } from "./enumerate";
 import { g11Presentation } from "./gates";
@@ -44,6 +44,37 @@ const kit: TemplateKit = {
 const opts = { prompt: "Add 27 and 45.", base: new Set<string>() };
 
 describe("compiled items (note 56 §4)", () => {
+  it("poses an item on its family's stored instances: own givens, budget, script and grade; answers per seed; θ (Item.at, atTheta)", () => {
+    // 38 + 26, another instance of the family, with its own stored traces
+    const other: BankProblem = { id: "add2@1", family: "add2", givens: { a: [3, 8], b: [2, 6] }, traces: [
+      { method: "columns", steps: [
+        { id: "s1", rule: "add.ones", inputs: ["given:a#1", "given:b#1"], result: 14, reason: "add the ones: 8 and 6" },
+        { id: "s2", rule: "add.decide_carry", kind: "decision", inputs: ["step:s1"], result: "carry", options: ["carry", "no carry"], feature: "the ones make 10 or more", reason: "14 is 10 or more" },
+        { id: "s3", rule: "add.tens_carry", inputs: ["given:a#0", "given:b#0", "step:s2"], result: 6, reason: "3 and 2 tens and the carried ten" },
+        { id: "s4", rule: "write.two", inputs: ["step:s3", "step:s1"], result: 64, reason: "6 tens and the 4 left in the ones" },
+      ] },
+    ] };
+    const base = compileItem(problem, tr, kit, opts), inst = compileItem(other, tr, kit, opts);
+    const cat = mergeCatalogs({ q1: base.catalog, "add2@1": inst.catalog });
+    const fam = posedFamily(base.item, [() => inst.item], [{ theta: { a: 2, b: 2 }, item: () => inst.item }, { theta: { a: 9, b: 9 } }], new Set(["add.decide_carry"]));
+    expect(fam.at!(0)).toBe(fam);
+    const t = new Session(cat, fam, "test", () => 0, 1);
+    expect(t.item.id).toBe("add2@1");
+    expect(t.item.budget).toBe(4);
+    for (const st of t.item.script) expect(t.commit(st.move).verdict.ok).toBe(true);
+    expect(t.submit().ok).toBe(true);
+    // the bank problem's worked example does not solve the instance
+    const c = new Session(cat, fam, "test", () => 0, 1);
+    let copied = true;
+    try { for (const st of base.item.script) c.commit(st.move); copied = c.submit().ok; } catch { copied = false; }
+    expect(copied).toBe(false);
+    // seeds past the stored ones wrap round them
+    expect(fam.at!(2).id).toBe("add2@1");
+    expect(fam.answersOf!(1)).toBe('add.decide_carry: "carry"');
+    expect(fam.atTheta!({ b: 2, a: 2 })!.id).toBe("add2@1");
+    expect(fam.atTheta!({ a: 9, b: 9 })).toBeUndefined();
+  });
+
   const { catalog, item, methods } = compileItem(problem, tr, kit, opts);
 
   it("admits exactly the orders the traces allow", () => {

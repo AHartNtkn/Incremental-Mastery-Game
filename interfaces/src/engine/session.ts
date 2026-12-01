@@ -96,14 +96,20 @@ export class Session<S> {
   /** Whether a kept commit or an undo was made since the last failed submission (theory/110 rule 6). */
   private actSinceFail = true;
 
+  /** The item as posed: at the session's seed's instance where the item has them (Item.at). */
+  readonly item: Item<S>;
+
   constructor(
     readonly catalog: Catalog<S>,
-    readonly item: Item<S>,
+    item: Item<S>,
     readonly mode: Mode,
     readonly clock: () => number = () => Date.now(),
     seed = 0,
     guideDelayMs = 4000,
   ) {
+    // the item posed on the seed's stored instance, where its family has them (Item.at)
+    this.item = seed && item.at ? item.at(seed) : item;
+    item = this.item;
     // every lesson and guided session is bounded at each commit site (theory/68 §5; note 44 item 4):
     // an item that cannot name the site a move tries cannot be run there
     // an item's budget is finite (theory/110 rule 4; note 44 item 4)

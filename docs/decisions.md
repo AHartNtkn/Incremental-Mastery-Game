@@ -4133,3 +4133,22 @@ Note 68 §4 item 1's two halves are struck with a pointer to 110 4d. The decisio
 **Governs:** content/grade4/procedure/pipeline.json (stage instances); content/grade4/procedure/tools/instances.py
 
 **Licenses:** `content/grade4/procedure/pipeline.json`
+
+## 2026-12-01. Compiled items are posed on their family's stored instances
+
+**Who:** Claude (thread: Build the item compiler and gates stages), on the grade 4 gates run of 2026-12-01 and the grade 4 thread's instances stage
+
+**What.** A compiled item is posed on its family's stored instances. The interfaces stage (compile_items.ts) reads `procedure/instances/<family>.json`, the subject's instances stage (decision of the grade 4 thread declaring it). Each seed's and each recorded θ's instance is a problem of its own, with stored, step-checked traces. The stage compiles each one with compileItem, so a refusal is a finding about that instance or the record, and the stage writes nothing. It writes them to `interfaces/src/<subject>/instances.json` (declared as the grade 4 interfaces stage's output, with index_source.ts as its input), and each item record gains `budget_max`, the largest budget over the family's instances.
+
+The module (index_source.ts) compiles an instance when it is first posed, and runs it against the one CATALOG, which dispatches on the state's item. `posedFamily` (compile.ts) gives the item:
+- `at(seed)`: seed 0 is the bank problem; seeds past the stored ones wrap round them;
+- `atTheta(θ)`: undefined where the draw has no instance at θ;
+- `answersOf(seed)`: its recognize steps' responses on that instance's script.
+
+The Session poses the item at its seed (Item.at), with that instance's givens, budget, script and grade. `scriptOf` reads the posed script. G16 replays `atTheta(θ)` whole and skips a θ with no instance. A preview writes an empty instances.json.
+
+**Why.** G4's copy and recognition tests and G16 failed on every compiled item (250 and 287 of 287, gates report 2026-12-01). A compiled item posed one stored problem, so every seed was that problem and no θ could be replayed. docs/tools/item-compiler-and-gates.md §8 records that instances need their own stored, step-checked traces, which only the subject's trace builder writes (note 56 §4: items are compiled from the traces, never written). G4 replays fresh instances (brainstorm 08 §4; P §7.9 item 9), and G16 replays the recorded parameter support (§7.18 rule 12). Each instance's budget is its own methods' length (note 110 3d), so the session runs the posed one. What it cannot enforce: the merged catalog checks that a move kind's static fields agree only across the bank items, not across instances compiled at load; and the game's bundle carries every instance.
+
+**Governs:** interfaces/scripts/compile_items.ts; interfaces/src/engine/compile.ts (posedFamily); Session; G4; G16; items.json budget_max
+
+**Licenses:** `content/grade4/procedure/pipeline.json`, `interfaces/scripts/compile_items.ts`, `interfaces/scripts/index_source.ts`, `interfaces/scripts/preview.ts`, `interfaces/src/engine/compile.ts`, `interfaces/src/engine/session.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/annotate.ts`, `interfaces/src/engine/presentation.ts`, `interfaces/src/engine/compile.test.ts`
