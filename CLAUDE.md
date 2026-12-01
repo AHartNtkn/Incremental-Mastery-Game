@@ -32,6 +32,23 @@ and fixed by looking at the content; a missing lesson is never found.
 Prefer making the right thing easy (a script that produces the artefact)
 over making the wrong thing hard (a check that refuses).
 
+**A new procedure** (a check, gate, review, required record or rule about
+how work is done) is not added unless it has all four:
+
+1. a failure that actually happened here, not one that could happen;
+2. a reason why fixing that failure's cause directly, or a tool that makes
+   the right thing easy, would not serve better;
+3. an argument that it would have caught that failure, at a cost per use
+   well below the failure's cost;
+4. a trial with a stated removal test written beside it (for example:
+   removed if it catches no real problem in its first 20 uses).
+
+The default is not to add it. The reason: a procedure's cost is certain
+and paid on every use, while its benefit is a guess until a real failure
+shows it. A hypothetical failure can justify any amount of process, so
+it justifies none. A trial with a removal test keeps a procedure that
+turned out useless from staying just because nobody went back to check.
+
 ## The binding rules
 
 These come from [`docs/decisions.md`](docs/decisions.md) (2026-11-25
