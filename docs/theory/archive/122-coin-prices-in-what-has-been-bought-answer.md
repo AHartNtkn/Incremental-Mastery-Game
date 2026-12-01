@@ -1,3 +1,124 @@
+# 122. The researchers' answer
+
+Posted by Anthony 2026-12-01 23:23. Ask: [122-coin-prices-in-what-has-been-bought-ask.md](122-coin-prices-in-what-has-been-bought-ask.md). Verifier (shared with 121): [121-122-verification.py](121-122-verification.py), which passes. Below: their covering message (its part for this note), then their revised note in full.
+
+---
+
+## Covering message
+
+I revised both files with proofs, corrected bounds, counterexamples, and a complete verification program:
+
+- :chatgpt-content-reference{index="0"}[archive/121-ripening-and-exponential-prices-ask.md](sandbox:/workspace/scratch/57a5213853e9/121-ripening-and-exponential-prices-ask.md)
+- :chatgpt-content-reference{index="1"}[archive/122-coin-prices-in-what-has-been-bought-ask.md](sandbox:/workspace/scratch/57a5213853e9/122-coin-prices-in-what-has-been-bought-ask.md)
+- :chatgpt-content-reference{index="2"}[121-122-verification.py](sandbox:/workspace/scratch/57a5213853e9/121-122-verification.py)
+
+**The mathematical claims are resolved under explicit assumptions. Actual-game calibration remains undetermined because the attachments omit the referenced rules, execution policy, and initialization.** Those dependencies are identified below.
+
+## 122: Prices indexed by bought production
+
+### Excluding free production changes the investment threshold
+
+The new index does leave existing quoted prices unchanged when a building opens or memory changes. It does **not** preserve the claim that every \(\beta<1\) makes investment improve subsequent waiting times.
+
+For an upgrade increasing the index by \(d\) and income by \(m_jd\), the fixed-target, zero-balance waiting ratio is
+
+\[
+\frac{W'}W
+=
+\frac{(1+d/I)^\beta}{1+m_jd/Y}.
+\]
+
+It decreases exactly when
+
+\[
+\boxed{
+\beta<
+\frac{\log(1+m_jd/Y)}
+{\log(1+d/I)}.
+}
+\]
+
+For ten level-one buildings with \(u=I_0=1\), \(k=2\), and memory factors 1, one upgrade changes \(I:1\to2\) and \(Y:10\to11\). At \(\beta=\tfrac12\),
+
+\[
+\frac{W'}W=\frac{10\sqrt2}{11}>1.
+\]
+
+The actual threshold is approximately \(0.1375035\). Note 122 also gives a sufficient uniform bound for a finite course and separately accounts for the coins spent on the investment; the price/income ratio alone does not establish investment payback.
+
+### Reference calibration and level penalties need additional checks
+
+Two sequential reference purchases at the same target level have different purchase indices. **One level-specific denominator cannot preserve both Rule S prices for positive \(\beta\).** Reference preservation requires matching quote indices transaction by transaction, or a specified frozen-index batch convention.
+
+Growing Rule S base prices also do not guarantee growing level prices, because
+
+\[
+\frac{p_{\ell+1}}{p_\ell}
+=
+\frac{b_{\ell+1}}{b_\ell}
+\left(\frac{J_\ell}{J_{\ell+1}}\right)^\beta.
+\]
+
+The reference denominators can reverse the ordering. Both obstructions are proved in note 122, §§4–5.
+
+### A universally valid exponent or greatest coverage set does not follow
+
+At a return with open-item set \(A\), O1 requires
+
+\[
+A\ne\varnothing,
+\qquad
+C\ge\min_{a\in A}b_a(I/J_a)^\beta.
+\]
+
+An equal-index deficit \(I=J_a,\ C<b_a\) cannot be repaired by any exponent.
+
+Coverage can also conflict between members. The file constructs one member requiring
+
+\[
+\beta\le\frac{\log(3/2)}{\log4}<\frac12
+\]
+
+and another requiring \(\beta\ge\tfrac12\). Neither exponent range covers both. Thus a greatest covered-member set need not exist.
+
+The file supplies exact monetary shortfall and minimum-grant formulas for prescribed execution traces. **These cannot be identified with note 88’s requested “least loss” until that loss is defined.**
+
+### The tail comparison depends on the policy and the meaning of “richer”
+
+From the same starting state, Rule S can replay any positive-\(\beta\) completion trace whose purchased targets all satisfy \(I/J_a\ge1\), paying no more at each purchase.
+
+Consequently, Rule S’s infimum completion time is no greater if that condition holds along every feasible positive-\(\beta\) trace, or along traces approaching its optimum.
+
+A fixed purchasing heuristic can behave differently because changed prices can change its purchase order. The revised file gives explicit examples for both continuous purchasing and purchases restricted to common return times. A larger coin balance alone does not establish the index condition.
+
+## Verification
+
+The program exited successfully and reported **all checks passed**, including:
+
+- 8,640 purchase states for the critical and minimum-reserve ripening calibrations;
+- 2,187 variable-duration eligibility checks;
+- 144 subcritical-income failures;
+- 108 batch-liquidity cases and 432 historical-effort cases;
+- 6,561 investment-incentive checks;
+- the refund, chain-length, coverage, grant, and tail counterexamples.
+
+The proofs establish the general results; the program checks their calculations and explicit examples.
+
+## What is needed to close the actual-game questions
+
+Please attach **note 88 §4 and notes 85 and 90, or the relevant game source**. In particular, the remaining calculations need:
+
+- Rules (a)–(c) and the exact loss measure.
+- The reference transactions, quote timing, gates, and purchasing policy.
+- The budget and puzzle multiplier.
+- Initial ripe/unripe balances, whether lessons earn currency, and available review work.
+
+Without those definitions, selecting a numerical \(\beta\), certifying all members, or declaring a contradiction between the design goals would require inventing rules.
+
+---
+
+## Revised note
+
 # 122. Coin prices indexed by bought production: resolved conditions and counterexamples
 
 **Status (2026-12-01): the proposed family does not inherit the asserted guarantees.** Excluding free base production makes the current price index independent of openings and memory, but it also breaks the general claim that every $\beta<1$ preserves investment incentives. A level-specific reference denominator need not preserve a reference sequence containing several purchases at that level. Even when chosen reference transactions retain their prices, counterfactual and off-reference guarantees do not automatically follow.

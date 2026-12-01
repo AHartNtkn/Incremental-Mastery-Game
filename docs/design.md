@@ -748,27 +748,28 @@ authority)
    cannot buy them all, and whether a building's harvest is collected with
    its review or separately. This is note 11 Q1 on his model, and the same
    question for inspiration as item 3 is for coins.
-   The curve is settled (Part R, "Topic prices"; [note 118's answer](theory/archive/118-exponential-prices-on-the-study-clock-answer.md)).
-   Two things it does not cover remain: (a) its proofs take credit as
-   spendable when credited, while A3 ripens credit over about a day, so a
-   player earning only the lesson floor would wait up to a ripening window
-   for each next topic; (b) whether the game's planner can keep the credit
-   bound per purchase epoch alongside the reviews note 46's objective asks
-   for (the answer's last section: it needs notes 46 and 75).
-   [Ask 121](theory/121-ripening-and-exponential-prices-ask.md) works both:
-   with ripening, R1 at eligibility and single-slot R2 cannot both hold, a
-   floor player chains about 1 + log_q ρ lessons per window under any R2,
-   and the credit cap is needed only for single-slot R2, which is stronger
-   than his "no longer all affordable" and conflicts with A3 and his 20:47
-   stance on caps; the frontier is asked.
+   The curve's form is settled (Part R, "Topic prices"; answers to
+   [118](theory/archive/118-exponential-prices-on-the-study-clock-answer.md) and
+   [121](theory/archive/121-ripening-and-exponential-prices-answer.md)):
+   P_i = P₁q^(i−1). Day-long ripening does not cap lessons: with a starting
+   reserve X = (q + 1 − f)P₁ and income per credited minute
+   s ≥ P₁(q − f)/(m·L₋·min(d₋/w, 1)) (L₋ and d₋ the least credited and real
+   lesson durations, w the ripening window, f the freed share), every chain
+   of passed lessons can buy each newly ready topic (121 answer eq. 13). No
+   credit cap is needed (121 answer §6). Open: q itself. The effort needed
+   to buy k ready topics at once grows without bound in q, so no finite q
+   maximises it and another objective is needed (121 answer §8).
 3. **Coin prices as a function of upgrades bought.** Does a price rule in
    the count of upgrades the player has bought, town-wide and per building,
    meet A8's completion, leave-one-out and incentive rules, and does Rule S
    already meet his pricing words?
-   [Ask 122](theory/122-coin-prices-in-what-has-been-bought-ask.md): note
-   82's index of bought production, with openings excluded, on Rule S's
-   per-level base, p_i(ℓ) = δ₋Y_ref(t_ℓ)(Î/Î_ref(t_ℓ))^β; β = 0 is Rule S;
-   β is asked.
+   [Answer 122](theory/archive/122-coin-prices-in-what-has-been-bought-answer.md):
+   an index of coin-bought production leaves prices unmoved by openings and
+   memory, but β must lie below log(1 + m_j d/Y)/log(1 + d/I) for an upgrade
+   to shorten waits (not every β < 1); one level-specific denominator cannot
+   reproduce Rule S for β > 0; a greatest covered set of members need not
+   exist. β is not settled: the ask did not state note 88's rules, loss
+   measure or the reference's transactions inline.
 
 4. **The planner's score where some lesson does not fit a day.** Whether
    gain-optimal policies there have finite bias and a Blackwell-optimal

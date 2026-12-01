@@ -109,8 +109,10 @@ Next free number: **123**.
 | [118](archive/118-exponential-prices-on-the-study-clock-ask.md) | Claude's research | In progress | design Part D item 2: applying note 12/13's P_n = kappa^(n-1) construction under the study-funded harvest |
 | [119](119-puzzle-bonus-epsilon.md) | Claude's research | Open: ask for the outside researchers (R3 against the least budget; leave-one-out for a player who beats the curation) | ε of note 85 §1's B_p(g); game/src/core/puzzles.ts puzzleBonus; interfaces/src/engine/puzzle.ts epsilon |
 | [118 answer](archive/118-exponential-prices-on-the-study-clock-answer.md) | Answer | In progress | design Part D item 2: topic prices P_i = P1 q^(i-1), the calibration and the planner's funding-epoch bound |
-| [121](121-ripening-and-exponential-prices-ask.md) | Open ask | Open | design Part D item 2 (a)-(b): the ripening window against note 118's answer, and its per-epoch credit cap |
-| [122](122-coin-prices-in-what-has-been-bought-ask.md) | Open ask | Open | design Part D item 3 and Part C item 5: coin prices as a function of upgrades bought |
+| [121](archive/121-ripening-and-exponential-prices-ask.md) | Open ask | Open | design Part D item 2 (a)-(b): the ripening window against note 118's answer, and its per-epoch credit cap |
+| [122](archive/122-coin-prices-in-what-has-been-bought-ask.md) | Open ask | Open | design Part D item 3 and Part C item 5: coin prices as a function of upgrades bought |
+| [121 answer](archive/121-ripening-and-exponential-prices-answer.md) | Answer | In progress | see the ask |
+| [122 answer](archive/122-coin-prices-in-what-has-been-bought-answer.md) | Answer | In progress | see the ask |
 
 ## Coordinating the work
 
