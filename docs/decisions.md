@@ -3730,7 +3730,7 @@ Residual (W9): two entries with the same heading appended on both sides are both
 - **No undo in any mode** (`UNDO_CAP`: lesson 0, guide 0, test 0; published as `cap.undo`).
   - The guide's 0 is 110 rule 7 (4d, separated).
   - In lessons and tests it is U3, one member of 110 4d's unranked class, placed without a source.
-  - Its cost: each accepted-cap option attains at most one node over it, at a law where encoding needs either an undo in the practice record or a method that only a switch reaches (note 112 §3). In a test, on the 12 items where a shorter method fits, U3 cannot recover a slip (110 4d, "The test leg").
+  - Its cost: each accepted-cap option attains at most one node over it, at a law on the kept record: one that needs an undo in the practice record, a method that only a switch reaches, or a kept record that is incomplete or reordered (note 112 §3; amended 2026-12-01). In a test, on the 12 items where a shorter method fits, U3 cannot recover a slip (110 4d, "The test leg").
 - **The budget at commit** (110 rule 3, F1). Once the accepted commits reach `budget`, no commit is offered. A commit made through a typed entry there is refused with its reason, and nothing is logged (`cap.kept_at_commit`). With no undo, accepted equals kept, so the count needs no choice among 110's readings of the budget.
 - **Done after an act** (110 rule 6; `cap.done_after_act`). A passing submission ends the item in every mode.
 - **A finite budget** (110 rule 4). The game's stub and fallback items declare budget 1.
@@ -3742,7 +3742,7 @@ Residual (W9): two entries with the same heading appended on both sides are both
 
 So the game has no priced item. Each of these status quos is infinite, which note 44 item 4 excludes ("cannot support a hard wall-clock guarantee").
 
-An excluded status quo cannot run without breaking that sourced constraint, which every remaining option meets. So a feasible option runs in its place. It must be one that no other option dominates, since a dominated one is never better on any reading. It is stated as unsourced, with its cost. Notes 109 §2 and 111 ("What runs", case 3) research such placements and are in review; this entry does not rest on their adoption (review 22 of note 110, B1).
+Note 105 R8 brief 5 says that at a stopped draft the excluded status quo runs "until note 111 lands a replacement or note 109 settles one". This entry places U3 before either is adopted, by the route those notes research (note 109 §2 item 5; note 111 "What runs", case 3). It is their instance, listed in note 109 §1, and it holds only as far as they are adopted and rule on it (amended 2026-12-01, review 24 of note 110, B1). If they rule that the excluded status quo keeps running there, this entry is withdrawn and U0 runs. Within that route, a placement must be feasible and undominated, and is stated as unsourced, with its cost.
 
 U3 is finite and meets 110 3c's deadline. No option dominates it. At a law where encoding needs a record with no undo, U3 holds a node that every accepted-cap option can lose. That holds under both readings of the bias term that review 21 B1 names.
 
