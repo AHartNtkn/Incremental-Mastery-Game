@@ -777,6 +777,8 @@ Round 9 rederived from A1 (method (b); note 103 R2, round 8 patched) and answere
 - **Each summary row is sourced to what computes it, or quoted** (17 B3, 18 B1). Row `float_path` is withdrawn. Its class list was typed, like the counts before it, so the inventory is left whole to `float_bound`'s script. Row `code` is split by the file each part summarises.
 - **A2's tests were run past the exit.** ask.py takes the A2 exit before its quote, summary and unit tests. So the draft was also parsed with the two pending rows given a stand-in source, and those tests report nothing (`docs/theory/106-measurements/a2_past_exit.py`). The order in ask.py is handed on to its builder (both reviews' "Handed on").
 
+**Note 103 R3, the commits.** Round 9 was one commit (`c5ed8a08`), so its kinds of fix cannot be split in the history (reviews 17 E3, 18 E3). Its side and citation fixes were the editorial items of reviews 15 (E1–E7) and 16 (E1–E4); its defect fixes were their blocking items (15 B1–B3, 16 B1–B3). Round 10 commits its blocking fixes and its side fixes (review 17 E1–E3, review 18 E1–E5) as two commits.
+
 ### 11.1 Decision record (A1)
 
 **Decided:** the certificate form by which P §7.18 rule 12 (`procedure/P.md`) certifies the parameter support of a sampled family whose declared parameters are real ranges.
@@ -803,7 +805,7 @@ The options are:
 - **O1′**, symbolic and interval cells;
 - **O13**, symbolic and interval cells, exact algebra for what they leave, and a written proof only for what no function decides.
 
-**The three CLAUDE.md exclusions rest on an open input.** They read "judgment and proof that no function can decide" as reading (P) of row `proof_reach`. Under (F), at least the first and third values would be admitted, not excluded. Even then, nothing is admitted for Book I until its bound is sourced. So when `proof_reach` is settled, this construction resumes at A1.
+**The three CLAUDE.md exclusions rest on an open input.** They read "judgment and proof that no function can decide" as reading (P) of row `proof_reach`. Under (F), at least the first and third of these three CLAUDE.md exclusions would be admitted, not excluded. Even then, nothing is admitted for Book I until its bound is sourced. So when `proof_reach` is settled, this construction resumes at A1.
 
 **What follows a refuted cell is a separate decision, and it is taken before component 1 lands.** Moving it out leaves this comparison unchanged. Row `rule12` counts the families whose whole declared Θ is certified. A release on Θ′ "is a different declared scope", and re-selection replaces the realization. Neither changes which form certifies a family's Θ.
 
@@ -814,7 +816,7 @@ It must be taken first (review 15 B2). Once a form lands, it can record a refute
 So the split decision is a precondition of landing component 1 (§11.3 item 3). Until component 1 lands, O0 runs. O0 decides no cell, so no refuted cell exists.
 
 Its A1 starts from these, each left open here.
-- **Code faults against P(θ) failing.** DOMAIN.md declares each family's box, so a θ in the declared Θ meets the box's exact predicate. A computed test that rejects such a θ is a fault of the code. Its fix keeps the declared Θ. Row `edge_fixed` is one, already fixed. A cell where P(θ) itself fails at a declared θ is different: for example, a method's reading inside the margin there (row `every_reading`), or the sweep's two-point reading (row `sweep_input`). Its fixes are another method or a narrower box. A narrower box is a restriction of Θ, so whether it is lawful is the "mandatory" question.
+- **Code faults against P(θ) failing.** DOMAIN.md declares each family's box, so a θ in the declared Θ meets the box's exact predicate. A computed test that rejects such a θ is a fault of the code. So is the reverse: a computed test that admits a θ the exact predicate leaves out, since such a θ is played without being in Θ and no certificate of Θ covers it (review 18 E2). The box's margin readings are still read on the rounded figure (the box-fix decision's residual), so this direction is open; `float_bound` names both. Its fix keeps the declared Θ. Row `edge_fixed` is one, already fixed. A cell where P(θ) itself fails at a declared θ is different: for example, a method's reading inside the margin there (row `every_reading`), or the sweep's two-point reading (row `sweep_input`). Its fixes are another method or a narrower box. A narrower box is a restriction of Θ, so whether it is lawful is the "mandatory" question.
 - **Where they are found.** The box and its coverage are the translate stage's certification (rows `box_to_translate`, `sweep_input`), whichever file the fix edits.
 - **The order of re-selection and restriction.** "Restriction of Θ" ends: "If Θ is mandatory, any omitted parameter is a coverage failure. Record it and seek another realization. A release on Θ′ is a different declared scope" (row `another_realization`). For a Θ that is not mandatory it says "keep the passing cells" (row `keep_passing`) and "Evaluate each common assignment separately and then test the retained family jointly" (row `common_assignment`). Rule 11 puts parameter coverage under "Feasibility first" (row `feasibility_first`). "Mandatory" has no definition for Book I, so it goes by "How to settle" step 3.
 - **A family no candidate covers.** The texts that bear:
@@ -860,7 +862,21 @@ The draft has 75 rows. Every row but two is quoted, or is a summary sourced to t
 - Row `code` (split in round 10) named the whole path: solver, trace, productions and box, and translate's evidence.
 - Row `interval_cost` now says it was measured on the productions alone, with a 1-ulp widening that no row sources (review 15 E3). That limits its use in O0's standing and as a model for Book I's bound.
 
-**`proof_reach` (constraint): which obligations a written proof may discharge.** It is unchanged from round 8, which reviews 15 and 16 confirm. The readings are (P), "no function can decide at all", and (F), "beyond a stated feasibility bound". The texts on each side are quoted in §10.2. The conflict sits inside adopted texts, note 56 §3 against P20 among them. Grade 4's LIMIT is a run setting, not a measured bound, so it is weak support for (F).
+**`proof_reach` (constraint): which obligations a written proof may discharge.** It is unchanged from round 8, which reviews 15 and 16 confirm. Its texts are carried here from §10.2 (review 18 E1), whole where they bear:
+- **CLAUDE.md rule 12.** "a value the procedure determines (a step's result, B, the atoms, the anchors, the selected template, a certificate's parameter set, an item's interface) is computed by the one function that implements its rule … and never typed by hand; only chosen inputs (sampled items, taught methods, reasons, sourced conventions, proofs) are written. … A check stays only as a reproduction of a construction, an independent oracle (a family's ✓), or judgment and proof that no function can decide". Under either reading, then, a proof may discharge an obligation but never types Θ or Θ′ (row `parameter_set_computed`; note 56 §1 lists "the parameter set a certificate covers" as derived).
+- **Decision 2026-11-26 "The workflow is correct by construction".** "A check stays only as (a) a reproduction of a construction, (b) an independent oracle, or (c) judgment or proof no function decides".
+- **Note 56 §3.** "Three kinds of check survive, each because construction is impossible for its property, not because it is easier." Its (c): "whether a cell's proof is valid: none of these is decidable by a function of the stored data … What can be constructed around them is constructed: the cell partition (P19), the replays that can refute a proof (grade 4 `prove.py`)." Its P20, "Each cell has a proof file", is **Kept** for grade 4.
+- **Resolution 38 §6.** "A family certificate covers the declared parameter set Θ … For finite Θ enumerate it. For an infinite Θ, the following is a finite proof format. Each obligation must be checked in a decidable language or discharged by a checked mathematical proof."
+- **P §7.18 rule 12** (`procedure/P.md`). "Enumerate a finite Θ; for an infinite Θ give finitely many cells covering Θ with a bidirectional replay correspondence per cell (§6 items 1–4). No total algorithm exists, so an incomplete search reports the uncovered cell or unproved implication as an outstanding obligation".
+- **Grade 4's `TRANSLATE.md`, "By proof".** "A support too large to enumerate is certified by a written proof over finitely many cells … `prove.py` runs through the productions themselves … A replay can refute a proof but never supplies a value". The size is set just above it: "more than 2,000,000 choice paths per argument combination". `certify.py` implements it as LIMIT (row `grade4_limit`).
+- **Decision 2026-11-26 "Grade 4 certificates: what the checks implement".** "`prove.py` checks the step types the proof names, per-cell constancy, bounds of at least 0.5, attained least values with a witness, and the proof's Θ′: §7.18 rule 12 and resolution §6 (a replay refutes, never sets, a value)".
+
+Three readings fit the words.
+- **§6 alone** admits any obligation, given a checked proof. Rows `computed`, `workflow_decision` and `impossible` keep a check only where no function decides. That excludes this reading under both senses of "decides" below, so it does not settle between them.
+- **(P):** a proof discharges only what no function can decide at all. Rule 12's and §6's "For finite Θ enumerate it" sit on this side, and so does note 56 §3.
+- **(F):** a proof discharges what lies beyond a stated feasibility bound on what a function is asked to run. Grade 4's "By proof" and note 56's P20 sit on this side. Grade 4's own LIMIT is weak support, though. `certify.py` calls it "a bound on the run, not on Θ", and its LARGER table enumerates six families past it, up to 300,000,000 choice paths (row `grade4_limit`). So whether P20's certificates are a case of (F) at all is part of the question.
+
+The conflict lies inside adopted texts, including inside note 56 (§3 against P20). It is not text against code. Under (P), grade 4's 10 cell certificates prove by hand finite supports a function could enumerate. Under (F) they are lawful, but (F) needs a bound, and Book I states none.
 
 **`float_bound` (constraint): restated with a scope, not a count.**
 - **The certified path** is every computation a §6 obligation reads from θ:
@@ -872,15 +888,15 @@ The draft has 75 rows. Every row but two is quoted, or is a summary sourced to t
 - **What is pending.** For every computation on that path: an error bound or an exact decision over a cell, on an interpreter and library the build fixes.
 - **Where the inventory goes.** It is the first artefact of `float_bound`'s own construction, made there by a script and sourced to it (CLAUDE.md rule 12).
 
-**The box's measured fault is fixed.** Review 16's check measured the box refusing declared θ at 4 of 168 declared parameter edges in 2 families, because a stated bound read the rounded figure with a fixed 1e-9 slack. The box now reads each bound on the stored figure with the error rounding puts into its measure (decision 2026-11-30 "Book I: the box reads a stated bound with the stored figure's rounding error"). Row `edge_fixed` is review 17's measurement after the fix: no edge has a draw the box refuses with `trace.pt`'s rounding and passes without it.
+**The box's measured fault is fixed.** Review 16's check measured the box refusing declared θ at 4 of 168 declared parameter edges in 2 families, because a stated bound read the rounded figure with a fixed 1e-9 slack. The box now reads each bound on the stored figure with the error rounding puts into its measure (decision 2026-11-30 "Book I: the box reads a stated bound with the stored figure's rounding error"). Row `edge_fixed` is review 17's measurement after the fix: no edge has a draw the box refuses with `trace.pt`'s rounding and passes without it. That is the decision's measure, refusals that pass without the rounding (review 17 E1). At 125 of the 168 edges some draw is still left out, for other reasons, and each such draw is left out without the rounding too. The measurement reaches only the declared parameter edges. The boundaries of stated bounds that lie inside the parameter box (a length, an angle, the turn round a point) are covered by the fix by construction, but nothing measured them.
 - That decision names its home as the translate stage's certification, the stage the trace review 14 decision hands box findings to.
 - Its rule is §7.18 rule 12 with §6's P(θ) read at θ.
 - `numeric_guard` is only its nearest precedent.
 - Its residual (the margin and incidence tests) is part of `float_bound`.
 
-**What runs, and the sweep.** As in §10.2.
-- Row `record_stage` put O0 in place.
-- The sweep is the certification's input (row `sweep_input`).
+**What runs, and the sweep** (carried from §10.2, review 18 E1).
+- Row `record_stage` is the decision that put O0 in place. Every support is "recorded as outstanding … until its cell proofs over the real ranges exist". Its "cell proofs" names a form, which bears on `proof_reach`. Whichever form lands amends that sentence.
+- Row `sweep_input` makes the sweep "the input to the translate stage's certification of the parameter ranges". It is evidence, not a certificate.
 - Row `sweep` counts no draw the box leaves out, so it cannot show that Θ's edges are covered. Row `edge_fixed` measures those edges directly.
 
 ### 11.3 Program index: what settles each, in order
@@ -897,7 +913,7 @@ The draft has 75 rows. Every row but two is quoted, or is a summary sourced to t
    It is a workflow change under CLAUDE.md rule 14, and it bears on §7.18 rule 14.
    - **Book I's bound.** If (F) is adopted, Book I's bound needs its own source. Grade 4's LIMIT is not a precedent. Its route is a measurement: the cost per cell of each form over the path in rows `code_*`, and the time the build may spend on the translate stage, which no decision states.
 2. **`float_bound`.** It gets its own construction from A1. Its first artefact is the script-made inventory of the path. It lands in `productions.py`, `tools/solve.py`, `tools/trace.py`, `tools/translate.py` and `tools/bindings.py`, together with every consumer of `same_place`. It may stop at A4 without an ask, and it bears on every option except O0. Its candidate sources are a pinned interpreter and library with stated bounds, or a correctly rounded library (row `decimal_precedent`).
-3. **The split decision.** Its subjects are code faults against P(θ) failing, the order of re-selection and restriction, "mandatory" (by step 3), and a family no candidate covers (§11.1). It is taken before component 1 lands.
+3. **The split decision.** Its subjects are code faults in both directions against P(θ) failing, the order of re-selection and restriction, "mandatory" (by step 3), and a family no candidate covers (§11.1). It is taken before component 1 lands.
 4. **This note** resumes at A1 once items 1 and 2 are settled, under method (a) by note 103 R2's alternation. Its landing waits on item 3.
 
 **O0's standing (note 111 "What runs").** O0 is what runs. It fails no constraint row: each kept family's support is outstanding, and check.py names it. Its standing against the other options is not derived while A2 is open. Whether O1, O1′ or O13 certifies any family turns on `float_bound` for all three. For O1 it also turns on a cost that row `interval_cost` measured on part of the path only.
