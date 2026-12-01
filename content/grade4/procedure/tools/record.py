@@ -708,7 +708,7 @@ def preview(fid, out):
     """One family's record from the current inputs (decision "A family's items can be previewed without a
     pipeline run"): its pool is made first (tools/pool.py), then its record alone is written to
     out/translation.json and out/bounds.json. Run only by `pipeline.py preview`, in a scratch copy, so nothing
-    reaches the repository or the ledger."""
+    reaches the repository."""
     sys.path.insert(0, str(HERE / "tools"))
     import pool as PL
     rec = PL.evaluate(fid)
