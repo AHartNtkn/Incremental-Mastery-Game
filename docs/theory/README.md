@@ -22,7 +22,7 @@ resolves conflicts between its earlier and later sections. What the research est
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **115**.
+Next free number: **116**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -170,6 +170,7 @@ The research program on how content work is coordinated across Claude threads (n
 | [111](111-a4-comparison-exits-resolution.md) | Claude's research | In progress | the research-ask construction's A4 comparison and exits and A6's not-determined row (docs/research-asks.md A4's exits and A6's not-determined row), and procedure/ask.py's A4 parser; moved from note 105 R6 |
 | [113](113-findings-with-no-live-instance-resolution.md) | Claude's research | In progress | decision 2026-11-30 'Reviews run until clean'; the review procedure for theory notes; docs/workflow-correction.md W1's reachable-domain clause |
 | [114](114-unit-reuse-by-trace-resolution.md) | Claude's research | Rule, by derivation (no ask); implemented in `procedure/resume.py`; rounds 1 to 12 failed, fixed; awaiting review round 13 | note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool |
+| [115](115-staleness-without-byte-checks-resolution.md) | Claude's research | In progress | procedure/resume.py (unit reuse), procedure/pipeline.py and procedure/verify.py (stage staleness, ledger, review and tool-review bindings, kernel blessings, reproduction), procedure/ask.py (frozen asks), procedure/hooks/git_gate.py; replaces note 114's file hashes |
 
 ## Other files
 

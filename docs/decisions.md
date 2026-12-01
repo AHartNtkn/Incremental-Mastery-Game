@@ -4474,3 +4474,22 @@ The setup file turns the event loop where Vitest does not, which is the step tha
 **Governs:** interfaces stage; item compiler; gates stage gate B
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/scripts/check_bindings.ts`, `interfaces/scripts/compile_items.ts`
+
+## 2026-12-01. No byte-for-byte checks
+
+**Who:** Anthony (relayed by the coordinator, his message attached); recorded by Claude
+
+**What.** No check in this repository compares bytes for identity. Anthony (2026-12-01): "You should never use byte-for-byte checks for anything in this repo. It's completely inappropriate. That's security theater, and it's wasteful."
+
+This covers any check whose verdict is "these bytes equal those bytes", directly or through a digest of the bytes:
+- a file's or an output's content hash stored and compared later (the ledger's input and output hashes, a unit trace's file hashes, the kernel blessing's file hashes, a review or tool review bound to hashes, a frozen ask's render hash, the status block's hash);
+- a rebuild compared byte for byte with what is stored (`verify.py --full`, `pipeline.py` reproduce);
+- tests that assert two files or records are byte-identical.
+
+Whether something is stale, and whether a stored result may be reused, is decided by what affects results, not by byte identity. What replaces each check is worked out per check (note 115), and each check is removed or replaced by the workflow-correction procedure. Until a check is replaced, it stays only as far as removing it would leave a stage with no rule at all. No new byte-for-byte check is added from today.
+
+A digest used as a key for data (for example `certify.py`'s instance digest, which deduplicates instances) is not a check and is not covered.
+
+**Why.** Anthony's instruction, relayed by the coordinator with his message attached (2026-12-01 13:02). It bears on note 114, which keeps a unit by hashing every file it read (the interpreter's binary and the system libraries included), and on the pipeline's staleness, provenance and review bindings, which all rest on stored sha256 hashes. His earlier question in this line of work ("Was the full five-hour recheck actually justified? It seems to me unlikely that the only way to detect breaks is by doing that.") asked the same thing of the rebuild-and-compare check.
+
+**Governs:** every check in the repository: procedure/, interfaces/, game/, tests

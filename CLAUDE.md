@@ -204,6 +204,17 @@ is a pointer to it.
     be derived from the content, except the current day's plan (`day`),
     which fixes the day's work and is replanned each day.
 
+16. **No byte-for-byte checks** (2026-12-01, Anthony: "You should never
+    use byte-for-byte checks for anything in this repo. It's completely
+    inappropriate. That's security theater, and it's wasteful."). No check
+    compares bytes for identity, directly or through a stored digest of
+    them: no content hashes compared later, no rebuild compared byte for
+    byte, no test asserting two files are byte-identical. Whether something
+    is stale or may be reused is decided by what affects results. Decision
+    2026-12-01 "No byte-for-byte checks"; the checks still in the tools are
+    being replaced one by one ([note 115](docs/theory/115-staleness-without-byte-checks-resolution.md)).
+    Add none.
+
 ## Find what governs your task
 
 Before starting, read every document in the row for your task, then the
