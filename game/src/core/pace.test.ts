@@ -1,26 +1,48 @@
 import { describe, expect, it } from "vitest";
-import { gradeOf, paceOf, sumPaces } from "./pace";
+import type { LogEntry } from "../../../interfaces/src/engine/types";
+import { gradeOf, pacesOf, sumPaces, type ItemPar } from "./pace";
 import { firstStability, observe, sSuccess, S0, type Memory } from "./memory";
 import { mergeOutcomes } from "./lesson";
 import { DAY_MS, finishLesson, finishReview, newGame, latticeDay, nowMs } from "./game";
 import type { Node } from "../content/schema";
 
-const par = { fast: 0.1, careful: 0.6 };
+// a drag at 2.4 s fast and 4.5 s careful; a prompt read in 0.3 s fast, 28 s careful (seconds / 60 = minutes)
+const m = (s: number) => s / 60;
+const par: ItemPar = { fast: m(10), careful: m(40), read: [m(0.3), m(28)], commit: { a: [m(2.4), m(4.5)], b: [m(2.4), m(4.5)] } };
+const commit = (unit: string, onset: number, release: number, accepted = true) =>
+  ({ unit, step: unit, accepted, onset, release, verdict: { ok: true } } as unknown as LogEntry);
+const glue = (step: string, at: number) => ({ unit: "glue", step, accepted: true, onset: at, release: at, verdict: { ok: true } } as unknown as LogEntry);
 
-describe("grading a success by its time against par (decision 2026-12-01)", () => {
-  it("is Easy at or under the fast end, Good inside the box, Hard past the careful end", () => {
-    expect(gradeOf(paceOf(true, 0.1, par))).toBe("easy");
-    expect(gradeOf(paceOf(true, 0.4, par))).toBe("good");
-    expect(gradeOf(paceOf(true, 0.61, par))).toBe("hard");
+describe("grading each skill by its own time against its par (decision 2026-12-01)", () => {
+  it("gives each kept commit the time since the one before, the prompt to the first, and grades per unit", () => {
+    // a: read and commit in 20 s (par 2.7 to 32.5 s): Good; b: 2 s (par 2.4 to 4.5): Easy
+    const p = pacesOf(true, [commit("a", 0, 20_000), commit("b", 20_000, 22_000), glue("submit", 30_000)], par)!;
+    expect(gradeOf(p.a)).toBe("good");
+    expect(gradeOf(p.b)).toBe("easy");
+  });
+  it("counts a slow step against its own skill only", () => {
+    const p = pacesOf(true, [commit("a", 0, 3_000), commit("b", 3_000, 30_000)], par)!;
+    expect(gradeOf(p.a)).toBe("good");
+    expect(gradeOf(p.b)).toBe("hard");
+  });
+  it("takes no time back on an undo: the undone commit's time stays and its par goes", () => {
+    // b committed in 3 s, undone, redone in 3 s: 6 s against one commit's par of 4.5 s
+    const p = pacesOf(true, [commit("a", 0, 3_000), commit("b", 3_000, 6_000), glue("undo", 6_500), commit("b", 6_000, 9_000)], par)!;
+    expect(p.b.minutes).toBeCloseTo(m(6));
+    expect(p.b.careful).toBeCloseTo(m(4.5));
+    expect(gradeOf(p.b)).toBe("hard");
   });
   it("gives a failed item, or one with no par, no pace: Good", () => {
-    expect(paceOf(false, 0.05, par)).toBeUndefined();
-    expect(gradeOf(paceOf(true, 9, undefined))).toBe("good");
+    expect(pacesOf(false, [commit("a", 0, 1_000)], par)).toBeUndefined();
+    expect(pacesOf(true, [commit("a", 0, 1_000)], undefined)).toBeUndefined();
+    expect(gradeOf(undefined)).toBe("good");
   });
-  it("sums a lesson's passed scored items", () => {
-    expect(sumPaces([paceOf(true, 0.5, par), undefined, paceOf(true, 0.8, par)])).toEqual({ minutes: 1.3, fast: 0.2, careful: 1.2 });
-    const out = mergeOutcomes(true, [{ pass: true, units: { a: true }, pace: paceOf(true, 0.05, par) }, { pass: true, units: { a: true }, pace: paceOf(true, 0.1, par) }]);
-    expect(gradeOf(out.pace)).toBe("easy");
+  it("sums a lesson's passed scored items unit by unit", () => {
+    const one = pacesOf(true, [commit("a", 0, 1_000)], par);
+    const s = sumPaces([one, undefined, one])!;
+    expect(s.a.minutes).toBeCloseTo(m(2));
+    const out = mergeOutcomes(true, [{ pass: true, units: { a: true }, pace: one }, { pass: true, units: { a: true }, pace: one }]);
+    expect(gradeOf(out.pace!.a)).toBe("easy");
   });
   it("orders the FSRS transition Hard < Good < Easy, and first stabilities w1 < w2 < w3", () => {
     expect(sSuccess(10, 0.9, "hard")).toBeLessThan(sSuccess(10, 0.9));
@@ -28,23 +50,25 @@ describe("grading a success by its time against par (decision 2026-12-01)", () =
     expect(firstStability.good).toBe(S0);
     expect(firstStability.hard).toBeLessThan(S0);
     expect(firstStability.easy).toBeGreaterThan(S0);
-    const m: Memory = { u: { s: 10, last: 0 } };
-    observe(m, "u", true, 10, "hard");
-    expect(m.u.s).toBeCloseTo(sSuccess(10, 0.9, "hard"));
+    const mem: Memory = { u: { s: 10, last: 0 } };
+    observe(mem, "u", true, 10, "hard");
+    expect(mem.u.s).toBeCloseTo(sSuccess(10, 0.9, "hard"));
   });
-  it("starts a passed lesson's new unit at its grade, and grades a review's successes", () => {
-    const node = { id: "n", unit: "new", components: ["new", "a"], lessonMin: 4, reviewMin: 1 } as unknown as Node;
+  it("starts a passed lesson's new unit at its grade, and grades a review's successes per unit", () => {
+    const node = { id: "n", unit: "b", components: ["a", "b"], lessonMin: 4, reviewMin: 1 } as unknown as Node;
     let g = newGame("x");
     const d = latticeDay(nowMs(g));
     g = { ...g, mem: { a: { s: 10, last: d - 10 } } };
-    const slow = finishLesson(g, node, { pass: true, units: { new: true, a: true }, pace: paceOf(true, 2, par) }, true, [node]).g;
-    const fast = finishLesson(g, node, { pass: true, units: { new: true, a: true }, pace: paceOf(true, 0.1, par) }, true, [node]).g;
-    expect(slow.mem.new.s).toBe(firstStability.hard);
-    expect(fast.mem.new.s).toBe(firstStability.easy);
-    expect(slow.mem.a.s).toBeLessThan(fast.mem.a.s);
+    const slowB = pacesOf(true, [commit("a", 0, 2_000), commit("b", 2_000, 60_000)], par);
+    const fastB = pacesOf(true, [commit("a", 0, 2_000), commit("b", 2_000, 4_000)], par);
+    const slow = finishLesson(g, node, { pass: true, units: { a: true, b: true }, pace: slowB }, true, [node]).g;
+    const fast = finishLesson(g, node, { pass: true, units: { a: true, b: true }, pace: fastB }, true, [node]).g;
+    expect(slow.mem.b.s).toBe(firstStability.hard);
+    expect(fast.mem.b.s).toBe(firstStability.easy);
+    expect(slow.mem.a.s).toBe(fast.mem.a.s); // a was as quick in both
     const later = { ...slow, offsetMs: slow.offsetMs + 3 * DAY_MS };
-    const good = finishReview(later, node, { pass: true, units: { new: true }, pace: paceOf(true, 0.3, par) }, [node]).g;
-    const hard = finishReview(later, node, { pass: true, units: { new: true }, pace: paceOf(true, 5, par) }, [node]).g;
-    expect(hard.mem.new.s).toBeLessThan(good.mem.new.s);
+    const good = finishReview(later, node, { pass: true, units: { b: true }, pace: pacesOf(true, [commit("b", 0, 20_000)], par) }, [node]).g;
+    const hard = finishReview(later, node, { pass: true, units: { b: true }, pace: pacesOf(true, [commit("b", 0, 90_000)], par) }, [node]).g;
+    expect(hard.mem.b.s).toBeLessThan(good.mem.b.s);
   });
 });

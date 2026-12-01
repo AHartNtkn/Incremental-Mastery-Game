@@ -1,24 +1,33 @@
-// The grade of a scored success from its time (decision 2026-12-01 "Lessons and reviews are graded by time
-// against par"; Anthony 2026-11-24 "tracking wasted or unproductive moves + time spent against mastery" and
-// 2026-12-01).
+// The grade of each scored success from the time its own skill took (decision 2026-12-01 "Lessons and
+// reviews are graded by time against par"; Anthony 2026-11-24: "if the player is slow on a particular skill
+// ... we can distribute blame across the different skill interfaces", and "tracking wasted or unproductive
+// moves + time spent against mastery"; 2026-12-01).
 //
-// A scored item's time is the wall time from when it is shown to its submission. An undo or a refused try
-// takes nothing back, so needing one shows up as time. Its par is two numbers from procedure/durations.py,
-// written per item into the DAG (items[id].par), both the item's shortest correct run priced by the
-// Keystroke-Level Model box of the subject's durations.json:
-//   fast     every feature at its fast end (a-): an expert's execution, one quick mental step per move;
-//   careful  every feature at its slow end (a+): the careful correct run the game plans lessons by
-//            (decision 2026-12-01 "Lessons are priced at a careful correct run, not the worst case").
-// Inside the box the player executed as a skilled user does, so the grade is FSRS's Good. At or under its
-// fast end it is Easy. Past its slow end the player needed more than the box allows a skilled user, and the
-// grade is Hard. A failed item has no pace: par prices a complete correct run, so its right commits are
-// Good. An item with no par (a placeholder or the stub) grades Good.
+// Time per skill (note 25 C7a, exclusive time): each kept commit owns the wall time since the commit before
+// it was kept (the session's onset to its release), so refused tries and undos before it are its own. The
+// first commit's time includes reading the prompt. The time between the last commit and Done is no skill's.
+// An undo takes no time back: the undone commit keeps its time and the redo has its own, while par counts
+// only the commits that stand, so needing an undo shows up as time.
+//
+// Par per skill comes from procedure/durations.py (item_par), written into the DAG as items[id].par: one
+// commit of each unit's step priced by the subject's Keystroke-Level Model box at its fast end (a-, an
+// expert's execution) and its slow end (a+, the careful run the game plans by), and the prompt's lines,
+// added to the first commit's unit. A unit's par is its standing commits' sum.
+// Inside the box the skill was executed as a skilled user does: FSRS's Good. At or under the fast end:
+// Easy. Past the slow end the skill needed more than the box allows a skilled user: Hard.
+// A failed item has no pace (par prices a correct run), so its right commits are Good; so is a unit with
+// no commit, and every unit of an item with no par (a placeholder or the stub).
 
+import type { LogEntry } from "../../../interfaces/src/engine/types";
 import type { Grade } from "./memory";
 
 export type Par = { fast: number; careful: number };
-/** Minutes taken and the par of the same items (sums over a lesson's passed scored items). */
+export type ItemPar = Par & { read?: [number, number]; commit?: Record<string, [number, number]> };
+/** Minutes a unit took, and the par of the same commits. */
 export type Pace = { minutes: number } & Par;
+export type Paces = Record<string, Pace>;
+
+const MS_PER_MINUTE = 60_000;
 
 export function gradeOf(p: Pace | undefined): Grade {
   if (!p || !(p.careful > 0)) return "good";
@@ -26,13 +35,43 @@ export function gradeOf(p: Pace | undefined): Grade {
   return p.minutes <= p.careful ? "good" : "hard";
 }
 
-/** The pace of one passed item, or none when it failed or has no par. */
-export const paceOf = (pass: boolean, minutes: number | undefined, par: Par | undefined): Pace | undefined =>
-  pass && par && minutes !== undefined ? { minutes, ...par } : undefined;
+/** Each unit's pace in one passed scored item, from its session log; none when it failed or has no par. */
+export function pacesOf(pass: boolean, log: LogEntry[], par: ItemPar | undefined): Paces | undefined {
+  if (!pass || !par?.commit) return undefined;
+  const out: Paces = {};
+  const add = (u: string, ms: number, fast: number, careful: number) => {
+    const p = (out[u] ??= { minutes: 0, fast: 0, careful: 0 });
+    p.minutes += ms / MS_PER_MINUTE; p.fast += fast; p.careful += careful;
+  };
+  const standing: string[] = [];
+  let first = true;
+  for (const e of log) {
+    if (e.unit === "glue") {
+      if (e.step === "undo") standing.pop();
+      continue;
+    }
+    if (!e.accepted) continue;
+    add(e.unit, e.release - e.onset, 0, 0);
+    if (first && par.read) add(e.unit, 0, par.read[0], par.read[1]);
+    first = false;
+    standing.push(e.unit);
+  }
+  for (const u of standing) {
+    const c = par.commit[u];
+    if (c) add(u, 0, c[0], c[1]);
+  }
+  return out;
+}
 
-/** Several items' paces as one: their times and their pars summed. */
-export function sumPaces(ps: (Pace | undefined)[]): Pace | undefined {
-  const xs = ps.filter((p): p is Pace => !!p);
+/** Several items' paces as one, unit by unit: times and pars summed. */
+export function sumPaces(ps: (Paces | undefined)[]): Paces | undefined {
+  const xs = ps.filter((p): p is Paces => !!p);
   if (!xs.length) return undefined;
-  return xs.reduce((a, b) => ({ minutes: a.minutes + b.minutes, fast: a.fast + b.fast, careful: a.careful + b.careful }));
+  const out: Paces = {};
+  for (const p of xs)
+    for (const [u, q] of Object.entries(p)) {
+      const o = (out[u] ??= { minutes: 0, fast: 0, careful: 0 });
+      o.minutes += q.minutes; o.fast += q.fast; o.careful += q.careful;
+    }
+  return out;
 }

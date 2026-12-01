@@ -10,12 +10,9 @@ import { Session, type Catalog, type Mode } from "../../../interfaces/src/engine
 import { scriptOf } from "../../../interfaces/src/engine/annotate";
 import type { Item, LogEntry, Move, Verdict } from "../../../interfaces/src/engine/types";
 import { Widget } from "./widgets";
-
-const MS_PER_MINUTE = 60_000;
 import type { Instrument } from "../../../interfaces/src/render/ItemView";
 
-/** minutes: wall time from the item's start to its submission (src/core/pace.ts). */
-export type RunResult = { verdict: Verdict; log: LogEntry[]; minutes: number };
+export type RunResult = { verdict: Verdict; log: LogEntry[] };
 
 export function ItemRunner(props: {
   catalog: Catalog<any>;
@@ -34,8 +31,6 @@ export function ItemRunner(props: {
   const { catalog, item, mode, seed } = props;
   const delay = props.guideDelayMs ?? 0;
   const session = useMemo(() => new Session(catalog, item, mode, () => Date.now(), seed, delay), [catalog, item, mode, seed, delay]);
-  // the item's clock starts when it is shown; undo and refused tries take nothing back (src/core/pace.ts)
-  const started = useMemo(() => Date.now(), [session]);
   const [, bump] = useState(0);
   const [msg, setMsg] = useState<{ text: string; tone?: "good" | "bad" } | null>(null);
   const [now, setNow] = useState(Date.now());
@@ -66,7 +61,7 @@ export function ItemRunner(props: {
       setMsg({ text: "Not quite yet. Have another look.", tone: "bad" });
       return;
     }
-    props.onDone({ verdict: v, log: session.log, minutes: (Date.now() - started) / MS_PER_MINUTE });
+    props.onDone({ verdict: v, log: session.log });
   };
 
   const devSolve = () => {

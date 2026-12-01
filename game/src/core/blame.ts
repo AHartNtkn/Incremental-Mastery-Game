@@ -17,9 +17,9 @@
 import type { LogEntry } from "../../../interfaces/src/engine/types";
 import type { Outcome } from "./game";
 import type { Node } from "../content/schema";
-import type { Pace } from "./pace";
+import type { Paces } from "./pace";
 
-export function outcomeOf(node: Node, pass: boolean, log: LogEntry[], pace?: Pace): Outcome {
+export function outcomeOf(node: Node, pass: boolean, log: LogEntry[], pace?: Paces): Outcome {
   const units: Record<string, boolean> = {};
   if (pass) {
     for (const u of node.components) units[u] = true;

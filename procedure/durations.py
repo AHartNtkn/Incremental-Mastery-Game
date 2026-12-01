@@ -293,15 +293,27 @@ def item_row(iid, it, box):
     walk_lines = prompt + sum(_lines(x.get("goal")) + _lines(x.get("direction")) for x in script)
     typical = {"walk": slow + dh + sh * walk_lines if script else 0.0, "lesson": slow + dh + sh * prompt,
                "test": slow + dh + sh * prompt}
-    return {"walk": walk, "lesson": lesson, "test": test, "test_any": [test_any, test_any], "typical": typical}
+    # one commit of each unit's step at both ends, and the prompt's lines (item_par; the game's per-unit pace)
+    per_unit = {}
+    for x, st in steps.items():
+        lo_hi = per_unit.setdefault(st["rule"], [0.0, 0.0])
+        lo_hi[0], lo_hi[1] = max(lo_hi[0], clo[x]), max(lo_hi[1], chi[x])
+    par = {"commit": per_unit, "read": [sl * prompt, sh * prompt]}
+    return {"walk": walk, "lesson": lesson, "test": test, "test_any": [test_any, test_any], "typical": typical,
+            "par": par}
 
 
 def item_par(row, tab):
     """A scored item's par in minutes (decision 2026-12-01 "Lessons and reviews are graded by time against
-    par"; game/src/core/pace.ts): its shortest correct run at the box's fast end (σ-, a-) and at its slow
-    end (σ+, a+), the careful run the game plans by."""
+    par"; game/src/core/pace.ts), at the box's fast end (σ-, a-) and slow end (σ+, a+): `commit`, one commit
+    of each unit's step, by the step's own mode, template and options; `read`, the prompt's lines, which the
+    game adds to the first commit's unit; and the whole shortest correct run, `fast` and `careful` (the
+    careful run the game plans by)."""
     s_lo, s_hi = tab["speed"]
-    return {"fast": s_lo * row["test"][0], "careful": s_hi * row["typical"]["test"]}
+    p = row["par"]
+    return {"fast": s_lo * row["test"][0], "careful": s_hi * row["typical"]["test"],
+            "read": [s_lo * p["read"][0], s_hi * p["read"][1]],
+            "commit": {u: [s_lo * lo, s_hi * hi] for u, (lo, hi) in sorted(p["commit"].items())}}
 
 
 def table(items_record, decl):

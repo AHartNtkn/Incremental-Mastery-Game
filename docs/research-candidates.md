@@ -150,12 +150,12 @@ multiplies per-item likelihoods); a unit already practised that day is not
 updated again (README choice 13, FSRS-4.5's day lattice), so a later
 failure the same day is dropped; a failed item with no wrong commit (early
 Done, or the move cap) is put on the node's own unit; and commit times
-(C7(a)) are logged but not read. *Since 2026-12-01 time is read at item
-level* (decision "Lessons and reviews are graded by time against par"):
-the whole item's time grades every success it observes Easy, Good or
-Hard, so which unit was slow is still not inferred. The bands are the
+(C7(a)) are logged but not read. *Since 2026-12-01 time is read per
+unit* (decision "Lessons and reviews are graded by time against par"):
+each commit's time since the previous one grades its unit Easy, Good or
+Hard, with no leakage weights or player speed (C7a). The bands are the
 durations box's ends, whose careful end prices every prompt line at the
-bank's longest line (28 words at 60 wpm), so a short item reaches Hard
+bank's longest line (28 words at 60 wpm), so an item's first skill reaches Hard
 late; and FSRS's w15 and w16 were fitted to self-reported grades.
 
 ## 5. Undo, retries and the move cap as test design
