@@ -164,7 +164,9 @@ to fix (the record, the kit, a trace).
   response) on every legal group of visible carriers: an ordered group
   under the subject's published reading where the record's law says
   `pick.order: "ordered"` (grade 4's (H): `tools/translate.py` PORTS_LAW,
-  `tools/bindings.py` LAWS), a set of distinct carriers otherwise. The
+  `tools/bindings.py` LAWS). A ports law that states no order is refused
+  at compile, never read as a set, so the compiler and the renderer read
+  each law one way (tool review 5, I5-1). The
   legality and the counts are `src/engine/bindings.ts`, which writes
   again `construct.fits`' grammar and `bindings.py`'s readings;
   `scripts/check_bindings.ts` reproduces `bindings.count` and
@@ -196,7 +198,9 @@ to fix (the record, the kit, a trace).
   listed acts only (each enabled step's binding with its listed
   responses); report.md says so (research candidate 12). A typed wrong
   value the compiler was not given a sort for is bound at no port. Where
-  a wrong binding is tried is research candidate 13.
+  a wrong binding is tried is research candidate 13; until it is settled,
+  `refused_in_lesson` (about 7.7e15 on a grade 4 item) is not a bound a
+  durations stage may read (tool review 5).
 
 **Inputs that stay chosen.** The kit (`interfaces/src/kits/<subject>/`) is
 the subject's code: each published template's language at a step, and

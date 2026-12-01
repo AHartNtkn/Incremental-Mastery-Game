@@ -4280,3 +4280,15 @@ The listed acts stay the search's space. Rule 5 needs the productions run on oth
 **Governs:** procedure/resume.py
 
 **Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-12-01. A ports law that states no order is refused at compile (review 5)
+
+**Who:** Claude (item-compiler builder), from tool review 5
+
+**What.** The item compiler refuses a template whose pick binds `ports` when the record's law states no `pick.order`, instead of reading the group as a set of distinct carriers. Each law then has one reading, shared by the compiler, the counts and the renderer (which draws a ports pick as an ordered strip). Also: the strip's hint is shown only for ordered picks and reads "Click what you pick to put it here, in order."; `compile_items.ts`'s refusal summary counts the bank problems the refusals name, not the refusal lines.
+
+**Why.** Tool review 5 (docs/reviews/tools/item-compiler-and-gates-review-5.md), finding I5-1: the compiler read an unordered ports law as a set while ItemView drew the same law as an ordered strip, and Book I's TRANSLATE.md §1 states ordered with repeats, so one law had two readings. Note 104 publishes a reading per law; a law that publishes none has no group the compiler may count (note 69 §4 rule 4) or judge (rule 1), and a default is an invention (CLAUDE.md rule 1). Note 56 §1: a construction refuses inputs it cannot build from. I5-2 and I5-3 are the review's renderer and summary findings.
+
+**Governs:** interfaces stage; item compiler
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/src/engine/chart.test.ts`, `interfaces/scripts/compile_items.ts`

@@ -431,6 +431,9 @@ describe("compiled items (note 56 §4)", () => {
       const wordy = { ...PORTS, "add.ones": { sigs: [[one("word"), one("word")]], extras: null } };
       expect(() => compileItem(problem, trF3, kit, { ...optsF3, ports: wordy })).toThrow(/not a legal ordered group/);
       expect(() => compileItem(problem, trF3, kit, { ...optsF3, ports: undefined })).toThrow(/no port declaration/);
+      // a ports law that states no order is refused, not read as a set (tool review 5, I5-1)
+      const unordered = { ...trF3, conventions: { ...trF3.conventions, laws: { ...LAWS, "number-board": { pick: { binds: "ports", state: "any" }, drop: { on: "board-detent", among: "board" } } } } } as Translation;
+      expect(() => compileItem(problem, unordered, kit, optsF3)).toThrow(/states no order/);
     });
   });
 

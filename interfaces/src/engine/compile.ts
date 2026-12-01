@@ -429,6 +429,8 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     const p = opts.ports?.[r];
     if (!p) throw new Error(`${problem.id}: ${r}'s template ${tr.types[r].template} picks by ports, but no port declaration was given for ${r} (note 69 §5)`);
     if (!opts.sortOf) throw new Error(`${problem.id}: ${r} picks by ports, but no sorts were given for the item's values (note 69 §4 rule 1)`);
+    // one reading of each law: a ports law that states no order is refused, never defaulted (tool review 5, I5-1)
+    if (!ordered(r)) throw new Error(`${problem.id}: ${r}'s template ${tr.types[r].template} picks by ports, but the record's law states no order (pick.order), so no reading of its group is published (note 104)`);
     if (ordered(r) && !opts.reading) throw new Error(`${problem.id}: ${r}'s pick is ordered, but no published reading was given (note 104)`);
     if (ordered(r) && mixedSigs(p).length) throw new Error(`${problem.id}: ${r} has a mixed signature, where no ordered reading is stated (note 104 §1)`);
   }

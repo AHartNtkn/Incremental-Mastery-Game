@@ -431,7 +431,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       {picked.length ? picked.map((id, i) => {
         const c = display.find((x) => x.id === id);
         return <button key={i} type="button" className="entry" title="remove" onClick={() => setPicked((xs) => xs.filter((_, j) => j !== i))}>{c ? face(c.template, figureName(c) ?? c.value) : id}</button>;
-      }) : <span className="hint">Click points, lines and cards to put them here, in order.</span>}
+      }) : <span className="hint">Click what you pick to put it here, in order.</span>}
     </div>
   );
   const cards = (
