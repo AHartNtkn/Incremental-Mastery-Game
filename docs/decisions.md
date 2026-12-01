@@ -4152,3 +4152,15 @@ The Session poses the item at its seed (Item.at), with that instance's givens, b
 **Governs:** interfaces/scripts/compile_items.ts; interfaces/src/engine/compile.ts (posedFamily); Session; G4; G16; items.json budget_max
 
 **Licenses:** `content/grade4/procedure/pipeline.json`, `interfaces/scripts/compile_items.ts`, `interfaces/scripts/index_source.ts`, `interfaces/scripts/preview.ts`, `interfaces/src/engine/compile.ts`, `interfaces/src/engine/session.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/annotate.ts`, `interfaces/src/engine/presentation.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-12-01. Grade 4 stages that call translate.candidates declare bindings.py and construct.py
+
+**Who:** Claude (grade 4 thread), on grade4-tools review 3 F1
+
+**What.** The grade 4 stages types, certify, rank, record and instances declare tools/bindings.py and /procedure/construct.py among their inputs, since translate.candidates calls bindings.py (note 104 §6) and bindings.py imports construct.py.
+
+**Why.** Review 3 F1 measured that a change to bindings.py left those stages current while their outputs changed (543 lines of translation_types.json). A stage's inputs are every file its commands read (note 66).
+
+**Governs:** content/grade4/procedure/pipeline.json
+
+**Licenses:** `content/grade4/procedure/pipeline.json`
