@@ -1,9 +1,9 @@
 // Reading a town's SVG files (game/TOWN.md), and the defaults every subject's town falls back on
 // (game/content/town-defaults/).
 
-import type { Layout, Sprite, Upgrades } from "./schema";
+import type { BuildingFile, Layout, Sprite } from "./schema";
 import DEFAULT_LAYOUT from "../../content/town-defaults/layout.json";
-import DEFAULT_UPGRADES from "../../content/town-defaults/upgrades.json";
+import DEFAULT_BUILDING from "../../content/town-defaults/building.json";
 
 /** One SVG file as a sprite: its inside, and its width and height. */
 export function spriteOf(file: string): Sprite {
@@ -23,10 +23,10 @@ export function artOf(files: Record<string, string>): Record<string, Sprite> {
   }));
 }
 
-export type TownDefaults = { layout: Layout; upgrades: Upgrades; art: Record<string, Sprite> };
+export type TownDefaults = { layout: Layout; building: BuildingFile; art: Record<string, Sprite> };
 
 export const TOWN_DEFAULTS: TownDefaults = {
   layout: DEFAULT_LAYOUT,
-  upgrades: DEFAULT_UPGRADES,
+  building: DEFAULT_BUILDING,
   art: artOf(import.meta.glob("../../content/town-defaults/**/*.svg", { query: "?raw", import: "default", eager: true }) as Record<string, string>),
 };

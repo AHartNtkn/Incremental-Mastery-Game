@@ -65,7 +65,7 @@ export function Town(props: {
   onBuilding: (id: string, at: { x: number; y: number }) => void;
   onGround: () => void;
 }) {
-  const { hall, wonder, plots, flourishSpots: spots, scenery, growth } = props.town;
+  const { hall, wonder, plots, scenery, growth } = props.town;
   const ground = scenery.ground;
   const placeOf = new Map(props.town.monuments.map((m) => [m.id, m]));
   const shown = props.monuments.filter((m) => m.open && placeOf.has(m.id)).map((m) => placeOf.get(m.id)!);
@@ -102,8 +102,8 @@ export function Town(props: {
             {p.state === "built" && (
               <g transform="translate(-18,28)" className="bar"><rect width={36} height={4} rx={2} className="bar-bg" /><rect width={36 * p.fill} height={4} rx={2} className="bar-fg" /></g>
             )}
-            {p.state === "built" && spots.length > 0 && p.flourishes?.filter((f) => !at.upgrades[f.id]).map((f, k) => (
-              <text key={f.id} x={spots[k % spots.length].x} y={spots[k % spots.length].y} textAnchor="middle" className="flourish">{f.icon}</text>
+            {p.state === "built" && at.spots.length > 0 && p.flourishes?.filter((f) => !at.upgrades[f.id]).map((f, k) => (
+              <text key={f.id} x={at.spots[k % at.spots.length].x} y={at.spots[k % at.spots.length].y} textAnchor="middle" className="flourish">{f.icon}</text>
             ))}
             {p.state === "built" && p.buyable && !p.bubble && <text x={24} y={-14 - 3 * p.growth} textAnchor="middle" className="buyable">🪙</text>}
             {p.state === "built" && p.barLabel && <text y={44} textAnchor="middle" className="count">{p.barLabel}</text>}

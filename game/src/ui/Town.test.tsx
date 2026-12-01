@@ -22,10 +22,11 @@ describe("the town draws the town file's monuments", () => {
   });
   it("draws a built building with its own art and the art of the upgrades bought", () => {
     const id = nodes[0].id;
-    const t = townOf(nodes, { layout: { plots: { [id]: { x: 0, y: 0 } } }, upgrades: { levels: [{ id: "workshop", icon: "🏭", name: "Open" }, { id: "tree", icon: "🌳", name: "A tree" }] },
+    const two = [{ id: "workshop", icon: "🏭", name: "Open" }, { id: "tree", icon: "🌳", name: "A tree" }];
+    const t = townOf(nodes, { layout: { plots: { [id]: { x: 0, y: 0 } } }, buildings: Object.fromEntries(nodes.map((n) => [n.id, { upgrades: two }])),
       art: { [`buildings/${id}/building`]: { svg: "<g class='h0'/>" }, [`buildings/${id}/workshop`]: { svg: "<g class='mill'/>" } } });
     const plot = (bought: number) => renderToStaticMarkup(createElement(Town, {
-      plots: [{ node: nodes[0], state: "built", fill: 0, growth: 0, flourishes: t.flourishes.slice(0, bought) }], town: t, monuments: [], wonder: { open: false, show: false },
+      plots: [{ node: nodes[0], state: "built", fill: 0, growth: 0, flourishes: t.plots[id].levels.slice(0, bought) }], town: t, monuments: [], wonder: { open: false, show: false },
       onBubble: () => {}, onBuilding: () => {}, onGround: () => {},
     }));
     expect(plot(0)).toContain("<g class='h0'/>");

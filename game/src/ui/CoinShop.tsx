@@ -13,16 +13,17 @@ import { countdown } from "./clock";
 export const coins = (x: number) => `${(Math.round(x) || 0).toLocaleString()} 🪙`;
 export const KNOWLEDGE = "📚";
 
-/** The content's line of levels (`levels` in game/content/<subject>/town/upgrades.json): level 1 opens the workshop (the first entry);
- *  every later level is one flourish, picked by the player in any order. Set when a content package loads. */
-let FLOURISHES: Flourish[] = [];
-export const setFlourishes = (f: Flourish[]) => { FLOURISHES = f; };
+/** Each building's own upgrades (game/content/<subject>/town/buildings/<node>/building.json, through the town):
+ *  level 1 opens the workshop (the first entry); every later level is one upgrade, picked by the player in any
+ *  order. Set when a content package loads. */
+let UPGRADES: Record<string, Flourish[]> = {};
+export const setUpgrades = (byNode: Record<string, Flourish[]>) => { UPGRADES = byNode; };
 const WORKSHOP_FALLBACK: Flourish = { id: "workshop", icon: "🏭", name: "Open the workshop" };
-export const workshop = () => FLOURISHES[0] ?? WORKSHOP_FALLBACK;
-export const lookOf = (i: number) => FLOURISHES[i] ?? { id: `level-${i}`, icon: "✿", name: `Flourish ${i}` };
-/** A building's flourishes on the town: the workshop once open, then the picked ones in the order bought. */
+export const workshop = (id: string) => UPGRADES[id]?.[0] ?? WORKSHOP_FALLBACK;
+export const lookOf = (id: string, i: number) => UPGRADES[id]?.[i] ?? { id: `level-${i}`, icon: "✿", name: `Upgrade ${i}` };
+/** A building's upgrades on the town: the workshop once open, then the picked ones in the order bought. */
 export const flourishesOf = (c: { levels: Record<string, number>; looks: Record<string, number[]> }, id: string): Flourish[] =>
-  (c.levels[id] ?? 0) > 0 ? [workshop(), ...(c.looks[id] ?? []).map(lookOf)] : [];
+  (c.levels[id] ?? 0) > 0 ? [workshop(id), ...(c.looks[id] ?? []).map((i) => lookOf(id, i))] : [];
 
 const perHour = (perDay: number) => perDay / 24;
 const wait = (days: number) => (Number.isFinite(days) ? countdown(days * DAY_MS) : "–");
@@ -34,7 +35,7 @@ export function LevelButton({ g, nodes, n, item, onBuy }: { g: GameState; nodes:
   const cost = price(item);
   const adds = perHour(levelGain(g.coins, g.mem, n, t));
   const picks = item.level === 1 ? [undefined] : Array.from({ length: maxLevel() - 1 }, (_, i) => i + 1).filter((i) => !(g.coins.looks[n.id] ?? []).includes(i));
-  const label = (look?: number) => { const f = look === undefined ? workshop() : lookOf(look); return `${f.icon} ${f.name}`; };
+  const label = (look?: number) => { const f = look === undefined ? workshop(n.id) : lookOf(n.id, look); return `${f.icon} ${f.name}`; };
   const locked = !unlocked(item, g.coins);
   const short = g.coins.m < cost;
   const y = income(g.coins, g.mem, nodes, t);

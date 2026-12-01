@@ -53,8 +53,8 @@ export type DagFile = {
   capstone?: unknown;
 };
 
-/** One level of every building's line of upgrades (upgrades.json): its id, which names its art file in each
- *  building's folder (buildings/<node>/<id>.svg), and its icon and name in the shop. */
+/** One of a building's upgrades (buildings/<node>/building.json): its id, which names its art file beside it
+ *  (buildings/<node>/<id>.svg), and its icon and name in the shop. */
 export type Flourish = { id: string; icon: string; name: string };
 export type Point = { x: number; y: number };
 
@@ -66,17 +66,17 @@ export type Sprite = { svg: string; width?: number; height?: number };
  *  building grows with its research (drawn at scale base + step × growth). */
 export type Layout = { hall?: Point; wonder?: Point; plots?: Record<string, Point>; growth?: { base: number; step: number } };
 
-/** upgrades.json: the line of levels every building has (note 88 §4b; level 1 opens the workshop, the first
- *  entry, and every later level is one flourish the player picks in any order; ℓ_max is its length), and where
- *  an upgrade with no art file shows its icon, in the order bought. */
-export type Upgrades = { levels?: Flourish[]; spots?: Point[] };
+/** buildings/<node>/building.json: the building's own upgrades, in level order (note 88 §4b: level 1 opens the
+ *  workshop, the first entry, and every later level is one upgrade the player picks in any order; every building
+ *  has the same number, ℓ_max), and where an upgrade with no art file shows its icon, in the order bought. */
+export type BuildingFile = { upgrades?: Flourish[]; spots?: Point[] };
 
-/** A subject's town (game/TOWN.md): the JSON files of game/content/<subject>/town/, each optional, and its SVG
- *  files by path under town/ without ".svg" (scenery/<part>, buildings/<node>/building and
- *  buildings/<node>/<upgrade id>, monuments/<id>). What it leaves out comes from game/content/town-defaults/,
+/** A subject's town (game/TOWN.md): layout.json, monuments.json and each building's building.json (by node id)
+ *  from game/content/<subject>/town/, each optional, and its SVG files by path under town/ without ".svg"
+ *  (scenery/<part>, buildings/<node>/building and buildings/<node>/<upgrade id>, monuments/<id>). What it leaves out comes from game/content/town-defaults/,
  *  and a plot from the stopgap of game/README.md choice 1. Chosen inputs, the town's art (decision 2026-11-23
  *  "Fixed, authored town layout"), never derived from learner data. */
-export type TownFiles = { layout?: Layout; upgrades?: Upgrades; monuments?: Monument[]; art?: Record<string, Sprite> };
+export type TownFiles = { layout?: Layout; buildings?: Record<string, BuildingFile>; monuments?: Monument[]; art?: Record<string, Sprite> };
 
 /** A monument and its one puzzle. The puzzle is a chosen input (note 76 §4 item 5); what the schedule needs
  *  from it is only its move set, as move kinds of the subject's catalog. The units those moves use, and so

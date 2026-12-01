@@ -24,9 +24,9 @@ const bySubject = (files: Record<string, Loader>) =>
 const DAGS: Record<string, Loader> = bySubject(import.meta.glob("../../../content/*/dag.json", { import: "default" }));
 const MODULES: Record<string, Loader> = bySubject(import.meta.glob("../../../interfaces/src/*/index.ts"));
 const STUB_DAG: Loader = () => import("../../content/stub/dag.json").then((m) => m.default);
-// Each subject's town folder, game/content/<subject>/town/ (game/TOWN.md): its JSON files by name and its SVG
-// files, read only for the subject that runs.
-const TOWN_JSON = import.meta.glob("../../content/*/town/*.json", { import: "default" });
+// Each subject's town folder, game/content/<subject>/town/ (game/TOWN.md): its JSON files (layout.json, monuments.json,
+// buildings/<node>/building.json) and its SVG files, read only for the subject that runs.
+const TOWN_JSON = import.meta.glob(["../../content/*/town/*.json", "../../content/*/town/buildings/*/building.json"], { import: "default" });
 const TOWN_SVG = import.meta.glob("../../content/*/town/**/*.svg", { query: "?raw", import: "default" });
 const townSubject = (path: string) => path.split("/town/")[0].split("/").at(-1)!;
 const TOWNS: Record<string, Loader> = {};
@@ -35,7 +35,12 @@ for (const path of [...Object.keys(TOWN_JSON), ...Object.keys(TOWN_SVG)]) {
   TOWNS[subject] ??= async () => {
     const mine = <T,>(files: Record<string, () => Promise<T>>) => Promise.all(Object.entries(files).filter(([p]) => townSubject(p) === subject).map(async ([p, load]) => [p, await load()] as const));
     const json = await mine(TOWN_JSON), svg = await mine(TOWN_SVG);
-    return { ...Object.fromEntries(json.map(([p, v]) => [p.split("/").at(-1)!.replace(/\.json$/, ""), v])), art: artOf(Object.fromEntries(svg) as Record<string, string>) };
+    const top = json.filter(([p]) => !p.includes("/town/buildings/")), buildings = json.filter(([p]) => p.includes("/town/buildings/"));
+    return {
+      ...Object.fromEntries(top.map(([p, v]) => [p.split("/").at(-1)!.replace(/\.json$/, ""), v])),
+      buildings: Object.fromEntries(buildings.map(([p, v]) => [p.split("/").at(-2)!, v])),
+      art: artOf(Object.fromEntries(svg) as Record<string, string>),
+    };
   };
 }
 

@@ -11,7 +11,7 @@ import { Town, type Bubble, type PlotView } from "./Town";
 import { townOf } from "../content/town";
 import { builtDays, monumentNeeds, monumentOpen } from "../content/monuments";
 import { Card, inspiration } from "./Card";
-import { BuildingCoins, CoinHud, coins, flourishesOf, lookOf, setFlourishes, workshop } from "./CoinShop";
+import { BuildingCoins, CoinHud, coins, flourishesOf, lookOf, setUpgrades, workshop } from "./CoinShop";
 import { canBuy, coinsShown, setCoinSchedule, type CoinItem } from "../core/coins";
 import { coinSchedule } from "../core/coin-schedule";
 import { countdown, dayBar, inflowForecast, researchBar, untilRipe } from "./clock";
@@ -45,7 +45,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   // What each monument needs built before it opens, derived from its puzzle's moves (src/content/monuments.ts).
   const monumentNeedsById = useMemo(() => new Map(town.monuments.map((m) => [m.id, monumentNeeds(m, pkg.catalog, nodes)])), [town, pkg, nodes]);
   useMemo(() => {
-    setFlourishes(town.flourishes);
+    setUpgrades(Object.fromEntries(Object.entries(town.plots).map(([id, p]) => [id, p.levels])));
     setCoinSchedule(pkg.schedule ?? coinSchedule({}));
   }, [pkg, town]);
   const model = useMemo(() => new Model(nodes), [nodes]);
@@ -162,7 +162,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
 
   const buyCoin = (item: CoinItem) => {
     setG((x) => buyCoins(x, nodes, item));
-    setGain({ text: (item.look === undefined ? workshop() : lookOf(item.look)).icon, k: Date.now() });
+    setGain({ text: (item.look === undefined ? workshop(item.node) : lookOf(item.node, item.look)).icon, k: Date.now() });
   };
 
   const peekText = (id: string) => {

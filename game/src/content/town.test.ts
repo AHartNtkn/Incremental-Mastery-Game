@@ -22,7 +22,8 @@ describe("the town is read from the town file (decision 2026-11-23 'Fixed, autho
     }
     expect(t.hall).toEqual(STUB.town!.layout!.hall);
     expect(t.wonder).toEqual(STUB.town!.layout!.wonder);
-    expect(t.flourishes).toEqual(STUB.town!.upgrades!.levels);
+    for (const n of nodes) expect(t.plots[n.id].levels).toEqual(STUB.town!.buildings![n.id].upgrades);
+    expect(t.levels).toBe(STUB.town!.buildings![nodes[0].id].upgrades!.length);
   });
   it("puts an authored plot, hall, wonder and look exactly where the file says", () => {
     const t = townOf(nodes, file({ [nodes[0].id]: { x: 500, y: -40 } }, { hall: { x: 10, y: 20 }, wonder: { x: -300, y: 0 } }));
@@ -45,23 +46,30 @@ describe("the town is read from the town file (decision 2026-11-23 'Fixed, autho
       for (const id of t.unplaced) for (const p of [wonder, monument]) expect(Math.hypot(t.plots[id].x - p.x, t.plots[id].y - p.y)).toBeGreaterThan(60);
     }
   });
-  it("with no town files, places every node on the stopgap and has no flourishes", () => {
+  it("with no town files, places every node on the stopgap with the default building's upgrades", () => {
     const t = townOf(nodes, {});
     expect(t.unplaced.length).toBe(nodes.length);
-    expect(t.flourishes).toEqual([]);
+    for (const n of nodes) expect(t.plots[n.id].levels.length).toBe(t.levels);
   });
   it("draws each building and each of its upgrades from that building's own folder, the rest from the defaults", () => {
     const id = nodes[0].id, own = { svg: "<g class='mine'/>" }, flowers = { svg: "<g class='flowers'/>" };
-    const t = townOf(nodes, { upgrades: { levels: [{ id: "workshop", icon: "🏭", name: "Open" }, { id: "flowers", icon: "🌷", name: "Flowers" }] },
+    const buildings = Object.fromEntries(nodes.map((n, i) => [n.id, { upgrades: [{ id: "mill", icon: "🏭", name: "Open" }, i ? { id: "tree", icon: "🌳", name: "A tree" } : { id: "flowers", icon: "🌷", name: "Flowers" }] }]));
+    const t = townOf(nodes, { buildings,
       art: { [`buildings/${id}/building`]: own, [`buildings/${id}/flowers`]: flowers, "scenery/hall": own } });
     expect(t.plots[id].building).toBe(own);
     expect(t.plots[id].upgrades).toEqual({ flowers });
+    expect(t.plots[id].levels.map((f) => f.id)).toEqual(["mill", "flowers"]);
+    expect(t.plots[nodes[1].id].levels.map((f) => f.id)).toEqual(["mill", "tree"]);
+    expect(t.levels).toBe(2);
     expect(t.scenery.hall).toBe(own);
     expect(t.scenery.ground).toBeDefined();
     for (const n of nodes.slice(1)) expect(t.plots[n.id].building).toBeDefined();
   });
   it("reads a sprite's inside and size from its SVG file", () => {
     expect(spriteOf('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32" width="64" height="32">\n <rect/>\n</svg>\n')).toEqual({ svg: "<rect/>", width: 64, height: 32 });
+  });
+  it("refuses buildings with different numbers of upgrades (every building has ℓ_max, note 88 §4b)", () => {
+    expect(() => townOf(nodes, { buildings: { [nodes[0].id]: { upgrades: [{ id: "mill", icon: "🏭", name: "Open" }] } } })).toThrow(/different numbers/);
   });
   it("refuses an art file the town does not draw: an unknown node, upgrade or scenery part", () => {
     const art = (key: string) => ({ art: { [key]: { svg: "" } } });
