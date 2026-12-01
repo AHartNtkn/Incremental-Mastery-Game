@@ -178,34 +178,16 @@ describe("compiled items (note 56 §4)", () => {
     expect(sp.accepts(s0, { kind: "add.tens", args: [sp.offers(s0)[0].args[0], JSON.stringify(55)] })).toBe(true);
   });
 
-  it("ends a lesson item at the declared bound on refused commits (theory/68), and not before", () => {
-    const c = compileItem(problem, tr, kit, { ...opts, refusedCap: 2 });
-    const ses = new Session(c.catalog, c.item, "lesson", () => 0);
-    const wrong = () => ses.offers().find((m) => !c.catalog.spec(m.kind).verdict(ses.state, m).ok)!;
-    expect(ses.commit(wrong()).accepted).toBe(false);
-    expect(ses.submitted).toBeUndefined();
-    ses.commit(wrong());
-    expect(ses.submitted?.ok).toBe(false);
-    expect(ses.commit(ses.offers()[0]).accepted).toBe(false);
-  });
-
-  it("allows three tries at each commit site and ends the item at the third refusal there (theory/68 §5)", () => {
+  it("never ends a lesson item for refused tries: each is counted per site and the player keeps going", () => {
     const ses = new Session(catalog, item, "lesson", () => 0);
     const wrongAt = (sig?: string) => ses.offers().find((m) => (!sig || m.args[0] === sig) && !catalog.spec(m.kind).verdict(ses.state, m).ok)!;
     const first = wrongAt(), site = String(first.args[0]);
-    const other = ses.offers().find((m) => m.args[0] !== site && !catalog.spec(m.kind).verdict(ses.state, m).ok)!;
-    ses.commit(first); ses.commit(wrongAt(site));
-    ses.commit(other); ses.commit(wrongAt(String(other.args[0]))); // two at each of two sites: still open
+    for (let i = 0; i < 10; i++) expect(ses.commit(wrongAt(site)).accepted).toBe(false);
     expect(ses.submitted).toBeUndefined();
-    expect(ses.refused).toBe(4);
-    ses.commit(wrongAt(site)); // the third refusal at one site
-    expect(ses.submitted?.ok).toBe(false);
-    // a test refuses nothing, so nothing ends it early
-    const t = new Session(catalog, item, "test", () => 0);
-    for (let i = 0; i < 4; i++) t.commit(t.offers().find((m) => m.args[0] === site && !catalog.spec(m.kind).verdict(t.state, m).ok) ?? t.offers()[0]);
-    expect(t.submitted).toBeUndefined();
-    // the bound holds for every item a lesson or guide runs: one that cannot name its commit sites is
-    // refused at the start (session review 1, S1); a test needs no site
+    expect(ses.refused).toBe(10);
+    expect(ses.refusedAt.get(site)).toBe(10);
+    expect(ses.commit(ses.offers().find((m) => catalog.spec(m.kind).verdict(ses.state, m).ok)!).accepted).toBe(true);
+    // refusals are counted by site, so a lesson or guide needs items that name them (session review 1, S1)
     const { site: _, ...siteless } = item;
     expect(() => new Session(catalog, siteless, "lesson", () => 0)).toThrow(/commit site/);
     expect(() => new Session(catalog, siteless, "guide", () => 0)).toThrow(/commit site/);
@@ -226,17 +208,15 @@ describe("compiled items (note 56 §4)", () => {
     expect(t.log[t.log.length - 1]).toMatchObject({ right: true, unscored: false });
   });
 
-  it("bounds the guide at commit with no undo; lessons and tests keep free undo and the cap at submission (theory/110 rules 3, 4, 6, 7; 4e)", () => {
-    // the guide: no undo (rule 7), no commit at the budget or once the walk is done (rules 3, 5)
+  it("offers undo in every mode, the guide included, and reads the cap on kept commits at submission (theory/110 rules 4, 6)", () => {
+    // the guide: undo steps the walk back; no commit once the walk is done
     const g = new Session(catalog, item, "guide", () => 0);
     expect(g.canUndo()).toBe(false);
     for (const st of item.script) g.commit(st.move);
-    expect(g.canUndo()).toBe(false);
     expect(g.offers()).toEqual([]);
-    const logged = g.log.length;
-    expect(g.commit(item.script[0].move).accepted).toBe(false);
-    expect(g.undo()).toBe(false);
-    expect(g.log.length).toBe(logged);
+    expect(g.canUndo()).toBe(true);
+    expect(g.undo()).toBe(true);
+    expect(g.offers().length).toBeGreaterThan(0);
     // a test: undo is free and the cap on kept commits is read at submission (the status quo, 4e)
     const short = { ...item, budget: 1 };
     const t = new Session(catalog, short, "test", () => 0);

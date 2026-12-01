@@ -242,9 +242,11 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   time spent are recorded alongside the pass/fail result. How the engine
   turns them into evidence about memory is still an engine question
   (principle 12), like speed in brainstorm 04 §5.
-  (Note 110 rule 7, adopted 2026-12-01: a guided walk offers no undo, so
+  (~~Note 110 rule 7, adopted 2026-12-01: a guided walk offers no undo, so
   "moves undone" has no object in the guide; in lessons and tests undo is
-  free until the draft `undo-lessons-tests` lands. Decision 2026-12-01
+  free until the draft `undo-lessons-tests` lands.~~ Superseded 2026-12-01
+  by "No limits on tries or undo inside a lesson or walkthrough": undo is
+  free in every mode, and every undo is logged. Decision 2026-12-01
   "Note 110 adopted: the guide is bounded at commit with no undo; lessons
   and tests keep the status quo until the undo draft lands".)
 - ~~**Each problem template records its two switches (Claude, following from
@@ -1552,6 +1554,8 @@ a play tree of 435^k leaves; rule 11 asks for the count, not a cutoff.
 
 ## 2026-11-26. A lesson item ends at a declared bound on refused commits; the bound's value is open
 
+*Superseded 2026-12-01 by "No limits on tries or undo inside a lesson or walkthrough".*
+
 > **Superseded** by [decisions.md, "2026-11-26. A lesson item allows three tries at each commit site"](decisions.md#2026-11-26-a-lesson-item-allows-three-tries-at-each-commit-site) (2026-11-26). The text below no longer applies; follow the pointer.
 
 **Who:** Claude (item compiler and gates thread), on the coordinator's assignment of session.ts
@@ -1735,6 +1739,8 @@ the shape this reader knows") until the reader is updated with a decision.
 
 ## 2026-11-26. A lesson item allows three tries at each commit site
 
+*Superseded 2026-12-01 by "No limits on tries or undo inside a lesson or walkthrough".*
+
 **Who:** Claude (thread: Build the item compiler and gates stages), owner of session.ts, by theory/68 §5
 
 **What.** In a lesson or guided session the third refusal at one commit site ends the item, failed, and the corrective walk follows (Item.refusedPerSite = 2; a compiled item's site is the trace step its commit tries; in a guided walk, the directed step). A compiled item publishes cap.refused_per_site = 2 and cap.refused_in_lesson = 2s + 1, s its longest route's commits. Tests are unchanged.
@@ -1748,6 +1754,8 @@ the shape this reader knows") until the reader is updated with a decision.
 **Licenses:** `interfaces/src/engine/session.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/scripts/compile_items.ts`
 
 ## 2026-11-26. Durations price refusals at the sites the session offers, under its per-site cap (theory 68 §5; note 67 §4)
+
+*Superseded 2026-12-01 by "No limits on tries or undo inside a lesson or walkthrough".*
 
 > **Superseded** by [decisions.md, "2026-11-30. Durations price each mode as the engine runs it, and refuse unbounded items (durations review 2)"](decisions.md#2026-11-30-durations-price-each-mode-as-the-engine-runs-it-and-refuse-unbounded-items-durations-review-2) (2026-11-30). The text below no longer applies; follow the pointer.
 
@@ -4061,6 +4069,8 @@ So the interim's undo setting, and its three other settings, which would land on
 
 ## 2026-12-01. Note 110 adopted: the guide is bounded at commit with no undo; lessons and tests keep the status quo until the undo draft lands
 
+*The guide's bound at commit and its no-undo rule are superseded 2026-12-01 by "No limits on tries or undo inside a lesson or walkthrough"; undo is free in every mode. Rules 4 (a whole-number budget) and 6 (Done after an act) stand.*
+
 **Who:** Claude (thread: Build the item compiler and gates stages), note 110 after theory reviews 1-36 (round 18 passed: reviews 35 and 36)
 
 **What.** Note 110 §5 is in force (rounds 1-18; round 18 passed, reviews 35 and 36). The draft `undo-guide` exits at A4 (the derivation decides), so this entry takes it. What lands:
@@ -4674,3 +4684,36 @@ candidate days against the worst pick from its own top ℓ + 1 lessons; that
 is the planner's model of the player, not a limit on the player, and is
 left as it is. Note 90's λ₊ refusal is removed separately (thread "Fix coin
 pacing for short lessons").
+
+## 2026-12-01. No limits on tries or undo inside a lesson or walkthrough
+
+**Who.** Claude, on Anthony's question of where else artificial limits
+were put on the player (2026-12-01), and his 2026-11-24 rule that moves
+undone are recorded as evidence.
+
+**What.** The session (`interfaces/src/engine/session.ts`) no longer ends
+a practice item or a guided walk after the third refused try at a step,
+and undo is offered in every mode, the guided walk included. Every refused
+try and every undo is still logged. The compiled items publish no bound on
+either (`interfaces/scripts/compile_items.ts`), and `procedure/durations.py`
+gives an item with no bound no worst-case minutes in that mode (None)
+instead of refusing it. Gate G5 no longer requires a walk to refuse undo.
+The scored item's cap on kept commits stays: in a test it is the scoring
+rule that a wasted commit fails the item, not a limit on practice.
+
+**Why.** Each of these limits had one source: note 44 item 4, which needs
+every execution bounded for the day-budget certificate H, the proof that a
+day's tasks fit the planned study time. Note 68 derived the three-try
+bound from it, and note 110 the guide's lack of undo. Since decision
+2026-12-01 "Lessons are priced at a careful correct run" the game plans
+by the typical run, and since "No cap on the lessons a player takes" the
+planned time limits nothing, so H is read by nothing. The limits cost the
+player a failed lesson for a fourth try and a walkthrough they could not
+step back in, and bought nothing. None traces to Anthony's words or to an
+observed failure.
+
+**Supersedes:** note 68; note 110 rules 3 (in the guide) and 7; decisions
+2026-11-26 "A lesson item ends at a declared bound on refused commits",
+"A lesson item allows three tries at each commit site", "Durations price
+refusals at the sites the session offers", and the guide part of
+2026-12-01 "Note 110 adopted".

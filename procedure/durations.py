@@ -55,10 +55,11 @@ of durations). An item is priced in each mode the game runs it in (game/src/ui/C
 A practice item's Done fails while the item is incomplete; the session offers it again only after an
 act, and a refused commit is no act (theory 110 rule 6: cap.done_after_act), so one failed Done and its
 line may come at the start and after each accepted commit or undo.
-An item is refused when the session bounds no undo (cap.undo per mode), when a test's cap is not
-enforced at commit, when no per-site bound is published, when a method can never complete (a cycle in
-its deps and after), or when its script does not name its steps (script[].key): note 44 gives no finite
-tau or H for unrestricted retries, and no L for an item with no payable execution.
+The session now bounds neither refused tries nor undo (decision 2026-12-01 "No limits on tries or undo
+inside a lesson or walkthrough"); an item that publishes no such bound gets None as its upper minutes in
+that mode, which nothing reads (the game plans by the typical run). An item is refused when a method can
+never complete (a cycle in its deps and after), or when its script does not name its steps
+(script[].key): no L for an item with no payable execution.
 
 durations.json, the chosen inputs (note 44 item 3; this tool supplies no
 default numbers):
@@ -205,17 +206,15 @@ def item_row(iid, it, box):
     if cap.get("done_after_act") is not True:
         raise DurationsError(f"{iid}: a practice item's Done can fail without end: the session offers it again with no "
                              f"act in between (cap.done_after_act is {cap.get('done_after_act')!r}; theory 110 §3)")
-    if not isinstance(per, int) or per < 0:
-        raise DurationsError(f"{iid}: the engine enforces no bound on refusals at a commit site (cap.refused_per_site is "
-                             f"{per!r}), so its longest lesson is unbounded and note 44 gives no finite tau or H")
-    # a mode the item publishes no undo bound for is priced with none: the minutes then price the plain run,
-    # not an adversary's endless undo (decision 2026-12-01 "Process has to earn its place": a playable pace now)
-    if isinstance(undo, dict):
-        undo = {k: undo.get(k, 0) for k in ("lesson", "guide", "test")}
-    if not (isinstance(undo, dict) and all(isinstance(undo.get(k), int) and undo[k] >= 0 for k in ("lesson", "guide", "test"))):
-        raise DurationsError(f"{iid}: the session bounds no undo (cap.undo is {undo!r}; it needs a whole number per mode, "
-                             f"lesson, guide and test): commit, undo and commit again repeats without end, an unrestricted "
-                             f"retry, so no execution is bounded (note 44; review 2 of durations, D2)")
+    # the session bounds neither refused tries nor undo (decision 2026-12-01 "No limits on tries or undo inside
+    # a lesson or walkthrough"): an item that publishes no bound has no finite longest run, so its upper minutes
+    # are None. Nothing reads them: the game plans by the typical run below.
+    bounded = isinstance(per, int) and per >= 0
+    if not bounded:
+        per = 0
+    undo = {k: (undo or {}).get(k) for k in ("lesson", "guide", "test")} if isinstance(undo, dict) or undo is None else undo
+    free = {k for k, v in undo.items() if not (isinstance(v, int) and v >= 0)}
+    undo = {k: (0 if k in free else v) for k, v in undo.items()}
     kac = cap.get("kept_at_commit")   # published per mode, keyed as cap.undo is (theory 110 round 16)
     if isinstance(kac, dict) and "test" not in kac:
         kac = {**kac, "test": True}    # unpublished: priced at the budget, as if kept at commit (see undo above)
@@ -249,7 +248,7 @@ def item_row(iid, it, box):
     if exact is None:   # undo can open other branches: every site of the item, each at its per-site bound
         exact = (max(sum(cl[x] for x in sigs) for sigs, _ in ms) + per * sum(r.values()) + max(r.values())
                  + undo["lesson"] * (uh + dh + sh + max(cl.values())))
-    lesson = [shortest + dl + sl * prompt, exact + dh + (dh + sh) + sh * prompt]   # the passing Done; a failed one at the start
+    lesson = [shortest + dl + sl * prompt, exact + dh + (dh + sh) + sh * prompt if bounded and "lesson" not in free else None]
 
     # scored item (test mode): every commit kept; a wrong one leaves `done` as it was, so its step stays on offer
     ct = {x: chi[x] + sh * fb_t for x in steps}
@@ -259,7 +258,7 @@ def item_row(iid, it, box):
     if t_hi is None:
         t_hi = kept * max(ct.values())                        # past LIMIT: every kept commit at the dearest step
     t_hi += undo["test"] * (uh + max(ct.values()))
-    test = [shortest + dl + sl * prompt, t_hi + dh + sh * prompt]   # a run ends with its Done (110 F1; F2 is covered)
+    test = [shortest + dl + sl * prompt, t_hi + dh + sh * prompt if "test" not in free else None]   # a run ends with its Done
     test_any = dl + sl * prompt                              # Done is offered before any commit
 
     # guided walk (guide mode) along the script: refusals at the directed step's site, any offered move
@@ -286,7 +285,7 @@ def item_row(iid, it, box):
             done |= {d}
         lines = prompt + sum(_lines(x.get("goal")) + _lines(x.get("direction")) for x in script)
         hi = max([run] + ends) + undo["guide"] * (uh + max(chi[key[x["key"]]] for x in script))
-        walk = [lo + dl + sl * lines, hi + dh + sh * lines]   # the walk's closing button
+        walk = [lo + dl + sl * lines, hi + dh + sh * lines if bounded and "guide" not in free else None]
     # the typical run: a careful learner (every feature at its slow cost) who takes the shortest correct path,
     # with no refusals and no undo; the minutes the game plans by (decision 2026-12-01 "Lessons are priced at a
     # careful correct run, not the worst case")
@@ -326,7 +325,6 @@ def node_minutes(pool, tab):
         return None
     s_lo, s_hi = tab["speed"]
     lo = lambda k: min(r[k][0] for r in rows)
-    hi = lambda k: max(r[k][1] for r in rows)
     L = s_lo * (lo("walk") + lo("lesson") + 2 * lo("test"))
     # planned at the typical run (item_row "typical"), the most typical of the pool's items being its largest:
     # a careful learner's correct lesson, and a missed one adds the walk (decision 2026-12-01 "Lessons are

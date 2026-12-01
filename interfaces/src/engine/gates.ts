@@ -221,10 +221,9 @@ export function g5Guide<S>(cat: Catalog<S>, it: Item<S>): GateResult {
     if (rec.directed !== (i % 2 === 0 && st.instructional)) f.push(`step ${i}: directed flag wrong`);
   }
   if (!g.done) f.push("guide did not finish");
-  // A done walk offers no commit and no undo, and logs nothing for either (theory/110 rules 5 and 7)
-  const logged = s.log.length;
+  // A done walk offers no commit (theory/110 rule 5). Undo is free in a walk (decision 2026-12-01 "No limits
+  // on tries or undo inside a lesson or walkthrough").
   if (s.offers().length) f.push("a done walk offers a commit");
-  if (s.undo() || s.log.length !== logged) f.push("a guided walk made an undo");
   if (!s.submit().ok) f.push("guided run does not pass");
   return ok("G5 guide never plays", f, it.id);
 }

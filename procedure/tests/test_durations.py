@@ -63,12 +63,24 @@ class Durations(unittest.TestCase):
         no_undo = it(S); no_undo["cap"]["undo"] = None
         no_undo_box = {k: v for k, v in BOX.items() if k != "undo"}
         one_flag = it(S); one_flag["cap"]["kept_at_commit"] = True    # 110 r16: published per mode, not one flag
-        for bad, box in ((no_undo, BOX), (it(S, at_commit=False), BOX), (one_flag, BOX), (it(S, per=None), BOX),
+        for bad, box in ((it(S, at_commit=False), BOX), (one_flag, BOX),
                          (it([st("s1", after=["s2"]), st("s2", after=["s1"])]), BOX),     # D5: never completes
                          (it(S, script=[{"goal": "G."}]), BOX),                            # script names no step
                          (it(S, undo=(1, 0, 0)), no_undo_box)):                            # undo with no box range
             with self.assertRaises(DurationsError):
                 item_row("q", bad, box)
+
+    def test_unbounded_tries_and_undo(self):
+        # no bound on refused tries or undo (decision 2026-12-01): the worst case is None, the rest stands
+        no_undo = it(S, script=SCRIPT); no_undo["cap"].pop("undo")
+        for x in (no_undo, it(S, per=None, script=SCRIPT)):
+            r = item_row("q", x, BOX)
+            self.assertIsNone(r["lesson"][1])
+            self.assertIsNone(r["walk"][1])
+            self.assertAlmostEqual(r["lesson"][0], 0.1 + 0.1 + 0.05)
+            self.assertGreater(r["typical"]["lesson"], 0)
+        self.assertIsNone(item_row("q", no_undo, BOX)["test"][1])
+        self.assertIsNotNone(item_row("q", it(S, per=None), BOX)["test"][1])
 
     def test_undo_bound(self):
         r = item_row("q", it(S, undo=(1, 0, 0)), BOX)

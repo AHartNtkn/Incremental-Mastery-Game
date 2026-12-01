@@ -57,20 +57,17 @@ export class Catalog<S> {
 
 export type CommitResult = { accepted: boolean; verdict: Verdict; explanation?: string };
 
-/** Refusals allowed at one commit site of a lesson or guided session before the next ends the item:
- *  three tries per site (theory/68 §5, decision "A lesson item allows three tries at each commit
- *  site"). The session holds it, so it binds every item it runs. */
-export const REFUSED_PER_SITE = 2;
+// Refusals at a commit site of a lesson or guided walk are not bounded: a refused commit shows its reason
+// and the player tries again as often as they like; every try is logged (refusedAt) as evidence. The bound
+// theory/68 set (three tries, then the item ends failed) existed only so note 44's day-budget certificate H
+// was finite, and the game plans by the careful correct run, not by H (decision 2026-12-01 "Lessons are
+// priced at a careful correct run"), so it limited the player for nothing (decision 2026-12-01 "No limits
+// on tries or undo inside a lesson or walkthrough").
 
-/** Undos allowed in each mode. The guide's 0 is theory/110 rule 7 (U3, 4d). In lessons and tests undo
- *  is not settled (draft `undo-lessons-tests`, stopped at A2's exit), so the status quo runs there:
- *  free undo (theory/110 4e; note 105 R8 brief 5). Only the finite entries are published. */
-export const UNDO_CAP: Record<Mode, number> = { lesson: Infinity, guide: 0, test: Infinity };
-
-/** Where the budget is enforced at commit (F1; theory/110 rule 3). The count is a component of the undo
- *  decision, so in lessons and tests rule 3 lands only with `undo-lessons-tests`; until then the cap on
- *  kept commits is checked at submission there, as before (theory/110 4e). */
-export const KEPT_AT_COMMIT: Record<Mode, boolean> = { lesson: false, guide: true, test: false };
+/** Where the budget is enforced at commit: nowhere. The cap on kept commits is read at submission, where
+ *  in a scored item it is the scoring rule that a wasted commit fails the item. Undo is free in every
+ *  mode (Anthony, 2026-11-24: moves undone are recorded as evidence, not refused). */
+export const KEPT_AT_COMMIT: Record<Mode, boolean> = { lesson: false, guide: false, test: false };
 
 export class Session<S> {
   state: S;
@@ -91,7 +88,7 @@ export class Session<S> {
   refusedAt = new Map<string, number>();
   /** Commits accepted so far, kept or later undone: what the budget counts (theory/110 rule 3). */
   accepted = 0;
-  /** Undos made so far (bounded by UNDO_CAP). */
+  /** Undos made so far. */
   undos = 0;
   /** Whether a kept commit or an undo was made since the last failed submission (theory/110 rule 6). */
   private actSinceFail = true;
@@ -142,9 +139,9 @@ export class Session<S> {
     return this.catalog.visible(this.item.palette).flatMap((s) => s.offers(this.state));
   }
 
-  /** Whether an undo is offered (UNDO_CAP; theory/110 rule 7). */
+  /** Whether an undo is offered: whenever a kept commit stands and the item is not submitted. */
   canUndo(): boolean {
-    return !this.submitted && this.history.length > 0 && this.undos < UNDO_CAP[this.mode];
+    return !this.submitted && this.history.length > 0;
   }
 
   /** Whether Done is offered (theory/110 rule 6): in a guide once the walk is done, in a lesson only
@@ -221,16 +218,7 @@ export class Session<S> {
       const site = guideRec ? `guide:${guideRec.step}` : this.item.site!(this.state, m);
       const atSite = (this.refusedAt.get(site) ?? 0) + 1;
       this.refusedAt.set(site, atSite);
-      const overSite = atSite > REFUSED_PER_SITE;
-      const overItem = ++this.refused >= (this.item.refusedCap ?? Infinity);
-      if (overSite || overItem) {
-        // the declared bound on refusals is reached: the item ends, failed (note 44 item 4; theory/68 §§3, 5)
-        this.submitted = { ok: false, error: overSite ? `${atSite} refused tries at one commit site; ${REFUSED_PER_SITE} are allowed` : `${this.refused} refused commits; the bound is ${this.item.refusedCap}` };
-        this.log.push({
-          seq: this.log.length, move: { kind: "end", args: [] }, unit: "glue", step: "end", frame: this.frame, accepted: true,
-          verdict: this.submitted, effects: [], onset: this.lastOnset, release: now, offered: 0,
-        });
-      }
+      this.refused++;
     }
     return { accepted, verdict, explanation };
   }

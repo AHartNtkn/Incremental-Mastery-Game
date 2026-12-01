@@ -30,12 +30,12 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { compileItem, REFUSED_PER_SITE, together, type CState, type TemplateKit } from "../src/engine/compile";
+import { compileItem, together, type CState, type TemplateKit } from "../src/engine/compile";
 import { contextCounts, MAX_GUESS } from "../src/engine/presentation";
 import { scriptOf } from "../src/engine/annotate";
 import type { Catalog } from "../src/engine/session";
 import type { Item } from "../src/engine/types";
-import { KEPT_AT_COMMIT, UNDO_CAP } from "../src/engine/session";
+import { KEPT_AT_COMMIT } from "../src/engine/session";
 import { sentences } from "../src/engine/gates";
 import { indexSource } from "./index_source";
 import type { Ports, Reading, Sorted } from "../src/engine/bindings";
@@ -298,16 +298,11 @@ for (const q of bank) {
     // is its own methods' length; the item posed at a seed runs that one)
     ...(instanceMax !== undefined ? { budget_max: Math.max(c.item.budget, instanceMax) } : {}),
     goal_leaves: c.item.goalLeaves,
-    // what the session enforces (interfaces/src/engine/session.ts), per mode where it differs: no commit
-    // is offered once the accepted commits reach the budget, in the modes where rule 3 has landed
-    // (kept_at_commit, theory/110 rule 3: the guide; lessons and tests wait on undo-lessons-tests, 4e);
-    // Done is offered again only after an act (done_after_act, rule 6); undos per mode, published only
-    // where bounded (UNDO_CAP, rule 7: the guide's 0); in a lesson or guided walk the third refusal at one commit site ends the item
-    // (theory/68 §5), so at most 2s + 1 commits are refused, s the commit sites of the longest route
-    // every commit site the item can offer, over all its methods: a lesson can refuse at a site of one
-    // method while it keeps commits of another (session review 1), so the bound counts them all; a ports
-    // act's site is its type and binding (theory/69 §4 rule 3), so every legal group is a site (c.sites)
-    cap: { kept: c.item.budget, kept_at_commit: Object.fromEntries(Object.entries(KEPT_AT_COMMIT).filter(([, v]) => v)), done_after_act: true, undo: Object.fromEntries(Object.entries(UNDO_CAP).filter(([, n]) => Number.isFinite(n))), refused_per_site: REFUSED_PER_SITE, refused_in_lesson: REFUSED_PER_SITE * c.sites + 1 },
+    // what the session enforces (interfaces/src/engine/session.ts): the cap on kept commits, read at
+    // submission in every mode (kept_at_commit lists none); Done is offered again only after an act
+    // (done_after_act, theory/110 rule 6). Undo and refused tries are unbounded (decision 2026-12-01
+    // "No limits on tries or undo inside a lesson or walkthrough"), so nothing about them is published.
+    cap: { kept: c.item.budget, kept_at_commit: Object.fromEntries(Object.entries(KEPT_AT_COMMIT).filter(([, v]) => v)), done_after_act: true },
     // the text a refused commit shows: in a lesson only (a test keeps the commit and shows nothing)
     feedback: { lesson: "not the step's result", test: null },
     methods: c.methods.map((m) => ({

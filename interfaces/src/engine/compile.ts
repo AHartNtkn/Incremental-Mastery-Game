@@ -177,8 +177,6 @@ export type CompileOptions = {
   /** For a chart family: whether a trace step writes a number into the chart, on its next given row
    *  (the subject's chart module's definition, the one its given_rows counts; theory/79 §2.2). */
   writtenIn?: (at: StepAt) => boolean;
-  /** A bound on all refused commits of the item; absent: only the per-site bound applies. */
-  refusedCap?: number;
   /** Each step type's port declaration (productions.py `ports` through construct.port_table, note 69 §5),
    *  needed by every type whose template's pick binds `ports` (note 69 §4 rule 1). */
   ports?: Record<string, Ports>;
@@ -194,7 +192,6 @@ export type CompileOptions = {
   table?: (rule: string, inputs: unknown[]) => string | "out" | undefined;
 };
 
-export { REFUSED_PER_SITE } from "./session";
 
 /** Component k of a value, read as the procedure reads an input `…#k` (procedure/check.py, the trace
  *  checker every stored trace passes): an element of a list, or a fact of a construction's result (an
@@ -724,7 +721,6 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
       return c?.startsWith("row:") ? undefined : c;
     } } : {}),
     // the future of a state depends only on the accepted commits: refused ones make no product
-    refusedCap: opts.refusedCap,
     // the commit site an act tries (theory/68 §5; theory/69 §4 rule 3): its step type and binding, or the
     // trace step its drop target names
     site: (_s, m) => (isPorts(m.kind, m) ? `${m.kind}|${m.args[0]}` : String(m.args[0])),

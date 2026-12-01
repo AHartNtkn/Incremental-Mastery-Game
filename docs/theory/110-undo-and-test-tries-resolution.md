@@ -1,5 +1,12 @@
 # 110. Bounding every act at a commit site: undo and the test's cap
 
+> **Partly superseded 2026-12-01** by decision "No limits on tries or undo
+> inside a lesson or walkthrough": rule 7 (no undo in the guide) and rule 3's
+> bound at commit in the guide are withdrawn, because they existed only to
+> make note 44's worst-case minutes finite, which nothing reads now. Rules 4
+> and 6 stand.
+
+
 **Status:** resolution (Claude, 2026-11-30); adopted after round 18 (reviews 35 and 36 passed; decision 2026-12-01 "Note 110 adopted: the guide is bounded at commit with no undo; lessons and tests keep the status quo until the undo draft lands"). In lessons and tests the draft `undo-lessons-tests` stays stopped at A2's exit. §3
 derives a finite budget, the submissions and the finished guide, and,
 under theory 69 §4's offers, the cap's form: no commit at the cap in
