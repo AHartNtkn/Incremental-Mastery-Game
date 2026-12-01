@@ -64,8 +64,8 @@ export const REFUSED_PER_SITE = 2;
 
 /** Undos allowed in each mode. The guide's 0 is theory/110 rule 7 (U3, 4d). The lesson's and test's 0
  *  is an interim placement, not a decision of 110's question (decision 2026-11-30 "Interim item bounds
- *  while note 110 is open"): the status quo, free undo, is infinite (note 44 item 4), so a finite
- *  member of 110 4d's tied class runs in its place (note 109 §2 items 1, 2 and 5). */
+ *  while note 110 is open"): an instance of the route notes 109 §2 item 5 and 111 ("What runs", case 3)
+ *  research, holding only as far as they rule on it (theory/110 4e). */
 export const UNDO_CAP: Record<Mode, number> = { lesson: 0, guide: 0, test: 0 };
 
 export class Session<S> {
