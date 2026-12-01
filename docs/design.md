@@ -44,6 +44,8 @@ it.
   16:47).
 - "we don't necessarily want to be harsh. What we want is to be honest"
   (11-23 21:08).
+- Why the player keeps going is A12, the motivation principles every
+  economy mechanic is checked against.
 
 ### A2. Two currencies
 
@@ -148,9 +150,9 @@ available, they should dominate the other options" (11-26 18:58).
 - **Prices are exponential in what has been bought.** Each purchase raises
   the price of the next, so a pile saved by waiting buys one ready topic,
   not all of them, and not building costs growth that compounds (12-01
-  20:47, above). He assumed it from the start: on 11-24 16:43 he discussed
-  "the issue of the doubling of cost with every layer" in note 11's
-  pricing, and on 11-26 22:07 "make each subsequent upgrade exponentially
+  20:47, above). He assumed it from the start: on 11-24 16:43 he spoke of
+  "the issue of the doubling of cost with every layer" as part of the
+  economy under discussion, and on 11-26 22:07 "make each subsequent upgrade exponentially
   more expensive based on what's already purchased ... adding an upgrade to
   any part of town will always be more and more expensive over time". No
   statement of his supports a flat price.
@@ -429,6 +431,96 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
 - **Not in this version:** placement ("we're not implementing placement for
   this version", 12-01 19:50; on [`wish-list.md`](wish-list.md)).
 
+### A12. Motivation: why the incremental loop works
+
+Every economy mechanic in A2–A9 exists to serve these principles, and is
+checked against them. Each is his.
+
+- **M1. The hook is the rate, not the number.** "people have found that to
+  be more addicting than numbers just going up. So instead of number go
+  up, it's the rate of number go up. So, the derivative of number go up"
+  (11-23 20:28). Purchases raise the rate (A3–A4, A8).
+- **M2. The shallow loop seeds a hook into the deep one.** "that whole
+  outer loop itself has seeded inside of it a hook into a more
+  sophisticated mechanic. And that more sophisticated mechanic controls
+  partly the number at its core" (11-23 20:28). In the racing game, "One of
+  the best things you can do ... is to do the race itself over and over"
+  (same). Here learning and reviewing set the inspiration rate (A3).
+- **M3. Reward outweighs the discomfort of learning.** Learning just past
+  the frontier carries "a slight discomfort even when you're learning at the
+  optimal rate", and "the goal of gamification is to try and create an
+  intrinsic motivation that overcomes that discomfort ... the feeling of
+  reward that you get from overcoming that discomfort is greater than the
+  discomfort itself" (11-23 20:28).
+- **M4. Learning dominates whenever it is available.** "actually learning
+  material and reviewing material, when those options are available, they
+  should dominate the other options. But it would also be good to have some
+  other kinds of interaction which are separate from the learning system,
+  but also more frequently available" (11-26 18:58), without letting them
+  "completely desync the money system from the motivation for learning"
+  (same). Coins and puzzles fill the downtime (A8–A9), with "a positive
+  feedback where doing reviews either unlocks new upgrades or just makes
+  those upgrades more effective" (11-26 19:26).
+- **M5. Doing well visibly pays; doing badly honestly costs.** "There
+  should be an obvious reward to actually performing well" (11-24 16:47);
+  reviews are upgrades to a harvest and failed ones lower it (11-24 17:39).
+- **M6. Paying affirms value.** "purchasing something means that they are
+  affirming that what they have gotten is valuable before they even have
+  access to it ... we want them to feel a sunk cost" (11-23 21:00).
+- **M7. Money matters: one affordable, not all.** "they should always be
+  able to afford to purchase at least one new skill ... they may not be able
+  to purchase all of them" (11-23 21:00); "The choice matters because you
+  can't have everything" (11-25 15:00).
+- **M8. Idling costs, through compounding.** "The exponential curve should
+  be what discourages idle behavior ... idling without buying anything costs
+  a LOT in terms of opportunity cost. ... that's the main motivation
+  mechanism of incremental games" (12-01 20:47). Return beats waiting: the
+  harvest "encourages players to return, which is actually kind of the
+  opposite of idle games" (11-24 17:35).
+- **M9. The town feels like it builds itself up, and ends without
+  busywork.** "when I buy a new building, I should be able to immediately
+  buy several of its upgrades ... It psychologically feels like as you build
+  up the town, you have more resources to build it up faster. And it also
+  makes it so that the player doesn't feel like they have a bunch of busy
+  work to do when the game is essentially over" (11-26 22:20).
+- **M10. Every mechanic always has a reason to be built up.** "there's
+  always some incentive to build them up ... regardless of what state they
+  might be in" (11-26 21:42); puzzles are "the best upgrades possible"
+  (11-26 22:10); old puzzles stay worth revisiting because "the
+  contribution of every single problem has to be of the same nature"
+  (11-26 22:07).
+- **M11. The player can predict the reward.** "The player *should* be told
+  beforehand which rewards they will get" (11-25 15:01); "If the player
+  can't predict what will happen, there's missing indicators" (11-26 16:01).
+  The memory model is framed positively, a research bar filling, never
+  decay or repair (11-23 20:48).
+
+**Mechanics checked against M1–M11 (12-01).**
+
+- *Flat topic price* (`priceAt`): breaks M7 and M8. A saved pile buys every
+  ready topic, and waiting loses nothing. To be replaced (Part C, item 2).
+- *Prices posted at the start of each session* (brainstorm 03 B5, accepted
+  inside the 11-24 harvest proposal): against M8 as he put it on 12-01 ("the
+  price on all the other lessons would jump after the first purchase").
+  Posting fixes every price for the session, so a pile buys every ready
+  topic at its posted price. His later words win: prices rise on each
+  purchase (Part C, item 11).
+- *Study-funded harvest*: meets M2 and M5 and bounds what waiting earns. It
+  makes waiting earn nothing beyond the last study, so idling's cost is
+  only the compounding M8 names, which the flat price removed.
+- *Coin prices by level index (Rule S)*: M9 asks prices to fall for new
+  buildings and rise with what is bought, so that the discount cancels the
+  growth just as content ends. Rule S's per-level day of income gives new
+  buildings cheap levels, but not prices in what this player has bought
+  (Part C, item 5).
+- *The freed share*: serves M7 under flat prices (a second lesson in one
+  session). Whether exponential prices still need it is Part D, item 2.
+- *Failed lessons earn nothing; three tries then a later day*: meet M5 and
+  M3 (no "maximum frustration", 12-01 19:02).
+- *Puzzle bonuses summed into one multiplier on coins*: meet M10.
+- *Coins hidden until a level past the opening exists*: meets M11 only if
+  the player is told what opens it; not checked yet.
+
 ---
 
 ## Part B. In use, but never stated or agreed by Anthony
@@ -446,8 +538,8 @@ each is open to replacement by research.
   hall (`economy.ts rateOf`), instead of each building's own grow-and-harvest.
 - A building's price, one lesson's standard minutes × the current rate
   (`priceAt`): flat in what has been bought, against A4 (Part C, item 2).
-  Its trail: note 11 (11-24) priced each layer at double the last;
-  brainstorm 03 B5 (Claude, 11-24) proposed posting prices at the start of
+  Its trail: the 11-24 economy discussion had cost doubling with every
+  layer (Anthony 16:43); brainstorm 03 B5 (Claude, 11-24) proposed posting prices at the start of
   each session so an hour player's second lesson isn't blocked, which
   Anthony accepted inside the 11-24 17:35 harvest proposal; the researchers'
   answers (notes 12–13, the two-slot store) worked with unit prices; the
@@ -567,6 +659,12 @@ each is open to replacement by research.
     file keeps the accepted day-long window** and ties the amount to the
     interval; whether the harvest is collected as its own tap or with the
     building's review is not fixed by his words (Part D, item 2).
+
+11. **Prices fixed per session or rising per purchase?** Brainstorm 03 B5
+    posted prices at each session's start, and Anthony accepted the 11-24
+    proposal that included it. On 12-01 20:47 he said the price "would jump
+    after the first purchase". **This file takes 12-01:** each purchase
+    raises the next price (A4, A12 M8).
 
 ---
 
