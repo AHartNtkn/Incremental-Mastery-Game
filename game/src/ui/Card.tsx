@@ -94,6 +94,10 @@ export function Card(props: {
     else setStage("missed");
   };
   const busy = stage === "walk" || stage === "try" || stage === "count";
+  // A player who already holds the skill goes straight to the scored items (note 25 C6c, "advance the gate";
+  // Anthony 2026-11-24 23:18). The release rule is unchanged: note 42's certificate bounds both conditional
+  // errors uniformly over every teaching outcome, so it holds with the worked example and practice skipped.
+  const skippable = kind === "build" && !!scored && (stage === "walk" || stage === "try");
   const caption = stage === "walk" ? "Follow the guide. This one doesn't count."
     : stage === "try" ? "Your turn. Mistakes here don't count."
     : stage === "count" ? (scoredSeeds.length > 1 ? "One more to decide. This one counts." : "This one counts.")
@@ -107,7 +111,7 @@ export function Card(props: {
           {busy && stages.length > 1 && <span className="dots" aria-hidden="true">{stages.map((s) => <i key={s} className={s === stage ? "on" : stages.indexOf(s) < stages.indexOf(stage) ? "done" : ""} />)}</span>}
           {!busy && <button className="ghost close" aria-label="Close" onClick={props.onClose}>×</button>}
         </header>
-        {caption && <p className="stage">{caption}</p>}
+        {caption && <p className="stage">{caption}{skippable && <> <button className="ghost skip" onClick={() => setStage("count")}>Skip to the ones that count</button></>}</p>}
         {stage === "walk" && lesson && (
           <ItemRunner key="walk" catalog={lesson.catalog} item={lesson.item} mode="guide" seed={seeds.walk} widget={widget(lesson.item.id)} instrument={instrument(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={() => setStage("try")} />
         )}

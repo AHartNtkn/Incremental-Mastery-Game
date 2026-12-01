@@ -166,8 +166,8 @@
   {
    "file": "src/core/planner.ts",
    "literal": "2",
-   "count": 3,
-   "reason": "Note 48 singleton rule: a success must double S, the base-two exponent (2 + j); and the terminal value V = (L + U) / 2 of note 41 §3."
+   "count": 7,
+   "reason": "Note 48 singleton rule: a success must double S, the base-two exponent (2 + j); the terminal value V = (L + U) / 2 of note 41 §3; theory/08's LP: a dyadic group h covers ages h to 2h - 1, its pieces end at 1/(2h), and its rounding's fair coin."
   },
   {
    "file": "src/core/planner.ts",
@@ -210,6 +210,18 @@
    "literal": "60_000",
    "count": 1,
    "reason": "Unit conversion: milliseconds per minute (session log times are in ms, par in minutes)."
+  },
+  {
+   "file": "src/core/lp.ts",
+   "literal": "1e-9",
+   "count": 1,
+   "reason": "Float tolerance of the simplex's pivot and ratio tests."
+  },
+  {
+   "file": "src/core/lp.ts",
+   "literal": "50",
+   "count": 1,
+   "reason": "Degenerate pivots before the simplex switches to Bland's rule: changes only how fast it terminates, never the optimum."
   }
  ]
 }

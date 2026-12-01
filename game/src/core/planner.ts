@@ -2,12 +2,12 @@
 // (decisions.md 2026-11-24), ported from sim/mastery_sim.py `policy_rollout`.
 // Affordable courses follow the certified acquisition and review rules of
 // theory/49. Other budgets use the simulator’s Math Academy-style continuation. Rollouts end with the terminal value of note 41
-// (value.ts), and the lessons offered to the player are chosen by note 41 §5. One difference, noted in game/README.md: the LP
-// candidate plan (theory/08) is left out, because it needs an LP solver in the
-// browser; every other candidate is the simulator's.
+// (value.ts), and the lessons offered to the player are chosen by note 41 §5. The candidates are the
+// simulator's, the LP rounding plan of theory/08 included (lp.ts; decision 2026-11-24 "The scheduler is
+// derived": "LP rounding (08) stays in as one of its candidate plans").
 
 import { RHO, S0, S_MAX, recall, sLapse, sSuccess } from "./memory";
-import { MA_MIN_READINESS, MA_TARGET, MA_TARGET_HIGH, MA_TARGET_LOW, PLANNER_HORIZON_DAYS, PLANNER_ROLLOUTS } from "./constants.generated";
+import { LP_GROUPS, LP_TOLERANCE, MA_MIN_READINESS, MA_TARGET, MA_TARGET_HIGH, MA_TARGET_LOW, PLANNER_HORIZON_DAYS, PLANNER_ROLLOUTS } from "./constants.generated";
 import type { Memory } from "./memory";
 import type { Node } from "../content/schema";
 import { BETA, lowerValue, offerLessons, rDay, rDayFlat, upperValue } from "./value";
@@ -15,6 +15,7 @@ import { leafDeficit } from "./prefix";
 import { courseActions, courseSchedule, type RotateSchedule } from "./course-schedule";
 import { maintenanceValue, relativeTable } from "./relative-value";
 import { holdContinuationLossLog2 } from "./hold-certificate";
+import { maximize } from "./lp";
 
 export type Action = { kind: "review" | "lesson"; node: number };
 
@@ -192,6 +193,77 @@ function maReviews(m: Model, st: SimState, budget: number, target = MA_TARGET): 
   return [acts, budget];
 }
 
+/** theory/08's band-limited LP (sim/mastery_sim.py lp_review_rates): stationary review rates y_a of the
+ *  learned nodes that fit the budget, maximising Σ_u Σ_h c_{u,h} min(1, h Y_u) with Y_u = Σ_{a ∋ u} y_a, over
+ *  the dyadic age groups h, c_{u,h} = (R_u(h − 1) − R_u(2h − 1)) × (learned nodes containing u), subject to
+ *  Σ_a cost_a y_a ≤ budget and 0 ≤ y ≤ 1. Each unit's term is concave and piecewise linear in Y_u, with
+ *  breakpoints at Y = 1/h, so it is carried by one bounded variable per piece, δ_{u,k} ≤ the piece's length,
+ *  at the piece's slope, under one row Σ_k δ_{u,k} ≤ Y_u: the slopes fall from piece to piece, so the LP fills
+ *  them in order and the unit's term is exactly f_u(Y_u). The optimum is the simulator's LP's, with one row
+ *  per unit instead of one per unit and group. */
+export function lpReviewRates(m: Model, st: SimState, budget: number): { tasks: number[]; y: Float64Array } {
+  const tasks: number[] = [];
+  for (let i = 0; i < m.N; i++) if (nodeLearned(m, st, i) && m.reviewMin[i] <= budget) tasks.push(i);
+  const comps: number[] = [];
+  for (let u = 0; u < st.learned.length; u++) if (st.learned[u]) comps.push(u);
+  if (!tasks.length || budget <= 0 || !comps.length) return { tasks, y: new Float64Array(tasks.length) };
+  const T = tasks.length, P = LP_GROUPS.length, n = T + comps.length * P;
+  const c = new Array(n).fill(0), ub = new Array(n).fill(1);
+  const A: number[][] = [[...tasks.map((i) => m.reviewMin[i]), ...new Array(n - T).fill(0)]];
+  const b: number[] = [budget];
+  comps.forEach((u, k) => {
+    let v = 0;
+    for (let i = 0; i < m.N; i++) if (nodeLearned(m, st, i) && m.K[i].includes(u)) v++;
+    const coef = LP_GROUPS.map((h) => (recall(st.s[u], h - 1) - recall(st.s[u], 2 * h - 1)) * v);
+    const row = new Array(n).fill(0);
+    tasks.forEach((i, a) => { if (m.K[i].includes(u)) row[a] = -1; });
+    // piece g lies on Y ∈ [1/(2h), 1/h] for h = LP_GROUPS[P − 1 − g] (the first from 0), where exactly the
+    // groups h' ≤ h are still below their cap, so its slope is Σ_{h' ≤ h} c_{h'} h'
+    for (let g = 0; g < P; g++) {
+      const h = LP_GROUPS[P - 1 - g], j = T + k * P + g;
+      c[j] = LP_GROUPS.reduce((a, x, q) => (x <= h ? a + coef[q] * x : a), 0);
+      ub[j] = g === 0 ? 1 / h : 1 / h - 1 / (2 * h);
+      row[j] = 1;
+    }
+    A.push(row);
+    b.push(0);
+  });
+  return { tasks, y: maximize(c, A, b, ub).x.slice(0, T) };
+}
+
+/** theory/08's rounding (sim/mastery_sim.py round_rates): randomized pairwise rounding at constant cost, then the fair coin. */
+export function roundRates(m: Model, tasks: number[], y0: Float64Array, rng: () => number): number[] {
+  const y = Float64Array.from(y0), cost = tasks.map((i) => m.reviewMin[i]);
+  const frac = () => [...y.keys()].filter((j) => y[j] > LP_TOLERANCE && y[j] < 1 - LP_TOLERANCE);
+  for (;;) {
+    const f = frac();
+    if (f.length < 2) break;
+    const [a, b] = f;
+    const ca = cost[a], cb = cost[b];
+    const up = Math.min((1 - y[a]) / cb, y[b] / ca), dn = Math.min(y[a] / cb, (1 - y[b]) / ca);
+    if (rng() < dn / (up + dn)) { y[a] += up * cb; y[b] -= up * ca; }
+    else { y[a] -= dn * cb; y[b] += dn * ca; }
+    for (const j of [a, b]) y[j] = Math.min(1, Math.max(0, y[j]));
+  }
+  const integral = tasks.filter((_, j) => y[j] >= 1 - LP_TOLERANCE);
+  const f = frac();
+  if (rng() < 1 / 2) return integral;
+  return f.length && rng() < y[f[0]] ? [tasks[f[0]]] : [];
+}
+
+/** The LP candidate (sim/mastery_sim.py policy_lp): reserve the cheapest ready lesson, review by the rounded
+ *  LP rates, then add lessons as the Math Academy-style policy does. */
+function policyLp(m: Model, st: SimState, budget: number, rng: () => number): Action[] {
+  const r = st.R();
+  const fr = frontier(m, st);
+  const reserve = fr.length ? Math.min(...fr.map((i) => m.lessonMin[i])) : 0;
+  const { tasks, y } = lpReviewRates(m, st, budget - reserve);
+  const acts: Action[] = tasks.length ? roundRates(m, tasks, y, rng).map((node) => ({ kind: "review", node })) : [];
+  const spent = acts.reduce((a, x) => a + m.reviewMin[x.node], 0);
+  addLessons(m, st, r, budget - spent, acts);
+  return acts;
+}
+
 function policyMa(m: Model, st: SimState, budget: number, opts: { target?: number; lessonsFirst?: boolean } = {}): Action[] {
   const r = st.R();
   if (opts.lessonsFirst) {
@@ -353,6 +425,7 @@ export function planDay(m: Model, st: SimState, budget: number, seed: number, H 
     ma_t80: policyMa(m, st, budget, { target: MA_TARGET_LOW }),
     ma_t95: policyMa(m, st, budget, { target: MA_TARGET_HIGH }),
     reviews_only: maReviews(m, st, budget)[0],
+    lp: policyLp(m, st, budget, rolloutRng(seed, -1)),
   };
   const fr = frontier(m, st);
   if (fr.length) {

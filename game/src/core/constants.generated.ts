@@ -57,6 +57,12 @@ export const FSRS_HARD_PENALTY = 0.2272;
 /** sourced: FSRS-4.5 default weight w16: an 'Easy' success multiplies the stability increment by it (same vector as W). Source: 2026-12-01. Lessons and reviews are graded by time against par. */
 export const FSRS_EASY_BONUS = 2.8755;
 
+/** sourced: theory/08's dyadic age groups h <= l < 2h of the LP candidate, up to the cutoff the simulator's lp_review_rates uses (decision 2026-11-24 'The scheduler is derived': LP rounding stays in as a candidate plan). Source: sim/mastery_sim.py. */
+export const LP_GROUPS = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512];
+
+/** sourced: The simulator's eps in round_rates: a rate within it of 0 or 1 is at that bound. Source: sim/mastery_sim.py. */
+export const LP_TOLERANCE = 0.000000001;
+
 /** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it (note 45 open; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44': provisional). Source: docs/decisions.md. */
 export const DELTA = 1 / 180;
 
