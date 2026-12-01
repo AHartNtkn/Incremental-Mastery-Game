@@ -107,11 +107,20 @@ def place_of(traces, keys="trace", _sigs=None):
     products in a column within the trace; instance keys count the instance's distinct products of the
     production in the column, first occurrence, traces in stored order (note 101 Rule K). The item
     compiler places products by this same function, with the family's kind of keys from the record."""
+    if keys == "anchor":
+        # a written anchor of a chart step (tools/split_anchor.py): its layout is the source's chart cut to the
+        # step's column, one column and the step's own cell (translate.anchor_source_key; tools/record.py)
+        out = []
+        for st in traces:
+            if len(st) != 1:
+                raise ValueError(f"chart keys 'anchor' place a one-step trace, not {len(st)} steps")
+            out.append({st[0]["id"]: (0, st[0]["rule"], 0)})
+        return out
     per = [_trace_keys(st) for st in traces]
     if keys == "trace":
         return per
     if keys != "instance":
-        raise ValueError(f"chart keys are 'trace' or 'instance', not {keys!r}")
+        raise ValueError(f"chart keys are 'trace', 'instance' or 'anchor', not {keys!r}")
     ordn, key_of, out = {}, {}, []
     for st, pk, so in zip(traces, per, _sigs or [sigs(st) for st in traces]):
         d = {}

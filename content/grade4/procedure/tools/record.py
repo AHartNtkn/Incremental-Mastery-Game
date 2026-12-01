@@ -646,7 +646,7 @@ def record(only=None, out=None):
                 ch, rows_ = ANCHOR_CHARTS[f]
                 families[f]["layout"] = "one column of the place-value chart: the step's input written in, and the cell of its product; the family's tray"
                 families[f]["chart"], families[f]["rows"] = _chart_record(ch)[0], rows_
-                families[f]["keys"] = "trace"           # one product in one column: either kind gives it
+                families[f]["keys"] = "anchor"          # one product in one column, the step's own cell (chart.place_of)
                 families[f]["tray"] = TRAY if any(types[r]["template"] == "tile-to-cell" for r in fam_types.get(f, ())) else []
             elif l["id"] == "chart":
                 families[f]["layout"] = ("the place-value chart: a column per place, the givens written in as rows, a working, carry, "
