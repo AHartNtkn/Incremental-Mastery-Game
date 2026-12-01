@@ -141,12 +141,26 @@ this rule. It is a stand-in by the README's own words.
 open": no undo in lessons and tests is "U3, one member of 110 4d's unranked
 class, placed without a source". Note 68: three tries at each commit site.
 
-**Why it is unranked now.** The game's memory law makes one update per unit
-per lesson; nothing within an item changes what is learned. So undo and
-retries change only time and evidence, and an objective over learning alone
-ties them. That is why 110's class has no ranking.
+**Why it is unranked now** (note 110 4d). The class of encoding laws that
+note 110 compares over is note 42 Q2's, and it lets encoding depend on the
+first practice record. That record is a change within an item to what is
+learned, and the player's undos are part of it. So there are laws on both
+sides. Under L+, encoding happens only on a record that holds an undo, so
+an accepted-cap undo option holds the node and U3 (no undo) never does.
+Under L−, encoding happens only on a record with no undo, so U3 holds it
+and that option does not. Each option's largest gain regret is therefore
+one node, and the first level ties. The second level compares the regrets
+at unequal gain, and the sources give that comparison two readings: R1 (h
+enters only at equal gain, so the options tie) and R2 (Blackwell's constant
+terms, each h at its own gain). No source chooses between them, so 4d
+stops at A2 (draft `undo-lessons-tests`). In a scored item the class
+allows no encoding (note 42 Q2 step 1), so there undo acts only through
+the verdict and through time.
 
-**Question.** Give them the objective the model does have: the information
+**Question.** Start from 4d's tie. Is there a criterion that the class
+itself determines and that ranks the options? One candidate is the regret
+at unequal gain, once a source fixes R1 or R2. Another is the objective the
+model has beyond encoding: the information
 an item gives the planner about each unit's availability bit (note 25's
 expected information, or the planner's value of information) per minute of
 standard duration, under a slip and guess model with sourced s and g
