@@ -421,11 +421,10 @@ authority of Anthony's. Each may stay only while it agrees with Part A, and
 each is open to replacement by research.
 
 **Economy**
-- How a harvest is filled. The repo credits inspiration per task done
-  (each passed lesson and review at its standard minutes × a town-wide rate)
-  and ripens that over a day (decision 2026-11-24 "Income is a capped
-  harvest funded by study", `game/src/core/economy.ts`). This contradicts
-  A2/A3 (Part C, item 1).
+- How the harvest's work is counted: each passed lesson and each review at
+  its standard minutes, not the minutes actually taken (notes 12–13,
+  `game/src/core/economy.ts`). His accepted words say "study sets how long
+  the town works"; counting it in standard minutes is ours.
 - One town-wide rate summed over every learned unit, plus 1 for the town
   hall (`economy.ts rateOf`), instead of each building's own grow-and-harvest.
 - A building's price, one lesson's standard minutes × the current rate
