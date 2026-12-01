@@ -4,7 +4,7 @@ A browser prototype of the incremental mastery game: a town whose buildings
 are the skill DAG's lessons, an inspiration economy funded by study, research
 bars as review timers, and the derived day planner deciding what is on offer.
 It reads its content from data: a subject's DAG file and item modules, its
-town file (`game/content/<subject>/town.json`: layout, looks, flourishes) and
+town folder (`game/content/<subject>/town/`: layout, upgrades, a folder of SVG art per building; [TOWN.md](TOWN.md)) and
 the coin schedule the game pipeline builds for it
 (`game/content/<subject>/coin-schedule.json`). Nothing about a subject is
 hard-coded; the stub is a subject like any other, in `game/content/stub/`.
@@ -107,27 +107,23 @@ layout order, opening once the slots it reads are filled); an item with no view 
 
 These fill gaps no decision covers yet. None is settled design.
 
-1. **One building per DAG node.** The town is data: each subject's
-   `game/content/<subject>/town.json` (decision 2026-11-30 "The town is a
-   content file per subject, and the coin stages run for every subject with
-   a DAG") places the hall, the wonder and every plot, gives each building
-   its sprite (one per coin level if it likes) and paint, and lists the
-   flourishes and where they sit; all the town's art (ground, foundations,
-   buildings, sites, hall, wonder, monuments) is sprites in the town file
-   over `game/content/town-defaults.json` (decision 2026-12-01 "The town's
-   art is data"), and the
+1. **One building per DAG node.** The town is data: each subject's folder
+   `game/content/<subject>/town/`, laid out in [`TOWN.md`](TOWN.md)
+   (decision 2026-12-01 "The town is a folder per subject, with a folder
+   per building"): `layout.json` places the hall, the wonder and every
+   plot; `upgrades.json` is the line of upgrades; `monuments.json` the
    monuments with their puzzles' move sets (each opens when the units
    those moves use are learned, `src/content/monuments.ts`; none is
-   authored yet; the screen draws each once it opens, and buying it
-   with coins is not built yet). It is the
-   authored layout of decision 2026-11-23; the stub's is seeded from the
-   stopgap below, placeholder art. The stopgap, for whatever a town file
-   leaves out: a fixed spiral around the town hall ordered by depth,
-   outside every authored plot, its building picked from the scenery's
-   list and its hue hashed from the topic
-   (`src/content/town.ts`); the game says how many buildings stand on it.
-   Only buildings and plots with work on them are drawn. Topics are
-   colours, not districts, for now.
+   authored yet; the screen draws each once it opens, and buying it with
+   coins is not built yet); and `buildings/<node>/` holds each building's
+   SVG and one SVG per upgrade. It is the authored layout of decision
+   2026-11-23; the stub's is seeded from the stopgap below, placeholder
+   art. The stopgap, for whatever the folder leaves out: a fixed spiral
+   around the town hall ordered by depth, outside every authored plot,
+   and a placeholder house from `game/content/town-defaults/stopgap/`
+   tinted by a hash of the topic (`src/content/town.ts`); the game says
+   how many buildings stand on it. Only buildings and plots with work on
+   them are drawn.
 2. **Rate** = 10 × (1 + Σ over learned units of log(1 + I)), I the unit's
    stability (its full interval at the 90% target, as prototype-blockers
    asks). The 1 is a town hall so a new town earns; the 10 is display scale.

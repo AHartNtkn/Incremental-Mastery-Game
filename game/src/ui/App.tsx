@@ -126,7 +126,6 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       node: n, state: site === "built" ? "built" : site === "laid" ? "laid" : "plot", bubble,
       fill: bubble ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !bubble && forecastDone ? `${ICON.research} –` : undefined,
       growth: m ? Math.min(4, Math.log2(1 + m.s / 4)) : 0,
-      level: g.coins.levels[n.id] ?? 0,
       flourishes: flourishesOf(g.coins, n.id),
       buyable: coinsShown() && site === "built" && canBuy(g.coins, n.id),
     }];

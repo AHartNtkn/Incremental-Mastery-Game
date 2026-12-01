@@ -32,7 +32,7 @@ import { Model } from "../src/core/planner";
 import { courseSchedule, rotationPeriod } from "../src/core/course-schedule";
 import { DAY_MS, advance, completeToday, daySeed, meanLessonMin, newGame, type GameState } from "../src/core/game";
 import { amplifierDays } from "../src/core/coins";
-import { normalize, type DagFile, type Node, type TownFile } from "../src/content/schema";
+import { normalize, type DagFile, type Monument, type Node } from "../src/content/schema";
 import type { ReferencePath } from "../src/core/coin-schedule";
 
 export class Refusal extends Error {}
@@ -127,7 +127,7 @@ export function openingOn(run: StartRun, needs: string[]): number {
  *  latest opening over the starts (note 90 §3), and each holds its one puzzle (note 88 §4c). */
 export function referencePath(dag: DagFile, monuments: MonumentNeeds[] = []): ReferenceOutput {
   for (const k of ["puzzles", "monuments", "capstone"]) if ((dag as Record<string, unknown>)[k] !== undefined)
-    throw new Refusal(`the DAG declares ${k}; monuments and their puzzles are town content (game/content/<subject>/town.json, decision 2026-11-30 "A monument opens when the units its puzzle's moves use are learned")`);
+    throw new Refusal(`the DAG declares ${k}; monuments and their puzzles are town content (game/content/<subject>/town/monuments.json, decision 2026-11-30 "A monument opens when the units its puzzle's moves use are learned")`);
   const nodes = normalize({ dag, catalog: null as never, items: {}, label: dag.subject });
   const m = new Model(nodes);
   const runs = new Map<number, StartRun>();
@@ -155,22 +155,22 @@ export function referencePath(dag: DagFile, monuments: MonumentNeeds[] = []): Re
   };
 }
 
-/** Every subject with a DAG: its reference path, with the monuments its town file declares. */
+/** Every subject with a DAG: its reference path, with the monuments its town/monuments.json declares. */
 async function main() {
   // normalize warns about items with no module yet; that is the game's concern, not the path's.
   console.warn = () => {};
   for (const { subject, dag, dir, module } of subjects()) {
     try {
       const d = JSON.parse(readFileSync(dag, "utf8")) as DagFile;
-      const townFile = join(dir, "town.json");
-      const town = existsSync(townFile) ? (JSON.parse(readFileSync(townFile, "utf8")) as TownFile) : undefined;
+      const monumentsFile = join(dir, "town", "monuments.json");
+      const declared = existsSync(monumentsFile) ? (JSON.parse(readFileSync(monumentsFile, "utf8")) as Monument[]) : [];
       let monuments: MonumentNeeds[] = [];
-      if (town?.monuments?.length) {
+      if (declared.length) {
         if (!module) throw new Refusal(`its town declares monuments, but it has no item module (interfaces/src/${subject}/index.ts) whose catalog says which units their puzzles' moves use`);
         const { CATALOG } = (await import(module)) as { CATALOG: Catalog<any> };
         const nodes = normalize({ dag: d, catalog: CATALOG, items: {}, label: subject });
         try {
-          monuments = town.monuments.map((m) => ({ id: m.id, puzzle: m.puzzle.id, needs: monumentNeeds(m, CATALOG, nodes) }));
+          monuments = declared.map((m) => ({ id: m.id, puzzle: m.puzzle.id, needs: monumentNeeds(m, CATALOG, nodes) }));
         } catch (e) { throw new Refusal((e as Error).message); }
       }
       const out = referencePath(d, monuments);

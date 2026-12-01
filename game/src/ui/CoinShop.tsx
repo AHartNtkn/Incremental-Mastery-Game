@@ -13,13 +13,13 @@ import { countdown } from "./clock";
 export const coins = (x: number) => `${(Math.round(x) || 0).toLocaleString()} 🪙`;
 export const KNOWLEDGE = "📚";
 
-/** The content's line of levels (`flourishes` in the town file, game/content/<subject>/town.json): level 1 opens the workshop (the first entry);
+/** The content's line of levels (`levels` in game/content/<subject>/town/upgrades.json): level 1 opens the workshop (the first entry);
  *  every later level is one flourish, picked by the player in any order. Set when a content package loads. */
 let FLOURISHES: Flourish[] = [];
 export const setFlourishes = (f: Flourish[]) => { FLOURISHES = f; };
-const WORKSHOP_FALLBACK: Flourish = { icon: "🏭", name: "Open the workshop" };
+const WORKSHOP_FALLBACK: Flourish = { id: "workshop", icon: "🏭", name: "Open the workshop" };
 export const workshop = () => FLOURISHES[0] ?? WORKSHOP_FALLBACK;
-export const lookOf = (i: number) => FLOURISHES[i] ?? { icon: "✿", name: `Flourish ${i}` };
+export const lookOf = (i: number) => FLOURISHES[i] ?? { id: `level-${i}`, icon: "✿", name: `Flourish ${i}` };
 /** A building's flourishes on the town: the workshop once open, then the picked ones in the order bought. */
 export const flourishesOf = (c: { levels: Record<string, number>; looks: Record<string, number[]> }, id: string): Flourish[] =>
   (c.levels[id] ?? 0) > 0 ? [workshop(), ...(c.looks[id] ?? []).map(lookOf)] : [];

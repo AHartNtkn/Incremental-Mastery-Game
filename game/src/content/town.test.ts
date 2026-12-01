@@ -1,29 +1,32 @@
 import { describe, expect, it } from "vitest";
-import { normalize, type TownFile } from "./schema";
-import { townOf, TOWN_SCHEMA } from "./town";
+import { normalize, type Layout, type TownFiles } from "./schema";
+import { townOf } from "./town";
+import { spriteOf } from "./art";
 import { assemble } from "./package";
 import { STUB_MODULE } from "./stub";
 import { STUB } from "./stub-package";
 
 const nodes = normalize(STUB);
-const file = (plots: TownFile["plots"], extra: Partial<TownFile> = {}): TownFile => ({ schema: TOWN_SCHEMA, subject: "stub", plots, ...extra });
+const file = (plots: Layout["plots"], extra: TownFiles & { wonder?: Layout["wonder"]; hall?: Layout["hall"] } = {}): TownFiles => {
+  const { wonder, hall, ...rest } = extra;
+  return { layout: { plots, wonder, hall }, ...rest };
+};
 
 describe("the town is read from the town file (decision 2026-11-23 'Fixed, authored town layout')", () => {
   it("draws the stub from its authored town file: every node placed there, none on the stopgap", () => {
     const t = townOf(nodes, STUB.town);
     expect(t.unplaced).toEqual([]);
     for (const n of nodes) {
-      const p = STUB.town!.plots![n.id];
-      expect(t.plots[n.id]).toMatchObject({ x: p.x, y: p.y, paint: p.paint });
-      expect(t.plots[n.id].building).toEqual([p.building].flat());
+      expect(t.plots[n.id]).toMatchObject(STUB.town!.layout!.plots![n.id]);
+      expect(t.plots[n.id].building).toBe(STUB.town!.art![`buildings/${n.id}/building`]);
     }
-    expect(t.hall).toEqual(STUB.town!.hall);
-    expect(t.wonder).toEqual(STUB.town!.wonder);
-    expect(t.flourishes).toEqual(STUB.town!.flourishes);
+    expect(t.hall).toEqual(STUB.town!.layout!.hall);
+    expect(t.wonder).toEqual(STUB.town!.layout!.wonder);
+    expect(t.flourishes).toEqual(STUB.town!.upgrades!.levels);
   });
   it("puts an authored plot, hall, wonder and look exactly where the file says", () => {
-    const t = townOf(nodes, file({ [nodes[0].id]: { x: 500, y: -40, building: ["house-2", "house-1"], paint: { "--hue": "120" } } }, { hall: { x: 10, y: 20 }, wonder: { x: -300, y: 0 } }));
-    expect(t.plots[nodes[0].id]).toEqual({ x: 500, y: -40, building: ["house-2", "house-1"], paint: { "--hue": "120" } });
+    const t = townOf(nodes, file({ [nodes[0].id]: { x: 500, y: -40 } }, { hall: { x: 10, y: 20 }, wonder: { x: -300, y: 0 } }));
+    expect(t.plots[nodes[0].id]).toMatchObject({ x: 500, y: -40 });
     expect(t.hall).toEqual({ x: 10, y: 20 });
     expect(t.wonder).toEqual({ x: -300, y: 0 });
   });
@@ -42,33 +45,39 @@ describe("the town is read from the town file (decision 2026-11-23 'Fixed, autho
       for (const id of t.unplaced) for (const p of [wonder, monument]) expect(Math.hypot(t.plots[id].x - p.x, t.plots[id].y - p.y)).toBeGreaterThan(60);
     }
   });
-  it("with no town file, places every node on the stopgap and has no flourishes", () => {
-    const t = townOf(nodes);
+  it("with no town files, places every node on the stopgap and has no flourishes", () => {
+    const t = townOf(nodes, {});
     expect(t.unplaced.length).toBe(nodes.length);
     expect(t.flourishes).toEqual([]);
   });
-  it("takes all its art from data: the defaults file, with the subject's sprites and scenery over it", () => {
-    const t = townOf(nodes);
-    for (const id of [...Object.values(t.scenery).flat(), ...Object.values(t.plots).flatMap((p) => p.building)]) expect(t.art[id as string]).toBeDefined();
-    const own = townOf(nodes, file({}, { art: { tower: { svg: "<rect/>" } }, scenery: { hall: "tower" } }));
-    expect(own.scenery.hall).toBe("tower");
-    expect(own.scenery.ground).toBe(t.scenery.ground);
+  it("draws each building and each of its upgrades from that building's own folder, the rest from the defaults", () => {
+    const id = nodes[0].id, own = { svg: "<g class='mine'/>" }, flowers = { svg: "<g class='flowers'/>" };
+    const t = townOf(nodes, { upgrades: { levels: [{ id: "workshop", icon: "🏭", name: "Open" }, { id: "flowers", icon: "🌷", name: "Flowers" }] },
+      art: { [`buildings/${id}/building`]: own, [`buildings/${id}/flowers`]: flowers, "scenery/hall": own } });
+    expect(t.plots[id].building).toBe(own);
+    expect(t.plots[id].upgrades).toEqual({ flowers });
+    expect(t.scenery.hall).toBe(own);
+    expect(t.scenery.ground).toBeDefined();
+    for (const n of nodes.slice(1)) expect(t.plots[n.id].building).toBeDefined();
   });
-  it("refuses a sprite id that has no art", () => {
-    expect(() => townOf(nodes, file({ [nodes[0].id]: { x: 0, y: 0, building: "nope" } }))).toThrow(/no art/);
-    expect(() => townOf(nodes, file({}, { scenery: { ground: "nope" } }))).toThrow(/no art/);
-    expect(() => townOf(nodes, file({}, { flourishes: [{ icon: "x", name: "X", sprite: "nope" }] }))).toThrow(/no art/);
+  it("reads a sprite's inside and size from its SVG file", () => {
+    expect(spriteOf('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32" width="64" height="32">\n <rect/>\n</svg>\n')).toEqual({ svg: "<rect/>", width: 64, height: 32 });
   });
-  it("refuses a plot for a node the DAG does not have, and another schema", () => {
+  it("refuses an art file the town does not draw: an unknown node, upgrade or scenery part", () => {
+    const art = (key: string) => ({ art: { [key]: { svg: "" } } });
+    expect(() => townOf(nodes, art("buildings/nowhere/building"))).toThrow(/not a part/);
+    expect(() => townOf(nodes, art(`buildings/${nodes[0].id}/nope`))).toThrow(/not a part/);
+    expect(() => townOf(nodes, art("scenery/castle"))).toThrow(/not a part/);
+  });
+  it("refuses a plot for a node the DAG does not have", () => {
     expect(() => townOf(nodes, file({ nowhere: { x: 0, y: 0 } }))).toThrow(/not a node/);
-    expect(() => townOf(nodes, { ...file({}), schema: "other/1" })).toThrow(/schema/);
   });
 });
 
 describe("a subject's package is assembled from data alone", () => {
-  it("takes a town and a schedule only when they are this subject's", () => {
+  it("takes a schedule only when it is this subject's, and says when no town is authored", () => {
     const other = { ...STUB.schedule!, subject: "elsewhere" };
-    const { pkg, notes } = assemble("stub", STUB.dag, STUB_MODULE, { ...STUB.town!, subject: "elsewhere" }, other);
+    const { pkg, notes } = assemble("stub", STUB.dag, STUB_MODULE, undefined, other);
     expect(pkg.town).toBeUndefined();
     expect(pkg.schedule).toBeUndefined();
     expect(notes.join(" ")).toMatch(/No town is authored/);
