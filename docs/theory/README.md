@@ -138,7 +138,7 @@ Next free number: **118**.
 
 | Note | Kind | Status | Governs / carried into |
 |---|---|---|---|
-| [11](11-open-problem-economy-pacing.md) | Question | Answered by 12, 13 | — |
+| [11](11-open-problem-economy-pacing.md) | Question | Answered by 12, 13; Q1's answer (the store cap) removed 2026-12-01, replacement in progress in 117 | [`questions.md`](../questions.md) Q-PACING |
 | [12](12-economy-pacing-resolution.md) | Answer | Applied | Decisions on income and completion. |
 | [13](13-performance-currencies-harvest.md) | Answer | Applied | Study-funded capped harvest. |
 | [14](14-economy-status.md) | Summary | Reference | What 11–13 settled. Its ungameable-pacing question stays unposed until a playtest shows the refund design does not feel right. |

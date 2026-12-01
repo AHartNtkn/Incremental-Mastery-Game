@@ -11,6 +11,33 @@ requests, no asking Anthony for permission to change it.
 Read this file before any work. It does not replace the governing
 documents. It tells you which ones govern your task and how to follow them.
 
+## Answers to standing questions are never removed (read first)
+
+The project is driven by questions. Anthony, 2026-12-01: "things that come
+from answers to those questions, those cannot be gotten rid of. They can
+be replaced, but as long as the question is there, the answer to that
+question can't be removed." Every governing question, its current answer
+and the code or content that implements it are in
+[`docs/questions.md`](docs/questions.md).
+
+- Before you delete, withdraw, supersede or "simplify away" any mechanism,
+  rule, note or decision, find the question it answers there. If the
+  question still stands, you may only **replace** the answer: write the
+  replacement into the question's row and record the old answer under
+  "Answers removed", in the same commit.
+- "Unsourced", "Claude posed it", "nobody asked for it" or "it is in the
+  way of a new rule" never removes an answer. A new rule that conflicts
+  with an answer means the question needs a new answer that satisfies
+  both (the storehouse cap, removed 2026-12-01 without one, is the case).
+- Only Anthony withdraws a question.
+- A new question, or a new answer, gets its row when it is written.
+
+`procedure/answers.py` enforces the registry as the pre-commit hook
+(`procedure/githooks`, set by `procedure/env-setup.sh`; in a clone set up
+before, run `git config core.hooksPath procedure/githooks`). It reads
+the working tree, runs in under a second, and never decides whether a
+replacement is good: that is your work.
+
 ## Process has to earn its place (read first)
 
 Decision 2026-12-01 "Process has to earn its place". Every piece of process
@@ -290,6 +317,16 @@ it prevents. Anything not listed here has no standing; remove it if found.
 - **`game/tools/literals.py`** (the game's `literals` stage): refuses
   numbers typed into core modules instead of computed, which Anthony asked
   for ("Those should be calculated, not hard coded", 11-26).
+- **`procedure/answers.py`** (the pre-commit hook, under a second):
+  refuses removing an answer to a standing question without naming its
+  replacement in `docs/questions.md`. The failure happened: on 2026-12-01
+  the storehouse cap (note 11 Q1's answer), DAG pricing, forcing and the
+  template-selection rules were removed in one afternoon with no check of
+  the questions they answered. Fixing the cause (threads not knowing what
+  an answer is for) is the registry itself; the hook is what makes a
+  thread look at it at the moment of removal. Trial: removed if its first
+  20 refusals catch no real removal (decision 2026-12-01 "Answers to
+  standing questions are protected").
 - **Superseding banners and one live version of each rule**: two live
   versions of a rule have repeatedly sent threads in different
   directions.

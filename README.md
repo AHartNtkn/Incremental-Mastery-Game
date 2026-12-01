@@ -18,6 +18,7 @@ rules, and which documents govern which task.
 | Path | What it holds |
 | --- | --- |
 | [`CLAUDE.md`](CLAUDE.md) | The binding rules, the task-to-governing-documents map, the order of work, and the current status. |
+| [`docs/questions.md`](docs/questions.md) | Every governing question, its current answer and the code that implements it. An answer is replaced, never removed, while its question stands. |
 | [`docs/decisions.md`](docs/decisions.md) | Everything agreed, with dates and reasons. Struck text is superseded. |
 | [`docs/theory/`](docs/theory/) | Research notes. [`README.md`](docs/theory/README.md) indexes every note with its status and what it governs. Note 15 §7 is the rulebook for building skill DAGs. |
 | [`procedure/`](procedure/) | Procedure P made binding: the artefacts every subject must store, the constructions, the check every DAG build runs first, and `pipeline.py`, which runs a subject's stages. |
