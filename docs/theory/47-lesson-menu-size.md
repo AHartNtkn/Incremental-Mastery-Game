@@ -1,5 +1,13 @@
 # 47. How many lessons to offer the player
 
+> **Superseded 2026-12-01** by decision "No cap on the lessons a player
+> takes": the game offers every ready lesson at all times, so there is no
+> menu size to choose. This note sized a menu that existed only because the
+> day's planned lesson count was treated as a limit on the player, and it
+> was written an hour after Anthony asked "why would we want to limit the
+> number of things the player sees?" (2026-11-25 18:55). Kept for the
+> record; it governs nothing.
+
 Claude's research, 2026-11-25. Raised by the
 [question-quality review](../reviews/research-question-quality.md#inconsistent-application-found)
 (application issue 1). The game applied note 41 §5 by offering "the best

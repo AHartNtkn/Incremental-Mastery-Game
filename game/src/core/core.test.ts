@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { INSPIRATION_RATE_SCALE, collect, capacity, priceAt, rateOf, ripen, TUNING } from "./economy";
 import { recall, S0, S_MAX, sLapse, sSuccess, TARGET } from "./memory";
-import { Model, SimState, planDay } from "./planner";
-import { DAY_MS, advance, buy, finishLesson, finishReview, lessonChoices, lessonsLeft, meanLessonMin, newGame, pendingReviews, studyMore, type GameState } from "./game";
+import { Model, SimState, frontier, planDay } from "./planner";
+import { DAY_MS, advance, buy, finishLesson, finishReview, latticeDay, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs, pendingReviews, studyMore, type GameState } from "./game";
 import { normalize } from "../content/schema";
 import { STUB } from "../content/stub-package";
 
@@ -129,14 +129,15 @@ describe("a few days of play", () => {
   }, 30000);
 });
 
-describe("lesson offer (theory/47)", () => {
-  it("offers one more lesson than lessons left when the frontier allows it", () => {
+describe("lesson offer", () => {
+  it("offers every ready lesson, whatever the day planned", () => {
     let g: GameState = newGame("stub", meanLessonMin(nodes));
     g = advance(g, nodes, model);
-    const left = lessonsLeft(g);
-    expect(left).toBeGreaterThan(0);
-    const choices = lessonChoices(g, nodes, model);
-    expect(choices.length).toBeGreaterThanOrEqual(Math.min(left + 1, 2));
-    expect(choices.length).toBeLessThanOrEqual(left + 1);
+    const st = SimState.from(model, g.mem, latticeDay(nowMs(g)));
+    const ready = frontier(model, st).map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built");
+    expect(new Set(lessonChoices(g, nodes, model))).toEqual(new Set(ready));
+    // taking more lessons than the plan holds keeps the rest on offer
+    g = { ...g, lessonsDone: (g.day?.lessonSlots ?? 0) + 5 };
+    expect(new Set(lessonChoices(g, nodes, model))).toEqual(new Set(ready));
   });
 });

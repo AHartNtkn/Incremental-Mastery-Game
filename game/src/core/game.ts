@@ -175,40 +175,45 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
   return { ...g, day, doneReviews: [], lessonsDone: 0, events: [...g.events, { t, kind: "day", note }] };
 }
 
-/** The player keeps going after the day's plan: replan with one more standard day's minutes. */
+/** The player keeps going after the day's plan: replan with one more standard day's minutes
+ *  (decision 2026-11-24 "No daily goal"). Lessons are always offered (lessonChoices), so what this
+ *  adds is the research the planner would do with the extra time. */
 export function studyMore(g: GameState, nodes: Node[], model: Model): GameState {
   if (!g.day) return g;
   const t = latticeDay(nowMs(g));
   const st = SimState.from(model, g.mem, t);
-  const plan = planDay(model, st, TUNING.standardDayMin, Math.floor(t * 1000) % 100000 + g.day.rounds);
+  // one more standard day, and never less than the longest single task, so any lesson or research fits a round
+  const extra = Math.max(TUNING.standardDayMin, ...nodes.map((n) => Math.max(n.lessonMin, n.reviewMin)));
+  const plan = planDay(model, st, extra, Math.floor(t * 1000) % 100000 + g.day.rounds);
   // A unit already practised today is not practised again today (as in the simulator).
   const planned = plan.actions.filter((a) => a.kind === "review" && !g.day!.reviews.includes(nodes[a.node].id)).map((a) => a.node);
-  let slots = plan.actions.filter((a) => a.kind === "lesson").length;
+  const slots = plan.actions.filter((a) => a.kind === "lesson").length;
   const lessonMinutes = plan.actions.filter((a) => a.kind === "lesson").reduce((a, x) => a + model.lessonMin[x.node], 0);
-  const sized = sizeReviews(model, st, nodes, planned, lessonMinutes, TUNING.standardDayMin);
+  const sized = sizeReviews(model, st, nodes, planned, lessonMinutes, extra);
   const reviews = sized.kept;
-  // A player asking for more with nothing planned gets a lesson if one is ready.
-  if (!reviews.length && !slots && frontier(model, st).some((i) => model.lessonMin[i] <= TUNING.standardDayMin)) slots = 1;
   const lessons = [...g.day.lessons, ...plan.actions.filter((a) => a.kind === "lesson").map((a) => nodes[a.node].id)];
   return { ...g, day: { ...g.day, reviews: [...g.day.reviews, ...reviews], reviewTrees: { ...g.day.reviewTrees, ...sized.trees }, lessonSlots: g.day.lessonSlots + slots, lessons, rounds: g.day.rounds + 1 } };
 }
 
 export const pendingReviews = (g: GameState) => (g.day?.reviews ?? []).filter((r) => !g.doneReviews.includes(r));
+/** Lessons the day's plan still recommends. It bounds nothing the player may do; only the forecast
+ *  path, which follows the plan, reads it. */
 export const lessonsLeft = (g: GameState) => Math.max(0, (g.day?.lessonSlots ?? 0) - g.lessonsDone);
 
-/** Plots offered for a lesson now: one more than the lessons left today (theory/47),
- *  the best lesson scores given today's reviews. By note 41 §5 the top k are the best
- *  k-menu for the adversarial and the uniform player; exact for one lesson left. */
+/** Plots offered for a lesson now: every ready lesson, whatever was planned or studied today and
+ *  however long it takes. A player takes as many lessons as they want (Anthony, 2026-12-01; and
+ *  2026-11-25: "why would we want to limit the number of things the player sees?"), so neither the
+ *  day's planned lesson count nor note 47's menu of one more than it bounds the offer. The planner's
+ *  scores (note 41 §5) only order it: its best lessons for today come first. */
 export function lessonChoices(g: GameState, nodes: Node[], model: Model): string[] {
-  const left = lessonsLeft(g);
-  if (!left || !g.day) return [];
+  if (!g.day) return [];
   const st = SimState.from(model, g.mem, practiceDay(g).at);
   const idx = new Map(nodes.map((n, i) => [n.id, i]));
   const reviews = g.day.reviews.map((r) => idx.get(r)!).filter((i) => i !== undefined);
-  // the minutes planned so far today: the first plan's budget plus one standard day per round of study-more
-  const budget = g.day.budget + (g.day.rounds - 1) * TUNING.standardDayMin;
-  // theory/47: offer one more than the lessons left, so the player always has a choice and money can matter
-  return offerNodes(model, st, budget, reviews, left + 1).map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built");
+  const ready = frontier(model, st);
+  const ranked = offerNodes(model, st, g.day.budget, reviews, ready.length);
+  const order = [...ranked, ...ready.filter((i) => !ranked.includes(i))];
+  return order.map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built");
 }
 
 export const canAfford = (g: GameState, n: Node) => g.sites[n.id] === "laid" || g.purse.store + 1e-6 >= (g.day?.price ?? Infinity);
@@ -340,7 +345,7 @@ export function buyCoins(g: GameState, nodes: Node[], item: CoinItem): GameState
 }
 
 /** Every unit of a node succeeds: the outcome on the forecast path. */
-const success = (n: Node): Outcome => ({ pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) });
+export const success = (n: Node): Outcome => ({ pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) });
 
 /** Finish what is left of today's plan on the forecast path: the player collects the
  *  inspiration, does every pending research and builds the planner's lessons in its order,

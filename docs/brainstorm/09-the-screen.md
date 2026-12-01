@@ -68,7 +68,7 @@ leads to.
 |---|---|---|
 | Research, under a built building | The midnight on which the planner next researches the building, replayed on the path where every task succeeds (game/README.md choice 6) | "🔬 1d 4:07:09" |
 | Harvest, in the counter and on the granary | The cap, or where ripening stops if the fields run out first | "full in 9:14:19" or "stops at 308 ◆ in 14:45:40" |
-| Day, in the counter | Local midnight, when the next day's plots and research are chosen | "☀ New day in 7:49:46" |
+| Day, in the counter | Local midnight, when the next day's research is chosen | "☀ New day in 7:49:46" |
 
 The research countdown is exact on the path where the player does each day's
 plan and every task succeeds. A miss or a skipped task changes what the
@@ -83,7 +83,9 @@ two").
 
 There is no "more" bubble. Asking for extra work would be a new mechanic;
 the prototype has a plain fast-forward button for testing instead (Anthony,
-2026-11-25).
+2026-11-25). Nor is extra work asked for: every ready plot always has its
+build bubble, and when the day's research is done the planner plans more
+(decision 2026-12-01 "No cap on the lessons a player takes").
 
 ## Problems open in a card
 
@@ -142,7 +144,7 @@ words such as "lesson", "review", "gate", "scheduler" or "mastery" on screen.
 | Research bubble opened | "The researchers have something. Solve it to earn 45 ◆." |
 | Walkthrough | The step's goal and its direction, together. |
 | Passed | "Done. The Column Adder is up." |
-| Missed | "Not quite." and when the next try comes ("Trying again is free on a later day.") |
+| Missed | "Not quite." and when the next try comes ("Trying again is free.") |
 | Harvest | "+120 ◆" (no sentence) |
 
 ## The problem interfaces themselves

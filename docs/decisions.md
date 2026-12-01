@@ -606,6 +606,9 @@ decision requires (no new choice of Anthony's is involved).
 
 ## 2026-11-25: The lesson offer is one more than the lessons planned
 
+*Superseded 2026-12-01 by "No cap on the lessons a player takes": every
+ready lesson is offered at all times.*
+
 - **Rule (Claude, from research note 47):** with ℓ lessons left today
   and F the feasible frontier, offer min(ℓ + 1, |F|) lessons: the top
   scores of note 41 §5 for ℓ = 1, and for ℓ ≥ 2 the (ℓ + 1)-set with the
@@ -4634,3 +4637,40 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 **Why.** Priced at note 44's worst case, a one-step grade 4 lesson came to 10.5 minutes and the longest to 755 minutes. 84 of 270 lessons exceeded the game's 15-minute budget, so the planner could plan none of them. At the careful correct run, lessons take 3.3 to 136 minutes, with a median of 4.1.
 
 **Supersedes:** note 44's τ = U as the minutes the game plans by.
+
+## 2026-12-01. No cap on the lessons a player takes
+
+**Who.** Anthony ("a student can take as many lessons as they want"; and
+2026-11-25: "why would we want to limit the number of things the player
+sees?"). Written down by Claude.
+
+**What.** The game offers every ready lesson (every unbuilt node whose
+prerequisites are learned) at all times, however many lessons the day's
+plan holds, how many the player has taken, or how long the lesson is
+(`game/src/core/game.ts` `lessonChoices`). The planner's day plan is a
+recommendation: its scores only order the offer, best first. The price and
+the harvest cap still decide what the player can pay for. When the day's
+research is done the game replans with more time (`studyMore`, now called
+by the screen, as decision 2026-11-24 "No daily goal" already said: "If the
+player keeps going, it replans with the extra time"); each extra round
+holds at least the longest single task, so no lesson or research is too
+long to ever be offered. A failed lesson can be retried at once.
+
+**Why.** No source supports a cap. The chain that produced one: the
+scheduler research (note 01, `sim/mastery_sim.py`) models a learner with a
+daily time budget B, a modelling device for choosing which tasks to do in
+a given time. The prototype (2026-11-25) turned the plan's lesson count
+into slots the player could not exceed; note 11 (2026-11-24) recorded the
+simulator's 15-minute pace as λ₊ = 1 lesson a day; the "more" bubble that
+let the player keep going was removed the same day for being a contextual
+mechanic (Anthony asked for a plain fast-forward instead, not for a limit),
+which left no way to study past the plan; note 47 then sized the menu at
+one more than the planned lessons; note 90 made λ₊ a refusal. No message
+of Anthony's asks for any of it, and no observed failure motivated it.
+
+**Supersedes:** decision 2026-11-25 "The lesson offer is one more than the
+lessons planned" and note 47. Note 75 §6 still scores the planner's
+candidate days against the worst pick from its own top ℓ + 1 lessons; that
+is the planner's model of the player, not a limit on the player, and is
+left as it is. Note 90's λ₊ refusal is removed separately (thread "Fix coin
+pacing for short lessons").

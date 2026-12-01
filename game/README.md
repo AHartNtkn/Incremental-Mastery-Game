@@ -41,8 +41,11 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
   will have come in.
 - **Today.** At the first visit of each day the planner plans the day for
   the study time of your recent days (15 minutes at first): which buildings
-  get research (reviews) and how many plots (lessons). One build bubble
-  shows per lesson left, chosen by the planner.
+  get research (reviews), and which lessons it recommends. Every ready plot
+  shows a build bubble at all times, the planner's picks first; take as many
+  as you want and can pay for (decision 2026-12-01 "No cap on the lessons a
+  player takes"). When the day's research is done, the planner plans more
+  for the extra time.
 - **Fast forward.** The ⏩ button in the corner moves the clock on a day.
   It is a prototype testing aid, not part of the game.
 - **A task** opens in a card over the town straight from its bubble and

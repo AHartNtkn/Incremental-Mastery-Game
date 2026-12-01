@@ -4,8 +4,8 @@ import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
 import { capacity, collect, ripeningPerDay } from "../core/economy";
 import {
-  DAY_MS, advance, buildReward, latticeDay, buy, buyCoins, canAfford, finishLesson, finishReview, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs,
-  pendingReviews, researchForecast, reviewReward, type GameState,
+  DAY_MS, advance, buildReward, latticeDay, buy, buyCoins, canAfford, finishLesson, finishReview, lessonChoices, meanLessonMin, newGame, nowMs,
+  pendingReviews, studyMore, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, type Bubble, type PlotView } from "./Town";
 import { townOf } from "../content/town";
@@ -82,12 +82,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const price = g.day?.price ?? 0;
   const cap = capacity(price);
   const reviews = pendingReviews(g);
-  const choices = lessonsLeft(g) > 0 ? lessonChoices(g, nodes, model) : [];
+  const choices = lessonChoices(g, nodes, model);
   const built = nodes.filter((n) => g.sites[n.id] === "built");
   const builtOn = builtDays(g.events);
   const allBuilt = built.length === nodes.length;
   const ripe = g.purse.ripe;
-  const left = lessonsLeft(g);
   const forecast = inflowForecast(g.purse, cap);
   const perHour = ripeningPerDay(g.purse, cap) / 24;
   const day = dayBar(g);
@@ -135,7 +134,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     setPeek(null);
     setNote(null);
     if (id === "hall")
-      return setNote({ title: "Town hall", text: `A new day starts in ${countdown(day.left)}. That's when the day's plots and research are chosen.` });
+      return setNote({ title: "Town hall", text: `A new day starts in ${countdown(day.left)}. That's when the day's research is chosen.` });
     if (id.startsWith("monument:")) {
       const needs = monumentNeedsById.get(id.slice(9)) ?? [];
       return setNote({ title: "A monument", text: `${needs.length === 0 ? "Its puzzle needs nothing you haven't learned." : needs.length === 1 ? "Its puzzle is ready: the building it needs stands." : `Its puzzle is ready: the ${needs.length} buildings it needs stand.`} Buying it with coins isn't in this version yet.` });
@@ -175,11 +174,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       const callers = nodes.filter((c) => c.id !== id && g.sites[c.id] === "built" && c.components.includes(n.unit));
       return callers.length ? "No research planned here. The buildings that use it keep it fresh." : "No research planned here for now.";
     }
-    return "Laid out. Trying again is free on a day it's offered.";
+    return "Laid out. Trying again is free.";
   };
   const missedText = !open ? "" : open.kind === "research"
     ? "Not quite. The bar under it shows when the researchers are back."
-    : lessonsLeft(g) > 0 && lessonChoices(g, nodes, model).includes(open.id) ? "Not quite. Trying again is free." : "Not quite. Trying again is free on a later day.";
+    : "Not quite. Trying again is free.";
 
   return (
     <main className="screen">
@@ -214,7 +213,6 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           <span className="meter"><i style={{ width: `${100 * day.fill}%` }} /></span>
           <span className="rate">{`${ICON.day} New day in ${countdown(day.left)}`}</span>
         </div>
-        {choices.length > left && <div className="rate">{`${ICON.build} Build ${left} of these ${choices.length} today.`}</div>}
         {coinsShown() && <CoinHud g={g} nodes={nodes} />}
         {gain && <div key={gain.k} className="gain">{gain.text}</div>}
       </div>
@@ -249,7 +247,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
               flash(res.earned, res.freed);
             } else {
               const res = finishReview(g, card, out, nodes);
-              setG(res.g);
+              // the day's research is done and the player is still here: the planner plans the extra time
+              // (decision 2026-11-24 "No daily goal")
+              setG(pendingReviews(res.g).length ? res.g : studyMore(res.g, nodes, model));
               if ((Array.isArray(out) ? out : [out]).every((o) => o.pass)) flash(res.earned);
             }
           }}
