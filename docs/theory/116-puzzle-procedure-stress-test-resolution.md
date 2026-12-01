@@ -46,6 +46,18 @@ Each measure is computed from the candidate's exact Pareto front and its play tr
 
 M1 to M4 admit a candidate; M5 and note 95 choose the set. "Most interesting thought" beyond these is Anthony's judgement in play (910: "they play them"), and grade 4 is a subject he can play (CLAUDE.md rule 10 bars Book I only).
 
+## 4a. Families with a built-in trade-off (2026-12-01, after B3)
+
+B3 says the conflict between metrics must come from the family. Three families were tried, each stored in `116-measurements/`:
+
+| Family | Idea | Candidates | Front of ≥ 2 points | M2 and M3 (front ≥ 3, best < 2% of solutions) |
+|---|---|---|---|---|
+| `shop_workshop.py` | buy cards from a shop at a price per digit; moves against coins spent | 8 of 120 solvable within 6 moves | 0 | 0 |
+| `heavy_or_light.py` | skills cost the work they write (digits); few heavy moves against many light ones | 187 | 1 | 0 |
+| `closest_cards.py` | digit cards; build two numbers (each card once) and combine them with one skill; distance from a target against cards used | 200 | 141 | 95 |
+
+The first two still "reach a target", so a state has few routes to it and the metrics still move together. The third is a different kind of board: the player builds the operands, every arrangement is a solution, and getting closer takes more digits, so precision trades against economy by construction (a median 294 solutions per candidate, and the best points are under 1% of them). It is built from grade 4's own skills (placing digit cards, `card.*`, the families `closest_left` and `round_cards`; the operation's skill: `add_multi`, `sub_multi`, `mul_1digit`, `mul_2by2`). What it lacks is checked next: whether the 2-card end of the front is a real choice (it is the reference point's side, so the worst value counted removes it), M4, and M5 across the set.
+
 ## 5. The count, and what is open
 
 **The count.** Rule (b) (note 88 §4a) on the real path, first order at k = 1: a_p = (h − δ₋)/(I_p + h) is 0.083 for a puzzle opening at return 1, 0.084 at 40, 0.095 at 80, 0.130 at 120, 0.356 at 160 and 0.750 at 169. With at most one monument opening per return (Rule M″ buys each within one return), Σ a_p < 1 admits at most **12** monuments, all opening early, or **8** spread evenly over the course. Rule M″ and Rule B′ can only lower that. The exact maximal set waits on B4.
