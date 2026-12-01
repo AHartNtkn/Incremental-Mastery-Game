@@ -424,9 +424,34 @@ def holds(tr, unit):
     return all(env_value(k) == v for k, v in tr.get("env", {}).items())
 
 
-TRACER = ["strace", "-ff", "-qq", "--seccomp-bpf", "-y", "-xx", "-s", "65535",
-          "-e", "trace=%file,getdents,getdents64,fchdir,socket,connect,bind,io_uring_setup,"
-                "pidfd_open,pidfd_getfd,process_vm_readv,ptrace,open_by_handle_at"]
+TRACER = ["strace", "-ff", "-qq", "--seccomp-bpf", "-y", "-xx", "-s", "4096",
+          "-e", "trace=%file,%desc,%network,%ipc,fchdir,io_uring_setup,pidfd_open,pidfd_getfd,"
+                "process_vm_readv,process_vm_writev,ptrace,open_by_handle_at"]
+
+
+def _run(cmd, env):
+    """Run the unit's process with /dev/null as its input and two pipes of this process's own as its output
+    and error, copied here as they come (note 114 round 13): it inherits no descriptor it can read, so
+    what it reads is what it opened. Returns the result and the names of the two pipes."""
+    import threading
+    pipes = [os.pipe(), os.pipe()]
+    outs = frozenset(f"pipe:[{os.fstat(w).st_ino}]" for _, w in pipes)
+    proc = subprocess.Popen(cmd, env=env, stdin=subprocess.DEVNULL, stdout=pipes[0][1], stderr=pipes[1][1])
+    for _, w in pipes:
+        os.close(w)
+
+    def copy(fd, to):
+        with os.fdopen(fd, "rb", buffering=0) as f:
+            for chunk in iter(lambda: f.read(65536), b""):
+                to.buffer.write(chunk) if hasattr(to, "buffer") else to.write(chunk.decode(errors="replace"))
+                to.flush()
+    threads = [threading.Thread(target=copy, args=(rd, to)) for (rd, _), to in zip(pipes, (sys.stdout, sys.stderr))]
+    for t in threads:
+        t.start()
+    proc.wait()
+    for t in threads:
+        t.join()
+    return proc, outs
 
 
 def compute(out, fn, *args, unstamped_if=None):
@@ -449,10 +474,8 @@ def compute(out, fn, *args, unstamped_if=None):
         cmd = [sys.executable, "-S", __file__, "--unit", spec_file]
         env = dict(os.environ, PYTHONPYCACHEPREFIX=cache)
         tracer = shutil.which("strace")
-        if tracer:
-            r = subprocess.run([tracer, *TRACER[1:], "-o", os.path.join(calls, "c"), *cmd], env=env)
-        else:
-            r = subprocess.run(cmd, env=env)
+        full = [tracer, *TRACER[1:], "-o", os.path.join(calls, "c"), *cmd] if tracer else cmd
+        r, outs = _run(full, env)
         try:
             result = json.loads(pathlib.Path(res).read_text())
         except (OSError, ValueError):
@@ -474,7 +497,7 @@ def compute(out, fn, *args, unstamped_if=None):
         tr = None
         if why is None:
             events = [json.loads(x) for x in pathlib.Path(log).read_text().splitlines() if x]
-            tr, why = trace(events, syscalls(calls, unit["cwd"], work), unit, started, start, work)
+            tr, why = trace(events, syscalls(calls, unit["cwd"], work, outs), unit, started, start, work)
     _write_text(out, text)
     if tr:
         _write(tp, {**tr, "record": file_hash(out)})
@@ -515,6 +538,36 @@ OWN_PROC = re.compile(r"/proc/(\d+)/(?:task/\d+/)?(maps|stat)$")
 ACCESS_MODES = {"F_OK": 0, "R_OK": 4, "W_OK": 2, "X_OK": 1}
 
 
+# calls on a descriptor (note 114 round 13, review 24 P1). A descriptor's answer is allowed only where the
+# trace holds it or the unit's own processes made it: by the kernel's name for the descriptor (-y), its
+# class is "file" (a file the unit opened, hashed or its own, and bracketed; a constant device; the
+# process's own /proc state), "own" (the helper's scratch), "pipe" or "epoll" or "eventfd" (made by the
+# unit's own processes), or "out" (the output pipes compute gives the unit, which it can only write). Each
+# call is allowed on the classes named here, and any other call on a descriptor, or one on any other
+# descriptor (one inherited, a socket, a lock, a file system's counts, an ioctl that is not TCGETS), makes
+# the unit untraced. TCGETS asks whether the descriptor is a terminal, and none of these classes is one.
+READ_LIKE = {"file", "own", "pipe", "eventfd"}
+ANY_MADE = {"file", "own", "pipe", "out", "epoll", "eventfd"}
+DESC_CALLS = {
+    "read": READ_LIKE, "readv": READ_LIKE,
+    "pread64": {"file", "own"}, "preadv": {"file", "own"}, "preadv2": {"file", "own"},
+    "write": {"file", "own", "pipe", "out", "eventfd"}, "writev": {"file", "own", "pipe", "out", "eventfd"},
+    "pwrite64": {"file", "own"}, "pwritev": {"file", "own"}, "pwritev2": {"file", "own"},
+    "lseek": {"file", "own", "pipe", "out"}, "fstat": ANY_MADE, "mmap": {"file", "own"},
+    "dup": ANY_MADE, "dup2": ANY_MADE, "dup3": ANY_MADE,
+    "fsync": {"file", "own"}, "fdatasync": {"file", "own"}, "ftruncate": {"file", "own"},
+    "fadvise64": {"file", "own"},
+    "poll": READ_LIKE | {"out"}, "ppoll": READ_LIKE | {"out"},
+    "epoll_ctl": ANY_MADE, "epoll_wait": {"epoll"}, "epoll_pwait": {"epoll"}, "epoll_pwait2": {"epoll"},
+    "sendfile": {"file", "own", "pipe", "out"}, "copy_file_range": {"file", "own"},
+    "splice": {"file", "own", "pipe", "out"},
+    "fcntl": ANY_MADE, "ioctl": ANY_MADE,
+}
+FCNTL_OK = {"F_GETFD", "F_SETFD", "F_GETFL", "F_SETFL", "F_DUPFD", "F_DUPFD_CLOEXEC"}
+IOCTL_OK = {"TCGETS", "FIOCLEX", "FIONCLEX"}
+MAKES_DESC = {"pipe", "pipe2", "epoll_create", "epoll_create1", "eventfd", "eventfd2"}
+
+
 def _unhex(s):
     return os.fsdecode(bytes.fromhex(s.replace("\\x", "")))
 
@@ -527,7 +580,7 @@ def _mode_kind(text, follow):
     return k if follow or k != "link" else "link"
 
 
-def syscalls(calls, cwd, work):
+def syscalls(calls, cwd, work, outs=frozenset()):
     """What every process of the unit asked the kernel, from the tracer's per-process logs, as each call
     returned it (note 114 round 10): files opened for reading (with how many opens), the kind each stat
     and lstat found, each link's target, each access answer, each directory listed (with how many
@@ -536,6 +589,7 @@ def syscalls(calls, cwd, work):
     work = os.path.abspath(work) + os.sep    # the helper's own scratch for this unit: request, bytecode, log
     got = {"opens": {}, "created": set(), "stats": {}, "lstats": {}, "links": {}, "access": {}, "listings": {},
            "writes": {}, "resolved": {}, "untraced": []}
+    ours, uses = set(), []                   # descriptors the unit's processes made; calls on descriptors
     execs = 0
     ids = {f.rsplit(".", 1)[-1] for f in os.listdir(calls)}      # the unit's own processes and threads
 
@@ -560,6 +614,16 @@ def syscalls(calls, cwd, work):
                 continue
             args, ret = body[:ends[-1].start()], body[ends[-1].end():]
             ok = not ret.startswith("-1")
+            if name not in ("read", "readv", "pread64", "preadv", "preadv2", "write", "writev", "pwrite64",
+                            "pwritev", "pwritev2") and re.search(r'"\.\.\.', args):
+                got["untraced"].append(f"a {name} whose path was cut short")
+                continue
+            r = re.match(r"\d+<((?:\\x[0-9a-f]{2})*)>", ret)
+            if ok and r and (name in OPEN_CALLS or name in MAKES_DESC or name.startswith("dup")
+                             or name == "fcntl"):
+                ours.add(_unhex(r.group(1)))          # a descriptor the unit's own process made
+            if ok and name in ("pipe", "pipe2"):
+                ours.update(_unhex(x) for x in _FD.findall(args))
             strs = [_unhex(x) for x in _STR.findall(args)]
             fds = [_unhex(x) for x in _FD.findall(args)]
 
@@ -600,6 +664,8 @@ def syscalls(calls, cwd, work):
                 if ok and t is None:
                     got["untraced"].append(f"an open of {p} whose file was not shown")
                     continue
+                if ok and "O_DIRECTORY" in flags:
+                    note("stats", p, "dir")               # the open answered that p is a directory
                 if ok:
                     mine = OWN_PROC.match(_unhex(t.group(2)))
                     if mine and mine.group(1) in ids and not writes:
@@ -612,18 +678,20 @@ def syscalls(calls, cwd, work):
                 if ok:
                     fresh[t.group(1)] = True              # its first listing starts one
                     # a descriptor answers what its file holds (its size through lseek or fstat, its bytes
-                    # through read or mmap), and those calls are not traced: so every open of a file is a
-                    # read of it, hashed and bracketed, unless the file is the unit's own (an exclusive
-                    # create) or emptied by the open (O_TRUNC on a write-only open). A unit's own write then
-                    # moves the ctime and leaves it untraced (note 114 reviews 21 B1, 22 N1)
-                    if "O_DIRECTORY" not in flags and not ("O_WRONLY" in flags and "O_TRUNC" in flags):
+                    # through read or mmap): every open of a file is a read of it, hashed and bracketed,
+                    # unless the file is the unit's own (an exclusive create, bracketed too). A unit's own
+                    # write then moves the ctime and leaves it untraced (note 114 reviews 21 B1, 22 N1, 24 P2)
+                    if "O_DIRECTORY" not in flags:
                         got["opens"][p] = got["opens"].get(p, 0) + 1
                 elif not ok:
                     note("stats", p, "missing")       # a failed open: the path is not a readable file
             elif name in STAT_CALLS:
                 p = path()
-                if p == "" or p is None:
-                    continue                              # a stat of an open descriptor: its open is recorded
+                if p == "":                               # a stat of an open descriptor: an fstat
+                    uses.append(("fstat", fds[:1], args, ok))
+                    continue
+                if p is None:
+                    continue
                 nofollow = name in ("lstat", "lstat64", "oldlstat") or "AT_SYMLINK_NOFOLLOW" in args
                 k = _mode_kind(args, not nofollow) if ok else "missing"
                 if k is None:
@@ -659,6 +727,10 @@ def syscalls(calls, cwd, work):
                     got["listings"][d] = got["listings"].get(d, 0) + 1
             elif name == "getcwd":
                 continue                                  # the unit's working directory, part of the unit
+            elif name in ("close", "close_range") or name in MAKES_DESC:
+                continue                                  # no answer about anything outside the unit
+            elif name in DESC_CALLS:
+                uses.append((name, [_unhex(x) for x in _FD.findall(args)], args, ok))
             elif name in MAKE_CALLS or name in CHANGE_CALLS:
                 at = name in AT_CALLS_2
                 need = 2 if name in AT_CALLS_2 or name in ("rename", "link", "symlink", "symlinkat") else 1
@@ -687,6 +759,29 @@ def syscalls(calls, cwd, work):
                 got["untraced"].append(f"a {name} call")
     if execs > 1:
         got["untraced"].append("a process started by exec")
+    files = set(got["resolved"]) | {t for ts in got["resolved"].values() for t in ts} | set(DEVICES)
+
+    def cls(d):
+        if (os.path.abspath(d) + os.sep).startswith(work) if d.startswith("/") else False:
+            return "own"
+        m = OWN_PROC.match(d)
+        if d in DEVICES:
+            return "file"                        # constant, or randomness (H1); compute's input is /dev/null
+        if d in files and d in ours or (m and m.group(1) in ids and d in ours):
+            return "file"
+        if d.startswith("pipe:["):
+            return "pipe" if d in ours else "out" if d in outs else None
+        if d in ours and d in ("anon_inode:[eventpoll]", "anon_inode:[eventfd]"):
+            return d[12:-1].replace("eventpoll", "epoll")
+        return None
+    for name, ds, args, ok in uses:
+        if name == "fcntl" and args.split(",")[1].strip().split(")")[0] not in FCNTL_OK \
+                or name == "ioctl" and args.split(",")[1].strip().split(")")[0] not in IOCTL_OK:
+            got["untraced"].append(f"a {name} {args.split(',')[1].strip()}")
+        elif not ok and name not in ("lseek", "ioctl", "fcntl") and any(cls(d) in ("file", "out") for d in ds):
+            got["untraced"].append(f"a failed {name} call")    # a write's ENOSPC, a read's EIO: outside state
+        elif any(cls(d) not in DESC_CALLS[name] for d in ds) or name == "fstat" and not ds:
+            got["untraced"].append(f"a {name} of {[d for d in ds if cls(d) not in DESC_CALLS[name]][:1]}")
     # nothing under /proc is a file of the file system, so a read there (but the process's own state
     # above) makes the unit untraced, and so does a path that reaches it through a link (/dev/stdin,
     # /dev/fd). An opened file must be the one the tool's process finds by the same path now: the kernel's
@@ -907,7 +1002,7 @@ def trace(events, calls, unit, started, start, work):
     # every file opened for reading is a read, except a repository module's source the import machinery
     # loaded as a module (its code is traced by AST) for as many opens as it loaded; outside the repository
     # every file, module sources included, is kept by its content
-    files = {}
+    files, opened_dirs = {}, []
     for p, n in calls["opens"].items():
         if own(p) or p in calls["created"] or p in DEVICES:
             continue
@@ -919,6 +1014,11 @@ def trace(events, calls, unit, started, start, work):
             m = None
         if m is not None and not S.S_ISREG(m) and not S.S_ISDIR(m):
             untraced.append(f"a read of {p}, which is not a regular file")
+            continue
+        if m is not None and S.S_ISDIR(m):
+            if stats.setdefault(p, "dir") != "dir":
+                untraced.append(f"{p} changed while the unit ran")
+            opened_dirs.append(p)            # a directory opened is one whose kind the open answered
             continue
         files[p] = None
     dirs = {d for d, n in calls["listings"].items() if not own(d) and n > fills.get(d, 0)}
@@ -975,7 +1075,10 @@ def trace(events, calls, unit, started, start, work):
     # every file and listing the trace names must be as it was when the unit started (ctime cannot be set
     # back, and `started` was taken before the process existed); a link on the way to a path is replaced,
     # never changed in place, so its own ctime shows a link retargeted during the run
-    for p in [*code, *every_file, *(absolute(d) for d in out["read_dirs"]), *dirs]:
+    # a file the unit made is bracketed too: once made, another process could write it (review 24 P2); one
+    # still there has the unit's own ctime, so the unit is untraced, and one it removed has none left (H5)
+    made = [p for p in calls["created"] if not own(p)]
+    for p in [*code, *every_file, *(absolute(d) for d in out["read_dirs"]), *dirs, *opened_dirs, *made]:
         if p.startswith(("/proc/", "/sys/")):
             continue                     # kernel state: no ctime; its content is compared (H4)
         try:

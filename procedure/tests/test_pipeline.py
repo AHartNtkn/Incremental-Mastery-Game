@@ -1120,6 +1120,40 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(self.computed(), ["0", "1", "2"])
         self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["size"], 10)
 
+    def test_a_descriptor_call_that_does_not_answer_from_content_is_never_kept(self):
+        """note 114 reviews 23 B1, 24 P1, pipeline review 41 O1: a lock test, a file system's counts and
+        extended attributes are answered through a descriptor of a file the trace holds, but not from its
+        content. Every call on a descriptor is traced, and one
+        the model does not allow makes the unit untraced."""
+        self.traced()
+        (self.base / "lockf").write_text("x")
+        last = "'k': os.environ.get('TOY_K')}"
+        for r in ("__import__('fcntl').flock(open('lockf'), 6)",
+                  "(lambda f: os.fstatvfs(f.fileno()).f_ffree)(open('lockf'))",
+                  "__import__('fcntl').fcntl(open('lockf'), 1025)",
+                  "(lambda f: os.listxattr(f.fileno()))(open('lockf'))"):
+            self.edit("tools/make.py", last, f"'k': os.environ.get('TOY_K'), 'p': {r}}}")
+            last = f"'k': os.environ.get('TOY_K'), 'p': {r}}}"
+            self.run_traced()
+            self.computed()
+            self.run_traced()
+            self.assertEqual(self.computed(), ["0", "1", "2"], r)
+
+    def test_a_file_the_unit_writes_is_bracketed(self):
+        """note 114 review 24 P2: another process may write a file the unit made or truncated while it runs,
+        and a write moves the ctime whoever made it. A file the unit wrote that is still there after the
+        run makes it untraced; one it made and removed is kept while its name stays free."""
+        self.traced()
+        for w in ("open('w.txt', 'w').write('a')", "open(f'x{i}.txt', 'x').write('a')"):
+            self.edit("tools/make.py", "    return {'i': i,", f"    {w}\n    return {{'i': i,")
+            self.run_traced()
+            self.computed()
+            for f in self.base.glob("x*.txt"):
+                f.unlink()                       # its name free again: only the bracket recomputes it
+            self.run_traced()
+            self.assertEqual(self.computed(), ["0", "1", "2"], w)
+            self.edit("tools/make.py", f"    {w}\n    return {{'i': i,", "    return {'i': i,")
+
     def test_a_trace_written_by_another_version_of_the_helper_is_not_held(self):
         """note 114 round 4: a watcher that changed may record more than the one that wrote the trace."""
         self.traced()

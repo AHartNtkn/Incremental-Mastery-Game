@@ -1,6 +1,6 @@
 # 114. Keeping a unit's result while what it used is unchanged
 
-**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 11 failed (theory reviews 1 to 22, pipeline reviews 28 to 38), fixed in round 12; round 5 removed the carve-outs, round 6 records module searches at the file system rather than at an entry point, round 7 compares a link's kind and target by the call that read them, round 8 records each listed entry's own and followed kind, round 9 records every item as the unit read it, round 10 moves the watch to the system-call layer, and round 11 denies by default what the model does not name (any read under `/proc` but the process's own state, any write call whose answer is not recorded), and round 12 makes every open of a file a read of it, since its descriptor answers through calls the tracer does not show; awaiting review round 12. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; every file of code outside the repository, the standard library included, by content; the interpreter's binary; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 12 failed (theory reviews 1 to 24, pipeline reviews 28 to 41), fixed in round 13; round 5 removed the carve-outs, round 6 records module searches at the file system rather than at an entry point, round 7 compares a link's kind and target by the call that read them, round 8 records each listed entry's own and followed kind, round 9 records every item as the unit read it, round 10 moves the watch to the system-call layer, and round 11 denies by default what the model does not name (any read under `/proc` but the process's own state, any write call whose answer is not recorded), and round 12 makes every open of a file a read of it, since its descriptor answers through calls the tracer did not show, and round 13 traces the calls on descriptors under the same default deny, brackets every file the unit opens or makes, and gives the unit /dev/null as its input; awaiting review round 13. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; every file of code outside the repository, the standard library included, by content; the interpreter's binary; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-12-01. Claude's research. Procedure only. From Anthony's question
 of 2026-12-01 03:21 UTC: "Was the full five-hour recheck actually
@@ -170,9 +170,10 @@ The **trace** of a run records the following:
 - *files*: each file the unit's processes opened, for reading or for
   writing, with its content hash. A descriptor answers what its file
   holds (its size through `lseek` or `fstat`, its bytes through `read`
-  or `mmap`), and those calls are not traced, so an open is a read
-  whatever its flags (reviews 21 B1, 22 N1). A unit that then writes the
-  file moves its ctime and is untraced. A file is kept wherever it lies,
+  or `mmap`), so an open is a read whatever its flags (reviews 21 B1,
+  22 N1, 24 P2). A unit that then writes the file moves its ctime and is
+  untraced. A directory opened is recorded under *stats* as a
+  directory, bracketed by its ctime. A file is kept wherever it lies,
   provided the kernel's name for the opened file (`-y`) is the path the
   tool's process resolves now; otherwise the unit is untraced (a magic
   link under `/proc`, `/dev/stdin`, a descriptor's name such as a pipe). That includes the interpreter's own start-up reads
@@ -186,9 +187,10 @@ The **trace** of a run records the following:
     as many opens as the Python level saw it load; its code is traced by
     AST under *code*;
   - a file the unit created itself (`O_CREAT|O_EXCL`), which holds only
-    its own writes, and a write-only open that truncates (`O_TRUNC`),
-    which empties the file, so its descriptor answers only the unit's
-    own writes (its stat fields beyond the kind are H2's residual);
+    its own writes. It is still bracketed: once made, another process
+    could write it (review 24 P2). One that is still there after the run
+    has the unit's own ctime, so the unit is untraced; one the unit
+    removed has nothing left to check (H5);
   - the helper's own scratch for this unit (its request, its fresh
     bytecode cache, its log), and the unit process's own memory map and
     status line (`/proc/<pid>/maps` and `/proc/<pid>/stat` for a pid the
@@ -291,25 +293,41 @@ back to `started` by a ctime, which no writer can set back:
   tracer sees, or a read of `os.environ` (§5 lists the rest). The
   kernel answers a system call from the file system's state, which the
   trace records as the call returned it or brackets by ctime. The
-  tracer is filtered (§4 R2) and does not show the calls on a
-  descriptor (`read`, `pread`, `lseek`, `fstat`, `mmap`, `ioctl`, …).
-  Each is safe because of where its descriptor came from:
-  - an open the tracer saw: the file is in *files*, hashed and
-    bracketed, so every answer that is a function of its content (bytes,
-    size) is fixed; or it is the unit's own (an exclusive create, a
-    truncating open, the helper's scratch), so the answer is the unit's
-    own writes; or it is a constant device or randomness (H1);
-  - a directory's descriptor: its listing is traced (`getdents`);
-  - a descriptor with no file behind it (`pipe`, `socketpair`,
-    `eventfd`, `memfd_create`, `epoll`): it holds only what the unit's
-    own processes wrote to it;
-  - an inherited descriptor (standard input, output and error;
-    `subprocess` closes every other one): §5's residual;
-  - one taken from another process (`pidfd_getfd`), received over a
-    socket, or reached through another process's memory
-    (`process_vm_readv`, `ptrace`) or a file handle
-    (`open_by_handle_at`): these calls are traced and make the unit
-    untraced, and sockets do too.
+  tracer shows every file-system call, every call on a descriptor
+  (`%desc`), every network and System V IPC call, and the calls that
+  reach another process (`pidfd_open`, `pidfd_getfd`,
+  `process_vm_readv`, `process_vm_writev`, `ptrace`) or a file by handle
+  (`open_by_handle_at`). A call on a descriptor is allowed only where its
+  answer is one the trace holds or the unit's own processes made
+  (review 24 P1, review 23 B1, pipeline review 41 O1). By the kernel's
+  name for the descriptor, its class is:
+  - *file*: a file the unit opened, which is in *files* (hashed and
+    bracketed) or is its own (made, and bracketed); a directory it
+    opened; a constant device or randomness (H1); or the process's own
+    `/proc` state;
+  - *own*: the helper's scratch;
+  - *pipe*, *epoll*, *eventfd*: made by the unit's own processes, so
+    they hold only what those processes put there;
+  - *out*: the two pipes `compute` gives the unit as its output and
+    error, which it can only write.
+
+  The calls allowed, each on the classes named in `resume.DESC_CALLS`,
+  are reads (`read`, `pread`, `readv`) and `lseek`, `fstat` and `mmap`,
+  which answer from the file's content and kind, or from what the
+  unit's processes wrote; writes and `fsync`, `ftruncate`, which change
+  only what the trace brackets (a failure answers outside state, so a
+  failed one on a file or an output pipe is untraced); `dup`, `close`
+  and `fcntl`'s descriptor-flag commands (`F_GETFD`, `F_SETFD`,
+  `F_GETFL`, `F_SETFL`, `F_DUPFD`), which answer the unit's own
+  descriptor table; `ioctl`'s `TCGETS` (none of these classes is a
+  terminal, so it always fails the same way) and `FIOCLEX`; `poll` and
+  `epoll` on these classes; and copies between them. Any other call on a
+  descriptor (a lock, `fcntl`'s lock and lease commands, `fstatfs`,
+  extended attributes, any other `ioctl`), and any call on a descriptor
+  of any other class (a socket, a descriptor no traced call made), makes
+  the unit untraced. The unit inherits only `/dev/null` as its input and
+  the two output pipes (`subprocess` closes every other descriptor), so
+  nothing it inherits can be read.
 
   The fields of a stat answer other than the kind and, for a file in
   *files*, the size (mode, owner, times, link count) are §5's residual,
@@ -320,8 +338,17 @@ back to `started` by a ctime, which no writer can set back:
 - **H4.** Kernel state that is not in a file with a ctime is unchanged
   during a run: tunables under `/proc/sys` and `/sys`, whose content is
   compared between runs but cannot be bracketed (§5).
+- **H5.** No other process writes a file the unit made and removed
+  within its run. Such a file has no ctime left to bracket once it is
+  removed, and while it existed the unit's own writes moved its ctime,
+  so no check after the run can tell another writer's write from the
+  unit's. Grade 4's only such files are the pool's semaphores under
+  `/dev/shm`: each is made under a random name with mode 0600, linked to
+  a second random name and both removed within the pool's start, and no
+  process of the pipeline opens them. Making such units untraced instead
+  would leave every unit that starts a pool untraced.
 
-**Theorem 1.** Assume H1–H4. Let a unit's run produce record r and trace
+**Theorem 1.** Assume H1–H5. Let a unit's run produce record r and trace
 T. Suppose the code, files, environment, working directory and arguments
 change, and every item of T still has its recorded value. Then the
 unit's run on the new state executes the same steps and produces r.
@@ -417,9 +444,12 @@ each unit through `procedure/resume.py`.
   - It runs that interpreter under `strace -ff` (`--seccomp-bpf`, `-y`
     to name every descriptor by its path, `-xx` so every path is
     printed exactly), tracing every file-system call, `getdents`,
-    `fchdir`, `socket`, `connect`, `bind`, `io_uring_setup`,
-    `pidfd_open`, `pidfd_getfd`, `process_vm_readv`, `ptrace` and
-    `open_by_handle_at`. After
+    every call on a descriptor, every network and System V IPC call,
+    `fchdir`, `io_uring_setup`, `pidfd_open`, `pidfd_getfd`,
+    `process_vm_readv`, `process_vm_writev`, `ptrace` and
+    `open_by_handle_at`. The unit's input is `/dev/null` and its output
+    and error are two pipes of the tool's process, copied to the tool's
+    own as they come. After
     the process exits, the tool's process reads the per-process logs
     from the interpreter's `exec` on (`resume.syscalls`). A call it does
     not model makes the unit untraced, and so does anything the model
@@ -427,9 +457,10 @@ each unit through `procedure/resume.py`.
     memory map and status line, a write call that fails, and a write call
     that changes a name the unit did not make. A write call's answer is
     a read: a name made is recorded as free, a file opened for writing
-    as writable (*writes*, §3), and a file opened for writing without
-    truncation as read (*files*). Its effect on anything else the unit
-    read shows in that item's ctime bracket.
+    as writable (*writes*, §3) and as read (*files*), and a file made
+    is bracketed. Its effect on anything else the unit
+    read shows in that item's ctime bracket. A call on a descriptor is
+    allowed only as H2 lists (`resume.DESC_CALLS`).
   - At the Python level it records only what no system call shows:
     - `sys.monitoring` reports each code object's first start;
     - an audit hook reports an open as a module load only when its
@@ -460,7 +491,9 @@ each unit through `procedure/resume.py`.
     between two calls;
   - no system-call tracer is installed (`strace`);
   - the unit started a process by `exec` (spawn and forkserver
-    included), changed its working directory, read under `/proc`
+    included), changed its working directory, made a call on a
+    descriptor that H2 does not allow (a lock, `fstatfs`, an extended
+    attribute, an `ioctl` other than `TCGETS`), read under `/proc`
     (§3), made a write call that failed or that changed a name it did
     not make, used a socket (`glibc`'s
     user lookup through `nscd` included, which `site` makes when `HOME`
@@ -496,11 +529,15 @@ each unit through `procedure/resume.py`.
   29.1 and 28.6 s bare, 29.3 and 28.9 s as a traced unit, about 1%
   (review 19); 20.6 and 20.7 s bare, 22.5 and 22.4 s traced, about 8%
   (pipeline review 38, on another load); 30.8 and 33.3 s in round 10.
-  The overhead does not grow with the work: it is a fixed cost of 1 to
-  2 s per unit (its own process, the tracer, reading the call logs and
-  hashing), and `round_cards` (278 s) shows none beyond noise. Over the
-  roughly 98 certified families that is about 3 to 4 minutes on a run
-  of about five hours. A hash is reused
+  Until round 12 the overhead was a fixed 1 to 2 s per unit (its own
+  process, the tracer, reading the call logs and hashing), and
+  `round_cards` (278 s) showed none beyond noise. Round 13 traces the
+  calls on descriptors too, which stops the unit at every read and write
+  of its pool's pipes: `forms_compare` took 32.9 s bare and 41.8 and
+  39.0 s traced, about 20 to 25%, and `turn_degrees` 2.9 s traced
+  (`round_cards` not yet measured under round 13). The strings the tracer
+  prints are cut at 4096 bytes, a path's limit, so a read's data costs
+  at most that; a call whose path was cut is untraced. A hash is reused
   within one process while the file's device, inode, size, mtime and
   ctime are those it had, and only when its ctime was more than two
   seconds old when hashed, so a write in the same clock tick cannot
@@ -511,9 +548,10 @@ each unit through `procedure/resume.py`.
   - `getenv` called from C, and the environment read through a
     reference to its dictionary taken before the watch;
   - a stat's fields other than its kind (size or time used as data);
-  - a read through a descriptor the unit inherited, and other state it
-    inherits, such as resource limits;
-  - memory shared with another process.
+  - state the unit inherits other than descriptors, such as resource
+    limits (its descriptors are `/dev/null` and its own output pipes);
+  - memory shared with another process other than through a file the
+    trace holds (a file the unit made and removed, H5).
 
   A Python binding taken before the watch is no longer a route: every
   file-system read is a system call. Grade 4's tools use none of these.
@@ -790,3 +828,19 @@ size, so no unit could be kept; the tools now log from their main loop,
 outside the unit. One new test (review 21 and 22's probe: a file opened
 for appending grows) fails on round 11's helper and passes now. Grade
 4's `turn_degrees` stays traced (107 files) and is kept in 0.46 s.
+
+## 18. Round 12
+
+Round 12 failed on theory reviews 23 and 24 and pipeline review 41:
+
+| Finding | Closed by |
+|---|---|
+| A call on the descriptor of a file in *files* answered what is not its content: a lock held by another process (`flock`, `fcntl`'s `F_GETLK`), a file system's counts (`fstatvfs`), extended attributes (`fgetxattr`), attribute flags (`ioctl`) | review 23 B1, review 24 P1, pipeline review 41 O1. The tracer shows every call on a descriptor (`%desc`), and network and System V IPC calls. Each call is allowed only on the descriptor classes H2 names, and `fcntl` and `ioctl` only for the commands that answer the unit's own descriptor state or a kind; any other call makes the unit untraced. A blocking lock is untraced too, though it answers nothing: allowing it would need a model of its commands, and no unit uses one |
+| A truncating write open and an exclusive create were left out of every bracket, so another process writing the file during the run was missed | review 24 P2. Every file the unit opens is in *files*, truncated ones included, and every file it made is bracketed. One still there after the run is untraced; one the unit removed is covered by H5, which states why it cannot be checked and where grade 4 relies on it |
+| A read of an inherited standard input was kept (§5's residual, R10-3) | `compute` gives the unit `/dev/null` as its input and two pipes of its own as output and error, copied to the tool's as they come, so the unit inherits nothing it can read |
+
+The cost is in §5: tracing every read and write of the pool's pipes adds
+about 20 to 25% to `forms_compare`. Three tests (the lock, `fstatvfs`,
+`F_GETLK` and `flistxattr` probes; a file written and a file made and
+left) fail on round 12's helper and pass now. Reviews 23 and 24's probe
+scripts give the sound outcome on every probe.

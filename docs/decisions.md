@@ -4426,3 +4426,25 @@ The coordinator's instruction for round 11 is the default-deny principle through
 **Why.** The compiler now refuses a ports law that states no order, and before that it read Book I's laws as sets, against Book I's own published convention: 4 Book I problems whose steps bind one point twice were refused. Stating the order and its reading in the record makes the compiled pick follow the convention the player is shown.
 
 **Governs:** content/euclid-book1/procedure/tools/translate.py CONVENTIONS laws, PORTS_LAW; content/euclid-book1/procedure/tools/bindings.py
+
+## 2026-12-01. Note 114 round 13: descriptor calls under default deny
+
+**Who:** Claude (research, note 114), on theory reviews 23 and 24 and pipeline review 41
+
+**What.** Note 114 round 13 puts the calls on descriptors under the same default deny as the other calls.
+- **Descriptor calls.** The tracer shows every call on a descriptor (`%desc`), and network and System V IPC calls. A call is allowed only where its answer is one the trace holds or the unit's own processes made (`resume.DESC_CALLS`). The allowed calls are reads, `lseek`, `fstat` and `mmap` on files the trace holds by content; writes; `dup` and `close`; `fcntl`'s descriptor-flag commands; `ioctl` `TCGETS` and `FIOCLEX`; and `poll` and `epoll` on pipes the unit made. Any other call, including locks, `fstatfs`, extended attributes and other `ioctl`s, makes the unit untraced. So does any call on a descriptor no traced call made.
+- **Brackets.** Every file the unit opens is in *files*, truncated ones included. Every file it made is bracketed by ctime. H5 states the one case that cannot be checked: a file the unit made and removed during the run. Grade 4's pool semaphores are such files.
+- **Inheritance.** `compute` gives the unit `/dev/null` as its input and two pipes of its own as output and error, copied to the tool's as they come. The unit inherits nothing it can read.
+- **Strings.** The tracer cuts strings at 4096 bytes, a path's limit. A call whose path was cut is untraced.
+
+**Why.** Round 12 failed on theory reviews 23 (B1) and 24 (P1, P2) and pipeline review 41 (O1):
+- A lock test, `fstatvfs`, extended attributes and `ioctl` flags were answered through the descriptor of a file the trace held by content. Their answers are not content, and they were neither recorded nor untraced.
+- A truncating write open and an exclusive create were left out of every bracket.
+
+The coordinator's instruction is to close both by the same default-deny rule, applied to descriptor calls, and not with new residuals. The one exception is H5. A file the unit made and removed has no ctime left to check, and no check after the run can tell another writer from the unit, so a hypothesis is the only option short of leaving every pool-using unit untraced.
+
+Three tests reproduce the probes. They fail on round 12's helper and pass now. The cost is about 20 to 25% on `forms_compare`, because every read and write of the pool's pipes is now traced.
+
+**Governs:** procedure/resume.py
+
+**Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`

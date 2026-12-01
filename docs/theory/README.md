@@ -169,7 +169,7 @@ The research program on how content work is coordinated across Claude threads (n
 | [109](109-held-status-quo-resolution.md) | Claude's research | Open, by the first exit's route | what replaces a dominated or excluded status quo where note 111 stops at its case 6 with S out on traded-off candidates or an unbounded part, or a held row of its case 5 with S out there; the bound on a setting placed when another decision removes a held S |
 | [111](111-a4-comparison-exits-resolution.md) | Claude's research | In progress | the research-ask construction's A4 comparison and exits and A6's not-determined row (docs/research-asks.md A4's exits and A6's not-determined row), and procedure/ask.py's A4 parser; moved from note 105 R6 |
 | [113](113-findings-with-no-live-instance-resolution.md) | Claude's research | In progress | decision 2026-11-30 'Reviews run until clean'; the review procedure for theory notes; docs/workflow-correction.md W1's reachable-domain clause |
-| [114](114-unit-reuse-by-trace-resolution.md) | Claude's research | Rule, by derivation (no ask); implemented in `procedure/resume.py`; rounds 1 to 11 failed, fixed; awaiting review round 12 | note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool |
+| [114](114-unit-reuse-by-trace-resolution.md) | Claude's research | Rule, by derivation (no ask); implemented in `procedure/resume.py`; rounds 1 to 12 failed, fixed; awaiting review round 13 | note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool |
 
 ## Other files
 
