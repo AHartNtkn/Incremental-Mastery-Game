@@ -1107,12 +1107,10 @@ Handed on:
   shows the moves left (3c).
 - `cap.kept_at_commit` becomes an object per mode, keyed as
   `cap.undo` is (rule 3). `compile_items.ts` publishes one `cap` per
-  item, and `durations.py` line 215 refuses unless
-  `cap.get("kept_at_commit") is True`, so both change shape when this
-  note lands: the compiler to publish the per-mode key, `durations.py`
-  to read it per mode. Handed to the durations builder; it refuses every
-  item until lessons and tests are published anyway, so nothing is
-  mispriced meanwhile.
+  item, so the compiler publishes the per-mode key when this note
+  lands. `durations.py` already reads it per mode (`6a58cef2`, requiring
+  the test entry true), and refuses every item until lessons and tests
+  are published, so nothing is mispriced meanwhile.
 - The commit that adopts 110 strikes or banners 68 §4 item 1's two
   halves.
 
