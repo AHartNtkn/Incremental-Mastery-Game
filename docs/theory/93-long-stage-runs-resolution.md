@@ -1,7 +1,5 @@
 # 93. How a long stage runs: kept units and no tree lock
 
-> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](../decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
-
 **Status:** research (Claude, 2026-11-30); rule, decided by derivation (research-asks.md A4, second exit), so no ask is sent. Settles decision C6 of [note 92](92-coordination-research-program-resolution.md). Implementation is handed to the pipeline tool's builder (`procedure/owners.json`, the status quo of note 92 C4). Governs: `procedure/pipeline.py run` and every unit-by-unit stage tool.
 
 2026-11-30. Claude's research. Procedure only. From Anthony's question

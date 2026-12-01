@@ -1,7 +1,5 @@
 # Recording a choice whose commit is the inference itself
 
-> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
-
 2026-11-26. Claude's research. Procedure only: no subject content. It settles
 how a stored worked solution records the choices of note 15 §7.12 item 3,
 §7.15 item 13 and §7.11 item 3. The step format of `procedure/README.md`

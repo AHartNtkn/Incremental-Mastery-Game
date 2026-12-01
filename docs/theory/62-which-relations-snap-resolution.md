@@ -1,7 +1,5 @@
 # Which exact relations a family declares, and two relations at once
 
-> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
-
 > Note 63 says how three points on one line are measured (G3 is read
 > with its H1), and that a method's free extents keep the margin. Note 64
 > reads G3 by J1–J3 (a relation is measured by its own form; a reading

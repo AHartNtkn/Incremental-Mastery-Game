@@ -1,17 +1,6 @@
 # 112. Sources on undo and the practice item's encoding
 
-> **Research record (2026-11-30).** Round 2's readers (reviews
-> [3](../reviews/theory/112-undo-encoding-sources-review-3.md) and
-> [4](../reviews/theory/112-undo-encoding-sources-review-4.md)) found that
-> §4's range (iv) and §5's separation do not follow from §2's sources.
-> Their corrections are under "Follow-ups" at the end, and they govern
-> where they contradict §§2 to 5. The question this note served was
-> decided by the organiser as a design call (docs/workflow.md Q2;
-> decision 2026-11-30 "No undo in any mode; budget at commit; Done after
-> an act"), citing §2's studies as the closest evidence. No further
-> review rounds are held.
-
-**Status:** research (Claude, 2026-11-30); round 2, the last. §2 reads
+**Status:** research (Claude, 2026-11-30); round 2, in review. §2 reads
 the studies nearest the quantity of §1. §3 finds what a range must cover:
 how encoding depends on the kept record that an accepted cap lets differ
 from U3's (completion, method, order), not undo alone. §4 declares a
@@ -201,35 +190,3 @@ could change what its row sources (for example, if later editing in (b)
 and (c) were limited to flagged errors, its comparison would move toward
 68 §5's quantity, and (iv) would rest on Waalkens et al. and the
 absence of any gain).
-
-## Follow-ups (reviews 3 and 4)
-
-These correct §§2 to 5. They are recorded, not re-derived, since the
-question was decided outside this note.
-
-1. **No source varies the withdrawal of a right move** (review 3 B1,
-   review 4 B2). Corbett and Anderson vary who controls the correction of
-   errors. In the same design, students "only deviate to go back and fix
-   errors" (CogSci report, review 4), which is 68 §5's quantity by §2's
-   own test for Kumar 2020. Waalkens et al. vary which strategies the
-   tutor accepts as right, and U3 and every accepted-cap option accept
-   every stored method from the first commit (69 §4 items 1 and 2). So
-   both rows are "in direction only" at most, and (iv) rests on the
-   absence of a study showing a gain, without a direct measure of its own
-   quantity of the kind Kortemeyer was for 68 §5 (iii).
-2. **The range is a group average** (review 3 B2, review 4 B1). The
-   studies average over learners who chose whether to use the freedom,
-   and both report that few used it. §5 applies (iv) at each state of §3,
-   one law and one player. A null average does not exclude L+ or Li for
-   the player who undoes. Read as its sources give it, (iv) leaves 110
-   4d's tie; read per player, it has no source.
-3. **Completion is an extension** (review 3 B3). No source's permission
-   changed whether the record could complete, while here any undo under
-   an accepted cap forfeits completion on 167 items. If (iv) were kept it
-   would have to state that extension, as 68 §5 did for its own.
-4. **The test leg trades off** (review 4 B3). On 12 items an accepted-cap
-   option recovers a test slip that U3 keeps (110 4d). At laws of equal
-   gain that is a bias term in M's favour, so "U3's regret is 0 at every
-   law" does not follow even granting (iv).
-5. Reviews 3 and 4's editorial items stand as recorded in those reviews.
-

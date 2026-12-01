@@ -18,8 +18,7 @@
   - note 112 at `29bdcbc4` (its §3, and review 4 of it, written in this thread);
   - notes 103 (R2, R3), 105 as adopted (§3 item 2, R3, R7, R8 brief 5), 107 (R1), 113 (M19);
     `docs/research-asks.md` (A4, the A5 banner, A8 item 5) and `procedure/ask.py`;
-  - notes 109 (§2, §3) and 111 ("What runs", cases 1–7) at `ffa2a809`, historical since `2fb3b43b`;
-  - `docs/workflow.md` (L3, Q2, Q3, V1, V2), in force since `2fb3b43b`;
+  - notes 109 (§2, §3) and 111 ("What runs", cases 1–7), both in review, at `ffa2a809`;
   - note 68 §§1, 4, 5; note 75 §2; note 46 §5 and R3; note 42 Q2 steps 1–2; note 44 items 1, 2, 4 and
     the finiteness paragraph; theory 69 §4; note 15 §7.9 item 4;
   - the decisions on three tries (2026-11-26), 2026-11-23 "Assessment is honest", 2026-11-24
@@ -40,25 +39,23 @@ the game change match it? Read fresh, does the note follow its governing texts?
 
 ## Verdict
 
-**Pass** (amended before any fix; see the banner below). No blocking finding under `docs/workflow.md`
-V1. Four follow-ups, E1 to E4 (V2: non-blocking findings go into the note as follow-ups).
+**Fail.** One blocking finding and three editorial ones.
 
-> **Amended 2026-11-30, in the same thread, after `2fb3b43b`.** This review was first recorded as a fail
-> on B1, against note 105 R8 brief 5 and notes 109 and 111. Decision 2026-11-30 "Theory holds
-> mathematics; workflow rules live in docs/workflow.md" (`2fb3b43b`, committed before this review was
-> recorded) makes those notes historical and states the rule in force, `docs/workflow.md` Q3: "When a
-> decision cannot be settled and the status quo blocks the build, the organiser places an undominated
-> feasible interim and records it in `decisions.md`, with its cost." The interim meets it. The undo
-> decision is held at A2's exit. The status quo blocks the build, since `durations.py` refuses every
-> item under it. U3 is undominated and feasible under both readings, and the entry records its cost.
-> B1 is withdrawn below, and its first text stays in this file's first commit. What remains of it is a
-> citation (E4).
+- **B1.** 4e's "What runs" says the interim U3 "rests on note 44 item 4 for U0's exclusion and on the
+  domination argument above, not on note 109". The domination argument shows that U3 is undominated
+  and feasible. That is a bound on a placement. It does not license placing an option without a
+  source, at a draft stopped at A2's exit, in place of an excluded status quo. The adopted texts give
+  one act there: the status quo runs, excluded (note 105 R8 brief 5; `research-asks.md` A5's banner,
+  A8 item 5). The texts that would license a placement are in review: note 109 §2 item 5, for a status
+  quo another decision removes, and note 111 case 3, for a leaf over all readings that is a tied class.
+  Neither case is shown here. Under R1 the class ties, so case 3 would apply. Under R2 the leaf is not
+  derived. This changes what the game does.
 
 **Review 21 B1 is resolved:** 4d records R1 and R2, the draft stops at A2's exit by `ask.py stop`, and
 68 §4's two halves are both read as resting on the centring. **Review 22 B1 is resolved in the note's
 text:** rule 3 leaves the undo count to the undo decision, and 4e names what runs and says it is not
 derived. Its second "For a pass" route asked for exactly this, a lawful landing "or … stated as not
-derived". The landing is lawful under `docs/workflow.md` Q3 (The interim, checked).
+derived". B1 here is whether that landing is lawful at all.
 
 ## The interim, checked
 
@@ -83,18 +80,65 @@ One mismatch, editorial: E3.
   comes first in either reading. It is stated as placed without a source, with a cost. That is 109 §2
   item 5's bound and 111 "What runs"' bound, and the decision also places only options that 110 §3
   separates for F1, Done after an act and the finite budget.
-- **The route.** Notes 109 and 111 give no route for a draft held at A2's exit, so on them alone the
-  placement would not be shown (B1 as first recorded). `docs/workflow.md` Q3, in force since `2fb3b43b`,
-  is the route, and the interim meets it.
+- **The route is not shown.** B1.
 
 ## Blocking findings
 
-### ~~B1. The interim's route to replacing the status quo is not in the governing texts~~ (withdrawn)
+### B1. The interim's route to replacing the status quo is not in the governing texts
 
-Withdrawn under `docs/workflow.md` Q3 (banner above). The original text, which argued from note 105 R8
-brief 5 and notes 109 and 111, is in this file's first commit (`be215edc`).
+**Where.** 4e, *What runs*: "The decision 2026-11-30 … puts U3 in its place in lessons and tests", "U3
+is feasible. No option dominates it", "Which member of the unranked class runs is not derived", "It
+rests on note 44 item 4 for U0's exclusion and on the domination argument above, not on note 109, which
+researches such placements and is in review". The status line, 4d ("What runs meanwhile is 4e's
+interim"), rule 7 and the paragraph after §5. The same reasons are in the decision entry: "An excluded
+status quo cannot run without breaking that sourced constraint … So a feasible option runs in its
+place."
 
-## Editorial findings (follow-ups under V2)
+**The defect.**
+- **What the adopted texts say runs.** Note 105 R8 brief 5: "Meanwhile the status quo runs, dominated
+  or excluded, until note 111 lands a replacement or note 109 settles one, and that note says so."
+  `research-asks.md` repeats it at A5's banner and A8 item 5. Note 105 §3 item 2: among undominated
+  acts, "choosing one is a convention, which the project takes only from a source". None of them gives
+  an act that replaces an excluded status quo with an unsourced member.
+- **The decision's "So" is a premise those texts do not hold.** Note 44 item 4 makes U0 excluded. It
+  does not make U0 unable to run: the session ran it until `d882a4af`. Note 109 §2 items 2 and 4 hold
+  both facts together: "Keeping an excluded S breaks a sourced constraint", and "While no setting is
+  landed, S runs." The step from "excluded" to "a feasible option runs in its place" is the question
+  note 109 researches.
+- **Where a placement would be licensed, neither case is shown.**
+  - Note 109 §2 item 5 and 111 "What runs" license an unsourced, undominated placement "When another
+    decision's landing removes S from the landing places (S can no longer run)". No other decision
+    removed U0. The durations decision refuses to price it, and the interim decision's only content is
+    the held decision's own setting.
+  - Note 111 case 3 lands one member of a tied class where "the leaf over all readings is a candidate
+    X (… one member of a tied candidate class, stated as one of it)". 110 4d stops at A2's exit on two
+    readings. Under R1 the accepted-cap options and U3 tie, and case 3 would land U3. Under R2 the
+    constant terms are "not derived". If an accepted-cap option is ahead there, the leaf differs between
+    readings and case 3 does not apply. Review 4 of note 112 (B3) finds a term in M's favour: a slip
+    recovered on 12 test items.
+- **So** the lawfulness of the interim's undo setting turns on the same term the note holds at A2's
+  exit, and on two notes in review. The note says the interim rests on neither and on its own derivation,
+  but that derivation is the bound, not the route. By CLAUDE.md rule 2, a question the texts leave open
+  is research, not a placement by design.
+- The other three interim settings (F1, Done after an act, a finite budget) are each the one finite
+  option that 110 §3 derives, so case 2, not case 3, would land them. But 110 has not passed review, and
+  they come before it by the same route. That is lighter, and the For a pass covers it.
+
+**Live instance.** Yes. The game offers no undo in lessons and tests, enforces the budget at commit,
+and re-enables Done only after an act, under this route (`session.ts` `UNDO_CAP`, `closed`,
+`doneOffered`). `durations.py` prices items from those published caps.
+
+**For a pass.** Do one of these, and make 4e, the status line, rule 7 and the decision entry agree:
+- Derive the route from adopted text. For example, show that the R2 constant terms do not put any
+  accepted-cap option ahead of U3, so the leaf is U3 under both readings, and state which adopted text
+  lands a leaf at A2's exit. Or
+- Rest the interim on note 109 §2 item 5 and note 111 by name, as an instance they cover or must
+  cover. Add it to 109 §1 as a stored instance, so that their review rules on it, and say the interim
+  holds only as far as they are adopted. Or
+- Restore the status quo, as the adopted texts say, with the excluded row named, until 109 or 111 lands
+  a replacement.
+
+## Editorial findings
 
 - **E1. Two sentences of 4d leave out the test leg's bias.**
   - "At laws where the gains are equal …, U3's regret is zero, and M's is a shortfall in bias only."
@@ -112,13 +156,8 @@ brief 5 and notes 109 and 111, is in this file's first commit (`be215edc`).
 - **E3. `session.ts` still rests the interim on note 109.** The `UNDO_CAP` comment reads "a finite
   member of 110 4d's tied class runs in its place (note 109 §2 items 1, 2 and 5)". The decision entry
   (amended in `2350961c`) and 4e say the interim does not rest on note 109. Change the code's citation
-  to match E4. (The durations docstring's stale "priced at budget + 1 while theory
+  to match whatever B1's fix lands. (The durations docstring's stale "priced at budget + 1 while theory
   110 §4a leaves open" is already handed on in 4e.)
-- **E4. 4e and the decision entry should cite the rule the interim rests on.** 4e says it "rests on note
-  44 item 4 for U0's exclusion and on the domination argument above, not on note 109". The entry says
-  "a feasible option runs in its place". Domination is the bound. The route is `docs/workflow.md` Q3,
-  since a held decision whose status quo blocks the build gets an undominated feasible interim with its
-  cost. Cite it in both, and in the `UNDO_CAP` comment (E3).
 
 ## Earlier rounds' findings
 
@@ -131,7 +170,7 @@ brief 5 and notes 109 and 111, is in this file's first commit (`be215edc`).
 | Review 21 E4 (durations quote in its row) | Resolved. |
 | Review 21 E5 (lesson leg) | Resolved: 4d states M's lesson leg (167 items). |
 | Review 21 E6, review 22 E3 (citation items; 68 §4 on adoption) | Resolved: side items in their own commits; Governs names 68 §4 item 1; 4e hands the strike to the adopting commit. |
-| Review 22 B1 (rule 3 lands part of the undo decision) | Resolved: the count is left to the undo decision, and with no undo it is the kept commits. The interim meets `docs/workflow.md` Q3 (E4 on the citation). |
+| Review 22 B1 (rule 3 lands part of the undo decision) | Resolved in the note's text: the count is left to the undo decision, and with no undo it is the kept commits. The interim's route is B1 here. |
 | Review 22 E1 (4a's stale sentences) | Resolved: "4d excludes U0, U1, U2 and U8"; the accepted-cap options named. |
 | Review 22 E2 (`undo-guide` per-item bound) | Resolved: U8 added. |
 | Reviews 21 and 22, handed on (durations docstring, `session.ts`) | `session.ts` changed with the interim (E3 on its comment); the durations docstring is still stale (handed on in 4e). |

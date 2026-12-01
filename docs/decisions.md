@@ -478,15 +478,11 @@ build rules; details in
   procedures and decisions are binding. Find what governs a piece of work
   and follow it exactly, never substituting a shortcut, a familiar
   convention or an invention.
-- ~~**When nothing settles a question, or the governing text is unclear,
+- **When nothing settles a question, or the governing text is unclear,
   treat it as a research question** and work toward an objective answer by
   default, rather than asking Anthony to rule on it (Anthony, 2026-11-25:
   "treating it as a research question, trying to find an objective answer
-  is what should be done by default").~~ Narrowed by decision 2026-11-30
-  "Theory holds mathematics; workflow rules live in docs/workflow.md": a
-  mathematical question is still researched (workflow.md Q1); a process or
-  design question is the organiser's to decide from evidence (Q2). Anthony
-  is still not asked to rule on either.
+  is what should be done by default").
 - **Done means the governing procedure produced the work** and the work has
   been checked against the governing documents, not only that its own
   checks pass.
@@ -3087,8 +3083,6 @@ objective has a source.
 
 ## 2026-11-30. A question a well-defined question can settle goes to the researchers
 
-> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
-
 **Who:** Anthony (project chat, 2026-11-30 00:35 UTC)
 
 **What.** A decision or an ambiguity that a well-defined question can clear up is sent to the outside researchers as an open-problem note, built by [`research-asks.md`](research-asks.md) A1–A9 with `procedure/ask.py`. It is not put to Anthony, and it is not settled by improvisation or by a familiar convention. Claude's part is to orchestrate: decompose the question into the decisions it rests on, settle the inputs that are measurements, derive what can be derived (A4), send the rest as asks, apply each answer by its outcome table, and send follow-up questions until the decision is taken. A question that spans many decisions is run as a program with an index note, as [note 92](theory/92-coordination-research-program-resolution.md) does for how content work is coordinated. CLAUDE.md rule 2 and "How to settle an open question" carry this rule.
@@ -3110,8 +3104,6 @@ objective has a source.
 **Licenses:** `procedure/pipeline.py`, `procedure/verify.py`, `procedure/resume.py`, `procedure/tests/test_pipeline.py`
 
 ## 2026-11-30. Reviews run until clean (note 92 C1, status quo kept)
-
-> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
 
 **Who:** Claude, by derivation at the measured operating point (note 92 §4.2)
 
@@ -3181,8 +3173,6 @@ objective has a source.
 
 ## 2026-11-30. Recurring defect kinds stay with review; no new automated guard on the remaining work (note 94 §2, note 92 C3)
 
-> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
-
 **Who:** Claude, by derivation (note 94 §2, review 3 passed); approved by Anthony, 2026-11-30 03:18 UTC
 
 **What.** Note 92's decision C3 (construction against inspection) is applied per kind of defect. A construction that removes a kind is built when its build cost plus its per-use cost over the remaining uses is at most the kind's expected defect cost on the remaining work, c_k × E[F_k], at both ends of the rate's 95% interval, and not built when the reverse holds at both ends. On the current record no new automated guard is built: the function-decidable parts of choice-untraced and step-omitted need 21 or more content artefacts to pay, against 10 remaining stages; domain-range's construction (grade 4 certification) is already in flight; the other decidable kinds lack a per-use cost or a sourced comparison. Judgment-only kinds stay with review. The comparison reopens when a kind recurs, when a cheaper construction is shown, or when subjects are added.
@@ -3202,8 +3192,6 @@ objective has a source.
 **Governs:** docs/decisions.md#2026-11-26. A second currency for interactions besides learning, gated by knowledge held (its set-level standard); game/src/core/coin-schedule.ts; the ask draft `puzzle-set-standard` (withdrawn by note 105 §7 on 2026-11-30; kept in history at commit 02ff2f3d, `docs/ask-drafts/puzzle-set-standard.json`)
 
 ## 2026-11-30. Two independent reviewers read each review round of a theory note (note 96, note 92 C2)
-
-> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
 
 **Who:** Claude, by derivation (note 96, review 4 passed); adopted by Anthony on the decision card, 2026-11-30 03:19 UTC
 
@@ -3674,8 +3662,6 @@ Residual (W9): two entries with the same heading appended on both sides are both
 
 ## 2026-11-30. Durations price budget + 1 kept test commits and no failed Done after a refusal (theory 110 round 4)
 
-> **Superseded** by [decisions.md, "2026-11-30. Durations price a scored item at its budget (session rule S2)"](decisions.md#2026-11-30-durations-price-a-scored-item-at-its-budget-session-rule-s2) (2026-11-30). The text below no longer applies; follow the pointer.
-
 **Who:** Claude (builder of durations), on the session owner's report of theory 110 round 4
 
 **What.** procedure/durations.py prices a scored item at budget + 1 kept commits while theory 110 §4a leaves the cap's form open between F1 (no commit at kept = budget) and F2 (the first commit past budget is kept, logged and ends the item). A practice item's failed Done line is priced at the start and after each accepted commit or undo, never after a refused commit, per 110 rule 6 (cap.done_after_act). The entry 'Durations price a scored item's repeated wrong commits exactly' is amended: 110 3b, the rule it waited on, was dropped.
@@ -3736,15 +3722,13 @@ Residual (W9): two entries with the same heading appended on both sides are both
 
 ## 2026-11-30. Interim item bounds while note 110 is open
 
-> **Superseded** by [decisions.md, "2026-11-30. No undo in any mode; budget at commit; Done after an act"](decisions.md#2026-11-30-no-undo-in-any-mode-budget-at-commit-done-after-an-act) (2026-11-30). The text below no longer applies; follow the pointer.
-
 **Who:** Claude (research; the coordinator asked for a lawful interim)
 
 **What.** Until note 110 is adopted, the session runs these interim bounds. Each places a feasible option, which no other option dominates, where the status quo is infinite. None of them decides 110's question.
 - **No undo in any mode** (`UNDO_CAP`: lesson 0, guide 0, test 0; published as `cap.undo`).
   - The guide's 0 is 110 rule 7 (4d, separated).
   - In lessons and tests it is U3, one member of 110 4d's unranked class, placed without a source.
-  - Its cost: each accepted-cap option attains at most one node over it, at a law where encoding needs an undo in the practice record, a method that only a switch reaches, or a kept record that is incomplete or reordered (note 112 §3). In a test, on the 12 items where a shorter method fits, U3 cannot recover a slip (110 4d, "The test leg").
+  - Its cost: each accepted-cap option attains at most one node over it, at a law where encoding needs either an undo in the practice record or a method that only a switch reaches (note 112 §3). In a test, on the 12 items where a shorter method fits, U3 cannot recover a slip (110 4d, "The test leg").
 - **The budget at commit** (110 rule 3, F1). Once the accepted commits reach `budget`, no commit is offered. A commit made through a typed entry there is refused with its reason, and nothing is logged (`cap.kept_at_commit`). With no undo, accepted equals kept, so the count needs no choice among 110's readings of the budget.
 - **Done after an act** (110 rule 6; `cap.done_after_act`). A passing submission ends the item in every mode.
 - **A finite budget** (110 rule 4). The game's stub and fallback items declare budget 1.
@@ -3770,6 +3754,8 @@ This entry does not decide which member of the class runs. 110's restart takes U
 
 ## 2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md
 
+> **Superseded** by [decisions.md, "2026-12-01. Revert the Nov 30 framing changes; note 15 §7 stays in procedure/P.md"](decisions.md#2026-12-01-revert-the-nov-30-framing-changes-note-15-7-stays-in-procedurepmd) (2026-12-01). The text below no longer applies; follow the pointer.
+
 **Who:** The coordinator as organiser (Anthony, 2026-11-30 22:33 UTC: "You're the organizer"), on Anthony's statement of what docs/theory is for; carried out by Claude (thread "Move rules out of theory notes")
 
 **What.** The project's rules are moved out of the theory notes into the places where they are enforced.
@@ -3790,11 +3776,13 @@ Residual (W8): whether a new note is mathematics, and whether a finding has a li
 
 **Governs:** docs/theory/ (what it holds); docs/workflow.md; CLAUDE.md rules 2, 3, 11, 14 and "How to settle an open question"; theory review; procedure/note.py
 
-**Supersedes:** `docs/decisions.md#2026-11-30. Reviews run until clean (note 92 C1, status quo kept)`, `docs/decisions.md#2026-11-30. Two independent reviewers read each review round of a theory note (note 96, note 92 C2)`, `docs/decisions.md#2026-11-30. A question a well-defined question can settle goes to the researchers`, `docs/decisions.md#2026-11-30. Recurring defect kinds stay with review; no new automated guard on the remaining work (note 94 §2, note 92 C3)`, `docs/workflow-correction.md`, `docs/theory/56-correct-by-construction-resolution.md`, `docs/theory/66-tools-as-the-only-write-path-resolution.md`, `docs/theory/87-workflow-overregulation-audit-resolution.md`, `docs/theory/92-coordination-research-program-resolution.md`, `docs/theory/93-long-stage-runs-resolution.md`, `docs/theory/94-fixes-and-construction-resolution.md`, `docs/theory/96-review-detection-resolution.md`, `docs/theory/97-reviewer-focus-resolution.md`, `docs/theory/103-rounds-per-note-resolution.md`, `docs/theory/105-usable-answers-resolution.md`, `docs/theory/107-review-overhead-and-materiality-resolution.md`, `docs/theory/108-cap-and-decisions-split-resolution.md`, `docs/theory/109-held-status-quo-resolution.md`, `docs/theory/111-a4-comparison-exits-resolution.md`, `docs/theory/113-findings-with-no-live-instance-resolution.md`
+**Supersedes (void: this entry was reverted on 2026-12-01 and the banners it wrote were removed):** `docs/decisions.md#2026-11-30. Reviews run until clean (note 92 C1, status quo kept)`, `docs/decisions.md#2026-11-30. Two independent reviewers read each review round of a theory note (note 96, note 92 C2)`, `docs/decisions.md#2026-11-30. A question a well-defined question can settle goes to the researchers`, `docs/decisions.md#2026-11-30. Recurring defect kinds stay with review; no new automated guard on the remaining work (note 94 §2, note 92 C3)`, `docs/workflow-correction.md`, `docs/theory/56-correct-by-construction-resolution.md`, `docs/theory/66-tools-as-the-only-write-path-resolution.md`, `docs/theory/87-workflow-overregulation-audit-resolution.md`, `docs/theory/92-coordination-research-program-resolution.md`, `docs/theory/93-long-stage-runs-resolution.md`, `docs/theory/94-fixes-and-construction-resolution.md`, `docs/theory/96-review-detection-resolution.md`, `docs/theory/97-reviewer-focus-resolution.md`, `docs/theory/103-rounds-per-note-resolution.md`, `docs/theory/105-usable-answers-resolution.md`, `docs/theory/107-review-overhead-and-materiality-resolution.md`, `docs/theory/108-cap-and-decisions-split-resolution.md`, `docs/theory/109-held-status-quo-resolution.md`, `docs/theory/111-a4-comparison-exits-resolution.md`, `docs/theory/113-findings-with-no-live-instance-resolution.md`
 
 **Licenses:** `procedure/note.py`
 
 ## 2026-11-30. Note 15 §7 moves to procedure/P.md
+
+> **Superseded** by [decisions.md, "2026-12-01. Revert the Nov 30 framing changes; note 15 §7 stays in procedure/P.md"](decisions.md#2026-12-01-revert-the-nov-30-framing-changes-note-15-7-stays-in-procedurepmd) (2026-12-01). The text below no longer applies; follow the pointer.
 
 **Who:** Claude, carrying out step 6 of decision 2026-11-30 "Theory holds mathematics; workflow rules live in docs/workflow.md" (the organiser's plan)
 
@@ -3805,6 +3793,8 @@ Residual (W8): whether a new note is mathematics, and whether a finding has a li
 **Governs:** procedure/P.md; docs/theory/15-skill-structure-formulation.md §7; CLAUDE.md rule 4 and the governing table
 
 ## 2026-11-30. No undo in any mode; budget at commit; Done after an act
+
+> **Superseded** by [decisions.md, "2026-12-01. Revert the Nov 30 framing changes; note 15 §7 stays in procedure/P.md"](decisions.md#2026-12-01-revert-the-nov-30-framing-changes-note-15-7-stays-in-procedurepmd) (2026-12-01). The text below no longer applies; follow the pointer.
 
 **Who:** The coordinator as organiser (docs/workflow.md Q2); carried out by Claude (thread 'Build the item compiler and gates stages')
 
@@ -3830,11 +3820,13 @@ S2, S3, S4 and S5 are note 110 §3's derived rules. The guided walk's S1 is note
 
 **Governs:** interfaces/src/engine/session.ts; interfaces/scripts/compile_items.ts (cap); procedure/durations.py; notes 110 and 112
 
-**Supersedes:** `docs/decisions.md#2026-11-30. Interim item bounds while note 110 is open`
+**Supersedes (void: this entry was reverted on 2026-12-01 and the banners it wrote were removed):** `docs/decisions.md#2026-11-30. Interim item bounds while note 110 is open`
 
 **Licenses:** `interfaces/src/engine/session.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/src/engine/compile.test.ts`
 
 ## 2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code
+
+> **Superseded** by [decisions.md, "2026-12-01. Revert the Nov 30 framing changes; note 15 §7 stays in procedure/P.md"](decisions.md#2026-12-01-revert-the-nov-30-framing-changes-note-15-7-stays-in-procedurepmd) (2026-12-01). The text below no longer applies; follow the pointer.
 
 **Who:** Claude, carrying out step 6 of decision 2026-11-30 "Theory holds mathematics; workflow rules live in docs/workflow.md" (the organiser's plan)
 
@@ -3858,9 +3850,11 @@ These notes are not reviewed or extended. A change to one of these rules is made
 
 **Governs:** docs/theory notes 39, 40, 50 to 52, 54, 55, 57 to 65, 67, 69 to 74, 83, 86 and 91
 
-**Supersedes:** `docs/theory/39-sampling-the-domain-resolution.md`, `docs/theory/40-worked-solution-rules-review.md`, `docs/theory/50-sampling-from-historical-papers-resolution.md`, `docs/theory/51-indirect-proofs-in-traces-resolution.md`, `docs/theory/52-supposing-a-position-resolution.md`, `docs/theory/54-choices-at-inference-sites-resolution.md`, `docs/theory/55-granted-results-and-obligations-resolution.md`, `docs/theory/57-rivals-at-inference-sites-resolution.md`, `docs/theory/58-goal-of-the-last-step-resolution.md`, `docs/theory/59-degenerate-figures-resolution.md`, `docs/theory/60-degenerate-figures-names-resolution.md`, `docs/theory/61-reading-and-proving-coincidences-resolution.md`, `docs/theory/62-which-relations-snap-resolution.md`, `docs/theory/63-measuring-three-points-on-a-line-resolution.md`, `docs/theory/64-one-measure-for-every-reading-resolution.md`, `docs/theory/65-the-items-readings-and-the-snaps-move-resolution.md`, `docs/theory/67-dag-and-durations-stages-resolution.md`, `docs/theory/69-compiled-offers-and-wrong-acts-resolution.md`, `docs/theory/70-items-figure-closed-snaps-and-stop-grids-resolution.md`, `docs/theory/71-a-figures-inside-resolution.md`, `docs/theory/72-stated-method-gates-resolution.md`, `docs/theory/73-readings-through-known-lines-resolution.md`, `docs/theory/74-one-relation-one-reading-resolution.md`, `docs/theory/83-declared-relations-and-one-angle-stop-resolution.md`, `docs/theory/86-menu-exclusions-judged-rendered-resolution.md`, `docs/theory/91-free-commits-carry-no-evidence-resolution.md`
+**Supersedes (void: this entry was reverted on 2026-12-01 and the banners it wrote were removed):** `docs/theory/39-sampling-the-domain-resolution.md`, `docs/theory/40-worked-solution-rules-review.md`, `docs/theory/50-sampling-from-historical-papers-resolution.md`, `docs/theory/51-indirect-proofs-in-traces-resolution.md`, `docs/theory/52-supposing-a-position-resolution.md`, `docs/theory/54-choices-at-inference-sites-resolution.md`, `docs/theory/55-granted-results-and-obligations-resolution.md`, `docs/theory/57-rivals-at-inference-sites-resolution.md`, `docs/theory/58-goal-of-the-last-step-resolution.md`, `docs/theory/59-degenerate-figures-resolution.md`, `docs/theory/60-degenerate-figures-names-resolution.md`, `docs/theory/61-reading-and-proving-coincidences-resolution.md`, `docs/theory/62-which-relations-snap-resolution.md`, `docs/theory/63-measuring-three-points-on-a-line-resolution.md`, `docs/theory/64-one-measure-for-every-reading-resolution.md`, `docs/theory/65-the-items-readings-and-the-snaps-move-resolution.md`, `docs/theory/67-dag-and-durations-stages-resolution.md`, `docs/theory/69-compiled-offers-and-wrong-acts-resolution.md`, `docs/theory/70-items-figure-closed-snaps-and-stop-grids-resolution.md`, `docs/theory/71-a-figures-inside-resolution.md`, `docs/theory/72-stated-method-gates-resolution.md`, `docs/theory/73-readings-through-known-lines-resolution.md`, `docs/theory/74-one-relation-one-reading-resolution.md`, `docs/theory/83-declared-relations-and-one-angle-stop-resolution.md`, `docs/theory/86-menu-exclusions-judged-rendered-resolution.md`, `docs/theory/91-free-commits-carry-no-evidence-resolution.md`
 
 ## 2026-11-30. Durations price a scored item at its budget (session rule S2)
+
+> **Superseded** by [decisions.md, "2026-12-01. Revert the Nov 30 framing changes; note 15 §7 stays in procedure/P.md"](decisions.md#2026-12-01-revert-the-nov-30-framing-changes-note-15-7-stays-in-procedurepmd) (2026-12-01). The text below no longer applies; follow the pointer.
 
 **Who:** Claude (durations builder)
 
@@ -3868,7 +3862,7 @@ These notes are not reviewed or extended. A change to one of these rules is made
 
 **Why.** S2 is final and in code (25679c02): accepted counts commits at commit time and offers() is empty once it reaches budget, so no commit is made past the budget. budget + 1 priced a commit the session never offers, which inflated tau and H.
 
-**Supersedes:** `docs/decisions.md#2026-11-30. Durations price budget + 1 kept test commits and no failed Done after a refusal (theory 110 round 4)`
+**Supersedes (void: this entry was reverted on 2026-12-01 and the banners it wrote were removed):** `docs/decisions.md#2026-11-30. Durations price budget + 1 kept test commits and no failed Done after a refusal (theory 110 round 4)`
 
 **Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`
 
@@ -3887,3 +3881,73 @@ These notes are not reviewed or extended. A change to one of these rules is made
 **Governs:** content/euclid-book1/procedure/productions.py stated_bounds, side_ratio, box_check
 
 **Licenses:** `content/euclid-book1/procedure/productions.py`
+
+## 2026-12-01. Revert the Nov 30 framing changes; note 15 §7 stays in procedure/P.md
+
+**Who:** The coordinator as organiser, on Anthony's approval of the audit of the Nov 30 changes (2026-12-01 02:53 UTC: "Go ahead."); carried out by Claude (thread 'Audit today's changes against the understanding')
+
+**What.** Nine commits of 2026-11-30, made between 22:39 and 22:50 UTC from a misreading of what `docs/theory/` and research are for, are reverted. One of them (the move of note 15 §7) is kept, with a new reason.
+
+Reverted, file for file (an inverse patch of each commit, decisions.md excepted):
+- `2fb3b43b` "Theory holds mathematics; workflow rules move to docs/workflow.md": `docs/workflow.md` (Q1 to Q3, V1 to V4 and the rest) is removed; CLAUDE.md rules 2, 3 and 14 and "How to settle an open question" return; the process notes lose their "historical" banners; the measurements return to `docs/theory/92-measurements/` and `105-measurements/`; `procedure/note.py`'s skeleton returns.
+- `b0689874` and `1f54519c`, the two rewrites of CLAUDE.md rule 2 (rule 2 is restated separately, decision 2026-12-01 "Rule 2 restated from UNDERSTANDING.md §2 and §3").
+- `e2ca6b68`, the ask send gate's "only findings that break the ask block": two readers who both report nothing again (note 105 R8).
+- `4a6f3ff7`: reviews 24 of note 110 and 4 of note 112 return to the verdicts their readers recorded (both fail).
+- `25679c02` "No undo in any mode ... final": the interim entry "Interim item bounds while note 110 is open" is in force again, note 110 and note 112 stay open, and `session.ts`, `compile_items.ts`, `compile.test.ts` and `docs/tools/item-compiler-and-gates.md` return to the interim's text (behaviour was unchanged by the reverted commit).
+- `be151c64`: `durations.py` prices a test at budget + 1 again, with its tests. Pricing at the budget is right only if the session's refusal past the budget (the interim's F1) is the rule that runs; that is the durations builder's to re-land with the interim as its cause.
+- `63fc5ec0`: the 26 notes classed R lose their "historical" banners.
+- `54824572` is reverted and redone at once, so its content stands: note 15 §7 is in `procedure/P.md`, verbatim (§7.1 to §7.18, 1,725 lines, equal to note 15 §7 at `54824572^` once links are rebased; every relative link resolves), note 15 keeps a pointer heading for each subsection, and CLAUDE.md, `procedure/README.md` and the theory index point to P.md. P.md's header cites this entry.
+
+decisions.md stays append-only. The reverted entries stay as records, each bannered here. The banners they wrote on older entries are removed, and their **Supersedes:** lines are marked void, so the older entries are live again: "A question a well-defined question can settle goes to the researchers", "Reviews run until clean (note 92 C1, status quo kept)", "Two independent reviewers read each review round of a theory note (note 96, note 92 C2)", "Recurring defect kinds stay with review; ...", "Interim item bounds while note 110 is open" (with its cost line as it was) and "Durations price budget + 1 kept test commits and no failed Done after a refusal (theory 110 round 4)". The 2026-11-25 clause "treat it as a research question" is unstruck.
+
+Not redone here: moving the workflow rules out of theory notes into one rules file. `UNDERSTANDING.md` §7 calls it "right in substance but needs re-checking"; it will be redone from §3 and §6, not from the Q1 to Q3 split.
+
+**Why.** `UNDERSTANDING.md` (Anthony's confirmed statement, 2026-12-01) and the audit of these commits (`/mnt/project-files/audits/2026-11-30-changes-vs-understanding.md`, read-only, approved by Anthony 2026-12-01 02:53 UTC: "Go ahead."):
+- Q2 ("process and design questions are the organiser's to decide from evidence") and the narrowing of the 2026-11-25 clause contradict line 11 (the objective standard applies to "process design itself") and line 12 ("Unsettled questions are research questions by default").
+- Making note 92 historical contradicts line 42: "How to coordinate the AI work is itself a research program for the external researchers."
+- The "decision hinges" rule 2 and the ask gate's "unable to settle its decision" are what line 20 rejects: "The point is 'making things absolutely perfect when it's not clear what perfection looks like yet,' not getting unstuck."
+- The final undo entry's reason, that undo "is not a well-defined mathematical problem ... the organiser decides", contradicts lines 11 and 12; the interim before it, with note 110 open, does not.
+- The R notes' banners retired research results without moving any rule; the commit's reason was the "theory as overhead to cut" framing that line 48 names.
+- The note 15 §7 move is what line 23 asks for: "It was never a rulebook. Operating rules don't belong in notes."
+
+**Governs:** CLAUDE.md rules 2, 3, 11, 14; docs/research-asks.md A8; procedure/P.md; interfaces/src/engine/session.ts; procedure/durations.py; procedure/note.py; the theory notes' banners
+
+**Supersedes:** `docs/decisions.md#2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md`, `docs/decisions.md#2026-11-30. Note 15 §7 moves to procedure/P.md`, `docs/decisions.md#2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code`, `docs/decisions.md#2026-11-30. No undo in any mode; budget at commit; Done after an act`, `docs/decisions.md#2026-11-30. Durations price a scored item at its budget (session rule S2)`
+
+**Licenses:** `procedure/note.py`, `procedure/durations.py`, `procedure/tests/test_dag.py`, `procedure/tests/test_durations.py`, `interfaces/src/engine/session.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-12-01. Rule 2 restated from UNDERSTANDING.md §2 and §3
+
+**Who:** The coordinator as organiser, on Anthony's approval of the audit of the Nov 30 changes (2026-12-01 02:53 UTC: "Go ahead."); carried out by Claude (thread 'Audit today's changes against the understanding')
+
+**What.** CLAUDE.md rule 2 is restated from `UNDERSTANDING.md` §2 and §3 in Anthony's own words: the standard is objective correctness reached through mathematics, everywhere, process design included; an unsettled question is a research question by default and is never put to Anthony; `docs/theory/` is the research programme Claude runs, where the theory any part of the project needs is developed and the outbox for asks and answers; Claude is always searching for the most ambitious well-defined questions whose answers would reduce ambiguity anywhere in the project, not only when stuck; the search is kept in `docs/research-candidates.md`; theory was never a rulebook; the finished mastery, credit-assignment and scheduling research is a result to build on. "How to settle an open question" steps 3 and 4 no longer say a note "gives a rule": a note works the question out, and a rule that follows is carried to where it is enforced.
+
+`docs/research-candidates.md` is kept as the start of that standing search. Its header no longer routes candidates through the reverted Q2 and V5, it says that candidates 2, 3, 4 and 7 build on the finished results and reopen none of them, and it gains entry 11 (note 92's programme).
+
+**Why.** `UNDERSTANDING.md` lines 9 to 12, 15 to 24 and 50, and Anthony's words they quote: 2026-11-23 ("There's an objectively correct way to set up a mastery learning system"; "the most ambitious/ideally resolvable conjecture that would most benefit the project"), 2026-11-25 ("I have no authority here"), 2026-11-30 22:32 ("It was never meant to establish rules at all. It was to organize the development of the mathematical theory needed for any aspect of the project"), 22:46 ("You are supposed to be actively and ALWAYS searching for ambitious research questions ... It's not for getting unstuck") and 22:50 ("we finished that research project"). Candidates 2 and 4 were checked against line 24: candidate 4 takes note 25 C7's joint inference as given and asks how to apply it through FSRS's one grade per unit, which the README calls a stand-in; candidate 2 takes note 41's optimality under the true model as given and asks for the loss when the game's outside FSRS weights are not that model. Neither reopens the finished research.
+
+**Governs:** CLAUDE.md rule 2 and 'How to settle an open question'; docs/research-candidates.md
+
+## 2026-12-01. Process notes: open coordination questions go to the outside researchers
+
+**Who:** The coordinator as organiser, on Anthony's approval of the audit of the Nov 30 changes (2026-12-01 02:53 UTC: "Go ahead."); carried out by Claude (thread 'Audit today's changes against the understanding')
+
+**What.** The in-house review series of the process notes that were stopped on 2026-11-30 (notes 109, 111 and 113 among them) are not restarted. The coordination questions they hold go to the outside researchers through [note 92](theory/92-coordination-research-program-resolution.md)'s programme, as asks built by A1 to A9; `docs/research-candidates.md` entry 11 points there. The rules these notes already gave, through the decisions that adopted them, stay in force until an answer lands. Notes 110 and 112 (undo, retries and the move cap) are game design, not process: they continue under the usual theory review, by their owner, from the failing reviews 24 and 4.
+
+**Why.** `UNDERSTANDING.md` line 42: "How to coordinate the AI work is itself a research program for the external researchers. My own patches alone can't settle it" (Anthony, 2026-11-30 00:33: "I simply do not trust that you actually know what to do ... asking you to keep correcting the process will, at best, respond to direct observed failures without ever settling on a design that we should actually believe in"; 00:35: "this is a program ... orchestrate the research"). Restarting the in-house rounds would be the correction-by-patch that he rejected; dropping the questions would contradict line 12. Line 11 keeps notes 110 and 112 under research: the shape of interface composition is held to the objective standard.
+
+**Governs:** the review series of the process notes (92 to 97, 103, 105, 107 to 109, 111, 113); note 92's programme; notes 110 and 112
+
+## 2026-12-01. Research asks: any place where optimal is unclear, and one unknown per comparison
+
+**Who:** The coordinator as organiser, on Anthony's approval of the audit of the Nov 30 changes (2026-12-01 02:53 UTC: "Go ahead."); carried out by Claude (thread 'Audit today's changes against the understanding')
+
+**What.** In `docs/research-asks.md`, CLAUDE.md rule 11 and `procedure/ask.py`:
+- **A1** starts from a place in the project where it is not yet clear what optimal is, whether the choice there is pending or already running (a provisional value, a stopgap, an interim, a heuristic, an unsourced parameter), and takes the one whose answer would most benefit the project. Its exit is "no place where the answer would land", not "no pending decision". The decision record (where it lands, components, options, status quo) is unchanged: it is what makes every answer usable.
+- **One unknown per unseparated comparison.** The 2026-11-30 hold of note 105 R4, which stopped any ask with more than one unseparated comparison at A5's exit until note 111 lands, is lifted. `ask.py` takes one unknown for each of A4's unseparated pairs, U1, U2, ... in A4's order, each checked as before (R3, R4, R5 (c), (d)), with its own cells and not-determined row in A6 and its own question in A7. The rest of R4 (generated cells; a quantity or one indicator per unknown) stands. `check_ask.py` already took several unknowns and is unchanged. `procedure/tests/test_ask.py` builds a two-comparison draft through A7, renders it and checks it.
+
+**Why.** Checked against `UNDERSTANDING.md` lines 17 and 20, as the audit approved by Anthony on 2026-12-01 asked. A1's input, "a decision the project must take and cannot take yet", and its exit made an ask a way to get unstuck. Line 20: "The point is 'making things absolutely perfect when it's not clear what perfection looks like yet,' not getting unstuck." The one-unknown hold sent no ask whose decision has two open comparisons, which narrows every ask to its smallest piece. Line 17: "The asks should be the most ambitious ones, not the most optimistic." The hold also waited on note 111, an in-house process note whose review series is not restarted (decision 2026-12-01 "Process notes: open coordination questions go to the outside researchers"), so it would never have lifted. A5's own first bullet, "One unknown per unseparated comparison", is the rule that note 105 R4 kept beside the hold.
+
+**Governs:** docs/research-asks.md A1, A4's banner, A5, A6; CLAUDE.md rule 11; procedure/ask.py
+
+**Licenses:** `procedure/ask.py`, `procedure/tests/test_ask.py`

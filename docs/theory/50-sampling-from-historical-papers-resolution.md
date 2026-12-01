@@ -1,7 +1,5 @@
 # Sampling a target whose instruments are historical papers
 
-> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
-
 2026-11-26. Procedure only: no subject content. Answers four questions
 that note 39 leaves open when the target is a classical text and its
 instruments are examination papers no longer set. Under the decision of

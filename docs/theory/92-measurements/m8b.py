@@ -34,7 +34,7 @@ Residual: the part is a judgment per finding (W9). A finding that names
 several faults is given the part of its main one. "Could have refused"
 means a function exists over the stored data, not that one is built.
 
-Usage: python3 docs/process-measurements/92/m8b.py [--repo PATH]
+Usage: python3 docs/theory/92-measurements/m8b.py [--repo PATH]
 """
 import argparse
 import csv

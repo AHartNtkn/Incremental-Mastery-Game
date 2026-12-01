@@ -31,7 +31,7 @@ record defects M1 attributes to another window are left out (they are not
 in the window's R) or counted in both captures; undetermined findings are
 left out.
 
-Usage: python3 docs/process-measurements/92/m9.py [--repo PATH] [--sets m7,m7b]
+Usage: python3 docs/theory/92-measurements/m9.py [--repo PATH] [--sets m7,m7b]
 """
 import argparse
 import sys

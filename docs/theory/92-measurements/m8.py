@@ -47,7 +47,7 @@ redrawn), shuffled with seed SEED + 1, for a fresh blind checker.
 Residual: grade 4 trace reviews 1 to 21 were committed together with their
 fix, so a round's time there runs from one review-and-fix commit to the next.
 
-Usage: python3 docs/process-measurements/92/m8.py [--repo PATH] [--m7-sample] [--m7-key] [--m7b-sample] [--m7b-key]
+Usage: python3 docs/theory/92-measurements/m8.py [--repo PATH] [--m7-sample] [--m7-key] [--m7b-sample] [--m7b-key]
 """
 import argparse
 import csv

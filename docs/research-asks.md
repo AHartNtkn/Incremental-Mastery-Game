@@ -3,7 +3,9 @@
 Binding (`decisions.md`, 2026-11-25 "Open problems meet the question
 standard", replaced 2026-11-26 by "Research asks are constructed, not
 checked"; amended 2026-11-30 by "Research asks meet note 105's usability
-rules (R1-R5, R7, R8)", from [note 105](theory/105-usable-answers-resolution.md)).
+rules (R1-R5, R7, R8)", from [note 105](theory/105-usable-answers-resolution.md);
+amended 2026-12-01 by "Research asks: any place where optimal is unclear,
+and one unknown per comparison").
 This is the one place the method lives, and `CLAUDE.md` routes
 every research ask here.
 
@@ -68,12 +70,25 @@ frozen, A8). Each step writes one section of the note. If a step cannot
 be completed, its exit says what to do. None of the exits is "write the
 question anyway".
 
-### A1. Start from a pending decision
+### A1. Start from a place where optimal is not yet clear
 
-**Input:** a decision the project must take and cannot take yet. Examples
-are a value marked provisional, a stopgap in `game/README.md`'s "choices
-made here", an open cell in `CLAUDE.md`'s task table, or a rule that a
-build needs and nothing supplies.
+> **Amended 2026-12-01** (decision 2026-12-01 "Research asks: any place where optimal is unclear, and one unknown per comparison"; `UNDERSTANDING.md` §3). Asks are not for
+> getting unstuck. Claude is always searching for "ambitious research
+> questions whose solutions would reduce ambiguity for any part of the
+> project. It's not for getting unstuck, its for making things absolutely
+> perfect when it's not clear what perfection looks like yet" (Anthony,
+> 2026-11-30 22:46 UTC). An ask should be "the most ambitious/ideally
+> resolvable conjecture that would most benefit the project" (Anthony,
+> 2026-11-23), not the most optimistic one.
+
+**Input:** a choice the project makes, or has to make, where it is not
+yet clear what the optimal choice is. It may be pending: an open cell in
+`CLAUDE.md`'s task table, or a rule that a build needs and nothing
+supplies. Or it may already be taken and running: a value marked
+provisional, a stopgap in `game/README.md`'s "choices made here", an
+interim, a heuristic or an unsourced parameter
+([`research-candidates.md`](research-candidates.md) lists such places).
+Among them, take the one whose answer would most benefit the project.
 
 **Output: the decision record.** It states:
 - what is decided;
@@ -90,8 +105,9 @@ build needs and nothing supplies.
 - the **status quo**, the option that runs now and keeps running if
   nothing is learned.
 
-**Exit:** with no pending decision there is no ask. A question that is
-merely interesting is not one.
+**Exit:** with no place in the project where the answer would land
+there is no ask. A question whose answer changes nothing in the project is
+not one.
 
 ### A2. Fix every input from a source
 
@@ -186,9 +202,8 @@ whether" needs that quotation and the reason it does not decide.
 
 > **Under revision (2026-11-30).** These exits, and A6's not-determined
 > row, are being rewritten by [note 111](theory/111-a4-comparison-exits-resolution.md)
-> (carrying note 105 R6). Until it is adopted they stand as written, except
-> that an ask has one unknown: more than one unseparated comparison stops
-> at A5's exit (note 105 R4).
+> (carrying note 105 R6). Until it is adopted they stand as written. Each
+> unseparated comparison goes on to A5 with its own unknown ({D}).
 
 This section is the note's "what is settled here". There are three exits:
 - **The objective is infinite, or ties, for every option at the operating
@@ -202,12 +217,13 @@ This section is the note's "what is settled here". There are three exits:
 
 ### A5. Name the unknowns and derive their cuts
 
-> **Amended 2026-11-30 (note 105 R4; note 111).** An ask has one unknown.
-> Where A4 leaves more than one unseparated comparison, `ask.py` takes A5's
-> exit on entering A5, from that count, and saves the draft; the note that
-> holds it records that it waits on note 111, and the status quo runs
-> meanwhile. The first bullet below holds as written, since at most one
-> comparison reaches A5. The "three unknowns" sentence is struck.
+> **Amended 2026-12-01** (decision 2026-12-01 "Research asks: any place where optimal is unclear, and one unknown per comparison"). The 2026-11-30 hold
+> that stopped an ask with more than one unseparated comparison at A5's
+> exit, waiting on note 111 (note 105 R4), is lifted: it kept the broader
+> asks from being sent. Each unseparated comparison gets its own unknown,
+> U1, U2, ... in A4's order, with its own cells, outcome rows and question.
+> The rest of note 105 R4 (generated cells, a quantity or one indicator per
+> unknown) stands, and the "three unknowns" sentence stays struck.
 
 **Output: the unknown table.**
 - **One unknown per unseparated comparison.** It is the single quantity
@@ -256,15 +272,15 @@ derivation. Go back to A2 for the missing input.
 > **Under revision (2026-11-30).** The not-determined row's mapping is
 > being rewritten by [note 111](theory/111-a4-comparison-exits-resolution.md);
 > until then it stands as written. The sentence on several unknowns is
-> struck (note 105 R4).
+> restored ({D}).
 
 **Output: the outcome table.** The unknown's range splits into three
 cells: the two A5 generates from its cut or its proposition, and **not
 determined**. The last cell covers a bound that straddles the cut and a
 partial answer. Each of the first two maps to one of the compared options,
 the one A4's comparison then selects. "Not determined" maps to the status
-quo and is labelled *no-decision*. ~~With several unknowns, the rows follow
-A5's order.~~
+quo and is labelled *no-decision*. With several unknowns, the rows follow
+A5's order, and each unknown has its own three cells.
 
 **Exit:** if A4's derivations make it likely that every answer lands in a
 no-decision row, do not send the ask.
@@ -288,12 +304,8 @@ researcher to choose.
 ### A8. Read, then commit, which sends it; then it is frozen
 
 **Read before sending** (note 105 R8). Before `send`, the rendered draft
-gets a review round by two independent readers, and it is sent only when
-neither reports a blocking finding ([`workflow.md`](workflow.md) V5): one
-that would make the sent ask unanswerable, misleading, or unable to settle
-the decision it is for. Every other finding is written as a note on the ask
-and does not stop it. A reader records `--verdict pass` when it has no
-blocking finding. `ask.py review --rendered <file>` records each
+gets a review round by two independent readers, as every theory note does,
+and it is sent only when both report nothing. `ask.py review --rendered <file>` records each
 reading against a hash of the rendered draft the reader was given (the
 output of `ask.py render`, quoted paragraphs included), and refuses it
 unless that text is what the draft renders now;
@@ -369,7 +381,7 @@ The old item numbers are kept because asks 48 and 49 cite them.
 
 | Property (old item) | Holds by | Why |
 |---|---|---|
-| The answer sets a decision (Q1) | A1, A6 | The ask starts from a pending decision, and every outcome is a row with an action |
+| The answer sets a decision (Q1) | A1, A6 | The ask starts from a choice whose result lands in the project, and every outcome is a row with an action |
 | Constraints with sources (Q2) | A2 | They are rows of the input table, found by a recorded search over the components the decision lands in |
 | No unfounded premise (Q3) | A2, A7 | An input without a source stops the construction, and a question can only cite inputs |
 | Terms defined (Q4) | A5, A7 | Every symbol in a question cites the input table or the unknown's definition, and each term the value turns on is quoted from its source (note 105 R3) |
@@ -386,7 +398,7 @@ The old item numbers are kept because asks 48 and 49 cite them.
 | Ranks at the operating point (Q15) | A3, A4 | The operating-point instance is required, and a tie or infinity there stops the ask |
 | Worst cases over what can happen (Q16) | A3 | Quantifiers range over reachable states of named instances only |
 | Beats the free guarantee (Q17) | A4, A5, A6 | The free guarantee is computed, cuts are set against it, and its row is labelled no-decision |
-| Every outcome mapped (Q18) | A5, A6 | There is one unknown, a quantity or one indicator, and it has a "not determined" cell (note 105 R4) |
+| Every outcome mapped (Q18) | A5, A6 | Each unknown is a quantity or one indicator, and each has a "not determined" cell (note 105 R4) |
 | Nothing conditional on a note in flight (Q19) | A2, A8 | An open input stops the construction, and a withdrawal maps unknowns, not hoped-for answers |
 | Not certified by its own author (Q20) | the whole order, A8 | The questions are derived from artefacts others can redo, and two readers read the draft before it is sent (note 105 R8) |
 | Every governing text accounted for | A1, A2 | Every unit of the task-table rows A1 names is cited by an input row or disposed of with a reason (note 105 R1) |

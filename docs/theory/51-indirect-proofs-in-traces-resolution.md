@@ -1,7 +1,5 @@
 # Indirect proofs in stored traces
 
-> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
-
 2026-11-26. Procedure only: no subject content. Settles how a worked
 solution that argues by contradiction is stored so that every step is
 checked (note 15 §7.16 rules 1, 2, 8, 12). Under the decision of

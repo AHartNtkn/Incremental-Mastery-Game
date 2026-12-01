@@ -130,10 +130,10 @@ for (const q of bank) {
     types: Object.fromEntries(rules.map((r) => [r, tr.types[r]])),
     budget: c.item.budget,
     goal_leaves: c.item.goalLeaves,
-    // what the session enforces (interfaces/src/engine/session.ts; decision 2026-11-30 "No undo in any
-    // mode; budget at commit; Done after an act"): no commit is offered once the accepted commits reach
-    // the budget (kept_at_commit, S2); Done is offered again only after an act (done_after_act, S3); no
-    // undo in any mode (undo, S1); in a lesson or guided walk the third refusal at one commit site ends the item
+    // what the session enforces (interfaces/src/engine/session.ts): no commit is offered once the
+    // accepted commits reach the budget (kept_at_commit, theory/110 rule 3); Done is offered again only
+    // after an act (done_after_act, rule 6); undos per mode (UNDO_CAP: rule 7, and an interim for lessons
+    // and tests, decision 2026-11-30 "Interim item bounds while note 110 is open"); in a lesson or guided walk the third refusal at one commit site ends the item
     // (theory/68 §5), so at most 2s + 1 commits are refused, s the commit sites of the longest route
     // every commit site the item can offer, over all its methods: a lesson can refuse at a site of one
     // method while it keeps commits of another (session review 1), so the bound counts them all

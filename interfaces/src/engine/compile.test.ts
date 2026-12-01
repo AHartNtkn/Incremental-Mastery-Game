@@ -169,7 +169,7 @@ describe("compiled items (note 56 §4)", () => {
     expect(after).toMatchObject({ right: true, unscored: false, inputs: [2, 4] });
   });
 
-  it("S1, S2, S3, S4, S5: no undo, no commit past the budget, Done again only after an act, a finite budget, no act offered and declined", () => {
+  it("bounds an item by its budget at commit, offers Done again only after an act, and offers no undo (theory/110 rules 3, 6, 7; interim)", () => {
     const short = { ...item, budget: 1 };
     const t = new Session(catalog, short, "test", () => 0);
     expect(t.canUndo()).toBe(false);

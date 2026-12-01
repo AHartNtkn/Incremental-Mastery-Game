@@ -62,8 +62,10 @@ export type CommitResult = { accepted: boolean; verdict: Verdict; explanation?: 
  *  site"). The session holds it, so it binds every item it runs. */
 export const REFUSED_PER_SITE = 2;
 
-/** S1: no undo in any mode (decision 2026-11-30 "No undo in any mode; budget at commit; Done after
- *  an act"; theory/110 4d for the guide). */
+/** Undos allowed in each mode. The guide's 0 is theory/110 rule 7 (U3, 4d). The lesson's and test's 0
+ *  is an interim placement, not a decision of 110's question (decision 2026-11-30 "Interim item bounds
+ *  while note 110 is open"): the status quo, free undo, is infinite (note 44 item 4), so a finite
+ *  member of 110 4d's tied class runs in its place (note 109 §2 items 1, 2 and 5). */
 export const UNDO_CAP: Record<Mode, number> = { lesson: 0, guide: 0, test: 0 };
 
 export class Session<S> {
@@ -77,17 +79,17 @@ export class Session<S> {
   private frameStack: number[] = [0];
   private lastOnset: number;
   readonly guide?: Guide;
-  /** Set once a test is submitted: a test has exactly one submission (S3). */
+  /** Set once a test is submitted: a test has exactly one submission (theory/110 3e). */
   submitted?: Verdict;
   /** Commits refused so far (lesson and guide modes). */
   refused = 0;
   /** Refusals so far at each commit site (theory/68 §5). */
   refusedAt = new Map<string, number>();
-  /** Commits accepted so far, kept or later undone: what the budget counts (S2). */
+  /** Commits accepted so far, kept or later undone: what the budget counts (theory/110 rule 3). */
   accepted = 0;
   /** Undos made so far (bounded by UNDO_CAP). */
   undos = 0;
-  /** Whether a kept commit or an undo was made since the last failed submission (S3). */
+  /** Whether a kept commit or an undo was made since the last failed submission (theory/110 rule 6). */
   private actSinceFail = true;
 
   constructor(
@@ -100,8 +102,8 @@ export class Session<S> {
   ) {
     // every lesson and guided session is bounded at each commit site (theory/68 §5; note 44 item 4):
     // an item that cannot name the site a move tries cannot be run there
-    // S4: an item's budget is finite (note 44 item 4)
-    if (!Number.isInteger(item.budget) || item.budget < 1) throw new Error(`${item.id}: the item's budget is ${item.budget}; it must be a whole number of commits (S4)`);
+    // an item's budget is finite (theory/110 rule 4; note 44 item 4)
+    if (!Number.isInteger(item.budget) || item.budget < 1) throw new Error(`${item.id}: the item's budget is ${item.budget}; it must be a whole number of commits (theory/110 rule 4)`);
     if (mode !== "test" && !item.site) throw new Error(`${item.id}: a ${mode} needs the item's commit site for each move (theory/68 §5)`);
     this.state = item.givens(seed);
     this.lastOnset = clock();
@@ -117,7 +119,7 @@ export class Session<S> {
     return this.history.length;
   }
 
-  /** Why no commit is offered, or undefined while one is (S2, S5: no act, a reason). */
+  /** Why no commit is offered, or undefined while one is (theory/110 rules 3 and 5; F1: no act, a reason). */
   get closed(): string | undefined {
     if (this.submitted) return this.mode === "test" ? "This test has been submitted." : "This item has ended.";
     if (this.guide?.done) return "The walk is done. Press Done.";
@@ -130,12 +132,12 @@ export class Session<S> {
     return this.catalog.visible(this.item.palette).flatMap((s) => s.offers(this.state));
   }
 
-  /** Whether an undo is offered (S1). */
+  /** Whether an undo is offered (UNDO_CAP; theory/110 rule 7). */
   canUndo(): boolean {
     return !this.submitted && this.history.length > 0 && this.undos < UNDO_CAP[this.mode];
   }
 
-  /** Whether Done is offered (S3): in a guide once the walk is done, in a lesson only
+  /** Whether Done is offered (theory/110 rule 6): in a guide once the walk is done, in a lesson only
    *  after a kept commit or an undo since the last failed submission, in a test until it is submitted. */
   doneOffered(): boolean {
     if (this.submitted) return false;
@@ -152,8 +154,8 @@ export class Session<S> {
   };
 
   commit(m: Move, timing: { dragStart?: number } = {}): CommitResult {
-    // S2, S5: no commit is offered here, and one made through a typed entry is refused with the reason
-    // and nothing logged
+    // no commit is offered here, and one made through a typed entry is refused with the reason and
+    // nothing logged (theory/110 rules 1, 3 and 5: F1)
     const closed = this.closed;
     if (closed) return { accepted: false, verdict: { ok: false, error: "closed" }, explanation: closed };
     const spec = this.catalog.spec(m.kind);
@@ -258,10 +260,10 @@ export class Session<S> {
 
   submit(): Verdict {
     if (this.submitted) return this.submitted;
-    // S3, S5: Done where it is not offered does nothing and logs nothing
+    // Done where it is not offered does nothing and logs nothing (theory/110 rules 1 and 6)
     if (!this.doneOffered()) return { ok: false, error: this.guide ? "The walk is not done yet." : "Make a move before trying Done again." };
     const v: Verdict = this.item.grade(this.state);
-    // S3: a test has one submission; a passing submission ends the item in every mode
+    // a test has one submission; a passing submission ends the item in every mode (theory/110 rule 6)
     if (this.mode === "test" || v.ok) this.submitted = v;
     else this.actSinceFail = false;
     this.log.push({

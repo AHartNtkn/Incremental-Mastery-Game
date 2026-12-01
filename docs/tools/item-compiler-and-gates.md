@@ -176,30 +176,11 @@ declared `requested` result, verbatim (§7.18 rules 1, 10).
   Book I has no translation stage, and its legacy runner
   (`scripts/gates.ts`, `npm run gates`) stays until the Book I thread
   retires the legacy build (audit S6).
-- In a lesson or guided walk the third refusal at one commit site ends the
-  item (theory/68 §5, decision "A lesson item allows three tries at each
-  commit site"), published in `items.json`'s `cap` as `refused_per_site`
-  and `refused_in_lesson` = 2s + 1.
-
-**Session rules** (decision 2026-11-30 "No undo in any mode; budget at
-commit; Done after an act"). They are implemented in
-`interfaces/src/engine/session.ts`, published in each item's `cap` by
-`compile_items.ts`, and tested in `compile.test.ts` under their ids.
-
-- **S1. No undo** in any mode: `UNDO_CAP` 0, `cap.undo` 0 per mode. `undo()`
-  does nothing and logs nothing.
-- **S2. The budget at commit.** `accepted` counts accepted commits (a
-  lesson's refused commits are not counted). Once it reaches `budget`,
-  `offers()` is empty, and a commit made there returns its reason with
-  nothing logged (`cap.kept_at_commit`).
-- **S3. Done after an act.** In a lesson, Done is offered again only after a
-  kept commit since the last failed submission. In a guided walk, Done is
-  offered once the walk is done. A test has one submission. A passing
-  submission ends the item in every mode (`cap.done_after_act`).
-- **S4. A finite budget.** The session refuses an item whose budget is not a
-  whole number of at least 1.
-- **S5. No act offered and then declined.** At a bound the session offers
-  nothing and `closed` gives the reason.
+- The session enforces the move cap on kept commits at submit; in a lesson
+  or guided walk the third refusal at one commit site ends the item
+  (theory/68 §5, decision "A lesson item allows three tries at each commit
+  site"), published in `items.json`'s `cap` as `refused_per_site` and
+  `refused_in_lesson` = 2s + 1.
 
 ## 5. Build and wire
 

@@ -1,7 +1,5 @@
 # What a degenerate figure is when points fall together, and which margin applies
 
-> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
-
 > Note 61 F4 replaces E3's exact-set clause: a degenerate set is left out
 > with the margin, and a figure snaps to an exact relation it fails by less
 > than the margin. Note 61 F1–F3 say when a coincidence may be named once.

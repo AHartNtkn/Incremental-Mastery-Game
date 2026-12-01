@@ -1,7 +1,5 @@
 # 97. Whether paired reviewers should have different focus (note 92 C2, Anthony's question)
 
-> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](../decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
-
 **Status:** research (Claude, 2026-11-30), passed by both readers of round 3 (reviews 9 and 10); A4 reached, not separated; GG (two generalists) stands. The cuts are derived below. The unknowns are how this project's reviewers detect defects with and without a focus, which no outside researcher can supply, so it is an A2 exit. Measuring on the record's known defects (M10′) would have power of 0.13 to 0.24, so it is not run, and GG (two generalists) stands. A seeded-defect measurement (M10″) could decide it, but at the natural defect load it needs about 2,800 blind reads, and it repays only past a horizon of future theory notes that no source gives. It is not commissioned, and GG stands. No ask is sent. Reviews 1 to 6 applied. Governs: the paired theory reviews of decision 2026-11-30 (note 96 R2).
 
 2026-11-30. Claude's research. Procedure only. From Anthony's question

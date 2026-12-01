@@ -15,7 +15,7 @@ stored ..." or "no stored draft/A4/ask/case", which take class C from that state
 Editorial, minor and side items are not in the set (note 107 R1 keeps them blocking; they are not
 counted here). A finding both readers of a round report is counted once per review.
 
-Run from the repository root: `python3 docs/process-measurements/92/m18.py`. It prints (1) the classes
+Run from the repository root: `python3 docs/theory/92-measurements/m18.py`. It prints (1) the classes
 in total, per note and by round, (2) per note the first round whose blocking findings are all C and
 what later rounds found, (3) the C findings per round of notes 105 and 111 and their ratio, round over
 round, and (4) for notes 97 to 111 the commits that touch the note and any file outside docs/theory,
@@ -23,7 +23,7 @@ docs/reviews, docs/status.md, docs/decisions.md, a ledger or owners.json.
 """
 import collections, csv, glob, re, subprocess
 
-ROWS = list(csv.DictReader(open("docs/process-measurements/92/m18-findings.csv")))
+ROWS = list(csv.DictReader(open("docs/theory/92-measurements/m18-findings.csv")))
 
 
 def rnd(r):

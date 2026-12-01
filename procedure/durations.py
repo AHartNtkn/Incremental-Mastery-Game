@@ -44,16 +44,16 @@ of durations). An item is priced in each mode the game runs it in (game/src/ui/C
           cap.refused_per_site refusals, each with feedback.lesson; one refusal more ends the item. No
           item-wide total is enforced, so none is applied. Exact by search; past LIMIT states, or with
           undo allowed, the bound that prices every site of the item at its per-site bound.
-  test    a scored item: every commit kept, right or wrong, at most `budget` (session rule S2,
-          docs/tools/item-compiler-and-gates.md §4: `accepted` counts commits at commit time, and once it
-          reaches budget nothing is offered: cap.kept_at_commit); one submission ends it (S3); a wrong
-          commit leaves its step on offer, so it can be repeated. Exact by search; past LIMIT, budget times the dearest step. Plus cap.undo.test
+  test    a scored item: every commit kept, right or wrong, at most `budget` (the session refuses a
+          commit past it: cap.kept_at_commit; priced at budget + 1 while theory 110 §4a leaves open
+          whether the first commit past budget is kept and ends the item); a wrong commit leaves its step on offer, so it can be
+          repeated. Exact by search; past LIMIT, budget times the dearest step. Plus cap.undo.test
           undos and redos.
   walk    the guided walk of the script (the worked example; "Show me how" after a miss): the directed
           commits, and at each script step up to cap.refused_per_site refused moves, priced at the dearest
           move offered there, with the guide's goal and direction lines.
 A practice item's Done fails while the item is incomplete; the session offers it again only after an
-act, and a refused commit is no act (session rule S3: cap.done_after_act), so one failed Done and its
+act, and a refused commit is no act (theory 110 rule 6: cap.done_after_act), so one failed Done and its
 line may come at the start and after each accepted commit or undo.
 An item is refused when the session bounds no undo (cap.undo per mode), when a test's cap is not
 enforced at commit, when no per-site bound is published, when a method can never complete (a cycle in
@@ -204,7 +204,7 @@ def item_row(iid, it, box):
     per, undo, budget = cap.get("refused_per_site"), cap.get("undo"), it.get("budget", cap.get("kept"))
     if cap.get("done_after_act") is not True:
         raise DurationsError(f"{iid}: a practice item's Done can fail without end: the session offers it again with no "
-                             f"act in between (cap.done_after_act is {cap.get('done_after_act')!r}; session rule S3)")
+                             f"act in between (cap.done_after_act is {cap.get('done_after_act')!r}; theory 110 §3)")
     if not isinstance(per, int) or per < 0:
         raise DurationsError(f"{iid}: the engine enforces no bound on refusals at a commit site (cap.refused_per_site is "
                              f"{per!r}), so its longest lesson is unbounded and note 44 gives no finite tau or H")
@@ -234,7 +234,7 @@ def item_row(iid, it, box):
     shortest = min(sum(clo[x] for x in sigs) for sigs, _ in ms)
 
     # practice item (lesson mode)
-    # S3: a failed Done is offered again only after an act, and a refused commit is no act: one
+    # theory 110 rule 6: a failed Done is offered again only after an act, and a refused commit is no act: one
     # failed Done's line at the start and after each accepted commit or undo
     cl = {x: chi[x] + dh + sh for x in steps}
     r = {x: chi[x] + sh * fb_l for x in steps}
@@ -247,11 +247,12 @@ def item_row(iid, it, box):
     # scored item (test mode): every commit kept; a wrong one leaves `done` as it was, so its step stays on offer
     ct = {x: chi[x] + sh * fb_t for x in steps}
     wrongable = {x for x, st in steps.items() if (st.get("responses") or 2) > 1}   # a step with a wrong response
-    t_hi = _test_max(ms, ct, budget, wrongable)              # S2: no commit is offered once budget are accepted
+    kept = budget + 1   # theory 110 §4a open: no commit past budget (F1), or the first one kept and ending (F2)
+    t_hi = _test_max(ms, ct, kept, wrongable)
     if t_hi is None:
-        t_hi = budget * max(ct.values())                      # past LIMIT: every kept commit at the dearest step
+        t_hi = kept * max(ct.values())                        # past LIMIT: every kept commit at the dearest step
     t_hi += undo["test"] * (uh + max(ct.values()))
-    test = [shortest + dl + sl * prompt, t_hi + dh + sh * prompt]   # a run ends with its one submission (S3)
+    test = [shortest + dl + sl * prompt, t_hi + dh + sh * prompt]   # a run ends with its Done (110 F1; F2 is covered)
     test_any = dl + sl * prompt                              # Done is offered before any commit
 
     # guided walk (guide mode) along the script: refusals at the directed step's site, any offered move

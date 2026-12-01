@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Note 105 §4: how many sections a keyword search over the governing texts returns.
 
-    python3 docs/process-measurements/105/keyword_sections.py
+    python3 docs/theory/105-measurements/keyword_sections.py
 
 A section is the text from one Markdown heading (any level, a line starting with '#') to the next.
 Files searched: docs/decisions.md, docs/principles.md, every numbered docs/theory/*.md but this note, docs/vision/*.md.

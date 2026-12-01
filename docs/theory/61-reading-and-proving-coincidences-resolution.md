@@ -1,7 +1,5 @@
 # What a learner may read off a figure, and where a figure snaps
 
-> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
-
 > Note 63 re-reads F3 (free extents, H4) and F4 (the measure asin(gap / scale), H3); note 64 fixes F4's measure of three points on one line (J1–J2), its scale (J5) and the snap's move (J4).
 
 > Note 62 says which relations a family declares (G1–G2), how a relation

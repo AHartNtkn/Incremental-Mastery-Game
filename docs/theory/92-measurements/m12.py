@@ -24,7 +24,7 @@ introducing commit. The comparison is also given from 11-27 on, without
 the first day, when most tools were written and first reviewed. Rates are defects per commit, with an exact 95%
 interval for the share of commits with at least one defect.
 
-Usage: python3 docs/process-measurements/92/m12.py [--repo PATH] [--csv OUT]
+Usage: python3 docs/theory/92-measurements/m12.py [--repo PATH] [--csv OUT]
 """
 import argparse
 import csv

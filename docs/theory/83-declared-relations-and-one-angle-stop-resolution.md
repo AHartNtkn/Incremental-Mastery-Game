@@ -1,7 +1,5 @@
 # 83. Every declared relation, read once: snapped incidences, constructed points and the named figure's angle stop
 
-> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
-
 **Status:** research (Claude, 2026-11-26); applied, as input to the translate stage's certification of the parameter ranges (decision "A review answers its declared question; other findings are handed on to their stage"). Governs: Book I item readings, box, grids and the named figure's angle stop. Amends note 74 Q1–Q3 (R1, R2, R5, R6) and note 65 K4's "Given corners" (R3).
 
 2026-11-26. Claude's research. Procedure only: no subject content.

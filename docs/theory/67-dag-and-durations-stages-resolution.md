@@ -1,7 +1,5 @@
 # 67. Building the skill graph and the standard durations as stages
 
-> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
-
 **Status:** resolution (Claude, 2026-11-26), written by the builder of the
 `dag-builder` and `durations` tools (`procedure/owners.json`; T3 and T4 of
 [`audit-workflow-tools.md`](../audit-workflow-tools.md) §4) under

@@ -1,7 +1,5 @@
 # 86. When a look finds a wrong template: the source's assessed act, judged on rendered previews
 
-> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
-
 **Status:** adopted 2026-11-26 (decision "A look that finds a wrong template prompts a reading of the source's assessed act"), after [review 1](../reviews/theory/86-menu-exclusions-review-1.md), [review 2](../reviews/theory/86-menu-exclusions-review-2.md), [review 3](../reviews/theory/86-menu-exclusions-review-3.md) and [review 4](../reviews/theory/86-menu-exclusions-review-4.md) (pass). Governs: what a subject does when a rendered look finds a step's selected template wrong (CLAUDE.md rule 5, note 15 §7.18 rules 1, 6, 8, 11, 14), and how a proposal that changes what a player sees is judged.
 
 2026-11-26. Claude's research. Procedure only. Opened from the second

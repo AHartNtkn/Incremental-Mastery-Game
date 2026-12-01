@@ -20,7 +20,7 @@ I1 = P / (t_p + time + (1 - P) c + h H_left). h* is the h above which S's I1 exc
 Rates: `fit()` regresses round k+1's findings of each kind on round k's over M18's round pairs (children
 per item found and fixed), printed with bootstrap 5% and 95% bounds; the H->H rate e is run at its fit and
 both bounds. Detection d per reader 0.32 (note 96, M9) and 0.6 (note 103), two readers. Run from the
-repository root: `python3 docs/process-measurements/92/n113-follow-up.py` (about four minutes)."""
+repository root: `python3 docs/theory/92-measurements/n113-follow-up.py` (about four minutes)."""
 import collections, csv
 import numpy as np
 
@@ -29,7 +29,7 @@ KIND = {"A": 0, "D": 0, "B": 1, "C": 2}
 
 def fit(boot=2000, seed=1):
     per = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0, 0]))
-    for r in csv.DictReader(open("docs/process-measurements/92/m18-findings.csv")):
+    for r in csv.DictReader(open("docs/theory/92-measurements/m18-findings.csv")):
         if r["round"]:
             per[int(r["note"])][int(r["round"])][KIND[r["class"]]] += 1
     X, Y = [], []

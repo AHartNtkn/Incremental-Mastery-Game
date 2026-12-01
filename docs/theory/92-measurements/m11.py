@@ -46,7 +46,7 @@ which tool defects).
 --csv OUT writes one row per kernel change. Replaying the gate takes about
 two seconds a commit; --no-replay skips it.
 
-Usage: python3 docs/process-measurements/92/m11.py [--repo PATH] [--csv OUT] [--no-replay]
+Usage: python3 docs/theory/92-measurements/m11.py [--repo PATH] [--csv OUT] [--no-replay]
 """
 import argparse
 import csv

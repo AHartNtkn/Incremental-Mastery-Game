@@ -1,7 +1,5 @@
 # 69. Offers and wrong acts in compiled items
 
-> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
-
 **Status:** resolution (Claude, 2026-11-26). The texts are settled below; the
 compiler does not yet follow §4, and §5 names the inputs it waits on.
 Governs: interfaces/src/engine/compile.ts (what a compiled item offers and what a wrong act does). Raised by

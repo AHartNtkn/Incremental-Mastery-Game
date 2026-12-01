@@ -1,7 +1,5 @@
 # 73. Readings through the lines a trace holds, and no reading of a figure's inside
 
-> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
-
 > P2 is superseded by [note 74](74-one-relation-one-reading-resolution.md) Q2: the third point's gap, the held line's two points read apart, never a bend over the line's named extent.
 
 **Status:** research (Claude, 2026-11-26); applied. Governs: Book I item readings, box and recognitions. Supersedes note 71 (N1, N2).

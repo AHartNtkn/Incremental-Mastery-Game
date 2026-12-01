@@ -1,7 +1,5 @@
 # 71. A figure's inside
 
-> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
-
 > **Superseded by [note 73](73-readings-through-known-lines-resolution.md) P1** (independent trace review 12 S1): reading (d) is withdrawn. A figure's inside is read only through its points, and its thinness is its declared collapse.
 
 **Status:** research (Claude, 2026-11-26); applied. Governs: Book I box (productions.area_regions, depth, item_readings).

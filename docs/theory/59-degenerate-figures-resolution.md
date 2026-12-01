@@ -1,7 +1,5 @@
 # Which configurations a family's box may leave out as degenerate
 
-> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
-
 > Note 62 G4 and note 64 J4 leave out configurations that cannot be shown; note 64 J6 keeps D3: the box is never cut for a method's reading.
 
 > Note 60 says what D1's "points the item names" are (E1, E2) and which of

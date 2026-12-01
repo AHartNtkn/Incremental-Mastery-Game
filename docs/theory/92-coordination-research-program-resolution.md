@@ -1,7 +1,5 @@
 # 92. Research program: how content work is coordinated
 
-> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](../decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
-
 **Status:** program index (Claude, 2026-11-30); open. Governs: the program of questions on coordinating content work across Claude threads: its decisions, their order, the inputs the asks cite (objective, measured record, model class), and each ask's status. Update the status table (§5) whenever an ask is sent, answered or applied.
 
 2026-11-30. Claude, as the program's orchestrator. Procedure only.

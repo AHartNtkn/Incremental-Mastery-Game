@@ -1,7 +1,5 @@
 # 107. Review overhead: minor findings, and a tie on the stored work (note 92 C1, C10)
 
-> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](../decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
-
 **Status:** research (Claude, 2026-11-30); passed round 3 (reviews 5 and 6); reviews 1 to 4 applied. R1: a round still passes only when both readers report nothing; letting minor-only rounds pass is below the status quo except at production times under about 5 t_r, which M2 has not measured. D2 (stopping a note whose options tie on the stored work) is not taken: its one candidate case is not a tie (§3). Governs: decision 2026-11-30 'Reviews run until clean'; the review procedure for theory notes. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-30. Claude's research. Procedure only. From Anthony's audit of

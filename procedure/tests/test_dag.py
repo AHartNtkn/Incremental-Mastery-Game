@@ -129,8 +129,8 @@ class Build(unittest.TestCase):
         items = {"pa": item("FA", A)}
         tab = durations.table({"items": items}, {"box": {"commit:entry": [1, 2], "sentences": [0.5, 0.5], "extra_options": [0, 0], "done": [0, 0]}, "speed": [1, 1]})
         d = dag.build({"items": items}, SPLIT, P, None, tab, "fx")
-        self.assertEqual(d["nodes"][0]["minutes"], {"lesson": 6 + 3 * 4.5, "review": 4.5})
-        # a scored item: two commits (a, base ans) at 2 each (the budget, S2) and the prompt line; the practice item: a kept and
+        self.assertEqual(d["nodes"][0]["minutes"], {"lesson": 6 + 3 * 6.5, "review": 6.5})
+        # a scored item: two commits (a, base ans) at 2 each, one kept wrong one past budget (110 §4a) and the prompt line; the practice item: a kept and
         # the ending refusal at ans with its feedback line, a failed Done line at the start and after the commit (6); a review
         # is paid even when submitted empty, so its L is the prompt line alone (durations review 2)
 

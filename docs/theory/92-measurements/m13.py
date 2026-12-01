@@ -42,7 +42,7 @@ Computed here from git and the review files:
   findings named in the adding commit's subject, else of the round it
   answered).
 
-Usage: python3 docs/process-measurements/92/m13.py [--repo PATH] [--csv OUT]
+Usage: python3 docs/theory/92-measurements/m13.py [--repo PATH] [--csv OUT]
   (m13-computed.csv is --csv m13-computed.csv: the findings with origin, (c) and (d).)
 """
 import argparse

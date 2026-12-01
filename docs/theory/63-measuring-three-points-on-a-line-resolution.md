@@ -1,7 +1,5 @@
 # How three points on one line are measured, and the extents a method chooses
 
-> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
-
 > Note 64 replaces H1–H2 (three points on one line are measured by the bend at the middle point, whatever is drawn) and H5 (the scale), and reads H4 with its J6.
 
 2026-11-26. Claude's research. Procedure only: no subject content. The

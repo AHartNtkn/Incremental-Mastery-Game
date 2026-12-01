@@ -1,20 +1,29 @@
 # Research candidates: where "perfect" is not yet defined
 
-A standing backlog, kept by the thread "Find ambitious research questions"
-(Anthony, 2026-11-30 22:46 UTC: always search for ambitious, well-defined
-mathematical questions whose answers would remove ambiguity in any part of
-the project, not only questions a stuck decision needs). Each entry names a
-place where the game or the pipeline runs a heuristic, a convention, an
-interim or an unsourced parameter, and the mathematical question whose
-answer would say what optimal means there.
+The start of a standing, always-on search ([`UNDERSTANDING.md`](../UNDERSTANDING.md)
+§3; CLAUDE.md rule 2). Claude is always searching for "ambitious research
+questions whose solutions would reduce ambiguity for any part of the
+project. It's not for getting unstuck, its for making things absolutely
+perfect when it's not clear what perfection looks like yet" (Anthony,
+2026-11-30 22:46 UTC). This list is never finished: a place is added
+whenever one is found, and an entry leaves when its answer has landed.
+Each entry names a place where the game or the pipeline runs a heuristic,
+a convention, an interim or an unsourced parameter, and the mathematical
+question whose answer would say what optimal means there.
 
-This file is a list of candidates, not asks. A candidate becomes an ask
-only by the construction of [`research-asks.md`](research-asks.md) (A1 to
-A9, `procedure/ask.py`) and the review of [`workflow.md`](workflow.md) V5.
-The heuristic in force is the ask's status quo (A1), and "the rule the
+An entry is a candidate, not an ask. It becomes an ask by the construction
+of [`research-asks.md`](research-asks.md) (A1 to A9, `procedure/ask.py`):
+the heuristic in force is the ask's status quo (A1), and "the rule the
 model makes optimal" is the option it is compared with. A candidate whose
-A4 derivation settles it becomes Claude's research note instead; one whose
-inputs are not sourced goes to the organiser first (workflow.md Q2).
+A4 derivation settles it becomes Claude's research note instead. One
+whose inputs have no source stops at A2 until they have one.
+
+Candidates 2, 3, 4 and 7 build on the finished mastery, credit-assignment
+and scheduling research (`UNDERSTANDING.md` §3: "a result to build on, not
+the project's ongoing description"). Each takes those results as given and
+asks only about a place where the running game departs from them: a
+stand-in (4), a parameter from outside the project (2), a provisional
+constant (3), or a computational limit (7). None reopens them.
 
 Ranked by how much ambiguity the answer removes (how many decisions and
 how much of the game it fixes) times how tractable it is.
@@ -31,6 +40,7 @@ how much of the game it fixes) times how tractable it is.
 | 8 | The price of the hard wall-clock guarantee | every task charged at its worst case U | to build |
 | 9 | Coin schedule: the balance objective's tail | rules S, B′, M″; tail open (note 88 §4a) | to build |
 | 10 | The grain of a unit | P's atoms from the traces; one new unit per lesson | to build |
+| 11 | How the AI work is coordinated | the workflow rules in force (decisions, CLAUDE.md, `workflow-correction.md`) | program open: note 92 |
 
 ## 1. Planning with an unknown daily budget
 
@@ -194,8 +204,23 @@ objective value? A grain that the model makes optimal.
 **Tractability.** Low; the decision that the DAG comes from content
 analysis stands either way.
 
+## 11. How the AI work is coordinated
+
+**Where.** The workflow rules in force: CLAUDE.md, `docs/workflow-correction.md`
+and the decisions that adopted the rules of notes 93 to 97, 103, 105, 107
+and 108.
+
+**Why it is here.** "How to coordinate the AI work is itself a research
+program for the external researchers. My own patches alone can't settle
+it" (`UNDERSTANDING.md` §6, from Anthony 2026-11-30 00:33 to 00:35 UTC).
+[Note 92](theory/92-coordination-research-program-resolution.md) is the
+program's index: its §3 lists the decisions a coordination design rests
+on, and each becomes an ask by A1 to A9. The in-house review rounds of the
+process notes are not restarted (decision 2026-12-01 "Process notes:
+open coordination questions go to the outside researchers").
+
 ## Not research
 
 Real-box certificates (drafts `real-box-certificates-5` to `-8`) stop at A2
-on `proof_reach` and `float_bound`, which are the organiser's to source
-(workflow.md Q2), not mathematics.
+on `proof_reach` and `float_bound`: those inputs need a source before an
+ask can be built (research-asks.md A2).

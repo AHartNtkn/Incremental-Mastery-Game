@@ -9,7 +9,6 @@
 - **Checked against:**
   - every finding of reviews [1](112-undo-encoding-sources-review-1.md) (reader A, `a6c8a758`) and
     [2](112-undo-encoding-sources-review-2.md) (reader B, `0beedbf3`), read in full (table at the end);
-  - `docs/workflow.md` (L3, Q1, V1, V2), in force since `2fb3b43b`;
   - note 110 at `29d82547` (4d, 4e, rule 3), the decision 2026-11-30 "Interim item bounds while note 110
     is open" (`d882a4af`, body as amended in `2350961c`);
   - note 68 §5 (the precedent: its table and the range (i)–(iii) read from it); note 46 R3; note 42 Q2
@@ -38,16 +37,7 @@ precedent? Does review 2's B1 still hold? Read fresh, does §5's comparison foll
 
 ## Verdict
 
-**Fail.** Three blocking findings and four follow-ups.
-
-> **Amended 2026-11-30, in the same thread, after `2fb3b43b`** (decision "Theory holds mathematics;
-> workflow rules live in docs/workflow.md", committed before this review was recorded). Note 112 is
-> classed mathematics and its review continues under `docs/workflow.md` V1 and V2. Each blocking finding
-> below is shown on stored work and on work in flight, which V1 requires: the stored text of §§2, 4 and
-> 5, and note 110's restart, which §5 says enters (iv) as an input and lands U3 as the rule. The rule
-> cited as note 105 R3 is in force as `docs/research-asks.md` A5 ("If no source defines a term, or two
-> readings of the sources give different values, the term is a pending input"), and R8 brief 5 is the
-> test `research-asks.md` A8 item 5 applies. The editorial findings are V2 follow-ups.
+**Fail.** Three blocking findings and four editorial ones.
 
 - **B1.** The sources measure an average over learners who choose whether to use the freedom, and
   report that few used it. §5 applies (iv) at every (law, player) state, which is what 110 4d's
@@ -101,15 +91,14 @@ law and the player".
 - 68 §5 is no precedent for the step. Its "no gain" end, (iii), came from Kortemeyer's chance of
   success on each try, a measure taken on the try itself, conditional on its being made. (iv) has no
   measure conditional on an undo or a switch being made.
-- `docs/research-asks.md` A5 (note 105 R3): "If … two readings of the sources give different
-  values, the term is a pending input". Here the population reading leaves 110's tie, and the per-player reading
+- Note 105 (adopted): under R3, "If … two readings of the sources give different values, the term is a
+  pending input: A2's exit". Here the population reading leaves 110's tie, and the per-player reading
   removes it. R8 brief 5 also asks readers to check "that no learner range was entered as a set of
   values to compare over or aggregated by a form its source does not give". Applied per player, a
   range sourced as a mean takes a form its source does not give.
 
-**Live instance** (V1). Shown on stored work: §4's statement of (iv) and §5's use of it. It changes no
-behaviour of the game, since the session already runs U3 in every mode under the interim decision. It
-would change work in flight: 110's draft `undo-lessons-tests`, rebuilt with (iv)
+**Live instance.** None in what the game does: the session already runs U3 in every mode under the
+interim decision. It would change a stored output: 110's draft `undo-lessons-tests`, rebuilt with (iv)
 as an input row, would take A4's second exit and land U3 as the rule, which §5 says is 110's next round.
 
 **For a pass.** State (iv) in the form its sources give: the chance averaged over learners acting as
@@ -145,8 +134,7 @@ Waalkens et al. ("**Yes, for method and order.**"); §4's sources for (iv).
   "What this rests on" names both: "one study … plus the absence of any study showing a gain after three
   tries". (iv)'s completion part (Lc against Li) has no row at all.
 
-**Live instance** (V1). Shown on stored work: §2's two rows and §4's sources. In flight: which input
-110's restart may enter as sourced. No change to the game.
+**Live instance.** As B1: none in the game. It changes which input 110's restart may enter as sourced.
 
 **For a pass.** Reclass both rows by §1's test, as Kumar's was. Either find a study that varies the
 withdrawal of right steps, or state (iv) as unsourced. Under note 46 R3 an unsourced range cannot enter
@@ -177,13 +165,13 @@ this quantity".
 - "U3's runs are M's runs with no undo" does not hold either: a state fixes the player as a rule from
   offers to acts (§3), so where M offers an undo and U3 does not, the U3 player does something else.
 
-**Live instance** (V1). Shown on stored work: §5's regret claim, against 12 stored compiled items. In
-flight: the exit of 110's rebuilt draft (second exit claimed, a trade-off found). No change to the game.
+**Live instance.** None in the game. It would change the exit of 110's rebuilt draft (second exit
+claimed, a trade-off found).
 
 **For a pass.** Put the test leg into §5's bias comparison and evaluate it, or show that it cannot
 exceed the lesson leg at any law in the range. Restate "never behind" and the separation to match.
 
-## Editorial findings (follow-ups under V2)
+## Editorial findings
 
 - **E1. Waalkens et al. is misquoted.** §2 and §4 give "the amount of freedom offered by the system did
   not affect learning outcomes". The abstract reads "did not affect students' learning outcomes, nor did

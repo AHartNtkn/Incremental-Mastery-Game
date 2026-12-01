@@ -232,7 +232,7 @@ class AskTest(unittest.TestCase):
         text = ask.render(self.d, 999, "toy")
         self.assertIn("phrased so the answer is a rule Claude can apply alone", text.replace("\n", " "))   # the whole list item
 
-    def test_r4_cells_are_generated_and_one_unknown_per_ask(self):
+    def test_r4_cells_are_generated_and_one_unknown_per_comparison(self):
         self.build()
         text = ask.render(self.d, 999, "toy")
         self.assertIn("| U1 | U1 ≤ 0 | keep |", text)
@@ -250,16 +250,33 @@ class AskTest(unittest.TestCase):
         self.d["steps"]["A6"] = {"rows": {"U1": {"holds": "raise", "fails": "keep"}}}
         self.d["steps"]["A7"] = {"questions": {"U1": {"form": "side"}}}
         self.assertEqual(check_ask.check_text(ask.render(self.d, 999, "toy")), [])
-        # more than one unseparated comparison: A5's exit, saved
+        # two unseparated comparisons: one unknown for each, U1 and U2 in A4's order, each with its own
+        # cells, outcome rows and question (decision 2026-12-01 "Research asks: any place where optimal
+        # is unclear, and one unknown per comparison")
         d = {"slug": "toy3", "steps": {}}
         a1 = copy(STEPS["A1"]); a1["components"][0]["values"].append("mid"); a1["options"].append({"label": "mid", "setting": {"constant": "mid"}})
         for k, art in (("A1", a1), ("A2", STEPS["A2"]), ("A3", STEPS["A3"])):
             ask.parse(k, art, d); d["steps"][k] = art
         a4 = copy(STEPS["A4"]); a4["evaluations"]["mid"] = {"value": "g2", "finite": True}; a4["unseparated"] = [["keep", "raise"], ["keep", "mid"]]
         ask.parse("A4", a4, d); d["steps"]["A4"] = a4
-        with self.assertRaises(SystemExit):
+        with self.assertRaises(SystemExit):          # one unknown for two comparisons is refused, not an exit
             ask.parse("A5", STEPS["A5"], d)
-        self.assertEqual(json.loads((ask.DRAFTS / "toy3.json").read_text())["exit"]["step"], "A5")
+        self.assertFalse((ask.DRAFTS / "toy3.json").exists())
+        u2 = dict(copy(STEPS["A5"]["unknowns"][0]), id="U2", comparison=["keep", "mid"])
+        with self.assertRaises(SystemExit):          # the ids follow A4's order
+            ask.parse("A5", {"unknowns": [dict(u2, id="U1"), STEPS["A5"]["unknowns"][0]]}, d)
+        a5 = {"unknowns": [copy(STEPS["A5"]["unknowns"][0]), u2]}
+        ask.parse("A5", a5, d); d["steps"]["A5"] = a5
+        with self.assertRaises(SystemExit):
+            ask.parse("A6", {"rows": {"U1": {"below": "keep", "above": "raise"}}}, d)
+        a6 = {"rows": {"U1": {"below": "keep", "above": "raise"}, "U2": {"below": "keep", "above": "mid"}}}
+        ask.parse("A6", a6, d); d["steps"]["A6"] = a6
+        a7 = {"questions": {"U1": {"form": "side"}, "U2": {"form": "value"}}}
+        ask.parse("A7", a7, d); d["steps"]["A7"] = a7
+        text = ask.render(d, 999, "toy3")
+        self.assertIn("| U2 | U2 > 0 | mid |", text)
+        self.assertIn("**Q2.** (U2)", text)
+        self.assertEqual(check_ask.check_text(text), [])
 
     def test_r5_options_are_settings_and_the_unknown_answers_for_its_scope(self):
         for change in (lambda a: a["options"][0]["setting"].pop("constant"),

@@ -1,7 +1,5 @@
 # 113. Review findings with no live instance (note 92 C1, C10)
 
-> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](../decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
-
 **Status:** research (Claude, 2026-11-30); awaiting review round 1. M18 measured: 15% of blocking findings change an act on stored or in-flight work, 24% act only at positions nothing reaches, and the hypothetical share rises from 4% in round 1 to 44% from round 8. D1 (record such findings as follow-ups instead of failing the round) is not separated from the status quo: it turns on the later cost of a recorded hypothetical defect, which nothing has measured, so the status quo stands and M19 measures it. D2 (scope a note to the cases that exist) is not taken. Governs: decision 2026-11-30 'Reviews run until clean'; the review procedure for theory notes; docs/workflow-correction.md W1's reachable-domain clause. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-30. Claude's research. Procedure only. From Anthony's question

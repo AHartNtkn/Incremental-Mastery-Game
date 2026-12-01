@@ -1,7 +1,5 @@
 # 111. A4's comparison of options and its exits
 
-> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](../decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
-
 **Status:** research (Claude, 2026-11-30); round 11 (method (b): the order of the cases rederived from what each case needs to know, for reviews 19 and 20). Moved from [note 105](105-usable-answers-resolution.md) R6 after its round 10. Round 1 answers the findings note 105's reviews 19 and 20 left on R6 (§1). Governs: the research-ask construction's A4 comparison and exits and A6's not-determined row (docs/research-asks.md A4's exits and A6's not-determined row; A5's and A6's several-unknown sentences are note 105 R4's), and procedure/ask.py's A4 parser. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** At A4 of the research-ask construction ([`research-asks.md`](../research-asks.md)), how are a decision's options compared, which exit does the comparison take, and which act does an ask's not-determined row take, so that no answer lands on an option another option beats (note 105 §1, class D4) and the exit is computed from the author's comparisons rather than declared?

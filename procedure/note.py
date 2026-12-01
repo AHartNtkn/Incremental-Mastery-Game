@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Theory notes: the one allocator of note numbers and index rows (sweep item T5; CLAUDE.md "How to
-settle an open question" step 3; docs/workflow.md L1, Q1; docs/theory/README.md).
+settle an open question" steps 3-4; docs/theory/README.md).
 
     python3 procedure/note.py new <slug> --title '<title>' --kind research|review|reference \\
         --section '<index heading>' --governs '<what it governs>'
@@ -102,9 +102,8 @@ def new(slug, title, kind, section, governs, resolves=None):
     if resolves is not None:
         ask = next(x for x in numbered()[n] if "-open-problem-" in x)
         status = status.format(ask=ask)
-    path.write_text(f"# {n}. {title}\n\n**Status:** {status}. Feeds: {governs}. Mathematics only "
-                    f"(docs/workflow.md L1): a rule that uses this note's results lives in code or data with a test, "
-                    f"or in docs/workflow.md, and points here.\n\n"
+    path.write_text(f"# {n}. {title}\n\n**Status:** {status}. Governs: {governs}. Update this line and the index row "
+                    f"when it becomes a rule (CLAUDE.md, \"How to settle an open question\" step 4).\n\n"
                     f"**The question.**\n\n## 1.\n")
     print(f"wrote {path.relative_to(ROOT) if path.is_relative_to(ROOT) else path} and its index row")
     return n, path

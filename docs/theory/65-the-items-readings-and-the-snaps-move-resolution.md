@@ -1,7 +1,5 @@
 # The item's readings, the measure of a snap's move, and short arms
 
-> **Superseded** by [decisions.md, "2026-11-30. Notes that state game or pipeline rules are records; the rule lives in its code"](../decisions.md#2026-11-30-notes-that-state-game-or-pipeline-rules-are-records-the-rule-lives-in-its-code) (2026-11-30). The text below no longer applies; follow the pointer.
-
 > Note 70 amends K1's first bullet (the item's figure is note 59 D1's, L1), closes every snap (L2), names the figure K2 measures (L3), and says which form governs a relation with two (L4). Note 71 added reading (d), a figure's inside, to K1; note 73 P1 withdraws it.
 >
 > Note 74 Q1 measures reading (b) at a corner of the named figure or of a declared collapse by the bend; Q2 says an incidence the trace holds names its points in K3's sense.
