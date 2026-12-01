@@ -139,14 +139,6 @@ export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { s
   return { item: item.id, budget, exhausted, depthCompleted, states, routes, forced, possible };
 }
 
-/** Two distances for a claim predicate over routes (note 15 §7.12 item 6), within the cap. */
-export function twoDistance(e: Enumeration, claim: (r: Route) => boolean) {
-  const dp = Math.min(...e.routes.filter(claim).map((r) => r.size));
-  const dm = Math.min(...e.routes.filter((r) => !claim(r)).map((r) => r.size));
-  // a missing side means no such route within the cap; that is only a fact if the search was exhaustive
-  return { dPlus: dp, dMinus: dm, forced: e.exhausted && dp <= e.budget && dp < dm };
-}
-
 /** Canonical keys of the item's script, replayed on its givens (seed 0). */
 export function scriptKeys<S>(catalog: Catalog<S>, item: Item<S>, seed = 0): { keys: Set<string>; success: boolean } {
   let s = item.givens(seed);
@@ -159,65 +151,3 @@ export function scriptKeys<S>(catalog: Catalog<S>, item: Item<S>, seed = 0): { k
   return { keys, success: item.grade(s).ok };
 }
 
-/**
- * Partial certificate for a search that did not exhaust its cap (theory/37 Q4).
- * W = the admitted routes found through the completed depth k, plus the admitted
- * routes inside the script's own move set (an exhaustive search of that small
- * lattice: every proper successful subset is excluded, so each is admitted for
- * the full item). Only what follows from inclusion of W in the full family is stated.
- */
-export type Certificate = {
-  status: "certified" | "provisional" | "reject";
-  completedDepth: number;
-  cap: number;
-  /** Shortest admitted length: exact when found by k, else [k+1, shortest witness] (or open). */
-  shortest: { lower: number; upper: number | null; exact: boolean };
-  /** Witness bounds: true forced ⊆ forcedAtMost, true possible ⊇ possibleAtLeast. */
-  forcedAtMost: string[];
-  possibleAtLeast: string[];
-  /** Units witnessed on some admitted route and absent from another: a certified tie. */
-  certifiedTies: string[];
-  /** Decision events on some witnesses only: not certified, not units of this gate. */
-  orderDependentEvents: string[];
-  /** Two distances of the claim predicate, as bounds. */
-  claim?: { dPlus: [number, number | null]; dMinus: [number, number | null]; bypassWithinCap: boolean };
-  witnesses: Route[];
-  disposition: string;
-};
-
-export function partialCertificate<S>(catalog: Catalog<S>, item: Item<S>, e: Enumeration): Certificate {
-  const k = e.depthCompleted, cap = e.budget;
-  const sk = scriptKeys(catalog, item);
-  const scriptW = sk.success ? enumerateRoutes(catalog, item, { onlyKeys: sk.keys, stateLimit: 1 << 16 }).routes : [];
-  const W = [...e.routes, ...scriptW.filter((r) => r.size > k)];
-  const sets = W.map((r) => new Set(r.units));
-  const possibleAtLeast = [...new Set(W.flatMap((r) => r.units))].sort();
-  const forcedAtMost = W.length ? possibleAtLeast.filter((u) => sets.every((s) => s.has(u))) : [];
-  // A decision event on only some admitted orders is not a unit of the gate (note 15 §7.15 item 11):
-  // it is not certified, and it fails the gate only if the claim needs it. Unit ties still reject.
-  const certifiedTies = possibleAtLeast.filter((u) => !forcedAtMost.includes(u) && (!isDecisionEvent(u) || u === item.claim));
-  const orderDependentEvents = possibleAtLeast.filter((u) => !forcedAtMost.includes(u) && isDecisionEvent(u) && u !== item.claim);
-  const minLen = (rs: Route[]) => (rs.length ? Math.min(...rs.map((r) => r.size)) : null);
-  const bound = (rs: Route[]): [number, number | null] => {
-    const inPrefix = minLen(rs.filter((r) => r.size <= k));
-    return inPrefix !== null ? [inPrefix, inPrefix] : [k + 1, minLen(rs)];
-  };
-  const all = bound(W);
-  let claim: Certificate["claim"];
-  if (item.palette.includes(item.claim)) {
-    const has = (r: Route) => r.units.includes(item.claim);
-    const dPlus = bound(W.filter(has)), dMinus = bound(W.filter((r) => !has(r)));
-    claim = { dPlus, dMinus, bypassWithinCap: dMinus[1] !== null && dMinus[1] <= cap };
-  }
-  let status: Certificate["status"] = "provisional";
-  let disposition: string;
-  if (certifiedTies.length || claim?.bypassWithinCap) {
-    status = "reject";
-    disposition = `reject: a certified ${certifiedTies.length ? "tie" : "bypass"} within the cap`;
-  } else if (e.routes.length) {
-    disposition = `provisional at cap ${cap}; lowering the cap to ${k} keeps ${e.routes.length} route(s) and can be certified at that cap (a format change, priced as in Q3)`;
-  } else {
-    disposition = `provisional, no credit: no success through ${k}, so a cap of ${k} is unsolvable; the shortest admitted length is in [${all[0]}, ${all[1] ?? "open"}]`;
-  }
-  return { status, completedDepth: k, cap, shortest: { lower: all[0], upper: all[1], exact: all[0] === all[1] }, forcedAtMost, possibleAtLeast, certifiedTies, orderDependentEvents, claim, witnesses: W, disposition };
-}

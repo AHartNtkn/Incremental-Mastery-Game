@@ -9,15 +9,10 @@
 //                           comes from givens, committed products, floor or text; nothing shows a
 //                           product before its commit; display and preview code never consult a
 //                           checker or an oracle.
-//   G14 guess-rate counts   rules 8-9, 11: at every commit context m distinct reachable responses,
-//                           a accepted; 1 <= a, e = 1 - a/m > 0, m <= N and a <= floor(eps m) when
-//                           declared; the record never overstates e; the whole item's guess rate
-//                           under uniform complete play (accepted leaves / all leaves).
-//   G15 gate columns        rule 4: E_v = U_j n_h C(h) recomputed from the routes equals the
-//                           recorded columns and agrees with the published DAG.
-//   G16 parameter support   rule 12: the item replays at every recorded parameter (or cell
-//                           representative) with an exhausted search, a success, the same route
-//                           unit sets as the canonical instance, and the G14 counts.
+//   (G14 guess-rate counts and G15 gate columns were withdrawn 2026-12-01 with §7.18 rules 4, 8, 9;
+//   G8 already refuses a commit that offers only the correct target.)
+//   G16 parameter support   rule 12: the item replays at every instance of the posed pool with a
+//                           success found by the bounded route search.
 
 import { flattenings, matchRoute } from "./conformance";
 import { enumerateRoutes, type Enumeration } from "./enumerate";
@@ -187,141 +182,34 @@ export function contextCounts<S>(sp: MoveSpec<S>, s: S, m: Move): { m: number; a
   return { m: resp.size, a: [...resp.values()].filter(Boolean).length };
 }
 
-/** Whole-item guess rate under uniform complete play: accepted leaves / all leaves of the capped play
- *  tree, an optional stop at every node encoded as a move to a leaf (§7.18 rule 11). Each offer counts
- *  as the number of distinct responses it stands for (MoveSpec.weight). Where the item gives a state
- *  key, equal subtrees are counted once, so the count is exact on trees too large to walk; nodeLimit
- *  then bounds the distinct (state, depth) pairs visited. */
-export function itemGuessRate<S>(cat: Catalog<S>, item: Item<S>, nodeLimit = 2_000_000): { g: number; leaves: number; accepted: number } | null {
-  const specs = cat.visible(item.palette);
-  let nodes = 0;
-  const memo = new Map<string, [bigint, bigint]>();
-  const go = (s: S, depth: number): [bigint, bigint] | null => {
-    const key = item.stateKey ? `${depth}\u0000${item.stateKey(s)}` : undefined;
-    if (key !== undefined && memo.has(key)) return memo.get(key)!;
-    if (++nodes > nodeLimit) return null;
-    let leaves = 1n, accepted = item.grade(s).ok ? 1n : 0n; // stop here
-    if (depth < item.budget) for (const sp of specs) for (const m of sp.offers(s)) {
-      const sub = go(sp.apply(s, m).state, depth + 1);
-      if (!sub) return null;
-      const w = BigInt(sp.weight?.(s, m) ?? 1);
-      leaves += w * sub[0]; accepted += w * sub[1];
-    }
-    if (key !== undefined) memo.set(key, [leaves, accepted]);
-    return [leaves, accepted];
-  };
-  const r = go(item.givens(0), 0);
-  if (!r) return null;
-  const [leaves, accepted] = r;
-  const SCALE = 10n ** 18n;
-  return { g: Number((accepted * SCALE) / leaves) / 1e18, leaves: Number(leaves), accepted: Number(accepted) };
-}
-
-/** G14: per-commit evidence and the item's guess rate (§7.18 rules 8, 9, 11). */
-export function g14Counts<S>(cat: Catalog<S>, item: Item<S>, e: Enumeration, tr: Translation | undefined, nodeLimit = 2_000_000): GateResult {
-  const G = "G14 guess-rate counts";
-  const f: string[] = [];
-  const b = tr?.conventions?.bounds ?? {};
-  const minE: Record<string, number> = {};
-  const s0 = item.givens(0);
-  for (const [ri, r] of e.routes.entries()) {
-    if (!r.moveList) { f.push(`route ${ri} has no replayable moves`); continue; }
-    let s = s0;
-    for (const [i, mv] of r.moveList.entries()) {
-      const sp = cat.spec(mv.kind);
-      const { m, a } = contextCounts(sp, s, mv);
-      const where = `route ${ri} commit ${i} (${sp.kind})`;
-      const ev = m ? 1 - a / m : 0;
-      if (a < 1) f.push(`${where}: no accepted response is reachable`);
-      if (ev <= 0) f.push(`${where}: e = 1 - ${a}/${m} = ${ev.toFixed(3)}: the commit cannot separate a performer from a guess (an offer that leaves only correct targets is a guard, §7.18 rules 7c, 8)`);
-      if (b.N !== undefined && m > b.N) f.push(`${where}: ${m} reachable responses, over N = ${b.N}`);
-      if (b.epsilon !== undefined && a > Math.floor(b.epsilon * m)) f.push(`${where}: ${a} of ${m} accepted, over floor(eps m) with eps = ${b.epsilon} (§7.18 rule 9)`);
-      minE[sp.unit] = Math.min(minE[sp.unit] ?? 1, ev);
-      s = sp.apply(s, mv).state;
-    }
-  }
-  for (const [u, ev] of Object.entries(minE)) {
-    const rec = tr?.types[u]?.min_evidence;
-    if (rec !== undefined && rec > ev + 1e-9) f.push(`${u}: the record claims e >= ${rec}, the interface gives ${ev.toFixed(3)}`);
-  }
-  const gr = itemGuessRate(cat, item, nodeLimit);
-  if (!gr) f.push(`the item's guess rate was not computed within ${nodeLimit} play-tree nodes: report it with a proved bound, not a cutoff (§7.18 rule 11)`);
-  else if (b.item_g !== undefined && gr.g > b.item_g) f.push(`item guess rate ${gr.g.toPrecision(3)} is over the declared bound ${b.item_g}`);
-  return ok(G, f, item.id, { minEvidence: minE, itemGuessRate: gr });
-}
-
-/** G15: gate columns E_v recomputed from the routes (§7.18 rule 4) against the record and the DAG.
- *  dagEdges are the published cover arcs [u, v]. */
-export function g15Columns<S>(cat: Catalog<S>, items: Item<S>[], enums: Map<string, Enumeration>, tr: Translation | undefined, dagEdges: [string, string][] | undefined): GateResult {
-  const G = "G15 gate columns";
-  const f: string[] = [];
-  const baseUnits = new Set(cat.base.map((x) => x.unit));
-  const nodeOf = (u: string) => (baseUnits.has(u) ? undefined : cat.modules.get(u)?.node);
-  const cols: Record<string, string[]> = {};
-  const byNode = new Map<string, Item<S>[]>();
-  for (const it of items.filter((x) => x.kind === "gate")) byNode.set(it.node, [...(byNode.get(it.node) ?? []), it]);
-  for (const [v, its] of byNode) {
-    const E = new Set<string>();
-    for (const it of its) {
-      const e = enums.get(it.id);
-      if (!e || !e.exhausted) { f.push(`${v}: gate item ${it.id} has no certified route set, so its column is not defined`); continue; }
-      if (!e.routes.length) { f.push(`${v}: gate item ${it.id} has no success`); continue; }
-      const sets = e.routes.map((r) => new Set(r.units.map(nodeOf).filter((n): n is string => !!n && n !== v)));
-      for (const n of sets[0]) if (sets.every((x) => x.has(n))) E.add(n);
-    }
-    cols[v] = [...E].sort();
-  }
-  if (!tr?.columns) f.push("the translation record has no gate columns (§7.18 rules 4, 14)");
-  else {
-    for (const v of new Set([...Object.keys(cols), ...Object.keys(tr.columns)])) {
-      const a = (cols[v] ?? []).join(","), r = [...(tr.columns[v] ?? [])].sort().join(",");
-      if (a !== r) f.push(`${v}: recorded column {${r}}, the routes give {${a}}`);
-    }
-  }
-  if (dagEdges) {
-    const anc = (v: string) => { const out = new Set<string>(); let fr = [v]; while (fr.length) { const nx: string[] = []; for (const x of fr) for (const [u, w] of dagEdges) if (w === x && !out.has(u)) { out.add(u); nx.push(u); } fr = nx; } return out; };
-    for (const [v, E] of Object.entries(cols)) for (const u of E) if (!anc(v).has(u)) f.push(`${u} is executed on every route of ${v}'s gate but is not an ancestor of ${v} in the DAG`);
-    for (const [u, v] of dagEdges) if (cols[v] && !cols[v].includes(u)) f.push(`the DAG has ${u} → ${v}, but ${u} is not on every admitted route of ${v}'s gate`);
-  }
-  return ok(G, f, undefined, { columns: cols });
-}
-
-/** G16: the item over its recorded parameter support (§7.18 rule 12). */
-export function g16Support<S>(cat: Catalog<S>, item: Item<S>, tr: Translation | undefined, opts: { stateLimit?: number; nodeLimit?: number } = {}): GateResult {
+/** G16: the item over its posed pool (§7.18 rule 12): a success at every recorded parameter, found by
+ * the bounded route search (§7.15 item 12). A search that stops before finding one is reported. */
+export function g16Support<S>(cat: Catalog<S>, item: Item<S>, tr: Translation | undefined, opts: { stateLimit?: number } = {}): GateResult {
   const G = "G16 parameter support";
   const f: string[] = [];
   if (!item.family) return ok(G, ["the item names no family (Item.family)"], item.id);
   const sup = tr?.families?.[item.family]?.support;
   const thetas = sup?.thetas ?? sup?.cells?.map((c) => c.representative);
-  if (!thetas?.length) return ok(G, [`family ${item.family}: no recorded parameters or cell representatives to replay`], item.id);
+  if (!thetas?.length) return ok(G, [`family ${item.family}: no recorded parameters to replay`], item.id);
   if (!item.atTheta && !item.givensAt) return ok(G, ["the item cannot be instantiated at a parameter (Item.atTheta, Item.givensAt)"], item.id);
-  const sig = (e: Enumeration) => [...new Set(e.routes.map((r) => [...new Set(r.units)].sort().join(" ")))].sort().join(" | ");
-  const canon = enumerateRoutes(cat, item, { stateLimit: opts.stateLimit });
   for (const th of thetas) {
-    // the stored instance at θ, posed whole (its own budget and grade); a θ at which the family's draw
-    // has no instance has nothing to replay
     const at: Item<S> | undefined = item.atTheta ? item.atTheta(th) : { ...item, givens: () => item.givensAt!(th) };
     if (!at) continue;
     const label = JSON.stringify(th);
     let e: Enumeration;
-    try { e = enumerateRoutes(cat, at, { stateLimit: opts.stateLimit }); } catch (x) { f.push(`θ=${label}: ${(x as Error).message}`); continue; }
-    if (!e.exhausted) { f.push(`θ=${label}: route search not exhausted, an outstanding obligation`); continue; }
-    if (!e.routes.length) { f.push(`θ=${label}: no success`); continue; }
-    if (sig(e) !== sig(canon)) f.push(`θ=${label}: route unit sets {${sig(e)}} differ from the canonical instance {${sig(canon)}}`);
-    const c = g14Counts(cat, at, e, tr, opts.nodeLimit);
-    if (!c.pass) f.push(...c.findings.map((x) => `θ=${label}: ${x}`));
+    try { e = enumerateRoutes(cat, at, { stateLimit: opts.stateLimit ?? 20_000 }); } catch (x) { f.push(`θ=${label}: ${(x as Error).message}`); continue; }
+    if (!e.routes.length) f.push(`θ=${label}: no success ${e.exhausted ? "" : `within ${e.states} states`}`.trim());
   }
   return ok(G, f, item.id);
 }
 
 /** Every presentation gate for a subject's items, in one call (any subject's gate runner uses this). */
-export function presentationGates<S>(cat: Catalog<S>, items: Item<S>[], enums: Map<string, Enumeration>, bank: Record<string, BankProblem>, tr: Translation | undefined, dagEdges: [string, string][] | undefined, opts: { stateLimit?: number; nodeLimit?: number } = {}): GateResult[] {
+export function presentationGates<S>(cat: Catalog<S>, items: Item<S>[], enums: Map<string, Enumeration>, bank: Record<string, BankProblem>, tr: Translation | undefined, opts: { stateLimit?: number } = {}): GateResult[] {
   const out: GateResult[] = [];
   for (const it of items) {
     const e = enums.get(it.id);
     if (!e) { out.push(ok("G12–G16 presentation", ["no route enumeration for this item"], it.id)); continue; }
-    out.push(g12Carriers(cat, it, e, bank, tr), g13DisplayTiming(cat, it, e), g14Counts(cat, it, e, tr, opts.nodeLimit), g16Support(cat, it, tr, opts));
+    out.push(g12Carriers(cat, it, e, bank, tr), g13DisplayTiming(cat, it, e), g16Support(cat, it, tr, opts));
   }
-  out.push(g15Columns(cat, items, enums, tr, dagEdges));
   return out;
 }

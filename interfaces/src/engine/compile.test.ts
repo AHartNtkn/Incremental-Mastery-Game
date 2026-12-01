@@ -6,7 +6,7 @@ import { compileItem, componentOf, linearExtensions, mergeCatalogs, posedFamily,
 import { flattenings, g10Conformance, matchRoute } from "./conformance";
 import { enumerateRoutes } from "./enumerate";
 import { g11Presentation } from "./gates";
-import { contextCounts, g12Carriers, itemGuessRate } from "./presentation";
+import { contextCounts, g12Carriers } from "./presentation";
 import { Session } from "./session";
 import type { Ports, Reading, Sorted } from "./bindings";
 import type { BankProblem, Translation } from "./types";
@@ -168,14 +168,12 @@ describe("compiled items (note 56 §4)", () => {
     expect(g10Conformance(c.item, enumerateRoutes(c.catalog, c.item), { q3: p3 }).pass).toBe(true);
   });
 
-  it("counts a field's declared language exactly (m, a, guess rate) without listing it", () => {
+  it("counts a field's declared language exactly (m, a) without listing it", () => {
     const field: TemplateKit = { ...kit, responses: (_t, step) => ({ listed: [step.result, JSON.stringify("x")], size: 1000 }) };
     const one: BankProblem = { ...problem, id: "q4", traces: [{ method: "m", steps: [problem.traces[1].steps[0]] }] };
     const c = compileItem(one, tr, field, opts);
     const sp = c.catalog.spec("add.tens"), s0 = c.item.givens(0);
     expect(contextCounts(sp, s0, sp.offers(s0)[0])).toEqual({ m: 1000, a: 1 });
-    // one commit, a stop at every node: leaves = 1 + 1000, accepted = 1
-    expect(itemGuessRate(c.catalog, c.item)!.g).toBeCloseTo(1 / 1001, 12);
     // a typed value the kit did not list is a wrong response of the field, not an illegal move
     expect(sp.accepts(s0, { kind: "add.tens", args: [sp.offers(s0)[0].args[0], JSON.stringify(55)] })).toBe(true);
   });

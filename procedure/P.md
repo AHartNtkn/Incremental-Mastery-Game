@@ -149,8 +149,8 @@ answer format out of the problem).
 
 After the source methods are checked and their units anchored, bind the
 givens to visible objects and choose a shared gesture for each step type.
-Certify the layout, all admitted routes and the family parameter range
-before selecting gates. The rules are §7.18 (from the
+Lay out the givens and pose the family's pool (§7.18 rule 12) before
+selecting gates. The rules are §7.18 (from the
 [resolution of problem 38](../docs/theory/38-hands-on-task-resolution.md)).
 
 ### 7.3 The procedure
@@ -762,6 +762,8 @@ attempts within a stage, and a known calibration.
 
 ### 7.9 Rules from the first trial run
 
+> **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): items 2 (choosing the DAG by expected cost) and 4 (move budgets that force a derived move) are withdrawn. Edges are containment in the worked solution (§7.13), which leaves nothing to price, and no item carries a move or time cap: nobody asked for one and no failure called for it.
+
 A trial of P on a real subject ([note 21](../docs/theory/21-trial-run-euclid-book-one.md),
 answered in [note 22](../docs/theory/22-euclid-book-one-resolution.md)) found choices P left
 open. The answers turn each into a rule that needs no researcher. Only the
@@ -886,6 +888,8 @@ general rules are recorded here.
 
 ### 7.10 Rules for the inputs the procedure takes on trust
 
+> **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): items 1, 2 and 4 (pricing gates and edges, flat-versus-structure gain, tool-unlock pricing) and 7 (distraction levels) are withdrawn. Containment fixes the edges; no source or failure asked for distraction levels.
+
 [Note 24](../docs/theory/24-open-problem-procedure-inputs.md) asked how to set the inputs
 §7.9 assumes; [note 26](../docs/theory/26-procedure-inputs-resolution.md) answers. The
 rules, each applied by the builder alone:
@@ -949,6 +953,8 @@ rules, each applied by the builder alone:
    and a repair h, plan all m levels when c < h and one when c > h.
 
 ### 7.11 Rules for gates, generators and ties
+
+> **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): items 1, 2 and 4 (pricing every ordered pair, self-pricing edges, choosing tool dates with the DAG) and 5's forcing condition are withdrawn, for the reasons given at §7.9. Items 8 and 9 hold over the routes a bounded search finds (§7.15 item 12).
 
 [Note 27](../docs/theory/27-open-problem-gates-generators-ties.md) asked what §7.10 left
 open; [note 28](../docs/theory/28-gates-generators-ties-resolution.md) answers. The rules:
@@ -1014,6 +1020,8 @@ open; [note 28](../docs/theory/28-gates-generators-ties-resolution.md) answers. 
    with no universal bound.
 
 ### 7.12 Rules for pricing the DAG, decisions, forcing with coupled givens, and readings
+
+> **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): items 1 and 2 (DAG search and the reference play law) and 6 and 7 (the two-distance forcing test and its remedies) are withdrawn. Items 3, 4, 5 and 8 stand.
 
 [Note 29](../docs/theory/29-open-problem-scale-delays-decisions.md) and
 [note 30](../docs/theory/30-open-problem-rigid-realization.md) asked what §7.11 left open;
@@ -1164,6 +1172,8 @@ The rule:
 
 ### 7.14 Choosing the gates, and what a gate certifies
 
+> **Withdrawn in part 2026-12-01** (decision 2026-12-01 "Process has to earn its place"): item 2's required-method gates (forcing a method by a cap) and item 5 (pricing the open choices) are withdrawn. Edges are the calls common to the routes the bounded search finds.
+
 [Note 33](../docs/theory/33-open-problem-content-blind-pricing.md) asked what §7.13 leaves
 open; [note 34](../docs/theory/34-content-blind-pricing-resolution.md) and
 [note 35](../docs/theory/35-containment-gate-resolution.md) answer. The rules:
@@ -1284,7 +1294,7 @@ rules that close them:
     still has to show that no foil can be used to succeed.
 13. **One choice node per selected option; the menu is a distraction
     field.** A choice is keyed by its goal and the option picked; the menu
-    it was picked from is recorded as a distraction field, not part of the
+    it was picked from is not part of the
     key, so adding cards does not multiply nodes. The choice's gate must
     present the union of the menus at which any caller makes that pick.
     Declared monotonicity: a correct pick among a menu certifies the same
@@ -1325,7 +1335,15 @@ rules that close them:
     one of its units; that alone does not fail the gate, which fails only
     if its scored claim needs the event. To grade such a decision, realize
     a gate in which every admitted order reaches that menu.
-12. **Certifying a gate's route set ([note 37](../docs/theory/37-certifying-route-sets-resolution.md)).**
+12. **Searching a gate's routes, bounded** (amended 2026-12-01, decision 2026-12-01 "Process has to earn its place"). The
+    route search runs to a fixed state limit and is never required to
+    finish. It looks for routes the stored traces don't cover (shortcuts,
+    untraced methods); what it finds is checked against the traces, and a
+    search that stops early is not a failure. The reason a search exists at
+    all is real: a shortcut lets a player pass without the skill. The
+    reason it was exhaustive was not: no recorded failure needed it, and it
+    made one gates run take over 16 minutes. The original text, for
+    reference: ~~Certifying a gate's route set ([note 37](../docs/theory/37-certifying-route-sets-resolution.md)).~~
     An admitted route is a successful history with no successful history
     on a proper subset of its commits. Exhaustive search can need one
     inspection per reachable construction set; the savings come from
@@ -1376,9 +1394,8 @@ with the unit list.
    rule (executed where executable, by ✓ otherwise), and the last result
    must pass ✓. A step whose rule is "the answer to this problem" (no rule
    over stated inputs) fails, so an answer-only trace cannot be stored.
-   An independent reviewer reads the traces, not only the interfaces, with
-   one question: would a careful teacher accept this as showing every step
-   a learner takes?
+   Whoever writes the traces reads them with one question: would a
+   careful teacher accept this as showing every step a learner takes?
 3. **Base means "not taught", never "not shown".** A base step stays on the
    trace and is performed by the player as a commit in the interface. It
    adds no unit and no edge, and the guide may mark it non-instructional
@@ -1444,7 +1461,7 @@ settled six unclear points:
 13. **This section governs brainstorm 08** wherever that note makes the
     interface the source of a trace.
 
-**Order of work.** Sample, then trace (rules 1–2, with the trace review),
+**Order of work.** Sample, then trace (rules 1–2),
 then split and anchor (units labelled on trace steps), then translate the
 families into hands-on items and derive the interfaces (rule 4, §7.18),
 then gates including conformance (rule 5) and presentation (§7.18 rule
@@ -1551,7 +1568,9 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
    directions on the declared responses. Report both the literal and the
    transport-contracted verdict. Every promised method has an admitted
    route; every admitted route matches a source method (§1).
-4. **Matching traces does not preserve P's output; check the output.**
+4. **(Optional, 2026-12-01.)** Only when re-translating a graph that is
+   already published; never required for a new build.
+   **Matching traces does not preserve P's output; check the output.**
    Identical competence traces preserve the incidence table on a fixed
    bank, but a translation can still change the selected gate, an anchor,
    or a whole call (through one changed binding). The necessary and
@@ -1596,28 +1615,21 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
    no preview of a unit's product before commit; (d) one parametrized
    template per step type, used in every occurrence (practice, gates,
    holes), never switched by family.
-8. **Drag or entry is decided by evidence, and 𝒯 is an output.** At every
-   required commit context h (base and medium commits included),
-   e_h = P_able(success | h) − P_blind(success | h) = 1 − s_h − g_h under
-   the declared laws. Discard any assignment with e_h ≤ 0 at some site or
-   outside the declared bounds. Entry is faithful when the assessed act is
-   producing the written string; a numeric or lexical result alone says
-   nothing about the need to write. A scale that decodes the position the
-   player chose may express a computed value in the same production; a
-   scale that places the mark itself performs the computation. 𝒯 is the
-   set of step types the selected build assigns fields (§3).
-   *Amended by [note 91](../docs/theory/91-free-commits-carry-no-evidence-resolution.md)
-   (adopted 2026-11-30): a free commit, where every legal response is a
-   correct act that continues a stored route at every θ of Θ, is not a
-   required commit context; e is taken over the type's other commits.*
-9. **Bounded one-drag existence.** With blind-uniform distinct
-   destinations, m = |M| reachable destinations and a of them accepted, a
-   bounded template exists iff at every required context 1 ≤ a ≤ ⌊εm⌋ and
-   m ≤ N (and e > 0 where required). Count distinct reachable states for N
-   and summed move masses for g. For a parametrized drag: the reachable
-   image covers the required outputs and μ{accepted} ≤ ε. When a carrier
-   state must mean the same response at all its uses, use one decoding
-   variable per state, jointly across contexts (§3).
+8. **Drag by default; a field where the act is writing** (amended
+   2026-12-01, decision 2026-12-01 "Process has to earn its place"). Every step is a drag commit on its input
+   carriers (decision 2026-11-24: skill tests use declarative dragging by
+   default), except where the act the family assesses is producing a
+   written string, which is committed in a field. A numeric or lexical
+   result alone does not make the act writing. A scale that decodes the
+   position the player chose may express a computed value in the same
+   production; a scale that places the mark itself performs the
+   computation. 𝒯 is the set of step types committed in fields.
+9. **A drag must not give the answer away.** Its targets must not single
+   out the correct one (rule 7c covers display); beyond that no evidence
+   score, guessing model or bound ε, N is required. The withdrawn rules 8
+   and 9 (evidence e = P_able − P_blind, bounded one-drag existence) and
+   the amendments of notes 78, 80, 81 and 91 came from a question Claude
+   posed, not from a need anyone recorded; they are history.
 10. **Initial layout.** Place the public givens and the goal on available
     sites, reserve empty places for products, carry the same object
     forward (or through an audited transport). Every initially filled role
@@ -1643,49 +1655,15 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     test, acts after any wrong commit stay available, unscored when
     their inputs are out of bounds and graded on their actual inputs
     otherwise (resolution of problem 38 §3).*
-11. **Selecting the build, jointly.** Families sharing a step type share its
-    template (rule 7d), so choose over joint tuples, not family by family,
-    unless the joint selection is checked directly. Feasibility first: rules
-    1–10, H1–H8 of note 38, P's anchors, compulsory gates, conformance,
-    forcing, acyclicity and lesson availability, parameter coverage (rule
-    12), and fixed columns when translating a fixed graph. Then, in order:
-    fewest additional families for declared auxiliary obligations; most
-    distinct original target types assigned a drag; fewest additional
-    types requiring fields; largest minimum of e_h over required contexts;
-    smallest maximum of medium commits on an admitted target route;
-    smallest maximum of visible sentences; smallest declared certification
-    cost (note 37 Q3). Ties: least canonical encoding of the whole tuple
-    under renaming; a perfectly symmetric orbit is returned as the orbit.
-    Report each gate's guess rate as accepted leaves over all leaves of
-    the capped play tree under the stated stopping rule (§5).
-    *Amended by [note 78](../docs/theory/78-gesture-time-in-template-selection-resolution.md)
-    (adopted 2026-11-26): (i) a drag is infeasible where the entry template
-    has at least its e and is faster for every operator vector of the
-    durations box, operators shared; (ii) "largest minimum of e_h" counts
-    g under the blind law uniform over the template's responses in the
-    type's recorded result set R_T, where |R_T| ≥ 2, and under rule 8's
-    declared law where |R_T| = 1; (iii) a number board's detents are R_T
-    at hundred-chart positions (rule 9's N is the range 0–199 on grade 4's
-    canvas), infeasible outside that range or with one detent.*
-    *Amended by [note 80](../docs/theory/80-response-carriers-per-item-resolution.md)
-    (adopted 2026-11-26): (iv) a drag template is infeasible where
-    another drag with the same drag count and ranking e no worse has the
-    lower worst-case count of inspected items at every required commit
-    (the durations box's shared operators, a positive search slope);
-    (v) a chart cell's tray offers the cell's declared language, 0–9.*
-    *Amended by [note 81](../docs/theory/81-learning-cost-in-template-selection-resolution.md)
-    (adopted 2026-11-26): (vi) the last criterion before the canonical
-    tie-break is the smallest number of distinct response carriers in
-    the whole build, each counted once.*
-    *Applied by [note 86](../docs/theory/86-menu-exclusions-judged-rendered-resolution.md)
-    (adopted 2026-11-26): a look that finds a template wrong prompts a
-    reading of the family's checked method for the step's assessed act;
-    a stated act, kept as a sourced input, is applied as feasibility
-    before these criteria (its form under rule 8: language-complete
-    templates pass, menus narrowed to results fail; its relation under
-    rule 10, and a relation the signature lacks goes to the trace stage
-    under rule 2); an unstated act changes nothing; a rerun that changes
-    what a player sees attaches before and after previews.*
+11. **One template per step type, chosen once** (amended 2026-12-01,
+    decision 2026-12-01 "Process has to earn its place"). Families sharing a step type share its template (rule 7d).
+    Choose it by rule 8, check rules 1–7 and 10 and the containment rules,
+    and if two templates both pass, take the one with fewer moves for the
+    player, then the one already used elsewhere. No joint lexicographic
+    selection, evidence ranking or canonical tie-break is required; those
+    (and the note 86 restriction on changing a template that looks wrong)
+    are withdrawn. A template that looks wrong when rendered is changed:
+    "would you be proud of this?" (Anthony, 2026-11-26) is the test.
 12. **Pose a small pool and compute its properties.** (Amended
     2026-12-01, decision "Process has to earn its place".) A family's
     declared parameter set Θ is the finite pool of instances the game
@@ -1723,35 +1701,19 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     in the caller's display and state context (overlay sentences, remaining
     cap); two screens that pass alone do not pass together automatically.
 14. **What a build records per family:** source weight and bindings,
-    checked methods, protected acts and interchangeable representations;
-    the selected template per type (hence 𝒯); input and output bindings;
-    initial layout; the certified parameter support; the replay
-    certificate, per-step evidence, per-gate guess rate, anchor origins and
-    gate columns. A witness shows realizability; a failed check names the
+    checked methods, the selected template per type (hence 𝒯), input and
+    output bindings, initial layout and the posed pool. (Replay
+    certificates, per-step evidence, guess rates, anchor origins and gate
+    columns are no longer recorded, 2026-12-01.) A witness shows realizability; a failed check names the
     binding, display, move or route; exhaustion proves infeasibility within
     the declared vocabulary. A translation of sampled instances never
     authorizes a different target distribution, an unproved family, or an
     edge inferred from two labels on one trace.
 
-**Enforced in code** (each with planted-violation tests).
-`procedure/check.py --stage translate` checks the record of rule 14
-(published conventions, declared media, one mode and template per step
-type, positive evidence), the joint selection of rule 11 (it enumerates
-the recorded candidates jointly, or, when no layout requires a template,
-decides the independent type and layout components exactly, which a test
-checks against enumeration; the built tuple must be the least), and the parameter certificates of rule 12 (enumeration of the
-whole declared set, or a partition into cells with representatives and
-proof files). In `interfaces/src/engine/`: G11 (mode and template per
-move, prompt length), G12 carrier binding (rule 7a, rule 13 parts 1–2:
-givens on published carriers, operands are exactly the step's inputs by
-origin, the product visible with the player's value), G13 display timing
-(rule 7c: every visible or previewed object comes from a given, a
-committed product, floor or text, nothing shows a pending result, display
-and preview code never consult a checker), G14 counts (rules 8, 9, 11: m,
-a and e at every commit, the declared ε and N, the record never
-overstating e, and the item's guess rate under uniform complete play),
-G15 gate columns (rule 4, against the record and the published DAG) and
-G16 parameter support (rule 12: replay at every recorded parameter or
-cell representative). What stays procedure text is in
-[`docs/audit-research-vs-workflow.md`](../docs/audit-research-vs-workflow.md).
-
+**Enforced in code.** `procedure/check.py --stage translate` checks the
+record of rule 14 (published conventions, declared media, one mode and
+template per step type). In `interfaces/src/engine/`: G10 conformance on
+the routes the bounded search finds (§7.16 rule 5, §7.15 item 12), G11
+(mode and template per move, prompt length), G12 carrier binding (rule
+7a, rule 13 parts 1–2) and G13 display timing (rule 7c). G14 (evidence
+counts) and G15 (gate columns) are withdrawn with rules 8, 9 and 4.

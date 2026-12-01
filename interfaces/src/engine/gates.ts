@@ -2,7 +2,7 @@
 // Each gate returns pass/fail with findings; nothing here is waived silently.
 
 import { annotated, scriptOf } from "./annotate";
-import { enumerateRoutes, isDecisionEvent, partialCertificate, twoDistance, type Enumeration } from "./enumerate";
+import { enumerateRoutes, isDecisionEvent, type Enumeration } from "./enumerate";
 import { sameMove } from "./guide";
 import { Session, type Catalog } from "./session";
 import type { Item, Move, Translation } from "./types";
@@ -226,7 +226,7 @@ export function g5Guide<S>(cat: Catalog<S>, it: Item<S>): GateResult {
   return ok("G5 guide never plays", f, it.id);
 }
 
-/** G7: exhaustive routes, no tie, claim forced, every other unit has a gate somewhere. */
+/** G7: on the routes found, no tie, and every other unit has a gate somewhere. */
 export function g7Routes<S>(cat: Catalog<S>, it: Item<S>, e: Enumeration, realizedUnits: Set<string>, preds?: Set<string>, predsOf?: (node: string) => Set<string>): GateResult {
   const f: string[] = [];
   // Palette rule (note 15 §7.15 item 10): base + strict predecessors + own unit.
@@ -255,22 +255,12 @@ export function g7Routes<S>(cat: Catalog<S>, it: Item<S>, e: Enumeration, realiz
     if (u !== it.claim && n && !preds.has(n) && !viaCall && !menuOfClaim.includes(u) && !menusCalled.includes(u)) f.push(`palette unit ${u} (node ${n}) is not a strict predecessor of ${it.node}`);
   }
   const baseUnits = new Set(cat.base.map((b) => b.unit));
-  if (!e.exhausted) {
-    // theory/37 Q4: state only what the completed prefix and proved witnesses support
-    const c = partialCertificate(cat, it, e);
-    f.push(`search not exhausted: every route of at most ${e.depthCompleted} moves was checked, the cap is ${e.budget} (${e.states} states); ${c.disposition}`);
-    if (c.certifiedTies.length) f.push(`certified tie from witnesses: ${c.certifiedTies.join(", ")}`);
-    for (const u of c.forcedAtMost) if (!baseUnits.has(u) && u !== it.claim && !isRealized(u, realizedUnits)) f.push(`may call ${u} (on every witness), whose gate is not realized`);
-    return ok("G7 routes", f, it.id);
-  }
+  // The route search is bounded (§7.15 item 12 as amended 2026-12-01): a search that stopped early is
+  // not a failure, and ties are judged on the routes it found.
   if (!e.routes.length && e.exhausted) f.push("no successful route within the cap");
   // order-dependent decision events are not units of the gate unless the claim is one (note 15 §7.15 item 11)
   const tied = e.possible.filter((u) => !e.forced.includes(u) && (!isDecisionEvent(u) || u === it.claim));
   if (tied.length) f.push(`tie: units on some routes but not all: ${tied.join(", ")}`);
-  if (it.palette.includes(it.claim)) {
-    const d = twoDistance(e, (r) => r.units.includes(it.claim));
-    if (!d.forced && e.exhausted) f.push(`claim ${it.claim} not forced: d+ = ${d.dPlus}, d- = ${d.dMinus}, cap ${e.budget}`);
-  }
   for (const u of e.forced) if (!baseUnits.has(u) && u !== it.claim && !isRealized(u, realizedUnits)) f.push(`calls ${u}, whose gate is not realized`);
   return ok("G7 routes", f, it.id);
 }

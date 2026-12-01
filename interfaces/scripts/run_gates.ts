@@ -13,9 +13,12 @@
 //
 // Writes, and nothing else:
 //   procedure/gates/report.md    every gate, item and finding (nothing is waived silently);
-//   procedure/gates/routes.json  schema routes/1: per item, whether its route set is certified (the
-//                                search exhausted and G10 conforming) and, if so, each admitted route
-//                                as the method it realizes and its step sigs. The dag stage reads it.
+//   procedure/gates/routes.json  schema routes/1: per item, whether its routes conform (G10 passes on the
+//                                routes the bounded search found) and, if so, each route found as the
+//                                method it realizes and its step sigs. The dag stage reads it.
+// The route search is bounded (P §7.15 item 12 as amended 2026-12-01): it stops at --state-limit states
+// (default 20,000) and an unfinished search is not a failure. Each gate runs in its own try/catch, and
+// any gate that takes over 5 s on one item is printed.
 // Exits 1 if any gate fails; the files are still written so the findings can be read.
 
 import { execFileSync } from "node:child_process";
@@ -26,7 +29,7 @@ import type { CState } from "../src/engine/compile";
 import { g10Conformance } from "../src/engine/conformance";
 import { enumerateRoutes, type Enumeration } from "../src/engine/enumerate";
 import { g1Contract, g11Presentation, g2ModeBlind, g3NoAutomation, g4Solvable, g5Guide, g8WrongOptions, g9Log, type GateResult, type Registry } from "../src/engine/gates";
-import { g12Carriers, g13DisplayTiming, g14Counts, g16Support } from "../src/engine/presentation";
+import { g12Carriers, g13DisplayTiming, g16Support } from "../src/engine/presentation";
 import type { Catalog } from "../src/engine/session";
 import type { BankProblem, Item, Translation } from "../src/engine/types";
 
@@ -34,7 +37,7 @@ const ROOT = resolve(new URL("..", import.meta.url).pathname, "..");
 const subject = process.argv[2];
 if (!subject || subject.startsWith("-")) { console.error("usage: run_gates.ts <subject> [--state-limit N]"); process.exit(2); }
 const li = process.argv.indexOf("--state-limit");
-const stateLimit = li > 0 ? Number(process.argv[li + 1]) : 1_500_000;
+const stateLimit = li > 0 ? Number(process.argv[li + 1]) : 20_000;
 const PROC = join(ROOT, "content", subject, "procedure");
 const OUT = join(PROC, "gates");
 const MOD = join(ROOT, "interfaces", "src", subject, "index.ts");
@@ -91,21 +94,30 @@ for (const [k, id] of ids.entries()) {
     routes[id] = { certified: false, reason: (x as Error).message };
     continue;
   }
-  const g10 = g10Conformance(it, e, bank);
+  const run = (name: string, f: () => GateResult): GateResult => {
+    const t = Date.now();
+    let r: GateResult;
+    try { r = f(); } catch (x) { r = { gate: name, pass: false, findings: [`threw: ${(x as Error).message}`] }; }
+    const ms = Date.now() - t;
+    if (ms > 5000) console.error(`  slow: ${name} on ${id} took ${(ms / 1000).toFixed(1)} s`);
+    return r;
+  };
+  const g10 = run("G10 trace conformance", () => g10Conformance(it, e, bank));
   const itemResults = [
-    g1Contract(cat, [it], reg, []), g2ModeBlind(cat, [it], 20, sources), g3NoAutomation(cat, [it], sources), g4Solvable(cat, it), g5Guide(cat, it),
-    g8WrongOptions(cat, it), g9Log(cat, [it]), g10, g11Presentation(cat, it, e, tr),
-    g12Carriers(cat, it, e, bank, tr), g13DisplayTiming(cat, it, e), g14Counts(cat, it, e, tr), g16Support(cat, it, tr),
+    run("G1", () => g1Contract(cat, [it], reg, [])), run("G2", () => g2ModeBlind(cat, [it], 20, sources)),
+    run("G3", () => g3NoAutomation(cat, [it], sources)), run("G4", () => g4Solvable(cat, it)), run("G5", () => g5Guide(cat, it)),
+    run("G8", () => g8WrongOptions(cat, it)), run("G9", () => g9Log(cat, [it])), g10, run("G11", () => g11Presentation(cat, it, e, tr)),
+    run("G12", () => g12Carriers(cat, it, e, bank, tr)), run("G13", () => g13DisplayTiming(cat, it, e)), run("G16", () => g16Support(cat, it, tr)),
   ].map((r) => ({ ...r, item: id }));
   results.push(...itemResults);
   const methods = compiled.items[id].methods.map((m) => ({ method: m.method, sigs: m.steps.map((s) => s.sig).sort() }));
   const sigOf = new Map(compiled.items[id].methods.flatMap((m) => m.steps.map((s) => [s.key, s.sig] as const))); // a move names its step by key
-  routes[id] = e.exhausted && g10.pass
+  routes[id] = g10.pass
     ? { certified: true, depth: e.depthCompleted, states: e.states, routes: e.routes.map((r) => {
         const sigs = (r.moveList ?? []).map((m) => sigOf.get(String(m.args[0]))!).sort();
         return { methods: methods.filter((m) => m.sigs.join("\n") === sigs.join("\n")).map((m) => m.method), sigs, rules: [...new Set(r.steps?.map((s) => s.rule))].sort() };
       }) }
-    : { certified: false, depth: e.depthCompleted, states: e.states, reason: e.exhausted ? "G10 fails" : `search stopped at depth ${e.depthCompleted} of ${e.budget}` };
+    : { certified: false, depth: e.depthCompleted, states: e.states, reason: "G10 fails" };
   console.error(`[${k + 1}/${ids.length}] ${id}: ${e.states} states, exhausted ${e.exhausted}, ${itemResults.filter((r) => !r.pass).length} gates fail, ${Date.now() - t0} ms`);
 }
 
@@ -117,10 +129,10 @@ const esc = (s: string) => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
 writeFileSync(join(OUT, "report.md"), [
   `# Gate report: ${subject}`, "",
   "Generated by `interfaces/scripts/run_gates.ts` (the gates stage). Do not edit.", "",
-  `${ids.length} compiled items; ${Object.values(routes).filter((r) => (r as { certified: boolean }).certified).length} with certified route sets.`, "",
+  `${ids.length} compiled items; ${Object.values(routes).filter((r) => (r as { certified: boolean }).certified).length} whose routes conform.`, "",
   "**What a pass does not yet show** (theory/69 §5): a compiled item takes an act on every legal binding of its",
-  "template's pick law, and a wrong act sets its product (theory/69 §4 rules 1-3); G14's m and a at each commit",
-  "count every legal group (rule 4). The route search, G10, G12 and G14's guess rate still run on the listed acts,",
+  "template's pick law, and a wrong act sets its product (theory/69 §4 rules 1-3).",
+  "The route search, G10 and G12 still run on the listed acts,",
   "each enabled step's binding with every response its template lists: the production-correct acts on other",
   "bindings need the productions run on them, and the legal groups are too many to list (rule 5). So for compiled",
   "items they reproduce the construction, and a pass is not yet a pass of §7.18 rule 7(b). This line stays until",
