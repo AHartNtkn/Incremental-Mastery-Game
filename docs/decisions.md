@@ -295,7 +295,7 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   skill's move needs a sub-skill's result, it leaves a hole that the player
   fills through the sub-skill's own interface, opened in place. A problem's
   components are its call tree.
-- **Consequences (Claude):** lessons and tests offer the same moves and
+- **Consequences (Claude):** *(as to refusing a move in a lesson, superseded 2026-12-01 by "Items are playgrounds, not replays of one stored method")* lessons and tests offer the same moves and
   compute the same things, differing only in feedback after a move; choices
   include wrong options where recognising the right move is a skill; units
   are kept out of a problem only by choosing the problem, never by computing
@@ -4258,6 +4258,9 @@ The alternative was whole listings of searched folders. That is also sound, but 
 
 ## 2026-12-01. Compiled items take an act on every legal binding (note 69 §4)
 
+*Rule 2 below ("The verdict uses the traces") is superseded by "Items are playgrounds, not replays of one stored method" (same day): an act is right when its response is its production's result on its actual inputs. A lesson no longer refuses a wrong act (rule 3).*
+
+
 **Who:** Claude (item-compiler builder), from tool review 4's F3; coordinator's go-ahead 2026-12-01
 
 **What.** The item compiler follows note 69 §4 rules 1-4 (tool review 4, F3).
@@ -4693,6 +4696,9 @@ pacing for short lessons").
 
 ## 2026-12-01. No limits on tries or undo inside a lesson or walkthrough
 
+*The scored item's cap on kept commits, kept below, is withdrawn by "Items are playgrounds, not replays of one stored method" (same day): a longer route costs only time.*
+
+
 *The part on tries is withdrawn the same day by "A lesson ends after three
 tries at a step and waits for a later day". The part on undo stands.*
 
@@ -4738,6 +4744,9 @@ refusals at the sites the session offers", and the guide part of
 **Supersedes.** Note 11 §1.1's λ₊ = 1 and L̄ = 2; note 90 §1's "one lesson at every daily return" and §4's one-lesson refusal; in 2026-11-29 "The reference path is the envelope of the fastest member playing the game's loop (note 90)", the refusal of a return that builds more than one lesson.
 
 ## 2026-12-01. A lesson ends after three tries at a step and waits for a later day
+
+*Amended by "Items are playgrounds, not replays of one stored method" (same day): no move is refused, so a try is a wrong submitted end state, and the practice item ends at the third. The wait for a later day stands.*
+
 
 **Who.** Anthony (2026-12-01: "it actually does make sense to end a
 lesson after a certain amount of tries. Forcing the player to wait for
@@ -4871,6 +4880,9 @@ The guide's delay stays 0 (decision 2026-11-26), and walkthrough timing is still
 
 ## 2026-12-01: Per-unit outcomes are note 25 C7b's update on items without compact holes
 
+*The wrong-commit and wasted-move rules here are reversed by "Items are playgrounds, not replays of one stored method" (same day), rule 5: blame follows the end state, and an abandoned or undone wrong act docks nothing.*
+
+
 **Who.** Claude (thread "Build missing mastery mechanics"), on the audit item "note 25's joint per-skill update replacing the blame.ts stand-in" and decision 2026-11-24 "Rules for composed skill tests (theory/25)" ("joint (not independent) per-unit updates").
 
 **What.** C7b: "An exact observed retrieval is a point mass"; joint, correlated beliefs arise only from an ambiguous compact failure. In every compiled item each commit has one owning unit and no compact holes (`compile.ts` emits none). So the joint posterior of a scored attempt is the point mass on its commits' observed outcomes, which is what `blame.ts` computes. One rule did not follow C7b: "failure on the node's own unit if no unit took the blame". It now follows the record. A failed attempt with no wrong commit either stopped early or wasted a move. Each remaining script step that was open where it stopped (enabled and sound at the restored state of its correction, note 25 C5) was an opportunity the player did not take, and C6a and C6c score a failure to respond as a failure (note 43: "Timeouts count as failures"). A kept right commit the script does not use was a wasted move. Those units fail (`leftUndone`). The node's own unit fails only when neither names a unit. Pace grades on passed items are unchanged.
@@ -4886,3 +4898,34 @@ The guide's delay stays 0 (decision 2026-11-26), and walkthrough timing is still
 **Why.** Anthony: "I'm actually perfectly fine with that. That's intuitive and fairly easily viewable, and you can indicate that pretty easily to the player." Note 76 Prop. 8: the hull pays nothing for a non-dominated solution inside it; the dominated region is strictly monotone.
 
 **Governs:** game/src/core/puzzles.ts; game/src/ui/Monument.tsx
+
+## 2026-12-01: Items are playgrounds, not replays of one stored method
+
+**Who.** Anthony, 2026-12-01 20:13 UTC (project chat): "It was never supposed to be the case that every lesson or skill only has one solution. In the sense that you have to replay exactly a particular set of steps, and if you don't replay those steps, it's wrong. ... you want a general playground, which is restricted in such a way that you're pushed to do the right thing. You're not supposed to have a bunch of guardrails there. ... the students should 100% be able to shoot themselves in the foot, which is why we have an undo button ... The student should not be docked for making a wrong step." His words on the subject, all of them, are now in [`docs/vision/interfaces-in-anthonys-words.md`](vision/interfaces-in-anthonys-words.md), which governs every interface, item, lesson, test, guide and puzzle. Origins traced and the reversal worked out by Claude (thread "Rebuild lessons as free drag playgrounds").
+
+**What.** The game's items, in every mode, and its puzzles are built from one library of skill components (one per unit, decision 2026-11-24 "Interfaces never perform a step that is a skill"). An item offers components and givens and states a goal; the player may apply any offered component to any legal group of visible carriers with any response.
+
+1. **Every act is kept, in every mode.** No mode refuses a move for being wrong. Undo is free.
+2. **An act is right when its response is its production's result on the act's actual inputs** (the subject's `productions.py` `run`, or `check` for a decision, run in the game), not when it matches a stored step. Outside the production's bounds it is unscored.
+3. **An attempt is judged by its end state.** It passes when the goal holds the problem's answer and that answer's derivation (the acts its value was made by, back to the givens) is all right acts. Any valid derivation passes, stored or not. Acts off the derivation (dead ends, abandoned work) are not judged. There is no cap on kept moves; a longer route costs only time.
+4. **Wrong moves are never counted one by one.** Their cost is time, which grades the attempt against par (decision 2026-12-01 "Lessons and reviews are graded by time against par"): all time spent in a unit's component is that unit's time, kept or undone, right or wrong.
+5. **Blame follows the end state.** A passed attempt credits each unit with a right act on the answer's derivation, graded by its time. A failed attempt fails each unit whose wrong act stands in the work toward the goal, and each unit every valid derivation needs that the player never applied rightly. A wrong act the player abandoned or undid docks nothing. Right acts elsewhere are observed as successes (note 25 C7b's point mass).
+6. **A try is a submitted end state.** A lesson's practice item ends, failed, at the third wrong submission (not the third wrong move), and the lesson waits for a later day, as decision 2026-12-01 "A lesson ends after three tries at a step and waits for a later day" asked; its per-step count is withdrawn because steps are no longer refused.
+7. **The stored worked solution is the intended solution**, one among those an item accepts: the guide the player walks ("Show me how", the first explanation, the correction after a failure), the check that the item is solvable, and the par. It is not the item's definition, and an unstored valid method is accepted, never refused.
+8. **The guess rate (G14) is the chance that random play reaches a passing end state**, which under rule 3 needs a valid derivation, so it is bounded by the sum over valid derivations of each one's product of a/m; the shortest derivation dominates.
+9. **Containment (P §7.13) is read over every valid derivation the item's components admit**, not over the stored traces alone, since those are the routes the item now accepts.
+
+**Where the replay philosophy came from.** Not from Anthony; each piece was Claude's:
+
+- *Lessons refuse a wrong move.* Brainstorm 07 §1 item 5 and §5's table (2026-11-24, Claude's design), carried into decision 2026-11-24 "Interfaces never perform a step that is a skill" as "Consequences (Claude)": "differing only in feedback after a move". Anthony's rule there was only that no skill step is automated.
+- *The interface is the trace.* P §7.16 rules 4, 5 and 11 (2026-11-25, decision "The worked solution comes first"). Anthony's complaint was that the guide read "Write 66." and "does not reflect the reasoning required to solve the problem": a complaint about the guide. The fix made the stored trace also the definition of the item: "every trace step is one player commit" (rule 4), "the interface's admitted routes, replayed, must be the trace's steps" (rule 5), and a route matching no stored trace "fails until its method's trace is written ... or the interface refuses it" (rule 11).
+- *An act is right only if it is a stored step.* Note 56 §4 and `compile.ts` ("each trace step is one commit ... with the step's result as the only accepted response"), and note 69 §4 rule 2 as adopted on 2026-12-01 ("An act is right exactly when it equals an enabled step of a method still alive").
+- *Wrong moves docked.* Notes 68 and 110 (a bound on refused commits per site), the scored item's cap on kept commits ("a wasted commit fails the item"), and `blame.ts` (a failed attempt fails every unit with a wrong commit, undone or not; a kept right commit the script does not use "was a wasted move" and fails).
+
+Measured on 2026-12-01 (note 116 B1): 322 of grade 4's 389 compiled items have exactly one stored method, so most items accepted exactly one sequence; and no component could run a skill on numbers a puzzle or the player chooses.
+
+**Why the reversal is right on the project's own terms.** Containment edges are "executed on every admitted route" (P §7.13); a route the item refuses is not thereby not a route of the problem, so refusing unstored methods made the DAG depend on which traces were written. Per-skill evidence is better measured by time in each component (Anthony 2026-11-24 23:21) than by matching a script, which counted a correct alternative as a wrong move. And puzzles need components that run a skill on any values (note 116 B1), which a replay cannot do.
+
+**Supersedes.** P §7.16 rules 4, 5 and 11 as they read before today (amended there); P §7.18 rule 9's measure (amended there); note 69 §4 rule 2 (the verdict uses the traces); brainstorm 07 §1 item 5 and §5's lesson column (refusal); the "Consequences (Claude)" bullet of 2026-11-24 "Interfaces never perform a step that is a skill" as to refusal; the per-step count of 2026-12-01 "A lesson ends after three tries at a step and waits for a later day" (a try is now a submission); the scored item's cap on kept commits kept by 2026-12-01 "No limits on tries or undo inside a lesson or walkthrough"; and the wrong-commit and wasted-move rules of 2026-12-01 "Per-unit outcomes are note 25 C7b's update on items without compact holes". Gate G10 (trace conformance) becomes the solvability check: the stored trace replays as a valid derivation to a passing end state.
+
+**Open.** How a choose or recognize unit is observed when the player's choice shows only in which component they use (research candidate). Per-unit par on a route other than the stored one: today a unit's par counts its acts on the player's own derivation.

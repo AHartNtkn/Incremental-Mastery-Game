@@ -1408,7 +1408,7 @@ with the unit list.
    trace and is performed by the player as a commit in the interface. It
    adds no unit and no edge, and the guide may mark it non-instructional
    (decision 2026-11-24), but it is not removed from the method.
-4. **The interface is derived from the trace, not the reverse.** Every
+4. **The interface is derived from the trace, not the reverse.** *(Amended 2026-12-01, decision 2026-12-01 "Items are playgrounds, not replays of one stored method"; [`docs/vision/interfaces-in-anthonys-words.md`](../docs/vision/interfaces-in-anthonys-words.md): the trace fixes which components and givens the item offers and is its intended solution; the item accepts every valid derivation, not only the trace's steps.)* Every
    trace step is one player commit, made on the step's inputs as the
    interface lays them out (the thing worked on is the thing the step
    reasons about). A decision on the trace is posed as a commit. This
@@ -1417,7 +1417,7 @@ with the unit list.
    step, is §7.18 (rules 7–10).
    Compact holes stay compact in the interface, but the callee's step is
    still on the trace, so the caller's reason can state it.
-5. **Trace conformance is a gate.** For each item and seed, the
+5. **Trace conformance is a gate.** *(Amended 2026-12-01, decision 2026-12-01 "Items are playgrounds, not replays of one stored method"; [`docs/vision/interfaces-in-anthonys-words.md`](../docs/vision/interfaces-in-anthonys-words.md): the gate is now solvability. The stored trace, replayed, must be a valid derivation that reaches a passing end state. Other routes are not refused; an act is graded by its production on its actual inputs.)* For each item and seed, the
    interface's admitted routes, replayed, must be the trace's steps in an
    order the trace allows: each commit matched to one step, with the step's
    result as its value. A trace step with no commit, or a graded commit with
@@ -1454,7 +1454,7 @@ settled six unclear points:
     the item's declared palette (and declared mask), never to a built
     interface. A gate interface that supplies or fixes a trace decision
     fails conformance; lessons may supply decisions (§7.13 item 4).
-11. **One trace per admitted method.** Every admitted route matches some
+11. ~~**One trace per admitted method.**~~ *(Withdrawn 2026-12-01, decision 2026-12-01 "Items are playgrounds, not replays of one stored method"; [`docs/vision/interfaces-in-anthonys-words.md`](../docs/vision/interfaces-in-anthonys-words.md): an untraced valid method is accepted, never refused. The route search still finds such methods, for containment over every valid derivation and for shortcuts that skip the unit a gate certifies, which are fixed by choosing the problem, never by refusing the route.)* Every admitted route matches some
     stored trace and every stored trace is matched by some route. A route
     matching none fails until its method's trace is written and checked,
     or the interface refuses it. The route search finds untraced methods,
@@ -1632,7 +1632,7 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
    the position the player chose may express a computed value in the same
    production; a scale that places the mark itself performs the
    computation. 𝒯 is empty.
-9. **Random input must rarely solve an item** (amended 2026-12-01;
+9. **Random input must rarely solve an item** *(measure amended 2026-12-01, decision 2026-12-01 "Items are playgrounds, not replays of one stored method"; [`docs/vision/interfaces-in-anthonys-words.md`](../docs/vision/interfaces-in-anthonys-words.md): the chance that random play reaches a passing end state, a valid derivation of the answer; bounded by the sum over valid derivations of each one's product of a/m, which the worked solution's product approximates when it is the shortest)* (amended 2026-12-01;
    Anthony: "how likely is randomized input actually going to solve the
    problem? And if it has a very high likelihood, that is an issue").
    Along the item's worked solution, each commit offers m distinct

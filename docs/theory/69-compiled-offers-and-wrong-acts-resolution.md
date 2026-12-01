@@ -106,7 +106,7 @@ For every compiled item, in every session mode:
    offer depends on the traces or on which method is alive. ([Note 110](110-undo-and-test-tries-resolution.md)
    3c, in review, derives what an item's stopping rule does to these
    offers at its cap.)
-2. **The verdict uses the traces.** An act is correct exactly when its
+2. ~~**The verdict uses the traces.**~~ *(Superseded 2026-12-01 by decision "Items are playgrounds, not replays of one stored method": an act is correct when its response is its production's result on its actual inputs, run in the game; a production-correct act on no stored method is correct, and its route is accepted. This also removes rule 1 and 2 above's guard by alive method from the verdict.)* An act is correct exactly when its
    binding and response equal an enabled step of a method still alive.
    Every other act is wrong. An act that is production-correct but on no
    alive method is wrong too: T3's refusal. The route search reports it

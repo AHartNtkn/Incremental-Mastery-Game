@@ -36,7 +36,7 @@ are not proposed DAG content.
    are the parent's moves plus every hole filled, recursively. So a
    problem's components are fixed by its construction and read off the log,
    with no tagging.
-5. **Lessons and tests use the same interface.** They differ in feedback
+5. **Lessons and tests use the same interface.** *(The refusal in this item and in §5's table is withdrawn: no mode refuses a move. Decision 2026-12-01 "Items are playgrounds, not replays of one stored method".)* They differ in feedback
    (a lesson refuses a broken move after it is made and explains why), in
    worked examples, and in which problems are chosen. They never differ in
    which moves are offered or what the interface computes. That removes the
