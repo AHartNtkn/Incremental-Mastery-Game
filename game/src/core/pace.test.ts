@@ -15,22 +15,26 @@ const glue = (step: string, at: number) => ({ unit: "glue", step, accepted: true
 
 describe("grading each skill by its own time against its par (decision 2026-12-01)", () => {
   it("gives each kept commit the time since the one before, the prompt to the first, and grades per unit", () => {
-    // a: read and commit in 20 s (par 2.7 to 32.5 s): Good; b: 2 s (par 2.4 to 4.5): Easy
-    const p = pacesOf(true, [commit("a", 0, 20_000), commit("b", 20_000, 22_000), glue("submit", 30_000)], par)!;
-    expect(gradeOf(p.a)).toBe("good");
-    expect(gradeOf(p.b)).toBe("easy");
+    // a: read and commit in 20 s (box 2.7 to 32.5 s): Easy; b: 7 s (box 2.4 to 4.5, Good to 8.4 s): Good
+    const p = pacesOf(true, [commit("a", 0, 20_000), commit("b", 20_000, 27_000), glue("submit", 30_000)], par)!;
+    expect(gradeOf(p.a)).toBe("easy");
+    expect(gradeOf(p.b)).toBe("good");
+  });
+  it("is Easy inside the box, Good one box-width further on a log scale, Hard past that", () => {
+    const g = (t: number) => gradeOf({ minutes: m(t), fast: m(2), careful: m(4) });
+    expect([g(1), g(4), g(4.1), g(8), g(8.1)]).toEqual(["easy", "easy", "good", "good", "hard"]);
   });
   it("counts a slow step against its own skill only", () => {
     const p = pacesOf(true, [commit("a", 0, 3_000), commit("b", 3_000, 30_000)], par)!;
-    expect(gradeOf(p.a)).toBe("good");
+    expect(gradeOf(p.a)).toBe("easy");
     expect(gradeOf(p.b)).toBe("hard");
   });
   it("takes no time back on an undo: the undone commit's time stays and its par goes", () => {
-    // b committed in 3 s, undone, redone in 3 s: 6 s against one commit's par of 4.5 s
-    const p = pacesOf(true, [commit("a", 0, 3_000), commit("b", 3_000, 6_000), glue("undo", 6_500), commit("b", 6_000, 9_000)], par)!;
-    expect(p.b.minutes).toBeCloseTo(m(6));
+    // b committed in 4 s, undone, redone in 4 s: 8 s against one commit's 4.5 s, past the box: Good
+    const p = pacesOf(true, [commit("a", 0, 3_000), commit("b", 3_000, 7_000), glue("undo", 7_500), commit("b", 7_000, 11_000)], par)!;
+    expect(p.b.minutes).toBeCloseTo(m(8));
     expect(p.b.careful).toBeCloseTo(m(4.5));
-    expect(gradeOf(p.b)).toBe("hard");
+    expect(gradeOf(p.b)).toBe("good");
   });
   it("gives a failed item, or one with no par, no pace: Good", () => {
     expect(pacesOf(false, [commit("a", 0, 1_000)], par)).toBeUndefined();
@@ -60,15 +64,15 @@ describe("grading each skill by its own time against its par (decision 2026-12-0
     const d = latticeDay(nowMs(g));
     g = { ...g, mem: { a: { s: 10, last: d - 10 } } };
     const slowB = pacesOf(true, [commit("a", 0, 2_000), commit("b", 2_000, 60_000)], par);
-    const fastB = pacesOf(true, [commit("a", 0, 2_000), commit("b", 2_000, 4_000)], par);
+    const fastB = pacesOf(true, [commit("a", 0, 2_000), commit("b", 2_000, 6_000)], par);
     const slow = finishLesson(g, node, { pass: true, units: { a: true, b: true }, pace: slowB }, true, [node]).g;
     const fast = finishLesson(g, node, { pass: true, units: { a: true, b: true }, pace: fastB }, true, [node]).g;
     expect(slow.mem.b.s).toBe(firstStability.hard);
     expect(fast.mem.b.s).toBe(firstStability.easy);
     expect(slow.mem.a.s).toBe(fast.mem.a.s); // a was as quick in both
     const later = { ...slow, offsetMs: slow.offsetMs + 3 * DAY_MS };
-    const good = finishReview(later, node, { pass: true, units: { b: true }, pace: pacesOf(true, [commit("b", 0, 20_000)], par) }, [node]).g;
-    const hard = finishReview(later, node, { pass: true, units: { b: true }, pace: pacesOf(true, [commit("b", 0, 90_000)], par) }, [node]).g;
+    const good = finishReview(later, node, { pass: true, units: { b: true }, pace: pacesOf(true, [commit("b", 0, 60_000)], par) }, [node]).g;
+    const hard = finishReview(later, node, { pass: true, units: { b: true }, pace: pacesOf(true, [commit("b", 0, 900_000)], par) }, [node]).g;
     expect(hard.mem.b.s).toBeLessThan(good.mem.b.s);
   });
 });

@@ -166,8 +166,8 @@ These fill gaps no decision covers yet. None is settled design.
    2026-12-01* (decision "Lessons and reviews are graded by time against par",
    `src/core/pace.ts`): in a passed item each unit's success is FSRS Easy, Good or
    Hard by its own commits' time (each since the commit before it; undo takes none
-   back) against their par at the fast and slow ends of the durations box; a failed
-   item's are Good.
+   back): Easy within the durations box (up to its slow end), Good up to r² times its
+   fast end (r the box's spread), Hard past that; a failed item's are Good.
 8. **Composition nodes** (newUnit null) are tracked as their own memory
    unit under the node id.
 9. **Lessons** use the node's lesson items, or its gate item when none are

@@ -13,8 +13,12 @@
 // commit of each unit's step priced by the subject's Keystroke-Level Model box at its fast end (a-, an
 // expert's execution) and its slow end (a+, the careful run the game plans by), and the prompt's lines,
 // added to the first commit's unit. A unit's par is its standing commits' sum.
-// Inside the box the skill was executed as a skilled user does: FSRS's Good. At or under the fast end:
-// Easy. Past the slow end the skill needed more than the box allows a skilled user: Hard.
+// Bands (Anthony 2026-12-01: within a small multiple of par, or better, is easy; then medium and hard past
+// that). Par is the fast end, the steps' own time. The small multiple is the box's own spread r = careful /
+// fast: anywhere inside the box the skill was executed as a skilled user does, with no effort beyond one
+// routine mental step per move, so it is Easy. Past it the time is extra effort. Times are compared on a log
+// scale (note 25 C7a takes log time as the response), and the next band has the same width: up to r^2 times
+// par is Good (medium), and past that is Hard.
 // A failed item has no pace (par prices a correct run), so its right commits are Good; so is a unit with
 // no commit, and every unit of an item with no par (a placeholder or the stub).
 
@@ -31,8 +35,8 @@ const MS_PER_MINUTE = 60_000;
 
 export function gradeOf(p: Pace | undefined): Grade {
   if (!p || !(p.careful > 0)) return "good";
-  if (p.minutes <= p.fast) return "easy";
-  return p.minutes <= p.careful ? "good" : "hard";
+  if (p.minutes <= p.careful) return "easy";
+  return p.minutes * p.fast <= p.careful * p.careful ? "good" : "hard";
 }
 
 /** Each unit's pace in one passed scored item, from its session log; none when it failed or has no par. */

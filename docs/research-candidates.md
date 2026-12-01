@@ -154,9 +154,10 @@ Done, or the move cap) is put on the node's own unit; and commit times
 unit* (decision "Lessons and reviews are graded by time against par"):
 each commit's time since the previous one grades its unit Easy, Good or
 Hard, with no leakage weights or player speed (C7a). The bands are the
-durations box's ends, whose careful end prices every prompt line at the
-bank's longest line (28 words at 60 wpm), so an item's first skill reaches Hard
-late; and FSRS's w15 and w16 were fitted to self-reported grades.
+durations box (Easy) and one more box-width on a log scale (Good). The
+box's careful end prices every prompt line at the bank's longest line (28
+words at 60 wpm), so an item's first skill reaches Hard late. FSRS's w15
+and w16 were fitted to self-reported grades, where Easy is rare.
 
 ## 5. Undo, retries and the move cap as test design
 
