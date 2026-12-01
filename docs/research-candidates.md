@@ -233,6 +233,14 @@ on, and each becomes an ask by A1 to A9. The in-house review rounds of the
 process notes are not restarted (decision 2026-12-01 "Process notes:
 open coordination questions go to the outside researchers").
 
+Questions recorded here by name:
+- What runs at a draft stopped at A2's exit whose status quo is excluded
+  (A1's "keeps running if nothing is learned" against note 44 item 4).
+  Instance: note 110's `undo-lessons-tests`, where U0 runs, excluded,
+  and `durations.py` refuses every item until the draft lands (note 110
+  4e; decision 2026-12-01 "Interim item bounds withdrawn: the status quo
+  runs (note 105 R8)").
+
 ## Not research
 
 Real-box certificates (drafts `real-box-certificates-5` to `-8`) stop at A2
