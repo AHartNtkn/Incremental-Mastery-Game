@@ -1,13 +1,14 @@
 """The binding alternatives at a context (note 69 §4 rules 1, 2 and 4; note 100).
 
-Not on the pipeline's path until note 100 passes review. A binding is a port function, counted as a
-class under the productions' declared port symmetries (note 100 §2 item 3; construct.port_symmetries).
+On the pipeline's path through tools/translate.py (candidates and contexts_of), which passes the
+published reading "H" (decision 2026-11-30 "Grade 4's ports pick is ordered, with (H) on unmixed
+signatures"). A binding is a port function, counted as a class under the productions' declared port
+symmetries (note 100 §2 item 3); productions.py declares none, so the classes are the port functions.
 Which ordered reading is published is note 104's, adopted (decision 2026-11-30; §§3-5: (H), every
 sort-respecting port function at single-input and bounded ports of an unmixed signature (no two ports
 of one sort of which one takes a list), no law stated on a mixed one, and at `*` lists an undecided interim,
-distinct lists, while their size bound is researched), so count() names no default: its caller passes
-the reading. The wiring into translate.candidates is kept beside the project's patches
-(grade4/translate-bindings.patch). The display at a context is the givens, the route's earlier
+distinct lists, while their size bound is researched), so count() and decodes() name no default: their
+caller passes the reading. The display at a context is the givens, the route's earlier
 products, and each component of either that some step of the problem reads (compile.ts lays a read
 component on its own carrier). The accepted bindings are those of the enabled steps of the type on
 every method whose steps so far agree with the route (rule 2).
@@ -45,8 +46,9 @@ def carrier(ref, sigs):
 
 
 def annotate(q, traces_steps):
-    """For one problem: {(trace, step id): {"sorts": {sort: n}, "accept": [step, ...]}} over the steps of
-    each trace (traces_steps: [[step, ...] per trace], the walked steps)."""
+    """For one problem: {(trace, step id): {"sorts": {sort: n}, "accept": [(step, inputs), ...], "own":
+    [carrier, ...]}} over the steps of each trace (traces_steps: [[step, ...] per trace], the walked
+    steps); "own" is the step's own binding, one carrier per input."""
     g = q.get("givens", {})
     sigs_t = []
     for ss in traces_steps:
@@ -93,7 +95,7 @@ def annotate(q, traces_steps):
                     if sg not in done and sg[1] not in seen and all(c in disp for c in sg[1]):
                         seen.add(sg[1])
                         acc.append((o, [disp[c] for c in sg[1]]))
-            out[(t, s["id"])] = {"sorts": dict(sorts), "accept": acc}
+            out[(t, s["id"])] = {"sorts": dict(sorts), "accept": acc, "own": list(own)}
             done.add(sigs[s["id"]])
             lay(("p", sigs[s["id"]]), s["result"])
     return out
@@ -175,6 +177,75 @@ LAWS = {
 }
 
 
+def mixed(rule):
+    """The production's signatures that are mixed: two ports of one sort, one of them taking a list
+    (note 104 §1). No reading is stated on one."""
+    return [toks for toks in _sigs(rule)
+            if any(toks[i][0] == toks[j][0] for i, tk in enumerate(toks) if tk[3] is None or tk[3] > 1
+                   for j in range(len(toks)) if j != i)]
+
+
+def _parses(rule, vals):
+    """Every way the inputs vals fill a signature's ports (construct.fits' grammar): (tokens, the run of
+    input positions each port takes). Inputs past the production's `extras` are no port's."""
+    p = P.PRODUCTIONS[rule]
+    ex = p.get("extras")
+
+    def one(tok, x):
+        srt, ref, _, _ = tok
+        return P.SORTS[srt](x) and (ref is None or getattr(P, "REFINE", {})[srt](x) in ref)
+
+    def go(i, toks):
+        if not toks:
+            if i == len(vals) or (ex is not None and i == ex):
+                yield []
+            return
+        tok, rest = toks[0], toks[1:]
+        lo, hi = tok[2], tok[3]
+        top = len(vals) - i if hi is None else min(hi, len(vals) - i)
+        for n in range(lo, top + 1):
+            if not all(one(tok, vals[i + k]) for k in range(n)):
+                break
+            for tail in go(i + n, rest):
+                yield [list(range(i, i + n))] + tail
+
+    for toks in _sigs(rule):
+        for runs in go(0, toks):
+            yield toks, runs
+
+
+def decodes(rule, own, vals, law=None):
+    """Rule 7(a) under an ordered reading of note 104 §1 (LAWS): is the binding own (one carrier per input,
+    in port order; vals their values) a legal ordered group, so that the pick decodes to the step's input
+    occurrences? True when some signature parses vals and the binding keeps the reading's caps and
+    repeats there: at single-input ports at most cap uses of a carrier and at most `repeaters` carriers
+    used twice or more; at a list port no carrier twice unless the reading repeats there; a `*` run no
+    longer than the display's carriers of its sort (distinct carriers on the display cannot exceed it).
+    None on a mixed signature, where no reading is stated."""
+    if law is None:
+        raise SystemExit("bindings: decodes needs the reading (note 104 publishes it; no default)")
+    cap, repeaters, (rep_star, rep_bounded), _ = LAWS[law]
+    for toks, runs in _parses(rule, vals):
+        if toks in mixed(rule):
+            return None
+        single = [own[r[0]] for tk, r in zip(toks, runs) if tk[3] == 1 and r]
+        uses = {c: single.count(c) for c in single}
+        if cap is not None and any(n > cap for n in uses.values()):
+            continue
+        if repeaters is not None and sum(1 for n in uses.values() if n > 1) > repeaters:
+            continue
+        ok = True
+        for tk, r in zip(toks, runs):
+            if tk[3] == 1:
+                continue
+            run = [own[i] for i in r]
+            if len(set(run)) < len(run) and not (rep_star if tk[3] is None else rep_bounded):
+                ok = False
+        if ok:
+            return True
+    return False
+
+
 def count(rule, sorts, syms=None, law=None):
     """How many legal groups of display carriers the production has under an ordered reading of note
     104 §1 (LAWS; the published one is passed by the caller), with sorts[s] carriers of each sort s on the
@@ -203,7 +274,7 @@ def count(rule, sorts, syms=None, law=None):
         run_sym = "run" in gens
         G = _closure([tuple(g) for g in gens if g != "run"], len(toks))
         var = [i for i, tk in enumerate(toks) if tk[3] is None or tk[3] > 1]
-        if any(toks[i][0] == toks[j][0] for i in var for j in range(len(toks)) if j != i):
+        if toks in mixed(rule):
             raise SystemExit(f"bindings: {rule} has a mixed signature (two ports of one sort, one of them taking a list); "
                              "whether one carrier may be at both (the cross-reuse clause) is undecided, and no reading "
                              "is stated there (note 104 §1)")

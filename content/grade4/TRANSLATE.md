@@ -29,6 +29,7 @@ list of the types to be typed.
 | Ranking law | Rule 11's "largest least e" counts a type with two or more certified results under the blind law uniform on the template's responses that are in R_T. A type with one result, or with no whole-number results, is counted under the blind law below. Feasibility (rule 8) is always the blind law below | Note 78 rule 4 |
 | Tray | A chart family's item has one tray of tiles, 0 to 9: a chart cell's language, the same one digit per place the chart-field accepts. A type takes the tray only if every result it gives is a tile. The tray is shown when some type of the family takes it | Note 79 §2.1 (decision "Column digits are committed at their chart cell; …"); note 80 §3 (decision "A chart cell's tray offers its digits, and a faster drag of equal evidence dominates") |
 | Drag against drag | Between a type's number board and the tray, both one drag per commit, the one with the lower worst-case count of inspected items (carriers plus values) at every commit makes the other infeasible, given ranking e at least the other's. The board's count exceeds the tray's by n_t + r − 11 (n_t the types the tray serves in the family, r = \|R_T\|). A tie anywhere leaves both to rule 11 | Note 80 rule 6 |
+| Pick of a step's input carriers (the `ports` law of option-drop, number-board and every field) | An ordered group: one visible carrier per input port in the signature's order, each of the port's declared sort; a click appends a carrier, and a carrier may be picked again. At single-input and bounded ports every sort-respecting assignment is legal, so one carrier may fill several ports ((H)). At a `*` port the carriers are pairwise distinct, at most the display's carriers of its sort: an undecided interim, whose size bound is research (draft pick-star-size-bound). On a mixed signature (two ports of one sort, one of them taking a list) no law is stated, and every candidate that picks by ports is ineligible; no grade 4 signature is mixed. The legal groups multiply the responses in m, and a counts the responses each enabled step's binding accepts (`tools/bindings.py`, reading "H"). A candidate whose pick cannot bind some step's own inputs at an instance of Θ is ineligible (rule 7(a); the certificates' `ineligible`) | Note 104 §§3–5 (decision 2026-11-30 "Grade 4's ports pick is ordered, with (H) on unmixed signatures"); note 69 §4 rules 1 and 4 |
 | Number field | Whole numbers of at most 7 digits | The largest number in the bank is 1,000,000 |
 | ε, N | None declared | Rule 9 needs only 1 ≤ a and e > 0 when no bound is declared. The selection maximizes the least e anyway (rule 11) |
 | Able law | Always a legal correct response | Resolution §3 default |
@@ -50,8 +51,8 @@ effect):
 
 | Template | Pick | Drop | Responses m |
 |---|---|---|---|
-| option-drop | the step's input carriers, as one group | one chip of the type's option vocabulary | the vocabulary's size |
-| number-board | the step's input carriers | one detent of the type's board | \|R_T\| |
+| option-drop | the step's input carriers, as one ordered group | one chip of the type's option vocabulary | the vocabulary's size |
+| number-board | the step's input carriers, as one ordered group | one detent of the type's board | \|R_T\| |
 | tile-to-cell | one tile of the tray | the empty chart cell reserved for the step's product | 10 |
 | card-drop | one of the cards (or numbers) not yet used | the place the step fills | the cards still free |
 | gap-drop | the item, or the divider | one gap of the row it goes into | the gaps |

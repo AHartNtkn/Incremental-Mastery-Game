@@ -13,7 +13,8 @@
 // shows a product only once committed (§7.18 rule 7(c)).
 //
 // Where the record has a law that drops among the operands (Book I's cite, TRANSLATE.md §1 "Selecting
-// an operand group"), the pick is an ordered group: a click appends a carrier, a carrier may be in it
+// an operand group"), or a law whose pick is ordered (pick.order "ordered": grade 4's `ports` law, note
+// 104, decision 2026-11-30 "Grade 4's ports pick is ordered"), the pick is an ordered group: a click appends a carrier, a carrier may be in it
 // twice, and the group is shown as a strip whose entries a click removes. A card of the palette is
 // dropped on the strip (or clicked) to cite it on the group; a tool-card of the tool tray likewise
 // applies its gesture to the group's points (the response "<tool>:A>B", TRANSLATE.md §5); the group is
@@ -27,7 +28,7 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEven
 import type { Session } from "../engine/session";
 import { givenRows, type Carrier, type ChartCell, type ChartLayout, type Move } from "../engine/types";
 
-export type Law = { pick: { binds: "ports" | "one"; state: string }; drop: null | { on: string; among: string } };
+export type Law = { pick: { binds: "ports" | "one"; order?: "ordered"; state: string }; drop: null | { on: string; among: string } };
 /** `fields`: each field template's parse, from the record's conventions.field_templates. */
 /** `boards`: each number-board type's detents, its certified results R_T (note 78 rule 5); `fields`:
  *  each field template's parse; `places`: the chart's place labels, lowest place first (note 79 §3),
@@ -49,6 +50,8 @@ function label(v: unknown): string {
   if (v && typeof v === "object") return "text" in (v as object) ? String((v as { text: unknown }).text) : "figure";
   return String(v ?? "");
 }
+/** Is the pick an ordered group: a law drops among the operands, or a law's pick is ordered (note 104)? */
+export const orderedPick = (laws: Record<string, Law>) => Object.values(laws).some((l) => l.drop?.among === "operands" || l.pick.order === "ordered");
 const sameSet = (a: string[], b: string[]) => a.length === b.length && [...a].sort().join("\n") === [...b].sort().join("\n");
 const sameSeq = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
 const parsed = (v: unknown): unknown => { if (typeof v !== "string") return v; try { return JSON.parse(v); } catch { return v; } };
@@ -108,8 +111,9 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
   const display = session.item.display?.(s) ?? [];
   const offers = disabled || session.submitted ? [] : session.offers();
   const [picked, setPicked] = useState<string[]>([]);
-  // the record's operand group is ordered and may repeat a carrier where a law drops among it
-  const ordered = Object.values(instrument.laws).some((l) => l.drop?.among === "operands");
+  // the record's operand group is ordered and may repeat a carrier where a law drops among it, or where
+  // a law's pick is ordered (the commit then matches the step's inputs in port order)
+  const ordered = orderedPick(instrument.laws);
   const face = (template: string, v: unknown) => session.item.face?.(template, parsed(v)) ?? label(v);
   const [note, setNote] = useState<string>();
   const [drag, setDrag] = useState<{ x: number; y: number; ids: string[] }>();

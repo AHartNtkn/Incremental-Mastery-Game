@@ -17,6 +17,7 @@ sys.path.insert(0, str(HERE))
 import productions as P  # noqa: E402
 sys.path.insert(0, str(HERE / "tools"))
 import chart as CH  # noqa: E402
+import bindings as BI  # noqa: E402
 from teacher import PLACE as _PLACE  # noqa: E402
 
 # ---------------------------------------------------------------- the instrument (rule 6)
@@ -32,9 +33,9 @@ CONVENTIONS = {
                  "figure", "option-chip", "board-detent", "row-gap", "answer-slot", "chart-cell", "tray-tile"],
     "readers": [],
     "drag_templates": {
-        "option-drop": {"pick": "the step's input carriers, as one group", "drops": "one option-chip of the type's vocabulary",
+        "option-drop": {"pick": "the step's input carriers, as one ordered group", "drops": "one option-chip of the type's vocabulary",
                         "snap": "the chip under the pointer at release", "effects": "the chip's word is written as the product"},
-        "number-board": {"pick": "the step's input carriers, as one group",
+        "number-board": {"pick": "the step's input carriers, as one ordered group",
                          "drops": "one board-detent of the step type's board: one detent per value of R_T, the type's certified "
                                   "results, each showing its number at its place-value position in hundred charts side by side "
                                   "(hundreds, tens and ones digit as chart, row and column); a cell outside R_T is not drawn "
@@ -72,9 +73,18 @@ CONVENTIONS = {
     # The pick and drop law of each template as data (note 69 §4 rule 1, §5): a binding (the carriers a
     # commit picks, and where it drops) is legal exactly when it satisfies the template's law.
     "law_grammar": {
-        "pick.binds": {"ports": "one visible carrier per input port of the step type, each holding a value of the port's "
-                                "declared sort (productions.py PORTS, construct.fits on the values), picked as one group",
+        # note 104 (H), decision 2026-11-30 "Grade 4's ports pick is ordered, with (H) on unmixed signatures"
+        "pick.binds": {"ports": "an ordered group of visible carriers, one per input port of the step type in its signature's "
+                                "order, each holding a value of the port's declared sort (productions.py PORTS, "
+                                "construct.fits on the values). At single-input and bounded ports every sort-respecting "
+                                "assignment is legal, so one carrier may fill several ports ((H), note 104 §4). At a `*` "
+                                "port the carriers are pairwise distinct, at most the display's carriers of its sort (an "
+                                "undecided interim; its size bound is research, note 104 §5). On a mixed signature (two "
+                                "ports of one sort, one of them taking a list) no law is stated, and no candidate binding "
+                                "its ports is eligible (note 104 §1)",
                        "one": "one visible carrier whose value is of the sort of the step type's first port"},
+        "pick.order": {"ordered": "the group is a sequence: a click appends a carrier, a carrier may be in it twice, and "
+                                  "the commit is the step whose input occurrences are the group in port order"},
         "pick.state": {"any": "any visible carrier", "unplaced": "a carrier not yet dropped into a place of the item",
                        "tray": "a tile of the item's tray (it is never used up)"},
         "drop.on": "the carrier template every drop target is",
@@ -87,14 +97,14 @@ CONVENTIONS = {
         "field": "a field template has no drop: its pick binds the step type's ports; the response is typed",
     },
     "laws": {
-        "option-drop": {"pick": {"binds": "ports", "state": "any"}, "drop": {"on": "option-chip", "among": "vocabulary"}},
-        "number-board": {"pick": {"binds": "ports", "state": "any"}, "drop": {"on": "board-detent", "among": "board"}},
+        "option-drop": {"pick": {"binds": "ports", "order": "ordered", "state": "any"}, "drop": {"on": "option-chip", "among": "vocabulary"}},
+        "number-board": {"pick": {"binds": "ports", "order": "ordered", "state": "any"}, "drop": {"on": "board-detent", "among": "board"}},
         "card-drop": {"pick": {"binds": "one", "state": "unplaced"}, "drop": {"on": "answer-slot", "among": "empty-product"}},
         "gap-drop": {"pick": {"binds": "one", "state": "unplaced"}, "drop": {"on": "row-gap", "among": "gaps-of-row"}},
         "place-drop": {"pick": {"binds": "one", "state": "any"}, "drop": {"on": "digit-cell", "among": "places-of-chart"}},
         "slot-fill": {"pick": {"binds": "one", "state": "any"}, "drop": {"on": "answer-slot", "among": "empty-product"}},
         "tile-to-cell": {"pick": {"binds": "one", "state": "tray"}, "drop": {"on": "chart-cell", "among": "cell-of-product"}},
-        **{f: {"pick": {"binds": "ports", "state": "any"}, "drop": None}
+        **{f: {"pick": {"binds": "ports", "order": "ordered", "state": "any"}, "drop": None}
            for f in ("number-field", "chart-field", "fraction-field", "decimal-field", "count-unit-field", "pair-field",
                      "equation-field", "relation-field", "answer-field", "word-field")},
     },
@@ -198,9 +208,14 @@ def contexts_of(problems):
     occ = collections.defaultdict(list)
     for q in problems:
         g = q.get("givens", {})
-        for ti, t in enumerate(q.get("traces") or []):
+        walked = []
+        for t in q.get("traces") or []:
             steps = []
             walk(t["steps"], steps, q)
+            walked.append(steps)
+        bind = BI.annotate(q, [[s for s, _ in steps] for steps in walked])
+        for ti, t in enumerate(q.get("traces") or []):
+            steps = walked[ti]
             results, placed, row, taken, written = {}, [], 0, 0, []
             # the chart (note 79 §2): a trace that writes numbers into it and reads its answer off it
             chart = any(s["rule"] == "pv.split" for s, _ in steps) and any(s["rule"] == "pv.compose" for s, _ in steps)
@@ -213,7 +228,7 @@ def contexts_of(problems):
             for s, _ in steps:
                 ins = [resolve(r, g, results) for r in s["inputs"]]
                 ctx = {"problem": q["id"], "trace": ti, "id": s["id"], "givens": g, "inputs": ins, "placed": list(placed), "row": row, "taken": taken, "written": list(written), "shown": set(shown),
-                       "family": q.get("family"), "chart": chart, "key": keys.get(s["id"])}
+                       "family": q.get("family"), "chart": chart, "key": keys.get(s["id"]), "bind": bind[(ti, s["id"])]}
                 occ[s["rule"]].append((s, ctx))
                 results[s["id"]] = s["result"]
                 flat_ints(s["result"], shown)
@@ -235,8 +250,53 @@ def _ints(x):
     return isinstance(x, int) and not isinstance(x, bool)
 
 
+# The published `ports` pick law (decision 2026-11-30 "Grade 4's ports pick is ordered, with (H) on
+# unmixed signatures"; note 104 §§3-5): the reading tools/bindings.py counts and decodes it by.
+PORTS_LAW = "H"
+# The reasons a `ports` candidate is ineligible at one context, which the certify stage records over Θ
+BINDING_REFUSALS = ("rule 7(a):", "note 104 §1:")
+
+
 def candidates(rule, occ):
-    """Each candidate: (mode, template, m-and-a per context, or a reason it is not eligible)."""
+    """Each candidate: (mode, template, m-and-a per context, or a reason it is not eligible). Under a `ports`
+    law (note 104's (H), PORTS_LAW) the counts take in the binding alternatives (note 69 §4 rule 4, note
+    100 §3): m is the legal groups times the responses, and a sums, over the bindings of the type's enabled
+    steps on the alive methods, the responses each accepts. A `ports` candidate is ineligible where no law
+    is stated (a mixed signature, note 104 §1) and where a context's own binding is not a legal ordered
+    group, so the pick does not decode to the step's input occurrences (rule 7(a))."""
+    out = []
+    mixed = BI.mixed(rule)
+    for c in _candidates(rule, occ):
+        if len(c) != 3 or not c[2] or CONVENTIONS["laws"][c[1]]["pick"]["binds"] != "ports":
+            out.append(c)
+            continue
+        if mixed:
+            out.append((c[0], c[1], None, "note 104 §1: no ports law is stated on a mixed signature (two ports of one sort, "
+                                          f"one of them taking a list): {[[t[0] for t in toks] for toks in mixed]}"))
+            continue
+        bad = next(((s, ctx) for s, ctx in occ
+                    if not BI.decodes(rule, ctx["bind"]["own"], ctx["inputs"], PORTS_LAW)), None)
+        if bad is not None:
+            out.append((c[0], c[1], None, f"rule 7(a): step {bad[0]['id']}'s binding {bad[1]['bind']['own']} is not a legal "
+                                          f"ordered group under ({PORTS_LAW}), so the pick does not decode to its inputs"))
+            continue
+        ms = []
+        for (m, a), (s, ctx) in zip(c[2], occ):
+            b = BI.count(rule, ctx["bind"]["sorts"], None, PORTS_LAW)
+            acc = 0
+            for o, ins in ctx["bind"]["accept"]:
+                if o is s:
+                    acc += a
+                else:
+                    oc = dict(ctx, inputs=ins, id=o["id"])
+                    got = [x for x in _candidates(rule, [(o, oc)]) if x[1] == c[1] and len(x) == 3 and x[2]]
+                    acc += got[0][2][0][1] if got else 1
+            ms.append((m * max(b, 1), acc))
+        out.append((c[0], c[1], ms))
+    return out
+
+
+def _candidates(rule, occ):
     pr = P.PRODUCTIONS[rule]
     res = [s["result"] for s, _ in occ]
     out = []

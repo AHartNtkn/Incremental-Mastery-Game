@@ -194,6 +194,11 @@ def _rows(rule, os_, certs, Rt, resp, ins, trays, ranks):
     many = Rt is not None and len(Rt) >= 2
     for c in candidates(rule, os_):
         tpl = c[1]
+        at = [(fid, cert["ineligible"][f"{rule}|{tpl}"]) for fid, cert in sorted(certs.items())
+              if f"{rule}|{tpl}" in (cert.get("ineligible") or {})]
+        if len(c) == 3 and c[2] is not None and at:
+            # the pick law fails at an instance of a family's Θ (rule 7(a); note 104 §6 step 5)
+            c = (c[0], tpl, None, f"{at[0][1]['reason']} (in {at[0][0]} at {json.dumps(at[0][1]['givens'], sort_keys=True)})")
         if len(c) == 4 or c[2] is None:
             rows.append({"mode": c[0], "template": tpl, "e": 0, "ineligible": c[3] if len(c) == 4 else "none"})
             continue

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { boxesOf, fieldResponse, fieldValue } from "./ItemView";
+import { boxesOf, fieldResponse, fieldValue, orderedPick } from "./ItemView";
 
 describe("a typed response in the move language", () => {
   it("writes numbers as numbers and anything else as JSON text", () => {
@@ -20,5 +20,14 @@ describe("field editors follow the record's parse", () => {
     expect(fieldResponse("[n, unit]", ["7", "tenths"])).toBe('[7,"tenths"]');
     expect(fieldResponse("decimal string", ["0.25"])).toBe('"0.25"');
     expect(fieldResponse("integer", ["72"])).toBe("72");
+  });
+});
+
+describe("the pick is ordered where the record says so", () => {
+  it("orders a ports pick whose law is ordered (note 104), and leaves an unordered one a set", () => {
+    const ports = { pick: { binds: "ports" as const, state: "any" }, drop: null };
+    expect(orderedPick({ "number-field": { ...ports, pick: { ...ports.pick, order: "ordered" as const } } })).toBe(true);
+    expect(orderedPick({ "number-field": ports })).toBe(false);
+    expect(orderedPick({ cite: { pick: { binds: "one" as const, state: "palette" }, drop: { on: "operands", among: "operands" } } })).toBe(true);
   });
 });
