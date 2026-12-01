@@ -1,6 +1,6 @@
 # 110. Bounding every act at a commit site: undo and the test's cap
 
-**Status:** research (Claude, 2026-11-30); round 15, in review. §3
+**Status:** research (Claude, 2026-11-30); round 16, in review. §3
 derives a finite budget, the submissions and the finished guide, and,
 under theory 69 §4's offers, the cap's form: no commit at the cap in
 every mode (F1), with its reason shown on every state there. F2 is
@@ -21,10 +21,11 @@ U2 and U8, and U0 is infinite. U3 and every option whose budget counts
 accepted commits tie at the gain level of minimax regret, the form
 adopted for this class. Whether the regret's second level is defined at
 unequal gain has two readings in the sources (review 21 B1), so the
-draft stops at A2's exit. What the budget counts and F1 are components
-of that draft in lessons and tests, so they land there only with it;
-the note's passing lands them in the guide, with rules 4 and 6 in every
-mode. Meanwhile the status quo runs, excluded, as note 105 R8 brief 5
+draft stops at A2's exit. What the budget counts is a component of
+that draft, and F1 bounds a run only through a count, so in lessons and
+tests both land only with it; the note's passing lands them in the
+guide, and rules 4 and 6 in every mode (in lessons and tests rule 4's
+budget bounds a stub run only once the count lands). Meanwhile the status quo runs, excluded, as note 105 R8 brief 5
 says: free undo (U0), the cap checked at submission, Done retried with
 no act between, stubs with no budget, each failing note 44 item 4 by a
 loop of §1. `durations.py` refuses every item until the undo decision for
@@ -32,8 +33,8 @@ lessons and tests lands (decision 2026-12-01 "Interim item bounds
 withdrawn: the status quo runs (note 105 R8)"; 4e).
 Governs: interfaces/src/engine/session.ts (offers at a bound, undo,
 test commits, submissions); game/src/content/stub.ts and fallback.ts
-(rule 4); items.json cap.kept_at_commit, cap.done_after_act, cap.undo
-(guide 0); the decisions 2026-11-24 "Skill tests use declarative
+(rule 4); items.json cap.kept_at_commit (per mode, guide true),
+cap.done_after_act, cap.undo (guide 0); the decisions 2026-11-24 "Skill tests use declarative
 dragging by default" (its "moves undone") and 2026-11-26 "The session log
 marks each act on its actual inputs after a wrong commit in a test" (its
 "Undo restores the state …"), which a no-undo rule would leave idle in
@@ -285,6 +286,24 @@ reader B):
   where the permission lowers encoding (B E2), and counts the lesson
   switch as a term of b on the condition that a retake can draw another
   item of the family (A E3). The durations bullet records `2034d1fa`.
+
+**Round 16 patches the named text** (note 103 R2, method (a)), answering
+round 15 ([review
+29](../reviews/theory/110-undo-and-test-tries-review-29.md), reader A;
+[review 30](../reviews/theory/110-undo-and-test-tries-review-30.md),
+reader B):
+- Rule 8's stub clause, 3c's *hand-written items* and 3d are scoped as
+  rule 3 is: in the guide with this note, in lessons and tests with
+  `undo-lessons-tests`. Until then the case arises there on stub items,
+  and the status quo's check at submission is what judges it. 4e no
+  longer implies that rule 4 alone bounds a stub run (A B1, B B2).
+- The lesson switch is not a verdict term: the practice item sets no
+  lesson verdict (note 42 Q2 steps 1 and 3; the adopted pass rule), so
+  round 15's retake condition is dropped and the switch is a time term
+  of b (B B1).
+- F1 is said to land with the count, which is the draft's, not to be a
+  component (A E1, B E1). `cap.kept_at_commit` is published per mode,
+  keyed as `cap.undo` is (A E2, B E2).
 
 ## The question
 
@@ -547,12 +566,15 @@ states, review 10 check 2), so F1 changes no lesson there.
 *The hand-written items.* At budget 1, after the right commit, 4 of the
 15 (the rectangle stubs) still offer 144 commits, and all 15 take the
 same right commit again through `accepts` (review 9 check item 1;
-review 10 check 1; both counts hold). F1 offers nothing at kept = 1, and
-the session refuses a commit it does not offer (rule 3), so these items
-take no commit past their budget either. A second right act at a done
-step is judged wrong under 69 §4 item 2 on a compiled item. On a
-hand-written item, which 69 does not govern, the case cannot arise:
-its budget is 1 (rule 4) and nothing is offered at kept = 1.
+review 10 check 1; both counts hold). Where F1 runs, it offers nothing
+at kept = 1, and the session refuses a commit it does not offer (rule
+3), so these items take no commit past their budget either. A second
+right act at a done step is judged wrong under 69 §4 item 2 on a
+compiled item. On a hand-written item, which 69 does not govern, the
+case cannot arise where F1 runs: its budget is 1 (rule 4) and nothing is
+offered at kept = 1. F1 runs in the guide with this note and in lessons
+and tests only with `undo-lessons-tests` (4e); until then, there, the
+case arises and the status quo judges it at submission.
 
 *The guided walk.* Every accepted commit is the directed one, and the
 walk offers nothing once done (3f), so the cap does not bind there.
@@ -560,8 +582,10 @@ walk offers nothing once done (3f), so the cap does not bind there.
 **3d. A finite budget.** The session refuses to start an item whose
 `budget` is not finite. Without that, 3c bounds nothing (L4: the
 hand-written items declare `Infinity`). The game's stub and fallback items
-make one commit each, so their budget is 1. With it, F1 (3c) keeps
-every mode to `budget` commits, which closes L4.
+make one commit each, so their budget is 1. With it, F1 (3c) keeps a
+run to `budget` commits wherever F1 runs, which closes L4 there: in the
+guide with this note, in lessons and tests with `undo-lessons-tests`
+(4e).
 
 **3e. The submissions.** A failed submission in a lesson names the unmet
 requirement and leaves the item open: the submission is the act, and
@@ -983,13 +1007,13 @@ gain.
    ranks (0, b) below (one node, ·) under R1, and under R2 the leading
    term node/(1 − β) decides. b has two terms in M's favour: the test
    leg (a slip recovered, 4d) and the lesson switch (on 12 items a
-   switch after an undone commit finishes under M, while a U3 player who
-   neither finishes the first method nor switches submits short and
-   fails). The switch is a term of b, not a node, only if a retaken
-   lesson can draw another item of the family: no grade 4 family has
-   every item among the 12 (0 of 137; review 7 of note 112). No adopted
-   text yet says how a retake draws its item, so the separation holds on
-   that condition.
+   switch after an undone commit finishes under M, while a U3 player
+   who neither finishes the first method nor switches submits short).
+   The switch sets no lesson verdict: the verdict is the scored items'
+   majority (note 42 Q2 step 3; the decision 2026-11-24 that adopts it),
+   and the practice record reaches it only through encoding (step 1),
+   which the range bounds. What is left of it at equal gain is time, a
+   term of b.
 
 With either, the construction restarts at A1.
 
@@ -1031,7 +1055,10 @@ only where the change needs no undo decision:
   at submission. The note's passing does not change this.
 - *In the guide*, the note's passing lands U3 (rule 7), the count of
   kept commits (rule 3, with no undo the only count) and F1 there.
-- *In every mode*, it lands rules 4 and 6, which need no count.
+- *In every mode*, it lands rules 4 and 6, which need no count. Rule 4
+  gives the stub and fallback items budget 1, but that budget bounds a
+  run only through rule 3's F1, so in lessons and tests those items stay
+  unbounded (L4), as every item does under U0, until the count lands.
 
 *Each status quo, its loop and its row* (note 44 item 4 for all four):
 - Free undo (U0): L1, commit and undo without end; infinite (2.1).
@@ -1106,15 +1133,22 @@ Handed on:
 8. An act at a step already done is wrong. On a compiled item this is
    69 §4 item 2 (it is on no enabled step of an alive method). On the
    game's stub and fallback items, which 69 does not govern, the case
-   cannot arise: rules 3 and 4 offer nothing at kept = 1. (Round 9: the
+   cannot arise where rule 3 applies: rules 3 and 4 offer nothing at
+   kept = 1. That is the guide with this note, and lessons and tests
+   once `undo-lessons-tests` lands. Before then, in lessons and tests, a
+   second right commit on a stub is offered and kept, and the status
+   quo judges it at submission: kept 2 exceeds the budget of 1, and the
+   submission fails on the count (`session.ts` `submit`). (Round 9: the
    clause that judged it there by a gate's route search is dropped, since
    no trace or gate exists for those items; reviews 15 E2 and 16 E6.)
 9. (Withdrawn in round 8: L8 and the other channels through the offers
    are closed by compiling theory 69 §4, items 1 and 3, not by a rule
    here; 4a.)
 
-`cap.undo` for lessons and tests is not published, nor
-`cap.kept_at_commit` for them: undo there is not settled (4e). `cap.tries_per_site` is not published: U1 is excluded (4d). Round 1's rule ("every commit is a
+`cap.kept_at_commit` is published per mode, keyed as `cap.undo` is
+(`cap.kept_at_commit.guide = true` with this note); `cap.undo` and
+`cap.kept_at_commit` for lessons and tests are not published until
+`undo-lessons-tests` lands (4e). `cap.tries_per_site` is not published: U1 is excluded (4d). Round 1's rule ("every commit is a
 try") is no longer live elsewhere: the durations builder retired it from
 their decision, note 67 §4 and `durations.py` (`2bd350ba`).
 
