@@ -404,6 +404,14 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     if (!m || !steps.has(m[1])) continue;
     productParts.set(m[1], [...new Set([...(productParts.get(m[1]) ?? []), Number(m[2])])].sort((x, y) => x - y));
   }
+  // the rules whose products a step reads by component, and the components of a value (an act's product)
+  const partRules = new Set([...productParts.keys()].map((sig) => steps.get(sig)!.rule));
+  const actParts = (v: string): [number, unknown][] => {
+    const out: [number, unknown][] = [];
+    const val = JSON.parse(v) as unknown;
+    for (let i = 0; ; i++) { const p = componentOf(val, i); if (p === undefined) break; out.push([i, p]); }
+    return out;
+  };
   const productTemplate = new Map<string, string>();
   for (const s of steps.values()) {
     // a product the chart places in a cell sits on the cell (theory/79 §2); place_of is the authority
@@ -457,8 +465,15 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     const g = /^given:([^#]+)$/.exec(id);
     if (g) return g[1] in problem.givens ? canon(problem.givens[g[1]]) : undefined;
     if (components.has(id)) return canon(components.get(id));
-    const w = /^act:(\d+)$/.exec(id);
-    if (w) { const x = s.acts[Number(w[1])]; return x ? actProduct(x) : undefined; }
+    const w = /^act:(\d+)(?:#(\d+))?$/.exec(id);
+    if (w) {
+      const x = s.acts[Number(w[1])], v = x ? actProduct(x) : undefined;
+      if (v === undefined || w[2] === undefined) return v;
+      // a component of an act's product, where its rule's products are read by component (actParts)
+      if (!partRules.has(x!.rule)) return undefined;
+      const part = componentOf(JSON.parse(v), Number(w[2]));
+      return part === undefined ? undefined : canon(part);
+    }
     const p = /^product:(.+?)(?:#(\d+))?$/.exec(id);
     if (!p) return undefined;
     // a product id may itself end in "#k" only through its part; the sig never does
@@ -592,7 +607,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     verdict: (s, m) => { const j = judged(s, rule, m); return j === "right" ? { ok: true } : { ok: false, error: j === "out" ? "outside the rule's inputs" : "not the rule's result on these inputs" }; },
     deps: (s, m) => {
       if (!isPorts(rule, m)) return steps.get(S(m))!.deps;
-      return [...new Set(bindingOf(String(m.args[0]))!.flatMap((i) => (i.startsWith("product:") ? [i.slice(8).replace(/#\d+$/, "")].filter((x) => x in s.done) : i.startsWith("act:") ? [i] : [])))];
+      return [...new Set(bindingOf(String(m.args[0]))!.flatMap((i) => (i.startsWith("product:") ? [i.slice(8).replace(/#\d+$/, "")].filter((x) => x in s.done) : i.startsWith("act:") ? [i.replace(/#\d+$/, "")] : [])))];
     },
     products: (b, after, m) => {
       const st = stepOfMove(b, rule, m);
@@ -721,7 +736,12 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
       if (v === undefined) return [];
       const st = stepsOf.get(x.rule)!.find((y) => bindOf(y) === x.bind), cell = st ? cellOfSig.get(st.sig) : undefined;
       const inCell = cell !== undefined && !cell.startsWith("row:");
-      return [{ id: `act:${k}`, template: inCell ? "chart-cell" : wrongCarrier.get(x.rule)!, value: shown(v), origin: `product:act:${k}`, ...(inCell ? { at: cell } : {}) }];
+      const id = `act:${k}`, template = inCell ? "chart-cell" : wrongCarrier.get(x.rule)!;
+      // an act's product is read by component as the stored products of its rule are (productParts): each
+      // component its own carrier, so a number the player split is digits they can act on
+      const parts = partRules.has(x.rule) ? actParts(v) : [];
+      return [{ id, template, value: shown(v), origin: `product:${id}`, ...(inCell ? { at: cell } : {}) },
+        ...parts.map(([i, part]) => ({ id: `${id}#${i}`, template, value: typeof part === "number" || typeof part === "string" ? part : canon(part), origin: `product:${id}` }))];
     }),
   ];
   // The end state (decision 2026-12-01 "Items are playgrounds, not replays of one stored method", rule 3): the
@@ -738,7 +758,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // an act's inputs are carriers that stood before it, so the recursion ends at the givens
   const validCarrier = (s: CState, id: string): boolean => {
     if (id.startsWith("given:") || id.startsWith("product:")) return true;
-    const a = /^act:(\d+)$/.exec(id), x = a ? s.acts[Number(a[1])] : undefined;
+    const a = /^act:(\d+)(#\d+)?$/.exec(id), x = a ? s.acts[Number(a[1])] : undefined;
     return !!x && x.ok && x.inputs.every((i) => validCarrier(s, i));
   };
   const wrongBehind = (s: CState, id: string, out: Set<string>, seen = new Set<string>()) => {
@@ -780,6 +800,10 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     givens: () => start,
     grade: (s) => (endState(s).ok ? { ok: true } : { ok: false, error: endState(s).error }),
     judge: (s) => endState(s),
+    made: (s) => [
+      ...Object.entries(s.done).map(([sig, v]) => ({ id: `product:${sig}`, rule: steps.get(sig)!.rule, inputs: steps.get(sig)!.inputs, value: v })),
+      ...s.acts.flatMap((x, k) => { const v = actProduct(x); return x.ok && v !== undefined && validCarrier(s, `act:${k}`) ? [{ id: `act:${k}`, rule: x.rule, inputs: x.inputs, value: v }] : []; }),
+    ],
     goalLeaves: Math.max(...methods.map(leaves)),
     script: scriptOf(methods[0]),
     display,

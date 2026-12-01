@@ -50,8 +50,6 @@ export interface Puzzle<S> {
   face?(carrier: string, value: unknown): string | undefined;
   layout?: { chart?: ChartLayout; tray?: string[] };
   cellOf?(key: string): string | undefined;
-  /** Whether the puzzle is a stand-in until the subject's real puzzles are chosen (decision 2026-11-30 "A course's puzzles are a maximal feasible set"). */
-  placeholder?: boolean;
 }
 
 /** The puzzle as an item the session runs in play mode: its moves only, no budget, solved when `solved` says. */

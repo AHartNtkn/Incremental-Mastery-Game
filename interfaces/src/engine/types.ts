@@ -173,6 +173,10 @@ export interface Item<S> {
    *  3 and 5): whether it passes, and on a failure the units of the wrong acts the standing answer attempts
    *  were made from (`faulty`) and the units every stored method uses that the state shows nowhere (`missing`). */
   judge?(s: S): { ok: boolean; error?: string; faulty: UnitId[]; missing: UnitId[] };
+  /** The carriers made validly in a state, each with the act that made it: a stored step's product, or a right
+   *  act whose inputs are valid back to the givens (the end state's reading, compile.ts). A puzzle reads its
+   *  solutions off these (engine/puzzle.ts). Inputs name carriers: "given:<name>[#k]", "product:<sig>[#k]", "act:<k>". */
+  made?(s: S): { id: string; rule: UnitId; inputs: string[]; value: string }[];
   /** Number of leaf commits a success needs (goal facts + required drawings), for pruning. */
   goalLeaves: number;
   /** Set only where naming the goal is the item (a choice gate: the goal is known, the rule is the

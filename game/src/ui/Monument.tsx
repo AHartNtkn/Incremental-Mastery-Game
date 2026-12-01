@@ -78,7 +78,7 @@ export function MonumentPanel(props: {
   }
   return (
     <div className="peek" role="status">
-      <b>{puzzle.placeholder ? "A monument (placeholder puzzle)" : "A monument"}</b>
+      <b>"A monument"</b>
       <span>{text}</span>
       {bought && best.length > 0 && <ScoreChart puzzle={puzzle} front={best} />}
       <div className="picks">

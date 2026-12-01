@@ -124,8 +124,8 @@ These fill gaps no decision covers yet. None is settled design.
    `interfaces/src/<subject>/puzzles.ts` (each opens when the units its
    puzzle's moves use are learned, `src/content/monuments.ts`; the screen
    draws it once open, sells it for its Rule M″ price and then runs its
-   puzzle, `src/ui/Monument.tsx`; grade 4's three hold placeholder
-   puzzles); and `buildings/<node>/` holds each building's
+   puzzle, `src/ui/Monument.tsx`; grade 4's puzzles are written by its
+   `puzzles` stage, `content/grade4/procedure/tools/puzzles.py`, note 116); and `buildings/<node>/` holds each building's
    own upgrades (`building.json`, the same number for every building), its
    SVG and one SVG per upgrade. It is the authored layout of decision
    2026-11-23; the stub's is seeded from the stopgap below, placeholder

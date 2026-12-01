@@ -182,6 +182,20 @@
    "outputs": [
     "/content/grade4/dag.json"
    ]
+  },
+  {
+   "id": "puzzles",
+   "governs": "note 116 (how puzzles are made, measured and chosen); note 76 Prop. 8 and §5; note 95 P1; interfaces-in-anthonys-words §8",
+   "note": "Reads content/grade4/dag.json, interfaces/src/grade4/items.json, the translation record, and the reference path's build order (game/content/grade4/reference.json; the order does not depend on the monuments). Run the game's reference-path and coin-schedule stages after it.",
+   "run": [
+    [
+     "python3",
+     "tools/puzzles.py"
+    ]
+   ],
+   "outputs": [
+    "puzzles/*.json"
+   ]
   }
  ]
 }
