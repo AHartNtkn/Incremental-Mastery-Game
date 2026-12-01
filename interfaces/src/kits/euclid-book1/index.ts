@@ -146,8 +146,27 @@ export function goal(value: unknown): string | undefined {
   return f ? cap(`draw ${f}`) : undefined;
 }
 
+// The words that caption a step type's option row where an item draws several of one template
+// (TemplateKit.typeName; decision 2026-12-01 "A step type's row or board is captioned where an item draws
+// several of one template"). Player-facing: short and plain, each told apart from the others, taken from
+// the stored features' own words for what the step decides (bank traces' `feature`).
+const TYPE_NAMES: Record<string, string> = {
+  "rec.between": "which line lies between",
+  "rec.inside": "inside the angle or not",
+  "rec.ray": "which ray it lies on",
+  "rec.foot": "where the perpendicular falls",
+  "rec.meets": "where the lines meet",
+  "rec.on_line": "which straight line it lies on",
+  "rec.sector": "which angle it falls in",
+  "rec.side": "which side of the line",
+  plan: "which method",
+};
+
 export const KIT: TemplateKit = {
   goal,
+  typeName(rule: string): string | undefined {
+    return TYPE_NAMES[rule];
+  },
   responses(template: string, step: CompiledStep, _givens: Record<string, unknown>, at: StepAt): Language {
     const c = commitAt(at, step, template);
     return { listed: c.listed, size: c.size };
