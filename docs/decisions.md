@@ -4183,3 +4183,15 @@ Each has a test that fails on round 3's helper and passes now.
 **Governs:** procedure/resume.py
 
 **Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-12-01. A step type's row or board is captioned where an item draws several of one template
+
+**Who:** Claude (thread: Build the item compiler and gates stages), on tool review 4 (C2)
+
+**What.** Where an item draws two or more step types of one template whose drop is among a type's vocabulary or a type's board (grade 4 TRANSLATE.md §1: 'one chip of the type's option vocabulary', 'one detent of the type's board'), each row or board is captioned with the subject's words for its step type, TemplateKit.typeName(rule), published in items.json's instrument as names. The worked direction names the row ('onto "<=" under "<name>"') or board ('on the "<name>" number board'). The interfaces stage refuses an item that needs a caption the kit does not give. The rows and boards stay drawn whole for the item.
+
+**Why.** Review 4 (C2) measured NYSTP-2026-16 drawing eight unlabelled boards and four identical rows of method chips, with the worked direction saying 'onto 2 on the number board'. The record poses one vocabulary row and one board per step type, so a row's place is the step it serves and has to be legible. Showing a row only at its step would say what comes next, which the instrument drawn whole avoids (ItemView). The words are the subject's (the compiler holds none, as with face and goal).
+
+**Governs:** interfaces/src/engine/compile.ts (TemplateKit.typeName, directions); interfaces/scripts/compile_items.ts (instrument.names); interfaces/src/render/ItemView.tsx
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/src/engine/compile.test.ts`

@@ -44,6 +44,16 @@ const kit: TemplateKit = {
 const opts = { prompt: "Add 27 and 45.", base: new Set<string>() };
 
 describe("compiled items (note 56 §4)", () => {
+  it("names a step's own board in the direction where the item draws several boards (TemplateKit.typeName; review 4, C2)", () => {
+    const named = { ...kit, typeName: (r: string) => ({ "add.ones": "ones", "add.tens_carry": "tens", "add.tens": "tens first" } as Record<string, string>)[r] };
+    const laws = { "number-board": { pick: { binds: "ports", state: "any" }, drop: { on: "board-detent", among: "board" } }, "option-drop": { pick: { binds: "ports", state: "any" }, drop: { on: "option-chip", among: "vocabulary" } } };
+    const { item } = compileItem(problem, { ...tr, conventions: { ...tr.conventions, laws } } as Translation, named, opts);
+    const d = item.script.find((x) => x.move.kind === "add.ones")!.direction;
+    expect(d).toMatch(/on the "ones" number board/);
+    // a template drawn once in the item is not named
+    expect(item.script.find((x) => x.move.kind === "add.decide_carry")!.direction).not.toMatch(/under/);
+  });
+
   it("poses an item on its family's stored instances: own givens, budget, script and grade; answers per seed; θ (Item.at, atTheta)", () => {
     // 38 + 26, another instance of the family, with its own stored traces
     const other: BankProblem = { id: "add2@1", family: "add2", givens: { a: [3, 8], b: [2, 6] }, traces: [

@@ -33,7 +33,7 @@ export type Law = { pick: { binds: "ports" | "one"; order?: "ordered"; state: st
 /** `boards`: each number-board type's detents, its certified results R_T (note 78 rule 5); `fields`:
  *  each field template's parse; `places`: the chart's place labels, lowest place first (note 79 §3),
  *  all from the record's conventions. */
-export type Instrument = { laws: Record<string, Law>; boards: Record<string, number[]>; fields?: Record<string, { parse: string }>; places?: string[] };
+export type Instrument = { laws: Record<string, Law>; boards: Record<string, number[]>; fields?: Record<string, { parse: string }>; places?: string[]; names?: Record<string, string> };
 
 const canon = (v: unknown) => JSON.stringify(v);
 /** A carrier's value as the move language writes it: canonical JSON. A whole given's display value
@@ -329,7 +329,8 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
         const vals = new Set(instrument.boards[k] ?? []);
         const charts = [...new Set([...vals].map((v) => Math.floor(v / 100)))].sort((a, b) => a - b);
         return (
-          <div key={`${t}:${k}`} className="board" role="group" aria-label="number board">
+          <div key={`${t}:${k}`} className="board" role="group" aria-label={instrument.names?.[k] ?? "number board"}>
+            {instrument.names?.[k] && <div className="caption">{instrument.names[k]}</div>}
             {charts.map((c) => {
               const rows = [...vals].filter((v) => Math.floor(v / 100) === c).map((v) => Math.floor((v % 100) / 10));
               const [lo, hi] = [Math.min(...rows), Math.max(...rows)];
@@ -355,7 +356,8 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       return kinds.map((k) => {
         const rs = [...(perStep.has(`${t} ${k}`) ? new Set((byTemplate.get(t) ?? []).filter((o) => o.kind === k).map((o) => String(o.args[1]))) : vocab.get(`${t} ${k}`) ?? [])].sort();
         return rs.length ? (
-          <div key={`${t}:${k}`} className="chips">
+          <div key={`${t}:${k}`} className="chips" role="group" aria-label={instrument.names?.[k]}>
+            {instrument.names?.[k] && <div className="caption">{instrument.names[k]}</div>}
             {rs.map((r) => <div key={r} className="chip" data-template={t} data-kind={k} data-response={r} onClick={(e) => (ordered || picked.length) && drop(e.currentTarget, picked)}>{face("option-chip", r)}</div>)}
           </div>
         ) : null;

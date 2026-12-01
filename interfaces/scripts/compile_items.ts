@@ -231,7 +231,23 @@ const fields = Object.fromEntries(used.filter((t) => conv.field_templates?.[t]?.
 const placeLabels = conv.field_templates?.["chart-field"]?.places;
 if (chartFamilies.size && Object.values(items).some((it) => (it as { layout_id: string }).layout_id === "chart") && !placeLabels?.length)
   refusals.push("a family is laid out on the chart, but the record declares no place labels for it (conventions.field_templates[\"chart-field\"].places, lowest place first; note 79 §3)");
-const instrument = { laws: Object.fromEntries(used.map((t) => [t, conv.laws?.[t]])), boards, fields, ...(placeLabels ? { places: placeLabels } : {}) };
+// a template drawn as one row or board per step type (a vocabulary, a number board) is drawn whole for
+// the item, so where an item draws two or more of its step types together each is captioned with the
+// kit's words for it (TemplateKit.typeName; tool review 4, C2); an item that needs a caption the kit
+// does not give is refused
+const names: Record<string, string> = {};
+for (const [id, it] of Object.entries(items) as [string, { types: Record<string, { template: string }> }][]) {
+  const byT = new Map<string, string[]>();
+  for (const [r, t] of Object.entries(it.types)) {
+    const among = (conv.laws?.[t.template] as { drop?: { among?: string } } | undefined)?.drop?.among;
+    if (among === "board" || among === "vocabulary") byT.set(t.template, [...(byT.get(t.template) ?? []), r]);
+  }
+  for (const [t, rs] of byT) if (rs.length > 1) for (const r of rs) {
+    const n = kit.typeName?.(r);
+    if (n) names[r] = n; else refusals.push(`${id}: draws ${rs.length} step types on ${t} together, and the kit gives no words for ${r} (TemplateKit.typeName; tool review 4, C2)`);
+  }
+}
+const instrument = { laws: Object.fromEntries(used.map((t) => [t, conv.laws?.[t]])), boards, fields, ...(placeLabels ? { places: placeLabels } : {}), ...(Object.keys(names).length ? { names } : {}) };
 
 if (refusals.length) {
   console.error(`compile_items ${subject}: ${refusals.length} of ${bank.length} problems do not compile; nothing written. Fix the inputs (note 56 §6):`);

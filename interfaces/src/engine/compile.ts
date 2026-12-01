@@ -89,6 +89,11 @@ export interface TemplateKit {
    *  item compiler takes it as the prompt (note 15 §7.18 rule 1). The subject writes it: the
    *  compiler holds no subject words. */
   goal?(value: unknown): string | undefined;
+  /** The words for a step type, shown over its own row of chips or its own number board where an
+   *  item draws two or more of one template together (TRANSLATE: "the type's option vocabulary", "the
+   *  type's board"), so each row or board can be told apart by the step it serves (tool review 4, C2).
+   *  The subject writes it; an item that needs one the kit does not give is refused. */
+  typeName?(rule: string): string | undefined;
 }
 
 export type CState = {
@@ -482,7 +487,9 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
       const what = law.pick.state === "tray" ? `the ${resp} tile` : resp;
       return `Drag ${what} onto ${law.drop.among === "operands" ? operands : law.drop.on === "chart-cell" ? "its cell in the chart" : `the empty ${words(law.drop.on)}`}.`;
     }
-    return `Drag ${operands} onto ${law.drop.on === "option-chip" ? `"${resp}"` : `${resp} on the ${words(law.drop.among === "board" ? template : law.drop.on)}`}.`;
+    // a row or board captioned with its step type's words is named by them (TemplateKit.typeName; C2)
+    const own = new Set([...steps.values()].filter((x) => tr.types[x.rule]?.template === template).map((x) => x.rule)).size > 1 ? kit.typeName?.(st.rule) : undefined;
+    return `Drag ${operands} onto ${law.drop.on === "option-chip" ? `"${resp}"${own ? ` under "${own}"` : ""}` : `${resp} on the ${own ? `"${own}" ` : ""}${words(law.drop.among === "board" ? template : law.drop.on)}`}.`;
   };
   // the walk takes the trace's steps in the trace's order wherever the session offers them, and a step
   // the session holds back (an answer cell's after edge) waits until what it follows is committed: at each
