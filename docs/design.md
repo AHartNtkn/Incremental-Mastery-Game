@@ -220,6 +220,21 @@ the intended solution is a guide the player walks with their own hands, at
 their own pace; problems are hands-on, not textbook word problems; and the
 common-sense test, "Would you be proud of this?" (11-26 20:17).
 
+- **Every input is a drag; no text input.** "I'm going to be against text
+  input ... in the long run ... what we really want are, like, formula
+  builders" (12-01 18:18).
+- **Random play must rarely pass.** "how likely is randomized input
+  actually going to solve the problem? And if it has a very high
+  likelihood ... the interactable ... needs to be redesigned" (12-01 18:18).
+- **Extra pieces, not multiple choice.** "adding additional things to the
+  dragging interface, which are themselves interactable, but aren't
+  actually useful for solving the problem, that could actually be fine ...
+  as long as ... it's kept reasonable", never "distractors in a multiple
+  choice quiz" (12-01 18:20).
+- **Problem generators are a tool, not a rule.** They suit some problems
+  and help explore the space "so that the problems feel maximally
+  different", "but it doesn't make sense to mandate them" (12-01 18:10).
+
 ### A8. Coins: the real-time secondary currency
 
 - **Why it exists:** downtime. "it would also be good to have some other
@@ -340,7 +355,15 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
 - **The town and the skill graph are data, separate from the game.** "the
   leaning DAG should be disentangled from the game interface itself, with a
   separate component tethering these together" (11-24 19:55); make "the DAG
-  and the city itself data-driven" (11-30 17:56).
+  and the city itself data-driven" (11-30 17:56). That covers "the art for
+  all the buildings, the layout, the city, the art for what the buildings
+  are built on top of ..., the upgrades and how that changes the art of the
+  buildings" (12-01 17:43).
+- **Every building and every upgrade has its own art, in its own files.**
+  "every building and every upgrade for every building has unique art
+  associated with it"; the town is split so "you can give a thread the task
+  of designing one building, and it doesn't need to open a giant file"
+  (12-01 17:52, 17:55).
 - **Tasks are bubbles over the town; a problem opens in a card.** "These
   bubbles should build up and be on top of the town. The player should have
   an intuitive sensation of cleaning up the bubbles from the town by doing
@@ -373,7 +396,12 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   progress because the design is data-driven (11-26 19:19, 19:20).
 - **First prototype:** 4th-grade math with a dev fast-forward, playtested
   by Anthony, to validate the outer loop; then a subject he doesn't know
-  (Euclid Book I) to test real learning (11-24 19:55, 20:38).
+  (Euclid Book I) to test real learning (11-24 19:55, 20:38). "the grade 4
+  DAG only exists for demo purposes. That's the demo DAG. There isn't
+  another demo DAG. And the dev version is supposed to be integrated with
+  the grade 4 skills" (12-01 18:08).
+- **Not in this version:** placement ("we're not implementing placement for
+  this version", 12-01 19:50; on [`wish-list.md`](wish-list.md)).
 
 ---
 
@@ -518,7 +546,12 @@ each is open to replacement by research.
    per topic. What mechanism within A3 (cap size, ripening, rate in the
    interval, prices) makes progress fair across daily playtimes, if any,
    and what is the objectively best trade-off? This replaces the study
-   clock as the open question.
+   clock as the open question. Anthony holds that an answer was reached:
+   "there was a way to set it up so the session length doesn't matter"
+   (11-27 01:26, resent 11-30 00:25), and on whether inspiration should
+   ever stop a lesson beyond the day's plan, "we had a super solid ...
+   elegant answer" (12-01 20:26). Finding that answer in the record comes
+   before any new research.
 2. **The harvest's cap and collection under unlimited lessons.** Within A3
    and A4 (capped, harvested, buildings bought, "can afford at least one,
    not all", no lesson cap): the cap's size, whether a building's harvest
