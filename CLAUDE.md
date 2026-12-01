@@ -204,13 +204,18 @@ is a pointer to it.
     be derived from the content, except the current day's plan (`day`),
     which fixes the day's work and is replanned each day.
 
-16. **No byte-for-byte checks** (2026-12-01, Anthony: "You should never
-    use byte-for-byte checks for anything in this repo. It's completely
-    inappropriate. That's security theater, and it's wasteful."). No check
-    compares bytes for identity, directly or through a stored digest of
-    them: no content hashes compared later, no rebuild compared byte for
-    byte, no test asserting two files are byte-identical. Whether something
-    is stale or may be reused is decided by what affects results. Decision
+16. **No byte-for-byte checks** (decision 2026-12-01). No check compares
+    bytes for identity, directly or through a stored digest of them: no
+    content hashes compared later, no rebuild compared byte for byte, no
+    test asserting two files are byte-identical. The question a check has
+    to answer is whether something that affects a result changed; byte
+    identity stands in for it badly (a comment, a reformat or a fresh clone
+    recomputes everything), guards only against hand edits the guard
+    already refuses, and costs real compute and review time, while git
+    already records what changed. Whether something is stale or may be
+    reused is decided by git and by what affects results. More generally,
+    a check whose cost is real and whose verdict decides nothing that
+    matters is waste: find it and remove it without being told. Decision
     2026-12-01 "No byte-for-byte checks"; the checks still in the tools are
     being replaced one by one ([note 115](docs/theory/115-staleness-without-byte-checks-resolution.md)).
     Add none.

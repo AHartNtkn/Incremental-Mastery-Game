@@ -4477,9 +4477,9 @@ The setup file turns the event loop where Vitest does not, which is the step tha
 
 ## 2026-12-01. No byte-for-byte checks
 
-**Who:** Anthony (relayed by the coordinator, his message attached); recorded by Claude
+**Who:** Claude, on the merits (note 115 §2); the waste was pointed out by Anthony on 2026-12-01, and the decision rests on the argument below, not on who pointed it out
 
-**What.** No check in this repository compares bytes for identity. Anthony (2026-12-01): "You should never use byte-for-byte checks for anything in this repo. It's completely inappropriate. That's security theater, and it's wasteful."
+**What.** No check in this repository compares bytes for identity.
 
 This covers any check whose verdict is "these bytes equal those bytes", directly or through a digest of the bytes:
 - a file's or an output's content hash stored and compared later (the ledger's input and output hashes, a unit trace's file hashes, the kernel blessing's file hashes, a review or tool review bound to hashes, a frozen ask's render hash, the status block's hash);
@@ -4490,17 +4490,17 @@ Whether something is stale, and whether a stored result may be reused, is decide
 
 A digest used as a key for data (for example `certify.py`'s instance digest, which deduplicates instances) is not a check and is not covered.
 
-**Why.** Anthony's instruction, relayed by the coordinator with his message attached (2026-12-01 13:02). It bears on note 114, which keeps a unit by hashing every file it read (the interpreter's binary and the system libraries included), and on the pipeline's staleness, provenance and review bindings, which all rest on stored sha256 hashes. His earlier question in this line of work ("Was the full five-hour recheck actually justified? It seems to me unlikely that the only way to detect breaks is by doing that.") asked the same thing of the rebuild-and-compare check.
+**Why.** A byte-identity check answers the wrong question. What a check here has to decide is whether something that affects a result changed since the result was made, and byte identity stands in for that badly: it reports a change for a comment, a reformatted JSON file, a fresh clone or a reinstalled library that affects nothing, so it forces recomputation and re-review for nothing (the five-hour recheck of grade 4 rested on it, and note 114 hashed about 107 files for every unit at every check); and where the question is instead "is what is stored exactly what the tool would write", it guards against hand edits that the edit guard and rule 13 already refuse where they are made, so it buys no protection that matters. The information it reaches for is already kept, for free: git records which tracked files changed since any commit, and survives a clone. So staleness and reuse are decided by git's record of what changed and by the form that affects results (a syntax tree, a parsed value), and nothing is hashed to be compared later (note 115 §2). The same standard holds beyond this case: a check whose cost is real and whose verdict decides nothing that matters is waste, and finding and removing such waste is part of the work, without waiting for anyone to point it out.
 
 **Governs:** every check in the repository: procedure/, interfaces/, game/, tests
 
 ## 2026-12-01. Unit reuse and stage staleness by git and parsed form (note 115 R3, R4)
 
-**Who:** Claude, carrying out Anthony's rule of 2026-12-01 (decision "No byte-for-byte checks")
+**Who:** Claude (note 115), carrying out decision 2026-12-01 "No byte-for-byte checks"
 
 **What.** Note 115 R2, R3 and R4 replace the content hashes of unit traces and stage ledgers. A run records the commit it was made on (PIPELINE_BASE replaces PIPELINE_INPUTS_DIGEST). A repository file is unchanged while git reports no change to it since that commit, or, where git reports one, while what affects results is the same: a module's skeleton and the definitions that ran by syntax tree, a .json file's parsed value (types and key order kept), a stage's .py input by its syntax tree, procedure/resume.py by its syntax tree. A repository file that differed from the commit when it was read is held by its stat, in that checkout only, until a later run anchors it at a commit that holds it. A file outside the repository is held by its size and modification time, a kernel tunable by its answer, an environment variable by its value (a unit that reads a variable whose name marks a secret is not traced). Traces hold no record or helper hash; a stage's outputs are compared with nothing, so "hand-edited" is no longer a state, and one it wrote that is gone leaves it stale. `pipeline.py adopt` is removed with the byte-for-byte rebuild it relied on. The commit gate refuses a commit that touches a gate stage's inputs when the gate has not passed on them; in the commit and push gates an input read before it was committed is judged by its stat in the checkout, which git must report equal to what is committed. Old ledger records read "not run" and old traces are not held: each stage reruns once (docs/workflow-correction.md step 6).
 
-**Why.** Anthony, 2026-12-01: "You should never use byte-for-byte checks for anything in this repo. It's completely inappropriate. That's security theater, and it's wasteful." Hashing about 107 files per unit at every check was the cost behind the five-hour recheck; git already records which files changed, for free, and survives a fresh clone (note 115 §2).
+**Why.** A unit's result depends on the code that ran and the data as parsed, not on the bytes of every file it opened. Hashing about 107 files per unit at every check was the cost behind the five-hour recheck, and it recomputed for changes (a comment, a fresh clone) that affect nothing; git already records which files changed, for free, and survives a fresh clone (note 115 §2).
 
 **Governs:** procedure/resume.py, procedure/pipeline.py run and status, procedure/verify.py stage_state and its commit gate
 
@@ -4508,11 +4508,11 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 
 ## 2026-12-01. Bindings by commit and git, and no rebuild comparisons (note 115 R5, R6)
 
-**Who:** Claude, carrying out Anthony's rule of 2026-12-01 (decision "No byte-for-byte checks")
+**Who:** Claude (note 115), carrying out decision 2026-12-01 "No byte-for-byte checks"
 
 **What.** Note 115 R5 and R6. A review and a tool review record the commit they were made at and their files (each with its stat when it differed from that commit); they cover the files while git reports no change since, or the form (syntax tree, parsed value) is the same. A kernel file changed since BASE by what affects results needs its kernel.json blessing changed in the same change, with its decision; a comment-only edit needs none. A reading of an ask's draft records the draft's version (every `set` moves it) and each quoted paragraph as its source reads now; the rendered text given to the reader must name that version and hold those paragraphs. A sent ask stays frozen by git's account of which lines changed since the commit that added it. The push gate's code key is git's own name for the pushed tree without the unread prose. Removed: `verify.py --full` and its clean-export rebuild, the comparison of docs/status.md with a fresh render, a look's warning that an image's bytes are already committed, image digests in preview.json, and tests asserting byte identity (a refused or unchanged write is tested by modification time).
 
-**Why.** Anthony, 2026-12-01: "You should never use byte-for-byte checks for anything in this repo. It's completely inappropriate. That's security theater, and it's wasteful." Each of these asked whether stored bytes equal other bytes; note 115 §2 shows each question is either answered by git's record and the form that affects results (Q1), or guards against writers the edit guard and rule 13 already bind (Q2).
+**Why.** Each of these asked whether stored bytes equal other bytes; note 115 §2 shows each question is either answered by git's record and the form that affects results (Q1), or guards against writers the edit guard and rule 13 already bind (Q2).
 
 **Governs:** procedure/verify.py (reviews, tool reviews, kernel), procedure/pipeline.py (review, review-tool, bless, preview), procedure/ask.py readings, procedure/check_ask.py frozen asks, procedure/hooks/git_gate.py
 

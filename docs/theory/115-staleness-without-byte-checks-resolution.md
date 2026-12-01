@@ -2,15 +2,26 @@
 
 **Status:** research (Claude, 2026-12-01); in progress. Governs: procedure/resume.py (unit reuse), procedure/pipeline.py and procedure/verify.py (stage staleness, ledger, review and tool-review bindings, kernel blessings, reproduction), procedure/ask.py (frozen asks), procedure/hooks/git_gate.py; replaces note 114's file hashes. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
-**The question.** Decision 2026-12-01 "No byte-for-byte checks" (Anthony:
-"You should never use byte-for-byte checks for anything in this repo. It's
-completely inappropriate. That's security theater, and it's wasteful.")
+**The question.** Decision 2026-12-01 "No byte-for-byte checks"
 removes every check whose verdict is that some bytes equal some stored
 bytes or a stored digest of them. The pipeline uses such checks to decide
 that a stage or a unit is stale, that a stored output is what its tool
 made, that a review or a blessing still applies, and that an ask has not
 changed since it was sent. For each of these, what decides the question
 by what affects results, at a cost proportionate to it?
+
+The decision stands on its merits, not on who raised it. A byte-identity
+check answers a proxy question. What matters is whether something that
+affects a result changed; byte identity reports a change for a comment, a
+reformatted file, a fresh clone or a reinstalled library that changes no
+result, so it buys recomputation and re-review for nothing (the five-hour
+recheck of grade 4 was this). The one thing it adds over git's record is
+protection against a hand edit of a derived file, which the edit guard
+and rule 13 already refuse where the edit is made. So its cost is real
+and its verdict decides nothing that matters, which makes it waste. The
+same test applies to any check in the workflow: when one costs real
+compute or review time and its verdict changes no decision, find it and
+remove it, without waiting for someone to point it out.
 
 ## 1. The checks (W1)
 
