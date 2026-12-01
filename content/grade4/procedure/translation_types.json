@@ -18,13 +18,13 @@
   "readers": [],
   "drag_templates": {
    "option-drop": {
-    "pick": "the step's input carriers, as one group",
+    "pick": "the step's input carriers, as one ordered group",
     "drops": "one option-chip of the type's vocabulary",
     "snap": "the chip under the pointer at release",
     "effects": "the chip's word is written as the product"
    },
    "number-board": {
-    "pick": "the step's input carriers, as one group",
+    "pick": "the step's input carriers, as one ordered group",
     "drops": "one board-detent of the step type's board: one detent per value of R_T, the type's certified results, each showing its number at its place-value position in hundred charts side by side (hundreds, tens and ones digit as chart, row and column); a cell outside R_T is not drawn (note 78 rule 5)",
     "snap": "the detent under the pointer at release",
     "effects": "the detent's number is written as the product, in the product's place (its chart cell where it has one)"
@@ -123,8 +123,11 @@
   },
   "law_grammar": {
    "pick.binds": {
-    "ports": "one visible carrier per input port of the step type, each holding a value of the port's declared sort (productions.py PORTS, construct.fits on the values), picked as one group",
+    "ports": "an ordered group of visible carriers, one per input port of the step type in its signature's order, each holding a value of the port's declared sort (productions.py PORTS, construct.fits on the values). At single-input and bounded ports every sort-respecting assignment is legal, so one carrier may fill several ports ((H), note 104 \u00a74). At a `*` port the carriers are pairwise distinct, at most the display's carriers of its sort (an undecided interim; its size bound is research, note 104 \u00a75). On a mixed signature (two ports of one sort, one of them taking a list) no law is stated, and no candidate binding its ports is eligible (note 104 \u00a71)",
     "one": "one visible carrier whose value is of the sort of the step type's first port"
+   },
+   "pick.order": {
+    "ordered": "the group is a sequence: a click appends a carrier, a carrier may be in it twice, and the commit is the step whose input occurrences are the group in port order"
    },
    "pick.state": {
     "any": "any visible carrier",
@@ -146,6 +149,7 @@
    "option-drop": {
     "pick": {
      "binds": "ports",
+     "order": "ordered",
      "state": "any"
     },
     "drop": {
@@ -156,6 +160,7 @@
    "number-board": {
     "pick": {
      "binds": "ports",
+     "order": "ordered",
      "state": "any"
     },
     "drop": {
@@ -216,6 +221,7 @@
    "number-field": {
     "pick": {
      "binds": "ports",
+     "order": "ordered",
      "state": "any"
     },
     "drop": null
@@ -223,6 +229,7 @@
    "chart-field": {
     "pick": {
      "binds": "ports",
+     "order": "ordered",
      "state": "any"
     },
     "drop": null
@@ -230,6 +237,7 @@
    "fraction-field": {
     "pick": {
      "binds": "ports",
+     "order": "ordered",
      "state": "any"
     },
     "drop": null
@@ -237,6 +245,7 @@
    "decimal-field": {
     "pick": {
      "binds": "ports",
+     "order": "ordered",
      "state": "any"
     },
     "drop": null
@@ -244,6 +253,7 @@
    "count-unit-field": {
     "pick": {
      "binds": "ports",
+     "order": "ordered",
      "state": "any"
     },
     "drop": null
@@ -251,6 +261,7 @@
    "pair-field": {
     "pick": {
      "binds": "ports",
+     "order": "ordered",
      "state": "any"
     },
     "drop": null
@@ -258,6 +269,7 @@
    "equation-field": {
     "pick": {
      "binds": "ports",
+     "order": "ordered",
      "state": "any"
     },
     "drop": null
@@ -265,6 +277,7 @@
    "relation-field": {
     "pick": {
      "binds": "ports",
+     "order": "ordered",
      "state": "any"
     },
     "drop": null
@@ -272,6 +285,7 @@
    "answer-field": {
     "pick": {
      "binds": "ports",
+     "order": "ordered",
      "state": "any"
     },
     "drop": null
@@ -279,6 +293,7 @@
    "word-field": {
     "pick": {
      "binds": "ports",
+     "order": "ordered",
      "state": "any"
     },
     "drop": null
@@ -322,48 +337,48 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999972,
     "contexts": 22,
-    "least_m": 435
+    "least_m": 35235
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 22,
-    "least_m": 10000000
+    "least_m": 810000000
    }
   ],
   "add.fact": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999908,
     "contexts": 310,
-    "least_m": 435
+    "least_m": 10875
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 310,
-    "least_m": 10000000
+    "least_m": 250000000
    }
   ],
   "add.missing_fact": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999713,
     "contexts": 31,
-    "least_m": 435
+    "least_m": 6960
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 31,
-    "least_m": 10000000
+    "least_m": 160000000
    }
   ],
   "ang.count_degrees": [
@@ -434,16 +449,16 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.998851,
     "contexts": 5,
-    "least_m": 435
+    "least_m": 870
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 5,
-    "least_m": 10000000
+    "least_m": 20000000
    }
   ],
   "ang.straight": [
@@ -468,7 +483,7 @@
     "template": "answer-field",
     "e": 1.0,
     "contexts": 130,
-    "least_m": 10000000
+    "least_m": 1490000000
    },
    {
     "mode": "drag",
@@ -570,7 +585,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 9,
-    "least_m": 10000000
+    "least_m": 640000000
    }
   ],
   "card.put": [
@@ -586,7 +601,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 31,
-    "least_m": 10000000
+    "least_m": 155000000000
    }
   ],
   "card.smallest_left": [
@@ -602,7 +617,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 8,
-    "least_m": 10000000
+    "least_m": 702730673303300980911550000000
    }
   ],
   "cmp.decide_keep": [
@@ -657,57 +672,57 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.916667,
     "contexts": 92,
-    "least_m": 3
+    "least_m": 12
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.916667,
     "contexts": 92,
-    "least_m": 3
+    "least_m": 12
    }
   ],
   "cmp.whole": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.916667,
     "contexts": 98,
-    "least_m": 3
+    "least_m": 12
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.916667,
     "contexts": 98,
-    "least_m": 3
+    "least_m": 12
    }
   ],
   "cnt.choose": [
    {
     "mode": "entry",
     "template": "number-field",
-    "e": 0.0,
+    "e": 0.75,
     "contexts": 4,
-    "least_m": 10000000
+    "least_m": 40000000
    }
   ],
   "cnt.decide_keep": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.916667,
     "contexts": 4,
-    "least_m": 2
+    "least_m": 12
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.916667,
     "contexts": 4,
-    "least_m": 2
+    "least_m": 12
    }
   ],
   "cnt.intervals": [
@@ -730,16 +745,16 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999234,
     "contexts": 3,
-    "least_m": 435
+    "least_m": 1305
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 3,
-    "least_m": 10000000
+    "least_m": 30000000
    }
   ],
   "cnt.level": [
@@ -762,32 +777,32 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 4,
-    "least_m": 2
+    "least_m": 8
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 4,
-    "least_m": 2
+    "least_m": 8
    }
   ],
   "cnt.meth_next": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 7,
-    "least_m": 2
+    "least_m": 8
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 7,
-    "least_m": 2
+    "least_m": 8
    }
   ],
   "cnt.next": [
@@ -802,7 +817,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 51,
-    "least_m": 10000000
+    "least_m": 30000000
    }
   ],
   "cnt.parts": [
@@ -833,7 +848,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 17,
-    "least_m": 10000000
+    "least_m": 20000000
    }
   ],
   "cnt.shaded": [
@@ -865,16 +880,16 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999856,
     "contexts": 1,
-    "least_m": 435
+    "least_m": 6960
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 1,
-    "least_m": 10000000
+    "least_m": 160000000
    }
   ],
   "dec.read": [
@@ -913,7 +928,7 @@
     "template": "decimal-field",
     "e": 1.0,
     "contexts": 7,
-    "least_m": 10000000
+    "least_m": 40000000
    },
    {
     "mode": "drag",
@@ -942,80 +957,80 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 78,
-    "least_m": 2
+    "least_m": 8
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 78,
-    "least_m": 2
+    "least_m": 8
    }
   ],
   "div.fact": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999425,
     "contexts": 35,
-    "least_m": 435
+    "least_m": 1740
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 35,
-    "least_m": 10000000
+    "least_m": 40000000
    }
   ],
   "div.one": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999425,
     "contexts": 4,
-    "least_m": 435
+    "least_m": 1740
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 4,
-    "least_m": 10000000
+    "least_m": 40000000
    }
   ],
   "div.qdigit": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999908,
     "contexts": 83,
-    "least_m": 435
+    "least_m": 10875
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 83,
-    "least_m": 10000000
+    "least_m": 250000000
    }
   ],
   "div.self": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999856,
     "contexts": 4,
-    "least_m": 435
+    "least_m": 6960
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 4,
-    "least_m": 10000000
+    "least_m": 160000000
    }
   ],
   "eq.decide_addend": [
@@ -1088,7 +1103,7 @@
     "template": "equation-field",
     "e": 1.0,
     "contexts": 3,
-    "least_m": 10000000
+    "least_m": 180000000
    },
    {
     "mode": "drag",
@@ -1103,7 +1118,7 @@
     "template": "equation-field",
     "e": 1.0,
     "contexts": 1,
-    "least_m": 10000000
+    "least_m": 40960000000
    },
    {
     "mode": "drag",
@@ -1118,7 +1133,7 @@
     "template": "equation-field",
     "e": 1.0,
     "contexts": 6,
-    "least_m": 10000000
+    "least_m": 180000000
    },
    {
     "mode": "drag",
@@ -1133,7 +1148,7 @@
     "template": "equation-field",
     "e": 1.0,
     "contexts": 7,
-    "least_m": 10000000
+    "least_m": 320000000
    },
    {
     "mode": "drag",
@@ -1148,7 +1163,7 @@
     "template": "equation-field",
     "e": 1.0,
     "contexts": 3,
-    "least_m": 10000000
+    "least_m": 2160000000
    },
    {
     "mode": "drag",
@@ -1163,7 +1178,7 @@
     "template": "equation-field",
     "e": 1.0,
     "contexts": 5,
-    "least_m": 10000000
+    "least_m": 320000000
    },
    {
     "mode": "drag",
@@ -1192,32 +1207,32 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 46,
-    "least_m": 2
+    "least_m": 8
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 46,
-    "least_m": 2
+    "least_m": 8
    }
   ],
   "fac.is_prime": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.999999,
     "contexts": 3,
-    "least_m": 2
+    "least_m": 1972818
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.999999,
     "contexts": 3,
-    "least_m": 2
+    "least_m": 1972818
    }
   ],
   "fac.one": [
@@ -1239,16 +1254,16 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.981609,
+    "e": 0.99387,
     "contexts": 6,
-    "least_m": 435
+    "least_m": 1305
    },
    {
     "mode": "entry",
     "template": "number-field",
-    "e": 0.999999,
+    "e": 1.0,
     "contexts": 6,
-    "least_m": 10000000
+    "least_m": 30000000
    }
   ],
   "fac.recall_pair": [
@@ -1270,176 +1285,176 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999425,
     "contexts": 4,
-    "least_m": 435
+    "least_m": 1740
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 4,
-    "least_m": 10000000
+    "least_m": 40000000
    }
   ],
   "frac.cmp_like": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.995885,
     "contexts": 41,
-    "least_m": 3
+    "least_m": 243
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.995885,
     "contexts": 41,
-    "least_m": 3
+    "least_m": 243
    }
   ],
   "frac.decide_num_same": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.916667,
     "contexts": 17,
-    "least_m": 3
+    "least_m": 12
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.916667,
     "contexts": 17,
-    "least_m": 3
+    "least_m": 12
    }
   ],
   "frac.decide_same": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.916667,
     "contexts": 113,
-    "least_m": 3
+    "least_m": 12
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.916667,
     "contexts": 113,
-    "least_m": 3
+    "least_m": 12
    }
   ],
   "frac.meth_common": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.998698,
     "contexts": 18,
-    "least_m": 3
+    "least_m": 768
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.998698,
     "contexts": 18,
-    "least_m": 3
+    "least_m": 768
    }
   ],
   "frac.meth_find_scale": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.981481,
     "contexts": 16,
-    "least_m": 2
+    "least_m": 54
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.981481,
     "contexts": 16,
-    "least_m": 2
+    "least_m": 54
    }
   ],
   "frac.meth_gap": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.998698,
     "contexts": 21,
-    "least_m": 3
+    "least_m": 768
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.998698,
     "contexts": 21,
-    "least_m": 3
+    "least_m": 768
    }
   ],
   "frac.meth_half": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.998698,
     "contexts": 5,
-    "least_m": 3
+    "least_m": 768
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.998698,
     "contexts": 5,
-    "least_m": 3
+    "least_m": 768
    }
   ],
   "frac.meth_numerators": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.998047,
     "contexts": 17,
-    "least_m": 2
+    "least_m": 512
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.998047,
     "contexts": 17,
-    "least_m": 2
+    "least_m": 512
    }
   ],
   "frac.meth_one": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.998698,
     "contexts": 2,
-    "least_m": 3
+    "least_m": 768
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.998698,
     "contexts": 2,
-    "least_m": 3
+    "least_m": 768
    }
   ],
   "frac.meth_tenths": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.981481,
     "contexts": 10,
-    "least_m": 2
+    "least_m": 54
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.981481,
     "contexts": 10,
-    "least_m": 2
+    "least_m": 54
    }
   ],
   "frac.of_parts": [
@@ -1448,7 +1463,7 @@
     "template": "fraction-field",
     "e": 1.0,
     "contexts": 51,
-    "least_m": 10000000
+    "least_m": 40000000
    },
    {
     "mode": "drag",
@@ -1461,96 +1476,96 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999425,
     "contexts": 127,
-    "least_m": 435
+    "least_m": 1740
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 127,
-    "least_m": 10000000
+    "least_m": 40000000
    }
   ],
   "frac.via_benchmark": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.916667,
     "contexts": 7,
-    "least_m": 3
+    "least_m": 12
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.916667,
     "contexts": 7,
-    "least_m": 3
+    "least_m": 12
    }
   ],
   "frac.via_gap": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.916667,
     "contexts": 20,
-    "least_m": 3
+    "least_m": 12
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.916667,
     "contexts": 20,
-    "least_m": 3
+    "least_m": 12
    }
   ],
   "frac.via_numerators": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.998698,
     "contexts": 36,
-    "least_m": 3
+    "least_m": 768
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.998698,
     "contexts": 36,
-    "least_m": 3
+    "least_m": 768
    }
   ],
   "frac.whole_as": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.998851,
     "contexts": 23,
-    "least_m": 435
+    "least_m": 870
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 23,
-    "least_m": 10000000
+    "least_m": 20000000
    }
   ],
   "geo.is_square": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.996528,
     "contexts": 12,
-    "least_m": 2
+    "least_m": 288
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.996528,
     "contexts": 12,
-    "least_m": 2
+    "least_m": 288
    }
   ],
   "geo.name_angle": [
@@ -1575,7 +1590,7 @@
     "template": "relation-field",
     "e": 1.0,
     "contexts": 43,
-    "least_m": 170000000
+    "least_m": 680000000
    },
    {
     "mode": "drag",
@@ -1620,64 +1635,64 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999847,
     "contexts": 5,
-    "least_m": 435
+    "least_m": 6525
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 5,
-    "least_m": 10000000
+    "least_m": 150000000
    }
   ],
   "logic.and": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 15,
-    "least_m": 2
+    "least_m": 8
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 15,
-    "least_m": 2
+    "least_m": 8
    }
   ],
   "logic.and_not": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.944444,
     "contexts": 1,
-    "least_m": 2
+    "least_m": 18
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.944444,
     "contexts": 1,
-    "least_m": 2
+    "least_m": 18
    }
   ],
   "meth.add_known_first": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.992188,
     "contexts": 5,
-    "least_m": 2
+    "least_m": 128
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.992188,
     "contexts": 5,
-    "least_m": 2
+    "least_m": 128
    }
   ],
   "meth.add_sides": [
@@ -1700,32 +1715,32 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.981481,
     "contexts": 5,
-    "least_m": 2
+    "least_m": 54
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.981481,
     "contexts": 5,
-    "least_m": 2
+    "least_m": 54
    }
   ],
   "meth.divide": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 48,
-    "least_m": 2
+    "least_m": 8
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 48,
-    "least_m": 2
+    "least_m": 8
    }
   ],
   "meth.double_sum": [
@@ -1748,16 +1763,16 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.981481,
     "contexts": 3,
-    "least_m": 2
+    "least_m": 54
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.981481,
     "contexts": 3,
-    "least_m": 2
+    "least_m": 54
    }
   ],
   "meth.recall_factor": [
@@ -1780,80 +1795,80 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 32,
-    "least_m": 2
+    "least_m": 8
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 32,
-    "least_m": 2
+    "least_m": 8
    }
   ],
   "meth.subtract": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.984375,
     "contexts": 27,
-    "least_m": 2
+    "least_m": 128
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.984375,
     "contexts": 27,
-    "least_m": 2
+    "least_m": 128
    }
   ],
   "meth.subtract_each": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.992188,
     "contexts": 5,
-    "least_m": 2
+    "least_m": 128
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.992188,
     "contexts": 5,
-    "least_m": 2
+    "least_m": 128
    }
   ],
   "meth.sum_first": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 1.0,
     "contexts": 2,
-    "least_m": 2
+    "least_m": 434020444
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 1.0,
     "contexts": 2,
-    "least_m": 2
+    "least_m": 434020444
    }
   ],
   "meth.times_each": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 1.0,
     "contexts": 2,
-    "least_m": 2
+    "least_m": 434020444
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 1.0,
     "contexts": 2,
-    "least_m": 2
+    "least_m": 434020444
    }
   ],
   "meth.twice_each": [
@@ -1876,32 +1891,32 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 21,
-    "least_m": 2
+    "least_m": 8
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 21,
-    "least_m": 2
+    "least_m": 8
    }
   ],
   "mix.decide_no_trade": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 16,
-    "least_m": 2
+    "least_m": 8
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 16,
-    "least_m": 2
+    "least_m": 8
    }
   ],
   "mix.decide_wholes_differ": [
@@ -1924,96 +1939,96 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.998462,
     "contexts": 11,
-    "least_m": 2
+    "least_m": 650
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.998462,
     "contexts": 11,
-    "least_m": 2
+    "least_m": 650
    }
   ],
   "mix.meth_wholes": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.998462,
     "contexts": 19,
-    "least_m": 2
+    "least_m": 650
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.998462,
     "contexts": 19,
-    "least_m": 2
+    "least_m": 650
    }
   ],
   "mul.double": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.998851,
     "contexts": 12,
-    "least_m": 435
+    "least_m": 1740
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 12,
-    "least_m": 10000000
+    "least_m": 40000000
    }
   ],
   "mul.fact": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999569,
     "contexts": 236,
-    "least_m": 435
+    "least_m": 3915
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 236,
-    "least_m": 10000000
+    "least_m": 90000000
    }
   ],
   "mul.missing_fact": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999425,
     "contexts": 52,
-    "least_m": 435
+    "least_m": 1740
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 52,
-    "least_m": 10000000
+    "least_m": 40000000
    }
   ],
   "mul.one": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999856,
     "contexts": 65,
-    "least_m": 435
+    "least_m": 6960
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 65,
-    "least_m": 10000000
+    "least_m": 160000000
    }
   ],
   "mul.square_fact": [
@@ -2054,7 +2069,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 6,
-    "least_m": 10000000
+    "least_m": 30000000
    },
    {
     "mode": "drag",
@@ -2067,9 +2082,9 @@
    {
     "mode": "entry",
     "template": "number-field",
-    "e": 0.99,
+    "e": 0.999998,
     "contexts": 8,
-    "least_m": 100
+    "least_m": 640000
    },
    {
     "mode": "drag",
@@ -2082,9 +2097,9 @@
    {
     "mode": "entry",
     "template": "number-field",
-    "e": 0.9999,
+    "e": 0.999998,
     "contexts": 3,
-    "least_m": 10000
+    "least_m": 640000
    },
    {
     "mode": "drag",
@@ -2113,32 +2128,32 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.992188,
     "contexts": 1,
-    "least_m": 2
+    "least_m": 128
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.992188,
     "contexts": 1,
-    "least_m": 2
+    "least_m": 128
    }
   ],
   "ord.meth_line_up": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.992188,
     "contexts": 3,
-    "least_m": 2
+    "least_m": 128
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.992188,
     "contexts": 3,
-    "least_m": 2
+    "least_m": 128
    }
   ],
   "ord.next": [
@@ -2154,7 +2169,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 6,
-    "least_m": 10000000
+    "least_m": 121800672000000000
    }
   ],
   "ord.place": [
@@ -2170,7 +2185,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 6,
-    "least_m": 10000000
+    "least_m": 19560000000
    }
   ],
   "pv.add_ten": [
@@ -2184,16 +2199,16 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999507,
     "contexts": 62,
-    "least_m": 435
+    "least_m": 3915
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 62,
-    "least_m": 10000000
+    "least_m": 90000000
    }
   ],
   "pv.all_zero": [
@@ -2207,32 +2222,30 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
-    "contexts": 79,
-    "least_m": 435
+    "e": 0,
+    "ineligible": "rule 7(a): step s11's binding [('p', ('pv.split', (('p', ('add.fact', (('p', ('geo.rect_sides', (('g', 'l', None), ('p', ('div.fact', (('g', 'A', None), ('g', 'l', None)), '8'), None)), '[2, 8, 2, 8]'), 0), ('p', ('geo.rect_sides', (('g', 'l', None), ('p', ('div.fact', (('g', 'A', None), ('g', 'l', None)), '8'), None)), '[2, 8, 2, 8]'), 1)), '10'), None),), '[0, 1]'), 0), ('p', ('pv.split', (('p', ('add.fact', (('p', ('geo.rect_sides', (('g', 'l', None), ('p', ('div.fact', (('g', 'A', None), ('g', 'l', None)), '8'), None)), '[2, 8, 2, 8]'), 0), ('p', ('geo.rect_sides', (('g', 'l', None), ('p', ('div.fact', (('g', 'A', None), ('g', 'l', None)), '8'), None)), '[2, 8, 2, 8]'), 1)), '10'), None),), '[0, 1]'), 0)] is not a legal ordered group under (H), so the pick does not decode to its inputs"
    },
    {
     "mode": "entry",
     "template": "number-field",
-    "e": 1.0,
-    "contexts": 79,
-    "least_m": 10000000
+    "e": 0,
+    "ineligible": "rule 7(a): step s11's binding [('p', ('pv.split', (('p', ('add.fact', (('p', ('geo.rect_sides', (('g', 'l', None), ('p', ('div.fact', (('g', 'A', None), ('g', 'l', None)), '8'), None)), '[2, 8, 2, 8]'), 0), ('p', ('geo.rect_sides', (('g', 'l', None), ('p', ('div.fact', (('g', 'A', None), ('g', 'l', None)), '8'), None)), '[2, 8, 2, 8]'), 1)), '10'), None),), '[0, 1]'), 0), ('p', ('pv.split', (('p', ('add.fact', (('p', ('geo.rect_sides', (('g', 'l', None), ('p', ('div.fact', (('g', 'A', None), ('g', 'l', None)), '8'), None)), '[2, 8, 2, 8]'), 0), ('p', ('geo.rect_sides', (('g', 'l', None), ('p', ('div.fact', (('g', 'A', None), ('g', 'l', None)), '8'), None)), '[2, 8, 2, 8]'), 1)), '10'), None),), '[0, 1]'), 0)] is not a legal ordered group under (H), so the pick does not decode to its inputs"
    }
   ],
   "pv.bring_down": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 1.0,
     "contexts": 44,
-    "least_m": 435
+    "least_m": 47676000
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 44,
-    "least_m": 10000000
+    "least_m": 1096000000000
    }
   ],
   "pv.combine": [
@@ -2241,7 +2254,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 43,
-    "least_m": 10000000
+    "least_m": 150000000
    },
    {
     "mode": "drag",
@@ -2256,7 +2269,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 217,
-    "least_m": 10000000
+    "least_m": 9864090000000
    },
    {
     "mode": "drag",
@@ -2285,16 +2298,16 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999993,
     "contexts": 55,
-    "least_m": 435
+    "least_m": 141375
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 55,
-    "least_m": 10000000
+    "least_m": 3250000000
    }
   ],
   "pv.decide_no_term": [
@@ -2324,32 +2337,32 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999617,
     "contexts": 14,
-    "least_m": 435
+    "least_m": 2610
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 14,
-    "least_m": 10000000
+    "least_m": 60000000
    }
   ],
   "pv.div10": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999847,
     "contexts": 12,
-    "least_m": 435
+    "least_m": 6525
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 12,
-    "least_m": 10000000
+    "least_m": 150000000
    }
   ],
   "pv.half_unit": [
@@ -2418,16 +2431,16 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 5,
-    "least_m": 10000000
+    "least_m": 90000000
    }
   ],
   "pv.split": [
    {
     "mode": "entry",
     "template": "chart-field",
-    "e": 0.9,
+    "e": 0.975,
     "contexts": 487,
-    "least_m": 10
+    "least_m": 80
    },
    {
     "mode": "drag",
@@ -2447,48 +2460,48 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999713,
     "contexts": 54,
-    "least_m": 435
+    "least_m": 3480
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 54,
-    "least_m": 10000000
+    "least_m": 80000000
    }
   ],
   "pv.tens_count": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999891,
     "contexts": 1,
-    "least_m": 435
+    "least_m": 9135
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 1,
-    "least_m": 10000000
+    "least_m": 210000000
    }
   ],
   "pv.tenths_of": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999672,
     "contexts": 3,
-    "least_m": 435
+    "least_m": 3045
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 3,
-    "least_m": 10000000
+    "least_m": 70000000
    }
   ],
   "pv.term_hundred_thousands": [
@@ -2497,7 +2510,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 1,
-    "least_m": 10000000
+    "least_m": 136990000000
    },
    {
     "mode": "drag",
@@ -2512,7 +2525,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 23,
-    "least_m": 10000000
+    "least_m": 19560000000
    },
    {
     "mode": "drag",
@@ -2527,7 +2540,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 4,
-    "least_m": 10000000
+    "least_m": 19560000000
    },
    {
     "mode": "drag",
@@ -2542,7 +2555,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 77,
-    "least_m": 10000000
+    "least_m": 640000000
    },
    {
     "mode": "drag",
@@ -2578,7 +2591,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 6,
-    "least_m": 10000000
+    "least_m": 30000000
    }
   ],
   "pv.times_pow10": [
@@ -2593,7 +2606,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 29,
-    "least_m": 10000000
+    "least_m": 160000000
    }
   ],
   "pv.unit_product": [
@@ -2607,32 +2620,32 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999972,
     "contexts": 10,
-    "least_m": 435
+    "least_m": 35235
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 10,
-    "least_m": 10000000
+    "least_m": 810000000
    }
   ],
   "pv.units_in": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999745,
     "contexts": 2,
-    "least_m": 435
+    "least_m": 3915
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 2,
-    "least_m": 10000000
+    "least_m": 90000000
    }
   ],
   "pv.zero_out": [
@@ -2646,64 +2659,64 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.998723,
     "contexts": 97,
-    "least_m": 435
+    "least_m": 2610
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 97,
-    "least_m": 10000000
+    "least_m": 60000000
    }
   ],
   "rect.meth_divide": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.987654,
     "contexts": 7,
-    "least_m": 3
+    "least_m": 81
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.987654,
     "contexts": 7,
-    "least_m": 3
+    "least_m": 81
    }
   ],
   "rect.meth_one": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.987654,
     "contexts": 6,
-    "least_m": 3
+    "least_m": 81
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.987654,
     "contexts": 6,
-    "least_m": 3
+    "least_m": 81
    }
   ],
   "rect.meth_recall": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.987654,
     "contexts": 7,
-    "least_m": 3
+    "least_m": 81
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.987654,
     "contexts": 7,
-    "least_m": 3
+    "least_m": 81
    }
   ],
   "rel.add_to_make": [
@@ -2712,7 +2725,7 @@
     "template": "relation-field",
     "e": 1.0,
     "contexts": 3,
-    "least_m": 170000000
+    "least_m": 10880000000
    },
    {
     "mode": "drag",
@@ -2773,7 +2786,7 @@
     "template": "relation-field",
     "e": 1.0,
     "contexts": 31,
-    "least_m": 170000000
+    "least_m": 680000000
    },
    {
     "mode": "drag",
@@ -2803,7 +2816,7 @@
     "template": "relation-field",
     "e": 1.0,
     "contexts": 13,
-    "least_m": 170000000
+    "least_m": 1530000000
    },
    {
     "mode": "drag",
@@ -2848,7 +2861,7 @@
     "template": "relation-field",
     "e": 1.0,
     "contexts": 17,
-    "least_m": 170000000
+    "least_m": 340000000
    },
    {
     "mode": "drag",
@@ -2863,7 +2876,7 @@
     "template": "relation-field",
     "e": 1.0,
     "contexts": 4,
-    "least_m": 170000000
+    "least_m": 4590000000
    },
    {
     "mode": "drag",
@@ -2878,7 +2891,7 @@
     "template": "relation-field",
     "e": 1.0,
     "contexts": 13,
-    "least_m": 170000000
+    "least_m": 680000000
    },
    {
     "mode": "drag",
@@ -2908,7 +2921,7 @@
     "template": "relation-field",
     "e": 1.0,
     "contexts": 19,
-    "least_m": 170000000
+    "least_m": 2877555572450000000
    },
    {
     "mode": "drag",
@@ -2923,7 +2936,7 @@
     "template": "relation-field",
     "e": 1.0,
     "contexts": 1,
-    "least_m": 170000000
+    "least_m": 680000000
    },
    {
     "mode": "drag",
@@ -2938,7 +2951,7 @@
     "template": "relation-field",
     "e": 1.0,
     "contexts": 6,
-    "least_m": 170000000
+    "least_m": 5780000000
    },
    {
     "mode": "drag",
@@ -2999,48 +3012,48 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 23,
-    "least_m": 2
+    "least_m": 8
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 23,
-    "least_m": 2
+    "least_m": 8
    }
   ],
   "rnd.meth_halfway": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 19,
-    "least_m": 2
+    "least_m": 8
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 19,
-    "least_m": 2
+    "least_m": 8
    }
   ],
   "scale.one_interval": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999936,
     "contexts": 3,
-    "least_m": 435
+    "least_m": 15660
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 3,
-    "least_m": 10000000
+    "least_m": 360000000
    }
   ],
   "sub.decide_lend_here": [
@@ -3063,32 +3076,32 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 154,
-    "least_m": 2
+    "least_m": 8
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 154,
-    "least_m": 2
+    "least_m": 8
    }
   ],
   "sub.fact": [
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999713,
     "contexts": 169,
-    "least_m": 435
+    "least_m": 6960
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 169,
-    "least_m": 10000000
+    "least_m": 160000000
    }
   ],
   "sub.lend": [
@@ -3111,64 +3124,64 @@
    {
     "mode": "drag",
     "template": "number-board",
-    "e": 0.997701,
+    "e": 0.999964,
     "contexts": 88,
-    "least_m": 435
+    "least_m": 27840
    },
    {
     "mode": "entry",
     "template": "number-field",
     "e": 1.0,
     "contexts": 88,
-    "least_m": 10000000
+    "least_m": 640000000
    }
   ],
   "test.divides": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 36,
-    "least_m": 2
+    "least_m": 8
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.875,
     "contexts": 36,
-    "least_m": 2
+    "least_m": 8
    }
   ],
   "test.ends_0_or_5": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.833333,
     "contexts": 5,
-    "least_m": 2
+    "least_m": 6
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.833333,
     "contexts": 5,
-    "least_m": 2
+    "least_m": 6
    }
   ],
   "test.equal": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.96,
     "contexts": 92,
-    "least_m": 2
+    "least_m": 32
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.96,
     "contexts": 92,
-    "least_m": 2
+    "least_m": 32
    }
   ],
   "test.even": [
@@ -3191,16 +3204,16 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.75,
     "contexts": 24,
-    "least_m": 2
+    "least_m": 4
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.75,
     "contexts": 24,
-    "least_m": 2
+    "least_m": 4
    }
   ],
   "test.is_greater": [
@@ -3223,48 +3236,48 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.75,
     "contexts": 16,
-    "least_m": 2
+    "least_m": 4
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.75,
     "contexts": 16,
-    "least_m": 2
+    "least_m": 4
    }
   ],
   "test.relation": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.944444,
     "contexts": 27,
-    "least_m": 2
+    "least_m": 18
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.944444,
     "contexts": 27,
-    "least_m": 2
+    "least_m": 18
    }
   ],
   "test.zero": [
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.958333,
     "contexts": 7,
-    "least_m": 2
+    "least_m": 24
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.5,
+    "e": 0.958333,
     "contexts": 7,
-    "least_m": 2
+    "least_m": 24
    }
   ],
   "unit.area": [
@@ -3287,16 +3300,16 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.875,
     "contexts": 7,
-    "least_m": 3
+    "least_m": 12
    },
    {
     "mode": "entry",
     "template": "word-field",
-    "e": 0.666667,
+    "e": 0.875,
     "contexts": 7,
-    "least_m": 3
+    "least_m": 12
    }
   ],
   "unit.factor": [
@@ -3311,7 +3324,7 @@
     "template": "number-field",
     "e": 1.0,
     "contexts": 7,
-    "least_m": 10000000
+    "least_m": 40000000
    }
   ],
   "unit.perimeter": [
