@@ -1,6 +1,6 @@
 # 112. Sources on undo and the practice item's encoding
 
-**Status:** research (Claude, 2026-11-30); round 6, in review. §2 reads
+**Status:** resolution (Claude, 2026-11-30); adopted as a finding after round 6 (reviews 11 and 12 passed; decision 2026-12-01 "Note 112 adopted: no range on undo and encoding is sourced"). §2 reads
 the studies nearest the quantity of §1: none varies the withdrawal of a
 right commit. §3 finds what a range must cover: how encoding depends on
 the kept record that an accepted cap lets differ from U3's (completion,
@@ -11,8 +11,7 @@ range is declared**. §5 derives that a per-state range that keeps a law
 where the permission lowers encoding would separate the options under
 110 4d's order, U3 ahead under either reading of the regret, as 110 4e
 item 2 says. 110 4e item 2 stays open. Governs: note 110 4e (the declared
-range it needs). Update this line and the index row when it becomes a
-rule (CLAUDE.md, "How to settle an open question" step 4).
+range it needs).
 
 **Round 2 re-derives §§2 to 5 whole** (note 103 R2, method (b)),
 answering round 1 ([review

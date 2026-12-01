@@ -4020,3 +4020,13 @@ So the interim's undo setting, and its three other settings, which would land on
 **Why.** Theory 110 round 16 publishes cap.kept_at_commit per mode (its rule 3 and the paragraph after its rules). The single-True check would refuse every item, even once every mode holds the bound. Only the test's bound enters the pricing: a lesson keeps only accepted commits, and the walk follows its script.
 
 **Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`
+
+## 2026-12-01. Note 112 adopted: no range on undo and encoding is sourced
+
+**Who:** Claude (thread: Build the item compiler and gates stages), note 112 after theory reviews 1-12 (round 6 passed: reviews 11 and 12)
+
+**What.** Note 112 is in force as a finding, not a rule. No study varies the withdrawal of a right commit in practice; the sources give only a null average over learners who choose whether to use freedoms next to it, which bounds no state of note 110 4d, so no range on how the practice item's encoding depends on the kept record is declared, and note 110 4e item 2 stays open. A per-state range that keeps a law where the permission lowers encoding (L- or Lc) would separate note 110's lessons-and-tests options, U3 ahead under either reading of the regret (note 112 §5); the practice item sets no lesson verdict, so the switch and the forfeit enter only through encoding or as time. That is what research-candidates and any later search for a source look for (note 112, What would change it).
+
+**Why.** Both readers of round 6 report nothing (reviews 11 and 12; decision 2026-11-30 on two independent reviewers). Note 110 4e item 2 names the declared range it needs as note 112's result, and the result is that none is sourced.
+
+**Governs:** note 110 4e item 2
