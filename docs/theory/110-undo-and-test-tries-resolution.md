@@ -1,6 +1,6 @@
 # 110. Bounding every act at a commit site: undo and the test's cap
 
-**Status:** research (Claude, 2026-11-30); round 18, in review. §3
+**Status:** resolution (Claude, 2026-11-30); adopted after round 18 (reviews 35 and 36 passed; decision 2026-12-01 "Note 110 adopted: the guide is bounded at commit with no undo; lessons and tests keep the status quo until the undo draft lands"). In lessons and tests the draft `undo-lessons-tests` stays stopped at A2's exit. §3
 derives a finite budget, the submissions and the finished guide, and,
 under theory 69 §4's offers, the cap's form: no commit at the cap in
 every mode (F1), with its reason shown on every state there. F2 is
@@ -39,8 +39,7 @@ dragging by default" (its "moves undone") and 2026-11-26 "The session log
 marks each act on its actual inputs after a wrong commit in a test" (its
 "Undo restores the state …"), which a no-undo rule would leave idle in
 the modes it covers (4d); note 68 §4 item 1, whose two halves the
-adopting commit strikes or banners (4d, "Note 68 §4"). Update this line and the index row when it
-becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+adopting commit strikes (4d, "Note 68 §4"; struck 2026-12-01).
 
 **Round 2 is re-derived whole** (note 103 R2, method (b)). Round 1's rule
 counted every commit as a try, read as 68 §5's unit. Both round-1 readers

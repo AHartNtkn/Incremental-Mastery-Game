@@ -238,6 +238,11 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   time spent are recorded alongside the pass/fail result. How the engine
   turns them into evidence about memory is still an engine question
   (principle 12), like speed in brainstorm 04 §5.
+  (Note 110 rule 7, adopted 2026-12-01: a guided walk offers no undo, so
+  "moves undone" has no object in the guide; in lessons and tests undo is
+  free until the draft `undo-lessons-tests` lands. Decision 2026-12-01
+  "Note 110 adopted: the guide is bounded at commit with no undo; lessons
+  and tests keep the status quo until the undo draft lands".)
 - ~~**Each problem template records its two switches (Claude, following from
   the above):** whether illegal moves are offered, and whether results are
   previewed.~~ Superseded by the next entry: no interface filters moves or
@@ -2547,7 +2552,7 @@ Residual (W9), added to that of "A review answers its declared question; other f
 
 **Who:** Claude (item-compiler and session builder)
 
-**What.** Each session log entry carries the act's operand values (inputs), its mark for its unit (right) and unscored. The mark is the verdict until a wrong commit is kept in a test. After one, it is the item's gradeAct: the response against the production's run on the act's actual inputs, unscored when those inputs are outside the production's bounds. Undo restores the state before the wrong commit. A compiled item's gradeAct reads the operands' values from the state. While its offers bind each step to its trace inputs (theory 69 §4 not yet compiled), those are the trace step's inputs, so right is the trace verdict and unscored is false, as note 79 §2.2 states for that case.
+**What.** Each session log entry carries the act's operand values (inputs), its mark for its unit (right) and unscored. The mark is the verdict until a wrong commit is kept in a test. After one, it is the item's gradeAct: the response against the production's run on the act's actual inputs, unscored when those inputs are outside the production's bounds. Undo restores the state before the wrong commit (where undo is offered: lessons and tests, not the guide, by note 110 rule 7; decision 2026-12-01 "Note 110 adopted: the guide is bounded at commit with no undo; lessons and tests keep the status quo until the undo draft lands"). A compiled item's gradeAct reads the operands' values from the state. While its offers bind each step to its trace inputs (theory 69 §4 not yet compiled), those are the trace step's inputs, so right is the trace verdict and unscored is false, as note 79 §2.2 states for that case.
 
 **Why.** Note 79 §2.2 (rule of review 8 DD1), adopted 2026-11-26: blame.ts reads each entry's mark and skips unscored entries, and the grading belongs in the session log.
 
@@ -3983,6 +3988,8 @@ Not redone here: moving the workflow rules out of theory notes into one rules fi
 - the stub and fallback items declare an unbounded budget;
 - the compiler publishes no `cap.undo`, `cap.kept_at_commit` or `cap.done_after_act`.
 
+(Since the decision 2026-12-01 "Note 110 adopted: the guide is bounded at commit with no undo; lessons and tests keep the status quo until the undo draft lands", this holds in lessons and tests only, apart from rules 4 and 6, which that entry lands in every mode.)
+
 Each of these status quos fails note 44 item 4 ("cannot support a hard wall-clock guarantee"), and note 110 records them as excluded. Cost: `procedure/durations.py` refuses every compiled item (no undo bound per mode, no test cap enforced at commit, no Done-after-act bound), so no item is priced. That lasts until the undo decision for lessons and tests (`ask.py` draft `undo-lessons-tests`) lands, with its count and F1 there and `cap.undo` for those modes. Note 110's passing alone does not end it: in lessons and tests the count is a component of that draft, and F1 lands with the count, so U0 runs there whole until it lands (note 110 4e, round 15; reviews 27 and 28 B1).
 
 **Why.** Reviews 25 and 26 of note 110 (round 13, both B1) found that no text in force licenses the interim.
@@ -4044,3 +4051,20 @@ So the interim's undo setting, and its three other settings, which would land on
 **Supersedes:** `docs/theory/93-long-stage-runs-resolution.md#4. Rule`
 
 **Licenses:** `procedure/resume.py`, `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-12-01. Note 110 adopted: the guide is bounded at commit with no undo; lessons and tests keep the status quo until the undo draft lands
+
+**Who:** Claude (thread: Build the item compiler and gates stages), note 110 after theory reviews 1-36 (round 18 passed: reviews 35 and 36)
+
+**What.** Note 110 §5 is in force (rounds 1-18; round 18 passed, reviews 35 and 36). The draft `undo-guide` exits at A4 (the derivation decides), so this entry takes it. What lands:
+- **The guide:** no undo (rule 7, U3; `UNDO_CAP.guide = 0`, published as `cap.undo.guide = 0`); the budget counts kept commits and no commit is offered when the count reaches it (rule 3, F1; `KEPT_AT_COMMIT.guide`, published as `cap.kept_at_commit.guide = true`); a done walk offers no commit (rule 5); Done is offered only once the walk is done.
+- **Every mode:** the session refuses an item whose budget is not a whole number, and the game's stub and fallback items declare budget 1 (rule 4); in a lesson Done is offered again only after a kept commit or an undo since the last failed submission, and a passing submission ends the item (rule 6; `cap.done_after_act = true`); no act is offered and then declined (rule 1).
+- **Lessons and tests:** what the budget counts is a component of the draft `undo-lessons-tests`, stopped at A2's exit, and F1 bounds a run only through a count, so neither lands there (note 110 4e). The status quo runs there, excluded, as note 105 R8 brief 5 says: undo free, the cap on kept commits checked at submission. `cap.undo` and `cap.kept_at_commit` are not published for those modes, so `procedure/durations.py` still refuses every item until that draft lands.
+
+Note 68 §4 item 1's two halves are struck with a pointer to 110 4d. The decisions 2026-11-24 "Skill tests use declarative dragging by default" and 2026-11-26 "The session log marks each act on its actual inputs after a wrong commit in a test" carry a pointer to rule 7. G5 tests that a done walk offers no commit and no undo.
+
+**Why.** Both readers of round 18 report nothing (decision 2026-11-30 on two independent reviewers). Note 110 §3 derives the finite budget, F1 and the submission rules; §4 derives U3 in the guide (draft undo-guide, A4 separated); 4e derives that in lessons and tests the count and F1 wait on undo-lessons-tests, so landing them there now would place a member of the tied class without the draft (note 105 §3 item 2).
+
+**Governs:** interfaces/src/engine/session.ts; items.json cap; game/src/content/stub.ts and fallback.ts; procedure/durations.py
+
+**Licenses:** `interfaces/src/engine/session.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/src/engine/gates.ts`, `interfaces/src/engine/compile.test.ts`

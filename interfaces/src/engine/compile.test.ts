@@ -173,6 +173,39 @@ describe("compiled items (note 56 §4)", () => {
     expect(t.log[t.log.length - 1]).toMatchObject({ right: true, unscored: false });
   });
 
+  it("bounds the guide at commit with no undo; lessons and tests keep free undo and the cap at submission (theory/110 rules 3, 4, 6, 7; 4e)", () => {
+    // the guide: no undo (rule 7), no commit at the budget or once the walk is done (rules 3, 5)
+    const g = new Session(catalog, item, "guide", () => 0);
+    expect(g.canUndo()).toBe(false);
+    for (const st of item.script) g.commit(st.move);
+    expect(g.canUndo()).toBe(false);
+    expect(g.offers()).toEqual([]);
+    const logged = g.log.length;
+    expect(g.commit(item.script[0].move).accepted).toBe(false);
+    expect(g.undo()).toBe(false);
+    expect(g.log.length).toBe(logged);
+    // a test: undo is free and the cap on kept commits is read at submission (the status quo, 4e)
+    const short = { ...item, budget: 1 };
+    const t = new Session(catalog, short, "test", () => 0);
+    t.commit(t.offers()[0]);
+    expect(t.offers().length).toBeGreaterThan(0);
+    expect(t.canUndo()).toBe(true);
+    t.commit(t.offers()[0]);
+    expect(t.submit()).toMatchObject({ ok: false, error: expect.stringMatching(/cap is 1/) });
+    // a lesson's failed Done is offered again only after an act (rule 6)
+    const l = new Session(catalog, item, "lesson", () => 0);
+    expect(l.doneOffered()).toBe(true);
+    expect(l.submit().ok).toBe(false);
+    expect(l.doneOffered()).toBe(false);
+    const n = l.log.length;
+    l.submit();
+    expect(l.log.length).toBe(n);
+    l.commit(l.offers().find((m) => catalog.spec(m.kind).verdict(l.state, m).ok)!);
+    expect(l.doneOffered()).toBe(true);
+    // a budget that is not a whole number is refused in every mode (rule 4)
+    expect(() => new Session(catalog, { ...item, budget: Infinity }, "test", () => 0)).toThrow(/budget/);
+  });
+
   it("takes a response that is not the product: right when the kit's product of it is the step's result", () => {
     // a card per number on the board: the response is the card, its product the number
     const cards: TemplateKit = { ...kit,

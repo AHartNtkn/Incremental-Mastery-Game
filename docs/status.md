@@ -30,6 +30,6 @@ Tools (procedure/owners.json):
 - `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `reference-path`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-17.md): ['game/src/ui/ItemRunner.tsx'].
-- `game`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-23.md): ['game/src/content/fallback.ts', 'game/src/content/stub.ts'].
 
 <!-- status:end -->
