@@ -11,6 +11,10 @@ It writes nothing.
 2. The admit direction (row box_slack): at each of those edges, whether productions.param_bounds
    holds for the parameter 5e-10 outside its declared range (half its 1e-9 slack), and the slack
    productions.FLOAT that stated_bounds and the ratio stop add to every bound.
+3. The admit direction at the 1/5 ratio stop (row box_slack): a stored triangle (review 21's item 3)
+   that the stop passes, by box_check's own test on productions.side_ratio, and the least ratio of an
+   exact triangle each of whose coordinates lies within 4.9e-10 of the stored one (so it rounds to
+   it), over every choice of sign for the six offsets.
 """
 import json
 import multiprocessing as mp
@@ -65,3 +69,15 @@ if __name__ == "__main__":
         adm += all(got)
     print(f"2. admit: edges where param_bounds holds 5e-10 outside the declared range: {adm} of {len(jobs)}")
     print(f"   FLOAT, added to every stated bound and the ratio stop: {P.FLOAT}")
+    import itertools
+    stored = {"A": (0.0, 0.0), "B": (0.100020829, 0.0), "C": (0.0, 0.49)}
+    g = {k: {"pt": k, "at": list(v)} for k, v in stored.items()}
+    r, err = P.side_ratio(g, "ABC", with_error=True)
+    passes = not (r < 0.2 - P.FLOAT - err)
+    least = 1.0
+    for sg in itertools.product((-4.9e-10, 4.9e-10), repeat=6):
+        e = {k: {"pt": k, "at": [v[0] + sg[2 * i], v[1] + sg[2 * i + 1]]} for i, (k, v) in enumerate(stored.items())}
+        assert all(round(x, 9) == round(y, 9) for k in stored for x, y in zip(e[k]["at"], stored[k]))
+        least = min(least, P.side_ratio(e, "ABC"))
+    print(f"3. ratio stop: stored ratio {r:.12f}, error bound {err:.3g}, passes the stop: {passes}; "
+          f"least exact ratio rounding to it {least:.12f}, {0.2 - least:.3g} under 1/5 (FLOAT {P.FLOAT})")

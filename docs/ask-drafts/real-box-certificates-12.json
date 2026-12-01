@@ -1,0 +1,806 @@
+{
+ "slug": "real-box-certificates-12",
+ "steps": {
+  "A1": {
+   "decided": "the certificate form by which P §7.18 rule 12 (procedure/P.md) certifies the parameter support of a sampled family whose declared parameters are real ranges",
+   "lands": [
+    "procedure/P.md",
+    "content/euclid-book1/procedure/tools/record.py",
+    "content/euclid-book1/TRANSLATE.md",
+    "procedure/check.py",
+    "procedure/construct.py",
+    "content/euclid-book1/procedure/productions.py",
+    "content/euclid-book1/procedure/tools/translate.py"
+   ],
+   "rows": [
+    "Turn sampled problems into game tasks",
+    "Sample the domain",
+    "Change the workflow (a stage, tool, constructor, check, gate, guard, rule, or the ask construction)"
+   ],
+   "components": [
+    {
+     "name": "certificate form",
+     "values": [
+      "none (outstanding)",
+      "interval cells",
+      "interval cells, written proof for the rest",
+      "symbolic and interval cells",
+      "written proof, one cell",
+      "symbolic and interval cells, written proof for the rest",
+      "symbolic and interval cells, exact algebra for what they leave, written proof only for what no function decides",
+      "the stored instances as Θ"
+     ],
+     "excluded": [
+      {
+       "value": "the stored instances as Θ",
+       "source": "procedure/P.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38"
+      },
+      {
+       "value": "interval cells, written proof for the rest",
+       "source": "CLAUDE.md"
+      },
+      {
+       "value": "written proof, one cell",
+       "source": "CLAUDE.md"
+      },
+      {
+       "value": "symbolic and interval cells, written proof for the rest",
+       "source": "CLAUDE.md"
+      }
+     ],
+     "scope": [
+      "simplest",
+      "operating point"
+     ],
+     "family": null
+    }
+   ],
+   "options": [
+    {
+     "label": "O0",
+     "setting": {
+      "certificate form": "none (outstanding)"
+     }
+    },
+    {
+     "label": "O1",
+     "setting": {
+      "certificate form": "interval cells"
+     }
+    },
+    {
+     "label": "O1'",
+     "setting": {
+      "certificate form": "symbolic and interval cells"
+     }
+    },
+    {
+     "label": "O13",
+     "setting": {
+      "certificate form": "symbolic and interval cells, exact algebra for what they leave, written proof only for what no function decides"
+     }
+    }
+   ],
+   "status_quo": "O0"
+  },
+  "A2": {
+   "inputs": [
+    {
+     "name": "rule12",
+     "kind": "objective",
+     "quote": "Certify the whole declared parameter set.",
+     "source": "procedure/P.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38"
+    },
+    {
+     "name": "obligations",
+     "kind": "constraint",
+     "quote": "Each obligation must be checked in a decidable language or discharged by a checked mathematical proof.",
+     "source": "docs/theory/38-hands-on-task-resolution.md#6-certification-across-the-generator-t6"
+    },
+    {
+     "name": "cells",
+     "kind": "constraint",
+     "quote": "Give finitely many inhabited cells and prove their disjoint union is Θ",
+     "source": "docs/theory/38-hands-on-task-resolution.md#6-certification-across-the-generator-t6"
+    },
+    {
+     "name": "correspondence",
+     "kind": "constraint",
+     "quote": "Prove in both directions the initial layout and source-method correspondence",
+     "source": "docs/theory/38-hands-on-task-resolution.md#6-certification-across-the-generator-t6"
+    },
+    {
+     "name": "masses",
+     "kind": "constraint",
+     "quote": "If masses vary, give the parameter formula and prove the required inequalities and ranking extrema.",
+     "source": "docs/theory/38-hands-on-task-resolution.md#6-certification-across-the-generator-t6"
+    },
+    {
+     "name": "global_checks",
+     "kind": "constraint",
+     "quote": "Check §§1–5 and §7 on these records.",
+     "source": "docs/theory/38-hands-on-task-resolution.md#6-certification-across-the-generator-t6"
+    },
+    {
+     "name": "restriction",
+     "kind": "constraint",
+     "quote": "If Θ is mandatory, any omitted parameter is a coverage failure.",
+     "source": "docs/theory/38-hands-on-task-resolution.md#6-certification-across-the-generator-t6"
+    },
+    {
+     "name": "conditioning",
+     "kind": "constraint",
+     "quote": "An empty or zero-mass retained support cannot be sampled by that rule.",
+     "source": "docs/theory/38-hands-on-task-resolution.md#6-certification-across-the-generator-t6"
+    },
+    {
+     "name": "no_new_law",
+     "kind": "constraint",
+     "quote": "In particular a successful translation of sampled instances cannot authorize a different target distribution",
+     "source": "docs/theory/38-hands-on-task-resolution.md#what-the-builder-records"
+    },
+    {
+     "name": "domain_D",
+     "kind": "constraint",
+     "quote": "Source material is used only to estimate D: its exercises, worked examples and exam problems are samples, and a generator can extend them.",
+     "source": "procedure/P.md#72-what-is-given-the-domain-as-a-problem-distribution"
+    },
+    {
+     "name": "scope_first",
+     "kind": "constraint",
+     "quote": "A scope is a decision about which target to serve, made before P runs",
+     "source": "docs/theory/39-sampling-the-domain-resolution.md#result"
+    },
+    {
+     "name": "stored_domain",
+     "kind": "constraint",
+     "quote": "a template in the builder's own words with its parameters, their declared ranges and the constraints a generator must respect",
+     "source": "docs/theory/39-sampling-the-domain-resolution.md#result"
+    },
+    {
+     "name": "target",
+     "kind": "constraint",
+     "quote": "the Book I target is using the text's results and solving new problems; the text's own proofs are practice material, not things to reproduce.",
+     "source": "2026-11-26: Book I target weights (note 15 §7.9 item 7)"
+    },
+    {
+     "name": "book1_weights",
+     "kind": "constraint",
+     "quote": "Anthony's target sets the weight of *reproducing* to zero",
+     "source": "content/euclid-book1/DOMAIN.md#classes-and-weights-note-50-h4-79-item-7"
+    },
+    {
+     "name": "computed",
+     "kind": "constraint",
+     "quote": "A check stays only as a reproduction of a construction, an independent oracle (a family's ✓), or judgment and proof that no function can decide",
+     "source": "CLAUDE.md"
+    },
+    {
+     "name": "detection",
+     "kind": "constraint",
+     "quote": "Content reviews keep one reviewer until content's detection is narrowed.",
+     "source": "2026-11-30. Two independent reviewers read each review round of a theory note (note 96, note 92 C2)"
+    },
+    {
+     "name": "real_ranges",
+     "kind": "constraint",
+     "quote": "A real range has no enumeration (`enumerated_support` refuses it) and is certified by cells",
+     "source": "2026-11-29. A declared range is integers unless marked real; real ranges are certified by half-open cells"
+    },
+    {
+     "name": "book1_box",
+     "kind": "model",
+     "quote": "Parameters range over declared",
+     "source": "content/euclid-book1/DOMAIN.md#what-is-stored-s4"
+    },
+    {
+     "name": "code_productions",
+     "kind": "model",
+     "value": "the productions and the box: every reading, fact and stated bound a resolution 38 §6 obligation reads from θ on the given and constructed figure; a stated bound passes a stored measure down to lo − (FLOAT + its error bound) and up to hi + (FLOAT + its error bound), and the 1/5 ratio stop refuses only under 0.2 − FLOAT − its error bound",
+     "source": "content/euclid-book1/procedure/productions.py"
+    },
+    {
+     "name": "code_solve",
+     "kind": "model",
+     "value": "the solver: the given figure computed from θ (rotations, snaps, free points), the first computation on the certified path; a free point's coordinates are rounded to 12 places",
+     "source": "content/euclid-book1/procedure/tools/solve.py"
+    },
+    {
+     "name": "code_trace",
+     "kind": "model",
+     "value": "the trace: pt rounds a given point's coordinates to 9 places, and Trace.tool rounds a constructed point's to 12, before any production reads them",
+     "source": "content/euclid-book1/procedure/tools/trace.py"
+    },
+    {
+     "name": "code_translate",
+     "kind": "model",
+     "value": "the evidence: m and a at every commit (legal_bindings by tools/bindings.py count, the places and the frame), read by rule 8's joint selection and note 91 rule 5",
+     "source": "content/euclid-book1/procedure/tools/translate.py"
+    },
+    {
+     "name": "families",
+     "kind": "operating point",
+     "value": "34 sampled families with real ranges, one bank problem each; 5 refused under rule 7(d); 29 kept with supports outstanding, reported by check.py by name",
+     "source": "content/euclid-book1/procedure/tools/record.py"
+    },
+    {
+     "name": "interval_cost",
+     "kind": "parameter",
+     "value": "an interval replay on the productions as they are decides the incidence tests at cell width 1e-7 and every comparison a zero-width point decides at about 1e-11; at 1e-3, 412 comparisons are undecided on the simplest family; a full turn at 1e-11 degrees is about 3.6e13 cells; measured on the productions alone, with each library result widened by one ulp, an assumption no row sources",
+     "source": "docs/reviews/theory/106-real-box-certificates-review-2-check.py"
+    },
+    {
+     "name": "keep_passing",
+     "kind": "constraint",
+     "quote": "In the cell procedure keep the passing cells, refining cells across a threshold if needed.",
+     "source": "docs/theory/38-hands-on-task-resolution.md#6-certification-across-the-generator-t6"
+    },
+    {
+     "name": "support_format",
+     "kind": "constraint",
+     "quote": "a restricted scope adds `restricted`, `lost`, `lost_mass`, `lost_thetas`",
+     "source": "procedure/README.md#what-every-subject-must-store"
+    },
+    {
+     "name": "estimate_only",
+     "kind": "constraint",
+     "quote": "Source exercises only estimate the target distribution (note 15 §7.2).",
+     "source": "2026-11-25: Skills come only from procedure P; problems are hands-on tasks"
+    },
+    {
+     "name": "proof_judgment",
+     "kind": "constraint",
+     "quote": "whether a cell's proof is valid: none of these is decidable by a function",
+     "source": "docs/theory/56-correct-by-construction-resolution.md#3-what-stays-a-check-and-why"
+    },
+    {
+     "name": "grade4_check",
+     "kind": "constraint",
+     "quote": "`prove.py` checks the step types the proof names, per-cell",
+     "source": "2026-11-26: Grade 4 certificates: what the checks implement"
+    },
+    {
+     "name": "workflow_procedure",
+     "kind": "constraint",
+     "quote": "Name the rule the change implements and where it lives",
+     "source": "docs/workflow-correction.md#the-procedure-for-a-workflow-change"
+    },
+    {
+     "name": "grade4_precedent",
+     "kind": "parameter",
+     "value": "grade 4 records 186 family supports in translation.json (record.py writes them from certify.py and prove.py): 172 enumerated, 4 enumerated and restricted with lost cases and mass, and 10 by cells, each cell with a written proof (content/grade4/proofs/) whose mechanical part prove.py replays through the productions; a failed replay refutes the proof",
+     "source": "content/grade4/procedure/tools/record.py"
+    },
+    {
+     "name": "workflow_decision",
+     "kind": "constraint",
+     "quote": "A check stays only as (a) a reproduction of a construction, (b) an independent oracle, or (c) judgment or proof no function decides",
+     "source": "2026-11-26: The workflow is correct by construction"
+    },
+    {
+     "name": "impossible",
+     "kind": "constraint",
+     "quote": "Three kinds of check survive, each because construction is impossible for its property, not because it is easier.",
+     "source": "docs/theory/56-correct-by-construction-resolution.md#3-what-stays-a-check-and-why"
+    },
+    {
+     "name": "grade4_limit",
+     "kind": "parameter",
+     "value": "grade 4 hands a family to a written symbolic proof when its support exceeds LIMIT = 2,000,000 choice paths enumerated per family ('Families whose support is too large to enumerate are certified by the symbolic proofs'); no such bound is stated for Book I; LIMIT is a run setting, not a measured bound: certify.py's LARGER table enumerates six families past it, up to 300,000,000 choice paths ('the limit is a bound on the run, not on Θ')",
+     "source": "content/grade4/procedure/tools/certify.py"
+    },
+    {
+     "name": "numeric_guard",
+     "kind": "constraint",
+     "quote": "Its tolerance is the bound on the error that rounding the stored points puts into each term of a fact",
+     "source": "2026-11-26: Book I's step builder and menu search after trace review 4"
+    },
+    {
+     "name": "outward",
+     "kind": "constraint",
+     "quote": "Outward rounding on both calculations certifies the probability bounds used for L1 and L2.",
+     "source": "2026-11-26. Reproduce the first-cap probability bounds from the C2 updates"
+    },
+    {
+     "name": "grade4_rank",
+     "kind": "model",
+     "quote": "Review 1 found the stated 2/3 refuted by instances of Θ, the stated values unargued (replays are a sample, rule 12), and a refused run that a rerun with the same inputs would pass as kept.",
+     "source": "2026-11-30. Grade 4's rank stage states proof families' least in proofs/rank, never stamps a refused family, and certify declares the tools it runs"
+    },
+    {
+     "name": "finite_enumerate",
+     "kind": "constraint",
+     "quote": "For finite Θ enumerate it.",
+     "source": "docs/theory/38-hands-on-task-resolution.md#6-certification-across-the-generator-t6"
+    },
+    {
+     "name": "another_realization",
+     "kind": "constraint",
+     "quote": "If Θ is mandatory, any omitted parameter is a coverage failure. Record it and seek another realization. A release on Θ′ is a different declared scope.",
+     "source": "docs/theory/38-hands-on-task-resolution.md#6-certification-across-the-generator-t6"
+    },
+    {
+     "name": "feasibility_first",
+     "kind": "constraint",
+     "quote": "Feasibility first: rules 1–10, H1–H8 of note 38, P's anchors, compulsory gates, conformance, forcing, acyclicity and lesson availability, parameter coverage (rule 12), and fixed columns when translating a fixed graph.",
+     "source": "procedure/P.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38"
+    },
+    {
+     "name": "select_code",
+     "kind": "model",
+     "value": "construct.select filters joint candidates by rule 8's feasibility and layouts; it has no parameter-coverage (rule 12) criterion, so a refuted cell cannot yet make a candidate infeasible",
+     "source": "procedure/construct.py"
+    },
+    {
+     "name": "parameter_set_computed",
+     "kind": "constraint",
+     "quote": "a certificate's parameter set",
+     "source": "CLAUDE.md"
+    },
+    {
+     "name": "grade4_by_proof",
+     "kind": "constraint",
+     "quote": "A support too large to enumerate is certified by a written proof over finitely many cells",
+     "source": "content/grade4/TRANSLATE.md"
+    },
+    {
+     "name": "same_place",
+     "kind": "constraint",
+     "quote": "The productions, the step builder, the search and the replay use one tolerance and one function for \"the same place\".",
+     "source": "2026-11-26: Book I's step builder after trace review 6"
+    },
+    {
+     "name": "exact_checked",
+     "kind": "constraint",
+     "quote": "an exact relation is checked, not read; the check's tolerance is the coordinates' precision",
+     "source": "2026-11-26. Book I: trace review 11 applied"
+    },
+    {
+     "name": "margin",
+     "kind": "constraint",
+     "quote": "A figure snaps to an exact relation it fails by less than the domain's angle margin.",
+     "source": "docs/theory/61-reading-and-proving-coincidences-resolution.md"
+    },
+    {
+     "name": "record_stage",
+     "kind": "constraint",
+     "quote": "Every sampled family's support is recorded as outstanding, an uncovered obligation that check.py --stage translate names, until its cell proofs over the real ranges exist",
+     "source": "2026-11-30. Book I record stage: tools/record.py writes translation.json, with supports outstanding until cell proofs exist"
+    },
+    {
+     "name": "sweep_input",
+     "kind": "constraint",
+     "quote": "as the input to the translate stage's certification of the parameter ranges",
+     "source": "2026-11-26. Book I: trace review 14's box findings applied as input to translate's certification"
+    },
+    {
+     "name": "sweep",
+     "kind": "operating point",
+     "value": "the sweep stage at n 500, seed 12: 17,000 sweep draws and 113,394 kept grid draws, 0 failures; a draw the box leaves out (OutsideBox) is counted 'out', not a failure, so the sweep cannot show that Θ's edges are covered",
+     "source": "content/euclid-book1/procedure/tools/sweep.py"
+    },
+    {
+     "name": "platform_pin",
+     "kind": "model",
+     "quote": "So the stage takes option (2) and pins the platform. One thread, plus the generic x86-64 kernel that every x86-64 CPU runs, makes the BLAS arithmetic identical across machines.",
+     "source": "2026-11-26. Julia certificate stages pin OpenBLAS threads and kernel (research-certificates review 2)"
+    },
+    {
+     "name": "every_reading",
+     "kind": "constraint",
+     "quote": "The step builder refuses a step whose reading lies within the margin, and the replay reports the same.",
+     "source": "2026-11-26. Book I: every reading is held to the margin (notes 62, 63)"
+    },
+    {
+     "name": "margin_tr7",
+     "kind": "constraint",
+     "quote": "A degenerate set is left out with its margin.",
+     "source": "2026-11-26: Book I's step builder after trace review 7"
+    },
+    {
+     "name": "margin_tr8",
+     "kind": "constraint",
+     "quote": "the box leaves out its margin by note 61 F4's measure",
+     "source": "2026-11-26. Book I: trace review 8 applied"
+    },
+    {
+     "name": "margin_tr9",
+     "kind": "constraint",
+     "quote": "every reading within the margin is refused",
+     "source": "2026-11-26. Book I: trace review 9 applied"
+    },
+    {
+     "name": "margin_tr10",
+     "kind": "constraint",
+     "quote": "a line within the margin of two others is left out.",
+     "source": "2026-11-26. Book I: trace review 10 applied"
+    },
+    {
+     "name": "margin_tr13",
+     "kind": "constraint",
+     "quote": "where the line's two points are within the margin of one place, their distance.",
+     "source": "2026-11-26. Book I: trace review 13 applied"
+    },
+    {
+     "name": "half_bend",
+     "kind": "constraint",
+     "quote": "The instrument (TRANSLATE.md §1) guarantees legibility only at the margin, and the learner sees the midpoint at half the pair's distance, so the half measure must clear it.",
+     "source": "2026-11-27. Book I: a named figure whose centre the methods construct is read at half the bend (note 83's question left to translate)"
+    },
+    {
+     "name": "decimal_precedent",
+     "kind": "model",
+     "value": "a project certificate computed with a correctly rounded library: Decimal's ln and exp are correctly rounded to nearest",
+     "source": "docs/theory/certificates/49-course-bounds.py"
+    },
+    {
+     "name": "refused_family",
+     "kind": "constraint",
+     "quote": "The resolution of 38's Result line makes an uncovered case an outstanding obligation that is reported, not a pass and not a reason to withhold what is covered",
+     "source": "2026-11-30. A family refused under rule 7(d) is a reported obstruction"
+    },
+    {
+     "name": "freeness_over_theta",
+     "kind": "constraint",
+     "quote": "Freeness is certified over Θ by the record stage, not only at the bank's instance.",
+     "source": "docs/theory/91-free-commits-carry-no-evidence-resolution.md"
+    },
+    {
+     "name": "evidence_decision",
+     "kind": "constraint",
+     "quote": "puts note 91 §5 rules 1-5 in force",
+     "source": "2026-11-30. Evidence is taken over required commits; free commits are listed beside it (note 91 rule 1 in procedure-p)"
+    },
+    {
+     "name": "joint_feasibility",
+     "kind": "constraint",
+     "quote": "a type candidate is feasible by e_declared, rule 8's value on the declared law, where recorded",
+     "source": "2026-11-26. Joint selection: feasibility on the declared law, and the fewest carriers last"
+    },
+    {
+     "name": "box_to_translate",
+     "kind": "constraint",
+     "quote": "Margins of a figure's measurement and the coverage of a parameter box are properties of the rendered item and its certified range (§7.18 rules 10 and 12), so the translate stage reviews them.",
+     "source": "2026-11-26. A review answers its declared question; other findings are handed on to their stage"
+    },
+    {
+     "name": "obstruction",
+     "kind": "constraint",
+     "quote": "A problem for which this construction fails has a reportable obstruction. It need not have a hands-on translation.",
+     "source": "docs/theory/38-hands-on-task-resolution.md"
+    },
+    {
+     "name": "common_assignment",
+     "kind": "constraint",
+     "quote": "Evaluate each common assignment separately and then test the retained family jointly.",
+     "source": "docs/theory/38-hands-on-task-resolution.md#6-certification-across-the-generator-t6"
+    },
+    {
+     "name": "record_refuses",
+     "kind": "constraint",
+     "quote": "It refuses each type with no feasible candidate, and each family using one, with lost mass",
+     "source": "2026-11-30. Book I record stage: tools/record.py writes translation.json, with supports outstanding until cell proofs exist"
+    },
+    {
+     "name": "edge_fixed",
+     "kind": "operating point",
+     "value": "the reject direction at the 168 declared parameter edges, 40 draws each: no edge has a draw the box refuses with trace.pt's rounding and passes without it; at 125 edges some draw is left out for another reason, and each such draw is left out without the rounding too",
+     "source": "docs/theory/106-measurements/edges.py"
+    },
+    {
+     "name": "box_slack",
+     "kind": "operating point",
+     "value": "the admit direction: at each of the 168 declared parameter edges, param_bounds holds for the parameter 5e-10 outside its declared range (its slack, 1e-9, predates the box fix); the 1/5 ratio stop passes a stored figure whose ratio is FLOAT plus its error bound under 1/5, and an exact figure that rounds to it can lie FLOAT plus up to twice that error bound under 1/5 (part 3's witness, 6.5e-9 under)",
+     "source": "docs/theory/106-measurements/edges.py"
+    },
+    {
+     "name": "cite_counts",
+     "kind": "constraint",
+     "quote": "Cite counts every palette card on every legal binding of the visible carriers (note 69 §4 rule 4) and records e at the trace step's own binding beside it (the compiler's present offers).",
+     "source": "2026-11-26. Book I: the translate stage's first part, the step types (note 15 §7.18 rules 6-9; note 69 §4)"
+    },
+    {
+     "name": "blind_law",
+     "kind": "constraint",
+     "quote": "translate.py publishes the blind law it computes (every legal binding) and counts in a every act equal to an enabled step of an alive method (note 69 §4 rule 2), with the step's own act in every ordering within sorts.",
+     "source": "2026-11-29. Book I types stage: tool review 1 answered (blind law, right acts, places, suppositions, a tool tray)"
+    },
+    {
+     "name": "frame",
+     "kind": "constraint",
+     "quote": "The figure's frame at a commit is the box of the points visible at that commit, widened on each side by a quarter of its larger extent (PAD = 0.25 in tools/translate.py); place-on offers only places inside it and is ineligible where none makes the step.",
+     "source": "2026-11-29. Book I types stage: tool review 2 answered (a frame read from the visible points, the suppose drag row, tools on distinct points)"
+    },
+    {
+     "name": "free_point",
+     "kind": "constraint",
+     "quote": "The grid is withdrawn; that commit is ineligible, an obstruction under note 69 §5 until the production evaluator exists.",
+     "source": "2026-11-30. Book I types stage: a point taken anywhere is placed on free places over the frame (theory review 1 of note 91, F1)"
+    },
+    {
+     "name": "compiled_counts",
+     "kind": "constraint",
+     "quote": "m is the legal groups times the responses, and a the accepted (binding, response) pairs.",
+     "source": "2026-12-01. Compiled items take an act on every legal binding (note 69 §4)"
+    },
+    {
+     "name": "ports_reading",
+     "kind": "constraint",
+     "quote": "A group is a word of carriers some signature parses, counted once however many signatures parse it; a `*` run counts every ordered run up to the display's carriers of its sort (the reading's reach), and inputs past a production's `extras` are the step builder's.",
+     "source": "2026-12-01. Book I's ports pick is ordered, read as TRANSLATE.md §1's every ordered tuple"
+    },
+    {
+     "name": "posed_instances",
+     "kind": "constraint",
+     "quote": "A compiled item is posed on its family's stored instances.",
+     "source": "2026-12-01. Compiled items are posed on their family's stored instances"
+    },
+    {
+     "name": "cells_cuts",
+     "kind": "constraint",
+     "quote": "`construct.cells_from_cuts` refuses a cut outside lo < cut <= hi on a range. Before, only finite ranges refused it. It also refuses a range with no least value, because no cell of it has a least corner to represent it.",
+     "source": "2026-11-26. Procedure P answers tool review 1: findings stay local, cuts stay inside the range, only choices and scopes merge"
+    },
+    {
+     "name": "stated_bounds",
+     "kind": "constraint",
+     "quote": "(families.json \"bounds\"; `productions.stated_bounds` in `box_check`, `param_bounds` in `solve.solver`, read again after a snap): ratios, lengths, angles of a figure, convex and simple figures, angles round a point, angles the statement makes unequal, parameter ratios and every parameter range.",
+     "source": "2026-11-26. Book I: trace review 12 applied"
+    },
+    {
+     "name": "box_fix",
+     "kind": "constraint",
+     "quote": "A computed test that rejects such a θ is a fault of the code. It is not P(θ) failing, and fixing it keeps the declared Θ (it narrows nothing).",
+     "source": "2026-11-30. Book I: the box reads a stated bound with the stored figure's rounding error"
+    },
+    {
+     "name": "free_def",
+     "kind": "constraint",
+     "quote": "A free commit (every legal response, at every θ of the certified Θ, is a correct act by the item's verdict and continues a stored route) is not a required commit of the resolution of problem 38 §3 or of note 15 §7.18 rules 8-9",
+     "source": "2026-11-30. Note 91 adopted: a commit where every legal response is a correct act that continues a route is free, not a required commit"
+    },
+    {
+     "name": "ranking_switch",
+     "kind": "constraint",
+     "quote": "except when both (a) some template of the type has a context whose commit is required under it (note 91 §2) at which the item, by its verdict, accepts every value of R_T on every binding legal under that template's law",
+     "source": "2026-11-30. Ranking e: the range exception for |R_T| ≥ 2 needs both §7.2's reason and its consequence (note 98)"
+    },
+    {
+     "name": "computed_unit",
+     "kind": "constraint",
+     "quote": "a sampled row only if its family's certified support, restricted to the parameters where the trace's atoms are the unit plus earlier ones, gives every outcome the run returns on the bank (applies where Θ is enumerated or proof cells state the atoms)",
+     "source": "2026-11-26. A computed decision is one unit, keyed by its feature"
+    },
+    {
+     "name": "anchor_support_read",
+     "kind": "constraint",
+     "quote": "It passes no support function, so rule 3 step 1 moves on from every sampled row until a stored artefact records the restricted support a check can read.",
+     "source": "2026-11-26. check.py reproduces note 77's decision anchors"
+    },
+    {
+     "name": "proof_reach",
+     "kind": "constraint",
+     "quote": "which obligations a written proof may discharge: (P) those no function can decide at all, or (F) those beyond a stated feasibility bound on what a function is asked to run, with the bound itself sourced (grade 4's TRANSLATE.md states LIMIT = 2,000,000; Book I states none). A third reading of row obligations alone (any obligation, given a checked proof) is narrowed by rows computed, workflow_decision and impossible. The rows on each side (computed, workflow_decision, impossible, proof_judgment, finite_enumerate against grade4_by_proof, grade4_limit, grade4_check) do not fix which",
+     "source": "PENDING: settle by CLAUDE.md 'How to settle an open question' step 2, recorded by decide.py add"
+    },
+    {
+     "name": "float_bound",
+     "kind": "constraint",
+     "quote": "for every computation on the certified path (rows code_productions, code_solve, code_trace, code_translate), an error bound or an exact decision over a cell, in both directions (a computed test that rejects a θ in Θ, and one that admits a θ outside it, the box's own slacks among them, which admit an exact figure up to FLOAT plus twice a bound's error term outside it, rows box_slack and code_productions), on an interpreter and platform library the build fixes; its inventory of library calls, roundings, tolerances, sign tests and orders is the first artefact of its own construction, made by a script, not typed here",
+     "source": "PENDING: its own construction from A1, landing in productions.py, tools/solve.py, tools/trace.py, tools/translate.py and tools/bindings.py"
+    }
+   ],
+   "disposal": [
+    {
+     "unit": "docs/decisions.md#2026-11-25-skills-come-only-from-procedure-p-problems-are-hands-on-tasks",
+     "input": "estimate_only"
+    },
+    {
+     "unit": "procedure/P.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38",
+     "input": "rule12"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#1-what-the-translation-preserves-t1",
+     "does_not_bear": "what a translation preserves per instance; §6 carries it over Θ (rows correspondence, global_checks)"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#2-what-an-inverse-form-can-stand-for-t2",
+     "does_not_bear": "inverse forms of a step; unchanged by the certificate form"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#3-which-gesture-performs-a-step-t3",
+     "does_not_bear": "gesture choice per step type; the certificate form does not choose gestures"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#4-what-may-be-on-the-canvas-initially-t4",
+     "does_not_bear": "the initial canvas per instance; §6 obligation 2 carries it over Θ (row correspondence)"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#5-choosing-a-build-from-content-t5",
+     "does_not_bear": "the joint selection; §6 obligation 3 carries the ranking over Θ (row masses)"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#6-certification-across-the-generator-t6",
+     "input": "obligations"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#7-a-replay-gate-for-the-prose-exercise-t7",
+     "does_not_bear": "the presentation gate per item; §6 obligation 4 carries it over Θ (row global_checks)"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#what-the-builder-records",
+     "input": "no_new_law"
+    },
+    {
+     "unit": "procedure/README.md#what-every-subject-must-store",
+     "input": "support_format"
+    },
+    {
+     "unit": "docs/theory/39-sampling-the-domain-resolution.md#the-question",
+     "does_not_bear": "states note 39's question; its rules are in its Result (rows scope_first, stored_domain)"
+    },
+    {
+     "unit": "docs/theory/39-sampling-the-domain-resolution.md#result",
+     "input": "stored_domain"
+    },
+    {
+     "unit": "docs/theory/39-sampling-the-domain-resolution.md#what-this-changes-in-note-15",
+     "does_not_bear": "edits to note 15 already made; the rows quote note 15 as it reads now"
+    },
+    {
+     "unit": "docs/theory/50-sampling-from-historical-papers-resolution.md#the-questions",
+     "does_not_bear": "which historical papers sample D; not the parameter certificate"
+    },
+    {
+     "unit": "docs/theory/50-sampling-from-historical-papers-resolution.md#result",
+     "does_not_bear": "classes and weights of historical items; families' ranges are note 39 S4's (row stored_domain)"
+    },
+    {
+     "unit": "docs/theory/50-sampling-from-historical-papers-resolution.md#what-this-changes",
+     "does_not_bear": "edits to the sampling procedure; not the parameter certificate"
+    },
+    {
+     "unit": "procedure/P.md#72-what-is-given-the-domain-as-a-problem-distribution",
+     "input": "domain_D"
+    },
+    {
+     "unit": "content/grade4/DOMAIN.md#sources-s1-s2",
+     "does_not_bear": "grade 4's sources; its certificate precedent is row grade4_precedent"
+    },
+    {
+     "unit": "content/grade4/DOMAIN.md#scope-s3",
+     "does_not_bear": "grade 4's scope tags; integer ranges, no real range"
+    },
+    {
+     "unit": "content/grade4/DOMAIN.md#what-the-bank-will-store-s4-s5",
+     "does_not_bear": "grade 4's integer ranges and stored values; its certificates, 10 of them by cells over supports too large to enumerate, are rows grade4_precedent and grade4_limit"
+    },
+    {
+     "unit": "content/euclid-book1/DOMAIN.md#sources-s1-s2-h1h3",
+     "does_not_bear": "Book I's sources; the boxes are in its S4 section (row book1_box)"
+    },
+    {
+     "unit": "content/euclid-book1/DOMAIN.md#the-search-h3",
+     "does_not_bear": "the search for sources; not the parameter boxes"
+    },
+    {
+     "unit": "content/euclid-book1/DOMAIN.md#classes-and-weights-note-50-h4-79-item-7",
+     "input": "book1_weights"
+    },
+    {
+     "unit": "content/euclid-book1/DOMAIN.md#what-is-stored-s4",
+     "input": "book1_box"
+    },
+    {
+     "unit": "content/euclid-book1/DOMAIN.md#counts",
+     "does_not_bear": "counts of sources and items; not the parameter certificate"
+    },
+    {
+     "unit": "content/euclid-book1/DOMAIN.md#reviews",
+     "does_not_bear": "the domain's review record; not the parameter certificate"
+    },
+    {
+     "unit": "docs/workflow-correction.md#the-principles",
+     "does_not_bear": "W1–W11 govern how a change is made (measured, owned, built, reviewed); they bind the build step this note's rule starts, not the choice of certificate form"
+    },
+    {
+     "unit": "docs/workflow-correction.md#the-procedure-for-a-workflow-change",
+     "input": "workflow_procedure"
+    },
+    {
+     "unit": "procedure/owners.json",
+     "does_not_bear": "it names who builds and reviews each tool; it does not bear on which certificate form rule 12 takes"
+    },
+    {
+     "unit": "docs/theory/66-tools-as-the-only-write-path-resolution.md#1-audit-what-rule-12-changed-and-how-work-is-produced-now",
+     "does_not_bear": "an audit of how work was produced; no rule on certificates"
+    },
+    {
+     "unit": "docs/theory/66-tools-as-the-only-write-path-resolution.md#2-precedents-one-object-that-both-guides-and-blocks",
+     "does_not_bear": "precedents for tool design; no rule on certificates"
+    },
+    {
+     "unit": "docs/theory/66-tools-as-the-only-write-path-resolution.md#3-the-design",
+     "does_not_bear": "the pipeline's write path; the certificate is written through it whatever its form"
+    },
+    {
+     "unit": "docs/theory/66-tools-as-the-only-write-path-resolution.md#4-the-residual-problem-the-tools-are-editable",
+     "does_not_bear": "tool editing; same for every form"
+    },
+    {
+     "unit": "docs/theory/66-tools-as-the-only-write-path-resolution.md#5-research-asks-a-tool-for-a1a7",
+     "does_not_bear": "the ask tool, which builds this note's A1–A4; no rule on certificates"
+    },
+    {
+     "unit": "docs/theory/66-tools-as-the-only-write-path-resolution.md#6-not-yet-built",
+     "does_not_bear": "tools not yet built; none is a certificate stage"
+    },
+    {
+     "unit": "docs/theory/56-correct-by-construction-resolution.md#3-what-stays-a-check-and-why",
+     "input": "proof_judgment"
+    },
+    {
+     "unit": "docs/theory/56-correct-by-construction-resolution.md#6-checks-constructors-and-their-editing",
+     "does_not_bear": "how checks and constructors are edited; binds the build step, not the form chosen"
+    }
+   ],
+   "search": {
+    "components": [
+     "procedure/P.md §7.18 rule 12",
+     "procedure/construct.py (the whole file)",
+     "procedure/check.py (the whole file)",
+     "content/euclid-book1/procedure/tools/record.py",
+     "content/euclid-book1/procedure/domain/families.json",
+     "content/euclid-book1/procedure/productions.py",
+     "content/euclid-book1/TRANSLATE.md",
+     "content/euclid-book1/procedure/tools/translate.py",
+     "content/euclid-book1/procedure/tools/bindings.py"
+    ],
+    "terms": [
+     "real",
+     "range",
+     "cells",
+     "certif",
+     "Θ",
+     "parameter",
+     "support",
+     "proof",
+     "reviewer",
+     "interval",
+     "memoriz",
+     "reproduce",
+     "new problems",
+     "variet",
+     "instance",
+     "restricted",
+     "lost_mass",
+     "prove.py",
+     "content review",
+     "tolerance",
+     "rounding",
+     "EPS",
+     "float",
+     "outward",
+     "margin",
+     "precision",
+     "libm",
+     "platform",
+     "outstanding",
+     "sweep",
+     "realization",
+     "feasib",
+     "translate.py",
+     "bindings.py",
+     "stored instances",
+     "stated bound",
+     "cells_from_cuts"
+    ]
+   }
+  }
+ },
+ "exit": {
+  "step": "A2",
+  "reason": "A2 exit: ['proof_reach', 'float_bound'] have no source that resolves. Each is a pending decision: settle it first (CLAUDE.md 'How to settle an open question', or an ask of its own from A1). No ask is built on an open input",
+  "date": "2026-12-01"
+ }
+}
