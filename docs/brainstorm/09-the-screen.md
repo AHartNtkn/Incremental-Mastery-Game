@@ -144,7 +144,7 @@ words such as "lesson", "review", "gate", "scheduler" or "mastery" on screen.
 | Research bubble opened | "The researchers have something. Solve it to earn 45 ◆." |
 | Walkthrough | The step's goal and its direction, together. |
 | Passed | "Done. The Column Adder is up." |
-| Missed | "Not quite." and when the next try comes ("Trying again is free.") |
+| Missed | "Not quite." and when the next try comes ("Trying again is free on a later day.") |
 | Harvest | "+120 ◆" (no sentence) |
 
 ## The problem interfaces themselves

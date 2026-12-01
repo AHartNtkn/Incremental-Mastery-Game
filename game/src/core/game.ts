@@ -204,7 +204,10 @@ export const lessonsLeft = (g: GameState) => Math.max(0, (g.day?.lessonSlots ?? 
  *  however long it takes. A player takes as many lessons as they want (Anthony, 2026-12-01; and
  *  2026-11-25: "why would we want to limit the number of things the player sees?"), so neither the
  *  day's planned lesson count nor note 47's menu of one more than it bounds the offer. The planner's
- *  scores (note 41 §5) only order it: its best lessons for today come first. */
+ *  scores (note 41 §5) only order it: its best lessons for today come first. A lesson failed today
+ *  waits for a later day (note 42 Q3: "a fail stops the lesson and reschedules it"; Math Academy moves
+ *  the student on to other lessons and brings the failed one back later), while every other ready
+ *  lesson stays on offer. */
 export function lessonChoices(g: GameState, nodes: Node[], model: Model): string[] {
   if (!g.day) return [];
   const st = SimState.from(model, g.mem, practiceDay(g).at);
@@ -213,7 +216,9 @@ export function lessonChoices(g: GameState, nodes: Node[], model: Model): string
   const ready = frontier(model, st);
   const ranked = offerNodes(model, st, g.day.budget, reviews, ready.length);
   const order = [...ranked, ...ready.filter((i) => !ranked.includes(i))];
-  return order.map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built");
+  const today = latticeDay(nowMs(g));
+  const failed = new Set(g.events.filter((e) => e.kind === "lesson" && e.ok === false && latticeDay(e.t * DAY_MS) === today).map((e) => e.node));
+  return order.map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built" && !failed.has(id));
 }
 
 export const canAfford = (g: GameState, n: Node) => g.sites[n.id] === "laid" || g.purse.store + 1e-6 >= (g.day?.price ?? Infinity);

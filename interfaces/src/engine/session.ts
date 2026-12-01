@@ -57,12 +57,12 @@ export class Catalog<S> {
 
 export type CommitResult = { accepted: boolean; verdict: Verdict; explanation?: string };
 
-// Refusals at a commit site of a lesson or guided walk are not bounded: a refused commit shows its reason
-// and the player tries again as often as they like; every try is logged (refusedAt) as evidence. The bound
-// theory/68 set (three tries, then the item ends failed) existed only so note 44's day-budget certificate H
-// was finite, and the game plans by the careful correct run, not by H (decision 2026-12-01 "Lessons are
-// priced at a careful correct run"), so it limited the player for nothing (decision 2026-12-01 "No limits
-// on tries or undo inside a lesson or walkthrough").
+/** Refusals allowed at one commit site of a lesson or guided session before the next ends the item:
+ *  three tries per site (theory/68 §5). The item then fails and the lesson is rescheduled for a later
+ *  day, as note 42 Q3 ("a fail stops the lesson and reschedules it") and Math Academy do, rather than
+ *  letting the player retry without end (decision 2026-12-01 "A lesson ends after three tries at a
+ *  step and waits for a later day"). The session holds it, so it binds every item it runs. */
+export const REFUSED_PER_SITE = 2;
 
 /** Where the budget is enforced at commit: nowhere. The cap on kept commits is read at submission, where
  *  in a scored item it is the scoring rule that a wasted commit fails the item. Undo is free in every
@@ -218,7 +218,16 @@ export class Session<S> {
       const site = guideRec ? `guide:${guideRec.step}` : this.item.site!(this.state, m);
       const atSite = (this.refusedAt.get(site) ?? 0) + 1;
       this.refusedAt.set(site, atSite);
-      this.refused++;
+      const overSite = atSite > REFUSED_PER_SITE;
+      const overItem = ++this.refused >= (this.item.refusedCap ?? Infinity);
+      if (overSite || overItem) {
+        // the bound on refusals is reached: the item ends, failed (theory/68 §5; note 42 Q3)
+        this.submitted = { ok: false, error: overSite ? `${atSite} refused tries at one commit site; ${REFUSED_PER_SITE} are allowed` : `${this.refused} refused commits; the bound is ${this.item.refusedCap}` };
+        this.log.push({
+          seq: this.log.length, move: { kind: "end", args: [] }, unit: "glue", step: "end", frame: this.frame, accepted: true,
+          verdict: this.submitted, effects: [], onset: this.lastOnset, release: now, offered: 0,
+        });
+      }
     }
     return { accepted, verdict, explanation };
   }

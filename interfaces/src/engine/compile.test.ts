@@ -178,16 +178,34 @@ describe("compiled items (note 56 §4)", () => {
     expect(sp.accepts(s0, { kind: "add.tens", args: [sp.offers(s0)[0].args[0], JSON.stringify(55)] })).toBe(true);
   });
 
-  it("never ends a lesson item for refused tries: each is counted per site and the player keeps going", () => {
+  it("ends a lesson item at the declared bound on refused commits (theory/68), and not before", () => {
+    const c = compileItem(problem, tr, kit, { ...opts, refusedCap: 2 });
+    const ses = new Session(c.catalog, c.item, "lesson", () => 0);
+    const wrong = () => ses.offers().find((m) => !c.catalog.spec(m.kind).verdict(ses.state, m).ok)!;
+    expect(ses.commit(wrong()).accepted).toBe(false);
+    expect(ses.submitted).toBeUndefined();
+    ses.commit(wrong());
+    expect(ses.submitted?.ok).toBe(false);
+    expect(ses.commit(ses.offers()[0]).accepted).toBe(false);
+  });
+
+  it("allows three tries at each commit site and ends the item at the third refusal there (theory/68 §5)", () => {
     const ses = new Session(catalog, item, "lesson", () => 0);
     const wrongAt = (sig?: string) => ses.offers().find((m) => (!sig || m.args[0] === sig) && !catalog.spec(m.kind).verdict(ses.state, m).ok)!;
     const first = wrongAt(), site = String(first.args[0]);
-    for (let i = 0; i < 10; i++) expect(ses.commit(wrongAt(site)).accepted).toBe(false);
+    const other = ses.offers().find((m) => m.args[0] !== site && !catalog.spec(m.kind).verdict(ses.state, m).ok)!;
+    ses.commit(first); ses.commit(wrongAt(site));
+    ses.commit(other); ses.commit(wrongAt(String(other.args[0]))); // two at each of two sites: still open
     expect(ses.submitted).toBeUndefined();
-    expect(ses.refused).toBe(10);
-    expect(ses.refusedAt.get(site)).toBe(10);
-    expect(ses.commit(ses.offers().find((m) => catalog.spec(m.kind).verdict(ses.state, m).ok)!).accepted).toBe(true);
-    // refusals are counted by site, so a lesson or guide needs items that name them (session review 1, S1)
+    expect(ses.refused).toBe(4);
+    ses.commit(wrongAt(site)); // the third refusal at one site
+    expect(ses.submitted?.ok).toBe(false);
+    // a test refuses nothing, so nothing ends it early
+    const t = new Session(catalog, item, "test", () => 0);
+    for (let i = 0; i < 4; i++) t.commit(t.offers().find((m) => m.args[0] === site && !catalog.spec(m.kind).verdict(t.state, m).ok) ?? t.offers()[0]);
+    expect(t.submitted).toBeUndefined();
+    // the bound holds for every item a lesson or guide runs: one that cannot name its commit sites is
+    // refused at the start (session review 1, S1); a test needs no site
     const { site: _, ...siteless } = item;
     expect(() => new Session(catalog, siteless, "lesson", () => 0)).toThrow(/commit site/);
     expect(() => new Session(catalog, siteless, "guide", () => 0)).toThrow(/commit site/);

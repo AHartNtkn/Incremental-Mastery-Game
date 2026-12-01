@@ -1,10 +1,10 @@
 # 68. A bound on refused commits in a lesson item
 
-> **Superseded 2026-12-01** by decision "No limits on tries or undo inside
-> a lesson or walkthrough". The bound existed only to make note 44's
-> day-budget certificate H finite (§1 item 1), and the game no longer plans
-> by H (decision 2026-12-01 "Lessons are priced at a careful correct run").
-> The session now bounds no tries. Kept for the record; it governs nothing.
+> **2026-12-01:** briefly withdrawn, then restored the same day (decision
+> "A lesson ends after three tries at a step and waits for a later day").
+> Its rule stands, now on its own grounds: Anthony does not want endless
+> retries, and note 42 Q3 and Math Academy both stop a failed lesson and
+> bring it back later. Note 44's H no longer needs it.
 
 
 **Status:** resolution (Claude, 2026-11-26). §3 settles the form; §5

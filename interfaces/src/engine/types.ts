@@ -200,7 +200,11 @@ export interface Item<S> {
   /** The item posed on the stored instance at a recorded parameter θ (G16); undefined where the
    *  family's draw has no instance at θ, so there is nothing to replay. */
   atTheta?(theta: Record<string, string | number>): Item<S> | undefined;
-  /** The commit site a move tries (one trace step), where refusals are counted; in a
+  /** The declared bound on refused commits in a lesson or guided session of this item (note 44
+   *  item 4; theory/68): the session ends the item at the N-th refusal. Undefined while N is not
+   *  declared (theory/68 §4), in which case nothing bounds refusals. */
+  refusedCap?: number;
+  /** The commit site a move tries (one trace step), bounded by the session's REFUSED_PER_SITE; in a
    *  guided session the site is the directed step. A lesson or guide refuses an item without it. */
   site?(s: S, m: Move): string;
   /** The act graded on its actual inputs (theory/79 §2.2, rule of review 8 DD1): `inputs` are the

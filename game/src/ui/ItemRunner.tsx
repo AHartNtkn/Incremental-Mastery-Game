@@ -52,7 +52,8 @@ export function ItemRunner(props: {
   };
 
   const submit = () => {
-    // An item the session has already ended is over: Done hands its verdict on (session review 1).
+    // An item the session has already ended (its bound on refused commits reached, in a lesson or a guided
+    // walk) is over: Done hands its failed verdict on (session review 1; note 110 review 6).
     const ended = !!session.submitted;
     const v = session.submit();
     refresh();

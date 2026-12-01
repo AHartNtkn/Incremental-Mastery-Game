@@ -30,7 +30,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { compileItem, together, type CState, type TemplateKit } from "../src/engine/compile";
+import { compileItem, REFUSED_PER_SITE, together, type CState, type TemplateKit } from "../src/engine/compile";
 import { contextCounts, MAX_GUESS } from "../src/engine/presentation";
 import { scriptOf } from "../src/engine/annotate";
 import type { Catalog } from "../src/engine/session";
@@ -300,9 +300,10 @@ for (const q of bank) {
     goal_leaves: c.item.goalLeaves,
     // what the session enforces (interfaces/src/engine/session.ts): the cap on kept commits, read at
     // submission in every mode (kept_at_commit lists none); Done is offered again only after an act
-    // (done_after_act, theory/110 rule 6). Undo and refused tries are unbounded (decision 2026-12-01
-    // "No limits on tries or undo inside a lesson or walkthrough"), so nothing about them is published.
-    cap: { kept: c.item.budget, kept_at_commit: Object.fromEntries(Object.entries(KEPT_AT_COMMIT).filter(([, v]) => v)), done_after_act: true },
+    // (done_after_act, theory/110 rule 6); undo is unbounded, so none is published; in a lesson or guided
+    // walk the third refusal at one commit site ends the item (theory/68 §5), so at most 2s + 1 commits are
+    // refused, s every commit site the item can offer over all its methods (c.sites)
+    cap: { kept: c.item.budget, kept_at_commit: Object.fromEntries(Object.entries(KEPT_AT_COMMIT).filter(([, v]) => v)), done_after_act: true, refused_per_site: REFUSED_PER_SITE, refused_in_lesson: REFUSED_PER_SITE * c.sites + 1 },
     // the text a refused commit shows: in a lesson only (a test keeps the commit and shows nothing)
     feedback: { lesson: "not the step's result", test: null },
     methods: c.methods.map((m) => ({

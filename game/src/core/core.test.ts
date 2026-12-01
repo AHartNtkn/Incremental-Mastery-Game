@@ -140,4 +140,15 @@ describe("lesson offer", () => {
     g = { ...g, lessonsDone: (g.day?.lessonSlots ?? 0) + 5 };
     expect(new Set(lessonChoices(g, nodes, model))).toEqual(new Set(ready));
   });
+
+  it("holds a lesson failed today until a later day, and keeps the others on offer", () => {
+    let g: GameState = newGame("stub", meanLessonMin(nodes));
+    g = advance(g, nodes, model);
+    const id = lessonChoices(g, nodes, model)[0], n = byId.get(id)!;
+    g = finishLesson(buy(g, n), n, { pass: false, units: {} }, true, nodes).g;
+    const today = lessonChoices(g, nodes, model);
+    expect(today).not.toContain(id);
+    g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
+    expect(lessonChoices(g, nodes, model)).toContain(id);
+  });
 });

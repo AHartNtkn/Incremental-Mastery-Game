@@ -1554,7 +1554,7 @@ a play tree of 435^k leaves; rule 11 asks for the count, not a cutoff.
 
 ## 2026-11-26. A lesson item ends at a declared bound on refused commits; the bound's value is open
 
-*Superseded 2026-12-01 by "No limits on tries or undo inside a lesson or walkthrough".*
+*Briefly superseded on 2026-12-01 by "No limits on tries or undo inside a lesson or walkthrough", then restored the same day by "A lesson ends after three tries at a step and waits for a later day".*
 
 > **Superseded** by [decisions.md, "2026-11-26. A lesson item allows three tries at each commit site"](decisions.md#2026-11-26-a-lesson-item-allows-three-tries-at-each-commit-site) (2026-11-26). The text below no longer applies; follow the pointer.
 
@@ -1739,7 +1739,7 @@ the shape this reader knows") until the reader is updated with a decision.
 
 ## 2026-11-26. A lesson item allows three tries at each commit site
 
-*Superseded 2026-12-01 by "No limits on tries or undo inside a lesson or walkthrough".*
+*Briefly superseded on 2026-12-01 by "No limits on tries or undo inside a lesson or walkthrough", then restored the same day by "A lesson ends after three tries at a step and waits for a later day".*
 
 **Who:** Claude (thread: Build the item compiler and gates stages), owner of session.ts, by theory/68 §5
 
@@ -1755,7 +1755,7 @@ the shape this reader knows") until the reader is updated with a decision.
 
 ## 2026-11-26. Durations price refusals at the sites the session offers, under its per-site cap (theory 68 §5; note 67 §4)
 
-*Superseded 2026-12-01 by "No limits on tries or undo inside a lesson or walkthrough".*
+*Briefly superseded on 2026-12-01 by "No limits on tries or undo inside a lesson or walkthrough", then restored the same day by "A lesson ends after three tries at a step and waits for a later day".*
 
 > **Superseded** by [decisions.md, "2026-11-30. Durations price each mode as the engine runs it, and refuse unbounded items (durations review 2)"](decisions.md#2026-11-30-durations-price-each-mode-as-the-engine-runs-it-and-refuse-unbounded-items-durations-review-2) (2026-11-30). The text below no longer applies; follow the pointer.
 
@@ -4664,7 +4664,9 @@ research is done the game replans with more time (`studyMore`, now called
 by the screen, as decision 2026-11-24 "No daily goal" already said: "If the
 player keeps going, it replans with the extra time"); each extra round
 holds at least the longest single task, so no lesson or research is too
-long to ever be offered. A failed lesson can be retried at once.
+long to ever be offered. ~~A failed lesson can be retried at once.~~ A
+lesson failed today waits for a later day (amended the same day by "A
+lesson ends after three tries at a step and waits for a later day").
 
 **Why.** No source supports a cap. The chain that produced one: the
 scheduler research (note 01, `sim/mastery_sim.py`) models a learner with a
@@ -4686,6 +4688,9 @@ left as it is. Note 90's λ₊ refusal is removed separately (thread "Fix coin
 pacing for short lessons").
 
 ## 2026-12-01. No limits on tries or undo inside a lesson or walkthrough
+
+*The part on tries is withdrawn the same day by "A lesson ends after three
+tries at a step and waits for a later day". The part on undo stands.*
 
 **Who.** Claude, on Anthony's question of where else artificial limits
 were put on the player (2026-12-01), and his 2026-11-24 rule that moves
@@ -4727,3 +4732,36 @@ refusals at the sites the session offers", and the guide part of
 **Why.** λ₊ = 1 was measured from the scheduler when a lesson took about 8.5 minutes, so the 15-minute day held one. Lessons are now planned at a careful correct run (grade 4 median about 4 minutes) and the planner fits several. The researched results do not depend on it: notes 12–14 are stated for any pace bounds and any L̄ ≥ 1, note 88's calculation runs on whatever path it is given (§4e varies the lesson rate b), and note 85's κ-based values were already withdrawn by note 88 §5. The one place the value bound was note 90's refusal. What changes in substance: there is no fastest member, so note 88's guarantees cover members at least as rich as the plan-follower; a member who studies beyond the plan can wait for a level or finish buying after completion (note 90 §5; research candidate 14).
 
 **Supersedes.** Note 11 §1.1's λ₊ = 1 and L̄ = 2; note 90 §1's "one lesson at every daily return" and §4's one-lesson refusal; in 2026-11-29 "The reference path is the envelope of the fastest member playing the game's loop (note 90)", the refusal of a return that builds more than one lesson.
+
+## 2026-12-01. A lesson ends after three tries at a step and waits for a later day
+
+**Who.** Anthony (2026-12-01: "it actually does make sense to end a
+lesson after a certain amount of tries. Forcing the player to wait for
+another lesson ... we can copy what Math Academy does ... a bad idea to
+give a player infinite retries, allowing them to build up maximum
+frustration"). Written down by Claude.
+
+**What.** The session again ends a practice item or guided walk at the
+third refused try at one step (`REFUSED_PER_SITE = 2`, note 68 §5), and
+the compiled items publish that bound again. A lesson failed today is not
+offered again until a later day (`lessonChoices`); every other ready
+lesson stays on offer. Undo stays free in every mode.
+
+**Why.** Math Academy, as its own book describes it (*The Math Academy
+Way*, Skycak, working draft, the Remediation FAQ and Chapter 21): a failed
+lesson is halted and the student moves on to unrelated lessons before
+re-attempting it later, because consolidation makes the second attempt
+pass about 80% of the time and continued hammering "typically results in
+lots of frustration"; if a student fails twice at the same knowledge point
+the system assigns remedial reviews on that point's key prerequisites.
+The book does not publish how many misses fail a knowledge point; it says
+only that a struggling student gets more questions. Note 42 Q3 already
+says the same about the stop ("A fail stops the lesson and reschedules
+it"), so the wait is research, not only convention. Three tries per step
+is note 68's value; nothing published gives Math Academy's number, so it
+stays. Not built yet: note 42 Q3's remediation of a prerequisite (Math
+Academy's second-failure reviews).
+
+**Supersedes:** the tries part of 2026-12-01 "No limits on tries or undo
+inside a lesson or walkthrough", and "A failed lesson can be retried at
+once" in "No cap on the lessons a player takes".

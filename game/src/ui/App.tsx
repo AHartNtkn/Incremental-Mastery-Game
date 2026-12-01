@@ -174,11 +174,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       const callers = nodes.filter((c) => c.id !== id && g.sites[c.id] === "built" && c.components.includes(n.unit));
       return callers.length ? "No research planned here. The buildings that use it keep it fresh." : "No research planned here for now.";
     }
-    return "Laid out. Trying again is free.";
+    return "Laid out. Trying again is free on a day it's offered.";
   };
   const missedText = !open ? "" : open.kind === "research"
     ? "Not quite. The bar under it shows when the researchers are back."
-    : "Not quite. Trying again is free.";
+    : "Not quite. Trying again is free on a later day.";
 
   return (
     <main className="screen">

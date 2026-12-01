@@ -6,7 +6,7 @@
 import { StrictMode, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import type { CState } from "./engine/compile";
-import { Session, type Catalog, type Mode } from "./engine/session";
+import { REFUSED_PER_SITE, Session, type Catalog, type Mode } from "./engine/session";
 import type { Item, Move } from "./engine/types";
 import { ItemView, type Instrument } from "./render/ItemView";
 import "./style.css";
@@ -49,7 +49,7 @@ function Viewer({ c }: { c: Compiled }) {
             <button key={m} className={m === mode ? "on" : ""} onClick={() => setMode(m)}>{m}</button>
           ))}
         </div>
-        <span>{ses.accepted} of {item.budget} commits accepted · {ses.refused} refused</span>
+        <span>{ses.accepted} of {item.budget} commits accepted · {ses.refused} refused{` · ${REFUSED_PER_SITE + 1} tries per step`}</span>
       </div>
       <h2>{item.prompt}</h2>
       {guide && <p><b>{guide.goal}</b>{guide.direction ? ` ${guide.direction}` : ""}</p>}
