@@ -8,6 +8,7 @@ import { enumerateRoutes } from "./enumerate";
 import { g11Presentation } from "./gates";
 import { contextCounts, g12Carriers, itemGuessRate } from "./presentation";
 import { Session } from "./session";
+import type { Ports, Reading, Sorted } from "./bindings";
 import type { BankProblem, Translation } from "./types";
 
 // 27 + 45, two admitted methods: column addition with a carry decision, and add tens then ones.
@@ -42,12 +43,25 @@ const kit: TemplateKit = {
   productCarrier: (template) => (template === "option-drop" ? "option-chip" : "answer-slot"),
 };
 const opts = { prompt: "Add 27 and 45.", base: new Set<string>() };
+// the ports, sorts and reading a `ports` pick needs (note 69 §§4-5): numbers and words, grade 4's (H)
+const one = (s: string): Ports["sigs"][number][number] => [s, null, 1, 1];
+const PORTS: Record<string, Ports> = {
+  "add.ones": { sigs: [[one("number"), one("number")]], extras: null }, "add.tens": { sigs: [[one("number"), one("number")]], extras: null },
+  "add.decide_carry": { sigs: [[one("number")]], extras: null }, "add.tens_carry": { sigs: [[one("number"), one("number"), one("word")]], extras: null },
+  "write.two": { sigs: [[one("number"), one("number")]], extras: null }, "add.whole": { sigs: [[one("number"), one("number")]], extras: null },
+};
+const sortOf = (v: string): Sorted => { const x = JSON.parse(v) as unknown; return typeof x === "number" ? [["number", null]] : typeof x === "string" ? [["word", null]] : []; };
+const H: Reading = { cap: null, repeaters: null, repStar: false, repBounded: true, reach: "sort" };
+const LAWS = { "number-board": { pick: { binds: "ports", order: "ordered", state: "any" }, drop: { on: "board-detent", among: "board" } },
+  "option-drop": { pick: { binds: "ports", order: "ordered", state: "any" }, drop: { on: "option-chip", among: "vocabulary" } },
+  "number-field": { pick: { binds: "ports", order: "ordered", state: "any" }, drop: null } };
+const trF3 = { ...tr, conventions: { ...tr.conventions, laws: LAWS } } as Translation;
+const optsF3 = { ...opts, ports: PORTS, sortOf, reading: H };
 
 describe("compiled items (note 56 §4)", () => {
   it("names a step's own board in the direction where the item draws several boards (TemplateKit.typeName; review 4, C2)", () => {
     const named = { ...kit, typeName: (r: string) => ({ "add.ones": "ones", "add.tens_carry": "tens", "add.tens": "tens first" } as Record<string, string>)[r] };
-    const laws = { "number-board": { pick: { binds: "ports", state: "any" }, drop: { on: "board-detent", among: "board" } }, "option-drop": { pick: { binds: "ports", state: "any" }, drop: { on: "option-chip", among: "vocabulary" } } };
-    const { item } = compileItem(problem, { ...tr, conventions: { ...tr.conventions, laws } } as Translation, named, opts);
+    const { item } = compileItem(problem, trF3, named, optsF3);
     const d = item.script.find((x) => x.move.kind === "add.ones")!.direction;
     expect(d).toMatch(/on the "ones" number board/);
     // a template drawn once in the item is not named
@@ -357,6 +371,67 @@ describe("compiled items (note 56 §4)", () => {
   it("refuses a method that contains another (never an irredundant route)", () => {
     const longer = { method: "detour", steps: [...problem.traces[1].steps, { id: "t4", rule: "add.tens", inputs: ["given:b#0", "given:a#0"], result: 60, reason: "again" }] };
     expect(() => compileItem({ ...problem, traces: [problem.traces[1], longer] }, tr, kit, opts)).toThrow(/irredundant/);
+  });
+
+  describe("acts on every legal binding (theory/69 §4)", () => {
+    const c = compileItem(problem, trF3, kit, optsF3);
+    const at = (ids: string[]) => `@${JSON.stringify(ids)}`;
+    const ones = at(["given:a#1", "given:b#1"]), swapped = at(["given:b#1", "given:a#1"]);
+
+    it("takes the right carriers in another order as an act: wrong, kept with its product in a test, tried at its own site", () => {
+      const sp = c.catalog.spec("add.ones"), s0 = c.item.givens(0);
+      // the trace's own binding, and the swapped one, are both legal groups (rule 1)
+      expect(sp.accepts(s0, { kind: "add.ones", args: [ones, "12"] })).toBe(true);
+      expect(sp.accepts(s0, { kind: "add.ones", args: [swapped, "12"] })).toBe(true);
+      // a word at a number port is not a legal group
+      const t = new Session(c.catalog, c.item, "test", () => 0);
+      t.commit({ kind: "add.ones", args: [ones, "12"] });
+      t.commit({ kind: "add.decide_carry", args: [at([`product:${c.methods[0].steps[0].sig}`]), '"carry"'] });
+      const carry = c.item.display!(t.state).find((x) => x.value === "carry")!.id;
+      expect(c.catalog.spec("add.ones").accepts(t.state, { kind: "add.ones", args: [at(["given:a#1", carry]), "12"] })).toBe(false);
+      // rule 2: the swapped act equals no enabled step, so it is wrong though 5 + 7 is 12; rule 3: it sets its product
+      const w = new Session(c.catalog, c.item, "test", () => 0);
+      const r = w.commit({ kind: "add.ones", args: [swapped, "12"] });
+      expect(r.verdict.ok).toBe(false);
+      expect(r.accepted).toBe(true);
+      expect(c.item.display!(w.state).some((x) => x.id === "wrong:0" && x.value === 12)).toBe(true);
+      // the wrong product can be bound by a later act, and that act is wrong too
+      expect(c.catalog.spec("add.decide_carry").accepts(w.state, { kind: "add.decide_carry", args: [at(["wrong:0"]), '"carry"'] })).toBe(true);
+      expect(c.catalog.spec("add.decide_carry").verdict(w.state, { kind: "add.decide_carry", args: [at(["wrong:0"]), '"carry"'] }).ok).toBe(false);
+      // the site is the type and the binding
+      expect(c.item.site!(s0, { kind: "add.ones", args: [swapped, "12"] })).toBe(`add.ones|${swapped}`);
+    });
+
+    it("refuses a wrong binding in a lesson, counts it at its site, and keeps nothing", () => {
+      const l = new Session(c.catalog, c.item, "lesson", () => 0);
+      const r = l.commit({ kind: "add.ones", args: [swapped, "12"] });
+      expect(r.accepted).toBe(false);
+      expect(l.refusedAt.get(`add.ones|${swapped}`)).toBe(1);
+      expect(l.state.wrong).toEqual([]);
+    });
+
+    it("counts the binding alternatives in m (rule 4): legal groups times responses", () => {
+      const s0 = c.item.givens(0);
+      // four number carriers (the read digits) and the two whole givens are not numbers: 4 x 4 ordered groups
+      const { m, a } = c.catalog.spec("add.ones").counts!(s0, { kind: "add.ones", args: [ones, "12"] });
+      expect(m).toBe(16 * 21); // the board lists 0-20, the result among them
+      expect(a).toBe(1);
+    });
+
+    it("grades an act after a wrong commit on its actual inputs, by the bounds table where it tabulates them", () => {
+      const table = (rule: string, ins: unknown[]) => (rule === "add.ones" && ins.every((x) => typeof x === "number") ? JSON.stringify((ins as number[]).reduce((p, q) => p + q, 0)) : undefined);
+      const g = compileItem(problem, trF3, kit, { ...optsF3, table });
+      const s0 = g.item.givens(0);
+      expect(g.item.gradeAct!(s0, { kind: "add.ones", args: [swapped, "12"] })).toMatchObject({ right: true, unscored: false });
+      expect(g.item.gradeAct!(s0, { kind: "add.ones", args: [swapped, "13"] })).toMatchObject({ right: false, unscored: false });
+      expect(g.item.gradeAct!(s0, { kind: "add.tens", args: [swapped, "12"] })).toMatchObject({ unscored: true, ungraded: true });
+    });
+
+    it("refuses a step whose own inputs are not a legal group under its pick law (§7.18 rule 7(a))", () => {
+      const wordy = { ...PORTS, "add.ones": { sigs: [[one("word"), one("word")]], extras: null } };
+      expect(() => compileItem(problem, trF3, kit, { ...optsF3, ports: wordy })).toThrow(/not a legal ordered group/);
+      expect(() => compileItem(problem, trF3, kit, { ...optsF3, ports: undefined })).toThrow(/no port declaration/);
+    });
   });
 
   it("refuses a step kind it does not compile yet", () => {

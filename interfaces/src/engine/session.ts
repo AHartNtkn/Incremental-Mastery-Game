@@ -197,6 +197,7 @@ export class Session<S> {
     const right = this.afterWrong ? graded?.right : verdict.ok;
     if (this.afterWrong && !graded) throw new Error(`${this.item.id}: a wrong commit is kept, and the item cannot grade ${m.kind} on its actual inputs (theory/79 §2.2)`);
     const unscored = this.afterWrong ? graded!.unscored : false;
+    const ungraded = this.afterWrong && graded!.ungraded ? true : undefined;
     let effects: LogEntry["effects"] = [];
     if (accepted) {
       const r = spec.apply(this.state, m);
@@ -212,7 +213,7 @@ export class Session<S> {
     this.log.push({
       seq: this.log.length, move: m, unit: spec.unit, step: spec.step, frame: this.frame, accepted, verdict, effects,
       onset: this.lastOnset, dragStart: timing.dragStart, release: now, offered, menu, bindings, recognition, holes, guide: guideRec,
-      inputs: graded?.inputs, right, unscored,
+      inputs: graded?.inputs, right, unscored, ...(ungraded ? { ungraded } : {}),
     });
     if (accepted) this.lastOnset = now;
     else {

@@ -4234,3 +4234,33 @@ The alternative was whole listings of searched folders. That is also sound, but 
 **Governs:** procedure/resume.py
 
 **Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-12-01. Compiled items take an act on every legal binding (note 69 §4)
+
+**Who:** Claude (item-compiler builder), from tool review 4's F3; coordinator's go-ahead 2026-12-01
+
+**What.** The item compiler follows note 69 §4 rules 1-4 (tool review 4, F3).
+
+- **Acts on every legal binding (rule 1).** A template whose pick binds `ports` takes an act (step type, binding, response) on every legal group of visible carriers. Where the record's law says `pick.order: "ordered"`, the group is a sequence under the subject's published reading (grade 4's (H): tools/translate.py PORTS_LAW, one of tools/bindings.py LAWS; note 104). Otherwise it is a set of distinct carriers that fits a signature. Ports come from productions.py through construct.port_table; each shown value's sorts from SORTS and REFINE. A value may be in two sorts (Book I's points made with facts). interfaces/src/engine/bindings.ts holds the grammar and the readings. interfaces/scripts/check_bindings.ts reproduces bindings.count and bindings.decodes on every stored context; run_gates reports it as gate B.
+- **The verdict uses the traces (rule 2).** An act is right exactly when it equals an enabled step of a method still alive.
+- **Wrong acts (rule 3).** A wrong act kept in a test sets its product. The product is the carrier `wrong:<k>`, in the chart cell of a step on the same binding, else on its type's product carrier, and later acts may bind it. A lesson refuses the act and counts it at the site its type and binding name. After a wrong commit, an act off a step's own binding is graded by the subject's bounds table (theory/79 §2.2; grade 4's bounds.json). Outside the bounds it is unscored. Where the table does not tabulate the act (a typed input, a field type), it is unscored and logged `ungraded`, as the decision of 2026-11-26 leaves typed inputs to code or a declared field-language bound.
+- **Counts (rule 4).** m is the legal groups times the responses, and a the accepted (binding, response) pairs. The groups are counted by sort where each carrier is in one sort, else enumerated.
+- **Refusals at compile.** The compiler refuses a ports type with no ports, sorts or reading (note 69 §5). It refuses a trace step whose own inputs are not a legal group, since no pick decodes to them (§7.18 rule 7(a)).
+- **What compile_items writes.** It puts each item's ports, the sorts of every value it can show, the reading and the bounds table into items.json. `cap.refused_in_lesson` counts every legal group as a site: exactly where sorts are disjoint, and bounded otherwise. script[].key names the compiled step; the move names the binding.
+- **The renderer.** It commits the act of the target's step type on the picked group. A field template shared by two or more ports types of an item is drawn once per type, captioned with the kit's words. A shared field would name no step type, so its act would not decode to one step (§7.18 rule 7(a)). compile_items refuses an item that needs such a caption the kit does not give.
+- **The search is unchanged.** The route search, G10, G12 and G14's guess rate still walk the listed acts: each enabled step's binding with its listed responses. report.md says so. Rule 5 stays open (research candidate 12). Where a wrong binding is tried is research candidate 13.
+
+**Why.** Tool review 4 measured F3 in play. Under grade 4's ordered pick, the right carriers picked in another order were neither committed nor counted, which is the guard §7.18 rule 7(c) forbids. Grade 4's record counts those bindings in m. Note 69 §4 is adopted, and note 104 publishes (H).
+
+Measured on 2026-12-01:
+
+- **Grade 4's bank.** The legal groups at one context reach 10^116, so the acts are judged by a predicate (accepts), not listed.
+- **Grade 4 compile.** Under a copy of the record with the ordered law, every grade 4 bank problem compiles except where the kit gives no caption. 41 field step types need captions: 25 on number-field, 5 on equation-field, 12 on relation-field. 91 of 296 bank items have two field types that share a template and a sort word.
+- **Reproduction.** check_bindings agrees with tools/bindings.py on 5,329 contexts' counts and 15,152 groups' decodings.
+- **Book I.** 147 of 158 Book I families compile, with no timeout. Book I's record states no order. Four families whose steps bind one point twice are refused under the set law: anchor.rec.on_line, csc1873aug_6, csc1874jan_6 and its oblong variant. Its renderer draws an ordered strip, so this is a finding for Book I's translate stage.
+
+The listed acts stay the search's space. Rule 5 needs the productions run on other bindings, and too many bindings to list.
+
+**Governs:** interfaces/src/engine/compile.ts, bindings.ts, session.ts, types.ts; interfaces/scripts/compile_items.ts, index_source.ts, run_gates.ts, check_bindings.ts; interfaces/src/render/ItemView.tsx; content/grade4/procedure/pipeline.json (interfaces and gates inputs)
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/src/engine/chart.test.ts`, `interfaces/src/engine/bindings.ts`, `interfaces/src/engine/bindings.test.ts`, `interfaces/src/engine/session.ts`, `interfaces/src/engine/types.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/scripts/index_source.ts`, `interfaces/scripts/run_gates.ts`, `interfaces/scripts/check_bindings.ts`, `content/grade4/procedure/pipeline.json`

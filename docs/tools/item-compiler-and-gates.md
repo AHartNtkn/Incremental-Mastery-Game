@@ -115,6 +115,9 @@ family's carriers and run on one catalog":
   port sorts per production, a production evaluator, and the pick and drop
   laws as data (§5). Until then report.md states that G10, G12 and G14 ran
   on the trace-restricted move space.
+  *Built 2026-12-01 after review 4 (decision "Compiled items take an act on
+  every legal binding (note 69 §4)"): see §4 "Acts on every legal
+  binding". Rule 5 (the search over the offered space) stays open.*
 - F5 (not yet run through the pipeline) is still open.
 
 ## 2. Governing text
@@ -155,6 +158,46 @@ to fix (the record, the kit, a trace).
   `routes.json`: only items whose route search is exhausted and passes G10
   are marked certified.
 
+**Acts on every legal binding (theory/69 §4, built 2026-12-01).**
+
+- A template whose pick binds `ports` takes an act (step type, binding,
+  response) on every legal group of visible carriers: an ordered group
+  under the subject's published reading where the record's law says
+  `pick.order: "ordered"` (grade 4's (H): `tools/translate.py` PORTS_LAW,
+  `tools/bindings.py` LAWS), a set of distinct carriers otherwise. The
+  legality and the counts are `src/engine/bindings.ts`, which writes
+  again `construct.fits`' grammar and `bindings.py`'s readings;
+  `scripts/check_bindings.ts` reproduces `bindings.count` and
+  `bindings.decodes` on every stored context, and run_gates reports it as
+  gate B (grade 4: 5,329 contexts and 15,152 groups agree).
+- The verdict uses the traces (rule 2). A wrong act kept in a test sets
+  its product, carrier `wrong:<k>`, in the chart cell of a step on the
+  same binding, else on its type's product carrier (rule 3). A lesson
+  refuses it and counts it at the site its type and binding name.
+- `counts`: m is the legal groups times the responses, a the accepted
+  (binding, response) pairs (rule 4). The groups are counted by sort where
+  each carrier is in one sort, else enumerated (Book I's points with
+  facts are in two).
+- After a wrong commit in a test, an act off a step's own binding is
+  graded by the subject's bounds table (`bounds.json`); outside its bounds
+  it is unscored, and where the table does not tabulate it (a typed input,
+  a field type) it is unscored and logged `ungraded`.
+- `compile_items.ts` writes each item's ports, the sorts of every value it
+  can show, the reading and the bounds table into `items.json`, and
+  `refused_in_lesson` counts every legal group as a site. It refuses a
+  trace step whose own inputs are not a legal group (§7.18 rule 7(a)), a
+  ports type without ports, sorts or reading (note 69 §5), and an item
+  whose step types share a field template without the kit's words for
+  each.
+- The renderer commits the act of the target's step type on the picked
+  group. A field shared by two or more ports types of an item is drawn
+  once per type, captioned, so the act names its type (§7.18 rule 7(a)).
+- Not done: the route search, G10, G12 and G14's guess rate walk the
+  listed acts only (each enabled step's binding with its listed
+  responses); report.md says so (research candidate 12). A typed wrong
+  value the compiler was not given a sort for is bound at no port. Where
+  a wrong binding is tried is research candidate 13.
+
 **Inputs that stay chosen.** The kit (`interfaces/src/kits/<subject>/`) is
 the subject's code: each published template's language at a step, and
 its rendering (resolution of problem 38 §3). The prompt is the family's
@@ -184,7 +227,8 @@ declared `requested` result, verbatim (§7.18 rules 1, 10).
   or guided walk the third refusal at one commit site ends the item
   (theory/68 §5, decision "A lesson item allows three tries at each commit
   site"), published in `items.json`'s `cap` as `refused_per_site` and
-  `refused_in_lesson` = 2s + 1.
+  `refused_in_lesson` = 2s + 1, s every step a drop target names and every
+  legal group of a ports type on the item's largest display.
 
 ## 5. Build and wire
 

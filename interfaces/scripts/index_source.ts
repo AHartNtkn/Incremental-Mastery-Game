@@ -7,24 +7,42 @@ export function indexSource(subject: string): string {
 import { compileItem, mergeCatalogs, posedFamily, type CState } from "../engine/compile";
 import type { Instrument } from "../render/ItemView";
 import type { Catalog } from "../engine/session";
+import type { Ports, Reading, Sorted } from "../engine/bindings";
 import type { Item, Role } from "../engine/types";
 import { KIT } from "../kits/${subject}/index";
 import data from "./items.json";
 import instances from "./instances.json";
 
 type Fam = NonNullable<Parameters<typeof compileItem>[1]["families"]>[string];
+type Bounds = { pool: unknown[]; productions: Record<string, [unknown[], unknown][]> };
 type Rec = { problem: Parameters<typeof compileItem>[0]; prompt: string; base: string[]; roles: Record<string, Role>; types: Parameters<typeof compileItem>[1]["types"]; layout_id: string; carriers: string[];
-  chart?: Fam["chart"]; rows?: Fam["rows"]; tray?: Fam["tray"]; places?: Record<string, [number, string, number]>[]; written?: string[][] };
+  chart?: Fam["chart"]; rows?: Fam["rows"]; tray?: Fam["tray"]; places?: Record<string, [number, string, number]>[]; written?: string[][];
+  ports: Record<string, Ports>; sorts: Record<string, Sorted>; bounds?: Bounds };
 export const ITEMS: Record<string, Item<CState>> = {};
 /** Each item's own compiled catalog (the gates stage runs these and the merged one). */
 export const CATALOGS: Record<string, Catalog<CState>> = {};
-type Inst = { problem: Rec["problem"]; base: string[]; roles: Rec["roles"]; types: Rec["types"]; places?: Rec["places"]; written?: Rec["written"] };
+type Inst = { problem: Rec["problem"]; base: string[]; roles: Rec["roles"]; types: Rec["types"]; places?: Rec["places"]; written?: Rec["written"]; ports: Rec["ports"]; sorts: Rec["sorts"] };
+const INSTR = data.instrument as unknown as Instrument & { reading?: Reading };
+// a production's run on actual inputs from the item's bounds table (theory/79 §2.2): the result within
+// the bounds, "out" for a tuple over the pool the table does not list, undefined where it cannot say
+const tableOf = (b?: Bounds) => {
+  if (!b) return undefined;
+  const pool = new Set(b.pool.map((x) => JSON.stringify(x)));
+  const rows = new Map(Object.entries(b.productions).map(([r, xs]) => [r, new Map(xs.map(([i, v]) => [JSON.stringify(i), JSON.stringify(v)]))]));
+  return (rule: string, inputs: unknown[]) => {
+    const t = rows.get(rule);
+    if (!t || !inputs.every((x) => pool.has(JSON.stringify(x)))) return undefined;
+    return t.get(JSON.stringify(inputs)) ?? "out";
+  };
+};
 const INSTANCES = instances as unknown as Record<string, { seeds: Inst[]; thetas: { theta: Record<string, string | number>; instance?: Inst }[] }>;
-const build = (r: Rec, problem: Rec["problem"], places?: Rec["places"], written?: Rec["written"], own?: Pick<Inst, "base" | "roles" | "types">) => {
-  const tr = { types: own?.types ?? r.types, conventions: { carriers: r.carriers }, families: { [r.problem.family]: { layout_id: r.layout_id, chart: r.chart, rows: r.rows, tray: r.tray } } };
+const build = (r: Rec, problem: Rec["problem"], places?: Rec["places"], written?: Rec["written"], own?: Pick<Inst, "base" | "roles" | "types" | "ports" | "sorts">) => {
+  const tr = { types: own?.types ?? r.types, conventions: { carriers: r.carriers, laws: INSTR.laws }, families: { [r.problem.family]: { layout_id: r.layout_id, chart: r.chart, rows: r.rows, tray: r.tray } } };
   const place = places ? (at: { trace: number; id: string }) => places[at.trace]?.[at.id] : undefined;
   const writtenIn = written ? (at: { trace: number; id: string }) => written[at.trace]?.includes(at.id) ?? false : undefined;
-  return compileItem(problem, tr, KIT, { prompt: r.prompt, base: new Set(own?.base ?? r.base), roles: own?.roles ?? r.roles, place, writtenIn });
+  const sorts = own?.sorts ?? r.sorts;
+  return compileItem(problem, tr, KIT, { prompt: r.prompt, base: new Set(own?.base ?? r.base), roles: own?.roles ?? r.roles, place, writtenIn,
+    ports: own?.ports ?? r.ports, sortOf: (v: string) => (v in sorts ? sorts[v] : undefined), reading: INSTR.reading, table: own ? undefined : tableOf(r.bounds) });
 };
 // a family's stored instance, compiled when first posed and run against the one CATALOG like any item
 const POSED: Record<string, Item<CState>> = {};
@@ -43,6 +61,6 @@ for (const [id, r] of Object.entries(data.items as unknown as Record<string, Rec
 /** The one catalog the game runs every item against (game/src/content/load.ts reads CATALOG). */
 export const CATALOG: Catalog<CState> = mergeCatalogs(CATALOGS);
 /** What the renderer draws each template with (src/render/ItemView.tsx): the record's laws, boards, fields and place labels. */
-export const INSTRUMENT = data.instrument as unknown as Instrument;
+export const INSTRUMENT = INSTR as Instrument;
 `;
 }

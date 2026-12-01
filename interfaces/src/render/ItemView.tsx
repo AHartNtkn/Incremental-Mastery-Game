@@ -4,13 +4,18 @@
 //   - the item's display (Item.display): every visible carrier, with its published carrier template;
 //   - the record's pick and drop laws (translation.json conventions.laws, copied into items.json by
 //     the interfaces stage): what a commit picks and where it drops, per template (note 69 §5);
-//   - the session's offers, which say only which (step, response) pairs the item can take.
+//   - the session's acts: what the item takes (accepts) and, for a law that binds one carrier, the
+//     offers that say which places a step can fill now.
 // A drag picks carriers (a selected group, for a law that binds ports; one card for a law that binds
 // one) and drops them on a target the law names: an option chip, a detent of the number board, an
 // empty product place. A field template has no drop: the pick binds its ports, and the response is
-// typed. The commit is the offer whose step's operands are exactly the picked carriers, with the
-// response the target gives. The renderer never colours or filters targets by correctness, and it
-// shows a product only once committed (§7.18 rule 7(c)).
+// typed. For a law that binds ports, the commit is the act of the target's step type on the picked
+// group with the target's response, whatever the group (theory/69 §4 rule 1): the item takes every
+// legal group, right or wrong, and the verdict is its own. Each such target names one step type: a
+// type's own row of chips, its own board, and its own field where two or more step types of the item
+// share a field template (each captioned with the type's words, instrument.names). For a law that binds
+// one carrier, the commit is the offer whose drop target is the place a step fills. The renderer never
+// colours or filters targets by correctness, and it shows a product only once committed (§7.18 rule 7(c)).
 //
 // Where the record has a law that drops among the operands (Book I's cite, TRANSLATE.md §1 "Selecting
 // an operand group"), or a law whose pick is ordered (pick.order "ordered": grade 4's `ports` law, note
@@ -25,6 +30,7 @@
 // points, a ray from its first point through its second to the frame's edge, a circle by centre and
 // a point on it. A carrier shows the subject's words for its value where the kit gives them (face).
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent, type ReactElement } from "react";
+import { bindingKey } from "../engine/bindings";
 import type { Session } from "../engine/session";
 import { givenRows, type Carrier, type ChartCell, type ChartLayout, type Move } from "../engine/types";
 
@@ -157,9 +163,17 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
   }, [item, cat]);
   const operands = (m: Move) => cat.spec(m.kind).operands?.(s, m) ?? [];
 
-  /** The move a pick and a response make with a template, if the item has that step. */
+  /** The move a pick and a response make with a template, if the item takes it. */
   function act(template: string, pick: string[], response: string, place?: string, kind?: string): Move | undefined {
     const law = lawOf(template);
+    if (law?.pick.binds === "ports" && place === undefined) {
+      // the act of the target's step type on the picked group (theory/69 §4 rule 1)
+      if (disabled || session.submitted || session.closed || !pick.length) return undefined;
+      const kinds = kind !== undefined ? [kind] : cat.visible(item.palette).filter((sp) => sp.template === template).map((sp) => sp.kind);
+      if (kinds.length !== 1) return undefined; // a target that names no one step type is drawn per type (fieldKinds)
+      const m: Move = { kind: kinds[0], args: [bindingKey(pick, law.pick.order === "ordered"), response] };
+      return cat.spec(m.kind).accepts(s, m) ? m : undefined;
+    }
     const same = (byTemplate.get(template) ?? []).filter((o) => (kind === undefined || o.kind === kind) && (place !== undefined ? String(o.args[0]) === place : law?.pick.binds === "one" && law.drop?.among !== "operands" ? true : (ordered ? sameSeq : sameSet)(operands(o), pick)));
     const exact = same.find((o) => o.args[1] === response);
     if (exact) return exact;
@@ -309,17 +323,26 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     if (!law.drop) {
       const parse = instrument.fields?.[t]?.parse ?? "string";
       const boxes = boxesOf(parse);
-      const val = (k: number) => typed[`${t}#${k}`] ?? "";
-      const go = () => tryCommit(act(t, picked, fieldResponse(parse, boxes.map((_, k) => val(k)))), picked.length ? "Nothing happened: no step takes those cards with that." : "Pick the cards first.");
-      return (
-        <div key={t} className={`field f-${t}`} data-template={t}>
-          {boxes.map((b, k) => b.keys
-            ? <span key={k} className="seg">{b.keys.map((w) => <button key={w} type="button" className={val(k) === w ? "on" : ""} onClick={() => setTyped({ ...typed, [`${t}#${k}`]: w })} disabled={disabled}>{w}</button>)}</span>
-            : <input key={k} aria-label={`${t} ${b.label}`} placeholder={b.cell ? "" : b.label} className={b.cell ? "cell" : ""} inputMode={b.numeric ? "numeric" : "text"} maxLength={b.cell ? 1 : undefined}
-                value={val(k)} onChange={(e) => setTyped({ ...typed, [`${t}#${k}`]: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") go(); }} disabled={disabled} />)}
-          <button type="button" onClick={go} disabled={disabled}>Enter</button>
-        </div>
-      );
+      // one field per step type where the item's step types share the template, so the act names its
+      // type (theory/69 §4; §7.18 rule 7(a)); one field otherwise
+      const kinds = cat.visible(item.palette).filter((sp) => sp.template === t).map((sp) => sp.kind).sort();
+      const per = law.pick.binds === "ports" && kinds.length > 1 ? kinds : [undefined];
+      return per.map((k) => {
+        const at = k === undefined ? t : `${t}:${k}`;
+        const val = (i: number) => typed[`${at}#${i}`] ?? "";
+        const go = () => tryCommit(act(t, picked, fieldResponse(parse, boxes.map((_, i) => val(i))), undefined, k), picked.length ? "Nothing happened: no step takes those cards with that." : "Pick the cards first.");
+        const name = k === undefined ? undefined : instrument.names?.[k];
+        return (
+          <div key={at} className={`field f-${t}`} data-template={t} data-kind={k} role="group" aria-label={name}>
+            {name && <div className="caption">{name}</div>}
+            {boxes.map((b, i) => b.keys
+              ? <span key={i} className="seg">{b.keys.map((w) => <button key={w} type="button" className={val(i) === w ? "on" : ""} onClick={() => setTyped({ ...typed, [`${at}#${i}`]: w })} disabled={disabled}>{w}</button>)}</span>
+              : <input key={i} aria-label={`${name ?? t} ${b.label}`} placeholder={b.cell ? "" : b.label} className={b.cell ? "cell" : ""} inputMode={b.numeric ? "numeric" : "text"} maxLength={b.cell ? 1 : undefined}
+                  value={val(i)} onChange={(e) => setTyped({ ...typed, [`${at}#${i}`]: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") go(); }} disabled={disabled} />)}
+            <button type="button" onClick={go} disabled={disabled}>Enter</button>
+          </div>
+        );
+      });
     }
     if (law.drop.among === "board") {
       // one board per step type, its detents the type's results at hundred-chart places (note 78 rule 5):

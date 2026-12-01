@@ -34,6 +34,7 @@ import { compileItem, REFUSED_PER_SITE, type TemplateKit } from "../src/engine/c
 import { KEPT_AT_COMMIT, UNDO_CAP } from "../src/engine/session";
 import { sentences } from "../src/engine/gates";
 import { indexSource } from "./index_source";
+import type { Ports, Reading, Sorted } from "../src/engine/bindings";
 import type { BankProblem, Role, Translation } from "../src/engine/types";
 
 const ROOT = resolve(new URL("..", import.meta.url).pathname, "..");
@@ -71,6 +72,56 @@ const sig: { base: string[]; roles: Record<string, Role> } = JSON.parse(execFile
   "print(json.dumps({'base': sorted(C.base_of(P)), 'roles': {k: p.get('role') for k, p in sorted(P.items()) if p.get('role')}}))",
   join(ROOT, "procedure"), PROC], { encoding: "utf8" }));
 const base = sig.base;
+// the acts on every legal binding (theory/69 §4 rule 1) need each step type's ports (productions.py
+// `ports` through construct.port_table, note 69 §5), the sorts each shown value is in with their
+// refinements (productions.py SORTS and REFINE; a value may be in two, as a Book I point made with facts
+// is), and, for an ordered pick, the reading the subject publishes (note 104: grade 4's
+// tools/translate.py PORTS_LAW, one of tools/bindings.py's LAWS)
+const PY = (code: string, input?: unknown) => JSON.parse(execFileSync("python3", ["-c", code, join(ROOT, "procedure"), PROC], { encoding: "utf8", maxBuffer: 1 << 28, ...(input !== undefined ? { input: JSON.stringify(input) } : {}) }));
+const PORTS: Record<string, Ports> = Object.fromEntries(Object.entries(PY(
+  "import json,sys; sys.path.insert(0, sys.argv[1]); import construct as C; P = C.signature(sys.argv[2]); t = C.port_table(P, require_all=False); " +
+  "print(json.dumps({k: {'sigs': [[list(C.parse_token(x)) for x in sig] for sig in v['ports']], 'extras': v.get('extras')} for k, v in t['productions'].items()}, default=lambda x: sorted(x)))",
+) as Record<string, Ports>));
+const sorts = new Map<string, Sorted>();
+const sortAll = (vals: Iterable<string>) => {
+  const need = [...new Set(vals)].filter((v) => !sorts.has(v));
+  if (!need.length) return;
+  const got = PY("import json,sys; sys.path.insert(0, sys.argv[1]); import construct as C; P = C.signature(sys.argv[2]); S = P.SORTS; R = getattr(P, 'REFINE', None) or {}\n" +
+    "def one(v):\n  return [[k, R[k](v) if k in R else None] for k, f in S.items() if f(v)]\n" +
+    "print(json.dumps([one(json.loads(v)) for v in json.load(sys.stdin)]))", need) as Sorted[];
+  need.forEach((v, i) => sorts.set(v, got[i]));
+};
+// every value a problem's carriers can hold before any act: its givens, their parts and characters (a
+// read component of a number is its digit), and every result of its traces with theirs
+const universe = (q: { givens: Record<string, unknown>; traces: BankProblem["traces"] }): string[] => {
+  const out = new Set<string>();
+  const rec = (v: unknown) => {
+    out.add(JSON.stringify(v));
+    if (Array.isArray(v)) v.forEach(rec);
+    else if (typeof v === "number" || typeof v === "string") for (const ch of String(v)) out.add(JSON.stringify(ch));
+  };
+  Object.values(q.givens).forEach(rec);
+  for (const t of q.traces) for (const st of t.steps) rec(st.result);
+  return [...out];
+};
+const orderedLaw = Object.values(tr.conventions?.laws ?? {}).some((l) => l.pick.order === "ordered");
+if (orderedLaw && !existsSync(join(PROC, "tools", "bindings.py"))) refuse("a pick law is ordered, but the subject publishes no reading (procedure/tools/bindings.py LAWS and translate.py PORTS_LAW; note 104)");
+const READING: Reading | undefined = orderedLaw ? (([cap, repeaters, [repStar, repBounded], reach]) => ({ cap, repeaters, repStar, repBounded, reach }))(PY(
+  "import json,sys; sys.path.insert(0, sys.argv[2] + '/tools'); import translate, bindings; print(json.dumps(bindings.LAWS[translate.PORTS_LAW]))") as [number | null, number | null, [boolean, boolean], "sort" | "all"]) : undefined;
+// the subject's bounds table (theory/79 §2.2: grade 4's bounds.json, written by its record stage): per
+// item, the drag-carried values it can show and each tabulated production's run on them
+type Bounds = { pool: unknown[]; productions: Record<string, [unknown[], unknown][]>; not_tabulated?: string[] };
+const BOUNDS: Record<string, Bounds> = existsSync(join(PROC, "bounds.json")) ? JSON.parse(readFileSync(join(PROC, "bounds.json"), "utf8")) : {};
+const portOpts = (q: { givens: Record<string, unknown>; traces: BankProblem["traces"] }) => {
+  sortAll(universe(q));
+  return { ports: PORTS, sortOf: (v: string) => sorts.get(v), reading: READING };
+};
+// what an item's record carries for the module to compile it again at load: the ports of its step types,
+// the sorts of every value it can show
+const portRecord = (rules: string[], values: string[]) => {
+  sortAll(values);
+  return { ports: Object.fromEntries(rules.filter((r) => PORTS[r]).map((r) => [r, PORTS[r]])), sorts: Object.fromEntries(values.map((v) => [v, sorts.get(v) ?? []])) };
+};
 const kit: TemplateKit = (await import(pathToFileURL(KIT).href)).KIT;
 if (!kit?.responses || !kit.givenCarrier || !kit.productCarrier) refuse(`${KIT.slice(ROOT.length + 1)} exports no KIT with responses(), givenCarrier() and productCarrier() (§7.18 rules 7-10)`);
 
@@ -114,7 +165,7 @@ const refusals: string[] = [];
 const items: Record<string, unknown> = {};
 // per family: its stored instances, each compiled once here (a refusal is a finding about the instance's
 // stored trace or the record, as for a bank problem) and stored for the module to pose at load
-type InstRec = { problem: BankProblem; base: string[]; roles: Record<string, Role>; types: Record<string, unknown>; places?: Record<string, [number, string, number]>[]; written?: string[][] };
+type InstRec = { problem: BankProblem; base: string[]; roles: Record<string, Role>; types: Record<string, unknown>; places?: Record<string, [number, string, number]>[]; written?: string[][]; ports: Record<string, Ports>; sorts: Record<string, Sorted> };
 const instances: Record<string, { seeds: InstRec[]; thetas: { theta: Record<string, string | number>; instance?: InstRec }[]; budget_max: number }> = {};
 const compileInstances = (q: BankProblem, prompt: string): number | undefined => {
   const f = q.family;
@@ -127,13 +178,13 @@ const compileInstances = (q: BankProblem, prompt: string): number | undefined =>
     const place = places[id] ? (at: { trace: number; id: string }) => places[id][at.trace]?.[at.id] : undefined;
     const writtenIn = written[id] ? (at: { trace: number; id: string }) => written[id][at.trace]?.includes(at.id) ?? false : undefined;
     let c;
-    try { c = compileItem(problem, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place, writtenIn }); }
+    try { c = compileItem(problem, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place, writtenIn, ...portOpts(problem) }); }
     catch (e) { refusals.push(`instance ${id} of ${q.id}: ${(e as Error).message}`); return undefined; }
     max = Math.max(max, c.item.budget);
     // what the module needs to compile it again at load: the rows of the record its steps use
     const rules = [...new Set(c.methods.flatMap((m) => m.steps.map((s) => s.rule)))].sort();
     return { problem, base: base.filter((b) => rules.includes(b)), roles: Object.fromEntries(rules.filter((r) => sig.roles[r]).map((r) => [r, sig.roles[r]])),
-      types: Object.fromEntries(rules.map((r) => [r, tr.types[r]])), ...(places[id] ? { places: places[id], written: written[id] } : {}) };
+      types: Object.fromEntries(rules.map((r) => [r, tr.types[r]])), ...(places[id] ? { places: places[id], written: written[id] } : {}), ...portRecord(rules, c.values) };
   };
   const seeds = inst.seeds.map((x) => one(seedId(f, x.seed), x.givens, x.traces)).filter((x): x is InstRec => !!x);
   const thetas = inst.thetas.map((x, i) => ({ theta: x.theta, ...("traces" in x ? { instance: one(thetaId(f, i), x.givens, x.traces) } : {}) }));
@@ -155,7 +206,7 @@ for (const q of bank) {
   let c;
   const place = places[q.id] ? (at: { trace: number; id: string }) => places[q.id][at.trace]?.[at.id] : undefined;
   const writtenIn = written[q.id] ? (at: { trace: number; id: string }) => written[q.id][at.trace]?.includes(at.id) ?? false : undefined;
-  try { c = compileItem(q, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place, writtenIn }); } catch (e) { refusals.push((e as Error).message); continue; }
+  try { c = compileItem(q, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place, writtenIn, ...portOpts(q) }); } catch (e) { refusals.push((e as Error).message); continue; }
   const instanceMax = compileInstances(q, prompt);
   const rules = [...new Set(c.methods.flatMap((m) => m.steps.map((s) => s.rule)))].sort();
   const lang = (sp: string, rule: string) => {
@@ -187,8 +238,9 @@ for (const q of bank) {
     // where bounded (UNDO_CAP, rule 7: the guide's 0); in a lesson or guided walk the third refusal at one commit site ends the item
     // (theory/68 §5), so at most 2s + 1 commits are refused, s the commit sites of the longest route
     // every commit site the item can offer, over all its methods: a lesson can refuse at a site of one
-    // method while it keeps commits of another (session review 1), so the bound counts them all
-    cap: { kept: c.item.budget, kept_at_commit: Object.fromEntries(Object.entries(KEPT_AT_COMMIT).filter(([, v]) => v)), done_after_act: true, undo: Object.fromEntries(Object.entries(UNDO_CAP).filter(([, n]) => Number.isFinite(n))), refused_per_site: REFUSED_PER_SITE, refused_in_lesson: REFUSED_PER_SITE * new Set(c.methods.flatMap((m) => m.steps.map((st) => st.key))).size + 1 },
+    // method while it keeps commits of another (session review 1), so the bound counts them all; a ports
+    // act's site is its type and binding (theory/69 §4 rule 3), so every legal group is a site (c.sites)
+    cap: { kept: c.item.budget, kept_at_commit: Object.fromEntries(Object.entries(KEPT_AT_COMMIT).filter(([, v]) => v)), done_after_act: true, undo: Object.fromEntries(Object.entries(UNDO_CAP).filter(([, n]) => Number.isFinite(n))), refused_per_site: REFUSED_PER_SITE, refused_in_lesson: REFUSED_PER_SITE * c.sites + 1 },
     // the text a refused commit shows: in a lesson only (a test keeps the commit and shows nothing)
     feedback: { lesson: "not the step's result", test: null },
     methods: c.methods.map((m) => ({
@@ -200,8 +252,12 @@ for (const q of bank) {
           options: s.options?.length ?? null, mode: t.mode, template: t.template, responses: size, accepted: a, reason: s.reason };
       }),
     })),
-    // each directed step's key (the move's args[0], its commit site), so the guided walk is priced per step
-    script: c.item.script.map((x) => ({ key: String(x.move.args[0]), goal: x.goal, direction: x.direction })),
+    // each directed step's key (its compiled step, the guided walk's commit site), so the walk is priced per step
+    script: c.item.script.map((x) => ({ key: x.step ?? String(x.move.args[0]), goal: x.goal, direction: x.direction })),
+    // the ports of its step types and the sorts of the values it can show (theory/69 §4 rule 1), and its
+    // bounds table where the subject writes one (theory/79 §2.2)
+    ...portRecord(rules, c.values),
+    ...(BOUNDS[q.id] ? { bounds: BOUNDS[q.id] } : {}),
   };
 }
 // the instrument the renderer draws (src/render/ItemView.tsx): each used template's pick and drop law,
@@ -239,15 +295,16 @@ const names: Record<string, string> = {};
 for (const [id, it] of Object.entries(items) as [string, { types: Record<string, { template: string }> }][]) {
   const byT = new Map<string, string[]>();
   for (const [r, t] of Object.entries(it.types)) {
-    const among = (conv.laws?.[t.template] as { drop?: { among?: string } } | undefined)?.drop?.among;
-    if (among === "board" || among === "vocabulary") byT.set(t.template, [...(byT.get(t.template) ?? []), r]);
+    const law = conv.laws?.[t.template] as { pick?: { binds?: string }; drop?: { among?: string } | null } | undefined, among = law?.drop?.among;
+    // a field whose pick binds ports is drawn per step type where two or more share it (theory/69 §4)
+    if (among === "board" || among === "vocabulary" || (law?.drop === null && law.pick?.binds === "ports")) byT.set(t.template, [...(byT.get(t.template) ?? []), r]);
   }
   for (const [t, rs] of byT) if (rs.length > 1) for (const r of rs) {
     const n = kit.typeName?.(r);
     if (n) names[r] = n; else refusals.push(`${id}: draws ${rs.length} step types on ${t} together, and the kit gives no words for ${r} (TemplateKit.typeName; tool review 4, C2)`);
   }
 }
-const instrument = { laws: Object.fromEntries(used.map((t) => [t, conv.laws?.[t]])), boards, fields, ...(placeLabels ? { places: placeLabels } : {}), ...(Object.keys(names).length ? { names } : {}) };
+const instrument = { laws: Object.fromEntries(used.map((t) => [t, conv.laws?.[t]])), boards, fields, ...(placeLabels ? { places: placeLabels } : {}), ...(Object.keys(names).length ? { names } : {}), ...(READING ? { reading: READING } : {}) };
 
 if (refusals.length) {
   console.error(`compile_items ${subject}: ${refusals.length} of ${bank.length} problems do not compile; nothing written. Fix the inputs (note 56 §6):`);

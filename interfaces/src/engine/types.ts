@@ -87,7 +87,7 @@ export interface MoveSpec<S> {
 export type Translation = {
   conventions?: { carriers?: string[]; bounds?: { epsilon?: number; N?: number; item_g?: number };
     /** Each template's pick and drop law (theory/69 §5): what a commit picks and where it drops. */
-    laws?: Record<string, { pick: { binds: string; state: string }; drop: null | { on: string; among: string } }>;
+    laws?: Record<string, { pick: { binds: string; order?: string; state: string }; drop: null | { on: string; among: string } }>;
     /** Each field template's declared parse: how a typed entry is read into the result. */
     field_templates?: Record<string, { parse?: string }> };
   types: Record<string, { mode: "drag" | "entry"; template: string; min_evidence?: number }>;
@@ -140,6 +140,9 @@ export interface SkillModule<S> {
 
 export type ScriptStep = {
   move: Move;
+  /** The compiled trace step this directs (CompiledStep.key), where the move names a binding rather
+   *  than the step (theory/69 §4). */
+  step?: string;
   /** Instructional steps are directed move by move; others only name the goal. */
   instructional: boolean;
   /** Overrides of the module's annotation template for this item. */
@@ -206,7 +209,7 @@ export interface Item<S> {
    *  values the act's operands hold, `right` is whether the response is its production's `run` on
    *  them, and `unscored` is set when they are outside the production's bounds. The session uses it
    *  for every act after a wrong commit kept in a test. */
-  gradeAct?(s: S, m: Move): { inputs: unknown[]; right: boolean; unscored: boolean };
+  gradeAct?(s: S, m: Move): { inputs: unknown[]; right: boolean; unscored: boolean; ungraded?: boolean };
   /** A key such that two states with equal keys have the same offers, effects and grade from here on
    *  (the play tree below them is the same). Lets the guess rate of §7.18 rule 11 be counted exactly
    *  over a play tree too large to walk. */
@@ -264,6 +267,11 @@ export type LogEntry = {
   /** After a wrong commit kept in a test, the act's inputs are outside its production's bounds: it
    *  carries no evidence for its unit, and blame skips it (theory/79 §2.2). */
   unscored?: boolean;
+  /** The item cannot run the act's production on its actual inputs (a typed input, or a production the
+   *  subject's bounds table does not tabulate; decision 2026-11-26 "Column digits are committed at their
+   *  chart cell": "typed inputs need in_bounds and run as code or a declared field-language bound"). The
+   *  act is then unscored too, and this says why. */
+  ungraded?: boolean;
 };
 
 export type Frame = {
