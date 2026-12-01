@@ -1,0 +1,113 @@
+{
+ "schema": "mastery-town/1",
+ "subject": "*",
+ "about": "The town's default art and arrangement (schema in game/src/content/schema.ts TownFile): whatever a subject's game/content/<subject>/town.json leaves out comes from here. A chosen input, placeholder art: edit it by hand. Sprites are SVG fragments (or image URLs) drawn with their origin at the anchor; colours read the theme's CSS custom properties (game/src/style.css) and a plot's paint (--hue for these houses).",
+ "art": {
+  "ground": {
+   "tile": [
+    64,
+    64
+   ],
+   "svg": "<rect width='64' height='64' style='fill:var(--grass)'/>"
+  },
+  "foundation": {
+   "svg": "<ellipse cy='20' rx='36' ry='9' style='fill:var(--shadow)'/>"
+  },
+  "house-0": {
+   "svg": "<rect x='-22' y='-10' width='44' height='30' rx='2' style='fill:hsl(var(--hue) 42% 74%)'/><path d='M-27 -8 L0 -30 L27 -8 Z' style='fill:hsl(var(--hue) 38% 42%)'/><rect x='-5' y='6' width='10' height='14' style='fill:hsl(var(--hue) 38% 42%)'/>"
+  },
+  "house-1": {
+   "svg": "<rect x='-16' y='-26' width='32' height='46' rx='2' style='fill:hsl(var(--hue) 42% 74%)'/><path d='M-20 -24 L0 -40 L20 -24 Z' style='fill:hsl(var(--hue) 38% 42%)'/><rect x='-5' y='6' width='10' height='14' style='fill:hsl(var(--hue) 38% 42%)'/>"
+  },
+  "house-2": {
+   "svg": "<rect x='-26' y='-4' width='52' height='24' rx='2' style='fill:hsl(var(--hue) 42% 74%)'/><path d='M-26 -4 Q0 -34 26 -4 Z' style='fill:hsl(var(--hue) 38% 42%)'/><rect x='-5' y='6' width='10' height='14' style='fill:hsl(var(--hue) 38% 42%)'/>"
+  },
+  "site": {
+   "svg": "<ellipse cy='20' rx='36' ry='9' style='fill:var(--dirt);opacity:.8'/><path d='M-22 18 L-22 -4 M22 18 L22 -4 M-22 -4 L22 -4' style='stroke:var(--hall-roof);stroke-width:2.2;fill:none;stroke-linecap:round'/>"
+  },
+  "site-laid": {
+   "svg": "<ellipse cy='20' rx='36' ry='9' style='fill:var(--dirt);opacity:.8'/><path d='M-22 18 L-22 -4 M22 18 L22 -4 M-22 -4 L22 -4 M-22 18 L22 -4 M-22 -4 L22 18' style='stroke:var(--hall-roof);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-dasharray:3 4'/>"
+  },
+  "hall": {
+   "svg": "<ellipse cy='22' rx='44' ry='11' style='fill:var(--shadow)'/><rect x='-30' y='-16' width='60' height='38' rx='2' style='fill:var(--hall)'/><path d='M-36 -14 L0 -44 L36 -14 Z' style='fill:var(--hall-roof)'/><rect x='-4' y='-62' width='2' height='20' style='fill:var(--hall-roof)'/><path d='M-2 -62 l14 5 l-14 5 z' style='fill:var(--gold)'/><rect x='-7' y='4' width='14' height='18' style='fill:var(--hall-roof)'/>"
+  },
+  "monument": {
+   "svg": "<ellipse cy='20' rx='34' ry='9' style='fill:var(--dirt);opacity:.8'/><path d='M-14 18 L-10 -34 L0 -46 L10 -34 L14 18 Z' style='fill:rgba(200,144,31,.12);stroke:var(--gold);stroke-width:2;stroke-dasharray:5 4'/>"
+  },
+  "wonder": {
+   "svg": "<ellipse cy='24' rx='50' ry='12' style='fill:var(--dirt);opacity:.8'/><path d='M-30 22 L-30 -20 L0 -64 L30 -20 L30 22 Z' style='fill:none;stroke:var(--hall-roof);stroke-width:2;stroke-dasharray:6 5'/>"
+  },
+  "wonder-open": {
+   "svg": "<ellipse cy='24' rx='50' ry='12' style='fill:var(--dirt);opacity:.8'/><path d='M-30 22 L-30 -20 L0 -64 L30 -20 L30 22 Z' style='fill:rgba(200,144,31,.15);stroke:var(--gold);stroke-width:3'/>"
+  }
+ },
+ "scenery": {
+  "ground": "ground",
+  "foundation": "foundation",
+  "hall": "hall",
+  "wonder": "wonder",
+  "wonderOpen": "wonder-open",
+  "monument": "monument",
+  "site": "site",
+  "siteLaid": "site-laid",
+  "buildings": [
+   "house-0",
+   "house-1",
+   "house-2"
+  ]
+ },
+ "growth": {
+  "base": 0.92,
+  "step": 0.06
+ },
+ "flourishSpots": [
+  {
+   "x": -34,
+   "y": 16
+  },
+  {
+   "x": 34,
+   "y": 16
+  },
+  {
+   "x": -40,
+   "y": -4
+  },
+  {
+   "x": 40,
+   "y": -4
+  },
+  {
+   "x": -22,
+   "y": 36
+  },
+  {
+   "x": 22,
+   "y": 36
+  },
+  {
+   "x": -46,
+   "y": 30
+  },
+  {
+   "x": 46,
+   "y": 30
+  },
+  {
+   "x": -30,
+   "y": -24
+  },
+  {
+   "x": 30,
+   "y": -24
+  },
+  {
+   "x": -54,
+   "y": 8
+  },
+  {
+   "x": 54,
+   "y": 8
+  }
+ ]
+}

@@ -12,14 +12,18 @@ describe("the town is read from the town file (decision 2026-11-23 'Fixed, autho
   it("draws the stub from its authored town file: every node placed there, none on the stopgap", () => {
     const t = townOf(nodes, STUB.town);
     expect(t.unplaced).toEqual([]);
-    for (const n of nodes) expect(t.plots[n.id]).toMatchObject(STUB.town!.plots![n.id]);
+    for (const n of nodes) {
+      const p = STUB.town!.plots![n.id];
+      expect(t.plots[n.id]).toMatchObject({ x: p.x, y: p.y, paint: p.paint });
+      expect(t.plots[n.id].building).toEqual([p.building].flat());
+    }
     expect(t.hall).toEqual(STUB.town!.hall);
     expect(t.wonder).toEqual(STUB.town!.wonder);
     expect(t.flourishes).toEqual(STUB.town!.flourishes);
   });
   it("puts an authored plot, hall, wonder and look exactly where the file says", () => {
-    const t = townOf(nodes, file({ [nodes[0].id]: { x: 500, y: -40, shape: 2, hue: 120 } }, { hall: { x: 10, y: 20 }, wonder: { x: -300, y: 0 } }));
-    expect(t.plots[nodes[0].id]).toEqual({ x: 500, y: -40, shape: 2, hue: 120 });
+    const t = townOf(nodes, file({ [nodes[0].id]: { x: 500, y: -40, building: ["house-2", "house-1"], paint: { "--hue": "120" } } }, { hall: { x: 10, y: 20 }, wonder: { x: -300, y: 0 } }));
+    expect(t.plots[nodes[0].id]).toEqual({ x: 500, y: -40, building: ["house-2", "house-1"], paint: { "--hue": "120" } });
     expect(t.hall).toEqual({ x: 10, y: 20 });
     expect(t.wonder).toEqual({ x: -300, y: 0 });
   });
@@ -42,6 +46,18 @@ describe("the town is read from the town file (decision 2026-11-23 'Fixed, autho
     const t = townOf(nodes);
     expect(t.unplaced.length).toBe(nodes.length);
     expect(t.flourishes).toEqual([]);
+  });
+  it("takes all its art from data: the defaults file, with the subject's sprites and scenery over it", () => {
+    const t = townOf(nodes);
+    for (const id of [...Object.values(t.scenery).flat(), ...Object.values(t.plots).flatMap((p) => p.building)]) expect(t.art[id as string]).toBeDefined();
+    const own = townOf(nodes, file({}, { art: { tower: { svg: "<rect/>" } }, scenery: { hall: "tower" } }));
+    expect(own.scenery.hall).toBe("tower");
+    expect(own.scenery.ground).toBe(t.scenery.ground);
+  });
+  it("refuses a sprite id that has no art", () => {
+    expect(() => townOf(nodes, file({ [nodes[0].id]: { x: 0, y: 0, building: "nope" } }))).toThrow(/no art/);
+    expect(() => townOf(nodes, file({}, { scenery: { ground: "nope" } }))).toThrow(/no art/);
+    expect(() => townOf(nodes, file({}, { flourishes: [{ icon: "x", name: "X", sprite: "nope" }] }))).toThrow(/no art/);
   });
   it("refuses a plot for a node the DAG does not have, and another schema", () => {
     expect(() => townOf(nodes, file({ nowhere: { x: 0, y: 0 } }))).toThrow(/not a node/);

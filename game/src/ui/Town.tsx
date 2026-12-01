@@ -1,14 +1,16 @@
 // The town fills the screen. Where every plot, the hall and the wonder stand,
-// how each building looks and where its flourishes sit come from the town
-// (game/src/content/town.ts, read from the subject's town file), the same for
-// every player. Only built buildings and plots with work on them are drawn, so
+// every piece of art (ground, foundations, buildings at each coin level,
+// sites, hall, wonder, monuments, flourishes), how a building grows and where
+// its flourishes sit come from the town (game/src/content/town.ts, read from
+// the subject's town file over game/content/town-defaults.json), the same for
+// every player. This file draws sprites by id and decides no look. Only built buildings and plots with work on them are drawn, so
 // the town grows as the player learns. No roads or graph: those are later polish.
 // Bubbles float above whatever has something to do; tapping one is the only
 // way into a task. Every bar carries its countdown and the mark of what
 // appears when it fills (the bubble's own icon), so the player can always
 // tell that it is moving and what comes next.
 
-import type { Look, Node } from "../content/schema";
+import type { Flourish, Node, Sprite } from "../content/schema";
 import type { Town as TownLayout } from "../content/town";
 
 export type Bubble = { kind: "build" | "research" | "more"; label: string; dim?: boolean };
@@ -23,8 +25,10 @@ export type PlotView = {
   barLabel?: string;
   /** Size step from how far its research has gone. */
   growth: number;
-  /** Icons of its coin levels' flourishes, in order (note 85; README choice 14). */
-  flourishes?: string[];
+  /** Its coin level (0 before the workshop opens): picks its sprite when the town file gives one per level. */
+  level?: number;
+  /** Its coin levels' flourishes, in order (note 85; README choice 14). */
+  flourishes?: Flourish[];
   /** Its next coin level is open and affordable now (principle 13: a returning player sees what coins buy). */
   buyable?: boolean;
 };
@@ -42,14 +46,13 @@ function BubbleMark({ b, onClick }: { b: Bubble; onClick: () => void }) {
   );
 }
 
-function House({ look, growth }: { look: Look; growth: number }) {
-  const h = look.hue, wall = `hsl(${h} 42% 74%)`, roof = `hsl(${h} 38% 42%)`;
-  const shape = look.shape;
+/** One sprite of the town's art, its origin at the current anchor. */
+function Art({ sprite, style }: { sprite?: Sprite; style?: Record<string, string> }) {
+  if (!sprite) return null;
   return (
-    <g transform={`scale(${0.92 + 0.06 * growth})`}>
-      {shape === 0 && <><rect x={-22} y={-10} width={44} height={30} fill={wall} rx={2} /><path d="M-27 -8 L0 -30 L27 -8 Z" fill={roof} /><rect x={-5} y={6} width={10} height={14} fill={roof} /></>}
-      {shape === 1 && <><rect x={-16} y={-26} width={32} height={46} fill={wall} rx={2} /><path d="M-20 -24 L0 -40 L20 -24 Z" fill={roof} /><rect x={-5} y={6} width={10} height={14} fill={roof} /></>}
-      {shape === 2 && <><rect x={-26} y={-4} width={52} height={24} fill={wall} rx={2} /><path d="M-26 -4 Q0 -34 26 -4 Z" fill={roof} /><rect x={-5} y={6} width={10} height={14} fill={roof} /></>}
+    <g style={style as React.CSSProperties}>
+      {sprite.image && <image href={sprite.image} x={sprite.x ?? 0} y={sprite.y ?? 0} width={sprite.width} height={sprite.height} />}
+      {sprite.svg && <g dangerouslySetInnerHTML={{ __html: sprite.svg }} />}
     </g>
   );
 }
@@ -65,7 +68,9 @@ export function Town(props: {
   onBuilding: (id: string, at: { x: number; y: number }) => void;
   onGround: () => void;
 }) {
-  const { hall, wonder, plots, flourishSpots: spots } = props.town;
+  const { hall, wonder, plots, flourishSpots: spots, art, scenery, growth } = props.town;
+  const sprite = (id?: string) => (id === undefined ? undefined : art[id]);
+  const ground = sprite(scenery.ground);
   const placeOf = new Map(props.town.monuments.map((m) => [m.id, m]));
   const shown = props.monuments.filter((m) => m.open && placeOf.has(m.id)).map((m) => placeOf.get(m.id)!);
   const pts = [hall, ...props.plots.map((p) => plots[p.node.id]), ...shown, ...(props.wonder.show ? [wonder] : [])];
@@ -78,13 +83,13 @@ export function Town(props: {
   if (y1 - y0 < minH) { const c = (y0 + y1) / 2; y0 = c - minH / 2; y1 = c + minH / 2; }
   return (
     <svg className="town" viewBox={`${x0} ${y0} ${x1 - x0} ${y1 - y0}`} preserveAspectRatio="xMidYMid meet" onClick={props.onGround}>
-      <rect x={x0 - 2000} y={y0 - 2000} width={x1 - x0 + 4000} height={y1 - y0 + 4000} className="ground" />
+      {ground?.tile && (
+        <defs><pattern id="town-ground" patternUnits="userSpaceOnUse" width={ground.tile[0]} height={ground.tile[1]}><Art sprite={ground} /></pattern></defs>
+      )}
+      <rect x={x0 - 2000} y={y0 - 2000} width={x1 - x0 + 4000} height={y1 - y0 + 4000} className="ground" fill={ground?.tile ? "url(#town-ground)" : undefined} />
+      {ground && !ground.tile && <Art sprite={ground} />}
       <g className="hall" transform={`translate(${hall.x},${hall.y})`} onClick={(e) => { e.stopPropagation(); props.onBubble("hall"); }}>
-        <ellipse cy={22} rx={44} ry={11} className="shadow" />
-        <rect x={-30} y={-16} width={60} height={38} rx={2} className="hall-wall" />
-        <path d="M-36 -14 L0 -44 L36 -14 Z" className="hall-roof" />
-        <rect x={-4} y={-62} width={2} height={20} className="hall-roof" /><path d="M-2 -62 l14 5 l-14 5 z" className="flag" />
-        <rect x={-7} y={4} width={14} height={18} className="hall-roof" />
+        <Art sprite={sprite(scenery.hall)} />
         {props.hall && <g transform="translate(0,-36)"><BubbleMark b={props.hall} onClick={() => props.onBubble("hall")} /></g>}
       </g>
       {props.plots.map((p) => {
@@ -92,19 +97,21 @@ export function Town(props: {
         return (
           <g key={p.node.id} className={`plot ${p.state}`} transform={`translate(${at.x},${at.y})`}
             onClick={(e) => { e.stopPropagation(); p.bubble ? props.onBubble(p.node.id) : props.onBuilding(p.node.id, at); }}>
-            <ellipse cy={20} rx={36} ry={9} className={p.state === "built" ? "shadow" : "dirt"} />
-            {p.state === "built" ? <House look={at} growth={p.growth} /> : (
-              <g className="stakes">
-                <path d="M-22 18 L-22 -4 M22 18 L22 -4 M-22 -4 L22 -4" />
-                {p.state === "laid" && <path d="M-22 18 L22 -4 M-22 -4 L22 18" />}
+            {p.state === "built" ? <>
+              <Art sprite={sprite(scenery.foundation)} />
+              <g transform={`scale(${growth.base + growth.step * p.growth})`}>
+                <Art sprite={sprite(at.building[Math.min(p.level ?? 0, at.building.length - 1)])} style={at.paint} />
               </g>
-            )}
+            </> : <Art sprite={sprite(p.state === "laid" ? scenery.siteLaid : scenery.site)} />}
             {p.state === "built" && (
               <g transform="translate(-18,28)" className="bar"><rect width={36} height={4} rx={2} className="bar-bg" /><rect width={36 * p.fill} height={4} rx={2} className="bar-fg" /></g>
             )}
-            {p.state === "built" && p.flourishes?.map((icon, k) => (
-              <text key={k} x={spots[k % spots.length].x} y={spots[k % spots.length].y} textAnchor="middle" className="flourish">{icon}</text>
-            ))}
+            {p.state === "built" && spots.length > 0 && p.flourishes?.map((f, k) => {
+              const spot = spots[k % spots.length];
+              return f.sprite
+                ? <g key={k} transform={`translate(${spot.x},${spot.y})`} className="flourish"><Art sprite={sprite(f.sprite)} style={at.paint} /></g>
+                : <text key={k} x={spot.x} y={spot.y} textAnchor="middle" className="flourish">{f.icon}</text>;
+            })}
             {p.state === "built" && p.buyable && !p.bubble && <text x={24} y={-14 - 3 * p.growth} textAnchor="middle" className="buyable">🪙</text>}
             {p.state === "built" && p.barLabel && <text y={44} textAnchor="middle" className="count">{p.barLabel}</text>}
             {p.bubble && <g transform={p.state === "built" ? `translate(0,${-26 - 3 * p.growth})` : undefined}><BubbleMark b={p.bubble} onClick={() => props.onBubble(p.node.id)} /></g>}
@@ -114,14 +121,12 @@ export function Town(props: {
       {shown.map((m) => (
         <g key={m.id} className="monument" transform={`translate(${m.x},${m.y})`} role="button" aria-label="A monument"
           onClick={(e) => { e.stopPropagation(); props.onBubble(`monument:${m.id}`); }}>
-          <ellipse cy={20} rx={34} ry={9} className="dirt" />
-          <path d="M-14 18 L-10 -34 L0 -46 L10 -34 L14 18 Z" className="monument-shape" />
+          <Art sprite={sprite(scenery.monument)} />
         </g>
       ))}
       {props.wonder.show && (
         <g className={`wonder ${props.wonder.open ? "open" : ""}`} transform={`translate(${wonder.x},${wonder.y})`} onClick={(e) => { e.stopPropagation(); props.onBubble("wonder"); }}>
-          <ellipse cy={24} rx={50} ry={12} className="dirt" />
-          <path d="M-30 22 L-30 -20 L0 -64 L30 -20 L30 22 Z" className="wonder-shape" />
+          <Art sprite={sprite(props.wonder.open ? scenery.wonderOpen ?? scenery.wonder : scenery.wonder)} />
           {props.wonder.label && <text y={48} textAnchor="middle" className="count">{props.wonder.label}</text>}
         </g>
       )}

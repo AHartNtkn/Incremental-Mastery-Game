@@ -38,17 +38,12 @@ input.wide { width: 14em; }
 .town { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
 .ground { fill: var(--grass); }
 .shadow { fill: var(--shadow); }
-.dirt { fill: var(--dirt); opacity: .8; }
-.hall-wall { fill: var(--hall); } .hall-roof { fill: var(--hall-roof); } .flag { fill: var(--gold); }
 .plot { cursor: pointer; }
-.stakes path { stroke: var(--hall-roof); stroke-width: 2.2; fill: none; stroke-linecap: round; }
-.plot.laid .stakes path { stroke-dasharray: 3 4; }
 .bar-bg { fill: var(--shadow); } .bar-fg { fill: var(--research); }
 .count { font: 700 10px var(--font); fill: var(--ink); opacity: .75; font-variant-numeric: tabular-nums; pointer-events: none; }
 .hall { cursor: pointer; }
-.wonder { cursor: pointer; } .wonder-shape { fill: none; stroke: var(--hall-roof); stroke-width: 2; stroke-dasharray: 6 5; }
-.monument { cursor: pointer; } .monument-shape { fill: rgba(200, 144, 31, .12); stroke: var(--gold); stroke-width: 2; stroke-dasharray: 5 4; }
-.wonder.open .wonder-shape { stroke: var(--gold); fill: rgba(200, 144, 31, .15); stroke-width: 3; }
+.wonder { cursor: pointer; }
+.monument { cursor: pointer; }
 
 .bubble { cursor: pointer; }
 .bubble path { fill: var(--paper); stroke: var(--line); stroke-width: 1.2; filter: drop-shadow(0 2px 3px var(--shadow)); }

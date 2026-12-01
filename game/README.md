@@ -111,7 +111,11 @@ These fill gaps no decision covers yet. None is settled design.
    `game/content/<subject>/town.json` (decision 2026-11-30 "The town is a
    content file per subject, and the coin stages run for every subject with
    a DAG") places the hall, the wonder and every plot, gives each building
-   its look, and lists the flourishes and where they sit, and the
+   its sprite (one per coin level if it likes) and paint, and lists the
+   flourishes and where they sit; all the town's art (ground, foundations,
+   buildings, sites, hall, wonder, monuments) is sprites in the town file
+   over `game/content/town-defaults.json` (decision 2026-12-01 "The town's
+   art is data"), and the
    monuments with their puzzles' move sets (each opens when the units
    those moves use are learned, `src/content/monuments.ts`; none is
    authored yet; the screen draws each once it opens, and buying it
@@ -119,7 +123,8 @@ These fill gaps no decision covers yet. None is settled design.
    authored layout of decision 2026-11-23; the stub's is seeded from the
    stopgap below, placeholder art. The stopgap, for whatever a town file
    leaves out: a fixed spiral around the town hall ordered by depth,
-   outside every authored plot, with looks hashed from the topic
+   outside every authored plot, its building picked from the scenery's
+   list and its hue hashed from the topic
    (`src/content/town.ts`); the game says how many buildings stand on it.
    Only buildings and plots with work on them are drawn. Topics are
    colours, not districts, for now.

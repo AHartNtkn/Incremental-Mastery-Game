@@ -11,7 +11,7 @@ import { Town, type Bubble, type PlotView } from "./Town";
 import { townOf } from "../content/town";
 import { builtDays, monumentNeeds, monumentOpen } from "../content/monuments";
 import { Card, inspiration } from "./Card";
-import { BuildingCoins, CoinHud, coins, flourishIcons, lookOf, setFlourishes, workshop } from "./CoinShop";
+import { BuildingCoins, CoinHud, coins, flourishesOf, lookOf, setFlourishes, workshop } from "./CoinShop";
 import { canBuy, coinsShown, setCoinSchedule, type CoinItem } from "../core/coins";
 import { coinSchedule } from "../core/coin-schedule";
 import { countdown, dayBar, inflowForecast, researchBar, untilRipe } from "./clock";
@@ -126,7 +126,8 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       node: n, state: site === "built" ? "built" : site === "laid" ? "laid" : "plot", bubble,
       fill: bubble ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !bubble && forecastDone ? `${ICON.research} –` : undefined,
       growth: m ? Math.min(4, Math.log2(1 + m.s / 4)) : 0,
-      flourishes: flourishIcons(g.coins, n.id),
+      level: g.coins.levels[n.id] ?? 0,
+      flourishes: flourishesOf(g.coins, n.id),
       buyable: coinsShown() && site === "built" && canBuy(g.coins, n.id),
     }];
   });

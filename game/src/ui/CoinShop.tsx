@@ -21,8 +21,8 @@ const WORKSHOP_FALLBACK: Flourish = { icon: "🏭", name: "Open the workshop" };
 export const workshop = () => FLOURISHES[0] ?? WORKSHOP_FALLBACK;
 export const lookOf = (i: number) => FLOURISHES[i] ?? { icon: "✿", name: `Flourish ${i}` };
 /** A building's flourishes on the town: the workshop once open, then the picked ones in the order bought. */
-export const flourishIcons = (c: { levels: Record<string, number>; looks: Record<string, number[]> }, id: string) =>
-  (c.levels[id] ?? 0) > 0 ? [workshop().icon, ...(c.looks[id] ?? []).map((i) => lookOf(i).icon)] : [];
+export const flourishesOf = (c: { levels: Record<string, number>; looks: Record<string, number[]> }, id: string): Flourish[] =>
+  (c.levels[id] ?? 0) > 0 ? [workshop(), ...(c.looks[id] ?? []).map(lookOf)] : [];
 
 const perHour = (perDay: number) => perDay / 24;
 const wait = (days: number) => (Number.isFinite(days) ? countdown(days * DAY_MS) : "–");

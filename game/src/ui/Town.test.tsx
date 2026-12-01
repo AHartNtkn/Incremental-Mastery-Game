@@ -20,4 +20,16 @@ describe("the town draws the town file's monuments", () => {
   it("hides a monument until its puzzle's units are learned", () => {
     expect(draw(false)).not.toContain('class="monument"');
   });
+  it("draws a built building with its coin level's sprite and its flourishes' sprites", () => {
+    const id = nodes[0].id;
+    const t = townOf(nodes, { schema: TOWN_SCHEMA, subject: "stub", plots: { [id]: { x: 0, y: 0, building: ["house-0", "house-2"] } },
+      art: { star: { svg: "<circle r='3' class='star'/>" } }, flourishes: [{ icon: "🏭", name: "Open", sprite: "star" }] });
+    const plot = (level: number) => renderToStaticMarkup(createElement(Town, {
+      plots: [{ node: nodes[0], state: "built", fill: 0, growth: 0, level, flourishes: level ? t.flourishes : [] }], town: t, monuments: [], wonder: { open: false, show: false },
+      onBubble: () => {}, onBuilding: () => {}, onGround: () => {},
+    }));
+    expect(plot(0)).toContain(t.art["house-0"].svg);
+    expect(plot(1)).toContain(t.art["house-2"].svg);
+    expect(plot(1)).toContain(t.art.star.svg);
+  });
 });

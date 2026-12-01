@@ -53,16 +53,44 @@ export type DagFile = {
   capstone?: unknown;
 };
 
-export type Flourish = { icon: string; name: string };
+/** A level's flourish: its icon and name in the shop, and the sprite drawn on the town (the icon when none). */
+export type Flourish = { icon: string; name: string; sprite?: string };
 export type Point = { x: number; y: number };
 
-/** A building's look: one of the house shapes, and the hue of its walls and roof. */
-export type Look = { shape: number; hue: number };
+/** A piece of the town's art. `svg` is an SVG fragment drawn with its origin at the anchor (a plot, the hall);
+ *  `image` an image URL (a file under game/public/ is served from the site root) drawn at (x, y) with the given size. `tile` makes it a repeating tile of that size
+ *  (the ground). Colours may be CSS custom properties: the theme's (style.css) and a plot's `paint`. */
+export type Sprite = { svg?: string; image?: string; x?: number; y?: number; width?: number; height?: number; tile?: [number, number] };
+
+/** Which sprite draws each part of the town that is not a building. */
+export type Scenery = {
+  /** The ground everything stands on, tiled. */
+  ground?: string;
+  hall?: string;
+  wonder?: string;
+  wonderOpen?: string;
+  monument?: string;
+  /** Drawn under every built building, unscaled: what it stands on. */
+  foundation?: string;
+  /** A plot offered but not started, and one laid out (stakes). */
+  site?: string;
+  siteLaid?: string;
+  /** Buildings the stopgap picks from (by topic) for a plot that names none. */
+  buildings?: string[];
+};
+
+/** A building's look: its sprite at each coin level, indexed from level 0 (built, workshop not yet open; the
+ *  last entry holds for every higher level), and the CSS custom properties its sprites read. */
+export type Look = { building: string[]; paint: Record<string, string> };
+
+/** An authored plot: where it stands, and optionally its sprite (one, or one per coin level) and paint. */
+export type Plot = Point & { building?: string | string[]; paint?: Record<string, string> };
 
 /** The town file "mastery-town/1": game/content/<subject>/town.json, authored for one subject's DAG (decision
  *  2026-11-23 "Fixed, authored town layout"; decision 2026-11-24 "Prototype scope": a separate adapter maps the
  *  content onto the game). It is a chosen input, the town's art, never derived from learner data. Every field is
- *  optional: what it leaves out is placed by the stopgap of game/README.md choice 1 (game/src/content/town.ts). */
+ *  optional: what it leaves out comes from game/content/town-defaults.json, and a plot from the stopgap of
+ *  game/README.md choice 1 (game/src/content/town.ts). */
 export type TownFile = {
   schema: string;
   subject: string;
@@ -70,7 +98,13 @@ export type TownFile = {
   hall?: Point;
   wonder?: Point;
   /** Each node's plot, keyed by node id: where it stands and how its building looks. */
-  plots?: Record<string, Point & Partial<Look>>;
+  plots?: Record<string, Plot>;
+  /** The art, by sprite id. A subject's sprites add to and replace the defaults'. */
+  art?: Record<string, Sprite>;
+  /** Which sprites draw the ground, the hall, the wonder, monuments and unbuilt plots. */
+  scenery?: Scenery;
+  /** How a building grows with its research: drawn at scale base + step × growth. */
+  growth?: { base: number; step: number };
   /** Each building's line of levels (note 88 §4b): level 1 opens the workshop (the first entry), every later
    *  level is one flourish the player picks in any order. ℓ_max is its length. */
   flourishes?: Flourish[];
