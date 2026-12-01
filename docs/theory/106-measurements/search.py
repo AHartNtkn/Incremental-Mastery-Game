@@ -5,7 +5,7 @@ It writes nothing, and exits 1 if some hit is neither a row nor disposed of.
 
 What "names a component" means. An entry of decisions.md (a '## ' section) names a component when
 its text matches the component's pattern below:
-- P §7.18 rule 12: "§7.18 rule(s) … 12" or the rule's own heading words;
+- P §7.18 (A1 lands in the whole section): "§7.18", "P 7.18", or rule 12's heading words;
 - procedure/construct.py (A1 lands in the whole file): "construct.py", "construct.<name>", or the
   name of a function construct.py defines (read from the file, names of five or more letters that are
   not common words);
@@ -24,7 +24,7 @@ import re
 import sys
 
 ROOT = pathlib.Path.cwd()
-slug = sys.argv[1] if len(sys.argv) > 1 else "real-box-certificates-12"
+slug = sys.argv[1] if len(sys.argv) > 1 else "real-box-certificates-13"
 A2 = json.loads((ROOT / "docs/ask-drafts" / f"{slug}.json").read_text())["steps"]["A2"]
 ROWS = {i["source"]: i["name"] for i in A2["inputs"]}
 DEC = (ROOT / "docs/decisions.md").read_text()
@@ -35,7 +35,7 @@ FUNCS = sorted({f for f in re.findall(r"^def (\w+)", (ROOT / "procedure/construc
                 if f.strip("_") not in COMMON and len(f.strip("_")) >= 5})
 BOOK = r"Book I\b|euclid-book1"
 COMPONENTS = {
-    "P §7.18 rule 12": r"§7\.18 rules? [\d ,\-–and]*\b12\b|Certify the whole declared parameter set",
+    "P §7.18": r"§7\.18|\bP 7\.18|Certify the whole declared parameter set",
     "procedure/construct.py": r"construct\.py|\bconstruct\.\w+|\b(" + "|".join(map(re.escape, FUNCS)) + r")\b",
     "procedure/check.py": r"check\.py",
 }
@@ -45,6 +45,44 @@ BOOK_FILES = {"Book I tools/record.py": r"record\.py", "Book I families.json": r
 
 G4 = "governs grade 4's own files (a different subject, integer ranges); nothing in it reads a real range"
 DISPOSED = {
+    '2026-11-26. Items are compiled per bank problem; G10 matches decisions posed as commits':
+        'a §7.18 rule on templates, layouts or compiled items for a given instance; it reads no parameter range and states nothing a certificate of Θ must hold',
+    '2026-11-26. dag.py refuses every containment cycle, binds givens by identity, and certifies its realization search (review 1 of dag-builder)':
+        "the DAG stage's certification of its own graph; it names §7.18 for the item's units, not for a family's Θ",
+    "2026-11-26. Compiled items lay out their givens on the family's carriers and run on one catalog":
+        'a §7.18 rule on templates, layouts or compiled items for a given instance; it reads no parameter range and states nothing a certificate of Θ must hold',
+    "2026-11-26. G10 matches a commit to a trace step only if it acts on that step's givens":
+        'a §7.18 rule on templates, layouts or compiled items for a given instance; it reads no parameter range and states nothing a certificate of Θ must hold',
+    '2026-11-26. A compiled move names its step by an opaque key':
+        'a §7.18 rule on templates, layouts or compiled items for a given instance; it reads no parameter range and states nothing a certificate of Θ must hold',
+    '2026-11-26. G2 looks for the session mode, not the gesture':
+        'a §7.18 rule on templates, layouts or compiled items for a given instance; it reads no parameter range and states nothing a certificate of Θ must hold',
+    '2026-11-26. Compiled items take their offers from the display; until then the gate report says so':
+        'a §7.18 rule on templates, layouts or compiled items for a given instance; it reads no parameter range and states nothing a certificate of Θ must hold',
+    "2026-11-26. Grade 4's record covers the anchors, the per-commit responses and declared same tasks; the bank gains gate realizations":
+        G4,
+    "2026-11-26. Grade 4's reviews state their questions":
+        G4,
+    "2026-11-26. A compiled field's editor follows the record's parse":
+        'a §7.18 rule on templates, layouts or compiled items for a given instance; it reads no parameter range and states nothing a certificate of Θ must hold',
+    '2026-11-26. Template selection counts only functional foils and sizes number boards to the type':
+        G4,
+    '2026-11-26. Column digits are committed at their chart cell; acts after a wrong commit are graded on their actual inputs':
+        'a §7.18 rule on templates, layouts or compiled items for a given instance; it reads no parameter range and states nothing a certificate of Θ must hold',
+    "2026-11-26. A chart cell's tray offers its digits, and a faster drag of equal evidence dominates":
+        'a §7.18 rule on templates, layouts or compiled items for a given instance; it reads no parameter range and states nothing a certificate of Θ must hold',
+    '2026-11-26. Template selection breaks remaining ties by the fewest response carriers in the build':
+        'a tie-break of rule 11 among feasible builds, after feasibility and evidence; it reads no parameter',
+    "2026-11-29. Previews are shot at the record's canvas; a step's own options show only at the step":
+        'a §7.18 rule on templates, layouts or compiled items for a given instance; it reads no parameter range and states nothing a certificate of Θ must hold',
+    "2026-11-30. A unit step's options are its context's two unit words":
+        G4,
+    "2026-11-30. Grade 4's ports pick is ordered, with (H) on unmixed signatures (note 104)":
+        G4,
+    '2026-11-30. Note 15 §7 moves to procedure/P.md':
+        "where §7's text lives; rows rule12, feasibility_first and domain_D are sourced to procedure/P.md accordingly",
+    '2026-12-01. Revert the Nov 30 framing changes; note 15 §7 stays in procedure/P.md':
+        "where §7's text lives; rows rule12, feasibility_first and domain_D are sourced to procedure/P.md accordingly",
     '2026-11-26. Productions declare their port sorts as data (note 69 §5)':
         "the ports, SORTS and REFINE as data, and check.py's reproduction of them; ports reach m only through Book I's count (rows ports_reading, compiled_counts), and nothing here reads a range",
     "2026-11-26. Grade 4's productions declare their port sorts":
@@ -59,8 +97,6 @@ DISPOSED = {
         G4,
     '2026-11-25: Lesson offers, pass rules, the base and standard durations follow notes 41–44':
         "the scheduler's lesson offers, pass rules, base and durations; it names check.py for the base, not for supports",
-    "2026-11-26: Book I's step builder after trace review 5":
-        'a step-builder rule and the replay that reports it; its tests are on the certified path, whose inventory float_bound takes from the code (rows code_*), not from decisions',
     '2026-11-26. Book I: port sorts for every production':
         "Book I's port declarations; they reach m only through rows ports_reading and compiled_counts",
     "2026-11-26. Book I: anchor families are the split-anchor stage's own output":
@@ -115,6 +151,9 @@ if __name__ == "__main__":
           if any(re.search(p, s) for p in COMPONENTS.values()) or (re.search(BOOK, s) and any(re.search(p, s) for p in BOOK_FILES.values()))]
     print("docs/principles.md sections naming a component:", pr or "none")
     bad += len(pr)
+    both = [h for h in hits if h in ROWS and h in DISPOSED]
+    print("rows also disposed of:", both or "none")
+    bad += len(both)
     stale = [h for h in DISPOSED if h not in hits]
     print(f"entries named: {len(hits)}; rows {sum(h in ROWS for h in hits)}; disposed {sum(h in DISPOSED for h in hits)}; undisposed {bad}; dispositions matching no hit {stale}")
     sys.exit(1 if bad or stale else 0)
