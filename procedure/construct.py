@@ -523,7 +523,7 @@ def _carriers(tys):
 
 
 def _score(tys, lays):
-    """§7.18 rule 11's order on a joint build (types: rule -> candidate; layouts: family -> candidate)."""
+    """§7.18 rule 11's order on a joint build (amended 2026-12-01) (types: rule -> candidate; layouts: family -> candidate)."""
     if not all(_feasible(c) for c in tys.values()):
         return None
     for l in lays.values():
@@ -531,14 +531,11 @@ def _score(tys, lays):
             return None
         if l.get("feasible") is False:
             return None
-    drags = sum(1 for c in tys.values() if c["mode"] == "drag")
-    fields = sum(1 for c in tys.values() if c["mode"] == "entry")
-    return (sum(l.get("auxiliary_families", 0) for l in lays.values()), -drags, fields,
-            -min((_e(c) for c in tys.values()), default=0),
-            max((l.get("medium_commits", 0) for l in lays.values()), default=0),
-            max((l.get("sentences", 0) for l in lays.values()), default=0),
-            sum(l.get("cert_cost", 0) for l in lays.values()),
-            _carriers(tys))
+    # §7.18 rule 11 as amended 2026-12-01: every commit is a drag (rule 8); among feasible builds the
+    # one that resists guessing best (largest least e = 1 - a/m), then the fewest distinct carriers
+    if any(c["mode"] != "drag" for c in tys.values()):
+        return None
+    return (-min((_e(c) for c in tys.values()), default=0), _carriers(tys))
 
 
 def _least_carriers(ok, rules, limit):
@@ -612,25 +609,17 @@ def joint_best(ct, cl, rules, fams, limit=1_000_000):
     """The least joint build under _score, ties by _code. Returns (key, types, layouts), None when no
     build is feasible, or "too many" when brute force is needed and exceeds the limit.
 
-    When no layout requires a template, types and layouts do not interact: the order is
-    (aux[L], drags[T], fields[T], min e[T], max commits[L], max sentences[L], cert[L], C[T], code T,
-    code L), and the least of a product of independent sets in such an order is the least T with the
-    least L. Each component is then decided exactly: per-type choices for drags and fields (every type
-    with a feasible drag takes one; feasible is rule 8's, on e_declared where recorded), the minimum e
-    as a bottleneck (e* = the least over types of the best e within the type's mode; then any candidate
-    with e ≥ e*), C and the type code jointly by _least_carriers (C is not per type: a tray is one
-    carrier shared by every type that takes it, note 81), per-family choices for the sums and
-    bottlenecks for the maxima in order, and per-entry least codes (the code is compared entry by entry
-    in key order, so its least is the per-entry least). procedure/tests/test_check.py checks this against
-    brute force."""
+    §7.18 rule 11 as amended 2026-12-01: only drag candidates count (rule 8), and the order is the
+    largest least e (guess resistance), then the fewest distinct carriers, then the type code; a layout
+    is only checked for feasibility and the least id is taken. When no layout requires a template, types
+    and layouts do not interact and each is decided directly (the bottleneck e* = the least over types of
+    the best e within the type, then _least_carriers on the candidates with e >= e*);
+    procedure/tests/test_check.py checks this against brute force."""
     if not any(l.get("requires") for f in fams for l in cl[f]):
         tys = {}
-        ok = {r: [c for c in ct[r] if _feasible(c)] for r in rules}
+        ok = {r: [c for c in ct[r] if _feasible(c) and c["mode"] == "drag"] for r in rules}
         if any(not ok[r] for r in rules):
             return None
-        for r in rules:
-            mode = "drag" if any(c["mode"] == "drag" for c in ok[r]) else "entry"
-            ok[r] = [c for c in ok[r] if c["mode"] == mode]
         if rules:
             e_star = min(max(_e(c) for c in ok[r]) for r in rules)
             tied = {r: [c for c in ok[r] if _e(c) >= e_star] for r in rules}
@@ -640,18 +629,7 @@ def joint_best(ct, cl, rules, fams, limit=1_000_000):
         okl = {f: [l for l in cl[f] if l.get("feasible") is not False] for f in fams}
         if any(not okl[f] for f in fams):
             return None
-        for f in fams:
-            a = min(l.get("auxiliary_families", 0) for l in okl[f])
-            okl[f] = [l for l in okl[f] if l.get("auxiliary_families", 0) == a]
-        for key in ("medium_commits", "sentences"):
-            if fams:
-                bound = max(min(l.get(key, 0) for l in okl[f]) for f in fams)
-                for f in fams:
-                    okl[f] = [l for l in okl[f] if l.get(key, 0) <= bound]
-        lays = {}
-        for f in fams:
-            c = min(l.get("cert_cost", 0) for l in okl[f])
-            lays[f] = min((l for l in okl[f] if l.get("cert_cost", 0) == c), key=lambda l: json.dumps(l["id"]))
+        lays = {f: min(okl[f], key=lambda l: json.dumps(l["id"])) for f in fams}
         sc = _score(tys, lays)
         return None if sc is None else ((sc, _code(tys, lays)), tys, lays)
     n = 1

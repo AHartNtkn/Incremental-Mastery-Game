@@ -1668,8 +1668,9 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
 11. **One template per step type, chosen once** (amended 2026-12-01,
     decision 2026-12-01 "Process has to earn its place"). Families sharing a step type share its template (rule 7d).
     Choose a drag template (rule 8) that passes rules 1–7, 9 and 10 and the
-    containment rules; if two pass, take the one with fewer moves for the
-    player, then the one already used elsewhere. No joint lexicographic
+    containment rules; if two pass, take the one a guess beats least often
+    (the largest least 1 − a/m over its commits), then the build with the
+    fewest distinct carriers. No joint lexicographic
     selection, evidence ranking or canonical tie-break is required; those
     (and the note 86 restriction on changing a template that looks wrong)
     are withdrawn. A template that looks wrong when rendered is changed:

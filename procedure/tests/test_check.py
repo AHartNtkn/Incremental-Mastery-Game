@@ -260,7 +260,7 @@ class PlantedViolations(unittest.TestCase):
         self.assertFails("no recorded candidates", "translate")
 
     def test_selection_not_optimal_mode(self):
-        # a field where a feasible drag exists: more drags rank first
+        # a field is never selected (§7.18 rule 8: no text input)
         self.edit("translation.json", lambda d: d["types"]["u.carry"].update(mode="entry", template="digit-field"))
         self.assertFails("the joint selection gives drag/tile-to-slot", "translate")
 
@@ -269,12 +269,12 @@ class PlantedViolations(unittest.TestCase):
         self.assertFails("the joint selection gives 'row'", "translate")
 
     def test_selection_respects_shared_template(self):
-        # a layout that needs u.carry as a field makes the drag infeasible jointly
+        # a layout that needs u.carry as a field leaves no feasible build: fields are never selected
         def f(d):
             for l in d["candidates"]["layouts"]["add2"]:
                 l["requires"] = {"u.carry": "digit-field"}
         self.edit("translation.json", f)
-        self.assertFails("the joint selection gives entry/digit-field", "translate")
+        self.assertFails("no recorded joint candidate is feasible", "translate")
 
     # ---- parameter certificates (§7.18 rule 12)
     def test_enumeration_misses_parameters(self):

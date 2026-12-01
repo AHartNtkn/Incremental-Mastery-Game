@@ -169,7 +169,7 @@ class JointSelection(unittest.TestCase):
 
     def test_candidate_without_carrier_refused(self):
         with self.assertRaisesRegex(ConstructionError, "without a 'carrier'"):
-            construct.joint_best({"r": [{"mode": "entry", "template": "f", "e": 1}]}, {"f": [{"id": "L"}]}, ["r"], ["f"])
+            construct.joint_best({"r": [{"mode": "drag", "template": "f", "e": 1}]}, {"f": [{"id": "L"}]}, ["r"], ["f"])
 
 
 class Signature(unittest.TestCase):
@@ -358,7 +358,7 @@ class JointBestEmpty(unittest.TestCase):
     def test_no_rules(self):
         # procedure-p review 1 F4: no step types is a build with layouts only, not a ValueError
         best = construct.joint_best({}, {"f": [{"id": "L1", "cert_cost": 2}, {"id": "L2", "cert_cost": 1}]}, [], ["f"])
-        self.assertEqual(best[2]["f"]["id"], "L2")
+        self.assertEqual(best[2]["f"]["id"], "L1")          # a layout is only checked; the least id is taken
         self.assertEqual(best, construct.brute_best({}, {"f": [{"id": "L1", "cert_cost": 2}, {"id": "L2", "cert_cost": 1}]}, [], ["f"]))
 
 
