@@ -253,6 +253,46 @@ family are not at most a of m.
 **Tractability.** Medium; the poset structure and the offer law are
 fixed by the compiler, so it is a counting problem on a known class.
 
+**Since F3 (2026-12-01).** A compiled item now takes an act on every
+legal binding of its template's pick law, and a wrong act kept in a
+test sets its product, which later acts may bind (note 69 §4 rules
+1-3). On grade 4's bank the legal groups at one context reach 10^116, so
+the offered space cannot be listed at all. The guess rate and the route
+search still walk the listed acts (each enabled step's binding with its
+listed responses); rule 5 asks for the search over the offered space.
+The question now covers that space too: a bound on the guess rate, and
+a certificate that no untraced method exists, without listing the
+bindings.
+
+## 13. Where a wrong binding is tried
+
+**Where.** The lesson's refusal bound (theory/68 §5, `session.ts`
+REFUSED_PER_SITE) and note 69 §4 rule 3. Theory 68 §5 sources its bound
+from studies where "a try is one response to one question", and takes
+the commit site to be one trace step. Note 69 §4 rule 3 counts a wrong
+act's refusal "at the commit site that the act's step type and binding
+name". With acts on every legal binding, the two readings part: a
+binding that is no trace step's names a site of its own. The compiled
+items follow rule 3's text, so a lesson can refuse two tries at every
+legal binding. On grade 4 the published bound `cap.refused_in_lesson`
+is then 2s + 1 with s up to about 10^116, and the durations stage's
+longest lesson grows with it.
+
+**Question.** Which site does a wrong act on a binding that is no
+enabled step's count at: its own (type, binding), the enabled step of
+its type that it was most likely meant for, or its type as a whole? The
+answer is a rule on the session's site function, derived from the
+objective of note 46 with the range theory 68 §5 sourced.
+
+**Why it is not trivial.** The per-binding reading keeps the bound
+finite but makes it vacuous; the per-type reading lets one confused
+binding end the item for a type with several steps; theory 68's sources
+speak of questions, and the item never says which step a wrong binding
+answers.
+
+**Tractability.** Medium: the range and the objective are stated, the
+options are three functions.
+
 ## 11. How the AI work is coordinated
 
 **Where.** The workflow rules in force: CLAUDE.md, `docs/workflow-correction.md`
