@@ -9,10 +9,15 @@
 // published reading, and the session must decode the step's own binding, and each other order of it, as
 // bindings.decodes does. It exits non-zero on the first disagreement it lists. A subject without
 // tools/bindings.py has nothing to reproduce.
+//
+// A context's `sorts` from bindings.annotate is either the count of display carriers of each sort (grade
+// 4, whose sorts are disjoint: reproduced by countOrdered) or the list of every display carrier's sorts
+// (a subject whose carriers may be in two sorts, as Book I's: reproduced by countFree, which counts only
+// under a free reading), and bindings.count takes the same form back.
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { countOrdered, legalOrdered, type Ports, type Reading, type Sorted } from "../src/engine/bindings";
+import { countFree, countOrdered, legalOrdered, type Ports, type Reading, type Sorted } from "../src/engine/bindings";
 
 const ROOT = resolve(new URL("..", import.meta.url).pathname, "..");
 const subject = process.argv[2];
@@ -20,7 +25,7 @@ if (!subject) { console.error("usage: check_bindings.ts <subject>"); process.exi
 const PROC = join(ROOT, "content", subject, "procedure");
 if (!existsSync(join(PROC, "tools", "bindings.py"))) { console.log(`check_bindings ${subject}: no tools/bindings.py, nothing to reproduce`); process.exit(0); }
 
-type Case = { problem: string; step: string; rule: string; sorts: Record<string, number>; count: number;
+type Case = { problem: string; step: string; rule: string; sorts: Record<string, number> | Sorted[]; count: number;
   groups: { ids: string[]; vals: Sorted[]; decodes: boolean | null }[] };
 const out = JSON.parse(execFileSync("python3", ["-c", `
 import itertools, json, glob, sys
@@ -61,7 +66,7 @@ const bad: string[] = [];
 let groups = 0;
 for (const c of out.cases) {
   const p = out.ports[c.rule];
-  const n = countOrdered(p, c.sorts, reading);
+  const n = Array.isArray(c.sorts) ? countFree(p, c.sorts, reading) : countOrdered(p, c.sorts, reading);
   if (n !== c.count && Math.abs(n - c.count) > 1e-9 * c.count) bad.push(`${c.problem} ${c.step} ${c.rule}: the session counts ${n} legal groups, bindings.count ${c.count}`);
   for (const g of c.groups) {
     groups++;

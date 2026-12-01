@@ -435,6 +435,18 @@ describe("compiled items (note 56 §4)", () => {
       const unordered = { ...trF3, conventions: { ...trF3.conventions, laws: { ...LAWS, "number-board": { pick: { binds: "ports", state: "any" }, drop: { on: "board-detent", among: "board" } } } } } as Translation;
       expect(() => compileItem(problem, unordered, kit, optsF3)).toThrow(/states no order/);
     });
+
+    it("counts a display whose carriers are in two sorts exactly under a free reading, and refuses it under caps", () => {
+      // a number below ten is a number and a digit (Book I's points made with facts are a pt and a fact)
+      const twoSorts = (v: string): Sorted => { const x = JSON.parse(v) as unknown; return typeof x === "number" && x < 10 ? [["number", null], ["digit", null]] : sortOf(v); };
+      const free: Reading = { cap: null, repeaters: null, repStar: true, repBounded: true, reach: "sort" };
+      const g = compileItem(problem, trF3, kit, { ...optsF3, sortOf: twoSorts, reading: free });
+      // the four read digits are numbers and digits: still 4 x 4 ordered groups, each counted once
+      const { m } = g.catalog.spec("add.ones").counts!(g.item.givens(0), { kind: "add.ones", args: [ones, "12"] });
+      expect(m).toBe(16 * 21);
+      expect(Number.isFinite(g.sites)).toBe(true);
+      expect(() => compileItem(problem, trF3, kit, { ...optsF3, sortOf: twoSorts })).toThrow(/two sorts/);
+    });
   });
 
   it("refuses a step kind it does not compile yet", () => {

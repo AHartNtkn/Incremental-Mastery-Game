@@ -178,8 +178,18 @@ to fix (the record, the kit, a trace).
   refuses it and counts it at the site its type and binding name.
 - `counts`: m is the legal groups times the responses, a the accepted
   (binding, response) pairs (rule 4). The groups are counted by sort where
-  each carrier is in one sort, else enumerated (Book I's points with
-  facts are in two).
+  each carrier is in one sort (`countOrdered`). Where a carrier is in two
+  (Book I's points with facts), they are counted exactly by
+  `countFree`: the words of carriers the signatures' automaton accepts,
+  by subset construction over classes of carriers that fit the same
+  ports, so a group with two parses counts once and the cost does not
+  grow with the number of groups. It counts only under a free reading (no
+  cap, repeats everywhere); a display with a carrier in two sorts under
+  any other reading is refused at compile, never enumerated or bounded.
+  `refused_in_lesson`'s sites are the same exact counts. Gate B reproduces
+  either form: a subject's `bindings.annotate` gives a context's sorts as
+  counts by sort or as each carrier's sorts, and `bindings.count` takes
+  the same form.
 - After a wrong commit in a test, an act off a step's own binding is
   graded by the subject's bounds table (`bounds.json`); outside its bounds
   it is unscored, and where the table does not tabulate it (a typed input,

@@ -1,7 +1,7 @@
 // The legal bindings of a `ports` pick (theory/69 §4 rules 1 and 4): the set law decided as a flow agrees
 // with a search over every order, and the ordered counts agree with enumerating the groups.
 import { describe, expect, it } from "vitest";
-import { boundGroups, countByEnumeration, countOrdered, countSet, legalOrdered, legalSet, parses, type Ports, type Reading, type Sorted, type Tok } from "./bindings";
+import { boundGroups, countByEnumeration, countFree, countOrdered, countSet, legalOrdered, legalSet, parses, type Ports, type Reading, type Sorted, type Tok } from "./bindings";
 
 const H: Reading = { cap: null, repeaters: null, repStar: false, repBounded: true, reach: "sort" };
 const t = (s: string, lo = 1, hi: number | null = 1, ref: string[] | null = null): Tok => [s, ref, lo, hi];
@@ -51,5 +51,40 @@ describe("legal bindings (theory/69 §4)", () => {
     expect(legalOrdered(p, ["a", "a"], [n, n], H)).toBe(true);
     expect(legalOrdered(r, ["a", "a"], [n, n], H)).toBe(false);
     expect(legalOrdered(r, ["a", "b"], [n, n], H)).toBe(true);
+  });
+
+  it("counts ordered groups over carriers in two sorts exactly, as enumerating them does (countFree)", () => {
+    const free: Reading = { cap: null, repeaters: null, repStar: true, repBounded: true, reach: "all" };
+    const pt: Sorted = [["pt", null]], fe: Sorted = [["fact", "eq"]], fl: Sorted = [["fact", "line"]];
+    const ports: Ports[] = [
+      { sigs: [[t("pt"), t("pt"), t("fact", 1, 1, ["eq"])]], extras: null },
+      // two signatures that parse one word, so a group must be counted once
+      { sigs: [[t("pt"), t("fact")], [t("pt"), t("fact", 1, 1, ["eq"])], [t("pt", 1, null)]], extras: null },
+      // two variadic ports (Book I's rec.sector shape) and an optional port
+      { sigs: [[t("pt", 1, 2), t("fact", 0, null)]], extras: null },
+      { sigs: [[t("fact", 0, 1, ["line"]), t("pt", 1, null)], [t("pt"), t("fact", 1, 2)]], extras: null },
+    ];
+    const displays: Sorted[][] = [[pf, pt, fe], [pf, pf, fl], [pt, fe, fl, pf], [pf]];
+    // every word of carriers that some signature parses with each `*` run no longer than its reach (all
+    // carriers here): the definition the automaton replaces
+    const byWords = (p: Ports, d: Sorted[]) => {
+      const most = Math.max(...p.sigs.map((toks) => toks.reduce((a, tk) => a + (tk[3] ?? d.length), 0)));
+      let out = 0;
+      const go = (acc: number[]) => {
+        if (acc.length && [...parses(p, acc.map((i) => d[i]))].some(([toks, runs]) => toks.every((tk, k) => tk[3] !== null || runs[k].length <= d.length))) out++;
+        if (acc.length < most) for (let i = 0; i < d.length; i++) go([...acc, i]);
+      };
+      go([]);
+      return out;
+    };
+    let tried = 0;
+    for (const p of ports) for (const d of displays) { tried++; expect(countFree(p, d, free)).toBe(byWords(p, d)); }
+    expect(tried).toBe(16);
+    // on disjoint sorts it is countOrdered's count under the same free reading
+    const star: Reading = { ...free, reach: "sort" };
+    const q: Ports = { sigs: [[t("word"), t("word"), t("number", 1, null)], [t("number", 2, 3)]], extras: null };
+    expect(countFree(q, [n, n, n, w, w], star)).toBe(countOrdered(q, { number: 3, word: 2 }, star));
+    // a reading with caps is not counted there
+    expect(() => countFree(q, [n, w], H)).toThrow(/no caps/);
   });
 });

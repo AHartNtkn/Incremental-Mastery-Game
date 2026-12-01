@@ -26,7 +26,7 @@
 // the step's result or offers nothing else (e = 0), or a step kind not yet compiled (calls in
 // expanded form, suppositions: note 56 §5).
 
-import { bindingKey, bindingOf, boundGroups, countByEnumeration, countOrdered, countSet, legalOrdered, legalSet, mixedSigs, type Ports, type Reading, type Sorted } from "./bindings";
+import { bindingKey, bindingOf, countFree, countOrdered, countSet, freeReading, legalOrdered, legalSet, mixedSigs, type Ports, type Reading, type Sorted } from "./bindings";
 import { resultKey } from "./conformance";
 import { Catalog } from "./session";
 import { givenRows } from "./types";
@@ -510,7 +510,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     return (ordered(rule) ? legalOrdered(p, ids, sorted as Sorted[], opts.reading!) : legalSet(p, ids, sorted as Sorted[])) ? ids : undefined;
   };
   // the legal groups on the display (rule 4): counted by sort where each carrier is in one sort (as
-  // grade 4's tools/bindings.py counts them), else enumerated
+  // grade 4's tools/bindings.py counts them), else by bindings.countFree
   const sortedAt = (s: CState) => display(s).map((c) => { const v = valueOf(s, c.id); return v === undefined ? [] : sortOf(v) ?? []; });
   const groupsAt = (s: CState, rule: string): number => {
     const sorted = sortedAt(s);
@@ -520,9 +520,9 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
       for (const x of sorted) if (x.length) sc[x[0][0]] = (sc[x[0][0]] ?? 0) + 1;
       return ordered(rule) ? countOrdered(p, sc, opts.reading!) : countSet(p, sc);
     }
-    const n = countByEnumeration(p, sorted, ordered(rule) ? opts.reading : undefined);
-    if (n === undefined) throw new Error(`${problem.id}: ${rule}'s legal groups were not counted within the enumeration limit, and a carrier in two sorts leaves no count by sort (theory/69 §4 rule 4)`);
-    return n;
+    // a carrier in two sorts: counted exactly by the signatures' automaton under a free reading; a
+    // reading with caps has no count written for it there, and refuseOverlap refused it at compile
+    return countFree(p, sorted, opts.reading!);
   };
   const isPorts = (rule: string, m: Move) => byPorts.has(rule) && String(m.args[0]).startsWith("@");
   const stepOfMove = (s: CState, rule: string, m: Move) => (isPorts(rule, m) ? matchOf(s, rule, String(m.args[0]), String(m.args[1])) : steps.get(S(m)));
@@ -775,12 +775,15 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   }
   // how many commit sites the item has at most (theory/68 §5, theory/69 §4 rule 3): each step whose drop
   // target names it, and each legal binding of a ports type on the largest display, the one holding every
-  // product of every method (the display only grows, and more carriers make more groups); counted exactly
-  // where each carrier is in one sort, else bounded (bindings.boundGroups)
+  // product of every method (the display only grows, and more carriers make more groups), counted exactly
   const full: CState = { item: problem.id, done: Object.fromEntries([...steps.values()].map((x) => [x.sig, x.result])), alive: methods.map((m) => m.method), wrong: [] };
   const fullSorted = byPorts.size ? sortedAt(full) : [];
+  // a carrier in two sorts is counted only under a free reading (bindings.countFree); a reading with caps
+  // or unrepeated runs has no count written there, so the item is refused, never enumerated or bounded
+  if (fullSorted.some((x) => x.length > 1) && !freeReading(opts.reading!))
+    throw new Error(`${problem.id}: a carrier is in two sorts and the published reading has caps or unrepeated runs, for which no count of the legal groups is written (theory/69 §4 rule 4; bindings.countFree)`);
   const sites = [...steps.values()].filter((x) => !byPorts.has(x.rule)).length + [...byPorts].reduce((a, r) =>
-    a + (fullSorted.every((x) => x.length <= 1) ? groupsAt(full, r) : boundGroups(opts.ports![r], fullSorted, ordered(r) ? opts.reading : undefined)), 0);
+    a + groupsAt(full, r), 0);
   return { catalog, item, methods, values: [...values].sort(), sites };
 }
 

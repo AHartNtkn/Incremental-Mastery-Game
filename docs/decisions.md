@@ -4354,3 +4354,15 @@ The system-call layer has no binding to skip, and it sees the start-up reads. `s
 **Governs:** procedure/resume.py
 
 **Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-12-01. Ordered groups over carriers in two sorts are counted exactly (note 69)
+
+**Who:** Claude (item-compiler builder), from Book I's translate builder's report
+
+**What.** Where a display carrier is in two sorts (Book I), the item compiler counts a ports type's legal ordered groups exactly with `bindings.countFree`, never by enumerating them up to a limit or by an upper bound: the words over the display's carriers that some signature parses, each `*` run no longer than the reading's reach (as `countOrdered` and grade 4's `bindings.count`), counted once each by the subset construction of the signatures' automaton over classes of carriers that fit the same ports. It handles two variadic ports and overlapping signatures. It counts only under a free reading (no cap, no repeater limit, every run may repeat: "H*", "H_D"); a display with a carrier in two sorts under any other reading is refused at compile. `refused_in_lesson`'s sites use the same exact count in place of `boundGroups`. Gate B (`check_bindings.ts`) reproduces either form a subject's `bindings.annotate` gives: sorts as counts by sort (`countOrdered`) or as the list of each display carrier's sorts (`countFree`), with `bindings.count` taking the same form.
+
+**Why.** Book I's translate builder reported that with its ordered law ("H*", TRANSLATE.md §1) `compile_items euclid-book1 --dry-run` ran two hours without finishing: overlapping sorts sent every count to `countByEnumeration`, up to 200,000 groups per call at every step. Note 69 §4 rule 4 needs m exact (legal groups times responses), and note 56 §1 needs a construction that refuses what it cannot build rather than one that runs unbounded or bounds. Under a free reading, legality depends only on each position's sorts, so the legal groups are a regular language over the carriers and counting its words is exact and polynomial; under caps it depends on carrier identities, where no count is written, so the compiler refuses. Gate B could not reproduce a subject whose `bindings.count` cannot take counts by sort; the list form lets it.
+
+**Governs:** interfaces stage; item compiler; gates stage gate B
+
+**Licenses:** `interfaces/src/engine/bindings.ts`, `interfaces/src/engine/bindings.test.ts`, `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/scripts/check_bindings.ts`

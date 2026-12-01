@@ -168,6 +168,72 @@ export function countOrdered(p: Ports, sorts: Record<string, number>, r: Reading
   return [...words.values()].reduce((a, b) => a + b, 0);
 }
 
+/** Does the reading put no bound on reuse: no cap, no limit on repeaters, and every run may repeat a
+ *  carrier (grade 4's "H*" and "H_D")? Then a group's legality turns on its carriers' sorts alone, one
+ *  position at a time, and the groups can be counted without a count by sort. */
+export const freeReading = (r: Reading) => r.cap === null && r.repeaters === null && r.repStar && r.repBounded;
+
+/** How many legal ordered groups the production has on a display whose carriers have the given sorts,
+ *  under a free reading (freeReading), where a carrier may be in two sorts (Book I) and a signature may
+ *  have two variadic ports. A group is a word over the carriers; it is legal when some signature parses
+ *  it (parses), with a `*` run no longer than the reading's reach (the display's carriers of its sort, or
+ *  every carrier: the bound countOrdered and bindings.count put on it). The words are counted exactly,
+ *  each once however many parses it has, by the subset construction of the signatures' automaton run on
+ *  classes of carriers that fit the same ports, so the cost is the number of reachable state sets times
+ *  the length, never the number of groups. As countOrdered: refinements are read at each port (a
+ *  carrier fits a port when it is in the port's sort with a listed refinement), inputs past `extras`
+ *  are not counted, and the empty group is no pick. Throws on a mixed signature (no reading is stated)
+ *  and on a reading that is not free (its caps need the carriers' identities, not their sorts). */
+export function countFree(p: Ports, carriers: Sorted[], r: Reading): number {
+  if (!freeReading(r)) throw new Error("countFree counts only under a reading with no caps and repeats everywhere");
+  if (mixedSigs(p).length) throw new Error("a mixed signature has no stated reading (note 104 §1)");
+  // NFA states: [signature, port, inputs taken at that port]; a state at port toks.length accepts
+  const toks = p.sigs;
+  const top = (tk: Tok) => tk[3] !== null ? tk[3] : r.reach === "sort" ? carriers.filter((x) => x.some(([s]) => s === tk[0])).length : carriers.length;
+  const key = (a: number, b: number, c: number) => `${a},${b},${c}`;
+  const close = (states: Set<string>) => {
+    const out = new Set(states), q = [...states];
+    while (q.length) {
+      const [a, b, c] = q.pop()!.split(",").map(Number);
+      const tk = toks[a][b];
+      if (tk && c >= tk[2]) { const k = key(a, b + 1, 0); if (!out.has(k)) { out.add(k); q.push(k); } }
+    }
+    return out;
+  };
+  const accepting = (set: Set<string>) => [...set].some((k) => { const [a, b] = k.split(",").map(Number); return b === toks[a].length; });
+  // classes of carriers: those that fit the same ports move the automaton alike
+  const fit = (x: Sorted) => toks.map((sig) => sig.map((tk) => (one(tk, x) ? "1" : "0")).join("")).join("|");
+  const classes = new Map<string, { x: Sorted; n: number }>();
+  for (const x of carriers) { const f = fit(x); const c = classes.get(f); if (c) c.n++; else classes.set(f, { x, n: 1 }); }
+  const step = (set: Set<string>, x: Sorted) => {
+    const next = new Set<string>();
+    for (const k of set) {
+      const [a, b, c] = k.split(",").map(Number);
+      const tk = toks[a][b];
+      if (tk && c + 1 <= top(tk) && one(tk, x)) next.add(key(a, b, c + 1));
+    }
+    return close(next);
+  };
+  const longest = Math.max(0, ...toks.map((sig) => sig.reduce((n, tk) => n + top(tk), 0)));
+  let layer = new Map<string, { set: Set<string>; n: number }>();
+  const start = close(new Set(toks.map((_, a) => key(a, 0, 0))));
+  layer.set([...start].sort().join(";"), { set: start, n: 1 });
+  let out = 0;
+  for (let len = 1; len <= longest && layer.size; len++) {
+    const next = new Map<string, { set: Set<string>; n: number }>();
+    for (const { set, n } of layer.values()) for (const { x, n: m } of classes.values()) {
+      const to = step(set, x);
+      if (!to.size) continue;
+      const k = [...to].sort().join(";");
+      const e = next.get(k);
+      if (e) e.n += n * m; else next.set(k, { set: to, n: n * m });
+    }
+    for (const { set, n } of next.values()) if (accepting(set)) out += n;
+    layer = next;
+  }
+  return out;
+}
+
 /** How many legal sets the production has with `sorts[s]` carriers of each sort on the display: the
  *  distinct sort counts its signatures take, each the product of the ways to choose that many carriers
  *  of every sort. Refinements are not counted, as in countOrdered. */
