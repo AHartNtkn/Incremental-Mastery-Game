@@ -272,6 +272,25 @@ def kind(p):
     return "dir" if S.S_ISDIR(s.st_mode) else "file" if S.S_ISREG(s.st_mode) else "other"
 
 
+def lkind(p):
+    """The kind of p itself, a symbolic link not followed (what os.lstat sees)."""
+    try:
+        s = os.lstat(p)
+    except OSError:
+        return "missing"
+    import stat as S
+    return "link" if S.S_ISLNK(s.st_mode) else "dir" if S.S_ISDIR(s.st_mode) else \
+        "file" if S.S_ISREG(s.st_mode) else "other"
+
+
+def link_target(p):
+    """What os.readlink returns for p, or None when it raises."""
+    try:
+        return os.fsdecode(os.readlink(p))
+    except OSError:
+        return None
+
+
 def resolve(name, path):
     """Where `import name` would load from along path, as a repository path, or None."""
     import importlib.machinery as M
@@ -371,7 +390,8 @@ def holds(tr, unit):
             return False
     import importlib
     importlib.invalidate_caches()
-    checks = (("files", file_hash), ("read_dirs", dir_digest), ("dirs", listing), ("stats", kind))
+    checks = (("files", file_hash), ("read_dirs", dir_digest), ("dirs", listing), ("stats", kind),
+              ("lstats", lkind), ("links", link_target))
     for field, f in checks:
         if any(f(absolute(p)) != v for p, v in tr.get(field, {}).items()):
             return False
@@ -426,11 +446,13 @@ class Watch:
         if self.on:
             os.write(self.fd, (json.dumps(fields) + "\n").encode())
 
-    def see(self, path, k, what):
-        """A stat of path, with the kind it found (kept as seen, so a later change shows on the next run)."""
+    def see(self, path, k, what, how="s"):
+        """A stat of path ("s", the link followed) or an lstat ("L", not followed) with the kind it found, or
+        a readlink ("R") with the target it returned: kept as seen, so a later change shows on the next
+        run, and compared at the next run by the same call (note 114 review 11 B1)."""
         self.tls.busy = True
         try:
-            self.put("s", os.path.abspath(os.fsdecode(path)) if not k.get("dir_fd") else "", what)
+            self.put(how, os.path.abspath(os.fsdecode(path)) if not k.get("dir_fd") else "", what)
         finally:
             self.tls.busy = False
 
@@ -580,15 +602,22 @@ class Watch:
         self.ff_code = ff_find_spec.__code__
         BE.FileFinder.find_spec = ff_find_spec
 
+        def follow(r):
+            return "dir" if S.S_ISDIR(r.st_mode) else "file" if S.S_ISREG(r.st_mode) else "other"
+
+        def own(r):
+            return "link" if S.S_ISLNK(r.st_mode) else follow(r)
+
         def stat_(path, *a, **k):
             if not watch.on or getattr(watch.tls, "busy", False) or not isinstance(path, (str, bytes, os.PathLike)):
                 return real_stat(path, *a, **k)
+            how = "L" if k.get("follow_symlinks") is False else "s"
             try:
                 r = real_stat(path, *a, **k)
             except OSError:
-                watch.see(path, k, "missing")
+                watch.see(path, k, "missing", how)
                 raise
-            watch.see(path, k, "dir" if S.S_ISDIR(r.st_mode) else "file" if S.S_ISREG(r.st_mode) else "other")
+            watch.see(path, k, own(r) if how == "L" else follow(r), how)
             return r
 
         def lstat_(path, *a, **k):
@@ -597,11 +626,25 @@ class Watch:
             try:
                 r = real_lstat(path, *a, **k)
             except OSError:
-                watch.see(path, k, "missing")
+                watch.see(path, k, "missing", "L")
                 raise
-            watch.see(path, k, "dir" if S.S_ISDIR(r.st_mode) else "file" if S.S_ISREG(r.st_mode) else "other")
+            watch.see(path, k, own(r), "L")
             return r
 
+        real_readlink = os.readlink
+
+        def readlink_(path, *a, **k):
+            if not watch.on or getattr(watch.tls, "busy", False) or not isinstance(path, (str, bytes, os.PathLike)):
+                return real_readlink(path, *a, **k)
+            try:
+                r = real_readlink(path, *a, **k)
+            except OSError:
+                watch.see(path, k, None, "R")
+                raise
+            watch.see(path, k, os.fsdecode(r), "R")
+            return r
+
+        os.readlink = readlink_
         os.stat, os.lstat = stat_, lstat_
         E = type(os.environ)
         get, it = E.__getitem__, E.__iter__
@@ -633,6 +676,7 @@ class Watch:
 def trace(events, unit, started, log=None):
     """The unit's trace from its watch log, or (None, why) when it may not be kept."""
     code, files, dirs, stats, env, imports, untraced = {}, {}, {}, {}, set(), {}, []
+    lstats, links = {}, {}
     ran_std, loaded = set(), set()
     for e in events:
         t = e[0]
@@ -651,16 +695,17 @@ def trace(events, unit, started, log=None):
                     ran_std.add((f, e[3]))
         elif t == "m":
             loaded.add(e[1])
-        elif t in ("o", "l", "s"):
+        elif t in ("o", "l", "s", "L", "R"):
             p = e[1]
             if not p:
                 untraced.append("a path given relative to a directory descriptor")
-            elif p == log or p == "/dev/null" or (t == "s" and e[2] == "dir" and
+            elif p == log or p == "/dev/null" or (t in ("s", "L") and e[2] == "dir" and
                                                                  (str(ROOT) + os.sep).startswith(p.rstrip(os.sep) + os.sep)):
                 pass                             # an ancestor of the checkout is a directory wherever it lives
-            elif t == "s":
-                if stats.setdefault(p, e[2]) != e[2]:
-                    untraced.append(f"{p} changed kind while the unit ran")
+            elif t in ("s", "L", "R"):
+                seen = {"s": stats, "L": lstats, "R": links}[t]
+                if seen.setdefault(p, e[2]) != e[2]:
+                    untraced.append(f"{p} changed while the unit ran")
             else:
                 {"o": files, "l": dirs}[t][p] = None
         elif t == "e":
@@ -692,7 +737,8 @@ def trace(events, unit, started, log=None):
     out = {"rule": RULE, "unit": unit, "python": sys.version, "format": _format(), "startup": startup(),
            "docs": docs, "pos": pos,
            "full": full,
-           "code": {}, "files": {}, "read_dirs": {}, "dirs": {}, "stats": {}, "env": {}, "imports": {}}
+           "code": {}, "files": {}, "read_dirs": {}, "dirs": {}, "stats": {}, "lstats": {}, "links": {},
+           "env": {}, "imports": {}}
     for f, lines in sorted(code.items()):
         got = parsed(f, docs, pos, full)
         if got is None or got[0] == "syntax-error":
@@ -719,7 +765,11 @@ def trace(events, unit, started, log=None):
     for d in sorted(dirs):
         out["dirs"][rel(d)] = listing(d)
     for p in sorted(stats):
-        out["stats"][rel(p)] = stats[p]          # the kind the unit saw
+        out["stats"][rel(p)] = stats[p]          # the kind the unit saw, the link followed
+    for p in sorted(lstats):
+        out["lstats"][rel(p)] = lstats[p]        # the kind of the path itself
+    for p in sorted(links):
+        out["links"][rel(p)] = links[p]          # the target readlink returned
     for k in sorted(env):
         out["env"][k] = env_value(k)
     paths = []

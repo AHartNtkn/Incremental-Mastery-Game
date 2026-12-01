@@ -882,6 +882,27 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(self.computed(), ["0", "1", "2"])
         self.assertTrue(json.loads((self.base / "out" / "0.json").read_text())["x"])
 
+    def test_a_path_resolved_through_a_link_is_kept_and_a_retargeted_link_recomputes(self):
+        """note 114 review 11 B1: realpath lstats each component and reads each link's target; both are
+        recorded and compared by the same call, so an unchanged link keeps the unit and a link pointed
+        at another file recomputes it."""
+        import os
+        self.traced()
+        (self.base / "a.txt").write_text("a")
+        (self.base / "b.txt").write_text("b")
+        os.symlink("a.txt", self.base / "data.txt")
+        self.edit("tools/make.py", "'k': os.environ.get('TOY_K')}",
+                  "'k': os.environ.get('TOY_K'), 'd': pathlib.Path('data.txt').resolve().name}")
+        self.run_traced()
+        self.computed()
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+        (self.base / "data.txt").unlink()
+        os.symlink("b.txt", self.base / "data.txt")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["d"], "b.txt")
+
     def test_a_trace_written_by_another_version_of_the_helper_is_not_held(self):
         """note 114 round 4: a watcher that changed may record more than the one that wrote the trace."""
         self.traced()

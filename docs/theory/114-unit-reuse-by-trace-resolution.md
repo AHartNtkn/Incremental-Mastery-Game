@@ -1,6 +1,6 @@
 # 114. Keeping a unit's result while what it used is unchanged
 
-**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 5 failed (theory reviews 1 to 10, pipeline reviews 28 to 32), fixed in round 6; round 5 removed the carve-outs, and round 6 records module searches at the file system rather than at an entry point; awaiting review round 6. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; every file of code outside the repository, the standard library included, by content; the interpreter's binary; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 6 failed (theory reviews 1 to 11, pipeline reviews 28 to 32), fixed in round 7; round 5 removed the carve-outs, round 6 records module searches at the file system rather than at an entry point, and round 7 compares a link's kind and target by the call that read them; awaiting review round 7. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; every file of code outside the repository, the standard library included, by content; the interpreter's binary; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-12-01. Claude's research. Procedure only. From Anthony's question
 of 2026-12-01 03:21 UTC: "Was the full five-hour recheck actually
@@ -97,7 +97,19 @@ directory and no environment.
   - or when a traced undeclared file's ctime moves during the run.
 
   T′ recomputes such a unit on every run, while S keeps it until a
-  declared file changes. A refusal is no difference: note 93's rank
+  declared file changes.
+- T′ also recomputes a traced unit where S would keep it in two more
+  cases, each a change to a read that may not change the result:
+  - a symbolic link the unit resolved now names another target, even
+    one with the same content (the target is a read, §3);
+  - a path's own kind (by `lstat`) or its followed kind (by `stat`)
+    changed, for example a file replaced by a link to an equal file.
+
+  Both recompute once; the next run keeps the unit. Before round 7 a
+  path lstat'ed through a link was recorded by `lstat` and checked by
+  `stat`, so the two never agreed and every such unit recomputed on
+  every run (review 11 B1). Grade 4's checkout has no link in its
+  path, so its units were not affected. A refusal is no difference: note 93's rank
   stage also wrote refusals unstamped.
 - No grade 4 unit is untraced, so on the stored work T′ never recomputes
   more than S.
@@ -158,7 +170,13 @@ The **trace** of a run records the following:
   the watch started), standard library included, by content.
 - *dirs*, *stats*, *env* and *imports*:
   - each directory listed and its listing;
-  - each path stat'ed and the kind it had (file, directory, missing);
+  - each path stat'ed and the kind it had (file, directory, missing),
+    by the call that made it: a `stat` follows links, an `lstat` (or a
+    `stat` with `follow_symlinks=False`) sees the path itself, a link
+    included, and each is checked again by the same call;
+  - each link read and the target `readlink` returned, which
+    `os.path.realpath` and `Path.resolve()` read for every link on a
+    path;
   - each environment variable read and its value;
   - each import with the file it resolved to along its search path. An
     import resolved outside the repository is also kept by its file's
@@ -193,7 +211,10 @@ The **trace** of a run records the following:
 - **H1.** The unit is deterministic: no read of the clock, no unseeded
   randomness, and no order of a set of strings under hash randomisation.
 - **H2.** Every read from outside the process is one of the kinds above,
-  made through Python's watched calls (§5 lists the rest).
+  made through Python's watched calls (§5 lists the rest). A link's
+  target is such a read: it is recorded when read by `os.readlink`,
+  and a path opened through a link is read at its target, whose
+  content is hashed.
 - **H3.** No step reads a docstring, a line position or a code object
   by a route §4's scans miss. That route would need a token the scan
   looks for, or a standard-library function it lists.
@@ -544,3 +565,15 @@ candidates' presence, so recording those is the exact read. The I1 test
 fails on round 5's helper. The direct-finder test passes on both
 helpers, since round 5 traced that listing too, and stays as a
 regression test.
+
+## 12. Round 6
+
+Round 6 failed on theory review 11 alone. Review 12 and pipeline review
+33 passed it.
+
+| Finding | Closed by |
+|---|---|
+| An `lstat` was recorded with the link's own kind and checked with `stat`, so a unit that resolved a link recomputed on every run | review 11 B1: an `lstat` is recorded as `lstats` and checked by `lstat`, and each `readlink` target is recorded as `links` and checked by `readlink` (§3, H2). Comparing the kinds alone would be unsound: a link retargeted to another existing file keeps its kind. The target closes that, and §2 lists the over-recomputation it costs |
+
+The test (an unchanged link keeps the unit; the link retargeted to
+another file recomputes it) fails on round 6's helper and passes now.

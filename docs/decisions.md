@@ -4264,3 +4264,19 @@ The listed acts stay the search's space. Rule 5 needs the productions run on oth
 **Governs:** interfaces/src/engine/compile.ts, bindings.ts, session.ts, types.ts; interfaces/scripts/compile_items.ts, index_source.ts, run_gates.ts, check_bindings.ts; interfaces/src/render/ItemView.tsx; content/grade4/procedure/pipeline.json (interfaces and gates inputs)
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/src/engine/chart.test.ts`, `interfaces/src/engine/bindings.ts`, `interfaces/src/engine/bindings.test.ts`, `interfaces/src/engine/session.ts`, `interfaces/src/engine/types.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/scripts/index_source.ts`, `interfaces/scripts/run_gates.ts`, `interfaces/scripts/check_bindings.ts`, `content/grade4/procedure/pipeline.json`
+
+## 2026-12-01. Note 114 round 7: lstat and readlink recorded and checked as made
+
+**Who:** Claude (research, note 114), on theory review 11
+
+**What.** Note 114 round 7 compares each file-system read by the call that made it:
+- An `os.lstat`, or an `os.stat` with `follow_symlinks=False`, is recorded with the path's own kind (a link included) as `lstats`, and checked by `lstat`.
+- An `os.stat` that follows links is recorded and checked by `stat`, as before.
+- Each `os.readlink` is recorded with the target it returned as `links`, and checked by `readlink`.
+- Note 114 §2 lists the over-recomputation this costs: a link retargeted to an equal file, or a path whose own kind changed. H2 names a link's target as a read.
+
+**Why.** Theory review 11 B1 found that an lstat was recorded with the link's kind and checked with `stat`. A unit that resolves a link (realpath, `Path.resolve()`) therefore recomputed on every run. Comparing lstat with lstat alone would be unsound, because a link retargeted to another existing file keeps its kind. Recording the target as a read closes that. The test fails on round 6's helper and passes now.
+
+**Governs:** procedure/resume.py
+
+**Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`
