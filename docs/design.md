@@ -11,10 +11,11 @@ he wrote to 2026-11-30), his project-chat messages of 2026-12-01, and
 **How this file governs.** It comes first, after
 [`UNDERSTANDING.md`](../UNDERSTANDING.md) (how to work). A decision, note,
 question-registry answer or piece of code that contradicts Part A is wrong,
-whatever its date, and is fixed to agree with this file. Part B lists what
-the repo uses that Anthony never stated or agreed to: those things may stay
-only while they don't contradict Part A, and they carry no authority of
-his. Part C lists every contradiction found on 2026-12-01 and which side
+whatever its date, and is fixed to agree with this file. Part B lists the
+mechanisms in use that Anthony never stated (kept only while they don't
+contradict Part A), and sorts every constant by whether it is derived from
+Part A's constraints: constants are derived, never his to judge (12-01
+20:54). Part C lists every contradiction found on 2026-12-01 and which side
 this file takes. Part D lists what Part A leaves open, which is research
 (CLAUDE.md rule 2), never something to invent.
 
@@ -523,70 +524,74 @@ checked against them. Each is his.
 
 ---
 
-## Part B. In use, but never stated or agreed by Anthony
+## Part B. Mechanisms he never stated, and constants without a derivation
 
-These are Claude's constructions or research results. They have no
-authority of Anthony's. Each may stay only while it agrees with Part A, and
-each is open to replacement by research.
+**Constants are derived, never judged.** Anthony: "I agreed that they
+should be determined by specific constraints. Their exact values are not
+something I should be passing judgement on, as that would be meaningless"
+(12-01 20:54). So a number in the game is valid exactly when it is computed
+from constraints this file states (his rules in Part A), and its derivation
+is cited. A number with no such derivation is a gap to derive, not
+something to put to him. Rules and mechanisms are different: those are his
+to state, so a mechanism he never stated is listed here, kept only while it
+agrees with Part A, and open to replacement by research.
 
-**Economy**
-- How the harvest's work is counted: each passed lesson and each review at
-  its standard minutes, not the minutes actually taken (notes 12–13,
-  `game/src/core/economy.ts`). His accepted words say "study sets how long
-  the town works"; counting it in standard minutes is ours.
+**Mechanisms in use that he never stated**
+- Counting the harvest's study time at each task's standard minutes, not
+  the minutes taken (notes 12–13, `economy.ts`). His words: "study sets how
+  long the town works".
 - One town-wide rate summed over every learned unit, plus 1 for the town
-  hall (`economy.ts rateOf`), instead of each building's own grow-and-harvest.
-- A building's price, one lesson's standard minutes × the current rate
-  (`priceAt`): flat in what has been bought, against A4 (Part C, item 2).
-  Its trail: the 11-24 economy discussion had cost doubling with every
-  layer (Anthony 16:43); brainstorm 03 B5 (Claude, 11-24) proposed posting prices at the start of
-  each session so an hour player's second lesson isn't blocked, which
-  Anthony accepted inside the 11-24 17:35 harvest proposal; the researchers'
-  answers (notes 12–13, the two-slot store) worked with unit prices; the
-  game then implemented one lesson's minutes × the rate with no growth in
-  purchases. Only the session-start posting has his assent.
-- The starting store (1.92 prices) and the freed share's size (0.08 of a
-  price), and freeing on attempt rather than on completion (decision
-  2026-11-24; Anthony asked for "an objectively correct answer" and didn't
-  object to the one given).
-- The storehouse capacity of just under two prices (note 13's two-slot
-  construction) and its removal on 2026-12-01 (Part C, item 2).
-- Note 11's model of the economy, its Q1 "blocking and abundance" targets
-  per session, and note 117's restatement of them.
-
-**Coins**
-- The memory amplifier's exact form, U × log(1 + S) × min(1, R/0.9) (note
-  76 Prop. 7). The idea is agreed (A8); the formula is not his.
-- The knowledge index that gates levels (collected node-days, note 76 §3)
-  and the gate schedule τ(ℓ).
-- Rule S: a level's price p(ℓ) = one day of the reference player's income
-  when the reference buys it, the same on every building (note 85, note
-  88); the reference path itself (note 90); k, F_max and d as computed by
-  note 88 §4; ℓ_max = 12 taken from his question "a dozen ... What do you
-  think?" (11-27 00:33).
-- The monument price Rule M″ (one return of the reference's base coins
-  after the monument opens), which is note 88's reading of his 11-27 01:09
-  answer.
-- A puzzle's bonus formula (log of the hypervolume gap with ε, note 82 R3)
-  and the leave-one-out budget a_p.
+  hall (`rateOf`), as the form of each building's grow-and-harvest.
+- A topic's price as one lesson's minutes × the current rate (`priceAt`),
+  flat in what has been bought: against A4 (Part C, item 2). Its trail: the
+  11-24 economy discussion had cost doubling with every layer (Anthony
+  16:43); brainstorm 03 B5 (Claude) posted prices at each session's start,
+  which he accepted inside the 11-24 17:35 harvest proposal and replaced on
+  12-01 (Part C, item 11); notes 12–13 worked with unit prices; the game
+  implemented minutes × rate.
+- The freed share on a construction's first attempt (decision 2026-11-24,
+  derived from his ask for "an objectively correct answer"); whether it is
+  still needed under exponential prices is Part D, item 2.
+- Coins: a knowledge index that gates levels (collected node-days, note 76
+  §3); Rule S, pricing a level by its index on a reference path (notes 85,
+  88, 90), against his "exponentially more expensive based on what's
+  already purchased" (Part C, item 5); hiding the coin side until a level
+  past the opening exists.
 - A monument opening when the units its puzzle's moves use are learned
   (decision 2026-11-30); it fits his "unlocked after we have a certain
   number of lessons".
-- Hiding the coin side until a level past the opening exists.
+- Learning: the planner and memory model in detail (notes 41–49, 75), the
+  day plan and "study more", the "skip to the ones that count" button and
+  the remediation rule.
+- Screen and town: every specific icon, label, bar and counter, the town
+  hall, and the town's folder layout (`game/TOWN.md`).
 
-**Learning**
-- The planner and its memory model in detail (notes 41–49, 75, LP rounding
-  candidate), the day plan and "study more".
-- Three tries before a lesson waits (note 68's number; he asked to copy
-  Math Academy, whose number is unpublished).
-- The pace bands: par from the Keystroke-Level Model, Easy within the box,
-  Good up to r² times par (decision 2026-12-01).
-- The "skip to the ones that count" button and the remediation rule.
-- Lesson pricing at a careful correct run.
+**Constants derived from stated constraints** (valid; the derivation is
+the authority)
+- g(I) = log(1 + I): his pick among note 13's computed candidates (A3).
+- The one-day ripening window and the 15 assumed minutes: from his
+  accepted rules (A3, A10).
+- k, F_max, the level spacing d and each monument's price (Rule M″): note
+  88 §§4–4c, from his completion, leave-one-out, balance and one-per-session
+  rules (A8–A9). ℓ_max = 12 is content, from "a dozen" (11-27 00:33).
+- The memory amplifier U × log(1 + S) × min(1, R/0.9): note 76 Prop. 7,
+  from A8's "amplified by memory".
+- A puzzle's bonus and the leave-one-out budget a_p: note 82 R3 and note
+  88 §4.
+- Par: the sum of per-step times from the Keystroke-Level Model, his "each
+  step should take a certain amount of time" (12-01 19:07).
 
-**Screen and town**
-- Every specific icon, label, bar and counter, the town hall, and the
-  folder layout of a town (`game/TOWN.md`).
+**Constants with no derivation (gaps)**
+- The starting store (1.92 prices) and the freed share (0.08): derived from
+  the two-slot store, which no longer exists. To be rederived with the
+  topic price curve (Part D, item 2).
+- Three tries before a lesson waits: note 68's number; Math Academy's is
+  unpublished.
+- The pace bands' multiple r (Easy within the box, Good up to r² × par):
+  his "within a small multiple" with no derivation of the multiple.
+- A puzzle's ε (only 0 < ε ≤ g_best is fixed; research candidate 15).
+- The discount δ = 1/180 below B_lesson, and the planner's horizon and
+  rollout count (stopgaps, `game/README.md`).
 
 ---
 
