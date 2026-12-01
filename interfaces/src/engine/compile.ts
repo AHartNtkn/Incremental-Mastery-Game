@@ -886,3 +886,41 @@ export function posedFamily(item: Item<CState>, seeds: (() => Item<CState>)[], t
   };
   return self;
 }
+
+/** n problems of one family posed side by side as one item (G14, Anthony 2026-12-01: a problem should be
+ *  solvable only by knowing what to do). A single act with few responses (a yes-or-no decision is 1/2)
+ *  cannot be made hard to guess by any drag design, and decoy pieces would leave the prompt unclear about
+ *  which piece it asks of; asking it of n independent instances makes a guess pass with the product of
+ *  their rates. Each member's givens and steps keep their names with the suffix ~k (k from 1), every
+ *  reference is renamed alike, and the kit is asked about each step as its own problem's step, so the
+ *  record's commits for the members serve unchanged. A member's i-th trace joins the others' i-th trace. */
+export function together(ps: BankProblem[], kit: TemplateKit): { problem: BankProblem; kit: TemplateKit } {
+  if (ps.length < 2) return { problem: ps[0], kit };
+  const suf = (k: number) => `~${k + 1}`;
+  const ref = (x: string, k: number) => {
+    const m = /^(given|step):([^#]+)(#\d+)?$/.exec(x);
+    if (m) return `${m[1]}:${m[2]}${suf(k)}${m[3] ?? ""}`;
+    const r = /^read:([^:]+):(.+)$/.exec(x);
+    return r ? `read:${r[1]}:${r[2]}${suf(k)}` : x;
+  };
+  const nT = Math.min(...ps.map((p) => p.traces.length));
+  const problem: BankProblem = {
+    ...ps[0], id: ps.map((p) => p.id).join("+"),
+    givens: Object.fromEntries(ps.flatMap((p, k) => Object.entries(p.givens).map(([n, v]) => [`${n}${suf(k)}`, v]))),
+    traces: Array.from({ length: nT }, (_, t) => ({
+      ...ps[0].traces[t],
+      steps: ps.flatMap((p, k) => p.traces[t].steps.map((st) => ({ ...st, id: `${st.id}${suf(k)}`, inputs: st.inputs.map((x) => ref(String(x), k)) }))),
+    })),
+  };
+  const member = (name: string): [number, string] => { const m = /^(.*)~(\d+)(#\d+)?$/.exec(name); return m ? [Number(m[2]) - 1, m[1] + (m[3] ?? "")] : [0, name]; };
+  const atOf = (at: StepAt): [BankProblem, StepAt] => { const [k, id] = member(at.id); return [ps[k], { problem: ps[k].id, trace: at.trace, id }]; };
+  return {
+    problem,
+    kit: {
+      ...kit,
+      givenCarrier: (layout, name, v) => kit.givenCarrier(layout, member(name)[1], v),
+      responses: (t, s, _g, at) => { const [p, a] = atOf(at); return kit.responses(t, s, p.givens, a); },
+      ...(kit.product ? { product: (t: string, s: CompiledStep, r: string, at: StepAt) => { const [, a] = atOf(at); return kit.product!(t, s, r, a); } } : {}),
+    },
+  };
+}

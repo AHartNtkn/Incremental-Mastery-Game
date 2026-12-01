@@ -290,3 +290,16 @@ By the reviewer `owners.json` names, from a clean export.
 
 A row in [`reviews/workflow-changes.md`](../reviews/workflow-changes.md)
 once both subjects' items have gone through the stages.
+
+## Items posed together (G14, 2026-12-01)
+
+An item whose guess rate (the product of a/m along its script) is over
+MAX_GUESS is posed as n of its family's problems side by side, n the
+fewest with g^n ≤ MAX_GUESS (`together` in `engine/compile.ts`, chosen in
+`scripts/compile_items.ts`). The members are the bank problem and the next
+instances of the family whose givens differ, so no problem appears twice;
+each member keeps its own steps and traces, renamed with a `~k` suffix.
+A chart family is not grouped (its layout places one problem). A family
+whose stored instances are all one problem cannot be grouped and stays
+over the bound until its draw varies; so does a family with no stored
+instances (the anchor items until their `step:` families get instances).

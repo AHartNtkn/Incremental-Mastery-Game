@@ -30,7 +30,11 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { compileItem, REFUSED_PER_SITE, type TemplateKit } from "../src/engine/compile";
+import { compileItem, REFUSED_PER_SITE, together, type CState, type TemplateKit } from "../src/engine/compile";
+import { contextCounts, MAX_GUESS } from "../src/engine/presentation";
+import { scriptOf } from "../src/engine/annotate";
+import type { Catalog } from "../src/engine/session";
+import type { Item } from "../src/engine/types";
 import { KEPT_AT_COMMIT, UNDO_CAP } from "../src/engine/session";
 import { sentences } from "../src/engine/gates";
 import { indexSource } from "./index_source";
@@ -179,6 +183,12 @@ sortAll([...bank.flatMap((q) => universe(q)), ...[...new Set(bank.map((q) => q.f
   return inst ? [...inst.seeds, ...inst.thetas.filter((x): x is Extract<typeof x, { traces: unknown }> => "traces" in x)].flatMap((x) => universe(x)) : [];
 })]);
 
+// the probability that random input solves the item on its worked script (G14's number, g14GuessRate)
+const guessOf = (cat: Catalog<CState>, item: Item<CState>): number => {
+  let s = item.givens(0), g = 1;
+  for (const st of scriptOf(item, 0)) { const sp = cat.spec(st.move.kind); const { m, a } = contextCounts(sp, s, st.move); if (m > 0) g *= a / m; s = sp.apply(s, st.move).state; }
+  return g;
+};
 const refusals: string[] = [];
 const items: Record<string, unknown> = {};
 // per family: its stored instances, each compiled once here (a refusal is a finding about the instance's
@@ -235,6 +245,27 @@ for (const q of bank) {
   const place = places[q.id] ? (at: { trace: number; id: string }) => places[q.id][at.trace]?.[at.id] : undefined;
   const writtenIn = written[q.id] ? (at: { trace: number; id: string }) => written[q.id][at.trace]?.includes(at.id) ?? false : undefined;
   try { c = compileItem(q, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place, writtenIn, ...portOpts(q) }); } catch (e) { refusals.push((e as Error).message); continue; }
+  // an item a random guess solves too often (G14) is posed as n of its family's problems side by side,
+  // n the fewest that bring the guess rate to MAX_GUESS (engine/compile.ts together); a chart family keeps
+  // one problem (its layout places one problem's steps)
+  let members: BankProblem[] | undefined;
+  {
+    const g = guessOf(c.catalog, c.item);
+    const inst = instancesOf(q.family);
+    if (g > MAX_GUESS && !chartFamilies.has(q.family) && inst?.seeds.length) {
+      const n = Math.ceil(Math.log(MAX_GUESS) / Math.log(g));
+      // distinct problems only: two side by side with the same givens pose one problem twice
+      const seen = new Set([JSON.stringify(q.givens)]);
+      const pool = inst.seeds.map((x) => ({ id: seedId(q.family, x.seed), family: q.family, givens: x.givens, traces: x.traces }) as BankProblem)
+        .filter((p) => { const k = JSON.stringify(p.givens); return seen.has(k) ? false : (seen.add(k), true); });
+      if (pool.length >= n - 1) {
+        members = [q, ...pool.slice(0, n - 1)];
+        const T = together(members, kit);
+        try { c = compileItem(T.problem, tr, T.kit, { prompt, base: new Set(base), roles: sig.roles, ...portOpts(T.problem) }); }
+        catch (e) { refusals.push(`${q.id} posed ${n} together: ${(e as Error).message}`); continue; }
+      }
+    }
+  }
   const instanceMax = compileInstances(q, prompt);
   const rules = [...new Set(c.methods.flatMap((m) => m.steps.map((s) => s.rule)))].sort();
   const lang = (sp: string, rule: string) => {
@@ -244,6 +275,8 @@ for (const q of bank) {
   };
   items[q.id] = {
     problem: q,
+    // the problems posed side by side (the first is q), where the item is posed as several (G14)
+    ...(members ? { together: members } : {}),
     family: q.family,
     layout_id: tr.families![q.family]!.layout_id!, // compileItem refuses a family without one
     // a chart family's chart, rows and tray, and where its traces' steps sit (theory/79 §2)
