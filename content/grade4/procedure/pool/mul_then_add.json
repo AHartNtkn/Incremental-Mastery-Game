@@ -1,0 +1,6101 @@
+{
+ "family": "mul_then_add",
+ "grid": [
+  {}
+ ],
+ "instances": 92,
+ "failures": 0,
+ "failed": [],
+ "least_evidence": {
+  "add.decide_carry|option-drop": 0.96875,
+  "add.decide_carry|word-field": 0.96875,
+  "add.digit_on|number-board": 0.999997,
+  "add.digit_on|number-field": 0.999999,
+  "add.fact|number-board": 0.999936,
+  "add.fact|number-field": 0.999999,
+  "copy|slot-fill": 0.941176,
+  "meth.combine_first|option-drop": 0.981481,
+  "meth.combine_first|word-field": 0.981481,
+  "meth.each_then_add|option-drop": 0.981481,
+  "meth.each_then_add|word-field": 0.981481,
+  "mul.fact|number-board": 0.999906,
+  "mul.fact|number-field": 0.999999,
+  "mul.one|number-board": 0.999924,
+  "mul.one|number-field": 0.999999,
+  "pv.all_zero|number-board": 0.999999,
+  "pv.all_zero|number-field": 1.0,
+  "pv.bring_down|number-board": 0.999999,
+  "pv.bring_down|number-field": 1.0,
+  "pv.combine|number-field": 0.999999,
+  "pv.compose|number-field": 1.0,
+  "pv.ones|number-board": 0.999856,
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.996296,
+  "pv.tens|number-board": 0.999864,
+  "pv.tens|number-field": 0.999999,
+  "pv.term_hundreds|number-field": 1.0,
+  "pv.term_tens|number-field": 0.999999,
+  "pv.times_pow10|number-board": 0.999953,
+  "pv.times_pow10|number-field": 0.999999,
+  "pv.unit_product|number-board": 0.999986,
+  "pv.unit_product|number-field": 0.999999,
+  "rel.equal_groups_total|relation-field": 0.999999,
+  "rel.join|relation-field": 1.0,
+  "rel.same_count|relation-field": 0.999999
+ },
+ "largest_result": {
+  "add.digit_on": 22,
+  "add.fact": 19,
+  "copy": 8,
+  "mul.fact": 81,
+  "mul.one": 9,
+  "pv.all_zero": 0,
+  "pv.bring_down": 9,
+  "pv.combine": 990,
+  "pv.compose": 1344,
+  "pv.ones": 9,
+  "pv.tens": 2,
+  "pv.term_hundreds": 900,
+  "pv.term_tens": 720,
+  "pv.times_pow10": 800,
+  "pv.unit_product": 100
+ },
+ "results": {
+  "add.digit_on": [
+   [
+    20,
+    20
+   ],
+   [
+    22,
+    22
+   ]
+  ],
+  "add.fact": [
+   [
+    2,
+    19
+   ]
+  ],
+  "copy": [
+   [
+    1,
+    8
+   ]
+  ],
+  "mul.fact": [
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    18,
+    18
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    27,
+    28
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    32,
+    32
+   ],
+   [
+    35,
+    36
+   ],
+   [
+    40,
+    40
+   ],
+   [
+    42,
+    42
+   ],
+   [
+    45,
+    45
+   ],
+   [
+    48,
+    49
+   ],
+   [
+    54,
+    54
+   ],
+   [
+    56,
+    56
+   ],
+   [
+    63,
+    64
+   ],
+   [
+    72,
+    72
+   ],
+   [
+    81,
+    81
+   ]
+  ],
+  "mul.one": [
+   [
+    1,
+    9
+   ]
+  ],
+  "pv.all_zero": [
+   [
+    0,
+    0
+   ]
+  ],
+  "pv.bring_down": [
+   [
+    1,
+    9
+   ]
+  ],
+  "pv.combine": [
+   [
+    28,
+    28
+   ],
+   [
+    46,
+    46
+   ],
+   [
+    63,
+    63
+   ],
+   [
+    84,
+    84
+   ],
+   [
+    86,
+    86
+   ],
+   [
+    88,
+    88
+   ],
+   [
+    96,
+    96
+   ],
+   [
+    104,
+    104
+   ],
+   [
+    108,
+    108
+   ],
+   [
+    114,
+    115
+   ],
+   [
+    118,
+    118
+   ],
+   [
+    126,
+    126
+   ],
+   [
+    130,
+    130
+   ],
+   [
+    140,
+    140
+   ],
+   [
+    142,
+    142
+   ],
+   [
+    156,
+    156
+   ],
+   [
+    164,
+    164
+   ],
+   [
+    168,
+    168
+   ],
+   [
+    186,
+    186
+   ],
+   [
+    189,
+    189
+   ],
+   [
+    205,
+    205
+   ],
+   [
+    220,
+    220
+   ],
+   [
+    228,
+    228
+   ],
+   [
+    243,
+    243
+   ],
+   [
+    245,
+    245
+   ],
+   [
+    248,
+    248
+   ],
+   [
+    255,
+    255
+   ],
+   [
+    288,
+    288
+   ],
+   [
+    315,
+    315
+   ],
+   [
+    324,
+    324
+   ],
+   [
+    328,
+    328
+   ],
+   [
+    330,
+    330
+   ],
+   [
+    342,
+    342
+   ],
+   [
+    432,
+    432
+   ],
+   [
+    440,
+    440
+   ],
+   [
+    456,
+    456
+   ],
+   [
+    459,
+    459
+   ],
+   [
+    497,
+    497
+   ],
+   [
+    567,
+    568
+   ],
+   [
+    639,
+    639
+   ],
+   [
+    729,
+    729
+   ],
+   [
+    990,
+    990
+   ]
+  ],
+  "pv.compose": [
+   [
+    42,
+    42
+   ],
+   [
+    48,
+    48
+   ],
+   [
+    56,
+    56
+   ],
+   [
+    58,
+    58
+   ],
+   [
+    60,
+    60
+   ],
+   [
+    70,
+    70
+   ],
+   [
+    78,
+    78
+   ],
+   [
+    80,
+    81
+   ],
+   [
+    84,
+    85
+   ],
+   [
+    92,
+    92
+   ],
+   [
+    96,
+    96
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    112,
+    112
+   ],
+   [
+    114,
+    114
+   ],
+   [
+    116,
+    116
+   ],
+   [
+    119,
+    120
+   ],
+   [
+    128,
+    128
+   ],
+   [
+    133,
+    133
+   ],
+   [
+    136,
+    136
+   ],
+   [
+    141,
+    141
+   ],
+   [
+    144,
+    144
+   ],
+   [
+    148,
+    148
+   ],
+   [
+    152,
+    152
+   ],
+   [
+    154,
+    154
+   ],
+   [
+    160,
+    162
+   ],
+   [
+    165,
+    165
+   ],
+   [
+    168,
+    168
+   ],
+   [
+    172,
+    172
+   ],
+   [
+    174,
+    174
+   ],
+   [
+    178,
+    178
+   ],
+   [
+    184,
+    184
+   ],
+   [
+    189,
+    190
+   ],
+   [
+    196,
+    196
+   ],
+   [
+    204,
+    204
+   ],
+   [
+    207,
+    208
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    232,
+    232
+   ],
+   [
+    237,
+    237
+   ],
+   [
+    242,
+    243
+   ],
+   [
+    247,
+    247
+   ],
+   [
+    252,
+    253
+   ],
+   [
+    255,
+    256
+   ],
+   [
+    264,
+    264
+   ],
+   [
+    267,
+    267
+   ],
+   [
+    270,
+    270
+   ],
+   [
+    282,
+    282
+   ],
+   [
+    285,
+    285
+   ],
+   [
+    288,
+    288
+   ],
+   [
+    290,
+    290
+   ],
+   [
+    294,
+    294
+   ],
+   [
+    296,
+    296
+   ],
+   [
+    300,
+    300
+   ],
+   [
+    304,
+    304
+   ],
+   [
+    306,
+    306
+   ],
+   [
+    312,
+    312
+   ],
+   [
+    320,
+    320
+   ],
+   [
+    324,
+    324
+   ],
+   [
+    329,
+    329
+   ],
+   [
+    336,
+    336
+   ],
+   [
+    344,
+    344
+   ],
+   [
+    350,
+    350
+   ],
+   [
+    360,
+    360
+   ],
+   [
+    364,
+    364
+   ],
+   [
+    368,
+    368
+   ],
+   [
+    370,
+    370
+   ],
+   [
+    372,
+    372
+   ],
+   [
+    376,
+    376
+   ],
+   [
+    378,
+    378
+   ],
+   [
+    384,
+    384
+   ],
+   [
+    395,
+    395
+   ],
+   [
+    400,
+    400
+   ],
+   [
+    406,
+    406
+   ],
+   [
+    408,
+    408
+   ],
+   [
+    413,
+    413
+   ],
+   [
+    429,
+    429
+   ],
+   [
+    432,
+    432
+   ],
+   [
+    434,
+    434
+   ],
+   [
+    441,
+    441
+   ],
+   [
+    444,
+    444
+   ],
+   [
+    456,
+    456
+   ],
+   [
+    468,
+    468
+   ],
+   [
+    470,
+    470
+   ],
+   [
+    477,
+    477
+   ],
+   [
+    496,
+    496
+   ],
+   [
+    513,
+    513
+   ],
+   [
+    531,
+    531
+   ],
+   [
+    533,
+    533
+   ],
+   [
+    539,
+    540
+   ],
+   [
+    544,
+    544
+   ],
+   [
+    558,
+    558
+   ],
+   [
+    574,
+    574
+   ],
+   [
+    576,
+    576
+   ],
+   [
+    581,
+    581
+   ],
+   [
+    588,
+    588
+   ],
+   [
+    592,
+    592
+   ],
+   [
+    594,
+    594
+   ],
+   [
+    608,
+    608
+   ],
+   [
+    623,
+    624
+   ],
+   [
+    630,
+    630
+   ],
+   [
+    632,
+    632
+   ],
+   [
+    648,
+    648
+   ],
+   [
+    658,
+    658
+   ],
+   [
+    660,
+    660
+   ],
+   [
+    682,
+    682
+   ],
+   [
+    684,
+    684
+   ],
+   [
+    696,
+    696
+   ],
+   [
+    712,
+    712
+   ],
+   [
+    714,
+    714
+   ],
+   [
+    720,
+    720
+   ],
+   [
+    738,
+    738
+   ],
+   [
+    740,
+    741
+   ],
+   [
+    747,
+    747
+   ],
+   [
+    756,
+    756
+   ],
+   [
+    768,
+    768
+   ],
+   [
+    774,
+    774
+   ],
+   [
+    781,
+    781
+   ],
+   [
+    800,
+    801
+   ],
+   [
+    819,
+    819
+   ],
+   [
+    836,
+    836
+   ],
+   [
+    891,
+    891
+   ],
+   [
+    902,
+    902
+   ],
+   [
+    912,
+    912
+   ],
+   [
+    924,
+    924
+   ],
+   [
+    936,
+    936
+   ],
+   [
+    954,
+    954
+   ],
+   [
+    960,
+    960
+   ],
+   [
+    962,
+    962
+   ],
+   [
+    969,
+    969
+   ],
+   [
+    972,
+    972
+   ],
+   [
+    979,
+    979
+   ],
+   [
+    990,
+    990
+   ],
+   [
+    992,
+    992
+   ],
+   [
+    994,
+    994
+   ],
+   [
+    1054,
+    1054
+   ],
+   [
+    1065,
+    1065
+   ],
+   [
+    1088,
+    1088
+   ],
+   [
+    1118,
+    1118
+   ],
+   [
+    1120,
+    1120
+   ],
+   [
+    1176,
+    1176
+   ],
+   [
+    1328,
+    1328
+   ],
+   [
+    1344,
+    1344
+   ]
+  ],
+  "pv.ones": [
+   [
+    0,
+    9
+   ]
+  ],
+  "pv.tens": [
+   [
+    1,
+    2
+   ]
+  ],
+  "pv.term_hundreds": [
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    200
+   ],
+   [
+    300,
+    300
+   ],
+   [
+    400,
+    400
+   ],
+   [
+    500,
+    500
+   ],
+   [
+    600,
+    600
+   ],
+   [
+    700,
+    700
+   ],
+   [
+    800,
+    800
+   ],
+   [
+    900,
+    900
+   ]
+  ],
+  "pv.term_tens": [
+   [
+    10,
+    10
+   ],
+   [
+    20,
+    20
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    40,
+    40
+   ],
+   [
+    50,
+    50
+   ],
+   [
+    60,
+    60
+   ],
+   [
+    70,
+    70
+   ],
+   [
+    80,
+    80
+   ],
+   [
+    90,
+    90
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    120,
+    120
+   ],
+   [
+    140,
+    140
+   ],
+   [
+    150,
+    150
+   ],
+   [
+    160,
+    160
+   ],
+   [
+    180,
+    180
+   ],
+   [
+    200,
+    200
+   ],
+   [
+    210,
+    210
+   ],
+   [
+    240,
+    240
+   ],
+   [
+    250,
+    250
+   ],
+   [
+    270,
+    270
+   ],
+   [
+    280,
+    280
+   ],
+   [
+    300,
+    300
+   ],
+   [
+    320,
+    320
+   ],
+   [
+    350,
+    350
+   ],
+   [
+    360,
+    360
+   ],
+   [
+    400,
+    400
+   ],
+   [
+    420,
+    420
+   ],
+   [
+    450,
+    450
+   ],
+   [
+    480,
+    480
+   ],
+   [
+    490,
+    490
+   ],
+   [
+    540,
+    540
+   ],
+   [
+    560,
+    560
+   ],
+   [
+    630,
+    630
+   ],
+   [
+    640,
+    640
+   ],
+   [
+    720,
+    720
+   ]
+  ],
+  "pv.times_pow10": [
+   [
+    160,
+    160
+   ],
+   [
+    320,
+    320
+   ],
+   [
+    470,
+    470
+   ],
+   [
+    540,
+    540
+   ],
+   [
+    720,
+    720
+   ],
+   [
+    740,
+    740
+   ],
+   [
+    800,
+    800
+   ]
+  ],
+  "pv.unit_product": [
+   [
+    100,
+    100
+   ]
+  ]
+ },
+ "responses": {
+  "copy|slot-fill": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   27,
+   28,
+   29,
+   30,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   40,
+   42,
+   43,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   52,
+   53,
+   54,
+   56,
+   57,
+   58,
+   60,
+   62,
+   63,
+   64,
+   66,
+   68,
+   70,
+   71,
+   72,
+   74,
+   76,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   88,
+   89,
+   90,
+   92,
+   96,
+   100,
+   102,
+   104,
+   112,
+   114,
+   115,
+   116,
+   119,
+   120,
+   126,
+   128,
+   133,
+   136,
+   140,
+   141,
+   142,
+   144,
+   148,
+   150,
+   152,
+   154,
+   156,
+   160,
+   161,
+   162,
+   164,
+   165,
+   168,
+   174,
+   178,
+   180,
+   186,
+   190,
+   200,
+   207,
+   210,
+   224,
+   228,
+   232,
+   237,
+   240,
+   245,
+   248,
+   250,
+   252,
+   264,
+   267,
+   270,
+   280,
+   282,
+   285,
+   288,
+   290,
+   294,
+   296,
+   300,
+   306,
+   315,
+   320,
+   324,
+   328,
+   329,
+   330,
+   336,
+   344,
+   350,
+   360,
+   364,
+   370,
+   372,
+   376,
+   378,
+   384,
+   395,
+   406,
+   420,
+   434,
+   441,
+   444,
+   450,
+   468,
+   477,
+   480,
+   490,
+   496,
+   497,
+   540,
+   544,
+   558,
+   560,
+   567,
+   568,
+   574,
+   576,
+   581,
+   588,
+   592,
+   594,
+   600,
+   623,
+   630,
+   639,
+   640,
+   648,
+   684,
+   700,
+   712,
+   720,
+   738,
+   747,
+   756,
+   774,
+   800
+  ]
+ },
+ "check_inputs": {},
+ "ineligible": {},
+ "templates": {
+  "add.decide_carry": [
+   "option-drop",
+   "word-field"
+  ],
+  "add.digit_on": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "add.fact": [
+   "number-board",
+   "number-field"
+  ],
+  "copy": [
+   "slot-fill"
+  ],
+  "meth.combine_first": [
+   "option-drop",
+   "word-field"
+  ],
+  "meth.each_then_add": [
+   "option-drop",
+   "word-field"
+  ],
+  "mul.fact": [
+   "number-board",
+   "number-field"
+  ],
+  "mul.one": [
+   "number-board",
+   "number-field"
+  ],
+  "pv.all_zero": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "pv.bring_down": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "pv.combine": [
+   "number-field"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
+  "pv.ones": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "pv.split": [
+   "chart-field"
+  ],
+  "pv.tens": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "pv.term_hundreds": [
+   "number-field"
+  ],
+  "pv.term_tens": [
+   "number-field"
+  ],
+  "pv.times_pow10": [
+   "number-field"
+  ],
+  "pv.unit_product": [
+   "number-board",
+   "number-field"
+  ],
+  "rel.equal_groups_total": [
+   "relation-field"
+  ],
+  "rel.join": [
+   "relation-field"
+  ],
+  "rel.same_count": [
+   "relation-field"
+  ]
+ },
+ "chart": {
+  "keys": "trace",
+  "given_rows": 8,
+  "columns": 4,
+  "rows": {
+   "0|add.fact|0": "working",
+   "0|mul.fact|0": "working",
+   "0|mul.one|0": "working",
+   "0|pv.all_zero|0": "answer",
+   "0|pv.all_zero|1": "answer",
+   "0|pv.all_zero|2": "answer",
+   "0|pv.bring_down|0": "answer",
+   "0|pv.bring_down|1": "answer",
+   "0|pv.ones|0": "answer",
+   "1|add.digit_on|0": "working",
+   "1|add.fact|0": "working",
+   "1|add.fact|1": "working",
+   "1|add.fact|2": "working",
+   "1|add.fact|3": "working",
+   "1|mul.one|0": "working",
+   "1|pv.all_zero|0": "answer",
+   "1|pv.bring_down|0": "answer",
+   "1|pv.ones|0": "answer",
+   "1|pv.ones|1": "answer",
+   "1|pv.tens|0": "carry",
+   "1|pv.term_hundreds|0": "working",
+   "1|pv.term_tens|0": "working",
+   "1|pv.term_tens|1": "working",
+   "1|pv.unit_product|0": "working",
+   "2|add.fact|0": "working",
+   "2|add.fact|1": "working",
+   "2|add.fact|2": "working",
+   "2|copy|0": "answer",
+   "2|copy|1": "answer",
+   "2|pv.ones|0": "answer",
+   "2|pv.tens|0": "carry",
+   "2|pv.tens|1": "carry",
+   "3|copy|0": "answer",
+   "3|pv.tens|0": "carry"
+  },
+  "reads": {
+   "0|add.fact|0": [
+    28,
+    72
+   ],
+   "0|mul.fact|0": [
+    0,
+    41
+   ],
+   "0|mul.one|0": [
+    0,
+    16
+   ],
+   "0|pv.all_zero|0": [
+    23,
+    23
+   ],
+   "0|pv.all_zero|1": [
+    3,
+    3
+   ],
+   "0|pv.all_zero|2": [
+    3,
+    3
+   ],
+   "0|pv.bring_down|0": [
+    135,
+    135
+   ],
+   "0|pv.bring_down|1": [
+    48,
+    48
+   ],
+   "0|pv.ones|0": [
+    44,
+    44
+   ],
+   "1|add.digit_on|0": [
+    0,
+    2
+   ],
+   "1|add.fact|0": [
+    79,
+    160
+   ],
+   "1|add.fact|1": [
+    50,
+    105
+   ],
+   "1|add.fact|2": [
+    13,
+    56
+   ],
+   "1|add.fact|3": [
+    5,
+    20
+   ],
+   "1|mul.one|0": [
+    0,
+    59
+   ],
+   "1|pv.all_zero|0": [
+    2,
+    2
+   ],
+   "1|pv.bring_down|0": [
+    9,
+    9
+   ],
+   "1|pv.ones|0": [
+    110,
+    110
+   ],
+   "1|pv.ones|1": [
+    16,
+    16
+   ],
+   "1|pv.tens|0": [
+    0,
+    44
+   ],
+   "1|pv.term_hundreds|0": [
+    0,
+    59
+   ],
+   "1|pv.term_tens|0": [
+    0,
+    59
+   ],
+   "1|pv.term_tens|1": [
+    0,
+    59
+   ],
+   "1|pv.unit_product|0": [
+    0,
+    59
+   ],
+   "2|add.fact|0": [
+    87,
+    139
+   ],
+   "2|add.fact|1": [
+    51,
+    64
+   ],
+   "2|add.fact|2": [
+    5,
+    6
+   ],
+   "2|copy|0": [
+    79,
+    79
+   ],
+   "2|copy|1": [
+    29,
+    29
+   ],
+   "2|pv.ones|0": [
+    16,
+    16
+   ],
+   "2|pv.tens|0": [
+    0,
+    110
+   ],
+   "2|pv.tens|1": [
+    0,
+    16
+   ],
+   "3|copy|0": [
+    16,
+    16
+   ],
+   "3|pv.tens|0": [
+    0,
+    16
+   ]
+  },
+  "cells": {
+   "0|answer": 3,
+   "0|working": 1,
+   "1|answer": 3,
+   "1|carry": 1,
+   "1|working": 7,
+   "2|answer": 3,
+   "2|carry": 2,
+   "2|working": 3,
+   "3|answer": 1,
+   "3|carry": 1
+  }
+ },
+ "bank": {
+  "problems": 4
+ },
+ "pool": {
+  "bank": [
+   {
+    "problem": "GEN-stated-mul_then_add",
+    "givens": {
+     "n": 32,
+     "p1": 7,
+     "p2": 3,
+     "story": [
+      {
+       "text": "A club buys 32 pens at $7 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          32,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 32 notebooks at $3 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          32,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          224,
+          96
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "problem": "MCAS-2025-29a",
+    "givens": {
+     "n": 29,
+     "p1": 4,
+     "p2": 2,
+     "story": [
+      {
+       "text": "A club buys 29 pens at $4 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          29,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 29 notebooks at $2 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          29,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          116,
+          58
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "problem": "MCAS-2026-32",
+    "givens": {
+     "n": 39,
+     "p1": 8,
+     "p2": 8,
+     "story": [
+      {
+       "text": "A club buys 39 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          39,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 39 notebooks at $8 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          39,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          312,
+          312
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "problem": "NYSTP-2024-32",
+    "givens": {
+     "n": 80,
+     "p1": 3,
+     "p2": 2,
+     "story": [
+      {
+       "text": "A club buys 80 pens at $3 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          80,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 80 notebooks at $2 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          80,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          240,
+          160
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "thetas": [
+   {
+    "theta": {},
+    "givens": {
+     "n": 23,
+     "p1": 4,
+     "p2": 4,
+     "story": [
+      {
+       "text": "A club buys 23 pens at $4 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          23,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 23 notebooks at $4 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          23,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          92,
+          92
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "seeds": [
+   {
+    "seed": 1,
+    "theta": {},
+    "givens": {
+     "n": 54,
+     "p1": 5,
+     "p2": 3,
+     "story": [
+      {
+       "text": "A club buys 54 pens at $5 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          54,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 54 notebooks at $3 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          54,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          270,
+          162
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 2,
+    "theta": {},
+    "givens": {
+     "n": 23,
+     "p1": 9,
+     "p2": 2,
+     "story": [
+      {
+       "text": "A club buys 23 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          23,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 23 notebooks at $2 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          23,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          207,
+          46
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 3,
+    "theta": {},
+    "givens": {
+     "n": 49,
+     "p1": 6,
+     "p2": 5,
+     "story": [
+      {
+       "text": "A club buys 49 pens at $6 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          49,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 49 notebooks at $5 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          49,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          294,
+          245
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 4,
+    "theta": {},
+    "givens": {
+     "n": 71,
+     "p1": 7,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 71 pens at $7 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          71,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 71 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          71,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          497,
+          497
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 5,
+    "theta": {},
+    "givens": {
+     "n": 24,
+     "p1": 6,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 24 pens at $6 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          24,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 24 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          24,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          144,
+          168
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 6,
+    "theta": {},
+    "givens": {
+     "n": 17,
+     "p1": 7,
+     "p2": 8,
+     "story": [
+      {
+       "text": "A club buys 17 pens at $7 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          17,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 17 notebooks at $8 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          17,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          119,
+          136
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 7,
+    "theta": {},
+    "givens": {
+     "n": 42,
+     "p1": 9,
+     "p2": 9,
+     "story": [
+      {
+       "text": "A club buys 42 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          42,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 42 notebooks at $9 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          42,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          378,
+          378
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 8,
+    "theta": {},
+    "givens": {
+     "n": 90,
+     "p1": 7,
+     "p2": 4,
+     "story": [
+      {
+       "text": "A club buys 90 pens at $7 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          90,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 90 notebooks at $4 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          90,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          630,
+          360
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 9,
+    "theta": {},
+    "givens": {
+     "n": 57,
+     "p1": 6,
+     "p2": 2,
+     "story": [
+      {
+       "text": "A club buys 57 pens at $6 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          57,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 57 notebooks at $2 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          57,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          342,
+          114
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 10,
+    "theta": {},
+    "givens": {
+     "n": 82,
+     "p1": 4,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 82 pens at $4 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          82,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 82 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          82,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          328,
+          574
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {},
+    "givens": {
+     "n": 80,
+     "p1": 4,
+     "p2": 5,
+     "story": [
+      {
+       "text": "A club buys 80 pens at $4 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          80,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 80 notebooks at $5 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          80,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          320,
+          400
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "n": 50,
+     "p1": 2,
+     "p2": 4,
+     "story": [
+      {
+       "text": "A club buys 50 pens at $2 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          50,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 50 notebooks at $4 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          50,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          100,
+          200
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "n": 83,
+     "p1": 9,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 83 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          83,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 83 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          83,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          747,
+          581
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "n": 16,
+     "p1": 7,
+     "p2": 9,
+     "story": [
+      {
+       "text": "A club buys 16 pens at $7 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          16,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 16 notebooks at $9 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          16,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          112,
+          144
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "n": 17,
+     "p1": 5,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 17 pens at $5 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          17,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 17 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          17,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          85,
+          119
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "n": 16,
+     "p1": 8,
+     "p2": 5,
+     "story": [
+      {
+       "text": "A club buys 16 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          16,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 16 notebooks at $5 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          16,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          128,
+          80
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "n": 82,
+     "p1": 9,
+     "p2": 2,
+     "story": [
+      {
+       "text": "A club buys 82 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          82,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 82 notebooks at $2 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          82,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          738,
+          164
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "n": 86,
+     "p1": 9,
+     "p2": 4,
+     "story": [
+      {
+       "text": "A club buys 86 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          86,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 86 notebooks at $4 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          86,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          774,
+          344
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "n": 51,
+     "p1": 9,
+     "p2": 5,
+     "story": [
+      {
+       "text": "A club buys 51 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          51,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 51 notebooks at $5 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          51,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          459,
+          255
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "n": 76,
+     "p1": 4,
+     "p2": 8,
+     "story": [
+      {
+       "text": "A club buys 76 pens at $4 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          76,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 76 notebooks at $8 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          76,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          304,
+          608
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "n": 20,
+     "p1": 3,
+     "p2": 2,
+     "story": [
+      {
+       "text": "A club buys 20 pens at $3 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          20,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 20 notebooks at $2 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          20,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          60,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "n": 23,
+     "p1": 9,
+     "p2": 2,
+     "story": [
+      {
+       "text": "A club buys 23 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          23,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 23 notebooks at $2 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          23,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          207,
+          46
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "n": 81,
+     "p1": 7,
+     "p2": 4,
+     "story": [
+      {
+       "text": "A club buys 81 pens at $7 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          81,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 81 notebooks at $4 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          81,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          567,
+          324
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "n": 57,
+     "p1": 4,
+     "p2": 9,
+     "story": [
+      {
+       "text": "A club buys 57 pens at $4 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          57,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 57 notebooks at $9 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          57,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          228,
+          513
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "n": 74,
+     "p1": 8,
+     "p2": 5,
+     "story": [
+      {
+       "text": "A club buys 74 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          74,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 74 notebooks at $5 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          74,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          592,
+          370
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "n": 53,
+     "p1": 9,
+     "p2": 9,
+     "story": [
+      {
+       "text": "A club buys 53 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          53,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 53 notebooks at $9 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          53,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          477,
+          477
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "n": 89,
+     "p1": 7,
+     "p2": 2,
+     "story": [
+      {
+       "text": "A club buys 89 pens at $7 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          89,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 89 notebooks at $2 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          89,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          623,
+          178
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "n": 33,
+     "p1": 5,
+     "p2": 8,
+     "story": [
+      {
+       "text": "A club buys 33 pens at $5 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          33,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 33 notebooks at $8 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          33,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          165,
+          264
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {},
+    "givens": {
+     "n": 79,
+     "p1": 5,
+     "p2": 3,
+     "story": [
+      {
+       "text": "A club buys 79 pens at $5 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          79,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 79 notebooks at $3 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          79,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          395,
+          237
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 30,
+    "theta": {},
+    "givens": {
+     "n": 62,
+     "p1": 8,
+     "p2": 9,
+     "story": [
+      {
+       "text": "A club buys 62 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          62,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 62 notebooks at $9 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          62,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          496,
+          558
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 31,
+    "theta": {},
+    "givens": {
+     "n": 55,
+     "p1": 8,
+     "p2": 4,
+     "story": [
+      {
+       "text": "A club buys 55 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          55,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 55 notebooks at $4 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          55,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          440,
+          220
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 32,
+    "theta": {},
+    "givens": {
+     "n": 66,
+     "p1": 5,
+     "p2": 9,
+     "story": [
+      {
+       "text": "A club buys 66 pens at $5 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          66,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 66 notebooks at $9 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          66,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          330,
+          594
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 33,
+    "theta": {},
+    "givens": {
+     "n": 52,
+     "p1": 2,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 52 pens at $2 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          52,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 52 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          52,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          104,
+          364
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 34,
+    "theta": {},
+    "givens": {
+     "n": 70,
+     "p1": 8,
+     "p2": 8,
+     "story": [
+      {
+       "text": "A club buys 70 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          70,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 70 notebooks at $8 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          70,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          560,
+          560
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 35,
+    "theta": {},
+    "givens": {
+     "n": 72,
+     "p1": 9,
+     "p2": 4,
+     "story": [
+      {
+       "text": "A club buys 72 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          72,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 72 notebooks at $4 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          72,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          648,
+          288
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 36,
+    "theta": {},
+    "givens": {
+     "n": 41,
+     "p1": 5,
+     "p2": 8,
+     "story": [
+      {
+       "text": "A club buys 41 pens at $5 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          41,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 41 notebooks at $8 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          41,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          205,
+          328
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 37,
+    "theta": {},
+    "givens": {
+     "n": 68,
+     "p1": 8,
+     "p2": 8,
+     "story": [
+      {
+       "text": "A club buys 68 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          68,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 68 notebooks at $8 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          68,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          544,
+          544
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 38,
+    "theta": {},
+    "givens": {
+     "n": 82,
+     "p1": 4,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 82 pens at $4 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          82,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 82 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          82,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          328,
+          574
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 39,
+    "theta": {},
+    "givens": {
+     "n": 80,
+     "p1": 8,
+     "p2": 2,
+     "story": [
+      {
+       "text": "A club buys 80 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          80,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 80 notebooks at $2 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          80,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          640,
+          160
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 40,
+    "theta": {},
+    "givens": {
+     "n": 84,
+     "p1": 9,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 84 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          84,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 84 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          84,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          756,
+          588
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 41,
+    "theta": {},
+    "givens": {
+     "n": 58,
+     "p1": 7,
+     "p2": 5,
+     "story": [
+      {
+       "text": "A club buys 58 pens at $7 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          58,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 58 notebooks at $5 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          58,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          406,
+          290
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 42,
+    "theta": {},
+    "givens": {
+     "n": 20,
+     "p1": 2,
+     "p2": 5,
+     "story": [
+      {
+       "text": "A club buys 20 pens at $2 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          20,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 20 notebooks at $5 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          20,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          40,
+          100
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 43,
+    "theta": {},
+    "givens": {
+     "n": 47,
+     "p1": 8,
+     "p2": 6,
+     "story": [
+      {
+       "text": "A club buys 47 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          47,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 47 notebooks at $6 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          47,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          376,
+          282
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 44,
+    "theta": {},
+    "givens": {
+     "n": 15,
+     "p1": 4,
+     "p2": 4,
+     "story": [
+      {
+       "text": "A club buys 15 pens at $4 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          15,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 15 notebooks at $4 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          15,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          60,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 45,
+    "theta": {},
+    "givens": {
+     "n": 45,
+     "p1": 8,
+     "p2": 6,
+     "story": [
+      {
+       "text": "A club buys 45 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          45,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 45 notebooks at $6 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          45,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          360,
+          270
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 46,
+    "theta": {},
+    "givens": {
+     "n": 23,
+     "p1": 5,
+     "p2": 2,
+     "story": [
+      {
+       "text": "A club buys 23 pens at $5 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          23,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 23 notebooks at $2 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          23,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          115,
+          46
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 47,
+    "theta": {},
+    "givens": {
+     "n": 16,
+     "p1": 6,
+     "p2": 8,
+     "story": [
+      {
+       "text": "A club buys 16 pens at $6 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          16,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 16 notebooks at $8 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          16,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          96,
+          128
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 48,
+    "theta": {},
+    "givens": {
+     "n": 47,
+     "p1": 3,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 47 pens at $3 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          47,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 47 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          47,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          141,
+          329
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 49,
+    "theta": {},
+    "givens": {
+     "n": 48,
+     "p1": 6,
+     "p2": 2,
+     "story": [
+      {
+       "text": "A club buys 48 pens at $6 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          48,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 48 notebooks at $2 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          48,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          288,
+          96
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 50,
+    "theta": {},
+    "givens": {
+     "n": 23,
+     "p1": 7,
+     "p2": 9,
+     "story": [
+      {
+       "text": "A club buys 23 pens at $7 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          23,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 23 notebooks at $9 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          23,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          161,
+          207
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 51,
+    "theta": {},
+    "givens": {
+     "n": 21,
+     "p1": 8,
+     "p2": 4,
+     "story": [
+      {
+       "text": "A club buys 21 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          21,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 21 notebooks at $4 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          21,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          168,
+          84
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 52,
+    "theta": {},
+    "givens": {
+     "n": 57,
+     "p1": 5,
+     "p2": 4,
+     "story": [
+      {
+       "text": "A club buys 57 pens at $5 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          57,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 57 notebooks at $4 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          57,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          285,
+          228
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 53,
+    "theta": {},
+    "givens": {
+     "n": 14,
+     "p1": 8,
+     "p2": 6,
+     "story": [
+      {
+       "text": "A club buys 14 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          14,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 14 notebooks at $6 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          14,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          112,
+          84
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 54,
+    "theta": {},
+    "givens": {
+     "n": 76,
+     "p1": 9,
+     "p2": 2,
+     "story": [
+      {
+       "text": "A club buys 76 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          76,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 76 notebooks at $2 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          76,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          684,
+          152
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 55,
+    "theta": {},
+    "givens": {
+     "n": 14,
+     "p1": 2,
+     "p2": 3,
+     "story": [
+      {
+       "text": "A club buys 14 pens at $2 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          14,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 14 notebooks at $3 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          14,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          28,
+          42
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 56,
+    "theta": {},
+    "givens": {
+     "n": 62,
+     "p1": 9,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 62 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          62,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 62 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          62,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          558,
+          434
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 57,
+    "theta": {},
+    "givens": {
+     "n": 74,
+     "p1": 4,
+     "p2": 6,
+     "story": [
+      {
+       "text": "A club buys 74 pens at $4 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          74,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 74 notebooks at $6 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          74,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          296,
+          444
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 58,
+    "theta": {},
+    "givens": {
+     "n": 72,
+     "p1": 5,
+     "p2": 5,
+     "story": [
+      {
+       "text": "A club buys 72 pens at $5 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          72,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 72 notebooks at $5 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          72,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          360,
+          360
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 59,
+    "theta": {},
+    "givens": {
+     "n": 48,
+     "p1": 7,
+     "p2": 9,
+     "story": [
+      {
+       "text": "A club buys 48 pens at $7 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          48,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 48 notebooks at $9 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          48,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          336,
+          432
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 60,
+    "theta": {},
+    "givens": {
+     "n": 54,
+     "p1": 2,
+     "p2": 8,
+     "story": [
+      {
+       "text": "A club buys 54 pens at $2 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          54,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 54 notebooks at $8 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          54,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          108,
+          432
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 61,
+    "theta": {},
+    "givens": {
+     "n": 64,
+     "p1": 9,
+     "p2": 6,
+     "story": [
+      {
+       "text": "A club buys 64 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          64,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 64 notebooks at $6 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          64,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          576,
+          384
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 62,
+    "theta": {},
+    "givens": {
+     "n": 50,
+     "p1": 3,
+     "p2": 4,
+     "story": [
+      {
+       "text": "A club buys 50 pens at $3 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          50,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 50 notebooks at $4 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          50,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          150,
+          200
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 63,
+    "theta": {},
+    "givens": {
+     "n": 38,
+     "p1": 3,
+     "p2": 5,
+     "story": [
+      {
+       "text": "A club buys 38 pens at $3 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          38,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 38 notebooks at $5 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          38,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          114,
+          190
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 64,
+    "theta": {},
+    "givens": {
+     "n": 28,
+     "p1": 9,
+     "p2": 4,
+     "story": [
+      {
+       "text": "A club buys 28 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          28,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 28 notebooks at $4 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          28,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          252,
+          112
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 65,
+    "theta": {},
+    "givens": {
+     "n": 89,
+     "p1": 8,
+     "p2": 3,
+     "story": [
+      {
+       "text": "A club buys 89 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          89,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 89 notebooks at $3 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          89,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          712,
+          267
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 66,
+    "theta": {},
+    "givens": {
+     "n": 57,
+     "p1": 4,
+     "p2": 9,
+     "story": [
+      {
+       "text": "A club buys 57 pens at $4 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          57,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 57 notebooks at $9 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          57,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          228,
+          513
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 67,
+    "theta": {},
+    "givens": {
+     "n": 62,
+     "p1": 3,
+     "p2": 6,
+     "story": [
+      {
+       "text": "A club buys 62 pens at $3 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          62,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 62 notebooks at $6 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          62,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          186,
+          372
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 68,
+    "theta": {},
+    "givens": {
+     "n": 26,
+     "p1": 3,
+     "p2": 5,
+     "story": [
+      {
+       "text": "A club buys 26 pens at $3 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          26,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 26 notebooks at $5 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          26,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          78,
+          130
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 69,
+    "theta": {},
+    "givens": {
+     "n": 37,
+     "p1": 8,
+     "p2": 4,
+     "story": [
+      {
+       "text": "A club buys 37 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          37,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 37 notebooks at $4 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          37,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          296,
+          148
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 70,
+    "theta": {},
+    "givens": {
+     "n": 16,
+     "p1": 7,
+     "p2": 3,
+     "story": [
+      {
+       "text": "A club buys 16 pens at $7 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          16,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 16 notebooks at $3 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          16,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          112,
+          48
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 71,
+    "theta": {},
+    "givens": {
+     "n": 57,
+     "p1": 8,
+     "p2": 9,
+     "story": [
+      {
+       "text": "A club buys 57 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          57,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 57 notebooks at $9 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          57,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          456,
+          513
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 72,
+    "theta": {},
+    "givens": {
+     "n": 63,
+     "p1": 6,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 63 pens at $6 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          63,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 63 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          63,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          378,
+          441
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 73,
+    "theta": {},
+    "givens": {
+     "n": 42,
+     "p1": 6,
+     "p2": 3,
+     "story": [
+      {
+       "text": "A club buys 42 pens at $6 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          42,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 42 notebooks at $3 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          42,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          252,
+          126
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 74,
+    "theta": {},
+    "givens": {
+     "n": 21,
+     "p1": 3,
+     "p2": 6,
+     "story": [
+      {
+       "text": "A club buys 21 pens at $3 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          21,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 21 notebooks at $6 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          21,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          63,
+          126
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 75,
+    "theta": {},
+    "givens": {
+     "n": 28,
+     "p1": 2,
+     "p2": 6,
+     "story": [
+      {
+       "text": "A club buys 28 pens at $2 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          28,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 28 notebooks at $6 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          28,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          56,
+          168
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 76,
+    "theta": {},
+    "givens": {
+     "n": 84,
+     "p1": 7,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 84 pens at $7 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          84,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 84 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          84,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          588,
+          588
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 77,
+    "theta": {},
+    "givens": {
+     "n": 81,
+     "p1": 3,
+     "p2": 9,
+     "story": [
+      {
+       "text": "A club buys 81 pens at $3 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          81,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 81 notebooks at $9 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          81,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          243,
+          729
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 78,
+    "theta": {},
+    "givens": {
+     "n": 62,
+     "p1": 4,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 62 pens at $4 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          62,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 62 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          62,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          248,
+          434
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 79,
+    "theta": {},
+    "givens": {
+     "n": 27,
+     "p1": 9,
+     "p2": 3,
+     "story": [
+      {
+       "text": "A club buys 27 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          27,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 27 notebooks at $3 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          27,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          243,
+          81
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 80,
+    "theta": {},
+    "givens": {
+     "n": 71,
+     "p1": 8,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 71 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          71,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 71 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          71,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          568,
+          497
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 81,
+    "theta": {},
+    "givens": {
+     "n": 22,
+     "p1": 7,
+     "p2": 4,
+     "story": [
+      {
+       "text": "A club buys 22 pens at $7 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          22,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 22 notebooks at $4 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          22,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          154,
+          88
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 82,
+    "theta": {},
+    "givens": {
+     "n": 34,
+     "p1": 3,
+     "p2": 9,
+     "story": [
+      {
+       "text": "A club buys 34 pens at $3 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          34,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 34 notebooks at $9 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          34,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          102,
+          306
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 83,
+    "theta": {},
+    "givens": {
+     "n": 59,
+     "p1": 2,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 59 pens at $2 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          59,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 59 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          59,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          118,
+          413
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 84,
+    "theta": {},
+    "givens": {
+     "n": 71,
+     "p1": 9,
+     "p2": 2,
+     "story": [
+      {
+       "text": "A club buys 71 pens at $9 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          71,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 71 notebooks at $2 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          71,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          639,
+          142
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 85,
+    "theta": {},
+    "givens": {
+     "n": 43,
+     "p1": 2,
+     "p2": 2,
+     "story": [
+      {
+       "text": "A club buys 43 pens at $2 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          43,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 43 notebooks at $2 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          43,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          86,
+          86
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 86,
+    "theta": {},
+    "givens": {
+     "n": 42,
+     "p1": 8,
+     "p2": 6,
+     "story": [
+      {
+       "text": "A club buys 42 pens at $8 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          42,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 42 notebooks at $6 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          42,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          336,
+          252
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 87,
+    "theta": {},
+    "givens": {
+     "n": 29,
+     "p1": 6,
+     "p2": 8,
+     "story": [
+      {
+       "text": "A club buys 29 pens at $6 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          29,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 29 notebooks at $8 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          29,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          174,
+          232
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 88,
+    "theta": {},
+    "givens": {
+     "n": 52,
+     "p1": 3,
+     "p2": 9,
+     "story": [
+      {
+       "text": "A club buys 52 pens at $3 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          52,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 52 notebooks at $9 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          52,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          156,
+          468
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 89,
+    "theta": {},
+    "givens": {
+     "n": 19,
+     "p1": 6,
+     "p2": 7,
+     "story": [
+      {
+       "text": "A club buys 19 pens at $6 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          19,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 19 notebooks at $7 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          19,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          114,
+          133
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 90,
+    "theta": {},
+    "givens": {
+     "n": 63,
+     "p1": 7,
+     "p2": 5,
+     "story": [
+      {
+       "text": "A club buys 63 pens at $7 each",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          63,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and 63 notebooks at $5 each.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          63,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many dollars does it spend in all?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          441,
+          315
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

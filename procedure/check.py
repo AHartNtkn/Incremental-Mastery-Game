@@ -473,8 +473,8 @@ class Checker:
             sup = f.get("support") or {}
             if sup.get("status") != "certified":
                 self.fail(f"Translate: family {fid} parameter support is {sup.get('status', 'missing')!r}: an uncovered cell is an outstanding obligation, not a pass (§7.18 rule 12)")
-            elif sup.get("method") not in ("enumerated", "cells"):
-                self.fail(f"Translate: family {fid} support must be certified by enumeration or a cell partition, not by sampled seeds (§7.18 rule 12)")
+            elif sup.get("method") not in ("pool", "enumerated", "cells"):
+                self.fail(f"Translate: family {fid} support must be a certified posed pool, an enumeration or a cell partition (§7.18 rule 12)")
             if sup.get("restricted") and not str(sup.get("lost", "")).strip():
                 self.fail(f"Translate: family {fid} restricts its parameters without recording the lost cases and mass (§7.18 rule 12)")
         self.entry_types = sorted(r for r, t in types.items() if t.get("mode") == "entry")
@@ -621,7 +621,9 @@ class Checker:
             return
         names = sorted(dom)
         key = lambda th: tuple(th.get(k) for k in names)
-        if sup.get("method") == "enumerated":
+        if sup.get("method") in ("pool", "enumerated"):
+            # a pool (decision 2026-12-01 "Items pose a certified pool, not the whole parameter range") lists
+            # every declared θ too: each has a pool instance or is recorded as having none
             lost = sup.get("lost_thetas", [])
             try:
                 built = construct.enumerated_support({**fam, "id": fid}, lost)

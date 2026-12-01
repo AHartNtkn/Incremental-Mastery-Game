@@ -1,0 +1,1568 @@
+{
+ "family": "frac_add_like",
+ "grid": [
+  {
+   "terms": 2
+  },
+  {
+   "terms": 3
+  },
+  {
+   "terms": 4
+  }
+ ],
+ "instances": 91,
+ "failures": 0,
+ "failed": [],
+ "least_evidence": {
+  "add.decide_carry|option-drop": 0.954545,
+  "add.decide_carry|word-field": 0.954545,
+  "add.digit_on|number-board": 0.999964,
+  "add.digit_on|number-field": 0.999999,
+  "add.fact|number-board": 0.999908,
+  "add.fact|number-field": 0.999999,
+  "copy|slot-fill": 0.875,
+  "frac.decide_same|option-drop": 0.962962,
+  "frac.decide_same|word-field": 0.962962,
+  "frac.of_parts|fraction-field": 0.999999,
+  "frac.unit_count|number-board": 0.999489,
+  "frac.unit_count|number-field": 0.999999,
+  "pv.compose|number-field": 0.999999,
+  "pv.ones|number-board": 0.999846,
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.955555,
+  "pv.tens|number-board": 0.999856,
+  "pv.tens|number-field": 0.999999
+ },
+ "largest_result": {
+  "add.digit_on": 28,
+  "add.fact": 19,
+  "copy": 1,
+  "frac.unit_count": 11,
+  "pv.compose": 36,
+  "pv.ones": 8,
+  "pv.tens": 2
+ },
+ "results": {
+  "add.digit_on": [
+   [
+    20,
+    21
+   ],
+   [
+    23,
+    23
+   ],
+   [
+    25,
+    26
+   ],
+   [
+    28,
+    28
+   ]
+  ],
+  "add.fact": [
+   [
+    2,
+    19
+   ]
+  ],
+  "copy": [
+   [
+    1,
+    1
+   ]
+  ],
+  "frac.unit_count": [
+   [
+    1,
+    11
+   ]
+  ],
+  "pv.compose": [
+   [
+    16,
+    17
+   ],
+   [
+    19,
+    19
+   ],
+   [
+    23,
+    23
+   ],
+   [
+    27,
+    28
+   ],
+   [
+    33,
+    33
+   ],
+   [
+    36,
+    36
+   ]
+  ],
+  "pv.ones": [
+   [
+    3,
+    3
+   ],
+   [
+    6,
+    8
+   ]
+  ],
+  "pv.tens": [
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "responses": {
+  "copy|slot-fill": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
+ "check_inputs": {},
+ "ineligible": {},
+ "templates": {
+  "add.decide_carry": [
+   "option-drop",
+   "word-field"
+  ],
+  "add.digit_on": [
+   "number-board",
+   "number-field"
+  ],
+  "add.fact": [
+   "number-board",
+   "number-field"
+  ],
+  "copy": [
+   "slot-fill"
+  ],
+  "frac.decide_same": [
+   "option-drop",
+   "word-field"
+  ],
+  "frac.of_parts": [
+   "fraction-field"
+  ],
+  "frac.unit_count": [
+   "number-board",
+   "number-field"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
+  "pv.ones": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "pv.split": [
+   "chart-field"
+  ],
+  "pv.tens": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ]
+ },
+ "chart": {
+  "keys": "trace",
+  "given_rows": 4,
+  "columns": 2,
+  "rows": {
+   "0|add.digit_on|0": "working",
+   "0|add.fact|0": "working",
+   "0|add.fact|1": "working",
+   "0|add.fact|2": "working",
+   "0|pv.ones|0": "answer",
+   "1|add.fact|0": "working",
+   "1|add.fact|1": "answer",
+   "1|copy|0": "answer",
+   "1|pv.tens|0": "carry"
+  },
+  "reads": {
+   "0|add.digit_on|0": [
+    0,
+    1
+   ],
+   "0|add.fact|0": [
+    2,
+    10
+   ],
+   "0|add.fact|1": [
+    3,
+    7
+   ],
+   "0|add.fact|2": [
+    0,
+    3
+   ],
+   "0|pv.ones|0": [
+    5,
+    5
+   ],
+   "1|add.fact|0": [
+    5,
+    6
+   ],
+   "1|add.fact|1": [
+    1,
+    1
+   ],
+   "1|copy|0": [
+    4,
+    4
+   ],
+   "1|pv.tens|0": [
+    0,
+    5
+   ]
+  },
+  "cells": {
+   "0|answer": 1,
+   "0|working": 3,
+   "1|answer": 1,
+   "1|carry": 1,
+   "1|working": 1
+  }
+ },
+ "bank": {
+  "problems": 1
+ },
+ "pool": {
+  "bank": [
+   {
+    "problem": "MCAS-2025-3a",
+    "givens": {
+     "nums": [
+      5,
+      1
+     ],
+     "d": 8
+    }
+   }
+  ],
+  "thetas": [
+   {
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      4,
+      4
+     ],
+     "d": 12
+    }
+   },
+   {
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      1,
+      11,
+      4
+     ],
+     "d": 12
+    }
+   },
+   {
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      5,
+      2,
+      5,
+      8
+     ],
+     "d": 9
+    }
+   }
+  ],
+  "seeds": [
+   {
+    "seed": 1,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      1,
+      3,
+      2
+     ],
+     "d": 5
+    }
+   },
+   {
+    "seed": 2,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      2,
+      1,
+      2,
+      3
+     ],
+     "d": 5
+    }
+   },
+   {
+    "seed": 3,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      4,
+      5
+     ],
+     "d": 8
+    }
+   },
+   {
+    "seed": 4,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      5,
+      6,
+      7
+     ],
+     "d": 10
+    }
+   },
+   {
+    "seed": 5,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      8,
+      5,
+      11,
+      4
+     ],
+     "d": 11
+    }
+   },
+   {
+    "seed": 6,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      1,
+      5
+     ],
+     "d": 12
+    }
+   },
+   {
+    "seed": 7,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      6,
+      8,
+      7
+     ],
+     "d": 8
+    }
+   },
+   {
+    "seed": 8,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      3,
+      2,
+      7,
+      4
+     ],
+     "d": 11
+    }
+   },
+   {
+    "seed": 9,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      5,
+      1
+     ],
+     "d": 7
+    }
+   },
+   {
+    "seed": 10,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      1,
+      2,
+      4
+     ],
+     "d": 4
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      11,
+      5,
+      6,
+      1
+     ],
+     "d": 11
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      4,
+      1
+     ],
+     "d": 7
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      3,
+      1,
+      2
+     ],
+     "d": 3
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      6,
+      6,
+      1,
+      1
+     ],
+     "d": 7
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      6,
+      6
+     ],
+     "d": 11
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      6,
+      8,
+      7
+     ],
+     "d": 9
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      2,
+      5,
+      5,
+      3
+     ],
+     "d": 5
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      3,
+      7
+     ],
+     "d": 9
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      2,
+      7,
+      10
+     ],
+     "d": 12
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      2,
+      8,
+      1,
+      2
+     ],
+     "d": 8
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      1,
+      2
+     ],
+     "d": 7
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      3,
+      2,
+      4
+     ],
+     "d": 6
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      3,
+      3,
+      1,
+      1
+     ],
+     "d": 3
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      3,
+      1
+     ],
+     "d": 4
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      7,
+      6,
+      3
+     ],
+     "d": 7
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      2,
+      6,
+      7,
+      2
+     ],
+     "d": 7
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      3,
+      3
+     ],
+     "d": 8
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      2,
+      2,
+      5
+     ],
+     "d": 5
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      3,
+      1,
+      3,
+      3
+     ],
+     "d": 3
+    }
+   },
+   {
+    "seed": 30,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      10,
+      6
+     ],
+     "d": 10
+    }
+   },
+   {
+    "seed": 31,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      6,
+      3,
+      1
+     ],
+     "d": 6
+    }
+   },
+   {
+    "seed": 32,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      4,
+      3,
+      5,
+      5
+     ],
+     "d": 8
+    }
+   },
+   {
+    "seed": 33,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      7,
+      1
+     ],
+     "d": 7
+    }
+   },
+   {
+    "seed": 34,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      3,
+      2,
+      1
+     ],
+     "d": 5
+    }
+   },
+   {
+    "seed": 35,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      3,
+      4,
+      1,
+      1
+     ],
+     "d": 4
+    }
+   },
+   {
+    "seed": 36,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      4,
+      1
+     ],
+     "d": 11
+    }
+   },
+   {
+    "seed": 37,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      2,
+      1,
+      2
+     ],
+     "d": 4
+    }
+   },
+   {
+    "seed": 38,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      5,
+      7,
+      4,
+      9
+     ],
+     "d": 10
+    }
+   },
+   {
+    "seed": 39,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      2,
+      5
+     ],
+     "d": 6
+    }
+   },
+   {
+    "seed": 40,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      11,
+      11,
+      5
+     ],
+     "d": 11
+    }
+   },
+   {
+    "seed": 41,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      2,
+      5,
+      3,
+      2
+     ],
+     "d": 6
+    }
+   },
+   {
+    "seed": 42,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      2,
+      11
+     ],
+     "d": 12
+    }
+   },
+   {
+    "seed": 43,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      11,
+      2,
+      4
+     ],
+     "d": 12
+    }
+   },
+   {
+    "seed": 44,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      2,
+      1,
+      9,
+      2
+     ],
+     "d": 11
+    }
+   },
+   {
+    "seed": 45,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      2,
+      1
+     ],
+     "d": 4
+    }
+   },
+   {
+    "seed": 46,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      1,
+      4,
+      5
+     ],
+     "d": 11
+    }
+   },
+   {
+    "seed": 47,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      2,
+      3,
+      5,
+      3
+     ],
+     "d": 5
+    }
+   },
+   {
+    "seed": 48,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      4,
+      3
+     ],
+     "d": 11
+    }
+   },
+   {
+    "seed": 49,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      2,
+      1,
+      4
+     ],
+     "d": 7
+    }
+   },
+   {
+    "seed": 50,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      3,
+      6,
+      5,
+      1
+     ],
+     "d": 7
+    }
+   },
+   {
+    "seed": 51,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      3,
+      2
+     ],
+     "d": 3
+    }
+   },
+   {
+    "seed": 52,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      6,
+      8,
+      5
+     ],
+     "d": 11
+    }
+   },
+   {
+    "seed": 53,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      5,
+      5,
+      7,
+      9
+     ],
+     "d": 9
+    }
+   },
+   {
+    "seed": 54,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      5,
+      1
+     ],
+     "d": 8
+    }
+   },
+   {
+    "seed": 55,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      4,
+      9,
+      7
+     ],
+     "d": 10
+    }
+   },
+   {
+    "seed": 56,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      9,
+      5,
+      9,
+      10
+     ],
+     "d": 10
+    }
+   },
+   {
+    "seed": 57,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      9,
+      5
+     ],
+     "d": 11
+    }
+   },
+   {
+    "seed": 58,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      3,
+      4,
+      10
+     ],
+     "d": 10
+    }
+   },
+   {
+    "seed": 59,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      9,
+      2,
+      2,
+      1
+     ],
+     "d": 10
+    }
+   },
+   {
+    "seed": 60,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      5,
+      9
+     ],
+     "d": 11
+    }
+   },
+   {
+    "seed": 61,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      4,
+      6,
+      3
+     ],
+     "d": 6
+    }
+   },
+   {
+    "seed": 62,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      2,
+      3,
+      8,
+      2
+     ],
+     "d": 9
+    }
+   },
+   {
+    "seed": 63,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      7,
+      4
+     ],
+     "d": 12
+    }
+   },
+   {
+    "seed": 64,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      3,
+      8,
+      5
+     ],
+     "d": 10
+    }
+   },
+   {
+    "seed": 65,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      7,
+      4,
+      2,
+      4
+     ],
+     "d": 7
+    }
+   },
+   {
+    "seed": 66,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      2,
+      2
+     ],
+     "d": 3
+    }
+   },
+   {
+    "seed": 67,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      1,
+      4,
+      1
+     ],
+     "d": 5
+    }
+   },
+   {
+    "seed": 68,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      2,
+      7,
+      9,
+      7
+     ],
+     "d": 10
+    }
+   },
+   {
+    "seed": 69,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      3,
+      8
+     ],
+     "d": 11
+    }
+   },
+   {
+    "seed": 70,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      1,
+      9,
+      3
+     ],
+     "d": 9
+    }
+   },
+   {
+    "seed": 71,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      1,
+      6,
+      2,
+      4
+     ],
+     "d": 7
+    }
+   },
+   {
+    "seed": 72,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      2,
+      3
+     ],
+     "d": 4
+    }
+   },
+   {
+    "seed": 73,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      2,
+      1,
+      4
+     ],
+     "d": 6
+    }
+   },
+   {
+    "seed": 74,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      10,
+      5,
+      4,
+      8
+     ],
+     "d": 10
+    }
+   },
+   {
+    "seed": 75,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      5,
+      2
+     ],
+     "d": 6
+    }
+   },
+   {
+    "seed": 76,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      1,
+      2,
+      1
+     ],
+     "d": 3
+    }
+   },
+   {
+    "seed": 77,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      1,
+      2,
+      2,
+      1
+     ],
+     "d": 3
+    }
+   },
+   {
+    "seed": 78,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      1,
+      3
+     ],
+     "d": 4
+    }
+   },
+   {
+    "seed": 79,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      3,
+      5,
+      2
+     ],
+     "d": 6
+    }
+   },
+   {
+    "seed": 80,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      6,
+      4,
+      3,
+      4
+     ],
+     "d": 6
+    }
+   },
+   {
+    "seed": 81,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      3,
+      2
+     ],
+     "d": 9
+    }
+   },
+   {
+    "seed": 82,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      2,
+      1,
+      4
+     ],
+     "d": 6
+    }
+   },
+   {
+    "seed": 83,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      11,
+      9,
+      5,
+      11
+     ],
+     "d": 11
+    }
+   },
+   {
+    "seed": 84,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      8,
+      5
+     ],
+     "d": 10
+    }
+   },
+   {
+    "seed": 85,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      3,
+      4,
+      3
+     ],
+     "d": 7
+    }
+   },
+   {
+    "seed": 86,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      2,
+      2,
+      1,
+      4
+     ],
+     "d": 4
+    }
+   },
+   {
+    "seed": 87,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      5,
+      2
+     ],
+     "d": 7
+    }
+   },
+   {
+    "seed": 88,
+    "theta": {
+     "terms": 3
+    },
+    "givens": {
+     "nums": [
+      1,
+      1,
+      1
+     ],
+     "d": 3
+    }
+   },
+   {
+    "seed": 89,
+    "theta": {
+     "terms": 4
+    },
+    "givens": {
+     "nums": [
+      8,
+      7,
+      8,
+      5
+     ],
+     "d": 8
+    }
+   },
+   {
+    "seed": 90,
+    "theta": {
+     "terms": 2
+    },
+    "givens": {
+     "nums": [
+      3,
+      2
+     ],
+     "d": 3
+    }
+   }
+  ]
+ }
+}

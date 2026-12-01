@@ -1,0 +1,2256 @@
+{
+ "family": "equation_div",
+ "grid": [
+  {}
+ ],
+ "instances": 71,
+ "failures": 0,
+ "failed": [],
+ "least_evidence": {
+  "ans.state|answer-field": 0.999999,
+  "div.fact|number-board": 0.999856,
+  "div.fact|number-field": 0.999999,
+  "eq.decide_factor|option-drop": 0.5,
+  "eq.decide_factor|word-field": 0.5,
+  "eq.decide_quotient|option-drop": 0.5,
+  "eq.decide_quotient|word-field": 0.5,
+  "eq.write_missing_factor|equation-field": 0.999999,
+  "eq.write_quotient|equation-field": 0.999999,
+  "meth.divide|option-drop": 0.992307,
+  "meth.divide|word-field": 0.992307,
+  "meth.recall_factor|option-drop": 0.992307,
+  "meth.recall_factor|word-field": 0.992307,
+  "mul.missing_fact|number-board": 0.999856,
+  "mul.missing_fact|number-field": 0.999999,
+  "rel.how_many_groups|relation-field": 0.999999
+ },
+ "largest_result": {
+  "div.fact": 9,
+  "mul.missing_fact": 9
+ },
+ "results": {
+  "div.fact": [
+   [
+    2,
+    9
+   ]
+  ],
+  "mul.missing_fact": [
+   [
+    2,
+    9
+   ]
+  ]
+ },
+ "responses": {},
+ "check_inputs": {},
+ "ineligible": {},
+ "templates": {
+  "ans.state": [
+   "answer-field"
+  ],
+  "div.fact": [
+   "number-board",
+   "number-field"
+  ],
+  "eq.decide_factor": [
+   "option-drop",
+   "word-field"
+  ],
+  "eq.decide_quotient": [
+   "option-drop",
+   "word-field"
+  ],
+  "eq.write_missing_factor": [
+   "equation-field"
+  ],
+  "eq.write_quotient": [
+   "equation-field"
+  ],
+  "meth.divide": [
+   "option-drop",
+   "word-field"
+  ],
+  "meth.recall_factor": [
+   "option-drop",
+   "word-field"
+  ],
+  "mul.missing_fact": [
+   "number-board",
+   "number-field"
+  ],
+  "rel.how_many_groups": [
+   "relation-field"
+  ]
+ },
+ "chart": null,
+ "bank": {
+  "problems": 3
+ },
+ "pool": {
+  "bank": [
+   {
+    "problem": "GEN-stated-equation_div",
+    "givens": {
+     "total": 15,
+     "each": 5,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $5 each, and Sam spends $15 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          15,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "problem": "MCAS-2025-29b",
+    "givens": {
+     "total": 14,
+     "each": 7,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $7 each, and Sam spends $14 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          14,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "problem": "NYSTP-2026-41",
+    "givens": {
+     "total": 27,
+     "each": 3,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $27 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          27,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "thetas": [
+   {
+    "theta": {},
+    "givens": {
+     "total": 64,
+     "each": 8,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $8 each, and Sam spends $64 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          64,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "seeds": [
+   {
+    "seed": 1,
+    "theta": {},
+    "givens": {
+     "total": 54,
+     "each": 6,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $6 each, and Sam spends $54 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          54,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 2,
+    "theta": {},
+    "givens": {
+     "total": 42,
+     "each": 7,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $7 each, and Sam spends $42 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          42,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 3,
+    "theta": {},
+    "givens": {
+     "total": 36,
+     "each": 4,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $36 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          36,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 4,
+    "theta": {},
+    "givens": {
+     "total": 18,
+     "each": 2,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $2 each, and Sam spends $18 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          18,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 5,
+    "theta": {},
+    "givens": {
+     "total": 21,
+     "each": 3,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $21 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          21,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 6,
+    "theta": {},
+    "givens": {
+     "total": 72,
+     "each": 9,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $9 each, and Sam spends $72 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          72,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 7,
+    "theta": {},
+    "givens": {
+     "total": 45,
+     "each": 5,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $5 each, and Sam spends $45 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          45,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 8,
+    "theta": {},
+    "givens": {
+     "total": 45,
+     "each": 5,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $5 each, and Sam spends $45 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          45,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 9,
+    "theta": {},
+    "givens": {
+     "total": 72,
+     "each": 8,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $8 each, and Sam spends $72 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          72,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 10,
+    "theta": {},
+    "givens": {
+     "total": 27,
+     "each": 9,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $9 each, and Sam spends $27 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          27,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {},
+    "givens": {
+     "total": 81,
+     "each": 9,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $9 each, and Sam spends $81 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          81,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "total": 56,
+     "each": 8,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $8 each, and Sam spends $56 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          56,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "total": 10,
+     "each": 2,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $2 each, and Sam spends $10 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          10,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "total": 18,
+     "each": 3,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $18 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          18,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "total": 18,
+     "each": 3,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $18 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          18,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "total": 12,
+     "each": 4,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $12 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          12,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "total": 48,
+     "each": 6,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $6 each, and Sam spends $48 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          48,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "total": 6,
+     "each": 2,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $2 each, and Sam spends $6 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          6,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "total": 25,
+     "each": 5,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $5 each, and Sam spends $25 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          25,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "total": 9,
+     "each": 3,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $9 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          9,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "total": 30,
+     "each": 5,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $5 each, and Sam spends $30 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          30,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "total": 72,
+     "each": 8,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $8 each, and Sam spends $72 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          72,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "total": 35,
+     "each": 5,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $5 each, and Sam spends $35 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          35,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "total": 24,
+     "each": 4,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $24 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          24,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "total": 63,
+     "each": 9,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $9 each, and Sam spends $63 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          63,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "total": 32,
+     "each": 8,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $8 each, and Sam spends $32 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          32,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "total": 24,
+     "each": 3,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $24 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          24,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "total": 18,
+     "each": 6,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $6 each, and Sam spends $18 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          18,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {},
+    "givens": {
+     "total": 32,
+     "each": 4,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $32 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          32,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 30,
+    "theta": {},
+    "givens": {
+     "total": 4,
+     "each": 2,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $2 each, and Sam spends $4 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 31,
+    "theta": {},
+    "givens": {
+     "total": 54,
+     "each": 9,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $9 each, and Sam spends $54 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          54,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 32,
+    "theta": {},
+    "givens": {
+     "total": 10,
+     "each": 2,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $2 each, and Sam spends $10 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          10,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 33,
+    "theta": {},
+    "givens": {
+     "total": 25,
+     "each": 5,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $5 each, and Sam spends $25 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          25,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 34,
+    "theta": {},
+    "givens": {
+     "total": 4,
+     "each": 2,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $2 each, and Sam spends $4 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 35,
+    "theta": {},
+    "givens": {
+     "total": 20,
+     "each": 4,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $20 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          20,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 36,
+    "theta": {},
+    "givens": {
+     "total": 24,
+     "each": 6,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $6 each, and Sam spends $24 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          24,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 37,
+    "theta": {},
+    "givens": {
+     "total": 6,
+     "each": 3,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $6 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          6,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 38,
+    "theta": {},
+    "givens": {
+     "total": 15,
+     "each": 3,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $15 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          15,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 39,
+    "theta": {},
+    "givens": {
+     "total": 45,
+     "each": 5,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $5 each, and Sam spends $45 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          45,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 40,
+    "theta": {},
+    "givens": {
+     "total": 12,
+     "each": 3,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $12 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          12,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 41,
+    "theta": {},
+    "givens": {
+     "total": 63,
+     "each": 7,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $7 each, and Sam spends $63 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          63,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 42,
+    "theta": {},
+    "givens": {
+     "total": 8,
+     "each": 4,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $8 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          8,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 43,
+    "theta": {},
+    "givens": {
+     "total": 56,
+     "each": 7,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $7 each, and Sam spends $56 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          56,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 44,
+    "theta": {},
+    "givens": {
+     "total": 12,
+     "each": 6,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $6 each, and Sam spends $12 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          12,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 45,
+    "theta": {},
+    "givens": {
+     "total": 24,
+     "each": 8,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $8 each, and Sam spends $24 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          24,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 46,
+    "theta": {},
+    "givens": {
+     "total": 24,
+     "each": 6,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $6 each, and Sam spends $24 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          24,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 47,
+    "theta": {},
+    "givens": {
+     "total": 21,
+     "each": 7,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $7 each, and Sam spends $21 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          21,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 48,
+    "theta": {},
+    "givens": {
+     "total": 9,
+     "each": 3,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $9 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          9,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 49,
+    "theta": {},
+    "givens": {
+     "total": 45,
+     "each": 5,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $5 each, and Sam spends $45 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          45,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 50,
+    "theta": {},
+    "givens": {
+     "total": 42,
+     "each": 6,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $6 each, and Sam spends $42 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          42,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 51,
+    "theta": {},
+    "givens": {
+     "total": 9,
+     "each": 3,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $9 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          9,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 52,
+    "theta": {},
+    "givens": {
+     "total": 9,
+     "each": 3,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $9 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          9,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 53,
+    "theta": {},
+    "givens": {
+     "total": 6,
+     "each": 3,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $6 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          6,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 54,
+    "theta": {},
+    "givens": {
+     "total": 8,
+     "each": 4,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $8 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          8,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 55,
+    "theta": {},
+    "givens": {
+     "total": 12,
+     "each": 4,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $12 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          12,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 56,
+    "theta": {},
+    "givens": {
+     "total": 63,
+     "each": 9,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $9 each, and Sam spends $63 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          63,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 57,
+    "theta": {},
+    "givens": {
+     "total": 6,
+     "each": 3,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $6 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          6,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 58,
+    "theta": {},
+    "givens": {
+     "total": 64,
+     "each": 8,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $8 each, and Sam spends $64 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          64,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 59,
+    "theta": {},
+    "givens": {
+     "total": 28,
+     "each": 7,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $7 each, and Sam spends $28 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          28,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 60,
+    "theta": {},
+    "givens": {
+     "total": 16,
+     "each": 4,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $16 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          16,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 61,
+    "theta": {},
+    "givens": {
+     "total": 35,
+     "each": 5,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $5 each, and Sam spends $35 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          35,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 62,
+    "theta": {},
+    "givens": {
+     "total": 18,
+     "each": 2,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $2 each, and Sam spends $18 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          18,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 63,
+    "theta": {},
+    "givens": {
+     "total": 16,
+     "each": 2,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $2 each, and Sam spends $16 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          16,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 64,
+    "theta": {},
+    "givens": {
+     "total": 36,
+     "each": 6,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $6 each, and Sam spends $36 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          36,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 65,
+    "theta": {},
+    "givens": {
+     "total": 49,
+     "each": 7,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $7 each, and Sam spends $49 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          49,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 66,
+    "theta": {},
+    "givens": {
+     "total": 16,
+     "each": 4,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $16 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          16,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 67,
+    "theta": {},
+    "givens": {
+     "total": 12,
+     "each": 4,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $12 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          12,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 68,
+    "theta": {},
+    "givens": {
+     "total": 81,
+     "each": 9,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $9 each, and Sam spends $81 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          81,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 69,
+    "theta": {},
+    "givens": {
+     "total": 16,
+     "each": 4,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $16 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          16,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 70,
+    "theta": {},
+    "givens": {
+     "total": 32,
+     "each": 4,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $32 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          32,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 71,
+    "theta": {},
+    "givens": {
+     "total": 45,
+     "each": 9,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $9 each, and Sam spends $45 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          45,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 72,
+    "theta": {},
+    "givens": {
+     "total": 18,
+     "each": 6,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $6 each, and Sam spends $18 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          18,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 73,
+    "theta": {},
+    "givens": {
+     "total": 24,
+     "each": 8,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $8 each, and Sam spends $24 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          24,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 74,
+    "theta": {},
+    "givens": {
+     "total": 36,
+     "each": 6,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $6 each, and Sam spends $36 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          36,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 75,
+    "theta": {},
+    "givens": {
+     "total": 42,
+     "each": 6,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $6 each, and Sam spends $42 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          42,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 76,
+    "theta": {},
+    "givens": {
+     "total": 15,
+     "each": 3,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $15 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          15,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 77,
+    "theta": {},
+    "givens": {
+     "total": 8,
+     "each": 4,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $8 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          8,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 78,
+    "theta": {},
+    "givens": {
+     "total": 15,
+     "each": 3,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $3 each, and Sam spends $15 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          15,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 79,
+    "theta": {},
+    "givens": {
+     "total": 27,
+     "each": 9,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $9 each, and Sam spends $27 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          27,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 80,
+    "theta": {},
+    "givens": {
+     "total": 12,
+     "each": 2,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $2 each, and Sam spends $12 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          12,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 81,
+    "theta": {},
+    "givens": {
+     "total": 36,
+     "each": 9,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $9 each, and Sam spends $36 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          36,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 82,
+    "theta": {},
+    "givens": {
+     "total": 8,
+     "each": 2,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $2 each, and Sam spends $8 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          8,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 83,
+    "theta": {},
+    "givens": {
+     "total": 32,
+     "each": 4,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $32 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          32,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 84,
+    "theta": {},
+    "givens": {
+     "total": 24,
+     "each": 8,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $8 each, and Sam spends $24 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          24,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 85,
+    "theta": {},
+    "givens": {
+     "total": 20,
+     "each": 4,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $20 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          20,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 86,
+    "theta": {},
+    "givens": {
+     "total": 36,
+     "each": 6,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $6 each, and Sam spends $36 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          36,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 87,
+    "theta": {},
+    "givens": {
+     "total": 45,
+     "each": 5,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $5 each, and Sam spends $45 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          45,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 88,
+    "theta": {},
+    "givens": {
+     "total": 28,
+     "each": 4,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $4 each, and Sam spends $28 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          28,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 89,
+    "theta": {},
+    "givens": {
+     "total": 18,
+     "each": 6,
+     "letter": "b",
+     "story": [
+      {
+       "text": "Pens cost $6 each, and Sam spends $18 on pens. Write an equation with the letter b for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          18,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 90,
+    "theta": {},
+    "givens": {
+     "total": 36,
+     "each": 6,
+     "letter": "n",
+     "story": [
+      {
+       "text": "Pens cost $6 each, and Sam spends $36 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          36,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

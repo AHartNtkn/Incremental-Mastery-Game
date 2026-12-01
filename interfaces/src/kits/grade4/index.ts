@@ -13,9 +13,13 @@
 // number-cards; the goal as one sentence; an empty, unlabelled place for each product").
 import type { CompiledStep, Language, StepAt, TemplateKit } from "../../engine/compile";
 import record from "../../../../content/grade4/procedure/translation.json";
+import instanceCommits from "../../../../content/grade4/procedure/instance_commits.json";
 
 type Commit = { size: number; listed: string[] };
-const COMMITS = (record as unknown as { commits: Record<string, Record<string, Record<string, Commit>>> }).commits;
+type Commits = Record<string, Record<string, Record<string, Commit>>>;
+// the bank problems' commits (the record) and the stored instances' (the instances stage, keyed
+// <family>@<seed> and <family>@θ<i> as the compiler names them)
+const COMMITS: Commits = { ...(record as unknown as { commits: Commits }).commits, ...(instanceCommits as unknown as Commits) };
 
 const isInt = (v: unknown) => typeof v === "number" && Number.isInteger(v);
 const numeral = (v: string) => /^\d+$/.test(v);
@@ -233,7 +237,7 @@ export const KIT: TemplateKit = {
   },
   responses(template: string, step: CompiledStep, _givens: Record<string, unknown>, at: StepAt): Language {
     const c = COMMITS?.[at.problem]?.[String(at.trace)]?.[at.id];
-    if (!c) throw new Error(`grade4 kit: the translation record has no commit ${at.problem} trace ${at.trace} ${at.id} (${step.rule}, ${template}); run the record stage`);
+    if (!c) throw new Error(`grade4 kit: the translation record has no commit ${at.problem} trace ${at.trace} ${at.id} (${step.rule}, ${template}); run the record and instances stages`);
     return { listed: c.listed, size: c.size };
   },
   givenCarrier(layoutId: string, name: string, value: unknown): string {

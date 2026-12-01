@@ -6,8 +6,8 @@ text is note 15 §7.18 and the
 The build's record is `procedure/translation.json`, and
 `python3 procedure/check.py content/grade4 --stage translate` checks it.
 The tools are `procedure/tools/translate.py` (the instrument, the
-candidates and their evidence) and `procedure/tools/certify.py` (the
-parameter certificates).
+candidates and their evidence) and `procedure/tools/pool.py` (each
+family's posed pool and the evidence over it).
 
 What the translation decides is how each step is presented: drag or
 typing, on which template, with which layout. The skills and the edges of
@@ -25,11 +25,11 @@ list of the types to be typed.
 | Device and pointer | A desktop window and a mouse | Anthony's description of the game as "something like a desktop companion" ([his words](../../docs/vision/gameplay-in-anthonys-words.md)) |
 | Canvas | 1,280 × 720 CSS px. The game draws its canvas at this logical size and never smaller; a smaller window scrolls | The instrument's declaration |
 | Minimum hit target | 44 × 44 CSS px | WCAG 2.2 success criterion 2.5.5, Target Size (Enhanced). It is the published size for users with limited motor accuracy, a class that includes 9–10-year-olds. The research on touch targets puts adults' plateau near 20 mm (Chen et al. 2013) and recommends twice that for young children (Nielsen Norman Group, 2018). With a mouse the needs are smaller, so 44 px is conservative |
-| Number board | One board per step type. It has one detent per value of R_T, the type's certified whole-number results (the union of the certificates' `results`). Each detent shows its number and sits at its place-value position in hundred charts side by side: the hundreds digit names the chart, the tens digit the row and the ones digit the column, with cells of 44 px. A cell whose value is not in R_T is not drawn, and a row or chart with no detent is left out. Two 10 × 10 charts with a one-column gap take 21 of the 29 columns, so the board's positions are 0 to 199. The board is infeasible for a type with a result outside 0 to 199, or with one result (rule 8: e = 0) | Note 78 rule 5 (decision "Template selection counts only functional foils and sizes number boards to the type"); canvas ÷ target for the 44-px cells and the two charts |
+| Number board | One board per step type. It has one detent per value of R_T, the type's certified whole-number results (the union of the pools' `results`). Each detent shows its number and sits at its place-value position in hundred charts side by side: the hundreds digit names the chart, the tens digit the row and the ones digit the column, with cells of 44 px. A cell whose value is not in R_T is not drawn, and a row or chart with no detent is left out. Two 10 × 10 charts with a one-column gap take 21 of the 29 columns, so the board's positions are 0 to 199. The board is infeasible for a type with a result outside 0 to 199, or with one result (rule 8: e = 0) | Note 78 rule 5 (decision "Template selection counts only functional foils and sizes number boards to the type"); canvas ÷ target for the 44-px cells and the two charts |
 | Ranking law | Rule 11's "largest least e" counts a type with two or more certified results under the blind law uniform on the template's responses that are in R_T. A type with one result, or with no whole-number results, is counted under the blind law below. Feasibility (rule 8) is always the blind law below | Note 78 rule 4 |
 | Tray | A chart family's item has one tray of tiles, 0 to 9: a chart cell's language, the same one digit per place the chart-field accepts. A type takes the tray only if every result it gives is a tile. The tray is shown when some type of the family takes it | Note 79 §2.1 (decision "Column digits are committed at their chart cell; …"); note 80 §3 (decision "A chart cell's tray offers its digits, and a faster drag of equal evidence dominates") |
 | Drag against drag | Between a type's number board and the tray, both one drag per commit, the one with the lower worst-case count of inspected items (carriers plus values) at every commit makes the other infeasible, given ranking e at least the other's. The board's count exceeds the tray's by n_t + r − 11 (n_t the types the tray serves in the family, r = \|R_T\|). A tie anywhere leaves both to rule 11 | Note 80 rule 6 |
-| Pick of a step's input carriers (the `ports` law of option-drop, number-board and every field) | An ordered group: one visible carrier per input port in the signature's order, each of the port's declared sort; a click appends a carrier, and a carrier may be picked again. At single-input and bounded ports every sort-respecting assignment is legal, so one carrier may fill several ports ((H)). At a `*` port the carriers are pairwise distinct, at most the display's carriers of its sort: an undecided interim, whose size bound is research (draft pick-star-size-bound). On a mixed signature (two ports of one sort, one of them taking a list) no law is stated, and every candidate that picks by ports is ineligible; no grade 4 signature is mixed. The legal groups multiply the responses in m, and a counts the responses each enabled step's binding accepts (`tools/bindings.py`, reading "H"). A candidate whose pick cannot bind some step's own inputs at an instance of Θ is ineligible (rule 7(a); the certificates' `ineligible`) | Note 104 §§3–5 (decision 2026-11-30 "Grade 4's ports pick is ordered, with (H) on unmixed signatures"); note 69 §4 rules 1 and 4 |
+| Pick of a step's input carriers (the `ports` law of option-drop, number-board and every field) | An ordered group: one visible carrier per input port in the signature's order, each of the port's declared sort; a click appends a carrier, and a carrier may be picked again. At single-input and bounded ports every sort-respecting assignment is legal, so one carrier may fill several ports ((H)). At a `*` port the carriers are pairwise distinct, at most the display's carriers of its sort: an undecided interim, whose size bound is research (draft pick-star-size-bound). On a mixed signature (two ports of one sort, one of them taking a list) no law is stated, and every candidate that picks by ports is ineligible; no grade 4 signature is mixed. The legal groups multiply the responses in m, and a counts the responses each enabled step's binding accepts (`tools/bindings.py`, reading "H"). A candidate whose pick cannot bind some step's own inputs at a pool instance is ineligible (rule 7(a); the pool's `ineligible`) | Note 104 §§3–5 (decision 2026-11-30 "Grade 4's ports pick is ordered, with (H) on unmixed signatures"); note 69 §4 rules 1 and 4 |
 | Number field | Whole numbers of at most 7 digits | The largest number in the bank is 1,000,000 |
 | ε, N | None declared | Rule 9 needs only 1 ≤ a and e > 0 when no bound is declared. The selection maximizes the least e anyway (rule 11) |
 | Able law | Always a legal correct response | Resolution §3 default |
@@ -117,99 +117,50 @@ steps (LOG item 81): the first item of an insertion, the last card of a
 card puzzle, and the last number when lining up. Lining up now reads
 which number comes next with its own key, `ord.next`.
 
-## 4. Parameter certificates (rule 12)
+## 4. The posed pool (rule 12)
 
-A family's Θ is the support of its draw: every instance the generator can
-produce, over the values its declared parameters take where they are
-arguments of the draw. Each certificate establishes three things over the
-whole of Θ:
+Items pose only the members of a family's pool (decision 2026-12-01 "Items
+pose a certified pool, not the whole parameter range"), so the pool is the
+range the selection serves. `tools/pool.py` builds it: the family's bank
+problems; one instance at each declared θ where the draw has one (seeded
+`theta:<family>:<θ>`); and 90 fresh draws (seeded `instance:<family>:<k>`,
+k = 1..90, at θ = live[k mod len(live)]). Over every member it records:
 
-1. the worked solutions can be written and step-checked, and the
-   checker accepts every answer;
+1. that the worked solutions can be written and step-checked, that the
+   checker accepts every answer, and that it refuses some wrong answer
+   near the right one;
 2. the least e of every (step type, template) pair at every commit;
-3. the largest whole-number result of every step type, and the set of
-   them (`results`, stored as runs [lo, hi]: R_T, note 78 §7.1);
+3. each step type's whole-number results (`results`, as runs: R_T, note
+   78 §7.1) and the largest;
 4. the whole-number responses each context-drawn drag template offers
-   (`responses`; the rank stage ranks a template whose responses leave
-   R_T, below), and the inputs of
-   each type that accepts several responses (`check_inputs`);
+   (`responses`), and the inputs of each type that accepts several
+   responses (`check_inputs`);
 5. the place-value chart: each product key's row and the most cells per
-   column and row (`chart`, note 79 §2.2).
+   column and row (`chart`, note 79 §2.2);
+6. the templates that can commit each step type at every member (rule
+   7(d)) and the pick laws that fail at some member (rule 7(a)).
 
-The translation record takes each pair's e as the least over every
-family's certificate. It sizes each board to R_T (§1) and refuses it as
-§1 says.
+A member that fails a check fails the family. Evidence is floored to six
+places. The whole pass takes seconds.
 
-**The ranking where responses leave R_T.** R_T is the union over every
-certificate, so a family cannot know it while it is certified. Where a
-family's recorded responses for a context-drawn drag template all lie in
-R_T, the declared law is the ranking law (§1) and the certificate's least
-e stands. Where one lies outside, the `rank` stage (`tools/rank.py`),
-run after every certificate is written, computes the least under the
-ranking law context by context: at a context with responses V, W = V ∩
-R_T and e = 1 − a/|W|, a being the responses of W the type accepts. A
-family certified by enumeration is enumerated again over the same
-support; for a family certified by proof the least is proved in
-[`proofs/rank/`](proofs/rank/copy.md) and stated in `tools/rank.py`, and
-the proof's cells and witnesses are replayed, which may only refute it. A
-refused family is written with its failures and never stamped as done,
-and the record refuses it. The record refuses a template whose
-responses leave R_T in a family the rank stage has no least for.
+The record takes each pair's e as the least over every family's pool and
+sizes each board to R_T (§1). **Where responses leave R_T**, the record
+computes the least under the ranking law over the family's pool, context
+by context: at a context with responses V, W = V ∩ R_T and e = 1 − a/|W|,
+a being the responses of W the type accepts. A family some pool member of
+which writes into the chart gets the chart layout (§5).
 
-**By enumeration.** `certify.py` runs the draw with a random source that
-visits every sequence of choices: every value of `randint`, `choice`,
-`sample` and `shuffle` (draws do not call `random()`, so every choice
-path is a finite sequence of uniform choices). For every instance it writes the worked solutions, checks
-the answer and counts the responses at every commit. The checker must
-also refuse at least one wrong answer near the right one; a checker that
-accepts them all fails the family. Evidence is floored to six places, so
-a recorded e is never above the true one. It refuses a support
-of more than 2,000,000 choice paths per argument combination unless it is
-given a larger `--limit`.
+**Every step type the pool uses has a sampled problem.** An instance whose
+worked solution uses a step type no sampled problem shows fails the
+family, and the bank is extended by the generator (`tools/extend.py`).
 
-**By proof.** A support too large to enumerate is certified by a written
-proof over finitely many cells ([`proofs/`](proofs/README.md); resolution
-§6). Every step's bounds rest on finite tables of input tuples, which
-`prove.py` runs through the productions themselves. `prove.py` also
-replays each cell's least and greatest instance and a fixed sample of it.
-A replay can refute a proof but never supplies a value. Where a proof
-gives a lower bound on e rather than its exact value, the joint selection
-is unchanged. The bound is 0.5, and e\* ≤ 0.5 because every binary
-decision's best template has m = 2. A proof may instead show the least e
-over Θ exactly and name a witness that attains it. The certificate marks
-which values are exact, attained or bounds.
-
-**Every step type the support uses has a sampled problem.** Σ_D is
-taken over the whole support (note 15 §7.3). An instance whose worked
-solution uses a step type no sampled problem shows fails the
-certificate, and the bank is extended by the generator
-(`tools/extend.py`, LOG item 87), never the support narrowed.
-
-**The sampled problems.** The bank estimates the target distribution
-(§7.2), so every sampled problem of a family must be an instance of its
-Θ. `certify.py` checks each one by membership in the enumerated support;
-`prove.py` finds each one's cell and checks that the draw writes exactly
-its givens. A problem outside Θ fails the family. Where a draw is a
-deliberate correction that loses part of the source's support, the
-record says so (`restricted`, with what is lost and its mass). A
-declared range that describes the givens is compared with what the
-support contains, and a difference is reported.
-
-**What a certificate does not check.** That the step types of each route
-match the routes the interfaces offer is checked by gates G10 and G16,
-not here. An e of 0 for a template is not a family failure: rule 8
-discards that template for that type.
-
-**What the certificates found.** The first full run found instances
-outside the bank where a trace could not be written. Each was fixed at
-its cause (LOG item 82). Bank membership then found draws narrower than
-the problems they sample, and they were widened (LOG item 83). The
-families were certified again with the final code. Sampling
-never certifies a family.
+**What the pool does not check.** That the step types of each route match
+the routes the interfaces offer is gates G10 and G16. An e of 0 for a
+template is not a family failure: rule 8 discards that template for that
+type.
 
 The status of every family is in `procedure/translation.json`
-(`families.<id>.support`), with its cells, representatives and proof or
-certificate file.
+(`families.<id>.support`), with its pool file.
 
 ## 5. Layouts (rule 10)
 
@@ -227,11 +178,11 @@ Each family has two candidate layouts:
   numbers into the chart (`pv.split`) and read the answer off it
   (`pv.compose`). It has a column per place, the given numbers written in
   as rows, and per column the working, carry, regroup and answer cells,
-  as many as the certificate's chart records over Θ (the maximum per
+  as many as the pool's chart records (the maximum per
   column and row; a final carry's column included). Every cell is drawn
   from the start, at every parameter, so the cells show no decision's
   outcome. Each product's cell is its key (column, production, ordinal),
-  and its row is the certificate's: the answer row where `pv.compose`
+  and its row is the pool's: the answer row where `pv.compose`
   reads the key at every occurrence, the carry row for `pv.tens`, the
   regroup row for `pv.add_ten` and `sub.lend`, and the working row
   otherwise. For these families the rack is infeasible. Its unlabelled

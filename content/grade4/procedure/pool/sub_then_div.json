@@ -1,0 +1,4645 @@
+{
+ "family": "sub_then_div",
+ "grid": [
+  {}
+ ],
+ "instances": 92,
+ "failures": 0,
+ "failed": [],
+ "least_evidence": {
+  "ans.state|answer-field": 1.0,
+  "cnt.next|number-board": 0.999914,
+  "cnt.next|number-field": 0.999999,
+  "copy|slot-fill": 0.923076,
+  "div.decide_divide|option-drop": 0.998614,
+  "div.decide_divide|word-field": 0.998614,
+  "div.qdigit|number-board": 0.999993,
+  "div.qdigit|number-field": 0.999999,
+  "mul.fact|number-board": 0.999994,
+  "mul.fact|number-field": 0.999999,
+  "mul.one|number-board": 0.999994,
+  "mul.one|number-field": 0.999999,
+  "pv.add_ten|number-board": 0.999582,
+  "pv.add_ten|number-field": 0.999999,
+  "pv.bring_down|number-board": 0.999999,
+  "pv.bring_down|number-field": 0.999999,
+  "pv.compose|number-field": 1.0,
+  "pv.count_units|number-board": 1.0,
+  "pv.count_units|number-field": 1.0,
+  "pv.split|chart-field": 0.99875,
+  "rel.how_many_groups|relation-field": 1.0,
+  "rel.take_away|relation-field": 0.999999,
+  "rem.decide_drop|option-drop": 0.99074,
+  "rem.decide_drop|word-field": 0.99074,
+  "sub.decide_lend_here|option-drop": 0.9,
+  "sub.decide_lend_here|word-field": 0.9,
+  "sub.decide_no_regroup|option-drop": 0.987603,
+  "sub.decide_no_regroup|word-field": 0.987603,
+  "sub.fact|number-board": 0.999943,
+  "sub.fact|number-field": 0.999999,
+  "sub.lend|number-board": 0.99954,
+  "sub.lend|number-field": 0.999999,
+  "sub.self|number-board": 0.999977,
+  "sub.self|number-field": 0.999999
+ },
+ "largest_result": {
+  "ans.state": 255,
+  "cnt.next": 266,
+  "copy": 9,
+  "div.qdigit": 9,
+  "mul.fact": 81,
+  "mul.one": 9,
+  "pv.add_ten": 18,
+  "pv.bring_down": 9,
+  "pv.compose": 941,
+  "pv.count_units": 86,
+  "sub.fact": 9,
+  "sub.lend": 9,
+  "sub.self": 0
+ },
+ "results": {
+  "ans.state": [
+   [
+    27,
+    27
+   ],
+   [
+    31,
+    31
+   ],
+   [
+    35,
+    36
+   ],
+   [
+    39,
+    39
+   ],
+   [
+    43,
+    44
+   ],
+   [
+    49,
+    49
+   ],
+   [
+    55,
+    56
+   ],
+   [
+    59,
+    59
+   ],
+   [
+    61,
+    61
+   ],
+   [
+    65,
+    65
+   ],
+   [
+    70,
+    70
+   ],
+   [
+    73,
+    74
+   ],
+   [
+    76,
+    76
+   ],
+   [
+    83,
+    85
+   ],
+   [
+    88,
+    88
+   ],
+   [
+    91,
+    92
+   ],
+   [
+    97,
+    98
+   ],
+   [
+    102,
+    102
+   ],
+   [
+    105,
+    106
+   ],
+   [
+    108,
+    109
+   ],
+   [
+    111,
+    113
+   ],
+   [
+    117,
+    117
+   ],
+   [
+    121,
+    121
+   ],
+   [
+    126,
+    126
+   ],
+   [
+    128,
+    128
+   ],
+   [
+    136,
+    136
+   ],
+   [
+    148,
+    148
+   ],
+   [
+    150,
+    150
+   ],
+   [
+    157,
+    157
+   ],
+   [
+    181,
+    181
+   ],
+   [
+    184,
+    184
+   ],
+   [
+    223,
+    223
+   ],
+   [
+    230,
+    230
+   ],
+   [
+    235,
+    235
+   ],
+   [
+    255,
+    255
+   ]
+  ],
+  "cnt.next": [
+   [
+    12,
+    12
+   ],
+   [
+    17,
+    17
+   ],
+   [
+    22,
+    22
+   ],
+   [
+    27,
+    27
+   ],
+   [
+    31,
+    31
+   ],
+   [
+    39,
+    39
+   ],
+   [
+    42,
+    43
+   ],
+   [
+    54,
+    54
+   ],
+   [
+    63,
+    63
+   ],
+   [
+    71,
+    71
+   ],
+   [
+    79,
+    79
+   ],
+   [
+    87,
+    87
+   ],
+   [
+    90,
+    92
+   ],
+   [
+    98,
+    99
+   ],
+   [
+    103,
+    103
+   ],
+   [
+    112,
+    112
+   ],
+   [
+    117,
+    117
+   ],
+   [
+    121,
+    121
+   ],
+   [
+    123,
+    124
+   ],
+   [
+    128,
+    128
+   ],
+   [
+    132,
+    132
+   ],
+   [
+    135,
+    135
+   ],
+   [
+    137,
+    138
+   ],
+   [
+    158,
+    158
+   ],
+   [
+    167,
+    167
+   ],
+   [
+    188,
+    188
+   ],
+   [
+    198,
+    198
+   ],
+   [
+    208,
+    208
+   ],
+   [
+    266,
+    266
+   ]
+  ],
+  "copy": [
+   [
+    1,
+    9
+   ]
+  ],
+  "div.qdigit": [
+   [
+    0,
+    9
+   ]
+  ],
+  "mul.fact": [
+   [
+    6,
+    6
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    18,
+    18
+   ],
+   [
+    20,
+    21
+   ],
+   [
+    24,
+    25
+   ],
+   [
+    27,
+    28
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    32,
+    32
+   ],
+   [
+    35,
+    36
+   ],
+   [
+    40,
+    40
+   ],
+   [
+    42,
+    42
+   ],
+   [
+    45,
+    45
+   ],
+   [
+    48,
+    49
+   ],
+   [
+    54,
+    54
+   ],
+   [
+    56,
+    56
+   ],
+   [
+    63,
+    64
+   ],
+   [
+    72,
+    72
+   ],
+   [
+    81,
+    81
+   ]
+  ],
+  "mul.one": [
+   [
+    3,
+    9
+   ]
+  ],
+  "pv.add_ten": [
+   [
+    10,
+    18
+   ]
+  ],
+  "pv.bring_down": [
+   [
+    1,
+    7
+   ],
+   [
+    9,
+    9
+   ]
+  ],
+  "pv.compose": [
+   [
+    11,
+    11
+   ],
+   [
+    16,
+    16
+   ],
+   [
+    21,
+    21
+   ],
+   [
+    26,
+    27
+   ],
+   [
+    30,
+    31
+   ],
+   [
+    35,
+    36
+   ],
+   [
+    38,
+    39
+   ],
+   [
+    41,
+    44
+   ],
+   [
+    49,
+    49
+   ],
+   [
+    53,
+    53
+   ],
+   [
+    55,
+    56
+   ],
+   [
+    59,
+    59
+   ],
+   [
+    61,
+    62
+   ],
+   [
+    65,
+    65
+   ],
+   [
+    70,
+    70
+   ],
+   [
+    73,
+    74
+   ],
+   [
+    76,
+    76
+   ],
+   [
+    78,
+    78
+   ],
+   [
+    83,
+    86
+   ],
+   [
+    88,
+    92
+   ],
+   [
+    97,
+    98
+   ],
+   [
+    102,
+    103
+   ],
+   [
+    105,
+    106
+   ],
+   [
+    108,
+    109
+   ],
+   [
+    111,
+    113
+   ],
+   [
+    116,
+    117
+   ],
+   [
+    120,
+    123
+   ],
+   [
+    126,
+    128
+   ],
+   [
+    131,
+    131
+   ],
+   [
+    134,
+    134
+   ],
+   [
+    136,
+    137
+   ],
+   [
+    145,
+    145
+   ],
+   [
+    148,
+    148
+   ],
+   [
+    150,
+    150
+   ],
+   [
+    157,
+    157
+   ],
+   [
+    166,
+    167
+   ],
+   [
+    173,
+    173
+   ],
+   [
+    181,
+    181
+   ],
+   [
+    184,
+    184
+   ],
+   [
+    187,
+    187
+   ],
+   [
+    197,
+    197
+   ],
+   [
+    207,
+    208
+   ],
+   [
+    211,
+    211
+   ],
+   [
+    221,
+    221
+   ],
+   [
+    223,
+    223
+   ],
+   [
+    230,
+    230
+   ],
+   [
+    235,
+    235
+   ],
+   [
+    240,
+    240
+   ],
+   [
+    255,
+    255
+   ],
+   [
+    265,
+    265
+   ],
+   [
+    269,
+    269
+   ],
+   [
+    282,
+    282
+   ],
+   [
+    286,
+    286
+   ],
+   [
+    296,
+    296
+   ],
+   [
+    299,
+    299
+   ],
+   [
+    309,
+    309
+   ],
+   [
+    314,
+    314
+   ],
+   [
+    322,
+    322
+   ],
+   [
+    325,
+    325
+   ],
+   [
+    337,
+    337
+   ],
+   [
+    345,
+    345
+   ],
+   [
+    356,
+    357
+   ],
+   [
+    365,
+    365
+   ],
+   [
+    393,
+    395
+   ],
+   [
+    411,
+    411
+   ],
+   [
+    413,
+    413
+   ],
+   [
+    425,
+    425
+   ],
+   [
+    444,
+    444
+   ],
+   [
+    466,
+    466
+   ],
+   [
+    473,
+    473
+   ],
+   [
+    489,
+    489
+   ],
+   [
+    492,
+    492
+   ],
+   [
+    498,
+    498
+   ],
+   [
+    501,
+    501
+   ],
+   [
+    516,
+    516
+   ],
+   [
+    529,
+    529
+   ],
+   [
+    545,
+    545
+   ],
+   [
+    551,
+    551
+   ],
+   [
+    554,
+    555
+   ],
+   [
+    558,
+    558
+   ],
+   [
+    562,
+    562
+   ],
+   [
+    592,
+    592
+   ],
+   [
+    606,
+    606
+   ],
+   [
+    610,
+    610
+   ],
+   [
+    630,
+    631
+   ],
+   [
+    636,
+    636
+   ],
+   [
+    641,
+    641
+   ],
+   [
+    655,
+    655
+   ],
+   [
+    667,
+    667
+   ],
+   [
+    682,
+    683
+   ],
+   [
+    689,
+    689
+   ],
+   [
+    703,
+    703
+   ],
+   [
+    721,
+    721
+   ],
+   [
+    726,
+    726
+   ],
+   [
+    729,
+    729
+   ],
+   [
+    741,
+    742
+   ],
+   [
+    744,
+    744
+   ],
+   [
+    751,
+    751
+   ],
+   [
+    753,
+    753
+   ],
+   [
+    764,
+    764
+   ],
+   [
+    766,
+    766
+   ],
+   [
+    769,
+    769
+   ],
+   [
+    771,
+    771
+   ],
+   [
+    778,
+    778
+   ],
+   [
+    782,
+    782
+   ],
+   [
+    796,
+    796
+   ],
+   [
+    819,
+    820
+   ],
+   [
+    830,
+    830
+   ],
+   [
+    832,
+    832
+   ],
+   [
+    850,
+    850
+   ],
+   [
+    865,
+    865
+   ],
+   [
+    870,
+    870
+   ],
+   [
+    886,
+    886
+   ],
+   [
+    894,
+    894
+   ],
+   [
+    921,
+    921
+   ],
+   [
+    940,
+    941
+   ]
+  ],
+  "pv.count_units": [
+   [
+    1,
+    3
+   ],
+   [
+    5,
+    37
+   ],
+   [
+    39,
+    39
+   ],
+   [
+    42,
+    44
+   ],
+   [
+    46,
+    47
+   ],
+   [
+    49,
+    53
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    59,
+    65
+   ],
+   [
+    68,
+    72
+   ],
+   [
+    76,
+    78
+   ],
+   [
+    82,
+    83
+   ],
+   [
+    86,
+    86
+   ]
+  ],
+  "sub.fact": [
+   [
+    1,
+    9
+   ]
+  ],
+  "sub.lend": [
+   [
+    0,
+    9
+   ]
+  ],
+  "sub.self": [
+   [
+    0,
+    0
+   ]
+  ]
+ },
+ "responses": {
+  "copy|slot-fill": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   22,
+   24,
+   27,
+   28,
+   29,
+   30,
+   32,
+   33,
+   35,
+   37,
+   38,
+   39,
+   41,
+   45,
+   48,
+   50,
+   51,
+   52,
+   55,
+   56,
+   58,
+   59,
+   61,
+   62,
+   63,
+   65,
+   69,
+   75,
+   77,
+   78,
+   80,
+   83,
+   84,
+   85,
+   89,
+   91,
+   92,
+   94,
+   97,
+   99,
+   167,
+   211,
+   221,
+   240,
+   252,
+   256,
+   268,
+   282,
+   286,
+   290,
+   296,
+   299,
+   302,
+   309,
+   324,
+   325,
+   330,
+   331,
+   337,
+   345,
+   356,
+   357,
+   361,
+   369,
+   387,
+   393,
+   395,
+   397,
+   400,
+   412,
+   413,
+   425,
+   433,
+   437,
+   448,
+   454,
+   489,
+   492,
+   501,
+   516,
+   524,
+   545,
+   551,
+   554,
+   555,
+   558,
+   560,
+   562,
+   579,
+   589,
+   592,
+   594,
+   605,
+   606,
+   616,
+   628,
+   636,
+   641,
+   650,
+   655,
+   656,
+   667,
+   682,
+   683,
+   689,
+   695,
+   697,
+   701,
+   720,
+   721,
+   730,
+   744,
+   751,
+   753,
+   759,
+   763,
+   764,
+   766,
+   769,
+   771,
+   778,
+   782,
+   790,
+   796,
+   801,
+   803,
+   806,
+   809,
+   811,
+   819,
+   821,
+   830,
+   844,
+   854,
+   856,
+   860,
+   865,
+   867,
+   870,
+   886,
+   894,
+   913,
+   914,
+   921,
+   925,
+   940,
+   941,
+   945,
+   957,
+   972,
+   981,
+   989
+  ]
+ },
+ "check_inputs": {},
+ "ineligible": {},
+ "templates": {
+  "ans.state": [
+   "answer-field"
+  ],
+  "cnt.next": [
+   "number-board",
+   "number-field"
+  ],
+  "copy": [
+   "slot-fill"
+  ],
+  "div.decide_divide": [
+   "option-drop",
+   "word-field"
+  ],
+  "div.qdigit": [
+   "number-board",
+   "number-field"
+  ],
+  "mul.fact": [
+   "number-board",
+   "number-field"
+  ],
+  "mul.one": [
+   "number-board",
+   "number-field"
+  ],
+  "pv.add_ten": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "pv.bring_down": [
+   "number-board",
+   "number-field"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
+  "pv.count_units": [
+   "number-board",
+   "number-field"
+  ],
+  "pv.split": [
+   "chart-field"
+  ],
+  "rel.how_many_groups": [
+   "relation-field"
+  ],
+  "rel.take_away": [
+   "relation-field"
+  ],
+  "rem.decide_drop": [
+   "option-drop",
+   "word-field"
+  ],
+  "sub.decide_lend_here": [
+   "option-drop",
+   "word-field"
+  ],
+  "sub.decide_no_regroup": [
+   "option-drop",
+   "word-field"
+  ],
+  "sub.fact": [
+   "number-board",
+   "number-field"
+  ],
+  "sub.lend": [
+   "number-board",
+   "number-field"
+  ],
+  "sub.self": [
+   "number-board",
+   "number-field"
+  ]
+ },
+ "chart": {
+  "keys": "trace",
+  "given_rows": 5,
+  "columns": 3,
+  "rows": {
+   "0|pv.add_ten|0": "regroup",
+   "0|pv.add_ten|1": "regroup",
+   "0|pv.bring_down|0": "working",
+   "0|sub.fact|0": "working",
+   "0|sub.fact|1": "working",
+   "0|sub.self|0": "answer",
+   "1|pv.add_ten|0": "regroup",
+   "1|pv.add_ten|1": "regroup",
+   "1|pv.bring_down|0": "answer",
+   "1|sub.fact|0": "answer",
+   "1|sub.lend|0": "regroup",
+   "1|sub.self|0": "answer",
+   "2|copy|0": "answer",
+   "2|sub.fact|0": "answer",
+   "2|sub.lend|0": "regroup",
+   "2|sub.lend|1": "regroup"
+  },
+  "reads": {
+   "0|pv.add_ten|0": [
+    0,
+    62
+   ],
+   "0|pv.add_ten|1": [
+    0,
+    3
+   ],
+   "0|pv.bring_down|0": [
+    7,
+    16
+   ],
+   "0|sub.fact|0": [
+    77,
+    89
+   ],
+   "0|sub.fact|1": [
+    0,
+    36
+   ],
+   "0|sub.self|0": [
+    8,
+    8
+   ],
+   "1|pv.add_ten|0": [
+    0,
+    55
+   ],
+   "1|pv.add_ten|1": [
+    0,
+    2
+   ],
+   "1|pv.bring_down|0": [
+    4,
+    4
+   ],
+   "1|sub.fact|0": [
+    80,
+    80
+   ],
+   "1|sub.lend|0": [
+    0,
+    45
+   ],
+   "1|sub.self|0": [
+    8,
+    8
+   ],
+   "2|copy|0": [
+    61,
+    61
+   ],
+   "2|sub.fact|0": [
+    31,
+    31
+   ],
+   "2|sub.lend|0": [
+    0,
+    55
+   ],
+   "2|sub.lend|1": [
+    0,
+    2
+   ]
+  },
+  "cells": {
+   "0|answer": 1,
+   "0|regroup": 2,
+   "0|working": 2,
+   "1|answer": 1,
+   "1|regroup": 3,
+   "2|answer": 1,
+   "2|regroup": 2
+  }
+ },
+ "bank": {
+  "problems": 1
+ },
+ "pool": {
+  "bank": [
+   {
+    "problem": "MCAS-2026-25",
+    "givens": {
+     "total": 650,
+     "used": 58,
+     "size": 3,
+     "story": [
+      {
+       "text": "A farm picks 650 apples and sells 58 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          650,
+          58
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 3 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          592,
+          3
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "thetas": [
+   {
+    "theta": {},
+    "givens": {
+     "total": 554,
+     "used": 65,
+     "size": 4,
+     "story": [
+      {
+       "text": "A farm picks 554 apples and sells 65 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          554,
+          65
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 4 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          489,
+          4
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "seeds": [
+   {
+    "seed": 1,
+    "theta": {},
+    "givens": {
+     "total": 248,
+     "used": 145,
+     "size": 9,
+     "story": [
+      {
+       "text": "A farm picks 248 apples and sells 145 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          248,
+          145
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 9 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          103,
+          9
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 2,
+    "theta": {},
+    "givens": {
+     "total": 867,
+     "used": 48,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 867 apples and sells 48 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          867,
+          48
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          819,
+          8
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 3,
+    "theta": {},
+    "givens": {
+     "total": 545,
+     "used": 134,
+     "size": 4,
+     "story": [
+      {
+       "text": "A farm picks 545 apples and sells 134 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          545,
+          134
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 4 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          411,
+          4
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 4,
+    "theta": {},
+    "givens": {
+     "total": 448,
+     "used": 91,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 448 apples and sells 91 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          448,
+          91
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          357,
+          8
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 5,
+    "theta": {},
+    "givens": {
+     "total": 454,
+     "used": 61,
+     "size": 9,
+     "story": [
+      {
+       "text": "A farm picks 454 apples and sells 61 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          454,
+          61
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 9 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          393,
+          9
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 6,
+    "theta": {},
+    "givens": {
+     "total": 697,
+     "used": 30,
+     "size": 4,
+     "story": [
+      {
+       "text": "A farm picks 697 apples and sells 30 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          697,
+          30
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 4 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          667,
+          4
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 7,
+    "theta": {},
+    "givens": {
+     "total": 856,
+     "used": 92,
+     "size": 9,
+     "story": [
+      {
+       "text": "A farm picks 856 apples and sells 92 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          856,
+          92
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 9 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          764,
+          9
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 8,
+    "theta": {},
+    "givens": {
+     "total": 290,
+     "used": 69,
+     "size": 4,
+     "story": [
+      {
+       "text": "A farm picks 290 apples and sells 69 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          290,
+          69
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 4 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          221,
+          4
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 9,
+    "theta": {},
+    "givens": {
+     "total": 271,
+     "used": 126,
+     "size": 9,
+     "story": [
+      {
+       "text": "A farm picks 271 apples and sells 126 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          271,
+          126
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 9 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          145,
+          9
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 10,
+    "theta": {},
+    "givens": {
+     "total": 594,
+     "used": 39,
+     "size": 9,
+     "story": [
+      {
+       "text": "A farm picks 594 apples and sells 39 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          594,
+          39
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 9 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          555,
+          9
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {},
+    "givens": {
+     "total": 811,
+     "used": 33,
+     "size": 7,
+     "story": [
+      {
+       "text": "A farm picks 811 apples and sells 33 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          811,
+          33
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 7 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          778,
+          7
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "total": 412,
+     "used": 56,
+     "size": 9,
+     "story": [
+      {
+       "text": "A farm picks 412 apples and sells 56 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          412,
+          56
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 9 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          356,
+          9
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "total": 447,
+     "used": 125,
+     "size": 6,
+     "story": [
+      {
+       "text": "A farm picks 447 apples and sells 125 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          447,
+          125
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 6 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          322,
+          6
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "total": 738,
+     "used": 128,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 738 apples and sells 128 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          738,
+          128
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          610,
+          8
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "total": 375,
+     "used": 106,
+     "size": 3,
+     "story": [
+      {
+       "text": "A farm picks 375 apples and sells 106 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          375,
+          106
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 3 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          269,
+          3
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "total": 957,
+     "used": 63,
+     "size": 4,
+     "story": [
+      {
+       "text": "A farm picks 957 apples and sells 63 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          957,
+          63
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 4 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          894,
+          4
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "total": 605,
+     "used": 51,
+     "size": 3,
+     "story": [
+      {
+       "text": "A farm picks 605 apples and sells 51 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          605,
+          51
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 3 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          554,
+          3
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "total": 513,
+     "used": 118,
+     "size": 3,
+     "story": [
+      {
+       "text": "A farm picks 513 apples and sells 118 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          513,
+          118
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 3 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          395,
+          3
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "total": 361,
+     "used": 62,
+     "size": 4,
+     "story": [
+      {
+       "text": "A farm picks 361 apples and sells 62 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          361,
+          62
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 4 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          299,
+          4
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "total": 981,
+     "used": 41,
+     "size": 7,
+     "story": [
+      {
+       "text": "A farm picks 981 apples and sells 41 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          981,
+          41
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 7 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          940,
+          7
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "total": 737,
+     "used": 106,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 737 apples and sells 106 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          737,
+          106
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          631,
+          8
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "total": 806,
+     "used": 62,
+     "size": 5,
+     "story": [
+      {
+       "text": "A farm picks 806 apples and sells 62 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          806,
+          62
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 5 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          744,
+          5
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "total": 864,
+     "used": 123,
+     "size": 6,
+     "story": [
+      {
+       "text": "A farm picks 864 apples and sells 123 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          864,
+          123
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 6 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          741,
+          6
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "total": 387,
+     "used": 78,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 387 apples and sells 78 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          387,
+          78
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          309,
+          8
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "total": 829,
+     "used": 126,
+     "size": 6,
+     "story": [
+      {
+       "text": "A farm picks 829 apples and sells 126 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          829,
+          126
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 6 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          703,
+          6
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "total": 589,
+     "used": 97,
+     "size": 7,
+     "story": [
+      {
+       "text": "A farm picks 589 apples and sells 97 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          589,
+          97
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 7 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          492,
+          7
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "total": 961,
+     "used": 129,
+     "size": 9,
+     "story": [
+      {
+       "text": "A farm picks 961 apples and sells 129 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          961,
+          129
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 9 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          832,
+          9
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "total": 809,
+     "used": 38,
+     "size": 9,
+     "story": [
+      {
+       "text": "A farm picks 809 apples and sells 38 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          809,
+          38
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 9 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          771,
+          9
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {},
+    "givens": {
+     "total": 524,
+     "used": 99,
+     "size": 6,
+     "story": [
+      {
+       "text": "A farm picks 524 apples and sells 99 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          524,
+          99
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 6 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          425,
+          6
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 30,
+    "theta": {},
+    "givens": {
+     "total": 811,
+     "used": 29,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 811 apples and sells 29 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          811,
+          29
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          782,
+          8
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 31,
+    "theta": {},
+    "givens": {
+     "total": 560,
+     "used": 59,
+     "size": 6,
+     "story": [
+      {
+       "text": "A farm picks 560 apples and sells 59 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          560,
+          59
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 6 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          501,
+          6
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 32,
+    "theta": {},
+    "givens": {
+     "total": 485,
+     "used": 120,
+     "size": 3,
+     "story": [
+      {
+       "text": "A farm picks 485 apples and sells 120 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          485,
+          120
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 3 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          365,
+          3
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 33,
+    "theta": {},
+    "givens": {
+     "total": 766,
+     "used": 77,
+     "size": 7,
+     "story": [
+      {
+       "text": "A farm picks 766 apples and sells 77 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          766,
+          77
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 7 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          689,
+          7
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 34,
+    "theta": {},
+    "givens": {
+     "total": 701,
+     "used": 65,
+     "size": 5,
+     "story": [
+      {
+       "text": "A farm picks 701 apples and sells 65 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          701,
+          65
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 5 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          636,
+          5
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 35,
+    "theta": {},
+    "givens": {
+     "total": 759,
+     "used": 77,
+     "size": 6,
+     "story": [
+      {
+       "text": "A farm picks 759 apples and sells 77 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          759,
+          77
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 6 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          682,
+          6
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 36,
+    "theta": {},
+    "givens": {
+     "total": 360,
+     "used": 139,
+     "size": 4,
+     "story": [
+      {
+       "text": "A farm picks 360 apples and sells 139 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          360,
+          139
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 4 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          221,
+          4
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 37,
+    "theta": {},
+    "givens": {
+     "total": 753,
+     "used": 123,
+     "size": 4,
+     "story": [
+      {
+       "text": "A farm picks 753 apples and sells 123 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          753,
+          123
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 4 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          630,
+          4
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 38,
+    "theta": {},
+    "givens": {
+     "total": 956,
+     "used": 136,
+     "size": 9,
+     "story": [
+      {
+       "text": "A farm picks 956 apples and sells 136 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          956,
+          136
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 9 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          820,
+          9
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 39,
+    "theta": {},
+    "givens": {
+     "total": 397,
+     "used": 52,
+     "size": 7,
+     "story": [
+      {
+       "text": "A farm picks 397 apples and sells 52 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          397,
+          52
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 7 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          345,
+          7
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 40,
+    "theta": {},
+    "givens": {
+     "total": 331,
+     "used": 45,
+     "size": 9,
+     "story": [
+      {
+       "text": "A farm picks 331 apples and sells 45 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          331,
+          45
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 9 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          286,
+          9
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 41,
+    "theta": {},
+    "givens": {
+     "total": 913,
+     "used": 27,
+     "size": 7,
+     "story": [
+      {
+       "text": "A farm picks 913 apples and sells 27 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          913,
+          27
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 7 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          886,
+          7
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 42,
+    "theta": {},
+    "givens": {
+     "total": 682,
+     "used": 27,
+     "size": 6,
+     "story": [
+      {
+       "text": "A farm picks 682 apples and sells 27 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          682,
+          27
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 6 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          655,
+          6
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 43,
+    "theta": {},
+    "givens": {
+     "total": 838,
+     "used": 112,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 838 apples and sells 112 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          838,
+          112
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          726,
+          8
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 44,
+    "theta": {},
+    "givens": {
+     "total": 628,
+     "used": 83,
+     "size": 3,
+     "story": [
+      {
+       "text": "A farm picks 628 apples and sells 83 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          628,
+          83
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 3 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          545,
+          3
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 45,
+    "theta": {},
+    "givens": {
+     "total": 330,
+     "used": 48,
+     "size": 5,
+     "story": [
+      {
+       "text": "A farm picks 330 apples and sells 48 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          330,
+          48
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 5 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          282,
+          5
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 46,
+    "theta": {},
+    "givens": {
+     "total": 720,
+     "used": 37,
+     "size": 5,
+     "story": [
+      {
+       "text": "A farm picks 720 apples and sells 37 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          720,
+          37
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 5 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          683,
+          5
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 47,
+    "theta": {},
+    "givens": {
+     "total": 566,
+     "used": 122,
+     "size": 5,
+     "story": [
+      {
+       "text": "A farm picks 566 apples and sells 122 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          566,
+          122
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 5 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          444,
+          5
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 48,
+    "theta": {},
+    "givens": {
+     "total": 673,
+     "used": 128,
+     "size": 4,
+     "story": [
+      {
+       "text": "A farm picks 673 apples and sells 128 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          673,
+          128
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 4 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          545,
+          4
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 49,
+    "theta": {},
+    "givens": {
+     "total": 972,
+     "used": 51,
+     "size": 4,
+     "story": [
+      {
+       "text": "A farm picks 972 apples and sells 51 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          972,
+          51
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 4 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          921,
+          4
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 50,
+    "theta": {},
+    "givens": {
+     "total": 324,
+     "used": 28,
+     "size": 5,
+     "story": [
+      {
+       "text": "A farm picks 324 apples and sells 28 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          324,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 5 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          296,
+          5
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 51,
+    "theta": {},
+    "givens": {
+     "total": 616,
+     "used": 65,
+     "size": 6,
+     "story": [
+      {
+       "text": "A farm picks 616 apples and sells 65 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          616,
+          65
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 6 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          551,
+          6
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 52,
+    "theta": {},
+    "givens": {
+     "total": 656,
+     "used": 94,
+     "size": 5,
+     "story": [
+      {
+       "text": "A farm picks 656 apples and sells 94 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          656,
+          94
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 5 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          562,
+          5
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 53,
+    "theta": {},
+    "givens": {
+     "total": 914,
+     "used": 84,
+     "size": 4,
+     "story": [
+      {
+       "text": "A farm picks 914 apples and sells 84 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          914,
+          84
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 4 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          830,
+          4
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 54,
+    "theta": {},
+    "givens": {
+     "total": 302,
+     "used": 91,
+     "size": 7,
+     "story": [
+      {
+       "text": "A farm picks 302 apples and sells 91 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          302,
+          91
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 7 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          211,
+          7
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 55,
+    "theta": {},
+    "givens": {
+     "total": 512,
+     "used": 118,
+     "size": 4,
+     "story": [
+      {
+       "text": "A farm picks 512 apples and sells 118 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          512,
+          118
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 4 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          394,
+          4
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 56,
+    "theta": {},
+    "givens": {
+     "total": 433,
+     "used": 38,
+     "size": 6,
+     "story": [
+      {
+       "text": "A farm picks 433 apples and sells 38 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          433,
+          38
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 6 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          395,
+          6
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 57,
+    "theta": {},
+    "givens": {
+     "total": 821,
+     "used": 55,
+     "size": 3,
+     "story": [
+      {
+       "text": "A farm picks 821 apples and sells 55 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          821,
+          55
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 3 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          766,
+          3
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 58,
+    "theta": {},
+    "givens": {
+     "total": 803,
+     "used": 50,
+     "size": 5,
+     "story": [
+      {
+       "text": "A farm picks 803 apples and sells 50 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          803,
+          50
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 5 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          753,
+          5
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 59,
+    "theta": {},
+    "givens": {
+     "total": 844,
+     "used": 75,
+     "size": 6,
+     "story": [
+      {
+       "text": "A farm picks 844 apples and sells 75 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          844,
+          75
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 6 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          769,
+          6
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 60,
+    "theta": {},
+    "givens": {
+     "total": 790,
+     "used": 69,
+     "size": 6,
+     "story": [
+      {
+       "text": "A farm picks 790 apples and sells 69 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          790,
+          69
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 6 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          721,
+          6
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 61,
+    "theta": {},
+    "givens": {
+     "total": 673,
+     "used": 144,
+     "size": 5,
+     "story": [
+      {
+       "text": "A farm picks 673 apples and sells 144 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          673,
+          144
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 5 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          529,
+          5
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 62,
+    "theta": {},
+    "givens": {
+     "total": 369,
+     "used": 32,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 369 apples and sells 32 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          369,
+          32
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          337,
+          8
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 63,
+    "theta": {},
+    "givens": {
+     "total": 945,
+     "used": 80,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 945 apples and sells 80 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          945,
+          80
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          865,
+          8
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 64,
+    "theta": {},
+    "givens": {
+     "total": 320,
+     "used": 112,
+     "size": 5,
+     "story": [
+      {
+       "text": "A farm picks 320 apples and sells 112 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          320,
+          112
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 5 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          208,
+          5
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 65,
+    "theta": {},
+    "givens": {
+     "total": 331,
+     "used": 22,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 331 apples and sells 22 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          331,
+          22
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          309,
+          8
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 66,
+    "theta": {},
+    "givens": {
+     "total": 860,
+     "used": 41,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 860 apples and sells 41 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          860,
+          41
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          819,
+          8
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 67,
+    "theta": {},
+    "givens": {
+     "total": 621,
+     "used": 148,
+     "size": 3,
+     "story": [
+      {
+       "text": "A farm picks 621 apples and sells 148 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          621,
+          148
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 3 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          473,
+          3
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 68,
+    "theta": {},
+    "givens": {
+     "total": 256,
+     "used": 35,
+     "size": 5,
+     "story": [
+      {
+       "text": "A farm picks 256 apples and sells 35 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          256,
+          35
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 5 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          221,
+          5
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 69,
+    "theta": {},
+    "givens": {
+     "total": 854,
+     "used": 58,
+     "size": 3,
+     "story": [
+      {
+       "text": "A farm picks 854 apples and sells 58 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          854,
+          58
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 3 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          796,
+          3
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 70,
+    "theta": {},
+    "givens": {
+     "total": 456,
+     "used": 142,
+     "size": 5,
+     "story": [
+      {
+       "text": "A farm picks 456 apples and sells 142 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          456,
+          142
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 5 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          314,
+          5
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 71,
+    "theta": {},
+    "givens": {
+     "total": 268,
+     "used": 28,
+     "size": 9,
+     "story": [
+      {
+       "text": "A farm picks 268 apples and sells 28 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          268,
+          28
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 9 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          240,
+          9
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 72,
+    "theta": {},
+    "givens": {
+     "total": 579,
+     "used": 63,
+     "size": 7,
+     "story": [
+      {
+       "text": "A farm picks 579 apples and sells 63 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          579,
+          63
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 7 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          516,
+          7
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 73,
+    "theta": {},
+    "givens": {
+     "total": 999,
+     "used": 149,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 999 apples and sells 149 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          999,
+          149
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          850,
+          8
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 74,
+    "theta": {},
+    "givens": {
+     "total": 801,
+     "used": 50,
+     "size": 4,
+     "story": [
+      {
+       "text": "A farm picks 801 apples and sells 50 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          801,
+          50
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 4 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          751,
+          4
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 75,
+    "theta": {},
+    "givens": {
+     "total": 219,
+     "used": 113,
+     "size": 3,
+     "story": [
+      {
+       "text": "A farm picks 219 apples and sells 113 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          219,
+          113
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 3 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          106,
+          3
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 76,
+    "theta": {},
+    "givens": {
+     "total": 989,
+     "used": 48,
+     "size": 4,
+     "story": [
+      {
+       "text": "A farm picks 989 apples and sells 48 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          989,
+          48
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 4 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          941,
+          4
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 77,
+    "theta": {},
+    "givens": {
+     "total": 581,
+     "used": 115,
+     "size": 4,
+     "story": [
+      {
+       "text": "A farm picks 581 apples and sells 115 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          581,
+          115
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 4 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          466,
+          4
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 78,
+    "theta": {},
+    "givens": {
+     "total": 297,
+     "used": 124,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 297 apples and sells 124 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          297,
+          124
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          173,
+          8
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 79,
+    "theta": {},
+    "givens": {
+     "total": 925,
+     "used": 55,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 925 apples and sells 55 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          925,
+          55
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          870,
+          8
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 80,
+    "theta": {},
+    "givens": {
+     "total": 889,
+     "used": 147,
+     "size": 6,
+     "story": [
+      {
+       "text": "A farm picks 889 apples and sells 147 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          889,
+          147
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 6 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          742,
+          6
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 81,
+    "theta": {},
+    "givens": {
+     "total": 604,
+     "used": 106,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 604 apples and sells 106 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          604,
+          106
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          498,
+          8
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 82,
+    "theta": {},
+    "givens": {
+     "total": 400,
+     "used": 75,
+     "size": 9,
+     "story": [
+      {
+       "text": "A farm picks 400 apples and sells 75 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          400,
+          75
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 9 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          325,
+          9
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 83,
+    "theta": {},
+    "givens": {
+     "total": 695,
+     "used": 89,
+     "size": 7,
+     "story": [
+      {
+       "text": "A farm picks 695 apples and sells 89 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          695,
+          89
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 7 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          606,
+          7
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 84,
+    "theta": {},
+    "givens": {
+     "total": 649,
+     "used": 120,
+     "size": 6,
+     "story": [
+      {
+       "text": "A farm picks 649 apples and sells 120 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          649,
+          120
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 6 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          529,
+          6
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 85,
+    "theta": {},
+    "givens": {
+     "total": 730,
+     "used": 89,
+     "size": 7,
+     "story": [
+      {
+       "text": "A farm picks 730 apples and sells 89 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          730,
+          89
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 7 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          641,
+          7
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 86,
+    "theta": {},
+    "givens": {
+     "total": 763,
+     "used": 80,
+     "size": 7,
+     "story": [
+      {
+       "text": "A farm picks 763 apples and sells 80 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          763,
+          80
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 7 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          683,
+          7
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 87,
+    "theta": {},
+    "givens": {
+     "total": 437,
+     "used": 24,
+     "size": 3,
+     "story": [
+      {
+       "text": "A farm picks 437 apples and sells 24 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          437,
+          24
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 3 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          413,
+          3
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 88,
+    "theta": {},
+    "givens": {
+     "total": 252,
+     "used": 85,
+     "size": 6,
+     "story": [
+      {
+       "text": "A farm picks 252 apples and sells 85 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          252,
+          85
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 6 can be filled with the apples that are left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          167,
+          6
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 89,
+    "theta": {},
+    "givens": {
+     "total": 650,
+     "used": 92,
+     "size": 5,
+     "story": [
+      {
+       "text": "A farm picks 650 apples and sells 92 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          650,
+          92
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 5 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          558,
+          5
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 90,
+    "theta": {},
+    "givens": {
+     "total": 831,
+     "used": 102,
+     "size": 8,
+     "story": [
+      {
+       "text": "A farm picks 831 apples and sells 102 of them.",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          831,
+          102
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many bags of 8 are needed to hold every apple that is left?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          729,
+          8
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

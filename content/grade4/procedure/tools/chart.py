@@ -19,9 +19,8 @@ conflicting commits differ), and the count is the most any instance uses over Θ
 columns are as many as the most any worked solution uses (a final carry's column included);
 "given_rows" is the most numbers written in.
 
-certify.py adds each instance it solves to a Tally and records `derive`'s result (with the kind of keys);
-prove.py checks a proof's stated chart and kind of keys against its replays with the same functions; the
-item compiler places products by `place_of` with the record's kind of keys.
+pool.py adds each pool instance it solves to a Tally and records `derive`'s result (with the kind of
+keys); the item compiler places products by `place_of` with the record's kind of keys.
 """
 import json
 

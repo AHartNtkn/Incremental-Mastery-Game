@@ -1,0 +1,2476 @@
+{
+ "family": "frac_add_equation",
+ "grid": [
+  {}
+ ],
+ "instances": 62,
+ "failures": 0,
+ "failed": [],
+ "least_evidence": {
+  "add.decide_carry|option-drop": 0.954545,
+  "add.decide_carry|word-field": 0.954545,
+  "add.fact|number-board": 0.999953,
+  "add.fact|number-field": 0.999999,
+  "eq.write_frac_sum|equation-field": 0.999999,
+  "frac.decide_same|option-drop": 0.962962,
+  "frac.decide_same|word-field": 0.962962,
+  "frac.unit_count|number-board": 0.999489,
+  "frac.unit_count|number-field": 0.999999,
+  "pv.all_zero|number-board": 0.999999,
+  "pv.all_zero|number-field": 0.999999,
+  "pv.compose|number-field": 1.0,
+  "pv.ones|number-board": 0.999791,
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.971428,
+  "pv.tens|number-board": 0.999808,
+  "pv.tens|number-field": 0.999999,
+  "rel.join|relation-field": 0.999999
+ },
+ "largest_result": {
+  "add.fact": 17,
+  "frac.unit_count": 11,
+  "pv.all_zero": 0,
+  "pv.compose": 20,
+  "pv.ones": 0,
+  "pv.tens": 1
+ },
+ "results": {
+  "add.fact": [
+   [
+    2,
+    2
+   ],
+   [
+    4,
+    17
+   ]
+  ],
+  "frac.unit_count": [
+   [
+    2,
+    11
+   ]
+  ],
+  "pv.all_zero": [
+   [
+    0,
+    0
+   ]
+  ],
+  "pv.compose": [
+   [
+    20,
+    20
+   ]
+  ],
+  "pv.ones": [
+   [
+    0,
+    0
+   ]
+  ],
+  "pv.tens": [
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "responses": {},
+ "check_inputs": {},
+ "ineligible": {},
+ "templates": {
+  "add.decide_carry": [
+   "option-drop",
+   "word-field"
+  ],
+  "add.fact": [
+   "number-board",
+   "number-field"
+  ],
+  "eq.write_frac_sum": [
+   "equation-field"
+  ],
+  "frac.decide_same": [
+   "option-drop",
+   "word-field"
+  ],
+  "frac.unit_count": [
+   "number-board",
+   "number-field"
+  ],
+  "pv.all_zero": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
+  "pv.ones": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "pv.split": [
+   "chart-field"
+  ],
+  "pv.tens": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "rel.join": [
+   "relation-field"
+  ]
+ },
+ "chart": {
+  "keys": "trace",
+  "given_rows": 2,
+  "columns": 2,
+  "rows": {
+   "0|add.fact|0": "working",
+   "0|pv.all_zero|0": "answer",
+   "0|pv.ones|0": "answer",
+   "1|add.fact|0": "answer",
+   "1|pv.tens|0": "carry"
+  },
+  "reads": {
+   "0|add.fact|0": [
+    0,
+    2
+   ],
+   "0|pv.all_zero|0": [
+    1,
+    1
+   ],
+   "0|pv.ones|0": [
+    2,
+    2
+   ],
+   "1|add.fact|0": [
+    3,
+    3
+   ],
+   "1|pv.tens|0": [
+    0,
+    2
+   ]
+  },
+  "cells": {
+   "0|answer": 1,
+   "0|working": 1,
+   "1|answer": 1,
+   "1|carry": 1
+  }
+ },
+ "bank": {
+  "problems": 1
+ },
+ "pool": {
+  "bank": [
+   {
+    "problem": "MCAS-2025-39",
+    "givens": {
+     "nums": [
+      2,
+      3
+     ],
+     "d": 4,
+     "story": [
+      {
+       "text": "A recipe uses 2/4 cup of milk and 3/4 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "thetas": [
+   {
+    "theta": {},
+    "givens": {
+     "nums": [
+      6,
+      2
+     ],
+     "d": 7,
+     "story": [
+      {
+       "text": "A recipe uses 6/7 cup of milk and 2/7 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "seeds": [
+   {
+    "seed": 1,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      4
+     ],
+     "d": 5,
+     "story": [
+      {
+       "text": "A recipe uses 4/5 cup of milk and 4/5 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 2,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      2
+     ],
+     "d": 3,
+     "story": [
+      {
+       "text": "A recipe uses 2/3 cup of milk and 2/3 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 3,
+    "theta": {},
+    "givens": {
+     "nums": [
+      3,
+      2
+     ],
+     "d": 4,
+     "story": [
+      {
+       "text": "A recipe uses 3/4 cup of milk and 2/4 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          3,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 4,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      4
+     ],
+     "d": 5,
+     "story": [
+      {
+       "text": "A recipe uses 4/5 cup of milk and 4/5 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 5,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      6
+     ],
+     "d": 8,
+     "story": [
+      {
+       "text": "A recipe uses 4/8 cup of milk and 6/8 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 6,
+    "theta": {},
+    "givens": {
+     "nums": [
+      5,
+      3
+     ],
+     "d": 7,
+     "story": [
+      {
+       "text": "A recipe uses 5/7 cup of milk and 3/7 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          5,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 7,
+    "theta": {},
+    "givens": {
+     "nums": [
+      11,
+      9
+     ],
+     "d": 12,
+     "story": [
+      {
+       "text": "A recipe uses 11/12 cup of milk and 9/12 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          11,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 8,
+    "theta": {},
+    "givens": {
+     "nums": [
+      5,
+      4
+     ],
+     "d": 6,
+     "story": [
+      {
+       "text": "A recipe uses 5/6 cup of milk and 4/6 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          5,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 9,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      3
+     ],
+     "d": 5,
+     "story": [
+      {
+       "text": "A recipe uses 4/5 cup of milk and 3/5 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 10,
+    "theta": {},
+    "givens": {
+     "nums": [
+      7,
+      6
+     ],
+     "d": 11,
+     "story": [
+      {
+       "text": "A recipe uses 7/11 cup of milk and 6/11 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          7,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      2
+     ],
+     "d": 5,
+     "story": [
+      {
+       "text": "A recipe uses 4/5 cup of milk and 2/5 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      4
+     ],
+     "d": 5,
+     "story": [
+      {
+       "text": "A recipe uses 4/5 cup of milk and 4/5 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "nums": [
+      6,
+      5
+     ],
+     "d": 10,
+     "story": [
+      {
+       "text": "A recipe uses 6/10 cup of milk and 5/10 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "nums": [
+      6,
+      3
+     ],
+     "d": 8,
+     "story": [
+      {
+       "text": "A recipe uses 6/8 cup of milk and 3/8 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      3
+     ],
+     "d": 4,
+     "story": [
+      {
+       "text": "A recipe uses 2/4 cup of milk and 3/4 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      5
+     ],
+     "d": 6,
+     "story": [
+      {
+       "text": "A recipe uses 4/6 cup of milk and 5/6 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "nums": [
+      9,
+      8
+     ],
+     "d": 11,
+     "story": [
+      {
+       "text": "A recipe uses 9/11 cup of milk and 8/11 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          9,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "nums": [
+      7,
+      4
+     ],
+     "d": 8,
+     "story": [
+      {
+       "text": "A recipe uses 7/8 cup of milk and 4/8 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          7,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "nums": [
+      5,
+      8
+     ],
+     "d": 12,
+     "story": [
+      {
+       "text": "A recipe uses 5/12 cup of milk and 8/12 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          5,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "nums": [
+      7,
+      5
+     ],
+     "d": 10,
+     "story": [
+      {
+       "text": "A recipe uses 7/10 cup of milk and 5/10 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          7,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "nums": [
+      3,
+      10
+     ],
+     "d": 11,
+     "story": [
+      {
+       "text": "A recipe uses 3/11 cup of milk and 10/11 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          3,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "nums": [
+      7,
+      2
+     ],
+     "d": 8,
+     "story": [
+      {
+       "text": "A recipe uses 7/8 cup of milk and 2/8 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          7,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "nums": [
+      5,
+      6
+     ],
+     "d": 7,
+     "story": [
+      {
+       "text": "A recipe uses 5/7 cup of milk and 6/7 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          5,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      2
+     ],
+     "d": 5,
+     "story": [
+      {
+       "text": "A recipe uses 4/5 cup of milk and 2/5 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "nums": [
+      8,
+      3
+     ],
+     "d": 9,
+     "story": [
+      {
+       "text": "A recipe uses 8/9 cup of milk and 3/9 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          8,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "nums": [
+      6,
+      3
+     ],
+     "d": 7,
+     "story": [
+      {
+       "text": "A recipe uses 6/7 cup of milk and 3/7 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "nums": [
+      6,
+      5
+     ],
+     "d": 7,
+     "story": [
+      {
+       "text": "A recipe uses 6/7 cup of milk and 5/7 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "nums": [
+      3,
+      2
+     ],
+     "d": 4,
+     "story": [
+      {
+       "text": "A recipe uses 3/4 cup of milk and 2/4 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          3,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {},
+    "givens": {
+     "nums": [
+      6,
+      4
+     ],
+     "d": 9,
+     "story": [
+      {
+       "text": "A recipe uses 6/9 cup of milk and 4/9 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 30,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      4
+     ],
+     "d": 6,
+     "story": [
+      {
+       "text": "A recipe uses 4/6 cup of milk and 4/6 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 31,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      8
+     ],
+     "d": 9,
+     "story": [
+      {
+       "text": "A recipe uses 2/9 cup of milk and 8/9 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 32,
+    "theta": {},
+    "givens": {
+     "nums": [
+      3,
+      2
+     ],
+     "d": 4,
+     "story": [
+      {
+       "text": "A recipe uses 3/4 cup of milk and 2/4 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          3,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 33,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      6
+     ],
+     "d": 7,
+     "story": [
+      {
+       "text": "A recipe uses 4/7 cup of milk and 6/7 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 34,
+    "theta": {},
+    "givens": {
+     "nums": [
+      8,
+      8
+     ],
+     "d": 11,
+     "story": [
+      {
+       "text": "A recipe uses 8/11 cup of milk and 8/11 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          8,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 35,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      4
+     ],
+     "d": 7,
+     "story": [
+      {
+       "text": "A recipe uses 4/7 cup of milk and 4/7 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 36,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      2
+     ],
+     "d": 3,
+     "story": [
+      {
+       "text": "A recipe uses 2/3 cup of milk and 2/3 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 37,
+    "theta": {},
+    "givens": {
+     "nums": [
+      5,
+      4
+     ],
+     "d": 7,
+     "story": [
+      {
+       "text": "A recipe uses 5/7 cup of milk and 4/7 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          5,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 38,
+    "theta": {},
+    "givens": {
+     "nums": [
+      5,
+      3
+     ],
+     "d": 6,
+     "story": [
+      {
+       "text": "A recipe uses 5/6 cup of milk and 3/6 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          5,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 39,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      10
+     ],
+     "d": 12,
+     "story": [
+      {
+       "text": "A recipe uses 4/12 cup of milk and 10/12 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 40,
+    "theta": {},
+    "givens": {
+     "nums": [
+      5,
+      8
+     ],
+     "d": 12,
+     "story": [
+      {
+       "text": "A recipe uses 5/12 cup of milk and 8/12 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          5,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 41,
+    "theta": {},
+    "givens": {
+     "nums": [
+      9,
+      8
+     ],
+     "d": 11,
+     "story": [
+      {
+       "text": "A recipe uses 9/11 cup of milk and 8/11 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          9,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 42,
+    "theta": {},
+    "givens": {
+     "nums": [
+      7,
+      10
+     ],
+     "d": 12,
+     "story": [
+      {
+       "text": "A recipe uses 7/12 cup of milk and 10/12 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          7,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 43,
+    "theta": {},
+    "givens": {
+     "nums": [
+      6,
+      3
+     ],
+     "d": 8,
+     "story": [
+      {
+       "text": "A recipe uses 6/8 cup of milk and 3/8 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 44,
+    "theta": {},
+    "givens": {
+     "nums": [
+      10,
+      10
+     ],
+     "d": 12,
+     "story": [
+      {
+       "text": "A recipe uses 10/12 cup of milk and 10/12 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          10,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 45,
+    "theta": {},
+    "givens": {
+     "nums": [
+      11,
+      6
+     ],
+     "d": 12,
+     "story": [
+      {
+       "text": "A recipe uses 11/12 cup of milk and 6/12 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          11,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 46,
+    "theta": {},
+    "givens": {
+     "nums": [
+      6,
+      3
+     ],
+     "d": 8,
+     "story": [
+      {
+       "text": "A recipe uses 6/8 cup of milk and 3/8 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 47,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      4
+     ],
+     "d": 5,
+     "story": [
+      {
+       "text": "A recipe uses 2/5 cup of milk and 4/5 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 48,
+    "theta": {},
+    "givens": {
+     "nums": [
+      7,
+      5
+     ],
+     "d": 8,
+     "story": [
+      {
+       "text": "A recipe uses 7/8 cup of milk and 5/8 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          7,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 49,
+    "theta": {},
+    "givens": {
+     "nums": [
+      8,
+      3
+     ],
+     "d": 10,
+     "story": [
+      {
+       "text": "A recipe uses 8/10 cup of milk and 3/10 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          8,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 50,
+    "theta": {},
+    "givens": {
+     "nums": [
+      7,
+      5
+     ],
+     "d": 11,
+     "story": [
+      {
+       "text": "A recipe uses 7/11 cup of milk and 5/11 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          7,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 51,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      9
+     ],
+     "d": 10,
+     "story": [
+      {
+       "text": "A recipe uses 2/10 cup of milk and 9/10 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 52,
+    "theta": {},
+    "givens": {
+     "nums": [
+      7,
+      7
+     ],
+     "d": 9,
+     "story": [
+      {
+       "text": "A recipe uses 7/9 cup of milk and 7/9 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          7,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 53,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      2
+     ],
+     "d": 3,
+     "story": [
+      {
+       "text": "A recipe uses 2/3 cup of milk and 2/3 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 54,
+    "theta": {},
+    "givens": {
+     "nums": [
+      7,
+      5
+     ],
+     "d": 11,
+     "story": [
+      {
+       "text": "A recipe uses 7/11 cup of milk and 5/11 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          7,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 55,
+    "theta": {},
+    "givens": {
+     "nums": [
+      6,
+      7
+     ],
+     "d": 12,
+     "story": [
+      {
+       "text": "A recipe uses 6/12 cup of milk and 7/12 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 56,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      2
+     ],
+     "d": 3,
+     "story": [
+      {
+       "text": "A recipe uses 2/3 cup of milk and 2/3 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 57,
+    "theta": {},
+    "givens": {
+     "nums": [
+      10,
+      4
+     ],
+     "d": 11,
+     "story": [
+      {
+       "text": "A recipe uses 10/11 cup of milk and 4/11 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          10,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 58,
+    "theta": {},
+    "givens": {
+     "nums": [
+      3,
+      3
+     ],
+     "d": 4,
+     "story": [
+      {
+       "text": "A recipe uses 3/4 cup of milk and 3/4 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          3,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 59,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      4
+     ],
+     "d": 5,
+     "story": [
+      {
+       "text": "A recipe uses 2/5 cup of milk and 4/5 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 60,
+    "theta": {},
+    "givens": {
+     "nums": [
+      8,
+      7
+     ],
+     "d": 12,
+     "story": [
+      {
+       "text": "A recipe uses 8/12 cup of milk and 7/12 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          8,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 61,
+    "theta": {},
+    "givens": {
+     "nums": [
+      6,
+      7
+     ],
+     "d": 8,
+     "story": [
+      {
+       "text": "A recipe uses 6/8 cup of milk and 7/8 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 62,
+    "theta": {},
+    "givens": {
+     "nums": [
+      10,
+      4
+     ],
+     "d": 11,
+     "story": [
+      {
+       "text": "A recipe uses 10/11 cup of milk and 4/11 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          10,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 63,
+    "theta": {},
+    "givens": {
+     "nums": [
+      3,
+      3
+     ],
+     "d": 5,
+     "story": [
+      {
+       "text": "A recipe uses 3/5 cup of milk and 3/5 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          3,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 64,
+    "theta": {},
+    "givens": {
+     "nums": [
+      5,
+      11
+     ],
+     "d": 12,
+     "story": [
+      {
+       "text": "A recipe uses 5/12 cup of milk and 11/12 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          5,
+          11
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 65,
+    "theta": {},
+    "givens": {
+     "nums": [
+      3,
+      7
+     ],
+     "d": 8,
+     "story": [
+      {
+       "text": "A recipe uses 3/8 cup of milk and 7/8 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          3,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 66,
+    "theta": {},
+    "givens": {
+     "nums": [
+      8,
+      8
+     ],
+     "d": 10,
+     "story": [
+      {
+       "text": "A recipe uses 8/10 cup of milk and 8/10 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          8,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 67,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      3
+     ],
+     "d": 6,
+     "story": [
+      {
+       "text": "A recipe uses 4/6 cup of milk and 3/6 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 68,
+    "theta": {},
+    "givens": {
+     "nums": [
+      7,
+      4
+     ],
+     "d": 8,
+     "story": [
+      {
+       "text": "A recipe uses 7/8 cup of milk and 4/8 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          7,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 69,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      2
+     ],
+     "d": 5,
+     "story": [
+      {
+       "text": "A recipe uses 4/5 cup of milk and 2/5 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 70,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      2
+     ],
+     "d": 5,
+     "story": [
+      {
+       "text": "A recipe uses 4/5 cup of milk and 2/5 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 71,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      2
+     ],
+     "d": 3,
+     "story": [
+      {
+       "text": "A recipe uses 2/3 cup of milk and 2/3 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 72,
+    "theta": {},
+    "givens": {
+     "nums": [
+      7,
+      7
+     ],
+     "d": 9,
+     "story": [
+      {
+       "text": "A recipe uses 7/9 cup of milk and 7/9 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          7,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 73,
+    "theta": {},
+    "givens": {
+     "nums": [
+      9,
+      11
+     ],
+     "d": 12,
+     "story": [
+      {
+       "text": "A recipe uses 9/12 cup of milk and 11/12 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          9,
+          11
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 74,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      2
+     ],
+     "d": 5,
+     "story": [
+      {
+       "text": "A recipe uses 4/5 cup of milk and 2/5 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 75,
+    "theta": {},
+    "givens": {
+     "nums": [
+      10,
+      2
+     ],
+     "d": 11,
+     "story": [
+      {
+       "text": "A recipe uses 10/11 cup of milk and 2/11 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          10,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 76,
+    "theta": {},
+    "givens": {
+     "nums": [
+      3,
+      6
+     ],
+     "d": 8,
+     "story": [
+      {
+       "text": "A recipe uses 3/8 cup of milk and 6/8 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          3,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 77,
+    "theta": {},
+    "givens": {
+     "nums": [
+      9,
+      8
+     ],
+     "d": 11,
+     "story": [
+      {
+       "text": "A recipe uses 9/11 cup of milk and 8/11 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          9,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 78,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      2
+     ],
+     "d": 3,
+     "story": [
+      {
+       "text": "A recipe uses 2/3 cup of milk and 2/3 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 79,
+    "theta": {},
+    "givens": {
+     "nums": [
+      3,
+      4
+     ],
+     "d": 5,
+     "story": [
+      {
+       "text": "A recipe uses 3/5 cup of milk and 4/5 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          3,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 80,
+    "theta": {},
+    "givens": {
+     "nums": [
+      6,
+      8
+     ],
+     "d": 10,
+     "story": [
+      {
+       "text": "A recipe uses 6/10 cup of milk and 8/10 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 81,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      2
+     ],
+     "d": 5,
+     "story": [
+      {
+       "text": "A recipe uses 4/5 cup of milk and 2/5 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 82,
+    "theta": {},
+    "givens": {
+     "nums": [
+      10,
+      4
+     ],
+     "d": 11,
+     "story": [
+      {
+       "text": "A recipe uses 10/11 cup of milk and 4/11 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          10,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 83,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      2
+     ],
+     "d": 3,
+     "story": [
+      {
+       "text": "A recipe uses 2/3 cup of milk and 2/3 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 84,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      3
+     ],
+     "d": 4,
+     "story": [
+      {
+       "text": "A recipe uses 2/4 cup of milk and 3/4 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 85,
+    "theta": {},
+    "givens": {
+     "nums": [
+      5,
+      5
+     ],
+     "d": 9,
+     "story": [
+      {
+       "text": "A recipe uses 5/9 cup of milk and 5/9 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          5,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 86,
+    "theta": {},
+    "givens": {
+     "nums": [
+      5,
+      7
+     ],
+     "d": 10,
+     "story": [
+      {
+       "text": "A recipe uses 5/10 cup of milk and 7/10 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          5,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 87,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      4
+     ],
+     "d": 6,
+     "story": [
+      {
+       "text": "A recipe uses 4/6 cup of milk and 4/6 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 88,
+    "theta": {},
+    "givens": {
+     "nums": [
+      10,
+      4
+     ],
+     "d": 12,
+     "story": [
+      {
+       "text": "A recipe uses 10/12 cup of milk and 4/12 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          10,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 89,
+    "theta": {},
+    "givens": {
+     "nums": [
+      6,
+      5
+     ],
+     "d": 10,
+     "story": [
+      {
+       "text": "A recipe uses 6/10 cup of milk and 5/10 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 90,
+    "theta": {},
+    "givens": {
+     "nums": [
+      5,
+      9
+     ],
+     "d": 10,
+     "story": [
+      {
+       "text": "A recipe uses 5/10 cup of milk and 9/10 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          5,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

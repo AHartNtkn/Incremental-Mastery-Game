@@ -9,7 +9,7 @@ support has a sampled problem that shows it.
 type that the support uses but no item's problem shows would have no unit and no template. For each
 (family, type) named, the family's own draw is run from a fixed seed until an instance's worked solution
 shows the type; its givens are written to domain/extend.json, and tools/build.py writes it into the bank
-as a generated problem. The certificates (tools/certify.py, tools/prove.py) name the pairs needed.
+as a generated problem. The pool (tools/pool.py) names the pairs needed.
 """
 import json, pathlib, random, sys
 
@@ -17,7 +17,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
 sys.path.insert(0, str(HERE))
 import catalog as C          # noqa: E402
-import certify as CE         # noqa: E402
+import pool as CE            # noqa: E402
 
 OUT = PROC / "domain" / "extend.json"
 TRIES = 5_000_000

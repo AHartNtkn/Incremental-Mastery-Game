@@ -1,9 +1,10 @@
 """P step 4, Translate (note 15 §7.18): part 2, the build record (rule 14).
 
-Reads the certificates (tools/certify.py, tools/prove.py) and the rank stage's files (tools/rank.py) with
-the step types of tools/translate.py, makes the joint selection by procedure/check.py's rule 11, and writes
-translation.json and bounds.json. Kept apart from translate.py so that the certificates, which import
-translate.py's candidates and evidence, do not depend on the record's code.
+Reads each family's posed pool and the evidence over it (tools/pool.py) with the step types of
+tools/translate.py, ranks e over R_T where a family's responses leave it (note 78 rule 4, over the pool),
+makes the joint selection by procedure/check.py's rule 11, and writes translation.json and bounds.json.
+Kept apart from translate.py so that the pool, which imports translate.py's candidates and evidence, does
+not depend on the record's code.
 
 Run from content/grade4/procedure:
     python3 tools/record.py                     (writes translation.json, bounds.json)
@@ -202,7 +203,7 @@ def _rows(rule, os_, certs, Rt, resp, ins, trays, ranks):
         lack = [fid for fid, cert in sorted(certs.items()) if rule in (cert.get("templates") or {}) and tpl not in cert["templates"][rule]]
         if len(c) == 3 and c[2] is not None and lack:
             # the template cannot commit the step at some instance of a family's Θ: one template per step type
-            # serves every occurrence (rule 7(d)), over the whole support (tools/certify.py "templates")
+            # serves every occurrence (rule 7(d)), over the pool (tools/pool.py "templates")
             c = (c[0], tpl, None, f"rule 7(d): it cannot commit the step at some instance of {', '.join(lack[:3])}'s Θ")
         if len(c) == 4 or c[2] is None:
             rows.append({"mode": c[0], "template": tpl, "e": 0, "ineligible": c[3] if len(c) == 4 else "none"})
@@ -239,8 +240,8 @@ def _rows(rule, os_, certs, Rt, resp, ins, trays, ranks):
             elif many and f"{rule}|{tpl}" in resp:
                 # responses drawn from the context (note 78 rule 4): in a family whose responses all lie in
                 # R_T the declared law is rule 4's law and its least evidence stands; in one with a response
-                # outside R_T the rank stage computed the least under the law uniform over the responses in
-                # R_T, context by context (tools/rank.py)
+                # outside R_T the record computes the least under the law uniform over the responses in R_T,
+                # context by context, over the family's pool (least_at)
                 key, rank = f"{rule}|{tpl}", 2
                 for fid, cert in certs.items():
                     if key not in (cert.get("responses") or {}):
@@ -248,7 +249,7 @@ def _rows(rule, os_, certs, Rt, resp, ins, trays, ranks):
                     if set(cert["responses"][key]) - Rt:
                         if key not in ranks.get(fid, {}):
                             raise SystemExit(f"translate: {fid} {key} offers {sorted(set(cert['responses'][key]) - Rt)[:5]}, "
-                                             "outside R_T, and ranks/ has no least for it: run the rank stage")
+                                             "outside R_T, and the record has no least for it")
                         rank = min(rank, ranks[fid][key])
                     else:
                         rank = min(rank, cert["least_evidence"].get(key, 2))
@@ -296,16 +297,32 @@ def _carrier(rule, tpl, os_):
     return None
 
 
+def _charted(steps):
+    rules = {s.get("rule") for s in steps}
+    return "pv.split" in rules and "pv.compose" in rules
+
+
 def _chart_fams():
-    """The families whose traces write numbers into the chart and read the answer off it (note 79 §2)."""
+    """The families whose bank traces write numbers into the chart and read the answer off it (note 79 §2);
+    the record adds those whose pool instances do (chart_pool)."""
     out = set()
     for f in sorted(glob.glob(str(HERE / "bank" / "*.json"))):
         q = json.load(open(f))
-        for t in q.get("traces") or []:
-            rules = {s.get("rule") for s in t["steps"]}
-            if "pv.split" in rules and "pv.compose" in rules:
-                out.add(q["family"])
+        if any(_charted(t["steps"]) for t in q.get("traces") or []):
+            out.add(q["family"])
     return out
+
+
+def chart_pool(certs):
+    """Add to CHART_FAMS each family some instance of whose pool writes into the chart: items pose the
+    whole pool, so its layout must carry the chart wherever a posed instance needs it."""
+    import catalog as C
+    import pool as PL
+    for fid, cert in certs.items():
+        if fid in CHART_FAMS or "pool" not in cert:
+            continue
+        if any(_charted(t.steps) for g in PL.members(cert["pool"]) for _, t in C.FAMILIES[fid].solve_all(g)):
+            CHART_FAMS.add(fid)
 
 
 CHART_FAMS = _chart_fams()
@@ -400,6 +417,26 @@ def _rule6(ct, occ, R, layouts, chk, fams, families):
             return
 
 
+def least_at(fid, g, keys, R):
+    """{type|template: least e over the contexts of instance g} under note 78 rule 4's law (uniform over the
+    responses in R_T)."""
+    import catalog as C
+    cls = C.FAMILIES[fid]
+    traces = [{"method": m, "steps": t.steps} for m, t in cls.solve_all(g)]
+    occ = contexts_of([{"id": "x", "givens": g, "traces": traces}])
+    out = {}
+    for key in keys:
+        rule, tpl = key.split("|", 1)
+        for _, ctx in occ.get(rule, []):
+            V = TR.response_values(rule, tpl, ctx)
+            if V is None:
+                continue
+            W = V & R[rule]
+            e = 1 - _accepted(rule, ctx["inputs"], W) / len(W) if W else 0.0
+            out[key] = min(out.get(key, 2), e)
+    return out
+
+
 def record(only=None, out=None):
     """translation.json: the conventions, every type's candidates with their evidence over the whole
     of every family's Θ (the certificates), the selection by procedure/check.py's own joint rule,
@@ -420,9 +457,10 @@ def record(only=None, out=None):
         fams = [only]
     certs = {}
     for fid in fams:
-        p = HERE / "certificates" / f"{fid}.json"
+        p = HERE / "pool" / f"{fid}.json"
         if p.exists():
             certs[fid] = json.loads(p.read_text())
+    chart_pool(certs)
     occ = contexts() if not only else contexts_of(
         q for q in (json.load(open(f)) for f in sorted(glob.glob(str(HERE / "bank" / "*.json")))) if q["family"] == only)
     # R_T: each type's certified whole-number results, the union over the certificates (note 78 §7.1)
@@ -430,13 +468,18 @@ def record(only=None, out=None):
     for cert in certs.values():
         for rule, v in (cert.get("results") or {}).items():
             R.setdefault(rule, set()).update(x for lo, hi in v for x in range(lo, hi + 1))   # stored as runs
-    # the rank stage's least ranking e where a family's responses leave R_T (note 78 rule 4; tools/rank.py)
+    # the least ranking e where a family's responses leave R_T (note 78 rule 4), over the family's pool
     ranks = {}
-    for p in sorted((HERE / "ranks").glob("*.json")):
-        rk = json.loads(p.read_text())
-        if rk.get("failures"):
-            raise SystemExit(f"translate: the rank stage refused {p.stem}: {rk['failures'][:3]}")
-        ranks[p.stem] = rk["rank"]
+    for fid, cert in certs.items():
+        keys = [k for k, v in sorted((cert.get("responses") or {}).items())
+                if len(R.get(k.split("|")[0], ())) >= 2 and set(v) - R[k.split("|")[0]]]
+        if keys:
+            import pool as PL
+            least = {}
+            for g in PL.members(cert["pool"]):
+                for k, e in least_at(fid, g, keys, R).items():
+                    least[k] = min(least.get(k, 2), e)
+            ranks[fid] = {k: math.floor(e * 1e6) / 1e6 for k, e in least.items() if e <= 1}
     resp = {}
     for cert in certs.values():
         for k, v in (cert.get("responses") or {}).items():
@@ -466,32 +509,11 @@ def record(only=None, out=None):
         story = "story" in cls.givens
         cert = certs.get(fid)
         ok = bool(cert) and cert["failures"] == 0
-        if cert and cert.get("method") == "proof":
-            # proofs/<family>.md over its cells (the draw's argument combinations); tools/prove.py replays
-            # each cell and checks the tables the proof cites
-            # The cells are construct.cells_from_cuts with a cut at every inner value of every declared
-            # parameter (note 56 §5 item 6): one box per argument combination, covering and disjoint by
-            # construction. Each box's proof and replays are the proof certificate's for that combination.
-            sys.path.insert(0, str(HERE.parent.parent.parent / "procedure"))
-            import construct  # noqa: E402
-            fam = {**DOMAIN_FAMS[fid], "id": fid}
-            dom = construct.param_domain(fam)
-            cuts = {k: sorted(v)[1:] for k, v in dom.items()}
-            by_box = {json.dumps(c["box"], sort_keys=True): c for c in cert["cells"]}
-            cells = []
-            for b in construct.cells_from_cuts(fam, cuts):
-                pc = by_box.get(json.dumps(b["representative"], sort_keys=True))
-                if pc is None:
-                    raise SystemExit(f"{fid}: the proof has no cell for {b['representative']}")
-                cells.append({**b, "instance": pc["representative"], "proof": cert["proof"], "replays": pc["replays"]})
-            if len(cells) != len(cert["cells"]):
-                raise SystemExit(f"{fid}: the proof's cells are not the declared argument combinations")
-            support = {"method": "cells", "cuts": cuts, "cells": cells}
-        else:
-            # the whole support at every parameter value enumerated (tools/certify.py)
-            import certify as CE
-            support = {"method": "enumerated", "thetas": CE.grid(cls), "certificate": f"procedure/certificates/{fid}.json",
-                       "instances": (cert or {}).get("instances")}
+        # the posed pool at every declared parameter value (tools/pool.py; rule 12 as amended 2026-12-01)
+        import pool as PL
+        support = {"method": "pool", "thetas": PL.grid(cls), "pool": f"procedure/pool/{fid}.json",
+                   "instances": (cert or {}).get("instances"),
+                   "empty_thetas": [t["theta"] for t in (cert or {}).get("pool", {}).get("thetas", []) if t["givens"] is None]}
         if cert:
             support["bank"] = cert.get("bank")
         if getattr(cls, "restricted", None):
@@ -509,7 +531,7 @@ def record(only=None, out=None):
         ]
         if charted:
             if not (cert or {}).get("chart"):
-                raise SystemExit(f"translate: {fid} writes a chart but its certificate records none (run the certify stage)")
+                raise SystemExit(f"translate: {fid} writes a chart but its certificate records none (run the pool stage)")
             layouts[fid].append({"id": "chart", "requires": {}, "medium_commits": 0, "sentences": 1,
                                  "cert_cost": (cert or {}).get("instances", 0), "auxiliary_families": 0})
         families[fid] = {
@@ -524,7 +546,7 @@ def record(only=None, out=None):
             "success": f"the final answer accepted by the checker {cls.checker!r}, and every step of one stored method committed",
             # status "certified" is the parameter certificate of rule 12 (§6 items 1-3 and 5); that the
             # admitted routes conform to the stored methods (§6 item 4) is gates G10 and G16, at step 6
-            "support": {"status": status, "covers": "rule 12: totality, correctness, evidence and largest results over Θ; "
+            "support": {"status": status, "covers": "rule 12: totality, correctness, evidence and largest results over the posed pool; "
                         "route conformance is gates G10 and G16 (P step 6)", **support},
         }
     # The written anchors (§7.3 step 4; tools/split_anchor.py): family step:<production>, one problem
@@ -684,18 +706,16 @@ def record(only=None, out=None):
 
 def preview(fid, out):
     """One family's record from the current inputs (decision "A family's items can be previewed without a
-    pipeline run"): its certificate is made first (tools/certify.py, or tools/prove.py for a family with a
-    written proof), then its record alone is written to out/translation.json and out/bounds.json. Run only
-    by `pipeline.py preview`, in a scratch copy, so nothing reaches the repository or the ledger."""
+    pipeline run"): its pool is made first (tools/pool.py), then its record alone is written to
+    out/translation.json and out/bounds.json. Run only by `pipeline.py preview`, in a scratch copy, so nothing
+    reaches the repository or the ledger."""
     sys.path.insert(0, str(HERE / "tools"))
-    import prove as PR
-    import certify as CE
-    rec = PR.prove(fid) if fid in PR.PROOFS else CE.certify(fid)
-    if fid not in PR.PROOFS:     # certify returns the certificate; the record reads it from certificates/
-        CE.OUT.mkdir(exist_ok=True)
-        (CE.OUT / f"{fid}.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
+    import pool as PL
+    rec = PL.evaluate(fid)
+    PL.OUT.mkdir(exist_ok=True)
+    (PL.OUT / f"{fid}.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
     if rec["failures"]:
-        raise SystemExit(f"preview: {fid}'s certificate fails: {rec['failed'][:3]}")
+        raise SystemExit(f"preview: {fid}'s pool fails: {rec['failed'][:3]}")
     record(only=fid, out=out)
 
 

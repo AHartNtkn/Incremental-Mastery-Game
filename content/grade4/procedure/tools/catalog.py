@@ -41,7 +41,7 @@ def family(fid, givens, requested, params, checker, fixed=None):
     def deco(cls):
         # Θ is the support of the draw over its parameters: the draw's arguments, each with its declared
         # values (§7.18 rule 12; TRANSLATE.md §4). A declared range of a given that is not an argument
-        # describes the givens and is kept apart (`ranges`); tools/certify.py compares it with the support.
+        # describes the givens and is kept apart (`ranges`); tools/pool.py records the values the pool takes.
         # An argument whose default is None only pins an instance inside the support (a source's number);
         # any other argument is a parameter and must be declared.
         sig = inspect.signature(cls.draw)

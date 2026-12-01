@@ -55,6 +55,19 @@
    ]
   },
   {
+   "id": "pool",
+   "governs": "note 15 §7.18 rule 12 (Θ is the posed pool); content/grade4/TRANSLATE.md §4",
+   "run": [
+    [
+     "python3",
+     "tools/pool.py"
+    ]
+   ],
+   "outputs": [
+    "pool/*.json"
+   ]
+  },
+  {
    "id": "record",
    "governs": "note 15 §7.18 rules 11, 14 (joint selection, the build record)",
    "run": [
@@ -92,7 +105,7 @@
      "tools/instances.py"
     ]
    ],
-   "note": "Stored worked solutions of each kept family's other instances: seeds 1-90 of the family's draw and every parameter the record lists, read by the item compiler for givens(seed), givensAt(θ) and answersOf(seed).",
+   "note": "Worked solutions of each kept family's pool (tools/pool.py): its 90 seeded draws and its instance at every declared θ, read by the item compiler for givens(seed), givensAt(θ) and answersOf(seed).",
    "outputs": [
     "instances/*.json",
     "instance_commits.json"

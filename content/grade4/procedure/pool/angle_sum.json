@@ -1,0 +1,2971 @@
+{
+ "family": "angle_sum",
+ "grid": [
+  {
+   "parts": 2
+  },
+  {
+   "parts": 3
+  }
+ ],
+ "instances": 93,
+ "failures": 0,
+ "failed": [],
+ "least_evidence": {
+  "add.decide_carry|option-drop": 0.928571,
+  "add.decide_carry|word-field": 0.928571,
+  "add.digit_on|number-board": 0.999977,
+  "add.digit_on|number-field": 0.999999,
+  "add.fact|number-board": 0.999872,
+  "add.fact|number-field": 0.999999,
+  "copy|slot-fill": 0.9,
+  "pv.bring_down|number-board": 0.999998,
+  "pv.bring_down|number-field": 0.999999,
+  "pv.compose|number-field": 0.999999,
+  "pv.ones|number-board": 0.999671,
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.99,
+  "pv.tens|number-board": 0.999712,
+  "pv.tens|number-field": 0.999999,
+  "rel.join|relation-field": 0.999999
+ },
+ "largest_result": {
+  "add.digit_on": 22,
+  "add.fact": 19,
+  "copy": 1,
+  "pv.bring_down": 9,
+  "pv.compose": 179,
+  "pv.ones": 9,
+  "pv.tens": 2
+ },
+ "results": {
+  "add.digit_on": [
+   [
+    20,
+    22
+   ]
+  ],
+  "add.fact": [
+   [
+    2,
+    19
+   ]
+  ],
+  "copy": [
+   [
+    1,
+    1
+   ]
+  ],
+  "pv.bring_down": [
+   [
+    1,
+    1
+   ],
+   [
+    4,
+    9
+   ]
+  ],
+  "pv.compose": [
+   [
+    30,
+    30
+   ],
+   [
+    32,
+    32
+   ],
+   [
+    34,
+    37
+   ],
+   [
+    40,
+    40
+   ],
+   [
+    45,
+    45
+   ],
+   [
+    49,
+    49
+   ],
+   [
+    53,
+    54
+   ],
+   [
+    57,
+    59
+   ],
+   [
+    61,
+    61
+   ],
+   [
+    63,
+    63
+   ],
+   [
+    65,
+    65
+   ],
+   [
+    67,
+    67
+   ],
+   [
+    70,
+    73
+   ],
+   [
+    76,
+    76
+   ],
+   [
+    79,
+    80
+   ],
+   [
+    82,
+    85
+   ],
+   [
+    88,
+    88
+   ],
+   [
+    94,
+    99
+   ],
+   [
+    108,
+    108
+   ],
+   [
+    112,
+    112
+   ],
+   [
+    117,
+    120
+   ],
+   [
+    122,
+    123
+   ],
+   [
+    125,
+    125
+   ],
+   [
+    129,
+    129
+   ],
+   [
+    131,
+    133
+   ],
+   [
+    135,
+    135
+   ],
+   [
+    138,
+    138
+   ],
+   [
+    140,
+    142
+   ],
+   [
+    145,
+    145
+   ],
+   [
+    147,
+    147
+   ],
+   [
+    151,
+    153
+   ],
+   [
+    155,
+    158
+   ],
+   [
+    162,
+    162
+   ],
+   [
+    165,
+    167
+   ],
+   [
+    169,
+    169
+   ],
+   [
+    171,
+    173
+   ],
+   [
+    179,
+    179
+   ]
+  ],
+  "pv.ones": [
+   [
+    0,
+    9
+   ]
+  ],
+  "pv.tens": [
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "responses": {
+  "copy|slot-fill": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   38,
+   39,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   52,
+   54,
+   57,
+   59,
+   60,
+   61,
+   64,
+   65,
+   66,
+   68,
+   70,
+   71,
+   72,
+   73,
+   74,
+   76,
+   77,
+   78,
+   79,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   91,
+   92,
+   95,
+   97,
+   99,
+   101,
+   102,
+   103,
+   104,
+   110,
+   116,
+   120,
+   126,
+   131,
+   132,
+   136,
+   146
+  ]
+ },
+ "check_inputs": {},
+ "ineligible": {},
+ "templates": {
+  "add.decide_carry": [
+   "option-drop",
+   "word-field"
+  ],
+  "add.digit_on": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "add.fact": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "copy": [
+   "slot-fill"
+  ],
+  "pv.bring_down": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
+  "pv.ones": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "pv.split": [
+   "chart-field"
+  ],
+  "pv.tens": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "rel.join": [
+   "relation-field"
+  ]
+ },
+ "chart": {
+  "keys": "trace",
+  "given_rows": 3,
+  "columns": 3,
+  "rows": {
+   "0|add.digit_on|0": "working",
+   "0|add.fact|0": "working",
+   "0|add.fact|1": "working",
+   "0|pv.bring_down|0": "answer",
+   "0|pv.ones|0": "answer",
+   "1|add.fact|0": "working",
+   "1|add.fact|1": "working",
+   "1|add.fact|2": "working",
+   "1|pv.bring_down|0": "answer",
+   "1|pv.ones|0": "answer",
+   "1|pv.tens|0": "carry",
+   "2|copy|0": "answer",
+   "2|pv.tens|0": "carry"
+  },
+  "reads": {
+   "0|add.digit_on|0": [
+    0,
+    5
+   ],
+   "0|add.fact|0": [
+    22,
+    84
+   ],
+   "0|add.fact|1": [
+    6,
+    32
+   ],
+   "0|pv.bring_down|0": [
+    9,
+    9
+   ],
+   "0|pv.ones|0": [
+    56,
+    56
+   ],
+   "1|add.fact|0": [
+    17,
+    92
+   ],
+   "1|add.fact|1": [
+    26,
+    65
+   ],
+   "1|add.fact|2": [
+    14,
+    34
+   ],
+   "1|pv.bring_down|0": [
+    1,
+    1
+   ],
+   "1|pv.ones|0": [
+    35,
+    35
+   ],
+   "1|pv.tens|0": [
+    0,
+    56
+   ],
+   "2|copy|0": [
+    48,
+    48
+   ],
+   "2|pv.tens|0": [
+    0,
+    35
+   ]
+  },
+  "cells": {
+   "0|answer": 1,
+   "0|working": 2,
+   "1|answer": 1,
+   "1|carry": 1,
+   "1|working": 3,
+   "2|answer": 1,
+   "2|carry": 1
+  }
+ },
+ "bank": {
+  "problems": 1
+ },
+ "pool": {
+  "bank": [
+   {
+    "problem": "MCAS-2026-7",
+    "givens": {
+     "parts": [
+      97,
+      32,
+      13
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 97\u00b0, 32\u00b0 and 13\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          97,
+          32,
+          13
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "thetas": [
+   {
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      38,
+      41
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 38\u00b0 and 41\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          38,
+          41
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      76,
+      14,
+      22
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 76\u00b0, 14\u00b0 and 22\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          76,
+          14,
+          22
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "seeds": [
+   {
+    "seed": 1,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      17,
+      78,
+      84
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 17\u00b0, 78\u00b0 and 84\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          17,
+          78,
+          84
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 2,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      110,
+      46
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 110\u00b0 and 46\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          110,
+          46
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 3,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      44,
+      76,
+      47
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 44\u00b0, 76\u00b0 and 47\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          44,
+          76,
+          47
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 4,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      126,
+      39
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 126\u00b0 and 39\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          126,
+          39
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 5,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      14,
+      58,
+      27
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 14\u00b0, 58\u00b0 and 27\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          14,
+          58,
+          27
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 6,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      88,
+      29
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 88\u00b0 and 29\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          88,
+          29
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 7,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      33,
+      19,
+      79
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 33\u00b0, 19\u00b0 and 79\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          33,
+          19,
+          79
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 8,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      14,
+      16
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 14\u00b0 and 16\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          14,
+          16
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 9,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      30,
+      35,
+      19
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 30\u00b0, 35\u00b0 and 19\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          30,
+          35,
+          19
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 10,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      70,
+      59
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 70\u00b0 and 59\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          70,
+          59
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      85,
+      33,
+      29
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 85\u00b0, 33\u00b0 and 29\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          85,
+          33,
+          29
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      34,
+      91
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 34\u00b0 and 91\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          34,
+          91
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      65,
+      71,
+      36
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 65\u00b0, 71\u00b0 and 36\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          65,
+          71,
+          36
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      71,
+      54
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 71\u00b0 and 54\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          71,
+          54
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      23,
+      24,
+      12
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 23\u00b0, 24\u00b0 and 12\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          23,
+          24,
+          12
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      15,
+      58
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 15\u00b0 and 58\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          15,
+          58
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      37,
+      25,
+      33
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 37\u00b0, 25\u00b0 and 33\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          37,
+          25,
+          33
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      61,
+      68
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 61\u00b0 and 68\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          61,
+          68
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      33,
+      39,
+      22
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 33\u00b0, 39\u00b0 and 22\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          33,
+          39,
+          22
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      22,
+      23
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 22\u00b0 and 23\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          22,
+          23
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      17,
+      57,
+      88
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 17\u00b0, 57\u00b0 and 88\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          17,
+          57,
+          88
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      37,
+      21
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 37\u00b0 and 21\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          37,
+          21
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      18,
+      83,
+      19
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 18\u00b0, 83\u00b0 and 19\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          18,
+          83,
+          19
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      41,
+      132
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 41\u00b0 and 132\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          41,
+          132
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      59,
+      35,
+      44
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 59\u00b0, 35\u00b0 and 44\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          59,
+          35,
+          44
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      101,
+      57
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 101\u00b0 and 57\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          101,
+          57
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      13,
+      64,
+      89
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 13\u00b0, 64\u00b0 and 89\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          13,
+          64,
+          89
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      97,
+      60
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 97\u00b0 and 60\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          97,
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      61,
+      21,
+      73
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 61\u00b0, 21\u00b0 and 73\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          61,
+          21,
+          73
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 30,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      38,
+      25
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 38\u00b0 and 25\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          38,
+          25
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 31,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      71,
+      26,
+      22
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 71\u00b0, 26\u00b0 and 22\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          71,
+          26,
+          22
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 32,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      42,
+      34
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 42\u00b0 and 34\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          42,
+          34
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 33,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      88,
+      35,
+      22
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 88\u00b0, 35\u00b0 and 22\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          88,
+          35,
+          22
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 34,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      19,
+      15
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 19\u00b0 and 15\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          19,
+          15
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 35,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      11,
+      10,
+      40
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 11\u00b0, 10\u00b0 and 40\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          11,
+          10,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 36,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      24,
+      48
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 24\u00b0 and 48\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          24,
+          48
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 37,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      30,
+      15,
+      35
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 30\u00b0, 15\u00b0 and 35\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          30,
+          15,
+          35
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 38,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      99,
+      42
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 99\u00b0 and 42\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          99,
+          42
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 39,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      87,
+      14,
+      52
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 87\u00b0, 14\u00b0 and 52\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          87,
+          14,
+          52
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 40,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      78,
+      17
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 78\u00b0 and 17\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          78,
+          17
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 41,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      20,
+      104,
+      18
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 20\u00b0, 104\u00b0 and 18\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          20,
+          104,
+          18
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 42,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      70,
+      71
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 70\u00b0 and 71\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          70,
+          71
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 43,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      77,
+      30,
+      16
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 77\u00b0, 30\u00b0 and 16\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          77,
+          30,
+          16
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 44,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      12,
+      18
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 12\u00b0 and 18\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          12,
+          18
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 45,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      53,
+      15,
+      15
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 53\u00b0, 15\u00b0 and 15\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          53,
+          15,
+          15
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 46,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      23,
+      146
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 23\u00b0 and 146\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          23,
+          146
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 47,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      27,
+      32,
+      13
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 27\u00b0, 32\u00b0 and 13\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          27,
+          32,
+          13
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 48,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      68,
+      64
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 68\u00b0 and 64\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          68,
+          64
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 49,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      14,
+      47,
+      59
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 14\u00b0, 47\u00b0 and 59\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          14,
+          47,
+          59
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 50,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      87,
+      32
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 87\u00b0 and 32\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          87,
+          32
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 51,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      18,
+      21,
+      20
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 18\u00b0, 21\u00b0 and 20\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          18,
+          21,
+          20
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 52,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      55,
+      12
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 55\u00b0 and 12\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          55,
+          12
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 53,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      45,
+      30,
+      10
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 45\u00b0, 30\u00b0 and 10\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          45,
+          30,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 54,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      58,
+      40
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 58\u00b0 and 40\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          58,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 55,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      59,
+      45,
+      18
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 59\u00b0, 45\u00b0 and 18\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          59,
+          45,
+          18
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 56,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      38,
+      102
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 38\u00b0 and 102\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          38,
+          102
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 57,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      18,
+      42,
+      10
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 18\u00b0, 42\u00b0 and 10\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          18,
+          42,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 58,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      29,
+      42
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 29\u00b0 and 42\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          29,
+          42
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 59,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      28,
+      52,
+      28
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 28\u00b0, 52\u00b0 and 28\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          28,
+          52,
+          28
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 60,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      44,
+      74
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 44\u00b0 and 74\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          44,
+          74
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 61,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      56,
+      18,
+      14
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 56\u00b0, 18\u00b0 and 14\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          56,
+          18,
+          14
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 62,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      49,
+      16
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 49\u00b0 and 16\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          49,
+          16
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 63,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      12,
+      58,
+      24
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 12\u00b0, 58\u00b0 and 24\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          12,
+          58,
+          24
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 64,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      41,
+      16
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 41\u00b0 and 16\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          41,
+          16
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 65,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      46,
+      25,
+      102
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 46\u00b0, 25\u00b0 and 102\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          46,
+          25,
+          102
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 66,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      92,
+      31
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 92\u00b0 and 31\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          92,
+          31
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 67,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      21,
+      26,
+      35
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 21\u00b0, 26\u00b0 and 35\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          21,
+          26,
+          35
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 68,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      13,
+      19
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 13\u00b0 and 19\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          13,
+          19
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 69,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      25,
+      11,
+      13
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 25\u00b0, 11\u00b0 and 13\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          25,
+          11,
+          13
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 70,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      25,
+      55
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 25\u00b0 and 55\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          25,
+          55
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 71,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      63,
+      10,
+      12
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 63\u00b0, 10\u00b0 and 12\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          63,
+          10,
+          12
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 72,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      95,
+      72
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 95\u00b0 and 72\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          95,
+          72
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 73,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      13,
+      21,
+      19
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 13\u00b0, 21\u00b0 and 19\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          13,
+          21,
+          19
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 74,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      24,
+      12
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 24\u00b0 and 12\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          24,
+          12
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 75,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      59,
+      14,
+      72
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 59\u00b0, 14\u00b0 and 72\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          59,
+          14,
+          72
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 76,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      11,
+      29
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 11\u00b0 and 29\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          11,
+          29
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 77,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      11,
+      15,
+      11
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 11\u00b0, 15\u00b0 and 11\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          11,
+          15,
+          11
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 78,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      19,
+      116
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 19\u00b0 and 116\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          19,
+          116
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 79,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      86,
+      34,
+      13
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 86\u00b0, 34\u00b0 and 13\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          86,
+          34,
+          13
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 80,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      24,
+      131
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 24\u00b0 and 131\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          24,
+          131
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 81,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      17,
+      51,
+      29
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 17\u00b0, 51\u00b0 and 29\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          17,
+          51,
+          29
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 82,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      14,
+      40
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 14\u00b0 and 40\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          14,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 83,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      103,
+      25,
+      43
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 103\u00b0, 25\u00b0 and 43\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          103,
+          25,
+          43
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 84,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      120,
+      31
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 120\u00b0 and 31\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          120,
+          31
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 85,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      26,
+      60,
+      66
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 26\u00b0, 60\u00b0 and 66\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          26,
+          60,
+          66
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 86,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      11,
+      24
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 11\u00b0 and 24\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          11,
+          24
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 87,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      22,
+      53,
+      13
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 22\u00b0, 53\u00b0 and 13\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          22,
+          53,
+          13
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 88,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      12,
+      85
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 12\u00b0 and 85\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          12,
+          85
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 89,
+    "theta": {
+     "parts": 3
+    },
+    "givens": {
+     "parts": [
+      27,
+      32,
+      37
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 27\u00b0, 32\u00b0 and 37\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          27,
+          32,
+          37
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 90,
+    "theta": {
+     "parts": 2
+    },
+    "givens": {
+     "parts": [
+      136,
+      29
+     ],
+     "story": [
+      {
+       "text": "An angle is made of parts that measure 136\u00b0 and 29\u00b0. How many degrees is the whole angle?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          136,
+          29
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

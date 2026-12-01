@@ -1692,7 +1692,10 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     actually poses (about ten per skill, §4 of UNDERSTANDING.md), drawn
     once and stored. Every per-template property the build needs
     (evidence, results, responses, chart sizes) is computed over that
-    pool, which is enumerated in full, so nothing below arises. The text
+    pool, which is enumerated in full, so nothing below arises. Grade 4's
+    pool (`content/grade4/procedure/tools/pool.py`) is a family's bank
+    problems, one instance at each declared θ where the draw has one, and
+    90 seeded draws (the gates' fresh seeds). The text
     that follows applied to the whole support of the draw and is kept
     for reference only:
     ~~Certify the whole declared parameter set.~~ Sampled seeds prove
