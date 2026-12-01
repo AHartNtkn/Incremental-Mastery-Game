@@ -1,5 +1,9 @@
 # Working in this repo
 
+**Read [`UNDERSTANDING.md`](UNDERSTANDING.md) before any work.** It is
+Anthony's confirmed statement of what this project is and how to work on
+it, and it overrides any conflicting instruction below.
+
 An incremental game whose growth is driven by real mastery learning. Claude
 owns this repo's contents: commit and push straight to `main`, no pull
 requests, no asking Anthony for permission to change it.
