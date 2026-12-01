@@ -99,6 +99,18 @@
    "value": 7,
    "source": "2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed",
    "why": "delta_+ of note 85 Rule S: the coin schedule serves absences of at least 7 days, Anthony's statement of the longest absence to serve (docs/vision/anthony-in-his-own-words.md §6), as the decision's 2026-11-27 amendment records; each level's gate opens that long before the reference reaches it."
+  },
+  {
+   "name": "FSRS_HARD_PENALTY",
+   "value": 0.2272,
+   "source": "2026-12-01. Lessons and reviews are graded by time against par",
+   "why": "FSRS-4.5 default weight w15: a 'Hard' success multiplies the stability increment by it. The rest of the same default weight vector is W (sim/mastery_sim.py), which stops at w14 because the simulator only ever graded 'Good'."
+  },
+  {
+   "name": "FSRS_EASY_BONUS",
+   "value": 2.8755,
+   "source": "2026-12-01. Lessons and reviews are graded by time against par",
+   "why": "FSRS-4.5 default weight w16: an 'Easy' success multiplies the stability increment by it (same vector as W)."
   }
  ],
  "provisional": [

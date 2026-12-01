@@ -17,12 +17,13 @@
 import type { LogEntry } from "../../../interfaces/src/engine/types";
 import type { Outcome } from "./game";
 import type { Node } from "../content/schema";
+import type { Pace } from "./pace";
 
-export function outcomeOf(node: Node, pass: boolean, log: LogEntry[]): Outcome {
+export function outcomeOf(node: Node, pass: boolean, log: LogEntry[], pace?: Pace): Outcome {
   const units: Record<string, boolean> = {};
   if (pass) {
     for (const u of node.components) units[u] = true;
-    return { pass, units };
+    return { pass, units, ...(pace ? { pace } : {}) };
   }
   // `unscored` and `right` are set by the session (note 79 §2.2); glue entries carry neither.
   const commits = log.filter((e) => e.accepted && e.unit !== "glue" && !e.unscored);

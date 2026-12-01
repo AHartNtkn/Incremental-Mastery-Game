@@ -296,6 +296,14 @@ def item_row(iid, it, box):
     return {"walk": walk, "lesson": lesson, "test": test, "test_any": [test_any, test_any], "typical": typical}
 
 
+def item_par(row, tab):
+    """A scored item's par in minutes (decision 2026-12-01 "Lessons and reviews are graded by time against
+    par"; game/src/core/pace.ts): its shortest correct run at the box's fast end (σ-, a-) and at its slow
+    end (σ+, a+), the careful run the game plans by."""
+    s_lo, s_hi = tab["speed"]
+    return {"fast": s_lo * row["test"][0], "careful": s_hi * row["typical"]["test"]}
+
+
 def table(items_record, decl):
     box, speed = decl.get("box") or {}, decl.get("speed")
     if not (isinstance(speed, list) and len(speed) == 2 and 0 < speed[0] <= speed[1]):

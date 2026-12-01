@@ -51,6 +51,12 @@ export const COIN_RETURN_DAYS = 1;
 /** sourced: delta_+ of note 85 Rule S: the coin schedule serves absences of at least 7 days, Anthony's statement of the longest absence to serve (docs/vision/anthony-in-his-own-words.md §6), as the decision's 2026-11-27 amendment records; each level's gate opens that long before the reference reaches it. Source: 2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed. */
 export const COIN_GATE_LEAD_DAYS = 7;
 
+/** sourced: FSRS-4.5 default weight w15: a 'Hard' success multiplies the stability increment by it. The rest of the same default weight vector is W (sim/mastery_sim.py), which stops at w14 because the simulator only ever graded 'Good'. Source: 2026-12-01. Lessons and reviews are graded by time against par. */
+export const FSRS_HARD_PENALTY = 0.2272;
+
+/** sourced: FSRS-4.5 default weight w16: an 'Easy' success multiplies the stability increment by it (same vector as W). Source: 2026-12-01. Lessons and reviews are graded by time against par. */
+export const FSRS_EASY_BONUS = 2.8755;
+
 /** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it (note 45 open; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44': provisional). Source: docs/decisions.md. */
 export const DELTA = 1 / 180;
 
@@ -113,6 +119,12 @@ export const TARGET = 0.9;
 
 /** derived: FSRS-4.5 first-Good stability w[2]. From W. */
 export const S0 = 3.7145;
+
+/** derived: FSRS-4.5 first-Hard stability w[1]. From W. */
+export const S0_HARD = 1.4003;
+
+/** derived: FSRS-4.5 first-Easy stability w[3]. From W. */
+export const S0_EASY = 13.8206;
 
 /** derived: note 42 Q1: p* = C_P / (C_P + C_F). From LESSON_COST_RATIO. */
 export const P_STAR = 0.9;

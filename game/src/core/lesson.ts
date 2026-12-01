@@ -18,6 +18,7 @@
 import type { LogEntry } from "../../../interfaces/src/engine/types";
 import type { Node } from "../content/schema";
 import type { Outcome } from "./game";
+import { sumPaces } from "./pace";
 import { LESSON_AGREEING_SCORED as AGREE, MAX_SCORED, P_STAR } from "./constants.generated";
 
 // P_STAR = C_P / (C_P + C_F) and MAX_SCORED = 2a - 1 are derived by the game-constants stage.
@@ -40,5 +41,6 @@ export function lessonVerdict(votes: boolean[]): "pass" | "fail" | "more" {
 export function mergeOutcomes(pass: boolean, outs: Outcome[]): Outcome {
   const units: Record<string, boolean> = {};
   for (const o of outs) for (const [u, ok] of Object.entries(o.units)) units[u] = (units[u] ?? true) && ok;
-  return { pass, units };
+  const pace = sumPaces(outs.map((o) => o.pace));
+  return { pass, units, ...(pace ? { pace } : {}) };
 }

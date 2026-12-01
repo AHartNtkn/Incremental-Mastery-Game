@@ -316,6 +316,8 @@ def derive(v, kind):
         out[name] = (value, rule, uses)
     put("TARGET", fsrs_target(v["FACT"], v["DECAY"]), "R(S, S) = (1 + FACT)^DECAY: the interval at this target equals the stability", ["FACT", "DECAY"])
     put("S0", fsrs_initial_stability(v["W"]), "FSRS-4.5 first-Good stability w[2]", ["W"])
+    put("S0_HARD", v["W"][1], "FSRS-4.5 first-Hard stability w[1]", ["W"])
+    put("S0_EASY", v["W"][3], "FSRS-4.5 first-Easy stability w[3]", ["W"])
     put("P_STAR", release_threshold(v["LESSON_COST_RATIO"]), "note 42 Q1: p* = C_P / (C_P + C_F)", ["LESSON_COST_RATIO"])
     put("MAX_SCORED", Fraction(max_scored(int(v["LESSON_AGREEING_SCORED"]))), "note 42 Q2: at most 2a - 1 scored items", ["LESSON_AGREEING_SCORED"])
     block, bits, stages = hold_block(v["W"], v["FACT"], v["DIFF"], v["S_MAX"], v["HOLD_BASE_FLOOR"],

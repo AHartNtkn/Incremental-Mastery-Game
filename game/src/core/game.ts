@@ -1,7 +1,8 @@
 // Game state and the rules that change it. Pure functions over plain data,
 // so the state saves as JSON and the rules can be tested without a browser.
 
-import { S0, S_MAX, observe, unitRecall, type Memory } from "./memory";
+import { S0, S_MAX, firstStability, observe, unitRecall, type Memory } from "./memory";
+import { gradeOf, type Pace } from "./pace";
 import { collect, priceAt, rateOf, ripen, TUNING, type Purse } from "./economy";
 import { Model, SimState, frontier, nextReviewDays, offerNodes, planDay } from "./planner";
 import { chooseReviewTree, minutePrice, type ReviewTree } from "./review";
@@ -229,7 +230,7 @@ export function lessonChoices(g: GameState, nodes: Node[], model: Model): string
 export const canAfford = (g: GameState, n: Node) => g.sites[n.id] === "laid" || g.purse.store + 1e-6 >= (g.day?.price ?? Infinity);
 
 /** Outcome of one task, per unit (blame through the call tree). Missing = unobserved. */
-export type Outcome = { pass: boolean; units: Record<string, boolean> };
+export type Outcome = { pass: boolean; units: Record<string, boolean>; pace?: Pace };
 
 function credit(g: GameState, minutes: number): { g: GameState; earned: number } {
   const earned = minutes * rateOf(g.mem);
@@ -265,7 +266,8 @@ function practise(mem: Memory, items: Outcome[], spacingDays: number, day: { at:
   const fresh = new Set(items.flatMap((o) => Object.keys(o.units)).filter((u) => u !== skip && mem[u] && mem[u].last <= day.at));
   before?.(fresh);
   items.forEach((out, k) => {
-    for (const [u, ok] of Object.entries(out.units)) if (fresh.has(u)) observe(mem, u, ok, day.at + k * spacingDays);
+    const grade = gradeOf(out.pace);
+    for (const [u, ok] of Object.entries(out.units)) if (fresh.has(u)) observe(mem, u, ok, day.at + k * spacingDays, grade);
   });
   for (const u of fresh) mem[u] = { ...mem[u], last: day.stamp };
 }
@@ -284,7 +286,7 @@ export function finishLesson(g: GameState, n: Node, out: Outcome, firstAttempt: 
   const cp = coinPractice(g, nodes, day);
   // Encompassed units exercised by the lesson's gate get their observed outcomes first.
   practise(mem, [out], 0, day, n.unit, cp.before);
-  if (out.pass) mem[n.unit] = { s: S0, last: day.stamp };
+  if (out.pass) mem[n.unit] = { s: firstStability[gradeOf(out.pace)], last: day.stamp };
   const coins = out.pass ? startKnowledge(cp.coins, n.id, day.stamp) : cp.coins;
   let next: GameState = { ...g, mem, coins, sites: { ...g.sites, [n.id]: out.pass ? "built" : "laid" }, lessonsDone: g.lessonsDone + 1 };
   // Resources freed on the attempt, pass or fail (decisions.md 2026-11-24).

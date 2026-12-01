@@ -162,7 +162,11 @@ These fill gaps no decision covers yet. None is settled design.
    units whose commits were all right, failure on the node's own unit if no
    unit took the blame, and no update for units with no commit. A commit's
    compact holes (a times-table fact inside a column digit) share its outcome. A stand-in
-   for the joint per-unit update of theory/25 (an engine question).
+   for the joint per-unit update of theory/25 (an engine question). *Graded since
+   2026-12-01* (decision "Lessons and reviews are graded by time against par",
+   `src/core/pace.ts`): a passed item's successes are FSRS Easy, Good or Hard by its
+   wall time against its par, the item's shortest correct run at the fast and slow
+   ends of the durations box; a failed item's are Good.
 8. **Composition nodes** (newUnit null) are tracked as their own memory
    unit under the node id.
 9. **Lessons** use the node's lesson items, or its gate item when none are

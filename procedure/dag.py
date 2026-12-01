@@ -462,6 +462,8 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
         out_nodes.append(node)
         for i in n["items"]:
             item_rows[i] = {"node": v, "kind": "gate", "format": items[i].get("layout_id"), "status": node["status"]}
+            if minutes is not None and i in minutes["items"]:
+                item_rows[i]["par"] = durations.item_par(minutes["items"][i], minutes)
     used = set().union(*K.values()) if K else set()
     unit_rows = {a: {"title": names.get("types", {}).get(a, a), "role": P.PRODUCTIONS.get(atoms_steps[a][0], {}).get("role")} for a in sorted(used)}
     return {"schema": SCHEMA, "subject": subject,

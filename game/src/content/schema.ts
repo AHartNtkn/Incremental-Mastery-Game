@@ -19,6 +19,8 @@ export type DagItem = {
   widget?: string;
   params?: Record<string, unknown>;
   status?: "certified" | "provisional";
+  /** The item's par in minutes (procedure/durations.py item_par; src/core/pace.ts). */
+  par?: { fast: number; careful: number };
 };
 
 export type DagNode = {

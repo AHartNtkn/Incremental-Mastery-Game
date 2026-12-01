@@ -5,15 +5,24 @@
 // The model's constants are written by the game-constants stage (constants.generated.ts):
 // W, FACT, DECAY, DIFF, S_MAX and RHO are sourced; S0 (FSRS "Good" initial stability) and
 // TARGET (R(S, S), so a unit's interval equals its stability) are derived from them.
-import { DECAY, DIFF, FACT, RHO, S0, S_MAX, TARGET, W } from "./constants.generated";
+import { DECAY, DIFF, FACT, FSRS_EASY_BONUS, FSRS_HARD_PENALTY, RHO, S0, S0_EASY, S0_HARD, S_MAX, TARGET, W } from "./constants.generated";
 export { DECAY, DIFF, FACT, RHO, S0, S_MAX, TARGET, W };
+
+/** The grade of an observed success, from its time against the item's par (src/core/pace.ts; decision
+ *  2026-12-01 "Lessons and reviews are graded by time against par"). FSRS-4.5's Hard, Good and Easy. */
+export type Grade = "hard" | "good" | "easy";
+const GRADE_FACTOR: Record<Grade, number> = { hard: FSRS_HARD_PENALTY, good: 1, easy: FSRS_EASY_BONUS };
+/** FSRS-4.5's stability after a first success at each grade: w[1], w[2], w[3]. */
+export const firstStability: Record<Grade, number> = { hard: S0_HARD, good: S0, easy: S0_EASY };
 
 // Take the square roots before dividing. Even at tiny positive stability
 // the success branch of a finite-age review has positive probability.
 export const recall = (s: number, age: number) => Math.pow(s, -DECAY) / Math.pow(s + FACT * Math.max(age, 0), -DECAY);
 
-export const sSuccess = (s: number, r: number) =>
-  Math.min(S_MAX, s * (1 + Math.exp(W[8]) * (11 - DIFF) * Math.pow(s, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1)));
+// FSRS-4.5: the increment is multiplied by w15 on a Hard success and w16 on an Easy one. The planner
+// simulates every future success as Good.
+export const sSuccess = (s: number, r: number, grade: Grade = "good") =>
+  Math.min(S_MAX, s * (1 + Math.exp(W[8]) * (11 - DIFF) * Math.pow(s, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1) * GRADE_FACTOR[grade]));
 
 export function sLapse(s: number, r: number): number {
   const scale = W[11] * Math.pow(DIFF, -W[12]) * Math.exp(W[14] * (1 - r));
@@ -30,12 +39,12 @@ export type Memory = Record<string, UnitMem>;
 
 export const unitRecall = (m: Memory, u: string, t: number) => (m[u] ? recall(m[u].s, t - m[u].last) : 0);
 
-/** Apply one observed outcome for a learned unit at time t. */
-export function observe(m: Memory, u: string, ok: boolean, t: number): void {
+/** Apply one observed outcome for a learned unit at time t; a success at its grade. */
+export function observe(m: Memory, u: string, ok: boolean, t: number, grade: Grade = "good"): void {
   const cur = m[u];
   if (!cur) return;
   const r = recall(cur.s, t - cur.last);
-  m[u] = { s: ok ? sSuccess(cur.s, r) : Math.min(cur.s, sLapse(cur.s, r)), last: t };
+  m[u] = { s: ok ? sSuccess(cur.s, r, grade) : Math.min(cur.s, sLapse(cur.s, r)), last: t };
 }
 
 /** ∫_a^b recall(s, age) d(age): the forgetting curve's antiderivative (recall is 1 at ages ≤ 0). */
