@@ -6,7 +6,8 @@
 // is that trace's steps in an order the trace allows, one commit per step: same production (the commit's
 // unit), same result, and the commits it consumes are the commits matched to the step's step-inputs. A call
 // step matches one commit in compact form or its expansion's steps in expanded form (rule 8). Trace
-// decisions match the route's decision events (rule 10). Givens and declared readings have no commit (rule
+// decisions match the route's decision events (rule 10); a decision no step reads (a choice of method)
+// may go uncommitted, since the derivation is the same without it. Givens and declared readings have no commit (rule
 // 9). A route that matches no trace is another valid derivation (the end state judged it), reported in the
 // gate's data, never a failure. The step check of rule 2 is procedure/check.py's; G10 assumes it.
 
@@ -47,15 +48,15 @@ export function flattenings(steps: TraceStep[], prefix = "", args: string[] = []
 }
 
 /** Does this route realize this flattening? Backtracking bijection over commits. */
-function matches(route: RouteStep[], flat: Flat[]): boolean {
-  return matchRoute(route, flat) !== null;
+function matches(route: RouteStep[], flat: Flat[], opts: { freeChoices?: boolean } = {}): boolean {
+  return matchRoute(route, flat, opts) !== null;
 }
 
 /** The bijection itself: for each commit index, the trace step it realizes (null if none exists).
  *  A trace decision is realized either as a commit of its rule with its result (§7.16 rule 4: "a
  *  decision on the trace is posed as a commit"; compiled items, note 56 §4) or as a decision event of
  *  a menu commit (rule 10). Every other step is exactly one commit. */
-export function matchRoute(route: RouteStep[], flat: Flat[]): Map<number, Flat> | null {
+export function matchRoute(route: RouteStep[], flat: Flat[], opts: { freeChoices?: boolean } = {}): Map<number, Flat> | null {
   // expanded calls leave an alias for the call step's id that points at the expansion's last step
   const alias = new Map(flat.filter((f) => f.rule === "@alias").map((f) => [f.id, f.result]));
   const real = flat.filter((f) => f.rule !== "@alias");
@@ -64,6 +65,10 @@ export function matchRoute(route: RouteStep[], flat: Flat[]): Map<number, Flat> 
   const ids = new Set(steps.map((s) => s.id));
   const isDecision = new Map(steps.map((s) => [s.id, s.decision]));
   const events = route.flatMap((c) => c.events.filter(isDecisionEvent)).sort();
+  // with freeChoices, a decision no step reads (a choice of method) may go uncommitted: the derivation is the
+  // same without it, and the player's choice shows in the components they use
+  const read = new Set(steps.flatMap((f) => [...f.deps]));
+  const free = (f: Flat) => !!opts.freeChoices && f.decision && !read.has(f.id);
   const ops = steps.filter((f) => !f.decision).length;
   if (route.length < ops || route.length > steps.length) return null;
   const assign = new Map<number, string>();
@@ -72,7 +77,7 @@ export function matchRoute(route: RouteStep[], flat: Flat[]): Map<number, Flat> 
     if (i === route.length) {
       // every non-decision step has its commit; the decisions without one are the menu events
       if (steps.some((f) => !f.decision && !used.has(f.id))) return false;
-      const left = steps.filter((f) => f.decision && !used.has(f.id)).map((f) => f.rule).sort();
+      const left = steps.filter((f) => f.decision && !used.has(f.id) && !free(f)).map((f) => f.rule).sort();
       if (left.join("|") !== events.join("|")) return false;
       // a step that consumes a decision posed as a commit consumes that commit
       // (a decision committed after a step that consumed it was not posed before that step)
@@ -114,7 +119,7 @@ export function g10Conformance<S>(item: Item<S>, e: Enumeration, bank: Record<st
       if (!r.steps) { f.push(`route ${i} has no per-commit record`); return; }
       if (r.steps.some((s) => s.result === undefined)) { f.push(`route ${i}: a commit has no result (MoveSpec.result is required for G10)`); return; }
       // a route realizes every trace whose steps it matches (two methods can share a step set)
-      const hits = traces.filter((t) => t.flats.some((fl) => matches(r.steps!, fl)));
+      const hits = traces.filter((t) => t.flats.some((fl) => matches(r.steps!, fl, { freeChoices: true })));
       for (const h of hits) matched.add(h.method);
       if (!hits.length) unstored++;
     });
