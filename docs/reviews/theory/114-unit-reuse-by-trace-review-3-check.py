@@ -1,0 +1,73 @@
+"""Theory review 3 of note 114 (round 2, reader A): the probes of round 1's review 1 B1 and B2 against
+round 2's resume.py (trace beside the record, at resume.trace_path), and one new probe.
+
+    python3 docs/reviews/theory/114-unit-reuse-by-trace-review-3-check.py
+
+Each probe makes a change and asserts the sound outcome. They reuse the scratch repository of
+procedure/tests/test_pipeline.py. In each, lib.py starts with `X = 0`, so no def spans line 1.
+"""
+import json, pathlib, sys, unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "procedure" / "tests"))
+import test_pipeline as T  # noqa: E402
+
+
+class Probe(T.PipelineTest):
+    def setup_unit(self, lib, body, files=None):
+        (self.base / "tools" / "lib.py").write_text(lib)
+        for name, text in (files or {}).items():
+            (self.base / "tools" / name).write_text(text)
+        (self.base / "tools" / "make.py").write_text(
+            "import os, pathlib, sys\nsys.path.insert(0, '../../../procedure')\nimport resume, lib\n"
+            "def unit(i):\n"
+            "    with open('computed.log', 'a') as f: f.write(f'{i}\\n')\n"
+            f"    return {body}\n"
+            "if __name__ == '__main__':\n"
+            "    out = pathlib.Path('out/0.json')\n"
+            "    if not resume.kept(out, unit, 0):\n        resume.compute(out, unit, 0)\n")
+        spec = json.loads((self.base / "pipeline.json").read_text())
+        spec["stages"][0]["inputs"] = ["src.txt", "tools/*.py", "tools/*.json"]
+        spec["stages"][0]["outputs"] = ["out/*.json", "traces/out/*.json"]
+        (self.base / "pipeline.json").write_text(json.dumps(spec))
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0"])
+        self.assertTrue((self.base / "traces" / "out" / "0.json").exists(), "no trace written")
+
+    def trace(self):
+        return json.loads((self.base / "traces" / "out" / "0.json").read_text())
+
+    def test_r1_b1a_docstring_of_a_function_that_never_ran(self):
+        self.setup_unit('X = 0\ndef g():\n    """old"""\n    return 0\n', "{'d': lib.g.__doc__}")
+        self.assertTrue(self.trace()["docs"])
+        self.edit("tools/lib.py", '"""old"""', '"""new"""')
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0"], "kept with a stale docstring")
+
+    def test_r1_b1b_generator_created_never_iterated(self):
+        self.setup_unit("X = 0\ndef g():\n    yield 1\n", "{'t': type(lib.g()).__name__}")
+        self.edit("tools/lib.py", "    yield 1\n", "    return 1\n")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0"], "kept with t='generator'")
+
+    def test_r1_b2_unchanged_result_keeps_the_record_bytes(self):
+        self.setup_unit("X = 0\ndef g():\n    return 1\n", "{'v': lib.g()}")
+        before = (self.base / "out" / "0.json").read_bytes()
+        self.edit("tools/lib.py", "    return 1\n", "    y = 1\n    return y\n")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0"])                    # g ran: recomputed
+        self.assertEqual((self.base / "out" / "0.json").read_bytes(), before)   # same bytes for readers
+
+    def test_new_data_read_through_the_import_loader(self):
+        """pkgutil.get_data reads a data file through the loader's get_data, whose caller is importlib."""
+        self.setup_unit("import pkgutil\nX = 0\n",
+                        "{'t': lib.pkgutil.get_data('lib', 'table.json').decode()}", {"table.json": '{"a": 1}'})
+        print("files traced:", sorted(self.trace()["files"]))
+        (self.base / "tools" / "table.json").write_text('{"a": 2}')
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0"], "kept with the old table")
+
+
+if __name__ == "__main__":
+    unittest.main(defaultTest=[f"Probe.{n}" for n in dir(Probe) if n.startswith(("test_r1", "test_new"))],
+                  verbosity=2)
