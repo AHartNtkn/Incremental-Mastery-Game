@@ -8,9 +8,9 @@ const stub = JSON.parse(readFileSync(new URL("../test-fixtures/stub/dag.json", i
 
 describe("reference path (note 90 Rule R)", () => {
   const out = referencePath(stub);
-  it("builds at most one building a return, each at the latest return any start builds its j-th, through t_c + δ₋", () => {
+  it("builds each building at the latest return any start builds its j-th, in order, through t_c + δ₋", () => {
     const at = out.path.buildings.map((b) => b.at);
-    at.forEach((a, j) => { if (j) expect(a).toBeGreaterThan(at[j - 1]); });
+    at.forEach((a, j) => { if (j) expect(a).toBeGreaterThanOrEqual(at[j - 1]); });
     for (const s of out.starts) s.at.forEach((a, j) => expect(at[j]).toBeGreaterThanOrEqual(a));
     expect(out.path.returns.length).toBe(at[at.length - 1] + 2);
   });
@@ -28,10 +28,14 @@ describe("reference path (note 90 Rule R)", () => {
     const stored = JSON.parse(readFileSync(new URL("../test-fixtures/stub/reference.json", import.meta.url), "utf8"));
     expect(JSON.parse(JSON.stringify(out.path))).toEqual(stored.path);
   });
-  it("refuses a course for which the planner plans no lesson at the game's budget", () => {
-    const heavy = { ...stub, nodes: stub.nodes.map((n) => ({ ...n, minutes: { lesson: 1e6, review: 1 } })) } as DagFile;
-    expect(() => referencePath(heavy)).toThrow(Refusal);
-  });
+  it("takes the offer's first lesson when every ready lesson is longer than the day's budget, and still builds the course (note 90 §2 as amended)", () => {
+    const heavy = { ...stub, nodes: stub.nodes.map((n) => ({ ...n, minutes: { lesson: 60, review: 1 } })) } as DagFile;
+    const h = referencePath(heavy);
+    for (const s of h.starts) {
+      expect(s.order.length).toBe(stub.nodes.length);
+      expect(s.more.length).toBeGreaterThan(0);
+    }
+  }, 60_000);
   it("refuses a DAG that declares puzzles", () => {
     expect(() => referencePath({ ...stub, puzzles: [] } as DagFile)).toThrow(Refusal);
   });

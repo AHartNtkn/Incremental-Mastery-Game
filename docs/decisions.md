@@ -4717,3 +4717,13 @@ observed failure.
 "A lesson item allows three tries at each commit site", "Durations price
 refusals at the sites the session offers", and the guide part of
 2026-12-01 "Note 110 adopted".
+
+## 2026-12-01: No lesson cap in the coin reference; λ₊ = 1 withdrawn
+
+**Who.** Anthony ("The student should be allowed to do as many lessons as they want per day", 2026-12-01 18:41 UTC); worked out by Claude (thread "Fix coin pacing for short lessons").
+
+**What.** Note 11's calibration λ₊ = 1 lesson a day and L̄ = 2 are withdrawn: no pace bounds the class. The reference-path run (game/tools/reference_path.ts, note 90 Rule R) no longer refuses a day that builds more than one lesson. Its member follows the game's plan at the budget the game gives it and takes as many lessons as the plan holds; on a day with a lesson open and none planned (every ready lesson longer than the budget) it takes the offer's first lesson. It refuses only a day with a node unbuilt and the offer empty.
+
+**Why.** λ₊ = 1 was measured from the scheduler when a lesson took about 8.5 minutes, so the 15-minute day held one. Lessons are now planned at a careful correct run (grade 4 median about 4 minutes) and the planner fits several. The researched results do not depend on it: notes 12–14 are stated for any pace bounds and any L̄ ≥ 1, note 88's calculation runs on whatever path it is given (§4e varies the lesson rate b), and note 85's κ-based values were already withdrawn by note 88 §5. The one place the value bound was note 90's refusal. What changes in substance: there is no fastest member, so note 88's guarantees cover members at least as rich as the plan-follower; a member who studies beyond the plan can wait for a level or finish buying after completion (note 90 §5; research candidate 14).
+
+**Supersedes.** Note 11 §1.1's λ₊ = 1 and L̄ = 2; note 90 §1's "one lesson at every daily return" and §4's one-lesson refusal; in 2026-11-29 "The reference path is the envelope of the fastest member playing the game's loop (note 90)", the refusal of a return that builds more than one lesson.

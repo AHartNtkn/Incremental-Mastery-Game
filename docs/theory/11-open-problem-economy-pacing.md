@@ -89,6 +89,17 @@ vary between players by several times, and the economy can't assume one, so
 κ = 3 is conservative only in the sense of being modest.) A full course is
 about N = 200 topics.
 
+> **2026-12-01:** the values λ₊ = 1 and L̄ = 2 in this calibration no
+> longer hold, and nothing may rest on them. They were measured from the
+> scheduler when a lesson took about 8.5 minutes, so the 15-minute day fit
+> one. Lessons are now planned at a careful correct run (decision
+> 2026-12-01 "Lessons are priced at a careful correct run"; grade 4's
+> median is about 4 minutes), and the student may take as many lessons a
+> day as they want (Anthony, 2026-12-01). λ₊ and L̄ are therefore not
+> bounded by the game. The results of notes 12–14 are stated for any
+> pace bounds and any L̄ ≥ 1, so they stand as stated. Who the coin
+> reference is under an unbounded pace is note 90 §1 as amended.
+
 ### 1.2 Economy designs
 
 The player's money is M(t) ≥ 0. A **design** D specifies:

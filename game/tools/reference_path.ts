@@ -8,8 +8,9 @@
 // advance (which plans the day with planDay at assumedBudget and daySeed) and then completeToday, the
 // all-pass follower the game's research forecast uses (collect the ripe inspiration, do the day's research,
 // build the planned lessons while the store pays for them). The lesson's price in inspiration can hold a
-// lesson back; a held member is slower, and the run keeps it as it is. The run refuses a day that builds
-// more than note 11's λ₊·δ₋ = 1 lesson, and a day with a lesson open for which the planner plans none.
+// lesson back; a held member is slower, and the run keeps it as it is. It takes as many lessons a day as the
+// plan holds (no cap: note 90 §1 as amended 2026-12-01). On a day with a lesson open and none planned it takes
+// the offer's first lesson (note 90 §2 as amended); it refuses a day with a node unbuilt and the offer empty.
 //
 // The start day (note 90 §3): the planner reads the calendar through daySeed and the rotation phase, so
 // the run plays every start residue modulo Q, the lcm of daySeed's period and every rotation period that
@@ -30,7 +31,7 @@ import { join } from "node:path";
 import { subjects } from "./subjects";
 import { Model } from "../src/core/planner";
 import { courseSchedule, rotationPeriod } from "../src/core/course-schedule";
-import { DAY_MS, advance, completeToday, daySeed, meanLessonMin, newGame, type GameState } from "../src/core/game";
+import { DAY_MS, advance, buy, canAfford, completeToday, daySeed, finishLesson, lessonChoices, meanLessonMin, newGame, success, type GameState } from "../src/core/game";
 import { amplifierDays } from "../src/core/coins";
 import { normalize, type DagFile, type Monument, type Node } from "../src/content/schema";
 import type { ReferencePath } from "../src/core/coin-schedule";
@@ -47,6 +48,8 @@ export type StartRun = {
   regimes: string[];
   /** Returns at which the planned lesson was held back by its price. */
   held: number[];
+  /** Returns at which the plan had no lesson while one was open, so the member took the offer's first (note 90 §2). */
+  more: number[];
   /** Rotation periods met on this run. */
   periods: number[];
   /** Per return j: mean amplifier over [j, j + 1) after that return's tasks, and L on arrival. */
@@ -62,7 +65,7 @@ export function runFrom(nodes: Node[], m: Model, subject: string, start: number,
   Date.now = () => clock;
   try {
     let g: GameState = newGame(subject, meanLessonMin(nodes));
-    const run: StartRun = { start, order: [], at: [], budgets: [], regimes: [], held: [], periods: [], mbar: [], L: [] };
+    const run: StartRun = { start, order: [], at: [], budgets: [], regimes: [], held: [], more: [], periods: [], mbar: [], L: [] };
     let end = Infinity;
     for (let j = 0; j < Math.max(end, until); j++) {
       clock = (start + j) * DAY_MS;
@@ -72,15 +75,24 @@ export function runFrom(nodes: Node[], m: Model, subject: string, start: number,
       const open = nodes.some((n) => g.sites[n.id] !== "built");
       const schedule = courseSchedule(m, day.budget);
       if (schedule.regime === "rotate" && !run.periods.includes(rotationPeriod(schedule))) run.periods.push(rotationPeriod(schedule));
-      if (open && day.lessonSlots === 0)
-        throw new Refusal(`start ${start}, return ${j}: a lesson is open but the planner plans none at the game's budget ${day.budget} min (regime ${schedule.regime}), slower than note 11's class allows for (note 90 §2)`);
       run.budgets.push(day.budget);
       run.regimes.push(schedule.regime);
       run.L.push(g.coins.L);
       const before = new Set(nodes.filter((n) => g.sites[n.id] === "built").map((n) => n.id));
       g = completeToday(g, nodes);
+      // Note 90 §2 as amended 2026-12-01: a lesson is open and the day's plan held none (every ready lesson is longer
+      // than the budget), so the member takes the offer's first lesson (game.ts lessonChoices), as a player who wants to
+      // go on may: the least departure from the plan that still finishes the course.
+      if (open && day.lessonSlots === 0) {
+        const id = lessonChoices(g, nodes, m)[0];
+        if (id === undefined) {
+          const stuck = nodes.filter((n) => g.sites[n.id] !== "built").map((n) => n.id);
+          throw new Refusal(`start ${start}, return ${j}: ${stuck.length} nodes are unbuilt but none is a ready lesson (game.ts lessonChoices is empty), e.g. ${stuck.slice(0, 5).join(", ")}`);
+        }
+        const n = nodes.find((x) => x.id === id)!;
+        if (canAfford(g, n)) { g = finishLesson(buy(g, n), n, success(n), g.sites[id] !== "laid", nodes).g; run.more.push(j); }
+      }
       const now = nodes.filter((n) => g.sites[n.id] === "built" && !before.has(n.id));
-      if (now.length > 1) throw new Refusal(`start ${start}, return ${j}: ${now.length} lessons built, more than note 11's λ₊·δ₋ = 1`);
       if (open && !now.length) run.held.push(j);
       for (const n of now) { run.order.push(n.id); run.at.push(j); }
       const ids = nodes.filter((n) => g.sites[n.id] === "built");

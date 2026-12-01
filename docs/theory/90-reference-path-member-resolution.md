@@ -49,6 +49,24 @@ lessons.~~ (Withdrawn after review 1: the lesson's price can hold a
 return back, so the building times are the game's; see "Amended after
 review 1" below.)
 
+> **Amended 2026-12-01: no lesson cap.** λ₊ = 1 was note 11's
+> calibration, measured when a lesson took about 8.5 minutes. Lessons are
+> now planned at a careful correct run (grade 4's median is about 4
+> minutes), the planner fits several into the game's budget, and the
+> student may take as many lessons a day as they want (Anthony,
+> 2026-12-01). No pace bounds the class from above, so there is no
+> fastest member. The reference member is the one this note's Rule R
+> already plays: it returns at every daily return, passes everything,
+> and follows the game's plan at the budget the game gives it (§2),
+> taking however many lessons that plan holds. When a lesson is open and
+> the plan holds none, it takes the offer's first lesson (§2 as amended). Note
+> 88's guarantee table already gives the guarantees to members "at least
+> as rich as the reference". A member who studies beyond the plan learns
+> faster, so it has fewer coins at each content state than the reference,
+> and it can wait for a level or buy after completion. That limit on who
+> the guarantees cover is the residual of §5. The paragraph above about
+> one lesson at each return is superseded by this one.
+
 **What the planner does at that pace (read from the code).** When every
 lesson and every review fits the day's budget and the course has the
 shape the course rule needs (`courseSchedule` returns "hold" or
@@ -119,6 +137,21 @@ real player would then use "study more" (game.ts studyMore), which no
 source yet models as part of the class. The run refuses and names the
 day and the reason. That is the case to settle when real content
 reaches it. On the stub course it does not arise (B_lesson = 10 < 15).
+
+> **Amended 2026-12-01: it arises, and the member takes the lesson.**
+> On grade 4, 42 of the 270 lessons take longer than the 15-minute
+> budget, and the first start reached a return with lessons open and
+> none planned at return 66. The student may take as many lessons as
+> they want (Anthony, 2026-12-01), and the game now offers every ready
+> lesson at any time, ranked by the planner's offer first (`game.ts`
+> lessonChoices, commit 2b86c3ec). On a return where a lesson is open and
+> the plan holds none, the member does the day's plan and then takes the
+> offer's first lesson. This is the least departure from the plan that
+> still finishes the course: a member who never takes a lesson longer
+> than the budget never finishes, so it cannot be the reference. Its
+> study goes into its record, so the game's budget for it rises on later
+> days, as it would for any player. The run refuses only a return where
+> a node is unbuilt and the offer is empty.
 
 ## 3. The start day: every start is equally fast, so the reference is their envelope
 
@@ -192,24 +225,35 @@ refused: they belong to the town file.
   `Model`, and plays each start's member in the game's loop: `newGame`,
   then at each return `advance` and `completeToday`, on a clock it sets
   (UTC, each return at the start of a lattice day).
-- It refuses a return that builds more than one lesson (faster than
+- ~~It refuses a return that builds more than one lesson (faster than
   λ₊·δ₋), and a return with a lesson open for which the planner plans
   none at the game's budget (§2's case: then only "study more" would
-  move the member, which no source models). It names the start, the
+  move the member, which no source models).~~ (Amended 2026-12-01: the
+  one-lesson refusal is gone (§1 as amended), and on a return with a
+  lesson open and none planned the member takes the offer's first lesson
+  (§2 as amended). The run refuses only a return where a node is unbuilt
+  and the offer is empty.) It names the start, the
   return, the budget and the regime. A lesson held by its price is not
   refused: that is the member's pace.
 - It refuses a DAG with puzzles or monuments (§3).
 - It writes the path as JSON in the shape of `ReferencePath`, with its
   provenance (the DAG, the inputs, Q).
 
-Nothing in it is a chosen number. The sources fix δ₋ = 1 and λ₊ = 1, and
+Nothing in it is a chosen number. The sources fix δ₋ = 1 (λ₊ = 1 is withdrawn, §1 as amended), and
 the game fixes the budget, the seed and the memory model, some of them
 provisional (§2). The envelope rule is note 85's.
 
 ## 5. Residual
 
-- The class's pace is note 11's calibration. A member faster than one
-  lesson a day, for example by "study more", is outside it.
+- ~~The class's pace is note 11's calibration. A member faster than one
+  lesson a day, for example by "study more", is outside it.~~
+  (2026-12-01: no pace bounds the class. A member who studies beyond
+  the plan is faster than the reference and has fewer coins at each
+  content state, so note 88's guarantees do not cover it: it can wait
+  for a level, and it can finish buying after completion. Whether the
+  coin rules can cover every pace, for example by tying coin income to
+  study rather than to days, is open and listed in
+  `docs/research-candidates.md`.)
 - The clock: each return is at the start of a lattice day, in UTC. A
   return 24 hours after the last harvests every field that came in since
   (fields ripen over TUNING.ripenDays), so the hour should not matter;

@@ -41,6 +41,7 @@ how much of the game it fixes) times how tractable it is.
 | 9 | Coin schedule: the balance objective's tail | rules S, B′, M″; tail open (note 88 §4a) | to build |
 | 10 | The grain of a unit | P's atoms from the traces; one new unit per lesson | to build |
 | 11 | How the AI work is coordinated | the workflow rules in force (decisions, CLAUDE.md, `workflow-correction.md`) | program open: note 92 |
+| 14 | Coin guarantees at every pace | the reference is the member who follows the plan at the game's budget; faster members are outside note 88's guarantees (note 90 §1 as amended) | to build |
 
 ## 1. Planning with an unknown daily budget
 
@@ -292,6 +293,34 @@ answers.
 
 **Tractability.** Medium: the range and the objective are stated, the
 options are three functions.
+
+## 14. Coin guarantees at every pace
+
+**Where.** Note 90 §1 and §5 as amended 2026-12-01. The student may take
+as many lessons a day as they want, so no pace bounds note 11's class and
+there is no fastest member. Coins come in over days from the buildings,
+so a member who learns faster has fewer coins at each content state. Note
+88's guarantees (O1 at each return, no post-content tail) hold only for
+members at least as rich as the reference, which is now the member who
+follows the plan at the game's budget. A member who studies beyond it can
+wait for a level and finish buying after completion. Also: a lesson
+longer than the day's budget is taken by the reference member from the
+offer when the plan holds none (note 90 §2 as amended), a rule chosen as
+the least departure from the plan, not derived from note 46's objective.
+
+**Question.** Is there a coin design in the class 𝒟_K of note 11 (income,
+prices and gates fixed functions of the learning history, no clock or
+identity) under which rules (a)–(c) of note 88 §4 and O1 hold for every
+member who passes every task, at every pace, with sessions δ₋ to δ₊
+apart? If coin income per content state must fall with pace in any
+design where coins accrue over clock time, what is the least loss, and
+which members should the guarantees cover? A yes changes the coin
+income rule; a no with the least loss fixes the reference by a
+derivation rather than by the plan's budget.
+
+**Known.** Notes 11–14 (pacing results for general pace bounds), 85, 88,
+90; candidate 1 (planning with an unknown daily budget) and 3 (where a
+lesson does not fit) are adjacent.
 
 ## 11. How the AI work is coordinated
 
