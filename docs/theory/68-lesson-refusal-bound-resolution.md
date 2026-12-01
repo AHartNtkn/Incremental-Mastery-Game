@@ -81,8 +81,14 @@ opens the corrective walk); N = k ≥ 2 per item; k per commit site.
    minimax over note 42 Q2 step 1's encoding class. A4 exits at
    *infinite or tie*. With no bound, U and H are infinite. Every finite N
    meets a law in that class that encodes only after more than N
-   refusals, so the node is never held. Maximin and minimax regret then tie
-   every finite N, and the time cost that separates them is never reached.
+   refusals, so the node is never held. ~~Maximin and minimax regret then tie
+   every finite N, and the time cost that separates them is never reached.~~
+   (Struck on the adoption of [note 110](110-undo-and-test-tries-resolution.md)
+   4d, "Note 68 §4": both halves rest on centring the never-held option's
+   bias on one gain, which note 75 §2 rejects. The maximin half fails under
+   75 §2; the regret half holds under 110's reading R1 and is not derived
+   under R2. 68 §5's range later separated N at equal gain, so the
+   decision on three tries rests on neither half.)
    So no ask is sent: the objective does not rank N under the declared
    class.
 

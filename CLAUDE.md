@@ -1,5 +1,9 @@
 # Working in this repo
 
+**Read [`UNDERSTANDING.md`](UNDERSTANDING.md) before any work.** It is
+Anthony's confirmed statement of what this project is and how to work on
+it, and it overrides any conflicting instruction below.
+
 An incremental game whose growth is driven by real mastery learning. Claude
 owns this repo's contents: commit and push straight to `main`, no pull
 requests, no asking Anthony for permission to change it.
@@ -16,22 +20,38 @@ is a pointer to it.
 1. **Research, procedures and decisions are binding.** Find what governs a
    piece of work and follow it exactly. Never substitute a shortcut, a
    familiar convention or an invention, however standard it is elsewhere.
-2. **Unsettled means research, not asking.** When nothing settles a
+2. **The standard is objective correctness, reached through
+   mathematics; theory is a standing research programme that Claude runs**
+   (decision 2026-12-01 "Rule 2 restated from UNDERSTANDING.md §2 and §3").
+   "There's an objectively correct way to set up a mastery learning
+   system", and it "should be derivable from an appropriate mathematical
+   formulation of the problem" (Anthony, 2026-11-23). The same standard
+   holds everywhere, process design included. When nothing settles a
    question, or the governing text is unclear or contradicts itself, treat
-   it as a research question and work toward an objective answer. Do not
-   ask Anthony to rule on it; he has no special authority on what the
-   right answer is. Never ask him for permission to do the right thing.
-   **A decision or ambiguity that a well-defined question can clear up
-   goes to the outside researchers** as an open-problem note built by
-   `procedure/ask.py` (decision 2026-11-30 "A question a well-defined
-   question can settle goes to the researchers"): not to Anthony, not to
-   improvisation. Claude orchestrates that research: decompose the
-   question into the decisions it rests on, measure the inputs, derive
-   what can be derived (A4), send the rest as asks, apply each answer by
-   its outcome table, and send follow-ups until the decision is taken. A
-   question that spans many decisions is run as a program with an index
-   note (as [note 92](docs/theory/92-coordination-research-program-resolution.md)
-   does for how content work is coordinated).
+   it as a research question and work toward an objective answer by
+   default. Do not ask Anthony to rule on it; he has no special authority
+   on what the right answer is ("I have no authority here... I don't know
+   the answer to any of these questions", 2026-11-25). Never ask him for
+   permission to do the right thing.
+   `docs/theory/` is where the mathematical theory needed for any part of
+   the project is developed, and the outbox where well-defined problems go
+   to the outside researchers and where their answers are posted. Always
+   be actively searching for "ambitious research questions whose solutions
+   would reduce ambiguity for any part of the project. It's not for
+   getting unstuck, its for making things absolutely perfect when it's not
+   clear what perfection looks like yet" (2026-11-30). Ask "the most
+   ambitious/ideally resolvable conjecture that would most benefit the
+   project" (2026-11-23), not the most optimistic one. An ask is
+   well-defined enough that any answer is useful, is built by
+   `procedure/ask.py`, and asks for procedure only (rule 9); write it and
+   say it is there. Orchestrate the research as a programme of many notes,
+   not one note at a time (2026-11-30). How the AI work is coordinated is
+   itself such a programme for the researchers ([note 92](docs/theory/92-coordination-research-program-resolution.md)).
+   Keep the standing search in [`docs/research-candidates.md`](docs/research-candidates.md).
+   Theory was never a rulebook: operating rules don't belong in notes
+   (2026-11-30). The finished mastery, credit-assignment and scheduling
+   research is a result to build on, not the project's ongoing
+   description ([`UNDERSTANDING.md`](UNDERSTANDING.md) §3).
    See [How to settle an open question](#how-to-settle-an-open-question).
 3. **Done means the governing procedure produced the work** and the work
    was checked against the governing documents. Passing your own checks is
@@ -40,7 +60,7 @@ is a pointer to it.
    threads, and passes only when both report nothing (decision 2026-11-30
    "Two independent reviewers read each review round of a theory note
    (note 96, note 92 C2)").
-4. **Skills come only from procedure P** (note 15 §7.3, in the order of
+4. **Skills come only from procedure P** (P §7.3, in the order of
    work of §7.16) run on stored, step-checked worked solutions of sampled
    problems. Never from topic lists, standards, syllabus headings, chapter
    names or your own sense of what the topics are.
@@ -48,8 +68,8 @@ is a pointer to it.
    `procedure/check.py` reproduces that construction.
 5. **Problems are hands-on tasks in the game's interfaces, not textbook
    exercises with an answer field.** Source exercises only estimate the
-   target distribution (note 15 §7.2). Construct tasks using the
-   rules of note 15 §7.18 (from the
+   target distribution (P §7.2). Construct tasks using the
+   rules of P §7.18 (from the
    [resolution of problem 38](docs/theory/38-hands-on-task-resolution.md)).
    Which steps are typed is decided there by evidence, never declared.
    A look that finds a step's template wrong prompts a reading of the
@@ -62,7 +82,7 @@ is a pointer to it.
    answer-only step ("Write 66.") cannot be stored.
 7. **The DAG is fixed up front from content analysis.** One DAG for
    everyone; learner data never add, remove or reorder an edge. Edges are
-   containment in execution only (note 15 §7.13); there is no other kind
+   containment in execution only (P §7.13); there is no other kind
    of edge. One new unit per lesson.
 8. **Interfaces never perform a step that is a skill** (2026-11-24). The
    player commits every step, base steps included.
@@ -78,7 +98,9 @@ is a pointer to it.
     ([`docs/research-asks.md`](docs/research-asks.md), 2026-11-26). Build
     an ask by steps A1–A9, each producing the artefact the next one reads,
     and write the questions last:
-    - start from a pending decision, its options and its status quo;
+    - start from a place where it is not yet clear what optimal is, pending
+      or already running, its options and its status quo, and take the one
+      whose answer would most benefit the project;
     - fix every input from a source, which stops the ask while any input
       (objective, premise, parameter) is still open;
     - build the domain from reachable states of named instances, including
@@ -86,9 +108,9 @@ is a pointer to it.
     - evaluate every option yourself first, which stops the ask if the
       objective is infinite or ties there, or if the derivation already
       decides;
-    - name the one unknown for the one unseparated comparison (more than
-      one stops the ask, note 105 R4), with a cut derived from that
-      comparison or one proposition, and its terms quoted from their sources;
+    - name one unknown for each unseparated comparison, with a cut derived
+      from that comparison or one proposition, and its terms quoted from
+      their sources;
     - derive the outcome table, with a "not determined" row and labelled
       no-decision rows;
     - write each question from one unknown;
@@ -190,12 +212,12 @@ and "Superseded" banners mark what no longer applies; follow the pointer.
 
 | Task | Governing documents | Open questions you must not settle by invention |
 |---|---|---|
-| Identify a subject's skills, build its DAG | [Note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md) ([`procedure/pipeline.py`](procedure/pipeline.py), the subject's `pipeline.json`); [note 56](docs/theory/56-correct-by-construction-resolution.md) (constructions, [`procedure/construct.py`](procedure/construct.py)); [note 15 §7](docs/theory/15-skill-structure-formulation.md#7-identifying-the-skills-and-their-grain) ([§7.3](docs/theory/15-skill-structure-formulation.md#73-the-procedure) procedure, [§7.16](docs/theory/15-skill-structure-formulation.md#716-the-worked-solution-comes-first-rules-from-the-answer-only-guides) order of work and rules 1–13, [§7.9](docs/theory/15-skill-structure-formulation.md#79-rules-from-the-first-trial-run), [§7.10](docs/theory/15-skill-structure-formulation.md#710-rules-for-the-inputs-the-procedure-takes-on-trust), [§7.11](docs/theory/15-skill-structure-formulation.md#711-rules-for-gates-generators-and-ties), [§7.12](docs/theory/15-skill-structure-formulation.md#712-rules-for-pricing-the-dag-decisions-forcing-with-coupled-givens-and-readings), [§7.13](docs/theory/15-skill-structure-formulation.md#713-edges-are-containment-in-execution), [§7.14](docs/theory/15-skill-structure-formulation.md#714-choosing-the-gates-and-what-a-gate-certifies), [§7.15](docs/theory/15-skill-structure-formulation.md#715-rules-from-the-first-independent-review) rules, [§7.17](docs/theory/15-skill-structure-formulation.md#717-three-conflicts-in-this-section-resolved-2026-11-25) conflict resolutions, [§7.18](docs/theory/15-skill-structure-formulation.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38) translation into hands-on items); [`procedure/README.md`](procedure/README.md); notes [38](docs/theory/38-hands-on-task-resolution.md) (tasks), [39](docs/theory/39-sampling-the-domain-resolution.md) (sampling the domain), [43](docs/theory/43-declaring-the-base-resolution.md) (the base); decisions of 2026-11-25 [The DAG is fixed up front from content analysis](docs/decisions.md#2026-11-25-the-dag-is-fixed-up-front-from-content-analysis), [Edges are containment in execution](docs/decisions.md#2026-11-25-edges-are-containment-in-execution), [Only containment edges exist](docs/decisions.md#2026-11-25-only-containment-edges-exist), [One new unit per lesson](docs/decisions.md#2026-11-25-one-new-unit-per-lesson-review-recommendations-decided), [The worked solution comes first](docs/decisions.md#2026-11-25-the-worked-solution-comes-first), [Research, procedures and decisions are binding](docs/decisions.md#2026-11-25-research-procedures-and-decisions-are-binding), [Skills come only from procedure P](docs/decisions.md#2026-11-25-skills-come-only-from-procedure-p-problems-are-hands-on-tasks) | — |
-| Sample the domain | [Note 39](docs/theory/39-sampling-the-domain-resolution.md) (S1–S5); [note 50](docs/theory/50-sampling-from-historical-papers-resolution.md) (H1–H4, historical papers); [note 15 §7.2](docs/theory/15-skill-structure-formulation.md#72-what-is-given-the-domain-as-a-problem-distribution); for grade 4, [`content/grade4/DOMAIN.md`](content/grade4/DOMAIN.md); for Book I, [`content/euclid-book1/DOMAIN.md`](content/euclid-book1/DOMAIN.md) | — |
-| Write worked solutions (traces) | [Note 15 §7.16](docs/theory/15-skill-structure-formulation.md#716-the-worked-solution-comes-first-rules-from-the-answer-only-guides) rules 1–3, 8–12; [`procedure/README.md`](procedure/README.md) (step format) | — |
-| Choose gates, generators, pricing of open choices | Note 15 [§7.11](docs/theory/15-skill-structure-formulation.md#711-rules-for-gates-generators-and-ties), [§7.12](docs/theory/15-skill-structure-formulation.md#712-rules-for-pricing-the-dag-decisions-forcing-with-coupled-givens-and-readings), [§7.13](docs/theory/15-skill-structure-formulation.md#713-edges-are-containment-in-execution), [§7.14](docs/theory/15-skill-structure-formulation.md#714-choosing-the-gates-and-what-a-gate-certifies), [§7.15](docs/theory/15-skill-structure-formulation.md#715-rules-from-the-first-independent-review) (notes [28](docs/theory/28-gates-generators-ties-resolution.md), [31](docs/theory/31-scale-delays-decisions-resolution.md), [32](docs/theory/32-rigid-realization-resolution.md), [34](docs/theory/34-content-blind-pricing-resolution.md), [35](docs/theory/35-containment-gate-resolution.md), [37](docs/theory/37-certifying-route-sets-resolution.md)) | — |
-| Build a teaching interface or skill module | [Note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md) (the `interfaces` stage); [note 56 §4](docs/theory/56-correct-by-construction-resolution.md#4-interfaces-compiled-from-the-traces) (items are compiled, [`interfaces/src/engine/compile.ts`](interfaces/src/engine/compile.ts)); [note 15 §7.16](docs/theory/15-skill-structure-formulation.md#716-the-worked-solution-comes-first-rules-from-the-answer-only-guides) rules 4–6, 13; brainstorm 08 [§2](docs/brainstorm/08-building-teaching-interfaces.md#2-the-skill-module-contract), [§3](docs/brainstorm/08-building-teaching-interfaces.md#3-how-problems-annotations-and-the-registry-link), [§4](docs/brainstorm/08-building-teaching-interfaces.md#4-automated-gates), [§5](docs/brainstorm/08-building-teaching-interfaces.md#5-independent-review-and-playtest) as amended by its banner (in [§0](docs/brainstorm/08-building-teaching-interfaces.md#0-short-answer)); [brainstorm 07](docs/brainstorm/07-composing-skill-interfaces.md); [note 25](docs/theory/25-interface-composition-resolution.md) (adopted in [decision 2026-11-24 “Rules for composed skill tests (theory/25)”](docs/decisions.md#2026-11-24-rules-for-composed-skill-tests-theory25)); [`interfaces/README.md`](interfaces/README.md) | — |
-| Turn sampled problems into game tasks | Decision [“Skills come only from procedure P; problems are hands-on tasks”](docs/decisions.md#2026-11-25-skills-come-only-from-procedure-p-problems-are-hands-on-tasks); [note 15 §7.18](docs/theory/15-skill-structure-formulation.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38) (rules from the [resolution of problem 38](docs/theory/38-hands-on-task-resolution.md), which holds the exact tests); [`procedure/README.md`](procedure/README.md#what-every-subject-must-store) step 5 | — |
+| Identify a subject's skills, build its DAG | [Note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md) ([`procedure/pipeline.py`](procedure/pipeline.py), the subject's `pipeline.json`); [note 56](docs/theory/56-correct-by-construction-resolution.md) (constructions, [`procedure/construct.py`](procedure/construct.py)); [P §7](procedure/P.md#7-identifying-the-skills-and-their-grain) ([§7.3](procedure/P.md#73-the-procedure) procedure, [§7.16](procedure/P.md#716-the-worked-solution-comes-first-rules-from-the-answer-only-guides) order of work and rules 1–13, [§7.9](procedure/P.md#79-rules-from-the-first-trial-run), [§7.10](procedure/P.md#710-rules-for-the-inputs-the-procedure-takes-on-trust), [§7.11](procedure/P.md#711-rules-for-gates-generators-and-ties), [§7.12](procedure/P.md#712-rules-for-pricing-the-dag-decisions-forcing-with-coupled-givens-and-readings), [§7.13](procedure/P.md#713-edges-are-containment-in-execution), [§7.14](procedure/P.md#714-choosing-the-gates-and-what-a-gate-certifies), [§7.15](procedure/P.md#715-rules-from-the-first-independent-review) rules, [§7.17](procedure/P.md#717-three-conflicts-in-this-section-resolved-2026-11-25) conflict resolutions, [§7.18](procedure/P.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38) translation into hands-on items); [`procedure/README.md`](procedure/README.md); notes [38](docs/theory/38-hands-on-task-resolution.md) (tasks), [39](docs/theory/39-sampling-the-domain-resolution.md) (sampling the domain), [43](docs/theory/43-declaring-the-base-resolution.md) (the base); decisions of 2026-11-25 [The DAG is fixed up front from content analysis](docs/decisions.md#2026-11-25-the-dag-is-fixed-up-front-from-content-analysis), [Edges are containment in execution](docs/decisions.md#2026-11-25-edges-are-containment-in-execution), [Only containment edges exist](docs/decisions.md#2026-11-25-only-containment-edges-exist), [One new unit per lesson](docs/decisions.md#2026-11-25-one-new-unit-per-lesson-review-recommendations-decided), [The worked solution comes first](docs/decisions.md#2026-11-25-the-worked-solution-comes-first), [Research, procedures and decisions are binding](docs/decisions.md#2026-11-25-research-procedures-and-decisions-are-binding), [Skills come only from procedure P](docs/decisions.md#2026-11-25-skills-come-only-from-procedure-p-problems-are-hands-on-tasks) | — |
+| Sample the domain | [Note 39](docs/theory/39-sampling-the-domain-resolution.md) (S1–S5); [note 50](docs/theory/50-sampling-from-historical-papers-resolution.md) (H1–H4, historical papers); [P §7.2](procedure/P.md#72-what-is-given-the-domain-as-a-problem-distribution); for grade 4, [`content/grade4/DOMAIN.md`](content/grade4/DOMAIN.md); for Book I, [`content/euclid-book1/DOMAIN.md`](content/euclid-book1/DOMAIN.md) | — |
+| Write worked solutions (traces) | [P §7.16](procedure/P.md#716-the-worked-solution-comes-first-rules-from-the-answer-only-guides) rules 1–3, 8–12; [`procedure/README.md`](procedure/README.md) (step format) | — |
+| Choose gates, generators, pricing of open choices | Note 15 [§7.11](procedure/P.md#711-rules-for-gates-generators-and-ties), [§7.12](procedure/P.md#712-rules-for-pricing-the-dag-decisions-forcing-with-coupled-givens-and-readings), [§7.13](procedure/P.md#713-edges-are-containment-in-execution), [§7.14](procedure/P.md#714-choosing-the-gates-and-what-a-gate-certifies), [§7.15](procedure/P.md#715-rules-from-the-first-independent-review) (notes [28](docs/theory/28-gates-generators-ties-resolution.md), [31](docs/theory/31-scale-delays-decisions-resolution.md), [32](docs/theory/32-rigid-realization-resolution.md), [34](docs/theory/34-content-blind-pricing-resolution.md), [35](docs/theory/35-containment-gate-resolution.md), [37](docs/theory/37-certifying-route-sets-resolution.md)) | — |
+| Build a teaching interface or skill module | [Note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md) (the `interfaces` stage); [note 56 §4](docs/theory/56-correct-by-construction-resolution.md#4-interfaces-compiled-from-the-traces) (items are compiled, [`interfaces/src/engine/compile.ts`](interfaces/src/engine/compile.ts)); [P §7.16](procedure/P.md#716-the-worked-solution-comes-first-rules-from-the-answer-only-guides) rules 4–6, 13; brainstorm 08 [§2](docs/brainstorm/08-building-teaching-interfaces.md#2-the-skill-module-contract), [§3](docs/brainstorm/08-building-teaching-interfaces.md#3-how-problems-annotations-and-the-registry-link), [§4](docs/brainstorm/08-building-teaching-interfaces.md#4-automated-gates), [§5](docs/brainstorm/08-building-teaching-interfaces.md#5-independent-review-and-playtest) as amended by its banner (in [§0](docs/brainstorm/08-building-teaching-interfaces.md#0-short-answer)); [brainstorm 07](docs/brainstorm/07-composing-skill-interfaces.md); [note 25](docs/theory/25-interface-composition-resolution.md) (adopted in [decision 2026-11-24 “Rules for composed skill tests (theory/25)”](docs/decisions.md#2026-11-24-rules-for-composed-skill-tests-theory25)); [`interfaces/README.md`](interfaces/README.md) | — |
+| Turn sampled problems into game tasks | Decision [“Skills come only from procedure P; problems are hands-on tasks”](docs/decisions.md#2026-11-25-skills-come-only-from-procedure-p-problems-are-hands-on-tasks); [P §7.18](procedure/P.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38) (rules from the [resolution of problem 38](docs/theory/38-hands-on-task-resolution.md), which holds the exact tests); [`procedure/README.md`](procedure/README.md#what-every-subject-must-store) step 5 | — |
 | Scheduler, memory model, lesson offers | Notes [01](docs/theory/01-formulation.md), [09](docs/theory/09-status-after-three-rounds.md), [10](docs/theory/10-simulation-results.md), [46](docs/theory/46-the-learning-objective.md) (objective), [47](docs/theory/47-lesson-menu-size.md) (lesson offer) and the resolutions of [41](docs/theory/41-learned-unit-value-resolution.md) (value), [42](docs/theory/42-pass-rules-resolution.md) (pass rules) and [44](docs/theory/44-standard-durations-resolution.md) (durations); decision [“The scheduler is derived”](docs/decisions.md#2026-11-24-the-scheduler-is-derived-not-copied-from-math-academy); [`game/src/core/`](game/src/core/) | [48](docs/theory/48-bias-terminal-value-resolution.md) governs the singleton. [49](docs/theory/49-planner-certificates-and-quitting-resolution.md) gives the high-budget continuation, low-budget maintenance rule, day-log guarantees and class-wide quitting result. 49 is answered ([decision 2026-11-26 “Problem 49 answered”](docs/decisions.md#2026-11-26-problem-49-answered-the-high-budget-planner-row-applies-q2b-selects-note-46-quitting-stays-as-applied)): above the hold budget the planner scores leaves with the certified prefix midpoint, with no discount there (implemented in [`game/src/core/prefix.ts`](game/src/core/prefix.ts)). Below it, when every lesson fits, [note 75](docs/theory/75-planner-objective-below-hold-resolution.md) governs: rollouts are scored undiscounted with the basket rule's relative value at the leaf (implemented in [`game/src/core/relative-value.ts`](game/src/core/relative-value.ts); the day log stays on the gain bound until a certified error for that value exists). The discount stays provisional only below B_lesson. Attainment of the maximum bias is open and decides nothing. |
 | Economy and pacing | Notes [11](docs/theory/11-open-problem-economy-pacing.md), [12](docs/theory/12-economy-pacing-resolution.md), [13](docs/theory/13-performance-currencies-harvest.md), [14](docs/theory/14-economy-status.md); decisions on [income](docs/decisions.md#2026-11-24-income-is-a-capped-harvest-funded-by-study), [completion](docs/decisions.md#2026-11-24-finishing-a-construction-frees-resources-for-the-next), [failed lessons](docs/decisions.md#2026-11-24-failed-lessons-earn-no-harvest-credit); notes [76](docs/theory/76-side-currency-gated-by-learning-resolution.md), [82](docs/theory/82-side-currency-incentives-resolution.md) and [85](docs/theory/85-coin-parameters-from-the-balance-objective-resolution.md) for the second currency (note 85's Rules S, B, M and k*, [decision 2026-11-26 “Coin levels per building, priced on the reference path, and puzzle bonuses summed”](docs/decisions.md#2026-11-26-coin-levels-per-building-priced-on-the-reference-path-and-puzzle-bonuses-summed)) | [Note 14](docs/theory/14-economy-status.md#still-open)'s ungameable-pacing question (unposed until a playtest). [Note 88 §4](docs/theory/88-puzzle-budget-and-monument-sizes-resolution.md#4-anthonys-three-rules-2026-11-27-0020) computes the puzzle budget and k from Anthony's 2026-11-27 rules ([decision 2026-11-27 “Coin budget and level factor from the completion, leave-one-out and balance rules”](docs/decisions.md#2026-11-27-coin-budget-and-level-factor-from-the-completion-leave-one-out-and-balance-rules); δ₊ = 7 days sourced from him); twelve levels per building are content and their spacing d is computed ([§4b](docs/theory/88-puzzle-budget-and-monument-sizes-resolution.md#4b-a-fixed-number-of-levels-2026-11-27-0033)); monuments hold one puzzle each and cost the reference's base coins over the return after their opening, more than a level and at most one session's earnings for players whose puzzle bonus makes up their level lag (non-puzzlers need about 1.3 sessions; [§4c](docs/theory/88-puzzle-budget-and-monument-sizes-resolution.md#4c-one-puzzle-per-monument-2026-11-27-0042) Rule M″, Anthony 01:09); open: the tail's length if content makes the rules infeasible ([§4a](docs/theory/88-puzzle-budget-and-monument-sizes-resolution.md#4a-anthonys-answer-2026-11-27-0031)); never typed as stand-ins. Every other coin value is computed from the reference path, which [note 90](docs/theory/90-reference-path-member-resolution.md) Rule R defines and the stage `game/reference-path` ([`game/pipeline.json`](game/pipeline.json)) writes |
 | What the player sees, any player-facing text | [`docs/vision/gameplay-in-anthonys-words.md`](docs/vision/gameplay-in-anthonys-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/principles.md`](docs/principles.md) | — |
@@ -213,24 +235,23 @@ violating them.
 
 ## How to settle an open question
 
-1. Search the governing documents first (`docs/decisions.md`, note 15 §7,
+1. Search the governing documents first (`docs/decisions.md`, P §7,
    the theory index). Many "open" questions are already answered in a
    later section or a resolution note.
 2. If the texts conflict, settle it from the results themselves, not by
-   recency, and record it where the conflict lives (as note 15 §7.17 did),
+   recency, and record it where the conflict lives (as P §7.17 did),
    editing the earlier text to point at the resolution.
 3. If nothing settles it, research it: create a theory note with
    `python3 procedure/note.py new <slug> --title ... --section ... --governs ...`
-   (it takes the next free number and writes the index row), stating the question, works it out from the existing
-   results and literature, and gives a rule (notes 39 and 40 are examples).
-   If a well-defined question can clear it up, it goes to the outside
-   researchers: build it as an open problem by
-   [`docs/research-asks.md`](docs/research-asks.md) with `procedure/ask.py`
-   (rule 2). Do not settle by your own design what a researcher can
-   settle by a well-defined question; if it rests on several decisions,
-   open a program index note (note 92 is the pattern).
-4. When the note becomes a rule, update its index row and carry it into
-   note 15 §7, `procedure/`, or `docs/decisions.md` (`procedure/decide.py
+   (it takes the next free number and writes the index row), stating the question and working it out
+   from the existing results and literature. If a well-defined question
+   can clear it up, it goes to the outside researchers: build it as an
+   open problem by [`docs/research-asks.md`](docs/research-asks.md) with
+   `procedure/ask.py` (rule 2). Do not settle by your own design what a
+   researcher can settle by a well-defined question; if it rests on
+   several decisions, open a program index note (note 92 is the pattern).
+4. When the result settles a rule, update the note's index row and carry the rule into
+   P §7 (`procedure/P.md`), `procedure/`, or `docs/decisions.md` (`procedure/decide.py
    add`), and into
    a check where one can enforce it.
 
@@ -239,7 +260,7 @@ familiar.
 
 ## Order of work for a subject
 
-From note 15 §7.16. A run that skips or reorders these is not following P.
+From P §7.16. A run that skips or reorders these is not following P.
 Each subject's `procedure/pipeline.json` declares these steps as stages,
 and `python3 procedure/pipeline.py status <subject>` walks them (rule 13).
 
@@ -247,7 +268,7 @@ and `python3 procedure/pipeline.py status <subject>` walks them (rule 13).
 2. **Trace** every bank problem as a stored worked solution, step-checked,
    and have the traces reviewed (would a careful teacher accept this?).
 3. **Split** and **anchor**: units are labels on trace steps.
-4. **Translate** each family into hands-on items (note 15 §7.18): publish
+4. **Translate** each family into hands-on items (P §7.18): publish
    the instrument conventions, choose one mode and template per step type
    by evidence, lay out the givens, certify the parameter range, select
    the build jointly; record it in `procedure/translation.json`.

@@ -24,14 +24,14 @@ The tool owns the order and the derived parts; the author writes only the judgme
     bear" with a reason (R1). An objective or constraint row quotes its source; a summary row is
     sourced to code (R2). A row with no source, or on a note still in flight, is A2's exit.
   - A4's verdict decides whether there is an ask at all: 'infinite_or_tie' and 'separated' stop it
-    (write Claude's research note instead); only 'unseparated' goes on. More than one unseparated
-    comparison stops the ask at A5's exit (R4; note 111).
-  - A5 gives one unknown: the components it decides, the instances it ranges over (`on`), the terms
+    (write Claude's research note instead); only 'unseparated' goes on.
+  - A5 gives one unknown per unseparated comparison, U1, U2, ... in A4's order (decision 2026-12-01
+    "Research asks: any place where optimal is unclear, and one unknown per comparison"). Each names the components it decides, the instances it ranges over (`on`), the terms
     its value turns on with quotes from their sources (R3), and either a quantity with a derived cut
     or an indicator with one proposition (R4).
-  - A6 takes only which option each cell selects. The cells are generated from the unknown, and the
+  - A6 takes only which option each cell selects, per unknown. The cells are generated from the unknown, and each
     'not determined' row is built here, mapped to A1's status quo and labelled no-decision.
-  - A7's question is generated from the unknown, its `on`, the inputs and the cut. The author chooses
+  - A7's questions, one per unknown, are generated from the unknown, its `on`, the inputs and the cut. The author chooses
     only the answer form and fallbacks (instances in `on`, each with the cell it decides).
   - Every exit saves the draft with the step that stopped it and stages it with git, so the commit
     of the note that states the exit carries it (R7). A form refusal does not save.
@@ -334,6 +334,51 @@ def cells(u):
     return [("below", f"{u['id']} {lo} {u['cut']}"), ("above", f"{u['id']} {hi} {u['cut']}")]
 
 
+def names_of(s):
+    return {i["name"]: i for i in s["A2"]["inputs"]}
+
+
+def parse_unknown(s, d, a, u, uid, pair, names):
+    """One unknown of A5, for A4's unseparated pair `pair` (R3, R4, R5 (c), (d))."""
+    need(u.get("id") == uid, f"A5: the unknown for {pair} is {uid}")
+    need(sorted(u.get("comparison", [])) == sorted(pair), f"A5: {uid} compares A4's unseparated pair {pair}")
+    comps = {c["name"]: c for c in s["A1"]["components"]}
+    opt = {o["label"]: o["setting"] for o in s["A1"]["options"]}
+    x, y = (opt[o] for o in u["comparison"])
+    differ = {c for c in comps if x[c] != y[c]}
+    need(set(u.get("decides", [])) <= set(comps), f"A5: {uid} decides components of A1: {list(comps)}")
+    need(set(u.get("decides", [])) == differ,
+         f"A5: {uid}'s pair differs on {sorted(differ)}; it must decide exactly those. Split any other difference out by adding "
+         f"the mixed settings as options, so that A4 compares them (R5 (c))")
+    insts = {i["name"] for i in s["A3"]["instances"]}
+    on = u.get("on", [])
+    need(on and set(on) <= insts, f"A5: {uid}'s `on` lists A3 instances: {sorted(insts)}")
+    scope = set().union(*(set(comps[c]["scope"]) for c in u["decides"]))
+    need(scope <= set(on), f"A5: {uid}'s `on` must cover the scope of what it decides; missing {sorted(scope - set(on))} (R5 (d))")
+    need(u.get("definition"), f"A5: {uid} needs a definition")
+    terms = u.get("terms", [])
+    need(terms, f"A5: {uid} names the terms its value turns on (an act, a binding, an equality, a method, a cost), each with the "
+                "input that defines it and a quote from that input's source (R3)")
+    for t in terms:
+        need(t.get("term") and t.get("input") in names, f"A5: a term cites an A2 input: {t}")
+        need(enclosing(names[t["input"]]["source"], t.get("quote", "")),
+             f"A5: the quote for '{t['term']}' is not in {names[t['input']]['source']} (R3, R2)")
+    k = u.get("kind")
+    need(k in ("quantity", "indicator"), f"A5: {uid}'s kind is quantity or indicator (R4)")
+    if k == "indicator":
+        need(norm(u.get("proposition")), "A5: an indicator names one proposition P (R4)")
+        need(not u.get("cut"), "A5: an indicator has no numeric cut (R4)")
+    else:
+        for f in ("cut", "cut_derivation"):
+            need(u.get(f), f"A5: {uid} needs {f}")
+        need(u.get("at_cut") in ("below", "above"), "A5: say which side holds the cut: at_cut below (U ≤ c) or above (U ≥ c) (R4)")
+        cf = u.get("cut_from", "")
+        if not (cf in ("status_quo", "free_guarantee") or (cf.startswith("input:") and cf[6:] in names)):
+            exit_at(d, "A5", a, f"A5 exit (to A2): {uid}'s cut must be derived from the status quo, the free guarantee or a named A2 "
+                                f"input; '{cf}' is none of these")
+    need(not ({"below", "above"} & set(u)), "A5: the cells are generated from the cut; 'below' and 'above' are not written (R4)")
+
+
 # ---------------------------------------------------------------- one parser per step
 
 def parse(step, a, d):
@@ -449,77 +494,39 @@ def parse(step, a, d):
         need(un and all(len(c) == 2 and set(c) <= set(opts) and c[0] != c[1] for c in un), "A4: list the unseparated comparisons as option pairs")
     elif step == "A5":
         un = s["A4"]["unseparated"]
-        if len(un) > 1:
-            exit_at(d, "A5", None, f"A5 exit: A4 leaves {len(un)} unseparated comparisons. An ask has one unknown (note 105 R4); how "
-                                   f"A4 leaves at most two options for one unknown is note 111's. The note that holds this draft records "
-                                   f"that it waits on note 111; meanwhile the status quo runs")
         us = a.get("unknowns", [])
-        need(len(us) == 1, "A5: an ask has one unknown (note 105 R4); several facts about one setting are one indicator whose P conjoins them")
-        u = us[0]
-        need(u.get("id") == "U1", "A5: the unknown is U1")
-        need(sorted(u.get("comparison", [])) == sorted(un[0]), f"A5: U1 compares A4's unseparated pair {un[0]}")
-        comps = {c["name"]: c for c in s["A1"]["components"]}
-        opt = {o["label"]: o["setting"] for o in s["A1"]["options"]}
-        x, y = (opt[o] for o in u["comparison"])
-        differ = {c for c in comps if x[c] != y[c]}
-        need(set(u.get("decides", [])) <= set(comps), f"A5: U1 decides components of A1: {list(comps)}")
-        need(set(u.get("decides", [])) == differ,
-             f"A5: U1's pair differs on {sorted(differ)}; it must decide exactly those. Split any other difference out by adding "
-             f"the mixed settings as options, so that A4 compares them (R5 (c))")
-        insts = {i["name"] for i in s["A3"]["instances"]}
-        on = u.get("on", [])
-        need(on and set(on) <= insts, f"A5: U1's `on` lists A3 instances: {sorted(insts)}")
-        scope = set().union(*(set(comps[c]["scope"]) for c in u["decides"]))
-        need(scope <= set(on), f"A5: U1's `on` must cover the scope of what it decides; missing {sorted(scope - set(on))} (R5 (d))")
-        need(u.get("definition"), "A5: U1 needs a definition")
-        names = {i["name"]: i for i in s["A2"]["inputs"]}
-        terms = u.get("terms", [])
-        need(terms, "A5: U1 names the terms its value turns on (an act, a binding, an equality, a method, a cost), each with the "
-                    "input that defines it and a quote from that input's source (R3)")
-        for t in terms:
-            need(t.get("term") and t.get("input") in names, f"A5: a term cites an A2 input: {t}")
-            need(enclosing(names[t["input"]]["source"], t.get("quote", "")),
-                 f"A5: the quote for '{t['term']}' is not in {names[t['input']]['source']} (R3, R2)")
-        k = u.get("kind")
-        need(k in ("quantity", "indicator"), "A5: U1's kind is quantity or indicator (R4)")
-        if k == "indicator":
-            need(norm(u.get("proposition")), "A5: an indicator names one proposition P (R4)")
-            need(not u.get("cut"), "A5: an indicator has no numeric cut (R4)")
-        else:
-            for f in ("cut", "cut_derivation"):
-                need(u.get(f), f"A5: U1 needs {f}")
-            need(u.get("at_cut") in ("below", "above"), "A5: say which side holds the cut: at_cut below (U ≤ c) or above (U ≥ c) (R4)")
-            cf = u.get("cut_from", "")
-            if not (cf in ("status_quo", "free_guarantee") or (cf.startswith("input:") and cf[6:] in names)):
-                exit_at(d, "A5", a, f"A5 exit (to A2): U1's cut must be derived from the status quo, the free guarantee or a named A2 "
-                                    f"input; '{cf}' is none of these")
-        need(not ({"below", "above"} & set(u)), "A5: the cells are generated from the cut; 'below' and 'above' are not written (R4)")
+        need(len(us) == len(un), f"A5: one unknown per unseparated comparison of A4: {len(un)} ({un}); several facts about one "
+                                 f"setting are one indicator whose P conjoins them")
+        for n, (u, pair) in enumerate(zip(us, un), 1):
+            parse_unknown(s, d, a, u, f"U{n}", pair, names_of(s))
     elif step == "A6":
-        u = s["A5"]["unknowns"][0]
+        us = s["A5"]["unknowns"]
         rows = a.get("rows", {})
-        need(set(rows) == {"U1"}, "A6: one entry, for U1")
-        keys = [k for k, _ in cells(u)]
-        r = rows["U1"]
-        need(set(r) == set(keys), f"A6: U1's cells are {keys}")
-        need(all(r[k] in u["comparison"] for k in keys), f"A6: each cell selects one of U1's compared options {u['comparison']}")
-        if r[keys[0]] == r[keys[1]]:
-            exit_at(d, "A6", a, f"A6 exit: both cells of U1 select {r[keys[0]]}, so the unknown decides nothing. Do not send the ask")
+        need(set(rows) == {u["id"] for u in us}, f"A6: one entry per unknown: {[u['id'] for u in us]}")
+        for u in us:
+            keys = [k for k, _ in cells(u)]
+            r = rows[u["id"]]
+            need(set(r) == set(keys), f"A6: {u['id']}'s cells are {keys}")
+            need(all(r[k] in u["comparison"] for k in keys), f"A6: each cell selects one of {u['id']}'s compared options {u['comparison']}")
+            if r[keys[0]] == r[keys[1]]:
+                exit_at(d, "A6", a, f"A6 exit: both cells of {u['id']} select {r[keys[0]]}, so the unknown decides nothing. Do not send "
+                                    f"the ask with it")
         if a.get("likely_no_decision"):
             exit_at(d, "A6", a, "A6 exit: A4 makes it likely that every answer lands in a no-decision row. Do not send the ask.")
     elif step == "A7":
-        u = s["A5"]["unknowns"][0]
+        us = s["A5"]["unknowns"]
         qs = a.get("questions", {})
-        need(set(qs) == {"U1"}, "A7: one question, for U1")
-        q = qs["U1"]
-        forms = ["side"] if u["kind"] == "indicator" else list(FORMS)
-        need(q.get("form") in forms, f"A7: U1's answer form is one of {forms}")
-        keys = [k for k, _ in cells(u)]
-        for fb in q.get("fallbacks", []):
-            need(fb.get("instance") in u["on"] and fb.get("decides") in keys,
-                 f"A7: a fallback is an instance in U1's `on` {u['on']} with the cell it decides {keys}: {fb} (R5 (d))")
-        extra = set(q) - {"form", "fallbacks"}
-        need(not extra, f"A7: nothing else enters a question ({sorted(extra)})")
-
+        need(set(qs) == {u["id"] for u in us}, f"A7: one question per unknown: {[u['id'] for u in us]}")
+        for u in us:
+            q = qs[u["id"]]
+            forms = ["side"] if u["kind"] == "indicator" else list(FORMS)
+            need(q.get("form") in forms, f"A7: {u['id']}'s answer form is one of {forms}")
+            keys = [k for k, _ in cells(u)]
+            for fb in q.get("fallbacks", []):
+                need(fb.get("instance") in u["on"] and fb.get("decides") in keys,
+                     f"A7: a fallback is an instance in {u['id']}'s `on` {u['on']} with the cell it decides {keys}: {fb} (R5 (d))")
+            extra = set(q) - {"form", "fallbacks"}
+            need(not extra, f"A7: nothing else enters a question ({sorted(extra)})")
 
 # ---------------------------------------------------------------- render
 
@@ -574,33 +581,36 @@ def render(d, number=None, title=None):
          f"**{c}, over its range:** {arg}" for c, arg in a4.get("family_arguments", {}).items()] + [
          "", "Left unseparated: " + "; ".join(f"{x} against {y}" for x, y in a4["unseparated"]) + ".", "",
          "## Unknowns and cuts", "", "| Unknown | Compares | Definition | Cut | Derivation of the cut |", "|---|---|---|---|---|"]
-    u = a5["unknowns"][0]
-    terms = "; ".join(f"“{t['term']}” as {t['input']} defines it: “{t['quote']}”" for t in u["terms"])
-    defn = f"{u['definition']} (decides {', '.join(u['decides'])}; on {', '.join(u['on'])}; terms: {terms})"
-    if u["kind"] == "indicator":
-        L.append(f"| U1 | {cell(' against '.join(u['comparison']))} | {cell(defn)} | indicator: {cell(u['proposition'])} | — |")
-    else:
-        L.append(f"| U1 | {cell(' against '.join(u['comparison']))} | {cell(defn)}"
-                 f"{' (proxy for ' + cell(u['proxy_for']) + ')' if u.get('proxy_for') else ''} | {cell(u['cut'])} | "
-                 f"{cell(u['cut_derivation'])} (from {cell(u['cut_from'].replace('input:', 'input '))}) |")
+    for u in a5["unknowns"]:
+        uid = u["id"]
+        terms = "; ".join(f"“{t['term']}” as {t['input']} defines it: “{t['quote']}”" for t in u["terms"])
+        defn = f"{u['definition']} (decides {', '.join(u['decides'])}; on {', '.join(u['on'])}; terms: {terms})"
+        if u["kind"] == "indicator":
+            L.append(f"| {uid} | {cell(' against '.join(u['comparison']))} | {cell(defn)} | indicator: {cell(u['proposition'])} | — |")
+        else:
+            L.append(f"| {uid} | {cell(' against '.join(u['comparison']))} | {cell(defn)}"
+                     f"{' (proxy for ' + cell(u['proxy_for']) + ')' if u.get('proxy_for') else ''} | {cell(u['cut'])} | "
+                     f"{cell(u['cut_derivation'])} (from {cell(u['cut_from'].replace('input:', 'input '))}) |")
     L += ["", "## Outcomes", "", "| Unknown | Answer | Action |", "|---|---|---|"]
-    r = a6["rows"]["U1"]
-    for k, text in cells(u):
-        L.append(f"| U1 | {cell(text)} | {cell(r[k])} |")
-    L += [f"| U1 | not determined (a bound that straddles the cut, or a partial answer) | {cell(sq)} (no-decision) |", "",
-          "## Questions", ""]
+    for u in a5["unknowns"]:
+        r = a6["rows"][u["id"]]
+        for k, text in cells(u):
+            L.append(f"| {u['id']} | {cell(text)} | {cell(r[k])} |")
+        L.append(f"| {u['id']} | not determined (a bound that straddles the cut, or a partial answer) | {cell(sq)} (no-decision) |")
+    L += ["", "## Questions", ""]
     names = ", ".join(i["name"] for i in a2["inputs"])
-    q = a7["questions"]["U1"]
-    what = (f"whether {u['proposition']}" if u["kind"] == "indicator" else u["definition"])
-    form = "a proof that P holds or a proof that it does not" if u["kind"] == "indicator" else FORMS[q["form"]]
-    txt = (f"**Q1.** (U1) Determine {what}, on the instances {', '.join(u['on'])} of the domain above (states reachable "
-           f"from the start states), with the inputs of the input table ({names}) and the terms as the unknown table quotes them."
-           + ("" if u["kind"] == "indicator" else f" The cut is {u['cut']}.")
-           + f" Answer with {form}. A partial answer is welcome and lands in the not-determined row.")
-    lab = dict(cells(u))
-    if q.get("fallbacks"):
-        txt += " Fallbacks: " + "; ".join(f"the same on {f['instance']}, which decides the row “{lab[f['decides']]}”" for f in q["fallbacks"]) + "."
-    L += [txt, ""]
+    for n, u in enumerate(a5["unknowns"], 1):
+        q = a7["questions"][u["id"]]
+        what = (f"whether {u['proposition']}" if u["kind"] == "indicator" else u["definition"])
+        form = "a proof that P holds or a proof that it does not" if u["kind"] == "indicator" else FORMS[q["form"]]
+        txt = (f"**Q{n}.** ({u['id']}) Determine {what}, on the instances {', '.join(u['on'])} of the domain above (states reachable "
+               f"from the start states), with the inputs of the input table ({names}) and the terms as the unknown table quotes them."
+               + ("" if u["kind"] == "indicator" else f" The cut is {u['cut']}.")
+               + f" Answer with {form}. A partial answer is welcome and lands in the not-determined row.")
+        lab = dict(cells(u))
+        if q.get("fallbacks"):
+            txt += " Fallbacks: " + "; ".join(f"the same on {f['instance']}, which decides the row “{lab[f['decides']]}”" for f in q["fallbacks"]) + "."
+        L += [txt, ""]
     return "\n".join(L).rstrip() + "\n"
 
 
@@ -625,8 +635,9 @@ def cmd_next(slug):
     nxt = next((k for k in STEPS if k not in d["steps"]), None)
     if nxt is None:
         print("every step is done: render it, have it read by two readers (ask.py review), then send it (R8)"); return
-    if nxt == "A5" and len(d["steps"]["A4"].get("unseparated", [])) > 1:
-        print("A4 leaves more than one unseparated comparison: setting A5 takes A5's exit (note 105 R4; note 111)")
+    if nxt == "A5":
+        print(f"A4 leaves {len(d['steps']['A4'].get('unseparated', []))} unseparated comparison(s): write one unknown for each, "
+              f"U1, U2, ... in A4's order")
     print(step_text(nxt) or nxt)
     if nxt == "A2" and "A1" in d["steps"]:
         print("\nThe units to dispose of (R1), from the rows A1 names:")
@@ -655,7 +666,7 @@ def cmd_set(slug, step, file):
 
 
 def cmd_stop(slug, step, because):
-    """An exit only judgment sees: A1's (no pending decision), or R3's (a term no source defines, or
+    """An exit only judgment sees: A1's (no place where the result would land), or R3's (a term no source defines, or
     two readings of the sources give different values: A2's exit). Saved and staged like any exit (R7)."""
     d = load(slug)
     need(step in STEPS, f"steps are {STEPS}")

@@ -336,8 +336,8 @@ def box_check(givens):
         if within_margin(d):
             raise OutsideBox(f"{''.join(pts_)} {d:.3f}° from one straight line, within the margin (note 61 F4)")
     for poly in named_figures(givens, fam):
-        r = side_ratio(givens, poly)
-        if r < 0.2 - 1e-9:
+        r, err = side_ratio(givens, poly, with_error=True)
+        if r < 0.2 - FLOAT - err:
             raise OutsideBox(f"the sides of {poly} have a ratio of {r:.3f}, under the domain's 1/5 (note 65 K4)")
     for ok, what, _ in stated_bounds(givens, fam):
         if not ok:
@@ -480,11 +480,30 @@ def named_figures(givens, family):
     return out
 
 
-def side_ratio(givens, poly):
-    """The shortest side of the closed figure `poly` over its longest."""
+# A stated bound is read on the stored figure, whose given points are rounded
+# to 9 places (tools/trace.py `pt`), so each lies within STORED of its exact
+# place. A bound the exact figure meets must not fail on the stored one: each
+# bound read on the figure allows the error that rounding puts into its
+# measure, and FLOAT for the arithmetic (decision 2026-11-30 "Book I: the box
+# reads a stated bound with the stored figure's rounding error").
+STORED = 2 ** 0.5 * 5e-10
+FLOAT = 1e-9
+
+
+def ratio_error(a, b, ea, eb):
+    """A bound on the change in a/b when a moves by ea and b by eb."""
+    return (ea + (a / b) * eb) / (b - eb) if b > eb else math.inf
+
+
+def side_ratio(givens, poly, with_error=False):
+    """The shortest side of the closed figure `poly` over its longest, and,
+    with with_error, a bound on the error rounding puts into it."""
     m = {k: tuple(v["at"]) for k, v in givens.items() if is_point(v)}
     L = [dist(m[poly[i]], m[poly[(i + 1) % len(poly)]]) for i in range(len(poly))]
-    return min(L) / max(L) if max(L) > 0 else 1.0
+    r = min(L) / max(L) if max(L) > 0 else 1.0
+    if not with_error:
+        return r
+    return r, (ratio_error(min(L), max(L), 2 * STORED, 2 * STORED) if max(L) > 0 else 0.0)
 
 
 def construct_point(kind, args, m):
@@ -546,6 +565,27 @@ def stated_bounds(givens, family):
             return _off_line(m[l_[0]], m[l_[1]], m[p_])
         return dist(m[x[0]], m[x[1]])
 
+    def length_error(x):
+        """A bound on the error rounding puts into length(x): two points
+        each within STORED; for a point's gap from a line, the point's own
+        move, the line's move at the foot and its turn over the gap."""
+        if "|" in x:
+            p_, l_ = x.split("|")
+            a_, b_, d_ = m[l_[0]], m[l_[1]], m[p_]
+            ab = dist(a_, b_)
+            if ab <= 2 * STORED:
+                return math.inf
+            shift = STORED * (dist(d_, a_) + dist(d_, b_)) / ab
+            return 2 * (STORED + shift + length(x) * 2 * STORED / ab)
+        return 2 * STORED
+
+    def angle_error(x):
+        """A bound in degrees on the error rounding puts into angle(x)."""
+        if x == "R":
+            return 0.0
+        a, v, b = x[2:]
+        return math.degrees(2 * STORED / max(dist(m[a], m[v]), 1e-12) + 2 * STORED / max(dist(m[b], m[v]), 1e-12))
+
     def angle(x):
         if x == "R":
             return 90.0
@@ -585,15 +625,19 @@ def stated_bounds(givens, family):
             poly = corners(b["angles"])
             lo, hi = b["range"]
             n = len(poly)
-            angs = [angle("a:" + poly[i - 1] + poly[i] + poly[(i + 1) % n]) for i in range(n)]
-            out.append((all(lo - 1e-9 <= x <= hi + 1e-9 for x in angs), f"an angle of {poly} outside [{lo}, {hi}]", (min(angs), max(angs))))
+            names = ["a:" + poly[i - 1] + poly[i] + poly[(i + 1) % n] for i in range(n)]
+            angs = [angle(x) for x in names]
+            errs = [FLOAT + angle_error(x) for x in names]
+            out.append((all(lo - e <= x <= hi + e for x, e in zip(angs, errs)), f"an angle of {poly} outside [{lo}, {hi}]", (min(angs), max(angs))))
             continue
         if "round" in b:
             v = b["round"]
             arms = sorted((math.degrees(math.atan2(*reversed(sub(m[k], m[v])))) % 360, k) for k in m if k != v)
             lo, hi = b["range"]
             gaps = [((arms[(i + 1) % len(arms)][0] - arms[i][0]) % 360) for i in range(len(arms))]
-            out.append((all(lo - 1e-9 <= g_ <= hi + 1e-9 for g_ in gaps), f"an angle between lines in turn round {v} outside [{lo}, {hi}]",
+            turn = [math.degrees(2 * STORED / max(dist(m[k], m[v]), 1e-12)) for _, k in arms]
+            errs = [FLOAT + turn[i] + turn[(i + 1) % len(arms)] for i in range(len(arms))]
+            out.append((all(lo - e <= g_ <= hi + e for g_, e in zip(gaps, errs)), f"an angle between lines in turn round {v} outside [{lo}, {hi}]",
                         (min(gaps), max(gaps))))
             continue
         if "differ" in b:
@@ -602,10 +646,13 @@ def stated_bounds(givens, family):
             continue
         lo, hi = b["range"]
         if "ratio" in b:
-            v_, name = length(b["ratio"][0]) / length(b["ratio"][1]), f"{b['ratio'][0]}/{b['ratio'][1]}"
+            x_, y_ = b["ratio"]
+            v_, name = length(x_) / length(y_), f"{x_}/{y_}"
+            e_ = FLOAT + ratio_error(length(x_), length(y_), length_error(x_), length_error(y_))
         else:
             v_, name = length(b["length"]), b["length"]
-        ok = (lo is None or v_ >= lo - 1e-9) and (hi is None or v_ <= hi + 1e-9)
+            e_ = FLOAT + length_error(b["length"])
+        ok = (lo is None or v_ >= lo - e_) and (hi is None or v_ <= hi + e_)
         out.append((ok, f"{name} is {v_:.4f}, outside [{lo}, {hi}]", v_))
     return out
 

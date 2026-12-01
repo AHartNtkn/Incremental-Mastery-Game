@@ -29,7 +29,7 @@ sys.path.insert(0, str(PROC.parents[2] / "procedure"))
 import catalog as C          # noqa: E402
 import certify as CE         # noqa: E402
 import translate as TR       # noqa: E402
-import resume                # noqa: E402  (note 93 R2)
+import resume                # noqa: E402  (note 114: units kept while nothing they used changed)
 
 CERTS = PROC / "certificates"
 OUT = PROC / "ranks"
@@ -141,30 +141,35 @@ def by_proof(fid, keys, R):
                                                             "replays": len(reps), "failures": fails}
 
 
-def main():
-    R = r_t()
-    tg = targets(R)
+def rank_family(fid):
+    """One family's rank record from the certificates as they are now. A refused record carries its
+    failures and is never kept (note 114 R2, unstamped_if)."""
     import prove as PV
+    R = r_t()
+    keys = targets(R)[fid]
+    least, how = (by_proof(fid, keys, R) if fid in PV.PROOFS else by_enumeration(fid, keys, R))
+    rec = {"family": fid, **how,
+           "rank": {k: CE.floor6(least[k]) for k in sorted(least) if least[k] is not None and least[k] <= 1},
+           "outside_R_T": {k: sorted(set(json.loads((CERTS / f"{fid}.json").read_text())["responses"][k]) - R[k.split("|")[0]])[:20]
+                           for k in keys}}
+    fails = how.get("failures") or []
+    if fails:
+        rec["failures"] = fails
+    return rec
+
+
+def main():
+    tg = targets(r_t())
     bad = []
-    for fid, keys in sorted(tg.items()):
+    for fid in sorted(tg):
         out = OUT / f"{fid}.json"
-        if resume.done(out):
-            print(f"{fid:28} kept from an earlier run with the same inputs", flush=True)
+        # note 114: each family runs in its own watched process and is kept while nothing it used has changed
+        if resume.kept(out, rank_family, fid):
+            print(f"{fid:28} kept: nothing its record used has changed", flush=True)
             continue
         t0 = time.time()
-        least, how = (by_proof(fid, keys, R) if fid in PV.PROOFS else by_enumeration(fid, keys, R))
-        rec = {"family": fid, **how,
-               "rank": {k: CE.floor6(least[k]) for k in sorted(least) if least[k] is not None and least[k] <= 1},
-               "outside_R_T": {k: sorted(set(json.loads((CERTS / f"{fid}.json").read_text())["responses"][k]) - R[k.split("|")[0]])[:20]
-                               for k in keys}}
-        fails = how.get("failures") or []
-        bad += [f"{fid}: {w}" for w in fails]
-        if fails:
-            # refused: written for the record to see, but never stamped, so no later run keeps it
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(json.dumps({**rec, "failures": fails}, indent=1, default=str) + "\n")
-        else:
-            resume.write_json(out, rec)
+        rec = resume.compute(out, rank_family, fid, unstamped_if="failures")
+        bad += [f"{fid}: {w}" for w in rec.get("failures", [])]
         print(f"{fid:28} {', '.join(f'{k} {v}' for k, v in rec['rank'].items())}  {time.time() - t0:.1f}s", flush=True)
     stale = sorted(p.stem for p in OUT.glob("*.json") if p.stem not in tg) if OUT.exists() else []
     for s in stale:

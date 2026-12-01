@@ -328,7 +328,7 @@ an item with no payable execution has no L):
 - an item that publishes no `cap.refused_per_site`;
 - an item that publishes no undo bound per mode (`cap.undo`). Undo is free
   in every mode, so commit, undo and commit again repeats without end;
-- an item whose test cap is not enforced at commit (`cap.kept_at_commit`);
+- an item whose test cap is not enforced at commit (`cap.kept_at_commit.test`, published per mode as theory 110 round 16 does);
 - an item whose practice Done can fail again with no act in between
   (`cap.done_after_act`);
 - an item with a method whose `deps` and `after` form a cycle;

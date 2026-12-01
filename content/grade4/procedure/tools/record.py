@@ -675,6 +675,9 @@ def preview(fid, out):
     import prove as PR
     import certify as CE
     rec = PR.prove(fid) if fid in PR.PROOFS else CE.certify(fid)
+    if fid not in PR.PROOFS:     # certify returns the certificate; the record reads it from certificates/
+        CE.OUT.mkdir(exist_ok=True)
+        (CE.OUT / f"{fid}.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
     if rec["failures"]:
         raise SystemExit(f"preview: {fid}'s certificate fails: {rec['failed'][:3]}")
     record(only=fid, out=out)

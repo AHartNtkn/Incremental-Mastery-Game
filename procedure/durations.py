@@ -45,7 +45,7 @@ of durations). An item is priced in each mode the game runs it in (game/src/ui/C
           item-wide total is enforced, so none is applied. Exact by search; past LIMIT states, or with
           undo allowed, the bound that prices every site of the item at its per-site bound.
   test    a scored item: every commit kept, right or wrong, at most `budget` (the session refuses a
-          commit past it: cap.kept_at_commit; priced at budget + 1 while theory 110 §4a leaves open
+          commit past it: cap.kept_at_commit.test; priced at budget + 1 while theory 110 §4a leaves open
           whether the first commit past budget is kept and ends the item); a wrong commit leaves its step on offer, so it can be
           repeated. Exact by search; past LIMIT, budget times the dearest step. Plus cap.undo.test
           undos and redos.
@@ -212,9 +212,10 @@ def item_row(iid, it, box):
         raise DurationsError(f"{iid}: the session bounds no undo (cap.undo is {undo!r}; it needs a whole number per mode, "
                              f"lesson, guide and test): commit, undo and commit again repeats without end, an unrestricted "
                              f"retry, so no execution is bounded (note 44; review 2 of durations, D2)")
-    if cap.get("kept_at_commit") is not True or not isinstance(budget, int) or budget < 1:
+    kac = cap.get("kept_at_commit")   # published per mode, keyed as cap.undo is (theory 110 round 16)
+    if not isinstance(kac, dict) or kac.get("test") is not True or not isinstance(budget, int) or budget < 1:
         raise DurationsError(f"{iid}: a scored item is unbounded: the session checks its move cap only at submit "
-                             f"(cap.kept_at_commit is {cap.get('kept_at_commit')!r}), and a test keeps every wrong commit "
+                             f"(cap.kept_at_commit is {kac!r}; the test needs true), and a test keeps every wrong commit "
                              f"(theory 68 §4 item 3; review 2 of durations, D2)")
     if any(undo.values()) and "undo" not in box:
         raise DurationsError("durations.json: the session allows undo, and the box declares no cost range for 'undo'")
