@@ -2166,7 +2166,8 @@ player keeps going, it replans with the extra time"); each extra round
 holds at least the longest single task, so no lesson or research is too
 long to ever be offered. A
 lesson failed today waits for a later day (amended the same day by "A
-lesson ends after three tries at a step and waits for a later day").
+lesson ends at its third wrong answer, from Math Academy's question
+window").
 
 **Why.** No source supports a cap. The chain that produced one: the
 scheduler research (note 01, `sim/mastery_sim.py`) models a learner with a
@@ -2182,34 +2183,53 @@ of Anthony's asks for any of it, and no observed failure motivated it.
 
 
 
-## 2026-12-01. A lesson ends after three tries at a step and waits for a later day
+## 2026-12-01: A lesson ends at its third wrong answer, from Math Academy's question window
 
-**Who.** Anthony (2026-12-01: "it actually does make sense to end a
+**Who.** Anthony (2026-12-01 19:02: "it actually does make sense to end a
 lesson after a certain amount of tries. Forcing the player to wait for
 another lesson ... we can copy what Math Academy does ... a bad idea to
 give a player infinite retries, allowing them to build up maximum
-frustration"). Written down by Claude.
+frustration"). The number derived by Claude (thread "Derive the underived
+game constants").
 
 **What.** No move is refused ("Items are playgrounds, not replays of one
-stored method"), so a try is a wrong submitted end state: a practice item
-ends at the third. A lesson failed today is not
-offered again until a later day (`lessonChoices`); every other ready
-lesson stays on offer. Undo stays free in every mode.
+stored method"), so a try is a wrong submitted answer (end state). A
+lesson's practice item ends, failed, at its third wrong answer, and a
+lesson failed today is not offered again until a later day
+(`lessonChoices`); every other ready lesson stays on offer. Undo stays
+free in every mode. The three is computed, not typed:
+`LESSON_WRONG_ANSWERS = MA_KP_QUESTIONS − LESSON_AGREEING_SCORED`
+(`game/tools/constants.py` `lesson_wrong_answers`), read by
+`interfaces/src/engine/session.ts` as `WRONG_SUBMISSIONS`.
 
-**Why.** Math Academy, as its own book describes it (*The Math Academy
-Way*, Skycak, working draft, the Remediation FAQ and Chapter 21): a failed
-lesson is halted and the student moves on to unrelated lessons before
-re-attempting it later, because consolidation makes the second attempt
-pass about 80% of the time and continued hammering "typically results in
-lots of frustration"; if a student fails twice at the same knowledge point
-the system assigns remedial reviews on that point's key prerequisites.
-The book does not publish how many misses fail a knowledge point; it says
-only that a struggling student gets more questions. Note 42 Q3 already
-says the same about the stop ("A fail stops the lesson and reschedules
-it"), so the wait is research, not only convention. Three tries per step
-is note 68's value; nothing published gives Math Academy's number, so it
-stays. Not built yet: note 42 Q3's remediation of a prerequisite (Math
-Academy's second-failure reviews).
+**Why.** Design A6 names Math Academy as the model. Math Academy publishes
+its window: "If a student is unable to demonstrate mastery of a KP within
+2-5 questions, then they “fail” the lesson" (*The Math Academy Way* FAQ,
+justinmath.com/the-math-academy-way-faq/, read 2026-12-01). A knowledge
+point there is a worked example and then practice questions on one type
+of problem, which is this game's lesson: the guided walk, one practice
+item with feedback, then the scored items of note 42 Q2 (one skill per
+lesson, design A4). Copying the window means a lesson fails as soon as it
+can no longer show mastery within MA_KP_QUESTIONS = 5 answers. After w
+wrong answers on the practice item, the earliest pass is those w, one
+right answer, then a = 2 agreeing scored items: w + 1 + a answers. That
+fits within 5 while w ≤ 2, so the practice item ends at the third wrong
+answer. The scored items keep note 42's certified rule (a third only if
+the first two disagree), so one path, two wrong practice answers and then
+a split, reaches a sixth answer; note 42's error certificate governs that
+tie, since cutting it would raise the false-fail rate on that path from
+about 0.03 to about 0.19 (at the declared channel error 0.10).
+
+Math Academy's own account also gives the wait: a failed lesson is halted
+and the student moves on to unrelated lessons before re-attempting it,
+because consolidation makes the second attempt pass about 80% of the time
+and continued hammering "typically results in lots of frustration"; if a
+student fails twice at the same knowledge point the system assigns
+remedial reviews on that point's key prerequisites. Note 42 Q3 says the
+same about the stop ("A fail stops the lesson and reschedules it"), and
+its remediation is decided by the planner's objective (decision
+2026-12-01 "Prerequisite remediation is decided by the planner's objective
+(note 42 Q3)").
 
 
 
@@ -2232,7 +2252,7 @@ Academy's second-failure reviews).
 
 - **Par.** The Keystroke-Level Model box's fast end (Card, Moran and Newell; Kieras 1993) is each step's own time with one quick mental operator. A drag is M + P + B + P + B ≥ 2.4 s, so Anthony's 0.5 s a step is below what a drag can take, and par comes from the box instead.
 - **The small multiple.** It is the box's own spread, r = slow end / fast end: about 1.9 for a drag, more where a prompt is read. Anywhere inside the box the step was executed as a skilled user executes it, with no effort beyond one routine mental step per move. That is the easy recall Anthony describes. The box's slow end is also the careful run the game plans lessons by (decision 2026-12-01 "Lessons are priced at a careful correct run, not the worst case"), so a lesson done at its planned length is Easy at its edge.
-- **The next bands.** Past the box the time is extra effort. Note 25 C7a models log time as the response, so the bands are compared on a log scale, and the next band has the same width: up to r² times par is Good (medium). Past that is Hard.
+- **The next bands.** Past the box the time is extra effort. Note 25 C7a models log time as the response, so a band is an interval of log(time/par), and the only unit Anthony's spec supplies on that axis is the small multiple, log r. His "a scale for medium and hard past that" is then a scale in that unit: medium is the next step, up to r² times par, and Hard is everything past it. Any other edge would need a constant his words do not give.
 - **First version.** A first version on the same day made Easy only at or under the fast end. That left Easy out of reach for anyone slower than an expert, which is not Anthony's spec, so it was revised.
 
 **Open.** These are recorded in `docs/research-candidates.md` §4. FSRS's weights were fitted where Good is the usual success and Easy is rare. Here a careful player gets Easy, and its 2.9× bonus may grow stability faster than the model predicts. This is the first thing to measure in a playtest. Time is attributed to the unit that commits next. Note 25 C7a's leakage weights (time spent planning another unit) and its speed intercept per player are not modelled. Units inside a compact call share its time, though no item has one. Time away from the screen counts as time. The box's speed σ = [1, 1] is unsourced for children. FSRS's Hard and Easy weights were fitted to self-reported Anki grades, not to timed grades.
@@ -2250,7 +2270,7 @@ Academy's second-failure reviews).
 
 ## 2026-12-01: Prerequisite remediation is decided by the planner's objective (note 42 Q3)
 
-**Who.** Note 42 Q3 ("Remediate a prerequisite first if its own call-tree evidence makes that intervention preferable to retrying the new unit under the declared scheduling loss"); listed as not built in 2026-12-01 "A lesson ends after three tries at a step". Built by Claude (thread "Build missing mastery mechanics").
+**Who.** Note 42 Q3 ("Remediate a prerequisite first if its own call-tree evidence makes that intervention preferable to retrying the new unit under the declared scheduling loss"); listed as not built in the first version of 2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's question window". Built by Claude (thread "Build missing mastery mechanics").
 
 **What.** A failed lesson records the earlier units its evidence observed failing (`Event.failed`). Each day, for a ready lesson whose last attempt failed with such units, and while no unit of them has been practised since, the game scores two first days with the planner's own evaluator at today's budget (`planner.ts` `scoreFirstDays`: today's planned actions plus the retry, or plus research on the built nodes that own the failed units). If the remediation scores strictly higher, the lesson is held for the day and that research joins the day's reviews (`DayPlan.remediate`, `remediation` in `game.ts`). Otherwise the lesson is offered as usual.
 
@@ -2328,7 +2348,7 @@ The guide's delay stays 0 (decision 2026-11-26), and walkthrough timing is still
 3. **An attempt is judged by its end state.** It passes when the goal holds the problem's answer and that answer's derivation (the acts its value was made by, back to the givens) is all right acts. Any valid derivation passes, stored or not. Acts off the derivation (dead ends, abandoned work) are not judged. There is no cap on kept moves; a longer route costs only time.
 4. **Wrong moves are never counted one by one.** Their cost is time, which grades the attempt against par (decision 2026-12-01 "Lessons and reviews are graded by time against par"): all time spent in a unit's component is that unit's time, kept or undone, right or wrong.
 5. **Blame follows the end state.** A passed attempt credits each unit with a right act on the answer's derivation, graded by its time. A failed attempt fails each unit whose wrong act stands in the work toward the goal, and each unit every valid derivation needs that the player never applied rightly. A wrong act the player abandoned or undid docks nothing. Right acts elsewhere are observed as successes (note 25 C7b's point mass).
-6. **A try is a submitted end state.** A lesson's practice item ends, failed, at the third wrong submission (not the third wrong move), and the lesson waits for a later day, as decision 2026-12-01 "A lesson ends after three tries at a step and waits for a later day" asked; its per-step count is withdrawn because steps are no longer refused.
+6. **A try is a submitted end state.** A lesson's practice item ends, failed, at the third wrong submission (not the third wrong move), and the lesson waits for a later day, as decision 2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's question window" asks; its per-step count is withdrawn because steps are no longer refused.
 7. **The stored worked solution is the intended solution**, one among those an item accepts: the guide the player walks ("Show me how", the first explanation, the correction after a failure), the check that the item is solvable, and the par. It is not the item's definition, and an unstored valid method is accepted, never refused.
 8. **The guess rate (G14) is the chance that random play reaches a passing end state**, which under rule 3 needs a valid derivation, so it is bounded by the sum over valid derivations of each one's product of a/m; the shortest derivation dominates.
 9. **Containment (P §7.13) is read over every valid derivation the item's components admit**, not over the stored traces alone, since those are the routes the item now accepts.

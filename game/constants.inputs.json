@@ -53,6 +53,12 @@
    "why": "Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides."
   },
   {
+   "name": "MA_KP_QUESTIONS",
+   "value": 5,
+   "source": "2026-12-01: A lesson ends at its third wrong answer, from Math Academy's question window",
+   "why": "Math Academy's published window: 'If a student is unable to demonstrate mastery of a KP within 2-5 questions, then they “fail” the lesson' (The Math Academy Way FAQ, justinmath.com/the-math-academy-way-faq/). Anthony: 'we can copy what Math Academy does' (2026-12-01 19:02)."
+  },
+  {
    "name": "HOLD_BASE_FLOOR",
    "value": "1/1000",
    "source": "docs/theory/archive/49-planner-certificates-and-quitting-resolution.md",
@@ -142,7 +148,7 @@
    "value": "1/180",
    "readme_choice": 5,
    "source": "docs/decisions.md",
-   "why": "Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it (note 45 open; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44': provisional)."
+   "why": "Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it. It scores the plan wherever some lesson does not fit the day (on grade 4, 169 of the reference path's 172 days); the ask is docs/theory/120-planner-discount-horizon-rollouts-resolution.md."
   },
   {
    "name": "CELLS",
@@ -156,14 +162,14 @@
    "value": 10,
    "readme_choice": 5,
    "source": "game/README.md",
-   "why": "Rollout length: 'ten-day, eight-sample rollouts'."
+   "why": "Rollout length: 'ten-day, eight-sample rollouts'. A computational limit; how to set it by the error it allows is asked in docs/theory/120-planner-discount-horizon-rollouts-resolution.md."
   },
   {
    "name": "PLANNER_ROLLOUTS",
    "value": 8,
    "readme_choice": 5,
    "source": "game/README.md",
-   "why": "Rollout samples per candidate."
+   "why": "Rollout samples per candidate. A computational limit; how to set it by the error it allows is asked in docs/theory/120-planner-discount-horizon-rollouts-resolution.md."
   },
   {
    "name": "MA_TARGET",

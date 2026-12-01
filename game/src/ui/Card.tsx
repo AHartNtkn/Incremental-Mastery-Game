@@ -71,7 +71,7 @@ export function Card(props: {
   // stay, and it directs the rest, explaining the steps of the skills they got wrong.
   const [fix, setFix] = useState<{ on: NonNullable<typeof scored>; seed: number; c: Correction } | undefined>();
   // a practice item ended failed: the lesson fails and waits for a later day (decision 2026-12-01 "A lesson
-  // ends after three tries at a step and waits for a later day", tries counted as wrong answers)
+  // ends at its third wrong answer, from Math Academy's question window")
   const tryDone = (r: RunResult) => {
     if (r.verdict.ok || !lesson) return setStage("count");
     setFix({ on: lesson, seed: seeds.try, c: correction(lesson.catalog, lesson.item, seeds.try, r.log) });

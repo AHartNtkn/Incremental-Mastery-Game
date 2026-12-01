@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **119**.
+Next free number: **121**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -65,7 +65,7 @@ Next free number: **119**.
 
 | Note | Kind | Status | Governs / carried into |
 |---|---|---|---|
-| [68](68-lesson-refusal-bound-resolution.md) | Claude's research | Resolution: three tries per commit site (restored 2026-12-01, decision "A lesson ends after three tries at a step and waits for a later day") | interfaces/src/engine/session.ts; items.json cap.refused_in_lesson; procedure/durations.py |
+| [68](68-lesson-refusal-bound-resolution.md) | Claude's research | Resolution: three tries per commit site; nothing to count since no move is refused (decision "Items are playgrounds"). The lesson's try count is now derived from Math Academy's window (decision 2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's question window") | game/tools/constants.py `lesson_wrong_answers`; interfaces/src/engine/session.ts |
 | [69](69-compiled-offers-and-wrong-acts-resolution.md) | Claude's research | Resolution: offers from the display, wrong acts set their product (compiler pending inputs) | interfaces/src/engine/compile.ts (what a compiled item offers and what a wrong act does) |
 | [78](78-gesture-time-in-template-selection-resolution.md) | Claude's research | Adopted rule (decision 2026-11-26, after reviews 1-6; applying rule 5 waits on certify recording results): a drag is infeasible where the field has at least its e and is faster for every shared operator vector (removes no grade 4 drag); the certificates record each type's result set R_T; ranking e counts only responses in R_T (a declared convention; rule 8's law where R_T has one value); a number board's detents are R_T at hundred-chart positions (layout selected by rule 11 except the last tie), values 0-199, so 36 grade 4 boards shrink and 11 move to their next template (provisional until R_T is recorded); slips and written-form fit are worked in note 79 | which step types may take a drag template (note 15 §7.18 rules 6, 9, 11); the instrument's commit-time model |
 | [79](79-column-digits-and-slips-resolution.md) | Claude's research | Adopted rule (decision 2026-11-26, after reviews 1-9): rule 10 puts each column product in a chart cell; columns and cells per row are the maximum over the family's certified Θ (final-carry column, two regroup cells for zero columns), recorded by the certify tools and drawn from the start; one shared tray, tile-to-cell decoded by the cell, for types whose every occurrence has a cell; a product pv.compose reads at every parameter goes straight to its answer cell; otherwise it waits in a working cell and the no-carry answer digit is a missing copy step (note 43's base), the carry one pv.ones; such an answer cell takes the gesture of the committed carry outcome, and in a test, acts after any wrong commit stay available: out of bounds they are unscored, in bounds they are graded on their actual inputs both ways (session.ts unscored mark and blame.ts grading for their owners); slips per template never reach 1/2; open: physical size, put-back, long-division bring-down | the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry |
@@ -91,6 +91,7 @@ Next free number: **119**.
 | [10](10-simulation-results.md) | Simulation | Applied | Decision "The scheduler is derived": rollout planner over capped component FSRS. Note 41 answers the terminal-value question. Real-learner validation remains open. |
 | [46](46-the-learning-objective.md) | Claude's research | Decided | The scheduler's objective: gain first, then bias. δ is a computational device. Decision 2026-11-25. |
 | [75](75-planner-objective-below-hold-resolution.md) | Claude's research | Rule | Below the hold budget the planner scores rollouts undiscounted, as the average-reward improvement step on the basket rule, with the basket rule's relative value at the leaf; gain at least the basket rule's. `game/src/core/value.ts`, `planner.ts`; decision 2026-11-26. |
+| [120](120-planner-discount-horizon-rollouts-resolution.md) | Claude's research | Open: ask for the outside researchers (δ below B_lesson, which scores 169 of grade 4's 172 days; H and K by the loss they allow) | DELTA, PLANNER_HORIZON_DAYS, PLANNER_ROLLOUTS (game/constants.inputs.json); game/src/core/value.ts, planner.ts |
 
 ## Economy (governs `game/src/core/economy.ts`)
 
@@ -106,6 +107,7 @@ Next free number: **119**.
 | [95](95-puzzle-set-objective-resolution.md) | Claude's research | Decided 2026-11-30 (Anthony approved) | What ranks a course's puzzle count: at least one, opening early (P1); above that a maximal set feasible under rule (b), Rule M″, Prop. 8 and "fewer than skills", which maximal set being a chosen content input (P2); applied once a DAG produced by P exists (P3). No ask. |
 | [116](116-puzzle-procedure-stress-test-resolution.md) | Claude's research | In progress | how monument puzzles are generated, measured and chosen (note 76 §5, note 95) |
 | [118](118-exponential-prices-on-the-study-clock-resolution.md) | Claude's research | In progress | design Part D item 2: applying note 12/13's P_n = kappa^(n-1) construction under the study-funded harvest |
+| [119](119-puzzle-bonus-epsilon-resolution.md) | Claude's research | Open: ask for the outside researchers (R3 against the least budget; leave-one-out for a player who beats the curation) | ε of note 85 §1's B_p(g); game/src/core/puzzles.ts puzzleBonus; interfaces/src/engine/puzzle.ts epsilon |
 
 ## Coordinating the work
 

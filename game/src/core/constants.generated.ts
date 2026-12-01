@@ -27,6 +27,9 @@ export const LESSON_COST_RATIO = [9, 1];
 /** sourced: Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides. Source: docs/theory/archive/42-pass-rules-resolution.md. */
 export const LESSON_AGREEING_SCORED = 2;
 
+/** sourced: Math Academy's published window: 'If a student is unable to demonstrate mastery of a KP within 2-5 questions, then they “fail” the lesson' (The Math Academy Way FAQ, justinmath.com/the-math-academy-way-faq/). Anthony: 'we can copy what Math Academy does' (2026-12-01 19:02). Source: 2026-12-01: A lesson ends at its third wrong answer, from Math Academy's question window. */
+export const MA_KP_QUESTIONS = 5;
+
 /** sourced: Note 49 day-log bound: the doubling stages start from the floor .001. Source: docs/theory/archive/49-planner-certificates-and-quitting-resolution.md. */
 export const HOLD_BASE_FLOOR = 0.001;
 
@@ -63,16 +66,16 @@ export const LP_GROUPS = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512];
 /** sourced: The simulator's eps in round_rates: a rate within it of 0 or 1 is at that bound. Source: sim/mastery_sim.py. */
 export const LP_TOLERANCE = 0.000000001;
 
-/** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it (note 45 open; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44': provisional). Source: docs/decisions.md. */
+/** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it. It scores the plan wherever some lesson does not fit the day (on grade 4, 169 of the reference path's 172 days); the ask is docs/theory/119-planner-discount-horizon-rollouts-resolution.md. Source: docs/decisions.md. */
 export const DELTA = 1 / 180;
 
 /** provisional: PROVISIONAL (game/README.md choice 5). Midpoint-rule cells for every daily integral the planner scores: of equal discount mass in the discounted integrals below B_lesson, of equal width in the undiscounted ones of regimes L and H (a computational limit of choice 5). Source: game/README.md. */
 export const CELLS = 24;
 
-/** provisional: PROVISIONAL (game/README.md choice 5). Rollout length: 'ten-day, eight-sample rollouts'. Source: game/README.md. */
+/** provisional: PROVISIONAL (game/README.md choice 5). Rollout length: 'ten-day, eight-sample rollouts'. A computational limit; how to set it by the error it allows is asked in docs/theory/119-planner-discount-horizon-rollouts-resolution.md. Source: game/README.md. */
 export const PLANNER_HORIZON_DAYS = 10;
 
-/** provisional: PROVISIONAL (game/README.md choice 5). Rollout samples per candidate. Source: game/README.md. */
+/** provisional: PROVISIONAL (game/README.md choice 5). Rollout samples per candidate. A computational limit; how to set it by the error it allows is asked in docs/theory/119-planner-discount-horizon-rollouts-resolution.md. Source: game/README.md. */
 export const PLANNER_ROLLOUTS = 8;
 
 /** provisional: PROVISIONAL (game/README.md choice 5). Recall threshold of the Math Academy-style continuation and candidate policies, outside the certified regimes. Source: game/README.md. */
@@ -137,6 +140,9 @@ export const P_STAR = 0.9;
 
 /** derived: note 42 Q2: at most 2a - 1 scored items. From LESSON_AGREEING_SCORED. */
 export const MAX_SCORED = 3;
+
+/** derived: Math Academy's window: the practice item ends, failed, at the first wrong answer after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
+export const LESSON_WRONG_ANSWERS = 3;
 
 /** derived: note 49 day-log bound: the doubling stages' lengths from the floor to C. From W, FACT, DIFF, S_MAX, HOLD_BASE_FLOOR, HOLD_GROWTH_LOWER, HOLD_CAP_POWER_LOWER. */
 export const HOLD_BASE_REVIEWS = 8935;

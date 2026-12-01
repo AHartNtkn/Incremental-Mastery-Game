@@ -12,6 +12,7 @@
 
 import type { Frame, Item, LogEntry, Move, MoveSpec, ScriptStep, SkillModule, UnitId, Verdict } from "./types";
 import { Guide } from "./guide";
+import { LESSON_WRONG_ANSWERS } from "../../../game/src/core/constants.generated";
 import { annotated } from "./annotate";
 
 export type Mode = "lesson" | "test" | "guide" | "play";
@@ -64,10 +65,11 @@ export type CommitResult = { accepted: boolean; verdict: Verdict; explanation?: 
 
 /** Wrong end states a lesson item may submit; the last ends it, failed, and the lesson waits for a later
  *  day, as note 42 Q3 ("a fail stops the lesson and reschedules it") and Math Academy do, rather than
- *  letting the player retry without end (decision 2026-12-01 "A lesson ends after three tries at a step
- *  and waits for a later day", Anthony: "a bad idea to give a player infinite retries"). A try is a
- *  submitted end state, since no move is refused ("Items are playgrounds", rule 6). */
-export const WRONG_SUBMISSIONS = 3;
+ *  letting the player retry without end (Anthony: "a bad idea to give a player infinite retries"). A try is a
+ *  submitted end state, since no move is refused ("Items are playgrounds", rule 6). The number is derived
+ *  from Math Academy's question window by game/tools/constants.py (decision 2026-12-01 "A lesson ends at its
+ *  third wrong answer, from Math Academy's question window"). */
+export const WRONG_SUBMISSIONS = LESSON_WRONG_ANSWERS;
 
 /** Where the budget is enforced: nowhere, at commit or at submission. A longer route costs only time
  *  (decision 2026-12-01 "Items are playgrounds, not replays of one stored method", rule 3); the budget is the

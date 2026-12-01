@@ -1,10 +1,12 @@
 # 68. A bound on refused commits in a lesson item
 
-> **2026-12-01:** briefly withdrawn, then restored the same day (decision
-> "A lesson ends after three tries at a step and waits for a later day").
-> Its rule stands, now on its own grounds: Anthony does not want endless
-> retries, and note 42 Q3 and Math Academy both stop a failed lesson and
-> bring it back later. Note 44's H no longer needs it.
+> **2026-12-01:** no move is refused any more (decision "Items are
+> playgrounds, not replays of one stored method"), so this note's count of
+> refusals at a commit site has nothing to count. A lesson now ends at its
+> third wrong answer, a number derived from Math Academy's published
+> question window, not from §5 here (decision "A lesson ends at its third
+> wrong answer, from Math Academy's question window"). Note 44's H no
+> longer needs it.
 
 
 **Status:** resolution (Claude, 2026-11-26). §3 settles the form; §5

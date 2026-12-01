@@ -532,8 +532,8 @@ checked against them. Each is his.
   (Part C, item 5).
 - *The freed share*: serves M7 under flat prices (a second lesson in one
   session). Whether exponential prices still need it is Part D, item 2.
-- *Failed lessons earn nothing; three tries then a later day*: meet M5 and
-  M3 (no "maximum frustration", 12-01 19:02).
+- *Failed lessons earn nothing; three wrong answers then a later day*:
+  meet M5 and M3 (no "maximum frustration", 12-01 19:02).
 - *Puzzle bonuses summed into one multiplier on coins*: meet M10.
 - *Coins hidden until a level past the opening exists*: meets M11 only if
   the player is told what opens it; not checked yet.
@@ -617,18 +617,42 @@ authority)
   88 §4.
 - Par: the sum of per-step times from the Keystroke-Level Model, his "each
   step should take a certain amount of time" (12-01 19:07).
+- The pace bands (Easy up to r × par, Good up to r² × par, Hard past it):
+  r is the Keystroke-Level Model box's own spread, careful run over
+  expert run, the range of a skilled error-free execution, which is his
+  "within a small multiple of that, or better" (12-01 19:07). Time is
+  graded on a log scale (note 25 C7a), where log r is the only unit his
+  words supply, so "a scale for medium and hard past that" puts medium's
+  edge one step further, at r². Decision 2026-12-01 "Lessons and reviews
+  are graded by time against par".
+- Three wrong answers before a lesson waits: computed from Math
+  Academy's published window, a failed lesson when mastery is not shown
+  "within 2-5 questions" (A6, "we can copy what Math Academy does"). After
+  w wrong answers the earliest pass takes w + 1 + 2 answers (note 42's two
+  agreeing scored items), which fits in five only while w ≤ 2. Decision
+  2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's
+  question window"; `game/tools/constants.py` `lesson_wrong_answers`.
 
 **Constants with no derivation (gaps)**
 - The starting store (1.92 prices) and the freed share (0.08): derived from
   the two-slot store, which no longer exists. To be rederived with the
   topic price curve (Part D, item 2).
-- Three tries before a lesson waits: note 68's number; Math Academy's is
-  unpublished.
-- The pace bands' multiple r (Easy within the box, Good up to r² × par):
-  his "within a small multiple" with no derivation of the multiple.
-- A puzzle's ε (only 0 < ε ≤ g_best is fixed; research candidate 15).
-- The discount δ = 1/180 below B_lesson, and the planner's horizon and
-  rollout count (stopgaps, `game/README.md`).
+- A puzzle's ε (only 0 < ε ≤ g_best is fixed). The constraints pull
+  against each other: note 82 R3 wants ε small, the least budget (note 85
+  Prop. 1) wants it large, and the leave-one-out rule (A8 (b)) is proved
+  only for a player at the curated best. Nothing stated weighs them; the
+  ask is [note 119](theory/119-puzzle-bonus-epsilon-resolution.md) (Part
+  D, item 5).
+- The planner's discount δ = 1/180, horizon of 10 days and 8 rollouts.
+  The objective (note 46: gain, then bias) is undiscounted, so δ is a
+  device, and on grade 4 it scores nearly every day's plan: the planner is
+  outside note 49's and note 75's certified regimes on 169 of the
+  reference path's 172 days, because those regimes need every lesson to
+  fit the day and the longest takes 103 minutes, while the day's budget
+  starts at 15. The horizon and rollout count are computational
+  limits whose error is measured against that score. The ask is [note
+  120](theory/120-planner-discount-horizon-rollouts-resolution.md) (Part
+  D, item 4).
 
 ---
 
@@ -729,6 +753,13 @@ authority)
    the count of upgrades the player has bought, town-wide and per building,
    meet A8's completion, leave-one-out and incentive rules, and does Rule S
    already meet his pricing words?
+
+4. **The planner's score where some lesson does not fit a day.** Whether
+   gain-optimal policies there have finite bias and a Blackwell-optimal
+   one exists, so that δ can be removed as notes 49 and 75 removed it in
+   their regimes, and how the horizon and rollout count are then set by
+   the error they allow ([note 120](theory/120-planner-discount-horizon-rollouts-resolution.md)).
+5. **A puzzle's ε** ([note 119](theory/119-puzzle-bonus-epsilon-resolution.md)).
 
 Each is a constraint-satisfaction problem, so each becomes a research note
 (`procedure/note.py new`) whose answer is a procedure that calculates the

@@ -31,17 +31,18 @@ how much of the game it fixes) times how tractable it is.
 |---|---|---|---|
 | 1 | Planning with an unknown daily budget | budget = mean study time of the last 7 days, at least 15 min | to build |
 | 2 | Scheduling under a misspecified memory law | FSRS-4.5 default weights, fitted to Anki flashcards | to build |
-| 3 | The objective where some lesson does not fit | δ = 1/180, and a Math Academy-style continuation outside the certified regimes | to build |
+| 3 | The objective where some lesson does not fit | δ = 1/180, and a Math Academy-style continuation outside the certified regimes | ask written: [note 120](theory/120-planner-discount-horizon-rollouts-resolution.md) |
 | 4 | Credit assignment from a composite item | the blame rule, a stand-in for note 25 C7's joint update | to build |
-| 5 | Undo, retries and the move cap as test design | free undo (U0, status quo, excluded), three tries a site (note 68) | to build |
+| 5 | Undo, retries and the move cap as test design | free undo; a lesson ends at its third wrong answer (Math Academy's window, decision 2026-12-01) | to build |
 | 6 | Pacing guarantees that cannot be gamed | frequency metrics of notes 11 to 13 | to build |
-| 7 | Error of the planner's computational limits | 7 candidates, 10-day 8-sample rollouts, uncertified leaf grid | to build |
+| 7 | Error of the planner's computational limits | 7 candidates, 10-day 8-sample rollouts, uncertified leaf grid | horizon and rollouts asked in [note 120](theory/120-planner-discount-horizon-rollouts-resolution.md); candidates and leaf grid to build |
 | 8 | The price of the hard wall-clock guarantee | every task charged at its worst case U | to build |
 | 9 | Coin schedule: the balance objective's tail | rules S, B′, M″; tail open (note 88 §4a) | to build |
 | 10 | The grain of a unit | P's atoms from the traces; one new unit per lesson | to build |
 | 11 | How the AI work is coordinated | the workflow rules in force (decisions, CLAUDE.md, `workflow-correction.md`) | program open: note 92 |
 | 14 | Coin guarantees at every pace | the reference is the member who follows the plan at the game's budget; faster members are outside note 88's guarantees (note 90 §1 as amended) | to build |
-| 15 | κ for exponential topic prices on the study clock | flat price, one lesson's minutes × rate (against design A4) | asked: note 118 §4 |
+| 15 | ε of the puzzle bonus | 0 < ε ≤ g_best, chosen per puzzle | ask written: [note 119](theory/119-puzzle-bonus-epsilon-resolution.md) |
+| 16 | κ for exponential topic prices on the study clock | flat price, one lesson's minutes × rate (against design A4) | asked: note 118 §4 |
 
 ## 1. Planning with an unknown daily budget
 
@@ -346,6 +347,8 @@ derivation rather than by the plan's budget.
 lesson does not fit) are adjacent.
 
 ## 15. ε of the puzzle bonus
+
+**Ask written:** [note 119](theory/119-puzzle-bonus-epsilon-resolution.md).
 
 **Where.** `game/src/core/puzzles.ts` `puzzleBonus`, note 85 §1:
 B_p(g) = B̄_p·log((1+ε)/(g+ε))/log((1+ε)/(g_best+ε)) with only the bound
