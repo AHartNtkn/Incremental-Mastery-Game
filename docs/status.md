@@ -6,30 +6,30 @@ Generated; CLAUDE.md 'Status of the work' links here and `python3 procedure/pipe
 
 Pipelines (✓ current, ✱ stale, ○ not run, · no tool):
 
-- **euclid-book1:** · sample, ✓ trace, ✓ split-anchor, ✓ check, ✓ types, ○ sweep, ○ translate, · interfaces, · dag. Reviews: trace-review: outputs changed since the pass (content/euclid-book1/reviews/trace-review-16.md): ['content/euclid-book1/procedure/bank/cop1888_10b.json', 'content/euclid-book1/procedure/bank/cop1888_3b_about.json', 'content/euclid-book1/procedure/bank/cop1888_3b_bisectors.json'].
-- **game:** ✓ constants, ✓ reference-path, ✓ coin-schedule, ✓ literals. Reviews: constants-review: covers the current outputs.
-- **grade4:** · sample, ✓ trace, ✓ check, ✓ types, ○ certify, ○ rank, ○ record, ○ check-translate, ○ instances, ○ interfaces, ○ gates, ○ durations, ○ dag. Reviews: trace-review: none recorded; translation-review: none recorded; item-review: none recorded.
-- **research:** ✓ 49-course-bounds, ✓ exponential, ✓ euclid-line-riders, ✓ fsrs, ✓ fsrs-average-gain, ✓ fsrs-average-gain-upper, ✓ fsrs-average-secants, ✓ fsrs-gain-comparison, ✓ fsrs-high-price, ✓ fsrs-stability-band, ✓ fsrs-stopped-comparison.
+- **euclid-book1:** · sample, ✓ trace, ✱ split-anchor, ✱ check, ✱ types, ✱ sweep, ✱ translate, · interfaces, · dag. Reviews: trace-review: covers the current outputs.
+- **game:** ✱ constants, ✱ reference-path, ✱ coin-schedule, ✱ literals. Reviews: constants-review: covers the current outputs.
+- **grade4:** · sample, ✓ trace, ✓ check, ✓ types, ✱ certify, ✱ rank, ✱ record, ✱ check-translate, ○ instances, ✱ interfaces, ○ gates, ○ durations, ○ dag. Reviews: trace-review: none recorded; translation-review: none recorded; item-review: none recorded.
+- **research:** ✓ 49-course-bounds, ✓ exponential, ✓ euclid-line-riders, ✓ fsrs, ✓ fsrs-average-gain, ✓ fsrs-average-gain-upper, ✓ fsrs-average-secants, ✓ fsrs-gain-comparison, ✓ fsrs-high-price, ✓ fsrs-stability-band, ✱ fsrs-stopped-comparison.
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/pipeline-review-44.md).
+- `pipeline`: built; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/pipeline-review-45.md).
 - `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `theory-notes`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/theory-notes-review-2.md): ['procedure/note.py', 'procedure/tests/test_note.py'].
-- `decisions`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/decisions-review-3.md): ['procedure/decide.py', 'procedure/tests/test_decide.py'].
+- `theory-notes`: built; builder assigned, reviewer assigned; reviewed (docs/reviews/tools/theory-notes-review-2.md); changed since, for the next review to read: ['procedure/tests/test_note.py'].
+- `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `procedure-p`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `grade4-tools`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/grade4-tools-review-5.md): ['content/grade4/procedure/pipeline.json', 'content/grade4/procedure/productions.py', 'content/grade4/procedure/tools/bindings.py'].
+- `grade4-tools`: partial; builder assigned, reviewer assigned; reviewed (docs/reviews/tools/grade4-tools-review-5.md); changed since, for the next review to read: ['content/grade4/procedure/pipeline.json'].
 - `book1-tools`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `book1-translate`: partial; builder assigned, reviewer assigned; files changed since the pass (content/euclid-book1/reviews/book1-translate-review-5.md): ['content/euclid-book1/TRANSLATE.md', 'interfaces/src/kits/euclid-book1/index.ts'].
+- `book1-translate`: partial; builder assigned, reviewer assigned; reviewed (content/euclid-book1/reviews/book1-translate-review-5.md); changed since, for the next review to read: ['content/euclid-book1/TRANSLATE.md', 'interfaces/src/kits/euclid-book1/index.ts'].
 - `item-compiler`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-7.md).
 - `session`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/session-review-1.md).
 - `gates`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-6.md).
 - `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-review-3.md).
 - `durations`: missing; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `research-certificates`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/research-certificates-review-3.md): ['docs/theory/certificates/pipeline.json', 'sim/README.md'].
+- `research-certificates`: built; builder assigned, reviewer assigned; reviewed (docs/reviews/tools/research-certificates-review-3.md); changed since, for the next review to read: ['docs/theory/certificates/pipeline.json'].
 - `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `reference-path`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-17.md): ['game/src/style.css', 'game/src/ui/App.tsx', 'game/src/ui/Card.tsx'].
-- `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-23.md): ['game/src/content/fallback.ts', 'game/src/content/load.test.ts', 'game/src/content/load.ts'].
+- `game-ui`: partial; builder assigned, reviewer assigned; reviewed (docs/reviews/tools/game-ui-review-17.md); changed since, for the next review to read: ['game/src/ui/ItemRunner.tsx'].
+- `game`: partial; builder assigned, reviewer assigned; reviewed (docs/reviews/tools/game-review-23.md); changed since, for the next review to read: ['game/src/content/fallback.ts', 'game/src/content/stub.ts'].
 
 <!-- status:end -->
