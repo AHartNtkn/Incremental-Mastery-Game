@@ -4366,3 +4366,22 @@ The system-call layer has no binding to skip, and it sees the start-up reads. `s
 **Governs:** interfaces stage; item compiler; gates stage gate B
 
 **Licenses:** `interfaces/src/engine/bindings.ts`, `interfaces/src/engine/bindings.test.ts`, `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/scripts/check_bindings.ts`
+
+## 2026-12-01. Note 114 round 11: deny by default under /proc and on write calls
+
+**Who:** Claude (research, note 114), on theory reviews 19 and 20
+
+**What.** Note 114 round 11 makes the trace deny by default what its model does not name.
+- **/proc.** Only the unit process's own `maps` and `stat` (a pid the tracer logged) are left out, and `/proc/self/exe` is left out of *links* (the binary is kept by content in `startup`). Any other read under `/proc`, or one that reaches it through a link, makes the unit untraced. `/proc/sys` tunables stay kept by content (H4). An opened file must be the one the tool's process resolves by the same path (the tracer's `-y` name), which also catches `/dev/stdin` and descriptor names.
+- **Write calls.** A write call's answer is a read. A failed write call makes the unit untraced. A name the unit made (`mkdir`, `link`, `symlink`, `mknod`, an exclusive create) is recorded as free, and a file opened for writing as writable, under the new trace item *writes*, checked by `resume.writable` at the next run. A call that changes or removes a name is allowed only on a name the unit made in the run.
+- **Overhead.** The note's §5 now gives review 19's measurement, about 1% on `forms_compare`, in place of 8%.
+
+**Why.** Round 10 failed on theory reviews 19 (B1, B2) and 20 (M1, M2):
+- `/proc/self/` and `/proc/<digits>/` were dropped wholesale, so the environment, any file (through `root` and `cwd`) and other processes' state were read and not kept. Four probes kept stale records.
+- Write calls were skipped whatever they returned, so a failed `mkdir` told the unit that a name existed, and the unit was kept after the name was removed.
+
+The coordinator's instruction for round 11 is the default-deny principle throughout: anything not positively modelled leaves the unit untraced. Two new tests reproduce the reviews' probes; both fail on round 10's helper and pass now. Grade 4's `certify` units stay traced: their writes are the pool's semaphores, made and removed by the unit.
+
+**Governs:** procedure/resume.py
+
+**Licenses:** `procedure/resume.py`, `procedure/tests/test_pipeline.py`

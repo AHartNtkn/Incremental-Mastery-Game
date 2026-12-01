@@ -1044,6 +1044,60 @@ class PipelineTest(unittest.TestCase):
         src = (self.t / "procedure" / "resume.py").read_text()
         self.assertIn("started = time.time_ns() - 50_000_000     # before the process exists", src)
 
+    def test_a_read_under_proc_is_never_kept(self):
+        """note 114 reviews 19 B1 and 20 M1: /proc holds the environment, any file (through root and cwd)
+        and other processes' state. Only the process's own memory map and status line are left out; any
+        other read there makes the unit untraced, so it is recomputed at every run."""
+        self.traced()
+        (self.base / "data.txt").write_text("a")
+        reads = ["open('/proc/self/environ', 'rb').read().count(b'TOY_X=')",
+                 f"open('/proc/self/root{self.base / 'data.txt'}').read()",
+                 "open('/proc/self/cwd/data.txt').read()",
+                 "open(f'/proc/{os.getppid()}/environ', 'rb').read().count(b'TOY_X=')",
+                 "sorted(os.listdir('/proc/self/fd'))[:0]",
+                 "os.path.exists('/proc/self/root/nothing')"]
+        last = "'k': os.environ.get('TOY_K')}"
+        for r in reads:
+            self.edit("tools/make.py", last, f"'k': os.environ.get('TOY_K'), 'p': {r}}}")
+            last = f"'k': os.environ.get('TOY_K'), 'p': {r}}}"
+            self.run_traced()
+            self.computed()
+            self.run_traced()
+            self.assertEqual(self.computed(), ["0", "1", "2"], r)
+
+    def test_a_write_calls_answer_is_part_of_the_unit(self):
+        """note 114 reviews 19 B2 and 20 M2: a failed mkdir, unlink or rename tells whether a name exists,
+        so it makes the unit untraced; a name the unit made was free, which is recorded and checked."""
+        import os
+        self.traced()
+        (self.base / "flag").mkdir()
+        self.edit("tools/make.py", "    return {'i': i,",
+                  "    try:\n        os.mkdir('flag'); first = True\n"
+                  "    except OSError:\n        first = False\n"
+                  "    return {'first': first, 'i': i,")
+        self.run_traced()
+        self.computed()
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        for bad in ("os.unlink('nothere')", "os.rename('nothere', 'there')", "os.rmdir('flag')"):
+            self.edit("tools/make.py", "    try:\n        os.mkdir('flag')", f"    try:\n        {bad}")
+            self.run_traced()
+            self.computed()
+            self.run_traced()
+            self.assertEqual(self.computed(), ["0", "1", "2"], bad)
+            self.edit("tools/make.py", f"    try:\n        {bad}", "    try:\n        os.mkdir('flag')")
+        # made and removed by the unit: the name was free, and is kept while it stays free
+        self.edit("tools/make.py", "os.mkdir('flag'); first = True", "os.mkdir(f'm{i}'); os.rmdir(f'm{i}'); first = True")
+        self.run_traced()
+        self.computed()
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+        (self.base / "m1").mkdir()
+        self.run_traced()
+        self.assertEqual(self.computed(), ["1"])
+        self.assertFalse(json.loads((self.base / "out" / "1.json").read_text())["first"])
+        os.rmdir(self.base / "m1")
+
     def test_a_trace_written_by_another_version_of_the_helper_is_not_held(self):
         """note 114 round 4: a watcher that changed may record more than the one that wrote the trace."""
         self.traced()

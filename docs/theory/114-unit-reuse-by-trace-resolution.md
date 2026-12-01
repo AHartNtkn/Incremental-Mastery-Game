@@ -1,6 +1,6 @@
 # 114. Keeping a unit's result while what it used is unchanged
 
-**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 9 failed (theory reviews 1 to 18, pipeline reviews 28 to 37), fixed in round 10; round 5 removed the carve-outs, round 6 records module searches at the file system rather than at an entry point, round 7 compares a link's kind and target by the call that read them, round 8 records each listed entry's own and followed kind, round 9 records every item as the unit read it, and round 10 moves the watch to the system-call layer; awaiting review round 10. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; every file of code outside the repository, the standard library included, by content; the interpreter's binary; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-12-01); rule by derivation (no ask), implemented in `procedure/resume.py` with tests; rounds 1 to 10 failed (theory reviews 1 to 20, pipeline reviews 28 to 37), fixed in round 11; round 5 removed the carve-outs, round 6 records module searches at the file system rather than at an entry point, round 7 compares a link's kind and target by the call that read them, round 8 records each listed entry's own and followed kind, round 9 records every item as the unit read it, round 10 moves the watch to the system-call layer, and round 11 denies by default what the model does not name (any read under `/proc` but the process's own state, any write call whose answer is not recorded); awaiting review round 11. Replaces note 93 R2. A unit-by-unit stage keeps a unit's stored result exactly while every item its computation used (the code that ran, by AST; each file read; the working directory; each directory listed; each path's kind; each environment variable; each import's resolution; every file of code outside the repository, the standard library included, by content; the interpreter's binary; the unit's function and arguments) is unchanged. Governs: note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-12-01. Claude's research. Procedure only. From Anthony's question
 of 2026-12-01 03:21 UTC: "Was the full five-hour recheck actually
@@ -169,6 +169,9 @@ The **trace** of a run records the following:
     removed.
 - *files*: each file the unit's processes opened for reading (an
   `open` or `openat` that is not write-only), with its content hash,
+  where the kernel's name for the opened file (`-y`) is the path the
+  tool's process resolves now (otherwise the unit is untraced: a magic
+  link under `/proc`, `/dev/stdin`, a descriptor's name such as a pipe),
   wherever it lies. That includes the interpreter's own start-up reads
   (`libpython`, `libc` and the other system libraries the dynamic
   linker opens, the standard library, `resume.py` itself), every
@@ -182,7 +185,18 @@ The **trace** of a run records the following:
   - a file the unit created itself (`O_CREAT|O_EXCL`), which holds only
     its own writes;
   - the helper's own scratch for this unit (its request, its fresh
-    bytecode cache, its log), and the unit process's own `/proc/self`.
+    bytecode cache, its log), and the unit process's own memory map and
+    status line (`/proc/<pid>/maps` and `/proc/<pid>/stat` for a pid the
+    tracer logged), which the runtime reads (H1). The interpreter's
+    own link, `/proc/self/exe`, is left out of *links*: `startup` keeps
+    the binary by content.
+
+  Nothing else under `/proc` is a file of the file system: it holds the
+  environment, every file again (through `root`, `cwd` and `fd`) and
+  other processes' state. Any other read there, an open, a stat, a
+  listing, an `access` or a `readlink`, or one that reaches `/proc`
+  through a link, makes the unit untraced. Tunables under `/proc/sys`
+  are the one exception, kept by content (H4).
 
   `/dev/null`, `/dev/zero` and `/dev/full` are constant; `/dev/urandom`
   and `/dev/random` are randomness (H1). A read of any other file that
@@ -194,6 +208,18 @@ The **trace** of a run records the following:
   left out only when the Python level saw it as a `FileFinder` filling
   its cache for the wrapped `find_spec`, which records instead what the
   search used from the cache (below).
+- *writes*: each name the unit made (`mkdir`, `link`, `symlink`,
+  `mknod`, an exclusive create), whose success answers that the name was
+  free and its folder writable, recorded as `new`; and each file it
+  opened for writing, whose success answers that it could, recorded as
+  `create` (a writable file there, or the name free in a writable
+  folder) or `open` (a writable file there). They are checked by the
+  same test at the next run (`resume.writable`). A call that changes or
+  removes a name (`unlink`, `rmdir`, `rename`, `chmod`, `utime`, …) is
+  modelled only on a name the unit made earlier in the run. Any other
+  such call, and any write call that fails, makes the unit untraced,
+  since its answer tells of a state no item names (reviews 19 B2, 20
+  M2).
 - *stats*, *lstats*, *links* and *access*, each as the call returned it:
   - each `stat` (the link followed) and the kind it found (file,
     directory, other, missing on any error);
@@ -237,7 +263,8 @@ the unit read it. `started` is taken in the tool's process before the
 unit's process is created, less 50 ms for the file system's coarser
 clock. Each item is taken at the read, or after the run and bracketed
 back to `started` by a ctime, which no writer can set back:
-- *at the read*: each `stat`, `lstat`, `readlink` and `access` (the
+- *at the read*: each `stat`, `lstat`, `readlink` and `access`, and
+  each write call's answer (the
   tracer records the value the kernel returned); each finder search's
   candidates; each environment variable; the start-up environment and
   the helper's hash (before the process exists);
@@ -247,7 +274,7 @@ back to `started` by a ctime, which no writer can set back:
   and own kinds by the folder's ctime, which any change to them moves;
   and each link on the way to any of these paths by its own ctime (a
   link is replaced, never changed in place, and the check after the run
-  otherwise follows the link as it is then). Files under `/proc` and
+  otherwise follows the link as it is then). Files under `/proc/sys` and
   `/sys` have no meaningful ctime; their content is compared (H4);
 - *fixed by the request*: the unit's module, function, arguments and
   working directory, and the Python version.
@@ -365,9 +392,13 @@ each unit through `procedure/resume.py`.
     `fchdir`, `socket`, `connect`, `bind` and `io_uring_setup`. After
     the process exits, the tool's process reads the per-process logs
     from the interpreter's `exec` on (`resume.syscalls`). A call it does
-    not model makes the unit untraced. Calls that only write (unlink,
-    rename, mkdir, chmod, …) are left out; their effect on anything the
-    unit read shows in that item's ctime bracket.
+    not model makes the unit untraced, and so does anything the model
+    does not name: a read under `/proc` other than the process's own
+    memory map and status line, a write call that fails, and a write call
+    that changes a name the unit did not make. A write call's answer is
+    a read: a name made is recorded as free, a file opened for writing
+    as writable (*writes*, §3). Its effect on anything else the unit read
+    shows in that item's ctime bracket.
   - At the Python level it records only what no system call shows:
     - `sys.monitoring` reports each code object's first start;
     - an audit hook reports an open as a module load only when its
@@ -398,7 +429,9 @@ each unit through `procedure/resume.py`.
     between two calls;
   - no system-call tracer is installed (`strace`);
   - the unit started a process by `exec` (spawn and forkserver
-    included), changed its working directory, used a socket (`glibc`'s
+    included), changed its working directory, read under `/proc`
+    (§3), made a write call that failed or that changed a name it did
+    not make, used a socket (`glibc`'s
     user lookup through `nscd` included, which `site` makes when `HOME`
     is unset), set up `io_uring`, read a file that is neither regular
     nor a directory, read the whole environment, or made any system
@@ -429,7 +462,11 @@ each unit through `procedure/resume.py`.
   are now ordinary reads in *files*.
 - **The cost of hashing everything and tracing system calls.** About
   110 files per unit on grade 4 (61 KB of trace). `forms_compare`:
-  30.8 s bare, 33.3 s as a traced unit (8%). A hash is reused
+  29.1 and 28.6 s bare, 29.3 and 28.9 s as a traced unit, about 1%
+  (review 19; round 10's single pair, 30.8 and 33.3 s, was within
+  run-to-run spread). Each unit pays a fixed cost of about 1 s for its
+  own process, the tracer and the hashing, which matters only for units
+  that compute in well under a second. A hash is reused
   within one process while the file's device, inode, size, mtime and
   ctime are those it had, and only when its ctime was more than two
   seconds old when hashed, so a write in the same clock tick cannot
@@ -677,3 +714,26 @@ and leave it unset. Under the tracer, the following probes then see
 With `HOME` restored they pass, as does every other probe from reviews
 4 to 16. Review 18's script times the old in-process start and does not
 apply.
+
+## 16. Round 10
+
+Round 10 failed on theory reviews 19 and 20:
+
+| Finding | Closed by |
+|---|---|
+| Every path under `/proc/self/` and `/proc/<digits>/` was dropped from *files*: the environment (`/proc/self/environ`), any file (`/proc/self/root/…`, `/proc/self/cwd/…`) and another process's state were read and not kept | reviews 19 B1, 20 M1. Only the process's own `maps` and `stat`, for a pid the tracer logged, are left out; any other read under `/proc` (an open, a stat, a listing, an `access`, a `readlink`), or one that reaches it through a link, makes the unit untraced. An opened file must be the one the tool's process resolves by the same path (`-y`), which also catches `/dev/stdin` and a descriptor's name (§3) |
+| A write call's answer was discarded: a failed `mkdir`, `unlink` or `rename` tells whether a name exists | reviews 19 B2, 20 M2. A failed write call makes the unit untraced. A name made is recorded as free, and a file opened for writing as writable (*writes*), checked by the same test at the next run. A call that changes or removes a name is allowed only on a name the unit made in the run |
+| The overhead was reported as 8% | review 19: about 1% on `forms_compare` (§5) |
+
+The rule is now default deny throughout: a call is left out of the
+trace only when the model names it (the process's own state, a
+constant device, the helper's scratch, a name the unit made), and
+everything else is either recorded or makes the unit untraced. Grade 4's
+`certify` units stay traced: their only writes are the pool's
+semaphores under `/dev/shm`, each made by an exclusive create and a
+`link` and removed by the unit, and their only reads under `/proc` are
+the process's own `maps` and `stat` and `/proc/sys/vm/overcommit_memory`.
+Two tests (review 19 and 20's probes: four `/proc` routes, a listing of
+`/proc/self/fd` and a stat through `/proc/self/root`; a failed `mkdir`,
+`unlink`, `rename` and `rmdir`, and a name made and removed, which is
+kept while the name stays free) fail on round 10's helper and pass now.

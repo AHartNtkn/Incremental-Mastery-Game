@@ -389,6 +389,17 @@ def access(p, mode):
         return False
 
 
+def writable(p, how):
+    """Whether a write the unit made would succeed again as it did (note 114 round 11): "new", a name made
+    (mkdir, link, symlink, an exclusive create), needs the name free and its folder writable; "create", an
+    open for writing that creates, needs a writable file there or the name free in a writable folder;
+    "open", one that does not create, needs a writable file. Only a regular file is written to."""
+    up = os.path.dirname(p) or "."
+    free = lkind(p) == "missing" and kind(up) == "dir" and access(up, "3e")
+    there = kind(p) == "file" and access(p, "2e")
+    return {"new": free, "create": there or free, "open": there}[how]
+
+
 def holds(tr, unit):
     """Every item of the trace recomputed from the files as they are now equals the recorded one."""
     if tr.get("unit") != unit or tr.get("python") != sys.version or tr.get("format") != _FORMAT \
@@ -407,6 +418,8 @@ def holds(tr, unit):
         if any(f(absolute(p)) != v for p, v in tr.get(field, {}).items()):
             return False
     if any(access(absolute(p), m) != v for p, ms in tr.get("access", {}).items() for m, v in ms.items()):
+        return False
+    if not all(writable(absolute(p), how) for p, how in tr.get("writes", {}).items()):
         return False
     return all(env_value(k) == v for k, v in tr.get("env", {}).items())
 
@@ -479,12 +492,25 @@ OPEN_CALLS = {"open", "openat", "openat2", "creat"}
 ACCESS_CALLS = {"access", "faccessat", "faccessat2"}
 LINK_CALLS = {"readlink", "readlinkat"}
 LIST_CALLS = {"getdents", "getdents64"}
-AT_CALLS = {"openat", "openat2", "newfstatat", "fstatat64", "statx", "faccessat", "faccessat2", "readlinkat"}
-# calls that only write: their effect on anything the unit read shows in that item's ctime bracket
-WRITE_CALLS = {"unlink", "unlinkat", "rename", "renameat", "renameat2", "mkdir", "mkdirat", "rmdir", "link",
-               "linkat", "symlink", "symlinkat", "chmod", "fchmodat", "fchmodat2", "chown", "lchown", "fchownat",
-               "chown32", "lchown32", "utime", "utimes", "utimensat", "futimesat", "truncate", "truncate64",
-               "mknod", "mknodat", "setxattr", "lsetxattr", "removexattr", "lremovexattr", "getcwd"}
+AT_CALLS_2 = {"renameat", "renameat2", "linkat"}            # two descriptor-relative paths
+AT_CALLS = {"renameat", "renameat2", "linkat", "unlinkat", "mkdirat", "symlinkat", "mknodat", "fchmodat",
+            "fchmodat2", "fchownat", "utimensat", "futimesat", "openat", "openat2", "newfstatat", "fstatat64", "statx", "faccessat", "faccessat2", "readlinkat"}
+# calls that write. Each one's answer is a read too (note 114 round 11): a call that makes a name answers
+# that the name was free and its folder writable, recorded under *writes* as "new"; one that changes or
+# removes a name is modelled only on a name the unit itself made in this run; a failed one makes the unit
+# untraced, since its error tells of a state no item names
+MAKE_CALLS = {"mkdir": (0,), "mkdirat": (0,), "link": (1,), "linkat": (1,), "symlink": (1,), "symlinkat": (1,),
+              "mknod": (0,), "mknodat": (0,)}
+CHANGE_CALLS = {"unlink": (0,), "unlinkat": (0,), "rmdir": (0,), "rename": (0, 1), "renameat": (0, 1),
+                "renameat2": (0, 1), "link": (0,), "linkat": (0,), "chmod": (0,), "fchmodat": (0,),
+                "fchmodat2": (0,), "chown": (0,), "lchown": (0,), "fchownat": (0,), "chown32": (0,),
+                "lchown32": (0,), "utime": (0,), "utimes": (0,), "utimensat": (0,), "futimesat": (0,),
+                "truncate": (0,), "truncate64": (0,), "setxattr": (0,), "lsetxattr": (0,), "removexattr": (0,),
+                "lremovexattr": (0,)}
+WRITE_FLAGS = ("O_WRONLY", "O_RDWR", "O_CREAT", "O_TRUNC")
+# the unit process's own run-time state the runtime reads (its memory map, its status line): not a read of
+# anything outside the process (H1). Every other path under /proc makes the unit untraced
+OWN_PROC = re.compile(r"/proc/(\d+)/(?:task/\d+/)?(maps|stat)$")
 ACCESS_MODES = {"F_OK": 0, "R_OK": 4, "W_OK": 2, "X_OK": 1}
 
 
@@ -508,8 +534,9 @@ def syscalls(calls, cwd, work):
     cwd = absolute(cwd)
     work = os.path.abspath(work) + os.sep    # the helper's own scratch for this unit: request, bytecode, log
     got = {"opens": {}, "created": set(), "stats": {}, "lstats": {}, "links": {}, "access": {}, "listings": {},
-           "untraced": []}
+           "writes": {}, "resolved": {}, "untraced": []}
     execs = 0
+    ids = {f.rsplit(".", 1)[-1] for f in os.listdir(calls)}      # the unit's own processes and threads
 
     def note(field, p, v):
         if got[field].setdefault(p, v) != v:
@@ -535,7 +562,7 @@ def syscalls(calls, cwd, work):
             strs = [_unhex(x) for x in _STR.findall(args)]
             fds = [_unhex(x) for x in _FD.findall(args)]
 
-            def path(i=0):
+            def path(i=0, fd=0):
                 q = strs[i] if len(strs) > i else None
                 if q is None:
                     return None
@@ -544,29 +571,48 @@ def syscalls(calls, cwd, work):
                 if os.path.isabs(q):
                     q = os.path.abspath(q)
                     return None if (q + os.sep).startswith(work) else q
-                base = fds[0] if name in AT_CALLS and fds else cwd
+                base = fds[fd] if name in AT_CALLS and len(fds) > fd else cwd
                 q = os.path.abspath(os.path.join(base, q))
                 return None if (q + os.sep).startswith(work) else q
+
+            def make(p):                                  # a name the unit made: it was free before
+                if p not in got["created"]:
+                    got["writes"].setdefault(p, "new")
+                    got["created"].add(p)
 
             if name in ("execve", "execveat"):
                 if ok:
                     execs += 1
             elif name in OPEN_CALLS:
                 p = path()
-                if name == "creat" or not p:
-                    continue                              # a write, the helper's own scratch, or no path
-                flags = args
-                if "O_PATH" in flags:
-                    got["untraced"].append(f"an O_PATH open of {p}")
-                elif "O_WRONLY" in flags:
+                if not p:
+                    continue                              # the helper's own scratch
+                flags = "O_WRONLY|O_CREAT|O_TRUNC" if name == "creat" else args
+                if "O_PATH" in flags or "O_TMPFILE" in flags:
+                    got["untraced"].append(f"an O_PATH or O_TMPFILE open of {p}")
                     continue
-                elif ok and "O_CREAT" in flags and "O_EXCL" in flags:
-                    got["created"].add(p)                 # a file the unit made: it reads only its own writes
-                elif ok:
-                    fresh[re.match(r"(\d+)", ret).group(1)] = True     # its first listing starts one
+                writes = any(w in flags for w in WRITE_FLAGS)
+                if writes and not ok:
+                    got["untraced"].append(f"a failed open of {p} for writing")
+                    continue
+                t = re.match(r"(\d+)<((?:\\x[0-9a-f]{2})*)>", ret) if ok else None
+                if ok and t is None:
+                    got["untraced"].append(f"an open of {p} whose file was not shown")
+                    continue
+                if ok:
+                    mine = OWN_PROC.match(_unhex(t.group(2)))
+                    if mine and mine.group(1) in ids and not writes:
+                        continue                          # the process's own memory map or status line (H1)
+                    got["resolved"].setdefault(p, set()).add(_unhex(t.group(2)))
+                if writes and "O_CREAT" in flags and "O_EXCL" in flags:
+                    make(p)                               # a file the unit made: it reads only its own writes
+                elif writes and p not in got["created"] and p not in DEVICES:
+                    got["writes"].setdefault(p, "create" if "O_CREAT" in flags else "open")
+                if ok and not ("O_WRONLY" in flags):
+                    fresh[t.group(1)] = True              # its first listing starts one
                     if "O_DIRECTORY" not in flags:
                         got["opens"][p] = got["opens"].get(p, 0) + 1
-                else:
+                elif not ok:
                     note("stats", p, "missing")       # a failed open: the path is not a readable file
             elif name in STAT_CALLS:
                 p = path()
@@ -605,13 +651,65 @@ def syscalls(calls, cwd, work):
                 elif fresh.get(fd, True):             # the first call of a listing (an fd not seen opened too)
                     fresh[fd] = False
                     got["listings"][d] = got["listings"].get(d, 0) + 1
-            elif name in WRITE_CALLS:
-                continue
+            elif name == "getcwd":
+                continue                                  # the unit's working directory, part of the unit
+            elif name in MAKE_CALLS or name in CHANGE_CALLS:
+                at = name in AT_CALLS_2
+                need = 2 if name in AT_CALLS_2 or name in ("rename", "link", "symlink", "symlinkat") else 1
+                if len(strs) < need:
+                    got["untraced"].append(f"a {name} of a descriptor")
+                    continue
+                made = [path(i, i if at else 0) for i in MAKE_CALLS.get(name, ())]
+                changed = [path(i, i if at else 0) for i in CHANGE_CALLS.get(name, ())]
+                if name in ("symlink", "symlinkat"):
+                    made = [path(1, 0)]                   # its first string is the link's text, not a path
+                if not ok:
+                    got["untraced"].append(f"a failed {name} call")
+                elif any(p == "" or (p is not None and p not in got["created"]) for p in changed):
+                    got["untraced"].append(f"a {name} of a name the unit did not make")
+                else:
+                    for p in made:
+                        if p == "":
+                            got["untraced"].append(f"a {name} with an empty path")
+                        elif p is not None:
+                            make(p)
+                    if name.startswith("rename"):
+                        q = path(1, 1 if at else 0)
+                        if q is not None:
+                            got["created"].add(q)         # the unit's own file under a name it now holds
             else:
                 got["untraced"].append(f"a {name} call")
     if execs > 1:
         got["untraced"].append("a process started by exec")
+    # nothing under /proc is a file of the file system, so a read there (but the process's own state
+    # above) makes the unit untraced, and so does a path that reaches it through a link (/dev/stdin,
+    # /dev/fd). An opened file must be the one the tool's process finds by the same path now: the kernel's
+    # name for it (-y) is the path resolved, so a magic link (/proc/self/root, /proc/self/cwd) or a
+    # descriptor's name (pipe:[…]) shows here too
+    def proc(q):
+        return q == "/proc" or q.startswith("/proc/")
+    for p, ts in got.pop("resolved").items():
+        if proc(p) and not p.startswith("/proc/sys/") or ts != {os.path.realpath(p)}:
+            got["untraced"].append(f"an open of {p}, which is not a file the tool can read back")
+    for field in ("stats", "access", "writes"):
+        for p in got[field]:
+            if proc(p) or proc(os.path.realpath(p)):
+                got["untraced"].append(f"a {field} of {p} under /proc")
+    for field in ("lstats", "links"):
+        for p in got[field]:
+            if proc(os.path.realpath(os.path.dirname(p))) and not (field == "links" and own_exe(p, ids)):
+                got["untraced"].append(f"a {field} of {p} under /proc")
+    for d in got["listings"]:
+        if proc(d) or proc(os.path.realpath(d)):
+            got["untraced"].append(f"a listing of {d} under /proc")
+    got["links"] = {p: v for p, v in got["links"].items() if not own_exe(p, ids)}
     return got
+
+
+def own_exe(p, ids):
+    """The process's own interpreter link, whose binary `startup` keeps by content."""
+    return p == "/proc/self/exe" or re.fullmatch(r"/proc/(\d+)/exe", p) is not None \
+        and re.fullmatch(r"/proc/(\d+)/exe", p).group(1) in ids
 
 
 # ---------------------------------------------------------------- the unit's process
@@ -809,8 +907,6 @@ def trace(events, calls, unit, started, start, work):
             continue
         if p.startswith(str(ROOT) + os.sep) and n <= module_reads.get(p, 0):
             continue
-        if p.startswith("/proc/self/") or p.startswith("/proc/") and p.split("/")[2].isdigit():
-            continue                     # the unit process's own state (its memory map): not outside it (H1)
         try:
             m = os.stat(p).st_mode
         except OSError:
@@ -822,6 +918,7 @@ def trace(events, calls, unit, started, start, work):
     dirs = {d for d, n in calls["listings"].items() if not own(d) and n > fills.get(d, 0)}
     links = {p: v for p, v in calls["links"].items() if not own(p)}
     acc = {p: v for p, v in calls["access"].items() if not own(p)}
+    writes = {p: v for p, v in calls["writes"].items() if not own(p)}
     if untraced:
         return None, f"it cannot be watched: {sorted(set(untraced))[:3]}"
     srcs = {f: pathlib.Path(f).read_text(errors="replace") for f in code}
@@ -833,7 +930,7 @@ def trace(events, calls, unit, started, start, work):
     out = {"rule": RULE, "unit": unit, "python": sys.version, "format": _FORMAT, "startup": start,
            "docs": docs, "pos": pos, "full": full,
            "code": {}, "files": {}, "read_dirs": {}, "dirs": {}, "stats": {}, "lstats": {}, "links": {},
-           "access": {}, "env": {}}
+           "access": {}, "writes": {}, "env": {}}
     for f, lines in sorted(code.items()):
         got = parsed(f, docs, pos, full)
         if got is None or got[0] == "syntax-error":
@@ -865,6 +962,8 @@ def trace(events, calls, unit, started, start, work):
             out[field][rel(p)] = vals[p]         # as the call returned it, when the unit made it
     for p in sorted(acc):
         out["access"][rel(p)] = acc[p]
+    for p in sorted(writes):
+        out["writes"][rel(p)] = writes[p]
     for k in sorted(env):
         out["env"][k] = env[k]
     # every file and listing the trace names must be as it was when the unit started (ctime cannot be set
