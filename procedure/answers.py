@@ -19,6 +19,8 @@ script refuses, in well under a second:
   python3 procedure/answers.py --base REV # against another commit
 
 Runs as the pre-commit hook (procedure/githooks/pre-commit). It reads the working tree, not the index.
+A moved file is followed: an anchor whose file name and quoted text reappear at a new path in the
+same row is a move, not a removal.
 Trial: removed if it refuses nothing real in its first 20 refusals (decision 2026-12-01
 "Answers to standing questions are protected").
 """
@@ -105,6 +107,11 @@ def resolve(anchor: str, theory: dict[str, str]) -> str | None:
     return None
 
 
+def moved_key(anchor: str) -> tuple[str, str]:
+    path, _, needle = anchor.partition("::")
+    return Path(path).name, needle
+
+
 def base_registry(rev: str) -> str | None:
     r = subprocess.run(["git", "-C", str(ROOT), "show", f"{rev}:{REGISTRY}"], capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else None
@@ -136,8 +143,12 @@ def check(base: str = "HEAD") -> list[str]:
                     errors.append(f"{qid} left the registry. Only Anthony withdraws a question: add it to "
                                   f"'Questions withdrawn' citing his message, or put it back.")
                 continue
-            gone = set(anchors(row[3:5])) - set(anchors(current[qid][3:5]))
+            now = set(anchors(current[qid][3:5]))
+            moved = {moved_key(a) for a in now}
+            gone = set(anchors(row[3:5])) - now
             for a in sorted(gone):
+                if moved_key(a) in moved:
+                    continue  # the same file name and text at a new path: a move, not a removal
                 ok = [r for r in removed if r[0] == qid and a in " ".join(r[1:2])
                       and len(r) > 3 and not vacant(r[3])]
                 if not ok:

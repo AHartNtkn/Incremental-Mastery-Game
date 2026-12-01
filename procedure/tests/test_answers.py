@@ -56,6 +56,12 @@ class Storehouse(unittest.TestCase):
         self.reg.write_text(reg.replace("| `game/economy.ts::export const capacity` | Answered", "| `game/economy.ts::export const reserve` | Answered"))
         self.assertEqual(answers.check(), [])
 
+    def test_a_moved_file_is_followed(self):
+        (self.root / "game/core").mkdir()
+        self.code.rename(self.root / "game/core/economy.ts")
+        self.reg.write_text(REG.format(removed="").replace("`game/economy.ts::", "`game/core/economy.ts::"))
+        self.assertEqual(answers.check(), [])
+
     def test_a_question_leaves_only_by_anthony(self):
         self.reg.write_text(REG.format(removed="").split("| Q-PACING")[0] + "## Questions withdrawn\n| Q-PACING | x | Claude |\n")
         self.assertTrue(any("left the registry" in e for e in answers.check()))
