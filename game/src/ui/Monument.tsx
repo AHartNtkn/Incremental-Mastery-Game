@@ -15,6 +15,40 @@ import type { Node } from "../content/schema";
 import { ItemRunner } from "./ItemRunner";
 import { coins } from "./CoinShop";
 import { countdown } from "./clock";
+import { scaled } from "../core/puzzles";
+
+/** The radial chart of a puzzle's scores (decision 2026-12-01 "Puzzle score shown as a radial chart"): one axis per
+ *  metric, the ideal at the rim and the worst counted at the centre, each kept solution a polygon. With fewer than
+ *  three metrics the axes are bars. The bonus is computed from the dominated region (core/puzzles.ts), not from
+ *  the drawn area. */
+export function ScoreChart({ puzzle, front }: { puzzle: Puzzle<any>; front: number[][] }) {
+  const n = puzzle.metrics.length, R = 46;
+  const at = (i: number, r: number) => {
+    const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+    return [R * r * Math.cos(a), R * r * Math.sin(a)];
+  };
+  const v = (s: number[], i: number) => scaled(s[i], puzzle.metrics[i].worst, puzzle.metrics[i].ideal);
+  if (n < 3) return (
+    <svg className="scorechart" viewBox={`0 0 120 ${14 * n + 4}`} role="img" aria-label="Your best scores">
+      {puzzle.metrics.map((m, i) => (
+        <g key={m.id} transform={`translate(0,${2 + 14 * i})`}>
+          <text x={0} y={9} className="axis">{m.name}</text>
+          <rect x={44} y={2} width={72} height={8} rx={3} className="bar-bg" />
+          <rect x={44} y={2} width={72 * Math.max(0, ...front.map((s) => v(s, i)))} height={8} rx={3} className="bar-fg" />
+        </g>
+      ))}
+    </svg>
+  );
+  return (
+    <svg className="scorechart" viewBox="-70 -60 140 120" role="img" aria-label="Your best scores">
+      {puzzle.metrics.map((m, i) => { const [x, y] = at(i, 1), [tx, ty] = at(i, 1.22); return (
+        <g key={m.id}><line x1={0} y1={0} x2={x} y2={y} className="axis-line" /><text x={tx} y={ty} textAnchor="middle" className="axis">{m.name}</text></g>
+      ); })}
+      <polygon points={puzzle.metrics.map((_, i) => at(i, 1).join(",")).join(" ")} className="rim" />
+      {front.map((s, k) => <polygon key={k} points={puzzle.metrics.map((_, i) => at(i, v(s, i)).join(",")).join(" ")} className="solution" />)}
+    </svg>
+  );
+}
 
 const percent = (x: number) => `${Math.round(100 * x)}%`;
 
@@ -46,6 +80,7 @@ export function MonumentPanel(props: {
     <div className="peek" role="status">
       <b>{puzzle.placeholder ? "A monument (placeholder puzzle)" : "A monument"}</b>
       <span>{text}</span>
+      {bought && best.length > 0 && <ScoreChart puzzle={puzzle} front={best} />}
       <div className="picks">
         {!bought && price !== undefined && <button className="buy" disabled={!canBuyMonument(g.coins, id, props.open)} onClick={props.onBuy}>{`Buy for ${coins(price)}`}</button>}
         {bought && <button className="buy" onClick={props.onPlay}>{best.length ? "Play again" : "Play the puzzle"}</button>}

@@ -1,0 +1,58 @@
+# 116. Stress test of the puzzle-creation procedure on grade 4
+
+**Status:** research (Claude, 2026-12-01); in progress. The procedure as agreed was run on grade 4 for the first time. It breaks in four places (§3). §4 derives the measures a candidate is judged on from Anthony's stated purposes; §5 says what is still open. Governs: how monument puzzles are generated, measured and chosen (note 76 §5, note 95). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+
+**The question.** Anthony, 2026-12-01 19:52 UTC: with grade 4's DAG done, build the monument puzzles, compute how many monuments the demo gets, and stress-test the procedure agreed for making them.
+
+## 1. The procedure as agreed
+
+Quoted from `understanding/anthony-chat-verbatim.md` (project files) and the notes.
+
+- **What a puzzle is.** "A little slot to put in a declarative dragging interface. And then the API for that declarative dragging interface is basically a puzzle that could be solved in a bunch of different ways… based on the solution, you get a number out… it's not a question with a definitive answer" (line 890; the Euclid example: "constructing a particular figure in a minimum number of moves"). Zachtronics is named for that open-endedness (Anthony, 2026-12-01 20:00). Several metrics, part of the puzzle's API: "the number of moves, or… the number of unique moves… speed versus cost versus footprint", and "you can fixate on one particular aspect… without undoing previous progress" (915). Hand-made per topic, far fewer than skills, "much more complicated than the actual skill problems themselves" (905). One per monument (1070). Note 76 Prop. 8: opens when the units its moves use are learned, is not study, has a bounded rate and a persistent best.
+- **How it pays.** Each puzzle a boost of the same nature, sized by how well it was solved (980); the boosts add, then multiply coin income (985; note 85 rule B). The score combines all the player's solutions: note 76 Prop. 8's hypervolume, which Anthony accepted on 2026-12-01 20:02 as the area of a radial chart of the metrics. Sizes by note 88 §4 (1035, 1040); monument prices by Rule M″ (1080).
+- **How puzzles are made.** After the full DAG and its interfaces: "make lots and lots, sometimes hundreds of different puzzles… play them… pick the ones which are best, as well as which ones are the most unique… the standards really are the collection of puzzles as a whole" (910). The count: a maximal feasible set including the earliest-opening candidate, the choice among maximal sets favouring spread openings (note 95 P1, P2). Note 76 §5 leaves how candidates are generated and judged to be worked out.
+
+## 2. What was run
+
+- **The course.** Grade 4's reference path by note 90 Rule R (`game/tools/reference_path.ts` `referencePath` on `content/grade4/dag.json`, no monuments; 221 s): 172 daily returns, 283 buildings, Q = 1. With ℓ_max = 12 (the town's building files) and no puzzles, the coin schedule gives d = 0.4536 days of reference income per level (9.5 s).
+- **Candidates.** Two generators, stored in `116-measurements/`. Each poses a *number workshop*: number cards on the table and a target; a move applies one skill to cards, which are used up, and puts its result down; done when the target is on the table. A target is the end of a random walk of 3 to 5 moves, so every candidate is solvable. Each candidate is solved exactly to its Pareto front up to 5 moves (breadth-first over states), its opening is the return after the last node introducing one of its skills is built on the path, and (second run) 400 random playouts measure how often random play reaches a best solution.
+  - `units_workshop.py`: the moves are grade 4's units, the registered productions of `content/grade4/procedure/productions.py` (their own `run` and `in_bounds`), the 23 whose run takes and gives whole numbers. Metrics: moves, distinct units used.
+  - `skills_workshop.py`: the moves are grade 4's whole-number skills (DAG nodes `add_multi`, `sub_multi`, `mul_1digit`, `mul_2by2`, `mul_tens_by_ones`, `div_exact`, `round`), each the operation its worked solutions compute. Metrics: moves, distinct skills, largest number written.
+
+| Run | Candidates | Solved in ≤ 2 moves | One best point (no trade-off) | Trade-off and ≥ 3 moves | …and the best rare in random play (< 20%) |
+|---|---|---|---|---|---|
+| units | 300 | 254 | 295 | 2 | — |
+| skills | 300 | 152 | 297 | — | 1 (opens at return 158) |
+
+## 3. Where the procedure breaks
+
+**B1. The kit cannot host an open-ended puzzle.** Grade 4's interfaces are compiled from stored worked solutions (note 56 §4): an item's state belongs to one bank problem (`CState.item`), and its offers are the steps of the methods still alive. 322 of the 389 compiled items have exactly one stored method; the most is 8. A slot built on them has at most as many solutions as stored methods, on a stored problem's numbers only. The skills' rules on arbitrary inputs exist only in the Python procedure (`productions.py`, 195 productions with `run` and `in_bounds`); nothing in the game can pose a skill on numbers a puzzle or the player chooses. So candidates can be generated and solved only on the procedure side today, and a playable puzzle needs the slot's moves to run the subject's rules in the game (the `run` of each production its moves use). This was hidden while the placeholders replayed gate items: they were one-route exercises, not puzzles.
+
+**B2. Unit-grain moves make puzzles smaller than the skill problems.** Grade 4's units are digit-level operations (`add.fact`, `pv.times10`, …). A workshop of units is solved in a handful of moves, while a gate item takes 17 to 27 commits (`add_multi` 21, `mul_2by2` 25, `factors` 26). That fails "much more complicated than the actual skill problems" (905). Moves at the grain of skills (DAG nodes, whose interfaces nest, `UNDERSTANDING.md` §4) are the reading that meets it, and they still open the monument by the units the moves use (a node's components), as Prop. 8 condition 1 requires.
+
+**B3. Random generation does not produce trade-offs.** In both runs 98 to 99% of candidates have a single best point: one solution is best on every metric at once. Then the second and third metrics add nothing, and "fixate on one aspect… without undoing previous progress" (915) never arises: there is one thing to find. "Reach a target" makes the metrics move together (fewer moves means fewer skills and smaller numbers). A trade-off has to be built into the puzzle's structure, as Zachtronics' cycles against cost come from parallel parts that cost to place. That is a property of the family and its metrics, which are authored (note 76 §4 item 5: the puzzle and its metrics are chosen inputs), not of the instance a generator draws.
+
+**B4. The count cannot yet be computed exactly.** Note 95 P2 tests maximality with the coin calculation on the real path. On grade 4 one evaluation with four monuments did not finish in 600 s (the nested least-sufficient searches of note 88 §4d run the reference about 10⁴ to 10⁵ times at 75 ms each). The coin-schedule builder is cutting that now (thread "Fix coin pacing for short lessons").
+
+## 4. What a candidate is judged on, from the stated purposes
+
+Each measure is computed from the candidate's exact Pareto front and its play tree; none needs player data (decision 2026-11-24 "Research asks are about procedure only").
+
+- **M1, open-ended (890): several solutions.** More than one distinct solution reaches the target.
+- **M2, the metrics trade off (915): a front of at least two points.** With one point the extra metrics never pay a separate effort, against 915's reason for having them.
+- **M3, a trick to find (915: the hint "tells them… there's some trick"): the best is rare in random play.** The share of random playouts that solve it on the front is small. This is the guess-rate test the items already meet (P §7.18 rule 9, gate G14), read for puzzles: a front that random play reaches does not ask for thought.
+- **M4, more involved than a skill problem (905): the shortest solution takes more commits than the gate items of the skills it uses.** With moves at skill grain that is about a few skill applications each performed in full.
+- **M5, the set (910): distinct thoughts.** Two puzzles whose best solutions use the same skills ask for the same thought; the set maximises the least pairwise distance between the skill sets of the puzzles' fronts, within note 95's feasible set, with openings spread (note 95 §2).
+
+M1 to M4 admit a candidate; M5 and note 95 choose the set. "Most interesting thought" beyond these is Anthony's judgement in play (910: "they play them"), and grade 4 is a subject he can play (CLAUDE.md rule 10 bars Book I only).
+
+## 5. The count, and what is open
+
+**The count.** Rule (b) (note 88 §4a) on the real path, first order at k = 1: a_p = (h − δ₋)/(I_p + h) is 0.083 for a puzzle opening at return 1, 0.084 at 40, 0.095 at 80, 0.130 at 120, 0.356 at 160 and 0.750 at 169. With at most one monument opening per return (Rule M″ buys each within one return), Σ a_p < 1 admits at most **12** monuments, all opening early, or **8** spread evenly over the course. Rule M″ and Rule B′ can only lower that. The exact maximal set waits on B4.
+
+**Open.**
+- *Families.* Which board, moves and metrics give built-in trade-offs (B3) is authored content; this note does not choose it. A family is admitted when instances drawn from it pass M1 to M4 at a useful rate, which the generators here measure.
+- *B1's fix.* The slot needs the subject's rules runnable in the game on chosen inputs. One version of each rule must stay live (CLAUDE.md, repo conventions), so the rules must not be retyped by hand in TypeScript; how the game gets them (generated from `productions.py`, or a table the procedure computes over each puzzle's reachable values) is the next engineering decision.
+- *Thresholds.* M3's cut and M4's margin have no source; G14's for items is the precedent.
+
+No ask is sent yet: the family is content (rule 9 keeps content out of asks), and M1 to M5 are derived here.

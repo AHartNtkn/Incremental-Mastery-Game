@@ -22,7 +22,7 @@ resolves conflicts between its earlier and later sections. What the research est
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **116**.
+Next free number: **117**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -149,6 +149,7 @@ Next free number: **116**.
 | [88](88-puzzle-budget-and-monument-sizes-resolution.md) | Claude's research | Applied in part (reviews 4–5, 7, 8, 10 and 12 passed; §§4–4d adopted 2026-11-27) | Rule B's budget and split, the level factor k, monument sizes D_j (note 85) |
 | [90](90-reference-path-member-resolution.md) | Claude's research | Rule (decision 2026-11-29, review 2 passed) | the reference path of note 88 §4 (ReferencePath in game/src/core/coin-schedule.ts): which planner run it is and how it is read |
 | [95](95-puzzle-set-objective-resolution.md) | Claude's research | Decided 2026-11-30 (Anthony approved) | What ranks a course's puzzle count: at least one, opening early (P1); above that a maximal set feasible under rule (b), Rule M″, Prop. 8 and "fewer than skills", which maximal set being a chosen content input (P2); applied once a DAG produced by P exists (P3). No ask. |
+| [116](116-puzzle-procedure-stress-test-resolution.md) | Claude's research | In progress | how monument puzzles are generated, measured and chosen (note 76 §5, note 95) |
 
 ## Workflow and coordination (history)
 
