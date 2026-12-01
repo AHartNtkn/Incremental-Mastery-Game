@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **123**.
+Next free number: **125**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -113,6 +113,8 @@ Next free number: **123**.
 | [122](archive/122-coin-prices-in-what-has-been-bought-ask.md) | Open ask | Open | design Part D item 3 and Part C item 5: coin prices as a function of upgrades bought |
 | [121 answer](archive/121-ripening-and-exponential-prices-answer.md) | Answer | In progress | see the ask |
 | [122 answer](archive/122-coin-prices-in-what-has-been-bought-answer.md) | Answer | In progress | see the ask |
+| [123](123-topic-price-multiplier-ask.md) | Open ask | Open | design Part D item 2: the topic price multiplier q |
+| [124](124-coin-prices-by-purchases-ask.md) | Open ask | Open | design Part D item 3: coin prices in what has been bought |
 
 ## Coordinating the work
 

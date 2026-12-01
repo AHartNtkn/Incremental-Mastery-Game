@@ -42,7 +42,7 @@ how much of the game it fixes) times how tractable it is.
 | 11 | How the AI work is coordinated | the workflow rules in force (decisions, CLAUDE.md, `workflow-correction.md`) | program open: note 92 |
 | 14 | Coin guarantees at every pace | the reference is the member who follows the plan at the game's budget; faster members are outside note 88's guarantees (note 90 §1 as amended) | to build |
 | 15 | ε of the puzzle bonus | 0 < ε ≤ g_best, chosen per puzzle | ask written: [note 119](theory/119-puzzle-bonus-epsilon.md) |
-| 16 | Coin prices in what has been bought | Rule S (β = 0) | asked: note 122 |
+| 16 | Coin prices in what has been bought | Rule S (β = 0) | asked: note 124 (122 answered) |
 | 16 | κ for exponential topic prices on the study clock | flat price, one lesson's minutes × rate (against design A4) | asked: note 118 §4 |
 
 ## 1. Planning with an unknown daily budget
