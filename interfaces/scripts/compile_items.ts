@@ -30,7 +30,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { chartOf, compileItem, placeIn, REFUSED_PER_SITE, together, type CState, type TemplateKit } from "../src/engine/compile";
+import { chartOf, compileItem, placeIn, WRONG_SUBMISSIONS, together, type CState, type TemplateKit } from "../src/engine/compile";
 import { contextCounts, MAX_GUESS } from "../src/engine/presentation";
 import { scriptOf } from "../src/engine/annotate";
 import type { Catalog } from "../src/engine/session";
@@ -101,9 +101,8 @@ const sorts = new Map<string, Sorted>();
 const sortAll = (vals: Iterable<string>) => {
   const need = [...new Set(vals)].filter((v) => !sorts.has(v));
   if (!need.length) return;
-  const got = PY("import json,sys; sys.path.insert(0, sys.argv[1]); import construct as C; P = C.signature(sys.argv[2]); S = P.SORTS; R = getattr(P, 'REFINE', None) or {}\n" +
-    "def one(v):\n  return [[k, R[k](v) if k in R else None] for k, f in S.items() if f(v)]\n" +
-    "print(json.dumps([one(json.loads(v)) for v in json.load(sys.stdin)]))", need) as Sorted[];
+  const got = PY("import json,sys; sys.path.insert(0, sys.argv[1]); import construct as C; P = C.signature(sys.argv[2])\n" +
+    "print(json.dumps([C.sorts_of(P, json.loads(v)) for v in json.load(sys.stdin)]))", need) as Sorted[];
   need.forEach((v, i) => sorts.set(v, got[i]));
 };
 // every value a problem's carriers can hold before any act: its givens, their parts and characters (a
@@ -300,14 +299,14 @@ for (const q of bank) {
     // is its own methods' length; the item posed at a seed runs that one)
     ...(instanceMax !== undefined ? { budget_max: Math.max(c.item.budget, instanceMax) } : {}),
     goal_leaves: c.item.goalLeaves,
-    // what the session enforces (interfaces/src/engine/session.ts): the cap on kept commits, read at
-    // submission in every mode (kept_at_commit lists none); Done is offered again only after an act
-    // (done_after_act, theory/110 rule 6); undo is unbounded, so none is published; in a lesson or guided
-    // walk the third refusal at one commit site ends the item (theory/68 §5), so at most 2s + 1 commits are
-    // refused, s every commit site the item can offer over all its methods (c.sites)
-    cap: { kept: c.item.budget, kept_at_commit: Object.fromEntries(Object.entries(KEPT_AT_COMMIT).filter(([, v]) => v)), done_after_act: true, refused_per_site: REFUSED_PER_SITE, refused_in_lesson: REFUSED_PER_SITE * c.sites + 1 },
-    // the text a refused commit shows: in a lesson only (a test keeps the commit and shows nothing)
-    feedback: { lesson: "not the step's result", test: null },
+    // what the session enforces (interfaces/src/engine/session.ts; decision 2026-12-01 "Items are
+    // playgrounds, not replays of one stored method"): no move is refused and nothing caps the kept moves
+    // (kept is the intended solution's length; kept_at_commit lists no mode); Done is offered again only
+    // after an act (done_after_act, theory/110 rule 6); undo is unbounded, so none is published; a lesson
+    // item ends at its WRONG_SUBMISSIONS-th wrong end state
+    cap: { kept: c.item.budget, kept_at_commit: Object.fromEntries(Object.entries(KEPT_AT_COMMIT).filter(([, v]) => v)), done_after_act: true, wrong_submissions: WRONG_SUBMISSIONS },
+    // no mode shows a line after a move: the end state is judged at Done
+    feedback: { lesson: null, test: null },
     methods: c.methods.map((m) => ({
       method: m.method,
       steps: m.steps.map((s) => {

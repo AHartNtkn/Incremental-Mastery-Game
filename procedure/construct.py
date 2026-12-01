@@ -317,6 +317,41 @@ def fits(P, rule, vals):
     return any(go(0, [parse_token(t) for t in sig]) for sig in p.get("ports") or [])
 
 
+def sorts_of(P, v):
+    """The sorts a value is in, each with its refinement (productions.py SORTS and REFINE): what a port
+    token is matched against (note 69 §4 rule 1). Empty when it is in none."""
+    S, R = getattr(P, "SORTS", {}), getattr(P, "REFINE", None) or {}
+    return [[k, R[k](v) if k in R else None] for k, f in S.items() if f(v)]
+
+
+def judge(P, rule, vals, result):
+    """One act of `rule` on its actual inputs `vals` with the result `result`, judged as the step check
+    judges a trace step (check.py, §7.16 rules 2 and 12): "right" when the production gives the result
+    (its `run`, or its `check` for a decision whose option set is open), "wrong" when it does not, "out"
+    when the inputs are outside its arity, ports or bounds (an act there carries no evidence, note 79
+    §2.2), None for an unregistered rule. The game runs this same function on every act a player makes
+    (decision 2026-12-01 "Items are playgrounds, not replays of one stored method", rule 2)."""
+    prod = P.PRODUCTIONS.get(rule)
+    if prod is None:
+        return None
+    ar = prod.get("arity")
+    if ar is not None and ar != len(vals):
+        return "out"
+    if "ports" in prod and getattr(P, "SORTS", None) is not None and not fits(P, rule, vals):
+        return "out"
+    try:
+        if "in_bounds" in prod and not prod["in_bounds"](vals):
+            return "out"
+        if "run" in prod:
+            return "right" if prod["run"](vals) == result else "wrong"
+        if "check" in prod:
+            return "right" if prod["check"](vals, result) else "wrong"
+    except (TypeError, ValueError, IndexError, KeyError, ZeroDivisionError, AttributeError):
+        # a production applied to values of the wrong shape (a player's own pick) is outside its ports
+        return "out"
+    return None
+
+
 # ---------------------------------------------------------------- Σ_D and the split (§7.3 step 3)
 
 def step_types(steps, P):

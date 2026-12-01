@@ -7,7 +7,8 @@ import { flattenings, g10Conformance, matchRoute } from "./conformance";
 import { enumerateRoutes } from "./enumerate";
 import { g11Presentation } from "./gates";
 import { contextCounts, g12Carriers } from "./presentation";
-import { Session } from "./session";
+import { Session, WRONG_SUBMISSIONS } from "./session";
+import type { Rules } from "./rules";
 import type { Ports, Reading, Sorted } from "./bindings";
 import type { BankProblem, Translation } from "./types";
 
@@ -178,38 +179,25 @@ describe("compiled items (note 56 §4)", () => {
     expect(sp.accepts(s0, { kind: "add.tens", args: [sp.offers(s0)[0].args[0], JSON.stringify(55)] })).toBe(true);
   });
 
-  it("ends a lesson item at the declared bound on refused commits (theory/68), and not before", () => {
-    const c = compileItem(problem, tr, kit, { ...opts, refusedCap: 2 });
-    const ses = new Session(c.catalog, c.item, "lesson", () => 0);
-    const wrong = () => ses.offers().find((m) => !c.catalog.spec(m.kind).verdict(ses.state, m).ok)!;
-    expect(ses.commit(wrong()).accepted).toBe(false);
+  it("keeps every move in a lesson and ends the item only at the third wrong end state (decision 2026-12-01 \"Items are playgrounds\", rule 6)", () => {
+    const ses = new Session(catalog, item, "lesson", () => 0);
+    const wrong = () => ses.offers().find((m) => !catalog.spec(m.kind).verdict(ses.state, m).ok)!;
+    for (let i = 0; i < 5; i++) expect(ses.commit(wrong()).accepted).toBe(true); // no move is refused
+    expect(ses.refused).toBe(0);
+    expect(ses.submit().ok).toBe(false);
+    ses.commit(wrong()); expect(ses.submit().ok).toBe(false);
     expect(ses.submitted).toBeUndefined();
-    ses.commit(wrong());
+    ses.commit(wrong()); expect(ses.submit().ok).toBe(false); // the third wrong submission
     expect(ses.submitted?.ok).toBe(false);
-    expect(ses.commit(ses.offers()[0]).accepted).toBe(false);
+    expect(ses.wrongSubmissions).toBe(WRONG_SUBMISSIONS);
   });
 
-  it("allows three tries at each commit site and ends the item at the third refusal there (theory/68 §5)", () => {
-    const ses = new Session(catalog, item, "lesson", () => 0);
-    const wrongAt = (sig?: string) => ses.offers().find((m) => (!sig || m.args[0] === sig) && !catalog.spec(m.kind).verdict(ses.state, m).ok)!;
-    const first = wrongAt(), site = String(first.args[0]);
-    const other = ses.offers().find((m) => m.args[0] !== site && !catalog.spec(m.kind).verdict(ses.state, m).ok)!;
-    ses.commit(first); ses.commit(wrongAt(site));
-    ses.commit(other); ses.commit(wrongAt(String(other.args[0]))); // two at each of two sites: still open
-    expect(ses.submitted).toBeUndefined();
-    expect(ses.refused).toBe(4);
-    ses.commit(wrongAt(site)); // the third refusal at one site
-    expect(ses.submitted?.ok).toBe(false);
-    // a test refuses nothing, so nothing ends it early
+  it("passes on the end state: a wrong move kept off the answer's derivation, or many extra moves, do not fail it", () => {
     const t = new Session(catalog, item, "test", () => 0);
-    for (let i = 0; i < 4; i++) t.commit(t.offers().find((m) => m.args[0] === site && !catalog.spec(m.kind).verdict(t.state, m).ok) ?? t.offers()[0]);
-    expect(t.submitted).toBeUndefined();
-    // the bound holds for every item a lesson or guide runs: one that cannot name its commit sites is
-    // refused at the start (session review 1, S1); a test needs no site
-    const { site: _, ...siteless } = item;
-    expect(() => new Session(catalog, siteless, "lesson", () => 0)).toThrow(/commit site/);
-    expect(() => new Session(catalog, siteless, "guide", () => 0)).toThrow(/commit site/);
-    expect(() => new Session(catalog, siteless, "test", () => 0)).not.toThrow();
+    t.commit(t.offers().find((m) => m.kind === "add.tens" && m.args[1] === JSON.stringify(13))!); // a dead end, kept
+    for (const st of item.script) t.commit(st.move);
+    expect(t.kept).toBeGreaterThan(item.budget);
+    expect(t.submit().ok).toBe(true);
   });
 
   it("logs each act's inputs and mark; after a wrong commit in a test, acts are graded on their actual inputs (theory/79 §2.2)", () => {
@@ -235,14 +223,14 @@ describe("compiled items (note 56 §4)", () => {
     expect(g.canUndo()).toBe(true);
     expect(g.undo()).toBe(true);
     expect(g.offers().length).toBeGreaterThan(0);
-    // a test: undo is free and the cap on kept commits is read at submission (the status quo, 4e)
+    // a test: undo is free and no cap on kept commits is read anywhere ("Items are playgrounds", rule 3)
     const short = { ...item, budget: 1 };
     const t = new Session(catalog, short, "test", () => 0);
     t.commit(t.offers()[0]);
     expect(t.offers().length).toBeGreaterThan(0);
     expect(t.canUndo()).toBe(true);
     t.commit(t.offers()[0]);
-    expect(t.submit()).toMatchObject({ ok: false, error: expect.stringMatching(/cap is 1/) });
+    expect(t.submit()).toMatchObject({ ok: false, error: expect.not.stringMatching(/cap/) });
     // a lesson's failed Done is offered again only after an act (rule 6)
     const l = new Session(catalog, item, "lesson", () => 0);
     expect(l.doneOffered()).toBe(true);
@@ -385,25 +373,66 @@ describe("compiled items (note 56 §4)", () => {
       t.commit({ kind: "add.decide_carry", args: [at([`product:${c.methods[0].steps[0].sig}`]), '"carry"'] });
       const carry = c.item.display!(t.state).find((x) => x.value === "carry")!.id;
       expect(c.catalog.spec("add.ones").accepts(t.state, { kind: "add.ones", args: [at(["given:a#1", carry]), "12"] })).toBe(false);
-      // rule 2: the swapped act equals no enabled step, so it is wrong though 5 + 7 is 12; rule 3: it sets its product
+      // without the subject's rules, an act that is no stored step cannot be judged right; it is kept and sets its product
       const w = new Session(c.catalog, c.item, "test", () => 0);
       const r = w.commit({ kind: "add.ones", args: [swapped, "12"] });
       expect(r.verdict.ok).toBe(false);
       expect(r.accepted).toBe(true);
-      expect(c.item.display!(w.state).some((x) => x.id === "wrong:0" && x.value === 12)).toBe(true);
-      // the wrong product can be bound by a later act, and that act is wrong too
-      expect(c.catalog.spec("add.decide_carry").accepts(w.state, { kind: "add.decide_carry", args: [at(["wrong:0"]), '"carry"'] })).toBe(true);
-      expect(c.catalog.spec("add.decide_carry").verdict(w.state, { kind: "add.decide_carry", args: [at(["wrong:0"]), '"carry"'] }).ok).toBe(false);
-      // the site is the type and the binding
-      expect(c.item.site!(s0, { kind: "add.ones", args: [swapped, "12"] })).toBe(`add.ones|${swapped}`);
+      expect(c.item.display!(w.state).some((x) => x.id === "act:0" && x.value === 12)).toBe(true);
+      // the product can be bound by a later act
+      expect(c.catalog.spec("add.decide_carry").accepts(w.state, { kind: "add.decide_carry", args: [at(["act:0"]), '"carry"'] })).toBe(true);
+      expect(s0.acts).toEqual([]);
     });
 
-    it("refuses a wrong binding in a lesson, counts it at its site, and keeps nothing", () => {
+    // the subject's rules, as rules.ts runs productions.py: here, addition and the carry decision
+    const rules: Rules = {
+      judge: (rule, ins, res) => {
+        const n = ins as number[];
+        if (rule === "add.ones" || rule === "add.tens" || rule === "add.whole") return n.length === 2 && n.every((x) => typeof x === "number") ? (n[0] + n[1] === res ? "right" : "wrong") : "out";
+        if (rule === "add.decide_carry") return typeof n[0] === "number" ? ((n[0] >= 10 ? "carry" : "no carry") === res ? "right" : "wrong") : "out";
+        if (rule === "add.tens_carry") return n[0] + n[1] + (ins[2] === "carry" ? 1 : 0) === res ? "right" : "wrong";
+        if (rule === "write.two") return n[0] * 10 + (n[1] % 10) === res ? "right" : "wrong";
+        return undefined;
+      },
+      sorts: (v) => sortOf(JSON.stringify(v)),
+    };
+    const ruled = compileItem(problem, trF3, kit, { ...optsF3, rules });
+
+    it("judges an act no trace stores by the rules on its actual inputs: the swapped ones are right (rule 2)", () => {
+      const w = new Session(ruled.catalog, ruled.item, "test", () => 0);
+      expect(w.commit({ kind: "add.ones", args: [swapped, "12"] }).verdict.ok).toBe(true);
+      expect(w.state.acts[0]).toMatchObject({ ok: true });
+      expect(w.log[0]).toMatchObject({ right: true, unscored: false, inputs: [5, 7] });
+      expect(w.commit({ kind: "add.ones", args: [swapped, "13"] }).verdict.ok).toBe(false);
+    });
+
+    it("passes an unstored route that ends in a valid derivation of the answer, and fails one whose answer rests on a wrong act", () => {
+      // tens first, with the ones taken in the other order: no stored trace has that binding
+      const ok = new Session(ruled.catalog, ruled.item, "test", () => 0);
+      ok.commit({ kind: "add.tens", args: [at(["given:a#0", "given:b#0"]), "6"] }); // 2 + 4 tens, as a count of tens
+      ok.commit({ kind: "add.ones", args: [swapped, "12"] });
+      const ones = ok.item.display!(ok.state).find((x) => x.id === "act:1")!.id;
+      ok.commit({ kind: "add.decide_carry", args: [at([ones]), '"carry"'] });
+      const chip = ok.item.display!(ok.state).find((x) => x.id === "act:2")!.id;
+      ok.commit({ kind: "add.tens_carry", args: [at(["given:a#0", "given:b#0", chip]), "7"] });
+      const tens = ok.item.display!(ok.state).find((x) => x.id === "act:3")!.id;
+      ok.commit({ kind: "write.two", args: [at([tens, ones]), "72"] });
+      expect(ok.submit()).toMatchObject({ ok: true });
+      // the same answer written from a wrong count of the ones fails, and names the unit that made it
+      const bad = new Session(ruled.catalog, ruled.item, "test", () => 0);
+      bad.commit({ kind: "add.ones", args: [swapped, "11"] });
+      bad.commit({ kind: "add.decide_carry", args: [at(["act:0"]), '"carry"'] });
+      bad.commit({ kind: "add.tens_carry", args: [at(["given:a#0", "given:b#0", "act:1"]), "7"] });
+      bad.commit({ kind: "write.two", args: [at(["act:2", "act:0"]), "72"] });
+      expect(bad.submit().ok).toBe(false);
+      expect(ruled.item.judge!(bad.state)).toMatchObject({ ok: false, faulty: expect.arrayContaining(["add.ones", "write.two"]) });
+    });
+
+    it("keeps a wrong binding in a lesson: nothing is refused", () => {
       const l = new Session(c.catalog, c.item, "lesson", () => 0);
-      const r = l.commit({ kind: "add.ones", args: [swapped, "12"] });
-      expect(r.accepted).toBe(false);
-      expect(l.refusedAt.get(`add.ones|${swapped}`)).toBe(1);
-      expect(l.state.wrong).toEqual([]);
+      const r = l.commit({ kind: "add.ones", args: [swapped, "13"] });
+      expect(r.accepted).toBe(true);
+      expect(l.state.acts).toHaveLength(1);
     });
 
     it("counts the binding alternatives in m (rule 4): legal groups times responses", () => {

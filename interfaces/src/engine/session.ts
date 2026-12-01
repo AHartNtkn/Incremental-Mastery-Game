@@ -1,9 +1,12 @@
-// A session runs one item in one mode. The mode changes only what happens
-// after a commit (decision 2026-11-24 "Interfaces never perform a step that
-// is a skill", Consequences: "differing only in feedback after a move";
-// theory/110 2.5): lessons refuse a wrong commit with the
-// reason, tests keep it, guides accept only the directed move. What is
-// offered and what a move computes never depend on the mode (G2). A puzzle
+// A session runs one item in one mode. An item is a playground (decision
+// 2026-12-01 "Items are playgrounds, not replays of one stored method";
+// docs/vision/interfaces-in-anthonys-words.md): every move is kept in every
+// mode, right or wrong, and undo is free. The attempt is judged by its end
+// state at Done. The modes differ only in that: a lesson may submit again
+// after a wrong end state, up to WRONG_SUBMISSIONS (a try is a submission,
+// never a move); a test has one submission; a guide directs the intended
+// solution's moves and advances only on the directed one. What is offered
+// and what a move computes never depend on the mode (G2). A puzzle
 // (puzzle.ts) runs in play mode: every offered move is kept and nothing is
 // graded, since puzzle play is not study (note 76 Prop. 8 condition 2).
 
@@ -59,16 +62,16 @@ export class Catalog<S> {
 
 export type CommitResult = { accepted: boolean; verdict: Verdict; explanation?: string };
 
-/** Refusals allowed at one commit site of a lesson or guided session before the next ends the item:
- *  three tries per site (theory/68 §5). The item then fails and the lesson is rescheduled for a later
+/** Wrong end states a lesson item may submit; the last ends it, failed, and the lesson waits for a later
  *  day, as note 42 Q3 ("a fail stops the lesson and reschedules it") and Math Academy do, rather than
- *  letting the player retry without end (decision 2026-12-01 "A lesson ends after three tries at a
- *  step and waits for a later day"). The session holds it, so it binds every item it runs. */
-export const REFUSED_PER_SITE = 2;
+ *  letting the player retry without end (decision 2026-12-01 "A lesson ends after three tries at a step
+ *  and waits for a later day", Anthony: "a bad idea to give a player infinite retries"). A try is a
+ *  submitted end state, since no move is refused ("Items are playgrounds", rule 6). */
+export const WRONG_SUBMISSIONS = 3;
 
-/** Where the budget is enforced at commit: nowhere. The cap on kept commits is read at submission, where
- *  in a scored item it is the scoring rule that a wasted commit fails the item. Undo is free in every
- *  mode (Anthony, 2026-11-24: moves undone are recorded as evidence, not refused). */
+/** Where the budget is enforced: nowhere, at commit or at submission. A longer route costs only time
+ *  (decision 2026-12-01 "Items are playgrounds, not replays of one stored method", rule 3); the budget is the
+ *  intended solution's length, read by pricing. Undo is free in every mode. */
 export const KEPT_AT_COMMIT: Record<Mode, boolean> = { lesson: false, guide: false, test: false, play: false };
 
 export class Session<S> {
@@ -76,18 +79,15 @@ export class Session<S> {
   readonly log: LogEntry[] = [];
   readonly frames: Frame[] = [];
   private history: S[] = [];
-  /** Whether a wrong commit is kept in the current state (test mode), parallel to history. */
-  private afterWrong = false;
-  private afterWrongHistory: boolean[] = [];
   private frameStack: number[] = [0];
   private lastOnset: number;
   readonly guide?: Guide;
   /** Set once a test is submitted: a test has exactly one submission (theory/110 3e). */
   submitted?: Verdict;
-  /** Commits refused so far (lesson and guide modes). */
+  /** Moves the guide did not direct, so did not take (guide mode only). */
   refused = 0;
-  /** Refusals so far at each commit site (theory/68 §5). */
-  refusedAt = new Map<string, number>();
+  /** Wrong end states submitted so far (lesson mode). */
+  wrongSubmissions = 0;
   /** Commits accepted so far, kept or later undone: what the budget counts (theory/110 rule 3). */
   accepted = 0;
   /** Undos made so far. */
@@ -114,11 +114,8 @@ export class Session<S> {
     // the item posed on the seed's stored instance, where its family has them (Item.at)
     this.item = seed && item.at ? item.at(seed) : item;
     item = this.item;
-    // every lesson and guided session is bounded at each commit site (theory/68 §5; note 44 item 4):
-    // an item that cannot name the site a move tries cannot be run there
     // an item's budget is finite (theory/110 rule 4; note 44 item 4)
     if (mode !== "play" && (!Number.isInteger(item.budget) || item.budget < 1)) throw new Error(`${item.id}: the item's budget is ${item.budget}; it must be a whole number of commits (theory/110 rule 4)`);
-    if ((mode === "lesson" || mode === "guide") && !item.site) throw new Error(`${item.id}: a ${mode} needs the item's commit site for each move (theory/68 §5)`);
     this.state = item.givens(seed);
     if (resume && mode !== "guide") throw new Error(`${item.id}: only a guide resumes from a restored state (note 25 C5)`);
     for (const m of resume?.restore ?? []) this.state = catalog.spec(m.kind).apply(this.state, m).state;
@@ -205,22 +202,16 @@ export class Session<S> {
         accepted = false;
         explanation = g.message;
       }
-    } else if (this.mode === "lesson" && !verdict.ok) {
-      accepted = false;
-      explanation = this.catalog.modules.get(spec.unit)?.explain?.(this.state, m, verdict) ?? verdict.error;
     }
-    // the act's mark for its unit (theory/79 §2.2): the verdict, until a wrong commit is kept in a
-    // test; from then on, graded on the act's actual inputs, and unscored outside its bounds
+    // the act's mark for its unit (theory/79 §2.2): graded on its actual inputs, and unscored outside its
+    // production's bounds; where the item cannot grade it, its verdict
     const graded = this.mode === "play" ? undefined : this.item.gradeAct?.(this.state, m);
-    const right = this.mode === "play" ? undefined : this.afterWrong ? graded?.right : verdict.ok;
-    if (this.afterWrong && !graded) throw new Error(`${this.item.id}: a wrong commit is kept, and the item cannot grade ${m.kind} on its actual inputs (theory/79 §2.2)`);
-    const unscored = this.afterWrong ? graded!.unscored : false;
-    const ungraded = this.afterWrong && graded!.ungraded ? true : undefined;
+    const right = this.mode === "play" ? undefined : graded ? graded.right : verdict.ok;
+    const unscored = graded?.unscored ?? false;
+    const ungraded = graded?.ungraded ? true : undefined;
     let effects: LogEntry["effects"] = [];
     if (accepted) {
       const r = spec.apply(this.state, m);
-      this.afterWrongHistory.push(this.afterWrong);
-      if (!verdict.ok && this.mode !== "play") this.afterWrong = true;
       this.history.push(this.state);
       this.state = r.state;
       this.keptMoves.push(m);
@@ -235,22 +226,7 @@ export class Session<S> {
       inputs: graded?.inputs, right, unscored, ...(ungraded ? { ungraded } : {}),
     });
     if (accepted) this.lastOnset = now;
-    else {
-      // a try at a commit site: the guided walk's directed step, else the item's site for the move
-      const site = guideRec ? `guide:${guideRec.step}` : this.item.site!(this.state, m);
-      const atSite = (this.refusedAt.get(site) ?? 0) + 1;
-      this.refusedAt.set(site, atSite);
-      const overSite = atSite > REFUSED_PER_SITE;
-      const overItem = ++this.refused >= (this.item.refusedCap ?? Infinity);
-      if (overSite || overItem) {
-        // the bound on refusals is reached: the item ends, failed (theory/68 §5; note 42 Q3)
-        this.submitted = { ok: false, error: overSite ? `${atSite} refused tries at one commit site; ${REFUSED_PER_SITE} are allowed` : `${this.refused} refused commits; the bound is ${this.item.refusedCap}` };
-        this.log.push({
-          seq: this.log.length, move: { kind: "end", args: [] }, unit: "glue", step: "end", frame: this.frame, accepted: true,
-          verdict: this.submitted, effects: [], onset: this.lastOnset, release: now, offered: 0,
-        });
-      }
-    }
+    else this.refused++;
     return { accepted, verdict, explanation };
   }
 
@@ -262,7 +238,6 @@ export class Session<S> {
     this.undos++;
     this.actSinceFail = true;
     this.state = prev;
-    this.afterWrong = this.afterWrongHistory.pop() ?? false;
     if (this.guide) this.guide.back(this.clock());
     this.log.push({
       seq: this.log.length, move: { kind: "undo", args: [] }, unit: "glue", step: "undo", frame: this.frame, accepted: true,
@@ -293,10 +268,13 @@ export class Session<S> {
     if (this.submitted) return this.submitted;
     // Done where it is not offered does nothing and logs nothing (theory/110 rules 1 and 6)
     if (!this.doneOffered()) return { ok: false, error: this.guide ? "The walk is not done yet." : "Make a move before trying Done again." };
-    // where the budget is not enforced at commit, the cap on kept commits is checked here (theory/110 4e)
-    const v: Verdict = this.mode !== "play" && !KEPT_AT_COMMIT[this.mode] && this.kept > this.item.budget ? { ok: false, error: `uses ${this.kept} moves; the cap is ${this.item.budget}` } : this.item.grade(this.state);
-    // a test has one submission; a passing submission ends the item in every mode (theory/110 rule 6)
-    if (this.mode === "test" || v.ok) this.submitted = v;
+    // the end state decides, however many moves it took: a longer route costs only time ("Items are
+    // playgrounds", rules 3 and 4)
+    const v: Verdict = this.item.grade(this.state);
+    // a test has one submission; a passing submission ends the item in every mode (theory/110 rule 6); a
+    // lesson ends, failed, at its WRONG_SUBMISSIONS-th wrong end state
+    if (this.mode === "lesson" && !v.ok) this.wrongSubmissions++;
+    if (this.mode === "test" || v.ok || this.wrongSubmissions >= WRONG_SUBMISSIONS) this.submitted = v;
     else this.actSinceFail = false;
     this.log.push({
       seq: this.log.length, move: { kind: "submit", args: [] }, unit: "glue", step: "submit", frame: this.frame, accepted: true,

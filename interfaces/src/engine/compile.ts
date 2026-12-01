@@ -29,6 +29,7 @@
 import { bindingKey, bindingOf, countFree, countOrdered, countSet, freeReading, legalOrdered, legalSet, mixedSigs, type Ports, type Reading, type Sorted } from "./bindings";
 import { resultKey } from "./conformance";
 import { Catalog } from "./session";
+import type { Rules } from "./rules";
 import { givenRows } from "./types";
 import type { BankProblem, Carrier, ChartLayout, Item, Move, MoveSpec, Role, ScriptStep, SkillModule, TraceStep, Translation } from "./types";
 
@@ -104,10 +105,13 @@ export type CState = {
   done: Record<string, string>;
   /** Methods still consistent with the accepted commits. */
   alive: string[];
-  /** Wrong acts kept in a test, in order (theory/69 §4 rule 3): each sets the product it expresses, the
-   *  carrier `wrong:<k>`. `bind` is the act's binding key (a `ports` pick) or the step key its drop
-   *  target names (a `one` pick); `inputs` the carriers it was made on. */
-  wrong: { rule: string; bind: string; inputs: string[]; response: string }[];
+  /** The acts that are not a stored step, in order (theory/69 §4 rule 3; decision 2026-12-01 "Items are
+   *  playgrounds, not replays of one stored method"): every act is kept, in every mode, and sets the
+   *  product it expresses, the carrier `act:<k>`. `ok` is whether the act is right on its actual inputs
+   *  (its production run in the game, `Rules.judge`): an act of a method no trace stores can be right.
+   *  `bind` is the act's binding key (a `ports` pick) or the step key its drop target names (a `one`
+   *  pick); `inputs` the carriers it was made on. */
+  acts: { rule: string; bind: string; inputs: string[]; response: string; ok: boolean }[];
 };
 
 const canon = (v: unknown) => JSON.stringify(v);
@@ -177,8 +181,6 @@ export type CompileOptions = {
   /** For a chart family: whether a trace step writes a number into the chart, on its next given row
    *  (the subject's chart module's definition, the one its given_rows counts; theory/79 §2.2). */
   writtenIn?: (at: StepAt) => boolean;
-  /** A bound on all refused commits of the item; absent: only the per-site bound applies. */
-  refusedCap?: number;
   /** Each step type's port declaration (productions.py `ports` through construct.port_table, note 69 §5),
    *  needed by every type whose template's pick binds `ports` (note 69 §4 rule 1). */
   ports?: Record<string, Ports>;
@@ -192,9 +194,12 @@ export type CompileOptions = {
    *  bounds.json): the canonical result where the inputs are within the production's bounds, "out" where
    *  the table says they are outside, undefined where it does not tabulate them. */
   table?: (rule: string, inputs: unknown[]) => string | "out" | undefined;
+  /** The subject's rules, run on any inputs (rules.ts): every act off a stored step is judged by them, and a
+   *  value the compiler was given no sort for is sorted by them. Without them such an act is ungraded. */
+  rules?: Rules;
 };
 
-export { REFUSED_PER_SITE } from "./session";
+export { WRONG_SUBMISSIONS } from "./session";
 
 /** Component k of a value, read as the procedure reads an input `…#k` (procedure/check.py, the trace
  *  checker every stored trace passes): an element of a list, or a fact of a construction's result (an
@@ -452,8 +457,8 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     const g = /^given:([^#]+)$/.exec(id);
     if (g) return g[1] in problem.givens ? canon(problem.givens[g[1]]) : undefined;
     if (components.has(id)) return canon(components.get(id));
-    const w = /^wrong:(\d+)$/.exec(id);
-    if (w) { const x = s.wrong[Number(w[1])]; return x ? wrongProduct(x) : undefined; }
+    const w = /^act:(\d+)$/.exec(id);
+    if (w) { const x = s.acts[Number(w[1])]; return x ? actProduct(x) : undefined; }
     const p = /^product:(.+?)(?:#(\d+))?$/.exec(id);
     if (!p) return undefined;
     // a product id may itself end in "#k" only through its part; the sig never does
@@ -464,7 +469,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     const part = componentOf(JSON.parse(s.done[sig]), Number(k));
     return part === undefined ? undefined : canon(part);
   };
-  const sortOf = (v: string): Sorted | undefined => opts.sortOf?.(v);
+  const sortOf = (v: string): Sorted | undefined => opts.sortOf?.(v) ?? opts.rules?.sorts(JSON.parse(v));
   // a step type's language where an act is not on an enabled step's binding: every response its steps
   // list, and the typed values any of their fields takes
   const stepsOf = new Map(rules.map((r) => [r, [...steps.values()].filter((x) => x.rule === r)]));
@@ -478,7 +483,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     if (st) return productOf.get(st.sig)!.has(response) ? productOf.get(st.sig)!.get(response) : kit.product ? kit.product(tr.types[rule].template, st, response, occurs.get(st.sig)![0]) : response;
     return kit.product ? undefined : response;
   };
-  const wrongProduct = (x: CState["wrong"][number]) => productOfAct(x.rule, x.bind, x.response);
+  const actProduct = (x: CState["acts"][number]) => productOfAct(x.rule, x.bind, x.response);
   // the carrier a wrong act's product sits on off the chart: its step type's product carrier
   const wrongCarrier = new Map(rules.map((r) => {
     const c = kit.productCarrier(tr.types[r].template, stepsOf.get(r)![0]);
@@ -526,7 +531,18 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   };
   const isPorts = (rule: string, m: Move) => byPorts.has(rule) && String(m.args[0]).startsWith("@");
   const stepOfMove = (s: CState, rule: string, m: Move) => (isPorts(rule, m) ? matchOf(s, rule, String(m.args[0]), String(m.args[1])) : steps.get(S(m)));
-  const rightAct = (s: CState, rule: string, m: Move) => { const st = stepOfMove(s, rule, m); return !!st && st.rule === rule && String(m.args[1]) === rightOf.get(st.sig) && enabled(s).some((x) => x.sig === st.sig); };
+  const traceAct = (s: CState, rule: string, m: Move) => { const st = stepOfMove(s, rule, m); return !!st && st.rule === rule && String(m.args[1]) === rightOf.get(st.sig) && enabled(s).some((x) => x.sig === st.sig); };
+  // an act is right when it is a stored step, or when its production gives its product on the act's actual
+  // inputs (decision 2026-12-01 "Items are playgrounds, not replays of one stored method", rule 2)
+  const judged = (s: CState, rule: string, m: Move): "right" | "wrong" | "out" | undefined => {
+    if (traceAct(s, rule, m)) return "right";
+    if (!isPorts(rule, m) || !opts.rules) return "wrong";
+    const bind = String(m.args[0]), p = productOfAct(rule, bind, String(m.args[1]));
+    if (p === undefined) return "wrong";
+    const inputs = bindingOf(bind)!.map((i) => { const v = valueOf(s, i); return v === undefined ? undefined : JSON.parse(v) as unknown; });
+    return opts.rules.judge(rule, inputs, JSON.parse(p));
+  };
+  const rightAct = (s: CState, rule: string, m: Move) => judged(s, rule, m) === "right";
   const spec = (rule: string): MoveSpec<CState> => ({
     kind: rule,
     unit: rule,
@@ -565,22 +581,23 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     weight: (s, m) => { const st = isPorts(rule, m) ? enabledOn(s, rule, String(m.args[0])) : steps.get(S(m)); return st ? weightOf(s, st.sig, String(m.args[1])) : 1; },
     apply: (s, m) => {
       const st = stepOfMove(s, rule, m);
-      if (!st || !rightAct(s, rule, m)) {
+      if (!st || !traceAct(s, rule, m)) {
         const inputs = isPorts(rule, m) ? bindingOf(String(m.args[0]))! : st!.inputs;
-        return { state: { ...s, wrong: [...s.wrong, { rule, bind: String(m.args[0]), inputs, response: String(m.args[1]) }] }, effects: [] };
+        const ok = rightAct(s, rule, m);
+        return { state: { ...s, acts: [...s.acts, { rule, bind: String(m.args[0]), inputs, response: String(m.args[1]), ok }] }, effects: ok ? [{ kind: "product", unit: rule }] : [] };
       }
       const alive = s.alive.filter((x) => inMethod.get(x)!.has(st.sig));
-      return { state: { item: s.item, done: { ...s.done, [st.sig]: st.result }, alive, wrong: s.wrong }, effects: [{ kind: "product", unit: rule }] };
+      return { state: { item: s.item, done: { ...s.done, [st.sig]: st.result }, alive, acts: s.acts }, effects: [{ kind: "product", unit: rule }] };
     },
-    verdict: (s, m) => (rightAct(s, rule, m) ? { ok: true } : { ok: false, error: isPorts(rule, m) && !enabledOn(s, rule, String(m.args[0])) ? "not a step of a method still alive" : "not the step's result" }),
+    verdict: (s, m) => { const j = judged(s, rule, m); return j === "right" ? { ok: true } : { ok: false, error: j === "out" ? "outside the rule's inputs" : "not the rule's result on these inputs" }; },
     deps: (s, m) => {
       if (!isPorts(rule, m)) return steps.get(S(m))!.deps;
-      return [...new Set(bindingOf(String(m.args[0]))!.flatMap((i) => (i.startsWith("product:") ? [i.slice(8).replace(/#\d+$/, "")].filter((x) => x in s.done) : i.startsWith("wrong:") ? [i] : [])))];
+      return [...new Set(bindingOf(String(m.args[0]))!.flatMap((i) => (i.startsWith("product:") ? [i.slice(8).replace(/#\d+$/, "")].filter((x) => x in s.done) : i.startsWith("act:") ? [i] : [])))];
     },
     products: (b, after, m) => {
       const st = stepOfMove(b, rule, m);
       if (st && st.sig in after.done && !(st.sig in b.done)) return [st.sig];
-      return after.wrong.length > b.wrong.length ? [`wrong:${after.wrong.length - 1}`] : [];
+      return after.acts.length > b.acts.length ? [`act:${after.acts.length - 1}`] : [];
     },
     key: (_s, m) => `${m.args[0]}<-${m.args[1]}`,
     describe: (_s, m) => `${kit.typeName?.(rule) ?? rule}: ${m.args[1]}`,
@@ -591,7 +608,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
       return p === undefined ? "" : resultKey(JSON.parse(p));
     },
     operands: (_s, m) => (isPorts(rule, m) ? bindingOf(String(m.args[0]))! : steps.get(S(m))!.inputs), // a component a step reads is its own carrier (display)
-    productCarrier: (b, after, m) => { const st = stepOfMove(b, rule, m); return st && st.sig in after.done && !(st.sig in b.done) ? `product:${st.sig}` : `wrong:${after.wrong.length - 1}`; },
+    productCarrier: (b, after, m) => { const st = stepOfMove(b, rule, m); return st && st.sig in after.done && !(st.sig in b.done) ? `product:${st.sig}` : `act:${after.acts.length - 1}`; },
   });
   const role = (rule: string): Role => (opts.base.has(rule) ? "base" : opts.roles?.[rule] ?? "execute");
   const modules: SkillModule<CState>[] = rules.map((rule) => {
@@ -678,7 +695,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     direction: directionOf(st),
   }));
   const stepIndex = new Map([...steps.keys()].map((k, i) => [k, i]));
-  const start: CState = { item: problem.id, done: {}, alive: methods.map((m) => m.method), wrong: [] };
+  const start: CState = { item: problem.id, done: {}, alive: methods.map((m) => m.method), acts: [] };
   // a number written into the chart takes the next free given row, in the order the player writes them
   const atOf = (s: CState, sig: string) => {
     const c = cellOfSig.get(sig)!;
@@ -697,14 +714,59 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     ]),
     // a wrong act's product (theory/69 §4 rule 3), on its type's product carrier: in the chart cell of a
     // step on the same binding, as a correct product would be, else off the chart
-    ...s.wrong.flatMap((x, k) => {
-      const v = wrongProduct(x);
+    ...s.acts.flatMap((x, k) => {
+      const v = actProduct(x);
       if (v === undefined) return [];
       const st = stepsOf.get(x.rule)!.find((y) => bindOf(y) === x.bind), cell = st ? cellOfSig.get(st.sig) : undefined;
       const inCell = cell !== undefined && !cell.startsWith("row:");
-      return [{ id: `wrong:${k}`, template: inCell ? "chart-cell" : wrongCarrier.get(x.rule)!, value: shown(v), origin: `product:wrong:${k}`, ...(inCell ? { at: cell } : {}) }];
+      return [{ id: `act:${k}`, template: inCell ? "chart-cell" : wrongCarrier.get(x.rule)!, value: shown(v), origin: `product:act:${k}`, ...(inCell ? { at: cell } : {}) }];
     }),
   ];
+  // The end state (decision 2026-12-01 "Items are playgrounds, not replays of one stored method", rule 3): the
+  // item is solved when, for some stored method, each of its answers (the steps nothing else reads) is held by
+  // a carrier made validly: a stored step's product (made only on its own inputs), or a right act whose inputs
+  // are all valid carriers, back to the givens, holding the same value. Any valid route passes, stored or not;
+  // acts off the answer's derivation are not judged. On a failed state, `faulty` names the units of the wrong
+  // acts the standing answer attempts were made from, and `missing` the units every stored method uses that
+  // no stored step or right act shows (the forced units, note 25 "K(q)", over the stored methods).
+  const consumed = new Set(methods.flatMap((m) => m.steps.flatMap((x) => [...x.deps, ...x.after])));
+  const sinksOf = methods.map((m) => m.steps.filter((x) => !consumed.has(x.sig)));
+  const sinkRules = new Set(sinksOf.flat().map((x) => x.rule));
+  const forced = rules.filter((r) => methods.every((m) => m.steps.some((x) => x.rule === r)));
+  // an act's inputs are carriers that stood before it, so the recursion ends at the givens
+  const validCarrier = (s: CState, id: string): boolean => {
+    if (id.startsWith("given:") || id.startsWith("product:")) return true;
+    const a = /^act:(\d+)$/.exec(id), x = a ? s.acts[Number(a[1])] : undefined;
+    return !!x && x.ok && x.inputs.every((i) => validCarrier(s, i));
+  };
+  const wrongBehind = (s: CState, id: string, out: Set<string>, seen = new Set<string>()) => {
+    const a = /^act:(\d+)$/.exec(id);
+    if (!a || seen.has(id)) return;
+    seen.add(id);
+    const x = s.acts[Number(a[1])];
+    if (!x) return;
+    if (!x.ok) out.add(x.rule);
+    for (const i of x.inputs) wrongBehind(s, i, out, seen);
+  };
+  const endState = (s: CState): { ok: boolean; error?: string; faulty: string[]; missing: string[] } => {
+    const free = s.acts.map((x, k) => ({ x, k, v: actProduct(x) })).filter((y) => y.x.ok && y.v !== undefined && validCarrier(s, `act:${y.k}`));
+    for (const sinks of sinksOf) {
+      const used = new Set<number>();
+      const held = sinks.every((st) => {
+        if (st.sig in s.done) return true;
+        const y = free.find((f) => !used.has(f.k) && f.x.rule === st.rule && f.v === st.result);
+        if (y) used.add(y.k);
+        return !!y;
+      });
+      if (held) return { ok: true, faulty: [], missing: [] };
+    }
+    const faulty = new Set<string>();
+    s.acts.forEach((x, k) => { if (sinkRules.has(x.rule)) wrongBehind(s, `act:${k}`, faulty); });
+    const shown = new Set([...Object.keys(s.done).map((k) => steps.get(k)!.rule), ...s.acts.filter((x) => x.ok).map((x) => x.rule)]);
+    const missing = forced.filter((r) => !shown.has(r) && !faulty.has(r));
+    const tried = s.acts.some((x) => sinkRules.has(x.rule));
+    return { ok: false, error: tried ? "The answer is not right yet." : "There is no answer yet.", faulty: [...faulty], missing };
+  };
   const item: Item<CState> = {
     id: problem.id,
     node: opts.node ?? "",
@@ -714,7 +776,8 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     palette: rules.filter((r) => !opts.base.has(r)),
     budget: Math.max(...methods.map((m) => m.steps.length)),
     givens: () => start,
-    grade: (s) => (methods.some((m) => m.steps.every((st) => st.sig in s.done)) ? { ok: true } : { ok: false, error: "not finished" }),
+    grade: (s) => (endState(s).ok ? { ok: true } : { ok: false, error: endState(s).error }),
+    judge: (s) => endState(s),
     goalLeaves: Math.max(...methods.map(leaves)),
     script: scriptOf(methods[0]),
     display,
@@ -725,11 +788,6 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
       const c = cellOfSig.get(sig ?? "");
       return c?.startsWith("row:") ? undefined : c;
     } } : {}),
-    // the future of a state depends only on the accepted commits: refused ones make no product
-    refusedCap: opts.refusedCap,
-    // the commit site an act tries (theory/68 §5; theory/69 §4 rule 3): its step type and binding, or the
-    // trace step its drop target names
-    site: (_s, m) => (isPorts(m.kind, m) ? `${m.kind}|${m.args[0]}` : String(m.args[0])),
     // the act on its actual inputs (theory/79 §2.2). On a step's own binding the inputs are the trace
     // step's, in bounds, and `run` on them is the step's result, so right is the response against it.
     // On any other binding the subject's bounds table runs the production (opts.table); where it says
@@ -740,7 +798,8 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
         const bind = String(m.args[0]), r = String(m.args[1]);
         const inputs = bindingOf(bind)!.map((i) => { const v = valueOf(s, i); return v === undefined ? undefined : JSON.parse(v) as unknown; });
         const own = stepsOf.get(m.kind)!.filter((x) => bindOf(x) === bind);
-        if (own.length && bindingOf(bind)!.every((i) => !i.startsWith("wrong:"))) return { inputs, right: own.some((x) => rightOf.get(x.sig) === r), unscored: false };
+        if (own.length && bindingOf(bind)!.every((i) => !i.startsWith("act:"))) return { inputs, right: own.some((x) => rightOf.get(x.sig) === r), unscored: false };
+        if (opts.rules) { const j = judged(s, m.kind, m); return { inputs, right: j === "right", unscored: j === "out" || j === undefined, ...(j === undefined ? { ungraded: true } : {}) }; }
         const run = opts.table?.(m.kind, inputs);
         if (run === "out") return { inputs, right: false, unscored: true };
         if (run === undefined) return { inputs, right: false, unscored: true, ungraded: true };
@@ -776,7 +835,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // every value of a trace carrier has its sort (compile_items.ts computes them); a trace step's own
   // binding is a legal group, so the pick decodes to its inputs (§7.18 rule 7(a))
   if (byPorts.size) {
-    const s0: CState = { item: problem.id, done: {}, alive: methods.map((m) => m.method), wrong: [] };
+    const s0: CState = { item: problem.id, done: {}, alive: methods.map((m) => m.method), acts: [] };
     for (const m of methods) {
       const s: CState = { ...s0, done: {} };
       for (const st of m.steps) {
@@ -797,7 +856,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // how many commit sites the item has at most (theory/68 §5, theory/69 §4 rule 3): each step whose drop
   // target names it, and each legal binding of a ports type on the largest display, the one holding every
   // product of every method (the display only grows, and more carriers make more groups), counted exactly
-  const full: CState = { item: problem.id, done: Object.fromEntries([...steps.values()].map((x) => [x.sig, x.result])), alive: methods.map((m) => m.method), wrong: [] };
+  const full: CState = { item: problem.id, done: Object.fromEntries([...steps.values()].map((x) => [x.sig, x.result])), alive: methods.map((m) => m.method), acts: [] };
   const fullSorted = byPorts.size ? sortedAt(full) : [];
   // a carrier in two sorts is counted only under a free reading (bindings.countFree); a reading with caps
   // or unrepeated runs has no count written there, so the item is refused, never enumerated or bounded
