@@ -41,6 +41,7 @@ how much of the game it fixes) times how tractable it is.
 | 10 | The grain of a unit | P's atoms from the traces; one new unit per lesson | to build |
 | 11 | How the AI work is coordinated | the workflow rules in force (decisions, CLAUDE.md, `workflow-correction.md`) | program open: note 92 |
 | 14 | Coin guarantees at every pace | the reference is the member who follows the plan at the game's budget; faster members are outside note 88's guarantees (note 90 §1 as amended) | to build |
+| 15 | Topic prices in what has been bought | flat price, one lesson's minutes × rate (against design A4) | asked: note 118 §2.5 |
 
 ## 1. Planning with an unknown daily budget
 
@@ -391,3 +392,7 @@ Questions recorded here by name:
   and `durations.py` refuses every item until the draft lands (note 110
   4e; decision 2026-12-01 "Interim item bounds withdrawn: the status quo
   runs (note 105 R8)").
+
+## 15. Topic prices in what has been bought
+
+**Where.** Design A4, A12 M7–M8, Part D item 2. [Note 118](theory/118-prices-in-what-has-been-bought-resolution.md) §2: a price exponential in every topic ever bought cannot exceed the rate's growth per topic, so the exponent counts purchases study has not yet caught up with (p = b·ρ^h). The ask is note 118 §2.5.
