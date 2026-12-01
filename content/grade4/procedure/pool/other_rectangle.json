@@ -8,36 +8,74 @@
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.961538,
+  "add.decide_carry|word-field": 0.961538,
   "add.digit_on|number-board": 0.999977,
+  "add.digit_on|number-field": 0.999999,
   "add.fact|number-board": 0.999943,
+  "add.fact|number-field": 0.999999,
+  "ans.state|answer-field": 1.0,
   "copy|slot-fill": 0.90909,
   "div.decide_divide|option-drop": 0.986111,
+  "div.decide_divide|word-field": 0.986111,
   "div.fact|number-board": 0.999425,
+  "div.fact|number-field": 0.999999,
   "div.qdigit|number-board": 0.999936,
+  "div.qdigit|number-field": 0.999999,
   "fac.decide_go_on|option-drop": 0.5,
+  "fac.decide_go_on|word-field": 0.5,
+  "fac.one|pair-field": 0.999999,
   "fac.pick_side|number-board": 0.993869,
+  "fac.pick_side|number-field": 0.999999,
+  "fac.recall_pair|pair-field": 0.999999,
   "geo.is_square|option-drop": 0.996527,
+  "geo.is_square|word-field": 0.996527,
+  "geo.rect_sides|relation-field": 0.999999,
   "geo.side_count|number-board": 0.999425,
+  "geo.side_count|number-field": 0.999999,
   "meth.add_sides|option-drop": 0.666666,
+  "meth.add_sides|word-field": 0.666666,
   "meth.divide|option-drop": 0.875,
+  "meth.divide|word-field": 0.875,
   "meth.double_sum|option-drop": 0.666666,
+  "meth.double_sum|word-field": 0.666666,
   "meth.recall_factor|option-drop": 0.875,
+  "meth.recall_factor|word-field": 0.875,
   "meth.twice_each|option-drop": 0.666666,
+  "meth.twice_each|word-field": 0.666666,
   "mul.fact|number-board": 0.999953,
+  "mul.fact|number-field": 0.999999,
   "mul.missing_fact|number-board": 0.999425,
+  "mul.missing_fact|number-field": 0.999999,
   "mul.one|number-board": 0.999953,
+  "mul.one|number-field": 0.999999,
   "pv.bring_down|number-board": 0.999999,
+  "pv.bring_down|number-field": 1.0,
+  "pv.combine|number-field": 1.0,
+  "pv.compose|number-field": 1.0,
   "pv.count_units|number-board": 0.999999,
+  "pv.count_units|number-field": 0.999999,
   "pv.ones|number-board": 0.999823,
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.975,
   "pv.tens|number-board": 0.999835,
+  "pv.tens|number-field": 0.999999,
   "rect.meth_divide|option-drop": 0.981481,
+  "rect.meth_divide|word-field": 0.981481,
   "rect.meth_one|option-drop": 0.981481,
+  "rect.meth_one|word-field": 0.981481,
   "rect.meth_recall|option-drop": 0.987654,
+  "rect.meth_recall|word-field": 0.987654,
+  "rel.square_perimeter|relation-field": 1.0,
   "sub.fact|number-board": 0.999964,
+  "sub.fact|number-field": 0.999999,
   "sub.self|number-board": 0.999964,
+  "sub.self|number-field": 0.999999,
   "test.divides|option-drop": 0.96875,
+  "test.divides|word-field": 0.96875,
   "test.equal|option-drop": 0.96,
-  "test.zero|option-drop": 0.964285
+  "test.equal|word-field": 0.96,
+  "test.zero|option-drop": 0.964285,
+  "test.zero|word-field": 0.964285
  },
  "largest_result": {
   "add.digit_on": 30,
@@ -380,115 +418,168 @@
     "A": 16,
     "l": 2
    }
+  },
+  "pv.all_zero|number-field": {
+   "reason": "rule 7(a): step s11's binding [('p', ('pv.split', (('p', ('add.fact', (('p', ('geo.rect_sides', (('g', 'l', None), ('p', ('div.fact', (('g', 'A', None), ('g', 'l', None)), '8'), None)), '[2, 8, 2, 8]'), 0), ('p', ('geo.rect_sides', (('g', 'l', None), ('p', ('div.fact', (('g', 'A', None), ('g', 'l', None)), '8'), None)), '[2, 8, 2, 8]'), 1)), '10'), None),), '[0, 1]'), 0), ('p', ('pv.split', (('p', ('add.fact', (('p', ('geo.rect_sides', (('g', 'l', None), ('p', ('div.fact', (('g', 'A', None), ('g', 'l', None)), '8'), None)), '[2, 8, 2, 8]'), 0), ('p', ('geo.rect_sides', (('g', 'l', None), ('p', ('div.fact', (('g', 'A', None), ('g', 'l', None)), '8'), None)), '[2, 8, 2, 8]'), 1)), '10'), None),), '[0, 1]'), 0)] is not a legal ordered group under (H), so the pick does not decode to its inputs",
+   "givens": {
+    "A": 16,
+    "l": 2
+   }
   }
  },
  "templates": {
   "add.decide_carry": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "add.digit_on": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "add.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
-  "ans.state": [],
+  "ans.state": [
+   "answer-field"
+  ],
   "copy": [
    "slot-fill"
   ],
   "div.decide_divide": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "div.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "div.qdigit": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "fac.decide_go_on": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
-  "fac.one": [],
+  "fac.one": [
+   "pair-field"
+  ],
   "fac.pick_side": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
-  "fac.recall_pair": [],
+  "fac.recall_pair": [
+   "pair-field"
+  ],
   "geo.is_square": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
-  "geo.rect_sides": [],
+  "geo.rect_sides": [
+   "relation-field"
+  ],
   "geo.side_count": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "meth.add_sides": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "meth.divide": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "meth.double_sum": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "meth.recall_factor": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "meth.twice_each": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "mul.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "mul.missing_fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "mul.one": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "pv.all_zero": [
    "tile-to-cell"
   ],
   "pv.bring_down": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.combine": [],
-  "pv.compose": [],
+  "pv.combine": [
+   "number-field"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
   "pv.count_units": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "pv.ones": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.split": [],
+  "pv.split": [
+   "chart-field"
+  ],
   "pv.tens": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "rect.meth_divide": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "rect.meth_one": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "rect.meth_recall": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
-  "rel.square_perimeter": [],
+  "rel.square_perimeter": [
+   "relation-field"
+  ],
   "sub.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "sub.self": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "test.divides": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "test.equal": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "test.zero": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ]
  },
  "chart": {

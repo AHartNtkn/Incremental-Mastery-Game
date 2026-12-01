@@ -26,11 +26,8 @@ as possible); its thetas are every tuple. An item poses several side by side whe
 too easy to guess (the item compiler's G14).
 
 Each instance's commits ([problem][trace][step id] -> {size, listed}) are written to COMMITS under the
-templates, R_T and trays the record stored, with the item compiler's problem ids: <family>@<seed> and
-<family>@θ<i>, i the θ's index in "thetas". A template's count at a commit is translate.py's candidate
-count for it; a field template the record selected that translate.py no longer offers (no text input,
-2026-12-01; ItemView builds the field from tiles) is counted over the field's language, as the record
-counted it when it selected it (stored_count). Run on the bank, this reproduces every stored commit.
+templates, R_T and trays the record stored, by the record's own function (tools/record.py commits), with
+the item compiler's problem ids: <family>@<seed> and <family>@θ<i>, i the θ's index in "thetas".
 """
 import json, pathlib, sys
 
@@ -74,59 +71,6 @@ def family(fid, support):
               {"theta": t["theta"], "givens": t["givens"], "traces": solved(fid, t["givens"], f"θ {t['theta']}")}
               for t in p["thetas"]]
     return {"family": fid, "seeds": seeds, "thetas": thetas}
-
-
-def field_count(rule, tpl, s, c):
-    """A field template's (m, a) at one commit: its language and the responses it accepts, as translate.py
-    counted it when the record selected it (before 2026-12-01's no-text change)."""
-    import translate as TR
-    pr, D = P.PRODUCTIONS[rule], TR.DIGITS
-    if tpl == "word-field":
-        if pr.get("role") == "choose":
-            return (len(s.get("options") or []), 1)
-        if rule in TR.VOCAB:
-            return (len(TR.VOCAB[rule]), 1)
-        if rule == "pv.place_of":
-            return (7, 1)
-        if rule == "name.periods":
-            return (len(str(c["inputs"][0]).replace(",", " ").replace("-", " ").split()), 1)
-    if rule in TR.WRITTEN and tpl == TR.WRITTEN[rule]:
-        return TR.field_m(tpl, s)
-    if tpl == "answer-field":
-        return (10 ** D, 1)
-    if tpl == "count-unit-field":
-        return (2 * 10 ** D, 1)
-    if tpl == "pair-field":
-        return (10 ** (2 * D), 1)
-    if tpl == "relation-field":
-        return (len(TR.RELS) * 10 ** D, 1)
-    if tpl == "number-field":
-        if rule in ("ord.by_digit", "ord.by_places"):
-            return (10 ** len(s["result"]), 1)
-        if "check" in pr:
-            return (10 ** D, max(1, TR.accepted_in(rule, c["inputs"], 0, 10 ** D)))
-        return (10 ** D, 1)
-    raise SystemExit(f"instances: no count for {rule} under the stored template {tpl}")
-
-
-def stored_commits(occ, types, R, families):
-    """record.commits, with each type counted under its stored template: translate.py's candidates, given
-    the stored field template's count where translate.py no longer offers it (so a ports law still
-    multiplies it by the binding groups)."""
-    import translate as TR, record as RC
-    orig = TR._candidates
-
-    def with_stored(rule, os_):
-        out = orig(rule, os_)
-        tpl = types.get(rule, {}).get("template")
-        if tpl and not any(x[1] == tpl and len(x) == 3 and x[2] for x in out):
-            out.append(("entry", tpl, [field_count(rule, tpl, s, c) for s, c in os_]))
-        return out
-    TR._candidates = with_stored
-    try:
-        return RC.commits(occ, types, R, families)
-    finally:
-        TR._candidates = orig
 
 
 def _far(a, b):
@@ -227,7 +171,7 @@ def main():
     missing = sorted(r for r in occ if r not in types)
     if missing:
         raise SystemExit(f"instances: the record selects no template for {', '.join(missing)}, which an instance's worked solution uses")
-    commits = stored_commits(occ, types, R, rec["families"])
+    commits = RC.commits(occ, types, R, rec["families"])
     OUT.mkdir(exist_ok=True)
     for p in OUT.glob("*.json"):
         if p.stem not in out:

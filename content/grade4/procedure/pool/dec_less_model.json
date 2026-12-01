@@ -8,11 +8,19 @@
  "failed": [],
  "least_evidence": {
   "cnt.choose|number-board": 0.750574,
+  "cnt.choose|number-field": 0.75,
   "cnt.decide_keep|option-drop": 0.916666,
+  "cnt.decide_keep|word-field": 0.916666,
   "cnt.meth_choose|option-drop": 0.875,
+  "cnt.meth_choose|word-field": 0.875,
   "cnt.meth_next|option-drop": 0.875,
+  "cnt.meth_next|word-field": 0.875,
   "cnt.prev|number-board": 0.99885,
-  "frac.cmp_like|option-drop": 0.995884
+  "cnt.prev|number-field": 0.999999,
+  "dec.read_model|count-unit-field": 0.999999,
+  "dec.write|decimal-field": 0.999999,
+  "frac.cmp_like|option-drop": 0.995884,
+  "frac.cmp_like|word-field": 0.995884
  },
  "largest_result": {
   "cnt.choose": 49,
@@ -37,7 +45,7 @@
     17
    ],
    [
-    25,
+    26,
     26
    ],
    [
@@ -120,9 +128,6 @@
     3
    ],
    [
-    50
-   ],
-   [
     53
    ],
    [
@@ -151,24 +156,34 @@
  "ineligible": {},
  "templates": {
   "cnt.choose": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "cnt.decide_keep": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "cnt.meth_choose": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "cnt.meth_next": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "cnt.prev": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
-  "dec.read_model": [],
-  "dec.write": [],
+  "dec.read_model": [
+   "count-unit-field"
+  ],
+  "dec.write": [
+   "decimal-field"
+  ],
   "frac.cmp_like": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ]
  },
  "chart": null,

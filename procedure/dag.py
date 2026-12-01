@@ -29,7 +29,7 @@ The construction, by note 67's clauses:
      erases towns on such a change; decision 2026-12-01 "Process has to earn its place").
 Every refusal is collected and reported together; nothing is written on a refusal.
 """
-import graphlib, json, pathlib, sys
+import graphlib, json, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -46,10 +46,30 @@ class DagError(Exception):
 
 # ---------------------------------------------------------------- C1, C4: routes and embedding
 
+def _one_member(steps):
+    """A grouped item (the compiler's `together`: n problems of one family side by side, so a guess passes
+    G14 with probability at most 0.05) suffixes each member's givens ~1..~n. Containment is a fact about one
+    problem, so its route is the first member's: the steps that read only its givens and its own products,
+    with the suffix taken off."""
+    if not any("~" in i for st in steps for i in st.get("inputs") or []):
+        return steps
+    kept, out = set(), []
+    for st in steps:
+        ins = st.get("inputs") or []
+        givens_ok = all(i.split("#")[0].endswith("~1") for i in ins if i.startswith("given:"))
+        deps_ok = all(d in kept for d in list(st.get("deps") or []) + list(st.get("after") or []))
+        if givens_ok and deps_ok:
+            kept.add(st["sig"])
+            out.append(st)
+    fix = lambda x: re.sub(r"~1(?=[#,)\]\s]|$)", "", x)
+    return [dict(st, sig=fix(st["sig"]), inputs=[fix(i) for i in st.get("inputs") or []],
+                 deps=[fix(d) for d in st.get("deps") or []], after=[fix(d) for d in st.get("after") or []]) for st in out]
+
+
 def route_of(method):
-    """[(sig, rule, kind, [input carriers], [dep sigs])] in trace order."""
+    """[(sig, rule, kind, [input carriers], [dep sigs])] in trace order, for one problem (_one_member)."""
     out = []
-    for s in method["steps"]:
+    for s in _one_member(method["steps"]):
         deps = list(dict.fromkeys(list(s.get("deps") or []) + list(s.get("after") or [])))
         out.append((s["sig"], s["rule"], s.get("kind", "op"), list(s.get("inputs") or []), deps))
     return out

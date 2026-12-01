@@ -8,15 +8,28 @@
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.977272,
+  "add.decide_carry|word-field": 0.977272,
   "add.fact|number-board": 0.999993,
+  "add.fact|number-field": 0.999999,
   "copy|slot-fill": 0.933333,
   "mul.fact|number-board": 0.999744,
+  "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.999744,
+  "mul.one|number-field": 0.999999,
   "pv.all_zero|number-board": 1.0,
+  "pv.all_zero|number-field": 1.0,
   "pv.bring_down|number-board": 1.0,
+  "pv.bring_down|number-field": 1.0,
+  "pv.compose|number-field": 1.0,
   "pv.ones|number-board": 0.999895,
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.99,
   "pv.tens|number-board": 0.9999,
-  "pv.unit_product|number-board": 0.999964
+  "pv.tens|number-field": 0.999999,
+  "pv.term_hundreds|number-field": 0.999999,
+  "pv.term_tens|number-field": 0.999999,
+  "pv.unit_product|number-board": 0.999964,
+  "pv.unit_product|number-field": 0.999999
  },
  "largest_result": {
   "add.fact": 18,
@@ -398,43 +411,60 @@
  "ineligible": {},
  "templates": {
   "add.decide_carry": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "add.fact": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "copy": [
    "slot-fill"
   ],
   "mul.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "mul.one": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "pv.all_zero": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "pv.bring_down": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.compose": [],
+  "pv.compose": [
+   "number-field"
+  ],
   "pv.ones": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.split": [],
+  "pv.split": [
+   "chart-field"
+  ],
   "pv.tens": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.term_hundreds": [],
-  "pv.term_tens": [],
+  "pv.term_hundreds": [
+   "number-field"
+  ],
+  "pv.term_tens": [
+   "number-field"
+  ],
   "pv.unit_product": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ]
  },

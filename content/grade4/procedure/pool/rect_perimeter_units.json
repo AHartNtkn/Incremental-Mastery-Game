@@ -8,16 +8,32 @@
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.944444,
+  "add.decide_carry|word-field": 0.944444,
   "add.digit_on|number-board": 0.999964,
+  "add.digit_on|number-field": 0.999999,
   "add.fact|number-board": 0.999872,
+  "add.fact|number-field": 0.999999,
+  "ans.state|answer-field": 0.999999,
   "copy|slot-fill": 0.9,
+  "geo.rect_sides|relation-field": 0.999999,
   "meth.add_sides|option-drop": 0.833333,
+  "meth.add_sides|word-field": 0.833333,
   "meth.double_sum|option-drop": 0.833333,
+  "meth.double_sum|word-field": 0.833333,
   "meth.twice_each|option-drop": 0.833333,
+  "meth.twice_each|word-field": 0.833333,
   "pv.bring_down|number-board": 0.999999,
+  "pv.bring_down|number-field": 0.999999,
+  "pv.combine|number-field": 0.999999,
+  "pv.compose|number-field": 0.999999,
   "pv.ones|number-board": 0.999744,
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.933333,
   "pv.tens|number-board": 0.99977,
-  "unit.perimeter|option-drop": 0.5
+  "pv.tens|number-field": 0.999999,
+  "rel.perimeter|relation-field": 0.999999,
+  "unit.perimeter|option-drop": 0.5,
+  "unit.perimeter|word-field": 0.5
  },
  "largest_result": {
   "add.digit_on": 34,
@@ -220,53 +236,100 @@
      }
     ]
    }
+  },
+  "pv.all_zero|number-field": {
+   "reason": "rule 7(a): step s5's binding [('p', ('pv.split', (('p', ('rel.perimeter', (('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 0),), '[20, 15, 20, 15]'), None)), '[20, 15, 20, 15]'), 0),), '[0, 2]'), 0), ('p', ('pv.split', (('p', ('rel.perimeter', (('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 0),), '[20, 15, 20, 15]'), None)), '[20, 15, 20, 15]'), 0),), '[0, 2]'), 0)] is not a legal ordered group under (H), so the pick does not decode to its inputs",
+   "givens": {
+    "l": 20,
+    "w": 15,
+    "unit": "feet",
+    "story": [
+     {
+      "text": "A rectangle is 20 feet long and 15 feet wide. What is its perimeter, and in what unit?",
+      "asks": [
+       {
+        "situation": "perimeter",
+        "q": [
+         20,
+         15,
+         20,
+         15
+        ]
+       }
+      ],
+      "unit": "feet"
+     }
+    ]
+   }
   }
  },
  "templates": {
   "add.decide_carry": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "add.digit_on": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "add.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
-  "ans.state": [],
+  "ans.state": [
+   "answer-field"
+  ],
   "copy": [
    "slot-fill"
   ],
-  "geo.rect_sides": [],
+  "geo.rect_sides": [
+   "relation-field"
+  ],
   "meth.add_sides": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "meth.double_sum": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "meth.twice_each": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "pv.all_zero": [
    "tile-to-cell"
   ],
   "pv.bring_down": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.combine": [],
-  "pv.compose": [],
+  "pv.combine": [
+   "number-field"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
   "pv.ones": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.split": [],
+  "pv.split": [
+   "chart-field"
+  ],
   "pv.tens": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "rel.perimeter": [],
+  "rel.perimeter": [
+   "relation-field"
+  ],
   "unit.perimeter": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ]
  },
  "chart": {

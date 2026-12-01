@@ -287,9 +287,10 @@ class FreeCommits(unittest.TestCase):
 
 
 class Reproduction(unittest.TestCase):
-    """check.py reproduces the constructions on the stored sources: a written anchor where a
-    sampled problem already anchors the atom is caught."""
-    def test_written_anchor_where_not_missing(self):
+    """check.py reproduces the constructions on the stored sources. Since Anthony's 2026-12-01 choice
+    ("Allow single-step problems for every skill, relaxing the anchor check"), a written anchor where a
+    sampled problem already anchors the atom is allowed, so every DAG node has a single-step item."""
+    def test_written_anchor_where_not_missing_is_allowed(self):
         tmp = pathlib.Path(tempfile.mkdtemp())
         try:
             shutil.copytree(HERE / "fixture", tmp / "s")
@@ -298,7 +299,7 @@ class Reproduction(unittest.TestCase):
             q.update(id="anchor-x", written_anchor="u.write_ones")
             (p / "bank" / "anchor-x.json").write_text(json.dumps(q))
             e = Checker(tmp / "s").run()
-            self.assertTrue(any("write anchors only where missing" in x for x in e), e)
+            self.assertFalse(any("write anchors only where missing" in x or "but a sampled problem anchors it" in x for x in e), e)
         finally:
             shutil.rmtree(tmp)
 

@@ -8,16 +8,36 @@
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.96875,
+  "add.decide_carry|word-field": 0.96875,
   "add.fact|number-board": 0.999989,
+  "add.fact|number-field": 0.999999,
+  "ans.state|answer-field": 0.999999,
   "copy|slot-fill": 0.9375,
   "eq.decide_factor|option-drop": 0.75,
+  "eq.decide_factor|word-field": 0.75,
   "eq.decide_quotient|option-drop": 0.75,
+  "eq.decide_quotient|word-field": 0.75,
+  "eq.write_missing_factor|equation-field": 0.999999,
+  "eq.write_product|equation-field": 0.999999,
+  "eq.write_quotient|equation-field": 0.999999,
   "mul.fact|number-board": 0.999906,
+  "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.999953,
+  "mul.one|number-field": 0.999999,
   "pv.bring_down|number-board": 0.999999,
+  "pv.bring_down|number-field": 1.0,
+  "pv.combine|number-field": 0.999999,
+  "pv.compose|number-field": 1.0,
   "pv.ones|number-board": 0.999856,
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.998,
   "pv.tens|number-board": 0.999864,
-  "pv.times_pow10|number-board": 0.999908
+  "pv.tens|number-field": 0.999999,
+  "pv.term_tens|number-field": 0.999999,
+  "pv.times_pow10|number-board": 0.999908,
+  "pv.times_pow10|number-field": 0.999999,
+  "rel.equal_groups_total|relation-field": 0.999999,
+  "rel.share_equally|relation-field": 0.999999
  },
  "largest_result": {
   "add.fact": 12,
@@ -240,52 +260,82 @@
  "ineligible": {},
  "templates": {
   "add.decide_carry": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "add.fact": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "ans.state": [],
+  "ans.state": [
+   "answer-field"
+  ],
   "copy": [
    "slot-fill"
   ],
   "eq.decide_factor": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "eq.decide_quotient": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
-  "eq.write_missing_factor": [],
-  "eq.write_product": [],
-  "eq.write_quotient": [],
+  "eq.write_missing_factor": [
+   "equation-field"
+  ],
+  "eq.write_product": [
+   "equation-field"
+  ],
+  "eq.write_quotient": [
+   "equation-field"
+  ],
   "mul.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "mul.one": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "pv.bring_down": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.combine": [],
-  "pv.compose": [],
+  "pv.combine": [
+   "number-field"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
   "pv.ones": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.split": [],
+  "pv.split": [
+   "chart-field"
+  ],
   "pv.tens": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.term_tens": [],
-  "pv.times_pow10": [
-   "number-board"
+  "pv.term_tens": [
+   "number-field"
   ],
-  "rel.equal_groups_total": [],
-  "rel.share_equally": []
+  "pv.times_pow10": [
+   "number-board",
+   "number-field"
+  ],
+  "rel.equal_groups_total": [
+   "relation-field"
+  ],
+  "rel.share_equally": [
+   "relation-field"
+  ]
  },
  "chart": {
   "keys": "trace",

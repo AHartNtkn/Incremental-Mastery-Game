@@ -16,13 +16,23 @@
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.961538,
+  "add.decide_carry|word-field": 0.961538,
   "add.digit_on|number-board": 0.999964,
+  "add.digit_on|number-field": 0.999999,
   "add.fact|number-board": 0.999908,
+  "add.fact|number-field": 0.999999,
   "copy|slot-fill": 0.875,
   "frac.decide_same|option-drop": 0.962962,
+  "frac.decide_same|word-field": 0.962962,
+  "frac.of_parts|fraction-field": 0.999999,
   "frac.unit_count|number-board": 0.999489,
+  "frac.unit_count|number-field": 0.999999,
+  "pv.compose|number-field": 1.0,
   "pv.ones|number-board": 0.999864,
-  "pv.tens|number-board": 0.999872
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.955555,
+  "pv.tens|number-board": 0.999872,
+  "pv.tens|number-field": 0.999999
  },
  "largest_result": {
   "add.digit_on": 21,
@@ -111,32 +121,45 @@
  "ineligible": {},
  "templates": {
   "add.decide_carry": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "add.digit_on": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "add.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "copy": [
    "slot-fill"
   ],
   "frac.decide_same": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
-  "frac.of_parts": [],
+  "frac.of_parts": [
+   "fraction-field"
+  ],
   "frac.unit_count": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
-  "pv.compose": [],
+  "pv.compose": [
+   "number-field"
+  ],
   "pv.ones": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.split": [],
+  "pv.split": [
+   "chart-field"
+  ],
   "pv.tens": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ]
  },

@@ -68,13 +68,13 @@ def runs(vals):
     return out
 
 
-def run_instance(fid, g):
-    """Solve, check, and count. Returns (ok, why, per-(rule, template) least e, per-rule set of whole-number
+def run_instance(fid, g, stored=None):
+    """Solve (or take a bank problem's stored worked solutions, which are what its item poses), check, and count. Returns (ok, why, per-(rule, template) least e, per-rule set of whole-number
     results, more): more holds each drag template's whole-number responses (note 78 rule 4), the inputs of
     each check type with whole-number results, and the chart tally (note 79 §2.2)."""
     cls = C.FAMILIES[fid]
     try:
-        traces = [{"method": m, "steps": t.steps} for m, t in cls.solve_all(g)]
+        traces = stored or [{"method": m, "steps": t.steps} for m, t in cls.solve_all(g)]
     except Exception as e:     # the worked solution cannot be written at this instance
         return False, f"solver: {type(e).__name__}: {e}", {}, {}, {}
     if not traces:
@@ -231,8 +231,11 @@ def evaluate(fid):
     p = pool(fid)
     least, top, results, fails, n = {}, {}, {}, [], 0
     resp, chk_in, tally, inel, tpls = {}, {}, CH.Tally(), {}, {}
+    # a bank problem counts by its stored worked solutions: its item poses those, and the solver may write
+    # another route (MCAS-2025-22's stored trace uses pv.all_zero, the solver's does not)
+    stored = {key(e["givens"]): json.loads((PROC / "bank" / f"{e['problem']}.json").read_text())["traces"] for e in p["bank"]}
     for g in members(p):
-        ok, why, le, tp, more = run_instance(fid, g)
+        ok, why, le, tp, more = run_instance(fid, g, stored.get(key(g)))
         n += 1
         if not ok:
             fails.append({"givens": g, "why": why})

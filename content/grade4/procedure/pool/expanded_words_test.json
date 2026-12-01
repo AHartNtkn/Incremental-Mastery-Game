@@ -8,8 +8,15 @@
  "failed": [],
  "least_evidence": {
   "mul.one|number-board": 0.999964,
+  "mul.one|number-field": 0.999999,
   "name.periods|gap-drop": 0.5,
-  "test.equal|option-drop": 0.997448
+  "name.periods|word-field": 0.666666,
+  "name.read|number-field": 0.999999,
+  "pv.combine|number-field": 0.999999,
+  "pv.term_thousands|number-field": 0.999999,
+  "pv.times_pow10|number-field": 0.999999,
+  "test.equal|option-drop": 0.997448,
+  "test.equal|word-field": 0.997448
  },
  "largest_result": {
   "mul.one": 9,
@@ -323,17 +330,28 @@
  "ineligible": {},
  "templates": {
   "mul.one": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "name.periods": [
-   "gap-drop"
+   "gap-drop",
+   "word-field"
   ],
-  "name.read": [],
-  "pv.combine": [],
-  "pv.term_thousands": [],
-  "pv.times_pow10": [],
+  "name.read": [
+   "number-field"
+  ],
+  "pv.combine": [
+   "number-field"
+  ],
+  "pv.term_thousands": [
+   "number-field"
+  ],
+  "pv.times_pow10": [
+   "number-field"
+  ],
   "test.equal": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ]
  },
  "chart": null,

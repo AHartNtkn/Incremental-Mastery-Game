@@ -8,18 +8,37 @@
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.985294,
+  "add.decide_carry|word-field": 0.985294,
   "add.fact|number-board": 0.999997,
+  "add.fact|number-field": 0.999999,
   "ang.full_turn|number-board": 0.997701,
+  "ang.full_turn|number-field": 0.999999,
   "copy|slot-fill": 0.95238,
   "div.decide_divide|option-drop": 0.992187,
+  "div.decide_divide|word-field": 0.992187,
   "div.qdigit|number-board": 0.999964,
+  "div.qdigit|number-field": 0.999999,
   "mul.fact|number-board": 0.999977,
+  "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.999971,
+  "mul.one|number-field": 0.999999,
   "pv.all_zero|number-board": 1.0,
+  "pv.all_zero|number-field": 1.0,
+  "pv.combine|number-field": 1.0,
+  "pv.compose|number-field": 1.0,
   "pv.count_units|number-board": 0.999999,
+  "pv.count_units|number-field": 0.999999,
+  "pv.split|chart-field": 0.99909,
+  "pv.term_hundreds|number-field": 1.0,
+  "pv.term_tens|number-field": 1.0,
+  "rel.equal_groups_total|relation-field": 1.0,
+  "rel.share_equally|relation-field": 0.999999,
   "sub.decide_no_regroup|option-drop": 0.994082,
+  "sub.decide_no_regroup|word-field": 0.994082,
   "sub.fact|number-board": 0.999977,
-  "sub.self|number-board": 0.999977
+  "sub.fact|number-field": 0.999999,
+  "sub.self|number-board": 0.999977,
+  "sub.self|number-field": 0.999999
  },
  "largest_result": {
   "add.fact": 8,
@@ -243,52 +262,78 @@
  "ineligible": {},
  "templates": {
   "add.decide_carry": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "add.fact": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "ang.full_turn": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "copy": [
    "slot-fill"
   ],
   "div.decide_divide": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "div.qdigit": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "mul.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "mul.one": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "pv.all_zero": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.combine": [],
-  "pv.compose": [],
-  "pv.count_units": [
-   "number-board"
+  "pv.combine": [
+   "number-field"
   ],
-  "pv.split": [],
-  "pv.term_hundreds": [],
-  "pv.term_tens": [],
-  "rel.equal_groups_total": [],
-  "rel.share_equally": [],
+  "pv.compose": [
+   "number-field"
+  ],
+  "pv.count_units": [
+   "number-board",
+   "number-field"
+  ],
+  "pv.split": [
+   "chart-field"
+  ],
+  "pv.term_hundreds": [
+   "number-field"
+  ],
+  "pv.term_tens": [
+   "number-field"
+  ],
+  "rel.equal_groups_total": [
+   "relation-field"
+  ],
+  "rel.share_equally": [
+   "relation-field"
+  ],
   "sub.decide_no_regroup": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "sub.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "sub.self": [
-   "number-board"
+   "number-board",
+   "number-field"
   ]
  },
  "chart": {

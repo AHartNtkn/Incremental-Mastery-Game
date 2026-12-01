@@ -8,7 +8,12 @@
  "failed": [],
  "least_evidence": {
   "eq.decide_addend|option-drop": 0.75,
-  "eq.decide_difference|option-drop": 0.75
+  "eq.decide_addend|word-field": 0.75,
+  "eq.decide_difference|option-drop": 0.75,
+  "eq.decide_difference|word-field": 0.75,
+  "eq.write_difference|equation-field": 0.999999,
+  "eq.write_missing_addend|equation-field": 0.999999,
+  "rel.missing_part|relation-field": 0.999999
  },
  "largest_result": {},
  "results": {},
@@ -17,14 +22,22 @@
  "ineligible": {},
  "templates": {
   "eq.decide_addend": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "eq.decide_difference": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
-  "eq.write_difference": [],
-  "eq.write_missing_addend": [],
-  "rel.missing_part": []
+  "eq.write_difference": [
+   "equation-field"
+  ],
+  "eq.write_missing_addend": [
+   "equation-field"
+  ],
+  "rel.missing_part": [
+   "relation-field"
+  ]
  },
  "chart": null,
  "bank": {

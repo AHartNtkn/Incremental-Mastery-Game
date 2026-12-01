@@ -106,12 +106,22 @@ class Build(unittest.TestCase):
         d = self.build({"pa": item("FA", A)})
         self.assertEqual(d["nodes"][0]["status"], "provisional")
 
+    def test_grouped_item_routes_as_one_member(self):
+        # the compiler's G14 grouping poses n problems side by side, givens suffixed ~1..~n; containment reads one
+        grouped = {"steps": [{"sig": f"a(given:x~{k})=1", "rule": "a", "kind": "op", "inputs": [f"given:x~{k}"], "deps": [], "after": []}
+                             for k in (1, 2, 3)]}
+        single = {"steps": [{"sig": "a(given:x)=1", "rule": "a", "kind": "op", "inputs": ["given:x"], "deps": [], "after": []}]}
+        self.assertEqual(dag.route_of(grouped), dag.route_of(single))
+
     def test_minutes(self):
         import durations
         items = {"pa": item("FA", A)}
         tab = durations.table({"items": items}, {"box": {"commit:entry": [1, 2], "sentences": [0.5, 0.5], "extra_options": [0, 0], "done": [0, 0]}, "speed": [1, 1]})
         d = dag.build({"items": items}, SPLIT, P, None, tab, "fx")
-        self.assertEqual(d["nodes"][0]["minutes"], {"lesson": 6 + 3 * 6.5, "review": 6.5})
+        # decision 2026-12-01 "Lessons are priced at a careful correct run": walk + lesson + two tests, and a
+        # review is a test and a walk, all at the typical run
+        t = tab["items"]["pa"]["typical"] if "items" in tab else durations.item_row("pa", items["pa"], {"commit:entry": [1, 2], "sentences": [0.5, 0.5], "extra_options": [0, 0], "done": [0, 0]})["typical"]
+        self.assertEqual(d["nodes"][0]["minutes"], {"lesson": t["walk"] + t["lesson"] + 2 * t["test"], "review": t["test"] + t["walk"]})
         # a scored item: two commits (a, base ans) at 2 each, one kept wrong one past budget (110 §4a) and the prompt line; the practice item: a kept and
         # the ending refusal at ans with its feedback line, a failed Done line at the start and after the commit (6); a review
         # is paid even when submitted empty, so its L is the prompt line alone (durations review 2)

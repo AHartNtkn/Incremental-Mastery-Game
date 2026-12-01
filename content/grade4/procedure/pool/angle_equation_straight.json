@@ -8,8 +8,14 @@
  "failed": [],
  "least_evidence": {
   "ang.straight|number-board": 0.997701,
+  "ang.straight|number-field": 0.999999,
   "eq.decide_addend|option-drop": 0.75,
-  "eq.decide_difference|option-drop": 0.75
+  "eq.decide_addend|word-field": 0.75,
+  "eq.decide_difference|option-drop": 0.75,
+  "eq.decide_difference|word-field": 0.75,
+  "eq.write_difference|equation-field": 0.999999,
+  "eq.write_missing_addend|equation-field": 0.999999,
+  "rel.missing_part|relation-field": 0.999999
  },
  "largest_result": {
   "ang.straight": 180
@@ -27,17 +33,26 @@
  "ineligible": {},
  "templates": {
   "ang.straight": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "eq.decide_addend": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "eq.decide_difference": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
-  "eq.write_difference": [],
-  "eq.write_missing_addend": [],
-  "rel.missing_part": []
+  "eq.write_difference": [
+   "equation-field"
+  ],
+  "eq.write_missing_addend": [
+   "equation-field"
+  ],
+  "rel.missing_part": [
+   "relation-field"
+  ]
  },
  "chart": null,
  "bank": {

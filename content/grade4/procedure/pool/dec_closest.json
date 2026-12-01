@@ -7,17 +7,31 @@
  "failures": 0,
  "failed": [],
  "least_evidence": {
+  "ans.state|answer-field": 1.0,
   "cmp.decide_keep|option-drop": 0.916666,
+  "cmp.decide_keep|word-field": 0.916666,
   "copy|slot-fill": 0.916666,
+  "dec.read|count-unit-field": 0.999999,
   "dist.decide_from_candidate|option-drop": 0.5,
+  "dist.decide_from_candidate|word-field": 0.5,
   "frac.cmp_like|option-drop": 0.998697,
+  "frac.cmp_like|word-field": 0.998697,
   "pv.add_ten|number-board": 0.999744,
+  "pv.add_ten|number-field": 0.999999,
   "pv.bring_down|number-board": 0.999999,
+  "pv.bring_down|number-field": 0.999999,
+  "pv.compose|number-field": 0.999999,
+  "pv.split|chart-field": 0.983333,
   "sub.decide_lend_here|option-drop": 0.9375,
+  "sub.decide_lend_here|word-field": 0.9375,
   "sub.decide_no_regroup|option-drop": 0.984375,
+  "sub.decide_no_regroup|word-field": 0.984375,
   "sub.fact|number-board": 0.999928,
+  "sub.fact|number-field": 0.999999,
   "sub.lend|number-board": 0.999712,
-  "sub.self|number-board": 0.999953
+  "sub.lend|number-field": 0.999999,
+  "sub.self|number-board": 0.999953,
+  "sub.self|number-field": 0.999999
  },
  "largest_result": {
   "copy": 8,
@@ -188,45 +202,63 @@
  "check_inputs": {},
  "ineligible": {},
  "templates": {
-  "ans.state": [],
+  "ans.state": [
+   "answer-field"
+  ],
   "cmp.decide_keep": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "copy": [
    "slot-fill"
   ],
-  "dec.read": [],
+  "dec.read": [
+   "count-unit-field"
+  ],
   "dist.decide_from_candidate": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "frac.cmp_like": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "pv.add_ten": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "pv.bring_down": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.compose": [],
-  "pv.split": [],
+  "pv.compose": [
+   "number-field"
+  ],
+  "pv.split": [
+   "chart-field"
+  ],
   "sub.decide_lend_here": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "sub.decide_no_regroup": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "sub.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "sub.lend": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "sub.self": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ]
  },

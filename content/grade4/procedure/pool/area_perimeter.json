@@ -8,18 +8,39 @@
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.961538,
+  "add.decide_carry|word-field": 0.961538,
   "add.digit_on|number-board": 0.999977,
+  "add.digit_on|number-field": 0.999999,
   "add.fact|number-board": 0.999943,
+  "add.fact|number-field": 0.999999,
+  "ans.state|answer-field": 0.999999,
+  "geo.rect_sides|relation-field": 0.999999,
   "meth.add_sides|option-drop": 0.888888,
+  "meth.add_sides|word-field": 0.888888,
   "meth.double_sum|option-drop": 0.888888,
+  "meth.double_sum|word-field": 0.888888,
   "meth.twice_each|option-drop": 0.888888,
+  "meth.twice_each|word-field": 0.888888,
   "mul.fact|number-board": 0.999856,
+  "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.999936,
+  "mul.one|number-field": 0.999999,
   "pv.all_zero|number-board": 0.999999,
+  "pv.all_zero|number-field": 1.0,
   "pv.bring_down|number-board": 0.999999,
+  "pv.bring_down|number-field": 1.0,
+  "pv.combine|number-field": 1.0,
+  "pv.compose|number-field": 1.0,
   "pv.ones|number-board": 0.999823,
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.972727,
   "pv.tens|number-board": 0.999835,
-  "pv.times_pow10|number-board": 0.999856
+  "pv.tens|number-field": 0.999999,
+  "pv.term_tens|number-field": 0.999999,
+  "pv.times_pow10|number-board": 0.999856,
+  "pv.times_pow10|number-field": 0.999999,
+  "rel.area|relation-field": 0.999999,
+  "rel.perimeter|relation-field": 0.999999
  },
  "largest_result": {
   "add.digit_on": 36,
@@ -265,59 +286,121 @@
      }
     ]
    }
+  },
+  "pv.all_zero|number-field": {
+   "reason": "rule 7(a): step s8's binding [('p', ('pv.split', (('p', ('add.fact', (('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0)), '[3, 7, 3, 7]'), None)), '[3, 7, 3, 7]'), 0), ('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0)), '[3, 7, 3, 7]'), None)), '[3, 7, 3, 7]'), 1)), '10'), None),), '[0, 1]'), 0), ('p', ('pv.split', (('p', ('add.fact', (('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0)), '[3, 7, 3, 7]'), None)), '[3, 7, 3, 7]'), 0), ('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0)), '[3, 7, 3, 7]'), None)), '[3, 7, 3, 7]'), 1)), '10'), None),), '[0, 1]'), 0)] is not a legal ordered group under (H), so the pick does not decode to its inputs",
+   "givens": {
+    "l": 3,
+    "w": 7,
+    "story": [
+     {
+      "text": "A rectangle is 3 units long and 7 units wide.",
+      "asks": []
+     },
+     {
+      "text": "How many square units cover it, and how many units is it around it?",
+      "asks": [
+       {
+        "situation": "area",
+        "q": [
+         3,
+         7
+        ]
+       },
+       {
+        "situation": "perimeter",
+        "q": [
+         3,
+         7,
+         3,
+         7
+        ]
+       }
+      ]
+     }
+    ]
+   }
   }
  },
  "templates": {
   "add.decide_carry": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "add.digit_on": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "add.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
-  "ans.state": [],
-  "geo.rect_sides": [],
+  "ans.state": [
+   "answer-field"
+  ],
+  "geo.rect_sides": [
+   "relation-field"
+  ],
   "meth.add_sides": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "meth.double_sum": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "meth.twice_each": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "mul.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "mul.one": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "pv.all_zero": [
    "tile-to-cell"
   ],
   "pv.bring_down": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.combine": [],
-  "pv.compose": [],
+  "pv.combine": [
+   "number-field"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
   "pv.ones": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.split": [],
+  "pv.split": [
+   "chart-field"
+  ],
   "pv.tens": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.term_tens": [],
-  "pv.times_pow10": [
-   "number-board"
+  "pv.term_tens": [
+   "number-field"
   ],
-  "rel.area": [],
-  "rel.perimeter": []
+  "pv.times_pow10": [
+   "number-board",
+   "number-field"
+  ],
+  "rel.area": [
+   "relation-field"
+  ],
+  "rel.perimeter": [
+   "relation-field"
+  ]
  },
  "chart": {
   "keys": "instance",

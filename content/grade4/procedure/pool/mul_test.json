@@ -13,15 +13,30 @@
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.97619,
+  "add.decide_carry|word-field": 0.97619,
   "add.fact|number-board": 0.999988,
+  "add.fact|number-field": 0.999999,
   "copy|slot-fill": 0.928571,
   "mul.fact|number-board": 0.999808,
+  "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.999906,
+  "mul.one|number-field": 0.999999,
   "pv.all_zero|number-board": 1.0,
+  "pv.all_zero|number-field": 1.0,
   "pv.bring_down|number-board": 1.0,
+  "pv.bring_down|number-field": 1.0,
+  "pv.combine|number-field": 0.999999,
+  "pv.compose|number-field": 1.0,
   "pv.ones|number-board": 0.99989,
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.999411,
   "pv.tens|number-board": 0.999895,
-  "test.equal|option-drop": 0.993827
+  "pv.tens|number-field": 0.999999,
+  "pv.term_hundreds|number-field": 0.999999,
+  "pv.term_tens|number-field": 0.999999,
+  "pv.term_thousands|number-field": 0.999999,
+  "test.equal|option-drop": 0.993827,
+  "test.equal|word-field": 0.993827
  },
  "largest_result": {
   "add.fact": 12,
@@ -441,45 +456,66 @@
  "ineligible": {},
  "templates": {
   "add.decide_carry": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "add.fact": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "copy": [
    "slot-fill"
   ],
   "mul.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "mul.one": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "pv.all_zero": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "pv.bring_down": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.combine": [],
-  "pv.compose": [],
+  "pv.combine": [
+   "number-field"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
   "pv.ones": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.split": [],
+  "pv.split": [
+   "chart-field"
+  ],
   "pv.tens": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.term_hundreds": [],
-  "pv.term_tens": [],
-  "pv.term_thousands": [],
+  "pv.term_hundreds": [
+   "number-field"
+  ],
+  "pv.term_tens": [
+   "number-field"
+  ],
+  "pv.term_thousands": [
+   "number-field"
+  ],
   "test.equal": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ]
  },
  "chart": {

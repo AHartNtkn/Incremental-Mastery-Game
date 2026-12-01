@@ -8,12 +8,25 @@
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.966666,
+  "add.decide_carry|word-field": 0.966666,
   "add.fact|number-board": 0.999988,
+  "add.fact|number-field": 0.999999,
+  "ans.state|answer-field": 0.999999,
   "mul.fact|number-board": 0.999856,
+  "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.999872,
+  "mul.one|number-field": 0.999999,
   "pv.bring_down|number-board": 0.999999,
+  "pv.bring_down|number-field": 1.0,
+  "pv.combine|number-field": 0.999999,
+  "pv.compose|number-field": 1.0,
+  "pv.split|chart-field": 0.9975,
+  "pv.term_tens|number-field": 0.999999,
   "pv.times_pow10|number-board": 0.999856,
-  "unit.area|option-drop": 0.5
+  "pv.times_pow10|number-field": 0.999999,
+  "rel.area|relation-field": 0.999999,
+  "unit.area|option-drop": 0.5,
+  "unit.area|word-field": 0.5
  },
  "largest_result": {
   "add.fact": 7,
@@ -116,33 +129,52 @@
  "ineligible": {},
  "templates": {
   "add.decide_carry": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "add.fact": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "ans.state": [],
+  "ans.state": [
+   "answer-field"
+  ],
   "mul.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "mul.one": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "pv.bring_down": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.combine": [],
-  "pv.compose": [],
-  "pv.split": [],
-  "pv.term_tens": [],
-  "pv.times_pow10": [
-   "number-board"
+  "pv.combine": [
+   "number-field"
   ],
-  "rel.area": [],
+  "pv.compose": [
+   "number-field"
+  ],
+  "pv.split": [
+   "chart-field"
+  ],
+  "pv.term_tens": [
+   "number-field"
+  ],
+  "pv.times_pow10": [
+   "number-board",
+   "number-field"
+  ],
+  "rel.area": [
+   "relation-field"
+  ],
   "unit.area": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ]
  },
  "chart": {

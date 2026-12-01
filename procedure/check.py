@@ -442,7 +442,9 @@ class Checker:
             mode = t.get("mode")
             if mode not in ("drag", "entry"):
                 self.fail(f"Translate: step type {rule} has mode {mode!r}; it must be 'drag' or 'entry'")
-            elif t.get("template") not in (drags if mode == "drag" else fields):
+            # a field is built from tiles the player drags into it (no typed input, 2026-12-01), so a drag
+            # step may take a published field template as well as a drag one
+            elif t.get("template") not in ({**drags, **fields} if mode == "drag" else fields):
                 self.fail(f"Translate: step type {rule} uses template {t.get('template')!r}, which is not a published {mode} template (§7.18 rules 6, 7d)")
             # note 91 rule 1: e is taken over the type's required commits; free commits (every legal response a
             # correct act that continues a route) are listed beside it and never refuse the type. A null e

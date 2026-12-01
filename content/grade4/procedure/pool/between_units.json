@@ -7,14 +7,29 @@
  "failures": 0,
  "failed": [],
  "least_evidence": {
+  "ans.state|answer-field": 0.999999,
   "cmp.decide_more_places|option-drop": 0.875,
+  "cmp.decide_more_places|word-field": 0.875,
   "cmp.decide_next_place|option-drop": 0.916666,
+  "cmp.decide_next_place|word-field": 0.916666,
   "cmp.digits|option-drop": 0.995555,
+  "cmp.digits|word-field": 0.995555,
   "cmp.whole|option-drop": 0.997245,
+  "cmp.whole|word-field": 0.997245,
+  "cnt.choose|number-field": 0.999488,
   "cnt.decide_keep|option-drop": 0.999999,
+  "cnt.decide_keep|word-field": 0.999999,
   "cnt.meth_choose|option-drop": 0.999744,
+  "cnt.meth_choose|word-field": 0.999744,
   "cnt.meth_next|option-drop": 0.999744,
-  "pv.count_places|number-board": 0.99885
+  "cnt.meth_next|word-field": 0.999744,
+  "cnt.next|number-field": 0.999999,
+  "pv.count_places|number-board": 0.99885,
+  "pv.count_places|number-field": 0.999999,
+  "pv.split|chart-field": 0.999957,
+  "pv.times_pow10|number-field": 0.999999,
+  "rel.equal_groups_total|relation-field": 0.999999,
+  "unit.factor|number-field": 0.999999
  },
  "largest_result": {
   "ans.state": 8900,
@@ -57,10 +72,6 @@
    [
     4900,
     4901
-   ],
-   [
-    4950,
-    4950
    ],
    [
     6801,
@@ -111,10 +122,6 @@
    [
     4900,
     4900
-   ],
-   [
-    4950,
-    4950
    ],
    [
     6900,
@@ -234,10 +241,6 @@
     5000
    ],
    [
-    4900,
-    5000
-   ],
-   [
     6800,
     7000
    ],
@@ -257,37 +260,59 @@
  },
  "ineligible": {},
  "templates": {
-  "ans.state": [],
+  "ans.state": [
+   "answer-field"
+  ],
   "cmp.decide_more_places": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "cmp.decide_next_place": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "cmp.digits": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "cmp.whole": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
-  "cnt.choose": [],
+  "cnt.choose": [
+   "number-field"
+  ],
   "cnt.decide_keep": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "cnt.meth_choose": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "cnt.meth_next": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
-  "cnt.next": [],
+  "cnt.next": [
+   "number-field"
+  ],
   "pv.count_places": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
-  "pv.split": [],
-  "pv.times_pow10": [],
-  "rel.equal_groups_total": [],
-  "unit.factor": []
+  "pv.split": [
+   "chart-field"
+  ],
+  "pv.times_pow10": [
+   "number-field"
+  ],
+  "rel.equal_groups_total": [
+   "relation-field"
+  ],
+  "unit.factor": [
+   "number-field"
+  ]
  },
  "chart": {
   "keys": "trace",

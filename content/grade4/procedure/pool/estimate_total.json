@@ -13,20 +13,38 @@
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.972222,
+  "add.decide_carry|word-field": 0.972222,
   "add.digit_on|number-board": 0.999998,
+  "add.digit_on|number-field": 0.999999,
   "add.fact|number-board": 0.999992,
+  "add.fact|number-field": 0.999999,
   "cmp.whole|option-drop": 0.997685,
+  "cmp.whole|word-field": 0.997685,
   "copy|slot-fill": 0.90909,
   "pv.all_zero|number-board": 0.999999,
+  "pv.all_zero|number-field": 1.0,
+  "pv.combine|number-field": 0.999999,
+  "pv.compose|number-field": 0.999999,
   "pv.digit_up|number-board": 0.999616,
+  "pv.digit_up|number-field": 0.999999,
   "pv.half_unit|number-board": 0.99977,
+  "pv.half_unit|number-field": 0.999999,
   "pv.ones|number-board": 0.999671,
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.999,
   "pv.tens|number-board": 0.999712,
+  "pv.tens|number-field": 0.999999,
   "pv.zero_out|number-board": 0.999233,
+  "pv.zero_out|number-field": 0.999999,
+  "rel.join|relation-field": 1.0,
   "rnd.decide_down|option-drop": 0.916666,
+  "rnd.decide_down|word-field": 0.916666,
   "rnd.decide_down_half|option-drop": 0.75,
+  "rnd.decide_down_half|word-field": 0.75,
   "rnd.meth_digit|option-drop": 0.888888,
-  "rnd.meth_halfway|option-drop": 0.888888
+  "rnd.meth_digit|word-field": 0.888888,
+  "rnd.meth_halfway|option-drop": 0.888888,
+  "rnd.meth_halfway|word-field": 0.888888
  },
  "largest_result": {
   "add.digit_on": 23,
@@ -314,60 +332,82 @@
  "ineligible": {},
  "templates": {
   "add.decide_carry": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "add.digit_on": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "add.fact": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "cmp.whole": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "copy": [
    "slot-fill"
   ],
   "pv.all_zero": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.combine": [],
-  "pv.compose": [],
+  "pv.combine": [
+   "number-field"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
   "pv.digit_up": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "pv.half_unit": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "pv.ones": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.split": [],
+  "pv.split": [
+   "chart-field"
+  ],
   "pv.tens": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "pv.zero_out": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "rel.join": [],
+  "rel.join": [
+   "relation-field"
+  ],
   "rnd.decide_down": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "rnd.decide_down_half": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "rnd.meth_digit": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "rnd.meth_halfway": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ]
  },
  "chart": {
@@ -457,8 +497,8 @@
   },
   "reads": {
    "0|pv.all_zero|0": [
-    44,
-    44
+    42,
+    42
    ],
    "0|pv.all_zero|1": [
     32,
@@ -501,20 +541,20 @@
     1
    ],
    "0|pv.zero_out|0": [
-    84,
-    84
+    81,
+    81
    ],
    "0|pv.zero_out|1": [
-    84,
-    84
+    81,
+    81
    ],
    "0|pv.zero_out|2": [
     56,
     56
    ],
    "1|pv.all_zero|0": [
-    44,
-    44
+    42,
+    42
    ],
    "1|pv.all_zero|1": [
     32,
@@ -557,12 +597,12 @@
     1
    ],
    "1|pv.zero_out|0": [
-    84,
-    84
+    81,
+    81
    ],
    "1|pv.zero_out|1": [
-    84,
-    84
+    81,
+    81
    ],
    "1|pv.zero_out|2": [
     56,
@@ -602,7 +642,7 @@
    ],
    "2|add.fact|0": [
     6,
-    44
+    42
    ],
    "2|add.fact|1": [
     20,
@@ -645,12 +685,12 @@
     1
    ],
    "2|copy|0": [
-    78,
-    78
+    75,
+    75
    ],
    "2|copy|1": [
-    66,
-    66
+    64,
+    64
    ],
    "2|copy|2": [
     32,
@@ -658,7 +698,7 @@
    ],
    "2|pv.digit_up|0": [
     28,
-    34
+    33
    ],
    "2|pv.digit_up|1": [
     10,
@@ -669,12 +709,12 @@
     4
    ],
    "2|pv.ones|0": [
-    38,
-    38
+    37,
+    37
    ],
    "2|pv.ones|1": [
-    26,
-    26
+    24,
+    24
    ],
    "2|pv.ones|2": [
     8,
@@ -709,8 +749,8 @@
     4
    ],
    "3|copy|0": [
-    38,
-    38
+    36,
+    36
    ],
    "3|copy|1": [
     20,
@@ -741,12 +781,12 @@
     1
    ],
    "3|pv.tens|0": [
-    6,
-    38
+    5,
+    37
    ],
    "3|pv.tens|1": [
     0,
-    26
+    24
    ],
    "3|pv.tens|2": [
     0,

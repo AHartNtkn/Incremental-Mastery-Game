@@ -8,19 +8,40 @@
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.96875,
+  "add.decide_carry|word-field": 0.96875,
   "add.digit_on|number-board": 0.999997,
+  "add.digit_on|number-field": 0.999999,
   "add.fact|number-board": 0.999936,
+  "add.fact|number-field": 0.999999,
   "copy|slot-fill": 0.944444,
   "meth.combine_first|option-drop": 0.981481,
+  "meth.combine_first|word-field": 0.981481,
   "meth.each_then_add|option-drop": 0.981481,
+  "meth.each_then_add|word-field": 0.981481,
   "mul.fact|number-board": 0.999906,
+  "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.999924,
+  "mul.one|number-field": 0.999999,
   "pv.all_zero|number-board": 0.999999,
+  "pv.all_zero|number-field": 1.0,
   "pv.bring_down|number-board": 0.999999,
+  "pv.bring_down|number-field": 1.0,
+  "pv.combine|number-field": 0.999999,
+  "pv.compose|number-field": 1.0,
   "pv.ones|number-board": 0.999856,
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.996296,
   "pv.tens|number-board": 0.999864,
+  "pv.tens|number-field": 0.999999,
+  "pv.term_hundreds|number-field": 1.0,
+  "pv.term_tens|number-field": 0.999999,
   "pv.times_pow10|number-board": 0.999953,
-  "pv.unit_product|number-board": 0.999986
+  "pv.times_pow10|number-field": 0.999999,
+  "pv.unit_product|number-board": 0.999986,
+  "pv.unit_product|number-field": 0.999999,
+  "rel.equal_groups_total|relation-field": 0.999999,
+  "rel.join|relation-field": 1.0,
+  "rel.same_count|relation-field": 0.999999
  },
  "largest_result": {
   "add.digit_on": 22,
@@ -73,6 +94,10 @@
    ],
    [
     8,
+    8
+   ],
+   [
+    10,
     10
    ],
    [
@@ -89,7 +114,7 @@
    ],
    [
     20,
-    21
+    20
    ],
    [
     24,
@@ -172,10 +197,6 @@
     46
    ],
    [
-    96,
-    96
-   ],
-   [
     114,
     114
    ],
@@ -254,10 +275,6 @@
     207
    ],
    [
-    224,
-    224
-   ],
-   [
     253,
     253
    ],
@@ -276,10 +293,6 @@
    [
     312,
     312
-   ],
-   [
-    320,
-    320
    ],
    [
     378,
@@ -438,10 +451,6 @@
     200
    ],
    [
-    210,
-    210
-   ],
-   [
     240,
     240
    ],
@@ -517,7 +526,6 @@
    17,
    18,
    20,
-   21,
    23,
    24,
    25,
@@ -538,7 +546,6 @@
    80,
    82,
    92,
-   96,
    100,
    116,
    119,
@@ -553,8 +560,6 @@
    180,
    200,
    207,
-   210,
-   224,
    240,
    245,
    250,
@@ -572,60 +577,89 @@
  "ineligible": {},
  "templates": {
   "add.decide_carry": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "add.digit_on": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "add.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "copy": [
    "slot-fill"
   ],
   "meth.combine_first": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "meth.each_then_add": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "mul.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "mul.one": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "pv.all_zero": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "pv.bring_down": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.combine": [],
-  "pv.compose": [],
+  "pv.combine": [
+   "number-field"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
   "pv.ones": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.split": [],
+  "pv.split": [
+   "chart-field"
+  ],
   "pv.tens": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.term_hundreds": [],
-  "pv.term_tens": [],
+  "pv.term_hundreds": [
+   "number-field"
+  ],
+  "pv.term_tens": [
+   "number-field"
+  ],
   "pv.times_pow10": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "pv.unit_product": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
-  "rel.equal_groups_total": [],
-  "rel.join": [],
-  "rel.same_count": []
+  "rel.equal_groups_total": [
+   "relation-field"
+  ],
+  "rel.join": [
+   "relation-field"
+  ],
+  "rel.same_count": [
+   "relation-field"
+  ]
  },
  "chart": {
   "keys": "instance",
@@ -671,7 +705,7 @@
   "reads": {
    "0|add.fact|0": [
     4,
-    12
+    11
    ],
    "0|mul.fact|0": [
     0,
@@ -686,8 +720,8 @@
     3
    ],
    "0|pv.bring_down|0": [
-    12,
-    12
+    11,
+    11
    ],
    "0|pv.bring_down|1": [
     10,
@@ -698,24 +732,24 @@
     6
    ],
    "0|pv.ones|0": [
-    8,
-    8
+    7,
+    7
    ],
    "1|add.digit_on|0": [
     0,
     1
    ],
    "1|add.fact|0": [
-    9,
-    15
+    8,
+    14
    ],
    "1|add.fact|1": [
     6,
-    12
+    11
    ],
    "1|add.fact|2": [
     3,
-    12
+    11
    ],
    "1|add.fact|3": [
     3,
@@ -734,8 +768,8 @@
     9
    ],
    "1|pv.ones|0": [
-    13,
-    13
+    12,
+    12
    ],
    "1|pv.ones|1": [
     5,
@@ -747,7 +781,7 @@
    ],
    "1|pv.tens|0": [
     0,
-    8
+    7
    ],
    "1|pv.term_hundreds|0": [
     0,
@@ -766,8 +800,8 @@
     9
    ],
    "2|add.fact|0": [
-    6,
-    13
+    5,
+    12
    ],
    "2|add.fact|1": [
     9,
@@ -786,8 +820,8 @@
     1
    ],
    "2|copy|0": [
-    10,
-    10
+    9,
+    9
    ],
    "2|copy|1": [
     7,
@@ -799,7 +833,7 @@
    ],
    "2|pv.tens|0": [
     0,
-    13
+    12
    ],
    "2|pv.tens|1": [
     0,

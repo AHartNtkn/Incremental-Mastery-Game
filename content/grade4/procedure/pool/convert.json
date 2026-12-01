@@ -8,7 +8,13 @@
  "failed": [],
  "least_evidence": {
   "mul.fact|number-board": 0.999908,
-  "unit.factor|number-board": 0.999425
+  "mul.fact|number-field": 0.999999,
+  "pv.split|chart-field": 0.9975,
+  "pv.term_tens|number-field": 0.999999,
+  "pv.times_pow10|number-field": 0.999999,
+  "rel.equal_groups_total|relation-field": 0.999999,
+  "unit.factor|number-board": 0.999425,
+  "unit.factor|number-field": 0.999999
  },
  "largest_result": {
   "mul.fact": 54,
@@ -99,13 +105,24 @@
  "ineligible": {},
  "templates": {
   "mul.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
-  "pv.split": [],
-  "pv.term_tens": [],
-  "pv.times_pow10": [],
-  "rel.equal_groups_total": [],
-  "unit.factor": []
+  "pv.split": [
+   "chart-field"
+  ],
+  "pv.term_tens": [
+   "number-field"
+  ],
+  "pv.times_pow10": [
+   "number-field"
+  ],
+  "rel.equal_groups_total": [
+   "relation-field"
+  ],
+  "unit.factor": [
+   "number-field"
+  ]
  },
  "chart": {
   "keys": "trace",

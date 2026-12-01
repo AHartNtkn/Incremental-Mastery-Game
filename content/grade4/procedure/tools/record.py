@@ -588,6 +588,15 @@ def record(only=None, out=None):
     # rule 7(d): a type with no feasible template is refused, and so is every family whose worked solutions
     # use it (its items cannot be built); the selection is made over the other types and families, and the
     # refused ones are recorded with the reason (an outstanding obligation, which check.py reports by name)
+    # a tile-built field is the fallback: where the step's own drag (an option set, board, tray or drop on the
+    # item's own objects) is feasible, the field is not offered, or it would tie on guess resistance and win
+    # on carriers alone (Anthony 2026-12-01: no typed input; ItemView builds fields from tiles)
+    fields = set(CONVENTIONS["field_templates"])
+    for r, rows in ct.items():
+        if any(c["template"] not in fields and chk.construct._feasible(c) for c in rows):
+            ct[r] = [c if c["template"] not in fields else
+                     {"mode": c["mode"], "template": c["template"], "e": 0,
+                      "ineligible": "a field is offered only where no other drag template is feasible"} for c in rows]
     obstructed = {r: "; ".join(f"{c['template']}: " + str(c.get("ineligible") or f"e = {c.get('e_declared', c.get('e'))} under rule 8's declared law")
                                for c in ct[r])
                   for r in sorted(occ) if not any(chk.construct._feasible(c) for c in ct[r])}

@@ -55,24 +55,45 @@
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.98,
+  "add.decide_carry|word-field": 0.98,
   "add.fact|number-board": 0.999996,
+  "add.fact|number-field": 0.999999,
   "cmp.decide_more_places|option-drop": 0.75,
+  "cmp.decide_more_places|word-field": 0.75,
   "cmp.decide_next_place|option-drop": 0.875,
+  "cmp.decide_next_place|word-field": 0.875,
   "cmp.digits|option-drop": 0.997229,
+  "cmp.digits|word-field": 0.997229,
   "cmp.whole|option-drop": 0.998971,
+  "cmp.whole|word-field": 0.998971,
   "copy|slot-fill": 0.857142,
   "pv.all_zero|number-board": 1.0,
+  "pv.all_zero|number-field": 1.0,
+  "pv.combine|number-field": 1.0,
+  "pv.compose|number-field": 0.999999,
   "pv.count_places|number-board": 0.997701,
+  "pv.count_places|number-field": 0.999999,
   "pv.digit_up|number-board": 0.999671,
+  "pv.digit_up|number-field": 0.999999,
   "pv.half_unit|number-board": 0.999808,
+  "pv.half_unit|number-field": 0.999999,
   "pv.ones|number-board": 0.99977,
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.999933,
   "pv.tens|number-board": 0.999791,
+  "pv.tens|number-field": 0.999999,
   "pv.zero_out|number-board": 0.998722,
+  "pv.zero_out|number-field": 0.999999,
   "rnd.decide_down|option-drop": 0.928571,
+  "rnd.decide_down|word-field": 0.928571,
   "rnd.decide_down_half|option-drop": 0.928571,
+  "rnd.decide_down_half|word-field": 0.928571,
   "rnd.meth_digit|option-drop": 0.944444,
+  "rnd.meth_digit|word-field": 0.944444,
   "rnd.meth_halfway|option-drop": 0.944444,
-  "test.equal|option-drop": 0.996527
+  "rnd.meth_halfway|word-field": 0.944444,
+  "test.equal|option-drop": 0.996527,
+  "test.equal|word-field": 0.996527
  },
  "largest_result": {
   "add.fact": 10,
@@ -114,10 +135,6 @@
    [
     1500,
     1500
-   ],
-   [
-    2650,
-    2650
    ],
    [
     2750,
@@ -497,68 +514,93 @@
  "ineligible": {},
  "templates": {
   "add.decide_carry": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "add.fact": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "cmp.decide_more_places": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "cmp.decide_next_place": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "cmp.digits": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "cmp.whole": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "copy": [
    "slot-fill"
   ],
   "pv.all_zero": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.combine": [],
-  "pv.compose": [],
+  "pv.combine": [
+   "number-field"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
   "pv.count_places": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "pv.digit_up": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.half_unit": [],
+  "pv.half_unit": [
+   "number-field"
+  ],
   "pv.ones": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.split": [],
+  "pv.split": [
+   "chart-field"
+  ],
   "pv.tens": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "pv.zero_out": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "rnd.decide_down": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "rnd.decide_down_half": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "rnd.meth_digit": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "rnd.meth_halfway": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "test.equal": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ]
  },
  "chart": {
@@ -601,24 +643,24 @@
     12
    ],
    "0|pv.zero_out|0": [
-    50,
-    50
+    49,
+    49
    ],
    "1|pv.all_zero|0": [
     12,
     12
    ],
    "1|pv.zero_out|0": [
-    50,
-    50
+    49,
+    49
    ],
    "2|add.fact|0": [
     4,
     4
    ],
    "2|copy|0": [
-    12,
-    12
+    11,
+    11
    ],
    "2|pv.all_zero|0": [
     8,
@@ -637,8 +679,8 @@
     4
    ],
    "3|copy|0": [
-    28,
-    28
+    27,
+    27
    ],
    "3|copy|1": [
     4,

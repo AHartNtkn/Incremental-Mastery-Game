@@ -103,17 +103,31 @@
  "failed": [],
  "least_evidence": {
   "div.decide_divide|option-drop": 0.98,
+  "div.decide_divide|word-field": 0.98,
   "div.qdigit|number-board": 0.999908,
+  "div.qdigit|number-field": 0.999999,
   "mul.fact|number-board": 0.999936,
+  "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.999936,
+  "mul.one|number-field": 0.999999,
   "pv.add_ten|number-board": 0.999646,
+  "pv.add_ten|number-field": 0.999999,
   "pv.bring_down|number-board": 0.999999,
+  "pv.bring_down|number-field": 0.999999,
+  "pv.compose|number-field": 1.0,
   "pv.count_units|number-board": 0.999992,
+  "pv.count_units|number-field": 0.999999,
+  "pv.split|chart-field": 0.99875,
   "sub.decide_lend_here|option-drop": 0.95,
+  "sub.decide_lend_here|word-field": 0.95,
   "sub.decide_no_regroup|option-drop": 0.99,
+  "sub.decide_no_regroup|word-field": 0.99,
   "sub.fact|number-board": 0.999953,
+  "sub.fact|number-field": 0.999999,
   "sub.lend|number-board": 0.99977,
-  "sub.self|number-board": 0.999953
+  "sub.lend|number-field": 0.999999,
+  "sub.self|number-board": 0.999953,
+  "sub.self|number-field": 0.999999
  },
  "largest_result": {
   "div.qdigit": 9,
@@ -486,43 +500,59 @@
  "ineligible": {},
  "templates": {
   "div.decide_divide": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "div.qdigit": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "mul.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "mul.one": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "pv.add_ten": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "pv.bring_down": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
-  "pv.compose": [],
+  "pv.compose": [
+   "number-field"
+  ],
   "pv.count_units": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
-  "pv.split": [],
+  "pv.split": [
+   "chart-field"
+  ],
   "sub.decide_lend_here": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "sub.decide_no_regroup": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "sub.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "sub.lend": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "sub.self": [
-   "number-board"
+   "number-board",
+   "number-field"
   ]
  },
  "chart": {

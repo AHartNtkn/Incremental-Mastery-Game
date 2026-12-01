@@ -15,7 +15,15 @@
  "failures": 0,
  "failed": [],
  "least_evidence": {
-  "pv.decide_no_term|option-drop": 0.571428
+  "ans.state|answer-field": 0.999999,
+  "pv.decide_no_term|option-drop": 0.571428,
+  "pv.decide_no_term|word-field": 0.571428,
+  "pv.split|chart-field": 0.9999,
+  "pv.term_hundred_thousands|number-field": 0.999999,
+  "pv.term_hundreds|number-field": 0.999999,
+  "pv.term_ten_thousands|number-field": 0.999999,
+  "pv.term_tens|number-field": 0.999999,
+  "pv.term_thousands|number-field": 0.999999
  },
  "largest_result": {
   "pv.term_hundred_thousands": 900000,
@@ -172,16 +180,31 @@
  "check_inputs": {},
  "ineligible": {},
  "templates": {
-  "ans.state": [],
-  "pv.decide_no_term": [
-   "option-drop"
+  "ans.state": [
+   "answer-field"
   ],
-  "pv.split": [],
-  "pv.term_hundred_thousands": [],
-  "pv.term_hundreds": [],
-  "pv.term_ten_thousands": [],
-  "pv.term_tens": [],
-  "pv.term_thousands": []
+  "pv.decide_no_term": [
+   "option-drop",
+   "word-field"
+  ],
+  "pv.split": [
+   "chart-field"
+  ],
+  "pv.term_hundred_thousands": [
+   "number-field"
+  ],
+  "pv.term_hundreds": [
+   "number-field"
+  ],
+  "pv.term_ten_thousands": [
+   "number-field"
+  ],
+  "pv.term_tens": [
+   "number-field"
+  ],
+  "pv.term_thousands": [
+   "number-field"
+  ]
  },
  "chart": {
   "keys": "trace",

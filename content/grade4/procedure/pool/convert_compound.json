@@ -8,13 +8,26 @@
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.970588,
+  "add.decide_carry|word-field": 0.970588,
   "add.fact|number-board": 0.999991,
+  "add.fact|number-field": 0.999999,
   "copy|slot-fill": 0.933333,
   "mul.fact|number-board": 0.999936,
+  "mul.fact|number-field": 0.999999,
   "pv.bring_down|number-board": 0.999999,
+  "pv.bring_down|number-field": 1.0,
+  "pv.combine|number-field": 0.999999,
+  "pv.compose|number-field": 1.0,
   "pv.ones|number-board": 0.999864,
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.998,
   "pv.tens|number-board": 0.999872,
-  "unit.factor|number-board": 0.999425
+  "pv.tens|number-field": 0.999999,
+  "pv.term_tens|number-field": 0.999999,
+  "rel.equal_groups_total|relation-field": 0.999999,
+  "rel.join|relation-field": 0.999999,
+  "unit.factor|number-board": 0.999425,
+  "unit.factor|number-field": 0.999999
  },
  "largest_result": {
   "add.fact": 12,
@@ -221,38 +234,57 @@
  "ineligible": {},
  "templates": {
   "add.decide_carry": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "add.fact": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
   "copy": [
    "slot-fill"
   ],
   "mul.fact": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
   "pv.bring_down": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.combine": [],
-  "pv.compose": [],
+  "pv.combine": [
+   "number-field"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
   "pv.ones": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.split": [],
+  "pv.split": [
+   "chart-field"
+  ],
   "pv.tens": [
    "number-board",
+   "number-field",
    "tile-to-cell"
   ],
-  "pv.term_tens": [],
-  "rel.equal_groups_total": [],
-  "rel.join": [],
+  "pv.term_tens": [
+   "number-field"
+  ],
+  "rel.equal_groups_total": [
+   "relation-field"
+  ],
+  "rel.join": [
+   "relation-field"
+  ],
   "unit.factor": [
-   "number-board"
+   "number-board",
+   "number-field"
   ]
  },
  "chart": {

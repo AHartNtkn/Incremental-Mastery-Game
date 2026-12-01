@@ -101,10 +101,13 @@ class Durations(unittest.TestCase):
         tab = table({"items": {"p": it(S, script=SCRIPT)}}, {"box": BOX, "speed": [1, 2]})
         m = node_minutes(["p"], tab)
         self.assertAlmostEqual(m["lesson"]["L"], 0.35 + 0.25 + 2 * 0.25)
-        self.assertAlmostEqual(m["lesson"]["tau"], 2 * (3.6 + 3.2 + 3 * 1.7))
-        self.assertAlmostEqual(m["lesson"]["H"], m["lesson"]["tau"] + 2 * 3.6)   # a miss adds "Show me how"
+        # decision 2026-12-01 "Lessons are priced at a careful correct run": the typical run (walk 1.6,
+        # lesson 1.2, test 1.2 here), at the slow speed 2
+        t = item_row("p", it(S, script=SCRIPT), BOX)["typical"]
+        self.assertAlmostEqual(m["lesson"]["tau"], 2 * (t["walk"] + t["lesson"] + 2 * t["test"]))
+        self.assertAlmostEqual(m["lesson"]["H"], m["lesson"]["tau"] + 2 * t["walk"])   # a miss adds "Show me how"
         self.assertAlmostEqual(m["review"]["L"], 0.05)
-        self.assertAlmostEqual(m["review"]["tau"], 2 * (1.7 + 3.6))
+        self.assertAlmostEqual(m["review"]["tau"], 2 * (t["test"] + t["walk"]))
         self.assertIsNone(node_minutes(["p", "missing"], tab))
 
     def test_zero_time_rejected(self):

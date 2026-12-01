@@ -304,51 +304,64 @@ def _candidates(rule, occ):
     def const(m, a=1):
         return [(m, a)] * len(occ)
 
+    # A field (number-field, word-field, relation-field, ...) is built from tiles the player drags into its
+    # box: digits, and the signs and words the subject's results for that template use (no text input,
+    # Anthony 2026-12-01; interfaces ItemView). Its count is its language, as when it was typed.
     # decisions: the trace's options, picked by dropping the operands on the option's chip
     if pr.get("role") == "choose":
         m = len(occ[0][0].get("options") or [])
         out.append(("drag", "option-drop", const(m)))
+        out.append(("drag", "word-field", const(m)))
         return out
     if rule in VOCAB:
         m = len(VOCAB[rule])
         out.append(("drag", "option-drop", const(m)))
+        out.append(("drag", "word-field", const(m)))
         return out
     if rule in WRITTEN:
         tpl = WRITTEN[rule]
+        out.append(("drag", tpl, [field_m(tpl, s) for s, _ in occ]))
         out.append(("drag", "number-board", None, "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"))
         return out
     if rule == "copy":                     # base: drag a value to a place; any value shown can be dragged there
         out.append(("drag", "slot-fill", [(len(c["shown"]), 1) for _, c in occ]))
         return out
     if rule == "ans.state":                # base: the answer's parts written in the answer boxes, committed once
+        out.append(("drag", "answer-field", const(10 ** DIGITS)))
         out.append(("drag", "slot-fill", None, "some answers have two or more parts, and one drop places one; one template serves every occurrence (rule 7d)"))
         return out
     if rule == "card.put":                 # drag one of the cards not yet placed onto this place
         # the cards not yet placed are among its inputs (P._card_left), so a written anchor shows them too
         # (a card equal to the one placed is an equally right response)
         out.append(("drag", "card-drop", [(len(P._card_left(c["inputs"])), P._card_left(c["inputs"]).count(c["inputs"][0])) for _, c in occ]))
+        out.append(("drag", "number-field", const(10 ** DIGITS)))
         return out
     if rule in ("card.largest_left", "card.smallest_left"):   # drag the card from those not yet tried
         out.append(("drag", "card-drop", [(len(set(c["inputs"])), 1) for _, c in occ]))
+        out.append(("drag", "number-field", const(10 ** DIGITS)))
         return out
     if rule == "pv.place_of":              # drop the digit on one of its number's place labels
         out.append(("drag", "place-drop", [(len(c["inputs"][0]), 1) for _, c in occ]))
+        out.append(("drag", "word-field", const(7)))
         return out
     if rule == "name.periods":             # drop the divider in one of the gaps between the name's words
         words = lambda c: len(str(c["inputs"][0]).replace(",", " ").replace("-", " ").split())
         out.append(("drag", "gap-drop", [(words(c) - 1, 1) for _, c in occ]))
         # the field's language is the name's own words: type the word the thousands period ends on (the
         # last word means no split); no other response is in the field's vocabulary (review 23 L-1)
+        out.append(("drag", "word-field", [(words(c), 1) for _, c in occ]))
         return out
     if rule == "ord.next":                 # drag the number that comes next from those not yet written
         def n_items(c):
             g = c["givens"]
             return len([k for k, v in g.items() if _ints(v)]) if any(_ints(v) for v in g.values()) else len(g.get("in", []))
         out.append(("drag", "card-drop", [(n_items(c) - c["taken"], 1) for _, c in occ]))
+        out.append(("drag", "number-field", const(10 ** DIGITS)))
         return out
     if rule == "ord.place":                # drop the item in a gap of the row built so far
         # the row is among the step's inputs (P._place_gap): a row of L has L + 1 gaps
         out.append(("drag", "gap-drop", [(P._place_gap(c["inputs"])[1] + 1, 1) for _, c in occ]))
+        out.append(("drag", "number-field", const(10 ** DIGITS)))      # the gap's number
         return out
     if all(_ints(r) for r in res) and all(c["chart"] and c["key"] is not None for _, c in occ):
         # every occurrence's product has a chart cell (rule 7(d); note 79 §2.1): drop a tile of the tray on it.
@@ -361,6 +374,7 @@ def _candidates(rule, occ):
         if max(res) < BOARD:
             out.append(("drag", "number-board", ms))
         # the field's language is every numeral of up to DIGITS digits: its accepted count is taken over all of it
+        out.append(("drag", "number-field", [(10 ** DIGITS, max(1, accepted_in(rule, c["inputs"], 0, 10 ** DIGITS))) for _, c in occ]))
         return out
     if all(_ints(r) for r in res):
         hi = max(res)
@@ -368,18 +382,23 @@ def _candidates(rule, occ):
             out.append(("drag", "number-board", const(BOARD)))
         else:
             out.append(("drag", "number-board", None, f"a required output, {hi:,}, is beyond the board's {BOARD} detents"))
+        out.append(("drag", "number-field", const(10 ** DIGITS)))
         return out
     if rule in ("dec.read", "dec.read_model"):
+        out.append(("drag", "count-unit-field", const(2 * 10 ** DIGITS)))
         out.append(("drag", "number-board", None, "the response has two parts, a count and a unit; one drop gives one"))
         return out
     if rule in ("fac.one", "fac.recall_pair"):
+        out.append(("drag", "pair-field", const(10 ** (2 * DIGITS))))
         out.append(("drag", "number-board", None, "the response is a pair; one drop gives one value"))
         return out
     if rule.startswith("rel.") or rule == "geo.rect_sides":
+        out.append(("drag", "relation-field", const(len(RELS) * 10 ** DIGITS)))
         out.append(("drag", "slot-fill", None, "the quantities must be put in roles and the relation named; one drag places one value"))
         return out
     if rule in ("ord.by_digit", "ord.by_places"):
         k = [len(s["result"]) for s, _ in occ]
+        out.append(("drag", "number-field", [(10 ** n, 1) for n in k]))      # a rank digit per item
         out.append(("drag", "gap-drop", None, "each item is ranked; one drop ranks one item"))
         return out
     raise SystemExit(f"translate: no template class for {rule} (results {res[:3]})")

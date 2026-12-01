@@ -8,12 +8,23 @@
  "failed": [],
  "least_evidence": {
   "cmp.decide_more_places|option-drop": 0.9,
+  "cmp.decide_more_places|word-field": 0.9,
   "cmp.decide_next_place|option-drop": 0.928571,
+  "cmp.decide_next_place|word-field": 0.928571,
   "cmp.digits|option-drop": 0.994074,
+  "cmp.digits|word-field": 0.994074,
   "cmp.whole|option-drop": 0.995884,
+  "cmp.whole|word-field": 0.995884,
   "name.periods|gap-drop": 0.75,
+  "name.periods|word-field": 0.9,
+  "name.read|number-field": 0.999999,
+  "pv.combine|number-field": 0.999999,
   "pv.count_places|number-board": 0.997701,
-  "test.relation|option-drop": 0.992187
+  "pv.count_places|number-field": 0.999999,
+  "pv.split|chart-field": 0.999996,
+  "pv.term_thousands|number-field": 0.999999,
+  "test.relation|option-drop": 0.992187,
+  "test.relation|word-field": 0.992187
  },
  "largest_result": {
   "name.read": 950,
@@ -224,29 +235,44 @@
  "ineligible": {},
  "templates": {
   "cmp.decide_more_places": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "cmp.decide_next_place": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "cmp.digits": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "cmp.whole": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ],
   "name.periods": [
-   "gap-drop"
+   "gap-drop",
+   "word-field"
   ],
-  "name.read": [],
-  "pv.combine": [],
+  "name.read": [
+   "number-field"
+  ],
+  "pv.combine": [
+   "number-field"
+  ],
   "pv.count_places": [
-   "number-board"
+   "number-board",
+   "number-field"
   ],
-  "pv.split": [],
-  "pv.term_thousands": [],
+  "pv.split": [
+   "chart-field"
+  ],
+  "pv.term_thousands": [
+   "number-field"
+  ],
   "test.relation": [
-   "option-drop"
+   "option-drop",
+   "word-field"
   ]
  },
  "chart": {
