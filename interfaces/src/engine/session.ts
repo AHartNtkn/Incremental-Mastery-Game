@@ -3,13 +3,15 @@
 // is a skill", Consequences: "differing only in feedback after a move";
 // theory/110 2.5): lessons refuse a wrong commit with the
 // reason, tests keep it, guides accept only the directed move. What is
-// offered and what a move computes never depend on the mode (G2).
+// offered and what a move computes never depend on the mode (G2). A puzzle
+// (puzzle.ts) runs in play mode: every offered move is kept and nothing is
+// graded, since puzzle play is not study (note 76 Prop. 8 condition 2).
 
 import type { Frame, Item, LogEntry, Move, MoveSpec, ScriptStep, SkillModule, UnitId, Verdict } from "./types";
 import { Guide } from "./guide";
 import { annotated } from "./annotate";
 
-export type Mode = "lesson" | "test" | "guide";
+export type Mode = "lesson" | "test" | "guide" | "play";
 
 export class Catalog<S> {
   readonly modules = new Map<UnitId, SkillModule<S>>();
@@ -67,7 +69,7 @@ export const REFUSED_PER_SITE = 2;
 /** Where the budget is enforced at commit: nowhere. The cap on kept commits is read at submission, where
  *  in a scored item it is the scoring rule that a wasted commit fails the item. Undo is free in every
  *  mode (Anthony, 2026-11-24: moves undone are recorded as evidence, not refused). */
-export const KEPT_AT_COMMIT: Record<Mode, boolean> = { lesson: false, guide: false, test: false };
+export const KEPT_AT_COMMIT: Record<Mode, boolean> = { lesson: false, guide: false, test: false, play: false };
 
 export class Session<S> {
   state: S;
@@ -90,6 +92,8 @@ export class Session<S> {
   accepted = 0;
   /** Undos made so far. */
   undos = 0;
+  /** The kept commits, in order: what a puzzle's metrics read (puzzle.ts). */
+  private keptMoves: Move[] = [];
   /** Whether a kept commit or an undo was made since the last failed submission (theory/110 rule 6). */
   private actSinceFail = true;
 
@@ -113,8 +117,8 @@ export class Session<S> {
     // every lesson and guided session is bounded at each commit site (theory/68 §5; note 44 item 4):
     // an item that cannot name the site a move tries cannot be run there
     // an item's budget is finite (theory/110 rule 4; note 44 item 4)
-    if (!Number.isInteger(item.budget) || item.budget < 1) throw new Error(`${item.id}: the item's budget is ${item.budget}; it must be a whole number of commits (theory/110 rule 4)`);
-    if (mode !== "test" && !item.site) throw new Error(`${item.id}: a ${mode} needs the item's commit site for each move (theory/68 §5)`);
+    if (mode !== "play" && (!Number.isInteger(item.budget) || item.budget < 1)) throw new Error(`${item.id}: the item's budget is ${item.budget}; it must be a whole number of commits (theory/110 rule 4)`);
+    if ((mode === "lesson" || mode === "guide") && !item.site) throw new Error(`${item.id}: a ${mode} needs the item's commit site for each move (theory/68 §5)`);
     this.state = item.givens(seed);
     if (resume && mode !== "guide") throw new Error(`${item.id}: only a guide resumes from a restored state (note 25 C5)`);
     for (const m of resume?.restore ?? []) this.state = catalog.spec(m.kind).apply(this.state, m).state;
@@ -131,6 +135,18 @@ export class Session<S> {
     return this.history.length;
   }
 
+  /** The kept commits, in the order made. */
+  get moves(): Move[] {
+    return [...this.keptMoves];
+  }
+
+  /** The specs this item offers: its palette's, narrowed to its move kinds where it declares them (a puzzle). */
+  private specs(): MoveSpec<S>[] {
+    const all = this.catalog.visible(this.item.palette);
+    const kinds = this.item.moves && new Set(this.item.moves);
+    return kinds ? all.filter((s) => kinds.has(s.kind)) : all;
+  }
+
   /** Why no commit is offered, or undefined while one is (theory/110 rules 3 and 5; F1: no act, a reason). */
   get closed(): string | undefined {
     if (this.submitted) return this.mode === "test" ? "This test has been submitted." : "This item has ended.";
@@ -141,7 +157,7 @@ export class Session<S> {
 
   offers(): Move[] {
     if (this.closed) return [];
-    return this.catalog.visible(this.item.palette).flatMap((s) => s.offers(this.state));
+    return this.specs().flatMap((s) => s.offers(this.state));
   }
 
   /** Whether an undo is offered: whenever a kept commit stands and the item is not submitted. */
@@ -154,7 +170,7 @@ export class Session<S> {
   doneOffered(): boolean {
     if (this.submitted) return false;
     if (this.guide) return this.guide.done;
-    return this.mode === "lesson" ? this.actSinceFail : true;
+    return this.mode === "lesson" || this.mode === "play" ? this.actSinceFail : true;
   }
 
   private keyOf = (m: Move) => {
@@ -173,7 +189,7 @@ export class Session<S> {
     const spec = this.catalog.spec(m.kind);
     const now = this.clock();
     const offered = this.offers().length;
-    const visible = this.catalog.visible(this.item.palette).includes(spec);
+    const visible = this.specs().includes(spec);
     if (!visible || !spec.accepts(this.state, m)) throw new Error(`move not offered: ${m.kind}(${m.args.join(",")})`);
     const verdict = spec.verdict(this.state, m);
     const menu = spec.menu ? this.catalog.menuAt(this.item.palette, spec.menu, this.state) : undefined;
@@ -195,8 +211,8 @@ export class Session<S> {
     }
     // the act's mark for its unit (theory/79 §2.2): the verdict, until a wrong commit is kept in a
     // test; from then on, graded on the act's actual inputs, and unscored outside its bounds
-    const graded = this.item.gradeAct?.(this.state, m);
-    const right = this.afterWrong ? graded?.right : verdict.ok;
+    const graded = this.mode === "play" ? undefined : this.item.gradeAct?.(this.state, m);
+    const right = this.mode === "play" ? undefined : this.afterWrong ? graded?.right : verdict.ok;
     if (this.afterWrong && !graded) throw new Error(`${this.item.id}: a wrong commit is kept, and the item cannot grade ${m.kind} on its actual inputs (theory/79 §2.2)`);
     const unscored = this.afterWrong ? graded!.unscored : false;
     const ungraded = this.afterWrong && graded!.ungraded ? true : undefined;
@@ -204,9 +220,10 @@ export class Session<S> {
     if (accepted) {
       const r = spec.apply(this.state, m);
       this.afterWrongHistory.push(this.afterWrong);
-      if (!verdict.ok) this.afterWrong = true;
+      if (!verdict.ok && this.mode !== "play") this.afterWrong = true;
       this.history.push(this.state);
       this.state = r.state;
+      this.keptMoves.push(m);
       this.accepted++;
       this.actSinceFail = true;
       effects = r.effects;
@@ -241,6 +258,7 @@ export class Session<S> {
   undo(): boolean {
     if (!this.canUndo()) return false;
     const prev = this.history.pop()!;
+    this.keptMoves.pop();
     this.undos++;
     this.actSinceFail = true;
     this.state = prev;
@@ -276,7 +294,7 @@ export class Session<S> {
     // Done where it is not offered does nothing and logs nothing (theory/110 rules 1 and 6)
     if (!this.doneOffered()) return { ok: false, error: this.guide ? "The walk is not done yet." : "Make a move before trying Done again." };
     // where the budget is not enforced at commit, the cap on kept commits is checked here (theory/110 4e)
-    const v: Verdict = !KEPT_AT_COMMIT[this.mode] && this.kept > this.item.budget ? { ok: false, error: `uses ${this.kept} moves; the cap is ${this.item.budget}` } : this.item.grade(this.state);
+    const v: Verdict = this.mode !== "play" && !KEPT_AT_COMMIT[this.mode] && this.kept > this.item.budget ? { ok: false, error: `uses ${this.kept} moves; the cap is ${this.item.budget}` } : this.item.grade(this.state);
     // a test has one submission; a passing submission ends the item in every mode (theory/110 rule 6)
     if (this.mode === "test" || v.ok) this.submitted = v;
     else this.actSinceFail = false;

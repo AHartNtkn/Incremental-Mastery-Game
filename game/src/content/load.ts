@@ -23,6 +23,7 @@ const bySubject = (files: Record<string, Loader>) =>
 
 const DAGS: Record<string, Loader> = bySubject(import.meta.glob("../../../content/*/dag.json", { import: "default" }));
 const MODULES: Record<string, Loader> = bySubject(import.meta.glob("../../../interfaces/src/*/index.ts"));
+const PUZZLES: Record<string, Loader> = bySubject(import.meta.glob("../../../interfaces/src/*/puzzles.ts"));
 // Each subject's town folder, game/content/<subject>/town/ (game/TOWN.md): its JSON files (layout.json, monuments.json,
 // buildings/<node>/building.json) and its SVG files, read only for the subject that runs.
 const TOWN_JSON = import.meta.glob(["../../content/*/town/*.json", "../../content/*/town/buildings/*/building.json"], { import: "default" });
@@ -68,6 +69,9 @@ const joined = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(
 export async function loadContent(): Promise<{ pkg: ContentPackage; note?: string }> {
   const { subject, note: chosen } = chooseSubject(new URLSearchParams(location.search).get("content"), subjects());
   if (!subject) throw new Error(chosen);
-  const { pkg, notes } = await loadSubject(subject, DAGS[subject], async () => (MODULES[subject] ? ((await MODULES[subject]()) as ItemModule) : {}));
+  const { pkg, notes } = await loadSubject(subject, DAGS[subject], async () => ({
+    ...(MODULES[subject] ? ((await MODULES[subject]()) as ItemModule) : {}),
+    ...(PUZZLES[subject] ? { PUZZLES: ((await PUZZLES[subject]()) as ItemModule).PUZZLES } : {}),
+  }));
   return { pkg, note: joined(chosen, ...notes) };
 }

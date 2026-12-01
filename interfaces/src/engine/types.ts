@@ -162,6 +162,8 @@ export interface Item<S> {
   prompt: string;
   /** Units whose moves are offered (base units are always offered). */
   palette: UnitId[];
+  /** Where set, only these move kinds of the palette are offered: a puzzle's move set (puzzle.ts). */
+  moves?: string[];
   /** Move cap on the kept construction (undo is free). Infinity when uncapped. */
   budget: number;
   /** Givens for a seed; seed 0 is the canonical figure. */

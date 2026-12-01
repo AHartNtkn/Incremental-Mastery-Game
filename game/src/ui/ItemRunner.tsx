@@ -12,7 +12,8 @@ import type { Item, LogEntry, Move, ScriptStep, Verdict } from "../../../interfa
 import { Widget } from "./widgets";
 import type { Instrument } from "../../../interfaces/src/render/ItemView";
 
-export type RunResult = { verdict: Verdict; log: LogEntry[] };
+/** `state` and `moves` are the final state and the kept commits, which a puzzle's metrics read. */
+export type RunResult = { verdict: Verdict; log: LogEntry[]; state?: unknown; moves?: Move[] };
 
 export function ItemRunner(props: {
   catalog: Catalog<any>;
@@ -59,11 +60,11 @@ export function ItemRunner(props: {
     const ended = !!session.submitted;
     const v = session.submit();
     refresh();
-    if (mode === "lesson" && !v.ok && !ended) {
-      setMsg({ text: "Not quite yet. Have another look.", tone: "bad" });
+    if ((mode === "lesson" || mode === "play") && !v.ok && !ended) {
+      setMsg({ text: mode === "play" ? v.error ?? "Not solved yet." : "Not quite yet. Have another look.", tone: "bad" });
       return;
     }
-    props.onDone({ verdict: v, log: session.log });
+    props.onDone({ verdict: v, log: session.log, state: session.state, moves: session.moves });
   };
 
   const devSolve = () => {

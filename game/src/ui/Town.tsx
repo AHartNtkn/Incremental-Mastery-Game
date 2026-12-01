@@ -57,8 +57,9 @@ function Art({ sprite, style }: { sprite?: Sprite; style?: Record<string, string
 export function Town(props: {
   plots: PlotView[];
   town: TownLayout;
-  /** Each monument of the town file and whether it is open (its puzzle's units learned); only open ones show. */
-  monuments: { id: string; open: boolean }[];
+  /** Each monument of the town file and whether it is open (its puzzle's units learned); only open ones show,
+   *  with their bubble (its price, or what its puzzle adds) when there is one. */
+  monuments: { id: string; open: boolean; bubble?: Bubble }[];
   wonder: { open: boolean; show: boolean; label?: string };
   hall?: Bubble;
   onBubble: (id: string | "hall" | "wonder") => void;
@@ -68,6 +69,7 @@ export function Town(props: {
   const { hall, wonder, plots, scenery, growth } = props.town;
   const ground = scenery.ground;
   const placeOf = new Map(props.town.monuments.map((m) => [m.id, m]));
+  const bubbleOf = new Map(props.monuments.map((m) => [m.id, m.bubble]));
   const shown = props.monuments.filter((m) => m.open && placeOf.has(m.id)).map((m) => placeOf.get(m.id)!);
   const pts = [hall, ...props.plots.map((p) => plots[p.node.id]), ...shown, ...(props.wonder.show ? [wonder] : [])];
   const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
@@ -115,6 +117,7 @@ export function Town(props: {
         <g key={m.id} className="monument" transform={`translate(${m.x},${m.y})`} role="button" aria-label="A monument"
           onClick={(e) => { e.stopPropagation(); props.onBubble(`monument:${m.id}`); }}>
           <Art sprite={props.town.monumentArt[m.id]} />
+          {bubbleOf.get(m.id) && <g transform="translate(0,-30)"><BubbleMark b={bubbleOf.get(m.id)!} onClick={() => props.onBubble(`monument:${m.id}`)} /></g>}
         </g>
       ))}
       {props.wonder.show && (

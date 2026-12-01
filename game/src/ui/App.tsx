@@ -4,7 +4,7 @@ import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
 import { collect, ripeningPerDay } from "../core/economy";
 import {
-  DAY_MS, advance, buildReward, latticeDay, buy, buyCoins, canAfford, finishLesson, finishReview, lessonChoices, meanLessonMin, newGame, nowMs,
+  DAY_MS, advance, buildReward, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, finishLesson, finishReview, lessonChoices, meanLessonMin, newGame, nowMs,
   pendingReviews, studyMore, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, type Bubble, type PlotView } from "./Town";
@@ -12,7 +12,9 @@ import { townOf } from "../content/town";
 import { builtDays, monumentNeeds, monumentOpen } from "../content/monuments";
 import { Card, inspiration } from "./Card";
 import { BuildingCoins, CoinHud, coins, flourishesOf, lookOf, setUpgrades, workshop } from "./CoinShop";
-import { canBuy, coinsShown, setCoinSchedule, type CoinItem } from "../core/coins";
+import { canBuy, canBuyMonument, coinsShown, setCoinSchedule, setPuzzles, type CoinItem } from "../core/coins";
+import { gap } from "../core/puzzles";
+import { MonumentPanel, PuzzleCard, monumentLabel } from "./Monument";
 import { coinSchedule } from "../core/coin-schedule";
 import { countdown, dayBar, inflowForecast, researchBar, untilRipe } from "./clock";
 
@@ -43,11 +45,17 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   // The town is the subject's town file, with the stopgap for what it leaves out (src/content/town.ts).
   const town = useMemo(() => townOf(nodes, pkg.town), [nodes, pkg]);
   // What each monument needs built before it opens, derived from its puzzle's moves (src/content/monuments.ts).
-  const monumentNeedsById = useMemo(() => new Map(town.monuments.map((m) => [m.id, monumentNeeds(m, pkg.catalog, nodes)])), [town, pkg, nodes]);
+  const puzzles = pkg.puzzles ?? {};
+  const monumentNeedsById = useMemo(() => new Map(town.monuments.map((m) => [m.id, monumentNeeds(m, puzzles, pkg.catalog, nodes)])), [town, pkg, nodes]); // eslint-disable-line react-hooks/exhaustive-deps
   useMemo(() => {
     setUpgrades(Object.fromEntries(Object.entries(town.plots).map(([id, p]) => [id, p.levels])));
     setCoinSchedule(pkg.schedule ?? coinSchedule({}));
-  }, [pkg, town]);
+    // Each monument's puzzle, with what its bonus reads: its metrics' bounds, the curated gap g_best and ε (puzzles.ts).
+    setPuzzles(Object.fromEntries(town.monuments.map((m) => {
+      const p = puzzles[m.puzzle], bounds = p.metrics.map((x) => ({ worst: x.worst, ideal: x.ideal }));
+      return [p.id, { monument: m.id, bounds, gBest: gap(p.curated, bounds), epsilon: p.epsilon }];
+    })));
+  }, [pkg, town]); // eslint-disable-line react-hooks/exhaustive-deps
   const model = useMemo(() => new Model(nodes), [nodes]);
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
   const dev = useMemo(() => new URLSearchParams(location.search).has("dev"), []);
@@ -56,6 +64,8 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const [peek, setPeek] = useState<{ id: string; x: number; y: number } | null>(null);
   const [gain, setGain] = useState<{ text: string; k: number } | null>(null);
   const [note, setNote] = useState<{ title: string; text: string } | null>(null);
+  const [monument, setMonument] = useState<string | null>(null);
+  const [playing, setPlaying] = useState<string | null>(null);
 
   useEffect(() => {
     const h = setInterval(() => setG((x) => advance(x, nodes, model)), 1000);
@@ -132,12 +142,10 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const onBubble = (id: string) => {
     setPeek(null);
     setNote(null);
+    setMonument(null);
     if (id === "hall")
       return setNote({ title: "Town hall", text: `A new day starts in ${countdown(day.left)}. That's when the day's research is chosen.` });
-    if (id.startsWith("monument:")) {
-      const needs = monumentNeedsById.get(id.slice(9)) ?? [];
-      return setNote({ title: "A monument", text: `${needs.length === 0 ? "Its puzzle needs nothing you haven't learned." : needs.length === 1 ? "Its puzzle is ready: the building it needs stands." : `Its puzzle is ready: the ${needs.length} buildings it needs stand.`} Buying it with coins isn't in this version yet.` });
-    }
+    if (id.startsWith("monument:")) return setMonument(id.slice(9));
     if (id === "wonder")
       return setNote({ title: "The wonder", text: allBuilt ? "Everything is ready for it. It isn't in this version yet." : `It can rise once every building stands. ${built.length} of ${nodes.length} stand now.` });
     const n = byId.get(id)!;
@@ -184,11 +192,16 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       <Town
         plots={plots}
         town={town}
-        monuments={town.monuments.map((m) => ({ id: m.id, open: monumentOpen(monumentNeedsById.get(m.id) ?? [], builtOn, latticeDay(nowMs(g))) }))}
+        monuments={town.monuments.map((m) => {
+          const open = monumentOpen(monumentNeedsById.get(m.id) ?? [], builtOn, latticeDay(nowMs(g)));
+          const label = coinsShown() ? monumentLabel(g, m.id, m.puzzle) : undefined;
+          const bought = g.coins.monuments.includes(m.id);
+          return { id: m.id, open, bubble: label ? { kind: bought ? "research" : "build", label, dim: !bought && !canBuyMonument(g.coins, m.id, open) } : undefined };
+        })}
         wonder={{ open: allBuilt, show: built.length >= Math.min(3, nodes.length), label: `🏠 ${built.length} of ${nodes.length}` }}
         onBubble={onBubble}
         onBuilding={(id) => { setNote(null); setPeek(peek?.id === id ? null : { id, x: 0, y: 0 }); }}
-        onGround={() => { setPeek(null); setNote(null); }}
+        onGround={() => { setPeek(null); setNote(null); setMonument(null); }}
       />
       <div className="hud">
         <div className="purse" aria-live="polite">
@@ -228,6 +241,21 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           <b>{note.title}</b>
           <span>{note.text}</span>
         </div>
+      )}
+      {monument && town.monuments.some((m) => m.id === monument) && (() => {
+        const m = town.monuments.find((x) => x.id === monument)!;
+        const isOpen = monumentOpen(monumentNeedsById.get(m.id) ?? [], builtOn, latticeDay(nowMs(g)));
+        return (
+          <MonumentPanel g={g} nodes={nodes} id={m.id} puzzle={puzzles[m.puzzle]} open={isOpen}
+            onBuy={() => { setG((x) => buyMonumentNow(x, nodes, m.id, isOpen)); setGain({ text: "🧩", k: Date.now() }); }}
+            onPlay={() => { setMonument(null); setPlaying(m.puzzle); }}
+            onClose={() => setMonument(null)} />
+        );
+      })()}
+      {playing && puzzles[playing] && (
+        <PuzzleCard pkg={pkg} puzzle={puzzles[playing]} dev={dev}
+          onSolved={(scores) => setG((x) => solvePuzzle(x, nodes, playing, scores))}
+          onClose={() => setPlaying(null)} />
       )}
       {card && open && (
         <Card

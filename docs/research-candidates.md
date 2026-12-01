@@ -345,6 +345,31 @@ derivation rather than by the plan's budget.
 90; candidate 1 (planning with an unknown daily budget) and 3 (where a
 lesson does not fit) are adjacent.
 
+## 15. ε of the puzzle bonus
+
+**Where.** `game/src/core/puzzles.ts` `puzzleBonus`, note 85 §1:
+B_p(g) = B̄_p·log((1+ε)/(g+ε))/log((1+ε)/(g_best+ε)) with only the bound
+0 < ε ≤ g_best (g_best > 0). Each puzzle carries ε as a chosen input
+(`interfaces/src/engine/puzzle.ts`); grade 4's placeholders take the gap
+of one move over the best, the finest step their one metric can show.
+
+**Question.** Note 82 R3's premise, "each halving of the gap pays the
+same", holds to within the ratio ε/g, and the pay beyond the curated
+best, B_p(0)/B̄_p = log((1+ε)/ε)/log((1+ε)/(g_best+ε)), grows without
+bound as ε falls. Is there an ε, as a function of the puzzle's metrics
+(their resolution: the smallest gap a solution can show) and g_best,
+that is optimal for the stated objectives: R3 as far down as solutions
+can go, and the pay beyond the curated best bounded so that rules (b)
+and (c) of note 88 §4, set at the curated best, still hold for a player
+who beats it? Taking ε at the gap's resolution keeps R3 exact on every
+step a solution can take; whether that bound on the overshoot is the
+one the rules need is the open part. An answer fixes ε by a rule and
+removes it from the puzzle's chosen inputs.
+
+**Known.** Notes 76 (Prop. 8, hypervolume), 82 (R3), 85 (§1), 88 (§4,
+"the pay beyond the curated best … stays a bounded reward outside the
+balance").
+
 ## 11. How the AI work is coordinated
 
 **Where.** The workflow rules in force: CLAUDE.md, `docs/workflow-correction.md`

@@ -6,8 +6,11 @@
 //   is that building's next flourish and multiplies its base production by k:
 //   x_i = u · k^(ℓ_i − 1) · m_i, m_i = log(1 + S) · min(1, R / 0.9) of its own unit (note 76 Prop. 7).
 //   Nothing opened, nothing produced; reviews pay no coins by themselves.
-// - Income is Y = X · F, F = 1 + Σ_p B_p over puzzles (rule B). No price depends on F. There are no
-//   puzzles until puzzle content exists, so F = 1.
+// - Income is Y = X · F, F = 1 + Σ_p B_p over the puzzles of the monuments bought (rule B), B_p computed from
+//   the player's solutions by puzzles.ts. No price depends on F.
+// - A monument is bought once, for its price p_j fixed on the reference at its opening (note 88 §4c Rule M″,
+//   from the coin schedule), once its puzzle's units are learned (content/monuments.ts says when). Buying it
+//   opens its one puzzle.
 // - Level ℓ costs p(ℓ) and needs the town's knowledge L ≥ τ(ℓ), the same on every building (Rule S).
 //   A price depends on the level bought and nothing else, so no action changes it. p, τ, ℓ_max and k
 //   are computed by coin-schedule.ts from the content's coin inputs; none is typed. Until those inputs
@@ -20,6 +23,7 @@ import { COIN_BASE_PRODUCTION } from "./constants.generated";
 import { coinSchedule, type CoinSchedule } from "./coin-schedule";
 import { TARGET, recall, recallIntegral, type Memory } from "./memory";
 import { nodeDayFlat } from "./value";
+import { addSolution, gap, puzzleBonus, type MetricBounds } from "./puzzles";
 import type { Node } from "../content/schema";
 
 export type Coins = {
@@ -36,9 +40,22 @@ export type Coins = {
   L: number;
   /** For each built node, the lattice day from which its node-days are not yet collected. */
   from: Record<string, number>;
+  /** The monuments bought, by id. */
+  monuments: string[];
+  /** Each opened puzzle's non-dominated solutions, as score vectors (puzzles.ts addSolution). */
+  fronts: Record<string, number[][]>;
 };
 
-export const newCoins = (t: number): Coins => ({ m: 0, t, levels: {}, looks: {}, L: 0, from: {} });
+export const newCoins = (t: number): Coins => ({ m: 0, t, levels: {}, looks: {}, L: 0, from: {}, monuments: [], fronts: {} });
+
+/** What the coins need of a puzzle: its monument, its metrics' worst and ideal values, the gap of its curated
+ *  solutions g_best and its ε (interfaces/src/engine/puzzle.ts). */
+export type PuzzleTerms = { monument: string; bounds: MetricBounds; gBest: number; epsilon: number };
+
+let puzzles: Record<string, PuzzleTerms> = {};
+
+/** Put the content's puzzles in force (once, when a content package loads). */
+export const setPuzzles = (p: Record<string, PuzzleTerms>) => { puzzles = p; };
 
 /** Building `node`'s level `level`; past the opening, `look` is the flourish the player picked for it. */
 export type CoinItem = { node: string; level: number; look?: number };
@@ -60,8 +77,44 @@ export const coinsShown = () => maxLevel() > 1;
 
 export const levelOf = (c: Coins, id: string) => c.levels[id] ?? 0;
 
-/** The puzzle factor F = 1 + Σ_p B_p (rule B): no puzzles exist yet. */
-export const puzzleFactor = (_c: Coins) => 1;
+/** Puzzle p's bonus B_p now (note 85 §1), 0 until its monument is bought or while the schedule gives it no step. */
+export function puzzleGain(c: Coins, p: string): number {
+  const terms = puzzles[p];
+  const step = schedule.bonuses[p];
+  if (!terms || step === undefined || !c.monuments.includes(terms.monument)) return 0;
+  return puzzleBonus(step, gap(c.fronts[p] ?? [], terms.bounds), terms.gBest, terms.epsilon);
+}
+
+/** The puzzle factor F = 1 + Σ_p B_p (rule B). */
+export const puzzleFactor = (c: Coins) => Object.keys(puzzles).reduce((f, p) => f + puzzleGain(c, p), 1);
+
+/** A monument's price, or undefined while the schedule prices none (it refused, or has no reference path). */
+export const monumentPrice = (id: string): number | undefined => schedule.monuments[id];
+
+/** Whether monument `id` can be bought now: open (its puzzle's units learned), priced, not yet bought, affordable. */
+export function canBuyMonument(c: Coins, id: string, open: boolean): boolean {
+  const p = monumentPrice(id);
+  return open && p !== undefined && !c.monuments.includes(id) && c.m >= p;
+}
+
+/** Buy a monument, which opens its puzzle. Production must have been accrued to now first. */
+export function buyMonument(c: Coins, id: string, open: boolean): Coins {
+  if (!open) throw new Error("not open");
+  if (c.monuments.includes(id)) throw new Error("already bought");
+  const p = monumentPrice(id);
+  if (p === undefined) throw new Error("not priced");
+  if (c.m < p) throw new Error("cannot afford");
+  return { ...c, m: c.m - p, monuments: [...c.monuments, id] };
+}
+
+/** Record a solution's scores on puzzle p, whose monument must be bought. Production must have been accrued
+ *  to now first, since the puzzle factor changes from here. */
+export function recordSolution(c: Coins, p: string, scores: number[]): Coins {
+  const terms = puzzles[p];
+  if (!terms) throw new Error(`no puzzle ${p}`);
+  if (!c.monuments.includes(terms.monument)) throw new Error("its monument is not bought");
+  return { ...c, fronts: { ...c.fronts, [p]: addSolution(c.fronts[p] ?? [], scores, terms.bounds) } };
+}
 
 /** A building's bought base production u · k^(ℓ − 1), 0 before level 1. Levels a town holds beyond the
  *  schedule in force (content grew and the schedule now refuses or has fewer levels, rule 15 keeps the town)

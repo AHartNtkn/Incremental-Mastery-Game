@@ -27,7 +27,7 @@ process.env.TZ = "UTC";
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import type { Catalog } from "../../interfaces/src/engine/session";
-import { monumentNeeds } from "../src/content/monuments";
+import { monumentNeeds, type PuzzleMoves } from "../src/content/monuments";
 import { join } from "node:path";
 import { subjects } from "./subjects";
 import { Model } from "../src/core/planner";
@@ -113,7 +113,7 @@ const lcm = (a: number, b: number) => (a / gcd(a, b)) * b;
 export type ReferenceOutput = { about: string; subject: string; Q: number; rotationPeriods: number[]; path: ReferencePath; starts: StartRun[] };
 
 /** A monument as the run reads it: its id, its puzzle's id, and the nodes whose buildings must stand before it
- *  opens (monumentNeeds of src/content/monuments.ts, from the town file and the subject's catalog). */
+ *  opens (monumentNeeds of src/content/monuments.ts, from the town file, the subject's puzzles and its catalog). */
 export type MonumentNeeds = { id: string; puzzle: string; needs: string[] };
 
 /** One start's opening of a monument: the first return after the last node it needs is built (note 88 §4c), or
@@ -161,7 +161,7 @@ export function referencePath(dag: DagFile, monuments: MonumentNeeds[] = []): Re
 async function main() {
   // normalize warns about items with no module yet; that is the game's concern, not the path's.
   console.warn = () => {};
-  for (const { subject, dag, dir, module } of subjects()) {
+  for (const { subject, dag, dir, module, puzzles } of subjects()) {
     try {
       const d = JSON.parse(readFileSync(dag, "utf8")) as DagFile;
       const monumentsFile = join(dir, "town", "monuments.json");
@@ -169,10 +169,12 @@ async function main() {
       let monuments: MonumentNeeds[] = [];
       if (declared.length) {
         if (!module) throw new Refusal(`its town declares monuments, but it has no item module (interfaces/src/${subject}/index.ts) whose catalog says which units their puzzles' moves use`);
+        if (!puzzles) throw new Refusal(`its town declares monuments, but it has no puzzle module (interfaces/src/${subject}/puzzles.ts) declaring their puzzles' moves`);
         const { CATALOG } = (await import(module)) as { CATALOG: Catalog<any> };
+        const { PUZZLES } = (await import(puzzles)) as { PUZZLES: Record<string, PuzzleMoves> };
         const nodes = normalize({ dag: d, catalog: CATALOG, items: {}, label: subject });
         try {
-          monuments = declared.map((m) => ({ id: m.id, puzzle: m.puzzle.id, needs: monumentNeeds(m, CATALOG, nodes) }));
+          monuments = declared.map((m) => ({ id: m.id, puzzle: m.puzzle, needs: monumentNeeds(m, PUZZLES, CATALOG, nodes) }));
         } catch (e) { throw new Refusal((e as Error).message); }
       }
       const out = referencePath(d, monuments);

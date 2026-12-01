@@ -7,7 +7,7 @@ import { townOf } from "../content/town";
 import { STUB } from "../content/stub-package";
 
 const nodes = normalize(STUB);
-const town = townOf(nodes, { ...STUB.town!, monuments: [{ id: "w", x: 300, y: -200, puzzle: { id: "p", moves: ["answer.add"] } }] });
+const town = townOf(nodes, { ...STUB.town!, monuments: [{ id: "w", x: 300, y: -200, puzzle: "field" }] });
 const draw = (open: boolean) => renderToStaticMarkup(createElement(Town, {
   plots: [], town, monuments: [{ id: "w", open }], wonder: { open: false, show: false },
   onBubble: () => {}, onBuilding: () => {}, onGround: () => {},

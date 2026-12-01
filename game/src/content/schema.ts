@@ -5,6 +5,7 @@
 
 import type { Catalog } from "../../../interfaces/src/engine/session";
 import type { Item } from "../../../interfaces/src/engine/types";
+import type { Puzzle } from "../../../interfaces/src/engine/puzzle";
 import type { CoinSchedule } from "../core/coin-schedule";
 import type { Instrument } from "../../../interfaces/src/render/ItemView";
 import { STUB_LESSON_MIN, STUB_MIN_PER_UNIT, STUB_REVIEW_MIN } from "../core/constants.generated";
@@ -81,10 +82,11 @@ export type BuildingFile = { upgrades?: Flourish[]; spots?: Point[] };
  *  "Fixed, authored town layout"), never derived from learner data. */
 export type TownFiles = { layout?: Layout; buildings?: Record<string, BuildingFile>; monuments?: Monument[]; art?: Record<string, Sprite> };
 
-/** A monument and its one puzzle. The puzzle is a chosen input (note 76 §4 item 5); what the schedule needs
- *  from it is only its move set, as move kinds of the subject's catalog. The units those moves use, and so
- *  when the monument opens, are derived from them (src/content/monuments.ts), never written here. */
-export type Monument = Point & { id: string; puzzle: { id: string; moves: string[] } };
+/** A monument and its one puzzle (note 88 §4c), named by id. The puzzle is a chosen input (note 76 §4 item 5),
+ *  written as a module of the subject (interfaces/src/<subject>/puzzles.ts) that declares its move set. The
+ *  units those moves use, and so when the monument opens, are derived from them (src/content/monuments.ts),
+ *  never written here. */
+export type Monument = Point & { id: string; puzzle: string };
 
 /** What the game needs from a content package. */
 export type ContentPackage = {
@@ -102,6 +104,8 @@ export type ContentPackage = {
   instrument?: Instrument;
   /** Plain-text rendering of an item's state, for the generic view. */
   show?: (itemId: string, s: any) => string;
+  /** The subject's puzzles by id (interfaces/src/<subject>/puzzles.ts, PUZZLES), each held by one monument. */
+  puzzles?: Record<string, Puzzle<any>>;
   /** Placeholder items for DAG items whose module hasn't landed (content/fallback.ts). */
   fallback?: { catalog: Catalog<any>; items: Record<string, Item<any>> };
   label: string;

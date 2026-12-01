@@ -41,7 +41,7 @@ describe("the town is read from the town file (decision 2026-11-23 'Fixed, autho
   it("keeps the stopgap spiral off an authored wonder and monuments (game review 21 F1)", () => {
     for (const k of [1, 2, 3, 4]) {
       const plots = Object.fromEntries(nodes.slice(0, k).map((n, i) => [n.id, { x: 40 * i, y: 30 }]));
-      const wonder = { x: 83, y: 192 }, monument = { id: "m", x: -150, y: -260, puzzle: { id: "p", moves: ["answer.add"] } };
+      const wonder = { x: 83, y: 192 }, monument = { id: "m", x: -150, y: -260, puzzle: "p" };
       const t = townOf(nodes, file(plots, { wonder, monuments: [monument] }));
       for (const id of t.unplaced) for (const p of [wonder, monument]) expect(Math.hypot(t.plots[id].x - p.x, t.plots[id].y - p.y)).toBeGreaterThan(60);
     }
@@ -98,8 +98,10 @@ describe("a subject's package is assembled from data alone", () => {
 });
 
 describe("a town file's monuments are checked when the package is assembled", () => {
-  it("refuses a monument whose puzzle names a move the subject lacks", () => {
-    const bad = file({}, { monuments: [{ id: "m", x: 0, y: 0, puzzle: { id: "p", moves: ["nope"] } }] });
-    expect(() => assemble("stub", STUB.dag, STUB_MODULE, bad)).toThrow(/not in the subject's catalog/);
+  it("refuses a monument whose puzzle the subject lacks, or whose puzzle names a move the subject lacks", () => {
+    const bad = file({}, { monuments: [{ id: "m", x: 0, y: 0, puzzle: "nope" }] });
+    expect(() => assemble("stub", STUB.dag, STUB_MODULE, bad)).toThrow(/not among the subject's puzzles/);
+    const wrong = { ...STUB_MODULE, PUZZLES: { field: { ...STUB_MODULE.PUZZLES!.field, moves: ["nope"] } } };
+    expect(() => assemble("stub", STUB.dag, wrong, file({}, { monuments: [{ id: "m", x: 0, y: 0, puzzle: "field" }] }))).toThrow(/not in the subject's catalog/);
   });
 });

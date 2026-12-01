@@ -74,6 +74,8 @@ export type CoinSchedule = {
   spacing?: number;
   /** Each puzzle's full-score step B̄_p = a_p·F_max. */
   bonuses: Record<string, number>;
+  /** Each monument's price p_j = C_j, fixed at its opening on the reference (note 88 §4c Rule M″). */
+  monuments: Record<string, number>;
   /** What the calculation reports beside its result: d above δ₋, k = 1 for a course without puzzles. */
   notes: string[];
   /** Why only the openings are offered: a missing input or a refusal. */
@@ -85,6 +87,7 @@ export type CoinSchedule = {
 export const openingsOnly = (missing: string[]): CoinSchedule => ({
   levels: [{ price: 0, gate: 0 }],
   bonuses: {},
+  monuments: {},
   notes: [],
   missing,
 });
@@ -389,7 +392,8 @@ export function coinSchedule(inputs: CoinInputs): CoinSchedule {
     if (jump) notes.push(`k lands on a step of the path: k = ${k} gives the levels a log share above the puzzles'`);
     if (!inputs.path.puzzles.length) notes.push("the course has no puzzles, so k = 1 and levels add no production");
     if (inner.d > COIN_RETURN_DAYS) notes.push(`levels cost d = ${inner.d} days of reference income, more than δ₋, so the reference waits more than a day for some (O1 fails for it; more levels per building would fix it)`);
-    return { levels: ruleS(inputs.path, inner.run), k, budget: inner.F, spacing: inner.d, bonuses, notes, missing: [] };
+    const monuments = Object.fromEntries(inputs.path.monuments.map((m) => [m.id, inner.run.monumentAt[m.id].price]));
+    return { levels: ruleS(inputs.path, inner.run), k, budget: inner.F, spacing: inner.d, bonuses, monuments, notes, missing: [] };
   } catch (e) {
     if (e instanceof Refusal) return openingsOnly([e.message]);
     throw e;

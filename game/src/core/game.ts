@@ -7,7 +7,7 @@ import { collect, priceAt, rateOf, ripen, TUNING, type Purse } from "./economy";
 import { Model, SimState, frontier, nextReviewDays, offerNodes, planDay, scoreFirstDays, type Action } from "./planner";
 import { chooseReviewTree, minutePrice, type ReviewTree } from "./review";
 import { courseSchedule } from "./course-schedule";
-import { accrue, buyItem, collectKnowledge, income, newCoins, startKnowledge, type CoinItem, type Coins } from "./coins";
+import { accrue, buyItem, buyMonument, collectKnowledge, recordSolution, income, newCoins, startKnowledge, type CoinItem, type Coins } from "./coins";
 import { PLANNER_HORIZON_DAYS, RECENT_DAYS, STUB_LESSON_MIN } from "./constants.generated";
 import type { Node } from "../content/schema";
 
@@ -397,6 +397,19 @@ export function reviewReward(g: GameState, n: Node, nodes: Node[]): Reward {
   const mem = { ...g.mem };
   practise(mem, [{ pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) }], 0, practiceDay(g));
   return rewardAfter(g, mem, reviewMinutes(g, n), nodes);
+}
+
+/** Buy a monument (coins.ts), `open` when its puzzle's units are learned (content/monuments.ts monumentOpen):
+ *  production is added up to now first. */
+export function buyMonumentNow(g: GameState, nodes: Node[], id: string, open: boolean): GameState {
+  return { ...g, coins: buyMonument(accrue(g.coins, g.mem, nodes, nowLattice(g)), id, open) };
+}
+
+/** Record a solution to an opened puzzle (coins.ts). Production is added up to now first, at the old factor.
+ *  Nothing else changes: puzzle play updates no memory, earns no inspiration and is not study time (note 76 Prop. 8
+ *  condition 2). */
+export function solvePuzzle(g: GameState, nodes: Node[], puzzle: string, scores: number[]): GameState {
+  return { ...g, coins: recordSolution(accrue(g.coins, g.mem, nodes, nowLattice(g)), puzzle, scores) };
 }
 
 /** Buy a building's next coin level (coins.ts): production is added up to now first, on today's memory. */

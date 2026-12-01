@@ -120,10 +120,12 @@ These fill gaps no decision covers yet. None is settled design.
    (decision 2026-12-01 "The town is a folder per subject, with a folder
    per building"): `layout.json` places the hall, the wonder and every
    plot; `monuments.json` the
-   monuments with their puzzles' move sets (each opens when the units
-   those moves use are learned, `src/content/monuments.ts`; none is
-   authored yet; the screen draws each once it opens, and buying it with
-   coins is not built yet); and `buildings/<node>/` holds each building's
+   monuments, each naming its one puzzle in the subject's
+   `interfaces/src/<subject>/puzzles.ts` (each opens when the units its
+   puzzle's moves use are learned, `src/content/monuments.ts`; the screen
+   draws it once open, sells it for its Rule M″ price and then runs its
+   puzzle, `src/ui/Monument.tsx`; grade 4's three hold placeholder
+   puzzles); and `buildings/<node>/` holds each building's
    own upgrades (`building.json`, the same number for every building), its
    SVG and one SVG per upgrade. It is the authored layout of decision
    2026-11-23; the stub's is seeded from the stopgap below, placeholder
@@ -291,6 +293,13 @@ These fill gaps no decision covers yet. None is settled design.
       the coins at today's income, or the knowledge it still needs and
       that research and lessons add it. A building shows what its next
       research adds to its production.
-    - *Not built.* Puzzles (rule B's F = 1 + Σ B_p, so F = 1 for now) and
-      monuments (Rule M) wait for puzzle content; the wonder stays as it
-      is until then.
+    - *Monuments and puzzles.* A monument is bought once for its price
+      from the schedule (note 88 §4c Rule M″) once open; buying it opens
+      its puzzle, a drag workspace offering the puzzle's moves only, in
+      the session's play mode (nothing graded, no memory, no inspiration:
+      note 76 Prop. 8 condition 2). Each solution's scores join the
+      player's non-dominated set; the puzzle's bonus is note 85's B_p(g)
+      on the hypervolume gap of that set (note 76 Prop. 8, note 82 R3),
+      and income is X·F with F = 1 + Σ B_p (`src/core/puzzles.ts`,
+      `coins.ts`). The real puzzles wait for the skill graph; the wonder
+      stays as it is.

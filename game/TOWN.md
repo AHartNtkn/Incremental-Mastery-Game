@@ -10,7 +10,7 @@ have its own art. Art is real SVG files, never text inside JSON.
 ```
 game/content/<subject>/town/
   layout.json              where things stand: hall, wonder, each plot (by node id), growth
-  monuments.json           each monument: id, place, puzzle (its move set)
+  monuments.json           each monument: id, place, the id of its one puzzle
   buildings/<node id>/     one folder per building, named by its DAG node
     building.json          the building's own upgrades in level order (id, icon, name)
     building.svg           the building
@@ -43,8 +43,11 @@ game/content/<subject>/town/
   decided by looking at the whole town, and they change for different reasons
   than art. It is small (a point per node) and keyed by node id, so a change
   shows as a one-line diff.
-- **Monuments are one file.** A monument is a place and a puzzle; its art,
-  if it has its own, is `monuments/<id>.svg`.
+- **Monuments are one file.** A monument is a place and a puzzle, named by
+  id; its art, if it has its own, is `monuments/<id>.svg`. The puzzle itself
+  is code, the subject's `interfaces/src/<subject>/puzzles.ts` (`PUZZLES`,
+  the contract in `interfaces/src/engine/puzzle.ts`): its move set, givens,
+  solved test and metrics. Its moves say when the monument opens.
 
 **SVG files.** A sprite is an ordinary SVG file. Its coordinate origin is the
 anchor it is drawn at (the plot's point, the hall's point), so set the

@@ -8,6 +8,7 @@
 
 import { Catalog } from "../../../interfaces/src/engine/session";
 import type { Item, MoveSpec, SkillModule } from "../../../interfaces/src/engine/types";
+import type { Puzzle } from "../../../interfaces/src/engine/puzzle";
 import { mulberry32 } from "../core/planner";
 import dag from "../../test-fixtures/stub/dag.json";
 import type { DagFile } from "./schema";
@@ -152,8 +153,25 @@ const built = buildItems();
 export const STUB_LABEL = "stub (placeholder content)";
 /** The stub's catalog, exported as every subject's item module exports it (game/tools/subjects.ts reads it). */
 export const CATALOG = built.catalog;
+/** The fixture's one puzzle: a field of 36 squares, fenced with as little fence and as few moves as can be. Two
+ *  metrics, so the hypervolume's trade-offs are exercised; a test fixture, not a chosen puzzle. */
+const FIELD = 36, GRID = 12;
+export const PUZZLES: Record<string, Puzzle<S>> = {
+  field: {
+    id: "field", prompt: `Fence a field of ${FIELD} squares with as little fence as you can.`, moves: ["resize.area"],
+    givens: () => ({ widget: "rect", area: FIELD, perim: null, w: 1, h: 1, max: GRID }),
+    solved: (s) => ((s as RectState).w * (s as RectState).h === FIELD ? { ok: true } : { ok: false, error: `The field must be ${FIELD} squares.` }),
+    metrics: [
+      { id: "fence", name: "fence", worst: 2 * (FIELD / 3 + 3), ideal: 4 * Math.sqrt(FIELD), of: (s) => 2 * ((s as RectState).w + (s as RectState).h) },
+      { id: "moves", name: "moves", worst: 4, ideal: 1, of: (_s, moves) => moves.length },
+    ],
+    curated: [[24, 1]],
+    epsilon: 0.1,
+  },
+};
+
 export const STUB_MODULE: ItemModule = {
-  CATALOG: built.catalog, ITEMS: built.items,
+  CATALOG: built.catalog, ITEMS: built.items, PUZZLES,
   show: (_id, s: S) => (s.widget === "number" ? `${s.q} = ${s.value ?? "?"}` : `${s.w} by ${s.h}`),
 };
 
