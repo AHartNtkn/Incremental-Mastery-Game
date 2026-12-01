@@ -122,12 +122,14 @@ class PipelineTest(unittest.TestCase):
 
     def test_kernel_edit_needs_a_new_decision(self):
         p = self.t / "procedure" / "pipeline.py"
-        p.write_text(p.read_text() + "\n# weakened\n")
+        p.write_text(p.read_text() + "\n# a comment is no change (note 115 R5: by syntax tree)\n")
+        self.assertEqual(self.verify().returncode, 0)
+        p.write_text(p.read_text() + "\nWEAKENED = True\n")
         self.assertEqual(self.verify().returncode, 1)
         with open(self.t / "docs" / "decisions.md", "a") as f:
             f.write("\n## 2026-01-02. Unrelated rule\n\n**Licenses:** `procedure/verify.py`\n")
         sh(self.t, "git", "add", "-A"); sh(self.t, "git", "-c", "user.email=a@b", "-c", "user.name=t", "commit", "-q", "-m", "2")
-        p.write_text(p.read_text() + "\n# weakened again\n")
+        p.write_text(p.read_text() + "\nWEAKENED_AGAIN = True\n")
         r = sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "procedure/pipeline.py",
                "--because", "2026-01-02. Unrelated rule", ok=False)
         self.assertIn("needs a decisions.md", r.stderr)
@@ -147,9 +149,14 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(self.verify("--commit").returncode, 0)
 
     def test_review_binds_to_outputs(self):
+        """note 115 R5: a review records the commit it was made at; it covers the outputs while git reports
+        no change to them since, or, for one not committed then, while its stat holds."""
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.git_commit()
         (self.t / "docs" / "rev.md").write_text(self.form("Accepted."))
         sh(self.t, sys.executable, "procedure/pipeline.py", "review", "toy", "rev", "--verdict", "pass", "--file", "docs/rev.md", "--by", "R")
+        rec = json.loads((self.base / "ledger.json").read_text())["reviews"]["rev"]
+        self.assertEqual(set(rec["files"].values()), {None})
         self.assertNotIn("rev:", self.verify().stdout)
         (self.base / "src.txt").write_text("5\n")
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
@@ -218,11 +225,6 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         led = json.loads((self.base / "ledger.json").read_text())
         self.assertIn("docs/img/a.png", led["reviews"]["rev"]["looked"])
-        self.git_commit()
-        (self.t / "docs" / "img" / "b.png").write_bytes((self.t / "docs" / "img" / "a.png").read_bytes())
-        r = self.record(self.form("Not accepted.", "- F1. the board has 435 detents") + look.replace("a.png", "b.png"), "fail")
-        self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("already committed", r.stderr)                 # note 87 R5: a warning, kept in the record
         self.assertIn("## What I saw", sh(self.t, sys.executable, "procedure/pipeline.py", "review-form", "toy", "rev").stdout)
 
     def test_preview_renders_in_a_copy_and_writes_nothing(self):
@@ -318,21 +320,24 @@ class PipelineTest(unittest.TestCase):
         sh(t, sys.executable, "procedure/pipeline.py", "review-tool", "maker", "--verdict", "pass", "--file", "docs/toolrev.md", "--by", "R")
         self.assertNotIn("tool maker", self.verify().stdout)
         p = self.base / "tools" / "make.py"
-        p.write_text(p.read_text() + "# changed\n")
+        p.write_text(p.read_text() + "# a comment changes nothing a reader of the tool runs\n")
+        self.assertNotIn("tool maker", self.verify().stdout)      # note 115 R2, R5: by syntax tree
+        rec = json.loads((t / "procedure" / "tool-reviews.json").read_text())["maker"]
+        self.assertEqual(rec["files"], {"content/toy/procedure/tools/make.py": None})
+        p.write_text(p.read_text() + "n += 1\n")
         self.assertIn("files changed since the pass", self.verify().stdout)
 
-    def test_status_block_is_generated_and_checked(self):
+    def test_status_block_is_generated(self):
         # note 87 R6: the generated status lives in docs/status.md, not in CLAUDE.md
         (self.t / "CLAUDE.md").write_text("# X\n\n## Status of the work\n\nSee docs/status.md.\n")
-        self.assertIn("docs/status.md is missing", self.verify().stdout)
         sh(self.t, sys.executable, "procedure/pipeline.py", "status", "--write")
         text = (self.t / "docs" / "status.md").read_text()
         self.assertIn("<!-- status:begin", text)
         self.assertIn("○ make", text)
         self.assertNotIn("status:begin", (self.t / "CLAUDE.md").read_text())
-        self.assertNotIn("docs/status.md", self.verify().stdout)
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")     # run refreshes it
         self.assertIn("✓ make", (self.t / "docs" / "status.md").read_text())
+        # note 115 R6: nothing compares the stored block with a fresh one
         self.assertNotIn("docs/status.md", self.verify().stdout)
     def test_classify_needs_a_new_decision(self):
         r = sh(self.t, sys.executable, "procedure/pipeline.py", "classify", "subject", "game/pipeline.json",
@@ -852,16 +857,18 @@ class PipelineTest(unittest.TestCase):
         self.run_traced()
         self.assertEqual(self.computed(), ["0", "1", "2"])
 
-    def test_a_recomputed_unit_with_the_same_record_leaves_its_bytes(self):
-        """note 114 review 1 B2: the trace is kept beside the record, so a unit recomputed because code it
-        ran changed, with the same result, leaves the record's bytes for every reader downstream."""
+    def test_a_recomputed_unit_with_the_same_record_leaves_its_file(self):
+        """note 114 review 1 B2, note 115 R6: the trace is kept beside the record, and a unit recomputed because
+        code it ran changed, with a record of the same value, does not write its file (a write policy, seen in
+        the file's modification time)."""
+        import os
         self.traced()
-        before = (self.base / "out" / "0.json").read_bytes()
+        before = os.stat(self.base / "out" / "0.json").st_mtime_ns
         self.assertTrue((self.base / "traces" / "out" / "0.json").is_file())
         self.edit("tools/lib.py", "return i + K", "return K + i")
         self.run_traced()
         self.assertEqual(self.computed(), ["0", "2"])
-        self.assertEqual((self.base / "out" / "0.json").read_bytes(), before)
+        self.assertEqual(os.stat(self.base / "out" / "0.json").st_mtime_ns, before)
 
     def test_a_function_never_started_is_held_by_its_kind_and_docstring(self):
         """note 114 review 1 B1: a generator called but never started, and a docstring read, recompute."""

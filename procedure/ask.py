@@ -45,7 +45,7 @@ The tool owns the order and the derived parts; the author writes only the judgme
   - grade files an answered ask in the grade table of docs/reviews/research-question-quality.md; C
     and D are refused unless the step that let the ask through is amended in the same commit.
 """
-import argparse, datetime, hashlib, json, pathlib, re, subprocess, sys
+import argparse, datetime, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DRAFTS = ROOT / "docs" / "ask-drafts"
@@ -541,18 +541,25 @@ def input_text(i):
     return i["value"]
 
 
-def draft_hash(d):
-    """A hash of the text the readers read: the rendered note, which holds each quoted row's whole paragraph
-    as its source reads now (R2). A later set, or an edit of a quoted source, changes it and voids the
-    readings (R8). send renders the same text with its number and title in place of 'NN' and the slug."""
-    return hashlib.sha256(render(d).encode()).hexdigest()[:16]
+def draft_state(d):
+    """What a reading is of (R8; note 115 R5): the draft's version, which every set moves, and each quoted
+    row's whole paragraph as its source reads now (R2), as values; the rest of the render is a function of
+    the draft. A later set, or an edit of a quoted paragraph, changes it and voids the readings. Nothing is
+    hashed. send renders the same text with its number and title in place of 'NN' and the slug."""
+    return {"version": d.get("version", 0),
+            "quoted": [input_text(i) for i in d["steps"]["A2"]["inputs"] if i.get("quote")]}
+
+
+def marker(d):
+    """The line a draft's render carries, naming its version, so a reading names what its reader was given."""
+    return f"<!-- ask draft {d['slug']}, version {d.get('version', 0)} -->"
 
 
 def render(d, number=None, title=None):
     s = d["steps"]
     a1, a2, a3, a4, a5, a6, a7 = (s[k] for k in STEPS)
     sq = a1["status_quo"]
-    head = f"# {number or 'NN'}. Open problem: {title or d['slug']}"
+    head = f"# {number or 'NN'}. Open problem: {title or d['slug']}" + ("" if number else "\n\n" + marker(d))
     comps = a1["components"]
     L = [head, "",
          f"**Status:** open. Sent {d.get('sent', 'on commit')}. Procedure only (decision 2026-11-24): no subject content, "
@@ -659,6 +666,7 @@ def cmd_set(slug, step, file):
     dropped = [k for k in STEPS[i + 1:] if k in d["steps"]]
     d["steps"] = {k: v for k, v in d["steps"].items() if STEPS.index(k) < i}
     d["steps"][step] = a
+    d["version"] = d.get("version", 0) + 1
     save(slug, d)
     print(f"{step} stored" + (f"; dropped {dropped}, built from the old {step}" if dropped else "")
           + ("; the readings recorded for the old draft no longer count (R8)" if d.get("reviews") else ""))
@@ -675,10 +683,10 @@ def cmd_stop(slug, step, because):
 
 
 def cmd_review(slug, reader, file, verdict, rendered):
-    """Record one reading of the rendered draft (R8), against a hash of the text the reader was given
-    (`rendered`, the output of `render`): refused unless that text is what the draft renders now, so a reading
-    is never bound to text its reader did not see. Any later set, or an edit of a paragraph a row quotes,
-    changes the render and voids it."""
+    """Record one reading of the rendered draft (R8) against the draft's state (draft_state): refused unless
+    the text the reader was given (`rendered`, the output of `render`) names the draft's version now and holds
+    every quoted paragraph as its source reads now, so a reading is never bound to text its reader did not
+    see. Any later set, or an edit of a paragraph a row quotes, voids it."""
     d = load(slug)
     missing = [k for k in STEPS if k not in d["steps"]]
     need(not missing, f"a reading is of the whole rendered draft; steps not done: {missing}")
@@ -688,10 +696,11 @@ def cmd_review(slug, reader, file, verdict, rendered):
     need(f.is_file() and f.read_text().strip(), f"{file}: the reader's report, as a file")
     g = pathlib.Path(rendered)
     need(g.is_file(), f"{rendered}: the rendered draft the reader was given (python3 procedure/ask.py render {slug} > <file>)")
-    read = hashlib.sha256(g.read_text().encode()).hexdigest()[:16]
-    need(read == draft_hash(d), f"{rendered} is not what the draft renders now (a step was set, or a quoted source changed, "
-                                f"after the reader was given it): render it again and have it read again (R8)")
-    d.setdefault("reviews", []).append({"reader": reader, "verdict": verdict, "hash": read,
+    text, state = g.read_text(), draft_state(d)
+    need(marker(d) in text and all(cell(q) in text for q in state["quoted"]),
+         f"{rendered} is not what the draft renders now (a step was set, or a quoted source changed, "
+         f"after the reader was given it): render it again and have it read again (R8)")
+    d.setdefault("reviews", []).append({"reader": reader, "verdict": verdict, "state": state,
                                         "file": str(f.resolve().relative_to(ROOT)) if f.resolve().is_relative_to(ROOT) else str(f),
                                         "date": datetime.date.today().isoformat()})
     save(slug, d)
@@ -699,9 +708,9 @@ def cmd_review(slug, reader, file, verdict, rendered):
 
 
 def readings_pass(d):
-    h = draft_hash(d)
-    return {r["reader"] for r in d.get("reviews", []) if r["hash"] == h and r["verdict"] == "pass"} == {"A", "B"} and \
-        not any(r["hash"] == h and r["verdict"] == "fail" for r in d.get("reviews", []))
+    h = draft_state(d)
+    return {r["reader"] for r in d.get("reviews", []) if r.get("state") == h and r["verdict"] == "pass"} == {"A", "B"} \
+        and not any(r.get("state") == h and r["verdict"] == "fail" for r in d.get("reviews", []))
 
 
 def cmd_send(slug, title, section):

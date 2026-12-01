@@ -39,7 +39,7 @@ class GitGateTest(unittest.TestCase):
 
     def weaken(self):
         p = self.t / "procedure" / "pipeline.py"
-        p.write_text(p.read_text() + "\n# weakened\n")
+        p.write_text(p.read_text() + "\nWEAKENED = True\n")      # a comment would be no change (note 115 R5)
 
     def test_the_staged_tree_is_judged_not_the_working_tree(self):
         self.weaken()

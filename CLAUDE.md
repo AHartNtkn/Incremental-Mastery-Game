@@ -294,8 +294,9 @@ and `python3 procedure/pipeline.py status <subject>` walks them (rule 13).
 `python3 procedure/check.py content/<subject>` must pass before step 4,
 and `python3 procedure/check.py content/<subject> --stage translate`
 before step 5 (the pipeline's `check` and `check-translate` stages).
-`python3 procedure/verify.py` shows whether what is stored is what the
-declared tools made; `--full` rebuilds in a clean export and compares.
+`python3 procedure/verify.py` shows whether each stage is current (git
+reports no change to its inputs since its run, by what affects results;
+note 115) and whether every kernel change is blessed.
 
 ## Status of the work
 
@@ -331,8 +332,8 @@ installed, not tracked, and CI is split by cost").
   (decision 2026-11-30 "The push gate retries itself over a busy main and
   reads what the tests read"). Push with `python3 procedure/push.py`,
   which pulls, pushes and retries when another thread pushed first. A
-  refused push is fixed, never pushed past with `--no-verify`. `verify.py --full` is run by hand when a stage's tool
-  changes and in tool reviews.
+  refused push is fixed, never pushed past with `--no-verify`. Nothing
+  rebuilds a stage to compare it with what is stored (rule 16).
 - The project folder (`/mnt/project-files/`) holds snapshots of documents
   as sent to researchers. The repo is canonical; brief from the repo.
 - Other threads work in this repo at the same time: pull before you

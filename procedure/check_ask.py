@@ -158,13 +158,9 @@ def check_text(text, path=None):
     return errors
 
 
-def below_banner(text):
-    i = text.find("\n## ")
-    return text[i:] if i >= 0 else ""
-
-
 def frozen_errors(path):
-    """A8: a committed ask changes only above its first section, or by appended addenda."""
+    """A8: a committed ask changes only above its first section, or by appended addenda. Which lines changed
+    since the commit that added it is git's answer (git diff); nothing is compared here (note 115 R5)."""
     path = path.resolve()
     inside = path.is_relative_to(ROOT)
     cwd, name = (ROOT, str(path.relative_to(ROOT))) if inside else (path.parent, path.name)
@@ -175,18 +171,39 @@ def frozen_errors(path):
         return []
     if not first:
         return []  # a draft
-    original = subprocess.run(["git", "show", f"{first[-1]}:{name}"], cwd=cwd,
-                              capture_output=True, text=True).stdout
-    before, now = below_banner(original).rstrip(), below_banner(path.read_text())
-    if not now.startswith(before):
+    sent = subprocess.run(["git", "show", f"{first[-1]}:{name}"], cwd=cwd, capture_output=True, text=True).stdout
+    original = sent.splitlines()
+    import tempfile               # git's diff of the sent text and the file now; no index is consulted
+    with tempfile.TemporaryDirectory() as t:
+        was = pathlib.Path(t) / "sent.md"
+        was.write_text(sent)
+        diff = subprocess.run(["git", "diff", "--no-index", "-U0", "--no-color", "--no-ext-diff", str(was), str(path)],
+                              cwd=t, capture_output=True, text=True).stdout.splitlines()
+    section = next((i for i, l in enumerate(original) if l.startswith("## ")), len(original))   # lines before it: the banner
+    hunks, cur = [], None
+    for line in diff:
+        m = re.match(r"@@ -(\d+)(?:,(\d+))? \+\d+(?:,\d+)? @@", line)
+        if m:
+            start, count = int(m.group(1)), int(m.group(2) if m.group(2) is not None else 1)
+            cur = {"start": start, "count": count, "added": []}
+            hunks.append(cur)
+        elif cur is not None and line.startswith("+"):
+            cur["added"].append(line[1:])
+    for h in hunks:
+        # an old range ending above the first section (or an insertion there) is the banner; an insertion
+        # after the last line is an appendix; anything else changed what was sent
+        if (h["start"] + h["count"] - 1 if h["count"] else h["start"]) <= section:
+            continue                     # lines 1..section are the banner (the first section is line section+1)
+        if h["count"] == 0 and h["start"] == len(original):
+            extra = "\n".join(h["added"])
+            if extra.strip() and not re.match(r"\s*##\s+Addendum", extra):
+                return ["text appended after commit outside an '## Addendum' section (A8)"]
+            for l in h["added"]:
+                m = HEADING.match(l)
+                if m and not l.startswith("###") and not m.group(1).lower().startswith("addendum"):
+                    return [f"section '{m.group(1)}' added after commit; only '## Addendum …' may be appended (A8)"]
+            continue
         return ["changed below its banner after it was committed (A8): append a dated '## Addendum', or write a new note"]
-    extra = now[len(before):]
-    if extra.strip() and not re.match(r"\s*##\s+Addendum", extra):
-        return ["text appended after commit outside an '## Addendum' section (A8)"]
-    for line in extra.splitlines():
-        m = HEADING.match(line)
-        if m and not line.startswith("###") and not m.group(1).lower().startswith("addendum"):
-            return [f"section '{m.group(1)}' added after commit; only '## Addendum …' may be appended (A8)"]
     return []
 
 

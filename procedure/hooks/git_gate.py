@@ -21,7 +21,7 @@ core.hooksPath to procedure/githooks). Pipeline review 1, F1-F2; ask-builder rev
 
 Residual (W9): `git commit --no-verify` and `git push --no-verify` skip the gates; a clone where no
 procedure tool ever ran has no hooks, and nothing checks its pushes. A push of prose and screenshots only
-runs the verifier, not the suites. `verify.py --full` (every stage rebuilt) runs only when someone runs it. Only the tip of a pushed range is verified, not each commit.
+runs the verifier, not the suites. Only the tip of a pushed range is verified, not each commit.
 When the verifier of HEAD is itself wrong, its fix is committed with --no-verify and the commit message
 names the decisions.md entry that licenses it.
 """
@@ -56,7 +56,7 @@ def run_verifier(tree, verifier_rev, base, index=None, treeish=None):
     if treeish:
         env["VERIFY_TREEISH"] = treeish
     if index:
-        env["GIT_INDEX_FILE"] = index
+        env["GIT_INDEX_FILE"] = os.path.abspath(index)    # git may name it relative to the top (a cherry-pick does)
     r = subprocess.run([sys.executable, "-", "--commit"], input=src.stdout, cwd=tree, env=env,
                        capture_output=True, text=True)
     return r.returncode, (r.stdout + r.stderr)
@@ -135,13 +135,17 @@ def needs_suites(tree, base, local):
 
 
 def code_key(tree, local):
-    """The pushed tree with the prose the suites do not read left out: a rebase over another thread's
-    prose push keeps the key, so a retried push does not rerun suites that already passed on it."""
+    """The pushed tree with the prose the suites do not read left out, as git names that tree: a rebase over
+    another thread's prose push keeps the key, so a retried push does not rerun suites that already passed
+    on it. Git's own name for the tree, never a digest of ours (note 115 R2)."""
     reads = read_by_tests(tree) or set()
-    rows = [l for l in git("ls-tree", "-r", local).stdout.splitlines()
-            if not l.split("\t")[-1].endswith(PROSE) or l.split("\t")[-1] in reads]
-    import hashlib
-    return hashlib.sha256("\n".join(rows).encode()).hexdigest()
+    names = git("ls-tree", "-r", "--name-only", "-z", local).stdout.split("\0")
+    drop = [n for n in names if n and n.endswith(PROSE) and n not in reads]
+    with tempfile.TemporaryDirectory() as t:
+        env = dict(os.environ, GIT_INDEX_FILE=os.path.join(t, "index"))
+        git("read-tree", local, env=env)
+        git("update-index", "--force-remove", "-z", "--stdin", input="\0".join(drop) + "\0", env=env)
+        return git("write-tree", env=env).stdout.strip()
 
 
 def cache_file(kind="passed"):

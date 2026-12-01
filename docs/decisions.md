@@ -4505,3 +4505,15 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 **Governs:** procedure/resume.py, procedure/pipeline.py run and status, procedure/verify.py stage_state and its commit gate
 
 **Licenses:** `procedure/resume.py`, `procedure/verify.py`, `procedure/pipeline.py`, `procedure/hooks/git_gate.py`, `procedure/hooks/protect.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-12-01. Bindings by commit and git, and no rebuild comparisons (note 115 R5, R6)
+
+**Who:** Claude, carrying out Anthony's rule of 2026-12-01 (decision "No byte-for-byte checks")
+
+**What.** Note 115 R5 and R6. A review and a tool review record the commit they were made at and their files (each with its stat when it differed from that commit); they cover the files while git reports no change since, or the form (syntax tree, parsed value) is the same. A kernel file changed since BASE by what affects results needs its kernel.json blessing changed in the same change, with its decision; a comment-only edit needs none. A reading of an ask's draft records the draft's version (every `set` moves it) and each quoted paragraph as its source reads now; the rendered text given to the reader must name that version and hold those paragraphs. A sent ask stays frozen by git's account of which lines changed since the commit that added it. The push gate's code key is git's own name for the pushed tree without the unread prose. Removed: `verify.py --full` and its clean-export rebuild, the comparison of docs/status.md with a fresh render, a look's warning that an image's bytes are already committed, image digests in preview.json, and tests asserting byte identity (a refused or unchanged write is tested by modification time).
+
+**Why.** Anthony, 2026-12-01: "You should never use byte-for-byte checks for anything in this repo. It's completely inappropriate. That's security theater, and it's wasteful." Each of these asked whether stored bytes equal other bytes; note 115 §2 shows each question is either answered by git's record and the form that affects results (Q1), or guards against writers the edit guard and rule 13 already bind (Q2).
+
+**Governs:** procedure/verify.py (reviews, tool reviews, kernel), procedure/pipeline.py (review, review-tool, bless, preview), procedure/ask.py readings, procedure/check_ask.py frozen asks, procedure/hooks/git_gate.py
+
+**Licenses:** `procedure/verify.py`, `procedure/pipeline.py`, `procedure/ask.py`, `procedure/check_ask.py`, `procedure/hooks/git_gate.py`, `procedure/tests/test_pipeline.py`, `procedure/tests/test_git_gate.py`, `procedure/tests/test_decide.py`

@@ -129,17 +129,29 @@ Every check above answers one of two questions.
   tree verified is an export, so an input read before it was committed is
   judged by its stat in the checkout, and git must report the checkout's
   file equal to the staged one (or the pushed commit's).
-- **R5 (bindings, replaces C5, C6, C7, C8).** A review, a tool review, a
-  blessing or a sent ask records the commit it was made at. It covers the
-  thing while R2 finds no change to it since that commit; for a kernel
-  file, a change committed together with a new blessing and its decision
-  is the blessing. The verifier asks git, never a stored digest.
-- **R6 (removed).** C9's status hash (the block is regenerated and
-  compared as text where it is shown), C10's rebuild comparison (`verify.py
-  --full`, `adopt`'s reproduction) and C11's byte-identity tests are
+- **R5 (bindings, replaces C5, C6, C7, C8).** A review or a tool review
+  records the commit it was made at and its files (each with its stat
+  when it differed from that commit). It covers them while R2 finds no
+  change to them since. A kernel file changed since `BASE` (HEAD, or the
+  remote in the push gate) by what affects results needs its blessing
+  changed in the same change, with its decision; the blessing holds no
+  digest. A reading of an ask's draft records the draft's version, which
+  every `set` moves, and each quoted paragraph as its source reads now
+  (values, like an environment variable's); the text handed to the
+  reader must name that version and hold those paragraphs. A sent ask
+  is frozen by git's own account of which lines changed since the commit
+  that added it: only the banner, and appended addenda. The verifier asks
+  git, never a stored digest.
+- **R6 (removed).** C9's code key becomes git's own name for the pushed
+  tree with the unread prose left out (`git write-tree`), so no digest of
+  ours is kept. C10's rebuild comparison (`verify.py --full`, `adopt`'s
+  reproduction), the comparison of `docs/status.md` with a fresh render
+  (the file is rewritten whenever a tool records something, and
+  `pipeline.py status` prints the live state), a look's warning that an
+  image's bytes are already committed, and C11's byte-identity tests are
   removed. A unit whose new record has the same parsed value as the stored
   one leaves the file untouched; that is a write policy, tested by the
-  file's mtime.
+  file's mtime, as is "a refused command writes nothing".
 - **R7 (none added).** No new check compares bytes or a digest of bytes.
 
 ## 4. Order of work
@@ -175,4 +187,31 @@ Note 114's §3 and §4 R2 are amended to R3 when it lands.
   reproduction it relied on), `procedure/hooks/git_gate.py` (the checkout
   passed to the verifier), and their tests. Ledger records and unit
   traces written before this are not held: each stage reads "not run"
-  until it runs again, and its units recompute once.
+  until it runs again, and its units recompute once. A kept trace, or a
+  current stage, that holds a file by its stat is anchored at the run's
+  commit once git reports every file it names as that commit holds it,
+  so it then holds in any clone of that commit.
+- **R5, R6** (2026-12-01): `procedure/verify.py` (`binding`, `uncovered`,
+  `review_state`, `tool_review_state`, `check_kernel`; `reproduce`,
+  `--full` and the status comparison removed), `procedure/pipeline.py`
+  (`review`, `review-tool`, `bless`, `look_errors`, `preview`),
+  `procedure/ask.py` (`draft_state` in place of `draft_hash`),
+  `procedure/check_ask.py` (`frozen_errors` by `git diff`),
+  `procedure/hooks/git_gate.py` (`code_key`), and their tests. `bless`
+  still writes each file's digest until the verifier that ignores it is
+  HEAD's, since HEAD's verifier judges each commit; the next commit stops
+  writing it and blesses every kernel file again without it. Review
+  records written before this read "recorded before note 115" until they
+  are recorded again.
+
+## 7. What is not a byte check and stays
+
+- `certify.py`'s instance digest: a key that deduplicates instances
+  within a run, never compared with a stored one to decide anything.
+- `check.py`'s reproduction of the split and anchors (note 56 §2): it
+  compares parsed values a construction computes, not bytes.
+- Git's own records (the index's stat cache, object ids, `git diff`):
+  the pipeline asks git and keeps nothing of its own.
+- Scripts kept as the record of past reviews (`docs/reviews/`) and
+  measurements (`docs/theory/92-measurements/`) that compared bytes:
+  they are evidence of what was measured then, not checks anyone runs.

@@ -38,7 +38,8 @@ class DecideTest(unittest.TestCase):
         self.assertTrue((self.root / "docs" / "plan.md").read_text().startswith("# Plan\n\n> **Superseded**"))
 
     def test_refusals_write_nothing(self):
-        before = self.dec.read_text()
+        import os
+        before = os.stat(self.dec).st_mtime_ns     # a refusal writes nothing (note 115 R6: by mtime)
         for kw in ({"supersedes": ["docs/none.md"]}, {"supersedes": ["docs/plan.md#No such"]}):
             with self.assertRaises(decide.DecideError):
                 decide.add("T", "Claude", "w", "y", date="2026-02-02", **kw)
@@ -46,7 +47,7 @@ class DecideTest(unittest.TestCase):
             decide.add("Old rule", "Claude", "w", "y", date="2026-01-01")
         with self.assertRaises(decide.DecideError):
             decide.add("T", "Claude", "", "y")
-        self.assertEqual(self.dec.read_text(), before)
+        self.assertEqual(os.stat(self.dec).st_mtime_ns, before)
 
     def test_verify_finds_a_missing_banner(self):
         with open(self.dec, "a") as f:

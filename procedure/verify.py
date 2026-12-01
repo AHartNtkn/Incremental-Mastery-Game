@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""The small independent checker (note 66 §4): did the declared tools make what is stored?
+"""The small independent checker (note 66 §4): what the declared tools recorded still holds.
 
 Usage:
     python3 procedure/verify.py            # every subject's ledger and the kernel
     python3 procedure/verify.py --commit   # the same, plus: kernel changes since HEAD carry a new decision
-    python3 procedure/verify.py --full     # also rebuild every reproducible stage in a clean export and compare
 
 It knows only four things, and implements no rule of procedure P:
 
@@ -12,17 +11,18 @@ It knows only four things, and implements no rule of procedure P:
      declares, per stage, the commands
      that make it, the files it reads (inputs) and the files it alone writes (outputs).
   2. The ledger (content/<s>/procedure/ledger.json) records, for the last run of each stage through
-     procedure/pipeline.py, the hash of every input and every output.
+     procedure/pipeline.py, the commit it ran on, its inputs and its outputs (note 115 R4).
   3. The kernel (procedure/kernel.json) lists the files whose edits change what counts as correct
-     (constructors, checks, gates, productions, pipelines, this file) and, for each, the hash that was
-     blessed and the governing text that blessed it.
-  4. HEAD, through git.
+     (constructors, checks, gates, productions, pipelines, this file) and, for each, the governing
+     text that blessed it.
+  4. Git: what changed since a commit (note 115 R2). Nothing is hashed and no bytes are compared
+     (decision 2026-12-01 "No byte-for-byte checks").
 
 Findings:
-  error   an output differs from what its stage's last run wrote (edited by hand, or written by
-          running a tool outside the pipeline); a kernel file whose hash was not blessed; a blessing
-          whose reason does not resolve; with --commit, a kernel file changed since HEAD whose
-          blessing is not a decisions.md heading added since HEAD (procedure class).
+  error   a kernel file changed since BASE (HEAD, or the remote in the push gate) whose blessing did not
+          change with it; a blessing whose reason does not resolve; with --commit, a kernel file changed
+          whose blessing is not a decisions.md heading added since BASE (procedure class), and a change
+          that touches a gate stage's inputs when the gate has not passed on them.
   warn    a stage whose inputs changed since it ran (stale: rerun it), or never run through the
           pipeline, or a review that does not cover the stage's current outputs.
 
@@ -30,7 +30,7 @@ This file is in the kernel. The commit hook runs HEAD's copy of it, not the work
 edit to it is judged by the version before the edit.
 Exit 0 with no errors, 1 otherwise.
 """
-import fnmatch, hashlib, json, os, pathlib, re, shutil, subprocess, sys, tempfile
+import fnmatch, json, os, pathlib, re, shutil, subprocess, sys
 
 def _root():
     """The repository: this file's, or, when HEAD's copy is piped to python (the commit hook), the cwd's."""
@@ -55,10 +55,6 @@ def install_hooks(root=ROOT):
         return
     if (git("config", "core.hooksPath", root=root) or "").strip() != HOOKS:
         subprocess.run(["git", "config", "core.hooksPath", HOOKS], cwd=root, capture_output=True)
-
-
-def sha(p):
-    return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 
 
 def rel(p, root=ROOT):
@@ -94,7 +90,7 @@ def base_dir(subject, root=ROOT):
 
 
 def missing_tools(stage):
-    """Programs a stage 'requires' that are not on PATH (status says so; verify --full skips it)."""
+    """Programs a stage 'requires' that are not on PATH (status and run say so)."""
     return [t for t in stage.get("requires", []) if shutil.which(t) is None]
 
 
@@ -127,10 +123,6 @@ def owns(base, stage, path, root=ROOT):
     pats = stage.get("outputs", [])
     return any(match(p) for p in pats if not p.startswith("!")) and \
         not any(match(p[1:]) for p in pats if p.startswith("!"))
-
-
-def hashes(paths, root=ROOT):
-    return {p: sha(root / p) for p in paths}
 
 
 def ledger(subject, root=ROOT):
@@ -237,6 +229,21 @@ def changed(b, files, root=ROOT):
     return sorted(out)
 
 
+def binding(files, root=ROOT):
+    """What a review, a tool review or a reading records of the files it covers (note 115 R5): the commit it
+    was made at, and each file, with its stat when it differed from that commit."""
+    b = head(root)
+    loose = differs(b, files, root) if b else set(files)
+    return {"base": b, "files": {p: (stat(root / p) if p in loose else None) for p in sorted(files)}}
+
+
+def uncovered(rec, files, root=ROOT):
+    """The files a binding no longer covers: added or removed since, or changed by what affects results."""
+    if "base" not in rec or not isinstance(rec.get("files"), dict):
+        return sorted(files) or ["(recorded before note 115)"]
+    return sorted(set(files) ^ set(rec["files"]) | set(changed(rec["base"], rec["files"], root)))
+
+
 def stage_state(subject, stage, led, root=ROOT):
     """'no tool' | 'not run' | 'stale' | 'current', and the files that make it stale (note 115 R4): the
     matched inputs differ from those it ran on, one changed since by what affects results, one changed
@@ -262,12 +269,12 @@ def review_state(subject, rv, led, root=ROOT):
     base, spec = pipeline(subject, root)
     stages = {s["id"]: s for s in spec["stages"]}
     rec = led.get("reviews", {}).get(rv["id"])
-    cur = hashes(sorted({p for s in rv["of"] for p in expand(base, stages[s]["outputs"], root)}), root)
     if rec is None:
         return "none recorded"
     if rec["verdict"] != "pass":
         return f"last verdict {rec['verdict']} ({rec['file']})"
-    return "covers the current outputs" if rec["outputs"] == cur else f"outputs changed since the pass ({rec['file']})"
+    gone = uncovered(rec, sorted({p for s in rv["of"] for p in expand(base, stages[s]["outputs"], root)}), root)
+    return "covers the current outputs" if not gone else f"outputs changed since the pass ({rec['file']}): {gone[:3]}"
 
 
 # ---------------------------------------------------------------- the kernel
@@ -320,33 +327,45 @@ def names_files(g):
     return "**" not in g and bool(d) and bool(re.search(r"\.[A-Za-z0-9]+$", name)) and name.replace("*", "") not in ("", ".")
 
 
+def moved_kernel(files, root=ROOT):
+    """Of the kernel files, those changed since BASE by what affects results (note 115 R5): git's answer,
+    then the form where git reports a change (a .py file's syntax tree, a .json file's value)."""
+    if not has_commit(BASE, root):
+        return set(files)
+    return set(changed(BASE, {f: None for f in files}, root))
+
+
 def check_kernel(commit, root=ROOT):
+    """A kernel file changed since BASE carries a blessing made in the same change (its entry in
+    kernel.json differs from BASE's), whose reason resolves; nothing is hashed (note 115 R5)."""
     errs = []
     k = kernel(root)
     blessed = k["files"]
     head = json.loads(git("show", f"{BASE}:{KERNEL}", root=root) or '{"files": {}}')
     head_k = head["files"]
-    head_dec = headings(git("show", f"{BASE}:docs/decisions.md", root=root))
+    head_text = git("show", f"{BASE}:docs/decisions.md", root=root) or ""
+    head_dec = headings(head_text)
     dec_text = (root / "docs" / "decisions.md").read_text() if (root / "docs" / "decisions.md").is_file() else ""
     if commit and head.get("classes") is not None and head["classes"] != k["classes"] \
             and (k.get("classes_because") in head_dec or not resolves(k.get("classes_because", ""), root)):
         errs.append("kernel: the kernel's classes changed; set classes_because to a decisions.md heading added in this commit")
     seen = set()
-    for cls, files in kernel_files(k, root).items():
+    classes = kernel_files(k, root)
+    moved = moved_kernel([f for fs in classes.values() for f in fs], root)
+    for cls, files in classes.items():
         for f in files:
             seen.add(f)
             b = blessed.get(f)
             if b is None:
                 errs.append(f"kernel: {f} is not blessed (python3 procedure/pipeline.py bless {f} --because '<decision heading>')")
                 continue
-            if b["sha256"] != sha(root / f):
+            if f in moved and head_k.get(f) == b:
                 errs.append(f"kernel: {f} changed since it was blessed ({b['because']}); bless the change with its governing text")
                 continue
             if not resolves(b["because"], root, f):
                 errs.append(f"kernel: {f}'s blessing '{b['because']}' is neither a decisions.md heading nor a governing "
                             f"file (a review or a theory note other than {f})")
-            new = head_k.get(f, {}).get("sha256") != b["sha256"]
-            head_text = git("show", f"{BASE}:docs/decisions.md", root=root) or ""
+            new = f in moved
             # the existing entry must license f as it stood in BASE: a Licenses line edited in this commit does not count
             if commit and cls == "procedure" and new and b["because"] in head_dec and not licenses(b["because"], f, head_text):
                 # note 87 R3: an existing entry may bless a change that carries out its text, if it already licenses f
@@ -419,10 +438,9 @@ def tool_review_state(tool, root=ROOT):
         return "no review recorded"
     if rec["verdict"] != "pass":
         return f"last verdict {rec['verdict']} ({rec['file']})"
-    cur = hashes(tool_files(tool, root), root)
-    changed = sorted(k for k in set(cur) | set(rec["files"]) if cur.get(k) != rec["files"].get(k))
-    return "reviewed; covers the current files" if not changed else \
-        f"files changed since the pass ({rec['file']}): {changed[:3]}"
+    gone = uncovered(rec, tool_files(tool, root), root)
+    return "reviewed; covers the current files" if not gone else \
+        f"files changed since the pass ({rec['file']}): {gone[:3]}"
 
 
 # ---------------------------------------------------------------- theory notes (the index and the files agree)
@@ -570,7 +588,8 @@ MARK = {"current": "✓", "stale": "✱", "not run": "○", "no tool": "·"}
 
 def status_block(root=ROOT):
     """The block between the markers in docs/status.md: each pipeline's stages and reviews, and each tool's
-    review state. Generated by pipeline.py; verify compares it."""
+    review state. Written by pipeline.py whenever it records something; `pipeline.py status` shows the live
+    state, and nothing compares the stored block with a fresh one (note 115 R6)."""
     out = ["<!-- status:begin: generated by `python3 procedure/pipeline.py status --write`; do not edit -->",
            "", "Pipelines (✓ current, ✱ stale, ○ not run, · no tool):", ""]
     for s in subjects(root):
@@ -589,32 +608,8 @@ def status_block(root=ROOT):
 
 def status_text(root=ROOT):
     return ("# Status of every pipeline and tool\n\nGenerated; CLAUDE.md 'Status of the work' links here and "
-            "`python3 procedure/pipeline.py status` prints the same.\n\n" + status_block(root) + "\n")
-
-
-def block_findings(root=ROOT):
-    p = root / STATUS
-    if not p.is_file():
-        return [f"{STATUS} is missing (python3 procedure/pipeline.py status --write)"] if (root / "CLAUDE.md").is_file() else []
-    m = BLOCK.search(p.read_text())
-    return [] if m and m.group(0) == status_block(root) else \
-        [f"{STATUS} is out of date: python3 procedure/pipeline.py status --write"]
-
-
-# ---------------------------------------------------------------- reproduction in a clean export
-
-def export_head(dest, root=ROOT):
-    """The working tree as it stands, without untracked files, copied to dest (tracked files only).
-    Installed packages (node_modules beside a tracked package.json) are linked, not copied: they are
-    the toolchain, like python3, not a stage's input."""
-    files = (git("ls-files", "-z", root=root) or "").split("\0")
-    for f in filter(None, files):
-        src = root / f
-        if src.is_file():
-            (dest / f).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dest / f)
-        if f.endswith("package.json") and (src.parent / "node_modules").is_dir() and not (dest / f).parent.joinpath("node_modules").exists():
-            (dest / f).parent.joinpath("node_modules").symlink_to(src.parent / "node_modules")
+            "`python3 procedure/pipeline.py status` prints the live state; this file is rewritten whenever a tool "
+            "records something, so it can lag an edit made since.\n\n" + status_block(root) + "\n")
 
 
 def stdout_target(base, stage, root=ROOT):
@@ -632,60 +627,15 @@ def stdout_target(base, stage, root=ROOT):
     return path
 
 
-def run_stage(subject, stage, root):
-    """Run a stage's commands in its pipeline's folder under root; the one way a command is executed
-    (pipeline.py run and the clean rebuild both call it). Raises RuntimeError on a failing command."""
-    base = base_dir(subject, root)
-    out = stdout_target(base, stage, root)
-    for cmd in stage["run"]:
-        r = subprocess.run(cmd, cwd=base, capture_output=True, text=True, env=dict(os.environ, PIPELINE_STAGE=stage["id"]))
-        if r.returncode != 0:
-            raise RuntimeError(f"{subject}/{stage['id']}: {' '.join(cmd)} exited {r.returncode}:\n{(r.stdout + r.stderr)[-2000:]}")
-        if out is not None:
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(r.stdout)
-        elif r.stdout:
-            sys.stdout.write(r.stdout)
-
-
-def reproduce(subject, upto, root=ROOT):
-    """Run the stages up to and including `upto` in a clean copy; return {stage: (differing files)}."""
-    _, spec = pipeline(subject, root)
-    out = {}
-    with tempfile.TemporaryDirectory() as tmp:
-        t = pathlib.Path(tmp)
-        export_head(t, root)
-        base_t, base = base_dir(subject, t), base_dir(subject, root)
-        for st in spec["stages"]:
-            if not st.get("run"):
-                continue
-            if missing_tools(st):
-                out[st["id"]] = None   # cannot be rebuilt here; later stages may read its outputs
-                break
-            run_stage(subject, st, t)
-            if st.get("reproducible", True):
-                a = hashes(expand(base_t, st["outputs"], t), t)
-                b = hashes(expand(base, st["outputs"], root), root)
-                # a unit's trace (procedure/resume.py trace_path: <base>/traces/...) is provenance, like the
-                # ledger: the rebuild recomputes every unit outside the pipeline and writes none, so the
-                # traces are not compared; the records they name are (pipeline review 29 F4)
-                tr = rel(base, root) + "/traces/"
-                out[st["id"]] = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k) and not k.startswith(tr))
-            if st["id"] == upto:
-                break
-    return out
-
-
 # ---------------------------------------------------------------- main
 
 def main(argv):
-    commit, full = "--commit" in argv, "--full" in argv
+    commit = "--commit" in argv
     errs, warns = [], []
     install_hooks()
     errs += check_kernel(commit) + check_owners() + theory_findings() + decision_findings() + frozen_ask_findings()
     if commit:
         errs += new_heading_findings()
-    warns += block_findings()
     for r, left in coverage_findings().items():
         warns.append(f"coverage: {len(left)} file(s) under {r} claimed by no stage, kernel class or procedure/coverage.json, "
                      f"e.g. {left[:3]}")
@@ -713,15 +663,6 @@ def main(argv):
             r = review_state(s, rv, led)
             if r != "covers the current outputs":
                 warns.append(f"{s}/{rv['id']}: {r}")
-        if full:
-            last = [st["id"] for st in spec["stages"] if st.get("run") and led["stages"].get(st["id"])]
-            if last:
-                for sid, diff in reproduce(s, last[-1]).items():
-                    if diff is None:
-                        (errs if os.environ.get("VERIFY_REQUIRE_ALL") else warns).append(f"{s}/{sid}: not rebuilt, needs {missing_tools(next(x for x in spec['stages'] if x['id'] == sid))}; "
-                                     f"it and the stages after it are unchecked by --full here")
-                    elif diff:
-                        errs.append(f"{s}/{sid}: a clean rebuild differs from the stored outputs in {len(diff)} file(s), e.g. {diff[:3]}")
     for w in warns:
         print("warn ", w)
     for e in errs:

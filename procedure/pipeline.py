@@ -15,7 +15,7 @@ what each read and wrote, and show where the work stands.
 Pipelines: every content/<subject>/procedure/pipeline.json, and each folder named in
 procedure/pipelines.json (pipelines that are not a subject's: research certificates, the game). A
 stage may declare "stdout": "<output>" (one command; run writes its stdout there) and
-"requires": ["<program>"] (status and run say when it is missing; verify --full skips it).
+"requires": ["<program>"] (status and run say when it is missing).
 
 A stage is declared in content/<subject>/procedure/pipeline.json: its commands, the files it reads and
 the files it alone writes. `run` executes the commands from the subject's procedure folder in the
@@ -311,16 +311,16 @@ Yes. | No. <why, in a few sentences: would a careful teacher and a careful desig
 
 def look_errors(text, verdict, review_file):
     """What keeps a look from counting: no rendered image on file, an image with no description of what was
-    seen, no yes or no on pride, or 'No' with a pass. Returns (errors, {image: sha256}, warnings): an image
-    that is not a PNG, JPEG or WebP by its signature, not under the review's folder, or a blob already in
-    HEAD is a warning printed and kept in the record, not a refusal (note 87 R5)."""
+    seen, no yes or no on pride, or 'No' with a pass. Returns (errors, [image], warnings): an image that is
+    not a PNG, JPEG or WebP by its signature or not under the review's folder is a warning printed and kept
+    in the record, not a refusal (note 87 R5). Whether an image is new is not judged by its bytes (note
+    115 R6)."""
     import re
     sec, errs, warns = sections(text), [], []
     saw = sec.get(SEC_SAW, [])
     imgs = [(i, m.group(1)) for i, l in enumerate(saw) for m in re.finditer(r"!\[[^\]]*\]\(([^)\s]+)\)", l)]
-    looked = {}
+    looked = []
     here = (ROOT / review_file).parent.resolve()
-    committed = None
     for k, (i, path) in enumerate(imgs):
         f = (here / path).resolve()
         if not f.is_file():
@@ -331,19 +331,14 @@ def look_errors(text, verdict, review_file):
         head = f.read_bytes()[:12]
         if not any(head.startswith(m) for m in IMAGE_MAGIC) or not (head[:4] != b"RIFF" or head[8:12] == b"WEBP"):
             warns.append(f"{path}: not a PNG, JPEG or WebP by its signature")
-        if committed is None:
-            tree = V.git("ls-tree", "-r", "HEAD") or ""
-            committed = {l.split()[2] for l in tree.splitlines() if l.split()[1:2] == ["blob"]}
-        if (V.git("hash-object", str(f)) or "").strip() in committed:
-            warns.append(f"{path}: the same image is already committed; is it of what is there now?")
         end = imgs[k + 1][0] if k + 1 < len(imgs) else len(saw)
         words = len(" ".join(re.sub(r"!\[[^\]]*\]\([^)]*\)", "", l) for l in saw[i:end]).split())
         if words < 12:
             errs.append(f"{path}: say what you saw in it, in at least a sentence or two ({words} words)")
         try:
-            looked[V.rel(f)] = V.sha(f)
+            looked.append(V.rel(f))
         except ValueError:
-            looked[str(f)] = V.sha(f)
+            looked.append(str(f))
     if not looked and not any("no such file" in e for e in errs):
         errs.append(f"'{SEC_SAW}' holds no rendered image (![...](path)): a look is of the thing rendered, not of its code")
     proud = " ".join(sec.get(SEC_PROUD, [])).strip()
@@ -403,7 +398,7 @@ def review(subject, rid, verdict, file, by):
     if not (ROOT / file).is_file():
         sys.exit(f"{file}: the review must be a file in the repository")
     errs = review_form_errors(subject, rv, (ROOT / file).read_text(), verdict, {s["id"] for s in spec["stages"]})
-    looked, lwarn = {}, []
+    looked, lwarn = [], []
     if rv.get("look"):
         le, looked, lwarn = look_errors((ROOT / file).read_text(), verdict, file)
         errs += le
@@ -417,7 +412,7 @@ def review(subject, rid, verdict, file, by):
         if state not in ("current", "no tool"):
             sys.exit(f"{subject}/{s} is {state}: a verdict binds to outputs the pipeline made; run it first")
     outs = sorted({p for s in rv["of"] for p in V.expand(base, stages[s]["outputs"])})
-    led.setdefault("reviews", {})[rid] = {"verdict": verdict, "file": file, "by": by, "recorded": now(), "outputs": V.hashes(outs),
+    led.setdefault("reviews", {})[rid] = {"verdict": verdict, "file": file, "by": by, "recorded": now(), **V.binding(outs),
                                           **({"looked": looked} if looked else {}), **({"look_warnings": lwarn} if lwarn else {})}
     write_json(ledger_path(subject), led)
     print(f"{subject}/{rid}: {verdict} recorded against {len(outs)} outputs")
@@ -446,7 +441,9 @@ def bless(path, because, remove=False):
                      f"entry added in this commit that names the rule it implements (CLAUDE.md rule 12), or, when the "
                      f"change only carries out an existing entry's text, that entry with {p} on its **Licenses:** line "
                      f"(note 87 R3). '{because}' is already in HEAD and does not license {p}")
-        k["files"][p] = {"sha256": V.sha(ROOT / p), "because": because, "class": cls, "blessed": now()}
+        import hashlib    # until the verifier that ignores it is HEAD's (note 115 §6); removed in the next commit
+        k["files"][p] = {"sha256": hashlib.sha256((ROOT / p).read_bytes()).hexdigest(), "because": because,
+                         "class": cls, "blessed": now()}
     write_json(ROOT / V.KERNEL, k)
     print(f"{p}: {'removed from' if remove else 'blessed in'} the kernel")
 
@@ -461,8 +458,9 @@ def tools():
 
 
 def review_tool(tid, verdict, file, by):
-    """Bind a tool reviewer's verdict to the hashes of the tool's files (W8). The reviewer is the thread
-    owners.json names, never the builder; a change to any of the files afterwards shows in status."""
+    """Bind a tool reviewer's verdict to the tool's files as they are at HEAD (W8; note 115 R5). The reviewer
+    is the thread owners.json names, never the builder; a change to any of the files afterwards, by what
+    affects results, shows in status."""
     t = next((x for x in V.owners() if x["id"] == tid), None)
     if t is None:
         sys.exit(f"procedure/owners.json has no tool {tid}")
@@ -474,7 +472,7 @@ def review_tool(tid, verdict, file, by):
         sys.exit(f"{tid}: the builder cannot review its own tool (W8)")
     if not (ROOT / file).is_file():
         sys.exit(f"{file}: the review must be a file in the repository")
-    looked, lwarn = {}, []
+    looked, lwarn = [], []
     if t.get("look"):
         errs, looked, lwarn = look_errors((ROOT / file).read_text(), verdict, file)
         if errs:
@@ -483,12 +481,13 @@ def review_tool(tid, verdict, file, by):
     files = V.tool_files(t)
     if not files:
         sys.exit(f"{tid} has no files yet; there is nothing to review")
+    head_k = json.loads(V.git("show", f"HEAD:{V.KERNEL}") or '{"files": {}}')["files"]
     k = V.kernel()["files"]
-    unblessed = [f for f in files if f in k and k[f]["sha256"] != V.sha(ROOT / f)]
+    unblessed = [f for f in V.moved_kernel([f for f in files if f in k]) if k.get(f) == head_k.get(f)]
     if unblessed:
         sys.exit(f"{tid}: {unblessed[:3]} changed since blessed; a verdict binds to blessed files")
     recs = V.tool_reviews()
-    recs[tid] = {"verdict": verdict, "file": file, "by": by, "recorded": now(), "files": V.hashes(files),
+    recs[tid] = {"verdict": verdict, "file": file, "by": by, "recorded": now(), **V.binding(files),
                  **({"looked": looked} if looked else {}), **({"look_warnings": lwarn} if lwarn else {})}
     write_json(ROOT / V.TOOL_REVIEWS, recs)
     print(f"{tid}: {verdict} recorded against {len(files)} files")
@@ -542,7 +541,7 @@ def preview(subject, family, out=None):
     undone and not refused (note 87 R4: the commit gate stays the gate for derived files). Residual: a
     write inside a git-ignored path (an installed node_modules) is not seen. The images
     are copied to `out` (default a new temporary folder) with preview.json: the subject, family, HEAD,
-    whether the tree differed from HEAD, and each image's hash. Refuses when nothing was rendered."""
+    whether the tree differed from HEAD, and each image's name. Refuses when nothing was rendered."""
     import shutil, tempfile
     base, spec = V.pipeline(subject)
     pv = spec.get("preview")
@@ -570,7 +569,7 @@ def preview(subject, family, out=None):
             # pipeline review 12: a linked node_modules resolves '..' and module paths into the real
             # repository, so the copy alone does not keep writes out; the real tree is compared too
             st = V.git("status", "--porcelain", "-z", "-uall") or ""
-            return {e[3:]: (V.sha(ROOT / e[3:]) if (ROOT / e[3:]).is_file() else "deleted")
+            return {e[3:]: (V.stat(ROOT / e[3:]) if (ROOT / e[3:]).is_file() else "deleted")
                     for e in filter(None, st.split("\0"))}
         before = real_tree()
         for cmd in pv["run"]:
@@ -591,7 +590,7 @@ def preview(subject, family, out=None):
             sys.exit(f"{subject} preview {family}: the commands rendered no image into {{out}}")
         dest = pathlib.Path(out).resolve() if out else pathlib.Path(tempfile.mkdtemp(prefix=f"preview-{subject}-"))
         dest.mkdir(parents=True, exist_ok=True)
-        shas = {}
+        shas = []
         names = {}
         for p in got:
             names.setdefault(p.relative_to(imgs).as_posix().replace("/", "__"), []).append(p)
@@ -600,7 +599,7 @@ def preview(subject, family, out=None):
             sys.exit(f"{subject} preview {family}: images whose names collide once flattened: {clash[:5]}; rename them")
         for name, (p,) in names.items():
             shutil.copy2(p, dest / name)
-            shas[name] = V.sha(dest / name)
+            shas.append(name)
         head = (V.git("rev-parse", "HEAD") or "").strip()
         dirty = bool((V.git("status", "--porcelain") or "").strip())
         (dest / "preview.json").write_text(json.dumps({"subject": subject, "family": family, "head": head,

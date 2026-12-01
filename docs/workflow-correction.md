@@ -83,8 +83,10 @@ A tool that nothing calls yet is reported as missing, not built.
 Book I's interfaces stayed hand-written.
 
 **W4. One writer per derived file, and the record of what made it.** Every
-derived file is owned by exactly one stage. Stale and hand-edited outputs
-must show without anyone looking for them (`verify.py`, `status`). A new
+derived file is owned by exactly one stage. Stale outputs must show
+without anyone looking for them (`verify.py`, `status`); a hand edit is
+refused where it is made (the edit guard), not found afterwards by
+comparing bytes (note 115 R6). A new
 derived file gets its stage in the same commit that introduces it.
 
 *From:* `translation_types.json` was stale against the bank on main, and
@@ -146,8 +148,9 @@ names, for each tool:
 - the thread that reviews it independently (the reviewer).
 
 A thread changes a tool's files only while it is that tool's builder. A
-review rebuilds from a clean export (`verify.py --full`) and checks the
-tool against its governing documents, not against the builder's account.
+review runs the tool and checks it against its governing documents, not
+against the builder's account (a byte-for-byte rebuild of the stored
+outputs is no part of it: decision 2026-12-01 "No byte-for-byte checks").
 
 A change that keeps behaviour needs no review round ([note
 87](theory/87-workflow-overregulation-audit-resolution.md) R2). That means
