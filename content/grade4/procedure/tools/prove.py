@@ -30,6 +30,7 @@ import catalog as C          # noqa: E402
 import certify as CE         # noqa: E402
 import chart as CH           # noqa: E402
 import productions as P      # noqa: E402
+import translate as TR       # noqa: E402
 from teacher import _add_fact as T_add_fact, disjoint as TC_disjoint   # noqa: E402
 
 OUT = PROC / "certificates"
@@ -424,7 +425,7 @@ def prove(fid):
     cls = C.FAMILIES[fid]
     cells, fails, least, top, seen, n = [], [], {}, {}, set(), 0
     bad_results = set()
-    resp, chk_in, tally, bad_chart = {}, {}, CH.Tally(), set()
+    resp, chk_in, tally, bad_chart, inel, tpls, unbound = {}, {}, CH.Tally(), set(), {}, {}, {}
     sc = spec.get("chart") or {"given_rows": 0, "columns": 0, "rows": {}, "cells": {}}
     stated_rows, stated_cells = sc["rows"], sc["cells"]
     kind = sc.get("keys", "trace")              # note 101 Rule K: the proof states its family's kind of keys
@@ -462,10 +463,16 @@ def prove(fid):
             for (rule, tpl), e in le.items():
                 least.setdefault(f"{rule}|{tpl}", {}).setdefault(i, set()).add(round(e, 9))
                 seen.add(rule)
+            for (rule, tpl), e in more["least_unbound"].items():
+                unbound.setdefault(f"{rule}|{tpl}", {}).setdefault(i, set()).add(round(e, 9))
             for k, v in more["responses"].items():
                 resp.setdefault(k, set()).update(v)
             for k, v in more["check_inputs"].items():
                 chk_in.setdefault(k, set()).update(v)
+            for k, v in more["ineligible"].items():
+                inel.setdefault(k, {"reason": v, "givens": g})
+            for r, v in more["templates"].items():
+                tpls[r] = tpls[r] & v if r in tpls else set(v)
             # note 79 §2.2: the proof states each key's row and the cells per column and row; a replay
             # refuses a product under a key the proof does not state, or more cells than it states
             # (under the proof's kind of keys; its cells by note 101's Rule C″ on the proof's rows)
@@ -505,11 +512,16 @@ def prove(fid):
         if key in spec.get("attained", {}):
             # exact over Θ: the proof shows no instance goes below the value and names a witness that reaches it
             b = spec["attained"][key]
-            if lo < b - 1e-9:
-                fails.append({"why": f"{key}: a replay gives e = {lo}, below the proof's least {b}"})
-            elif lo > b + 1e-9:
-                fails.append({"why": f"{key}: no replay attains the proof's least {b} (least seen {lo}); the proof needs a witness"})
-            ev[key] = {"value": CE.floor6(b), "kind": "exact: the least over Θ, attained by a witness"}
+            # under a ports pick's binding count (note 104 §6) the proof's least is the one without the count,
+            # which the witness attains, and e is at least it (proofs/README.md lemma)
+            bound = TR.CONVENTIONS["laws"][key.split("|", 1)[1]]["pick"]["binds"] == "ports" and key in unbound
+            lo_u = min(min(v) for v in unbound[key].values()) if bound else lo
+            if lo < b - 1e-9 or lo_u < b - 1e-9:
+                fails.append({"why": f"{key}: a replay gives e = {min(lo, lo_u)}, below the proof's least {b}"})
+            elif lo_u > b + 1e-9:
+                fails.append({"why": f"{key}: no replay attains the proof's least {b} (least seen {lo_u}); the proof needs a witness"})
+            ev[key] = {"value": CE.floor6(b), "kind": ("lower bound: the least without the binding count, attained by a witness "
+                                                       "(proofs/README.md lemma)") if bound else "exact: the least over Θ, attained by a witness"}
         elif key in spec["bound"]:
             b = spec["bound"][key]
             if b < 0.5:
@@ -517,6 +529,20 @@ def prove(fid):
             if lo < b - 1e-9:
                 fails.append({"why": f"{key}: a replay gives e = {lo}, below the proof's bound {b}"})
             ev[key] = {"value": b, "kind": "exact: the bound, attained by a replay" if abs(lo - b) < 1e-9 else "lower bound"}
+        elif TR.CONVENTIONS["laws"][key.split("|", 1)[1]]["pick"]["binds"] == "ports" and key in unbound:
+            # a ports pick counts its bindings (note 104 §6), so e varies with the display. The proof shows the
+            # least without the binding count fixed by its cell, with m constant over Θ, and by the lemma of
+            # proofs/README.md ("The binding count only raises e") e is at least that: a lower bound
+            ub = unbound[key]
+            for i, v in ub.items():
+                if len(v) > 1:
+                    fails.append({"why": f"{key}: its least e without the binding count differs within cell {i + 1} ({sorted(v)}), so the proof must bound it"})
+            b = min(min(v) for v in ub.values())
+            if b < 0.5:
+                fails.append({"why": f"{key}: a bound below 0.5 does not leave the selection unchanged (proofs/README.md)"})
+            if lo < b - 1e-9:
+                fails.append({"why": f"{key}: a replay gives e = {lo}, below the unbound least {b} the lemma bounds it by"})
+            ev[key] = {"value": CE.floor6(b), "kind": "lower bound: the least without the binding count (proofs/README.md lemma)"}
         else:
             # exact: the proof shows each instance's least fixed by its cell; the replays of a cell must agree
             for i, v in per.items():
@@ -553,6 +579,11 @@ def prove(fid):
            "results": {k: CE.runs(v) for k, v in sorted(spec.get("results", {}).items())},
            "responses": {f"{r}|{t}": sorted(v) for (r, t), v in sorted(resp.items())},
            "check_inputs": {k: [json.loads(x) for x in sorted(v)] for k, v in sorted(chk_in.items())},
+           # as tools/certify.py writes them, over the replays (each cell's representatives and the bank's
+           # instances): the pick law's failures (note 104 §6 step 5) and each type's templates that can commit
+           # it at every replay (rule 7(d)). A replay is not all of the cell, so these are over the replays only
+           "ineligible": dict(sorted(inel.items())),
+           "templates": {r: sorted(v) for r, v in sorted(tpls.items())},
            # the proof's stated chart (note 79 §2.2), checked by the replays above
            "chart": ({"keys": kind, "given_rows": sc["given_rows"], "columns": sc["columns"], "rows": dict(sorted(sc["rows"].items())),
                       "cells": dict(sorted(sc["cells"].items()))} if sc["rows"] or sc["given_rows"] else None)}

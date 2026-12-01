@@ -97,6 +97,29 @@ rule applies to it with the bound exactly as with its true value. The
 selection is the same either way. The certificate records which values
 are exact and which are bounds (`evidence_kind`).
 
+## The binding count only raises e
+
+Under the ordered `ports` pick (note 104, decision 2026-11-30 "Grade 4's
+ports pick is ordered, with (H) on unmixed signatures"), a ports
+candidate's count at a context is m′ = m·b and a′ = a + Σ acc over the
+other accepted bindings A (`tools/translate.py` `candidates`), where b is
+the number of legal groups on the display. Each accepted binding is a
+legal group, so |A| + 1 ≤ b. Each one is an enabled step of the same type
+in the same instance, so its accepted count is that of a context of the
+type at that instance. Where the template's m is the same at those
+contexts, g′ = a′/(m·b) ≤ (|A| + 1)·max acc/(m·b) ≤ max acc/m. So e′ is at
+least the least e without the binding count over the type's contexts in
+the instance. A proof that shows that least fixed by its cell therefore
+bounds e′ from below at every instance of the cell. `tools/prove.py`
+records it as a lower bound, and a replay that goes below it refutes it,
+together with the condition on m.
+
+The bound suffices for the selection, as above, while e\* ≤ 0.5. Under
+the binding count a binary decision's option-drop is no longer 0.5 at
+every context. It still is where one carrier of the port's sort is on the
+display (b = 1), as at bank contexts of `add.decide_carry`, so e\* ≤ 0.5
+holds on the record of 2026-12-01.
+
 ## The families
 
 | Family | Proof | Cells |

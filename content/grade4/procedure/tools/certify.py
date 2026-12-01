@@ -175,7 +175,7 @@ def run_instance(fid, g):
         # sampled problem, or it has no unit and no template. The bank is extended by the generator
         # (§7.3 step 1; tools/extend.py), never the support narrowed.
         return False, "a step type no sampled problem shows: " + ", ".join(unsampled) + " (extend the bank: tools/extend.py)", {}, {}, {}
-    least, top, resp, chk_in, inel, avail = {}, {}, {}, {}, {}, {}
+    least, top, resp, chk_in, inel, avail, unbound = {}, {}, {}, {}, {}, {}, {}
     for rule, os_ in occ.items():
         for c in TR.candidates(rule, os_):
             if len(c) == 4 and c[3].startswith(TR.BINDING_REFUSALS):
@@ -189,6 +189,11 @@ def run_instance(fid, g):
                 v = TR.response_values(rule, c[1], ctx)
                 if v is not None:
                     resp.setdefault((rule, c[1]), set()).update(v)
+        for c in TR._candidates(rule, os_):
+            # the least e without the binding count (note 104's lemma: under it, e is at least this where m is
+            # constant over Θ), which tools/prove.py's proofs state
+            if len(c) == 3 and c[2] and c[1] != "tile-to-cell":
+                unbound[(rule, c[1])] = TR.evidence(c[2])
         ints = {s["result"] for s, _ in os_ if TR._ints(s["result"])}
         if ints:
             top[rule] = ints           # the whole-number results this instance gives (note 78 §7.1: R_T)
@@ -197,7 +202,7 @@ def run_instance(fid, g):
     tally = CH.Tally()
     tally.add([tr["steps"] for tr in traces])      # one instance, all its worked solutions (note 101)
     return True, "", least, top, {"responses": resp, "check_inputs": chk_in, "chart": tally, "ineligible": inel,
-                          "templates": {r: avail.get(r, set()) for r in occ}}
+                          "templates": {r: avail.get(r, set()) for r in occ}, "least_unbound": unbound}
 
 
 _BANK_TYPES = None
