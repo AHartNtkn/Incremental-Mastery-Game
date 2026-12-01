@@ -10,7 +10,7 @@ export function spriteOf(file: string): Sprite {
   const open = file.match(/<svg\b[^>]*>/);
   const close = file.lastIndexOf("</svg>");
   if (!open || close < 0) throw new Error("not an SVG file");
-  const attr = (name: string) => { const m = open[0].match(new RegExp(`\\s${name}="([\\d.]+)"`)); return m ? Number(m[1]) : undefined; };
+  const attr = (name: string) => { const m = open[0].match(new RegExp(`\\s${name}=["']([\\d.]+)["']`)); return m ? Number(m[1]) : undefined; };
   return { svg: file.slice(open.index! + open[0].length, close).trim(), width: attr("width"), height: attr("height") };
 }
 
