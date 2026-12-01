@@ -30,7 +30,7 @@ import { bindingKey, bindingOf, countFree, countOrdered, countSet, freeReading, 
 import { resultKey } from "./conformance";
 import { Catalog } from "./session";
 import { givenRows } from "./types";
-import type { BankProblem, Carrier, Item, Move, MoveSpec, Role, ScriptStep, SkillModule, TraceStep, Translation } from "./types";
+import type { BankProblem, Carrier, ChartLayout, Item, Move, MoveSpec, Role, ScriptStep, SkillModule, TraceStep, Translation } from "./types";
 
 /** One compiled step: a trace step with its inputs resolved to canonical, label-free ids. */
 /** Where a compiled step occurs in the stored traces. */
@@ -307,7 +307,9 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
         if (p) {
           const [col, prod, ord] = p, row = fam.rows![`${col}|${prod}|${ord}`];
           if (!row) throw new Error(`${problem.id}: ${prod} #${ord} in column ${col} has no row in the record (theory/79 §2.2)`);
-          const cr = `${col}|${row}`, n = used.get(cr) ?? 0;
+          // a group's member has a chart of its own (together, chartOf)
+          const mem = memberOf(problem.traces[t].steps[k].id);
+          const cr = `${col}|${row}|${mem ?? ""}`, n = used.get(cr) ?? 0;
           used.set(cr, n + 1);
           const prev = crOf.get(st.sig);
           if (prev && prev !== cr) throw new Error(`${problem.id}: step ${st.sig} is one commit, but its traces put it in rows ${prev} and ${cr} (theory/101 §4)`);
@@ -346,9 +348,9 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
           if (go(0)) { idx = col; break; }
         }
       }
-      const [col, row] = cr.split("|");
+      const [col, row, mem] = cr.split("|");
       for (const [x, n] of idx) {
-        const cell = chart.cells.find((c) => c.column === Number(col) && c.row === row && c.index === n)?.id;
+        const cell = chart.cells.find((c) => c.column === Number(col) && c.row === row && c.index === n && String(c.member ?? "") === mem)?.id;
         if (!cell) throw new Error(`${problem.id}: column ${col} needs ${n + 1} ${row} cells, more than the chart's counts over Θ (theory/79 §2.2, theory/101 §4)`);
         cellOfSig.set(x, cell);
       }
@@ -922,5 +924,26 @@ export function together(ps: BankProblem[], kit: TemplateKit): { problem: BankPr
       responses: (t, s, _g, at) => { const [p, a] = atOf(at); return kit.responses(t, s, p.givens, a); },
       ...(kit.product ? { product: (t: string, s: CompiledStep, r: string, at: StepAt) => { const [, a] = atOf(at); return kit.product!(t, s, r, a); } } : {}),
     },
+  };
+}
+
+/** The member of a group (together) a renamed step or given id belongs to, 0-based; undefined for one problem. */
+export function memberOf(id: string): number | undefined {
+  const m = /~(\d+)(#\d+)?$/.exec(id);
+  return m ? Number(m[1]) - 1 : undefined;
+}
+
+/** A chart for n problems posed together: the one problem's chart once per member, its cells' ids
+ *  suffixed as together suffixes the member's steps (each member's products go on its own chart). */
+export function chartOf(chart: ChartLayout, n: number): ChartLayout {
+  return { ...chart, cells: Array.from({ length: n }, (_, k) => chart.cells.map((c) => ({ ...c, id: `${c.id}~${k + 1}`, member: k }))).flat() };
+}
+
+/** Where a group's step is placed: its member's own place for the step's id within that member. */
+export function placeIn(members: string[], placesOf: (id: string) => Record<string, [number, string, number]>[] | undefined) {
+  return (at: { trace: number; id: string }) => {
+    const k = memberOf(at.id);
+    if (k === undefined) return undefined;
+    return placesOf(members[k])?.[at.trace]?.[at.id.replace(/~\d+$/, "")];
   };
 }

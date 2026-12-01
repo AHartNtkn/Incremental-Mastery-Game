@@ -448,7 +448,15 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
           </div>
         ))}
       </div>}
-      {chart && <Chart chart={chart} places={instrument.places} write={rowField && !disabled ? {
+      {chart && chart.cells.some((c) => c.member !== undefined) && (
+        // problems posed together (compile.ts together): one chart per problem, side by side
+        <div className="charts">
+          {[...new Set(chart.cells.map((c) => c.member ?? 0))].sort((a, b) => a - b).map((k) => (
+            <Chart key={k} chart={{ ...chart, cells: chart.cells.filter((c) => (c.member ?? 0) === k) }} places={instrument.places} display={display} carrier={carrier} onCell={(el) => picked.length && drop(el, picked)} />
+          ))}
+        </div>
+      )}
+      {chart && !chart.cells.some((c) => c.member !== undefined) && <Chart chart={chart} places={instrument.places} write={rowField && !disabled ? {
         value: (col) => typed[`${rowField}#${col}`] ?? "",
         set: (col, v) => setTyped((cur) => ({ ...cur, [`${rowField}#${col}`]: v })),
         enter: () => tryCommit(act(rowField, picked, fieldResponse(CHART_PARSE, Array.from({ length: PLACES }, (_, k) => typed[`${rowField}#${PLACES - 1 - k}`] ?? ""))),

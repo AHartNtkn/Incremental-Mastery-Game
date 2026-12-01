@@ -30,7 +30,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { compileItem, REFUSED_PER_SITE, together, type CState, type TemplateKit } from "../src/engine/compile";
+import { chartOf, compileItem, placeIn, REFUSED_PER_SITE, together, type CState, type TemplateKit } from "../src/engine/compile";
 import { contextCounts, MAX_GUESS } from "../src/engine/presentation";
 import { scriptOf } from "../src/engine/annotate";
 import type { Catalog } from "../src/engine/session";
@@ -250,24 +250,26 @@ for (const q of bank) {
   // family's distinct problems, the bank problem first; where the family has fewer distinct problems than
   // n (a decision whose whole input is a sign or a flag), they repeat in turn: each is still a response a
   // guess must get right, as a row of drills is. A family with one distinct problem is not grouped (one
-  // problem posed n times is not a drill). A chart family is grouped only where its chart places none of
-  // the members' steps (an anchor's one step): a chart lays out one problem.
+  // problem posed n times is not a drill). A chart family's members each get a chart of their own
+  // (chartOf); one that writes numbers into its chart's given rows is not grouped.
   let members: BankProblem[] | undefined;
   {
     const g = guessOf(c.catalog, c.item);
     const inst = instancesOf(q.family);
-    const blank = (id: string) => (places[id] ?? []).every((x) => !Object.keys(x).length) && (written[id] ?? []).every((x) => !x.length);
+    const writes = (id: string) => (written[id] ?? []).some((x) => x.length);
     if (g > MAX_GUESS && inst?.seeds.length) {
       const n = Math.ceil(Math.log(MAX_GUESS) / Math.log(g));
       const seen = new Set([JSON.stringify(q.givens)]);
       const distinct = [q, ...inst.seeds.map((x) => ({ id: seedId(q.family, x.seed), family: q.family, givens: x.givens, traces: x.traces }) as BankProblem)
         .filter((p) => { const k = JSON.stringify(p.givens); return seen.has(k) ? false : (seen.add(k), true); })];
       const chart = chartFamilies.has(q.family);
-      if (distinct.length >= 2 && (!chart || distinct.every((p) => blank(p.id)))) {
+      if (distinct.length >= 2 && (!chart || !distinct.some((p) => writes(p.id)))) {
         members = Array.from({ length: n }, (_, i) => distinct[i % distinct.length]);
         const T = together(members, kit);
-        const none = chart ? { place: () => undefined, writtenIn: () => false } : {};
-        try { c = compileItem(T.problem, tr, T.kit, { prompt, base: new Set(base), roles: sig.roles, ...none, ...portOpts(T.problem) }); }
+        const ids = members.map((p) => p.id), fam = tr.families![q.family]!;
+        const trG = chart ? { ...tr, families: { ...tr.families, [q.family]: { ...fam, chart: chartOf(fam.chart!, n) } } } : tr;
+        const onChart = chart ? { place: placeIn(ids, (id) => places[id]), writtenIn: () => false } : {};
+        try { c = compileItem(T.problem, trG, T.kit, { prompt, base: new Set(base), roles: sig.roles, ...onChart, ...portOpts(T.problem) }); }
         catch (e) { refusals.push(`${q.id} posed ${n} together: ${(e as Error).message}`); continue; }
       }
     }
