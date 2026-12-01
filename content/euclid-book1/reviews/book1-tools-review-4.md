@@ -8,7 +8,8 @@
   reading's words.
 
 Both are licensed. Both implement their decision's text, and both were
-measured. The stages they feed rerun byte for byte.
+measured. Rerun, the stages they feed compute the same values as the
+stored outputs, the sweep included.
 
 This review sits beside the content because it names Book I families
 (CLAUDE.md rule 10).
@@ -96,19 +97,31 @@ This review sits beside the content because it names Book I families
   - 81 step types and 1,215 commits;
   - 158 families with 5 refused (9.6%), and 1,205 commits.
 
-  The bank, split, anchors, anchor families, `translation_types.json`
-  and `translation.json` are byte-identical to the stored ones.
-- `sweep.py` did not finish within my 25-minute limit, so the sweep
-  stage is not reproduced here. That stage is reviewed under
-  `procedure-p`.
+  Each output was parsed and compared with the stored one at
+  `1429bf90` by value: the same keys, lists of the same length and order,
+  and the same numbers and strings. All 163 are equal: the 158 bank files,
+  the split, anchors, anchor families, `translation_types.json` and
+  `translation.json`.
+- `sweep.py` (500 draws, seed 12, 4 jobs) ran to the end in 76 minutes.
+  Its `sweep.json` equals the stored one by the same comparison. The
+  sweep reads `productions.py`, which `99331b9d` changed, so this rerun is
+  the one that shows the box's widened bounds leave the sweep as stored.
+
+  *Amended 2026-12-01.* The first version of this section compared the
+  outputs byte for byte and left the sweep unreproduced after a 25-minute
+  limit. Byte-for-byte checks are banned in this repository (decision
+  2026-12-01 "No byte-for-byte checks", CLAUDE.md rule 16), so both
+  were redone as above.
 
 ## Observations (not findings)
 
 - **The count's size.** Book I's largest m reaches 9.6·10²⁹³. In the
-  session that is a double, which runs out at about 1.8·10³⁰⁸. A display
-  a little larger would give the compiler an infinite m. The record's
-  Python integers stay exact. Neither changes e at that size, but the
-  compiler should refuse rather than carry Infinity.
+  session that is a double, which runs out at about 1.8·10³⁰⁸. The
+  record's Python integers stay exact. Measured on the session's
+  `countFree`: one `*` point port gives 2.9·10³⁰⁰ on 140 points and
+  Infinity on 145, and `compile.ts` carries it into m and the lesson cap
+  without refusing. That code is the item compiler's, not this tool's, so it went
+  to the item compiler's builder as a finding (item compiler R8-1).
 - **The `*` run's reach.**
   - §1 says "every ordered tuple". The count stops each `*` run at the
     display's carriers of its sort (the reading's reach). `decodes`, like
