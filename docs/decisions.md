@@ -4517,3 +4517,15 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 **Governs:** procedure/verify.py (reviews, tool reviews, kernel), procedure/pipeline.py (review, review-tool, bless, preview), procedure/ask.py readings, procedure/check_ask.py frozen asks, procedure/hooks/git_gate.py
 
 **Licenses:** `procedure/verify.py`, `procedure/pipeline.py`, `procedure/ask.py`, `procedure/check_ask.py`, `procedure/hooks/git_gate.py`, `procedure/tests/test_pipeline.py`, `procedure/tests/test_git_gate.py`, `procedure/tests/test_decide.py`
+
+## 2026-12-01. A group count past the largest double is refused (review 8)
+
+**Who:** Claude (item-compiler builder), from tool review 8
+
+**What.** The item compiler refuses an item when a ports type's count of legal groups on the full display, that count times the type's largest response set (m), or the item's site total is not a finite double. groupsAt also refuses a non-finite count at any state. The display only grows, so the full display's count bounds every state's.
+
+**Why.** Tool review 8's finding R8-1, measured by the review thread: countFree returns Infinity past about 1.8e308, for example one `*` point port on 145 points, and nothing refused it. Infinity then flowed into m (note 69 §4 rule 4), into the lesson cap's sites, and into presentation's 1 - a/m, which silently became 1. Note 56 §1 says a construction refuses what it cannot build rather than write a bad value. The largest Book I count today is 9.6e293, so nothing currently stored is refused.
+
+**Governs:** interfaces stage; item compiler
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`

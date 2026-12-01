@@ -449,6 +449,10 @@ describe("compiled items (note 56 §4)", () => {
       const d = compileItem(problem, trF3, kit, { ...optsF3, reading: free });
       expect(d.catalog.spec("add.ones").counts!(d.item.givens(0), { kind: "add.ones", args: [ones, "12"] }).m).toBe(16 * 21);
       expect(() => compileItem(problem, trF3, kit, { ...optsF3, sortOf: twoSorts })).toThrow(/two sorts/);
+      // a count past the largest double is refused, never carried as Infinity into m (tool review 8, R8-1):
+      // 400 number ports beside the pair take at least 4^400 ordered groups
+      const huge = { ...PORTS, "add.ones": { sigs: [[one("number"), one("number")], Array.from({ length: 400 }, () => one("number"))], extras: null } };
+      expect(() => compileItem(problem, trF3, kit, { ...optsF3, ports: huge, reading: free })).toThrow(/more than a double holds/);
     });
   });
 

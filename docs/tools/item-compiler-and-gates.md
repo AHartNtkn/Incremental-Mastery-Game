@@ -189,7 +189,9 @@ to fix (the record, the kit, a trace).
   no longer than the reading's reach both where the groups are counted
   and where an act is accepted (`legalOrdered` takes the display), so the
   session accepts exactly the groups it counts (tool review 7).
-  `refused_in_lesson`'s sites are the same exact counts. Gate B reproduces
+  `refused_in_lesson`'s sites are the same exact counts. A count, an m
+  or a site total past the largest double is refused at compile, checked
+  on the full display, which bounds every state's (tool review 8). Gate B reproduces
   either form: a subject's `bindings.annotate` gives a context's sorts as
   counts by sort or as each carrier's sorts, and `bindings.count` takes
   the same form. Where the subject's `bindings.decodes` takes `display=`

@@ -501,7 +501,14 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // the legal groups on the display (rule 4): counted by sort where each carrier is in one sort (as
   // grade 4's tools/bindings.py counts them), else by bindings.countFree
   const sortedAt = (s: CState) => display(s).map((c) => { const v = valueOf(s, c.id); return v === undefined ? [] : sortOf(v) ?? []; });
+  // a count past the largest double is no count: the item is refused at compile (below) rather than
+  // carry Infinity into m, the lesson cap and 1 - a/m (tool review 8, R8-1; note 56 §1)
   const groupsAt = (s: CState, rule: string): number => {
+    const n = countGroups(s, rule);
+    if (!Number.isFinite(n)) throw new Error(`${problem.id}: ${rule}'s legal groups on the display number more than a double holds, so m is not computed (theory/69 §4 rule 4)`);
+    return n;
+  };
+  const countGroups = (s: CState, rule: string): number => {
     const sorted = sortedAt(s);
     const p = opts.ports![rule];
     // a free reading is counted by countFree on any display: countOrdered's partitions of the single
@@ -794,8 +801,13 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // or unrepeated runs has no count written there, so the item is refused, never enumerated or bounded
   if (fullSorted.some((x) => x.length > 1) && !freeReading(opts.reading!))
     throw new Error(`${problem.id}: a carrier is in two sorts and the published reading has caps or unrepeated runs, for which no count of the legal groups is written (theory/69 §4 rule 4; bindings.countFree)`);
+  // the display only grows, so the full display's count bounds every state's: where it and m (it times
+  // the type's largest response set) are finite, every count the item makes is (R8-1)
+  for (const r of byPorts) if (!Number.isFinite(groupsAt(full, r) * ruleSize.get(r)!))
+    throw new Error(`${problem.id}: ${r}'s legal groups times its responses number more than a double holds, so m is not computed (theory/69 §4 rule 4)`);
   const sites = [...steps.values()].filter((x) => !byPorts.has(x.rule)).length + [...byPorts].reduce((a, r) =>
     a + Math.max(groupsAt(full, r), 1), 0); // a signature with no ports is no pick, but the type still has its site (R7-3)
+  if (!Number.isFinite(sites)) throw new Error(`${problem.id}: the commit sites number more than a double holds (theory/68 §5)`);
   return { catalog, item, methods, values: [...values].sort(), sites };
 }
 
