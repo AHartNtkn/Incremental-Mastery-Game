@@ -441,7 +441,11 @@ def bless(path, because, remove=False):
                      f"entry added in this commit that names the rule it implements (CLAUDE.md rule 12), or, when the "
                      f"change only carries out an existing entry's text, that entry with {p} on its **Licenses:** line "
                      f"(note 87 R3). '{because}' is already in HEAD and does not license {p}")
-        k["files"][p] = {"because": because, "class": cls, "blessed": now()}
+        # the commit the blessing was made at: an entry committed in BASE was made before BASE, so a blessing
+        # made now always differs from it, which is how verify sees the change was blessed (a time to the
+        # second did not, when two blessings fell in one second; decision "A blessing records the commit it
+        # was made at")
+        k["files"][p] = {"because": because, "class": cls, "blessed": now(), "at": (V.git("rev-parse", "HEAD") or "").strip()}
     write_json(ROOT / V.KERNEL, k)
     print(f"{p}: {'removed from' if remove else 'blessed in'} the kernel")
 

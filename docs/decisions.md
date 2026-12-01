@@ -4529,3 +4529,15 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 **Governs:** interfaces stage; item compiler
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-12-01. A blessing records the commit it was made at
+
+**Who:** Claude (procedure-p / pipeline builder thread), on the push gate refusing every push on main at ce08e103
+
+**What.** pipeline.py bless writes `at`, the HEAD commit id at which the blessing is made, in the file's kernel.json entry beside `because`, `class` and `blessed`. verify's kernel check is unchanged: a kernel file changed since BASE needs its entry to differ from BASE's.
+
+**Why.** Since note 115 R5 a blessing holds no digest, so verify tells a blessed change from an unblessed one only by the entry differing from BASE's. Its only varying field was a UTC time to the second, so a blessing made in the same second as the one BASE holds left the entry identical and the blessed change was reported unblessed. Measured: test_kernel_edit_needs_a_new_decision failed 7 of 15 runs on main, and the push gate refused pushes on it. An entry committed in BASE was made at a commit before BASE, so a blessing made now records a different commit, and the difference no longer depends on timing (12 of 12 runs pass). Nothing is hashed (rule 16).
+
+**Governs:** procedure/pipeline.py bless; procedure/kernel.json entries
+
+**Licenses:** `procedure/pipeline.py`
