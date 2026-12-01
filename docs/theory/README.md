@@ -22,7 +22,7 @@ resolves conflicts between its earlier and later sections. What the research est
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **114**.
+Next free number: **115**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -158,7 +158,7 @@ The research program on how content work is coordinated across Claude threads (n
 |---|---|---|---|
 | [87](87-workflow-overregulation-audit-resolution.md) | Claude's research | Applied in part, awaiting review 2: R1 a review finding is a defect only when measured, reachable states included (W1); R2 a change that keeps every output value needs no tool review round (W8); R3 a blessing may cite the existing decision it implements and R4 a preview reports stray changes without refusing (landed); R5 the look's image checks warn and R6 the status block leaves CLAUDE.md (landed) | the workflow's own rules: kernel scope, blessing licences, tool re-reviews, and what a review finding must show (docs/workflow-correction.md W1, W5, W7, W8; CLAUDE.md rules 12-14) |
 | [92](92-coordination-research-program-resolution.md) | Claude's research | Program index, open | the program of questions on coordinating content work across Claude threads: its decisions, their order, the inputs the asks cite (objective, measured record, model class), and each ask status |
-| [93](93-long-stage-runs-resolution.md) | Claude's research | Rule, by derivation (no ask); implementation handed to the pipeline builder | note 92 C6: procedure/pipeline.py run (inputs recorded as read at the start; other files free to change) and every unit-by-unit stage tool (units kept with the stage input digest) |
+| [93](93-long-stage-runs-resolution.md) | Claude's research | Rule, by derivation (no ask); implementation handed to the pipeline builder | note 92 C6: procedure/pipeline.py run (inputs recorded as read at the start; other files free to change) and every unit-by-unit stage tool (units kept with the stage input digest; R2 replaced by note 114) |
 | [94](94-fixes-and-construction-resolution.md) | Claude's research | C3 decided 2026-11-30: no new automated guard on the remaining work; C9: F0 stands (content separated; theory not separated, record exhausted) (no ask: the unknowns are this project's own process) | docs/workflow-correction.md W5, W6; review procedure |
 | [96](96-review-detection-resolution.md) | Claude's research | Decided 2026-11-30 (Anthony adopted R2) | Note 92 C2 on M9: full review of every artefact stays; theory rounds read by two independent reviewers (one reviewer separated against; two vs three not separated); content not separated |
 | [97](97-reviewer-focus-resolution.md) | Claude's research | Passed (reviews 9, 10); GG stands (the record cannot decide, a seeded test does not repay) | Whether paired theory reviewers get different focus: GG (status quo), GF (generalist + rotating focus, myopia-safe), FF; cuts derived; d_f, d_o and generalist dependence measured by M10′ |
@@ -169,6 +169,7 @@ The research program on how content work is coordinated across Claude threads (n
 | [109](109-held-status-quo-resolution.md) | Claude's research | Open, by the first exit's route | what replaces a dominated or excluded status quo where note 111 stops at its case 6 with S out on traded-off candidates or an unbounded part, or a held row of its case 5 with S out there; the bound on a setting placed when another decision removes a held S |
 | [111](111-a4-comparison-exits-resolution.md) | Claude's research | In progress | the research-ask construction's A4 comparison and exits and A6's not-determined row (docs/research-asks.md A4's exits and A6's not-determined row), and procedure/ask.py's A4 parser; moved from note 105 R6 |
 | [113](113-findings-with-no-live-instance-resolution.md) | Claude's research | In progress | decision 2026-11-30 'Reviews run until clean'; the review procedure for theory notes; docs/workflow-correction.md W1's reachable-domain clause |
+| [114](114-unit-reuse-by-trace-resolution.md) | Claude's research | Rule, by derivation (no ask); implemented in `procedure/resume.py`; awaiting review round 1 | note 93 R2 replaced: procedure/resume.py (a unit is kept while its recorded trace holds) and every unit-by-unit stage tool |
 
 ## Other files
 

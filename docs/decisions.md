@@ -4030,3 +4030,17 @@ So the interim's undo setting, and its three other settings, which would land on
 **Why.** Both readers of round 6 report nothing (reviews 11 and 12; decision 2026-11-30 on two independent reviewers). Note 110 4e item 2 names the declared range it needs as note 112's result, and the result is that none is sourced.
 
 **Governs:** note 110 4e item 2
+
+## 2026-12-01. A unit is kept while everything its computation used is unchanged (note 114)
+
+**Who:** Claude (research, note 114), from Anthony's question of 2026-12-01
+
+**What.** Note 114 R2 replaces note 93 R2. A unit-by-unit stage tool runs each unit through `procedure/resume.py`: `resume.compute(out, f, *args)` runs `f(*args)` in its own Python process, watched from its first instruction, and writes the record with a trace of everything its computation used. That trace holds the AST of each module's top-level code and of each function that ran, every file read, directory listed, path's kind, environment variable and import resolution, the Python version, and the unit's function and arguments. `resume.kept(out, f, *args)` reuses the unit only while every traced item is unchanged. A unit is written untraced, so it recomputes next run, outside the pipeline, when an input moved during the run, when it started a process it cannot watch, or when the tool marks its record a refusal. Note 93 R1 is kept, and `pipeline.py run` now gives stage commands a fresh bytecode cache. Grade 4's `tools/certify.py` and `tools/rank.py` run their families this way.
+
+**Why.** Measured (note 114 §1): of 432 certificates recomputed across four full certify runs on main, 75 changed, and none of 120 rank records did. The DAG thread's fifth run (about 5 h, after 39bff8c9 stopped storing run time) changed nothing. Note 93 R2 recomputed every unit on any byte change to any declared file. Note 114 Theorem 1 shows a deterministic unit whose trace still holds would run the same steps and give the same record. So the new rule is sound, and it recomputes only units whose used code or data changed. A declared core (unsound when the declaration is wrong) and sampled reproduction (misses a change that acts on one family) were rejected. Residuals: note 114 §5.
+
+**Governs:** procedure/resume.py; procedure/pipeline.py run; unit-by-unit stage tools (grade 4 certify, rank)
+
+**Supersedes:** `docs/theory/93-long-stage-runs-resolution.md#4. Rule`
+
+**Licenses:** `procedure/resume.py`, `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`

@@ -35,7 +35,7 @@ import productions as P      # noqa: E402
 import translate as TR       # noqa: E402
 import chart as CH           # noqa: E402
 sys.path.insert(0, str(PROC.parents[2] / "procedure"))
-import resume                # noqa: E402  (note 93 R2: a cut-off run keeps its finished families)
+import resume                # noqa: E402  (note 114: units kept while nothing they used changed)
 
 OUT = PROC / "certificates"
 LIMIT = 2_000_000            # choice paths enumerated per family before it is handed to a symbolic proof
@@ -365,7 +365,6 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
            "chart": tally.derive(),
            "bank": {"problems": len(bank), "covered": len(seen_bank)},
            "ranges": {"declared": cls.ranges, "found": found, "differ": off}}
-    resume.write_json(OUT / f"{fid}.json", rec)
     return rec
 
 
@@ -390,14 +389,18 @@ def main(argv):
         import prove           # families certified by proof are prove.py's (proofs/README.md)
         fams = [f for f in in_scope() if f not in prove.PROOFS]
     for fid in fams:
-        if resume.done(OUT / f"{fid}.json"):
-            print(f"{fid:28} kept from an earlier run with the same inputs", flush=True)
+        # note 114: each family runs in its own watched process and is kept while nothing it used has changed
+        args = (fid, 4, limit if given else LARGER.get(fid, limit), dedupe)
+        if resume.kept(OUT / f"{fid}.json", certify, *args):
+            print(f"{fid:28} kept: nothing its certificate used has changed", flush=True)
             continue
         try:
             t0 = time.time()     # the run time is printed, never stored: the certificate is a function of its inputs
-            rec = certify(fid, limit=limit if given else LARGER.get(fid, limit), dedupe=dedupe)
+            rec = resume.compute(OUT / f"{fid}.json", certify, *args)
             print(f"{fid:28} {rec['instances']:>9} instances  {rec['failures']} failed  {time.time() - t0:.1f}s", flush=True)
-        except TooBig as e:
+        except resume.UnitFailed as e:
+            if e.kind != "TooBig":
+                raise SystemExit(f"{fid}: {e}")
             print(f"{fid:28} support beyond {limit:,} choice paths: symbolic proof", flush=True)
 
 

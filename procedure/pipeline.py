@@ -24,15 +24,17 @@ declared order and records in ledger.json the hash of every input as it was when
 and of every output after it (note 93 R1). Other files may change while a stage runs (another thread's
 edits): they are listed, never refused or undone. An input changed during the run leaves the stage
 stale, so the ledger never claims an input the run may not have read. The commands get
-PIPELINE_INPUTS_DIGEST, one hash of all the inputs as they were at the start: a tool that works unit
-by unit stamps each unit's output with it through procedure/resume.py and skips units already stamped
-(note 93 R2), so a run that is cut off resumes where it stopped instead of starting again. Outputs are never edited by hand (the edit guard refuses
+PIPELINE_INPUTS_DIGEST, one hash of all the inputs as they were at the start, which tells procedure/resume.py
+it runs in the pipeline: a tool that works unit by unit runs each unit through it, and a unit is kept while
+everything its computation used is unchanged (note 114, replacing note 93 R2), so a run that is cut off
+resumes where it stopped and a change that no unit used recomputes nothing. Commands run with a fresh
+bytecode cache, so they execute their source as it is. Outputs are never edited by hand (the edit guard refuses
 it); a stored output that differs from its stage's last run is reported by procedure/verify.py.
 
 What this tool decides is only the bookkeeping. What each stage computes is the subject's tools and
 procedure/construct.py; whether a stage's result is right is the reviews and check.py.
 """
-import argparse, datetime, hashlib, json, os, pathlib, subprocess, sys, tempfile
+import argparse, datetime, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import verify as V  # noqa: E402  (one implementation of what a stage owns and how it is hashed)
@@ -139,12 +141,13 @@ def run(subject, target, force=False):
             json.dump({**{str(ROOT / k): v for k, v in stats.items()}, **dir_stats}, f)
         print(f"{subject}/{st['id']}: running {' ; '.join(' '.join(c) for c in st['run'])}"
               + (f" > {V.rel(out)}" if out else ""), flush=True)
+        cache = tempfile.mkdtemp(prefix="pipeline-pycache-")   # note 114: code runs from its source, never a stale .pyc
         try:
             for cmd in st["run"]:
                 r = subprocess.run(cmd, cwd=base, stdout=subprocess.PIPE if out else None, text=True,
                                    env=dict(os.environ, PIPELINE_STAGE=st["id"], PIPELINE_INPUTS_DIGEST=digest,
                                             PIPELINE_INPUTS_STATS=stats_file,
-                                            PYTHONDONTWRITEBYTECODE="1"))
+                                            PYTHONDONTWRITEBYTECODE="1", PYTHONPYCACHEPREFIX=cache))
                 if r.returncode != 0:
                     sys.exit(f"{subject}/{st['id']}: {' '.join(cmd)} exited {r.returncode}; the ledger is unchanged")
                 if out is not None:
@@ -152,6 +155,7 @@ def run(subject, target, force=False):
                     out.write_text(r.stdout)
         finally:
             os.unlink(stats_file)
+            shutil.rmtree(cache, ignore_errors=True)
         after = snapshot(base)
         changed = sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
         stray = [p for p in changed if not V.owns(base, st, p) and p not in (V.rel(ledger_path(subject)), V.STATUS)]

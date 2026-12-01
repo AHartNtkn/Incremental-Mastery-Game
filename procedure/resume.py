@@ -1,30 +1,46 @@
-"""Resumable stages (note 93 R2): a stage that works unit by unit keeps each unit's result, so a run
-that is cut off (a job limit, a container that stops) loses only the unit in progress.
+"""Unit-by-unit stages that keep a unit's result exactly as long as nothing it used has changed (note 93 R1,
+and note 114, which replaces note 93 R2).
 
-`pipeline.py run` passes PIPELINE_INPUTS_DIGEST to a stage's commands: one hash of every declared input
-as it was when the run started, and PIPELINE_INPUTS_STATS, a file of each input's stat at the start. A
-tool stamps each unit's output with the digest and skips units whose output already carries it.
-write_json stamps a unit only while every input's stat is still its start stat: a unit computed while an
-input was changed, even one put back afterwards, is written unstamped and recomputed by the next run, in a
-run that finishes and in one that is cut off (pipeline reviews 18 and 19):
+A stage tool that works unit by unit (a family, a rank record) runs each unit through this helper:
 
     import resume
     for fid in families:
         out = OUT / f"{fid}.json"
-        if resume.done(out):
-            print(f"{fid}: kept from an earlier run with the same inputs"); continue
-        rec = certify(fid)
-        resume.write_json(out, rec)          # the record with its stamp, written atomically
+        if resume.kept(out, certify, fid, limit):          # its recorded trace still holds: nothing to do
+            print(f"{fid}: kept"); continue
+        rec = resume.compute(out, certify, fid, limit)     # runs certify(fid, limit) in its own process
 
-Run outside the pipeline (no digest in the environment), nothing is skipped and nothing is stamped,
-so a scratch run never passes for a pipeline run. Residual: a unit's result is reused only when every
-declared input is unchanged; a tool that reads an undeclared file can reuse a stale unit, which
-`verify.py --full` (a clean rebuild) shows.
+`compute` runs the unit's function in a fresh Python process that watches the computation from its first
+instruction (note 114 §3): every function body that starts executing (sys.monitoring), every file opened,
+directory listed and path stat'ed, every environment variable read and every module imported (audit hooks
+and wrappers), in that process and in every process it forks. It writes the function's returned record
+with a trace of what was used: each module's top-level code and each executed function's AST (comments
+and formatting dropped; docstrings and line positions dropped only where nothing that ran can read them),
+the content hash of each file read, the listing of each directory scanned, the kind of each path stat'ed,
+each variable read, where each import resolved, the Python version, the unit's function and arguments.
+`kept` recomputes each of those from the files as they are now and reuses the unit only when every one is
+equal. Note 114 Theorem 1: a deterministic computation whose recorded trace still holds would execute
+exactly as recorded, so its record would be the same; a change that can affect the record changes a
+traced item, and a change that touches nothing the unit used (a comment, a docstring, a print in the
+tool's main loop, another family's generator) recomputes nothing.
+
+A unit is written without a trace, so the next run recomputes it, when it runs outside the pipeline (no
+PIPELINE_INPUTS_DIGEST), when a declared input's stat moved since the run started (note 93 R1, pipeline
+reviews 18-19), when a file it used was changed after the unit started, when it started a process by exec
+or spawn, opened a socket or read the whole environment (it cannot be watched there), or when its record
+is a refusal (`unstamped_if`). Residuals (note 114 §5): nondeterminism (the clock, unseeded randomness,
+hash-seed order), state outside files and the environment, file metadata other than kind and size used
+as data, and code that reads its own docstrings or line numbers by a route the token scan does not see.
+`verify.py --full`, a clean rebuild, shows any of these.
 """
-import json, os, pathlib, tempfile
+import ast, hashlib, json, os, pathlib, re, subprocess, sys, sysconfig, tempfile, threading, time
 
-KEY = "inputs_digest"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+KEY = "unit_trace"
+RULE = "note 114"
 
+
+# ---------------------------------------------------------------- shared with the pipeline (note 93 R1)
 
 def stat(path):
     """An input's stat as [mtime_ns, ctime_ns, size, inode], or None if it is missing. A write changes it
@@ -49,34 +65,535 @@ def inputs_unchanged():
 
 
 def digest():
-    """The stage's input digest, or None outside a pipeline run."""
+    """The stage's input digest, or None outside a pipeline run (then nothing is kept or traced)."""
     return os.environ.get("PIPELINE_INPUTS_DIGEST") or None
 
 
-def done(path, key=KEY):
-    """True if the JSON output at path was written by a run with the same inputs as this one."""
-    d = digest()
-    p = pathlib.Path(path)
-    if d is None or not p.is_file():
+# ---------------------------------------------------------------- hashing what a unit used
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def rel(p):
+    p = os.path.abspath(p)
+    r = str(ROOT)
+    return p[len(r) + 1:] if p.startswith(r + os.sep) else p
+
+
+def absolute(p):
+    return p if os.path.isabs(p) else str(ROOT / p)
+
+
+_STD = tuple(sorted({os.path.realpath(sysconfig.get_paths()[k]) + os.sep for k in ("stdlib", "platstdlib")}))
+
+
+def stdlib(p):
+    """A path of the interpreter's own library, which the Python version stands for."""
+    return os.path.realpath(p).startswith(_STD) and "site-packages" not in p and "dist-packages" not in p
+
+
+DOC_TOKENS = ("__doc__", "getdoc", "pydoc", "help(")
+POS_TOKENS = ("lineno", "co_positions", "co_lines", "__code__", "co_code", "co_consts", "_getframe", "currentframe",
+              "__traceback__", "tb_frame", "f_back", "exc_info", "traceback", "getsourcelines", "findsource", "dis.",
+              "inspect.stack", "inspect.trace", "getframeinfo", "getouterframes", "getinnerframes")
+POS_STDLIB = ("traceback.py", "linecache.py", "warnings.py", "logging", "pdb.py", "bdb.py", "dis.py", "cProfile.py",
+              "profile.py", "trace.py")
+
+
+def _strip_docs(tree):
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            b = node.body
+            if b and isinstance(b[0], ast.Expr) and isinstance(b[0].value, ast.Constant) \
+                    and isinstance(b[0].value.value, str):
+                node.body = b[1:] or [ast.Pass()]
+
+
+def code_units(source, docs, pos):
+    """The module's hash with every function body at module or class level replaced by `pass` (what runs
+    at import), and each such function's own hash by dotted name, with its span of lines. A function nested
+    in a function is part of the enclosing one."""
+    tree = ast.parse(source)
+    if not docs:
+        _strip_docs(tree)
+    defs, spans, seen = {}, [], {}
+
+    def dump(n):
+        return sha(ast.dump(n, include_attributes=pos).encode())
+
+    def walk(body, prefix):
+        for n in body:
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                name = prefix + n.name
+                seen[name] = seen.get(name, 0) + 1
+                if seen[name] > 1:
+                    name = f"{name}#{seen[name]}"
+                defs[name] = dump(n)
+                first = min([n.lineno] + [d.lineno for d in n.decorator_list])
+                spans.append((first, n.end_lineno, name))
+            elif isinstance(n, ast.ClassDef):
+                walk(n.body, prefix + n.name + ".")
+
+    walk(tree.body, "")
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.ClassDef, ast.Module)):
+            for c in n.body:
+                if isinstance(c, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    c.body = [ast.Pass()]
+    # a unit's modules are never __main__ (it imports even the tool by name), so a script block's body
+    # never runs in it, unless the module rebinds __name__
+    src = source.decode(errors="replace") if isinstance(source, bytes) else source
+    if not re.search(r"__name__\s*(=(?!=)|:=)|globals\(\)|setattr\(", src):
+        for n in tree.body:
+            if isinstance(n, ast.If) and isinstance(n.test, ast.Compare) and isinstance(n.test.left, ast.Name) \
+                    and n.test.left.id == "__name__" and len(n.test.ops) == 1 and isinstance(n.test.ops[0], ast.Eq) \
+                    and isinstance(n.test.comparators[0], ast.Constant) and n.test.comparators[0].value == "__main__":
+                n.body = [ast.Pass()]
+    return dump(tree), defs, spans
+
+
+_PARSED = {}
+
+
+def parsed(path, docs, pos):
+    """code_units of a file as it is now, cached by its stat."""
+    k = (path, docs, pos, tuple(stat(path) or ()))
+    if k not in _PARSED:
+        try:
+            src = pathlib.Path(path).read_bytes()
+        except OSError:
+            _PARSED[k] = None
+        else:
+            try:
+                _PARSED[k] = code_units(src, docs, pos)
+            except SyntaxError:
+                _PARSED[k] = ("syntax-error", {}, [])
+    return _PARSED[k]
+
+
+def file_hash(p):
+    try:
+        return sha(pathlib.Path(p).read_bytes())
+    except IsADirectoryError:
+        return "dir"
+    except OSError:
+        return None
+
+
+def listing(p):
+    try:
+        return sha(json.dumps(sorted((e.name, e.is_dir()) for e in os.scandir(p))).encode())
+    except OSError:
+        return None
+
+
+def whole_dir(d):
+    """The names of the regular files in d, or None if it cannot be listed."""
+    try:
+        return sorted(e.name for e in os.scandir(d) if e.is_file())
+    except OSError:
+        return None
+
+
+def dir_digest(d):
+    """One hash of every regular file in d, by name and content."""
+    names = whole_dir(d)
+    if names is None:
+        return None
+    return sha(json.dumps([[n, file_hash(os.path.join(d, n))] for n in names]).encode())
+
+
+def kind(p):
+    try:
+        s = os.stat(p)
+    except OSError:
+        return "missing"
+    import stat as S
+    return "dir" if S.S_ISDIR(s.st_mode) else "file" if S.S_ISREG(s.st_mode) else "other"
+
+
+def resolve(name, path):
+    """Where `import name` would load from along path, as a repository path, or None."""
+    import importlib.machinery as M
+    try:
+        spec = M.PathFinder.find_spec(name, path)
+    except (ImportError, ValueError):
+        return None
+    if spec is None:
+        return None
+    o = spec.origin if spec.origin not in (None, "namespace") else (list(spec.submodule_search_locations or []) or [None])[0]
+    return rel(o) if o else None
+
+
+def env_value(k):
+    v = os.environ.get(k)
+    return None if v is None else sha(v.encode())
+
+
+def _format():
+    """The hash of the code that turns a record into the stored file: a change to it changes every output."""
+    src = pathlib.Path(__file__).read_text()
+    tree = ast.parse(src)
+    keep = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in ("_dump", "_write")]
+    return sha("".join(ast.dump(n) for n in keep).encode())
+
+
+# ---------------------------------------------------------------- the parent side
+
+class UnitFailed(Exception):
+    """The unit's function raised: kind is the exception's class name, message its text."""
+    def __init__(self, kind, message, tb=""):
+        super().__init__(f"{kind}: {message}\n{tb}")
+        self.kind, self.message, self.traceback = kind, message, tb
+
+
+def _spec(fn, args):
+    mod = fn.__code__.co_filename
+    return {"module": rel(mod), "fn": fn.__qualname__, "args": json.loads(json.dumps(list(args), default=str))}
+
+
+def kept(out, fn, *args):
+    """True when out holds this unit's record with a trace that still holds (note 114 R2). Outside the
+    pipeline, never."""
+    if digest() is None:
         return False
     try:
-        return json.loads(p.read_text()).get(key) == d
-    except (ValueError, AttributeError):
+        tr = json.loads(pathlib.Path(out).read_text()).get(KEY)
+    except (OSError, ValueError, AttributeError):
+        return False
+    return isinstance(tr, dict) and holds(tr, _spec(fn, args))
+
+
+def holds(tr, unit):
+    """Every item of the trace recomputed from the files as they are now equals the recorded one."""
+    if tr.get("unit") != unit or tr.get("python") != sys.version or tr.get("format") != _format():
+        return False
+    docs, pos = tr.get("docs", True), tr.get("pos", True)
+    for p, rec in tr.get("code", {}).items():
+        got = parsed(absolute(p), docs, pos)
+        if got is None or got[0] != rec["module"]:
+            return False
+        if any(got[1].get(d) != h for d, h in rec["defs"].items()):
+            return False
+    import importlib
+    importlib.invalidate_caches()
+    checks = (("files", file_hash), ("read_dirs", dir_digest), ("dirs", listing), ("stats", kind))
+    for field, f in checks:
+        if any(f(absolute(p)) != v for p, v in tr.get(field, {}).items()):
+            return False
+    if any(env_value(k) != v for k, v in tr.get("env", {}).items()):
+        return False
+    paths = [[absolute(d) for d in path] for path in tr.get("paths", [])]
+    return all(resolve(n, paths[i]) == o for n, (o, i) in tr.get("imports", {}).items())
+
+
+def compute(out, fn, *args, unstamped_if=None):
+    """Run fn(*args) in its own watched process; it writes its record to out (traced when it may be kept)
+    and the record, without its trace, is returned. A raise in fn is raised here as UnitFailed."""
+    out = pathlib.Path(out).resolve()
+    fd, spec_file = tempfile.mkstemp(prefix="unit-", suffix=".json")
+    res = spec_file + ".result"
+    with os.fdopen(fd, "w") as f:
+        json.dump({**_spec(fn, args), "out": str(out), "result": res, "unstamped_if": unstamped_if}, f)
+    try:
+        with tempfile.TemporaryDirectory(prefix="unit-pycache-") as cache:
+            # compiled from the source it traces: a stale .pyc (same mtime second and size) is never read
+            r = subprocess.run([sys.executable, __file__, "--unit", spec_file],
+                               env=dict(os.environ, PYTHONPYCACHEPREFIX=cache))
+        try:
+            result = json.loads(pathlib.Path(res).read_text())
+        except (OSError, ValueError):
+            raise SystemExit(f"{rel(fn.__code__.co_filename)} {fn.__qualname__}{tuple(args)}: the unit's process "
+                             f"exited {r.returncode} without a result")
+    finally:
+        for p in (spec_file, res):
+            if os.path.exists(p):
+                os.unlink(p)
+    if "error" in result:
+        raise UnitFailed(result["error"], result["message"], result.get("traceback", ""))
+    rec = json.loads(out.read_text())
+    rec.pop(KEY, None)
+    return rec
+
+
+# ---------------------------------------------------------------- the unit's process
+
+class Watch:
+    """Records what the computation uses, in this process and in every process forked from it, as lines
+    appended to one log (one write per line, O_APPEND)."""
+
+    def __init__(self):
+        fd, self.log = tempfile.mkstemp(prefix="unit-trace-", suffix=".log")
+        os.close(fd)
+        self.fd = os.open(self.log, os.O_WRONLY | os.O_APPEND)   # forked workers append to the same log
+        self.on, self.tls = False, threading.local()
+
+    def put(self, *fields):
+        if self.on:
+            os.write(self.fd, (json.dumps(fields) + "\n").encode())
+
+    def see(self, path, k, what):
+        """A stat of path, with the kind it found (kept as seen, so a later change shows on the next run)."""
+        self.tls.busy = True
+        try:
+            self.put("s", os.path.abspath(os.fsdecode(path)) if not k.get("dir_fd") else "", what)
+        finally:
+            self.tls.busy = False
+
+    def from_import(self):
+        f = sys._getframe(2)
+        while f is not None:
+            if f.f_code.co_filename.startswith("<frozen importlib"):
+                return True
+            f = f.f_back
         return False
 
+    def audit(self, event, args):
+        if not self.on or getattr(self.tls, "busy", False):
+            return
+        self.tls.busy = True
+        try:
+            if event == "open":
+                p, mode, flags = (list(args) + [None, None])[:3]
+                write_only = (mode is not None and "r" not in mode and "+" not in mode) or \
+                    (mode is None and isinstance(flags, int) and flags & os.O_ACCMODE == os.O_WRONLY)
+                if isinstance(p, (str, bytes, os.PathLike)) and not write_only and not self.from_import():
+                    self.put("o", os.path.abspath(os.fsdecode(p)))
+            elif event in ("os.listdir", "os.scandir"):
+                p = args[0] if args else None
+                if isinstance(p, int):
+                    self.put("x", event + " by descriptor")
+                elif not self.from_import():
+                    self.put("l", os.path.abspath(os.fsdecode(p) if p is not None else "."))
+            elif event == "import":
+                self.put("i", args[0], [os.path.abspath(x) for x in (args[2] or []) if isinstance(x, str)])
+            elif event in ("subprocess.Popen", "os.posix_spawn", "os.exec", "os.spawn", "os.system",
+                           "os.startfile", "socket.connect", "socket.bind", "socket.getaddrinfo", "ctypes.dlopen"):
+                self.put("x", event)
+        finally:
+            self.tls.busy = False
 
-def write_json(path, rec, key=KEY, **dump):
-    """Write rec (a dict) to path with this run's stamp, atomically: a run killed mid-write leaves the old
-    file or the new one, never half of one."""
+    def code(self, code, offset):
+        if self.on:
+            self.put("c", code.co_filename, code.co_firstlineno, code.co_qualname, bool(code.co_flags & 0x2))
+        return sys.monitoring.DISABLE
+
+    def start(self):
+        sys.addaudithook(self.audit)
+        M = sys.monitoring
+        self.tool = next(i for i in range(6) if M.get_tool(i) is None)
+        M.use_tool_id(self.tool, "resume")
+        M.register_callback(self.tool, M.events.PY_START, self.code)
+        M.set_events(self.tool, M.events.PY_START)
+        watch = self
+        real_stat, real_lstat = os.stat, os.lstat
+        import stat as S
+
+        def stat_(path, *a, **k):
+            if not watch.on or getattr(watch.tls, "busy", False) or not isinstance(path, (str, bytes, os.PathLike)):
+                return real_stat(path, *a, **k)
+            try:
+                r = real_stat(path, *a, **k)
+            except OSError:
+                watch.see(path, k, "missing")
+                raise
+            watch.see(path, k, "dir" if S.S_ISDIR(r.st_mode) else "file" if S.S_ISREG(r.st_mode) else "other")
+            return r
+
+        def lstat_(path, *a, **k):
+            if not watch.on or getattr(watch.tls, "busy", False) or not isinstance(path, (str, bytes, os.PathLike)):
+                return real_lstat(path, *a, **k)
+            try:
+                r = real_lstat(path, *a, **k)
+            except OSError:
+                watch.see(path, k, "missing")
+                raise
+            watch.see(path, k, "dir" if S.S_ISDIR(r.st_mode) else "file" if S.S_ISREG(r.st_mode) else "other")
+            return r
+
+        os.stat, os.lstat = stat_, lstat_
+        E = type(os.environ)
+        get, it = E.__getitem__, E.__iter__
+
+        def getitem(self_, key):
+            watch.put("e", key)
+            return get(self_, key)
+
+        def iter_(self_):
+            watch.put("x", "the whole environment read")
+            return it(self_)
+
+        E.__getitem__, E.__iter__ = getitem, iter_
+        self.on = True
+
+    def stop(self):
+        self.on = False
+        sys.monitoring.set_events(self.tool, 0)
+        lines = pathlib.Path(self.log).read_text().splitlines()
+        os.close(self.fd)
+        os.unlink(self.log)
+        return [json.loads(x) for x in lines if x]
+
+
+def trace(events, unit, started, log=None):
+    """The unit's trace from its watch log, or (None, why) when it may not be kept."""
+    code, files, dirs, stats, env, imports, untraced = {}, {}, {}, {}, set(), {}, []
+    ran_std = set()
+    for e in events:
+        t = e[0]
+        if t == "c":
+            f = e[1]
+            if f.startswith("<") or os.path.abspath(f) == os.path.abspath(__file__):
+                continue
+            f = os.path.abspath(f)
+            if f.startswith(str(ROOT) + os.sep):
+                code.setdefault(f, set()).add(e[2])
+            elif stdlib(f):
+                if e[4]:                 # a function, not a module's or class's body run at import
+                    ran_std.add(f)
+            else:
+                files[f] = None
+        elif t in ("o", "l", "s"):
+            p = e[1]
+            if not p:
+                untraced.append("a path given relative to a directory descriptor")
+            elif p == log or p == "/dev/null" or stdlib(p):
+                pass
+            elif t == "s":
+                if stats.setdefault(p, e[2]) != e[2]:
+                    untraced.append(f"{p} changed kind while the unit ran")
+            else:
+                {"o": files, "l": dirs}[t][p] = None
+        elif t == "e":
+            if not e[1].startswith("PIPELINE_"):
+                env.add(e[1])
+        elif t == "i":
+            imports.setdefault(e[1], e[2])
+        elif t == "x":
+            untraced.append(e[1])
+    if untraced:
+        return None, f"it cannot be watched: {sorted(set(untraced))[:3]}"
+    srcs = {f: pathlib.Path(f).read_text(errors="replace") for f in code}
+    docs = any(tok in s for s in srcs.values() for tok in DOC_TOKENS)
+    pos = any(tok in s for s in srcs.values() for tok in POS_TOKENS) \
+        or any(any(m in f for m in POS_STDLIB) for f in ran_std)
+    out = {"rule": RULE, "unit": unit, "python": sys.version, "format": _format(), "docs": docs, "pos": pos,
+           "code": {}, "files": {}, "read_dirs": {}, "dirs": {}, "stats": {}, "env": {}, "imports": {}}
+    for f, lines in sorted(code.items()):
+        got = parsed(f, docs, pos)
+        if got is None or got[0] == "syntax-error":
+            return None, f"{rel(f)} cannot be read back"
+        mod, defs, spans = got
+        used = {}
+        for ln in lines:
+            inner = [s for s in spans if s[0] <= ln <= s[1]]
+            if inner:
+                name = min(inner, key=lambda s: s[1] - s[0])[2]
+                used[name] = defs[name]
+        out["code"][rel(f)] = {"module": mod, "defs": dict(sorted(used.items()))}
+    # a directory whose every file was read is recorded as one digest of their contents, by name
+    by_dir = {}
+    for f in files:
+        by_dir.setdefault(os.path.dirname(f), set()).add(os.path.basename(f))
+    for d, names in sorted(by_dir.items()):
+        whole = whole_dir(d)
+        if whole is not None and len(names) > 1 and set(whole) == names:
+            out["read_dirs"][rel(d)] = dir_digest(d)
+            files = {f: v for f, v in files.items() if os.path.dirname(f) != d}
+    for f in sorted(files):
+        out["files"][rel(f)] = file_hash(f)
+    for d in sorted(dirs):
+        out["dirs"][rel(d)] = listing(d)
+    for p in sorted(stats):
+        out["stats"][rel(p)] = stats[p]          # the kind the unit saw
+    for k in sorted(env):
+        out["env"][k] = env_value(k)
+    paths = []
+    for n, path in sorted(imports.items()):
+        if "." in n:                     # a submodule is found along its package's __path__
+            parent = sys.modules.get(n.rsplit(".", 1)[0])
+            path = list(getattr(parent, "__path__", None) or [])
+            if not path:
+                continue
+        path = [rel(p) for p in path]
+        if path not in paths:
+            paths.append(path)
+        out["imports"][n] = [resolve(n, [absolute(p) for p in path]), paths.index(path)]
+    out["paths"] = paths
+    # every file the trace names must be as it was when the unit started (ctime cannot be set back)
+    # a file's removal changes an entry of its directory, which moves that directory's ctime; a stat'ed
+    # path's kind is kept as the unit saw it
+    parents = {os.path.dirname(absolute(p)) for p, v in out["files"].items() if v is None}
+    for p in [*code, *files, *(absolute(d) for d in out["read_dirs"]), *dirs, *parents]:
+        try:
+            if os.stat(p).st_ctime_ns >= started:
+                return None, f"{rel(p)} changed while the unit ran"
+        except OSError:
+            pass
+    return out, None
+
+
+def _dump(rec):
+    return json.dumps(rec, indent=1, default=str) + "\n"
+
+
+def _write(path, rec):
+    """Write rec to path atomically: a run killed mid-write leaves the old file or the new one."""
     p = pathlib.Path(path)
-    d = digest()
-    if d is not None and inputs_unchanged():
-        rec = {**rec, key: d}
     p.parent.mkdir(parents=True, exist_ok=True)
-    dump.setdefault("indent", 1)
-    dump.setdefault("default", str)
     fd, tmp = tempfile.mkstemp(dir=p.parent, prefix=f".{p.name}.")
     with os.fdopen(fd, "w") as f:
-        f.write(json.dumps(rec, **dump) + "\n")
+        f.write(_dump(rec))
     os.replace(tmp, p)
-    return p
+
+
+def _unit_main(spec_file):
+    started = time.time_ns() - 50_000_000     # a margin for the file system's coarser clock
+    spec = json.loads(pathlib.Path(spec_file).read_text())
+    unit = {k: spec[k] for k in ("module", "fn", "args")}
+    mod_path = absolute(spec["module"])
+    import importlib.util, traceback
+    w = Watch()
+    w.start()
+    try:
+        sys.argv = [mod_path]
+        sys.path[0] = os.path.dirname(mod_path)       # as when the module is run as a script
+        name = pathlib.Path(mod_path).stem
+        s = importlib.util.spec_from_file_location(name, mod_path)
+        m = importlib.util.module_from_spec(s)
+        sys.modules[name] = m
+        s.loader.exec_module(m)
+        fn = m
+        for part in spec["fn"].split("."):
+            fn = getattr(fn, part)
+        rec = fn(*spec["args"])
+        if not isinstance(rec, dict):
+            raise TypeError(f"a unit returns its record as a dict, not {type(rec).__name__}")
+    except BaseException as e:
+        w.stop()
+        pathlib.Path(spec["result"]).write_text(json.dumps({"error": type(e).__name__, "message": str(e),
+                                                            "traceback": traceback.format_exc()}))
+        sys.exit(3)
+    log = w.log
+    events = w.stop()
+    why = None
+    if digest() is None:
+        why = "outside the pipeline"
+    elif spec.get("unstamped_if") and rec.get(spec["unstamped_if"]):
+        why = f"its record is a refusal ({spec['unstamped_if']})"
+    elif not inputs_unchanged():
+        why = "a declared input changed during the run"
+    tr = None
+    if why is None:
+        tr, why = trace(events, unit, started, log)
+    rec = {k: v for k, v in rec.items() if k != KEY}
+    _write(spec["out"], {**rec, KEY: tr} if tr else rec)
+    if why and digest() is not None:
+        print(f"{unit['fn']}{tuple(unit['args'])}: written without a trace, so the next run recomputes it: {why}",
+              flush=True)
+    pathlib.Path(spec["result"]).write_text(json.dumps({"ok": True}))
+
+
+if __name__ == "__main__" and sys.argv[1:2] == ["--unit"]:
+    _unit_main(sys.argv[2])

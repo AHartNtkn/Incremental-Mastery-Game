@@ -95,6 +95,8 @@ second exit).
 
 ## 4. Rule
 
+> **Superseded** by [decisions.md, "2026-12-01. A unit is kept while everything its computation used is unchanged (note 114)"](../decisions.md#2026-12-01-a-unit-is-kept-while-everything-its-computation-used-is-unchanged-note-114) (2026-12-01): R2 is replaced by note 114 R2 (a unit is kept while its recorded trace holds, not while one digest of every declared input holds). R1 stands, with note 114 R1's fresh bytecode cache added.
+
 **R1.** `pipeline.py run` hashes a stage's declared inputs before its
 commands run, records those hashes, passes their digest to the commands
 as `PIPELINE_INPUTS_DIGEST`, lists (and does not refuse or undo) changes

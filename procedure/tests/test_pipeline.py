@@ -404,17 +404,18 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("stale", self.verify().stdout)
 
     RESUMABLE = ("import os, pathlib, sys, time\nsys.path.insert(0, '../../../procedure')\nimport resume\n"
-                 "n = int(pathlib.Path('src.txt').read_text())\n"
-                 "for i in range(n):\n"
-                 "    out = pathlib.Path(f'out/{i}.json')\n"
-                 "    if resume.done(out):\n        continue\n"
+                 "def unit(i):\n"
                  "    with open('computed.log', 'a') as f: f.write(f'{i}\\n')\n"
                  "    src = pathlib.Path('src.txt')\n"
                  "    if i == 1 and os.path.exists('flip'):\n"
                  "        old = src.read_text(); src.write_text('9\\n'); v = int(src.read_text()); time.sleep(0.01); src.write_text(old)\n"
                  "    else:\n        v = int(src.read_text())\n"
                  "    if i == 2 and os.path.exists('crash'):\n        sys.exit(9)\n"
-                 "    resume.write_json(out, {'i': i, 'v': v})\n")
+                 "    return {'i': i, 'v': v}\n"
+                 "if __name__ == '__main__':\n"
+                 "    for i in range(int(pathlib.Path('src.txt').read_text())):\n"
+                 "        out = pathlib.Path(f'out/{i}.json')\n"
+                 "        if not resume.kept(out, unit, i):\n            resume.compute(out, unit, i)\n")
 
     def resumable(self):
         (self.base / "tools" / "make.py").write_text(self.RESUMABLE)
@@ -469,16 +470,18 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(self.values(), [3, 3, 3])
 
     GLOBBED = ("import os, pathlib, sys, time\nsys.path.insert(0, '../../../procedure')\nimport resume\n"
-               "for i in range(3):\n"
-               "    out = pathlib.Path(f'out/{i}.json')\n"
-               "    if resume.done(out):\n        continue\n"
+               "def unit(i):\n"
                "    with open('computed.log', 'a') as f: f.write(f'{i}\\n')\n"
                "    if i == 1 and os.path.exists('flip'):\n"
                "        pathlib.Path('in/b.txt').write_text('b'); seen = len(list(pathlib.Path('in').glob('*.txt')))\n"
                "        time.sleep(0.01); pathlib.Path('in/b.txt').unlink()\n"
                "    else:\n        seen = len(list(pathlib.Path('in').glob('*.txt')))\n"
                "    if i == 2 and os.path.exists('crash'):\n        sys.exit(9)\n"
-               "    resume.write_json(out, {'i': i, 'seen': seen})\n")
+               "    return {'i': i, 'seen': seen}\n"
+               "if __name__ == '__main__':\n"
+               "    for i in range(3):\n"
+               "        out = pathlib.Path(f'out/{i}.json')\n"
+               "        if not resume.kept(out, unit, i):\n            resume.compute(out, unit, i)\n")
 
     def globbed(self):
         (self.base / "in").mkdir()
@@ -524,18 +527,18 @@ class PipelineTest(unittest.TestCase):
         self.assertNotIn("so it is stale", r.stdout)
 
     def test_a_cut_off_stage_resumes_where_it_stopped(self):
-        """note 93 R2: a unit-by-unit tool stamps each unit with the inputs' digest through procedure/resume.py;
-        a rerun after a crash computes only the units that are missing, and a changed input recomputes all."""
-        shutil.copy(PROC / "resume.py", self.t / "procedure" / "resume.py")
+        """note 114 R2: a unit-by-unit tool runs each unit through procedure/resume.py; a rerun after a crash
+        computes only the units that are missing, and a changed input recomputes every unit that read it."""
         (self.base / "tools" / "make.py").write_text(
             "import os, pathlib, sys\nsys.path.insert(0, '../../../procedure')\nimport resume\n"
-            "n = int(pathlib.Path('src.txt').read_text())\n"
-            "for i in range(n):\n"
-            "    out = pathlib.Path(f'out/{i}.json')\n"
-            "    if resume.done(out):\n        continue\n"
+            "def unit(i):\n"
             "    with open('computed.log', 'a') as f: f.write(f'{i}\\n')\n"
             "    if i == 2 and os.path.exists('crash'):\n        sys.exit(9)\n"
-            "    resume.write_json(out, {'i': i, 'sq': i * i})\n")
+            "    return {'i': i, 'sq': i * i, 'n': int(pathlib.Path('src.txt').read_text())}\n"
+            "if __name__ == '__main__':\n"
+            "    for i in range(int(pathlib.Path('src.txt').read_text())):\n"
+            "        out = pathlib.Path(f'out/{i}.json')\n"
+            "        if not resume.kept(out, unit, i):\n            resume.compute(out, unit, i)\n")
         spec = json.loads((self.base / "pipeline.json").read_text())
         spec["stages"][0]["outputs"] = ["out/*.json"]
         (self.base / "pipeline.json").write_text(json.dumps(spec))
@@ -549,10 +552,117 @@ class PipelineTest(unittest.TestCase):
         (self.base / "src.txt").write_text("4\n")
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
         self.assertEqual((self.base / "computed.log").read_text().split()[4:], ["0", "1", "2", "3"])
-        # outside the pipeline nothing is skipped and nothing stamped
+        # outside the pipeline nothing is kept and nothing traced
         env_free = sh(self.t, sys.executable, "-c", "import sys; sys.path.insert(0, 'procedure'); import resume; "
-                      "print(resume.done('content/toy/procedure/out/0.json'))")
+                      "print(resume.kept('content/toy/procedure/out/0.json', print, 0))")
         self.assertEqual(env_free.stdout.strip(), "False")
+
+    # note 114: a unit is kept exactly while what its computation used is unchanged
+    LIB = ("import os, pathlib\n"
+           "K = 1\n"
+           "def even(i):\n    return i + K\n"
+           "def odd(i):\n    return -i - K\n"
+           "def spare(i):\n    return 0\n")
+    TRACED = ("import os, pathlib, sys, multiprocessing as mp\nsys.path.insert(0, '../../../procedure')\nimport resume, lib\n"
+              "def work(i):\n    return lib.even(i) if i % 2 == 0 else lib.odd(i)\n"
+              "def unit(i):\n"
+              "    with open('computed.log', 'a') as f: f.write(f'{i}\\n')\n"
+              "    with mp.Pool(2) as pool:\n        v = pool.map(work, [i])[0]\n"
+              "    return {'i': i, 'v': v, 'k': os.environ.get('TOY_K')}\n"
+              "if __name__ == '__main__':\n"
+              "    for i in range(3):\n"
+              "        out = pathlib.Path(f'out/{i}.json')\n"
+              "        if resume.kept(out, unit, i):\n            print(i, 'kept')\n"
+              "        else:\n            resume.compute(out, unit, i)\n")
+
+    def traced(self):
+        (self.base / "tools" / "lib.py").write_text(self.LIB)
+        (self.base / "tools" / "make.py").write_text(self.TRACED)
+        spec = json.loads((self.base / "pipeline.json").read_text())
+        spec["stages"][0]["inputs"] = ["src.txt", "tools/*.py"]
+        spec["stages"][0]["outputs"] = ["out/*.json"]
+        (self.base / "pipeline.json").write_text(json.dumps(spec))
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+
+    def run_traced(self, **env):
+        """--force: these test the units; the stage's own staleness reads only its declared inputs."""
+        import os
+        r = subprocess.run([sys.executable, "procedure/pipeline.py", "run", "toy", "make", "--force"], cwd=self.t,
+                           capture_output=True, text=True, env={**os.environ, **env})
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        return r
+
+    def computed(self):
+        p = self.base / "computed.log"
+        out = p.read_text().split() if p.exists() else []
+        p.unlink(missing_ok=True)
+        return out
+
+    def edit(self, rel, old, new):
+        p = self.base / rel
+        text = p.read_text()
+        self.assertIn(old, text)
+        p.write_text(text.replace(old, new))
+
+    def test_a_change_no_unit_used_recomputes_nothing(self):
+        """A comment, a docstring, a print in the main loop and the body of a function no unit ran change no
+        unit. (A new top-level function does: it binds a name every unit's module holds.)"""
+        self.traced()
+        self.edit("tools/lib.py", "K = 1\n", "# the offset\nK = 1\n")
+        self.edit("tools/lib.py", "def even(i):\n", "def even(i):\n    \"\"\"The even case.\"\"\"\n")
+        self.edit("tools/make.py", "print(i, 'kept')", "print(i, 'kept, unchanged')")
+        self.edit("tools/lib.py", "    return 0\n", "    return 1  # never called\n")
+        self.run_traced()
+        self.assertEqual(self.computed(), [])
+
+    def test_a_change_recomputes_exactly_the_units_that_ran_it(self):
+        """odd() ran (in a pool worker) only for unit 1; a module constant is part of every unit."""
+        self.traced()
+        self.edit("tools/lib.py", "return -i - K", "return -i - K - 1")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["1"])
+        self.assertEqual(json.loads((self.base / "out" / "1.json").read_text())["v"], -3)
+        self.edit("tools/lib.py", "K = 1", "K = 2")
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+
+    def test_an_environment_variable_read_is_part_of_the_unit(self):
+        self.traced()
+        self.run_traced(TOY_K="5")
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.run_traced(TOY_K="5")
+        self.assertEqual(self.computed(), [])
+
+    def test_a_module_that_now_shadows_an_import_recomputes(self):
+        """lib is found in tools/; a lib.py earlier on the path would be imported instead."""
+        self.traced()
+        self.edit("tools/make.py", "sys.path.insert(0, '../../../procedure')\n",
+                  "sys.path.insert(0, '../../../procedure')\nsys.path.insert(0, 'first')\n")
+        (self.base / "first").mkdir()
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])       # make.py's top level changed
+        (self.base / "first" / "lib.py").write_text(self.LIB.replace("K = 1", "K = 7"))
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.assertEqual(json.loads((self.base / "out" / "0.json").read_text())["v"], 7)
+
+    def test_a_unit_that_starts_a_process_is_never_kept(self):
+        self.traced()
+        self.edit("tools/make.py", "    return {'i': i,", "    import subprocess; subprocess.run(['true'])\n    return {'i': i,")
+        r = self.run_traced()
+        self.assertIn("written without a trace", r.stdout)
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+        self.run_traced()
+        self.assertEqual(self.computed(), ["0", "1", "2"])
+
+    def test_a_unit_that_raises_fails_the_run_and_writes_nothing(self):
+        self.traced()
+        self.edit("tools/lib.py", "return i + K", "raise ValueError('no')")
+        r = subprocess.run([sys.executable, "procedure/pipeline.py", "run", "toy", "make"], cwd=self.t,
+                           capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("ValueError: no", r.stderr)
 
 
 if __name__ == "__main__":
