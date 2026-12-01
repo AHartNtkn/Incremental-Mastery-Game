@@ -154,6 +154,17 @@ function sizeReviews(model: Model, st: SimState, nodes: Node[], reviews: number[
 /** A review's standard duration: its tree's longest execution (theory/44: τ = U). */
 export const reviewMinutes = (g: GameState, n: Node) => (g.day?.reviewTrees[n.id]?.cap ?? 1) * n.reviewMin;
 
+/** The planner's state at lattice day t, in the town's own days: time counts from the day the town was
+ *  founded, and each unit's last practice is shifted with it. Memory depends only on t − last, so this is the
+ *  same state; what reads the clock itself, the rollout seed and the rotation phase (course-schedule.ts
+ *  phaseOf), then reads the town's day, not the calendar's (decision 2026-12-01 "The planner's seed counts the
+ *  town's days"). */
+export function townState(model: Model, g: GameState, t: number): SimState {
+  const mem: Memory = {};
+  for (const [u, m] of Object.entries(g.mem)) mem[u] = { ...m, last: m.last - g.founded };
+  return SimState.from(model, mem, t - g.founded);
+}
+
 /** The planner's random seed for a day: the town's day number (days since it was founded), kept in a small
  *  integer range. */
 export const daySeed = (day: number) => Math.floor(day * 1000) % 100000;
@@ -165,9 +176,9 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
   const t = latticeDay(nowMs(g));
   const budget = assumedBudget(g, key);
   const price = priceAt(rateOf(g.mem), meanLessonMin(nodes));
-  const st = SimState.from(model, g.mem, t);
-  const plan = planDay(model, st, budget, daySeed(t - g.founded));
-  const remediate = remediation(g, nodes, model, st, budget, plan.actions, daySeed(t - g.founded));
+  const st = townState(model, g, t);
+  const plan = planDay(model, st, budget, daySeed(st.t));
+  const remediate = remediation(g, nodes, model, st, budget, plan.actions, daySeed(st.t));
   const held = new Set(Object.keys(remediate));
   const lessons = plan.actions.filter((a) => a.kind === "lesson" && !held.has(nodes[a.node].id));
   const lessonMinutes = lessons.reduce((a, x) => a + model.lessonMin[x.node], 0);
@@ -233,10 +244,10 @@ export function remediation(g: GameState, nodes: Node[], model: Model, st: SimSt
 export function studyMore(g: GameState, nodes: Node[], model: Model): GameState {
   if (!g.day) return g;
   const t = latticeDay(nowMs(g));
-  const st = SimState.from(model, g.mem, t);
+  const st = townState(model, g, t);
   // one more standard day, and never less than the longest single task, so any lesson or research fits a round
   const extra = Math.max(TUNING.standardDayMin, ...nodes.map((n) => Math.max(n.lessonMin, n.reviewMin)));
-  const plan = planDay(model, st, extra, daySeed(t - g.founded) + g.day.rounds);
+  const plan = planDay(model, st, extra, daySeed(st.t) + g.day.rounds);
   // A unit already practised today is not practised again today (as in the simulator).
   const planned = plan.actions.filter((a) => a.kind === "review" && !g.day!.reviews.includes(nodes[a.node].id)).map((a) => a.node);
   const slots = plan.actions.filter((a) => a.kind === "lesson").length;
@@ -262,7 +273,7 @@ export const lessonsLeft = (g: GameState) => Math.max(0, (g.day?.lessonSlots ?? 
  *  lesson stays on offer. */
 export function lessonChoices(g: GameState, nodes: Node[], model: Model): string[] {
   if (!g.day) return [];
-  const st = SimState.from(model, g.mem, practiceDay(g).at);
+  const st = townState(model, g, practiceDay(g).at);
   const idx = new Map(nodes.map((n, i) => [n.id, i]));
   const reviews = g.day.reviews.map((r) => idx.get(r)!).filter((i) => i !== undefined);
   const ready = frontier(model, st);
@@ -464,7 +475,7 @@ export function* researchForecast(g: GameState, nodes: Node[], model: Model): Ge
     if (nodes.every((n) => h.sites[n.id] !== "built" || out.has(n.id))) return out;
     h = completeToday(h, nodes);
   }
-  const rest = nextReviewDays(model, SimState.from(model, h.mem, latticeDay(nowMs(h))), h.day?.budget ?? TUNING.standardDayMin, [], S_MAX);
+  const rest = nextReviewDays(model, townState(model, h, latticeDay(nowMs(h))), h.day?.budget ?? TUNING.standardDayMin, [], S_MAX);
   for (const [i, d] of rest) if (!out.has(nodes[i].id)) out.set(nodes[i].id, PLANNER_HORIZON_DAYS + d);
   return out;
 }

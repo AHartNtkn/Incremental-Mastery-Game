@@ -12,11 +12,10 @@
 // plan holds (no cap: note 90 §1 as amended 2026-12-01). On a day with a lesson open and none planned it takes
 // the offer's first lesson (note 90 §2 as amended); it refuses a day with a node unbuilt and the offer empty.
 //
-// The start day (note 90 §3): the planner's seed counts the town's own days (game.ts daySeed, decision 2026-12-01
-// "The planner's seed counts the town's days"), so it reads the calendar only through the rotation phase. The
-// run plays every start residue modulo Q, the lcm of every rotation period that occurs (1 when none does), and
-// takes the envelope: each building at the latest return any start builds its j-th building, and the pointwise
-// least m̄ and L.
+// The start day (note 90 §3): the planner reads the clock only in the town's own days (game.ts townState: the
+// rollout seed and the rotation phase; decision 2026-12-01 "The planner's seed counts the town's days"), so every
+// start day gives the same member and the run plays one (Q = 1). The envelope code stays general: each building
+// at the latest return any start builds its j-th building, and the pointwise least m̄ and L.
 //
 // Nothing here is a chosen number. Every rule it applies is the game's function that implements it:
 // normalize, Model, newGame, advance, completeToday, meanLessonMin, courseSchedule, rotationPeriod,
@@ -107,8 +106,6 @@ export function runFrom(nodes: Node[], m: Model, subject: string, start: number,
   }
 }
 
-const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
-const lcm = (a: number, b: number) => (a / gcd(a, b)) * b;
 
 export type ReferenceOutput = { about: string; subject: string; Q: number; rotationPeriods: number[]; path: ReferencePath; starts: StartRun[] };
 
@@ -133,14 +130,10 @@ export function referencePath(dag: DagFile, monuments: MonumentNeeds[] = []): Re
     throw new Refusal(`the DAG declares ${k}; monuments and their puzzles are town content (game/content/<subject>/town/monuments.json, decision 2026-11-30 "A monument opens when the units its puzzle's moves use are learned")`);
   const nodes = normalize({ dag, catalog: null as never, items: {}, label: dag.subject });
   const m = new Model(nodes);
-  const runs = new Map<number, StartRun>();
-  let Q = 1;
-  for (;;) {
-    for (let s = 0; s < Q; s++) if (!runs.has(s)) runs.set(s, runFrom(nodes, m, dag.subject, s));
-    const next = [...runs.values()].flatMap((r) => r.periods).reduce(lcm, 1);
-    if (next === Q) break;
-    Q = next;
-  }
+  // The planner reads the clock only in the town's own days (game.ts townState: the seed and the rotation phase),
+  // so every start day gives the same member, and one start is the whole class of starts (Q = 1).
+  const Q = 1;
+  const runs = new Map<number, StartRun>([[0, runFrom(nodes, m, dag.subject, 0)]]);
   // Read every start on the same returns: through the latest start's t_c + δ₋.
   const R = Math.max(...[...runs.values()].map((r) => r.mbar.length));
   const starts = [...runs.values()].filter((r) => r.start < Q).map((r) => (r.mbar.length < R ? runFrom(nodes, m, dag.subject, r.start, R) : r));

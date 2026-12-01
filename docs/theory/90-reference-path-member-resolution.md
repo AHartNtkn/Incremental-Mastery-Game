@@ -155,15 +155,19 @@ reaches it. On the stub course it does not arise (B_lesson = 10 < 15).
 
 ## 3. The start day: every start is equally fast, so the reference is their envelope
 
-> **Amended 2026-12-01: the seed counts the town's days.** The planner's
-> rollout seed is now the town's own day number (days since it was
-> founded, `game.ts` daySeed), not the calendar day (decision 2026-12-01
-> "The planner's seed counts the town's days"). Two members with the same
-> history then get the same plan whatever day they started, so the seed
-> no longer splits the class, and Q is the lcm of the rotation periods
-> met (1 when none occurs). The envelope below is unchanged; it is taken
-> over fewer starts because fewer differ. On grade 4 one start takes
-> minutes, so daySeed's period of 100 start days made the run take hours.
+> **Amended 2026-12-01: the planner reads the town's days.** The game
+> now gives the planner its state in the town's own days: time counts
+> from the day the town was founded and each unit's last practice is
+> shifted with it (`game.ts` townState; decision 2026-12-01 "The
+> planner's seed counts the town's days"). Memory depends only on
+> t − last, so the state is the same; the two things that read the clock
+> itself, the rollout seed (daySeed) and the rotation phase (phaseOf),
+> now read the town's day. Two members with the same history get the
+> same plan whatever day they started, so every start residue is the
+> same member and Q = 1. The envelope rule below is unchanged; it is
+> taken over one start because only one differs. On grade 4 one start
+> takes about six minutes, so the 100 seed residues, and the rotation
+> periods met late in the course, made the run take hours.
 
 The planner's day depends on the calendar day t through the rollout seed
 (`daySeed(t)` in game.ts) and, in the "rotate" regime, through the

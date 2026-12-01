@@ -25,13 +25,13 @@ describe("reference path (note 90 Rule R)", () => {
       expect(out.path.returns[j].L).toBeLessThanOrEqual(s.L[j]);
     });
   });
-  it("covers every start residue modulo Q, the lcm of the rotation periods met (1 when none)", () => {
-    expect(out.starts.map((s) => s.start)).toEqual(Array.from({ length: out.Q }, (_, i) => i));
-    expect(out.Q).toBe(out.rotationPeriods.reduce((a, p) => (a % p === 0 ? a : a * p), 1));
+  it("plays one start: the planner reads only the town's own days (Q = 1)", () => {
+    expect(out.Q).toBe(1);
+    expect(out.starts.map((s) => s.start)).toEqual([0]);
   });
-  it("gives the same member from every start day when no rotation period occurs (the seed counts the town's days)", () => {
+  it("gives the same member from every start day (the seed and the rotation phase count the town's days)", () => {
     const a = runFrom(nodes, model, stub.subject, 0), b = runFrom(nodes, model, stub.subject, 37);
-    if (!a.periods.length) expect({ ...b, start: 0 }).toEqual(a);
+    expect({ ...b, start: 0 }).toEqual(a);
   });
   it("reproduces the stored stage output (the same on every run: no sampling outside the planner's seeded rollouts)", () => {
     const stored = JSON.parse(readFileSync(new URL("../test-fixtures/stub/reference.json", import.meta.url), "utf8"));
