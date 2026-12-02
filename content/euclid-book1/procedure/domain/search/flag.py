@@ -28,6 +28,11 @@ no book named, holds items that may be Book I's and enters by the trace
 test. The syllabus rule flags a short line that names Euclid, geometry, or
 a list of books that includes Book I, after an examination header; the
 rubric rule is unchanged. KNOWN now expects the wider headings to flag.
+A third rule, "paper", flags such a heading followed within six lines by
+a first question, in a document that is a collection of papers (one paper
+in it flagged by the header rule, or a title naming examinations, papers
+or questions): collections print the examining body once and each paper
+under its own heading.
 """
 import os
 import re
@@ -73,9 +78,31 @@ def lines(path):
         return [l.strip() for l in fh.read().split("\n") if l.strip()]
 
 
+# A document is a collection of papers when one paper in it is flagged by the
+# header rule, or when its title (results_ab.tsv, results_c.tsv) says so.
+TITLE = re.compile(r"examination|exam\b|papers|questions", re.I)
+TITLES = {}
+for _n in ("results_ab.tsv", "results_c.tsv"):
+    _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), _n)
+    if os.path.exists(_p):
+        for _l in open(_p, errors="ignore"):
+            _f = _l.rstrip("\n").split("\t")
+            if len(_f) >= 3:
+                TITLES[_f[0]] = _f[2]
+NUMBERED = re.compile(r"^[ (]*1\s*[.,)]\s+\S")
+
+
 def flag(path):
     L = lines(path)
+    head = [i for i, l in enumerate(L) if book1_line(l) and any(HEADER.search(b) for b in L[max(0, i - 8):i])]
+    exam_doc = bool(head) or bool(TITLE.search(TITLES.get(os.path.basename(path)[:-4], "")))
     for i, l in enumerate(L):
+        # Revision 4: in a document with any examination header, a paper's own
+        # heading followed by its first question is flagged even when the
+        # collection's examination header is pages away.
+        if exam_doc and book1_line(l) and any(NUMBERED.match(x) for x in L[i + 1:i + 7]) \
+                and not any(HEADER.search(b) for b in L[max(0, i - 8):i]):
+            yield i, "paper", " | ".join(L[max(0, i - 2):i + 2])[:200]
         if RUBRIC.search(" ".join(L[i:i + 2])):
             yield i, "rubric", " | ".join(L[max(0, i - 3):i + 2])[:200]
         if book1_line(l):
