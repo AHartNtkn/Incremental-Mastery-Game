@@ -811,8 +811,30 @@ authority)
    target two-topic batch-liquidity ratio A fixes it, q = A − 1 (A − 1 + f
    when the freed share can be spent within the batch), and quantified
    waiting and pace goals bound it (its §7 table). The q → ∞ token limit is
-   invalid. What remains is to derive A, and s from the forks, from the
-   course.
+   invalid. The knobs the goals leave free, with candidate constraints
+   for Anthony to pick from (CLAUDE.md, "Research decides the design"):
+   - **q** (range q > 1, or q > 1 + f if refunds can be spent within a
+     batch; no upper bound from the goals). It sets what a second topic
+     bought at once costs (a two-topic batch needs (1 + q) prices), how
+     much each purchase raises the rate per minute (by q), and what not
+     buying while studying forfeits (1 − 1/q of the higher rate). Larger q
+     makes stockpiles weaker and jumps bigger. It also makes a money wait
+     at a fork likelier for a player who fails lessons (123–124 answer
+     I.15), and makes the rate gap between players further apart in
+     purchases wider. Candidates: two topics at once cost three times one
+     (q = 2); each purchase raises the rate by at least half (q ≥ 1.5); a
+     player failing one lesson in five meets a fork money wait at most
+     once in ten forks (an upper bound on q).
+   - **s above its least value** (s ≥ the eq. 13 bound). It sets how many
+     minutes of study one topic costs, P₁/(s·h). At the least s, the
+     shortest lesson pays for the next topic, and longer lessons leave a
+     surplus. Candidates: the shortest lesson always pays for the next
+     topic (the least s); a typical lesson does, so short lessons need
+     reviews to top up; one lesson and that day's reviews do.
+   - **f** (0 ≤ f < 1). The share of a topic's price returned on its first
+     attempt, which cushions a failed lesson. Candidates: no refund (f = 0);
+     the least f with which a failed first attempt never blocks the next
+     ready topic; f fixed by the fork test I.11.
 3. **Coin prices, gates, the puzzle budget and k from the course
    alone.** Every coin number the game computes (Rule S's prices and
    gates, the spacing d, F_max and each B̄_p, k, monument prices, Rule B′,
