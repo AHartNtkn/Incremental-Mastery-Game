@@ -2,7 +2,7 @@
 // exactly the orders the traces allow, its modes and templates are the record's, and compilation
 // refuses inputs that cannot give a conforming item.
 import { describe, expect, it } from "vitest";
-import { compileItem, componentOf, linearExtensions, mergeCatalogs, posedFamily, type TemplateKit } from "./compile";
+import { compileItem, componentOf, groupAt, linearExtensions, mergeCatalogs, posedFamily, type TemplateKit } from "./compile";
 import { flattenings, g10Conformance, matchRoute } from "./conformance";
 import { enumerateRoutes } from "./enumerate";
 import { g11Presentation } from "./gates";
@@ -511,5 +511,22 @@ describe("a component read `…#k` (procedure/check.py)", () => {
     expect(componentOf(made, 1)).toEqual(["eq", "AB", "AC"]);
     expect(componentOf(27, 0)).toBeUndefined();
     expect(componentOf("27", 0)).toBeUndefined();
+  });
+});
+
+describe("groupAt (theory/131 §2, theory/135)", () => {
+  const p = (id: string, r: unknown) => ({ id, traces: [{ steps: [{ result: r }] }] });
+  const a = p("a", 1), b = p("b", 0), c = p("c", 1), d = p("d", 1), e = p("e", 1);
+  const answers = (g: { traces: { steps: { result: unknown }[] }[] }[]) => g.map((x) => x.traces[0].steps[0].result).join();
+  it("never poses a group a copy of the example group passes", () => {
+    const example = [a, b, c];
+    // the run from d repeats the example's answers (1, 0, 1); a member past the seed's own changes
+    const g = groupAt(example, [d, b, c, e], 3);
+    expect(g[0]).toBe(d);
+    expect(answers(g)).not.toBe(answers(example));
+  });
+  it("trades two members' places when every problem is already in the group", () => {
+    const g = groupAt([a, b, c], [d, b, c], 3);
+    expect(answers(g)).not.toBe(answers([a, b, c]));
   });
 });

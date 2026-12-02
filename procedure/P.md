@@ -1669,7 +1669,10 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
    share of the posed problems on which the example's answers, copied,
    are right is held to the same bound (gate G4), and an item posed as
    several problems side by side takes the fewest that bring both rates
-   to it. The
+   to it, posed so that no group is one a copy of the example passes. A
+   step whose answer is the same at every stored occurrence is exempt:
+   remembering it is the skill
+   ([note 135](../docs/theory/135-constant-answer-steps.md)). The
    withdrawn evidence score e, the bounds ε and N, and the amendments of
    notes 78, 80, 81 and 91 are history.
 10. **Initial layout.** Place the public givens and the goal on available

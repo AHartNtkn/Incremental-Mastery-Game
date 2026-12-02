@@ -57,6 +57,8 @@ done.
 10. **Euclid Book I ships, with every skill.** A missing skill is not
     acceptable; questions should outnumber skills about tenfold (A11,
     12-02 17:04).
+11. **A step whose answer never changes is not failed for copying** (A7,
+    12-02 19:52; note 135): every other G4 check stays.
 
 **Existing code and content are never evidence of the design.** The
 generator ruling was in procedure P step 1 and design.md A7, but grade 4's

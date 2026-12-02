@@ -45,7 +45,9 @@ if (!existsSync(MOD)) { console.error(`run_gates ${subject}: no compiled items (
 
 // The gates run on CATALOG, the one catalog the game runs (game/src/content/load.ts), not on the
 // per-item catalogs it is merged from: what is certified is what the player gets.
-const { ITEMS, CATALOG } = (await import(pathToFileURL(MOD).href)) as { ITEMS: Record<string, Item<CState>>; CATALOG: Catalog<CState> };
+const { ITEMS, CATALOG, CONSTANT } = (await import(pathToFileURL(MOD).href)) as { ITEMS: Record<string, Item<CState>>; CATALOG: Catalog<CState>; CONSTANT: string[] };
+// the constant step types G4 reads (theory/135 §3)
+const constant = new Set(CONSTANT);
 const compiled = JSON.parse(readFileSync(join(ROOT, "interfaces", "src", subject, "items.json"), "utf8")) as { items: Record<string, { methods: { method: string; steps: { sig: string; key: string }[] }[] }>; refused?: { problem: string; family: string; reason: string }[] };
 const tr: Translation | undefined = existsSync(join(PROC, "translation.json")) ? JSON.parse(readFileSync(join(PROC, "translation.json"), "utf8")) : undefined;
 const bank: Record<string, BankProblem> = {};
@@ -109,7 +111,7 @@ for (const [k, id] of ids.entries()) {
   const g10 = run("G10 solvability", () => g10Conformance(it, e, bank));
   const itemResults = [
     run("G1", () => g1Contract(cat, [it], reg, [])), run("G2", () => g2ModeBlind(cat, [it], 20, sources)),
-    run("G3", () => g3NoAutomation(cat, [it], sources)), run("G4", () => g4Solvable(cat, it)), run("G5", () => g5Guide(cat, it)),
+    run("G3", () => g3NoAutomation(cat, [it], sources)), run("G4", () => g4Solvable(cat, it, undefined, constant)), run("G5", () => g5Guide(cat, it)),
     run("G8", () => g8WrongOptions(cat, it)), run("G9", () => g9Log(cat, [it])), g10, run("G11", () => g11Presentation(cat, it, e, tr)),
     run("G12", () => g12Carriers(cat, it, e, bank, tr)), run("G13", () => g13DisplayTiming(cat, it, e)), run("G14", () => g14GuessRate(cat, it, MAX_GUESS, e)), run("G16", () => g16Support(cat, it)),
   ].map((r) => ({ ...r, item: id }));

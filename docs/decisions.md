@@ -2546,3 +2546,13 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: a subject with few or no existing problem sets gets an authored problem set aimed at full coverage, with our own worked solutions, from which P derives the skills. Where instruments exist, S1–S5 still govern, and gaps they leave are filled with authored problems and worked solutions. What "full coverage" and "a gap" mean as a test is design Part D item 7.
 - Why: his words (design A6): future subjects are often niche, new or cutting-edge, with few problem sets.
 - Supersedes: note 39's "Where no such instrument exists" paragraph (its weights clause is kept in S6).
+
+## 2026-12-02. A step whose answer never changes is not failed for copying
+
+**Who.** Anthony, 19:52 UTC, on a decision card ("Let G4 skip the copy test for steps whose answer never changes?"), chose "Yes, exempt constant steps", on Claude's derivation in note 135.
+
+**What.** A step type is constant when every occurrence in the subject's stored worked solutions (bank and pools) has one result (`interfaces/scripts/compile_items.ts` writes them to `items.json`; `run_gates.ts` passes them to G4). G4's copy test skips a script whose every move is of a constant type, and its recognition test skips recognitions of constant types. Everything else G4 checks is unchanged. With it, three constructions close the G4 failures a pool can fix: a family's generator explores its numbers' sizes and a number line's intervals (`dec_plot`, `order_whole`, `forms_compare`, `words_compare_test`), every candidate judged only as a valid problem of the skill; a written anchor's pool takes a tuple whose result it does not yet show before one farthest in its inputs, and passes over a tuple whose template offers no wrong response (random play passes it with probability 1, and no group lowers that); and the group posed at a stored seed is never one a copy of the worked example passes (`compile.ts` `groupAt`). G4's recognition test reads every stored method's recognitions, not only the worked example's.
+
+**Why.** Note 135: by note 42's model, a player who reproduces an answer that is the same on every problem has encoded the unit, so copying is not a skill-free pass there. Note 131 §2 had left that case open, and its finite-set case unbuilt; consecutive runs of a finite pool repeat the example group's tail, so no group size could bring the copy rate down.
+
+**Supersedes.** Note 131 §2's "not built" finite-set case and its open constant case; note 128 §4's open question for the steps whose input their meaning fixes.

@@ -845,6 +845,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     prompt: opts.prompt,
     palette: rules.filter((r) => !opts.base.has(r)),
     budget: Math.max(...methods.map((m) => m.steps.length)),
+    rightSteps: methods.map((m) => m.steps.map((x) => ({ rule: x.rule, response: rightOf.get(x.sig)! }))),
     givens: () => start,
     grade: (s) => (endState(s).ok ? { ok: true } : { ok: false, error: endState(s).error }),
     judge: (s) => endState(s),
@@ -1003,15 +1004,19 @@ export function mergeCatalogs(parts: Record<string, Catalog<CState>>): Catalog<C
  *  Each instance is a problem of its own, with stored, step-checked traces written by the subject's
  *  instances stage, compiled by compileItem like the bank problem: `seeds[k]` gives seed k's instance
  *  (seed 0 is the bank problem itself). Seeds past the stored ones wrap round them. The right
- *  decisions of a recognition item are its recognize steps' responses on the posed instance's script,
- *  so a pattern remembered from one instance does not pass another (G4). */
+ *  decisions of a recognition item are its recognize steps' responses in every stored method of the
+ *  posed instance, so a pattern remembered from one instance does not pass another (G4). */
 export function posedFamily(item: Item<CState>, seeds: (() => Item<CState>)[], recognize: Set<string>, group?: (seeds: number[]) => Item<CState>): Item<CState> {
   const at = (seed: number): Item<CState> => (seed === 0 || !seeds.length ? self : seeds[(seed - 1) % seeds.length]());
   const self: Item<CState> = {
     ...item,
     at,
     stored: seeds.length,
-    answersOf: (seed) => at(seed).script.filter((st) => recognize.has(st.move.kind)).map((st) => `${st.move.kind}: ${String(st.move.args[1])}`).join("; "),
+    // every stored method's recognitions, not only the worked example's: a player may take any stored
+    // method, and a pattern its recognitions share on every problem passes them all
+    answersOf: (seed) => { const it = at(seed); return it.rightSteps
+      ? it.rightSteps.map((m) => m.filter((x) => recognize.has(x.rule)).map((x) => `${x.rule}: ${x.response}`).join("; ")).filter((x) => x).join(" / ")
+      : it.script.filter((st) => recognize.has(st.move.kind)).map((st) => `${st.move.kind}: ${String(st.move.args[1])}`).join("; "); },
     ...(group ? { group: (ss: number[]) => {
       for (let n = ss.length; n >= 2; n--) {
         try { return { item: group(ss.slice(0, n)), seeds: ss.slice(0, n) }; } catch { /* too large to compile: one fewer */ }
@@ -1020,6 +1025,28 @@ export function posedFamily(item: Item<CState>, seeds: (() => Item<CState>)[], r
     } } : {}),
   };
   return self;
+}
+
+/** The group posed at a stored seed (theory/131 §2, theory/135): the n distinct problems from that seed on,
+ *  in turn (`from`, which starts at the seed). A copy of the worked example passes a group whose every
+ *  member has the example group's member's answers (its stored solution's results) in the same place; where
+ *  the run from this seed would be such a group, its last member it can change (the seed's own problem is
+ *  never changed) is the next problem of the run whose answers differ there. A run of consecutive problems repeats the example group's tail whenever the seed's
+ *  own problem has the example's answers, so no group size can bring the copy rate down on a finite set. */
+export function groupAt<P extends { traces: { steps: { result: unknown }[] }[] }>(example: P[], from: P[], n: number): P[] {
+  const answers = (p: P) => JSON.stringify(p.traces[0]?.steps.map((st) => st.result));
+  const g = Array.from({ length: n }, (_, i) => from[i % from.length]);
+  if (n < 2 || g.some((p, i) => answers(p) !== answers(example[i % example.length]))) return g;
+  for (let i = n - 1; i >= 1; i--) {
+    const other = from.find((p) => !g.includes(p) && answers(p) !== answers(example[i % example.length]));
+    if (other) { g[i] = other; return g; }
+  }
+  // every problem of the set is in the group already: two members with different answers trade places
+  for (let i = n - 1; i >= 1; i--) {
+    const j = g.findIndex((p, k) => k >= 1 && k !== i && answers(p) !== answers(g[i]));
+    if (j >= 1) { [g[i], g[j]] = [g[j], g[i]]; return g; }
+  }
+  return g;
 }
 
 /** n problems of one family posed side by side as one item (G14, Anthony 2026-12-01: a problem should be

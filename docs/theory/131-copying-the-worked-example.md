@@ -4,7 +4,9 @@
 a group posed together (interfaces/scripts/compile_items.ts), G4's copy
 test (interfaces/src/engine/gates.ts), distinct pool draws
 (content/grade4/procedure/tools/pool.py). Its finite-set case (§2) is
-derived and not built.
+built as groups no copy of the example passes (`compile.ts` `groupAt`),
+and its constant case is settled by
+[note 135](135-constant-answer-steps.md).
 
 **The question.** G4 replays the worked example's moves (seed 0) on the
 item's other posed problems and fails the item when they pass on more
@@ -84,14 +86,18 @@ the family's draws is c:
   example's answer every time meets the accuracy the verdict counts as
   holding the skill, so the step posed alone cannot tell the skill from
   that constant. It includes every method choice whose answer is the same
-  on every problem (the `meth.*` anchors, c = 1). Whether such a step is
-  posed alone at all is the procedure question of note 128 §4 (design
-  Part D).
+  on every problem (the `meth.*` anchors, c = 1). At c = 1 the constant is
+  the unit, so copying it is not a skill-free pass and G4 does not count it
+  ([note 135](135-constant-answer-steps.md)); 1 − s ≤ c < 1 stays held to
+  the bound.
 - where **c < 1 − s**, a group whose members are independent draws from
   the family's problems is copied right with probability exactly cⁿ, so
   n = ⌈ln MAX_GUESS / ln c⌉ meets the bound whatever d is. That needs the
   groups stored as draws of n problems each, not as runs of consecutive
-  pool problems; it is not built, and G4 reports these items until it is.
+  pool problems. Built as `groupAt` (`interfaces/src/engine/compile.ts`):
+  the group at a stored seed is the run from it, except that a group a
+  copy of the example passes changes a member, or two members trade
+  places, so that it does not.
 
 ## 3. Result of the build
 

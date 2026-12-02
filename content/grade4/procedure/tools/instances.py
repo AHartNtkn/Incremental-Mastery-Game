@@ -86,7 +86,11 @@ def harvest(rule, fams, ok):
             g = PL.draw(C.FAMILIES[f], f"harvest:{f}:{k}", grid[k % len(grid)])
             if g is None:
                 continue
-            for method, t in C.FAMILIES[f].solve_all(g):
+            try:
+                solutions = C.FAMILIES[f].solve_all(g)
+            except Exception:       # its worked solution cannot be written and checked: not a problem (pool.run_instance)
+                continue
+            for method, t in solutions:
                 probs.append({"id": f"{f}#harvest{k}", "family": f, "givens": g, "traces": [{"method": method, "steps": t.steps}]})
         for s, c in TR.contexts_of(probs).get(rule, []):
             key = json.dumps(c["inputs"], ensure_ascii=False)
@@ -96,8 +100,10 @@ def harvest(rule, fams, ok):
     return ok
 
 
-def anchors(occ, fam_of):
-    """Each written anchor's instances, chosen from its candidate tuples (module doc)."""
+def anchors(occ, fam_of, posable=lambda q: True):
+    """Each written anchor's instances, chosen from its candidate tuples (module doc). A tuple at which the
+    step's template offers no wrong response (`posable` false) is passed over: random play passes it with
+    probability 1, and no number of problems posed together brings 1ⁿ to MAX_GUESS (P §7.18 rule 9)."""
     import split_anchor as SA
     out = {}
     for path in sorted((PROC / "bank").glob("anchor-*.json")):
@@ -144,10 +150,16 @@ def anchors(occ, fam_of):
         picked, rest = [json.dumps(own, ensure_ascii=False)], [k for k in keys if k != json.dumps(own, ensure_ascii=False)]
         seeds = []
         while rest and len(seeds) < SEEDS:
-            k = max(rest, key=lambda k: (min(PL.far(json.loads(k), json.loads(p)) for p in picked), -keys.index(k)))
+            # farthest first in what the step demands, then in its inputs: a tuple whose result no picked
+            # tuple has comes before one that repeats a result (theory/135 §3: a result the pool always
+            # shows is a pattern, not the step), and among those the one farthest from every picked tuple
+            k = max(rest, key=lambda k: (min((ok[k] != ok[p], PL.far(json.loads(k), json.loads(p))) for p in picked), -keys.index(k)))
             rest.remove(k)
             picked.append(k)
             g, tr = inst(k, ok[k])
+            if not posable({"id": f"{a['family']}@{len(seeds) + 1}", "family": a["family"], "givens": g, "traces": tr,
+                            "written_anchor": a["written_anchor"], "numbers": a["numbers"]}):
+                continue
             seeds.append({"seed": len(seeds) + 1, "params": {}, "givens": g, "traces": tr})
         out[a["family"]] = {"family": a["family"], "anchor": a["id"], "seeds": seeds}
     return out
@@ -169,7 +181,13 @@ def main():
     bank = [json.loads(p.read_text()) for p in sorted((PROC / "bank").glob("*.json"))]
     seen = RC.contexts_of(bank + probs)
     fam_of = {q["id"]: q["family"] for q in bank + probs if not q["id"].startswith("anchor-")}
-    for fid, d in anchors(seen, fam_of).items():
+    def posable(q):
+        try:
+            RC.commits(RC.contexts_of([q]), types, R, rec["families"])
+            return True
+        except SystemExit:
+            return False
+    for fid, d in anchors(seen, fam_of, posable).items():
         if rec["families"].get(fid, {}).get("refused") or fid not in rec["families"]:
             continue
         out[fid] = d

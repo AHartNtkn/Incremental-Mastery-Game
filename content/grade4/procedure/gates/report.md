@@ -19,7 +19,7 @@ the route search expands the offered space.
 | G1 contract | 574 | 0 |
 | G2 mode blindness | 574 | 0 |
 | G3 no automation | 574 | 0 |
-| G4 solvability | 490 | 84 |
+| G4 solvability | 572 | 2 |
 | G5 guide never plays | 574 | 0 |
 | G8 wrong options | 574 | 0 |
 | G9 log complete | 574 | 0 |
@@ -35,89 +35,7 @@ the route search expands the offered space.
 | Gate | Item | Findings |
 |---|---|---|
 | G4 solvability | GEN-between_test-gate | the worked example's moves pass 11 of 29 other seeds |
-| G4 solvability | GEN-stated-order_whole | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2019-16 | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2019-25 | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2019-5 | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2021-16b | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2021-18 | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2022-16 | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2022-22c | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2022-22d | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2022-25 | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2023-16 | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2023-29b | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2023-38 | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2023-6b | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2024-29 | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2024-7c | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2024-7d | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2024-9 | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2025-35 | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2025-40 | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2025-6 | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2025-7b | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2026-29 | a recognition item has the same answers on every seed |
-| G4 solvability | MCAS-2026-36 | a recognition item has the same answers on every seed |
-| G4 solvability | NYSTP-2023-37 | a recognition item has the same answers on every seed |
-| G4 solvability | NYSTP-2023-38 | the worked example's moves pass 90 of 90 other seeds; a recognition item has the same answers on every seed |
-| G4 solvability | NYSTP-2024-12 | a recognition item has the same answers on every seed |
-| G4 solvability | NYSTP-2024-40 | a recognition item has the same answers on every seed |
-| G4 solvability | NYSTP-2025-14 | a recognition item has the same answers on every seed |
 | G4 solvability | NYSTP-2026-17 | the worked example's moves pass 1 of 1 other seeds; a recognition item has the same answers on every seed |
-| G4 solvability | NYSTP-2026-18 | a recognition item has the same answers on every seed |
-| G4 solvability | anchor-ang.straight | the worked example's moves pass 29 of 29 other seeds; a recognition item has the same answers on every seed |
-| G4 solvability | anchor-cnt.meth_choose | the worked example's moves pass 20 of 29 other seeds |
-| G4 solvability | anchor-cnt.meth_next | the worked example's moves pass 19 of 29 other seeds |
-| G4 solvability | anchor-dec.in_units | the worked example's moves pass 90 of 90 other seeds |
-| G4 solvability | anchor-div.self | the worked example's moves pass 3 of 3 other seeds |
-| G4 solvability | anchor-eq.decide_addend | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-eq.decide_difference | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-eq.decide_factor | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-eq.decide_quotient | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-frac.as_whole | the worked example's moves pass 9 of 9 other seeds |
-| G4 solvability | anchor-frac.meth_common | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-frac.meth_find_scale | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-frac.meth_gap | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-frac.meth_half | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-frac.meth_numerators | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-frac.meth_one | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-frac.meth_tenths | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-geo.is_square | the worked example's moves pass 1 of 1 other seeds; a recognition item has the same answers on every seed |
-| G4 solvability | anchor-geo.side_count | the worked example's moves pass 90 of 90 other seeds; a recognition item has the same answers on every seed |
-| G4 solvability | anchor-meth.add_known_first | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-meth.add_sides | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-meth.combine_first | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-meth.divide | the worked example's moves pass 11 of 29 other seeds |
-| G4 solvability | anchor-meth.double_sum | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-meth.each_then_add | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-meth.recall_factor | the worked example's moves pass 11 of 29 other seeds |
-| G4 solvability | anchor-meth.recall_part | the worked example's moves pass 13 of 29 other seeds |
-| G4 solvability | anchor-meth.subtract | the worked example's moves pass 13 of 29 other seeds |
-| G4 solvability | anchor-meth.subtract_each | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-meth.sum_first | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-meth.times_each | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-meth.twice_each | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-mix.meth_convert | the worked example's moves pass 24 of 29 other seeds |
-| G4 solvability | anchor-mix.meth_wholes | the worked example's moves pass 24 of 29 other seeds |
-| G4 solvability | anchor-ord.by_places | the worked example's moves pass 90 of 90 other seeds |
-| G4 solvability | anchor-ord.meth_insert | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-ord.meth_line_up | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-pv.all_zero | the worked example's moves pass 3 of 3 other seeds |
-| G4 solvability | anchor-pv.count_places | the worked example's moves pass 29 of 29 other seeds; a recognition item has the same answers on every seed |
-| G4 solvability | anchor-pv.decide_no_term | the worked example's moves pass 1 of 9 other seeds |
-| G4 solvability | anchor-pv.ones | the worked example's moves pass 1 of 17 other seeds |
-| G4 solvability | anchor-pv.unit_product | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-pv.zero_out | the worked example's moves pass 9 of 9 other seeds |
-| G4 solvability | anchor-rect.meth_divide | the worked example's moves pass 1 of 1 other seeds |
-| G4 solvability | anchor-rect.meth_one | the worked example's moves pass 1 of 1 other seeds |
-| G4 solvability | anchor-rect.meth_recall | the worked example's moves pass 1 of 1 other seeds |
-| G4 solvability | anchor-rnd.meth_digit | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-rnd.meth_halfway | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-sub.decide_lend_here | the worked example's moves pass 1 of 9 other seeds |
-| G4 solvability | anchor-sub.self | the worked example's moves pass 29 of 29 other seeds |
-| G4 solvability | anchor-test.ends_0_or_5 | the worked example's moves pass 1 of 7 other seeds |
-| G4 solvability | anchor-test.zero | the worked example's moves pass 1 of 4 other seeds |
 
 ## Not built
 

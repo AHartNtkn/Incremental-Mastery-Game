@@ -419,6 +419,13 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   whether it is necessary that those problems can arise" (14:26). Building
   pools from generator draws broke this: "We already discussed generators.
   Why did you ignore the past decisions on them?" (16:43).
+- **A step whose answer never changes is not failed for copying.** On a
+  decision card (12-02 19:52 UTC), asked "Let G4 skip the copy test for
+  steps whose answer never changes?", he chose "Yes, exempt constant
+  steps": G4 stops failing items whose step has one answer on every
+  problem (a full turn is 360); every other G4 check stays. Derived in
+  [note 135](theory/135-constant-answer-steps.md) from note 42: on such a
+  step, remembering the example's answer is holding the skill.
 
 ### A8. Coins: the real-time secondary currency
 

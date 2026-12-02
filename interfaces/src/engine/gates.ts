@@ -153,7 +153,9 @@ export function g3NoAutomation<S>(cat: Catalog<S>, items: Item<S>[], sources: Re
 }
 
 /** G4: the annotated script replays and passes, on the canonical givens and on fresh ones. */
-export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, most = 90): GateResult {
+/** `constant`: the subject's constant step types (theory/135 §3): every stored occurrence has one result, so
+ *  the worked example's answer on such a step is the unit itself, not a copy of a problem (Anthony 12-02). */
+export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, most = 90, constant: ReadonlySet<string> = new Set()): GateResult {
   // the fresh givens are the item's stored instances (a family stores about 10, P §7.3), not more: past
   // them `at` repeats, and a repeat proves nothing new
   const fresh = it.stored ? Math.min(most, it.stored) : most;
@@ -175,8 +177,10 @@ export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, most = 90): GateResu
   if (it.script.length > it.budget) f.push(`script has ${it.script.length} moves, over the cap ${it.budget}`);
   // A worked example copied into a test must not pass (review of batch 4): replay the seed-0 script on
   // other seeds. Copying is a guess, held to the guess bound (theory/131): it may pass at most MAX_GUESS of
-  // the posed problems. Construction scripts are exempt (copying the construction is doing it).
-  if (!it.script.some((st) => cat.base.some((b) => b.unit === cat.spec(st.move.kind).unit))) {
+  // the posed problems. Construction scripts are exempt (copying the construction is doing it), and so is
+  // a script whose every move is of a constant type (theory/135 §2: its answer is the same on every problem,
+  // so carrying it from the example is holding the unit).
+  if (!it.script.some((st) => cat.base.some((b) => b.unit === cat.spec(st.move.kind).unit)) && !it.script.every((st) => constant.has(cat.spec(st.move.kind).unit))) {
     let copied = 0;
     for (let seed = 1; seed <= fresh; seed++) {
       const s = new Session(cat, it, "test", () => 0, seed);
@@ -186,7 +190,8 @@ export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, most = 90): GateResu
   }
   // A recognition item must not have one answer pattern on every seed (review of batch 1): a pattern
   // learned from one worked example would pass every test.
-  if (it.palette.some((u) => cat.modules.get(u)?.role === "recognize")) {
+  // Only recognitions of a type that is not constant are a pattern apart from the unit (theory/135 §3).
+  if (it.palette.some((u) => cat.modules.get(u)?.role === "recognize" && !constant.has(u))) {
     if (!it.answersOf) f.push("a recognition item declares no answersOf (its right decisions per seed)");
     else if (new Set(Array.from({ length: fresh + 1 }, (_, seed) => it.answersOf!(seed))).size < 2) f.push("a recognition item has the same answers on every seed");
   }

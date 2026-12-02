@@ -487,7 +487,7 @@ def _order_group(t, group, k, opts, why):
     return out
 
 
-@family("order_whole", ["a", "b", "c", "d"], "the four numbers from least to greatest", {"digits": {"values": [6]}}, "ascending")
+@family("order_whole", ["a", "b", "c", "d"], "the four numbers from least to greatest", {"digits": {"range": [1, 9]}}, "ascending")
 class OrderWhole:
     def draw(r, digits=6):
         base = ndig(r, digits)
@@ -512,7 +512,7 @@ class OrderWhole:
         return [("taught: line up", _run(OrderWhole.solve, g, "line up")), ("taught: insert", _run(OrderWhole.solve, g, "insert"))]
 
 
-@family("forms_compare", ["a", "b"], "a and b in expanded form, and the relation between them", {"digits": {"values": [4]}}, "forms_compare")
+@family("forms_compare", ["a", "b"], "a and b in expanded form, and the relation between them", {"digits": {"range": [1, 9]}}, "forms_compare")
 class FormsCompare:
     def draw(r, digits=4):
         a = ndig(r, digits)
@@ -1496,14 +1496,22 @@ class DecCompareTest:
 
 
 @family("dec_plot", ["x", "start", "end", "line"], "the tick of a number line from start to end, cut into equal intervals, where x lies",
-        {"intervals": {"values": [10]}, "span": {"values": ["0 to 1", "one tenth"]}}, "tick")
+        {"intervals": {"range": [1, 10]}, "span": {"values": ["0 to 1", "one tenth"]}}, "tick")
 class DecPlot:
-    def draw(r, zoom=None):
-        """zoom: a line from one tenth to the next, cut into hundredths (MCAS-2024-29's description; review 20 L-4)."""
+    def draw(r, intervals=10, zoom=None):
+        """zoom: a line from one tenth to the next, cut into hundredths (MCAS-2024-29's description; review 20 L-4).
+        The line's span is ten of x's unit, so its intervals are a whole number of units, and x is on a tick,
+        only where `intervals` divides 10; any line beyond ten intervals puts ticks between units."""
+        if 10 % intervals:
+            return None
+        step = 10 // intervals
         if not zoom and (zoom is False or r.randint(1, 2) == 1):
-            return {"x": f"0.{r.randint(1, 9)}", "start": "0", "end": "1", "line": {"intervals": 10}}
+            if intervals < 2:
+                return None
+            return {"x": f"0.{step * r.randint(1, intervals - 1)}", "start": "0", "end": "1", "line": {"intervals": intervals}}
         lo = r.randint(1, 8)
-        return {"x": f"0.{lo}{r.randint(1, 9)}", "start": f"0.{lo}0", "end": f"0.{lo + 1}0", "line": {"intervals": 10}}
+        k = r.randint(1, intervals - 1) if intervals > 1 else None
+        return {"x": f"0.{lo}{step * k}", "start": f"0.{lo}0", "end": f"0.{lo + 1}0", "line": {"intervals": intervals}} if k else None
 
     def solve(t):
         """Count the labels and x in x's unit, find what one tick is worth, then how many ticks x is from
@@ -2457,11 +2465,18 @@ class FromWords:
 
 
 @family("words_compare_test", ["words", "op", "b"], "whether the statement (number named by words) op b is true",
-        {"n": {"range": [10000, 99999]}, "op": {"values": ["<", ">"]}}, "words_relation_test")
+        {"digits": {"range": [1, 9]}}, "words_relation_test")
 class WordsCompareTest:
-    def draw(r):
-        n, b = close_pair(r, 5)
-        return {"words": P._words(n), "b": b, "op": r.choice(["<", ">"])}
+    def draw(r, digits=5):
+        n, b = close_pair(r, digits)
+        try:
+            words = P._words(n)
+            named = P._from_words(words) == n
+        except (IndexError, TypeError):
+            named = False
+        if not named:           # a number the words do not name: not a problem of this family
+            return None
+        return {"words": words, "b": b, "op": r.choice(["<", ">"])}
 
     def solve(t):
         n = from_words(t, t.g("words"))

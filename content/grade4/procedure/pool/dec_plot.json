@@ -9,16 +9,25 @@
   "dec.in_units|number-board": 0.999856,
   "dec.in_units|number-field": 0.999999,
   "dec.read|count-unit-field": 0.999999,
+  "div.fact|number-board": 0.999964,
+  "div.fact|number-field": 0.999999,
   "div.self|number-board": 0.999964,
   "div.self|number-field": 0.999999,
   "line.count_on|number-board": 0.999999,
   "line.count_on|number-field": 0.999999,
+  "meth.divide|option-drop": 0.999995,
+  "meth.divide|word-field": 0.999995,
+  "meth.recall_factor|option-drop": 0.999995,
+  "meth.recall_factor|word-field": 0.999995,
+  "mul.missing_fact|number-board": 0.999964,
+  "mul.missing_fact|number-field": 0.999999,
   "pv.all_zero|number-board": 0.999999,
   "pv.all_zero|number-field": 0.999999,
   "pv.bring_down|number-board": 1.0,
   "pv.bring_down|number-field": 1.0,
   "pv.compose|number-field": 0.999999,
   "pv.split|chart-field": 0.99,
+  "rel.how_many_groups|relation-field": 0.999999,
   "rel.share_equally|relation-field": 0.999999,
   "sub.decide_no_regroup|option-drop": 0.992187,
   "sub.decide_no_regroup|word-field": 0.992187,
@@ -30,16 +39,26 @@
  "largest_result": {
   "cnt.intervals": 10,
   "dec.in_units": 10,
+  "div.fact": 5,
   "div.self": 1,
   "line.count_on": 9,
+  "mul.missing_fact": 5,
   "pv.all_zero": 0,
-  "pv.bring_down": 9,
+  "pv.bring_down": 8,
   "pv.compose": 10,
-  "sub.fact": 7,
+  "sub.fact": 6,
   "sub.self": 0
  },
  "results": {
   "cnt.intervals": [
+   [
+    2,
+    2
+   ],
+   [
+    5,
+    5
+   ],
    [
     10,
     10
@@ -51,6 +70,12 @@
     10
    ]
   ],
+  "div.fact": [
+   [
+    2,
+    5
+   ]
+  ],
   "div.self": [
    [
     1,
@@ -60,7 +85,17 @@
   "line.count_on": [
    [
     1,
+    4
+   ],
+   [
+    6,
     9
+   ]
+  ],
+  "mul.missing_fact": [
+   [
+    2,
+    5
    ]
   ],
   "pv.all_zero": [
@@ -72,7 +107,7 @@
   "pv.bring_down": [
    [
     1,
-    9
+    8
    ]
   ],
   "pv.compose": [
@@ -87,8 +122,8 @@
     1
    ],
    [
-    7,
-    7
+    4,
+    6
    ]
   ],
   "sub.self": [
@@ -113,11 +148,27 @@
   "dec.read": [
    "count-unit-field"
   ],
+  "div.fact": [
+   "number-board",
+   "number-field"
+  ],
   "div.self": [
    "number-board",
    "number-field"
   ],
   "line.count_on": [
+   "number-board",
+   "number-field"
+  ],
+  "meth.divide": [
+   "option-drop",
+   "word-field"
+  ],
+  "meth.recall_factor": [
+   "option-drop",
+   "word-field"
+  ],
+  "mul.missing_fact": [
    "number-board",
    "number-field"
   ],
@@ -136,6 +187,9 @@
   ],
   "pv.split": [
    "chart-field"
+  ],
+  "rel.how_many_groups": [
+   "relation-field"
   ],
   "rel.share_equally": [
    "relation-field"
@@ -166,20 +220,20 @@
   },
   "reads": {
    "0|pv.all_zero|0": [
-    27,
-    27
+    58,
+    58
    ],
    "0|pv.bring_down|0": [
     0,
-    26
+    51
    ],
    "1|sub.fact|0": [
-    27,
-    27
+    58,
+    58
    ],
    "1|sub.self|0": [
     0,
-    26
+    51
    ]
   },
   "cells": {
@@ -264,7 +318,107 @@
   "seeds": [
    {
     "seed": 1,
-    "theta": {},
+    "theta": {
+     "intervals": 2
+    },
+    "givens": {
+     "x": "0.35",
+     "start": "0.30",
+     "end": "0.40",
+     "line": {
+      "intervals": 2
+     }
+    }
+   },
+   {
+    "seed": 2,
+    "theta": {
+     "intervals": 5
+    },
+    "givens": {
+     "x": "0.26",
+     "start": "0.20",
+     "end": "0.30",
+     "line": {
+      "intervals": 5
+     }
+    }
+   },
+   {
+    "seed": 3,
+    "theta": {
+     "intervals": 2
+    },
+    "givens": {
+     "x": "0.15",
+     "start": "0.10",
+     "end": "0.20",
+     "line": {
+      "intervals": 2
+     }
+    }
+   },
+   {
+    "seed": 4,
+    "theta": {
+     "intervals": 2
+    },
+    "givens": {
+     "x": "0.45",
+     "start": "0.40",
+     "end": "0.50",
+     "line": {
+      "intervals": 2
+     }
+    }
+   },
+   {
+    "seed": 5,
+    "theta": {
+     "intervals": 2
+    },
+    "givens": {
+     "x": "0.75",
+     "start": "0.70",
+     "end": "0.80",
+     "line": {
+      "intervals": 2
+     }
+    }
+   },
+   {
+    "seed": 6,
+    "theta": {
+     "intervals": 2
+    },
+    "givens": {
+     "x": "0.65",
+     "start": "0.60",
+     "end": "0.70",
+     "line": {
+      "intervals": 2
+     }
+    }
+   },
+   {
+    "seed": 7,
+    "theta": {
+     "intervals": 2
+    },
+    "givens": {
+     "x": "0.5",
+     "start": "0",
+     "end": "1",
+     "line": {
+      "intervals": 2
+     }
+    }
+   },
+   {
+    "seed": 8,
+    "theta": {
+     "intervals": 10
+    },
     "givens": {
      "x": "0.44",
      "start": "0.40",
@@ -275,200 +429,24 @@
     }
    },
    {
-    "seed": 2,
-    "theta": {},
-    "givens": {
-     "x": "0.37",
-     "start": "0.30",
-     "end": "0.40",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 3,
-    "theta": {},
-    "givens": {
-     "x": "0.29",
-     "start": "0.20",
-     "end": "0.30",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 4,
-    "theta": {},
-    "givens": {
-     "x": "0.17",
-     "start": "0.10",
-     "end": "0.20",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 5,
-    "theta": {},
-    "givens": {
-     "x": "0.7",
-     "start": "0",
-     "end": "1",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 6,
-    "theta": {},
-    "givens": {
-     "x": "0.6",
-     "start": "0",
-     "end": "1",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 7,
-    "theta": {},
-    "givens": {
-     "x": "0.1",
-     "start": "0",
-     "end": "1",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 8,
-    "theta": {},
-    "givens": {
-     "x": "0.47",
-     "start": "0.40",
-     "end": "0.50",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
     "seed": 9,
-    "theta": {},
+    "theta": {
+     "intervals": 2
+    },
     "givens": {
-     "x": "0.71",
-     "start": "0.70",
-     "end": "0.80",
+     "x": "0.85",
+     "start": "0.80",
+     "end": "0.90",
      "line": {
-      "intervals": 10
+      "intervals": 2
      }
     }
    },
    {
     "seed": 10,
-    "theta": {},
-    "givens": {
-     "x": "0.72",
-     "start": "0.70",
-     "end": "0.80",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 11,
-    "theta": {},
-    "givens": {
-     "x": "0.86",
-     "start": "0.80",
-     "end": "0.90",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 12,
-    "theta": {},
-    "givens": {
-     "x": "0.54",
-     "start": "0.50",
-     "end": "0.60",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 13,
-    "theta": {},
-    "givens": {
-     "x": "0.89",
-     "start": "0.80",
-     "end": "0.90",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 14,
-    "theta": {},
-    "givens": {
-     "x": "0.26",
-     "start": "0.20",
-     "end": "0.30",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 15,
-    "theta": {},
-    "givens": {
-     "x": "0.57",
-     "start": "0.50",
-     "end": "0.60",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 16,
-    "theta": {},
-    "givens": {
-     "x": "0.43",
-     "start": "0.40",
-     "end": "0.50",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 17,
-    "theta": {},
-    "givens": {
-     "x": "0.49",
-     "start": "0.40",
-     "end": "0.50",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 18,
-    "theta": {},
+    "theta": {
+     "intervals": 10
+    },
     "givens": {
      "x": "0.38",
      "start": "0.30",
@@ -479,68 +457,66 @@
     }
    },
    {
-    "seed": 19,
-    "theta": {},
+    "seed": 11,
+    "theta": {
+     "intervals": 2
+    },
     "givens": {
-     "x": "0.9",
-     "start": "0",
-     "end": "1",
+     "x": "0.55",
+     "start": "0.50",
+     "end": "0.60",
+     "line": {
+      "intervals": 2
+     }
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {
+     "intervals": 10
+    },
+    "givens": {
+     "x": "0.14",
+     "start": "0.10",
+     "end": "0.20",
      "line": {
       "intervals": 10
      }
     }
    },
    {
-    "seed": 20,
-    "theta": {},
+    "seed": 13,
+    "theta": {
+     "intervals": 2
+    },
+    "givens": {
+     "x": "0.25",
+     "start": "0.20",
+     "end": "0.30",
+     "line": {
+      "intervals": 2
+     }
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {
+     "intervals": 5
+    },
     "givens": {
      "x": "0.2",
      "start": "0",
      "end": "1",
      "line": {
-      "intervals": 10
+      "intervals": 5
      }
     }
    },
    {
-    "seed": 21,
-    "theta": {},
-    "givens": {
-     "x": "0.64",
-     "start": "0.60",
-     "end": "0.70",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 22,
-    "theta": {},
-    "givens": {
-     "x": "0.4",
-     "start": "0",
-     "end": "1",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 23,
-    "theta": {},
-    "givens": {
-     "x": "0.75",
-     "start": "0.70",
-     "end": "0.80",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
-    "seed": 24,
-    "theta": {},
+    "seed": 15,
+    "theta": {
+     "intervals": 10
+    },
     "givens": {
      "x": "0.21",
      "start": "0.20",
@@ -551,10 +527,152 @@
     }
    },
    {
-    "seed": 25,
-    "theta": {},
+    "seed": 16,
+    "theta": {
+     "intervals": 5
+    },
     "givens": {
-     "x": "0.55",
+     "x": "0.54",
+     "start": "0.50",
+     "end": "0.60",
+     "line": {
+      "intervals": 5
+     }
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {
+     "intervals": 5
+    },
+    "givens": {
+     "x": "0.72",
+     "start": "0.70",
+     "end": "0.80",
+     "line": {
+      "intervals": 5
+     }
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {
+     "intervals": 5
+    },
+    "givens": {
+     "x": "0.46",
+     "start": "0.40",
+     "end": "0.50",
+     "line": {
+      "intervals": 5
+     }
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {
+     "intervals": 5
+    },
+    "givens": {
+     "x": "0.68",
+     "start": "0.60",
+     "end": "0.70",
+     "line": {
+      "intervals": 5
+     }
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {
+     "intervals": 5
+    },
+    "givens": {
+     "x": "0.16",
+     "start": "0.10",
+     "end": "0.20",
+     "line": {
+      "intervals": 5
+     }
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {
+     "intervals": 5
+    },
+    "givens": {
+     "x": "0.86",
+     "start": "0.80",
+     "end": "0.90",
+     "line": {
+      "intervals": 5
+     }
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {
+     "intervals": 5
+    },
+    "givens": {
+     "x": "0.34",
+     "start": "0.30",
+     "end": "0.40",
+     "line": {
+      "intervals": 5
+     }
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {
+     "intervals": 5
+    },
+    "givens": {
+     "x": "0.4",
+     "start": "0",
+     "end": "1",
+     "line": {
+      "intervals": 5
+     }
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {
+     "intervals": 10
+    },
+    "givens": {
+     "x": "0.64",
+     "start": "0.60",
+     "end": "0.70",
+     "line": {
+      "intervals": 10
+     }
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {
+     "intervals": 10
+    },
+    "givens": {
+     "x": "0.7",
+     "start": "0",
+     "end": "1",
+     "line": {
+      "intervals": 10
+     }
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {
+     "intervals": 10
+    },
+    "givens": {
+     "x": "0.57",
      "start": "0.50",
      "end": "0.60",
      "line": {
@@ -563,24 +681,14 @@
     }
    },
    {
-    "seed": 26,
-    "theta": {},
-    "givens": {
-     "x": "0.31",
-     "start": "0.30",
-     "end": "0.40",
-     "line": {
-      "intervals": 10
-     }
-    }
-   },
-   {
     "seed": 27,
-    "theta": {},
+    "theta": {
+     "intervals": 10
+    },
     "givens": {
-     "x": "0.77",
-     "start": "0.70",
-     "end": "0.80",
+     "x": "0.9",
+     "start": "0",
+     "end": "1",
      "line": {
       "intervals": 10
      }
@@ -588,23 +696,27 @@
    },
    {
     "seed": 28,
-    "theta": {},
+    "theta": {
+     "intervals": 5
+    },
     "givens": {
-     "x": "0.48",
-     "start": "0.40",
-     "end": "0.50",
+     "x": "0.52",
+     "start": "0.50",
+     "end": "0.60",
      "line": {
-      "intervals": 10
+      "intervals": 5
      }
     }
    },
    {
     "seed": 29,
-    "theta": {},
+    "theta": {
+     "intervals": 10
+    },
     "givens": {
-     "x": "0.45",
-     "start": "0.40",
-     "end": "0.50",
+     "x": "0.1",
+     "start": "0",
+     "end": "1",
      "line": {
       "intervals": 10
      }

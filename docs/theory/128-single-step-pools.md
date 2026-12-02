@@ -98,4 +98,6 @@ governed, and neither is a choice to make here:
   posed alone at all, or only inside sampled rows (note 77 step 1).
 
 The second is a procedure question for the research programme; it is
-listed in design.md Part D.
+listed in design.md Part D. For the steps whose input their meaning fixes
+(their answer is the same on every problem), [note 135](135-constant-answer-steps.md)
+settles it: such a step is posed alone, and its one answer is the unit.

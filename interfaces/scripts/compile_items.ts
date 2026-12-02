@@ -31,7 +31,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { LESSON_WRONG_ANSWERS } from "../../game/src/core/constants.generated";
-import { chartOf, compileItem, placeIn, together, type CState, type TemplateKit } from "../src/engine/compile";
+import { chartOf, compileItem, groupAt, placeIn, together, type CState, type TemplateKit } from "../src/engine/compile";
 import { contextCounts, MAX_GUESS } from "../src/engine/presentation";
 import { scriptOf } from "../src/engine/annotate";
 import type { Catalog } from "../src/engine/session";
@@ -143,6 +143,15 @@ if (!kit?.responses || !kit.givenCarrier || !kit.productCarrier) refuse(`${KIT.s
 type InstanceFile = { family: string; seeds: { seed: number; givens: Record<string, unknown>; traces: BankProblem["traces"] }[] };
 const instDir = INST || join(PROC, "instances");
 const instancesOf = (f: string): InstanceFile | undefined => { const p = join(instDir, `${f}.json`); return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : undefined; };
+// the constant step types (theory/135 §3): every occurrence in the subject's stored worked solutions, the bank
+// and every stored pool, has one result. G4 reads them: on such a step the example's answer is the unit.
+const constant: string[] = (() => {
+  const seen = new Map<string, Set<string>>();
+  const add = (traces: BankProblem["traces"]) => { for (const t of traces ?? []) for (const st of t.steps) { const r = seen.get(st.rule) ?? new Set<string>(); r.add(JSON.stringify(st.result)); seen.set(st.rule, r); } };
+  for (const n of readdirSync(join(PROC, "bank"))) if (n.endsWith(".json")) add((JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")) as BankProblem).traces);
+  if (existsSync(instDir)) for (const n of readdirSync(instDir)) if (n.endsWith(".json")) for (const x of (JSON.parse(readFileSync(join(instDir, n), "utf8")) as InstanceFile).seeds) add(x.traces);
+  return [...seen].filter(([, v]) => v.size === 1).map(([k]) => k).sort();
+})();
 // each instance is a problem of its own: the family's id and the seed
 const seedId = (f: string, k: number) => `${f}@${k}`;
 const bank: BankProblem[] = readdirSync(join(PROC, "bank")).filter((n) => n.endsWith(".json")).sort()
@@ -267,8 +276,8 @@ for (const q of bank) {
       const answers = (p: BankProblem) => JSON.stringify(p.traces[0]?.steps.map((st) => st.result));
       const rows = inst.seeds.map((_, k) => distinctOf([...inst.seeds.slice(k), ...inst.seeds.slice(0, k)].map(asProblem)));
       const copyRate = (n: number) => {
-        const ex = Array.from({ length: n }, (_, i) => answers(distinct[i % distinct.length])).join("|");
-        return rows.filter((d) => Array.from({ length: n }, (_, i) => answers(d[i % d.length])).join("|") === ex).length / rows.length;
+        const example = Array.from({ length: n }, (_, i) => distinct[i % distinct.length]), ex = example.map(answers).join("|");
+        return rows.filter((d) => groupAt(example, d, n).map(answers).join("|") === ex).length / rows.length;
       };
       // n the fewest that bring both the random guess (g^n) and the copy rate to MAX_GUESS; where no group
       // of at most the family's distinct problems brings the copy rate there (a finite set of problems,
@@ -410,7 +419,7 @@ if (refusals.length) {
 
 mkdirSync(outFile ? join(outFile, "..") : OUT, { recursive: true });
 // one item per line: compact, and a change to one item is a one-line diff
-writeFileSync(outFile ?? join(OUT, "items.json"), `{"schema": "compiled-items/1", "subject": ${JSON.stringify(subject)}, "instrument": ${JSON.stringify(instrument)}, "refused": ${JSON.stringify(notBuilt)}, "not_compiled": ${JSON.stringify(refusals)}, "items": {\n${Object.entries(items).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}}\n`);
+writeFileSync(outFile ?? join(OUT, "items.json"), `{"schema": "compiled-items/1", "subject": ${JSON.stringify(subject)}, "instrument": ${JSON.stringify(instrument)}, "constant": ${JSON.stringify(constant)}, "refused": ${JSON.stringify(notBuilt)}, "not_compiled": ${JSON.stringify(refusals)}, "items": {\n${Object.entries(items).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}}\n`);
 if (outFile) { console.log(`compile_items ${subject}: ${Object.keys(items).length} items of ${onlyFamily} compiled into ${outFile}${notBuilt.length ? `; ${notBuilt.length} not built, refused by the record` : ""}`); process.exit(0); }
 // what a family's instances share (the record's rows, the ports, every value's sorts) is stored once per
 // family, and each instance keeps only its problem and layout: storing them per instance made 9,608 grade 4
