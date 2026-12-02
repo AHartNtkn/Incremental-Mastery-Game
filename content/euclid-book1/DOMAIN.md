@@ -155,13 +155,20 @@ Book I does not have, each of which puts an item out:
 - Book II: the rectangle contained by two straight lines; the gnomon.
 - Book III: a straight line or circle touching a circle; distance from
   the centre (Book III's definition); segments and sectors of a circle,
-  the angle of or in a segment, similar segments; equal circles as a
+  the angle of or in a segment, similar segments; arcs compared as
+  magnitudes (equal arcs, the middle point of an arc), though an arc that
+  only names where points lie is a part of the circumference and passes; equal circles as a
   defined term is harmless (equal radii) and is not on this list.
 - Book IV: a figure inscribed in or described about another; "placed in
   a circle".
 - Book V on: ratio, proportion, similar figures, duplicate ratio.
 - Other subjects: arithmetic, algebra, trigonometry, measures in numbers
-  (feet, degrees as numbers), solid geometry.
+  (feet, degrees as numbers), solid geometry. A request to define a word
+  Book I does not use (a locus) is out; finding the places of a point that
+  satisfy Book I conditions is in.
+
+The test reads the item's own statement: the same result posed in Book I's
+terms elsewhere is in there.
 
 An item whose statement passes but whose only solution written so far
 cites a result outside Book I is undecided (`U`) until a Book-I-only
