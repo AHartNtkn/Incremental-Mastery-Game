@@ -49,6 +49,26 @@ after [`UNDERSTANDING.md`](../UNDERSTANDING.md) (how to work). Part A
 changes by a new statement of his goals; the design changes by a resolved
 result.
 
+
+**Words used in this file.** One word for each thing; where Anthony's
+quotes use another word for it, the meaning is given here.
+- **Topic**: one node of the content DAG, the thing the player buys with
+  inspiration. On the map it is one **building**. Grade 4 has 283 topics.
+  Anthony's quotes also call it a "skill" ("afford to purchase at least
+  one new skill", 11-23 21:00) or a "lesson" ("the price on all the other
+  lessons would jump", 12-01 20:47); in this file those mean a topic.
+- **Lesson**: the first study of a topic, which is its construction. Each
+  topic has exactly one lesson, so the number of lessons is the number of
+  topics. Paying for a topic starts its lesson; a failed lesson is retaken
+  without paying again.
+- **Review** (research, on screen): any later study of a topic.
+- **Skill** (a *unit* in procedure P and the code): one step-production
+  from the worked solutions, the thing the memory model tracks. Grade 4
+  has 186. A topic's lesson introduces at most one new skill: 186 topics
+  each introduce one, and the other 97 introduce none, practising
+  together skills already learned (DAG nodes with no `newUnit`).
+  So a topic is not a skill: buying is per topic, memory is per skill.
+
 ---
 
 ## Part A. Goals, from Anthony's words
@@ -191,9 +211,11 @@ available, they should dominate the other options" (11-26 18:58).
 - **No cap on lessons.** "The student should be allowed to do as many
   lessons as they want per day" (12-01 18:41). So nothing but the
   prerequisites, what the player can pay for (above), and a failed lesson's
-  wait (A6) limits which lessons they take.
-- **One skill per lesson.** "lessons can bundle several skills into one
-  sitting" "defeats the point of mastery learning" (11-25 01:04).
+  wait (A6) limits which topics they buy and learn.
+- **At most one new skill per lesson.** "lessons can bundle several skills
+  into one sitting" "defeats the point of mastery learning" (11-25 01:04).
+  A topic that introduces no new skill practises together skills already
+  learned (the glossary above).
 - **Finishing a construction frees resources, shown as a reward.** "the
   player should perceive it as a reward rather than a refund. Or framing it
   as 'freeing up resources being used for construction' would make
@@ -729,7 +751,7 @@ authority)
    01:26 ("there was a way to set it up so the session length doesn't
    matter"). He also believed the storehouse limit answered it (12-01
    20:18). The storehouse (note 13's two-slot store) answered a different
-   question, note 11 Q1: being able to afford an offered lesson but not all
+   question, note 11 Q1: being able to afford an offered topic but not all
    of them. Anthony's 12-01 20:47 answer replaces it with exponential
    prices (item 2).
 5. **How do coin prices grow?** Anthony: each upgrade is "exponentially
