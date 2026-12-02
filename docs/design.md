@@ -789,10 +789,11 @@ authority)
    transaction-indexed candidate fails (II.5–II.9). Open: on grade 4,
    λ ≈ 1 − 4·10⁻⁶, so g^J ≈ 1 + 10⁻⁶ and the growth cannot be seen. The
    reference stops with its coins within a fraction of a percent of the
-   next price at most returns, which leaves almost no room. Whether a
-   visible growth (a lower bound on g) can keep the reference's outcomes,
-   with a base other than Rule S's, is the next step; the replay
-   conditions are linear in the base for a fixed g.
+   next price at most returns, which leaves almost no room: with any
+   increasing base, exact replay allows at most g^J = 1.0028
+   ([note 125](theory/125-coin-growth-room.md), an LP over the base). Exact
+   replay is stronger than rules (a)–(c) and O1 ask, and (P) sets no size
+   for g, so what sizes g is the next step (note 125 §2).
 
 4. **The planner's score where some lesson does not fit a day.** Whether
    gain-optimal policies there have finite bias and a Blackwell-optimal
