@@ -23,11 +23,22 @@ each:
    something computed from the goals by a procedure the research gives.
    Part B lists what is in use with neither. Part C lists contradictions
    and how each is settled. Part D lists what no research covers yet; each
-   becomes a research note (`procedure/note.py new`), never a guess and
-   never a question put to Anthony.
+   becomes a research note (`procedure/note.py new`), never a guess.
 
 Nothing is settled by guess and check. Where a set of constraints has to
 be satisfied, the work is a procedure that calculates from them.
+
+**When the constraints leave a number free.** Anthony, 2026-12-02 00:30: "If the constraints aren't enough, to uniquely determine a number, then you have to characterize (or ask researchers to characterize) the knobs which can be used to add new constraints. I would expect you to run common sense suggestions by me, but so far you've just done guess and check."
+So when the goals and research leave a value underdetermined:
+1. Characterize the free knobs, yourself or by a self-contained research
+   ask: what each knob is, its admissible range under the existing
+   constraints, and what each setting trades off.
+2. Propose common-sense additional constraints to Anthony to pick from.
+   He picks goals, not values; the value is then computed from the
+   constraints, his pick included.
+3. Until he picks, the value stays in Part B as having no derivation.
+A value is never fixed by guess and check, by simulating a stand-in
+player (Part B), or by Claude's own choice.
 
 Sources for Part A, read in full on 2026-12-01: his project-chat and
 thread messages (`understanding/anthony-project-chat-complete.md`,
@@ -569,7 +580,8 @@ this table is the summary by area and must agree with it.
 
 ## Part B. In use with neither a goal nor a derivation
 
-**Constants are derived, never judged.** Anthony: "I agreed that they
+**Constants are derived, never judged** (and where the constraints leave
+one free, the knobs go to him as candidate constraints, above). Anthony: "I agreed that they
 should be determined by specific constraints. Their exact values are not
 something I should be passing judgement on, as that would be meaningless"
 (12-01 20:54). The same holds for mechanisms: a mechanism or number is in

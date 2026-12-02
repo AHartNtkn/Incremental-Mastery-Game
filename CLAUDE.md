@@ -21,8 +21,15 @@ project."
 - Never guess and check to satisfy constraints. Write, or find, the
   procedure that calculates from them. If no research covers it, write a
   research note (`procedure/note.py new`) before building.
-- Constants are derived, never put to Anthony ("Their exact values are not
-  something I should be passing judgement on", 12-01 20:54).
+- Constants are derived, never put to Anthony as values ("Their exact
+  values are not something I should be passing judgement on", 12-01 20:54).
+- When the constraints do not determine a number uniquely, characterize
+  the free knobs: yourself, or by a self-contained research ask. For each
+  knob, say what it is, its admissible range under the existing
+  constraints, and what each setting trades off. Then propose common-sense
+  additional constraints (goals, not values) to Anthony to pick from. (12-02 00:30: "If the constraints aren't enough, to uniquely determine a number, then you have to characterize (or ask researchers to characterize) the knobs which can be used to add new constraints. I would expect you to run common sense suggestions by me, but so far you've just done guess and check.")
+  Never fix the value by guess and check, by simulating a stand-in player,
+  or by a choice of your own.
 
 **[`docs/design.md`](docs/design.md) is the game's one design**, in three
 layers: the goals in Anthony's words (Part A), the resolved research that
@@ -156,7 +163,10 @@ is a pointer to it.
    default. Do not ask Anthony to rule on it; he has no special authority
    on what the right answer is ("I have no authority here... I don't know
    the answer to any of these questions", 2026-11-25). Never ask him for
-   permission to do the right thing.
+   permission to do the right thing. The one thing that goes to him is a
+   choice of goal: when the constraints leave a number free, characterize
+   the knobs and propose common-sense constraints for him to pick from
+   ([Research decides the design](#research-decides-the-design-read-first)).
    `docs/theory/` is where the mathematical theory needed for any part of
    the project is developed, and the outbox where well-defined problems go
    to the outside researchers and where their answers are posted. Always
@@ -329,7 +339,9 @@ is [`docs/theory/README.md`](docs/theory/README.md).
    top.
 
 Do not stop to ask Anthony; do not pick a convention because it is
-familiar.
+familiar. If the constraints leave a number free, characterize the knobs
+and propose candidate constraints to him (top of this file); don't pick a
+value.
 
 ## Order of work for a subject
 
