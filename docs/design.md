@@ -855,18 +855,66 @@ authority)
      s·m·L₋ = 1:
          q^N = 10⁹ · m·L₋ / (M·V),
      q ≈ 1.0765 on grade 4 (N = 283). All course quantities.
-   - **Still free: how fast a run of lessons must stay affordable.** The
-     least s makes the next skill affordable the moment a lesson ends,
-     however many lessons in a row, while credit ripens over w = 1 day.
-     That needs p = d₋/w ≈ 0.0023, so a skill costs about 1/435 of a
-     lesson's full credit, and one lesson's credit, once ripe, buys about
-     49 skills at q = 1.0765: saving barely limits buying. Requiring only
-     that ripe credit pays for the next skill (p = 1) makes one lesson's
-     credit buy about one skill, and a player racing through lessons
-     waits for credit to ripen (at most a day) after its starting fund.
-     Candidates: always affordable however fast (p = d₋/w); a starting
-     fund of a few skills, then wait for credit (p = 1, X a few prices);
-     halfway.
+   - **Still free: how fast a run of lessons must stay affordable.**
+     Characterized 12-02 from the [121 answer](theory/archive/121-ripening-and-exponential-prices-answer.md)
+     (Theorem 1, eqs. 4–8). Let the guarantee cover runs of up to J
+     lessons per ripening window w, each at least the shortest lesson.
+     Write a for one shortest lesson's credit in units of the next
+     price (a = s·m·L₋/P₁). With f = 0, such runs are funded forever
+     from a finite starting fund exactly when
+         a ≥ a(J) = J(q − 1)/(1 − q^(−J)),
+     with least fund X(J) = P₁(a(J)·q − 1)/(q − 1). One lesson's credit,
+     once ripe, buys k = log_q(1 + a(q − 1)) skills. On grade 4
+     (q = 1.0765, w/d₋ = 435, median lesson 1.37 × the shortest):
+
+     | J (runs covered) | a(J) | one shortest lesson buys | starting fund buys |
+     |---|---|---|---|
+     | 1 (B) | 1.08 | 1.1 | 1.9 |
+     | 4 | 1.20 | 1.2 | 3.2 |
+     | 10 | 1.47 | 1.4 | 5.8 |
+     | 1/ln q ≈ 14 | 1.64 | 1.6 | about 7 |
+     | 50 | 3.92 | 3.6 | 18.8 |
+     | 435, any pace (A) | 33.3 | 17.2 | 47.6 |
+
+     (The earlier figure of 49 skills per lesson for A used the least
+     fund (q + 1)P₁ of eq. 10; with the larger fund of eq. 7 it is 17.)
+     What the table shows:
+     - Strictly, M7's two halves cannot both hold here: with no refund
+       and w > 0, "the next skill affordable the instant a lesson ends"
+       and "after buying, holding less than the next price, unripe
+       credit included" are
+       incompatible (121 answer §4). Every choice of J gives up part of
+       one of them.
+     - A (J = 435) makes money stop mattering: a lesson buys about 17
+       skills and the starting fund about 48. That contradicts A4
+       ("money should matter"), M6 (his reason for f = 0, "the player
+       should feel the cost"), his 12-02 00:49 rule ("lessons aren't
+       enough for new lessons, requiring some number of reviews to make
+       up the rest ... If they have nothing saved at all, reviews +
+       whatever next harvests will have to cover the next thing") and
+       the 11-24 15:59 edge ("they don't have so much money to spend
+       that it's meaningless"). His no-waiting goal is for "the typical
+       player" (12-02 00:56) and "rarely, if ever" (11-23 21:00), not
+       every pace. So A is excluded by his goals.
+     - a(J) ≈ q^((J+1)/2) stays near 1 while J ≲ 1/ln q (the run over
+       which prices grow e-fold), then grows linearly, a ≈ J(q − 1).
+       Covering runs up to that knee costs money little meaning (a
+       lesson buys 1.6 skills instead of 1.1); past it, meaning falls
+       in proportion to the pace covered.
+     - B (J = 1) waits only when a player outruns their own ripe study:
+       a racer waits for the harvest, never more than one window. A
+       median review earns at least 1.04 next prices (more as memory
+       grows), so a player keeping up with reviews funds about one new
+       skill per ripe review.
+     - J = 1 and the knee J = 1/ln q come from the course (w and q); any
+       other J is a pace a player is assumed to keep, which 12-02 00:56
+       rules out.
+     Candidates for him: J = 1 with a starting fund that runs his early
+     ramp ("the first lesson ... free, and the first 5 or so reward
+     enough to unlock the next", 12-02 00:49: about 7.3 first prices,
+     six skills back to back); or J = 1/ln q (about 14 lessons per
+     window always affordable, a lesson buys about 1.6 skills, its
+     least fund about 10 first prices, seven skills).
 3. **Coin prices, gates, the puzzle budget and k from the course
    alone.** Every coin number the game computes (Rule S's prices and
    gates, the spacing d, F_max and each B̄_p, k, monument prices, Rule B′,
