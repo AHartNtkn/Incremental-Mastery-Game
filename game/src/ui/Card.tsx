@@ -25,12 +25,12 @@ import { scriptOf } from "../../../interfaces/src/engine/annotate";
 import { correction, type Correction } from "../../../interfaces/src/engine/correction";
 import { ItemRunner, type RunResult } from "./ItemRunner";
 import { outcomeOf } from "../core/blame";
-import { pacesOf } from "../core/pace";
+import { gradeOf, pacesOf } from "../core/pace";
 import { lessonVerdict, mergeOutcomes, voteOf } from "../core/lesson";
 import type { Outcome } from "../core/game";
 import { reviewContinues, type ReviewTree } from "../core/review";
 import { LESSON_WRONG_ANSWERS } from "../core/constants.generated";
-import { withSeen } from "../core/game";
+import type { Exposure, UnitMem } from "../core/memory";
 import { pickSeed } from "./instances";
 
 type Stage = "walk" | "try" | "fix" | "count" | "missed" | "show";
@@ -47,10 +47,12 @@ export function Card(props: {
   onScored: (out: Outcome | Outcome[]) => void;
   /** Research: the review's item tree (theory/42 Q3). */
   reviewTree?: ReviewTree;
-  /** Per item, the stored instances already shown, oldest first (GameState.seen). */
-  seen: Record<string, number[]>;
-  /** An item was posed at a seed: record it, so no retry repeats it while an unseen one is left. */
-  onPosed: (item: string, seed: number) => void;
+  /** Per item, the memory of each stored problem the player has met (GameState.problems). */
+  problems: Record<string, Record<number, UnitMem>>;
+  /** Game time in days, for the problems' recall. */
+  now: number;
+  /** A problem was met, and how (note 129 §3): solved at a grade, or "again" when its solution was shown. */
+  onMet: (item: string, seed: number, how: Exposure) => void;
   /** One kind sentence for a miss that says what happens next. */
   missedText: string;
   onClose: () => void;
@@ -64,26 +66,40 @@ export function Card(props: {
   const outcomeIn = (r: NonNullable<typeof scored>, id: string) => (x: RunResult) => outcomeOf(node, x.verdict.ok, x.log,
     pacesOf(x.verdict.ok, x.log, pkg.dag.items?.[id]?.par), x.verdict.ok ? undefined : r.item.judge?.(x.state));
   const outcome = scored ? outcomeIn(scored, scoredId) : (x: RunResult) => outcomeOf(node, x.verdict.ok, x.log);
-  // Every problem posed is one the player has not been shown, while the family has one left (Anthony,
-  // 2026-12-02 03:00: "I don't think a retry should repeat the same problem"): the worked example, each
-  // practice instance, each scored item and each review, today or on a later day. "Show me how" walks the
-  // problem just missed, on purpose. Items with no stored instances keep a random seed.
-  const shown = useRef<Record<string, number[]>>({ ...props.seen });
-  const posed = useRef<[string, number][]>([]);
-  const pose = (id: string) => {
+  // Every problem posed is a stored one the player has not met, while the family has one left, then the one
+  // least likely recalled (note 129 §3; instances.ts): the worked example, each practice instance, each scored
+  // item and each review, today or on a later day. "Show me how" walks the problem just missed, on purpose.
+  // Items with no stored instances keep a random seed. Each problem met is recorded with how it was met: the
+  // worked example as shown ("again"), an answered one by its outcome, one left unanswered as shown.
+  const met = useRef<Record<string, Record<number, UnitMem>>>({ ...props.problems });
+  const pending = useRef<[string, number][]>([]);
+  const shownNow = useRef<[string, number][]>([]);
+  const pose = (id: string, shown = false) => {
     const it = resolveItem(pkg, id)?.item;
-    const s = it?.at ? pickSeed(it.stored, shown.current[id] ?? []) : seed();
-    shown.current[id] = withSeen(shown.current[id] ?? [], s);
-    posed.current.push([id, s]);
+    const s = it?.at ? pickSeed(it.stored, met.current[id] ?? {}, props.now) : seed();
+    // held as met at once, so no other posing in this card picks it again
+    met.current[id] = { ...met.current[id], [s]: { s: Number.MAX_VALUE, last: props.now } };
+    (shown ? shownNow : pending).current.push([id, s]);
     return s;
   };
+  const settle = (id: string, s: number, how: Exposure) => {
+    const k = pending.current.findIndex(([i, x]) => i === id && x === s);
+    if (k >= 0) pending.current.splice(k, 1);
+    props.onMet(id, s, how);
+  };
+  const solved = (out: Outcome): Exposure => (out.pass ? gradeOf(out.pace?.[node.unit]) : "again");
   useEffect(() => {
-    for (const [id, s] of posed.current.splice(0)) props.onPosed(id, s);
+    for (const [id, s] of shownNow.current.splice(0)) props.onMet(id, s, "again");
   });
+  // closing the card leaves its unanswered problems met as shown
+  const close = () => {
+    for (const [id, s] of pending.current.splice(0)) props.onMet(id, s, "again");
+    props.onClose();
+  };
   // Practice may look back at the worked example (Anthony, 2026-12-02 03:01; Math Academy does the same); the
   // practice problem stays as the player left it. Scored items have no look back: note 42 Q2 scores them unaided.
   const [peek, setPeek] = useState(0);
-  const [walkSeed] = useState(() => (kind === "build" && lesson ? pose(node.lessonItems[0]) : 0));
+  const [walkSeed] = useState(() => (kind === "build" && lesson ? pose(node.lessonItems[0], true) : 0));
   // the practice instances posed so far, one seed each; all but the last were answered wrong (theory/127)
   const [trySeeds, setTrySeeds] = useState<number[]>(() => (kind === "build" && lesson ? [pose(node.lessonItems[0])] : []));
   const trySeed = trySeeds[trySeeds.length - 1];
@@ -107,6 +123,7 @@ export function Card(props: {
   // decision 2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's question window").
   const wrongTries = trySeeds.length - 1;
   const tryDone = (r: RunResult) => {
+    if (lesson) settle(node.lessonItems[0], trySeed, solved(outcomeIn(lesson, node.lessonItems[0])(r)));
     if (r.verdict.ok || !lesson) return setStage("count");
     const c = correction(lesson.catalog, lesson.item, trySeed, r.log);
     setFix({ on: lesson, seed: trySeed, c });
@@ -122,6 +139,7 @@ export function Card(props: {
     setStage("try");
   };
   const scoredDone = (r: RunResult) => {
+    settle(scoredId, countSeed, solved(outcome(r)));
     const all = [...results, r];
     if (scored) setFix({ on: scored, seed: countSeed, c: correction(scored.catalog, scored.item, countSeed, r.log) });
     let pass: boolean;
@@ -144,11 +162,11 @@ export function Card(props: {
       }
       props.onScored(outs);
       pass = outs.every((o) => o.pass);
-      if (pass) props.onClose();
+      if (pass) close();
       else setStage("missed");
       return;
     }
-    if (pass) props.onClose();
+    if (pass) close();
     else setStage("missed");
   };
   const busy = stage === "walk" || stage === "try" || stage === "fix" || stage === "count";
@@ -163,12 +181,12 @@ export function Card(props: {
     : stage === "show" ? (fix?.c.restore.length ? "Here's how it goes from where it went wrong." : "Here's how it goes.") : "";
 
   return (
-    <div className="veil" onClick={() => !busy && props.onClose()}>
+    <div className="veil" onClick={() => !busy && close()}>
       <section className="card" role="dialog" aria-label={node.title} onClick={(e) => e.stopPropagation()}>
         <header className="cardhead">
           <h2>{node.title}</h2>
           {busy && stages.length > 1 && <span className="dots" aria-hidden="true">{stages.map((s) => <i key={s} className={s === dot ? "on" : stages.indexOf(s) < stages.indexOf(dot) ? "done" : ""} />)}</span>}
-          {!busy && <button className="ghost close" aria-label="Close" onClick={props.onClose}>×</button>}
+          {!busy && <button className="ghost close" aria-label="Close" onClick={close}>×</button>}
         </header>
         {caption && !(stage === "try" && peek > 0) && <p className="stage">{caption}{skippable && <> <button className="ghost skip" onClick={() => setStage("count")}>Skip to the ones that count</button></>}</p>}
         {stage === "walk" && lesson && (
@@ -195,13 +213,13 @@ export function Card(props: {
           <>
             <p className="say">{props.missedText}</p>
             <div className="actions">
-              <button className="ghost" onClick={props.onClose}>Later</button>
+              <button className="ghost" onClick={close}>Later</button>
               {fix && fix.c.script.length > 0 && <button className="primary" onClick={() => setStage("show")}>Show me how</button>}
             </div>
           </>
         )}
         {stage === "show" && fix && (
-          <ItemRunner key="show" catalog={fix.on.catalog} item={fix.on.item} mode="guide" seed={fix.seed} resume={fix.c} widget={widget(fix.on.item.id)} instrument={instrument(fix.on.item.id)} show={show(fix.on.item.id)} dev={props.dev} submitLabel="Close" onDone={props.onClose} />
+          <ItemRunner key="show" catalog={fix.on.catalog} item={fix.on.item} mode="guide" seed={fix.seed} resume={fix.c} widget={widget(fix.on.item.id)} instrument={instrument(fix.on.item.id)} show={show(fix.on.item.id)} dev={props.dev} submitLabel="Close" onDone={close} />
         )}
       </section>
     </div>

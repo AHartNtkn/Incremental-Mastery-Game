@@ -97,8 +97,11 @@ plans with, so it is the one applied.)
 lowest recall now, an unseen problem first (recall 0). With equal
 stabilities this is the problem seen longest ago, the rotation already
 built; with the model it also prefers a problem shown over one solved
-Easy. Not built: the game records which problems were shown, not each
-one's outcome, and poses the one seen longest ago.
+Easy. Built: `memory.ts` `expose` (a problem met), `game.ts`
+`recordProblem` (GameState.problems, per item and seed), `instances.ts`
+`pickSeed`, and `Card.tsx`, which records the worked example as shown, an
+answered problem by its outcome and grade, and a problem left unanswered
+when the card closes as shown.
 
 **Pool size for every player who never fails a review.** The pool needs N
 problems where N is the number of posings the skill makes in the first t*

@@ -1,7 +1,7 @@
 // Game state and the rules that change it. Pure functions over plain data,
 // so the state saves as JSON and the rules can be tested without a browser.
 
-import { S0, S_MAX, firstStability, observe, unitRecall, type Memory } from "./memory";
+import { S0, S_MAX, expose, firstStability, observe, unitRecall, type Exposure, type Memory, type UnitMem } from "./memory";
 import { gradeOf, type Paces } from "./pace";
 import { bought, collect, economy, rateOf, ripen, setSkillEconomy, skillEconomy, skillPrice, TUNING, type Purse } from "./economy";
 import { Model, SimState, frontier, nextReviewDays, offerNodes, planDay, scoreFirstDays, type Action } from "./planner";
@@ -57,10 +57,9 @@ export type GameState = {
    *  so the plan is a function of the town's own history (decision 2026-12-01 "The planner's seed counts the
    *  town's days"). */
   founded: number;
-  /** Per item, the stored instances of its family the player has been shown, oldest first, each once
-   *  (game/src/ui/instances.ts): a retry never repeats a problem while an unseen one is left (Anthony,
-   *  2026-12-02 03:00). */
-  seen: Record<string, number[]>;
+  /** Per item, the memory of each stored problem of its family the player has met, by seed (note 129 §3;
+   *  game/src/ui/instances.ts): unmet problems are posed first, then the one least likely recalled. */
+  problems: Record<string, Record<number, UnitMem>>;
 };
 
 export const nowMs = (g: GameState) => Date.now() + g.offsetMs;
@@ -106,7 +105,7 @@ export function dayKey(ms: number): string {
 export function newGame(content: string, nodes: Node[]): GameState {
   const g: GameState = {
     content, offsetMs: 0, mem: {}, sites: {}, purse: { store: 0, ripe: 0, fields: [] }, tick: 0,
-    doneReviews: [], lessonsDone: 0, minutes: {}, events: [], coins: newCoins(0), founded: 0, seen: {},
+    doneReviews: [], lessonsDone: 0, minutes: {}, events: [], coins: newCoins(0), founded: 0, problems: {},
   };
   g.tick = nowDays(g);
   g.coins = newCoins(nowLattice(g));
@@ -118,12 +117,9 @@ export function newGame(content: string, nodes: Node[]): GameState {
 
 export const meanLessonMin = (nodes: Node[]) => nodes.reduce((a, n) => a + n.lessonMin, 0) / Math.max(nodes.length, 1);
 
-/** `seen` with `seed` moved to the newest end. */
-export const withSeen = (seen: readonly number[], seed: number): number[] => [...seen.filter((s) => s !== seed), seed];
-
-/** Record that `item` was posed at `seed` (GameState.seen). */
-export const recordSeen = (g: GameState, item: string, seed: number): GameState =>
-  ({ ...g, seen: { ...g.seen, [item]: withSeen(g.seen[item] ?? [], seed) } });
+/** Record that the problem `seed` of `item` was met, and how, at game time t in days (GameState.problems). */
+export const recordProblem = (g: GameState, item: string, seed: number, how: Exposure, t: number): GameState =>
+  ({ ...g, problems: { ...g.problems, [item]: { ...g.problems[item], [seed]: expose(g.problems[item]?.[seed], how, t) } } });
 
 export const isBuilt = (g: GameState, n: Node) => g.sites[n.id] === "built";
 

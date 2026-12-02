@@ -53,3 +53,16 @@ export function recallIntegral(s: number, a: number, b: number): number {
   const lo = Math.max(a, 0), hi = Math.max(b, 0);
   return Math.max(0, Math.min(b, 0) - a) + (hi > lo ? F(hi) - F(lo) : 0);
 }
+
+/** How a problem was met on one posing (note 129 §3): solved, at the grade of its time against par, or
+ *  "again" when its solution was shown to the player (worked example, correction) or the attempt failed. */
+export type Exposure = Grade | "again";
+
+/** The memory of one problem after it is met at time t (note 129 §3): the game's model applied to the
+ *  problem as an item of its own. A first meeting starts at FSRS-4.5's first-rating stability (w₀ for
+ *  Again); a later one is a review of it, a success when solved and a lapse when the solution was shown. */
+export function expose(m: UnitMem | undefined, how: Exposure, t: number): UnitMem {
+  if (!m) return { s: how === "again" ? W[0] : firstStability[how], last: t };
+  const r = recall(m.s, t - m.last);
+  return { s: how === "again" ? Math.min(m.s, sLapse(m.s, r)) : sSuccess(m.s, r, how), last: t };
+}

@@ -1,12 +1,20 @@
-// Which stored instance of an item's family to pose next (Anthony, 2026-12-02 03:00: "I don't think a retry
-// should repeat the same problem"). An item poses its family's bank problem (seed 0) and its stored instances
-// (seeds 1..stored; interfaces/src/engine/compile.ts posedFamily). The next one is drawn at random from those
-// the player has not been shown yet; once every one has been shown, the one shown longest ago comes back.
-// `seen` lists the seeds shown so far, oldest first, each once (GameState.seen, recordSeen).
+// Which stored problem of an item's family to pose next (note 129 §3). An item poses its family's bank
+// problem (seed 0) and its stored instances (seeds 1..stored; interfaces/src/engine/compile.ts posedFamily),
+// all built ahead and gated; nothing is generated during play. A problem the player has not met is posed
+// first, drawn at random (Anthony, 2026-12-02 03:00: "I don't think a retry should repeat the same problem");
+// once every one has been met, the one the player is least likely to recall now, by the game's memory model
+// applied to each problem (Anthony, 14:27: "if the last time a player saw a problem was a month ago, it's
+// highly unlikely that they remember that problem"; 14:28: "We're literally modeling forgetting curves").
+import { recall, type UnitMem } from "../core/memory";
 
-export function pickSeed(stored: number | undefined, seen: readonly number[], random: () => number = Math.random): number {
+export function pickSeed(stored: number | undefined, met: Readonly<Record<number, UnitMem>>, t: number, random: () => number = Math.random): number {
   const all = Array.from({ length: (stored ?? 0) + 1 }, (_, k) => k);
-  const fresh = all.filter((s) => !seen.includes(s));
+  const fresh = all.filter((s) => !met[s]);
   if (fresh.length) return fresh[Math.floor(random() * fresh.length)];
-  return seen.find((s) => all.includes(s)) ?? 0;
+  let best = 0, low = Infinity;
+  for (const s of all) {
+    const r = recall(met[s].s, t - met[s].last);
+    if (r < low) { low = r; best = s; }
+  }
+  return best;
 }
