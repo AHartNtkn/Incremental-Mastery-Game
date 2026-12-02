@@ -2518,6 +2518,7 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: note 134 C4 and design A6: an item of a wider instrument is in D when it has a worked solution using only the target's definitions, postulates, axioms and propositions, plus the definition of any notion its statement uses; a property of such a notion is proved inside the solution from the target. An item is out only when no such solution exists. For Book I, notions of Books II–IV (the rectangle contained, touching, segments and arcs, inscribed and circumscribed figures, loci found by Book I conditions) no longer put an item out; every screen verdict that rested on them is redone. Each such definition a solution applies is a production of Π (note 134 §3 step 0).
 - Why: the choice of which problems a master of the subject must solve is his goal; he set it.
 - Supersedes: note 134 C4's "a notion that another part of the same text defines is not the target's", and the list of Book II–IV notions in `content/euclid-book1/DOMAIN.md` "The trace test".
+
 ## 2026-12-02. A pool is chosen, not drawn
 
 **Who.** Anthony, 12-02 16:38–16:43 ("Sources can inform what content a topic contains. That's it ... Don't incorporate outside standards"; "Why would we care about a skills range at all?"; "We already discussed generators. Why did you ignore the past decisions on them?"), applying his 12-01 18:10 words already in P §7.3 step 1 and design A7.
