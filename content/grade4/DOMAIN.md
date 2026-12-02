@@ -24,11 +24,8 @@ Considered and not used as the sample:
 - *Curricula and textbooks* (open ones included): practice material, so a
   biased estimator of the target (S1). They can still be read for nothing:
   traces are written in P step 2, not taken from a book.
-- *NAEP grade 4*: left out under the earlier S3 only because its tags did
-  not match the grade-4 standards the filter read. Under the current S3
-  that reason is gone; whether its released grade 4 items enter is S1 and
-  S2's question (is it an instrument built to sample grade 4 mathematics,
-  with operational forms), not yet settled.
+- *NAEP grade 4*: not used. The demo's scope is the part already built
+  (Anthony, 12-02 16:58), so no further instrument is sampled for it.
 - *Smarter Balanced*: publishes sample and practice items, not operational
   forms with a full item table.
 
@@ -38,24 +35,17 @@ family written in our own words (S4).
 
 ## Scope (S3)
 
-The goal is grade 4 mathematics (Anthony, 11-24 19:55), and the pooled
-grade 4 forms are instruments built to sample it, so every operational
-item of every pooled form is in D (note 39 S3, rewritten 2026-12-02 under
-design A6). No standard or tag decides an item's scope; the `standard`
-column of `items.csv` is the source's record and nothing reads it.
+The goal is the grade 4 demo as built: asked "Should the grade 4 demo cover
+all of grade 4 math?", Anthony chose "Keep the current part" (12-02 16:58).
+So D is the 360 rows of `procedure/domain/items.csv` with `in_scope = yes`;
+the other 129 rows stay out by his choice of goal, not by their tags. No
+standard or tag decides an item's scope (note 39 S3, design A6); the
+`standard` column is the source's record and nothing reads it.
 
 S2 pools every administration under the current specifications: eight
 MCAS forms and four New York releases, 442 items (489 rows once
-constructed-response parts are split). `procedure/domain/items.csv` holds
-the exact rows; LOG item 88 records how the 2018–2023 forms were added.
-
-**Not yet in line.** The bank was built under the earlier S3, which kept
-only the items tagged with the standards matching the old simulator's 22
-topics: 360 rows are `in_scope = yes`, and 129 rows (tagged 4.G, 4.OA.A,
-4.OA.C, 4.MD.A/B and some New York items) are `no`. Under the current S3
-those 129 are in D and need families and traces before `in_scope` is set
-for them (`procedure/check.py` requires a family and a trace for each
-in-scope row).
+constructed-response parts are split). LOG item 88 records how the
+2018–2023 forms were added.
 
 ## What the bank will store (S4, S5)
 

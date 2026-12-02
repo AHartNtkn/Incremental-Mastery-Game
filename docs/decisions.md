@@ -2501,6 +2501,13 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 ## 2026-12-02: A subject's scope is its goal, sampled whole (note 39 S3)
 
 - Who: derived by Claude from design A6 (Anthony 12-02 16:38, 16:54) and the DAG procedure, at the coordinator's request.
-- What: the goal names the target; the instruments built to sample it are taken whole; where an instrument covers more than the target, an item is in D exactly when its stored worked solution uses only the target's content. No tag, standard, reporting category or blueprint decides scope. Note 50 H1 follows (multi-part papers enter by the trace test). Grade 4's goal is grade 4 mathematics, so the 129 exam rows the old filter left out are in D and need families and traces; the bank is not yet in line.
+- What: the goal names the target; the instruments built to sample it are taken whole; where an instrument covers more than the target, an item is in D exactly when its stored worked solution uses only the target's content. No tag, standard, reporting category or blueprint decides scope. Note 50 H1 follows (multi-part papers enter by the trace test). For grade 4, Anthony chose to keep the part already built (next entry).
 - Why: in a mastery DAG scope is a goal set and its prerequisite closure; P builds the closure from the traces (§7.13), so scope needs only the goal, and goals are Anthony's. The old slice (the simulator's 22 topics, mapped to standards) had no source in his words, and a tag table is a source's organization deciding scope, which A6 forbids.
 - Supersedes: S3 "A declared scope filters by the publisher's tags"; H1's tag filter; the "toy-graph slice" wording of the 2026-11-24 prototype scope.
+
+## 2026-12-02: The grade 4 demo keeps the part already built
+
+- Who: Anthony, 16:58, on a decision card ("Should the grade 4 demo cover all of grade 4 math?"), chose "Keep the current part".
+- What: grade 4's D is the 360 `items.csv` rows now in scope; the 129 others stay out by his choice of the demo's goal. No content expansion and no further instrument (NAEP) for grade 4.
+- Why: scope is the goal (note 39 S3), and the goal is his; the part was first picked by standards tags, which A6 forbids, so it needed his word as a goal to stand.
+- Supersedes: the reading "grade 4 mathematics, whole" in the previous entry.

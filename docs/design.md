@@ -322,8 +322,9 @@ available, they should dominate the other options" (11-26 18:58).
   subject his goal names, sampled whole by the instruments built for it;
   where an instrument covers more, an item is in when its worked solution
   uses only the target's content (note 39 S3, rewritten 12-02; note 50
-  H1). Grade 4's bank does not yet hold the 129 exam rows the old tag
-  filter left out (`content/grade4/DOMAIN.md`).
+  H1). For the grade 4 demo Anthony kept the part
+  already built ("Keep the current part", 12-02 16:58): its scope is his
+  goal, not the tags that first picked it (`content/grade4/DOMAIN.md`).
 - **Skills come from worked examples.** "the only real way to do it was to
   find an example of the skill being exercised ... diagram out ... all of
   the different steps and try and identify what those skills are" (11-24
@@ -563,6 +564,9 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   DAG only exists for demo purposes. That's the demo DAG. There isn't
   another demo DAG. And the dev version is supposed to be integrated with
   the grade 4 skills" (12-01 18:08).
+- **The grade 4 demo's scope is the part already built.** Asked "Should
+  the grade 4 demo cover all of grade 4 math?", he chose "Keep the current
+  part" (12-02 16:58).
 - **Not in this version:** placement ("we're not implementing placement for
   this version", 12-01 19:50; on [`wish-list.md`](wish-list.md)).
 
