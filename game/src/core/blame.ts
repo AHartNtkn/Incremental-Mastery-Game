@@ -3,8 +3,11 @@
 // "Items are playgrounds, not replays of one stored method", rule 5; docs/vision/interfaces-in-anthonys-words.md
 // §1 and §5: "The student should not be docked for making a wrong step", and "a failed end state is blamed on
 // the components that produced it"):
-// - a passed attempt observes success on every unit of K(node): by containment every one of them was
-//   executed on any valid derivation of the answer;
+// - a passed attempt observes success on the node's own unit and on every unit its standing right acts
+//   executed (their units and compact holes). K(node) is what the gate problem exercises; a drawn problem
+//   that skips a case (no lend, no zero place) never executes that case's units, and under note 42's
+//   channel a vote's pass probability does not depend on a unit it does not execute, so the pass observes
+//   nothing about them (note 133). An attempt with no standing commits (a stub) credits K(node);
 // - a failed attempt observes failure on the units the end state names (the item's `judge`): `faulty`, the
 //   units of wrong acts the standing answer attempts were made from, and `missing`, the units every stored
 //   method needs that no standing step or right act shows. A standing right act observes its unit's success.
@@ -24,7 +27,9 @@ export type EndState = { faulty: UnitId[]; missing: UnitId[] };
 export function outcomeOf(node: Node, pass: boolean, log: LogEntry[], pace?: Paces, end?: EndState): Outcome {
   const units: Record<string, boolean> = {};
   if (pass) {
-    for (const u of node.components) units[u] = true;
+    const done = keptCommits(log).filter((e) => !e.unscored && (e.right ?? e.verdict.ok)).flatMap((e) => [e.unit, ...(e.holes ?? [])]);
+    for (const u of done.length ? done : node.components) if (node.components.includes(u)) units[u] = true;
+    units[node.unit] = true;
     return { pass, units, ...(pace ? { pace } : {}) };
   }
   const mark = (u: string, ok: boolean) => {

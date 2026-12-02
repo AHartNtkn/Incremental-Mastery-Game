@@ -62,7 +62,7 @@ Next free number: **134**.
 | [89](89-dag-from-a-specified-theory.md) | Claude's research | Answered from existing results; no new rule; no research ask (A1 exit) | what a fully specified theory supplies to procedure P and to judging a DAG; why no research ask is sent (research-asks.md A1) |
 | [128](128-single-step-pools.md) | Claude's research | Rule built (§2); §4 open | a written anchor's posed pool: content/grade4/procedure/tools/instances.py (harvest) |
 | [129](129-problems-a-skill-poses.md) | Claude's research | Rule built (§2, POOL_PROBLEMS = 30); §3 derived (each problem's recall under the game's memory model: 30 stored problems suffice for players who never fail; failing players open) | the posed pool's size: POOL_PROBLEMS (game/tools/constants.py), content/grade4/procedure/tools/pool.py SEEDS |
-| [133](133-pool-covers-the-skill.md) | Claude's research | Open: 72 of 114 composite pools hold problems that skip a component; 5 never pose one past the bank problem | which problems a family's stored pool holds (content/grade4/procedure/tools/pool.py) |
+| [133](133-pool-covers-the-skill.md) | Claude's research | Resolved, built: a scored problem that skips a case observes nothing about it (note 42); blame credits only executed units and the node's own unit; pools need no case cover for the verdict | which problems a family's stored pool holds (content/grade4/procedure/tools/pool.py) |
 
 ## Interfaces
 

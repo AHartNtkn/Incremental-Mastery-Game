@@ -28,7 +28,14 @@ describe("blame follows the end state (decision 2026-12-01, playgrounds rule 5)"
   it("falls back to the node's own unit when nothing is named", () => {
     expect(outcomeOf(node, false, [entry("pv.ones", true)], undefined, { faulty: [], missing: [] }).units).toEqual({ "pv.ones": true, "col.add": false });
   });
-  it("credits every component on a pass", () => {
-    expect(outcomeOf(node, true, [entry("add.fact", false)]).units).toEqual({ "col.add": true, "add.fact": true, "pv.ones": true, "pv.tens": true });
+  it("credits the node's unit and the units a pass executed, nothing it skipped", () => {
+    expect(outcomeOf(node, true, [entry("add.fact", true), entry("pv.ones", true)]).units).toEqual({ "col.add": true, "add.fact": true, "pv.ones": true });
+  });
+  it("credits a composite's own unit on a pass", () => {
+    const comp = { id: "c", unit: "c", components: ["add.fact", "pv.ones"] } as unknown as Node;
+    expect(outcomeOf(comp, true, [entry("add.fact", true)]).units).toEqual({ c: true, "add.fact": true });
+  });
+  it("credits every component on a pass with no standing commits", () => {
+    expect(outcomeOf(node, true, []).units).toEqual({ "col.add": true, "add.fact": true, "pv.ones": true, "pv.tens": true });
   });
 });

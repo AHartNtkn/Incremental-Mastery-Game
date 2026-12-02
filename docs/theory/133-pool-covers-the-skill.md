@@ -1,7 +1,8 @@
 # 133. A pool that covers the skill's cases
 
-**Status:** research (Claude, 2026-12-02); open. Governs: which problems
-a family's stored pool holds (content/grade4/procedure/tools/pool.py).
+**Status:** resolution (Claude, 2026-12-02), built (§4). Governs: which
+problems a family's stored pool holds (content/grade4/procedure/tools/pool.py),
+what a passed scored problem observes (game/src/core/blame.ts).
 Update this line and the index row when it becomes a rule (CLAUDE.md,
 "How to settle an open question" step 4).
 
@@ -40,25 +41,40 @@ method of each problem's traces counted):
 A lesson's two or three scored problems, drawn from such a pool, can all
 miss a case; for the five, every review past the bank problem misses one.
 
-## 3. What a rule has to decide
+## 3. What a scored problem that skips a case certifies
 
-Not every problem can take every branch (a subtraction either lends in a
-place or does not), so "every problem covers every component" is not
-available. Two quantities are open:
+Note 42's channel: an item's pass probability is the AND of its owners'
+calls, ∏ q_u over the units its derivation executes (one commit per
+owner), with the new unit among them. A unit the derivation does not
+execute is not an owner, so the pass probability does not depend on its
+recall: the vote is the same whatever that unit's state. Hence:
 
-1. **Which cases the pool must hold, and in what share.** The domain is
-   the distribution D of exam problems (P §7.2), and its cases are the
-   branch patterns of its worked solutions. A pool estimating D holds
-   them in D's shares; one built for evidence holds each case at least
-   once among the problems a verdict scores. The shares D gives are only
-   as good as the family's ranges (note 132).
-2. **Which problems the verdict scores together.** Note 42's verdict
-   takes two or three scored problems; whether each must cover a
-   different case, or each scored set must cover every component, is a
-   property of the verdict rule, not of the pool, and note 42 does not
-   state it.
+- **The lesson's verdict is unaffected.** It decides whether the node's
+  own unit is released (note 42 Q1). That unit is the composition, which
+  every problem of the family executes; a problem that skips a case is
+  as valid a vote on it as one that takes it.
+- **The memory update was wrong.** `blame.ts` credited every unit of
+  K(node) on a pass, "by containment every one of them was executed".
+  Containment holds for the gate problem, from which K(node) is read,
+  not for a draw that skips a case: 1,005 of grade 4's 3,270 composite
+  pool problems skip some component, so a pass raised the stability of
+  units the player never used. A pass observes the units its standing
+  right acts executed, and the node's own unit.
+- **The node's own unit was never credited on a review.** For the 113
+  composite nodes the node's unit is not in `components`, so a passed
+  review left it unchanged while the planner (`planner.ts`, K = unit ∪
+  components) counts it as practised.
+- **Pools need not cover every case for the verdict.** A skipped
+  component gets its evidence from its own node's reviews and from the
+  problems that do take it. How often each case is posed is then a
+  question of the family's distribution, its ranges and shares
+  (note 132), not of the verdict.
 
-Next: derive, from note 42's channel model, what a vote on a problem that
-skips a component certifies about that component, and from that the
-cover a pool must hold; then build it in `tools/pool.py` (draws chosen to
-cover the branch patterns, still stored and gated ahead).
+## 4. Built
+
+`blame.ts` `outcomeOf`: a pass credits the node's unit and the units (and
+compact holes) of its standing right acts; with no standing commits (a
+stub) it credits K(node). `blame.test.ts` covers the three cases. The
+planner still plans a review as practising all of K(node), the expected
+case being unknown when it plans; its error is the share of draws that
+skip a component, measured above.
