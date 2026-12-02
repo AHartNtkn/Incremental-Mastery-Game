@@ -157,14 +157,33 @@ when Book I solves the item:
 - Loci: the places of a point satisfying conditions, found and proved by
   Book I.
 
+Words that name a Book I magnitude are read as that magnitude, since the
+item is then solved by Book I:
+
+- Equal arcs are arcs that coincide when their circles are applied; an arc
+  greater than another contains an arc equal to it. A comparison of arcs is
+  proved by applying the sectors on equal angles at the centres (equal
+  circles, `def.III.1`, with the circle's definition and I.4's
+  superposition). "An angle is measured by (half) its arc" says the angle
+  equals (half) the angle at the centre on that arc.
+- A length or angle stated in a unit, when it only names a given magnitude
+  (a line of 2 inches, a given angle of 40°), is that given magnitude. An
+  angle of a whole number of degrees that is a multiple of right angles or
+  of their parts Book I constructs (90°, 180°, 60°, 45°, 30°) is that
+  multiple. The item is out for numbers only when it asks to compute a
+  number (a length, an area, a count of degrees).
+- "The product of two lines" in an equality of areas is the rectangle they
+  contain; a statement that an area is a number, or that needs
+  incommensurable cases or limits, is out.
+
 An item is out only when no such solution exists:
 
 - Book V on: ratio and proportion of magnitudes in general, similar
   figures, duplicate ratio (Book I has no theory of proportion; a ratio of
   small whole numbers between like magnitudes reads as multiples and is
   in when Book I solves it).
-- Other subjects: arithmetic, algebra, trigonometry, measures in numbers
-  (feet, degrees as numbers), solid geometry, mechanics, conics, limits.
+- Other subjects: arithmetic, algebra, trigonometry, computing measures in
+  numbers, solid geometry, mechanics, conics, limits.
 - A request to define or state something, with nothing to solve.
 
 An item whose statement passes but whose only solution written so far
