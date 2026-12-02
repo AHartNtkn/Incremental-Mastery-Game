@@ -117,26 +117,37 @@ build's POOL_PROBLEMS = 30 (§2, which counts every posing to S_MAX) holds
 it with room. Nothing is generated during play: every problem posed is a
 stored problem that went through the gates.
 
-**Players who fail reviews (open).** A failed review leaves the unit's
-stability low, so the next review comes within days. A player who fails
-every review of a skill daily exhausts 30 problems in about 27 days, and
-a lesson retried daily exhausts them in 4; problems then come back with
-recall 0.25 (shown) to 0.89 (solved Good, 4 days), above 0.05. No pool of
-any size built ahead stays under the bound on that path, since t* is
-years. What the game does then is not settled by the existing rules:
+**Players who fail (partly open).** A failed review leaves the unit's
+stability low, so the next review comes within days; a failed lesson
+waits for a later day and may be retried the next. The governing docs cap
+neither: a failed review is a lapse (`sLapse`) and the planner reviews
+again; a failed lesson is retried or its prerequisites researched, by the
+planner's objective (note 42 Q3, decision 2026-12-01 "Prerequisite
+remediation is decided by the planner's objective"). No stored pool keeps
+such a player under the bound, since t* is years.
 
-- the governing docs do not cap a skill's posings after repeated
-  failure. A failed review is a lapse (`sLapse`) and the planner reviews
-  again; a failed lesson is retried or its prerequisites researched, by
-  the planner's objective (note 42 Q3, decision 2026-12-01 "Prerequisite
-  remediation is decided by the planner's objective"). Neither sends the
-  player back to a fresh lesson or limits how often the skill is posed;
-- a repeat over the bound casts a vote whose g exceeds 0.10, which note
-  42's certificate does not cover. Its true g is computable per posing
-  (0.05 + R·0.95 at most), so the verdict could count it at that g rather
-  than refuse it; note 42's rule is not written for per-vote g.
+The existing remedy for a scored problem that is passed without the skill
+too often is P §7.18 rule 9's: pose n problems together, a pass needing
+all of them, n the fewest whose product of pass rates is at most
+MAX_GUESS (note 131 §2 applies it to copying). Recall is such a rate, so
+a scored repeat is posed with the n − 1 next-lowest-recall problems, n the
+fewest with ∏ Rᵢ ≤ MAX_GUESS. The sizes this gives, with a pool of 30:
 
-This is the open part, stated for research in design.md Part D item 6.
+| path | gap | recall of one problem | n |
+|---|---|---|---|
+| every review failed, daily; problems shown | 27 days | 0.27 | 3 |
+| every review failed, daily; problems solved Hard | 27 days | 0.43 | 4 |
+| lesson failed and retried daily; problems shown | 4 days | 0.59 | 6 |
+| lesson failed and retried daily; problems solved Good | 4 days | 0.89 | 27 |
+
+For reviews this settles it at three or four problems. For a lesson
+retried daily it does not give a usable item: a group of 6 to 27. Two
+things are open there. First, the rule-9 remedy compounds the error of a
+player who holds the skill (1 − (1 − s)ⁿ for n members), which note 42's
+s ≤ 0.10 does not allow beyond small n; note 131's groups carry the same
+issue. Second, whether a lesson's retry should come the next day at all
+is the planner's choice, and its objective does not count the recall of
+the retry's problems. Neither is built; design.md Part D item 6.
 
 ## 4. Result of the build
 

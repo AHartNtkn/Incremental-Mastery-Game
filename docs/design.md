@@ -847,11 +847,14 @@ authority)
    each problem shown, a repeat may cast a scored vote once its recall is
    at most MAX_GUESS = 0.05, and 30 stored problems keep every repeat
    under that for a player who never fails a review
-   ([note 129](theory/129-problems-a-skill-poses.md) §3). A player who
-   fails a skill's reviews daily cycles 30 problems in about 27 days, at
-   recall 0.25 or more; no rule caps a skill's posings after repeated
-   failure, and note 42's verdict is not written for a vote whose guess
-   rate exceeds 0.10. Open: what the verdict does with such a repeat.
+   ([note 129](theory/129-problems-a-skill-poses.md) §3). No rule caps a
+   skill's posings after repeated failure. For reviews failed daily, P
+   §7.18 rule 9's remedy (pose the n lowest-recall problems together,
+   ∏ Rᵢ ≤ MAX_GUESS) gives n = 3 or 4; for a lesson retried daily it gives
+   6 to 27, and a group compounds the error of a player who holds the
+   skill beyond note 42's s ≤ 0.10. Open: how a group's s is bounded, and
+   whether the planner should count the recall of a retry's problems.
+   Not built.
    Twelve numeric single steps have only 1 to 6 inputs in the sampled
    problems' draws ([note 128](theory/128-single-step-pools.md) §4);
    grade 4's domain was sampled from the 2024 to 2026 forms only, while
