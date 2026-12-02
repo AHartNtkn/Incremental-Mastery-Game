@@ -83,12 +83,13 @@ where every problem is seen early and often.
 The pool, record, check-translate, instances, interfaces and gates stages
 rerun at 29 draws per family (about 6 minutes in all). With the sample
 widened to every form under the current specifications (grade 4 LOG item
-88) and pools drawing only problems not yet in them (note 131 §1), 228
-of 300 families hold 30 problems. Seven sampled families hold fewer
+88) and pools drawing only problems not yet in them (note 131 §1), and with
+each written anchor's pool taken over every input form its step occurs in
+(note 128 §1), 232 of 300 families hold 30 problems. Seven sampled families hold fewer
 because their draws' support is smaller: circle_degrees 1 (its givens are
 fixed), regroup_units 2, name_figure 5, turn_degrees 14,
 equiv_numerator_model 20, order_units 24, equiv_denominator 26. The other
-65 short of 30 are written anchors (single steps): the 24 finite-input
+61 short of 30 are written anchors (single steps): the 24 finite-input
 steps of note 128 §3, steps whose input is a
 digit or a place (10 or so possible inputs), the twelve narrow numeric
 steps of note 128 §4, and anchors between 11 and 29 whose further draws

@@ -24,7 +24,13 @@ governing procedure, and where they cannot, what follows?
 anchor's own arity) at which its step occurs in the stored worked
 solutions: the bank's and the posed pools' (ten draws per family, P §7.3
 "about ten stored problems per skill"), plus any Θ the anchor stores
-(note 77's declared domain). So an anchor's pool was bounded by how often
+(note 77's declared domain). It kept only tuples of the anchor's own
+arity, the form of the step's first use; note 77 rule 3 takes every
+input tuple the bank shows, and a production such as `pv.term_thousands`
+occurs in several forms (a count of thousands, or a digit with its place),
+so the pool now holds every form, each instance written in its own form
+(grade 4 LOG item 88: 30 anchors' steps occur in more than one form). So
+an anchor's pool was bounded by how often
 the step happened to occur in about ten draws of each family that uses
 it, not by the draws' support. Measured with 300 further draws per using
 family: `fac.is_prime` takes 59 distinct tuples, `frac.meth_one` 10,

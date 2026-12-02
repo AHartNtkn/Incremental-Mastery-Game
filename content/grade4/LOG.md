@@ -1306,5 +1306,10 @@ failed the translation on one high finding and three medium ones.
       zeros, `pv.half_unit` a place's unit, `test.zero` a remainder under
       the divisor). The written anchor of `pv.term_thousands` now comes
       from MCAS-2018-37 (the first use in bank order, §7.3 step 4), whose
-      form takes a digit and its place, so its pool holds 8 problems
-      where the count-of-thousands form held 30.
+      form takes a digit and its place. Its pool had kept only tuples of
+      that form, and fell from 30 to 8. The pool's tuples were restricted
+      to the anchor's own arity (`tools/instances.py`), which note 77 rule
+      3's Θ, every input tuple the bank shows, does not do; the pool now
+      takes every form, each instance written in its own form. 30 written
+      anchors' steps occur in more than one form; `pv.term_thousands` is
+      back to 30, and 232 of 300 families hold 30 problems.

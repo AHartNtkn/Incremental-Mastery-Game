@@ -15,8 +15,8 @@ Each instance's traces are in the bank's format ({method, answer, steps}), every
 admits. The construction refuses, writing nothing, where the solver changes the givens, a trace does not
 end with the answer, or the checker rejects the answer.
 
-A written anchor (step:<rule>, one step posed alone) gets instances over its Θ: the input tuples at which
-that step occurs in the stored worked solutions (the bank's, as construct.anchor defines a written
+A written anchor (step:<rule>, one step posed alone) gets instances over its Θ: the input tuples, in every
+form (arity) the step takes, at which that step occurs in the stored worked solutions (the bank's, as construct.anchor defines a written
 anchor's Θ, and the pool's), plus any Θ the anchor stores. Where that Θ holds fewer than SEEDS + 1 tuples
 (the anchor's own and SEEDS more), it is filled from further draws of the families whose stored solutions
 use the step, the same draws (tools/pool.py draw) under seeds "harvest:<family>:<k>", in round robin, until
@@ -92,7 +92,7 @@ def _far(a, b):
     return 1.0
 
 
-def harvest(rule, arity, fams, ok):
+def harvest(rule, fams, ok):
     """Fill `ok` (tuple key -> result) for `rule` from further draws of `fams` (module doc, theory/128)."""
     import pool as PL
     import translate as TR
@@ -108,11 +108,10 @@ def harvest(rule, arity, fams, ok):
             for method, t in C.FAMILIES[f].solve_all(g):
                 probs.append({"id": f"{f}#harvest{k}", "family": f, "givens": g, "traces": [{"method": method, "steps": t.steps}]})
         for s, c in TR.contexts_of(probs).get(rule, []):
-            if len(c["inputs"]) == arity:
-                key = json.dumps(c["inputs"], ensure_ascii=False)
-                seen[key] += 1
-                if ok.setdefault(key, s["result"]) != s["result"]:
-                    raise SystemExit(f"instances: {rule} at {key}: two drawn solutions give different results")
+            key = json.dumps(c["inputs"], ensure_ascii=False)
+            seen[key] += 1
+            if ok.setdefault(key, s["result"]) != s["result"]:
+                raise SystemExit(f"instances: {rule} at {key}: two drawn solutions give different results")
     return ok
 
 
@@ -139,8 +138,6 @@ def anchors(occ, fam_of):
         ok = {}
         for k, r in seen.items():
             ins = json.loads(k)
-            if len(ins) != len(own):
-                continue
             if "run" in pr and pr["run"](ins) != r:
                 raise SystemExit(f"instances: {rule} at {k}: the stored result {r!r} is not the production's")
             if "check" in pr and not pr["check"](ins, r):
@@ -149,7 +146,7 @@ def anchors(occ, fam_of):
         ok.setdefault(json.dumps(own, ensure_ascii=False), st["result"])
         if len(ok) < SEEDS + 1:
             fams = {fam_of[c["problem"]] for _, c in occ.get(rule, []) if c["problem"] in fam_of}
-            for k, r in harvest(rule, len(own), fams, dict(ok)).items():
+            for k, r in harvest(rule, fams, dict(ok)).items():
                 if "run" in pr and pr["run"](json.loads(k)) != r:
                     raise SystemExit(f"instances: {rule} at {k}: the drawn result {r!r} is not the production's")
                 if "check" in pr and not pr["check"](json.loads(k), r):

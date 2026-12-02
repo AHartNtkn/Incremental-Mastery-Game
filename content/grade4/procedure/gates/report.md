@@ -19,7 +19,7 @@ the route search expands the offered space.
 | G1 contract | 573 | 0 |
 | G2 mode blindness | 573 | 0 |
 | G3 no automation | 573 | 0 |
-| G4 solvability | 488 | 85 |
+| G4 solvability | 489 | 84 |
 | G5 guide never plays | 573 | 0 |
 | G8 wrong options | 573 | 0 |
 | G9 log complete | 573 | 0 |
@@ -27,7 +27,7 @@ the route search expands the offered space.
 | G11 presentation | 573 | 0 |
 | G12 carrier binding | 573 | 0 |
 | G13 display timing | 573 | 0 |
-| G14 guess rate | 571 | 2 |
+| G14 guess rate | 572 | 1 |
 | G16 parameter support | 368 | 205 |
 
 ## Failures
@@ -124,9 +124,9 @@ the route search expands the offered space.
 | G16 parameter support | anchor-cnt.intervals | family step:cnt.intervals: no recorded parameters to replay |
 | G16 parameter support | anchor-cnt.items | family step:cnt.items: no recorded parameters to replay |
 | G16 parameter support | anchor-cnt.level | family step:cnt.level: no recorded parameters to replay |
-| G4 solvability | anchor-cnt.meth_choose | the worked example's moves pass 29 of 29 other seeds |
+| G4 solvability | anchor-cnt.meth_choose | the worked example's moves pass 20 of 29 other seeds |
 | G16 parameter support | anchor-cnt.meth_choose | family step:cnt.meth_choose: no recorded parameters to replay |
-| G4 solvability | anchor-cnt.meth_next | the worked example's moves pass 29 of 29 other seeds |
+| G4 solvability | anchor-cnt.meth_next | the worked example's moves pass 19 of 29 other seeds |
 | G16 parameter support | anchor-cnt.meth_next | family step:cnt.meth_next: no recorded parameters to replay |
 | G16 parameter support | anchor-cnt.next | family step:cnt.next: no recorded parameters to replay |
 | G16 parameter support | anchor-cnt.parts | family step:cnt.parts: no recorded parameters to replay |
@@ -160,7 +160,6 @@ the route search expands the offered space.
 | G16 parameter support | anchor-eq.write_total | family step:eq.write_total: no recorded parameters to replay |
 | G16 parameter support | anchor-fac.decide_go_on | family step:fac.decide_go_on: no recorded parameters to replay |
 | G16 parameter support | anchor-fac.decide_stop | family step:fac.decide_stop: no recorded parameters to replay |
-| G4 solvability | anchor-fac.is_prime | the worked example's moves pass 16 of 16 other seeds |
 | G16 parameter support | anchor-fac.is_prime | family step:fac.is_prime: no recorded parameters to replay |
 | G16 parameter support | anchor-fac.one | family step:fac.one: no recorded parameters to replay |
 | G16 parameter support | anchor-fac.recall_pair | family step:fac.recall_pair: no recorded parameters to replay |
@@ -204,17 +203,17 @@ the route search expands the offered space.
 | G16 parameter support | anchor-meth.add_sides | family step:meth.add_sides: no recorded parameters to replay |
 | G4 solvability | anchor-meth.combine_first | the worked example's moves pass 29 of 29 other seeds |
 | G16 parameter support | anchor-meth.combine_first | family step:meth.combine_first: no recorded parameters to replay |
-| G4 solvability | anchor-meth.divide | the worked example's moves pass 29 of 29 other seeds |
+| G4 solvability | anchor-meth.divide | the worked example's moves pass 11 of 29 other seeds |
 | G16 parameter support | anchor-meth.divide | family step:meth.divide: no recorded parameters to replay |
 | G4 solvability | anchor-meth.double_sum | the worked example's moves pass 29 of 29 other seeds |
 | G16 parameter support | anchor-meth.double_sum | family step:meth.double_sum: no recorded parameters to replay |
 | G4 solvability | anchor-meth.each_then_add | the worked example's moves pass 29 of 29 other seeds |
 | G16 parameter support | anchor-meth.each_then_add | family step:meth.each_then_add: no recorded parameters to replay |
-| G4 solvability | anchor-meth.recall_factor | the worked example's moves pass 29 of 29 other seeds |
+| G4 solvability | anchor-meth.recall_factor | the worked example's moves pass 11 of 29 other seeds |
 | G16 parameter support | anchor-meth.recall_factor | family step:meth.recall_factor: no recorded parameters to replay |
-| G4 solvability | anchor-meth.recall_part | the worked example's moves pass 29 of 29 other seeds |
+| G4 solvability | anchor-meth.recall_part | the worked example's moves pass 14 of 29 other seeds |
 | G16 parameter support | anchor-meth.recall_part | family step:meth.recall_part: no recorded parameters to replay |
-| G4 solvability | anchor-meth.subtract | the worked example's moves pass 29 of 29 other seeds |
+| G4 solvability | anchor-meth.subtract | the worked example's moves pass 14 of 29 other seeds |
 | G16 parameter support | anchor-meth.subtract | family step:meth.subtract: no recorded parameters to replay |
 | G4 solvability | anchor-meth.subtract_each | the worked example's moves pass 29 of 29 other seeds |
 | G16 parameter support | anchor-meth.subtract_each | family step:meth.subtract_each: no recorded parameters to replay |
@@ -227,9 +226,9 @@ the route search expands the offered space.
 | G16 parameter support | anchor-mix.decide_keep | family step:mix.decide_keep: no recorded parameters to replay |
 | G16 parameter support | anchor-mix.decide_no_trade | family step:mix.decide_no_trade: no recorded parameters to replay |
 | G16 parameter support | anchor-mix.decide_wholes_differ | family step:mix.decide_wholes_differ: no recorded parameters to replay |
-| G4 solvability | anchor-mix.meth_convert | the worked example's moves pass 29 of 29 other seeds |
+| G4 solvability | anchor-mix.meth_convert | the worked example's moves pass 25 of 29 other seeds |
 | G16 parameter support | anchor-mix.meth_convert | family step:mix.meth_convert: no recorded parameters to replay |
-| G4 solvability | anchor-mix.meth_wholes | the worked example's moves pass 29 of 29 other seeds |
+| G4 solvability | anchor-mix.meth_wholes | the worked example's moves pass 25 of 29 other seeds |
 | G16 parameter support | anchor-mix.meth_wholes | family step:mix.meth_wholes: no recorded parameters to replay |
 | G16 parameter support | anchor-mul.double | family step:mul.double: no recorded parameters to replay |
 | G16 parameter support | anchor-mul.fact | family step:mul.fact: no recorded parameters to replay |
@@ -249,8 +248,7 @@ the route search expands the offered space.
 | G16 parameter support | anchor-ord.next | family step:ord.next: no recorded parameters to replay |
 | G16 parameter support | anchor-ord.place | family step:ord.place: no recorded parameters to replay |
 | G16 parameter support | anchor-pv.add_ten | family step:pv.add_ten: no recorded parameters to replay |
-| G4 solvability | anchor-pv.all_zero | the worked example's moves pass 90 of 90 other seeds |
-| G14 guess rate | anchor-pv.all_zero | random input reaches a passing end state with probability up to 0.100, above 0.05: redesign the drag so a guess rarely succeeds |
+| G4 solvability | anchor-pv.all_zero | the worked example's moves pass 3 of 3 other seeds |
 | G16 parameter support | anchor-pv.all_zero | family step:pv.all_zero: no recorded parameters to replay |
 | G16 parameter support | anchor-pv.bring_down | family step:pv.bring_down: no recorded parameters to replay |
 | G16 parameter support | anchor-pv.compose | family step:pv.compose: no recorded parameters to replay |
