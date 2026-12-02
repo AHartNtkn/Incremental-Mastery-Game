@@ -796,10 +796,18 @@ authority)
 2. **The skill price curve.** Settled 12-02 (Part R, "Skill prices";
    decision 2026-12-02 "Skill prices grow by one multiplier, scaled from
    the first lesson to the end harvest"). Still open within it:
-   - Forks: a lesson that makes several skills ready at once can leave none
-     affordable for a player who outruns their ripe credit; eq. I.11 of
-     the [123–124 answer](theory/archive/123-124-consolidated-answer.md) is
-     the test, not yet run on grade 4.
+   - Forks: eq. I.11 of the
+     [123–124 answer](theory/archive/123-124-consolidated-answer.md) fails on
+     every one of grade 4's 513 forks (run 12-02): a player who pays for two
+     skills a lesson makes ready, then passes one of them, has at most 2% of
+     the price of the skill that pass makes ready (option B gives a = q, and
+     a lesson of minutes credits almost nothing within a one-day window).
+     The game as built does not allow that history: paying opens the lesson,
+     and the purchase count rises only when the lesson ends. But closing the
+     lesson after paying keeps the payment and leaves the site unmarked, so
+     the player pays again. Open: the purchase policy (one paid, unfinished
+     lesson at a time, under which the chain theorem applies, or batches,
+     under which I.11 bounds q) and the fix for an abandoned paid lesson.
    - q depends on the number of skills, so growing the course changes the
      prices of a town in progress.
 3. **Coin prices, gates, the puzzle budget and k from the course
