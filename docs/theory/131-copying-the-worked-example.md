@@ -75,7 +75,9 @@ Where no group of at most the family's distinct problems brings c(n) to
 the bound, the set of problems is too small for groups of consecutive
 pool problems: they repeat in turn, so a copy is right on at least about
 one in d of them, d the distinct problems. What a constant answer
-reaches decides these. Copying is a constant answer, and its accuracy on
+reaches decides these. (A group does not raise the error of a player who
+holds the skill: under note 42's channel its members share one item mode,
+note 129 §3.) Copying is a constant answer, and its accuracy on
 the family's draws is c:
 
 - where **c ≥ 1 − s** (s = 0.10, note 42), a player who gives the

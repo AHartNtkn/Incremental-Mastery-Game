@@ -851,10 +851,10 @@ authority)
    skill's posings after repeated failure. For reviews failed daily, P
    §7.18 rule 9's remedy (pose the n lowest-recall problems together,
    ∏ Rᵢ ≤ MAX_GUESS) gives n = 3 or 4; for a lesson retried daily it gives
-   6 to 27, and a group compounds the error of a player who holds the
-   skill beyond note 42's s ≤ 0.10. Open: how a group's s is bounded, and
-   whether the planner should count the recall of a retry's problems.
-   Not built.
+   6 to 27. A group does not compound the error of a player who holds
+   the skill (note 42's channel draws one mode per item); the planner
+   counts a task's group minutes today, so its objective decides when a
+   retry is worth it.
    Twelve numeric single steps have only 1 to 6 inputs in the sampled
    problems' draws ([note 128](theory/128-single-step-pools.md) §4);
    grade 4's domain was sampled from the 2024 to 2026 forms only, while

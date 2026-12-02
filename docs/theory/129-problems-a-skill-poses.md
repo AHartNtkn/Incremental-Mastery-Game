@@ -143,14 +143,26 @@ fewest with ∏ Rᵢ ≤ MAX_GUESS. The sizes this gives, with a pool of 30:
 | lesson failed and retried daily; problems shown | 4 days | 0.59 | 6 |
 | lesson failed and retried daily; problems solved Good | 4 days | 0.89 | 27 |
 
-For reviews this settles it at three or four problems. For a lesson
-retried daily it does not give a usable item: a group of 6 to 27. Two
-things are open there. First, the rule-9 remedy compounds the error of a
-player who holds the skill (1 − (1 − s)ⁿ for n members), which note 42's
-s ≤ 0.10 does not allow beyond small n; note 131's groups carry the same
-issue. Second, whether a lesson's retry should come the next day at all
-is the planner's choice, and its objective does not count the recall of
-the retry's problems. Neither is built; design.md Part D item 6.
+**A group does not compound the error of a player who holds the skill.**
+Note 42's certificate is stated for its shared-availability channel: on
+each scored item one channel mode is drawn (all owner bits sound with
+probability g, all unsound with probability s, otherwise each owner bit
+reports its owner's availability Z_u, drawn once per owner per item), and
+"repeated commits sharing one item mode cannot supply extra votes". A
+group is one item, so its n members share one mode and one Z_u per
+owner: a player who holds the skill fails the group with probability s,
+not 1 − (1 − s)ⁿ. What the group multiplies are the ways of passing that
+are independent per problem: random play (rule 9), copying the worked
+example (note 131) and recalling a specific problem. So the remedy is
+sound at any n, and note 131's groups are sound too.
+
+**What a group costs, and who decides it.** A group of n takes about n
+problems' time. For reviews failed daily that is three or four; for a
+lesson retried the next day it is up to 27. Whether to retry tomorrow or
+later is the planner's choice (note 42 Q3), so the planner counts it: a
+task's minutes today are its standard minutes plus the extra members its
+scored items need now. A retry tomorrow then costs what its group costs,
+and the planner's own objective decides whether it is worth it.
 
 ## 4. Result of the build
 
