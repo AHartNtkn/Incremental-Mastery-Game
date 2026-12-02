@@ -29,6 +29,11 @@ export class Model {
   readonly PRE: number[][];
   readonly lessonMin: number[];
   readonly reviewMin: number[];
+  /** The model at standard minutes, where this one prices a day's scored groups (game.ts withGroups). */
+  standard?: Model;
+  /** The model on the day containing t: each task's minutes with the scored groups its problems' recall
+   *  then needs (note 129 §3); absent when every task takes its standard minutes. */
+  dayModel?: (t: number) => Model;
   constructor(readonly nodes: Node[]) {
     this.N = nodes.length;
     const units: string[] = [];
@@ -415,10 +420,13 @@ function planSingleUnit(m: Model, st: SimState, budget: number): Plan {
 }
 
 /** Plan one day with `budget` minutes. `st.t` should be the start of the day. */
-export function planDay(m: Model, st: SimState, budget: number, seed: number, H = PLANNER_HORIZON_DAYS, rollouts = PLANNER_ROLLOUTS): Plan {
+export function planDay(model: Model, st: SimState, budget: number, seed: number, H = PLANNER_HORIZON_DAYS, rollouts = PLANNER_ROLLOUTS): Plan {
+  // today's tasks at today's minutes (their scored groups, note 129 §3); the course's regime and the leaves
+  // at standard minutes; each later rollout day's continuation at that day's minutes (continuation)
+  const m = model.dayModel?.(st.t) ?? model, std = model.standard ?? model;
   if (m.N === 1 && m.K[0].length === 1 && m.PRE[0].length === 0) return planSingleUnit(m, st, budget);
-  const schedule = courseSchedule(m, budget);
-  const continueDay = continuation(m, budget);
+  const schedule = courseSchedule(std, budget);
+  const continueDay = continuation(model, budget);
   const cands: Record<string, Action[]> = {
     ma: policyMa(m, st, budget),
     ma_lessons_first: policyMa(m, st, budget, { lessonsFirst: true }),
@@ -484,7 +492,7 @@ export function planDay(m: Model, st: SimState, budget: number, seed: number, H 
     const scored = new Map<string, number>();
     const score = (plan: Action[]) => {
       const key = plan.map((a) => `${a.kind}${a.node}`).sort().join(",");
-      if (!scored.has(key)) scored.set(key, evaluateRelative(m, st, plan, budget, H, rollouts, seed, continueDay, schedule));
+      if (!scored.has(key)) scored.set(key, evaluateRelative(std, st, plan, budget, H, rollouts, seed, continueDay, schedule));
       return scored.get(key)!;
     };
     values = {};
@@ -500,28 +508,30 @@ export function planDay(m: Model, st: SimState, budget: number, seed: number, H 
     values = {};
     let prefix = true;
     for (const [name, plan] of distinct) {
-      const r = evaluateFlat(m, st, plan, budget, H, rollouts, seed, continueDay);
+      const r = evaluateFlat(std, st, plan, budget, H, rollouts, seed, continueDay);
       if (r === undefined) { values = undefined; break; }
       values[name] = r.value;
       prefix &&= r.prefix;
     }
     if (values) leaves = prefix ? "prefix" : "general";
   }
-  if (!values) values = Object.fromEntries(distinct.map(([name, plan]) => [name, evaluate(m, st, plan, budget, H, rollouts, seed, continueDay)]));
+  if (!values) values = Object.fromEntries(distinct.map(([name, plan]) => [name, evaluate(std, st, plan, budget, H, rollouts, seed, continueDay)]));
   let best = "ma", bv = -Infinity;
   for (const [name] of distinct) if (values[name] > bv) { best = name; bv = values[name]; }
   return { actions: cands[best], candidate: best, candidates: values, leaves,
     gainLossUpper: schedule.regime === "hold" ? 0 : schedule.regime === "rotate" ? schedule.gainLossUpper : m.N,
-    biasLossLog2Upper: schedule.regime === "hold" ? holdContinuationLossLog2(m, st) : undefined };
+    biasLossLog2Upper: schedule.regime === "hold" ? holdContinuationLossLog2(std, st) : undefined };
 }
 
 /** The policy the planner's rollouts follow after their first day: theory/49's course rule
  *  for affordable courses, else the Math Academy-style continuation; the isolated unit
  *  follows note 48's rule. */
-export function continuation(m: Model, budget: number): (st: SimState) => Action[] {
-  if (m.N === 1 && m.K[0].length === 1 && m.PRE[0].length === 0) return (state) => planSingleUnit(m, state, budget).actions;
-  const schedule = courseSchedule(m, budget);
-  return schedule.regime !== "outside" ? (state) => courseActions(m, state, schedule) : (state) => policyMa(m, state, budget);
+export function continuation(model: Model, budget: number): (st: SimState) => Action[] {
+  // a day's actions at that day's minutes (Model.dayModel); the course's regime at standard minutes
+  const std = model.standard ?? model, at = (state: SimState) => model.dayModel?.(state.t) ?? std;
+  if (std.N === 1 && std.K[0].length === 1 && std.PRE[0].length === 0) return (state) => planSingleUnit(at(state), state, budget).actions;
+  const schedule = courseSchedule(std, budget);
+  return schedule.regime !== "outside" ? (state) => courseActions(at(state), state, schedule) : (state) => policyMa(at(state), state, budget);
 }
 
 /**
@@ -555,9 +565,10 @@ export function offerNodes(m: Model, st: SimState, budget: number, reviews: numb
  * undiscounted prefix midpoints in regime H, else the discounted note 41 score), on common random numbers.
  * Note 42 Q3 compares remediating a prerequisite with retrying a failed lesson by it (game.ts remediation).
  */
-export function scoreFirstDays(m: Model, st: SimState, budget: number, seed: number, plans: Action[][], H = PLANNER_HORIZON_DAYS, rollouts = PLANNER_ROLLOUTS): number[] {
+export function scoreFirstDays(model: Model, st: SimState, budget: number, seed: number, plans: Action[][], H = PLANNER_HORIZON_DAYS, rollouts = PLANNER_ROLLOUTS): number[] {
+  const m = model.standard ?? model;
   const schedule = courseSchedule(m, budget);
-  const continueDay = continuation(m, budget);
+  const continueDay = continuation(model, budget);
   if (schedule.regime === "rotate") return plans.map((p) => evaluateRelative(m, st, p, budget, H, rollouts, seed, continueDay, schedule));
   if (schedule.regime === "hold") {
     const flat = plans.map((p) => evaluateFlat(m, st, p, budget, H, rollouts, seed, continueDay));

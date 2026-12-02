@@ -172,10 +172,15 @@ lesson retried the next day it is up to 27. Whether to retry tomorrow or
 later is the planner's choice (note 42 Q3), so the planner counts it: a
 task's minutes today are its standard minutes plus the extra members its
 scored items need now. A retry tomorrow then costs what its group costs,
-and the planner's own objective decides whether it is worth it. Built: `game.ts`
-`todaysModel` (the day's plan and "study more" use it), `problems.ts`
-`groupSize`. Its limit: the planner's rollouts keep today's minutes on
-later days, overstating a group that will have faded by then.
+and the planner's own objective decides whether it is worth it. Each rollout day is priced the same way:
+on day d a task costs the group its problems' recall needs at d, from the
+memories as they stand (recall only falls with time, so a group shrinks
+as its problems fade); the course's regime and the rollout's leaf stay at
+standard minutes. Built: `game.ts` `withGroups` (`Model.dayModel`, used by
+the day's plan, "study more" and the research forecast), `planner.ts`
+`planDay` and `continuation`, `problems.ts` `groupSize`. What the rollout
+does not track: problems it would pose on its own later days, which would
+add to their memories.
 
 ## 4. Result of the build
 

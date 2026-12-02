@@ -136,25 +136,40 @@ export function assumedBudget(g: GameState, today: string): number {
  *  tasks need (note 129 §3); absent where the content is not at hand (the tests' stub). */
 export type StoredOf = (item: string) => number | undefined;
 
-/** The model with today's minutes (note 129 §3): a task whose scored problems the player may still recall is
- *  posed as a group of stored problems, each extra member a scored item's time, so a review costs
- *  (n − 1) more items and a lesson (n − 1) more for each of its LESSON_AGREEING_SCORED scored items. The
- *  planner's own objective then decides whether a retry tomorrow is worth its group. The rollout keeps these
- *  minutes for later days as well, which overstates a group that will have faded by then. */
-export function todaysModel(g: GameState, nodes: Node[], model: Model, t: number, storedOf?: StoredOf): Model {
+/** The model with each day's minutes (note 129 §3): a task whose scored problems the player may still recall
+ *  is posed as a group of stored problems, each extra member a scored item's time, so a review costs (n − 1)
+ *  more items and a lesson (n − 1) more for each of its LESSON_AGREEING_SCORED scored items, n the group the
+ *  problems' recall needs on that day (groupSize at the day's start, the memories as they stand now; later
+ *  meetings in a rollout are not tracked). Today's plan prices today's groups; each later rollout day prices
+ *  that day's, so a retry left to fade costs less (planner.ts continuation). The standard model is unchanged. */
+export function withGroups(g: GameState, nodes: Node[], model: Model, storedOf?: StoredOf): Model {
   if (!storedOf) return model;
-  const extra = (item: string | undefined) => (item ? groupSize(storedOf(item), g.problems[item], t) - 1 : 0);
-  const lessonMin = nodes.map((n, i) => model.lessonMin[i] + extra(n.gateItems[0]) * LESSON_AGREEING_SCORED * model.reviewMin[i]);
-  const reviewMin = nodes.map((n, i) => model.reviewMin[i] * (1 + extra(n.reviewItems[0])));
-  if (lessonMin.every((m, i) => m === model.lessonMin[i]) && reviewMin.every((m, i) => m === model.reviewMin[i])) return model;
-  return Object.assign(Object.create(Object.getPrototypeOf(model)) as Model, model, { lessonMin, reviewMin });
+  const std = model.standard ?? model;
+  const items = nodes.map((n) => [n.gateItems[0], n.reviewItems[0]] as const);
+  const sized = items.map(([gi, ri]) => [gi && storedOf(gi), ri && storedOf(ri)] as const);
+  if (!items.some(([gi, ri]) => (gi && g.problems[gi]) || (ri && g.problems[ri]))) return model;
+  const days = new Map<number, Model>();
+  const view = (lessonMin: number[], reviewMin: number[]): Model =>
+    Object.assign(Object.create(Object.getPrototypeOf(std)) as Model, std, { lessonMin, reviewMin, standard: std, dayModel });
+  const dayModel = (t: number): Model => {
+    const d = Math.floor(t);
+    if (!days.has(d)) {
+      // t is the planner's town day (townState); the problems' memories are kept in game days
+      const extra = (k: number, j: 0 | 1) => { const it = items[k][j]; return it ? groupSize(sized[k][j] || undefined, g.problems[it], d + g.founded) - 1 : 0; };
+      const lessonMin = nodes.map((_, i) => std.lessonMin[i] + extra(i, 0) * LESSON_AGREEING_SCORED * std.reviewMin[i]);
+      const reviewMin = nodes.map((_, i) => std.reviewMin[i] * (1 + extra(i, 1)));
+      days.set(d, view(lessonMin, reviewMin));
+    }
+    return days.get(d)!;
+  };
+  return view(std.lessonMin, std.reviewMin);
 }
 
 export function advance(g: GameState, nodes: Node[], model: Model, storedOf?: StoredOf): GameState {
   const t = nowDays(g);
   g = { ...g, purse: ripen(g.purse, g.tick, t), tick: t, coins: accrue(g.coins, g.mem, nodes, nowLattice(g)) };
   const key = dayKey(nowMs(g));
-  if (g.day?.key !== key) g = startDay(g, nodes, todaysModel(g, nodes, model, latticeDay(nowMs(g)), storedOf), key);
+  if (g.day?.key !== key) g = startDay(g, nodes, withGroups(g, nodes, model, storedOf), key);
   return g;
 }
 
@@ -204,14 +219,16 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
   const budget = assumedBudget(g, key);
   const st = townState(model, g, t);
   const plan = planDay(model, st, budget, daySeed(st.t));
-  const remediate = remediation(g, nodes, model, st, budget, plan.actions, daySeed(st.t));
+  // today's tasks at today's minutes (their scored groups, note 129 §3)
+  const today = model.dayModel?.(st.t) ?? model;
+  const remediate = remediation(g, nodes, today, st, budget, plan.actions, daySeed(st.t));
   const held = new Set(Object.keys(remediate));
   const lessons = plan.actions.filter((a) => a.kind === "lesson" && !held.has(nodes[a.node].id));
-  const lessonMinutes = lessons.reduce((a, x) => a + model.lessonMin[x.node], 0);
+  const lessonMinutes = lessons.reduce((a, x) => a + today.lessonMin[x.node], 0);
   const idx = new Map(nodes.map((n, i) => [n.id, i]));
   const planned = plan.actions.filter((a) => a.kind === "review").map((a) => a.node);
   const extra = [...new Set(Object.values(remediate).flat())].map((id) => idx.get(id)!).filter((i) => !planned.includes(i));
-  const sized = sizeReviews(model, st, nodes, [...planned, ...extra], lessonMinutes, budget);
+  const sized = sizeReviews(today, st, nodes, [...planned, ...extra], lessonMinutes, budget);
   const day: DayPlan = {
     key, start: t, budget, candidate: plan.candidate, rounds: 1,
     reviews: sized.kept, reviewTrees: sized.trees,
@@ -270,7 +287,7 @@ export function remediation(g: GameState, nodes: Node[], model: Model, st: SimSt
 export function studyMore(g: GameState, nodes: Node[], base: Model, storedOf?: StoredOf): GameState {
   if (!g.day) return g;
   const t = latticeDay(nowMs(g));
-  const model = todaysModel(g, nodes, base, t, storedOf);
+  const model = withGroups(g, nodes, base, storedOf);
   const st = townState(model, g, t);
   // one more standard day, and never less than the longest single task, so any lesson or research fits a round
   const extra = Math.max(TUNING.standardDayMin, ...nodes.map((n) => Math.max(n.lessonMin, n.reviewMin)));
@@ -278,8 +295,9 @@ export function studyMore(g: GameState, nodes: Node[], base: Model, storedOf?: S
   // A unit already practised today is not practised again today (as in the simulator).
   const planned = plan.actions.filter((a) => a.kind === "review" && !g.day!.reviews.includes(nodes[a.node].id)).map((a) => a.node);
   const slots = plan.actions.filter((a) => a.kind === "lesson").length;
-  const lessonMinutes = plan.actions.filter((a) => a.kind === "lesson").reduce((a, x) => a + model.lessonMin[x.node], 0);
-  const sized = sizeReviews(model, st, nodes, planned, lessonMinutes, extra);
+  const today = model.dayModel?.(st.t) ?? model;
+  const lessonMinutes = plan.actions.filter((a) => a.kind === "lesson").reduce((a, x) => a + today.lessonMin[x.node], 0);
+  const sized = sizeReviews(today, st, nodes, planned, lessonMinutes, extra);
   const reviews = sized.kept;
   const lessons = [...g.day.lessons, ...plan.actions.filter((a) => a.kind === "lesson").map((a) => nodes[a.node].id)];
   return { ...g, day: { ...g.day, reviews: [...g.day.reviews, ...reviews], reviewTrees: { ...g.day.reviewTrees, ...sized.trees }, lessonSlots: g.day.lessonSlots + slots, lessons, rounds: g.day.rounds + 1 } };
@@ -497,7 +515,7 @@ export function completeToday(g: GameState, nodes: Node[]): GameState {
  * changes and the forecast is recomputed from it. It yields before each
  * replayed day, so a screen can run it in slices without freezing.
  */
-export function* researchForecast(g: GameState, nodes: Node[], model: Model): Generator<undefined, Map<string, number>> {
+export function* researchForecast(g: GameState, nodes: Node[], model: Model, storedOf?: StoredOf): Generator<undefined, Map<string, number>> {
   const out = new Map<string, number>();
   if (!g.day) return out;
   let h = completeToday(g, nodes);
@@ -505,7 +523,7 @@ export function* researchForecast(g: GameState, nodes: Node[], model: Model): Ge
     yield;
     // the same time of day tomorrow: the hour sets how much inspiration has come in to pay for lessons
     const now = nowMs(h);
-    h = advance({ ...h, offsetMs: h.offsetMs + nextDayStartMs(now) + (now - dayStartMs(now)) - now }, nodes, model);
+    h = advance({ ...h, offsetMs: h.offsetMs + nextDayStartMs(now) + (now - dayStartMs(now)) - now }, nodes, model, storedOf);
     for (const id of h.day?.reviews ?? []) if (!out.has(id)) out.set(id, d);
     if (nodes.every((n) => h.sites[n.id] !== "built" || out.has(n.id))) return out;
     h = completeToday(h, nodes);
@@ -516,8 +534,8 @@ export function* researchForecast(g: GameState, nodes: Node[], model: Model): Ge
 }
 
 /** researchForecast run to the end at once (a replayed day takes one planner run). */
-export function researchDays(g: GameState, nodes: Node[], model: Model): Map<string, number> {
-  const it = researchForecast(g, nodes, model);
+export function researchDays(g: GameState, nodes: Node[], model: Model, storedOf?: StoredOf): Map<string, number> {
+  const it = researchForecast(g, nodes, model, storedOf);
   for (;;) {
     const r = it.next();
     if (r.done) return r.value;

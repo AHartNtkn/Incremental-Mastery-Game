@@ -58,7 +58,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     })));
   }, [pkg, town]); // eslint-disable-line react-hooks/exhaustive-deps
   const model = useMemo(() => new Model(nodes), [nodes]);
-  // each item's stored problems, for the scored groups a day's tasks need (note 129 §3; game.ts todaysModel)
+  // each item's stored problems, for the scored groups a day's tasks need (note 129 §3; game.ts withGroups)
   const storedOf = useMemo(() => (id: string) => { const it = resolveItem(pkg, id)?.item; return it?.group ? it.stored : undefined; }, [pkg]);
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
   const dev = useMemo(() => new URLSearchParams(location.search).has("dev"), []);
@@ -107,7 +107,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const [nextResearch, setNextResearch] = useState<Map<string, number>>(new Map());
   const [forecastDone, setForecastDone] = useState(false);
   useEffect(() => {
-    const it = researchForecast(g, nodes, model);
+    const it = researchForecast(g, nodes, model, storedOf);
     let h = 0;
     setForecastDone(false);
     const step = () => {

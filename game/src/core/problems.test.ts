@@ -55,20 +55,24 @@ describe("groupSize (note 129 §3)", () => {
   });
 });
 
-describe("todaysModel (note 129 §3)", () => {
-  it("prices a review whose scored problems the player may recall as a group of stored problems", async () => {
+describe("withGroups (note 129 §3)", () => {
+  it("prices each day's review by the group its problems' recall needs that day", async () => {
     const { normalize } = await import("../content/schema");
     const { STUB } = await import("../content/stub-package");
     const { Model } = await import("./planner");
-    const { newGame, todaysModel } = await import("./game");
+    const { newGame, withGroups } = await import("./game");
     const nodes = normalize(STUB), model = new Model(nodes);
     const n = nodes[0], item = n.reviewItems[0];
     const met: Record<number, UnitMem> = {};
     for (let k = 0; k < 6; k++) met[k] = expose(undefined, "again", 0);
-    const g = { ...newGame("stub", nodes), problems: { [item]: met } };
-    expect(todaysModel(g, nodes, model, 1)).toBe(model);
-    const today = todaysModel(g, nodes, model, 1, (id) => (id === item ? 5 : undefined));
-    expect(today.reviewMin[0]).toBe(model.reviewMin[0] * groupSize(5, met, 1));
-    expect(today.reviewMin[1]).toBe(model.reviewMin[1]);
+    const g = { ...newGame("stub", nodes), founded: 0, problems: { [item]: met } };
+    expect(withGroups(g, nodes, model)).toBe(model);
+    const m = withGroups(g, nodes, model, (id) => (id === item ? 5 : undefined));
+    expect(m.reviewMin).toEqual(model.reviewMin);
+    const d1 = m.dayModel!(1), d300 = m.dayModel!(300);
+    expect(d1.reviewMin[0]).toBe(model.reviewMin[0] * groupSize(5, met, 1));
+    expect(d1.reviewMin[0]).toBeGreaterThan(d300.reviewMin[0]);
+    expect(d1.reviewMin[1]).toBe(model.reviewMin[1]);
+    expect(d1.standard).toBe(model);
   });
 });
