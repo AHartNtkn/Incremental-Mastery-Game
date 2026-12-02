@@ -7,6 +7,7 @@
 // highly unlikely that they remember that problem"; 14:28: "We're literally modeling forgetting curves").
 import { recall, type UnitMem } from "./memory";
 import { MAX_GUESS } from "../../../interfaces/src/engine/presentation";
+import { memberRate, type Draw } from "../../../interfaces/src/engine/skillfree";
 
 export function pickSeed(stored: number | undefined, met: Readonly<Record<number, UnitMem>>, t: number, random: () => number = Math.random): number {
   const all = Array.from({ length: (stored ?? 0) + 1 }, (_, k) => k);
@@ -14,31 +15,50 @@ export function pickSeed(stored: number | undefined, met: Readonly<Record<number
   if (fresh.length) return fresh[Math.floor(random() * fresh.length)];
   let best = 0, low = Infinity;
   for (const s of all) {
-    const r = recall(met[s].s, t - met[s].last);
+    const r = recall(met[s].s, Math.max(0, t - met[s].last));
     if (r < low) { low = r; best = s; }
   }
   return best;
 }
 
-/** The seeds of one scored posing (theory/129 §3): the least-recalled problem, and while the product of the
- *  recalls of those taken exceeds `bound`, the next least-recalled. An unmet problem (recall 0) ends it, so
- *  while one is left a single problem is posed. A pass needs every one, and recalling one problem does not
- *  recall another, so a player passes them all from memory with the product of their recalls. */
-export function scoredSeeds(stored: number | undefined, met: Readonly<Record<number, UnitMem>>, t: number, bound: number, random: () => number = Math.random): number[] {
-  const left: Record<number, UnitMem> = { ...met }, out: number[] = [];
+/** The seeds of one posing of an item drawn from its stored problems (theory/136). Each member's answer class
+ *  is drawn uniformly from the classes with a problem not yet in the posing, and the member is that class's
+ *  least-recalled problem (an unmet one first, at random among them). A player without the skill passes a
+ *  member by recalling it (r, the game's memory model, note 129 §3) or else with at most the skill-free rate
+ *  of one member (engine/skillfree.ts memberRate: an answer chosen without the skill, or random play), so
+ *  members are added until the product of r + (1 − r)·rate is at most `bound`. */
+export function scoredSeeds(draw: Draw, met: Readonly<Record<number, UnitMem>>, t: number, bound: number, random: () => number = Math.random): number[] {
+  const out: number[] = [];
   let product = 1;
-  for (let k = 0; k <= (stored ?? 0); k++) {
-    const s = pickSeed(stored, left, t, random);
-    if (out.includes(s)) break;
+  const r = (s: number) => (met[s] ? recall(met[s].s, Math.max(0, t - met[s].last)) : 0);
+  while (product > bound) {
+    const avail = [...new Set(draw.classes.filter((_, s) => !out.includes(s)))].sort((a, b) => a - b);
+    if (!avail.length) break;
+    const c = avail[Math.floor(random() * avail.length)];
+    const left = draw.classes.map((x, s) => s).filter((s) => draw.classes[s] === c && !out.includes(s));
+    const low = Math.min(...left.map(r));
+    const tied = left.filter((s) => r(s) === low);
+    const s = tied[Math.floor(random() * tied.length)];
+    const rate = memberRate(draw, avail);
     out.push(s);
-    product *= left[s] ? recall(left[s].s, t - left[s].last) : 0;
-    if (product <= bound) break;
-    left[s] = { s: Number.MAX_VALUE, last: t };
+    product *= low + (1 - low) * rate;
   }
   return out;
 }
 
-/** How many stored problems a scored posing of an item needs now (scoredSeeds at MAX_GUESS): 1 while an unmet
- *  problem is left or for an item with no stored problems. */
-export const groupSize = (stored: number | undefined, met: Readonly<Record<number, UnitMem>> | undefined, t: number): number =>
-  stored ? scoredSeeds(stored, met ?? {}, t, MAX_GUESS, () => 0).length : 1;
+/** How many stored problems a scored posing of an item needs now, for the day's minutes (game.ts withGroups):
+ *  scoredSeeds' rule with its members taken least-recalled first, whatever their class, as the draw takes
+ *  them when its classes fall on the least-recalled problems. */
+export function groupSize(draw: Draw | undefined, met: Readonly<Record<number, UnitMem>> | undefined, t: number): number {
+  if (!draw) return 1;
+  const r = (s: number) => (met?.[s] ? recall(met[s].s, Math.max(0, t - met[s].last)) : 0);
+  const order = draw.classes.map((_, s) => s).sort((a, b) => r(a) - r(b) || a - b);
+  let product = 1, n = 0;
+  for (const s of order) {
+    if (product <= MAX_GUESS) break;
+    const avail = [...new Set(draw.classes.filter((_, k) => !order.slice(0, n).includes(k)))];
+    product *= r(s) + (1 - r(s)) * memberRate(draw, avail);
+    n++;
+  }
+  return n;
+}

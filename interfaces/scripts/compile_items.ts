@@ -31,8 +31,9 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { LESSON_WRONG_ANSWERS } from "../../game/src/core/constants.generated";
-import { chartOf, compileItem, groupAt, placeIn, together, writtenInOf, type CState, type TemplateKit } from "../src/engine/compile";
+import { chartOf, compileItem, placeIn, together, writtenInOf, type CState, type TemplateKit } from "../src/engine/compile";
 import { contextCounts, MAX_GUESS } from "../src/engine/presentation";
+import { freshSize, type Draw } from "../src/engine/skillfree";
 import { scriptOf } from "../src/engine/annotate";
 import type { Catalog } from "../src/engine/session";
 import type { Item } from "../src/engine/types";
@@ -152,6 +153,7 @@ const constant: string[] = (() => {
   if (existsSync(instDir)) for (const n of readdirSync(instDir)) if (n.endsWith(".json")) for (const x of (JSON.parse(readFileSync(join(instDir, n), "utf8")) as InstanceFile).seeds) add(x.traces);
   return [...seen].filter(([, v]) => v.size === 1).map(([k]) => k).sort();
 })();
+const constantSet = new Set(constant);
 // each instance is a problem of its own: the family's id and the seed
 const seedId = (f: string, k: number) => `${f}@${k}`;
 const bank: BankProblem[] = readdirSync(join(PROC, "bank")).filter((n) => n.endsWith(".json")).sort()
@@ -252,43 +254,52 @@ for (const q of bank) {
   const place = places[q.id] ? (at: { trace: number; id: string }) => places[q.id][at.trace]?.[at.id] : undefined;
   const writtenIn = written[q.id] ? (at: { trace: number; id: string }) => written[q.id][at.trace]?.includes(at.id) ?? false : undefined;
   try { c = compileItem(q, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place, writtenIn, ...portOpts(q) }); } catch (e) { refusals.push((e as Error).message); continue; }
-  // an item a random guess, or a copy of its worked example, solves too often (G14, G4; theory/131) is posed
-  // as n of its family's problems side by side, n the fewest that bring both rates to MAX_GUESS
-  // (engine/compile.ts together). The members are the
-  // family's distinct problems, the bank problem first; where the family has fewer distinct problems than
-  // n (a decision whose whole input is a sign or a flag), they repeat in turn: each is still a response a
-  // guess must get right, as a row of drills is. A family with one distinct problem is not grouped (one
-  // problem posed n times is not a drill). A chart family's members each get a chart of their own
-  // (chartOf), and a number a member writes in goes on its own chart's given rows.
+  // an item a player without the skill passes too often is posed as n of its family's problems side by side
+  // (engine/compile.ts together; theory/136). The skill-free player mixes, per member, random play (G14),
+  // an answer chosen without the skill (copying the worked example, the commonest answer, any fixed answer)
+  // and recall of a problem met before; the game draws each member's answer class uniformly from those it can
+  // still pose (game/src/core/problems.ts scoredSeeds), so a fresh group of n is passed skill-free with at
+  // most freshWorst(draw, n), and n is the fewest that brings it to MAX_GUESS (engine/skillfree.ts). The
+  // members compiled here are the worked example's group: the bank problem, then one problem of each next
+  // class in turn. Where no group of the family's distinct problems meets the bound (a class too small, or
+  // one answer right on every class), random play alone sizes it and G4 reports the rest.
   let members: BankProblem[] | undefined;
+  let draw: Draw | undefined;
+  let memberSeeds: number[] | undefined;
   {
     const g = guessOf(c.catalog, c.item);
     const inst = instancesOf(q.family);
-    // the item poses every stored problem of its family but its own (index_source.ts othersOf)
+    // the item poses every stored problem of its family but its own (index_source.ts othersOf), at seeds 1..
     const others = inst?.seeds.filter((x) => JSON.stringify(x.givens) !== JSON.stringify(q.givens)) ?? [];
     if (others.length) {
       const asProblem = (x: (typeof others)[number]) => ({ id: seedId(q.family, x.seed), family: q.family, givens: x.givens, traces: x.traces }) as BankProblem;
-      const distinctOf = (ps: BankProblem[]) => { const seen = new Set<string>(); return ps.filter((p) => { const k = JSON.stringify(p.givens); return seen.has(k) ? false : (seen.add(k), true); }); };
-      const distinct = distinctOf([q, ...others.map(asProblem)]);
-      // copying the worked example is a guess too (theory/131): the share of the posed problems on which
-      // the worked example's answers, copied, are right. The group posed at seed 0 is the worked example;
-      // at a stored seed k it is the distinct instances from k on (src/grade4/index.ts groupOf), and a copy
-      // is right there when every member's answers (its stored solution's results) are the example's.
-      const answers = (p: BankProblem) => JSON.stringify(p.traces[0]?.steps.map((st) => st.result));
-      const rows = others.map((_, k) => distinctOf([...others.slice(k), ...others.slice(0, k)].map(asProblem)));
-      const copyRate = (n: number) => {
-        const example = Array.from({ length: n }, (_, i) => distinct[i % distinct.length]), ex = example.map(answers).join("|");
-        return rows.filter((d) => groupAt(example, d, n).map(answers).join("|") === ex).length / rows.length;
-      };
-      // n the fewest that bring both the random guess (g^n) and the copy rate to MAX_GUESS; where no group
-      // of at most the family's distinct problems brings the copy rate there (a finite set of problems,
-      // theory/131 §2), the random guess alone sizes it and G4 reports the copy
-      let n = g > MAX_GUESS ? Math.ceil(Math.log(MAX_GUESS) / Math.log(g)) : 1;
-      const byCopy = Array.from({ length: Math.max(0, distinct.length - n + 1) }, (_, i) => n + i).find((m) => copyRate(m) <= MAX_GUESS);
-      if (byCopy !== undefined) n = byCopy;
+      const pool = [q, ...others.map(asProblem)];
+      // a problem's answers: each stored solution's results on the steps that are not constant (theory/135)
+      const vec = (t: BankProblem["traces"][number]) => JSON.stringify(t.steps.filter((st) => !constantSet.has(st.rule)).map((st) => st.result));
+      const vectors: string[] = [], classKeys: string[] = [];
+      const id = (xs: string[], k: string) => { const i = xs.indexOf(k); return i >= 0 ? i : xs.push(k) - 1; };
+      const classes = pool.map((p) => id(classKeys, vec(p.traces[0])));
+      const accepts: number[][] = classKeys.map(() => []);
+      pool.forEach((p, k) => { for (const t of p.traces) { const a = id(vectors, vec(t)); if (!accepts[classes[k]].includes(a)) accepts[classes[k]].push(a); } });
+      // an answer sheet is no skill-free strategy where every step is constant (the answer is the unit,
+      // theory/135) or a construction is copied (copying the construction is doing it, G4)
+      const steps = pool.flatMap((p) => p.traces.flatMap((t) => t.steps));
+      const sheet = !steps.some((st) => base.includes(st.rule)) && steps.some((st) => !constantSet.has(st.rule));
+      draw = { classes, accepts: accepts.map((a) => a.sort((x, y) => x - y)), g1: g, sheet };
+      const distinct = new Set(pool.map((p) => JSON.stringify(p.givens))).size;
+      let n = freshSize(draw, MAX_GUESS) ?? (g > MAX_GUESS ? Math.ceil(Math.log(MAX_GUESS) / Math.log(g)) : 1);
       const chart = chartFamilies.has(q.family);
-      if (n >= 2 && distinct.length >= 2) {
-        members = Array.from({ length: n }, (_, i) => distinct[i % distinct.length]);
+      if (n >= 2 && distinct >= 2) {
+        // the worked example's group: the bank problem, then the first unused problem of each next class
+        const order: number[] = [0], ks = [...new Set(classes)];
+        for (let i = 1; order.length < Math.min(n, pool.length); i++) {
+          const c = ks[(ks.indexOf(classes[0]) + i) % ks.length];
+          const k = classes.findIndex((x, j) => x === c && !order.includes(j));
+          if (k >= 0) order.push(k);
+        }
+        n = order.length;
+        memberSeeds = order;
+        members = order.map((k) => pool[k]);
         const T = together(members, kit);
         const ids = members.map((p) => p.id), fam = tr.families![q.family]!;
         const trG = chart ? { ...tr, families: { ...tr.families, [q.family]: { ...fam, chart: chartOf(fam.chart!, n) } } } : tr;
@@ -308,7 +319,10 @@ for (const q of bank) {
   items[q.id] = {
     problem: q,
     // the problems posed side by side (the first is q), where the item is posed as several (G14)
-    ...(members ? { together: members } : {}),
+    ...(members ? { together: members, together_seeds: memberSeeds } : {}),
+    // how the game draws the family's stored problems for a scored posing, and what a player without the
+    // skill passes on them (engine/skillfree.ts; theory/136)
+    ...(draw ? { draw } : {}),
     family: q.family,
     layout_id: tr.families![q.family]!.layout_id!, // compileItem refuses a family without one
     // a chart family's chart, rows and tray, and where its traces' steps sit (theory/79 §2)

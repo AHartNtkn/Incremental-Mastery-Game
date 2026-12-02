@@ -1,59 +1,182 @@
 # 136. What a player without the skill passes on a scored group
 
-**Status:** research (Claude, 2026-12-02); in progress. Found by playing a
-lesson in the browser (decision-step anchors posed as groups). Governs: the
-skill-free pass rate of a scored posing (G4, G14, group size in
-interfaces/scripts/compile_items.ts, `scoredSeeds` and the per-problem
-memory in game/src/core/problems.ts and game/src/ui/Card.tsx). Update this
-line and the index row when it becomes a rule (CLAUDE.md, "How to settle an
-open question" step 4).
+**Status:** resolution (Claude, 2026-12-02), built. Found by playing a
+lesson in the browser. Governs: the skill-free pass rate of a posing
+(`interfaces/src/engine/skillfree.ts`), group size
+(interfaces/scripts/compile_items.ts), G4's skill-free and copy tests
+(interfaces/src/engine/gates.ts), the game's draws (`scoredSeeds`,
+`groupSize` in game/src/core/problems.ts) and the recording of every
+problem a posing shows (game/src/ui/Card.tsx). Open: §5.
 
 **The question.** Note 42's verdict is certified for a scored vote that a
 player without the skill passes with probability g ≤ CHANNEL_ERROR = 0.10.
-Three bounds hold pieces of g, each on one skill-free strategy used alone:
-random play ≤ MAX_GUESS (G14, P §7.18 rule 9), copying the worked example's
-answers ≤ MAX_GUESS (note 131), and recalling a problem shown before ≤
-MAX_GUESS (note 129 §3). A group (`together`) is passed only when every
-member is, so a player can use a different strategy on each member. What is
-the pass rate of the best skill-free strategy on a group, and what must the
-build and the game's draws hold so it stays within g?
+Three bounds held pieces of it, each on one skill-free strategy used
+alone: random play ≤ MAX_GUESS (G14, P §7.18 rule 9), copying the worked
+example's answers ≤ MAX_GUESS (note 131), and recalling a problem shown
+before ≤ MAX_GUESS (note 129 §3). A group (`together`) is passed only when
+every member is, so a player can use a different strategy on each member.
+Which player does g bound, what is the best skill-free strategy's pass rate
+on a group, and what must the build and the game hold so it stays within
+the bound?
 
 ## 1. What was seen
 
 In a carry-or-not lesson (5 problems per group), the second scored group
-held 4 of the first scored group's 5 problems. Two causes:
+held 4 of the first scored group's 5 problems: a grouped item posed at seed
+k posed the run of stored problems from k (`groupAt`), and `Card.tsx`
+recorded only k as met, so the next least-recalled seed's run overlapped.
+Separately, copying the worked example on some members and guessing the
+rest passed more than MAX_GUESS on 39 of the 86 grouped items; on
+`anchor-pv.decide_no_term`, copying members 1, 3, 4, 5 and guessing member
+2 passed 0.28 of the posings. Copying alone passed none, which was all G4
+checked.
 
-- **Members are not remembered.** A grouped item posed at seed k poses the
-  run of stored problems from k (`groupAt`). `Card.tsx` records only k as
-  met, so the other members are fresh as far as the next draw knows, and
-  the next least-recalled seed's run overlaps. Note 129 §3 models each
-  problem shown as a memory of its own; recording the posing, not its
-  problems, departs from it.
-- **Strategies mix per member.** A player who recalls 4 members and
-  guesses the fifth (a two-way decision) passes with probability 1/2.
+## 2. The player g bounds
 
-The second holds without any repeat. Copying the example on some members
-and guessing the rest, over the stored posings of the 86 grouped items
-(members guessed at 1/max(2, distinct answers)), passes more than
-MAX_GUESS on 39 of them; on `anchor-pv.decide_no_term` (5 members) copying
-members 1, 3, 4, 5 and guessing member 2 passes 0.28 of the posings,
-because `groupAt` makes a group differ from the example's in one member,
-usually the last ones. Copying alone passes none, which is all G4 checks.
+Note 42 Q2 certifies the verdict by bounding, on every history, the error
+of the designated vote *given the class*: an absent unit passes with
+probability g, an encoded one fails with probability s ("The proof only
+needs the designated vote's error bound on each history given the class";
+"Even for varying conditional error rates bounded by 0.10 ..."). The class
+is the state of the unit, not a behaviour: the certificate holds only if
+g bounds the pass rate of *every* player whose unit is absent, whatever
+they do. A player reaches the scored items after the worked example and
+the practice item in the same interface (Q2 step 1), so every such player
+knows the interface. Uniform random play (G14) is one thing an absent
+player can do; it is a lower bound on g, not g.
 
-## 2. Open
+So g bounds the best skill-free strategy of an interface-literate player:
+on each member of a posing, any of
 
-- The per-member guess rate an informed player faces: G14 counts uniform
-  random moves, under which choosing the operand is part of the guess
-  (`anchor-fac.decide_stop` counts 8 responses per member); a player who
-  knows the interface but not the skill picks the member's own given and
-  guesses only the decision (1/2). Which adversary note 42's g bounds
-  decides the per-member rate.
-- The bound on a mixed strategy: each member is passed by recall, by copy
-  or by a guess, the player knowing which members they recall but not
-  which the copy gets right. Candidate: the pass rate of the best
-  answer-blind sheet, max over S of the mean over posings of
-  Π_{i∈S}[copy right on i]·Π_{i∉S} g_i, with recalled members passing,
-  held to g.
-- The draw: members recorded as met one by one, and a scored posing built
-  from the least-recalled problems (note 129 §3) rather than a run from one
-  seed, with the group's members chosen so the bound above holds.
+- recall of that problem's answer from an earlier showing (the game's
+  memory model applied to each problem, note 129 §3), the player knowing
+  which members they recall;
+- an *answer sheet*: an answer chosen without the skill, for instance the
+  worked example's (copying), the commonest answer, or any fixed one;
+- random play (G14's rate g₁ for one problem);
+
+mixed freely across members. This needs no ruling: it is what note 42's
+certificate states.
+
+## 3. The bound
+
+**The draw.** Let a family's stored problems (seed 0 the bank problem,
+seeds 1… its pool) each have an *answer class*: its first stored
+solution's results on the steps that are not constant (note 135; a
+constant step's result is the unit). A problem *accepts* the answers of
+each of its stored solutions. A posing draws each member in turn: its class
+uniformly among the classes that still have a problem not in the posing,
+then that class's least-recalled problem (an unmet one first, at random
+among ties).
+
+**One member.** A player who does not recall a problem knows nothing of its
+class beyond the draw (in the model, an unrecalled problem's answer is
+not remembered). So a sheet's answer is right on member i with probability
+at most
+
+  mᵢ = max over answers a of |{c posable : some problem of c accepts a}| / |posable classes|,
+
+and random play passes it with g₁; the member's skill-free rate is
+max(mᵢ, g₁). An answer sheet is not a skill-free strategy where every step
+is constant (note 135) or the item is a construction (copying a
+construction is doing it, G4); there the rate is g₁.
+
+**The group.** Class draws are independent while no class runs out, and
+recall of one problem does not recall another (note 129 §3). A player who
+recalls the members in R and answers the rest by sheet or random play
+passes with Π_{i∉R} max(mᵢ, g₁), so the best mix passes with
+
+  P(pass) ≤ Πᵢ ( rᵢ + (1 − rᵢ)·max(mᵢ, g₁) ),
+
+rᵢ the member's recall now. A member whose class has run out is drawn from
+fewer classes, which mᵢ already counts. The game adds members until the
+product is at most MAX_GUESS (`scoredSeeds`).
+
+**Which bound.** The certificate needs g ≤ CHANNEL_ERROR = 0.10. The posing
+is held to MAX_GUESS = 0.05, as each single strategy was before (G14, note
+131, note 129 §3), so no existing bound is loosened; the other 0.05 of g
+stays for skill-free strategies the model above does not list (§5).
+
+**The fresh group.** A posing of n problems no player has met passes with
+at most `freshWorst(draw, n)`: the product of the members' rates along the
+worst sequence of classes (exact by search where the sequences are few,
+otherwise the product over j of the worst rate after any j problems are
+used, which is never below it). The item's own group, the worked example's
+(`together`), takes n = the fewest with freshWorst ≤ MAX_GUESS
+(`freshSize`): the bank problem, then one problem of each next class in
+turn. A two-answer decision with both classes well stocked takes 5, as
+before. Where no n works, random play alone sizes it, and G4 reports it.
+
+## 4. Built
+
+- `interfaces/src/engine/skillfree.ts`: `memberRate`, `freshWorst`,
+  `freshSize`, the one implementation the build, G4 and the game use.
+- `compile_items.ts` writes each pooled item's `draw` (classes, accepts,
+  g₁, sheet) and its group's seeds (`together_seeds`); `groupAt`, which
+  changed one member of a group a copy would pass, is removed, and so are
+  repeated members: a problem shown twice in one group is answered the
+  same way twice, so it adds nothing against a player who mixes.
+- `index_source.ts`: a stored problem is posed alone at its seed; a drawn
+  posing compiles exactly the problems drawn (`Item.group`); `Item.one(0)`
+  is the bank problem alone, for G4's copy replay.
+- G4: the fresh group's skill-free rate at most MAX_GUESS; and the copy
+  replay on moves, under the game's draw: the worked example's moves,
+  replayed on each stored problem alone, pass a share of the classes, and
+  that share to the n at most MAX_GUESS. Items with no pool keep the
+  replay over seeds.
+- The game: every posing of a pooled item (practice, scored items,
+  reviews) is drawn by `scoredSeeds`; the worked example is the item's own
+  group. Each member is recorded as met by its own seed, and drawing is
+  free of side effects (a posing excludes the card's earlier ones; the
+  first practice problem is drawn only when practice starts, so "Skip to
+  the ones that count" records none). `groupSize` (the day's minutes)
+  prices members past the item's own group as that share of an item.
+- Two defects found on the way, fixed: a judged attempt on a drawn group
+  was judged by the item's seed-0 judge (it threw on a wrong answer); and
+  a finished lesson's state replaced the problems the card had just
+  recorded (`App.tsx` now applies it to the state as it stands). Recall
+  of a problem met moments ago is clamped at elapsed 0.
+
+**Result.** 115 items are posed as groups (102 before): sizes 2 (66), 3
+(22), 4 (2), 5 (25). Gates against the run before: G4 545 pass, 29 fail
+(574, 0); G14 564, 10 (574, 0); every other gate unchanged. In the
+browser, a carry-or-not lesson posed a 5-problem worked example, practice
+groups and scored groups with no problem repeated while its class had an
+unmet one, and recorded every member shown (20 problems after one
+lesson).
+
+The 29 G4 failures are two-answer decisions where an answer class holds
+too few stored problems: 12 families store two problems (one per answer),
+9 store three, and 8 have a class too small for the group beside a larger
+one (`pv.decide_no_term` 9 and 1, `test.relation` 4 and 3). A posing
+can hold each problem once, so once the small class is used up the rest of
+the group is certain for a player who knows the answers' make-up: no group
+of these problems holds that player under MAX_GUESS. They passed G4 before
+only because groups repeated members or swapped one; the mixing player
+passed them at 1/2 then too. The 10 G14 failures are among them: their
+groups were five copies of two problems, which uniform random play counts
+as five guesses and the mixing player as one.
+
+## 5. Open
+
+- **Small classes.** Where the domain holds more problems of the small
+  class than the pool stores, the pool is short of them and they are
+  authored (note 39 S6; Anthony 12-02 19:52). Where the domain itself is
+  that small (a decision with two possible inputs), no posing of its
+  problems meets the bound, and whether such a step is posed alone at all
+  is a research question, as the constant step was (note 135).
+- **A better draw for small classes.** Drawing the whole class vector
+  uniformly among those the class sizes allow is optimal for the sheet
+  (1 over their number: classes of 4 and 3 give 25 vectors at n = 5,
+  0.04), where the sequential draw cannot meet the bound; but recall of one
+  member then tells about another's class, and the product bound no longer
+  holds. A bound for that draw with recall is not worked out.
+- **Strategies the model does not list.** For a composite skill, a player
+  holding every component could try likely orders of them; that is not an
+  answer sheet, and only G14 bounds it. The 0.05 left of g is held for it.
+- **What the group size shows.** When a class runs out, the size of the
+  group depends on the classes drawn, and a player who knew the pool's
+  make-up could read something from it. The model's player does not know
+  an unrecalled problem's class, so it does not count this.
+- **Par for a larger group.** A drawn group larger than the item's own is
+  graded against the item's par (`pace.ts`), so its time reads slower.

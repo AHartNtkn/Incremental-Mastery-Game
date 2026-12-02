@@ -2,7 +2,8 @@
 // exactly the orders the traces allow, its modes and templates are the record's, and compilation
 // refuses inputs that cannot give a conforming item.
 import { describe, expect, it } from "vitest";
-import { compileItem, componentOf, groupAt, linearExtensions, mergeCatalogs, posedFamily, type TemplateKit } from "./compile";
+import { compileItem, componentOf, linearExtensions, mergeCatalogs, posedFamily, type TemplateKit } from "./compile";
+import { freshSize, freshWorst, memberRate } from "./skillfree";
 import { flattenings, g10Conformance, matchRoute } from "./conformance";
 import { enumerateRoutes } from "./enumerate";
 import { g11Presentation } from "./gates";
@@ -545,19 +546,24 @@ describe("a component read `…#k` (procedure/check.py)", () => {
   });
 });
 
-describe("groupAt (theory/131 §2, theory/135)", () => {
-  const p = (id: string, r: unknown) => ({ id, traces: [{ steps: [{ result: r }] }] });
-  const a = p("a", 1), b = p("b", 0), c = p("c", 1), d = p("d", 1), e = p("e", 1);
-  const answers = (g: { traces: { steps: { result: unknown }[] }[] }[]) => g.map((x) => x.traces[0].steps[0].result).join();
-  it("never poses a group a copy of the example group passes", () => {
-    const example = [a, b, c];
-    // the run from d repeats the example's answers (1, 0, 1); a member past the seed's own changes
-    const g = groupAt(example, [d, b, c, e], 3);
-    expect(g[0]).toBe(d);
-    expect(answers(g)).not.toBe(answers(example));
+describe("skill-free pass of a group (theory/136)", () => {
+  // two answer classes, ten problems each: a sheet is right on half of the members
+  const even = { classes: Array.from({ length: 20 }, (_, k) => k % 2), accepts: [[0], [1]], g1: 0.1, sheet: true };
+  it("a fresh member passes with the commonest share of the classes posable, at least random play", () => {
+    expect(memberRate(even, [0, 1])).toBe(0.5);
+    expect(memberRate(even, [0])).toBe(1);
+    expect(memberRate({ ...even, sheet: false }, [0, 1])).toBe(0.1);
   });
-  it("trades two members' places when every problem is already in the group", () => {
-    const g = groupAt([a, b, c], [d, b, c], 3);
-    expect(answers(g)).not.toBe(answers([a, b, c]));
+  it("sizes a group by the product: five halves meet 0.05", () => {
+    expect(freshWorst(even, 4)).toBe(1 / 16);
+    expect(freshSize(even, 0.05)).toBe(5);
+  });
+  it("a class smaller than the group leaves the members after it certain", () => {
+    const skew = { ...even, classes: [0, 0, 1, ...Array.from({ length: 17 }, () => 0)] };
+    expect(freshWorst(skew, 2)).toBe(0.5);
+    expect(freshSize(skew, 0.05)).toBeUndefined();
+  });
+  it("an answer right on two classes counts both", () => {
+    expect(memberRate({ classes: [0, 1, 2], accepts: [[0], [0, 1], [2]], g1: 0, sheet: true }, [0, 1, 2])).toBeCloseTo(2 / 3);
   });
 });
