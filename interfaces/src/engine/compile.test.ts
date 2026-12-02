@@ -167,6 +167,17 @@ describe("compiled items (note 56 §4)", () => {
     expect(g10Conformance(c.item, enumerateRoutes(c.catalog, c.item), { q3: p3 }).pass).toBe(true);
   });
 
+  it("lets the route search make a repeated step where the move names its inputs (ports)", () => {
+    // the repeat has the first's binding and response, so only its occurrence tells the two moves apart
+    const p3: BankProblem = { ...problem, id: "q3p", traces: [{ method: "m", steps: [
+      { id: "s1", rule: "add.ones", inputs: ["given:a#1", "given:b#1"], result: 12, reason: "add the ones" },
+      { id: "s2", rule: "add.ones", inputs: ["given:a#1", "given:b#1"], result: 12, reason: "again, for the check" },
+      { id: "s3", rule: "add.whole", inputs: ["step:s1", "step:s2"], result: 24, reason: "both" },
+    ] }] };
+    const c = compileItem(p3, trF3, kit, optsF3);
+    expect(g10Conformance(c.item, enumerateRoutes(c.catalog, c.item), { q3p: p3 }).pass).toBe(true);
+  });
+
   it("counts a field's declared language exactly (m, a) without listing it", () => {
     const field: TemplateKit = { ...kit, responses: (_t, step) => ({ listed: [step.result, JSON.stringify("x")], size: 1000 }) };
     const one: BankProblem = { ...problem, id: "q4", traces: [{ method: "m", steps: [problem.traces[1].steps[0]] }] };
@@ -313,14 +324,23 @@ describe("compiled items (note 56 §4)", () => {
     expect(one.spec("add.decide_carry").offers(b.item.givens(0))).toEqual([]);
   });
 
-  it("asks the kit for each trace occurrence of a step and refuses answers that disagree", () => {
+  it("asks the kit for each trace occurrence of a step and keeps each occurrence's responses", () => {
     const seen: string[] = [];
     const k2: TemplateKit = { ...kit, responses: (t, st, g, at) => { seen.push(`${at.problem}/${at.trace}/${at.id}`); return kit.responses(t, st, g, at); } };
     compileItem(problem, tr, k2, opts);
     // add.ones on the same digits is one commit in both traces: asked at s1 and at t2
     expect(seen.filter((x) => /\/0\/s1$|\/1\/t2$/.test(x)).sort()).toEqual(["q1/0/s1", "q1/1/t2"]);
+    // a drag's responses are what the route put on the display first, so they may differ by occurrence:
+    // at a state, the offers are those of the first occurrence on a method still alive
     const split: TemplateKit = { ...kit, responses: (t, st, g, at) => (at.trace === 1 && st.rule === "add.ones" ? [st.result, JSON.stringify(99)] : kit.responses(t, st, g, at)) };
-    expect(() => compileItem(problem, tr, split, opts)).toThrow(/different responses/);
+    const c = compileItem(problem, tr, split, opts);
+    const s0 = c.item.givens(0), only1 = { ...s0, alive: [s0.alive[1]] };
+    const listed = (s: typeof s0) => c.catalog.spec("add.ones").offers(s).map((m) => String(m.args[1])).sort();
+    expect(listed(only1)).toEqual([JSON.stringify(12), JSON.stringify(99)].sort());
+    expect(listed(s0)).not.toContain(JSON.stringify(99));
+    // every occurrence still gives the step's result by exactly one response
+    const none: TemplateKit = { ...kit, responses: (t, st, g, at) => (at.trace === 1 && st.rule === "add.ones" ? [JSON.stringify(98), JSON.stringify(99)] : kit.responses(t, st, g, at)) };
+    expect(() => compileItem(problem, tr, none, opts)).toThrow(/cannot give/);
   });
 
   it("keeps a commit's size per occurrence: the listed responses agree, the size is the alive route's", () => {
@@ -469,10 +489,12 @@ describe("compiled items (note 56 §4)", () => {
       const d = compileItem(problem, trF3, kit, { ...optsF3, reading: free });
       expect(d.catalog.spec("add.ones").counts!(d.item.givens(0), { kind: "add.ones", args: [ones, "12"] }).m).toBe(16 * 21);
       expect(() => compileItem(problem, trF3, kit, { ...optsF3, sortOf: twoSorts })).toThrow(/two sorts/);
-      // a count past the largest double is refused, never carried as Infinity into m (tool review 8, R8-1):
-      // 400 number ports beside the pair take at least 4^400 ordered groups
+      // a count past the largest double is held at it, a lower bound, never carried as Infinity into m
+      // (tool review 8, R8-1): 400 number ports beside the pair take at least 4^400 ordered groups
       const huge = { ...PORTS, "add.ones": { sigs: [[one("number"), one("number")], Array.from({ length: 400 }, () => one("number"))], extras: null } };
-      expect(() => compileItem(problem, trF3, kit, { ...optsF3, ports: huge, reading: free })).toThrow(/more than a double holds/);
+      const h = compileItem(problem, trF3, kit, { ...optsF3, ports: huge, reading: free });
+      expect(Number.isFinite(h.catalog.spec("add.ones").counts!(h.item.givens(0), { kind: "add.ones", args: [ones, "12"] }).m)).toBe(true);
+      expect(h.sites).toBe(Number.MAX_VALUE);   // the full display's count passes the largest double
     });
   });
 

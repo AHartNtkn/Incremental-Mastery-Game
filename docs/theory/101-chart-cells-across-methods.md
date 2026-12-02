@@ -151,8 +151,10 @@ products there take indexes as follows:
   traces in stored order.
 
 A later occurrence of a commit takes its cell. A (column, row)'s count is the maximum over the
-family's Θ of the indexes used there. A shared commit whose traces give it different rows is still
-refused (0 on the bank).
+family's stored problems of the indexes used there. A shared commit whose traces give it different
+rows sits in the working row: a product is in the answer row only when `pv.compose` reads it at every
+occurrence (note 79 §2.2), and one of its occurrences is not read. (This was a refusal while no
+problem had such a commit; grade 4's chosen pools of 2026-12-02 have them, in `equiv_test`.)
 
 ## 5. Where it lands
 

@@ -1752,5 +1752,7 @@ template per step type). In `interfaces/src/engine/`: G14 guess rate
 trace's steps; §7.16 rule 5, §7.15 item 12), G11
 (mode and template per move, prompt length), G12 carrier binding (rule
 7a, rule 13 parts 1–2), G13 display timing (rule 7c) and G16 stored
-problems (rule 12: every stored problem has a success). G15 (gate
+problems (rule 12: every stored problem has a success, shown by its own
+worked solution made through the moves the route search tries, so no
+search limit applies). G15 (gate
 columns) is withdrawn with rule 4.

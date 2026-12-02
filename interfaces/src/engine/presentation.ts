@@ -24,7 +24,7 @@
 //                           Item.stored) has a success found by the bounded route search.
 
 import { flattenings, matchRoute } from "./conformance";
-import { enumerateRoutes, type Enumeration } from "./enumerate";
+import { enumerateRoutes, scriptSuccess, type Enumeration } from "./enumerate";
 import { scriptOf } from "./annotate";
 import type { GateResult } from "./gates";
 import type { Catalog } from "./session";
@@ -223,16 +223,18 @@ export function g14GuessRate<S>(cat: Catalog<S>, item: Item<S>, maxGuess = MAX_G
 /** G16: every problem the item's pool stores (P §7.3 step 1) has a success, found by the bounded route
  * search (§7.15 item 12). A search that stops before finding one is reported. Seed 0, the item itself,
  * is G10's. */
-export function g16Support<S>(cat: Catalog<S>, item: Item<S>, opts: { stateLimit?: number } = {}): GateResult {
+export function g16Support<S>(cat: Catalog<S>, item: Item<S>): GateResult {
   const G = "G16 stored problems";
   const f: string[] = [];
   if (!item.at || !item.stored) return ok(G, [], item.id, { stored: 0 });
   for (let s = 1; s <= item.stored; s++) {
-    let at: Item<S>, e: Enumeration;
-    try { at = item.at(s); e = enumerateRoutes(cat, at, { stateLimit: opts.stateLimit ?? 20_000 }); } catch (x) { f.push(`seed ${s}: ${(x as Error).message}`); continue; }
+    let at: Item<S>, why: string | undefined;
+    // the witness is the problem's own worked solution, made through the route search's moves (exact: a
+    // bounded search could only fail to find it)
+    try { at = item.at(s); why = scriptSuccess(cat, at); } catch (x) { f.push(`seed ${s}: ${(x as Error).message}`); continue; }
     // a stored problem that does not compile is posed as the item itself, which repeats the worked example
     if (at.id === item.id) { f.push(`seed ${s}: does not compile, so the item poses its own problem in its place`); continue; }
-    if (!e.routes.length) f.push(`seed ${s} (${at.id}): no success ${e.exhausted ? "" : `within ${e.states} states`}`.trim());
+    if (why) f.push(`seed ${s} (${at.id}): no success: ${why}`);
   }
   return ok(G, f, item.id, { stored: item.stored });
 }
@@ -243,7 +245,7 @@ export function presentationGates<S>(cat: Catalog<S>, items: Item<S>[], enums: M
   for (const it of items) {
     const e = enums.get(it.id);
     if (!e) { out.push(ok("G12–G16 presentation", ["no route enumeration for this item"], it.id)); continue; }
-    out.push(g12Carriers(cat, it, e, bank, tr), g13DisplayTiming(cat, it, e), g14GuessRate(cat, it, MAX_GUESS, e), g16Support(cat, it, opts));
+    out.push(g12Carriers(cat, it, e, bank, tr), g13DisplayTiming(cat, it, e), g14GuessRate(cat, it, MAX_GUESS, e), g16Support(cat, it));
   }
   return out;
 }

@@ -2078,13 +2078,13 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 
 **Governs:** every check in the repository: procedure/, interfaces/, game/, tests
 
-## 2026-12-01. A group count past the largest double is refused (review 8)
+## 2026-12-02. A count past the largest double is held at it (review 8)
 
-**Who:** Claude (item-compiler builder), from tool review 8
+**Who:** Claude, replacing the 2026-12-01 refusal from tool review 8.
 
-**What.** The item compiler refuses an item when a ports type's count of legal groups on the full display, that count times the type's largest response set (m), or the item's site total is not a finite double. groupsAt also refuses a non-finite count at any state. The display only grows, so the full display's count bounds every state's.
+**What.** Where a ports type's count of legal groups, its m (that count times the type's responses) or the item's commit sites pass the largest double, the item compiler holds the value at `Number.MAX_VALUE` (`compile.ts` `big`) instead of refusing the item.
 
-**Why.** Tool review 8's finding R8-1, measured by the review thread: countFree returns Infinity past about 1.8e308, for example one `*` point port on 145 points, and nothing refused it. Infinity then flowed into m (note 69 §4 rule 4), into the lesson cap's sites, and into presentation's 1 - a/m, which silently became 1. Note 56 §1 says a construction refuses what it cannot build rather than write a bad value. The largest Book I count today is 9.6e293, so nothing currently stored is refused.
+**Why.** Tool review 8's finding R8-1: countFree returns Infinity past about 1.8e308, and Infinity silently turned presentation's 1 − a/m into 1. Refusing the item kept Infinity out, but it also refused valid stored problems, such as four `estimate_total` problems and MCAS-2024-40, whose displays only have very many legal groups. The count is at least the largest double, so holding it there gives a lower bound on m. Then a/m is an upper bound on the guess rate and 1 − a/m a lower bound on the evidence, the conservative direction for every gate, and no Infinity reaches them.
 
 **Governs:** interfaces stage; item compiler
 
@@ -2529,3 +2529,13 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 **Supersedes.** P §7.18 rule 12's pool of one draw per declared θ plus seeded draws; note 132; the 2026-12-02 decision text "Family ranges from the published grade 4 limits" in commit 76d0a448 (never recorded as a decision).
 
+
+## 2026-12-02. Stored problems are shown solvable by their own worked solutions
+
+**Who.** Claude (grade 4 thread), on the coordinator's 18:50 brief (fix the interfaces rather than drop the problems they could not pose; resolve the search-limit failures).
+
+**What.** Gate G16 shows each stored problem has a success by a witness: its own worked solution, every move one the route search tries at its state (`offered` in `interfaces/src/engine/enumerate.ts`, `scriptSuccess`), judged sound, ending in a passing state. It no longer runs a route search bounded at 20,000 states on each of the ~15,000 stored problems. Two interface defects the old search exposed are fixed in `interfaces/src/engine/compile.ts`: a stored step repeated in one method on the same inputs (re-reading a number for a second comparison) now has its occurrence in its move key, so the route search makes the repeat instead of taking it for the first; and the most commits one act can consume is bounded by its rule's ports (an unbounded run by the commits before it), not by the largest step of the item's worked solution, which an act binding more carriers exceeded. The end state also changes in two ways, which closed the three remaining G10 failures and the G14 one: a method's answers are the steps nothing else *in that method* reads (a step one method ends on and another reads further no longer leaves the first with no answer, which passed any state), and a stored step counts for a method only once the decisions that method makes it follow (`after`) are held, so a step two methods share, made under the other method's decision, does not answer for it.
+
+**Why.** The claim G16 certifies is existence of a success; the worked solution is one, so the witness is exact where a bounded search can only fail to find it. The search's 20,000 states were a cap, not a derived number, and "no success within 20001 states" said nothing about the problem (a closest-decimal problem needed 71,631). The key and bound defects made the search miss routes the session accepts.
+
+**Supersedes.** G16's bounded route search per stored problem.

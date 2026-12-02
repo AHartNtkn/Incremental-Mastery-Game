@@ -243,29 +243,37 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   const productOf = new Map<string, Map<string, string | undefined>>();
   const rightOf = new Map<string, string>();
   const languages = new Map<string, Language>();
-  // a template's number of distinct responses can depend on the route: a drag's responses are what is
-  // on the display before the commit, and routes put different things there first (note 69 §4 counts
-  // each context). So the listed responses must agree at every occurrence of a commit, and its size is
-  // kept per occurrence; at a state, the size is the one of the first occurrence on a method still alive
+  // a template's responses can depend on the route: a drag's responses are what is on the display before
+  // the commit, and routes put different things there first (note 69 §4 counts each context). So both the
+  // listed responses and the size are kept per occurrence of a commit; at a state they are the first
+  // occurrence's on a method still alive. Every occurrence must give the step's result by one response.
   const sizes = new Map<string, { method: string; size: number }[]>();
+  const listedOf = new Map<string, { method: string; listed: string[] }[]>();
   for (const s of steps.values()) {
     const t = tr.types[s.rule];
     if (!t) throw new Error(`${problem.id}: step type ${s.rule} has no gesture and template in the translation record (§7.18 rule 7d)`);
     const asLang = (got: string[] | Language): Language => (Array.isArray(got) ? { listed: got, size: new Set(got).size } : got);
-    const [lang, ...others] = occurs.get(s.sig)!.map((at) => asLang(kit.responses(t.template, s, problem.givens, at)));
-    const same = (x: Language) => [...new Set(x.listed)].sort().join("\n") === [...new Set(lang.listed)].sort().join("\n");
-    if (!others.every(same)) throw new Error(`${problem.id}: ${s.rule} step ${s.sig} is one commit in several traces, but the kit lists different responses there`);
-    sizes.set(s.sig, occurs.get(s.sig)!.map((at, i) => ({ method: methods[at.trace].method, size: (i ? others[i - 1] : lang).size })));
-    const rs = [...new Set(lang.listed)];
-    const at = occurs.get(s.sig)![0];
-    const prod = (r: string) => (kit.product ? kit.product(t.template, s, r, at) : r);
-    productOf.set(s.sig, new Map(rs.map((r) => [r, prod(r)])));
-    const rights = rs.filter((r) => productOf.get(s.sig)!.get(r) === s.result);
-    if (rights.length !== 1) throw new Error(`${problem.id}: template ${t.template} ${rights.length ? `gives ${s.rule}'s result ${s.result} by ${rights.length} responses` : `cannot give ${s.rule}'s result ${s.result}`}`);
-    rightOf.set(s.sig, rights[0]);
-    const least = Math.min(...sizes.get(s.sig)!.map((x) => x.size));
-    if (least < rs.length) throw new Error(`${problem.id}: template ${t.template} at ${s.rule} declares ${least} responses but lists ${rs.length}`);
-    if (least < 2 || rs.length < 2) throw new Error(`${problem.id}: template ${t.template} offers only the right response at ${s.rule}: e = 0 (§7.18 rule 8)`);
+    const ats = occurs.get(s.sig)!;
+    const langs = ats.map((at) => asLang(kit.responses(t.template, s, problem.givens, at)));
+    const lang = langs[0];
+    sizes.set(s.sig, ats.map((at, i) => ({ method: methods[at.trace].method, size: langs[i].size })));
+    listedOf.set(s.sig, ats.map((at, i) => ({ method: methods[at.trace].method, listed: [...new Set(langs[i].listed)] })));
+    // each response's product, read at the first occurrence that lists it
+    const prodMap = new Map<string, string | undefined>();
+    ats.forEach((at, i) => { for (const r of new Set(langs[i].listed)) if (!prodMap.has(r)) prodMap.set(r, kit.product ? kit.product(t.template, s, r, at) : r); });
+    productOf.set(s.sig, prodMap);
+    const rs = [...prodMap.keys()];
+    let right: string | undefined;
+    ats.forEach((_, i) => {
+      const li = listedOf.get(s.sig)![i].listed, n = langs[i].size;
+      const rights = li.filter((r) => prodMap.get(r) === s.result);
+      if (rights.length !== 1) throw new Error(`${problem.id}: template ${t.template} ${rights.length ? `gives ${s.rule}'s result ${s.result} by ${rights.length} responses` : `cannot give ${s.rule}'s result ${s.result}`}`);
+      if (right !== undefined && rights[0] !== right) throw new Error(`${problem.id}: ${s.rule} step ${s.sig} is one commit, but its traces give its result by different responses`);
+      right = rights[0];
+      if (n < li.length) throw new Error(`${problem.id}: template ${t.template} at ${s.rule} declares ${n} responses but lists ${li.length}`);
+      if (n < 2 || li.length < 2) throw new Error(`${problem.id}: template ${t.template} offers only the right response at ${s.rule}: e = 0 (§7.18 rule 8)`);
+    });
+    rightOf.set(s.sig, right!);
     responses.set(s.sig, rs);
     languages.set(s.sig, { ...lang, listed: rs });
   }
@@ -307,14 +315,25 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     // that gives each shared commit one cell and conflicting commits different cells, otherwise the
     // least colouring of the conflict graph (lexicographically least, first occurrence, traces in order)
     const crOf = new Map<string, string>(), ranks = new Map<string, Set<number>>(), order: string[] = [];
+    // a commit's row (theory/79 §2.2, theory/101 §4): its key's row where every trace holding it gives it
+    // the same one; where traces give it different rows it is not read off at every occurrence, so it
+    // sits in the working row (a key is "answer" only when pv.compose reads it at every occurrence)
+    const rowsOfSig = new Map<string, Set<string>>();
+    methods.forEach((m, t) => m.steps.forEach((st, k) => {
+      const p = opts.place!({ problem: problem.id, trace: t, id: problem.traces[t].steps[k].id });
+      const row = p && fam.rows![`${p[0]}|${p[1]}|${p[2]}`];
+      if (row) rowsOfSig.set(st.sig, (rowsOfSig.get(st.sig) ?? new Set()).add(row));
+    }));
+    const rowOfSig = (sig: string, row: string) => (rowsOfSig.get(sig)!.size > 1 ? "working" : row);
     methods.forEach((m, t) => {
       const used = new Map<string, number>();
       let given = 0;
       m.steps.forEach((st, k) => {
         const p = opts.place!({ problem: problem.id, trace: t, id: problem.traces[t].steps[k].id });
         if (p) {
-          const [col, prod, ord] = p, row = fam.rows![`${col}|${prod}|${ord}`];
-          if (!row) throw new Error(`${problem.id}: ${prod} #${ord} in column ${col} has no row in the record (theory/79 §2.2)`);
+          const [col, prod, ord] = p, keyRow = fam.rows![`${col}|${prod}|${ord}`];
+          if (!keyRow) throw new Error(`${problem.id}: ${prod} #${ord} in column ${col} has no row in the record (theory/79 §2.2)`);
+          const row = rowOfSig(st.sig, keyRow);
           // a group's member has a chart of its own (together, chartOf)
           const mem = memberOf(problem.traces[t].steps[k].id);
           const cr = `${col}|${row}|${mem ?? ""}`, n = used.get(cr) ?? 0;
@@ -425,10 +444,11 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   }
   // a typed value the kit did not list is still a response of the field's language, and wrong
   const sizeAt = (s: CState, sig: string) => { const xs = sizes.get(sig)!; return (xs.find((x) => s.alive.includes(x.method)) ?? xs[0]).size; };
-  const inLanguage = (s: CState, sig: string, v: string) => responses.get(sig)!.includes(v) || (sizeAt(s, sig) > responses.get(sig)!.length && (languages.get(sig)!.member?.(v) ?? true));
+  const listedAt = (s: CState, sig: string) => { const xs = listedOf.get(sig)!; return (xs.find((x) => s.alive.includes(x.method)) ?? xs[0]).listed; };
+  const inLanguage = (s: CState, sig: string, v: string) => listedAt(s, sig).includes(v) || (sizeAt(s, sig) > listedAt(s, sig).length && (languages.get(sig)!.member?.(v) ?? true));
   // the listed wrong response that stands for the unlisted ones in the guess-rate count (rule 11)
   const weightOf = (s: CState, sig: string, v: string) => {
-    const rs = responses.get(sig)!, rest = sizeAt(s, sig) - rs.length;
+    const rs = listedAt(s, sig), rest = sizeAt(s, sig) - rs.length;
     return rest > 0 && v === rs.find((r) => r !== rightOf.get(sig)) ? 1 + rest : 1;
   };
 
@@ -470,6 +490,15 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // sorts has no ordered reading (note 104 §1), so its acts stay at the stored steps.
   const freeOne = new Set(opts.rules && opts.reading ? rules.filter((r) => !byPorts.has(r) && opts.ports?.[r] && !mixedSigs(opts.ports[r]).length) : []);
   const inOrder = (rule: string) => !byPorts.has(rule) || ordered(rule);
+  // the most commits one commit can consume (the route search's pruning bound, checked there): a stored
+  // step's inputs, or an act's binding off the stored steps, which its ports bound (an unbounded run or
+  // extras bound it only by the commits before it, fewer than the move cap)
+  const capOf = (rule: string) => {
+    if (!byPorts.has(rule) && !freeOne.has(rule)) return maxDeps;
+    const p = opts.ports![rule];
+    const ports = p.extras !== null ? Infinity : Math.max(...p.sigs.map((toks) => toks.reduce((a, t) => a + (t[3] ?? Infinity), 0)));
+    return Math.max(maxDeps, Math.min(ports, Math.max(...methods.map((m) => m.steps.length)) - 1));
+  };
   const bindOf = (st: CompiledStep) => (byPorts.has(st.rule) ? bindingKey(st.inputs, ordered(st.rule)) : st.key!);
   // a carrier's value, canonical: a given, a component a step reads, a product or its part, a wrong product
   const valueOf = (s: CState, id: string): string | undefined => {
@@ -534,13 +563,12 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // the legal groups on the display (rule 4): counted by sort where each carrier is in one sort (as
   // grade 4's tools/bindings.py counts them), else by bindings.countFree
   const sortedAt = (s: CState) => display(s).map((c) => { const v = valueOf(s, c.id); return v === undefined ? [] : sortOf(v) ?? []; });
-  // a count past the largest double is no count: the item is refused at compile (below) rather than
-  // carry Infinity into m, the lesson cap and 1 - a/m (tool review 8, R8-1; note 56 §1)
-  const groupsAt = (s: CState, rule: string): number => {
-    const n = countGroups(s, rule);
-    if (!Number.isFinite(n)) throw new Error(`${problem.id}: ${rule}'s legal groups on the display number more than a double holds, so m is not computed (theory/69 §4 rule 4)`);
-    return n;
-  };
+  // a count past the largest double is held at the largest double, a lower bound on it: m is then a
+  // lower bound, so a/m bounds the guess rate from above and 1 - a/m the evidence from below, the
+  // direction every gate needs, and no Infinity reaches them (tool review 8, R8-1; decision 2026-12-02
+  // "A count past the largest double is held at it")
+  const big = (n: number) => (Number.isFinite(n) ? n : Number.MAX_VALUE);
+  const groupsAt = (s: CState, rule: string): number => big(countGroups(s, rule));
   const countGroups = (s: CState, rule: string): number => {
     const sorted = sortedAt(s);
     const p = opts.ports![rule];
@@ -574,7 +602,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     unit: rule,
     step: "commit",
     effects: ["product"],
-    maxDeps,
+    maxDeps: capOf(rule),
     mode: tr.types[rule].mode,
     template: tr.types[rule].template,
     // the acts the route search and the gates list: each enabled step's binding with every response its
@@ -582,7 +610,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     // to list (theory/69 §5: the gates run on this restricted space until the search has an evaluator)
     offers: (s) => {
       const out = new Map<string, Move>();
-      for (const st of enabled(s)) if (st.rule === rule) for (const r of responses.get(st.sig)!) out.set(`${bindOf(st)}\n${r}`, { kind: rule, args: [bindOf(st), r] });
+      for (const st of enabled(s)) if (st.rule === rule) for (const r of listedAt(s, st.sig)) out.set(`${bindOf(st)}\n${r}`, { kind: rule, args: [bindOf(st), r] });
       return [...out.values()];
     },
     accepts: (s, m) => {
@@ -602,7 +630,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
       const size = st ? sizeAt(s, st.sig) : ruleSize.get(rule)!;
       const groups = groupsAt(s, rule);
       const a = new Set(enabled(s).filter((x) => x.rule === rule).map((x) => `${bindOf(x)}\n${rightOf.get(x.sig)}`)).size;
-      return { m: Math.max(groups, 1) * size, a };
+      return { m: big(Math.max(groups, 1) * size), a };
     },
     weight: (s, m) => { const st = isPorts(rule, m) ? enabledOn(s, rule, String(m.args[0])) : steps.get(S(m)); return st ? weightOf(s, st.sig, String(m.args[1])) : 1; },
     apply: (s, m) => {
@@ -626,8 +654,10 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
       return after.acts.length > b.acts.length ? [`act:${after.acts.length - 1}`] : [];
     },
     // the rule is part of the key: two rules can act on one binding with one response (test.even and
-    // test.ends_0_or_5 on one digit, both false), and they are two moves
-    key: (_s, m) => `${rule}:${m.args[0]}<-${m.args[1]}`,
+    // test.ends_0_or_5 on one digit, both false), and they are two moves. A stored step repeated in one
+    // method (its sig's @k) is a second commit (§7.16 rule 4), so its occurrence is part of the key too:
+    // without it the route search took the repeat for the first commit and never made it
+    key: (s, m) => `${rule}:${m.args[0]}<-${m.args[1]}${/@\d+$/.exec(stepOfMove(s, rule, m)?.sig ?? "")?.[0] ?? ""}`,
     describe: (_s, m) => `${kit.typeName?.(rule) ?? rule}: ${m.args[1]}`,
     // the product the response sets, as the trace stores it (G10)
     result: (b, _a, m) => {
@@ -762,8 +792,13 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // acts off the answer's derivation are not judged. On a failed state, `faulty` names the units of the wrong
   // acts the standing answer attempts were made from, and `missing` the units every stored method uses that
   // no stored step or right act shows (the forced units, note 25 "K(q)", over the stored methods).
-  const consumed = new Set(methods.flatMap((m) => m.steps.flatMap((x) => [...x.deps, ...x.after])));
-  const sinksOf = methods.map((m) => m.steps.filter((x) => !consumed.has(x.sig)));
+  // a method's answers are the steps nothing else in that method reads: a step another method reads further
+  // (one method's last test, which another joins with a second) is still this method's answer
+  const sinksOf = methods.map((m) => { const consumed = new Set(m.steps.flatMap((x) => [...x.deps, ...x.after])); return m.steps.filter((x) => !consumed.has(x.sig)); });
+  // a stored step is that method's step only after the decisions the method makes it follow (`after`): a step
+  // two methods share, made under the other method's decision, does not answer for this one (the round-down
+  // candidate a halfway check computes first is not the next-digit method's answer without its decision)
+  const orderOf = methods.map((m) => m.steps.filter((x) => x.after.length));
   const sinkRules = new Set(sinksOf.flat().map((x) => x.rule));
   const forced = rules.filter((r) => methods.every((m) => m.steps.some((x) => x.rule === r)));
   // an act's inputs are carriers that stood before it, so the recursion ends at the givens
@@ -783,7 +818,9 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   };
   const endState = (s: CState): { ok: boolean; error?: string; faulty: string[]; missing: string[] } => {
     const free = s.acts.map((x, k) => ({ x, k, v: actProduct(x) })).filter((y) => y.x.ok && y.v !== undefined && validCarrier(s, `act:${y.k}`));
-    for (const sinks of sinksOf) {
+    for (const [mi, sinks] of sinksOf.entries()) {
+      const decided = (a: string) => a in s.done || free.some((f) => f.x.rule === steps.get(a)!.rule && f.v === steps.get(a)!.result);
+      if (!orderOf[mi].every((x) => !(x.sig in s.done) || x.after.every(decided))) continue;
       const used = new Set<number>();
       const held = sinks.every((st) => {
         if (st.sig in s.done) return true;
@@ -902,11 +939,8 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // the display only grows, so the full display's count bounds every state's: where it and m (it times
   // the type's largest response set) are finite, every count the item makes is (R8-1)
   if (opts.sites === false) return { catalog, item, methods, values: [...values].sort(), sites: NaN };
-  for (const r of byPorts) if (!Number.isFinite(groupsAt(full, r) * ruleSize.get(r)!))
-    throw new Error(`${problem.id}: ${r}'s legal groups times its responses number more than a double holds, so m is not computed (theory/69 §4 rule 4)`);
-  const sites = [...steps.values()].filter((x) => !byPorts.has(x.rule)).length + [...byPorts].reduce((a, r) =>
-    a + Math.max(groupsAt(full, r), 1), 0); // a signature with no ports is no pick, but the type still has its site (R7-3)
-  if (!Number.isFinite(sites)) throw new Error(`${problem.id}: the commit sites number more than a double holds (theory/68 §5)`);
+  const sites = big([...steps.values()].filter((x) => !byPorts.has(x.rule)).length + [...byPorts].reduce((a, r) =>
+    a + Math.max(groupsAt(full, r), 1), 0)); // a signature with no ports is no pick, but the type still has its site (R7-3)
   return { catalog, item, methods, values: [...values].sort(), sites };
 }
 

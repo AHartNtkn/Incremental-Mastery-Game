@@ -35,27 +35,47 @@ export type Enumeration = {
 type Commit = { key: string; unit: string; events: string[]; desc: string; deps: number[]; result?: string | number; givens?: string[]; move: Move };
 type Node<S> = { state: S; keys: string[]; commits: Commit[]; owner: Map<string, number>; used: Set<number> };
 
+/** The moves the route search tries at a state: a base module's offers, every other module's oracle. */
+function offered<S>(catalog: Catalog<S>, specs: MoveSpec<S>[], s: S, onlyKeys?: Set<string>): [MoveSpec<S>, Move][] {
+  const out: [MoveSpec<S>, Move][] = [];
+  const seen = new Set<string>();
+  for (const sp of specs) {
+    const mod = catalog.modules.get(sp.unit)!;
+    const ms = mod.role === "base" ? sp.offers(s) : (mod.oracle?.(s) ?? []).filter((m) => m.kind === sp.kind);
+    for (const m of ms) {
+      const k = `${m.kind}|${m.args.join(",")}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      if (onlyKeys && !onlyKeys.has(sp.key(s, m))) continue;
+      out.push([sp, m]);
+    }
+  }
+  return out;
+}
+
+/** A success the route search can make, shown by a witness instead of a search: the item's own script,
+ *  each move one the search tries at its state (`offered`) and judged sound, ending in a passing state.
+ *  Undefined when it is one; otherwise what stops it. Exact, so no state limit applies. */
+export function scriptSuccess<S>(catalog: Catalog<S>, item: Item<S>, seed = 0): string | undefined {
+  const specs = catalog.visible(item.palette);
+  let s = item.givens(seed);
+  for (const [i, st] of item.script.entries()) {
+    const same = (m: Move) => m.kind === st.move.kind && JSON.stringify(m.args) === JSON.stringify(st.move.args);
+    const hit = offered(catalog, specs, s).find(([, m]) => same(m));
+    if (!hit) return `step ${i + 1} (${st.move.kind}) is not a move the route search tries there`;
+    const v = hit[0].verdict(s, st.move);
+    if (!v.ok) return `step ${i + 1} (${st.move.kind}) is judged wrong: ${v.error ?? ""}`.trim();
+    s = hit[0].apply(s, st.move).state;
+  }
+  return item.grade(s).ok ? undefined : "the worked solution does not end in a passing state";
+}
+
 export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { seed?: number; stateLimit?: number; budget?: number; onlyKeys?: Set<string> } = {}): Enumeration {
   const budget = Math.min(opts.budget ?? item.budget, item.budget);
   const limit = opts.stateLimit ?? 2_000_000;
   const specs = catalog.visible(item.palette);
   const maxDeps = Math.max(...specs.map((s) => s.maxDeps));
-  const candidates = (s: S): [MoveSpec<S>, Move][] => {
-    const out: [MoveSpec<S>, Move][] = [];
-    const seen = new Set<string>();
-    for (const sp of specs) {
-      const mod = catalog.modules.get(sp.unit)!;
-      const ms = mod.role === "base" ? sp.offers(s) : (mod.oracle?.(s) ?? []).filter((m) => m.kind === sp.kind);
-      for (const m of ms) {
-        const k = `${m.kind}|${m.args.join(",")}`;
-        if (seen.has(k)) continue;
-        seen.add(k);
-        if (opts.onlyKeys && !opts.onlyKeys.has(sp.key(s, m))) continue;
-        out.push([sp, m]);
-      }
-    }
-    return out;
-  };
+  const candidates = (s: S) => offered(catalog, specs, s, opts.onlyKeys);
 
   // the givens a commit acts on, read off the display (§7.18 rule 7a): the origins of its operands
   const givensOf = (s: S, sp: MoveSpec<S>, m: Move): string[] | undefined => {

@@ -296,14 +296,20 @@ class Tally:
 
     def cells(self, kind, rows, struct):
         """{(column, row): indexes} for one instance under Rule C″ (the fewest indexes such that conflicting
-        commits differ), and the commits whose worked solutions give them two rows (refused)."""
+        commits differ), and the commits whose worked solutions give them two rows (each sits in the working
+        row, since pv.compose does not read it at every occurrence; theory/101 §4)."""
         per = self._per(struct, kind)
+        # a commit its traces give different rows sits in the working row (interfaces compile.ts rowOfSig)
+        rows_of = {}
+        for t in per:
+            for i, k, _ in t:
+                rows_of.setdefault(i, set()).add(rows[k])
         cr_of, two, first = {}, set(), []
         for t in per:
             for i, k, _ in t:
-                cr = (k[0], rows[k])
-                if i in cr_of and cr_of[i] != cr:
+                if len(rows_of[i]) > 1:
                     two.add(i)
+                cr = (k[0], rows[k] if len(rows_of[i]) == 1 else "working")
                 if i not in cr_of:
                     cr_of[i] = cr
                     first.append(i)

@@ -112,10 +112,9 @@ const POSED: Record<string, Item<CState>> = {};
 const posed = (r: Rec, x: Inst) => () => {
   const id = x.problem.id;
   if (!POSED[id]) {
-    // only a sample of each family's instances is compiled at build: one that does not compile here is
-    // posed as the family's own bank item instead
-    try { const c = build(r, x.problem, x.places, x.written, x, groupOf(r, x)); CATALOGS[id] = c.catalog; POSED[id] = c.item; }
-    catch { const b = build(r, r.problem, r.places, r.written, undefined, r.together); CATALOGS[id] = b.catalog; POSED[id] = b.item; }
+    // only a sample of each family's instances is compiled at build; one that does not compile here is a
+    // defect, reported as it is (G16), never replaced by another problem
+    const c = build(r, x.problem, x.places, x.written, x, groupOf(r, x)); CATALOGS[id] = c.catalog; POSED[id] = c.item;
   }
   return POSED[id];
 };

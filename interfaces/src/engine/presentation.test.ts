@@ -38,8 +38,9 @@ const make = (sp: MoveSpec<T>, itemPatch: Partial<Item<T>> = {}) => {
     givens: () => ({ a: 3, b: 4 }), grade: (s) => ({ ok: s.sum === s.a + s.b }), goalLeaves: 1, script: [], problem: "p1",
     display, family: "sum", ...itemPatch,
   };
-  // the item's stored problems (G16): each a problem of its own, posed at its seed
-  const pool = (gs: { a: number; b: number }[]) => ({ at: (s: number): Item<T> => (s === 0 ? item : { ...item, id: `sum@${s}`, givens: () => gs[s - 1] }), stored: gs.length });
+  // the item's stored problems (G16): each a problem of its own with its worked solution, posed at its seed
+  const pool = (gs: { a: number; b: number }[]) => ({ at: (s: number): Item<T> => (s === 0 ? item : { ...item, id: `sum@${s}`, givens: () => gs[s - 1],
+    script: [{ move: { kind: "sum", args: [gs[s - 1].a + gs[s - 1].b] }, instructional: false }] }), stored: gs.length });
   return { cat, item, pool, e: enumerateRoutes(cat, item) };
 };
 
