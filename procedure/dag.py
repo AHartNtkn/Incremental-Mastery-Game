@@ -447,7 +447,7 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
                 or bool(coupled_fams & set(n["families"] or ())))
         fam_title = next((names["families"][F]["title"] for F in n["families"] if F in names.get("families", {})), None)
         step_name = names.get("types", {}).get(v)
-        node = {"id": v, "title": fam_title or (step_name[:1].upper() + step_name[1:] if step_name else v), "newUnit": (sorted(new[v])[0] if new[v] else None), "prereqs": reduced[v],
+        node = {"id": v, "title": fam_title or (step_name[:1].upper() + step_name[1:] if step_name else v), "newUnit": (sorted(new[v])[0] if new[v] else v), "composite": not new[v], "prereqs": reduced[v],
                 "components": sorted(K[v]), "gate": list(n["items"]), "status": "provisional" if prov else "certified"}
         if n["generated"]:
             node["generated_gate"] = {"forms": [{"rule": r[0][1], "kind": r[0][2], "arity": len(r[0][3])} for r in gen[v]]}

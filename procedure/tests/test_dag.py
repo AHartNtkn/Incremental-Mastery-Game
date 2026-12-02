@@ -60,7 +60,8 @@ class Build(unittest.TestCase):
         self.assertEqual(n["b"]["status"], "provisional")
         self.assertEqual(n["FAB"]["prereqs"], ["a", "b"])
         self.assertEqual(n["FABB"]["prereqs"], ["FAB"])           # transitive reduction (C5)
-        self.assertIsNone(n["FABB"]["newUnit"])                   # composition node (C7)
+        self.assertTrue(n["FABB"]["composite"])                   # composite skill (C7), its own unit
+        self.assertEqual(n["FABB"]["newUnit"], "FABB")
         self.assertEqual(n["FABB"]["components"], ["a", "b"])
         self.assertNotIn("c", n)                                  # a unit no route uses is not a node
 
@@ -75,8 +76,9 @@ class Build(unittest.TestCase):
         d = self.build({"q": item("F", *TWO), "p": item("G", AB)})
         F = {x["id"]: x for x in d["nodes"]}["F"]
         self.assertEqual(sorted(F["prereqs"]), ["a", "c", "d", "e"])
-        self.assertIsNone(F["newUnit"])
-        units = [x["newUnit"] for x in d["nodes"] if x["newUnit"]]
+        self.assertTrue(F["composite"])
+        self.assertEqual(F["newUnit"], "F")
+        units = [x["newUnit"] for x in d["nodes"]]
         self.assertEqual(len(units), len(set(units)))
 
     def test_alternative_realization(self):

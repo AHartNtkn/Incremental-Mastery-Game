@@ -700,7 +700,9 @@ class Checker:
         for dag in sorted(self.root.glob("**/dag.json")):
             d = json.loads(dag.read_text())
             for n in d.get("nodes", []):
-                for u in [n.get("newUnit", n.get("new_unit"))] + list(n.get("components", [])):
+                own = n.get("newUnit")
+                # a composite skill's own unit is its node id: it has its own memory, not an atom of P
+                for u in ([] if n.get("composite") and own == n.get("id") else [own]) + list(n.get("components", [])):
                     if u is not None and u not in atoms and not str(u).startswith("node:"):
                         self.fail(f"Units: {dag} node {n.get('id')} uses unit {u}, which is not an atom produced by P")
 

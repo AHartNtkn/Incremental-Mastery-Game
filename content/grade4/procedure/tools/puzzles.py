@@ -105,18 +105,18 @@ FAMILIES = [Share]
 
 def opening_of(units, dag, ref):
     """The return after the last node introducing one of the units is built (note 88 §4c)."""
-    intro = {n["newUnit"]: n["id"] for n in dag["nodes"] if n.get("newUnit")}
+    intro = {n["newUnit"]: n["id"] for n in dag["nodes"]}
     start = ref["starts"][0]
     at = dict(zip(start["order"], start["at"]))
     return 1 + max(at[intro[u]] for u in units)
 
 
 def gate_commits(units, dag, items):
-    """The most commits a gate item of a skill the puzzle uses takes: a composite node (no new unit of its
-    own) all of whose components the puzzle uses (M4)."""
+    """The most commits a gate item of a skill the puzzle uses takes: a composite skill all of whose
+    components the puzzle uses (M4)."""
     best = 0
     for n in dag["nodes"]:
-        if n.get("newUnit") or not set(n["components"]) <= units:
+        if not n.get("composite") or not set(n["components"]) <= units:
             continue
         for g in n["gate"]:
             if g in items:

@@ -30,9 +30,9 @@ export type DagNode = {
   /** One of the subject's topics; nodes of a topic share a quarter of the town. */
   topic?: string;
   role?: string;
-  /** The one unit this node's lesson introduces (null for a composition-only node). */
-  newUnit?: string | null;
-  new_unit?: string | null;
+  /** The skill's own memory unit: its step's unit, or for a composite skill its own id. */
+  newUnit: string;
+  composite?: boolean;
   /** Covering edges only. */
   prereqs: string[];
   /** K(node): every unit its gate exercises on every route, including the new one. */
@@ -140,7 +140,7 @@ export function normalize(pkg: ContentPackage): Node[] {
   const items = dag.items ?? {};
   const itemsOf = (node: string, kind: DagItem["kind"]) => Object.entries(items).filter(([, it]) => it.node === node && it.kind === kind).map(([id]) => id);
   const nodes = dag.nodes.map((n): Node => {
-    const unit = (n.newUnit ?? n.new_unit ?? n.id) as string;
+    const unit = n.newUnit;
     const gate = Array.isArray(n.gate) ? n.gate : itemsOf(n.id, "gate");
     const lesson = n.lesson ?? itemsOf(n.id, "lesson");
     const review = n.review ?? itemsOf(n.id, "review");
