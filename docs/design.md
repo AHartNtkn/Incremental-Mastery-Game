@@ -561,9 +561,9 @@ this table is the summary by area and must agree with it.
 | Credit assignment | Note [25](theory/archive/25-interface-composition-answer.md) | Per-unit blame through the call tree; joint updates only where compact holes exist. |
 | Skills and the DAG | Procedure P ([`procedure/P.md`](../procedure/P.md)) from notes 15–37, 39, 43, 50–65 | Skills from worked solutions; containment edges; one new unit per lesson. |
 | Tasks and interfaces | Note [38](theory/archive/38-hands-on-task-answer.md) (P §7.18), notes 56, 69, 78–81, 91, 98, 101, 104 | Hands-on drag tasks, the guess-rate gate, template selection. |
-| Coins | Notes [76](theory/76-side-currency-gated-by-learning.md), [82](theory/82-side-currency-incentives.md), [85](theory/85-coin-parameters-from-the-balance-objective.md), [88](theory/88-puzzle-budget-and-monument-sizes.md), [90](theory/90-reference-path-member.md) | Coins gated by knowledge held; the memory amplifier; the puzzle bonus summed into one multiplier; the budget, k and level spacing from his completion, leave-one-out and balance rules; monument prices; the reference path. |
+| Coins | Notes [76](theory/76-side-currency-gated-by-learning.md), [82](theory/82-side-currency-incentives.md), [85](theory/85-coin-parameters-from-the-balance-objective.md), [88](theory/88-puzzle-budget-and-monument-sizes.md), [90](theory/90-reference-path-member.md) | Coins gated by knowledge held; the memory amplifier; the puzzle bonus summed into one multiplier. The budget, k, level spacing, gates, monument prices and puzzle bonuses of notes 85, 88 and 90 are computed on one stand-in player that is in no goal, so they are in Part B, not here. |
 | Topic prices | Notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md); [118 answer](theory/archive/118-exponential-prices-on-the-study-clock-answer.md) | Prices P_i = P₁·q^(i−1) in what has been bought, income per credited minute s·q^n·h with the reward factor h ∈ [m, M], s = P₁/(m·ℓ_min), q ≥ (M/m)(2ℓ_max + r_max)/ℓ_min, and credited study per purchase epoch bounded (one funding lesson's worth of reviews, one may cross, then the funding lesson). Proven: the all-pass player affords the newly eligible topic and never holds the next price after buying (single-slot), when credit is spendable as it is credited. |
-| Puzzles | Notes [95](theory/95-puzzle-set-objective.md), [116](theory/116-puzzle-procedure-stress-test.md) | The puzzle count; how puzzles are generated and chosen. |
+| Puzzles | Notes [95](theory/95-puzzle-set-objective.md), [116](theory/116-puzzle-procedure-stress-test.md) | The puzzle count; how puzzles are generated and chosen (except the tie-break by opening day on the stand-in player, Part B). |
 
 ---
 
@@ -577,6 +577,42 @@ the design when it is one of his goals or is computed from them by a
 result in Part R, with the derivation cited. What has neither is listed
 here; it stays only while it contradicts nothing above, and each gap
 becomes a research note.
+
+**Built on a stand-in player that is in no goal.** His coin and pacing
+goals are about the player, any player: "around the time that the player
+finishes mastering all of the skills ... it shouldn't take that long to
+finish buying all of the upgrades" (A8). Note 85 replaced the player with
+one simulated "reference player" (note 90 Rule R: returns every day,
+passes everything, studies the game's assumed 15 minutes), chosen from
+note 11's class of players, whose bounds other than δ₊ = 7 days (A8) were
+set by Claude; note 90 itself records that the class's "fastest member"
+no longer exists. Note 88's guarantees hold only for players "at least as
+rich as the reference". Everything computed on it is in use without a
+goal or a derivation, and is to be redone from A8 for every player:
+- Every coin level's price and gate, k, the budget F_max, the level
+  spacing d, each puzzle's bonus step and each monument's price (notes 85,
+  88 §§4–4c; `game/src/core/coin-schedule.ts`, `coins.ts`; the stages
+  `game/reference-path` and `game/coin-schedule`, which write
+  `reference.json` and `coin-schedule.json`).
+- Rule II.19's growth per purchase and note 125: both take "replay the
+  reference's purchases exactly" as a constraint, which is why the growth
+  is invisible (Part D, item 3).
+- Which puzzle a family gets when candidates tie: the one opening earliest
+  on the reference path (note 95 P1, `content/grade4/procedure/tools/puzzles.py`).
+- Note 119 (ε) and note 120 (δ, horizon, rollouts) measure against the
+  same player.
+- The 15 assumed minutes a day (`TUNING.standardDayMin`). He named 15
+  minutes as one kind of player, not a number for the game: "Some players
+  may only spend 15 minutes, whereas others may spend an hour" (11-24
+  16:51). It is the new player's planning budget, the stand-in's day, and
+  the reason the planner is outside notes 49's and 75's certified regimes
+  on 169 of grade 4's 172 days.
+- The planner's fallback outside those regimes: Math Academy-style recall
+  targets 9/10, 4/5 and 19/20 and readiness 9/20 (`MA_TARGET*`,
+  `MA_MIN_READINESS`). Nothing derives them, and he rejected Math Academy
+  as the model for scheduling ("I don't believe what math academy does is
+  actually the correct thing", 11-24 19:44). Because of the 15 minutes, it
+  decides most days.
 
 **Mechanisms with no goal and no derivation**
 - A topic's price as one lesson's minutes × the current rate (`priceAt`),
@@ -609,15 +645,10 @@ goals as they stand)
 **Constants derived from the goals** (valid; the derivation is the
 authority)
 - g(I) = log(1 + I): his pick among note 13's computed candidates (A3).
-- The one-day ripening window and the 15 assumed minutes: from his
-  accepted rules (A3, A10).
-- k, F_max, the level spacing d and each monument's price (Rule M″): note
-  88 §§4–4c, from his completion, leave-one-out, balance and one-per-session
-  rules (A8–A9). ℓ_max = 12 is content, from "a dozen" (11-27 00:33).
+- The one-day ripening window: from his accepted rule (A3).
+- ℓ_max = 12 levels per building: content, from "a dozen" (11-27 00:33).
 - The memory amplifier U × log(1 + S) × min(1, R/0.9): note 76 Prop. 7,
   from A8's "amplified by memory".
-- A puzzle's bonus and the leave-one-out budget a_p: note 82 R3 and note
-  88 §4.
 - Par: the sum of per-step times from the Keystroke-Level Model, his "each
   step should take a certain amount of time" (12-01 19:07).
 - The pace bands (Easy up to r × par, Good up to r² × par, Hard past it):
@@ -774,8 +805,9 @@ authority)
    course.
 3. **Coin prices as a function of upgrades bought.** Does a price rule in
    the count of upgrades the player has bought, town-wide and per building,
-   meet A8's completion, leave-one-out and incentive rules, and does Rule S
-   already meet his pricing words?
+   meet A8's completion, leave-one-out and incentive rules for every
+   player, with no stand-in player (Part B)? Everything below was computed
+   on the reference player and is to be redone without it.
    The [123–124 answer](theory/archive/123-124-consolidated-answer.md)
    (to [ask 124](theory/archive/124-coin-prices-by-purchases-ask.md), Part
    II) gives rule II.19, now in the game (`coin-schedule.ts` `inflation`,
