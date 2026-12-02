@@ -539,9 +539,8 @@ checked against them. Each is his.
 - *Coin prices by level index (Rule S)*: M9 asks prices to fall for new
   buildings and rise with what is bought, so that the discount cancels the
   growth just as content ends. Rule S's per-level day of income gives new
-  buildings cheap levels; rule II.19 (123–124 answer) multiplies it by
-  θ·g^U in what this player has bought, but at a growth too small to see
-  on grade 4 (Part C, item 5; Part D, item 3).
+  buildings cheap levels, but it and rule II.19 are computed on a
+  simulated reference player (Part C, item 5; Part D, item 3).
 - *The freed share*: serves M7 under flat prices (a second lesson in one
   session). Whether exponential prices still need it is Part D, item 2.
 - *Failed lessons earn nothing; three wrong answers then a later day*:
@@ -606,9 +605,9 @@ goal or a derivation, and is to be redone from A8 for every player:
   88 §§4–4c; `game/src/core/coin-schedule.ts`, `coins.ts`; the stages
   `game/reference-path` and `game/coin-schedule`, which write
   `reference.json` and `coin-schedule.json`).
-- Rule II.19's growth per purchase and note 125: both take "replay the
-  reference's purchases exactly" as a constraint, which is why the growth
-  is invisible (Part D, item 3).
+- Rule II.19's θ and g: computed from the reference's daily stops, so
+  that its purchases replay exactly, which is why the growth is invisible
+  (Part D, item 3).
 - Which puzzle a family gets when candidates tie: the one opening earliest
   on the reference path (note 95 P1, `content/grade4/procedure/tools/puzzles.py`).
 - Note 119 (ε) and note 120 (δ, horizon, rollouts) measure against the
@@ -646,11 +645,9 @@ goals as they stand)
 - The freed share and the starting store (decision 2026-11-24, note 14's
   burst result): derived under flat prices and the two-slot store, both
   gone. Part D, item 2.
-- Rule S for coin levels (notes 85, 88, 90), now the base of rule II.19:
-  derived from his completion, leave-one-out and balance rules. Rule II.19
-  adds his "exponentially more expensive based on what's already
-  purchased", but only at a size the reference's replay allows, which on
-  grade 4 is invisible. Part D, item 3.
+- Rule S for coin levels and rule II.19 (notes 85, 88, 90; 123–124
+  answer): computed on a simulated reference player, which Anthony ruled
+  out on 12-02. Part D, item 3.
 - Note 11's Q1 targets (blocking and abundance per session): posed for
   flat prices and one lesson a day.
 
@@ -737,17 +734,18 @@ authority)
    prices (item 2).
 5. **How do coin prices grow?** Anthony: each upgrade is "exponentially
    more expensive based on what's already purchased", town-wide, with an
-   implicit discount for new buildings (11-26 22:07, 22:20). Rule S (note
-   85/88, `coin-schedule.ts`) prices a level by its index alone, one day of
-   the reference player's income at the time the reference buys it, the
-   same on every building whatever the player has bought. It gives new
-   buildings cheap early levels, but a price does not depend on what this
-   player has already bought. Rule II.19 of the
-   [123–124 answer](theory/archive/123-124-consolidated-answer.md) now
-   multiplies it by θ·g^U, U the upgrades this player has paid for, while
-   keeping the reference's outcomes. On grade 4 the growth is about one
-   part in a million over the course, so the goal is met in form only:
-   Part D, item 3.
+   implicit discount for new buildings (11-26 22:07, 22:20). The code
+   prices a level by Rule S, one day of a simulated reference player's
+   income, times rule II.19's θ·g^U
+   ([123–124 answer](theory/archive/123-124-consolidated-answer.md)).
+   Both rest on the reference player, and Anthony (12-02 00:25): "there is
+   no reference anywhere. That completely undermines the entire
+   philosophy". Every coin number must come from the course with
+   guarantees for every player. Notes 85, 88 §4 and 90 computed those
+   numbers on one planner run (note 90 itself found that with no lesson
+   cap "there is no fastest member", and kept a run anyway), so they are
+   replaced, not settled: Part D, item 3. The code is unchanged until the
+   replacement is settled.
 6. **Puzzle scoring: convex hull or dominated area?** Settled by Anthony on
    12-01 20:02 in favour of the dominated area (A9). No longer a
    contradiction.
@@ -815,29 +813,24 @@ authority)
    waiting and pace goals bound it (its §7 table). The q → ∞ token limit is
    invalid. What remains is to derive A, and s from the forks, from the
    course.
-3. **Coin prices as a function of upgrades bought.** Does a price rule in
-   the count of upgrades the player has bought, town-wide and per building,
-   meet A8's completion, leave-one-out and incentive rules for every
-   player, with no stand-in player (Part B)? Everything below was computed
-   on the reference player and is to be redone without it.
-   The [123–124 answer](theory/archive/123-124-consolidated-answer.md)
-   (to [ask 124](theory/archive/124-coin-prices-by-purchases-ask.md), Part
-   II) gives rule II.19, now in the game (`coin-schedule.ts` `inflation`,
-   `coins.ts` `price`): after U paid upgrades town-wide, level ℓ costs
-   θ·g^U·b_ℓ, b_ℓ Rule S's price, θ = (1 + λ)/2, g = 1 + (1 − θ)/(2J), λ the
-   largest stop ratio over the reference's trace and its traces with each
-   puzzle omitted, J the reference's paid upgrades. Every purchase raises
-   every later price by g; learning moves no price; the reference's
-   purchases and times replay exactly (checked in the stage); no price is
-   above Rule S's. Minimax over all players is degenerate, and the
-   transaction-indexed candidate fails (II.5–II.9). Open: on grade 4,
-   λ ≈ 1 − 4·10⁻⁶, so g^J ≈ 1 + 10⁻⁶ and the growth cannot be seen. The
-   reference stops with its coins within a fraction of a percent of the
-   next price at most returns, which leaves almost no room: with any
-   increasing base, exact replay allows at most g^J = 1.0028
-   ([note 125](theory/125-coin-growth-room.md), an LP over the base). Exact
-   replay is stronger than rules (a)–(c) and O1 ask, and (P) sets no size
-   for g, so what sizes g is the next step (note 125 §2).
+3. **Coin prices, gates, the puzzle budget and k from the course
+   alone.** Every coin number the game computes (Rule S's prices and
+   gates, the spacing d, F_max and each B̄_p, k, monument prices, Rule B′,
+   rule II.19's θ and g, and the puzzle procedure's "earliest opening")
+   is read off a simulated reference player (Part B; Part C, item 5), which gives
+   no guarantee for any other player. What replaces each: openings, gates
+   and puzzle order by the player's progress through the DAG; the memory
+   amplifier by its bounds from the memory model; (c) k^(ℓ_max − 1) =
+   F_max needs nothing else. Prices are the open part. With real-time
+   coins and no lesson cap, prices fixed by the course alone cannot meet
+   (a) for a fast player and (b) for a slow one at once, so some price
+   must use the player's own state (its bought production, as in the
+   [122 answer](theory/archive/122-coin-prices-in-what-has-been-bought-answer.md),
+   or its own clock). Asked, self-contained:
+   [ask 126](theory/126-coin-prices-from-the-course-ask.md). The answers
+   to [ask 124](theory/archive/124-coin-prices-by-purchases-ask.md) that
+   do not use the reference stand: minimax over all purchase policies is
+   degenerate, and θ·g^U·b_ℓ meets (P), (Q)'s ordering and (D).
 
 4. **The planner's score where some lesson does not fit a day.** Whether
    gain-optimal policies there have finite bias and a Blackwell-optimal

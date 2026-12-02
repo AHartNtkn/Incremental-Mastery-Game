@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **126**.
+Next free number: **127**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -116,7 +116,7 @@ Next free number: **126**.
 | [123](archive/123-topic-price-multiplier-ask.md) | Answered ask | Answered | design Part D item 2: the topic price multiplier q |
 | [124](archive/124-coin-prices-by-purchases-ask.md) | Answered ask | Answered | design Part D item 3: coin prices in what has been bought |
 | [123–124 answer](archive/123-124-consolidated-answer.md) | Answer | Applied (coin rule II.19 in the game; q a liquidity-ratio measurement) | both asks; verifier [archive/123-124-verification.py](archive/123-124-verification.py) |
-| [125](125-coin-growth-room.md) | Claude's research | In progress | design Part D item 3: the size of g in coin rule II.19 |
+| [126](126-coin-prices-from-the-course-ask.md) | Open ask | Open | design Part D item 3 and Part C: coin prices, gates, puzzle budget and level factor without a reference player |
 
 ## Coordinating the work
 
