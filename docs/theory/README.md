@@ -109,12 +109,13 @@ Next free number: **125**.
 | [118](archive/118-exponential-prices-on-the-study-clock-ask.md) | Claude's research | In progress | design Part D item 2: applying note 12/13's P_n = kappa^(n-1) construction under the study-funded harvest |
 | [119](119-puzzle-bonus-epsilon.md) | Claude's research | Open: ask for the outside researchers (R3 against the least budget; leave-one-out for a player who beats the curation) | ε of note 85 §1's B_p(g); game/src/core/puzzles.ts puzzleBonus; interfaces/src/engine/puzzle.ts epsilon |
 | [118 answer](archive/118-exponential-prices-on-the-study-clock-answer.md) | Answer | In progress | design Part D item 2: topic prices P_i = P1 q^(i-1), the calibration and the planner's funding-epoch bound |
-| [121](archive/121-ripening-and-exponential-prices-ask.md) | Open ask | Open | design Part D item 2 (a)-(b): the ripening window against note 118's answer, and its per-epoch credit cap |
-| [122](archive/122-coin-prices-in-what-has-been-bought-ask.md) | Open ask | Open | design Part D item 3 and Part C item 5: coin prices as a function of upgrades bought |
+| [121](archive/121-ripening-and-exponential-prices-ask.md) | Answered ask | Answered, superseded by ask 123 | design Part D item 2 (a)-(b): the ripening window against note 118's answer, and its per-epoch credit cap |
+| [122](archive/122-coin-prices-in-what-has-been-bought-ask.md) | Answered ask | Answered, superseded by ask 124 | design Part D item 3 and Part C item 5: coin prices as a function of upgrades bought |
 | [121 answer](archive/121-ripening-and-exponential-prices-answer.md) | Answer | In progress | see the ask |
 | [122 answer](archive/122-coin-prices-in-what-has-been-bought-answer.md) | Answer | In progress | see the ask |
-| [123](123-topic-price-multiplier-ask.md) | Open ask | Open | design Part D item 2: the topic price multiplier q |
-| [124](124-coin-prices-by-purchases-ask.md) | Open ask | Open | design Part D item 3: coin prices in what has been bought |
+| [123](archive/123-topic-price-multiplier-ask.md) | Answered ask | Answered | design Part D item 2: the topic price multiplier q |
+| [124](archive/124-coin-prices-by-purchases-ask.md) | Answered ask | Answered | design Part D item 3: coin prices in what has been bought |
+| [123–124 answer](archive/123-124-consolidated-answer.md) | Answer | Applied (coin rule II.19 in the game; q a liquidity-ratio measurement) | both asks; verifier [archive/123-124-verification.py](archive/123-124-verification.py) |
 
 ## Coordinating the work
 

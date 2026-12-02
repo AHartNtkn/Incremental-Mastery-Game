@@ -759,7 +759,7 @@ authority)
    credit cap is needed (121 answer §6). Open: q itself. The effort needed
    to buy k ready topics at once grows without bound in q, so no finite q
    maximises it and another objective is needed (121 answer §8).
-   Asked, self-contained: [ask 123](theory/123-topic-price-multiplier-ask.md).
+   Asked, self-contained: [ask 123](theory/archive/123-topic-price-multiplier-ask.md).
 3. **Coin prices as a function of upgrades bought.** Does a price rule in
    the count of upgrades the player has bought, town-wide and per building,
    meet A8's completion, leave-one-out and incentive rules, and does Rule S
@@ -772,7 +772,7 @@ authority)
    exist. β is not settled: the ask did not state note 88's rules, loss
    measure or the reference's transactions inline.
    Asked again, self-contained, with a transaction-indexed candidate:
-   [ask 124](theory/124-coin-prices-by-purchases-ask.md).
+   [ask 124](theory/archive/124-coin-prices-by-purchases-ask.md).
 
 4. **The planner's score where some lesson does not fit a day.** Whether
    gain-optimal policies there have finite bias and a Blackwell-optimal
