@@ -347,19 +347,21 @@ def cite_counts(st, ctx):
     orders = orderings(vals)
     a = 0
     m0 = a0 = 0
+    own = tuple(json.dumps(v, sort_keys=True) for v in vals)
+    # each ordering decoded once, not once per card
+    decoded = [(o, [json.loads(x) for x in o]) for o in orders] if orders is not None else None
     for c in cards:
         if C.fits(P, c, vals):
             m0 += 1
             if c == st["rule"] or gives(run_card(c, vals, ctx), st["result"]):
                 a0 += 1
-        if orders is None:
+        if decoded is None:
             a += count_orderings(vals) if C.fits(P, c, vals) else 0
             continue
-        for o in orders:
-            vs = [json.loads(x) for x in o]
+        for o, vs in decoded:
             if not C.fits(P, c, vs):
                 continue
-            if (c == st["rule"] and o == tuple(json.dumps(v, sort_keys=True) for v in vals)) or gives(run_card(c, vs, ctx), st["result"]):
+            if (c == st["rule"] and o == own) or gives(run_card(c, vs, ctx), st["result"]):
                 a += 1
     return max(m, 1), max(a, 1), (m0, a0)
 
@@ -596,57 +598,73 @@ def main():
                  for f in json.loads((HERE / "anchor_families.json").read_text())})
     problems = [json.loads(pathlib.Path(f).read_text()) for f in sorted(glob.glob(str(HERE / "bank" / "*.json")))]
     occ = contexts(problems, fams)
-    types = {}
-    for rule in sorted(occ):
-        rows = collections.OrderedDict()
-        binds = []
-        for st, ctx in occ[rule]:
-            for tpl, mode, m, a in counts(rule, st, ctx):
-                row = rows.setdefault(tpl, {"mode": mode, "template": tpl, "ms": [], "ineligible": None, "at": []})
-                if m == "free":
-                    row.setdefault("free_at", []).append(f"{ctx['problem']}:{ctx['trace']}:{ctx['at']}")
-                    continue
-                if m is None:
-                    row["ineligible"] = a
-                    row.setdefault("inel_at", []).append(f"{ctx['problem']}:{ctx['trace']}:{ctx['at']}")
-                else:
-                    row["ms"].append((m, a))
-                    if tpl == "cite":
-                        row.setdefault("ms0", []).append(ctx["at_binding"])
-                    row["at"].append(f"{ctx['problem']}:{ctx['trace']}:{ctx['at']}")
-            b = bindings(st, ctx)
-            if b is not None:
-                binds.append(b)
-        out = []
-        for row in rows.values():
-            if row["ineligible"]:
-                out.append({"mode": row["mode"], "template": row["template"], "e": 0, "ineligible": row["ineligible"],
-                            "carrier": carrier(rule, row["template"]),
-                            # every site where the template is ineligible, and how many commits the type has
-                            # (rule 14; theory review 3 of note 91)
-                            "ineligible_at": row["inel_at"], "contexts": len(occ[rule])})
+    global OCC
+    OCC = occ
+    # the step types are independent: counted in parallel (an automated run under about 15 minutes)
+    import multiprocessing
+    with multiprocessing.get_context("fork").Pool() as pool:
+        types = dict(zip(sorted(occ), pool.map(type_of, sorted(occ), chunksize=1)))
+    write(types, occ)
+
+
+OCC = {}
+
+
+def type_of(rule):
+    """One step type's candidate rows over every commit of it in the bank."""
+    occ = OCC
+    rows = collections.OrderedDict()
+    binds = []
+    for st, ctx in occ[rule]:
+        for tpl, mode, m, a in counts(rule, st, ctx):
+            row = rows.setdefault(tpl, {"mode": mode, "template": tpl, "ms": [], "ineligible": None, "at": []})
+            if m == "free":
+                row.setdefault("free_at", []).append(f"{ctx['problem']}:{ctx['trace']}:{ctx['at']}")
                 continue
-            e = evidence(row["ms"])
-            r = {"mode": row["mode"], "template": row["template"], "e": round(e, 6), "carrier": carrier(rule, row["template"]),
-                 "contexts": len(row["ms"])}
-            if row["ms"]:
-                r.update(least_m=min(m for m, _ in row["ms"]), most_a=max(a for _, a in row["ms"]))
-            if row.get("free_at"):
-                # free commits (note 91 §5 rule 1): recorded beside e, which is taken over the required ones;
-                # with none required, e is null (construct.select, check.py). Free at the bank's instance here;
-                # the record stage certifies freeness over Θ (rule 5)
-                r["free_commits"] = row["free_at"]
-                if not row["ms"]:
-                    r["e"] = None
-            if binds:
-                r["bindings"] = [min(binds), max(binds)]
-            if row.get("ms0"):
-                # the residual (note 69 §5): e where every commit is bound to its trace step's inputs
-                r["e_at_binding"] = round(evidence(row["ms0"]), 6)
-            if e <= 0:
-                r["zero_at"] = [row["at"][i] for i, (m, a) in enumerate(row["ms"]) if not m or 1 - a / m <= 0]
-            out.append(r)
-        types[rule] = out
+            if m is None:
+                row["ineligible"] = a
+                row.setdefault("inel_at", []).append(f"{ctx['problem']}:{ctx['trace']}:{ctx['at']}")
+            else:
+                row["ms"].append((m, a))
+                if tpl == "cite":
+                    row.setdefault("ms0", []).append(ctx["at_binding"])
+                row["at"].append(f"{ctx['problem']}:{ctx['trace']}:{ctx['at']}")
+        b = bindings(st, ctx)
+        if b is not None:
+            binds.append(b)
+    out = []
+    for row in rows.values():
+        if row["ineligible"]:
+            out.append({"mode": row["mode"], "template": row["template"], "e": 0, "ineligible": row["ineligible"],
+                        "carrier": carrier(rule, row["template"]),
+                        # every site where the template is ineligible, and how many commits the type has
+                        # (rule 14; theory review 3 of note 91)
+                        "ineligible_at": row["inel_at"], "contexts": len(occ[rule])})
+            continue
+        e = evidence(row["ms"])
+        r = {"mode": row["mode"], "template": row["template"], "e": round(e, 6), "carrier": carrier(rule, row["template"]),
+             "contexts": len(row["ms"])}
+        if row["ms"]:
+            r.update(least_m=min(m for m, _ in row["ms"]), most_a=max(a for _, a in row["ms"]))
+        if row.get("free_at"):
+            # free commits (note 91 §5 rule 1): recorded beside e, which is taken over the required ones;
+            # with none required, e is null (construct.select, check.py). Free at the bank's instance here;
+            # the record stage certifies freeness over Θ (rule 5)
+            r["free_commits"] = row["free_at"]
+            if not row["ms"]:
+                r["e"] = None
+        if binds:
+            r["bindings"] = [min(binds), max(binds)]
+        if row.get("ms0"):
+            # the residual (note 69 §5): e where every commit is bound to its trace step's inputs
+            r["e_at_binding"] = round(evidence(row["ms0"]), 6)
+        if e <= 0:
+            r["zero_at"] = [row["at"][i] for i, (m, a) in enumerate(row["ms"]) if not m or 1 - a / m <= 0]
+        out.append(r)
+    return out
+
+
+def write(types, occ):
     rec = {"about": "Book I's step types: candidate templates and their evidence e = 1 - a/m at every commit of the bank "
                     "(note 15 §7.18 rules 6-9; content/euclid-book1/TRANSLATE.md). Written by tools/translate.py; the "
                     "selection (rule 11) is made by procedure/check.py on these candidates.",

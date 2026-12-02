@@ -166,6 +166,9 @@ def count(rule, sorts, syms=None, law=None):
                 q.append((a, b + 1, 0))
         return frozenset(out)
 
+    # each token's reach, read once (it depends on the display only)
+    tops = [[top(tk) for tk in sig] for sig in toks]
+
     classes = collections.Counter()
     rep = {}
     for x in sorts:
@@ -176,11 +179,11 @@ def count(rule, sorts, syms=None, law=None):
     def step(st, f):
         nxt = set()
         for a, b, c in st:
-            if b < len(toks[a]) and c + 1 <= top(toks[a][b]) and f[a][b]:
+            if b < len(toks[a]) and c + 1 <= tops[a][b] and f[a][b]:
                 nxt.add((a, b, c + 1))
         return close(nxt)
 
-    longest = max([sum(top(tk) for tk in sig) for sig in toks] or [0])
+    longest = max([sum(t) for t in tops] or [0])
     layer = {close({(a, 0, 0) for a in range(len(toks))}): 1}
     out = 0
     for _ in range(longest):
