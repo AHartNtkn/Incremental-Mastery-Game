@@ -19,8 +19,9 @@ done.
    file", Skill).
 2. **Sources say what content a skill contains, and nothing else.** No
    curriculum standard, specification, published limit, syllabus, or a
-   source's order, names or organization decides a skill, its problems,
-   their numbers or their difficulty. Appropriateness comes from the skill
+   source's order, names, organization or tags decides a skill, which
+   problems are in a subject's domain, their numbers or their difficulty
+   (exams are content only, 12-02 16:54). Appropriateness comes from the skill
    judgement criteria (procedure P and its gates); if those have a flaw,
    articulate the flaw. A skill has no "range" (A6).
 3. **Problems are stored, checked sets; nothing is generated during

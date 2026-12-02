@@ -313,7 +313,14 @@ available, they should dominate the other options" (11-26 18:58).
   recapitulate existing descriptions from textbooks and using those as
   skill nodes" (11-24 20:43). A skill has no "range" to settle: "Why would
   we care about a skills range at all? Why is this even coming up?"
-  (12-02 16:39).
+  (12-02 16:39). Nor does a source's tagging decide what is in a
+  subject's domain: asked "May grade 4 problems still come from state
+  exams, filtered by their standards tags?", Anthony chose "Exams as
+  content only" (12-02 16:54): exam problems still say what a skill
+  contains, but no standard, tag, limit or range decides which skills
+  exist or how hard their problems are. Note 39 S3 (scope by the
+  publisher's tags) and grade 4's scope table conflict with this; what
+  declares a subject's scope instead is open (Part D).
 - **Skills come from worked examples.** "the only real way to do it was to
   find an example of the skill being exercised ... diagram out ... all of
   the different steps and try and identify what those skills are" (11-24
@@ -908,6 +915,11 @@ authority)
    the player's recall of it (A5) rather than avoided outright, is open:
    note 129 sized pools at 30 to avoid every repeat for a player who never
    fails a review, against his "10 or so per skill" (11-24 19:55).
+7. **What declares a subject's scope.** Exams are content only (A6,
+   Anthony 12-02 16:54), so the publisher's standards tags can no longer
+   choose which problems are in a subject's domain (note 39 S3; grade 4's
+   scope table in `content/grade4/DOMAIN.md`, itself written from the
+   simulator's topic names). What replaces them is open.
 
 Each is a constraint-satisfaction problem, so each becomes a research note
 (`procedure/note.py new`) whose answer is a procedure that calculates the

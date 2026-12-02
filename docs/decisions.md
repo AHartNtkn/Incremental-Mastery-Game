@@ -2491,3 +2491,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: CLAUDE.md opens with "Anthony's rulings (read first)", one line per ruling pointing to the design.md section that quotes him in full. A ruling is recorded in the turn he gives it, as a general rule in the design.md section it governs, with its line in the list, and the code is checked against it. Existing code and content are never evidence of the design. "Topic" is removed from the game (`Node.topic`, the stub DAG's topic fields) and the docs: every DAG node is a skill. Q-RANGES is withdrawn by Anthony (16:39, a skill has no range); Q-SOURCES is added.
 - Why: his rulings lived in transcripts and threads kept breaking them: the generator ruling was in P step 1 and design A7, yet grade 4's pools were drawn from generators and given ranges from published limits (12-02). CLAUDE.md is the file every session loads, so the list is where a thread meets the rulings before it works.
 - Supersedes: `Node.topic` (the town's placement hash now keys on the skill id); P §7.3 step 6 "Group stages into topics".
+
+## 2026-12-02: Exams are content only
+
+- Who: Anthony, 16:54, on a decision card ("May grade 4 problems still come from state exams, filtered by their standards tags?"), chose "Exams as content only".
+- What: exam problems may still be sampled for what a skill contains, but no standard, tag, limit or range decides which skills exist, which problems are in a subject's domain, or how hard they are (design A6; CLAUDE.md ruling 2). Note 39 S3 and grade 4's scope table conflict with this; what declares scope instead is design Part D item 7.
+- Why: his 16:38 ruling ("Sources can inform what content a topic contains. That's it.") left open whether a source's tags may set scope; he settled it.
+- Supersedes: nothing yet; S3 stands in Q-SAMPLE until its replacement is written.
