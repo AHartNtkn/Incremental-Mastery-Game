@@ -165,6 +165,10 @@ export function compileMethod(problem: BankProblem, method: { method: string; st
 }
 
 export type CompileOptions = {
+  /** false for stored problems posed side by side at play time (theory/129 §3; Item.group): the item is
+   *  posed and never measured, so its m and commit sites (rule 4) are not computed, and it is not refused
+   *  where they exceed a double; each member's were computed and gated on its own. sites is then NaN. */
+  sites?: boolean;
   /** The DAG node the item gates, once the dag stage has chosen it (§7.14). Absent at compile time. */
   node?: string;
   /** The unit the gate's scored claim is about, set with the node. */
@@ -897,6 +901,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     throw new Error(`${problem.id}: a carrier is in two sorts and the published reading has caps or unrepeated runs, for which no count of the legal groups is written (theory/69 §4 rule 4; bindings.countFree)`);
   // the display only grows, so the full display's count bounds every state's: where it and m (it times
   // the type's largest response set) are finite, every count the item makes is (R8-1)
+  if (opts.sites === false) return { catalog, item, methods, values: [...values].sort(), sites: NaN };
   for (const r of byPorts) if (!Number.isFinite(groupsAt(full, r) * ruleSize.get(r)!))
     throw new Error(`${problem.id}: ${r}'s legal groups times its responses number more than a double holds, so m is not computed (theory/69 §4 rule 4)`);
   const sites = [...steps.values()].filter((x) => !byPorts.has(x.rule)).length + [...byPorts].reduce((a, r) =>

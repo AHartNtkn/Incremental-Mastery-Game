@@ -72,7 +72,7 @@ const STORED = instances as unknown as Record<string, { shared: Shared; seeds: O
 const inst = (sh: Shared, x: Own): Inst[] => { const problem = PROBLEMS.get(x.id); return problem ? [{ ...sh, problem, places: x.places, written: x.written }] : []; };
 const INSTANCES: Record<string, { seeds: Inst[]; thetas: { theta: Record<string, string | number>; instance?: Inst }[] }> = Object.fromEntries(Object.entries(STORED).map(([f, v]) => [f, {
   seeds: v.seeds.flatMap((x) => inst(v.shared, x)), thetas: v.thetas.map((t) => { const i = t.instance ? inst(v.shared, t.instance)[0] : undefined; return { theta: t.theta, ...(i ? { instance: i } : {}) }; }) }]));
-const build = (r: Rec, one: Rec["problem"], places?: Rec["places"], written?: Rec["written"], own?: Pick<Inst, "base" | "roles" | "types" | "ports" | "sorts">, group?: Rec["problem"][]) => {
+const build = (r: Rec, one: Rec["problem"], places?: Rec["places"], written?: Rec["written"], own?: Pick<Inst, "base" | "roles" | "types" | "ports" | "sorts">, group?: Rec["problem"][], sites = true) => {
   // an item posed as several problems side by side (compile_items.ts, G14): the group, read as one problem
   const grouped = !!group && group.length > 1;
   const { problem, kit } = grouped ? together(group!, KIT) : { problem: one, kit: KIT };
@@ -84,7 +84,7 @@ const build = (r: Rec, one: Rec["problem"], places?: Rec["places"], written?: Re
   const writtenIn = grouped && r.chart ? () => false : written ? (at: { trace: number; id: string }) => written[at.trace]?.includes(at.id) ?? false : undefined;
   const sorts = own?.sorts ?? r.sorts;
   const c = compileItem(problem, tr, kit, { prompt: r.prompt, base: new Set(own?.base ?? r.base), roles: own?.roles ?? r.roles, place, writtenIn,
-    ports: own?.ports ?? r.ports, sortOf: (v: string) => (v in sorts ? sorts[v] : undefined), reading: INSTR.reading, table: own ? undefined : tableOf(r.bounds), rules: RULES });
+    ports: own?.ports ?? r.ports, sortOf: (v: string) => (v in sorts ? sorts[v] : undefined), reading: INSTR.reading, table: own ? undefined : tableOf(r.bounds), rules: RULES, sites });
   // a state names the problem it is posed on; a group's id joins its members' ids
   CATALOGS[problem.id] = c.catalog;
   return c;
@@ -128,7 +128,7 @@ const grouping = (r: Rec, seeds: Inst[]) => (ss: number[]) => {
       const x = s === 0 || !seeds.length ? undefined : seeds[(s - 1) % seeds.length];
       for (const p of x ? groupOf(r, x) ?? [x.problem] : r.together ?? [r.problem]) if (!members.some((m) => m.id === p.id)) members.push(p);
     }
-    GROUPS[key] = build(r, members[0], undefined, undefined, seeds[0], members).item;
+    GROUPS[key] = build(r, members[0], undefined, undefined, seeds[0], members, false).item;
   }
   return GROUPS[key];
 };

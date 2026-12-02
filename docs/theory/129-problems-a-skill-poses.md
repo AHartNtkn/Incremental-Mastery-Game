@@ -146,12 +146,19 @@ fewest with ∏ Rᵢ ≤ MAX_GUESS. The sizes this gives, with a pool of 30:
 Built: `problems.ts` `scoredSeeds` draws a scored posing's problems;
 `Item.group` (`compile.ts` `posedFamily`, the generated grade 4 index's
 `grouping`) compiles stored problems side by side with `together`, the
-same construction the build's groups use, and where a set is too large
-to compile (three of 61 families tried, multi-step ones whose guess
-count overflows) poses the longest leading part that compiles, short of
-the bound. `Card.tsx` records each member as met. Nothing new is drawn:
-every member is a stored, gated problem (`group.test.ts` replays 61
-families' groups of three to a pass).
+same construction the build's groups use. A group posed at play time is
+compiled without its m and commit sites (`CompileOptions.sites = false`):
+those measure an item for the gates, rule 4 refuses an item whose count
+exceeds a double, and a group of large multi-step problems exceeds it
+(30 of 264 families could not compile six members, `closest_left` not
+two), though each member's count was computed and gated on its own.
+Pool size had nothing to do with it. `Card.tsx` records each member as
+met. Nothing new is drawn: every member is a stored, gated problem
+(`group.test.ts` compiles six stored problems of every one of the 264
+families and replays them to a pass). A group can hold at most the
+pool's 30 problems, whose recalls' product meets the bound while their
+mean recall is at most 0.905; the worst path above (a lesson retried
+the next day, problems solved Good) has 0.89.
 
 **A group does not compound the error of a player who holds the skill.**
 Note 42's certificate is stated for its shared-availability channel: on
