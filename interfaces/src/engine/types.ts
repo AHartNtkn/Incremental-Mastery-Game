@@ -93,7 +93,7 @@ export type Translation = {
   types: Record<string, { mode: "drag" | "entry"; template: string; min_evidence?: number }>;
   /** Recorded gate columns E_v (§7.18 rule 4): node -> other whole nodes executed on every admitted route. */
   columns?: Record<string, string[]>;
-  families?: Record<string, { layout_id?: string; chart?: ChartLayout; rows?: Record<string, ChartCell["row"]>; tray?: unknown[]; support?: { method?: string; thetas?: Record<string, string | number>[]; cells?: { id: string; representative: Record<string, string | number> }[] } }>;
+  families?: Record<string, { layout_id?: string; chart?: ChartLayout; rows?: Record<string, ChartCell["row"]>; tray?: unknown[] }>;
 };
 
 /** A visible object (note 15 §7.18 rules 7, 13): what the player sees, never what the model knows.
@@ -199,9 +199,8 @@ export interface Item<S> {
   layout?: { chart?: ChartLayout; tray?: string[] };
   /** The chart cell a commit key's product goes to: public, since each cell is bound to one product. */
   cellOf?(key: string): string | undefined;
-  /** The sampled family this item realizes, and its instance at a parameter θ (G16). */
+  /** The sampled family this item realizes. */
   family?: string;
-  givensAt?(theta: Record<string, string | number>): S;
   /** The item posed on a seed's stored instance of its family: its own givens, budget, script and
    *  grade, from that instance's stored, step-checked traces (the subject's instances stage). Seed 0 is
    *  the item itself. The session poses the item at its seed (G4's fresh seeds; the game's draws). */
@@ -213,9 +212,6 @@ export interface Item<S> {
    *  next-least-recalled problems until the product of their recalls meets the guess bound (theory/129 §3).
    *  Where the whole set does not compile, the longest leading part that does: `seeds` says which. */
   group?(seeds: number[]): { item: Item<S>; seeds: number[] };
-  /** The item posed on the stored instance at a recorded parameter θ (G16); undefined where the
-   *  family's draw has no instance at θ, so there is nothing to replay. */
-  atTheta?(theta: Record<string, string | number>): Item<S> | undefined;
   /** The act graded on its actual inputs (theory/79 §2.2, rule of review 8 DD1): `inputs` are the
    *  values the act's operands hold, `right` is whether the response is its production's `run` on
    *  them, and `unscored` is set when they are outside the production's bounds. The session uses it

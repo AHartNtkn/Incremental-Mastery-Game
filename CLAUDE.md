@@ -26,7 +26,8 @@ done.
    articulate the flaw. A skill has no "range" (A6).
 3. **Problems are stored, checked sets; nothing is generated during
    play.** "10 or so per skill, with the selected one being random"
-   (11-24; the count is open, design.md Part D item 6). A generator
+   (11-24; a suggestion: the count, 30, is derived from the game's
+   forgetting model, design.md Part D item 6). A generator
    is an optional tool for exploring a problem space so the stored
    problems are exceptional and distinct; it is never mandated, and a
    skill is never defined by a generator's draws (A5, A7).

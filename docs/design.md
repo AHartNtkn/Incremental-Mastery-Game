@@ -279,7 +279,10 @@ available, they should dominate the other options" (11-26 18:58).
   by side until the product of their recalls is at most MAX_GUESS; the
   planner prices that group in the day's minutes. Pools are stored and
   gated; nothing is generated during play ("Why are you generating
-  problems on the fly?", 14:25). A pool holds POOL_PROBLEMS = 30 (the
+  problems on the fly?", 14:25). A pool is chosen, not drawn: its
+  sampled problems, then problems picked to be as different from each
+  other as possible, a generator only proposing candidates where one
+  suits the skill (A7; P §7.3 step 1, §7.18 rule 12). A pool holds POOL_PROBLEMS = 30 (the
   longest lesson plus the reviews of the slowest player who never fails),
   which keeps every repeat under the bound for any player who never fails
   a review ([note 129](theory/129-problems-a-skill-poses.md) §2–§3).
@@ -938,14 +941,22 @@ authority)
    their regimes, and how the horizon and rollout count are then set by
    the error they allow ([note 120](theory/120-planner-discount-horizon-rollouts.md)).
 5. **A puzzle's ε** ([note 119](theory/119-puzzle-bonus-epsilon.md)).
-6. **What the pools hold.** Pools are stored and gated, and repeats are
-   priced by each problem's recall (A5; [note 129](theory/129-problems-a-skill-poses.md) §3,
-   built). A pool is a selected set of distinct stored problems (A7); a
-   skill has no range or draw weights to settle (A6, Anthony 12-02
-   16:39). How many problems a pool holds, now that a repeat is judged by
-   the player's recall of it (A5) rather than avoided outright, is open:
-   note 129 sized pools at 30 to avoid every repeat for a player who never
-   fails a review, against his "10 or so per skill" (11-24 19:55).
+6. **What the pools hold.** Pools are stored, chosen and gated, and
+   repeats are priced by each problem's recall (A5). The count is derived
+   from the game's own forgetting model applied to each problem, not from
+   "10 or so", which was a suggestion: a skill poses at most the longest
+   lesson's 7 problems plus the 23 reviews it takes a player who never
+   fails to reach the longest interval, and with 23 or more stored
+   problems every repeat for such a player comes when the model's recall
+   of that problem is at most MAX_GUESS = 0.05, so POOL_PROBLEMS = 7 + 23
+   = 30 ([note 129](theory/129-problems-a-skill-poses.md) §2–§3, built;
+   `game/tools/constants.py` `passing_reviews`). A player who fails is
+   covered by grouping scored repeats (A5). Open: twelve numeric single steps have only 1 to 6 inputs in the sampled
+   problems' draws ([note 128](theory/128-single-step-pools.md) §4);
+   grade 4's domain was sampled from the 2024 to 2026 forms only, while
+   note 39 S2 takes every administration under the current
+   specifications, so re-running P step 1 on the earlier forms is the
+   governed way to widen them.
 
 Each is a constraint-satisfaction problem, so each becomes a research note
 (`procedure/note.py new`) whose answer is a procedure that calculates the

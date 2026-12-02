@@ -1,8 +1,5 @@
 {
  "family": "multiple_factor_test",
- "grid": [
-  {}
- ],
  "instances": 30,
  "failures": 0,
  "failed": [],
@@ -22,6 +19,8 @@
   "pv.count_units|number-board": 0.999999,
   "pv.count_units|number-field": 0.999999,
   "pv.split|chart-field": 0.996666,
+  "sub.fact|number-board": 0.999953,
+  "sub.fact|number-field": 0.999999,
   "sub.self|number-board": 0.999953,
   "sub.self|number-field": 0.999999,
   "test.divides|option-drop": 0.888888,
@@ -30,10 +29,11 @@
   "test.zero|word-field": 0.958333
  },
  "largest_result": {
-  "div.qdigit": 2,
-  "mul.fact": 8,
+  "div.qdigit": 5,
+  "mul.fact": 20,
   "mul.one": 4,
-  "pv.count_units": 8,
+  "pv.count_units": 20,
+  "sub.fact": 2,
   "sub.self": 0
  },
  "results": {
@@ -41,12 +41,20 @@
    [
     1,
     2
+   ],
+   [
+    5,
+    5
    ]
   ],
   "mul.fact": [
    [
     8,
     8
+   ],
+   [
+    20,
+    20
    ]
   ],
   "mul.one": [
@@ -59,6 +67,16 @@
    [
     8,
     8
+   ],
+   [
+    20,
+    20
+   ]
+  ],
+  "sub.fact": [
+   [
+    2,
+    2
    ]
   ],
   "sub.self": [
@@ -103,6 +121,10 @@
   "pv.split": [
    "chart-field"
   ],
+  "sub.fact": [
+   "number-board",
+   "number-field"
+  ],
   "sub.self": [
    "number-board",
    "number-field"
@@ -139,17 +161,6 @@
     }
    }
   ],
-  "thetas": [
-   {
-    "theta": {},
-    "givens": {
-     "m": 8,
-     "of": 2,
-     "b": 24,
-     "factor": false
-    }
-   }
-  ],
   "seeds": [
    {
     "seed": 1,
@@ -157,8 +168,8 @@
     "givens": {
      "m": 4,
      "of": 2,
-     "b": 48,
-     "factor": false
+     "b": 60,
+     "factor": true
     }
    },
    {
@@ -166,8 +177,8 @@
     "theta": {},
     "givens": {
      "m": 9,
-     "of": 2,
-     "b": 36,
+     "of": 3,
+     "b": 24,
      "factor": true
     }
    },
@@ -176,9 +187,9 @@
     "theta": {},
     "givens": {
      "m": 4,
-     "of": 4,
-     "b": 40,
-     "factor": true
+     "of": 2,
+     "b": 24,
+     "factor": false
     }
    },
    {
@@ -186,8 +197,8 @@
     "theta": {},
     "givens": {
      "m": 6,
-     "of": 4,
-     "b": 40,
+     "of": 2,
+     "b": 60,
      "factor": false
     }
    },
@@ -195,29 +206,29 @@
     "seed": 5,
     "theta": {},
     "givens": {
-     "m": 8,
-     "of": 3,
-     "b": 48,
-     "factor": false
+     "m": 9,
+     "of": 4,
+     "b": 60,
+     "factor": true
     }
    },
    {
     "seed": 6,
     "theta": {},
     "givens": {
-     "m": 9,
-     "of": 2,
+     "m": 4,
+     "of": 4,
      "b": 36,
-     "factor": false
+     "factor": true
     }
    },
    {
     "seed": 7,
     "theta": {},
     "givens": {
-     "m": 6,
-     "of": 4,
-     "b": 60,
+     "m": 4,
+     "of": 2,
+     "b": 24,
      "factor": true
     }
    },
@@ -225,8 +236,8 @@
     "seed": 8,
     "theta": {},
     "givens": {
-     "m": 9,
-     "of": 3,
+     "m": 8,
+     "of": 2,
      "b": 40,
      "factor": true
     }
@@ -236,9 +247,9 @@
     "theta": {},
     "givens": {
      "m": 4,
-     "of": 2,
+     "of": 4,
      "b": 48,
-     "factor": true
+     "factor": false
     }
    },
    {
@@ -246,8 +257,8 @@
     "theta": {},
     "givens": {
      "m": 9,
-     "of": 4,
-     "b": 48,
+     "of": 3,
+     "b": 24,
      "factor": false
     }
    },
@@ -255,10 +266,10 @@
     "seed": 11,
     "theta": {},
     "givens": {
-     "m": 4,
-     "of": 4,
-     "b": 48,
-     "factor": true
+     "m": 9,
+     "of": 2,
+     "b": 40,
+     "factor": false
     }
    },
    {
@@ -266,8 +277,8 @@
     "theta": {},
     "givens": {
      "m": 6,
-     "of": 4,
-     "b": 24,
+     "of": 3,
+     "b": 48,
      "factor": true
     }
    },
@@ -275,9 +286,9 @@
     "seed": 13,
     "theta": {},
     "givens": {
-     "m": 8,
-     "of": 2,
-     "b": 36,
+     "m": 9,
+     "of": 3,
+     "b": 60,
      "factor": false
     }
    },
@@ -285,20 +296,20 @@
     "seed": 14,
     "theta": {},
     "givens": {
-     "m": 4,
-     "of": 3,
-     "b": 48,
-     "factor": false
+     "m": 8,
+     "of": 4,
+     "b": 36,
+     "factor": true
     }
    },
    {
     "seed": 15,
     "theta": {},
     "givens": {
-     "m": 4,
+     "m": 6,
      "of": 4,
      "b": 24,
-     "factor": false
+     "factor": true
     }
    },
    {
@@ -306,9 +317,9 @@
     "theta": {},
     "givens": {
      "m": 6,
-     "of": 3,
-     "b": 36,
-     "factor": true
+     "of": 4,
+     "b": 24,
+     "factor": false
     }
    },
    {
@@ -316,18 +327,18 @@
     "theta": {},
     "givens": {
      "m": 6,
-     "of": 2,
+     "of": 3,
      "b": 40,
-     "factor": true
+     "factor": false
     }
    },
    {
     "seed": 18,
     "theta": {},
     "givens": {
-     "m": 9,
-     "of": 3,
-     "b": 48,
+     "m": 6,
+     "of": 4,
+     "b": 60,
      "factor": false
     }
    },
@@ -335,18 +346,18 @@
     "seed": 19,
     "theta": {},
     "givens": {
-     "m": 9,
+     "m": 4,
      "of": 2,
-     "b": 40,
-     "factor": true
+     "b": 48,
+     "factor": false
     }
    },
    {
     "seed": 20,
     "theta": {},
     "givens": {
-     "m": 6,
-     "of": 3,
+     "m": 9,
+     "of": 2,
      "b": 60,
      "factor": true
     }
@@ -355,9 +366,9 @@
     "seed": 21,
     "theta": {},
     "givens": {
-     "m": 8,
+     "m": 4,
      "of": 4,
-     "b": 24,
+     "b": 60,
      "factor": true
     }
    },
@@ -365,19 +376,19 @@
     "seed": 22,
     "theta": {},
     "givens": {
-     "m": 9,
-     "of": 4,
+     "m": 4,
+     "of": 3,
      "b": 60,
-     "factor": true
+     "factor": false
     }
    },
    {
     "seed": 23,
     "theta": {},
     "givens": {
-     "m": 6,
-     "of": 4,
-     "b": 24,
+     "m": 4,
+     "of": 3,
+     "b": 36,
      "factor": false
     }
    },
@@ -386,18 +397,18 @@
     "theta": {},
     "givens": {
      "m": 4,
-     "of": 4,
-     "b": 36,
-     "factor": false
+     "of": 2,
+     "b": 40,
+     "factor": true
     }
    },
    {
     "seed": 25,
     "theta": {},
     "givens": {
-     "m": 6,
-     "of": 4,
-     "b": 48,
+     "m": 9,
+     "of": 3,
+     "b": 40,
      "factor": true
     }
    },
@@ -406,9 +417,9 @@
     "theta": {},
     "givens": {
      "m": 8,
-     "of": 4,
-     "b": 40,
-     "factor": false
+     "of": 2,
+     "b": 24,
+     "factor": true
     }
    },
    {
@@ -425,10 +436,10 @@
     "seed": 28,
     "theta": {},
     "givens": {
-     "m": 8,
+     "m": 6,
      "of": 2,
-     "b": 24,
-     "factor": true
+     "b": 36,
+     "factor": false
     }
    },
    {
@@ -436,11 +447,12 @@
     "theta": {},
     "givens": {
      "m": 9,
-     "of": 2,
-     "b": 60,
+     "of": 4,
+     "b": 48,
      "factor": false
     }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

@@ -1,9 +1,6 @@
 {
  "family": "larger_perimeter",
- "grid": [
-  {}
- ],
- "instances": 32,
+ "instances": 31,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -51,31 +48,23 @@
   "rel.square_perimeter|relation-field": 1.0
  },
  "largest_result": {
-  "add.digit_on": 34,
-  "add.fact": 18,
+  "add.digit_on": 36,
+  "add.fact": 19,
   "div.fact": 9,
   "geo.side_count": 4,
   "mul.fact": 36,
   "mul.missing_fact": 9,
   "mul.square_fact": 9,
   "pv.all_zero": 0,
-  "pv.bring_down": 6,
-  "pv.compose": 34,
-  "pv.ones": 4,
+  "pv.bring_down": 8,
+  "pv.compose": 36,
+  "pv.ones": 6,
   "pv.tens": 1
  },
  "results": {
   "add.digit_on": [
    [
     20,
-    22
-   ],
-   [
-    24,
-    26
-   ],
-   [
-    28,
     28
    ],
    [
@@ -89,16 +78,16 @@
    [
     34,
     34
+   ],
+   [
+    36,
+    36
    ]
   ],
   "add.fact": [
    [
     2,
-    8
-   ],
-   [
-    10,
-    18
+    19
    ]
   ],
   "div.fact": [
@@ -167,12 +156,12 @@
   ],
   "pv.bring_down": [
    [
-    2,
-    2
+    4,
+    4
    ],
    [
-    6,
-    6
+    8,
+    8
    ]
   ],
   "pv.compose": [
@@ -207,6 +196,10 @@
    [
     34,
     34
+   ],
+   [
+    36,
+    36
    ]
   ],
   "pv.ones": [
@@ -221,6 +214,10 @@
    [
     4,
     4
+   ],
+   [
+    6,
+    6
    ]
   ],
   "pv.tens": [
@@ -234,26 +231,26 @@
  "check_inputs": {},
  "ineligible": {
   "pv.all_zero|number-board": {
-   "reason": "rule 7(a): step s9's binding [('p', ('pv.split', (('p', ('add.fact', (('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 1)), '3'), None)), '[7, 3, 7, 3]'), None)), '[7, 3, 7, 3]'), 0), ('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 1)), '3'), None)), '[7, 3, 7, 3]'), None)), '[7, 3, 7, 3]'), 1)), '10'), None),), '[0, 1]'), 0), ('p', ('pv.split', (('p', ('add.fact', (('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 1)), '3'), None)), '[7, 3, 7, 3]'), None)), '[7, 3, 7, 3]'), 0), ('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 1)), '3'), None)), '[7, 3, 7, 3]'), None)), '[7, 3, 7, 3]'), 1)), '10'), None),), '[0, 1]'), 0)] is not a legal ordered group under (H), so the pick does not decode to its inputs",
+   "reason": "rule 7(a): step s9's binding [('p', ('pv.split', (('p', ('add.fact', (('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 1)), '2'), None)), '[8, 2, 8, 2]'), None)), '[8, 2, 8, 2]'), 0), ('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 1)), '2'), None)), '[8, 2, 8, 2]'), None)), '[8, 2, 8, 2]'), 1)), '10'), None),), '[0, 1]'), 0), ('p', ('pv.split', (('p', ('add.fact', (('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 1)), '2'), None)), '[8, 2, 8, 2]'), None)), '[8, 2, 8, 2]'), 0), ('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 1)), '2'), None)), '[8, 2, 8, 2]'), None)), '[8, 2, 8, 2]'), 1)), '10'), None),), '[0, 1]'), 0)] is not a legal ordered group under (H), so the pick does not decode to its inputs",
    "givens": {
-    "A1": 21,
-    "s1": 7,
-    "A2": 36,
+    "A1": 16,
+    "s1": 8,
+    "A2": 25,
     "story": [
      {
-      "text": "Rectangle A covers 21 square units and is 7 units long, and square B covers 36 square units.",
+      "text": "Rectangle A covers 16 square units and is 8 units long, and square B covers 25 square units.",
       "asks": [
        {
         "situation": "area_side",
         "q": [
-         21,
-         7
+         16,
+         8
         ]
        },
        {
         "situation": "square_area",
         "q": [
-         36
+         25
         ]
        }
       ]
@@ -264,17 +261,17 @@
        {
         "situation": "perimeter",
         "q": [
-         7,
-         3,
-         7,
-         3
+         8,
+         2,
+         8,
+         2
         ]
        },
        {
         "situation": "square_perimeter",
         "q": [
          4,
-         6
+         5
         ]
        }
       ]
@@ -284,26 +281,26 @@
    }
   },
   "pv.all_zero|number-field": {
-   "reason": "rule 7(a): step s9's binding [('p', ('pv.split', (('p', ('add.fact', (('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 1)), '3'), None)), '[7, 3, 7, 3]'), None)), '[7, 3, 7, 3]'), 0), ('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 1)), '3'), None)), '[7, 3, 7, 3]'), None)), '[7, 3, 7, 3]'), 1)), '10'), None),), '[0, 1]'), 0), ('p', ('pv.split', (('p', ('add.fact', (('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 1)), '3'), None)), '[7, 3, 7, 3]'), None)), '[7, 3, 7, 3]'), 0), ('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[21, 7]'), 1)), '3'), None)), '[7, 3, 7, 3]'), None)), '[7, 3, 7, 3]'), 1)), '10'), None),), '[0, 1]'), 0)] is not a legal ordered group under (H), so the pick does not decode to its inputs",
+   "reason": "rule 7(a): step s9's binding [('p', ('pv.split', (('p', ('add.fact', (('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 1)), '2'), None)), '[8, 2, 8, 2]'), None)), '[8, 2, 8, 2]'), 0), ('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 1)), '2'), None)), '[8, 2, 8, 2]'), None)), '[8, 2, 8, 2]'), 1)), '10'), None),), '[0, 1]'), 0), ('p', ('pv.split', (('p', ('add.fact', (('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 1)), '2'), None)), '[8, 2, 8, 2]'), None)), '[8, 2, 8, 2]'), 0), ('p', ('rel.perimeter', (('g', 'story', 1), ('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 1), ('g', 'story', 0), ('p', ('div.fact', (('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 0), ('p', ('rel.area_side', (('g', 'story', 0),), '[16, 8]'), 1)), '2'), None)), '[8, 2, 8, 2]'), None)), '[8, 2, 8, 2]'), 1)), '10'), None),), '[0, 1]'), 0)] is not a legal ordered group under (H), so the pick does not decode to its inputs",
    "givens": {
-    "A1": 21,
-    "s1": 7,
-    "A2": 36,
+    "A1": 16,
+    "s1": 8,
+    "A2": 25,
     "story": [
      {
-      "text": "Rectangle A covers 21 square units and is 7 units long, and square B covers 36 square units.",
+      "text": "Rectangle A covers 16 square units and is 8 units long, and square B covers 25 square units.",
       "asks": [
        {
         "situation": "area_side",
         "q": [
-         21,
-         7
+         16,
+         8
         ]
        },
        {
         "situation": "square_area",
         "q": [
-         36
+         25
         ]
        }
       ]
@@ -314,17 +311,17 @@
        {
         "situation": "perimeter",
         "q": [
-         7,
-         3,
-         7,
-         3
+         8,
+         2,
+         8,
+         2
         ]
        },
        {
         "situation": "square_perimeter",
         "q": [
          4,
-         6
+         5
         ]
        }
       ]
@@ -445,8 +442,6 @@
    "0|add.fact|3": "working",
    "0|pv.all_zero|0": "answer",
    "0|pv.all_zero|1": "answer",
-   "0|pv.all_zero|2": "answer",
-   "0|pv.all_zero|3": "answer",
    "0|pv.bring_down|0": "answer",
    "0|pv.bring_down|1": "answer",
    "0|pv.ones|0": "answer",
@@ -468,108 +463,100 @@
   },
   "reads": {
    "0|add.fact|0": [
-    9,
-    21
+    4,
+    19
    ],
    "0|add.fact|1": [
-    15,
-    21
+    13,
+    19
    ],
    "0|add.fact|2": [
-    3,
-    13
+    1,
+    15
    ],
    "0|add.fact|3": [
-    9,
-    13
+    10,
+    15
    ],
    "0|pv.all_zero|0": [
-    3,
-    3
-   ],
-   "0|pv.all_zero|1": [
-    3,
-    3
-   ],
-   "0|pv.all_zero|2": [
     1,
     1
    ],
-   "0|pv.all_zero|3": [
+   "0|pv.all_zero|1": [
     1,
     1
    ],
    "0|pv.bring_down|0": [
-    6,
-    6
+    3,
+    3
    ],
    "0|pv.bring_down|1": [
-    6,
-    6
+    3,
+    3
    ],
    "0|pv.ones|0": [
-    12,
-    12
+    15,
+    15
    ],
    "0|pv.ones|1": [
-    12,
-    12
+    15,
+    15
    ],
    "0|pv.ones|2": [
-    4,
-    4
+    5,
+    5
    ],
    "0|pv.ones|3": [
-    4,
-    4
+    5,
+    5
    ],
    "1|add.fact|0": [
-    18,
-    22
+    14,
+    19
    ],
    "1|add.fact|1": [
-    22,
-    22
+    19,
+    19
    ],
    "1|add.fact|2": [
-    18,
-    22
+    14,
+    19
    ],
    "1|add.fact|3": [
-    22,
-    22
+    19,
+    19
    ],
    "1|add.fact|4": [
     0,
-    4
+    5
    ],
    "1|add.fact|5": [
-    4,
-    4
+    5,
+    5
    ],
    "1|add.fact|6": [
     0,
-    4
+    5
    ],
    "1|add.fact|7": [
-    4,
-    4
+    5,
+    5
    ],
    "1|pv.tens|0": [
     0,
-    12
+    15
    ],
    "1|pv.tens|1": [
     0,
-    12
+    15
    ],
    "1|pv.tens|2": [
     0,
-    4
+    5
    ],
    "1|pv.tens|3": [
     0,
-    4
+    5
    ]
   },
   "cells": {
@@ -686,81 +673,29 @@
     }
    }
   ],
-  "thetas": [
-   {
-    "theta": {},
-    "givens": {
-     "A1": 12,
-     "s1": 4,
-     "A2": 25,
-     "story": [
-      {
-       "text": "Rectangle A covers 12 square units and is 4 units long, and square B covers 25 square units.",
-       "asks": [
-        {
-         "situation": "area_side",
-         "q": [
-          12,
-          4
-         ]
-        },
-        {
-         "situation": "square_area",
-         "q": [
-          25
-         ]
-        }
-       ]
-      },
-      {
-       "text": "What is the perimeter of each shape, and which perimeter is greater?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          4,
-          3,
-          4,
-          3
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
-          5
-         ]
-        }
-       ]
-      }
-     ],
-     "shape": "square"
-    }
-   }
-  ],
   "seeds": [
    {
     "seed": 1,
     "theta": {},
     "givens": {
-     "A1": 6,
-     "s1": 2,
-     "A2": 25,
+     "A1": 18,
+     "s1": 9,
+     "A2": 81,
      "story": [
       {
-       "text": "Rectangle A covers 6 square units and is 2 units long, and square B covers 25 square units.",
+       "text": "Rectangle A covers 18 square units and is 9 units long, and square B covers 81 square units.",
        "asks": [
         {
          "situation": "area_side",
          "q": [
-          6,
-          2
+          18,
+          9
          ]
         },
         {
          "situation": "square_area",
          "q": [
-          25
+          81
          ]
         }
        ]
@@ -771,17 +706,17 @@
         {
          "situation": "perimeter",
          "q": [
+          9,
           2,
-          3,
-          2,
-          3
+          9,
+          2
          ]
         },
         {
          "situation": "square_perimeter",
          "q": [
           4,
-          5
+          9
          ]
         }
        ]
@@ -794,18 +729,18 @@
     "seed": 2,
     "theta": {},
     "givens": {
-     "A1": 24,
-     "s1": 3,
+     "A1": 81,
+     "s1": 9,
      "A2": 4,
      "story": [
       {
-       "text": "Rectangle A covers 24 square units and is 3 units long, and square B covers 4 square units.",
+       "text": "Rectangle A covers 81 square units and is 9 units long, and square B covers 4 square units.",
        "asks": [
         {
          "situation": "area_side",
          "q": [
-          24,
-          3
+          81,
+          9
          ]
         },
         {
@@ -822,10 +757,10 @@
         {
          "situation": "perimeter",
          "q": [
-          3,
-          8,
-          3,
-          8
+          9,
+          9,
+          9,
+          9
          ]
         },
         {
@@ -843,108 +778,6 @@
    },
    {
     "seed": 3,
-    "theta": {},
-    "givens": {
-     "A1": 6,
-     "s1": 3,
-     "A2": 49,
-     "story": [
-      {
-       "text": "Rectangle A covers 6 square units and is 3 units long, and square B covers 49 square units.",
-       "asks": [
-        {
-         "situation": "area_side",
-         "q": [
-          6,
-          3
-         ]
-        },
-        {
-         "situation": "square_area",
-         "q": [
-          49
-         ]
-        }
-       ]
-      },
-      {
-       "text": "What is the perimeter of each shape, and which perimeter is greater?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          3,
-          2,
-          3,
-          2
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
-          7
-         ]
-        }
-       ]
-      }
-     ],
-     "shape": "square"
-    }
-   },
-   {
-    "seed": 4,
-    "theta": {},
-    "givens": {
-     "A1": 30,
-     "s1": 6,
-     "A2": 25,
-     "story": [
-      {
-       "text": "Rectangle A covers 30 square units and is 6 units long, and square B covers 25 square units.",
-       "asks": [
-        {
-         "situation": "area_side",
-         "q": [
-          30,
-          6
-         ]
-        },
-        {
-         "situation": "square_area",
-         "q": [
-          25
-         ]
-        }
-       ]
-      },
-      {
-       "text": "What is the perimeter of each shape, and which perimeter is greater?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          6,
-          5,
-          6,
-          5
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
-          5
-         ]
-        }
-       ]
-      }
-     ],
-     "shape": "square"
-    }
-   },
-   {
-    "seed": 5,
     "theta": {},
     "givens": {
      "A1": 8,
@@ -995,72 +828,21 @@
     }
    },
    {
-    "seed": 6,
+    "seed": 4,
     "theta": {},
     "givens": {
-     "A1": 40,
-     "s1": 8,
-     "A2": 25,
-     "story": [
-      {
-       "text": "Rectangle A covers 40 square units and is 8 units long, and square B covers 25 square units.",
-       "asks": [
-        {
-         "situation": "area_side",
-         "q": [
-          40,
-          8
-         ]
-        },
-        {
-         "situation": "square_area",
-         "q": [
-          25
-         ]
-        }
-       ]
-      },
-      {
-       "text": "What is the perimeter of each shape, and which perimeter is greater?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          8,
-          5,
-          8,
-          5
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
-          5
-         ]
-        }
-       ]
-      }
-     ],
-     "shape": "square"
-    }
-   },
-   {
-    "seed": 7,
-    "theta": {},
-    "givens": {
-     "A1": 27,
-     "s1": 9,
+     "A1": 18,
+     "s1": 2,
      "A2": 4,
      "story": [
       {
-       "text": "Rectangle A covers 27 square units and is 9 units long, and square B covers 4 square units.",
+       "text": "Rectangle A covers 18 square units and is 2 units long, and square B covers 4 square units.",
        "asks": [
         {
          "situation": "area_side",
          "q": [
-          27,
-          9
+          18,
+          2
          ]
         },
         {
@@ -1077,10 +859,10 @@
         {
          "situation": "perimeter",
          "q": [
+          2,
           9,
-          3,
-          9,
-          3
+          2,
+          9
          ]
         },
         {
@@ -1097,21 +879,21 @@
     }
    },
    {
-    "seed": 8,
+    "seed": 5,
     "theta": {},
     "givens": {
-     "A1": 42,
-     "s1": 7,
+     "A1": 24,
+     "s1": 8,
      "A2": 9,
      "story": [
       {
-       "text": "Rectangle A covers 42 square units and is 7 units long, and square B covers 9 square units.",
+       "text": "Rectangle A covers 24 square units and is 8 units long, and square B covers 9 square units.",
        "asks": [
         {
          "situation": "area_side",
          "q": [
-          42,
-          7
+          24,
+          8
          ]
         },
         {
@@ -1128,10 +910,10 @@
         {
          "situation": "perimeter",
          "q": [
-          7,
-          6,
-          7,
-          6
+          8,
+          3,
+          8,
+          3
          ]
         },
         {
@@ -1148,20 +930,224 @@
     }
    },
    {
-    "seed": 9,
+    "seed": 6,
     "theta": {},
     "givens": {
-     "A1": 63,
-     "s1": 9,
-     "A2": 16,
+     "A1": 72,
+     "s1": 8,
+     "A2": 64,
      "story": [
       {
-       "text": "Rectangle A covers 63 square units and is 9 units long, and square B covers 16 square units.",
+       "text": "Rectangle A covers 72 square units and is 8 units long, and square B covers 64 square units.",
        "asks": [
         {
          "situation": "area_side",
          "q": [
-          63,
+          72,
+          8
+         ]
+        },
+        {
+         "situation": "square_area",
+         "q": [
+          64
+         ]
+        }
+       ]
+      },
+      {
+       "text": "What is the perimeter of each shape, and which perimeter is greater?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          8,
+          9,
+          8,
+          9
+         ]
+        },
+        {
+         "situation": "square_perimeter",
+         "q": [
+          4,
+          8
+         ]
+        }
+       ]
+      }
+     ],
+     "shape": "square"
+    }
+   },
+   {
+    "seed": 7,
+    "theta": {},
+    "givens": {
+     "A1": 10,
+     "s1": 5,
+     "A2": 36,
+     "story": [
+      {
+       "text": "Rectangle A covers 10 square units and is 5 units long, and square B covers 36 square units.",
+       "asks": [
+        {
+         "situation": "area_side",
+         "q": [
+          10,
+          5
+         ]
+        },
+        {
+         "situation": "square_area",
+         "q": [
+          36
+         ]
+        }
+       ]
+      },
+      {
+       "text": "What is the perimeter of each shape, and which perimeter is greater?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          5,
+          2,
+          5,
+          2
+         ]
+        },
+        {
+         "situation": "square_perimeter",
+         "q": [
+          4,
+          6
+         ]
+        }
+       ]
+      }
+     ],
+     "shape": "square"
+    }
+   },
+   {
+    "seed": 8,
+    "theta": {},
+    "givens": {
+     "A1": 10,
+     "s1": 2,
+     "A2": 16,
+     "story": [
+      {
+       "text": "Rectangle A covers 10 square units and is 2 units long, and square B covers 16 square units.",
+       "asks": [
+        {
+         "situation": "area_side",
+         "q": [
+          10,
+          2
+         ]
+        },
+        {
+         "situation": "square_area",
+         "q": [
+          16
+         ]
+        }
+       ]
+      },
+      {
+       "text": "What is the perimeter of each shape, and which perimeter is greater?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          2,
+          5,
+          2,
+          5
+         ]
+        },
+        {
+         "situation": "square_perimeter",
+         "q": [
+          4,
+          4
+         ]
+        }
+       ]
+      }
+     ],
+     "shape": "square"
+    }
+   },
+   {
+    "seed": 9,
+    "theta": {},
+    "givens": {
+     "A1": 12,
+     "s1": 6,
+     "A2": 4,
+     "story": [
+      {
+       "text": "Rectangle A covers 12 square units and is 6 units long, and square B covers 4 square units.",
+       "asks": [
+        {
+         "situation": "area_side",
+         "q": [
+          12,
+          6
+         ]
+        },
+        {
+         "situation": "square_area",
+         "q": [
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "What is the perimeter of each shape, and which perimeter is greater?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          6,
+          2,
+          6,
+          2
+         ]
+        },
+        {
+         "situation": "square_perimeter",
+         "q": [
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ],
+     "shape": "square"
+    }
+   },
+   {
+    "seed": 10,
+    "theta": {},
+    "givens": {
+     "A1": 54,
+     "s1": 9,
+     "A2": 16,
+     "story": [
+      {
+       "text": "Rectangle A covers 54 square units and is 9 units long, and square B covers 16 square units.",
+       "asks": [
+        {
+         "situation": "area_side",
+         "q": [
+          54,
           9
          ]
         },
@@ -1180,67 +1166,16 @@
          "situation": "perimeter",
          "q": [
           9,
-          7,
+          6,
           9,
-          7
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
-          4
-         ]
-        }
-       ]
-      }
-     ],
-     "shape": "square"
-    }
-   },
-   {
-    "seed": 10,
-    "theta": {},
-    "givens": {
-     "A1": 32,
-     "s1": 8,
-     "A2": 36,
-     "story": [
-      {
-       "text": "Rectangle A covers 32 square units and is 8 units long, and square B covers 36 square units.",
-       "asks": [
-        {
-         "situation": "area_side",
-         "q": [
-          32,
-          8
-         ]
-        },
-        {
-         "situation": "square_area",
-         "q": [
-          36
-         ]
-        }
-       ]
-      },
-      {
-       "text": "What is the perimeter of each shape, and which perimeter is greater?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          8,
-          4,
-          8,
-          4
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
           6
+         ]
+        },
+        {
+         "situation": "square_perimeter",
+         "q": [
+          4,
+          4
          ]
         }
        ]
@@ -1253,24 +1188,24 @@
     "seed": 11,
     "theta": {},
     "givens": {
-     "A1": 36,
-     "s1": 6,
-     "A2": 36,
+     "A1": 24,
+     "s1": 3,
+     "A2": 81,
      "story": [
       {
-       "text": "Rectangle A covers 36 square units and is 6 units long, and square B covers 36 square units.",
+       "text": "Rectangle A covers 24 square units and is 3 units long, and square B covers 81 square units.",
        "asks": [
         {
          "situation": "area_side",
          "q": [
-          36,
-          6
+          24,
+          3
          ]
         },
         {
          "situation": "square_area",
          "q": [
-          36
+          81
          ]
         }
        ]
@@ -1281,17 +1216,17 @@
         {
          "situation": "perimeter",
          "q": [
-          6,
-          6,
-          6,
-          6
+          3,
+          8,
+          3,
+          8
          ]
         },
         {
          "situation": "square_perimeter",
          "q": [
           4,
-          6
+          9
          ]
         }
        ]
@@ -1304,18 +1239,18 @@
     "seed": 12,
     "theta": {},
     "givens": {
-     "A1": 48,
-     "s1": 8,
+     "A1": 4,
+     "s1": 2,
      "A2": 36,
      "story": [
       {
-       "text": "Rectangle A covers 48 square units and is 8 units long, and square B covers 36 square units.",
+       "text": "Rectangle A covers 4 square units and is 2 units long, and square B covers 36 square units.",
        "asks": [
         {
          "situation": "area_side",
          "q": [
-          48,
-          8
+          4,
+          2
          ]
         },
         {
@@ -1332,10 +1267,10 @@
         {
          "situation": "perimeter",
          "q": [
-          8,
-          6,
-          8,
-          6
+          2,
+          2,
+          2,
+          2
          ]
         },
         {
@@ -1355,24 +1290,24 @@
     "seed": 13,
     "theta": {},
     "givens": {
-     "A1": 30,
+     "A1": 35,
      "s1": 5,
-     "A2": 36,
+     "A2": 4,
      "story": [
       {
-       "text": "Rectangle A covers 30 square units and is 5 units long, and square B covers 36 square units.",
+       "text": "Rectangle A covers 35 square units and is 5 units long, and square B covers 4 square units.",
        "asks": [
         {
          "situation": "area_side",
          "q": [
-          30,
+          35,
           5
          ]
         },
         {
          "situation": "square_area",
          "q": [
-          36
+          4
          ]
         }
        ]
@@ -1384,16 +1319,16 @@
          "situation": "perimeter",
          "q": [
           5,
-          6,
+          7,
           5,
-          6
+          7
          ]
         },
         {
          "situation": "square_perimeter",
          "q": [
           4,
-          6
+          2
          ]
         }
        ]
@@ -1406,17 +1341,17 @@
     "seed": 14,
     "theta": {},
     "givens": {
-     "A1": 21,
+     "A1": 28,
      "s1": 7,
      "A2": 36,
      "story": [
       {
-       "text": "Rectangle A covers 21 square units and is 7 units long, and square B covers 36 square units.",
+       "text": "Rectangle A covers 28 square units and is 7 units long, and square B covers 36 square units.",
        "asks": [
         {
          "situation": "area_side",
          "q": [
-          21,
+          28,
           7
          ]
         },
@@ -1435,9 +1370,9 @@
          "situation": "perimeter",
          "q": [
           7,
-          3,
+          4,
           7,
-          3
+          4
          ]
         },
         {
@@ -1457,120 +1392,18 @@
     "seed": 15,
     "theta": {},
     "givens": {
-     "A1": 56,
-     "s1": 7,
-     "A2": 16,
-     "story": [
-      {
-       "text": "Rectangle A covers 56 square units and is 7 units long, and square B covers 16 square units.",
-       "asks": [
-        {
-         "situation": "area_side",
-         "q": [
-          56,
-          7
-         ]
-        },
-        {
-         "situation": "square_area",
-         "q": [
-          16
-         ]
-        }
-       ]
-      },
-      {
-       "text": "What is the perimeter of each shape, and which perimeter is greater?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          7,
-          8,
-          7,
-          8
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
-          4
-         ]
-        }
-       ]
-      }
-     ],
-     "shape": "square"
-    }
-   },
-   {
-    "seed": 16,
-    "theta": {},
-    "givens": {
-     "A1": 30,
-     "s1": 5,
-     "A2": 4,
-     "story": [
-      {
-       "text": "Rectangle A covers 30 square units and is 5 units long, and square B covers 4 square units.",
-       "asks": [
-        {
-         "situation": "area_side",
-         "q": [
-          30,
-          5
-         ]
-        },
-        {
-         "situation": "square_area",
-         "q": [
-          4
-         ]
-        }
-       ]
-      },
-      {
-       "text": "What is the perimeter of each shape, and which perimeter is greater?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          5,
-          6,
-          5,
-          6
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
-          2
-         ]
-        }
-       ]
-      }
-     ],
-     "shape": "square"
-    }
-   },
-   {
-    "seed": 17,
-    "theta": {},
-    "givens": {
-     "A1": 64,
-     "s1": 8,
+     "A1": 18,
+     "s1": 2,
      "A2": 36,
      "story": [
       {
-       "text": "Rectangle A covers 64 square units and is 8 units long, and square B covers 36 square units.",
+       "text": "Rectangle A covers 18 square units and is 2 units long, and square B covers 36 square units.",
        "asks": [
         {
          "situation": "area_side",
          "q": [
-          64,
-          8
+          18,
+          2
          ]
         },
         {
@@ -1587,10 +1420,10 @@
         {
          "situation": "perimeter",
          "q": [
-          8,
-          8,
-          8,
-          8
+          2,
+          9,
+          2,
+          9
          ]
         },
         {
@@ -1607,21 +1440,21 @@
     }
    },
    {
-    "seed": 18,
+    "seed": 16,
     "theta": {},
     "givens": {
-     "A1": 40,
-     "s1": 8,
+     "A1": 20,
+     "s1": 5,
      "A2": 16,
      "story": [
       {
-       "text": "Rectangle A covers 40 square units and is 8 units long, and square B covers 16 square units.",
+       "text": "Rectangle A covers 20 square units and is 5 units long, and square B covers 16 square units.",
        "asks": [
         {
          "situation": "area_side",
          "q": [
-          40,
-          8
+          20,
+          5
          ]
         },
         {
@@ -1638,10 +1471,10 @@
         {
          "situation": "perimeter",
          "q": [
-          8,
           5,
-          8,
-          5
+          4,
+          5,
+          4
          ]
         },
         {
@@ -1658,72 +1491,21 @@
     }
    },
    {
-    "seed": 19,
+    "seed": 17,
     "theta": {},
     "givens": {
-     "A1": 12,
-     "s1": 6,
-     "A2": 49,
-     "story": [
-      {
-       "text": "Rectangle A covers 12 square units and is 6 units long, and square B covers 49 square units.",
-       "asks": [
-        {
-         "situation": "area_side",
-         "q": [
-          12,
-          6
-         ]
-        },
-        {
-         "situation": "square_area",
-         "q": [
-          49
-         ]
-        }
-       ]
-      },
-      {
-       "text": "What is the perimeter of each shape, and which perimeter is greater?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          6,
-          2,
-          6,
-          2
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
-          7
-         ]
-        }
-       ]
-      }
-     ],
-     "shape": "square"
-    }
-   },
-   {
-    "seed": 20,
-    "theta": {},
-    "givens": {
-     "A1": 25,
-     "s1": 5,
+     "A1": 27,
+     "s1": 3,
      "A2": 9,
      "story": [
       {
-       "text": "Rectangle A covers 25 square units and is 5 units long, and square B covers 9 square units.",
+       "text": "Rectangle A covers 27 square units and is 3 units long, and square B covers 9 square units.",
        "asks": [
         {
          "situation": "area_side",
          "q": [
-          25,
-          5
+          27,
+          3
          ]
         },
         {
@@ -1740,10 +1522,163 @@
         {
          "situation": "perimeter",
          "q": [
-          5,
-          5,
-          5,
-          5
+          3,
+          9,
+          3,
+          9
+         ]
+        },
+        {
+         "situation": "square_perimeter",
+         "q": [
+          4,
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "shape": "square"
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "A1": 36,
+     "s1": 6,
+     "A2": 81,
+     "story": [
+      {
+       "text": "Rectangle A covers 36 square units and is 6 units long, and square B covers 81 square units.",
+       "asks": [
+        {
+         "situation": "area_side",
+         "q": [
+          36,
+          6
+         ]
+        },
+        {
+         "situation": "square_area",
+         "q": [
+          81
+         ]
+        }
+       ]
+      },
+      {
+       "text": "What is the perimeter of each shape, and which perimeter is greater?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          6,
+          6,
+          6,
+          6
+         ]
+        },
+        {
+         "situation": "square_perimeter",
+         "q": [
+          4,
+          9
+         ]
+        }
+       ]
+      }
+     ],
+     "shape": "square"
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "A1": 4,
+     "s1": 2,
+     "A2": 4,
+     "story": [
+      {
+       "text": "Rectangle A covers 4 square units and is 2 units long, and square B covers 4 square units.",
+       "asks": [
+        {
+         "situation": "area_side",
+         "q": [
+          4,
+          2
+         ]
+        },
+        {
+         "situation": "square_area",
+         "q": [
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "What is the perimeter of each shape, and which perimeter is greater?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          2,
+          2,
+          2,
+          2
+         ]
+        },
+        {
+         "situation": "square_perimeter",
+         "q": [
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ],
+     "shape": "square"
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "A1": 54,
+     "s1": 6,
+     "A2": 9,
+     "story": [
+      {
+       "text": "Rectangle A covers 54 square units and is 6 units long, and square B covers 9 square units.",
+       "asks": [
+        {
+         "situation": "area_side",
+         "q": [
+          54,
+          6
+         ]
+        },
+        {
+         "situation": "square_area",
+         "q": [
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "What is the perimeter of each shape, and which perimeter is greater?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          6,
+          9,
+          6,
+          9
          ]
         },
         {
@@ -1763,375 +1698,18 @@
     "seed": 21,
     "theta": {},
     "givens": {
-     "A1": 8,
-     "s1": 4,
-     "A2": 36,
-     "story": [
-      {
-       "text": "Rectangle A covers 8 square units and is 4 units long, and square B covers 36 square units.",
-       "asks": [
-        {
-         "situation": "area_side",
-         "q": [
-          8,
-          4
-         ]
-        },
-        {
-         "situation": "square_area",
-         "q": [
-          36
-         ]
-        }
-       ]
-      },
-      {
-       "text": "What is the perimeter of each shape, and which perimeter is greater?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          4,
-          2,
-          4,
-          2
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
-          6
-         ]
-        }
-       ]
-      }
-     ],
-     "shape": "square"
-    }
-   },
-   {
-    "seed": 22,
-    "theta": {},
-    "givens": {
      "A1": 16,
-     "s1": 2,
-     "A2": 49,
+     "s1": 4,
+     "A2": 64,
      "story": [
       {
-       "text": "Rectangle A covers 16 square units and is 2 units long, and square B covers 49 square units.",
+       "text": "Rectangle A covers 16 square units and is 4 units long, and square B covers 64 square units.",
        "asks": [
         {
          "situation": "area_side",
          "q": [
           16,
-          2
-         ]
-        },
-        {
-         "situation": "square_area",
-         "q": [
-          49
-         ]
-        }
-       ]
-      },
-      {
-       "text": "What is the perimeter of each shape, and which perimeter is greater?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          2,
-          8,
-          2,
-          8
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
-          7
-         ]
-        }
-       ]
-      }
-     ],
-     "shape": "square"
-    }
-   },
-   {
-    "seed": 23,
-    "theta": {},
-    "givens": {
-     "A1": 30,
-     "s1": 5,
-     "A2": 9,
-     "story": [
-      {
-       "text": "Rectangle A covers 30 square units and is 5 units long, and square B covers 9 square units.",
-       "asks": [
-        {
-         "situation": "area_side",
-         "q": [
-          30,
-          5
-         ]
-        },
-        {
-         "situation": "square_area",
-         "q": [
-          9
-         ]
-        }
-       ]
-      },
-      {
-       "text": "What is the perimeter of each shape, and which perimeter is greater?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          5,
-          6,
-          5,
-          6
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
-          3
-         ]
-        }
-       ]
-      }
-     ],
-     "shape": "square"
-    }
-   },
-   {
-    "seed": 24,
-    "theta": {},
-    "givens": {
-     "A1": 32,
-     "s1": 4,
-     "A2": 81,
-     "story": [
-      {
-       "text": "Rectangle A covers 32 square units and is 4 units long, and square B covers 81 square units.",
-       "asks": [
-        {
-         "situation": "area_side",
-         "q": [
-          32,
           4
-         ]
-        },
-        {
-         "situation": "square_area",
-         "q": [
-          81
-         ]
-        }
-       ]
-      },
-      {
-       "text": "What is the perimeter of each shape, and which perimeter is greater?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          4,
-          8,
-          4,
-          8
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
-          9
-         ]
-        }
-       ]
-      }
-     ],
-     "shape": "square"
-    }
-   },
-   {
-    "seed": 25,
-    "theta": {},
-    "givens": {
-     "A1": 12,
-     "s1": 6,
-     "A2": 81,
-     "story": [
-      {
-       "text": "Rectangle A covers 12 square units and is 6 units long, and square B covers 81 square units.",
-       "asks": [
-        {
-         "situation": "area_side",
-         "q": [
-          12,
-          6
-         ]
-        },
-        {
-         "situation": "square_area",
-         "q": [
-          81
-         ]
-        }
-       ]
-      },
-      {
-       "text": "What is the perimeter of each shape, and which perimeter is greater?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          6,
-          2,
-          6,
-          2
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
-          9
-         ]
-        }
-       ]
-      }
-     ],
-     "shape": "square"
-    }
-   },
-   {
-    "seed": 26,
-    "theta": {},
-    "givens": {
-     "A1": 72,
-     "s1": 8,
-     "A2": 36,
-     "story": [
-      {
-       "text": "Rectangle A covers 72 square units and is 8 units long, and square B covers 36 square units.",
-       "asks": [
-        {
-         "situation": "area_side",
-         "q": [
-          72,
-          8
-         ]
-        },
-        {
-         "situation": "square_area",
-         "q": [
-          36
-         ]
-        }
-       ]
-      },
-      {
-       "text": "What is the perimeter of each shape, and which perimeter is greater?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          8,
-          9,
-          8,
-          9
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
-          6
-         ]
-        }
-       ]
-      }
-     ],
-     "shape": "square"
-    }
-   },
-   {
-    "seed": 27,
-    "theta": {},
-    "givens": {
-     "A1": 32,
-     "s1": 4,
-     "A2": 36,
-     "story": [
-      {
-       "text": "Rectangle A covers 32 square units and is 4 units long, and square B covers 36 square units.",
-       "asks": [
-        {
-         "situation": "area_side",
-         "q": [
-          32,
-          4
-         ]
-        },
-        {
-         "situation": "square_area",
-         "q": [
-          36
-         ]
-        }
-       ]
-      },
-      {
-       "text": "What is the perimeter of each shape, and which perimeter is greater?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          4,
-          8,
-          4,
-          8
-         ]
-        },
-        {
-         "situation": "square_perimeter",
-         "q": [
-          4,
-          6
-         ]
-        }
-       ]
-      }
-     ],
-     "shape": "square"
-    }
-   },
-   {
-    "seed": 28,
-    "theta": {},
-    "givens": {
-     "A1": 8,
-     "s1": 2,
-     "A2": 64,
-     "story": [
-      {
-       "text": "Rectangle A covers 8 square units and is 2 units long, and square B covers 64 square units.",
-       "asks": [
-        {
-         "situation": "area_side",
-         "q": [
-          8,
-          2
          ]
         },
         {
@@ -2148,9 +1726,9 @@
         {
          "situation": "perimeter",
          "q": [
-          2,
           4,
-          2,
+          4,
+          4,
           4
          ]
         },
@@ -2168,21 +1746,225 @@
     }
    },
    {
-    "seed": 29,
+    "seed": 22,
     "theta": {},
     "givens": {
-     "A1": 15,
-     "s1": 3,
-     "A2": 49,
+     "A1": 16,
+     "s1": 8,
+     "A2": 25,
      "story": [
       {
-       "text": "Rectangle A covers 15 square units and is 3 units long, and square B covers 49 square units.",
+       "text": "Rectangle A covers 16 square units and is 8 units long, and square B covers 25 square units.",
        "asks": [
         {
          "situation": "area_side",
          "q": [
-          15,
+          16,
+          8
+         ]
+        },
+        {
+         "situation": "square_area",
+         "q": [
+          25
+         ]
+        }
+       ]
+      },
+      {
+       "text": "What is the perimeter of each shape, and which perimeter is greater?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          8,
+          2,
+          8,
+          2
+         ]
+        },
+        {
+         "situation": "square_perimeter",
+         "q": [
+          4,
+          5
+         ]
+        }
+       ]
+      }
+     ],
+     "shape": "square"
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "A1": 12,
+     "s1": 3,
+     "A2": 4,
+     "story": [
+      {
+       "text": "Rectangle A covers 12 square units and is 3 units long, and square B covers 4 square units.",
+       "asks": [
+        {
+         "situation": "area_side",
+         "q": [
+          12,
           3
+         ]
+        },
+        {
+         "situation": "square_area",
+         "q": [
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "What is the perimeter of each shape, and which perimeter is greater?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          3,
+          4,
+          3,
+          4
+         ]
+        },
+        {
+         "situation": "square_perimeter",
+         "q": [
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ],
+     "shape": "square"
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "A1": 6,
+     "s1": 3,
+     "A2": 64,
+     "story": [
+      {
+       "text": "Rectangle A covers 6 square units and is 3 units long, and square B covers 64 square units.",
+       "asks": [
+        {
+         "situation": "area_side",
+         "q": [
+          6,
+          3
+         ]
+        },
+        {
+         "situation": "square_area",
+         "q": [
+          64
+         ]
+        }
+       ]
+      },
+      {
+       "text": "What is the perimeter of each shape, and which perimeter is greater?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          3,
+          2,
+          3,
+          2
+         ]
+        },
+        {
+         "situation": "square_perimeter",
+         "q": [
+          4,
+          8
+         ]
+        }
+       ]
+      }
+     ],
+     "shape": "square"
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "A1": 9,
+     "s1": 3,
+     "A2": 25,
+     "story": [
+      {
+       "text": "Rectangle A covers 9 square units and is 3 units long, and square B covers 25 square units.",
+       "asks": [
+        {
+         "situation": "area_side",
+         "q": [
+          9,
+          3
+         ]
+        },
+        {
+         "situation": "square_area",
+         "q": [
+          25
+         ]
+        }
+       ]
+      },
+      {
+       "text": "What is the perimeter of each shape, and which perimeter is greater?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          3,
+          3,
+          3,
+          3
+         ]
+        },
+        {
+         "situation": "square_perimeter",
+         "q": [
+          4,
+          5
+         ]
+        }
+       ]
+      }
+     ],
+     "shape": "square"
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "A1": 45,
+     "s1": 5,
+     "A2": 49,
+     "story": [
+      {
+       "text": "Rectangle A covers 45 square units and is 5 units long, and square B covers 49 square units.",
+       "asks": [
+        {
+         "situation": "area_side",
+         "q": [
+          45,
+          5
          ]
         },
         {
@@ -2199,9 +1981,162 @@
         {
          "situation": "perimeter",
          "q": [
-          3,
           5,
-          3,
+          9,
+          5,
+          9
+         ]
+        },
+        {
+         "situation": "square_perimeter",
+         "q": [
+          4,
+          7
+         ]
+        }
+       ]
+      }
+     ],
+     "shape": "square"
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "A1": 36,
+     "s1": 9,
+     "A2": 4,
+     "story": [
+      {
+       "text": "Rectangle A covers 36 square units and is 9 units long, and square B covers 4 square units.",
+       "asks": [
+        {
+         "situation": "area_side",
+         "q": [
+          36,
+          9
+         ]
+        },
+        {
+         "situation": "square_area",
+         "q": [
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "What is the perimeter of each shape, and which perimeter is greater?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          9,
+          4,
+          9,
+          4
+         ]
+        },
+        {
+         "situation": "square_perimeter",
+         "q": [
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ],
+     "shape": "square"
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "A1": 63,
+     "s1": 7,
+     "A2": 25,
+     "story": [
+      {
+       "text": "Rectangle A covers 63 square units and is 7 units long, and square B covers 25 square units.",
+       "asks": [
+        {
+         "situation": "area_side",
+         "q": [
+          63,
+          7
+         ]
+        },
+        {
+         "situation": "square_area",
+         "q": [
+          25
+         ]
+        }
+       ]
+      },
+      {
+       "text": "What is the perimeter of each shape, and which perimeter is greater?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          7,
+          9,
+          7,
+          9
+         ]
+        },
+        {
+         "situation": "square_perimeter",
+         "q": [
+          4,
+          5
+         ]
+        }
+       ]
+      }
+     ],
+     "shape": "square"
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {},
+    "givens": {
+     "A1": 45,
+     "s1": 9,
+     "A2": 49,
+     "story": [
+      {
+       "text": "Rectangle A covers 45 square units and is 9 units long, and square B covers 49 square units.",
+       "asks": [
+        {
+         "situation": "area_side",
+         "q": [
+          45,
+          9
+         ]
+        },
+        {
+         "situation": "square_area",
+         "q": [
+          49
+         ]
+        }
+       ]
+      },
+      {
+       "text": "What is the perimeter of each shape, and which perimeter is greater?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          9,
+          5,
+          9,
           5
          ]
         },
@@ -2218,6 +2153,7 @@
      "shape": "square"
     }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

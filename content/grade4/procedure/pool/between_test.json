@@ -1,23 +1,20 @@
 {
  "family": "between_test",
- "grid": [
-  {}
- ],
- "instances": 32,
+ "instances": 31,
  "failures": 0,
  "failed": [],
  "least_evidence": {
-  "add.decide_carry|option-drop": 0.972222,
-  "add.decide_carry|word-field": 0.972222,
+  "add.decide_carry|option-drop": 0.973684,
+  "add.decide_carry|word-field": 0.973684,
   "add.fact|number-board": 0.999992,
   "add.fact|number-field": 0.999999,
   "add.missing_fact|number-board": 0.999906,
   "add.missing_fact|number-field": 0.999999,
   "cmp.whole|option-drop": 0.925925,
   "cmp.whole|word-field": 0.925925,
-  "div.fact|number-board": 0.999943,
+  "div.fact|number-board": 0.999953,
   "div.fact|number-field": 0.999999,
-  "div.one|number-board": 0.999943,
+  "div.one|number-board": 0.999953,
   "div.one|number-field": 0.999999,
   "frac.cmp_like|option-drop": 0.999861,
   "frac.cmp_like|word-field": 0.999861,
@@ -29,16 +26,16 @@
   "frac.meth_common|word-field": 0.999791,
   "frac.meth_gap|option-drop": 0.999861,
   "frac.meth_gap|word-field": 0.999861,
-  "frac.meth_half|option-drop": 0.999791,
-  "frac.meth_half|word-field": 0.999791,
+  "frac.meth_half|option-drop": 0.999861,
+  "frac.meth_half|word-field": 0.999861,
   "frac.meth_numerators|option-drop": 0.999791,
   "frac.meth_numerators|word-field": 0.999791,
   "frac.via_benchmark|option-drop": 0.986666,
   "frac.via_benchmark|word-field": 0.986666,
   "frac.via_gap|option-drop": 0.958333,
   "frac.via_gap|word-field": 0.958333,
-  "frac.via_numerators|option-drop": 0.999861,
-  "frac.via_numerators|word-field": 0.999861,
+  "frac.via_numerators|option-drop": 0.999949,
+  "frac.via_numerators|word-field": 0.999949,
   "logic.and|option-drop": 0.875,
   "logic.and|word-field": 0.875,
   "meth.divide|option-drop": 0.999963,
@@ -51,19 +48,19 @@
   "meth.subtract|word-field": 0.999927,
   "mix.decide_wholes_differ|option-drop": 0.5,
   "mix.decide_wholes_differ|word-field": 0.5,
-  "mul.double|number-board": 0.999233,
+  "mul.double|number-board": 0.999343,
   "mul.double|number-field": 0.999999,
-  "mul.fact|number-board": 0.999859,
+  "mul.fact|number-board": 0.999772,
   "mul.fact|number-field": 0.999999,
-  "mul.missing_fact|number-board": 0.999943,
+  "mul.missing_fact|number-board": 0.999953,
   "mul.missing_fact|number-field": 0.999999,
-  "mul.one|number-board": 0.999943,
+  "mul.one|number-board": 0.999964,
   "mul.one|number-field": 0.999999,
-  "pv.all_zero|number-board": 1.0,
-  "pv.all_zero|number-field": 1.0,
+  "pv.bring_down|number-board": 1.0,
+  "pv.bring_down|number-field": 1.0,
   "pv.combine|number-field": 1.0,
   "pv.compose|number-field": 1.0,
-  "pv.split|chart-field": 0.998333,
+  "pv.split|chart-field": 0.998461,
   "pv.term_tens|number-field": 0.999999,
   "pv.times_pow10|number-board": 0.999906,
   "pv.times_pow10|number-field": 0.999999,
@@ -73,32 +70,40 @@
   "test.is_less|word-field": 0.75
  },
  "largest_result": {
-  "add.fact": 6,
-  "add.missing_fact": 1,
+  "add.fact": 9,
+  "add.missing_fact": 4,
   "div.fact": 6,
-  "div.one": 10,
-  "mul.double": 20,
-  "mul.fact": 40,
+  "div.one": 6,
+  "mul.double": 12,
+  "mul.fact": 56,
   "mul.missing_fact": 6,
   "mul.one": 10,
-  "pv.all_zero": 0,
-  "pv.combine": 24,
-  "pv.compose": 60,
-  "pv.term_tens": 50,
-  "pv.times_pow10": 40,
-  "sub.fact": 1
+  "pv.bring_down": 6,
+  "pv.combine": 36,
+  "pv.compose": 96,
+  "pv.term_tens": 80,
+  "pv.times_pow10": 120,
+  "sub.fact": 4
  },
  "results": {
   "add.fact": [
    [
-    6,
-    6
+    7,
+    7
+   ],
+   [
+    9,
+    9
    ]
   ],
   "add.missing_fact": [
    [
     1,
     1
+   ],
+   [
+    4,
+    4
    ]
   ],
   "div.fact": [
@@ -113,12 +118,8 @@
     2
    ],
    [
-    6,
-    7
-   ],
-   [
-    9,
-    10
+    4,
+    6
    ]
   ],
   "mul.double": [
@@ -135,32 +136,6 @@
     6
    ],
    [
-    12,
-    12
-   ],
-   [
-    14,
-    14
-   ],
-   [
-    16,
-    16
-   ],
-   [
-    18,
-    18
-   ],
-   [
-    20,
-    20
-   ]
-  ],
-  "mul.fact": [
-   [
-    4,
-    4
-   ],
-   [
     8,
     8
    ],
@@ -171,18 +146,32 @@
    [
     12,
     12
+   ]
+  ],
+  "mul.fact": [
+   [
+    4,
+    4
    ],
    [
-    14,
-    15
+    6,
+    6
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    15,
+    16
    ],
    [
     18,
     18
-   ],
-   [
-    20,
-    20
    ],
    [
     24,
@@ -193,12 +182,28 @@
     28
    ],
    [
-    30,
-    30
+    32,
+    32
+   ],
+   [
+    35,
+    35
    ],
    [
     40,
     40
+   ],
+   [
+    42,
+    42
+   ],
+   [
+    48,
+    48
+   ],
+   [
+    56,
+    56
    ]
   ],
   "mul.missing_fact": [
@@ -210,59 +215,91 @@
   "mul.one": [
    [
     2,
-    7
+    6
    ],
    [
-    9,
+    8,
+    8
+   ],
+   [
+    10,
     10
    ]
   ],
-  "pv.all_zero": [
+  "pv.bring_down": [
    [
-    0,
-    0
+    2,
+    2
+   ],
+   [
+    6,
+    6
    ]
   ],
   "pv.combine": [
    [
-    24,
-    24
+    36,
+    36
    ]
   ],
   "pv.compose": [
    [
-    60,
-    60
+    72,
+    72
+   ],
+   [
+    96,
+    96
    ]
   ],
   "pv.term_tens": [
-   [
-    20,
-    20
-   ],
-   [
-    50,
-    50
-   ]
-  ],
-  "pv.times_pow10": [
-   [
-    20,
-    20
-   ],
    [
     30,
     30
    ],
    [
-    40,
-    40
+    60,
+    60
+   ],
+   [
+    80,
+    80
+   ]
+  ],
+  "pv.times_pow10": [
+   [
+    30,
+    30
+   ],
+   [
+    50,
+    50
+   ],
+   [
+    60,
+    60
+   ],
+   [
+    70,
+    70
+   ],
+   [
+    80,
+    80
+   ],
+   [
+    120,
+    120
    ]
   ],
   "sub.fact": [
    [
     1,
     1
+   ],
+   [
+    4,
+    4
    ]
   ]
  },
@@ -375,7 +412,7 @@
    "number-board",
    "number-field"
   ],
-  "pv.all_zero": [
+  "pv.bring_down": [
    "number-board",
    "number-field",
    "tile-to-cell"
@@ -410,17 +447,17 @@
   "given_rows": 3,
   "columns": 2,
   "rows": {
-   "0|pv.all_zero|0": "answer",
+   "0|pv.bring_down|0": "answer",
    "1|add.fact|0": "answer"
   },
   "reads": {
-   "0|pv.all_zero|0": [
-    1,
-    1
+   "0|pv.bring_down|0": [
+    10,
+    10
    ],
    "1|add.fact|0": [
-    1,
-    1
+    10,
+    10
    ]
   },
   "cells": {
@@ -474,47 +511,25 @@
     }
    }
   ],
-  "thetas": [
-   {
-    "theta": {},
-    "givens": {
-     "lo": [
-      1,
-      7,
-      8
-     ],
-     "mid": [
-      5,
-      3,
-      8
-     ],
-     "hi": [
-      6,
-      9,
-      10
-     ]
-    }
-   }
-  ],
   "seeds": [
    {
     "seed": 1,
     "theta": {},
     "givens": {
      "lo": [
-      2,
-      4,
-      10
+      5,
+      8,
+      12
      ],
      "mid": [
-      5,
-      9,
-      10
+      6,
+      2,
+      5
      ],
      "hi": [
       6,
-      2,
-      3
+      1,
+      2
      ]
     }
    },
@@ -523,18 +538,18 @@
     "theta": {},
     "givens": {
      "lo": [
-      1,
       4,
-      6
+      8,
+      10
      ],
      "mid": [
       1,
-      4,
-      5
+      1,
+      2
      ],
      "hi": [
-      5,
-      11,
+      4,
+      10,
       12
      ]
     }
@@ -544,19 +559,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      1,
-      4,
+      2,
+      2,
       5
      ],
      "mid": [
       2,
       1,
-      2
+      8
      ],
      "hi": [
-      6,
       2,
-      4
+      1,
+      2
      ]
     }
    },
@@ -565,19 +580,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      3,
       6,
-      8
+      2,
+      6
      ],
      "mid": [
-      3,
-      1,
-      2
+      5,
+      2,
+      10
      ],
      "hi": [
-      3,
+      6,
       9,
-      10
+      12
      ]
     }
    },
@@ -586,19 +601,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      4,
+      6,
       1,
-      2
+      3
      ],
      "mid": [
-      2,
-      6,
-      8
+      5,
+      8,
+      10
      ],
      "hi": [
-      4,
-      3,
-      5
+      6,
+      1,
+      2
      ]
     }
    },
@@ -607,19 +622,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      3,
-      6,
-      8
+      2,
+      1,
+      2
      ],
      "mid": [
       2,
-      1,
-      4
+      6,
+      10
      ],
      "hi": [
-      6,
-      4,
-      5
+      2,
+      8,
+      12
      ]
     }
    },
@@ -628,19 +643,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      4,
       1,
-      2
+      8,
+      12
      ],
      "mid": [
       4,
-      1,
-      6
+      3,
+      12
      ],
      "hi": [
       5,
-      4,
-      12
+      2,
+      10
      ]
     }
    },
@@ -649,19 +664,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      1,
       5,
-      10
+      1,
+      2
      ],
      "mid": [
       2,
       1,
-      4
+      2
      ],
      "hi": [
-      4,
+      6,
       1,
-      10
+      4
      ]
     }
    },
@@ -670,19 +685,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      2,
-      2,
-      5
+      1,
+      8,
+      10
      ],
      "mid": [
-      2,
       1,
-      2
+      5,
+      6
      ],
      "hi": [
-      5,
-      2,
-      5
+      1,
+      7,
+      8
      ]
     }
    },
@@ -691,19 +706,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      2,
-      10,
-      12
-     ],
-     "mid": [
-      2,
+      1,
       1,
       2
      ],
+     "mid": [
+      1,
+      5,
+      12
+     ],
      "hi": [
-      4,
+      6,
       2,
-      3
+      4
      ]
     }
    },
@@ -712,14 +727,14 @@
     "theta": {},
     "givens": {
      "lo": [
-      2,
-      1,
-      5
-     ],
-     "mid": [
       1,
       3,
-      5
+      12
+     ],
+     "mid": [
+      2,
+      1,
+      2
      ],
      "hi": [
       4,
@@ -733,19 +748,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      4,
-      1,
-      2
+      6,
+      10,
+      12
      ],
      "mid": [
-      1,
-      1,
-      6
-     ],
-     "hi": [
-      4,
+      3,
       9,
       12
+     ],
+     "hi": [
+      6,
+      9,
+      10
      ]
     }
    },
@@ -754,19 +769,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      5,
       2,
+      1,
       5
      ],
      "mid": [
       3,
-      1,
-      2
+      4,
+      5
      ],
      "hi": [
       6,
       1,
-      5
+      10
      ]
     }
    },
@@ -775,19 +790,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      4,
       1,
-      2
+      7,
+      12
      ],
      "mid": [
       1,
-      1,
-      2
+      8,
+      10
      ],
      "hi": [
-      4,
-      9,
-      10
+      3,
+      1,
+      2
      ]
     }
    },
@@ -797,18 +812,18 @@
     "givens": {
      "lo": [
       5,
-      2,
-      3
+      5,
+      10
      ],
      "mid": [
-      6,
-      2,
-      4
+      1,
+      1,
+      10
      ],
      "hi": [
       6,
-      7,
-      10
+      1,
+      8
      ]
     }
    },
@@ -817,19 +832,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      1,
+      2,
       3,
-      6
+      4
      ],
      "mid": [
       4,
-      3,
-      10
+      1,
+      12
      ],
      "hi": [
+      6,
       4,
-      3,
-      4
+      5
      ]
     }
    },
@@ -838,19 +853,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      3,
+      6,
       1,
-      8
+      12
      ],
      "mid": [
-      1,
+      3,
       2,
       6
      ],
      "hi": [
-      5,
-      2,
-      3
+      6,
+      3,
+      4
      ]
     }
    },
@@ -859,18 +874,18 @@
     "theta": {},
     "givens": {
      "lo": [
-      4,
-      1,
-      6
+      2,
+      5,
+      12
      ],
      "mid": [
-      4,
       2,
-      6
+      1,
+      12
      ],
      "hi": [
-      6,
-      11,
+      3,
+      7,
       12
      ]
     }
@@ -880,19 +895,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      2,
-      2,
-      5
-     ],
-     "mid": [
-      2,
-      8,
+      3,
+      1,
       12
      ],
+     "mid": [
+      6,
+      1,
+      3
+     ],
      "hi": [
-      4,
-      5,
-      6
+      6,
+      6,
+      10
      ]
     }
    },
@@ -901,19 +916,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      2,
-      6,
-      12
+      1,
+      5,
+      8
      ],
      "mid": [
+      4,
       2,
-      9,
-      12
+      4
      ],
      "hi": [
       5,
-      1,
-      2
+      10,
+      12
      ]
     }
    },
@@ -922,19 +937,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      2,
-      2,
-      6
+      4,
+      6,
+      10
      ],
      "mid": [
-      2,
       1,
-      2
+      3,
+      4
      ],
      "hi": [
       4,
-      7,
-      8
+      2,
+      3
      ]
     }
    },
@@ -943,19 +958,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      2,
       1,
-      2
+      3,
+      6
      ],
      "mid": [
-      1,
-      2,
-      3
+      5,
+      11,
+      12
      ],
      "hi": [
-      4,
-      1,
-      2
+      6,
+      2,
+      4
      ]
     }
    },
@@ -964,19 +979,19 @@
     "theta": {},
     "givens": {
      "lo": [
-      1,
-      1,
-      2
+      4,
+      2,
+      3
      ],
      "mid": [
-      5,
-      2,
-      8
+      1,
+      3,
+      4
      ],
      "hi": [
-      6,
-      1,
-      3
+      5,
+      10,
+      12
      ]
     }
    },
@@ -986,17 +1001,17 @@
     "givens": {
      "lo": [
       1,
-      1,
-      10
+      3,
+      12
      ],
      "mid": [
       2,
-      3,
-      4
+      4,
+      12
      ],
      "hi": [
-      4,
       2,
+      3,
       4
      ]
     }
@@ -1007,17 +1022,17 @@
     "givens": {
      "lo": [
       2,
-      3,
-      5
+      1,
+      4
      ],
      "mid": [
-      5,
       1,
-      2
+      1,
+      12
      ],
      "hi": [
-      5,
-      7,
+      3,
+      2,
       10
      ]
     }
@@ -1027,19 +1042,19 @@
     "theta": {},
     "givens": {
      "lo": [
+      1,
       2,
-      3,
-      4
+      3
      ],
      "mid": [
-      5,
-      1,
-      6
+      6,
+      2,
+      8
      ],
      "hi": [
       6,
       1,
-      4
+      3
      ]
     }
    },
@@ -1048,19 +1063,19 @@
     "theta": {},
     "givens": {
      "lo": [
+      3,
       2,
-      9,
-      10
+      5
      ],
      "mid": [
-      4,
-      5,
-      8
+      1,
+      1,
+      2
      ],
      "hi": [
       5,
-      2,
-      4
+      4,
+      5
      ]
     }
    },
@@ -1069,18 +1084,18 @@
     "theta": {},
     "givens": {
      "lo": [
+      5,
       1,
-      4,
-      12
+      2
      ],
      "mid": [
+      5,
       4,
-      2,
-      4
+      6
      ],
      "hi": [
       5,
-      5,
+      7,
       8
      ]
     }
@@ -1090,22 +1105,23 @@
     "theta": {},
     "givens": {
      "lo": [
-      4,
-      2,
-      6
+      1,
+      1,
+      4
      ],
      "mid": [
       5,
-      2,
-      4
+      9,
+      12
      ],
      "hi": [
       6,
-      2,
-      5
+      9,
+      12
      ]
     }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

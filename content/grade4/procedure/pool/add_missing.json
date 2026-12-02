@@ -1,22 +1,15 @@
 {
  "family": "add_missing",
- "grid": [
-  {
-   "a_digits": 3,
-   "s_digits": 3
-  },
-  {
-   "a_digits": 3,
-   "s_digits": 4
-  }
- ],
- "instances": 34,
+ "instances": 32,
  "failures": 0,
  "failed": [],
  "least_evidence": {
-  "copy|slot-fill": 0.90909,
-  "pv.add_ten|number-board": 0.999425,
+  "ans.state|answer-field": 1.0,
+  "copy|slot-fill": 0.9,
+  "pv.add_ten|number-board": 0.999582,
   "pv.add_ten|number-field": 0.999999,
+  "pv.all_zero|number-board": 0.999999,
+  "pv.all_zero|number-field": 0.999999,
   "pv.bring_down|number-board": 0.999999,
   "pv.bring_down|number-field": 0.999999,
   "pv.compose|number-field": 1.0,
@@ -30,26 +23,34 @@
   "sub.fact|number-field": 0.999999,
   "sub.lend|number-board": 0.999373,
   "sub.lend|number-field": 0.999999,
-  "sub.self|number-board": 0.999954,
+  "sub.self|number-board": 0.999962,
   "sub.self|number-field": 0.999999
  },
  "largest_result": {
+  "ans.state": 1,
   "copy": 9,
   "pv.add_ten": 17,
-  "pv.bring_down": 9,
-  "pv.compose": 9323,
+  "pv.all_zero": 0,
+  "pv.bring_down": 8,
+  "pv.compose": 9532,
   "sub.fact": 9,
   "sub.lend": 9,
   "sub.self": 0
  },
  "results": {
+  "ans.state": [
+   [
+    1,
+    1
+   ]
+  ],
   "copy": [
    [
     1,
-    6
+    4
    ],
    [
-    9,
+    6,
     9
    ]
   ],
@@ -59,156 +60,150 @@
     17
    ]
   ],
+  "pv.all_zero": [
+   [
+    0,
+    0
+   ]
+  ],
   "pv.bring_down": [
    [
-    2,
-    2
+    1,
+    1
    ],
    [
-    4,
-    4
+    3,
+    3
+   ],
+   [
+    5,
+    5
    ],
    [
     7,
-    9
+    8
    ]
   ],
   "pv.compose": [
    [
-    12,
-    12
+    33,
+    33
    ],
    [
-    114,
-    114
+    39,
+    39
    ],
    [
-    154,
-    154
+    104,
+    104
    ],
    [
     178,
     178
    ],
    [
-    189,
-    189
+    344,
+    344
    ],
    [
-    196,
-    196
+    381,
+    381
    ],
    [
-    223,
-    223
+    500,
+    500
    ],
    [
-    225,
-    225
+    647,
+    647
    ],
    [
-    262,
-    262
+    655,
+    655
    ],
    [
-    343,
-    343
+    901,
+    901
    ],
    [
-    365,
-    365
-   ],
-   [
-    458,
-    458
-   ],
-   [
-    479,
-    479
-   ],
-   [
-    600,
-    600
-   ],
-   [
-    633,
-    633
-   ],
-   [
-    639,
-    639
-   ],
-   [
-    650,
-    650
-   ],
-   [
-    728,
-    728
-   ],
-   [
-    950,
-    950
+    982,
+    982
    ],
    [
     1165,
     1165
    ],
    [
-    1548,
-    1548
+    1265,
+    1265
    ],
    [
-    1807,
-    1807
+    1396,
+    1396
    ],
    [
-    2326,
-    2326
+    1842,
+    1842
    ],
    [
-    3426,
-    3426
+    1899,
+    1899
    ],
    [
-    4798,
-    4798
+    2302,
+    2302
    ],
    [
-    4866,
-    4866
+    2496,
+    2496
    ],
    [
-    5060,
-    5060
+    3030,
+    3030
    ],
    [
-    5105,
-    5105
+    3131,
+    3131
+   ],
+   [
+    3271,
+    3271
+   ],
+   [
+    4123,
+    4123
+   ],
+   [
+    4289,
+    4289
+   ],
+   [
+    6072,
+    6072
    ],
    [
     6239,
     6239
    ],
    [
-    6658,
-    6658
+    6654,
+    6654
    ],
    [
-    6668,
-    6668
+    7304,
+    7304
    ],
    [
-    6850,
-    6850
+    8889,
+    8889
    ],
    [
-    9295,
-    9295
+    9235,
+    9235
    ],
    [
-    9323,
-    9323
+    9532,
+    9532
    ]
   ],
   "sub.fact": [
@@ -245,45 +240,56 @@
    10,
    11,
    12,
+   13,
    14,
-   15,
    16,
    17,
-   161,
-   231,
-   240,
-   263,
-   304,
-   343,
-   490,
-   531,
+   107,
+   114,
+   123,
+   142,
+   176,
+   183,
+   218,
+   219,
+   305,
+   318,
+   327,
+   381,
+   448,
+   466,
+   551,
    588,
-   644,
    736,
-   814,
-   822,
-   853,
-   930,
+   968,
+   994,
+   1519,
+   1583,
    1901,
-   2047,
-   2478,
-   2630,
-   4070,
-   5027,
-   5591,
-   5612,
-   5927,
+   2117,
+   2223,
+   2444,
+   3047,
+   3238,
+   3598,
+   3998,
+   4472,
+   4589,
+   6291,
+   6768,
    6827,
-   7001,
-   7158,
-   7703,
-   9526,
-   9586
+   7609,
+   9411,
+   9883,
+   9980
   ]
  },
  "check_inputs": {},
  "ineligible": {},
  "templates": {
+  "ans.state": [
+   "answer-field"
+  ],
   "copy": [
    "slot-fill"
   ],
@@ -292,10 +298,14 @@
    "number-field",
    "tile-to-cell"
   ],
-  "pv.bring_down": [
+  "pv.all_zero": [
    "number-board",
    "number-field",
    "tile-to-cell"
+  ],
+  "pv.bring_down": [
+   "number-board",
+   "number-field"
   ],
   "pv.compose": [
    "number-field"
@@ -316,8 +326,7 @@
   ],
   "sub.fact": [
    "number-board",
-   "number-field",
-   "tile-to-cell"
+   "number-field"
   ],
   "sub.lend": [
    "number-board",
@@ -326,8 +335,7 @@
   ],
   "sub.self": [
    "number-board",
-   "number-field",
-   "tile-to-cell"
+   "number-field"
   ]
  },
  "chart": {
@@ -335,15 +343,17 @@
   "given_rows": 2,
   "columns": 4,
   "rows": {
+   "0|ans.state|0": "working",
    "0|pv.add_ten|0": "regroup",
-   "0|pv.bring_down|0": "answer",
-   "0|sub.fact|0": "answer",
+   "0|pv.bring_down|0": "working",
+   "0|sub.fact|0": "working",
    "0|sub.self|0": "answer",
    "1|pv.add_ten|0": "regroup",
+   "1|pv.all_zero|0": "answer",
    "1|pv.bring_down|0": "answer",
    "1|sub.fact|0": "answer",
    "1|sub.lend|0": "regroup",
-   "1|sub.self|0": "answer",
+   "1|sub.self|0": "working",
    "2|pv.add_ten|0": "regroup",
    "2|sub.fact|0": "answer",
    "2|sub.lend|0": "regroup",
@@ -352,72 +362,82 @@
    "3|sub.lend|0": "regroup"
   },
   "reads": {
-   "0|pv.add_ten|0": [
+   "0|ans.state|0": [
     0,
-    16
-   ],
-   "0|pv.bring_down|0": [
-    6,
-    6
-   ],
-   "0|sub.fact|0": [
-    23,
-    23
-   ],
-   "0|sub.self|0": [
-    5,
-    5
-   ],
-   "1|pv.add_ten|0": [
-    0,
-    18
-   ],
-   "1|pv.bring_down|0": [
-    2,
     2
    ],
-   "1|sub.fact|0": [
-    29,
-    29
-   ],
-   "1|sub.lend|0": [
+   "0|pv.add_ten|0": [
     0,
-    16
+    14
    ],
-   "1|sub.self|0": [
-    3,
-    3
-   ],
-   "2|pv.add_ten|0": [
-    0,
-    11
-   ],
-   "2|sub.fact|0": [
-    32,
-    32
-   ],
-   "2|sub.lend|0": [
-    0,
-    18
-   ],
-   "2|sub.self|0": [
+   "0|pv.bring_down|0": [
     1,
     2
    ],
+   "0|sub.fact|0": [
+    27,
+    28
+   ],
+   "0|sub.self|0": [
+    2,
+    2
+   ],
+   "1|pv.add_ten|0": [
+    0,
+    13
+   ],
+   "1|pv.all_zero|0": [
+    2,
+    2
+   ],
+   "1|pv.bring_down|0": [
+    3,
+    3
+   ],
+   "1|sub.fact|0": [
+    22,
+    22
+   ],
+   "1|sub.lend|0": [
+    0,
+    14
+   ],
+   "1|sub.self|0": [
+    3,
+    5
+   ],
+   "2|pv.add_ten|0": [
+    0,
+    7
+   ],
+   "2|sub.fact|0": [
+    26,
+    26
+   ],
+   "2|sub.lend|0": [
+    0,
+    13
+   ],
+   "2|sub.self|0": [
+    2,
+    6
+   ],
    "3|copy|0": [
-    15,
-    15
+    19,
+    19
    ],
    "3|sub.lend|0": [
     0,
-    11
+    7
    ]
   },
   "cells": {
    "0|answer": 1,
    "0|regroup": 1,
+   "0|working": 2,
    "1|answer": 1,
    "1|regroup": 2,
+   "1|working": 1,
    "2|answer": 1,
    "2|regroup": 2,
    "2|working": 1,
@@ -494,56 +514,6 @@
     }
    }
   ],
-  "thetas": [
-   {
-    "theta": {
-     "a_digits": 3,
-     "s_digits": 3
-    },
-    "givens": {
-     "a": 307,
-     "s": 503,
-     "story": [
-      {
-       "text": "307 + \u25a1 = 503. What number goes in the box?",
-       "asks": [
-        {
-         "situation": "equation_addend",
-         "q": [
-          503,
-          307
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "theta": {
-     "a_digits": 3,
-     "s_digits": 4
-    },
-    "givens": {
-     "a": 531,
-     "s": 5591,
-     "story": [
-      {
-       "text": "531 + \u25a1 = 5,591. What number goes in the box?",
-       "asks": [
-        {
-         "situation": "equation_addend",
-         "q": [
-          5591,
-          531
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   }
-  ],
   "seeds": [
    {
     "seed": 1,
@@ -552,17 +522,17 @@
      "s_digits": 4
     },
     "givens": {
-     "a": 822,
-     "s": 5927,
+     "a": 107,
+     "s": 3238,
      "story": [
       {
-       "text": "822 + \u25a1 = 5,927. What number goes in the box?",
+       "text": "107 + \u25a1 = 3,238. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          5927,
-          822
+          3238,
+          107
          ]
         }
        ]
@@ -577,17 +547,17 @@
      "s_digits": 3
     },
     "givens": {
-     "a": 728,
-     "s": 953,
+     "a": 280,
+     "s": 927,
      "story": [
       {
-       "text": "728 + \u25a1 = 953. What number goes in the box?",
+       "text": "280 + \u25a1 = 927. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          953,
-          728
+          927,
+          280
          ]
         }
        ]
@@ -602,17 +572,17 @@
      "s_digits": 4
     },
     "givens": {
-     "a": 644,
-     "s": 4070,
+     "a": 176,
+     "s": 9411,
      "story": [
       {
-       "text": "644 + \u25a1 = 4,070. What number goes in the box?",
+       "text": "176 + \u25a1 = 9,411. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          4070,
-          644
+          9411,
+          176
          ]
         }
        ]
@@ -624,20 +594,20 @@
     "seed": 4,
     "theta": {
      "a_digits": 3,
-     "s_digits": 3
+     "s_digits": 4
     },
     "givens": {
-     "a": 358,
-     "s": 701,
+     "a": 327,
+     "s": 3598,
      "story": [
       {
-       "text": "358 + \u25a1 = 701. What number goes in the box?",
+       "text": "327 + \u25a1 = 3,598. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          701,
-          358
+          3598,
+          327
          ]
         }
        ]
@@ -649,20 +619,20 @@
     "seed": 5,
     "theta": {
      "a_digits": 3,
-     "s_digits": 4
+     "s_digits": 3
     },
     "givens": {
-     "a": 814,
-     "s": 5612,
+     "a": 563,
+     "s": 564,
      "story": [
       {
-       "text": "814 + \u25a1 = 5,612. What number goes in the box?",
+       "text": "563 + \u25a1 = 564. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          5612,
-          814
+          564,
+          563
          ]
         }
        ]
@@ -677,17 +647,17 @@
      "s_digits": 3
     },
     "givens": {
-     "a": 960,
-     "s": 972,
+     "a": 106,
+     "s": 761,
      "story": [
       {
-       "text": "960 + \u25a1 = 972. What number goes in the box?",
+       "text": "106 + \u25a1 = 761. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          972,
-          960
+          761,
+          106
          ]
         }
        ]
@@ -699,20 +669,20 @@
     "seed": 7,
     "theta": {
      "a_digits": 3,
-     "s_digits": 4
+     "s_digits": 3
     },
     "givens": {
-     "a": 853,
-     "s": 7703,
+     "a": 111,
+     "s": 150,
      "story": [
       {
-       "text": "853 + \u25a1 = 7,703. What number goes in the box?",
+       "text": "111 + \u25a1 = 150. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          7703,
-          853
+          150,
+          111
          ]
         }
        ]
@@ -724,20 +694,20 @@
     "seed": 8,
     "theta": {
      "a_digits": 3,
-     "s_digits": 3
+     "s_digits": 4
     },
     "givens": {
-     "a": 468,
-     "s": 833,
+     "a": 968,
+     "s": 3998,
      "story": [
       {
-       "text": "468 + \u25a1 = 833. What number goes in the box?",
+       "text": "968 + \u25a1 = 3,998. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          833,
-          468
+          3998,
+          968
          ]
         }
        ]
@@ -752,17 +722,17 @@
      "s_digits": 4
     },
     "givens": {
-     "a": 343,
-     "s": 7001,
+     "a": 218,
+     "s": 2117,
      "story": [
       {
-       "text": "343 + \u25a1 = 7,001. What number goes in the box?",
+       "text": "218 + \u25a1 = 2,117. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          7001,
-          343
+          2117,
+          218
          ]
         }
        ]
@@ -777,17 +747,17 @@
      "s_digits": 3
     },
     "givens": {
-     "a": 255,
-     "s": 894,
+     "a": 883,
+     "s": 916,
      "story": [
       {
-       "text": "255 + \u25a1 = 894. What number goes in the box?",
+       "text": "883 + \u25a1 = 916. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          894,
-          255
+          916,
+          883
          ]
         }
        ]
@@ -799,20 +769,20 @@
     "seed": 11,
     "theta": {
      "a_digits": 3,
-     "s_digits": 4
+     "s_digits": 3
     },
     "givens": {
-     "a": 490,
-     "s": 7158,
+     "a": 304,
+     "s": 408,
      "story": [
       {
-       "text": "490 + \u25a1 = 7,158. What number goes in the box?",
+       "text": "304 + \u25a1 = 408. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          7158,
-          490
+          408,
+          304
          ]
         }
        ]
@@ -824,20 +794,20 @@
     "seed": 12,
     "theta": {
      "a_digits": 3,
-     "s_digits": 3
+     "s_digits": 4
     },
     "givens": {
-     "a": 162,
-     "s": 890,
+     "a": 994,
+     "s": 9883,
      "story": [
       {
-       "text": "162 + \u25a1 = 890. What number goes in the box?",
+       "text": "994 + \u25a1 = 9,883. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          890,
-          162
+          9883,
+          994
          ]
         }
        ]
@@ -852,17 +822,17 @@
      "s_digits": 4
     },
     "givens": {
-     "a": 161,
-     "s": 5027,
+     "a": 123,
+     "s": 1519,
      "story": [
       {
-       "text": "161 + \u25a1 = 5,027. What number goes in the box?",
+       "text": "123 + \u25a1 = 1,519. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          5027,
-          161
+          1519,
+          123
          ]
         }
        ]
@@ -874,20 +844,20 @@
     "seed": 14,
     "theta": {
      "a_digits": 3,
-     "s_digits": 3
+     "s_digits": 4
     },
     "givens": {
-     "a": 337,
-     "s": 937,
+     "a": 454,
+     "s": 1355,
      "story": [
       {
-       "text": "337 + \u25a1 = 937. What number goes in the box?",
+       "text": "454 + \u25a1 = 1,355. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          937,
-          337
+          1355,
+          454
          ]
         }
        ]
@@ -899,20 +869,20 @@
     "seed": 15,
     "theta": {
      "a_digits": 3,
-     "s_digits": 4
+     "s_digits": 3
     },
     "givens": {
-     "a": 263,
-     "s": 9586,
+     "a": 220,
+     "s": 221,
      "story": [
       {
-       "text": "263 + \u25a1 = 9,586. What number goes in the box?",
+       "text": "220 + \u25a1 = 221. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          9586,
-          263
+          221,
+          220
          ]
         }
        ]
@@ -924,20 +894,20 @@
     "seed": 16,
     "theta": {
      "a_digits": 3,
-     "s_digits": 3
+     "s_digits": 4
     },
     "givens": {
-     "a": 538,
-     "s": 727,
+     "a": 183,
+     "s": 4472,
      "story": [
       {
-       "text": "538 + \u25a1 = 727. What number goes in the box?",
+       "text": "183 + \u25a1 = 4,472. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          727,
-          538
+          4472,
+          183
          ]
         }
        ]
@@ -952,17 +922,17 @@
      "s_digits": 4
     },
     "givens": {
-     "a": 547,
-     "s": 1197,
+     "a": 114,
+     "s": 6768,
      "story": [
       {
-       "text": "547 + \u25a1 = 1,197. What number goes in the box?",
+       "text": "114 + \u25a1 = 6,768. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          1197,
-          547
+          6768,
+          114
          ]
         }
        ]
@@ -974,20 +944,20 @@
     "seed": 18,
     "theta": {
      "a_digits": 3,
-     "s_digits": 3
+     "s_digits": 4
     },
     "givens": {
-     "a": 322,
-     "s": 955,
+     "a": 305,
+     "s": 7609,
      "story": [
       {
-       "text": "322 + \u25a1 = 955. What number goes in the box?",
+       "text": "305 + \u25a1 = 7,609. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          955,
-          322
+          7609,
+          305
          ]
         }
        ]
@@ -999,20 +969,20 @@
     "seed": 19,
     "theta": {
      "a_digits": 3,
-     "s_digits": 4
+     "s_digits": 3
     },
     "givens": {
-     "a": 913,
-     "s": 1136,
+     "a": 209,
+     "s": 590,
      "story": [
       {
-       "text": "913 + \u25a1 = 1,136. What number goes in the box?",
+       "text": "209 + \u25a1 = 590. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          1136,
-          913
+          590,
+          209
          ]
         }
        ]
@@ -1024,20 +994,20 @@
     "seed": 20,
     "theta": {
      "a_digits": 3,
-     "s_digits": 3
+     "s_digits": 4
     },
     "givens": {
-     "a": 480,
-     "s": 594,
+     "a": 551,
+     "s": 3047,
      "story": [
       {
-       "text": "480 + \u25a1 = 594. What number goes in the box?",
+       "text": "551 + \u25a1 = 3,047. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          594,
-          480
+          3047,
+          551
          ]
         }
        ]
@@ -1052,17 +1022,17 @@
      "s_digits": 4
     },
     "givens": {
-     "a": 871,
-     "s": 1821,
+     "a": 448,
+     "s": 9980,
      "story": [
       {
-       "text": "871 + \u25a1 = 1,821. What number goes in the box?",
+       "text": "448 + \u25a1 = 9,980. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          1821,
-          871
+          9980,
+          448
          ]
         }
        ]
@@ -1074,20 +1044,20 @@
     "seed": 22,
     "theta": {
      "a_digits": 3,
-     "s_digits": 3
+     "s_digits": 4
     },
     "givens": {
-     "a": 286,
-     "s": 548,
+     "a": 179,
+     "s": 1161,
      "story": [
       {
-       "text": "286 + \u25a1 = 548. What number goes in the box?",
+       "text": "179 + \u25a1 = 1,161. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          548,
-          286
+          1161,
+          179
          ]
         }
        ]
@@ -1102,17 +1072,17 @@
      "s_digits": 4
     },
     "givens": {
-     "a": 304,
-     "s": 2630,
+     "a": 381,
+     "s": 2223,
      "story": [
       {
-       "text": "304 + \u25a1 = 2,630. What number goes in the box?",
+       "text": "381 + \u25a1 = 2,223. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          2630,
-          304
+          2223,
+          381
          ]
         }
        ]
@@ -1127,17 +1097,17 @@
      "s_digits": 3
     },
     "givens": {
-     "a": 254,
-     "s": 733,
+     "a": 415,
+     "s": 759,
      "story": [
       {
-       "text": "254 + \u25a1 = 733. What number goes in the box?",
+       "text": "415 + \u25a1 = 759. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          733,
-          254
+          759,
+          415
          ]
         }
        ]
@@ -1152,17 +1122,17 @@
      "s_digits": 4
     },
     "givens": {
-     "a": 930,
-     "s": 2478,
+     "a": 466,
+     "s": 4589,
      "story": [
       {
-       "text": "930 + \u25a1 = 2,478. What number goes in the box?",
+       "text": "466 + \u25a1 = 4,589. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          2478,
-          930
+          4589,
+          466
          ]
         }
        ]
@@ -1174,20 +1144,20 @@
     "seed": 26,
     "theta": {
      "a_digits": 3,
-     "s_digits": 3
+     "s_digits": 4
     },
     "givens": {
-     "a": 153,
-     "s": 611,
+     "a": 142,
+     "s": 2444,
      "story": [
       {
-       "text": "153 + \u25a1 = 611. What number goes in the box?",
+       "text": "142 + \u25a1 = 2,444. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          611,
-          153
+          2444,
+          142
          ]
         }
        ]
@@ -1202,17 +1172,17 @@
      "s_digits": 4
     },
     "givens": {
-     "a": 231,
-     "s": 9526,
+     "a": 944,
+     "s": 1444,
      "story": [
       {
-       "text": "231 + \u25a1 = 9,526. What number goes in the box?",
+       "text": "944 + \u25a1 = 1,444. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          9526,
-          231
+          1444,
+          944
          ]
         }
        ]
@@ -1224,20 +1194,20 @@
     "seed": 28,
     "theta": {
      "a_digits": 3,
-     "s_digits": 3
+     "s_digits": 4
     },
     "givens": {
-     "a": 660,
-     "s": 814,
+     "a": 219,
+     "s": 6291,
      "story": [
       {
-       "text": "660 + \u25a1 = 814. What number goes in the box?",
+       "text": "219 + \u25a1 = 6,291. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          814,
-          660
+          6291,
+          219
          ]
         }
        ]
@@ -1252,17 +1222,17 @@
      "s_digits": 4
     },
     "givens": {
-     "a": 240,
-     "s": 2047,
+     "a": 318,
+     "s": 1583,
      "story": [
       {
-       "text": "240 + \u25a1 = 2,047. What number goes in the box?",
+       "text": "318 + \u25a1 = 1,583. What number goes in the box?",
        "asks": [
         {
          "situation": "equation_addend",
          "q": [
-          2047,
-          240
+          1583,
+          318
          ]
         }
        ]
@@ -1270,6 +1240,7 @@
      ]
     }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

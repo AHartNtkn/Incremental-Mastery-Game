@@ -69,7 +69,7 @@ describe("compiled items (note 56 §4)", () => {
     expect(item.script.find((x) => x.move.kind === "add.decide_carry")!.direction).not.toMatch(/under/);
   });
 
-  it("poses an item on its family's stored instances: own givens, budget, script and grade; answers per seed; θ (Item.at, atTheta)", () => {
+  it("poses an item on its family's stored instances: own givens, budget, script and grade; answers per seed (Item.at)", () => {
     // 38 + 26, another instance of the family, with its own stored traces
     const other: BankProblem = { id: "add2@1", family: "add2", givens: { a: [3, 8], b: [2, 6] }, traces: [
       { method: "columns", steps: [
@@ -81,7 +81,7 @@ describe("compiled items (note 56 §4)", () => {
     ] };
     const base = compileItem(problem, tr, kit, opts), inst = compileItem(other, tr, kit, opts);
     const cat = mergeCatalogs({ q1: base.catalog, "add2@1": inst.catalog });
-    const fam = posedFamily(base.item, [() => inst.item], [{ theta: { a: 2, b: 2 }, item: () => inst.item }, { theta: { a: 9, b: 9 } }], new Set(["add.decide_carry"]));
+    const fam = posedFamily(base.item, [() => inst.item], new Set(["add.decide_carry"]));
     expect(fam.at!(0)).toBe(fam);
     const t = new Session(cat, fam, "test", () => 0, 1);
     expect(t.item.id).toBe("add2@1");
@@ -96,8 +96,6 @@ describe("compiled items (note 56 §4)", () => {
     // seeds past the stored ones wrap round them
     expect(fam.at!(2).id).toBe("add2@1");
     expect(fam.answersOf!(1)).toBe('add.decide_carry: "carry"');
-    expect(fam.atTheta!({ b: 2, a: 2 })!.id).toBe("add2@1");
-    expect(fam.atTheta!({ a: 9, b: 9 })).toBeUndefined();
   });
 
   const { catalog, item, methods } = compileItem(problem, tr, kit, opts);

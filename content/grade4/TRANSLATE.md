@@ -117,14 +117,13 @@ steps (LOG item 81): the first item of an insertion, the last card of a
 card puzzle, and the last number when lining up. Lining up now reads
 which number comes next with its own key, `ord.next`.
 
-## 4. The posed pool (rule 12)
+## 4. The stored pool (rule 12)
 
-Items pose only the members of a family's pool (decision 2026-12-01 "Items
-pose a certified pool, not the whole parameter range"), so the pool is the
-range the selection serves. `tools/pool.py` builds it: the family's bank
-problems; one instance at each declared θ where the draw has one (seeded
-`theta:<family>:<θ>`); and 10 fresh draws (seeded `instance:<family>:<k>`,
-k = 1..10, at θ = live[k mod len(live)]). Over every member it records:
+Items pose only the members of a family's pool, so the pool is what the
+selection serves. `tools/pool.py` builds it (P §7.3 step 1, §7.18 rule
+12): the family's bank problems, then POOL_PROBLEMS − 1 problems chosen
+farthest first (`pool.far`) among the generator's candidates, passing over
+any that fail item 1 below. Over every member it records:
 
 1. that the worked solutions can be written and step-checked, that the
    checker accepts every answer, and that it refuses some wrong answer

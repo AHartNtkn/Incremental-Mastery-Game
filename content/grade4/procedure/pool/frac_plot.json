@@ -1,20 +1,6 @@
 {
  "family": "frac_plot",
- "grid": [
-  {
-   "d": 2
-  },
-  {
-   "d": 3
-  },
-  {
-   "d": 4
-  },
-  {
-   "d": 6
-  }
- ],
- "instances": 32,
+ "instances": 31,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -36,7 +22,7 @@
   "mul.fact|number-field": 0.999999,
   "mul.missing_fact|number-board": 0.999908,
   "mul.missing_fact|number-field": 0.999999,
-  "mul.one|number-board": 0.999977,
+  "mul.one|number-board": 0.999954,
   "mul.one|number-field": 0.999999,
   "pv.bring_down|number-board": 1.0,
   "pv.bring_down|number-field": 1.0,
@@ -44,8 +30,6 @@
   "pv.compose|number-field": 1.0,
   "pv.split|chart-field": 0.998461,
   "pv.term_tens|number-field": 0.999999,
-  "pv.times_pow10|number-board": 0.999964,
-  "pv.times_pow10|number-field": 0.999999,
   "rel.equal_groups_total|relation-field": 0.999999,
   "rel.share_equally|relation-field": 0.999999
  },
@@ -54,14 +38,13 @@
   "cnt.intervals": 12,
   "div.fact": 2,
   "line.count_on": 34,
-  "mul.fact": 16,
+  "mul.fact": 18,
   "mul.missing_fact": 2,
   "mul.one": 2,
   "pv.bring_down": 4,
   "pv.combine": 28,
   "pv.compose": 34,
-  "pv.term_tens": 20,
-  "pv.times_pow10": 20
+  "pv.term_tens": 20
  },
  "results": {
   "add.fact": [
@@ -97,19 +80,19 @@
   "line.count_on": [
    [
     3,
-    10
+    14
    ],
    [
-    12,
-    12
-   ],
-   [
-    14,
+    16,
     16
    ],
    [
-    20,
-    20
+    18,
+    18
+   ],
+   [
+    22,
+    22
    ],
    [
     28,
@@ -144,6 +127,10 @@
    [
     16,
     16
+   ],
+   [
+    18,
+    18
    ]
   ],
   "mul.missing_fact": [
@@ -166,6 +153,10 @@
   ],
   "pv.combine": [
    [
+    22,
+    22
+   ],
+   [
     28,
     28
    ]
@@ -177,12 +168,6 @@
    ]
   ],
   "pv.term_tens": [
-   [
-    20,
-    20
-   ]
-  ],
-  "pv.times_pow10": [
    [
     20,
     20
@@ -251,10 +236,6 @@
   "pv.term_tens": [
    "number-field"
   ],
-  "pv.times_pow10": [
-   "number-board",
-   "number-field"
-  ],
   "rel.equal_groups_total": [
    "relation-field"
   ],
@@ -311,67 +292,17 @@
     }
    }
   ],
-  "thetas": [
-   {
-    "theta": {
-     "d": 2
-    },
-    "givens": {
-     "n": 5,
-     "d": 2,
-     "line": {
-      "intervals": 2
-     }
-    }
-   },
-   {
-    "theta": {
-     "d": 3
-    },
-    "givens": {
-     "n": 8,
-     "d": 3,
-     "line": {
-      "intervals": 3
-     }
-    }
-   },
-   {
-    "theta": {
-     "d": 4
-    },
-    "givens": {
-     "n": 5,
-     "d": 4,
-     "line": {
-      "intervals": 4
-     }
-    }
-   },
-   {
-    "theta": {
-     "d": 6
-    },
-    "givens": {
-     "n": 12,
-     "d": 6,
-     "line": {
-      "intervals": 6
-     }
-    }
-   }
-  ],
   "seeds": [
    {
     "seed": 1,
     "theta": {
-     "d": 3
+     "d": 6
     },
     "givens": {
-     "n": 8,
-     "d": 3,
+     "n": 17,
+     "d": 6,
      "line": {
-      "intervals": 6
+      "intervals": 12
      }
     }
    },
@@ -381,7 +312,7 @@
      "d": 4
     },
     "givens": {
-     "n": 9,
+     "n": 11,
      "d": 4,
      "line": {
       "intervals": 4
@@ -420,33 +351,20 @@
      "d": 3
     },
     "givens": {
-     "n": 4,
+     "n": 7,
      "d": 3,
      "line": {
-      "intervals": 6
+      "intervals": 3
      }
     }
    },
    {
     "seed": 6,
     "theta": {
-     "d": 4
-    },
-    "givens": {
-     "n": 7,
-     "d": 4,
-     "line": {
-      "intervals": 4
-     }
-    }
-   },
-   {
-    "seed": 7,
-    "theta": {
      "d": 6
     },
     "givens": {
-     "n": 8,
+     "n": 7,
      "d": 6,
      "line": {
       "intervals": 12
@@ -454,7 +372,98 @@
     }
    },
    {
+    "seed": 7,
+    "theta": {
+     "d": 4
+    },
+    "givens": {
+     "n": 7,
+     "d": 4,
+     "line": {
+      "intervals": 8
+     }
+    }
+   },
+   {
     "seed": 8,
+    "theta": {
+     "d": 6
+    },
+    "givens": {
+     "n": 16,
+     "d": 6,
+     "line": {
+      "intervals": 6
+     }
+    }
+   },
+   {
+    "seed": 9,
+    "theta": {
+     "d": 4
+    },
+    "givens": {
+     "n": 5,
+     "d": 4,
+     "line": {
+      "intervals": 4
+     }
+    }
+   },
+   {
+    "seed": 10,
+    "theta": {
+     "d": 3
+    },
+    "givens": {
+     "n": 4,
+     "d": 3,
+     "line": {
+      "intervals": 3
+     }
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {
+     "d": 4
+    },
+    "givens": {
+     "n": 11,
+     "d": 4,
+     "line": {
+      "intervals": 8
+     }
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {
+     "d": 3
+    },
+    "givens": {
+     "n": 8,
+     "d": 3,
+     "line": {
+      "intervals": 6
+     }
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {
+     "d": 2
+    },
+    "givens": {
+     "n": 5,
+     "d": 2,
+     "line": {
+      "intervals": 4
+     }
+    }
+   },
+   {
+    "seed": 14,
     "theta": {
      "d": 2
     },
@@ -467,90 +476,12 @@
     }
    },
    {
-    "seed": 9,
-    "theta": {
-     "d": 3
-    },
-    "givens": {
-     "n": 7,
-     "d": 3,
-     "line": {
-      "intervals": 3
-     }
-    }
-   },
-   {
-    "seed": 10,
-    "theta": {
-     "d": 4
-    },
-    "givens": {
-     "n": 5,
-     "d": 4,
-     "line": {
-      "intervals": 4
-     }
-    }
-   },
-   {
-    "seed": 11,
-    "theta": {
-     "d": 6
-    },
-    "givens": {
-     "n": 14,
-     "d": 6,
-     "line": {
-      "intervals": 12
-     }
-    }
-   },
-   {
-    "seed": 12,
-    "theta": {
-     "d": 2
-    },
-    "givens": {
-     "n": 5,
-     "d": 2,
-     "line": {
-      "intervals": 4
-     }
-    }
-   },
-   {
-    "seed": 13,
-    "theta": {
-     "d": 3
-    },
-    "givens": {
-     "n": 8,
-     "d": 3,
-     "line": {
-      "intervals": 3
-     }
-    }
-   },
-   {
-    "seed": 14,
-    "theta": {
-     "d": 4
-    },
-    "givens": {
-     "n": 8,
-     "d": 4,
-     "line": {
-      "intervals": 4
-     }
-    }
-   },
-   {
     "seed": 15,
     "theta": {
      "d": 6
     },
     "givens": {
-     "n": 17,
+     "n": 11,
      "d": 6,
      "line": {
       "intervals": 12
@@ -559,6 +490,71 @@
    },
    {
     "seed": 16,
+    "theta": {
+     "d": 4
+    },
+    "givens": {
+     "n": 5,
+     "d": 4,
+     "line": {
+      "intervals": 8
+     }
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {
+     "d": 4
+    },
+    "givens": {
+     "n": 7,
+     "d": 4,
+     "line": {
+      "intervals": 4
+     }
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {
+     "d": 6
+    },
+    "givens": {
+     "n": 11,
+     "d": 6,
+     "line": {
+      "intervals": 6
+     }
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {
+     "d": 2
+    },
+    "givens": {
+     "n": 4,
+     "d": 2,
+     "line": {
+      "intervals": 4
+     }
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {
+     "d": 3
+    },
+    "givens": {
+     "n": 4,
+     "d": 3,
+     "line": {
+      "intervals": 6
+     }
+    }
+   },
+   {
+    "seed": 21,
     "theta": {
      "d": 2
     },
@@ -571,111 +567,7 @@
     }
    },
    {
-    "seed": 17,
-    "theta": {
-     "d": 3
-    },
-    "givens": {
-     "n": 6,
-     "d": 3,
-     "line": {
-      "intervals": 3
-     }
-    }
-   },
-   {
-    "seed": 18,
-    "theta": {
-     "d": 4
-    },
-    "givens": {
-     "n": 8,
-     "d": 4,
-     "line": {
-      "intervals": 8
-     }
-    }
-   },
-   {
-    "seed": 19,
-    "theta": {
-     "d": 6
-    },
-    "givens": {
-     "n": 10,
-     "d": 6,
-     "line": {
-      "intervals": 6
-     }
-    }
-   },
-   {
-    "seed": 20,
-    "theta": {
-     "d": 2
-    },
-    "givens": {
-     "n": 4,
-     "d": 2,
-     "line": {
-      "intervals": 4
-     }
-    }
-   },
-   {
-    "seed": 21,
-    "theta": {
-     "d": 3
-    },
-    "givens": {
-     "n": 4,
-     "d": 3,
-     "line": {
-      "intervals": 3
-     }
-    }
-   },
-   {
     "seed": 22,
-    "theta": {
-     "d": 4
-    },
-    "givens": {
-     "n": 6,
-     "d": 4,
-     "line": {
-      "intervals": 4
-     }
-    }
-   },
-   {
-    "seed": 23,
-    "theta": {
-     "d": 6
-    },
-    "givens": {
-     "n": 15,
-     "d": 6,
-     "line": {
-      "intervals": 6
-     }
-    }
-   },
-   {
-    "seed": 24,
-    "theta": {
-     "d": 3
-    },
-    "givens": {
-     "n": 7,
-     "d": 3,
-     "line": {
-      "intervals": 6
-     }
-    }
-   },
-   {
-    "seed": 25,
     "theta": {
      "d": 3
     },
@@ -688,15 +580,54 @@
     }
    },
    {
-    "seed": 26,
+    "seed": 23,
+    "theta": {
+     "d": 6
+    },
+    "givens": {
+     "n": 14,
+     "d": 6,
+     "line": {
+      "intervals": 12
+     }
+    }
+   },
+   {
+    "seed": 24,
     "theta": {
      "d": 4
     },
     "givens": {
-     "n": 7,
+     "n": 9,
+     "d": 4,
+     "line": {
+      "intervals": 4
+     }
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {
+     "d": 4
+    },
+    "givens": {
+     "n": 9,
      "d": 4,
      "line": {
       "intervals": 8
+     }
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {
+     "d": 6
+    },
+    "givens": {
+     "n": 9,
+     "d": 6,
+     "line": {
+      "intervals": 12
      }
     }
    },
@@ -706,10 +637,10 @@
      "d": 6
     },
     "givens": {
-     "n": 10,
+     "n": 13,
      "d": 6,
      "line": {
-      "intervals": 12
+      "intervals": 6
      }
     }
    },
@@ -732,13 +663,14 @@
      "d": 4
     },
     "givens": {
-     "n": 10,
+     "n": 6,
      "d": 4,
      "line": {
       "intervals": 4
      }
     }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

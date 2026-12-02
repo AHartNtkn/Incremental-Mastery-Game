@@ -1,14 +1,6 @@
 {
  "family": "equiv_test",
- "grid": [
-  {
-   "over1": false
-  },
-  {
-   "over1": true
-  }
- ],
- "instances": 35,
+ "instances": 33,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -20,7 +12,7 @@
   "add.missing_fact|number-field": 0.999999,
   "cmp.whole|option-drop": 0.986666,
   "cmp.whole|word-field": 0.986666,
-  "copy|slot-fill": 0.923076,
+  "copy|slot-fill": 0.916666,
   "div.fact|number-board": 0.999856,
   "div.fact|number-field": 0.999999,
   "div.one|number-board": 0.999856,
@@ -59,7 +51,7 @@
   "mul.fact|number-field": 0.999999,
   "mul.missing_fact|number-board": 0.999856,
   "mul.missing_fact|number-field": 0.999999,
-  "mul.one|number-board": 0.999744,
+  "mul.one|number-board": 0.99968,
   "mul.one|number-field": 0.999999,
   "pv.all_zero|number-board": 0.999999,
   "pv.all_zero|number-field": 1.0,
@@ -67,8 +59,6 @@
   "pv.bring_down|number-field": 1.0,
   "pv.combine|number-field": 0.999999,
   "pv.compose|number-field": 1.0,
-  "pv.div10|number-board": 0.999964,
-  "pv.div10|number-field": 0.999999,
   "pv.ones|number-board": 0.999846,
   "pv.ones|number-field": 0.999999,
   "pv.split|chart-field": 0.9925,
@@ -86,47 +76,42 @@
   "test.is_equal|word-field": 0.833333
  },
  "largest_result": {
-  "add.fact": 11,
-  "add.missing_fact": 1,
+  "add.fact": 10,
+  "add.missing_fact": 4,
   "copy": 1,
-  "div.fact": 5,
+  "div.fact": 6,
   "div.one": 11,
   "mul.double": 22,
   "mul.fact": 72,
-  "mul.missing_fact": 5,
-  "mul.one": 11,
+  "mul.missing_fact": 6,
+  "mul.one": 12,
   "pv.all_zero": 0,
   "pv.bring_down": 8,
   "pv.combine": 88,
-  "pv.compose": 210,
-  "pv.div10": 2,
-  "pv.ones": 1,
+  "pv.compose": 195,
+  "pv.ones": 0,
   "pv.tens": 1,
   "pv.term_hundreds": 100,
-  "pv.term_tens": 180,
+  "pv.term_tens": 140,
   "pv.times_pow10": 220,
   "pv.unit_product": 100,
-  "sub.fact": 1
+  "sub.fact": 4
  },
  "results": {
   "add.fact": [
    [
-    2,
-    3
-   ],
-   [
-    5,
-    7
-   ],
-   [
-    9,
-    11
+    3,
+    10
    ]
   ],
   "add.missing_fact": [
    [
-    1,
-    1
+    2,
+    2
+   ],
+   [
+    4,
+    4
    ]
   ],
   "copy": [
@@ -138,13 +123,21 @@
   "div.fact": [
    [
     2,
-    5
+    4
+   ],
+   [
+    6,
+    6
    ]
   ],
   "div.one": [
    [
     2,
     4
+   ],
+   [
+    8,
+    9
    ],
    [
     11,
@@ -173,6 +166,14 @@
     10
    ],
    [
+    16,
+    16
+   ],
+   [
+    18,
+    18
+   ],
+   [
     22,
     22
    ]
@@ -195,7 +196,7 @@
     12
    ],
    [
-    15,
+    14,
     16
    ],
    [
@@ -208,7 +209,7 @@
    ],
    [
     24,
-    24
+    25
    ],
    [
     27,
@@ -239,6 +240,10 @@
     54
    ],
    [
+    56,
+    56
+   ],
+   [
     72,
     72
    ]
@@ -246,17 +251,17 @@
   "mul.missing_fact": [
    [
     2,
-    5
+    4
+   ],
+   [
+    6,
+    6
    ]
   ],
   "mul.one": [
    [
     1,
-    9
-   ],
-   [
-    11,
-    11
+    12
    ]
   ],
   "pv.all_zero": [
@@ -271,7 +276,11 @@
     2
    ],
    [
-    6,
+    4,
+    6
+   ],
+   [
+    8,
     8
    ]
   ],
@@ -293,8 +302,20 @@
     36
    ],
    [
-    44,
-    44
+    46,
+    46
+   ],
+   [
+    48,
+    48
+   ],
+   [
+    55,
+    55
+   ],
+   [
+    69,
+    69
    ],
    [
     77,
@@ -307,28 +328,32 @@
   ],
   "pv.compose": [
    [
-    51,
-    51
+    34,
+    34
    ],
    [
-    57,
-    57
+    45,
+    45
+   ],
+   [
+    51,
+    51
    ],
    [
     60,
     60
    ],
    [
-    68,
-    68
-   ],
-   [
     72,
     72
    ],
    [
-    76,
-    76
+    84,
+    84
+   ],
+   [
+    96,
+    96
    ],
    [
     108,
@@ -339,24 +364,18 @@
     132
    ],
    [
-    168,
-    168
+    156,
+    156
    ],
    [
-    210,
-    210
-   ]
-  ],
-  "pv.div10": [
-   [
-    2,
-    2
+    195,
+    195
    ]
   ],
   "pv.ones": [
    [
     0,
-    1
+    0
    ]
   ],
   "pv.tens": [
@@ -413,8 +432,8 @@
     100
    ],
    [
-    180,
-    180
+    140,
+    140
    ]
   ],
   "pv.times_pow10": [
@@ -431,12 +450,20 @@
     40
    ],
    [
+    50,
+    50
+   ],
+   [
     60,
     60
    ],
    [
-    80,
-    80
+    70,
+    70
+   ],
+   [
+    90,
+    90
    ],
    [
     120,
@@ -459,8 +486,12 @@
   ],
   "sub.fact": [
    [
-    1,
-    1
+    2,
+    2
+   ],
+   [
+    4,
+    4
    ]
   ]
  },
@@ -470,7 +501,6 @@
    1,
    2,
    3,
-   4,
    5,
    6,
    8,
@@ -478,20 +508,18 @@
    10,
    11,
    12,
-   14,
+   13,
    15,
    18,
    20,
    22,
-   40,
+   30,
    50,
-   60,
    90,
    100,
    120,
    150,
-   180,
-   210
+   195
   ]
  },
  "check_inputs": {},
@@ -613,10 +641,6 @@
   "pv.compose": [
    "number-field"
   ],
-  "pv.div10": [
-   "number-board",
-   "number-field"
-  ],
   "pv.ones": [
    "number-board",
    "number-field",
@@ -655,36 +679,30 @@
   ]
  },
  "chart": {
-  "keys": "instance",
+  "keys": "trace",
   "given_rows": 11,
   "columns": 3,
   "rows": {
    "0|mul.fact|0": "working",
    "0|mul.fact|1": "working",
-   "0|mul.fact|2": "working",
    "0|mul.one|0": "working",
    "0|pv.all_zero|0": "answer",
    "0|pv.bring_down|0": "answer",
    "0|pv.bring_down|1": "answer",
-   "1|add.fact|0": "answer",
-   "1|add.fact|1": "working",
-   "1|add.fact|2": "working",
-   "1|add.fact|3": "answer",
+   "1|add.fact|0": "working",
+   "1|add.fact|1": "answer",
+   "1|add.fact|2": "answer",
    "1|mul.one|0": "working",
    "1|mul.one|1": "working",
-   "1|mul.one|2": "working",
    "1|pv.ones|0": "answer",
    "1|pv.term_hundreds|0": "working",
    "1|pv.term_hundreds|1": "working",
-   "1|pv.term_hundreds|2": "working",
    "1|pv.term_tens|0": "working",
    "1|pv.term_tens|1": "working",
    "1|pv.term_tens|2": "working",
    "1|pv.term_tens|3": "working",
    "1|pv.unit_product|0": "working",
    "1|pv.unit_product|1": "working",
-   "1|pv.unit_product|2": "working",
-   "2|add.fact|0": "answer",
    "2|copy|0": "answer",
    "2|copy|1": "answer",
    "2|pv.tens|0": "carry"
@@ -692,13 +710,9 @@
   "reads": {
    "0|mul.fact|0": [
     0,
-    1
+    2
    ],
    "0|mul.fact|1": [
-    0,
-    1
-   ],
-   "0|mul.fact|2": [
     0,
     1
    ],
@@ -707,58 +721,46 @@
     2
    ],
    "0|pv.all_zero|0": [
-    2,
-    2
+    3,
+    3
    ],
    "0|pv.bring_down|0": [
-    11,
-    11
+    12,
+    12
    ],
    "0|pv.bring_down|1": [
     4,
     4
    ],
    "1|add.fact|0": [
-    10,
-    10
+    12,
+    14
    ],
    "1|add.fact|1": [
-    2,
-    6
+    5,
+    5
    ],
    "1|add.fact|2": [
-    0,
-    1
-   ],
-   "1|add.fact|3": [
     1,
     1
    ],
    "1|mul.one|0": [
     0,
-    3
+    4
    ],
    "1|mul.one|1": [
     0,
     1
    ],
-   "1|mul.one|2": [
-    0,
-    1
-   ],
    "1|pv.ones|0": [
-    4,
-    4
+    1,
+    1
    ],
    "1|pv.term_hundreds|0": [
     0,
-    3
+    4
    ],
    "1|pv.term_hundreds|1": [
-    0,
-    1
-   ],
-   "1|pv.term_hundreds|2": [
     0,
     1
    ],
@@ -780,23 +782,15 @@
    ],
    "1|pv.unit_product|0": [
     0,
-    3
+    4
    ],
    "1|pv.unit_product|1": [
     0,
     1
    ],
-   "1|pv.unit_product|2": [
-    0,
-    1
-   ],
-   "2|add.fact|0": [
-    1,
-    1
-   ],
    "2|copy|0": [
-    6,
-    6
+    5,
+    5
    ],
    "2|copy|1": [
     1,
@@ -804,17 +798,18 @@
    ],
    "2|pv.tens|0": [
     0,
-    4
+    1
    ]
   },
   "cells": {
    "0|answer": 2,
    "0|working": 2,
    "1|answer": 2,
-   "1|working": 12,
+   "1|working": 11,
    "2|answer": 2,
    "2|carry": 1
-  }
+  },
+  "two_rows": 2
  },
  "bank": {
   "problems": 4
@@ -834,7 +829,7 @@
     "problem": "MCAS-2018-35b",
     "givens": {
      "a_n": 7,
-     "a_d": 12,
+     "a_d": 9,
      "c_n": 3,
      "c_d": 4
     }
@@ -842,10 +837,10 @@
    {
     "problem": "MCAS-2025-38",
     "givens": {
-     "a_n": 5,
-     "a_d": 4,
-     "c_n": 10,
-     "c_d": 8
+     "a_n": 13,
+     "a_d": 10,
+     "c_n": 15,
+     "c_d": 12
     }
    },
    {
@@ -858,41 +853,17 @@
     }
    }
   ],
-  "thetas": [
-   {
-    "theta": {
-     "over1": false
-    },
-    "givens": {
-     "a_n": 2,
-     "a_d": 4,
-     "c_n": 5,
-     "c_d": 10
-    }
-   },
-   {
-    "theta": {
-     "over1": true
-    },
-    "givens": {
-     "a_n": 9,
-     "a_d": 5,
-     "c_n": 20,
-     "c_d": 12
-    }
-   }
-  ],
   "seeds": [
    {
     "seed": 1,
     "theta": {
-     "over1": true
+     "over1": false
     },
     "givens": {
-     "a_n": 8,
-     "a_d": 6,
-     "c_n": 6,
-     "c_d": 5
+     "a_n": 1,
+     "a_d": 2,
+     "c_n": 8,
+     "c_d": 12
     }
    },
    {
@@ -902,9 +873,9 @@
     },
     "givens": {
      "a_n": 1,
-     "a_d": 2,
-     "c_n": 2,
-     "c_d": 4
+     "a_d": 4,
+     "c_n": 1,
+     "c_d": 2
     }
    },
    {
@@ -913,10 +884,10 @@
      "over1": true
     },
     "givens": {
-     "a_n": 15,
-     "a_d": 12,
-     "c_n": 14,
-     "c_d": 10
+     "a_n": 3,
+     "a_d": 2,
+     "c_n": 4,
+     "c_d": 3
     }
    },
    {
@@ -926,9 +897,9 @@
     },
     "givens": {
      "a_n": 2,
-     "a_d": 4,
-     "c_n": 11,
-     "c_d": 12
+     "a_d": 7,
+     "c_n": 1,
+     "c_d": 11
     }
    },
    {
@@ -937,34 +908,34 @@
      "over1": true
     },
     "givens": {
-     "a_n": 9,
-     "a_d": 6,
-     "c_n": 12,
+     "a_n": 5,
+     "a_d": 3,
+     "c_n": 15,
      "c_d": 8
     }
    },
    {
     "seed": 6,
     "theta": {
-     "over1": false
+     "over1": true
     },
     "givens": {
-     "a_n": 4,
-     "a_d": 8,
-     "c_n": 1,
-     "c_d": 4
+     "a_n": 20,
+     "a_d": 12,
+     "c_n": 7,
+     "c_d": 5
     }
    },
    {
     "seed": 7,
     "theta": {
-     "over1": true
+     "over1": false
     },
     "givens": {
-     "a_n": 19,
-     "a_d": 10,
-     "c_n": 4,
-     "c_d": 3
+     "a_n": 2,
+     "a_d": 12,
+     "c_n": 8,
+     "c_d": 9
     }
    },
    {
@@ -974,9 +945,9 @@
     },
     "givens": {
      "a_n": 1,
-     "a_d": 3,
-     "c_n": 11,
-     "c_d": 12
+     "a_d": 5,
+     "c_n": 4,
+     "c_d": 6
     }
    },
    {
@@ -985,10 +956,10 @@
      "over1": true
     },
     "givens": {
-     "a_n": 6,
-     "a_d": 4,
-     "c_n": 18,
-     "c_d": 12
+     "a_n": 9,
+     "a_d": 7,
+     "c_n": 10,
+     "c_d": 6
     }
    },
    {
@@ -997,46 +968,46 @@
      "over1": false
     },
     "givens": {
-     "a_n": 1,
-     "a_d": 5,
+     "a_n": 3,
+     "a_d": 12,
      "c_n": 1,
-     "c_d": 3
+     "c_d": 2
     }
    },
    {
     "seed": 11,
     "theta": {
-     "over1": true
+     "over1": false
     },
     "givens": {
-     "a_n": 12,
-     "a_d": 10,
-     "c_n": 3,
-     "c_d": 2
+     "a_n": 9,
+     "a_d": 11,
+     "c_n": 1,
+     "c_d": 8
     }
    },
    {
     "seed": 12,
     "theta": {
-     "over1": false
+     "over1": true
     },
     "givens": {
-     "a_n": 1,
-     "a_d": 2,
+     "a_n": 17,
+     "a_d": 12,
      "c_n": 3,
-     "c_d": 6
+     "c_d": 2
     }
    },
    {
     "seed": 13,
     "theta": {
-     "over1": true
+     "over1": false
     },
     "givens": {
-     "a_n": 7,
-     "a_d": 4,
-     "c_n": 11,
-     "c_d": 6
+     "a_n": 1,
+     "a_d": 12,
+     "c_n": 2,
+     "c_d": 8
     }
    },
    {
@@ -1045,22 +1016,22 @@
      "over1": false
     },
     "givens": {
-     "a_n": 1,
-     "a_d": 8,
-     "c_n": 1,
-     "c_d": 2
+     "a_n": 3,
+     "a_d": 5,
+     "c_n": 10,
+     "c_d": 12
     }
    },
    {
     "seed": 15,
     "theta": {
-     "over1": true
+     "over1": false
     },
     "givens": {
-     "a_n": 11,
-     "a_d": 6,
-     "c_n": 22,
-     "c_d": 12
+     "a_n": 8,
+     "a_d": 12,
+     "c_n": 6,
+     "c_d": 11
     }
    },
    {
@@ -1070,33 +1041,33 @@
     },
     "givens": {
      "a_n": 1,
-     "a_d": 4,
+     "a_d": 2,
      "c_n": 1,
-     "c_d": 2
+     "c_d": 7
     }
    },
    {
     "seed": 17,
     "theta": {
-     "over1": true
+     "over1": false
     },
     "givens": {
-     "a_n": 10,
-     "a_d": 8,
-     "c_n": 10,
-     "c_d": 6
+     "a_n": 2,
+     "a_d": 3,
+     "c_n": 3,
+     "c_d": 10
     }
    },
    {
     "seed": 18,
     "theta": {
-     "over1": false
+     "over1": true
     },
     "givens": {
-     "a_n": 1,
-     "a_d": 4,
-     "c_n": 1,
-     "c_d": 5
+     "a_n": 3,
+     "a_d": 2,
+     "c_n": 23,
+     "c_d": 12
     }
    },
    {
@@ -1105,10 +1076,10 @@
      "over1": true
     },
     "givens": {
-     "a_n": 4,
-     "a_d": 3,
-     "c_n": 5,
-     "c_d": 4
+     "a_n": 5,
+     "a_d": 4,
+     "c_n": 6,
+     "c_d": 5
     }
    },
    {
@@ -1117,10 +1088,10 @@
      "over1": false
     },
     "givens": {
-     "a_n": 3,
-     "a_d": 4,
-     "c_n": 1,
-     "c_d": 2
+     "a_n": 2,
+     "a_d": 6,
+     "c_n": 2,
+     "c_d": 4
     }
    },
    {
@@ -1129,34 +1100,34 @@
      "over1": true
     },
     "givens": {
-     "a_n": 9,
-     "a_d": 5,
-     "c_n": 8,
-     "c_d": 6
+     "a_n": 11,
+     "a_d": 6,
+     "c_n": 5,
+     "c_d": 3
     }
    },
    {
     "seed": 22,
     "theta": {
-     "over1": false
+     "over1": true
     },
     "givens": {
-     "a_n": 2,
+     "a_n": 6,
      "a_d": 4,
-     "c_n": 2,
-     "c_d": 5
+     "c_n": 3,
+     "c_d": 2
     }
    },
    {
     "seed": 23,
     "theta": {
-     "over1": true
+     "over1": false
     },
     "givens": {
-     "a_n": 11,
-     "a_d": 10,
-     "c_n": 12,
-     "c_d": 8
+     "a_n": 4,
+     "a_d": 5,
+     "c_n": 1,
+     "c_d": 6
     }
    },
    {
@@ -1165,10 +1136,10 @@
      "over1": false
     },
     "givens": {
-     "a_n": 3,
+     "a_n": 5,
      "a_d": 6,
-     "c_n": 1,
-     "c_d": 2
+     "c_n": 2,
+     "c_d": 12
     }
    },
    {
@@ -1177,10 +1148,10 @@
      "over1": true
     },
     "givens": {
-     "a_n": 10,
-     "a_d": 6,
-     "c_n": 20,
-     "c_d": 12
+     "a_n": 3,
+     "a_d": 2,
+     "c_n": 9,
+     "c_d": 7
     }
    },
    {
@@ -1189,10 +1160,10 @@
      "over1": false
     },
     "givens": {
-     "a_n": 1,
-     "a_d": 5,
-     "c_n": 1,
-     "c_d": 2
+     "a_n": 3,
+     "a_d": 7,
+     "c_n": 4,
+     "c_d": 8
     }
    },
    {
@@ -1201,10 +1172,10 @@
      "over1": true
     },
     "givens": {
-     "a_n": 4,
-     "a_d": 3,
-     "c_n": 17,
-     "c_d": 10
+     "a_n": 7,
+     "a_d": 4,
+     "c_n": 21,
+     "c_d": 12
     }
    },
    {
@@ -1213,24 +1184,25 @@
      "over1": false
     },
     "givens": {
-     "a_n": 2,
-     "a_d": 3,
-     "c_n": 9,
-     "c_d": 10
+     "a_n": 1,
+     "a_d": 8,
+     "c_n": 11,
+     "c_d": 12
     }
    },
    {
     "seed": 29,
     "theta": {
-     "over1": true
+     "over1": false
     },
     "givens": {
-     "a_n": 12,
-     "a_d": 8,
-     "c_n": 3,
-     "c_d": 2
+     "a_n": 1,
+     "a_d": 10,
+     "c_n": 1,
+     "c_d": 4
     }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

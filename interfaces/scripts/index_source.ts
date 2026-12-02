@@ -41,7 +41,7 @@ const tableOf = (b?: Bounds) => {
 // not copied into this package
 type Shared = Pick<Inst, "base" | "roles" | "types" | "ports" | "sorts">;
 type Own = { id: string; places?: Rec["places"]; written?: Rec["written"] };
-type InstFile = { family: string; seeds: { seed: number; givens: Record<string, unknown>; traces: Rec["problem"]["traces"] }[]; thetas: { givens?: Record<string, unknown>; traces?: Rec["problem"]["traces"] }[] };
+type InstFile = { family: string; seeds: { seed: number; givens: Record<string, unknown>; traces: Rec["problem"]["traces"] }[] };
 let files: Record<string, InstFile>;
 try {
   files = import.meta.glob<InstFile>("../../../content/${subject}/procedure/instances/*.json", { eager: true, import: "default" });
@@ -70,12 +70,11 @@ export const RULES: Rules | undefined = await pythonRules(ruleSources).catch((e)
 const PROBLEMS = new Map<string, Rec["problem"]>();
 for (const f of Object.values(files)) {
   for (const x of f.seeds) PROBLEMS.set(\`\${f.family}@\${x.seed}\`, { id: \`\${f.family}@\${x.seed}\`, family: f.family, givens: x.givens, traces: x.traces });
-  f.thetas.forEach((x, i) => { if (x.traces) PROBLEMS.set(\`\${f.family}@θ\${i}\`, { id: \`\${f.family}@θ\${i}\`, family: f.family, givens: x.givens!, traces: x.traces }); });
 }
-const STORED = instances as unknown as Record<string, { shared: Shared; seeds: Own[]; thetas: { theta: Record<string, string | number>; instance?: Own }[] }>;
+const STORED = instances as unknown as Record<string, { shared: Shared; seeds: Own[] }>;
 const inst = (sh: Shared, x: Own): Inst[] => { const problem = PROBLEMS.get(x.id); return problem ? [{ ...sh, problem, places: x.places, written: x.written }] : []; };
-const INSTANCES: Record<string, { seeds: Inst[]; thetas: { theta: Record<string, string | number>; instance?: Inst }[] }> = Object.fromEntries(Object.entries(STORED).map(([f, v]) => [f, {
-  seeds: v.seeds.flatMap((x) => inst(v.shared, x)), thetas: v.thetas.map((t) => { const i = t.instance ? inst(v.shared, t.instance)[0] : undefined; return { theta: t.theta, ...(i ? { instance: i } : {}) }; }) }]));
+const INSTANCES: Record<string, { seeds: Inst[] }> = Object.fromEntries(Object.entries(STORED).map(([f, v]) => [f, {
+  seeds: v.seeds.flatMap((x) => inst(v.shared, x)) }]));
 const build = (r: Rec, one: Rec["problem"], places?: Rec["places"], written?: Rec["written"], own?: Pick<Inst, "base" | "roles" | "types" | "ports" | "sorts">, group?: Rec["problem"][], sites = true) => {
   // an item posed as several problems side by side (compile_items.ts, G14): the group, read as one problem
   const grouped = !!group && group.length > 1;
@@ -140,7 +139,7 @@ for (const [id, r] of Object.entries(data.items as unknown as Record<string, Rec
   const c = build(r, r.problem, r.places, r.written, undefined, r.together);
   const inst = INSTANCES[r.problem.family];
   const recognize = new Set(Object.entries(r.roles).filter(([, v]) => v === "recognize").map(([k]) => k));
-  ITEMS[id] = inst ? posedFamily(c.item, inst.seeds.map((x) => posed(r, x)), inst.thetas.map((t) => ({ theta: t.theta, ...(t.instance ? { item: posed(r, t.instance) } : {}) })), recognize, grouping(r, inst.seeds)) : c.item;
+  ITEMS[id] = inst ? posedFamily(c.item, inst.seeds.map((x) => posed(r, x)), recognize, grouping(r, inst.seeds)) : c.item;
   CATALOGS[id] = c.catalog;
 }
 /** The one catalog the game runs every item against (game/src/content/load.ts reads CATALOG). */

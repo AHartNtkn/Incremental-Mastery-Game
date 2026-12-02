@@ -3,37 +3,35 @@
     python3 tools/instances.py            (from content/grade4/procedure; writes instances/<family>.json)
 
 A compiled item poses its bank problem or another member of the family's pool (tools/pool.py). The gates
-replay an item at other seeds (G4) and at every parameter θ (G16), so the compiler needs those pool
-members with their worked solutions (docs/tools/item-compiler-and-gates.md §1). This stage writes them,
+replay an item at its other stored problems (G4, G16), so the compiler needs those pool members with
+their worked solutions (docs/tools/item-compiler-and-gates.md §1). This stage writes them,
 by the same taught methods and checks as tools/build.py and tools/pool.py, for every family the record keeps:
 
-  seeds   the pool's fresh instances 1 to SEEDS. Seed 0 is the bank problem.
-  thetas  the pool's instance at each declared θ, in the order of the record's "thetas"; a θ at which
-          the draw has no instance is written with "instances": 0 and nothing to replay.
+  seeds   the pool's chosen problems 1 to SEEDS. Seed 0 is the bank problem.
 
 Each instance's traces are in the bank's format ({method, answer, steps}), every method solve_all
 admits. The construction refuses, writing nothing, where the solver changes the givens, a trace does not
 end with the answer, or the checker rejects the answer.
 
-A written anchor (step:<rule>, one step posed alone) gets instances over its Θ: the input tuples, in every
+A written anchor (step:<rule>, one step posed alone) gets instances from its candidates: the input tuples, in every
 form (arity) the step takes, at which that step occurs in the stored worked solutions (the bank's, as construct.anchor defines a written
-anchor's Θ, and the pool's), plus any Θ the anchor stores. Where that Θ holds fewer than SEEDS + 1 tuples
+anchor's Θ, and the pool's), plus any tuple the anchor stores. Where those hold fewer than SEEDS + 1 tuples
 (the anchor's own and SEEDS more), it is filled from further draws of the families whose stored solutions
 use the step, the same draws (tools/pool.py draw) under seeds "harvest:<family>:<k>", in round robin, until
 it holds SEEDS + 1 tuples, or the draws' Good-Turing estimate of
 the support they have not shown yet, the share of drawn occurrences whose tuple was drawn only once, is
 zero (every tuple drawn so far was drawn at least twice), or pool.TRIES rounds (theory/128: so that one lesson
 need not pose a problem twice where the sampled domain has enough; Anthony 2026-12-02 03:00). Each instance's step takes the result its stored
-solution gives (or the production's run, for a stored Θ tuple no solution shows), refused where the
+solution gives (or the production's run, for a stored tuple no solution shows), refused where the
 production's run or check disagrees, and is written by split_anchor.single_step, the constructor of the
 anchor itself, so its reason is in the anchor's own terms. Its seeds are up to SEEDS tuples, other than
 the anchor's own, picked farthest first from those already picked (P.md §7.3: as different from each other
-as possible); its thetas are every tuple. An item poses several side by side where one decision alone is
+as possible), by the pool's distance (pool.far). An item poses several side by side where one decision alone is
 too easy to guess (the item compiler's G14).
 
 Each instance's commits ([problem][trace][step id] -> {size, listed}) are written to COMMITS under the
 templates, R_T and trays the record stored, by the record's own function (tools/record.py commits), with
-the item compiler's problem ids: <family>@<seed> and <family>@θ<i>, i the θ's index in "thetas".
+the item compiler's problem ids: <family>@<seed>.
 """
 import collections, json, pathlib, sys
 
@@ -44,7 +42,8 @@ sys.path.insert(0, str(HERE))
 import productions as P     # noqa: E402
 import catalog as C         # noqa: E402
 
-from pool import SEEDS   # the pool's draws per family (theory/129)
+from pool import SEEDS   # the pool's chosen problems per family (theory/129)
+import pool as PL           # noqa: E402
 OUT = PROC / "instances"
 COMMITS = PROC / "instance_commits.json"
 
@@ -67,29 +66,11 @@ def solved(fid, g, at):
     return traces
 
 
-def family(fid, support):
+def family(fid):
     p = json.loads((PROC / "pool" / f"{fid}.json").read_text())["pool"]
-    if [t["theta"] for t in p["thetas"]] != support["thetas"]:
-        raise SystemExit(f"instances: {fid}: the pool's θs are not the record's; run the pool and record stages")
     seeds = [{"seed": e["seed"], "params": e["theta"], "givens": e["givens"],
               "traces": solved(fid, e["givens"], f"seed {e['seed']}")} for e in p["seeds"]]
-    thetas = [{"theta": t["theta"], "instances": 0} if t["givens"] is None else
-              {"theta": t["theta"], "givens": t["givens"], "traces": solved(fid, t["givens"], f"θ {t['theta']}")}
-              for t in p["thetas"]]
-    return {"family": fid, "seeds": seeds, "thetas": thetas}
-
-
-def _far(a, b):
-    """How different two input tuples are: log distance between numbers, 1 for any other difference."""
-    import math
-    fa, fb = json.dumps(a), json.dumps(b)
-    if fa == fb:
-        return 0.0
-    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
-        return sum(_far(x, y) for x, y in zip(a, b))
-    if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool) and not isinstance(b, bool):
-        return abs(math.log1p(abs(a)) - math.log1p(abs(b)))
-    return 1.0
+    return {"family": fid, "seeds": seeds}
 
 
 def harvest(rule, fams, ok):
@@ -116,7 +97,7 @@ def harvest(rule, fams, ok):
 
 
 def anchors(occ, fam_of):
-    """Each written anchor's instances over its Θ (module doc)."""
+    """Each written anchor's instances, chosen from its candidate tuples (module doc)."""
     import split_anchor as SA
     out = {}
     for path in sorted((PROC / "bank").glob("anchor-*.json")):
@@ -163,16 +144,12 @@ def anchors(occ, fam_of):
         picked, rest = [json.dumps(own, ensure_ascii=False)], [k for k in keys if k != json.dumps(own, ensure_ascii=False)]
         seeds = []
         while rest and len(seeds) < SEEDS:
-            k = max(rest, key=lambda k: (min(_far(json.loads(k), json.loads(p)) for p in picked), -keys.index(k)))
+            k = max(rest, key=lambda k: (min(PL.far(json.loads(k), json.loads(p)) for p in picked), -keys.index(k)))
             rest.remove(k)
             picked.append(k)
             g, tr = inst(k, ok[k])
             seeds.append({"seed": len(seeds) + 1, "params": {}, "givens": g, "traces": tr})
-        thetas = []
-        for k in keys:
-            g, tr = inst(k, ok[k])
-            thetas.append({"theta": json.loads(k), "givens": g, "traces": tr})
-        out[a["family"]] = {"family": a["family"], "anchor": a["id"], "seeds": seeds, "thetas": thetas}
+        out[a["family"]] = {"family": a["family"], "anchor": a["id"], "seeds": seeds}
     return out
 
 
@@ -182,15 +159,13 @@ def main():
     for fid, f in sorted(rec["families"].items()):
         if fid.startswith("step:") or f.get("refused"):
             continue
-        out[fid] = family(fid, f["support"])
+        out[fid] = family(fid)
     import record as RC
     R = {r: {x for lo, hi in v for x in range(lo, hi + 1)} for r, v in rec["results"].items()}
     types = {r: t for r, t in rec["types"].items() if t.get("template")}
     probs = []
     for fid, d in out.items():
         probs += [{"id": f"{fid}@{e['seed']}", "family": fid, "givens": e["givens"], "traces": e["traces"]} for e in d["seeds"]]
-        probs += [{"id": f"{fid}@θ{i}", "family": fid, "givens": e["givens"], "traces": e["traces"]}
-                  for i, e in enumerate(d["thetas"]) if "givens" in e]
     bank = [json.loads(p.read_text()) for p in sorted((PROC / "bank").glob("*.json"))]
     seen = RC.contexts_of(bank + probs)
     fam_of = {q["id"]: q["family"] for q in bank + probs if not q["id"].startswith("anchor-")}
@@ -201,8 +176,6 @@ def main():
         a = next(q for q in bank if q["id"] == d["anchor"])   # the anchor's layout is its source's (anchor_source_key)
         src = {"written_anchor": a["written_anchor"], "numbers": a["numbers"]}
         probs += [{"id": f"{fid}@{e['seed']}", "family": fid, "givens": e["givens"], "traces": e["traces"], **src} for e in d["seeds"]]
-        probs += [{"id": f"{fid}@θ{i}", "family": fid, "givens": e["givens"], "traces": e["traces"], **src}
-                  for i, e in enumerate(d["thetas"])]
     occ = RC.contexts_of(probs)
     missing = sorted(r for r in occ if r not in types)
     if missing:
@@ -216,7 +189,7 @@ def main():
         (OUT / f"{fid}.json").write_text(json.dumps(d, separators=(",", ":"), ensure_ascii=False) + "\n")
     COMMITS.write_text("{\n" + ",\n".join(f"{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, separators=(',', ':'), ensure_ascii=False)}"
                                            for k, v in sorted(commits.items())) + "\n}\n")
-    print(f"instances: {len(out)} families, {sum(len(d['seeds']) + len(d['thetas']) for d in out.values())} instances")
+    print(f"instances: {len(out)} families, {sum(len(d['seeds']) for d in out.values())} instances")
 
 
 if __name__ == "__main__":

@@ -66,9 +66,9 @@ recall: the vote is the same whatever that unit's state. Hence:
   components) counts it as practised.
 - **Pools need not cover every case for the verdict.** A skipped
   component gets its evidence from its own node's reviews and from the
-  problems that do take it. How often each case is posed is then a
-  question of the family's distribution, its ranges and shares
-  (note 132), not of the verdict.
+  problems that do take it. Which cases a pool holds is then a matter
+  of choosing its problems to be as different as possible (P §7.3
+  step 1), not of the verdict.
 
 ## 4. Built
 

@@ -4,17 +4,17 @@
  "numbers": "generated as a stated-method realization of to_whole (note 72 rule 2)",
  "params": {},
  "givens": {
-  "n": 11,
-  "d": 12,
+  "n": 7,
+  "d": 9,
   "story": [
    {
-    "text": "Which fraction can be added to 11/12 to make 1 whole?",
+    "text": "Which fraction can be added to 7/9 to make 1 whole?",
     "asks": [
      {
       "situation": "add_to_make",
       "q": [
-       12,
-       11
+       9,
+       7
       ]
      }
     ]
@@ -35,8 +35,8 @@
      "inputs": [
       "given:d"
      ],
-     "result": 12,
-     "reason": "1 whole is 12/12"
+     "result": 9,
+     "reason": "1 whole is 9/9"
     },
     {
      "id": "s2",
@@ -45,8 +45,8 @@
       "given:n",
       "given:d"
      ],
-     "result": 11,
-     "reason": "11/12 is 11 parts of size 1/12"
+     "result": 7,
+     "reason": "7/9 is 7 parts of size 1/9"
     },
     {
      "id": "s3",
@@ -57,10 +57,10 @@
       "step:s2"
      ],
      "result": [
-      12,
-      11
+      9,
+      7
      ],
-     "reason": "what is added to 11 to make 12 is the missing part (1 = 12/12)"
+     "reason": "what is added to 7 to make 9 is the missing part (1 = 9/9)"
     },
     {
      "id": "s4",
@@ -69,7 +69,7 @@
       "step:s3"
      ],
      "result": "+",
-     "reason": "recall the fact: 11 + ? = 12",
+     "reason": "recall the fact: 7 + ? = 9",
      "kind": "decision",
      "options": [
       "−",
@@ -84,8 +84,8 @@
       "step:s3#1",
       "step:s3#0"
      ],
-     "result": 1,
-     "reason": "11 + what is 12? 1",
+     "result": 2,
+     "reason": "7 + what is 9? 2",
      "after": [
       "step:s4"
      ]
@@ -98,10 +98,10 @@
       "given:d"
      ],
      "result": [
-      1,
-      12
+      2,
+      9
      ],
-     "reason": "1 part of size 1/12 is 1/12"
+     "reason": "2 parts of size 1/9 is 2/9"
     }
    ]
   }

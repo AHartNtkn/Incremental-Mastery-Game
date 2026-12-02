@@ -1,9 +1,6 @@
 {
  "family": "frac_from_whole_story",
- "grid": [
-  {}
- ],
- "instances": 33,
+ "instances": 32,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -25,8 +22,8 @@
   "sub.fact|number-field": 0.999999
  },
  "largest_result": {
-  "add.fact": 10,
-  "frac.unit_count": 9,
+  "add.fact": 11,
+  "frac.unit_count": 10,
   "frac.whole_as": 12,
   "sub.fact": 11
  },
@@ -34,42 +31,22 @@
   "add.fact": [
    [
     2,
-    8
-   ],
-   [
-    10,
-    10
+    11
    ]
   ],
   "frac.unit_count": [
    [
     1,
-    5
-   ],
-   [
-    7,
-    7
-   ],
-   [
-    9,
-    9
-   ]
-  ],
-  "frac.whole_as": [
-   [
-    4,
-    6
-   ],
-   [
-    8,
     8
    ],
    [
     10,
     10
-   ],
+   ]
+  ],
+  "frac.whole_as": [
    [
-    12,
+    4,
     12
    ]
   ],
@@ -132,15 +109,15 @@
       3,
       2
      ],
-     "d": 6,
+     "d": 8,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 3/6 pound and then 2/6 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 3/8 pound and then 2/8 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
-          6,
+          8,
           3,
           2
          ]
@@ -154,19 +131,19 @@
     "problem": "MCAS-2023-19",
     "givens": {
      "nums": [
-      3,
+      1,
       3
      ],
-     "d": 8,
+     "d": 6,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 3/8 pound and then 3/8 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 1/6 pound and then 3/6 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
-          8,
-          3,
+          6,
+          1,
           3
          ]
         }
@@ -201,36 +178,87 @@
     }
    }
   ],
-  "thetas": [
+  "seeds": [
    {
+    "seed": 1,
     "theta": {},
     "givens": {
      "nums": [
-      1,
-      2
+      10,
+      1
      ],
-     "d": 6,
+     "d": 12,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 1/6 pound and then 2/6 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 10/12 pound and then 1/12 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
-          6,
-          1,
-          2
+          12,
+          10,
+          1
          ]
         }
        ]
       }
      ]
     }
-   }
-  ],
-  "seeds": [
+   },
    {
-    "seed": 1,
+    "seed": 2,
+    "theta": {},
+    "givens": {
+     "nums": [
+      1,
+      10
+     ],
+     "d": 12,
+     "story": [
+      {
+       "text": "A bag holds 1 pound of flour. A baker uses 1/12 pound and then 10/12 pound. How much flour is left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          12,
+          1,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 3,
+    "theta": {},
+    "givens": {
+     "nums": [
+      1,
+      1
+     ],
+     "d": 12,
+     "story": [
+      {
+       "text": "A bag holds 1 pound of flour. A baker uses 1/12 pound and then 1/12 pound. How much flour is left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          12,
+          1,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 4,
     "theta": {},
     "givens": {
      "nums": [
@@ -256,102 +284,24 @@
     }
    },
    {
-    "seed": 2,
-    "theta": {},
-    "givens": {
-     "nums": [
-      2,
-      4
-     ],
-     "d": 10,
-     "story": [
-      {
-       "text": "A bag holds 1 pound of flour. A baker uses 2/10 pound and then 4/10 pound. How much flour is left?",
-       "asks": [
-        {
-         "situation": "take_away",
-         "q": [
-          10,
-          2,
-          4
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 3,
-    "theta": {},
-    "givens": {
-     "nums": [
-      1,
-      2
-     ],
-     "d": 5,
-     "story": [
-      {
-       "text": "A bag holds 1 pound of flour. A baker uses 1/5 pound and then 2/5 pound. How much flour is left?",
-       "asks": [
-        {
-         "situation": "take_away",
-         "q": [
-          5,
-          1,
-          2
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 4,
-    "theta": {},
-    "givens": {
-     "nums": [
-      4,
-      1
-     ],
-     "d": 10,
-     "story": [
-      {
-       "text": "A bag holds 1 pound of flour. A baker uses 4/10 pound and then 1/10 pound. How much flour is left?",
-       "asks": [
-        {
-         "situation": "take_away",
-         "q": [
-          10,
-          4,
-          1
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
     "seed": 5,
     "theta": {},
     "givens": {
      "nums": [
-      2,
-      2
+      6,
+      3
      ],
-     "d": 6,
+     "d": 12,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 2/6 pound and then 2/6 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 6/12 pound and then 3/12 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
+          12,
           6,
-          2,
-          2
+          3
          ]
         }
        ]
@@ -364,20 +314,20 @@
     "theta": {},
     "givens": {
      "nums": [
-      2,
-      5
+      4,
+      7
      ],
-     "d": 10,
+     "d": 12,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 2/10 pound and then 5/10 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 4/12 pound and then 7/12 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
-          10,
-          2,
-          5
+          12,
+          4,
+          7
          ]
         }
        ]
@@ -390,20 +340,20 @@
     "theta": {},
     "givens": {
      "nums": [
-      4,
-      2
+      5,
+      1
      ],
-     "d": 10,
+     "d": 7,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 4/10 pound and then 2/10 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 5/7 pound and then 1/7 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
-          10,
-          4,
-          2
+          7,
+          5,
+          1
          ]
         }
        ]
@@ -416,20 +366,20 @@
     "theta": {},
     "givens": {
      "nums": [
-      5,
-      2
+      2,
+      3
      ],
      "d": 12,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 5/12 pound and then 2/12 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 2/12 pound and then 3/12 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
           12,
-          5,
-          2
+          2,
+          3
          ]
         }
        ]
@@ -442,20 +392,20 @@
     "theta": {},
     "givens": {
      "nums": [
-      3,
-      5
+      1,
+      6
      ],
-     "d": 10,
+     "d": 8,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 3/10 pound and then 5/10 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 1/8 pound and then 6/8 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
-          10,
-          3,
-          5
+          8,
+          1,
+          6
          ]
         }
        ]
@@ -468,20 +418,20 @@
     "theta": {},
     "givens": {
      "nums": [
-      7,
-      3
+      3,
+      1
      ],
      "d": 12,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 7/12 pound and then 3/12 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 3/12 pound and then 1/12 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
           12,
-          7,
-          3
+          3,
+          1
          ]
         }
        ]
@@ -494,20 +444,20 @@
     "theta": {},
     "givens": {
      "nums": [
-      3,
-      1
+      2,
+      8
      ],
-     "d": 8,
+     "d": 11,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 3/8 pound and then 1/8 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 2/11 pound and then 8/11 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
-          8,
-          3,
-          1
+          11,
+          2,
+          8
          ]
         }
        ]
@@ -520,20 +470,20 @@
     "theta": {},
     "givens": {
      "nums": [
-      2,
-      5
+      1,
+      2
      ],
-     "d": 8,
+     "d": 9,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 2/8 pound and then 5/8 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 1/9 pound and then 2/9 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
-          8,
-          2,
-          5
+          9,
+          1,
+          2
          ]
         }
        ]
@@ -547,96 +497,18 @@
     "givens": {
      "nums": [
       1,
-      3
+      4
      ],
      "d": 12,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 1/12 pound and then 3/12 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 1/12 pound and then 4/12 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
           12,
           1,
-          3
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 14,
-    "theta": {},
-    "givens": {
-     "nums": [
-      3,
-      1
-     ],
-     "d": 5,
-     "story": [
-      {
-       "text": "A bag holds 1 pound of flour. A baker uses 3/5 pound and then 1/5 pound. How much flour is left?",
-       "asks": [
-        {
-         "situation": "take_away",
-         "q": [
-          5,
-          3,
-          1
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 15,
-    "theta": {},
-    "givens": {
-     "nums": [
-      7,
-      1
-     ],
-     "d": 10,
-     "story": [
-      {
-       "text": "A bag holds 1 pound of flour. A baker uses 7/10 pound and then 1/10 pound. How much flour is left?",
-       "asks": [
-        {
-         "situation": "take_away",
-         "q": [
-          10,
-          7,
-          1
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 16,
-    "theta": {},
-    "givens": {
-     "nums": [
-      2,
-      4
-     ],
-     "d": 8,
-     "story": [
-      {
-       "text": "A bag holds 1 pound of flour. A baker uses 2/8 pound and then 4/8 pound. How much flour is left?",
-       "asks": [
-        {
-         "situation": "take_away",
-         "q": [
-          8,
-          2,
           4
          ]
         }
@@ -646,33 +518,7 @@
     }
    },
    {
-    "seed": 17,
-    "theta": {},
-    "givens": {
-     "nums": [
-      2,
-      5
-     ],
-     "d": 12,
-     "story": [
-      {
-       "text": "A bag holds 1 pound of flour. A baker uses 2/12 pound and then 5/12 pound. How much flour is left?",
-       "asks": [
-        {
-         "situation": "take_away",
-         "q": [
-          12,
-          2,
-          5
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 18,
+    "seed": 14,
     "theta": {},
     "givens": {
      "nums": [
@@ -698,24 +544,128 @@
     }
    },
    {
-    "seed": 19,
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "nums": [
+      8,
+      2
+     ],
+     "d": 11,
+     "story": [
+      {
+       "text": "A bag holds 1 pound of flour. A baker uses 8/11 pound and then 2/11 pound. How much flour is left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          11,
+          8,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "nums": [
+      1,
+      1
+     ],
+     "d": 6,
+     "story": [
+      {
+       "text": "A bag holds 1 pound of flour. A baker uses 1/6 pound and then 1/6 pound. How much flour is left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          6,
+          1,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 17,
     "theta": {},
     "givens": {
      "nums": [
       4,
-      3
+      2
      ],
      "d": 12,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 4/12 pound and then 3/12 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 4/12 pound and then 2/12 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
           12,
           4,
-          3
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      1
+     ],
+     "d": 8,
+     "story": [
+      {
+       "text": "A bag holds 1 pound of flour. A baker uses 2/8 pound and then 1/8 pound. How much flour is left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          8,
+          2,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      2
+     ],
+     "d": 5,
+     "story": [
+      {
+       "text": "A bag holds 1 pound of flour. A baker uses 2/5 pound and then 2/5 pound. How much flour is left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          5,
+          2,
+          2
          ]
         }
        ]
@@ -728,20 +678,20 @@
     "theta": {},
     "givens": {
      "nums": [
-      1,
-      3
+      2,
+      5
      ],
-     "d": 6,
+     "d": 9,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 1/6 pound and then 3/6 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 2/9 pound and then 5/9 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
-          6,
-          1,
-          3
+          9,
+          2,
+          5
          ]
         }
        ]
@@ -754,20 +704,20 @@
     "theta": {},
     "givens": {
      "nums": [
-      1,
-      9
+      4,
+      3
      ],
-     "d": 12,
+     "d": 9,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 1/12 pound and then 9/12 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 4/9 pound and then 3/9 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
-          12,
-          1,
-          9
+          9,
+          4,
+          3
          ]
         }
        ]
@@ -780,20 +730,20 @@
     "theta": {},
     "givens": {
      "nums": [
-      4,
-      1
+      5,
+      5
      ],
-     "d": 8,
+     "d": 11,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 4/8 pound and then 1/8 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 5/11 pound and then 5/11 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
-          8,
-          4,
-          1
+          11,
+          5,
+          5
          ]
         }
        ]
@@ -803,84 +753,6 @@
    },
    {
     "seed": 23,
-    "theta": {},
-    "givens": {
-     "nums": [
-      4,
-      3
-     ],
-     "d": 8,
-     "story": [
-      {
-       "text": "A bag holds 1 pound of flour. A baker uses 4/8 pound and then 3/8 pound. How much flour is left?",
-       "asks": [
-        {
-         "situation": "take_away",
-         "q": [
-          8,
-          4,
-          3
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 24,
-    "theta": {},
-    "givens": {
-     "nums": [
-      1,
-      1
-     ],
-     "d": 8,
-     "story": [
-      {
-       "text": "A bag holds 1 pound of flour. A baker uses 1/8 pound and then 1/8 pound. How much flour is left?",
-       "asks": [
-        {
-         "situation": "take_away",
-         "q": [
-          8,
-          1,
-          1
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 25,
-    "theta": {},
-    "givens": {
-     "nums": [
-      1,
-      1
-     ],
-     "d": 4,
-     "story": [
-      {
-       "text": "A bag holds 1 pound of flour. A baker uses 1/4 pound and then 1/4 pound. How much flour is left?",
-       "asks": [
-        {
-         "situation": "take_away",
-         "q": [
-          4,
-          1,
-          1
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 26,
     "theta": {},
     "givens": {
      "nums": [
@@ -906,23 +778,101 @@
     }
    },
    {
-    "seed": 27,
+    "seed": 24,
     "theta": {},
     "givens": {
      "nums": [
-      3,
-      2
+      6,
+      1
      ],
-     "d": 8,
+     "d": 11,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 3/8 pound and then 2/8 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 6/11 pound and then 1/11 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
-          8,
+          11,
+          6,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "nums": [
+      3,
+      6
+     ],
+     "d": 10,
+     "story": [
+      {
+       "text": "A bag holds 1 pound of flour. A baker uses 3/10 pound and then 6/10 pound. How much flour is left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          10,
           3,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      3
+     ],
+     "d": 7,
+     "story": [
+      {
+       "text": "A bag holds 1 pound of flour. A baker uses 2/7 pound and then 3/7 pound. How much flour is left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          7,
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      2
+     ],
+     "d": 10,
+     "story": [
+      {
+       "text": "A bag holds 1 pound of flour. A baker uses 2/10 pound and then 2/10 pound. How much flour is left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          10,
+          2,
           2
          ]
         }
@@ -936,20 +886,20 @@
     "theta": {},
     "givens": {
      "nums": [
-      1,
-      2
+      4,
+      4
      ],
      "d": 12,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 1/12 pound and then 2/12 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 4/12 pound and then 4/12 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
           12,
-          1,
-          2
+          4,
+          4
          ]
         }
        ]
@@ -962,19 +912,19 @@
     "theta": {},
     "givens": {
      "nums": [
-      1,
+      5,
       2
      ],
-     "d": 8,
+     "d": 9,
      "story": [
       {
-       "text": "A bag holds 1 pound of flour. A baker uses 1/8 pound and then 2/8 pound. How much flour is left?",
+       "text": "A bag holds 1 pound of flour. A baker uses 5/9 pound and then 2/9 pound. How much flour is left?",
        "asks": [
         {
          "situation": "take_away",
          "q": [
-          8,
-          1,
+          9,
+          5,
           2
          ]
         }
@@ -983,6 +933,7 @@
      ]
     }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

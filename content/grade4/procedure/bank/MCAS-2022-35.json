@@ -6,10 +6,10 @@
   "holds": true
  },
  "givens": {
-  "a_n": 3,
-  "a_d": 4,
-  "c_n": 5,
-  "c_d": 8,
+  "a_n": 8,
+  "a_d": 10,
+  "c_n": 3,
+  "c_d": 9,
   "op": ">"
  },
  "traces": [
@@ -31,6 +31,7 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
+      "compare each with one half",
       "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
@@ -42,8 +43,8 @@
       "given:a_d",
       "given:c_d"
      ],
-     "result": "scale one fraction",
-     "reason": "8 is a multiple of 4: rewrite the fraction in fourths as eighths",
+     "result": "use the product of the denominators",
+     "reason": "neither 10 nor 9 is a multiple of the other: use 10 × 9",
      "kind": "decision",
      "options": [
       "already the same",
@@ -57,165 +58,48 @@
     },
     {
      "id": "s3",
-     "rule": "meth.divide",
+     "rule": "pv.times_pow10",
      "inputs": [
       "given:c_d",
       "given:a_d"
      ],
-     "result": "÷",
-     "reason": "divide: 8 ÷ 4",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "result": 90,
+     "reason": "9 × 10: each digit moves 1 place up",
      "after": [
       "step:s2"
      ]
     },
     {
      "id": "s4",
-     "rule": "div.fact",
-     "inputs": [
-      "given:c_d",
-      "given:a_d"
-     ],
-     "result": 2,
-     "reason": "8 ÷ 4: 4 × 2 = 8",
-     "after": [
-      "step:s3"
-     ]
-    },
-    {
-     "id": "s5",
      "rule": "mul.fact",
      "inputs": [
       "given:a_n",
-      "step:s4"
+      "given:c_d"
      ],
-     "result": 6,
-     "reason": "3 × 2"
+     "result": 72,
+     "reason": "8 × 9"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:c_n",
+      "given:a_d"
+     ],
+     "result": 30,
+     "reason": "3 × 10: each digit moves 1 place up"
     },
     {
      "id": "s6",
      "rule": "frac.cmp_like",
      "inputs": [
+      "step:s4",
+      "step:s3",
       "step:s5",
-      "given:c_d",
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": ">",
-     "reason": "both in eighths: compare how many, 6 and 5"
-    },
-    {
-     "id": "s7",
-     "rule": "test.relation",
-     "inputs": [
-      "step:s6",
-      "given:op"
-     ],
-     "result": true,
-     "reason": "the statement says >; the fractions say >"
-    }
-   ]
-  },
-  {
-   "method": "taught: the factor from 8 and 4 by ×",
-   "answer": "step:s7",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:a_n",
-      "given:a_d",
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
-     "rule": "frac.decide_same",
-     "inputs": [
-      "given:a_d",
-      "given:c_d"
-     ],
-     "result": "scale one fraction",
-     "reason": "8 is a multiple of 4: rewrite the fraction in fourths as eighths",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the denominators"
-     ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "given:c_d",
-      "given:a_d"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 4 × ? = 8",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "given:a_d",
-      "given:c_d"
-     ],
-     "result": 2,
-     "reason": "4 × what is 8? 2",
-     "after": [
       "step:s3"
-     ]
-    },
-    {
-     "id": "s5",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:a_n",
-      "step:s4"
-     ],
-     "result": 6,
-     "reason": "3 × 2"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "step:s5",
-      "given:c_d",
-      "given:c_n",
-      "given:c_d"
      ],
      "result": ">",
-     "reason": "both in eighths: compare how many, 6 and 5"
+     "reason": "both in ninetieths: compare how many, 72 and 30"
     },
     {
      "id": "s7",
@@ -247,6 +131,7 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
+      "compare each with one half",
       "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
@@ -259,7 +144,7 @@
       "given:c_n"
      ],
      "result": "use the product of the numerators",
-     "reason": "neither 3 nor 5 is a multiple of the other: use 3 × 5",
+     "reason": "neither 8 nor 3 is a multiple of the other: use 8 × 3",
      "kind": "decision",
      "options": [
       "already the same",
@@ -278,21 +163,21 @@
       "given:a_n",
       "given:c_n"
      ],
-     "result": 15,
-     "reason": "3 × 5",
+     "result": 24,
+     "reason": "8 × 3",
      "after": [
       "step:s2"
      ]
     },
     {
      "id": "s4",
-     "rule": "mul.fact",
+     "rule": "pv.times_pow10",
      "inputs": [
-      "given:a_d",
-      "given:c_n"
+      "given:c_n",
+      "given:a_d"
      ],
-     "result": 20,
-     "reason": "4 × 5"
+     "result": 30,
+     "reason": "3 × 10: each digit moves 1 place up"
     },
     {
      "id": "s5",
@@ -301,8 +186,8 @@
       "given:c_d",
       "given:a_n"
      ],
-     "result": 24,
-     "reason": "8 × 3"
+     "result": 72,
+     "reason": "9 × 8"
     },
     {
      "id": "s6",
@@ -314,7 +199,93 @@
       "step:s5"
      ],
      "result": ">",
-     "reason": "the same number of parts: twentieths are larger than twenty-fourths, so 15/20 is greater than 15/24"
+     "reason": "the same number of parts: thirtieths are larger than seventy-seconds, so 24/30 is greater than 24/72"
+    },
+    {
+     "id": "s7",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s6",
+      "given:op"
+     ],
+     "result": true,
+     "reason": "the statement says >; the fractions say >"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_half",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "compare each with one half",
+     "reason": "compare each with one half",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare each with one half",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.double",
+     "inputs": [
+      "given:a_n"
+     ],
+     "result": 16,
+     "reason": "the first fraction against one half: double its 8 parts, 8 × 2",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s2",
+      "given:a_d"
+     ],
+     "result": ">",
+     "reason": "16 against the 10 parts of the whole: the first fraction is more than one half"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.double",
+     "inputs": [
+      "given:c_n"
+     ],
+     "result": 6,
+     "reason": "the second fraction against one half: double its 3 parts, 3 × 2"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s4",
+      "given:c_d"
+     ],
+     "result": "<",
+     "reason": "6 against the 9 parts of the whole: the second fraction is less than one half"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s3",
+      "step:s5"
+     ],
+     "result": ">",
+     "reason": "where each falls against one half settles it"
     },
     {
      "id": "s7",

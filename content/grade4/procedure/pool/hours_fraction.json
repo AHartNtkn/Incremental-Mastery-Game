@@ -1,17 +1,14 @@
 {
  "family": "hours_fraction",
- "grid": [
-  {}
- ],
  "instances": 30,
  "failures": 0,
  "failed": [],
  "least_evidence": {
-  "add.decide_carry|option-drop": 0.973684,
-  "add.decide_carry|word-field": 0.973684,
-  "add.fact|number-board": 0.999992,
+  "add.decide_carry|option-drop": 0.96875,
+  "add.decide_carry|word-field": 0.96875,
+  "add.fact|number-board": 0.999989,
   "add.fact|number-field": 0.999999,
-  "copy|slot-fill": 0.923076,
+  "copy|slot-fill": 0.916666,
   "div.decide_divide|option-drop": 0.995867,
   "div.decide_divide|word-field": 0.995867,
   "div.fact|number-board": 0.999971,
@@ -28,18 +25,18 @@
   "mul.missing_fact|number-field": 0.999999,
   "mul.one|number-board": 0.999936,
   "mul.one|number-field": 0.999999,
-  "pv.all_zero|number-board": 1.0,
+  "pv.all_zero|number-board": 0.999999,
   "pv.all_zero|number-field": 1.0,
   "pv.bring_down|number-board": 1.0,
   "pv.bring_down|number-field": 1.0,
-  "pv.combine|number-field": 1.0,
+  "pv.combine|number-field": 0.999999,
   "pv.compose|number-field": 1.0,
   "pv.count_units|number-board": 0.999999,
   "pv.count_units|number-field": 1.0,
-  "pv.ones|number-board": 0.999895,
+  "pv.ones|number-board": 0.999879,
   "pv.ones|number-field": 0.999999,
   "pv.split|chart-field": 0.997777,
-  "pv.tens|number-board": 0.9999,
+  "pv.tens|number-board": 0.999885,
   "pv.tens|number-field": 0.999999,
   "pv.term_tens|number-field": 0.999999,
   "pv.times_pow10|number-board": 0.999984,
@@ -171,16 +168,16 @@
   ],
   "pv.combine": [
    [
-    320,
-    320
+    310,
+    310
+   ],
+   [
+    315,
+    315
    ],
    [
     330,
     330
-   ],
-   [
-    345,
-    345
    ],
    [
     350,
@@ -205,6 +202,14 @@
     45
    ],
    [
+    70,
+    70
+   ],
+   [
+    75,
+    75
+   ],
+   [
     80,
     80
    ],
@@ -221,6 +226,14 @@
     105
    ],
    [
+    110,
+    110
+   ],
+   [
+    130,
+    130
+   ],
+   [
     135,
     135
    ],
@@ -233,12 +246,16 @@
     150
    ],
    [
+    160,
+    160
+   ],
+   [
     165,
     165
    ],
    [
-    170,
-    170
+    195,
+    195
    ],
    [
     200,
@@ -257,16 +274,12 @@
     230
    ],
    [
-    255,
-    255
-   ],
-   [
     260,
     260
    ],
    [
-    270,
-    270
+    280,
+    280
    ],
    [
     285,
@@ -335,6 +348,10 @@
     30
    ],
    [
+    40,
+    40
+   ],
+   [
     50,
     50
    ]
@@ -367,11 +384,13 @@
    4,
    5,
    6,
-   7,
    8,
+   9,
    10,
+   11,
    12,
    15,
+   18,
    20,
    24,
    30,
@@ -380,6 +399,7 @@
    50,
    60,
    120,
+   180,
    240
   ]
  },
@@ -495,7 +515,6 @@
   "columns": 3,
   "rows": {
    "0|pv.all_zero|0": "answer",
-   "0|pv.all_zero|1": "answer",
    "0|pv.bring_down|0": "answer",
    "0|pv.bring_down|1": "answer",
    "1|add.fact|0": "working",
@@ -507,12 +526,8 @@
   },
   "reads": {
    "0|pv.all_zero|0": [
-    26,
-    26
-   ],
-   "0|pv.all_zero|1": [
-    3,
-    3
+    30,
+    30
    ],
    "0|pv.bring_down|0": [
     6,
@@ -523,24 +538,24 @@
     3
    ],
    "1|add.fact|0": [
-    22,
-    32
+    25,
+    36
    ],
    "1|add.fact|1": [
-    4,
-    6
+    2,
+    3
    ],
    "1|pv.ones|0": [
     12,
     12
    ],
    "2|add.fact|0": [
-    10,
-    10
+    8,
+    8
    ],
    "2|copy|0": [
-    17,
-    17
+    19,
+    19
    ],
    "2|pv.tens|0": [
     0,
@@ -571,26 +586,14 @@
     }
    }
   ],
-  "thetas": [
-   {
-    "theta": {},
-    "givens": {
-     "w": 2,
-     "n": 2,
-     "d": 4,
-     "from": "h",
-     "to": "min"
-    }
-   }
-  ],
   "seeds": [
    {
     "seed": 1,
     "theta": {},
     "givens": {
-     "w": 2,
-     "n": 1,
-     "d": 3,
+     "w": 1,
+     "n": 5,
+     "d": 6,
      "from": "h",
      "to": "min"
     }
@@ -600,8 +603,8 @@
     "theta": {},
     "givens": {
      "w": 5,
-     "n": 1,
-     "d": 2,
+     "n": 3,
+     "d": 6,
      "from": "h",
      "to": "min"
     }
@@ -610,9 +613,9 @@
     "seed": 3,
     "theta": {},
     "givens": {
-     "w": 2,
+     "w": 1,
      "n": 2,
-     "d": 4,
+     "d": 3,
      "from": "h",
      "to": "min"
     }
@@ -621,9 +624,9 @@
     "seed": 4,
     "theta": {},
     "givens": {
-     "w": 3,
+     "w": 2,
      "n": 1,
-     "d": 2,
+     "d": 6,
      "from": "h",
      "to": "min"
     }
@@ -632,9 +635,9 @@
     "seed": 5,
     "theta": {},
     "givens": {
-     "w": 3,
-     "n": 1,
-     "d": 3,
+     "w": 2,
+     "n": 3,
+     "d": 4,
      "from": "h",
      "to": "min"
     }
@@ -643,9 +646,9 @@
     "seed": 6,
     "theta": {},
     "givens": {
-     "w": 3,
-     "n": 5,
-     "d": 6,
+     "w": 2,
+     "n": 1,
+     "d": 2,
      "from": "h",
      "to": "min"
     }
@@ -656,7 +659,7 @@
     "givens": {
      "w": 3,
      "n": 2,
-     "d": 3,
+     "d": 6,
      "from": "h",
      "to": "min"
     }
@@ -666,7 +669,7 @@
     "theta": {},
     "givens": {
      "w": 5,
-     "n": 5,
+     "n": 1,
      "d": 6,
      "from": "h",
      "to": "min"
@@ -676,8 +679,8 @@
     "seed": 9,
     "theta": {},
     "givens": {
-     "w": 1,
-     "n": 2,
+     "w": 3,
+     "n": 5,
      "d": 6,
      "from": "h",
      "to": "min"
@@ -687,9 +690,9 @@
     "seed": 10,
     "theta": {},
     "givens": {
-     "w": 2,
+     "w": 1,
      "n": 1,
-     "d": 2,
+     "d": 4,
      "from": "h",
      "to": "min"
     }
@@ -698,8 +701,8 @@
     "seed": 11,
     "theta": {},
     "givens": {
-     "w": 4,
-     "n": 3,
+     "w": 5,
+     "n": 2,
      "d": 4,
      "from": "h",
      "to": "min"
@@ -709,9 +712,9 @@
     "seed": 12,
     "theta": {},
     "givens": {
-     "w": 2,
-     "n": 1,
-     "d": 4,
+     "w": 1,
+     "n": 2,
+     "d": 6,
      "from": "h",
      "to": "min"
     }
@@ -720,9 +723,9 @@
     "seed": 13,
     "theta": {},
     "givens": {
-     "w": 2,
-     "n": 3,
-     "d": 4,
+     "w": 3,
+     "n": 2,
+     "d": 3,
      "from": "h",
      "to": "min"
     }
@@ -731,9 +734,9 @@
     "seed": 14,
     "theta": {},
     "givens": {
-     "w": 4,
-     "n": 2,
-     "d": 6,
+     "w": 5,
+     "n": 1,
+     "d": 2,
      "from": "h",
      "to": "min"
     }
@@ -742,8 +745,8 @@
     "seed": 15,
     "theta": {},
     "givens": {
-     "w": 1,
-     "n": 2,
+     "w": 4,
+     "n": 3,
      "d": 4,
      "from": "h",
      "to": "min"
@@ -753,8 +756,8 @@
     "seed": 16,
     "theta": {},
     "givens": {
-     "w": 5,
-     "n": 3,
+     "w": 2,
+     "n": 4,
      "d": 6,
      "from": "h",
      "to": "min"
@@ -764,9 +767,9 @@
     "seed": 17,
     "theta": {},
     "givens": {
-     "w": 2,
-     "n": 5,
-     "d": 6,
+     "w": 3,
+     "n": 1,
+     "d": 4,
      "from": "h",
      "to": "min"
     }
@@ -775,8 +778,8 @@
     "seed": 18,
     "theta": {},
     "givens": {
-     "w": 3,
-     "n": 3,
+     "w": 5,
+     "n": 5,
      "d": 6,
      "from": "h",
      "to": "min"
@@ -786,7 +789,7 @@
     "seed": 19,
     "theta": {},
     "givens": {
-     "w": 4,
+     "w": 1,
      "n": 1,
      "d": 2,
      "from": "h",
@@ -798,8 +801,8 @@
     "theta": {},
     "givens": {
      "w": 1,
-     "n": 1,
-     "d": 2,
+     "n": 3,
+     "d": 4,
      "from": "h",
      "to": "min"
     }
@@ -808,9 +811,9 @@
     "seed": 21,
     "theta": {},
     "givens": {
-     "w": 5,
-     "n": 1,
-     "d": 3,
+     "w": 4,
+     "n": 4,
+     "d": 6,
      "from": "h",
      "to": "min"
     }
@@ -819,8 +822,8 @@
     "seed": 22,
     "theta": {},
     "givens": {
-     "w": 3,
-     "n": 2,
+     "w": 1,
+     "n": 1,
      "d": 6,
      "from": "h",
      "to": "min"
@@ -831,7 +834,7 @@
     "theta": {},
     "givens": {
      "w": 5,
-     "n": 3,
+     "n": 1,
      "d": 4,
      "from": "h",
      "to": "min"
@@ -841,7 +844,7 @@
     "seed": 24,
     "theta": {},
     "givens": {
-     "w": 1,
+     "w": 2,
      "n": 2,
      "d": 3,
      "from": "h",
@@ -852,9 +855,9 @@
     "seed": 25,
     "theta": {},
     "givens": {
-     "w": 1,
-     "n": 3,
-     "d": 4,
+     "w": 3,
+     "n": 1,
+     "d": 2,
      "from": "h",
      "to": "min"
     }
@@ -863,9 +866,9 @@
     "seed": 26,
     "theta": {},
     "givens": {
-     "w": 3,
+     "w": 2,
      "n": 2,
-     "d": 4,
+     "d": 6,
      "from": "h",
      "to": "min"
     }
@@ -874,9 +877,9 @@
     "seed": 27,
     "theta": {},
     "givens": {
-     "w": 5,
-     "n": 2,
-     "d": 6,
+     "w": 2,
+     "n": 1,
+     "d": 4,
      "from": "h",
      "to": "min"
     }
@@ -885,9 +888,9 @@
     "seed": 28,
     "theta": {},
     "givens": {
-     "w": 4,
-     "n": 1,
-     "d": 4,
+     "w": 3,
+     "n": 3,
+     "d": 6,
      "from": "h",
      "to": "min"
     }
@@ -896,13 +899,14 @@
     "seed": 29,
     "theta": {},
     "givens": {
-     "w": 2,
+     "w": 1,
      "n": 3,
      "d": 6,
      "from": "h",
      "to": "min"
     }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

@@ -1,20 +1,25 @@
-"""P step 4, Translate: each family's posed pool and the template evidence over it (note 15 §7.18 rule 12 as
-amended by decision 2026-12-01 "Items pose a certified pool, not the whole parameter range").
+"""P step 4, Translate: each family's stored pool and the template evidence over it (P §7.3 step 1; §7.18
+rule 12).
 
-A family's pool is every instance an item can pose: its sampled problems (the bank), one instance at each
-value θ of its declared parameters where the draw has one (seeded "theta:<family>:<θ>"), and fresh draws
-1..SEEDS (seeded "instance:<family>:<k>", at θ = live[k mod len(live)], live the θs with an instance).
-Items pose only from the pool, so the pool is the range the selection must serve. For every pool instance
-this tool
+A family's pool is the problems the game poses for it: its sampled problems (the bank) and stored problems
+chosen to be as different from each other as possible (P §7.3 step 1: a generator is an aid for exploring
+the problem space, "so that the problems feel maximally different", Anthony 2026-12-01 18:10). The family's
+generator proposes candidates: draws from one source seeded "candidate:<family>", cycling through the
+generator's own argument settings, until CANDIDATES distinct problems or TRIES draws in a row give none. The pool is then built
+farthest first: starting from the bank, each next problem is the valid candidate farthest (`far`) from
+every problem already chosen, until the pool holds POOL_PROBLEMS. A candidate is valid when its worked
+solutions are written and step-checked, the checker accepts their answer and rejects a perturbation of it,
+and every step type they use is one a sampled problem shows (`run_instance`); an invalid candidate is
+passed over. The generator's settings bound only what is explored; nothing is drawn by weight, and no
+range is a property of the skill.
+
+For every pool problem this tool
 
   - writes the worked solutions (every step is step-checked as it is written, tools/teacher.py),
   - checks each answer with the family's checker, and that the checker rejects some perturbation of it,
   - computes, for every step, the responses each candidate template could give there (the same counts
     as tools/translate.py), keeping the least evidence per step type and template, each type's
     whole-number results (R_T) and the chart tally.
-
-An instance that fails a check is recorded as a failure and the family is not certified. The run takes
-seconds: about a hundred instances per family.
 
 Run from content/grade4/procedure:
     python3 tools/pool.py            (writes pool/<family>.json)
@@ -31,12 +36,15 @@ import translate as TR       # noqa: E402
 import chart as CH           # noqa: E402
 
 OUT = PROC / "pool"
-# fresh instances per family: the pool holds POOL_PROBLEMS problems (the bank problem and SEEDS draws), the
-# distinct problems a skill poses to any player who never fails a review (theory/129; game constants stage)
+# the pool holds POOL_PROBLEMS problems (the bank and SEEDS chosen problems), the distinct problems a skill
+# poses to any player who never fails a review (theory/129; game constants stage)
 POOL_PROBLEMS = int(re.search(r"export const POOL_PROBLEMS = (\d+);",
                               (PROC.parents[2] / "game/src/core/constants.generated.ts").read_text()).group(1))
 SEEDS = POOL_PROBLEMS - 1
 TRIES = 10_000      # draws tried for one instance
+# candidates explored per family: bounds the run only (CLAUDE.md: an automated run under about 15 minutes);
+# the pool is the farthest-first choice among them
+CANDIDATES = 1_000
 
 
 def draw_args(cls):
@@ -50,7 +58,8 @@ def draw_args(cls):
 
 
 def grid(cls):
-    """The parameter values Θ ranges over that are arguments of the draw: one draw per combination."""
+    """The generator's argument settings, each combination of its declared argument values: the
+    exploration cycles through them so that every setting proposes candidates."""
     args = set(draw_args(cls))
     keys = [k for k in cls.params if k in args]
     vals = []
@@ -196,53 +205,83 @@ def draw(cls, seed, kw):
     return None
 
 
+def far(a, b):
+    """How different two problems (or step inputs) are: the log distance between numbers, summed over the
+    parts of a list or of a problem's givens, and 1 for any other difference (a word, a missing part)."""
+    if a == b:
+        return 0.0
+    if isinstance(a, dict) and isinstance(b, dict):
+        return sum(far(a.get(k), b.get(k)) if k in a and k in b else 1.0 for k in set(a) | set(b))
+    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        return sum(far(x, y) for x, y in zip(a, b))
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool) and not isinstance(b, bool):
+        return abs(math.log1p(abs(a)) - math.log1p(abs(b)))
+    return 1.0
+
+
+def candidates(fid, cls, seen):
+    """The generator's proposals not already in `seen`, in the order drawn (module doc): one random source
+    seeded "candidate:<family>", cycling through the settings, until CANDIDATES proposals or TRIES draws
+    in a row give nothing new (the generator has shown everything it proposes)."""
+    settings = grid(cls)
+    r = random.Random(f"candidate:{fid}")
+    out, keys, idle, k = [], set(seen), 0, 0
+    while len(out) < CANDIDATES and idle < TRIES:
+        g = cls.draw(r, **settings[k % len(settings)])
+        kw = settings[k % len(settings)]
+        k += 1
+        if not g or key(g) in keys:
+            idle += 1
+            continue
+        idle = 0
+        keys.add(key(g))
+        out.append((kw, g))
+    return out
+
+
+_RUNS = {}
+
+
+def checked(fid, g, stored=None):
+    """run_instance, once per problem in this process (selection and evaluation share it)."""
+    k = (fid, key(g))
+    if k not in _RUNS:
+        _RUNS[k] = run_instance(fid, g, stored)
+    return _RUNS[k]
+
+
 def pool(fid):
-    """The family's posed pool: {"bank": [{problem, givens}], "thetas": [{theta, givens|None}],
-    "seeds": [{seed, theta, givens}]}."""
+    """The family's stored pool: {"bank": [{problem, givens}], "seeds": [{seed, theta, givens}],
+    "passed_over": n}, seeds chosen farthest first among the generator's valid candidates (module doc)."""
     cls = C.FAMILIES[fid]
     bank = []
     for f in sorted((PROC / "bank").glob("*.json")):
         q = json.loads(f.read_text())
         if q.get("family") == fid:
             bank.append({"problem": q["id"], "givens": instance(q)})
-    thetas = [{"theta": kw, "givens": draw(cls, f"theta:{fid}:{key(kw)}", kw)} for kw in grid(cls)]
-    live = [t["theta"] for t in thetas if t["givens"] is not None]
-    if not live:
-        raise SystemExit(f"pool: {fid}: the draw has no instance at any θ in {TRIES:,} draws")
-    # every seed is a problem not yet in the pool (theory/131 §1): a repeat of the bank problem or of an
-    # earlier seed would pose a problem twice while an unseen one is left, and a copy of the worked example
-    # would pass it. The draw at seed k tries the live θs from live[k mod len(live)] on; where none gives a
-    # new problem in TRIES draws, the draws' support is exhausted and the pool stops there.
-    seen = {key(e["givens"]) for e in bank}
-    seeds, drew = [], False
-    for k in range(1, SEEDS + 1):
-        new = None
-        for j in range(len(live)):
-            kw = live[(k + j) % len(live)]
-            r = random.Random(f"instance:{fid}:{k}")
-            for _ in range(TRIES):
-                g = cls.draw(r, **kw)
-                drew = drew or bool(g)
-                if g and key(g) not in seen:
-                    new = (kw, g)
-                    break
-            if new:
-                break
-        if new is None:
-            # the support is exhausted, even when the bank's problems are all of it (a family whose
-            # givens are fixed, such as circle_degrees); a draw that gives nothing at all is an error
-            if not drew:
-                raise SystemExit(f"pool: {fid}: no instance in {TRIES:,} draws (seed {k})")
-            break
-        seen.add(key(new[1]))
-        seeds.append({"seed": k, "theta": new[0], "givens": new[1]})
-    return {"bank": bank, "thetas": thetas, "seeds": seeds}
+    chosen = [e["givens"] for e in bank]
+    rest = candidates(fid, cls, {key(g) for g in chosen})
+    if not rest and not bank:
+        raise SystemExit(f"pool: {fid}: the generator proposes no problem")
+    # each candidate's distance to the nearest chosen problem, kept up to date as problems are chosen
+    near = [min((far(g, c) for c in chosen), default=math.inf) for _, g in rest]
+    seeds, passed = [], 0
+    while rest and len(seeds) < SEEDS:
+        i = max(range(len(rest)), key=lambda i: (near[i], -i))
+        kw, g = rest.pop(i)
+        near.pop(i)
+        if not checked(fid, g)[0]:
+            passed += 1
+            continue
+        seeds.append({"seed": len(seeds) + 1, "theta": kw, "givens": g})
+        near = [min(d, far(g2, g)) for d, (_, g2) in zip(near, rest)]
+    return {"bank": bank, "seeds": seeds, "passed_over": passed}
 
 
 def members(p):
     """The pool's distinct instances, in order."""
     seen, out = set(), []
-    for e in p["bank"] + p["thetas"] + p["seeds"]:
+    for e in p["bank"] + p["seeds"]:
         g = e["givens"]
         if g is not None and key(g) not in seen:
             seen.add(key(g))
@@ -259,7 +298,7 @@ def evaluate(fid):
     # another route (MCAS-2025-22's stored trace uses pv.all_zero, the solver's does not)
     stored = {key(e["givens"]): json.loads((PROC / "bank" / f"{e['problem']}.json").read_text())["traces"] for e in p["bank"]}
     for g in members(p):
-        ok, why, le, tp, more = run_instance(fid, g, stored.get(key(g)))
+        ok, why, le, tp, more = checked(fid, g, stored.get(key(g)))
         n += 1
         if not ok:
             fails.append({"givens": g, "why": why})
@@ -279,7 +318,7 @@ def evaluate(fid):
         for r, v in more["templates"].items():
             tpls[r] = tpls[r] & v if r in tpls else set(v)
         tally.merge(more["chart"])
-    return {"family": fid, "grid": grid(cls_of(fid)), "instances": n, "failures": len(fails), "failed": fails[:20],
+    return {"family": fid, "instances": n, "failures": len(fails), "failed": fails[:20],
             "least_evidence": {f"{r}|{t}": floor6(e) for (r, t), e in sorted(least.items())},
             "largest_result": dict(sorted(top.items())),
             # each type's whole-number results over the pool, as runs: R_T (note 78 §7.1)

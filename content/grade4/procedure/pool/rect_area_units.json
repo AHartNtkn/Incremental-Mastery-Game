@@ -1,9 +1,6 @@
 {
  "family": "rect_area_units",
- "grid": [
-  {}
- ],
- "instances": 35,
+ "instances": 34,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -21,11 +18,7 @@
   "pv.bring_down|number-field": 1.0,
   "pv.combine|number-field": 0.999999,
   "pv.compose|number-field": 1.0,
-  "pv.ones|number-board": 0.999846,
-  "pv.ones|number-field": 0.999999,
   "pv.split|chart-field": 0.995,
-  "pv.tens|number-board": 0.999856,
-  "pv.tens|number-field": 0.999999,
   "pv.term_hundreds|number-field": 0.999999,
   "pv.term_tens|number-field": 0.999999,
   "pv.times_pow10|number-board": 0.999856,
@@ -37,17 +30,15 @@
   "unit.area|word-field": 0.5
  },
  "largest_result": {
-  "add.fact": 10,
+  "add.fact": 8,
   "copy": 1,
-  "mul.fact": 63,
-  "mul.one": 9,
-  "pv.bring_down": 8,
-  "pv.combine": 99,
+  "mul.fact": 81,
+  "mul.one": 7,
+  "pv.bring_down": 4,
+  "pv.combine": 55,
   "pv.compose": 144,
-  "pv.ones": 0,
-  "pv.tens": 1,
   "pv.term_hundreds": 100,
-  "pv.term_tens": 90,
+  "pv.term_tens": 70,
   "pv.times_pow10": 120,
   "pv.unit_product": 100
  },
@@ -58,12 +49,8 @@
     4
    ],
    [
-    7,
-    7
-   ],
-   [
-    10,
-    10
+    8,
+    8
    ]
   ],
   "copy": [
@@ -90,20 +77,16 @@
     12
    ],
    [
-    15,
-    15
+    14,
+    16
    ],
    [
     18,
     18
    ],
    [
-    21,
-    21
-   ],
-   [
-    24,
-    25
+    20,
+    20
    ],
    [
     30,
@@ -122,55 +105,31 @@
     42
    ],
    [
-    45,
-    45
+    72,
+    72
    ],
    [
-    54,
-    54
-   ],
-   [
-    56,
-    56
-   ],
-   [
-    63,
-    63
+    81,
+    81
    ]
   ],
   "mul.one": [
    [
     1,
-    3
+    5
    ],
    [
-    5,
-    6
-   ],
-   [
-    9,
-    9
+    7,
+    7
    ]
   ],
   "pv.bring_down": [
    [
-    2,
-    2
-   ],
-   [
     4,
     4
-   ],
-   [
-    8,
-    8
    ]
   ],
   "pv.combine": [
-   [
-    22,
-    22
-   ],
    [
     24,
     24
@@ -180,42 +139,22 @@
     36
    ],
    [
+    48,
+    48
+   ],
+   [
     55,
     55
-   ],
-   [
-    66,
-    66
-   ],
-   [
-    99,
-    99
    ]
   ],
   "pv.compose": [
    [
-    72,
-    72
-   ],
-   [
-    108,
-    108
+    84,
+    84
    ],
    [
     144,
     144
-   ]
-  ],
-  "pv.ones": [
-   [
-    0,
-    0
-   ]
-  ],
-  "pv.tens": [
-   [
-    1,
-    1
    ]
   ],
   "pv.term_hundreds": [
@@ -238,30 +177,22 @@
     30
    ],
    [
+    40,
+    40
+   ],
+   [
     50,
     50
    ],
    [
-    60,
-    60
-   ],
-   [
-    90,
-    90
+    70,
+    70
    ]
   ],
   "pv.times_pow10": [
    [
-    20,
-    20
-   ],
-   [
-    50,
-    50
-   ],
-   [
-    110,
-    110
+    30,
+    30
    ],
    [
     120,
@@ -281,13 +212,9 @@
    1,
    2,
    4,
-   8,
-   9,
    10,
    12,
-   18,
    20,
-   90,
    100
   ]
  },
@@ -328,18 +255,8 @@
   "pv.compose": [
    "number-field"
   ],
-  "pv.ones": [
-   "number-board",
-   "number-field",
-   "tile-to-cell"
-  ],
   "pv.split": [
    "chart-field"
-  ],
-  "pv.tens": [
-   "number-board",
-   "number-field",
-   "tile-to-cell"
   ],
   "pv.term_hundreds": [
    "number-field"
@@ -371,15 +288,13 @@
   "rows": {
    "0|mul.fact|0": "working",
    "0|pv.bring_down|0": "answer",
-   "1|add.fact|0": "working",
+   "1|add.fact|0": "answer",
    "1|mul.one|0": "working",
-   "1|pv.ones|0": "answer",
    "1|pv.term_hundreds|0": "working",
    "1|pv.term_tens|0": "working",
    "1|pv.term_tens|1": "working",
    "1|pv.unit_product|0": "working",
-   "2|copy|0": "answer",
-   "2|pv.tens|0": "carry"
+   "2|copy|0": "answer"
   },
   "reads": {
    "0|mul.fact|0": [
@@ -387,19 +302,15 @@
     1
    ],
    "0|pv.bring_down|0": [
-    4,
-    4
+    3,
+    3
    ],
    "1|add.fact|0": [
     3,
-    4
+    3
    ],
    "1|mul.one|0": [
     0,
-    1
-   ],
-   "1|pv.ones|0": [
-    1,
     1
    ],
    "1|pv.term_hundreds|0": [
@@ -419,11 +330,7 @@
     1
    ],
    "2|copy|0": [
-    2,
-    2
-   ],
-   "2|pv.tens|0": [
-    0,
+    1,
     1
    ]
   },
@@ -431,9 +338,8 @@
    "0|answer": 1,
    "0|working": 1,
    "1|answer": 1,
-   "1|working": 6,
-   "2|answer": 1,
-   "2|carry": 1
+   "1|working": 5,
+   "2|answer": 1
   }
  },
  "bank": {
@@ -557,96 +463,23 @@
     }
    }
   ],
-  "thetas": [
-   {
-    "theta": {},
-    "givens": {
-     "l": 5,
-     "w": 5,
-     "unit": "centimeters",
-     "story": [
-      {
-       "text": "A rectangle is 5 centimeters long and 5 centimeters wide. What is its area, and in what unit?",
-       "asks": [
-        {
-         "situation": "area",
-         "q": [
-          5,
-          5
-         ]
-        }
-       ],
-       "unit": "centimeters"
-      }
-     ]
-    }
-   }
-  ],
   "seeds": [
    {
     "seed": 1,
     "theta": {},
     "givens": {
      "l": 2,
-     "w": 10,
-     "unit": "feet",
+     "w": 2,
+     "unit": "meters",
      "story": [
       {
-       "text": "A rectangle is 2 feet long and 10 feet wide. What is its area, and in what unit?",
+       "text": "A rectangle is 2 meters long and 2 meters wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
           2,
-          10
-         ]
-        }
-       ],
-       "unit": "feet"
-      }
-     ]
-    }
-   },
-   {
-    "seed": 2,
-    "theta": {},
-    "givens": {
-     "l": 11,
-     "w": 2,
-     "unit": "feet",
-     "story": [
-      {
-       "text": "A rectangle is 11 feet long and 2 feet wide. What is its area, and in what unit?",
-       "asks": [
-        {
-         "situation": "area",
-         "q": [
-          11,
           2
-         ]
-        }
-       ],
-       "unit": "feet"
-      }
-     ]
-    }
-   },
-   {
-    "seed": 3,
-    "theta": {},
-    "givens": {
-     "l": 9,
-     "w": 11,
-     "unit": "meters",
-     "story": [
-      {
-       "text": "A rectangle is 9 meters long and 11 meters wide. What is its area, and in what unit?",
-       "asks": [
-        {
-         "situation": "area",
-         "q": [
-          9,
-          11
          ]
         }
        ],
@@ -656,21 +489,21 @@
     }
    },
    {
-    "seed": 4,
+    "seed": 2,
     "theta": {},
     "givens": {
-     "l": 10,
-     "w": 11,
+     "l": 12,
+     "w": 2,
      "unit": "centimeters",
      "story": [
       {
-       "text": "A rectangle is 10 centimeters long and 11 centimeters wide. What is its area, and in what unit?",
+       "text": "A rectangle is 12 centimeters long and 2 centimeters wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          10,
-          11
+          12,
+          2
          ]
         }
        ],
@@ -680,21 +513,69 @@
     }
    },
    {
-    "seed": 5,
+    "seed": 3,
     "theta": {},
     "givens": {
-     "l": 4,
-     "w": 6,
-     "unit": "feet",
+     "l": 3,
+     "w": 5,
+     "unit": "centimeters",
      "story": [
       {
-       "text": "A rectangle is 4 feet long and 6 feet wide. What is its area, and in what unit?",
+       "text": "A rectangle is 3 centimeters long and 5 centimeters wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          4,
-          6
+          3,
+          5
+         ]
+        }
+       ],
+       "unit": "centimeters"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 4,
+    "theta": {},
+    "givens": {
+     "l": 7,
+     "w": 12,
+     "unit": "meters",
+     "story": [
+      {
+       "text": "A rectangle is 7 meters long and 12 meters wide. What is its area, and in what unit?",
+       "asks": [
+        {
+         "situation": "area",
+         "q": [
+          7,
+          12
+         ]
+        }
+       ],
+       "unit": "meters"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 5,
+    "theta": {},
+    "givens": {
+     "l": 2,
+     "w": 7,
+     "unit": "feet",
+     "story": [
+      {
+       "text": "A rectangle is 2 feet long and 7 feet wide. What is its area, and in what unit?",
+       "asks": [
+        {
+         "situation": "area",
+         "q": [
+          2,
+          7
          ]
         }
        ],
@@ -707,66 +588,18 @@
     "seed": 6,
     "theta": {},
     "givens": {
-     "l": 12,
-     "w": 6,
-     "unit": "centimeters",
-     "story": [
-      {
-       "text": "A rectangle is 12 centimeters long and 6 centimeters wide. What is its area, and in what unit?",
-       "asks": [
-        {
-         "situation": "area",
-         "q": [
-          12,
-          6
-         ]
-        }
-       ],
-       "unit": "centimeters"
-      }
-     ]
-    }
-   },
-   {
-    "seed": 7,
-    "theta": {},
-    "givens": {
-     "l": 11,
-     "w": 6,
-     "unit": "feet",
-     "story": [
-      {
-       "text": "A rectangle is 11 feet long and 6 feet wide. What is its area, and in what unit?",
-       "asks": [
-        {
-         "situation": "area",
-         "q": [
-          11,
-          6
-         ]
-        }
-       ],
-       "unit": "feet"
-      }
-     ]
-    }
-   },
-   {
-    "seed": 8,
-    "theta": {},
-    "givens": {
-     "l": 5,
-     "w": 10,
+     "l": 10,
+     "w": 3,
      "unit": "meters",
      "story": [
       {
-       "text": "A rectangle is 5 meters long and 10 meters wide. What is its area, and in what unit?",
+       "text": "A rectangle is 10 meters long and 3 meters wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          5,
-          10
+          10,
+          3
          ]
         }
        ],
@@ -776,21 +609,45 @@
     }
    },
    {
-    "seed": 9,
+    "seed": 7,
+    "theta": {},
+    "givens": {
+     "l": 9,
+     "w": 9,
+     "unit": "centimeters",
+     "story": [
+      {
+       "text": "A rectangle is 9 centimeters long and 9 centimeters wide. What is its area, and in what unit?",
+       "asks": [
+        {
+         "situation": "area",
+         "q": [
+          9,
+          9
+         ]
+        }
+       ],
+       "unit": "centimeters"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 8,
     "theta": {},
     "givens": {
      "l": 3,
-     "w": 5,
+     "w": 2,
      "unit": "inches",
      "story": [
       {
-       "text": "A rectangle is 3 inches long and 5 inches wide. What is its area, and in what unit?",
+       "text": "A rectangle is 3 inches long and 2 inches wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
           3,
-          5
+          2
          ]
         }
        ],
@@ -800,25 +657,49 @@
     }
    },
    {
-    "seed": 10,
+    "seed": 9,
     "theta": {},
     "givens": {
-     "l": 6,
-     "w": 7,
-     "unit": "feet",
+     "l": 2,
+     "w": 9,
+     "unit": "meters",
      "story": [
       {
-       "text": "A rectangle is 6 feet long and 7 feet wide. What is its area, and in what unit?",
+       "text": "A rectangle is 2 meters long and 9 meters wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          6,
-          7
+          2,
+          9
          ]
         }
        ],
-       "unit": "feet"
+       "unit": "meters"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 10,
+    "theta": {},
+    "givens": {
+     "l": 12,
+     "w": 3,
+     "unit": "inches",
+     "story": [
+      {
+       "text": "A rectangle is 12 inches long and 3 inches wide. What is its area, and in what unit?",
+       "asks": [
+        {
+         "situation": "area",
+         "q": [
+          12,
+          3
+         ]
+        }
+       ],
+       "unit": "inches"
       }
      ]
     }
@@ -827,18 +708,18 @@
     "seed": 11,
     "theta": {},
     "givens": {
-     "l": 5,
-     "w": 9,
+     "l": 12,
+     "w": 12,
      "unit": "inches",
      "story": [
       {
-       "text": "A rectangle is 5 inches long and 9 inches wide. What is its area, and in what unit?",
+       "text": "A rectangle is 12 inches long and 12 inches wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          5,
-          9
+          12,
+          12
          ]
         }
        ],
@@ -851,22 +732,22 @@
     "seed": 12,
     "theta": {},
     "givens": {
-     "l": 5,
-     "w": 5,
-     "unit": "inches",
+     "l": 4,
+     "w": 2,
+     "unit": "feet",
      "story": [
       {
-       "text": "A rectangle is 5 inches long and 5 inches wide. What is its area, and in what unit?",
+       "text": "A rectangle is 4 feet long and 2 feet wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          5,
-          5
+          4,
+          2
          ]
         }
        ],
-       "unit": "inches"
+       "unit": "feet"
       }
      ]
     }
@@ -875,17 +756,41 @@
     "seed": 13,
     "theta": {},
     "givens": {
-     "l": 12,
-     "w": 12,
-     "unit": "centimeters",
+     "l": 4,
+     "w": 5,
+     "unit": "meters",
      "story": [
       {
-       "text": "A rectangle is 12 centimeters long and 12 centimeters wide. What is its area, and in what unit?",
+       "text": "A rectangle is 4 meters long and 5 meters wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          12,
+          4,
+          5
+         ]
+        }
+       ],
+       "unit": "meters"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "l": 2,
+     "w": 12,
+     "unit": "centimeters",
+     "story": [
+      {
+       "text": "A rectangle is 2 centimeters long and 12 centimeters wide. What is its area, and in what unit?",
+       "asks": [
+        {
+         "situation": "area",
+         "q": [
+          2,
           12
          ]
         }
@@ -896,45 +801,21 @@
     }
    },
    {
-    "seed": 14,
-    "theta": {},
-    "givens": {
-     "l": 6,
-     "w": 5,
-     "unit": "inches",
-     "story": [
-      {
-       "text": "A rectangle is 6 inches long and 5 inches wide. What is its area, and in what unit?",
-       "asks": [
-        {
-         "situation": "area",
-         "q": [
-          6,
-          5
-         ]
-        }
-       ],
-       "unit": "inches"
-      }
-     ]
-    }
-   },
-   {
     "seed": 15,
     "theta": {},
     "givens": {
-     "l": 6,
-     "w": 3,
+     "l": 4,
+     "w": 12,
      "unit": "feet",
      "story": [
       {
-       "text": "A rectangle is 6 feet long and 3 feet wide. What is its area, and in what unit?",
+       "text": "A rectangle is 4 feet long and 12 feet wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          6,
-          3
+          4,
+          12
          ]
         }
        ],
@@ -947,66 +828,18 @@
     "seed": 16,
     "theta": {},
     "givens": {
-     "l": 4,
+     "l": 2,
      "w": 2,
-     "unit": "meters",
-     "story": [
-      {
-       "text": "A rectangle is 4 meters long and 2 meters wide. What is its area, and in what unit?",
-       "asks": [
-        {
-         "situation": "area",
-         "q": [
-          4,
-          2
-         ]
-        }
-       ],
-       "unit": "meters"
-      }
-     ]
-    }
-   },
-   {
-    "seed": 17,
-    "theta": {},
-    "givens": {
-     "l": 9,
-     "w": 6,
-     "unit": "meters",
-     "story": [
-      {
-       "text": "A rectangle is 9 meters long and 6 meters wide. What is its area, and in what unit?",
-       "asks": [
-        {
-         "situation": "area",
-         "q": [
-          9,
-          6
-         ]
-        }
-       ],
-       "unit": "meters"
-      }
-     ]
-    }
-   },
-   {
-    "seed": 18,
-    "theta": {},
-    "givens": {
-     "l": 7,
-     "w": 8,
      "unit": "centimeters",
      "story": [
       {
-       "text": "A rectangle is 7 centimeters long and 8 centimeters wide. What is its area, and in what unit?",
+       "text": "A rectangle is 2 centimeters long and 2 centimeters wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          7,
-          8
+          2,
+          2
          ]
         }
        ],
@@ -1016,21 +849,69 @@
     }
    },
    {
-    "seed": 19,
+    "seed": 17,
     "theta": {},
     "givens": {
-     "l": 9,
-     "w": 4,
-     "unit": "meters",
+     "l": 6,
+     "w": 3,
+     "unit": "centimeters",
      "story": [
       {
-       "text": "A rectangle is 9 meters long and 4 meters wide. What is its area, and in what unit?",
+       "text": "A rectangle is 6 centimeters long and 3 centimeters wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          9,
-          4
+          6,
+          3
+         ]
+        }
+       ],
+       "unit": "centimeters"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "l": 12,
+     "w": 2,
+     "unit": "feet",
+     "story": [
+      {
+       "text": "A rectangle is 12 feet long and 2 feet wide. What is its area, and in what unit?",
+       "asks": [
+        {
+         "situation": "area",
+         "q": [
+          12,
+          2
+         ]
+        }
+       ],
+       "unit": "feet"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "l": 12,
+     "w": 7,
+     "unit": "meters",
+     "story": [
+      {
+       "text": "A rectangle is 12 meters long and 7 meters wide. What is its area, and in what unit?",
+       "asks": [
+        {
+         "situation": "area",
+         "q": [
+          12,
+          7
          ]
         }
        ],
@@ -1043,18 +924,42 @@
     "seed": 20,
     "theta": {},
     "givens": {
-     "l": 9,
-     "w": 7,
-     "unit": "feet",
+     "l": 2,
+     "w": 4,
+     "unit": "inches",
      "story": [
       {
-       "text": "A rectangle is 9 feet long and 7 feet wide. What is its area, and in what unit?",
+       "text": "A rectangle is 2 inches long and 4 inches wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          9,
-          7
+          2,
+          4
+         ]
+        }
+       ],
+       "unit": "inches"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "l": 5,
+     "w": 6,
+     "unit": "feet",
+     "story": [
+      {
+       "text": "A rectangle is 5 feet long and 6 feet wide. What is its area, and in what unit?",
+       "asks": [
+        {
+         "situation": "area",
+         "q": [
+          5,
+          6
          ]
         }
        ],
@@ -1064,45 +969,21 @@
     }
    },
    {
-    "seed": 21,
-    "theta": {},
-    "givens": {
-     "l": 3,
-     "w": 12,
-     "unit": "meters",
-     "story": [
-      {
-       "text": "A rectangle is 3 meters long and 12 meters wide. What is its area, and in what unit?",
-       "asks": [
-        {
-         "situation": "area",
-         "q": [
-          3,
-          12
-         ]
-        }
-       ],
-       "unit": "meters"
-      }
-     ]
-    }
-   },
-   {
     "seed": 22,
     "theta": {},
     "givens": {
-     "l": 7,
-     "w": 3,
+     "l": 6,
+     "w": 2,
      "unit": "meters",
      "story": [
       {
-       "text": "A rectangle is 7 meters long and 3 meters wide. What is its area, and in what unit?",
+       "text": "A rectangle is 6 meters long and 2 meters wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          7,
-          3
+          6,
+          2
          ]
         }
        ],
@@ -1115,18 +996,18 @@
     "seed": 23,
     "theta": {},
     "givens": {
-     "l": 9,
-     "w": 12,
+     "l": 3,
+     "w": 4,
      "unit": "feet",
      "story": [
       {
-       "text": "A rectangle is 9 feet long and 12 feet wide. What is its area, and in what unit?",
+       "text": "A rectangle is 3 feet long and 4 feet wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          9,
-          12
+          3,
+          4
          ]
         }
        ],
@@ -1139,66 +1020,18 @@
     "seed": 24,
     "theta": {},
     "givens": {
-     "l": 12,
-     "w": 6,
-     "unit": "feet",
-     "story": [
-      {
-       "text": "A rectangle is 12 feet long and 6 feet wide. What is its area, and in what unit?",
-       "asks": [
-        {
-         "situation": "area",
-         "q": [
-          12,
-          6
-         ]
-        }
-       ],
-       "unit": "feet"
-      }
-     ]
-    }
-   },
-   {
-    "seed": 25,
-    "theta": {},
-    "givens": {
-     "l": 7,
+     "l": 4,
      "w": 9,
-     "unit": "inches",
-     "story": [
-      {
-       "text": "A rectangle is 7 inches long and 9 inches wide. What is its area, and in what unit?",
-       "asks": [
-        {
-         "situation": "area",
-         "q": [
-          7,
-          9
-         ]
-        }
-       ],
-       "unit": "inches"
-      }
-     ]
-    }
-   },
-   {
-    "seed": 26,
-    "theta": {},
-    "givens": {
-     "l": 3,
-     "w": 4,
      "unit": "centimeters",
      "story": [
       {
-       "text": "A rectangle is 3 centimeters long and 4 centimeters wide. What is its area, and in what unit?",
+       "text": "A rectangle is 4 centimeters long and 9 centimeters wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          3,
-          4
+          4,
+          9
          ]
         }
        ],
@@ -1208,25 +1041,73 @@
     }
    },
    {
-    "seed": 27,
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "l": 11,
+     "w": 5,
+     "unit": "centimeters",
+     "story": [
+      {
+       "text": "A rectangle is 11 centimeters long and 5 centimeters wide. What is its area, and in what unit?",
+       "asks": [
+        {
+         "situation": "area",
+         "q": [
+          11,
+          5
+         ]
+        }
+       ],
+       "unit": "centimeters"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 26,
     "theta": {},
     "givens": {
      "l": 5,
-     "w": 6,
-     "unit": "meters",
+     "w": 3,
+     "unit": "inches",
      "story": [
       {
-       "text": "A rectangle is 5 meters long and 6 meters wide. What is its area, and in what unit?",
+       "text": "A rectangle is 5 inches long and 3 inches wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
           5,
-          6
+          3
          ]
         }
        ],
-       "unit": "meters"
+       "unit": "inches"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "l": 8,
+     "w": 2,
+     "unit": "inches",
+     "story": [
+      {
+       "text": "A rectangle is 8 inches long and 2 inches wide. What is its area, and in what unit?",
+       "asks": [
+        {
+         "situation": "area",
+         "q": [
+          8,
+          2
+         ]
+        }
+       ],
+       "unit": "inches"
       }
      ]
     }
@@ -1235,18 +1116,18 @@
     "seed": 28,
     "theta": {},
     "givens": {
-     "l": 5,
-     "w": 11,
+     "l": 7,
+     "w": 6,
      "unit": "meters",
      "story": [
       {
-       "text": "A rectangle is 5 meters long and 11 meters wide. What is its area, and in what unit?",
+       "text": "A rectangle is 7 meters long and 6 meters wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          5,
-          11
+          7,
+          6
          ]
         }
        ],
@@ -1259,26 +1140,27 @@
     "seed": 29,
     "theta": {},
     "givens": {
-     "l": 3,
+     "l": 9,
      "w": 8,
-     "unit": "centimeters",
+     "unit": "inches",
      "story": [
       {
-       "text": "A rectangle is 3 centimeters long and 8 centimeters wide. What is its area, and in what unit?",
+       "text": "A rectangle is 9 inches long and 8 inches wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          3,
+          9,
           8
          ]
         }
        ],
-       "unit": "centimeters"
+       "unit": "inches"
       }
      ]
     }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

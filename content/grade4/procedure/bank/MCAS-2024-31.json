@@ -9,13 +9,13 @@
   "a_n": 4,
   "a_d": 5,
   "c_n": 5,
-  "c_d": 12,
+  "c_d": 9,
   "op": ">"
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s19",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -31,7 +31,6 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare each with one half",
       "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
@@ -44,7 +43,7 @@
       "given:c_d"
      ],
      "result": "use the product of the denominators",
-     "reason": "neither 5 nor 12 is a multiple of the other: use 5 × 12",
+     "reason": "neither 5 nor 9 is a multiple of the other: use 5 × 9",
      "kind": "decision",
      "options": [
       "already the same",
@@ -58,161 +57,29 @@
     },
     {
      "id": "s3",
-     "rule": "pv.split",
+     "rule": "mul.fact",
      "inputs": [
+      "given:a_d",
       "given:c_d"
      ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write the second denominator, 12, in the place-value chart, one digit per place",
+     "result": 45,
+     "reason": "5 × 9",
      "after": [
       "step:s2"
      ]
     },
     {
      "id": "s4",
-     "rule": "mul.one",
+     "rule": "mul.fact",
      "inputs": [
-      "given:a_d",
-      "step:s3#1"
+      "given:a_n",
+      "given:c_d"
      ],
-     "result": 5,
-     "reason": "1 × 5 is 5"
+     "result": 36,
+     "reason": "4 × 9"
     },
     {
      "id": "s5",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": 50,
-     "reason": "1 ten × 5 = 5 tens, which is 50"
-    },
-    {
-     "id": "s6",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s3#0",
-      "given:a_d"
-     ],
-     "result": 10,
-     "reason": "2 × 5 = 10"
-    },
-    {
-     "id": "s7",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": [
-      0,
-      5
-     ],
-     "reason": "write the first of the partial products, 50, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": [
-      0,
-      1
-     ],
-     "reason": "write the second of the partial products, 10, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s9",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s7#0",
-      "step:s8#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s10",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s7#1",
-      "step:s8#1"
-     ],
-     "result": 6,
-     "reason": "add the tens digits: 5 + 1"
-    },
-    {
-     "id": "s11",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": "no carry",
-     "reason": "6 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s12",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s10",
-      "step:s9"
-     ],
-     "result": 60,
-     "reason": "read the sum off the chart: 60",
-     "after": [
-      "step:s11"
-     ]
-    },
-    {
-     "id": "s13",
-     "rule": "mul.one",
-     "inputs": [
-      "given:a_n",
-      "step:s3#1"
-     ],
-     "result": 4,
-     "reason": "1 × 4 is 4"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s13"
-     ],
-     "result": 40,
-     "reason": "1 ten × 4 = 4 tens, which is 40"
-    },
-    {
-     "id": "s15",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s3#0",
-      "given:a_n"
-     ],
-     "result": 8,
-     "reason": "2 × 4 = 8"
-    },
-    {
-     "id": "s16",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s14",
-      "step:s15"
-     ],
-     "result": 48,
-     "reason": "no two of them share a place: write each digit in its place, 48"
-    },
-    {
-     "id": "s17",
      "rule": "mul.fact",
      "inputs": [
       "given:c_n",
@@ -222,22 +89,22 @@
      "reason": "5 × 5"
     },
     {
-     "id": "s18",
+     "id": "s6",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s16",
-      "step:s12",
-      "step:s17",
-      "step:s12"
+      "step:s4",
+      "step:s3",
+      "step:s5",
+      "step:s3"
      ],
      "result": ">",
-     "reason": "both in sixtieths: compare how many, 48 and 25"
+     "reason": "both in forty-fifths: compare how many, 36 and 25"
     },
     {
-     "id": "s19",
+     "id": "s7",
      "rule": "test.relation",
      "inputs": [
-      "step:s18",
+      "step:s6",
       "given:op"
      ],
      "result": true,
@@ -247,7 +114,7 @@
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s11",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -263,7 +130,6 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare each with one half",
       "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
@@ -313,152 +179,25 @@
     },
     {
      "id": "s5",
-     "rule": "pv.split",
+     "rule": "mul.fact",
      "inputs": [
-      "given:c_d"
+      "given:c_d",
+      "given:a_n"
      ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write the denominator, 12, in the place-value chart, one digit per place"
+     "result": 36,
+     "reason": "9 × 4"
     },
     {
      "id": "s6",
-     "rule": "mul.one",
-     "inputs": [
-      "given:a_n",
-      "step:s5#1"
-     ],
-     "result": 4,
-     "reason": "1 × 4 is 4"
-    },
-    {
-     "id": "s7",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": 40,
-     "reason": "1 ten × 4 = 4 tens, which is 40"
-    },
-    {
-     "id": "s8",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s5#0",
-      "given:a_n"
-     ],
-     "result": 8,
-     "reason": "2 × 4 = 8"
-    },
-    {
-     "id": "s9",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s7",
-      "step:s8"
-     ],
-     "result": 48,
-     "reason": "no two of them share a place: write each digit in its place, 48"
-    },
-    {
-     "id": "s10",
      "rule": "frac.via_numerators",
      "inputs": [
       "step:s3",
       "step:s4",
       "step:s3",
-      "step:s9"
-     ],
-     "result": ">",
-     "reason": "the same number of parts: twenty-fifths are larger than forty-eighths, so 20/25 is greater than 20/48"
-    },
-    {
-     "id": "s11",
-     "rule": "test.relation",
-     "inputs": [
-      "step:s10",
-      "given:op"
-     ],
-     "result": true,
-     "reason": "the statement says >; the fractions say >"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare each with one half",
-   "answer": "step:s7",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_half",
-     "inputs": [
-      "given:a_n",
-      "given:a_d",
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": "compare each with one half",
-     "reason": "compare each with one half",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
-     "rule": "mul.double",
-     "inputs": [
-      "given:a_n"
-     ],
-     "result": 8,
-     "reason": "the first fraction against one half: double its 4 parts, 4 × 2",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s2",
-      "given:a_d"
-     ],
-     "result": ">",
-     "reason": "8 against the 5 parts of the whole: the first fraction is more than one half"
-    },
-    {
-     "id": "s4",
-     "rule": "mul.double",
-     "inputs": [
-      "given:c_n"
-     ],
-     "result": 10,
-     "reason": "the second fraction against one half: double its 5 parts, 5 × 2"
-    },
-    {
-     "id": "s5",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s4",
-      "given:c_d"
-     ],
-     "result": "<",
-     "reason": "10 against the 12 parts of the whole: the second fraction is less than one half"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.via_benchmark",
-     "inputs": [
-      "step:s3",
       "step:s5"
      ],
      "result": ">",
-     "reason": "where each falls against one half settles it"
+     "reason": "the same number of parts: twenty-fifths are larger than thirty-sixths, so 20/25 is greater than 20/36"
     },
     {
      "id": "s7",

@@ -4,16 +4,16 @@
  "numbers": "generated from the description",
  "params": {},
  "givens": {
-  "w1": 2,
-  "n1": 2,
+  "w1": 6,
+  "n1": 3,
   "w2": 8,
-  "n2": 1,
-  "d": 3
+  "n2": 4,
+  "d": 5
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s9",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -42,7 +42,7 @@
       "given:d"
      ],
      "result": "already the same",
-     "reason": "all are in thirds: the parts are the same size, so the counts can be worked",
+     "reason": "all are in fifths: the parts are the same size, so the counts can be worked",
      "kind": "decision",
      "options": [
       "already the same",
@@ -61,8 +61,8 @@
       "given:n1",
       "given:d"
      ],
-     "result": 2,
-     "reason": "2/3 is 2 parts of size 1/3",
+     "result": 3,
+     "reason": "3/5 is 3 parts of size 1/5",
      "after": [
       "step:s2"
      ]
@@ -74,8 +74,8 @@
       "given:n2",
       "given:d"
      ],
-     "result": 1,
-     "reason": "1/3 is 1 part of size 1/3"
+     "result": 4,
+     "reason": "4/5 is 4 parts of size 1/5"
     },
     {
      "id": "s5",
@@ -84,8 +84,8 @@
       "given:w1",
       "given:w2"
      ],
-     "result": 10,
-     "reason": "2 + 8"
+     "result": 14,
+     "reason": "6 + 8"
     },
     {
      "id": "s6",
@@ -94,8 +94,8 @@
       "step:s3",
       "step:s4"
      ],
-     "result": 3,
-     "reason": "2 + 1"
+     "result": 7,
+     "reason": "3 + 4"
     },
     {
      "id": "s7",
@@ -105,7 +105,7 @@
       "given:d"
      ],
      "result": "make a whole",
-     "reason": "3 parts are at least 3: they make another whole",
+     "reason": "7 parts are at least 5: they make another whole",
      "kind": "decision",
      "options": [
       "make a whole",
@@ -115,13 +115,13 @@
     },
     {
      "id": "s8",
-     "rule": "sub.self",
+     "rule": "sub.fact",
      "inputs": [
       "step:s6",
       "given:d"
      ],
-     "result": 0,
-     "reason": "3 − 3: nothing is left",
+     "result": 2,
+     "reason": "7 − 5",
      "after": [
       "step:s7"
      ]
@@ -132,8 +132,37 @@
      "inputs": [
       "step:s5"
      ],
-     "result": 11,
-     "reason": "one more whole: 10 + 1"
+     "result": 15,
+     "reason": "one more whole: 14 + 1"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s8",
+      "given:d"
+     ],
+     "result": [
+      2,
+      5
+     ],
+     "reason": "the 2 parts over, of size 1/5, are 2/5"
+    },
+    {
+     "id": "s11",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s9",
+      "step:s10"
+     ],
+     "result": [
+      15,
+      [
+       2,
+       5
+      ]
+     ],
+     "reason": "15 2/5"
     }
    ]
   },
@@ -168,7 +197,7 @@
       "given:d"
      ],
      "result": "already the same",
-     "reason": "all are in thirds: the parts are the same size, so the counts can be worked",
+     "reason": "all are in fifths: the parts are the same size, so the counts can be worked",
      "kind": "decision",
      "options": [
       "already the same",
@@ -187,8 +216,8 @@
       "given:n1",
       "given:d"
      ],
-     "result": 2,
-     "reason": "2/3 is 2 parts of size 1/3",
+     "result": 3,
+     "reason": "3/5 is 3 parts of size 1/5",
      "after": [
       "step:s2"
      ]
@@ -200,8 +229,8 @@
       "given:n2",
       "given:d"
      ],
-     "result": 1,
-     "reason": "1/3 is 1 part of size 1/3"
+     "result": 4,
+     "reason": "4/5 is 4 parts of size 1/5"
     },
     {
      "id": "s5",
@@ -209,8 +238,8 @@
      "inputs": [
       "given:d"
      ],
-     "result": 3,
-     "reason": "a whole is 3/3"
+     "result": 5,
+     "reason": "a whole is 5/5"
     },
     {
      "id": "s6",
@@ -219,18 +248,18 @@
       "given:w1",
       "step:s5"
      ],
-     "result": 6,
-     "reason": "2 × 3"
+     "result": 30,
+     "reason": "6 × 5"
     },
     {
      "id": "s7",
-     "rule": "add.fact",
+     "rule": "pv.combine",
      "inputs": [
       "step:s6",
       "step:s3"
      ],
-     "result": 8,
-     "reason": "6 + 2"
+     "result": 33,
+     "reason": "no two of them share a place: write each digit in its place, 33"
     },
     {
      "id": "s8",
@@ -239,183 +268,118 @@
       "given:w2",
       "step:s5"
      ],
-     "result": 24,
-     "reason": "8 × 3"
+     "result": 40,
+     "reason": "8 × 5"
     },
     {
      "id": "s9",
-     "rule": "pv.split",
+     "rule": "pv.combine",
      "inputs": [
-      "step:s8"
+      "step:s8",
+      "step:s4"
      ],
-     "result": [
-      4,
-      2
-     ],
-     "reason": "write the parts in the wholes, 24, in the place-value chart, one digit per place"
+     "result": 44,
+     "reason": "no two of them share a place: write each digit in its place, 44"
     },
     {
      "id": "s10",
      "rule": "pv.split",
      "inputs": [
-      "step:s4"
-     ],
-     "result": [
-      1
-     ],
-     "reason": "write the extra parts, 1, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s11",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s9#0",
-      "step:s10#0"
-     ],
-     "result": 5,
-     "reason": "add the ones digits: 4 + 1"
-    },
-    {
-     "id": "s12",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "no carry",
-     "reason": "5 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s13",
-     "rule": "copy",
-     "inputs": [
-      "step:s9#1"
-     ],
-     "result": 2,
-     "reason": "nothing else in the tens: bring the 2 down",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s13",
-      "step:s11"
-     ],
-     "result": 25,
-     "reason": "read the sum off the chart: 25"
-    },
-    {
-     "id": "s15",
-     "rule": "pv.split",
-     "inputs": [
       "step:s7"
      ],
      "result": [
-      8
+      3,
+      3
      ],
-     "reason": "write the first number's parts, 8, in the place-value chart, one digit per place"
+     "reason": "write the first number's parts, 33, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "write the second number's parts, 44, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#0",
+      "step:s11#0"
+     ],
+     "result": 7,
+     "reason": "add the ones digits: 3 + 4"
+    },
+    {
+     "id": "s13",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s14",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#1",
+      "step:s11#1"
+     ],
+     "result": 7,
+     "reason": "add the tens digits: 3 + 4",
+     "after": [
+      "step:s13"
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s16",
-     "rule": "add.fact",
+     "rule": "pv.compose",
      "inputs": [
-      "step:s15#0",
-      "step:s11"
+      "step:s14",
+      "step:s12"
      ],
-     "result": 13,
-     "reason": "add the ones digits: 8 + 5"
+     "result": 77,
+     "reason": "read the sum off the chart: 77",
+     "after": [
+      "step:s15"
+     ]
     },
     {
      "id": "s17",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s16"
-     ],
-     "result": "carry",
-     "reason": "13 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s18",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s16"
-     ],
-     "result": 3,
-     "reason": "keep the 3 in the ones",
-     "after": [
-      "step:s17"
-     ]
-    },
-    {
-     "id": "s19",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s16"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 13 goes to the tens as 1"
-    },
-    {
-     "id": "s20",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s13",
-      "step:s19"
-     ],
-     "result": 3,
-     "reason": "and the 1 carried into the tens: 2 + 1"
-    },
-    {
-     "id": "s21",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s20"
-     ],
-     "result": "no carry",
-     "reason": "3 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s22",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s20",
-      "step:s18"
-     ],
-     "result": 33,
-     "reason": "read the sum off the chart: 33",
-     "after": [
-      "step:s21"
-     ]
-    },
-    {
-     "id": "s23",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s22",
+      "step:s16",
       "given:d"
      ],
      "result": "make a whole",
-     "reason": "33 parts are at least 3: they make wholes",
+     "reason": "77 parts are at least 5: they make wholes",
      "kind": "decision",
      "options": [
       "make a whole",
@@ -424,14 +388,14 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s24",
+     "id": "s18",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s20",
+      "step:s14",
       "given:d"
      ],
      "result": "divide",
-     "reason": "3 tens is at least 3: make groups of 3",
+     "reason": "7 tens is at least 5: make groups of 5",
      "kind": "decision",
      "options": [
       "divide",
@@ -439,61 +403,61 @@
      ],
      "feature": "the number of these units is less than the divisor",
      "after": [
-      "step:s23"
+      "step:s17"
      ]
     },
     {
-     "id": "s25",
+     "id": "s19",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s20",
+      "step:s14",
       "given:d"
      ],
      "result": 1,
-     "reason": "how many 3s fit in 3 tens? 1, so 1 in the tens of the quotient",
+     "reason": "how many 5s fit in 7 tens? 1, so 1 in the tens of the quotient",
      "after": [
-      "step:s24"
+      "step:s18"
      ]
     },
     {
-     "id": "s26",
+     "id": "s20",
      "rule": "mul.one",
      "inputs": [
       "given:d",
-      "step:s25"
+      "step:s19"
      ],
-     "result": 3,
-     "reason": "1 × 3 is 3 tens used"
+     "result": 5,
+     "reason": "1 × 5 is 5 tens used"
     },
     {
-     "id": "s27",
-     "rule": "sub.self",
+     "id": "s21",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s20",
-      "step:s26"
+      "step:s14",
+      "step:s20"
      ],
-     "result": 0,
-     "reason": "3 − 3: nothing is left"
+     "result": 2,
+     "reason": "7 − 5"
     },
     {
-     "id": "s28",
+     "id": "s22",
      "rule": "pv.count_units",
      "inputs": [
-      "step:s27",
-      "step:s18"
+      "step:s21",
+      "step:s12"
      ],
-     "result": 3,
-     "reason": "nothing left over, so the ones are just the 3 ones"
+     "result": 27,
+     "reason": "2 tens left and 7 ones make 27 ones"
     },
     {
-     "id": "s29",
+     "id": "s23",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s28",
+      "step:s22",
       "given:d"
      ],
      "result": "divide",
-     "reason": "3 ones is at least 3: make groups of 3",
+     "reason": "27 ones is at least 5: make groups of 5",
      "kind": "decision",
      "options": [
       "divide",
@@ -502,47 +466,136 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s30",
+     "id": "s24",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s28",
+      "step:s22",
       "given:d"
      ],
-     "result": 1,
-     "reason": "how many 3s fit in 3 ones? 1, so 1 in the ones of the quotient",
+     "result": 5,
+     "reason": "how many 5s fit in 27 ones? 5, so 5 in the ones of the quotient",
+     "after": [
+      "step:s23"
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s24",
+      "given:d"
+     ],
+     "result": 25,
+     "reason": "5 × 5 = 25 ones used"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "write the ones used, 25, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s27",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s12",
+      "step:s26#0"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 5, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s28",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s12",
+      "step:s26#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones digits: 7 − 5",
+     "after": [
+      "step:s27"
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s21",
+      "step:s26#1"
+     ],
+     "result": "no regroup",
+     "reason": "2 is at least 2, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s30",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s21",
+      "step:s26#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 2 − 2: nothing is left",
      "after": [
       "step:s29"
      ]
     },
     {
      "id": "s31",
-     "rule": "mul.one",
+     "rule": "pv.compose",
      "inputs": [
-      "given:d",
-      "step:s30"
+      "step:s19",
+      "step:s24"
      ],
-     "result": 3,
-     "reason": "1 × 3 is 3 ones used"
+     "result": 15,
+     "reason": "read the quotient: the groups from each place off the chart: 15"
     },
     {
      "id": "s32",
-     "rule": "sub.self",
+     "rule": "frac.of_parts",
      "inputs": [
       "step:s28",
-      "step:s31"
+      "given:d"
      ],
-     "result": 0,
-     "reason": "3 − 3: nothing is left"
+     "result": [
+      2,
+      5
+     ],
+     "reason": "the 2 parts over, of size 1/5, are 2/5"
     },
     {
      "id": "s33",
-     "rule": "pv.compose",
+     "rule": "ans.state",
      "inputs": [
-      "step:s25",
-      "step:s30"
+      "step:s31",
+      "step:s32"
      ],
-     "result": 11,
-     "reason": "read the quotient: the groups from each place off the chart: 11"
+     "result": [
+      15,
+      [
+       2,
+       5
+      ]
+     ],
+     "reason": "15 2/5"
     }
    ]
   }

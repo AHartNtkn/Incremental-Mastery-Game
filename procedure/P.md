@@ -269,8 +269,8 @@ case, and the gap between them is a leap. The unnamed nodes are the gaps.
    lesson, review and gate poses only stored problems, and nothing
    downstream assumes a problem has a generator. A generator is an optional
    authoring aid, for a skill whose problems suit one. Its best use is
-   exploring the problem space so that the stored ten can be picked to be
-   as different from each other as possible, rather than ten that feel the
+   exploring the problem space so that the stored problems can be picked
+   to be as different from each other as possible, rather than ten that feel the
    same. A generated problem enters the content only once it is stored,
    with its worked solution.
 2. *Trace.* Write τ(q) for every q in the bank, at the grain of a person's
@@ -1705,27 +1705,20 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     (and the note 86 restriction on changing a template that looks wrong)
     are withdrawn. A template that looks wrong when rendered is changed:
     "would you be proud of this?" (Anthony, 2026-11-26) is the test.
-12. **Pose a small pool and compute its properties.** (Amended
-    2026-12-01, decision "Process has to earn its place".) A family's
-    declared parameter set Θ is the finite pool of instances the game
-    actually poses (POOL_PROBLEMS per skill, note 129), drawn
-    once and stored. Every per-template property the build needs
-    (evidence, results, responses, chart sizes) is computed over that
-    pool, which is enumerated in full, so nothing below arises. Grade 4's
-    pool (`content/grade4/procedure/tools/pool.py`) is a family's bank
-    problems, one instance at each declared θ where the draw has one, and
-    POOL_PROBLEMS − 1 seeded draws. The text
-    that follows applied to the whole support of the draw and is kept
-    for reference only:
-    ~~Certify the whole declared parameter set.~~ Sampled seeds prove
-    nothing about Θ. Enumerate a finite Θ; for an infinite Θ give finitely
-    many cells covering Θ with a bidirectional replay correspondence per
-    cell (§6 items 1–4). No total algorithm exists, so an incomplete search
-    reports the uncovered cell or unproved implication as an outstanding
-    obligation, and the family is not certified. If Θ is restricted to the
-    cases a template supports, Θ′ is a different declared scope: record the
-    lost cases and mass, condition the law, and recompute rule 4's checks
-    on the retained domain (§6).
+12. **Store the pool and compute its properties.** A family's pool is
+    the problems the game poses for it (POOL_PROBLEMS per skill, note
+    129): its sampled problems and problems chosen to be as different
+    from each other as possible (§7.3 step 1), each stored with its
+    step-checked worked solutions. Where the family has a generator, it
+    only proposes candidates; the pool is chosen from them farthest first
+    from the sampled problems, passing over any candidate whose worked
+    solution cannot be written and checked or uses a step type no sampled
+    problem shows. Nothing is drawn by weight, and no parameter range is
+    a property of a skill: there is no parameter set to certify. Every
+    per-template property the build needs (evidence, results, responses,
+    chart sizes) is computed over the stored pool, which is enumerated in
+    full, and G16 checks that every stored problem has a success. Grade
+    4's pool is `content/grade4/procedure/tools/pool.py`.
 13. **The presentation gate.** A *statement-with-fields exercise* has its
     needed givens only as tokens of incidental text and every required
     commit as a result field. Every item must pass the replay predicate
@@ -1758,5 +1751,6 @@ template per step type). In `interfaces/src/engine/`: G14 guess rate
 (every stored method is posed: some route the bounded search finds is its
 trace's steps; §7.16 rule 5, §7.15 item 12), G11
 (mode and template per move, prompt length), G12 carrier binding (rule
-7a, rule 13 parts 1–2) and G13 display timing (rule 7c). G15 (gate
+7a, rule 13 parts 1–2), G13 display timing (rule 7c) and G16 stored
+problems (rule 12: every stored problem has a success). G15 (gate
 columns) is withdrawn with rule 4.

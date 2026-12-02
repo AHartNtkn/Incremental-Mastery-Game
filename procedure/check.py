@@ -615,6 +615,12 @@ class Checker:
     def support_certificate(self, fid, fam, sup):
         if sup.get("status") != "certified":
             return  # already reported
+        if sup.get("method") == "pool":
+            # a stored pool (P §7.3 step 1): the problems the game poses, each checked as it was chosen;
+            # there is no parameter set to cover
+            if not sup.get("instances"):
+                self.fail(f"Translate: family {fid} has an empty pool (P §7.3 step 1)")
+            return
         try:
             dom = construct.param_domain({**fam, "id": fid})
         except ConstructionError as e:
@@ -622,9 +628,7 @@ class Checker:
             return
         names = sorted(dom)
         key = lambda th: tuple(th.get(k) for k in names)
-        if sup.get("method") in ("pool", "enumerated"):
-            # a pool (decision 2026-12-01 "Items pose a certified pool, not the whole parameter range") lists
-            # every declared θ too: each has a pool instance or is recorded as having none
+        if sup.get("method") == "enumerated":
             lost = sup.get("lost_thetas", [])
             try:
                 built = construct.enumerated_support({**fam, "id": fid}, lost)

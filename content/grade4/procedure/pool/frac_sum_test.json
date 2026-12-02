@@ -1,23 +1,6 @@
 {
  "family": "frac_sum_test",
- "grid": [
-  {
-   "terms": 2
-  },
-  {
-   "terms": 3
-  },
-  {
-   "terms": 4
-  },
-  {
-   "terms": 5
-  },
-  {
-   "terms": 6
-  }
- ],
- "instances": 37,
+ "instances": 33,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -27,32 +10,31 @@
   "add.digit_on|number-field": 0.999999,
   "add.fact|number-board": 0.999936,
   "add.fact|number-field": 0.999999,
+  "copy|slot-fill": 0.875,
   "frac.decide_same|option-drop": 0.979166,
   "frac.decide_same|word-field": 0.979166,
   "frac.unit_count|number-board": 0.999568,
   "frac.unit_count|number-field": 0.999999,
+  "pv.bring_down|number-board": 0.999999,
+  "pv.bring_down|number-field": 1.0,
   "pv.compose|number-field": 1.0,
-  "pv.ones|number-board": 0.999808,
-  "pv.ones|number-field": 0.999999,
-  "pv.split|chart-field": 0.958333,
-  "pv.tens|number-board": 0.999823,
-  "pv.tens|number-field": 0.999999,
+  "pv.split|chart-field": 0.9625,
   "test.equal|option-drop": 0.992187,
   "test.equal|word-field": 0.992187
  },
  "largest_result": {
-  "add.digit_on": 26,
+  "add.digit_on": 25,
   "add.fact": 19,
-  "frac.unit_count": 33,
-  "pv.compose": 32,
-  "pv.ones": 8,
-  "pv.tens": 1
+  "copy": 1,
+  "frac.unit_count": 30,
+  "pv.bring_down": 9,
+  "pv.compose": 29
  },
  "results": {
   "add.digit_on": [
    [
-    26,
-    26
+    20,
+    25
    ]
   ],
   "add.fact": [
@@ -61,56 +43,57 @@
     19
    ]
   ],
-  "frac.unit_count": [
-   [
-    1,
-    16
-   ],
-   [
-    19,
-    20
-   ],
-   [
-    27,
-    27
-   ],
-   [
-    29,
-    29
-   ],
-   [
-    33,
-    33
-   ]
-  ],
-  "pv.compose": [
-   [
-    28,
-    28
-   ],
-   [
-    32,
-    32
-   ]
-  ],
-  "pv.ones": [
-   [
-    2,
-    2
-   ],
-   [
-    8,
-    8
-   ]
-  ],
-  "pv.tens": [
+  "copy": [
    [
     1,
     1
    ]
+  ],
+  "frac.unit_count": [
+   [
+    1,
+    13
+   ],
+   [
+    15,
+    19
+   ],
+   [
+    21,
+    25
+   ],
+   [
+    30,
+    30
+   ]
+  ],
+  "pv.bring_down": [
+   [
+    9,
+    9
+   ]
+  ],
+  "pv.compose": [
+   [
+    18,
+    18
+   ],
+   [
+    29,
+    29
+   ]
   ]
  },
- "responses": {},
+ "responses": {
+  "copy|slot-fill": [
+   0,
+   1,
+   4,
+   8,
+   10,
+   18
+  ]
+ },
  "check_inputs": {},
  "ineligible": {},
  "templates": {
@@ -126,6 +109,9 @@
    "number-board",
    "number-field"
   ],
+  "copy": [
+   "slot-fill"
+  ],
   "frac.decide_same": [
    "option-drop",
    "word-field"
@@ -134,21 +120,16 @@
    "number-board",
    "number-field"
   ],
+  "pv.bring_down": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
   "pv.compose": [
    "number-field"
   ],
-  "pv.ones": [
-   "number-board",
-   "number-field",
-   "tile-to-cell"
-  ],
   "pv.split": [
    "chart-field"
-  ],
-  "pv.tens": [
-   "number-board",
-   "number-field",
-   "tile-to-cell"
   ],
   "test.equal": [
    "option-drop",
@@ -157,48 +138,35 @@
  },
  "chart": {
   "keys": "trace",
-  "given_rows": 5,
+  "given_rows": 3,
   "columns": 2,
   "rows": {
-   "0|add.fact|0": "working",
-   "0|add.fact|1": "working",
-   "0|pv.ones|0": "answer",
-   "1|add.fact|0": "working",
-   "1|add.fact|1": "answer",
-   "1|pv.tens|0": "carry"
+   "0|add.fact|0": "answer",
+   "0|pv.bring_down|0": "answer",
+   "1|add.fact|0": "answer",
+   "1|copy|0": "answer"
   },
   "reads": {
    "0|add.fact|0": [
-    0,
-    2
-   ],
-   "0|add.fact|1": [
-    0,
+    1,
     1
    ],
-   "0|pv.ones|0": [
-    2,
-    2
+   "0|pv.bring_down|0": [
+    1,
+    1
    ],
    "1|add.fact|0": [
     1,
-    2
-   ],
-   "1|add.fact|1": [
-    1,
     1
    ],
-   "1|pv.tens|0": [
-    0,
-    2
+   "1|copy|0": [
+    1,
+    1
    ]
   },
   "cells": {
    "0|answer": 1,
-   "0|working": 2,
-   "1|answer": 1,
-   "1|carry": 1,
-   "1|working": 1
+   "1|answer": 1
   }
  },
  "bank": {
@@ -222,23 +190,23 @@
     "problem": "MCAS-2019-4",
     "givens": {
      "nums": [
-      2,
-      2,
-      5
+      4,
+      4,
+      10
      ],
-     "d": 6,
-     "t_n": 9
+     "d": 10,
+     "t_n": 18
     }
    },
    {
     "problem": "MCAS-2025-3c",
     "givens": {
      "nums": [
-      2,
-      1
+      4,
+      2
      ],
-     "d": 3,
-     "t_n": 3
+     "d": 4,
+     "t_n": 6
     }
    },
    {
@@ -254,83 +222,6 @@
     }
    }
   ],
-  "thetas": [
-   {
-    "theta": {
-     "terms": 2
-    },
-    "givens": {
-     "nums": [
-      2,
-      1
-     ],
-     "d": 3,
-     "t_n": 3
-    }
-   },
-   {
-    "theta": {
-     "terms": 3
-    },
-    "givens": {
-     "nums": [
-      3,
-      4,
-      4
-     ],
-     "d": 5,
-     "t_n": 12
-    }
-   },
-   {
-    "theta": {
-     "terms": 4
-    },
-    "givens": {
-     "nums": [
-      3,
-      1,
-      3,
-      2
-     ],
-     "d": 3,
-     "t_n": 10
-    }
-   },
-   {
-    "theta": {
-     "terms": 5
-    },
-    "givens": {
-     "nums": [
-      1,
-      1,
-      2,
-      2,
-      3
-     ],
-     "d": 3,
-     "t_n": 10
-    }
-   },
-   {
-    "theta": {
-     "terms": 6
-    },
-    "givens": {
-     "nums": [
-      2,
-      1,
-      2,
-      3,
-      2,
-      3
-     ],
-     "d": 4,
-     "t_n": 13
-    }
-   }
-  ],
   "seeds": [
    {
     "seed": 1,
@@ -340,44 +231,41 @@
     "givens": {
      "nums": [
       1,
-      3,
-      1
+      7,
+      5
      ],
-     "d": 3,
-     "t_n": 5
+     "d": 9,
+     "t_n": 13
     }
    },
    {
     "seed": 2,
     "theta": {
-     "terms": 4
+     "terms": 3
     },
     "givens": {
      "nums": [
-      3,
-      7,
       8,
+      9,
       1
      ],
-     "d": 8,
-     "t_n": 20
+     "d": 9,
+     "t_n": 18
     }
    },
    {
     "seed": 3,
     "theta": {
-     "terms": 5
+     "terms": 3
     },
     "givens": {
      "nums": [
-      2,
-      5,
-      2,
-      3,
-      2
+      10,
+      10,
+      9
      ],
-     "d": 5,
-     "t_n": 14
+     "d": 10,
+     "t_n": 30
     }
    },
    {
@@ -388,28 +276,32 @@
     "givens": {
      "nums": [
       3,
-      3,
-      3,
-      5,
       2,
-      3
+      3,
+      2,
+      3,
+      1
      ],
-     "d": 6,
-     "t_n": 19
+     "d": 3,
+     "t_n": 15
     }
    },
    {
     "seed": 5,
     "theta": {
-     "terms": 2
+     "terms": 6
     },
     "givens": {
      "nums": [
+      1,
+      3,
+      3,
+      3,
       2,
-      2
+      3
      ],
      "d": 3,
-     "t_n": 4
+     "t_n": 15
     }
    },
    {
@@ -420,124 +312,120 @@
     "givens": {
      "nums": [
       3,
-      1,
-      8
+      4,
+      1
      ],
-     "d": 8,
-     "t_n": 12
+     "d": 10,
+     "t_n": 8
     }
    },
    {
     "seed": 7,
     "theta": {
-     "terms": 4
+     "terms": 2
     },
     "givens": {
      "nums": [
       1,
-      3,
-      2,
-      3
+      1
      ],
-     "d": 3,
-     "t_n": 9
+     "d": 7,
+     "t_n": 2
     }
    },
    {
     "seed": 8,
     "theta": {
-     "terms": 5
+     "terms": 3
     },
     "givens": {
      "nums": [
-      3,
-      2,
-      3,
-      4,
-      3
+      9,
+      1,
+      9
      ],
-     "d": 6,
-     "t_n": 15
+     "d": 9,
+     "t_n": 19
     }
    },
    {
     "seed": 9,
     "theta": {
-     "terms": 6
+     "terms": 3
     },
     "givens": {
      "nums": [
-      2,
       3,
-      3,
-      1,
       2,
-      1
+      6
      ],
-     "d": 3,
-     "t_n": 13
+     "d": 6,
+     "t_n": 11
     }
    },
    {
     "seed": 10,
     "theta": {
-     "terms": 2
+     "terms": 3
     },
     "givens": {
      "nums": [
-      3,
-      4
+      7,
+      1,
+      1
      ],
-     "d": 8,
-     "t_n": 7
+     "d": 7,
+     "t_n": 9
     }
    },
    {
     "seed": 11,
     "theta": {
-     "terms": 3
+     "terms": 6
     },
     "givens": {
      "nums": [
+      4,
+      4,
       1,
-      3,
-      2
+      4,
+      4,
+      3
      ],
      "d": 4,
-     "t_n": 6
+     "t_n": 21
     }
    },
    {
     "seed": 12,
     "theta": {
-     "terms": 4
+     "terms": 2
     },
     "givens": {
      "nums": [
-      4,
       1,
-      5,
-      3
+      4
      ],
      "d": 5,
-     "t_n": 13
+     "t_n": 5
     }
    },
    {
     "seed": 13,
     "theta": {
-     "terms": 5
+     "terms": 6
     },
     "givens": {
      "nums": [
+      3,
       4,
+      4,
+      1,
       2,
-      4,
-      4,
-      1
+      2
      ],
      "d": 4,
-     "t_n": 16
+     "t_n": 17
     }
    },
    {
@@ -547,77 +435,87 @@
     },
     "givens": {
      "nums": [
-      1,
+      5,
       3,
+      4,
       3,
-      1,
-      1,
-      3
+      5,
+      4
      ],
-     "d": 3,
-     "t_n": 13
+     "d": 5,
+     "t_n": 24
     }
    },
    {
     "seed": 15,
     "theta": {
-     "terms": 2
+     "terms": 6
     },
     "givens": {
      "nums": [
+      1,
       5,
-      5
+      5,
+      4,
+      5,
+      3
      ],
-     "d": 6,
-     "t_n": 11
+     "d": 5,
+     "t_n": 23
     }
    },
    {
     "seed": 16,
     "theta": {
-     "terms": 3
+     "terms": 6
     },
     "givens": {
      "nums": [
-      9,
-      9,
-      10
+      4,
+      1,
+      4,
+      2,
+      4,
+      3
      ],
-     "d": 10,
-     "t_n": 29
+     "d": 4,
+     "t_n": 18
     }
    },
    {
     "seed": 17,
     "theta": {
-     "terms": 4
+     "terms": 6
     },
     "givens": {
      "nums": [
-      2,
       3,
+      2,
+      2,
       4,
+      3,
       4
      ],
      "d": 4,
-     "t_n": 14
+     "t_n": 18
     }
    },
    {
     "seed": 18,
     "theta": {
-     "terms": 5
+     "terms": 6
     },
     "givens": {
      "nums": [
-      3,
       2,
-      1,
+      4,
+      4,
       3,
-      3
+      4,
+      1
      ],
-     "d": 3,
-     "t_n": 12
+     "d": 4,
+     "t_n": 18
     }
    },
    {
@@ -627,77 +525,84 @@
     },
     "givens": {
      "nums": [
+      4,
       2,
       3,
-      2,
-      1,
       4,
+      1,
       2
      ],
      "d": 4,
-     "t_n": 14
+     "t_n": 16
     }
    },
    {
     "seed": 20,
     "theta": {
-     "terms": 2
+     "terms": 3
     },
     "givens": {
      "nums": [
-      5,
+      2,
+      1,
       3
      ],
-     "d": 6,
-     "t_n": 8
+     "d": 9,
+     "t_n": 6
     }
    },
    {
     "seed": 21,
     "theta": {
-     "terms": 3
+     "terms": 6
     },
     "givens": {
      "nums": [
       3,
+      5,
+      5,
       1,
-      2
+      5,
+      3
      ],
-     "d": 3,
-     "t_n": 6
+     "d": 5,
+     "t_n": 22
     }
    },
    {
     "seed": 22,
     "theta": {
-     "terms": 4
+     "terms": 6
     },
     "givens": {
      "nums": [
-      6,
       1,
       2,
-      5
+      1,
+      2,
+      2,
+      1
      ],
-     "d": 8,
-     "t_n": 15
+     "d": 3,
+     "t_n": 10
     }
    },
    {
     "seed": 23,
     "theta": {
-     "terms": 5
+     "terms": 6
     },
     "givens": {
      "nums": [
-      4,
-      10,
-      5,
+      2,
+      1,
+      1,
       3,
-      10
+      1,
+      3
      ],
-     "d": 10,
-     "t_n": 33
+     "d": 3,
+     "t_n": 12
     }
    },
    {
@@ -710,74 +615,84 @@
       3,
       1,
       1,
-      4,
       1,
+      3,
       3
      ],
-     "d": 4,
-     "t_n": 13
+     "d": 3,
+     "t_n": 12
     }
    },
    {
     "seed": 25,
     "theta": {
-     "terms": 2
+     "terms": 6
     },
     "givens": {
      "nums": [
-      2,
+      5,
+      1,
+      6,
+      5,
+      4,
       4
      ],
-     "d": 4,
-     "t_n": 6
+     "d": 6,
+     "t_n": 25
     }
    },
    {
     "seed": 26,
     "theta": {
-     "terms": 3
+     "terms": 6
     },
     "givens": {
      "nums": [
-      2,
+      6,
+      3,
       4,
-      2
+      6,
+      1,
+      5
      ],
      "d": 6,
-     "t_n": 8
+     "t_n": 25
     }
    },
    {
     "seed": 27,
     "theta": {
-     "terms": 4
+     "terms": 6
     },
     "givens": {
      "nums": [
-      2,
-      1,
-      1,
-      3
+      3,
+      5,
+      5,
+      4,
+      3,
+      5
      ],
-     "d": 3,
-     "t_n": 8
+     "d": 6,
+     "t_n": 25
     }
    },
    {
     "seed": 28,
     "theta": {
-     "terms": 5
+     "terms": 6
     },
     "givens": {
      "nums": [
-      2,
-      2,
-      2,
-      1,
-      3
+      4,
+      3,
+      5,
+      4,
+      3,
+      2
      ],
-     "d": 3,
-     "t_n": 10
+     "d": 5,
+     "t_n": 21
     }
    },
    {
@@ -787,17 +702,18 @@
     },
     "givens": {
      "nums": [
+      2,
       3,
-      6,
-      7,
       1,
-      1,
-      8
+      2,
+      3,
+      4
      ],
-     "d": 8,
-     "t_n": 27
+     "d": 4,
+     "t_n": 16
     }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

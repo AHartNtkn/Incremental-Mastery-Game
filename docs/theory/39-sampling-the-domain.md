@@ -90,11 +90,11 @@ set without reading any label.
 build stores: each source (publisher, administration, link, licence); one
 row per item (source, item number, tag, item type, in scope or not, answer
 key, and the publisher's difficulty statistic where published); the
-weights; and, for each in-scope item, a family: a template in the builder's
-own words with its parameters, their declared ranges and the constraints a
-generator must respect. A parameter's declared range is the range the
-specification states for the item's tag, widened to the sampled values
-([note 132](132-family-ranges.md) §3). Source text is stored only where its licence
+weights; and, for each in-scope item, a family: the kind of problem in the
+builder's own words, with its givens. Where a generator suits the family,
+it proposes candidates for the family's stored pool (P §7.3 step 1); its
+settings bound only what it explores, and nothing is drawn from it by
+weight. Source text is stored only where its licence
 allows; otherwise the row holds the reference and the family. The checker
 ✓ is stated per family.
 

@@ -6,19 +6,19 @@
  "givens": {
   "models": [
    [
-    3,
-    1
+    6,
+    3
    ],
    [
-    4,
-    1
+    11,
+    2
    ]
   ]
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s10",
+   "answer": "step:s17",
    "steps": [
     {
      "id": "s1",
@@ -26,7 +26,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 3,
+     "result": 6,
      "reason": "count the equal parts of the first model"
     },
     {
@@ -35,7 +35,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 1,
+     "result": 3,
      "reason": "count the shaded parts of the first model"
     },
     {
@@ -44,7 +44,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 4,
+     "result": 11,
      "reason": "count the equal parts of the second model"
     },
     {
@@ -53,7 +53,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 1,
+     "result": 2,
      "reason": "count the shaded parts of the second model"
     },
     {
@@ -70,6 +70,7 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
+      "compare each with one half",
       "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
@@ -82,7 +83,7 @@
       "step:s3"
      ],
      "result": "use the product of the denominators",
-     "reason": "neither 3 nor 4 is a multiple of the other: use 3 × 4",
+     "reason": "neither 6 nor 11 is a multiple of the other: use 6 × 11",
      "kind": "decision",
      "options": [
       "already the same",
@@ -96,13 +97,15 @@
     },
     {
      "id": "s7",
-     "rule": "mul.fact",
+     "rule": "pv.split",
      "inputs": [
-      "step:s1",
       "step:s3"
      ],
-     "result": 12,
-     "reason": "3 × 4",
+     "result": [
+      1,
+      1
+     ],
+     "reason": "write the second denominator, 11, in the place-value chart, one digit per place",
      "after": [
       "step:s6"
      ]
@@ -111,39 +114,107 @@
      "id": "s8",
      "rule": "mul.one",
      "inputs": [
-      "step:s3",
-      "step:s2"
+      "step:s1",
+      "step:s7#1"
      ],
-     "result": 4,
-     "reason": "1 × 4 is 4"
+     "result": 6,
+     "reason": "1 × 6 is 6"
     },
     {
      "id": "s9",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 60,
+     "reason": "1 ten × 6 = 6 tens, which is 60"
+    },
+    {
+     "id": "s10",
      "rule": "mul.one",
      "inputs": [
       "step:s1",
-      "step:s4"
+      "step:s7#0"
+     ],
+     "result": 6,
+     "reason": "1 × 6 is 6"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s9",
+      "step:s10"
+     ],
+     "result": 66,
+     "reason": "no two of them share a place: write each digit in its place, 66"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2",
+      "step:s7#1"
      ],
      "result": 3,
      "reason": "1 × 3 is 3"
     },
     {
-     "id": "s10",
+     "id": "s13",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 30,
+     "reason": "1 ten × 3 = 3 tens, which is 30"
+    },
+    {
+     "id": "s14",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2",
+      "step:s7#0"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s13",
+      "step:s14"
+     ],
+     "result": 33,
+     "reason": "no two of them share a place: write each digit in its place, 33"
+    },
+    {
+     "id": "s16",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4",
+      "step:s1"
+     ],
+     "result": 12,
+     "reason": "2 × 6"
+    },
+    {
+     "id": "s17",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s8",
-      "step:s7",
-      "step:s9",
-      "step:s7"
+      "step:s15",
+      "step:s11",
+      "step:s16",
+      "step:s11"
      ],
      "result": ">",
-     "reason": "both in twelfths: compare how many, 4 and 3"
+     "reason": "both in sixty-sixths: compare how many, 33 and 12"
     }
    ]
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s7",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
@@ -151,7 +222,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 3,
+     "result": 6,
      "reason": "count the equal parts of the first model"
     },
     {
@@ -160,7 +231,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 1,
+     "result": 3,
      "reason": "count the shaded parts of the first model"
     },
     {
@@ -169,7 +240,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 4,
+     "result": 11,
      "reason": "count the equal parts of the second model"
     },
     {
@@ -178,7 +249,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 1,
+     "result": 2,
      "reason": "count the shaded parts of the second model"
     },
     {
@@ -195,6 +266,7 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
+      "compare each with one half",
       "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
@@ -206,8 +278,8 @@
       "step:s2",
       "step:s4"
      ],
-     "result": "already the same",
-     "reason": "both have 1 part: the numerators are already the same",
+     "result": "use the product of the numerators",
+     "reason": "neither 3 nor 2 is a multiple of the other: use 3 × 2",
      "kind": "decision",
      "options": [
       "already the same",
@@ -221,18 +293,201 @@
     },
     {
      "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": 6,
+     "reason": "3 × 2",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1",
+      "step:s4"
+     ],
+     "result": 12,
+     "reason": "6 × 2"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "write the denominator, 11, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2",
+      "step:s9#1"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 30,
+     "reason": "1 ten × 3 = 3 tens, which is 30"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2",
+      "step:s9#0"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s11",
+      "step:s12"
+     ],
+     "result": 33,
+     "reason": "no two of them share a place: write each digit in its place, 33"
+    },
+    {
+     "id": "s14",
      "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s7",
+      "step:s8",
+      "step:s7",
+      "step:s13"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: twelfths are larger than thirty-thirds, so 6/12 is greater than 6/33"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 6,
+     "reason": "count the equal parts of the first model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 3,
+     "reason": "count the shaded parts of the first model"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 11,
+     "reason": "count the equal parts of the second model"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts of the second model"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.meth_half",
      "inputs": [
       "step:s2",
       "step:s1",
       "step:s4",
       "step:s3"
      ],
-     "result": ">",
-     "reason": "the same number of parts: thirds are larger than fourths, so 1/3 is greater than 1/4",
+     "result": "compare each with one half",
+     "reason": "compare each with one half",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare each with one half",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.double",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 6,
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
      "after": [
-      "step:s6"
+      "step:s5"
      ]
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s6",
+      "step:s1"
+     ],
+     "result": "=",
+     "reason": "6 against the 6 parts of the whole: the first fraction is exactly one half"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.double",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 4,
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s8",
+      "step:s3"
+     ],
+     "result": "<",
+     "reason": "4 against the 11 parts of the whole: the second fraction is less than one half"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s7",
+      "step:s9"
+     ],
+     "result": ">",
+     "reason": "where each falls against one half settles it"
     }
    ]
   }

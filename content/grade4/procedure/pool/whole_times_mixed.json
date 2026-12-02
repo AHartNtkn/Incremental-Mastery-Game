@@ -1,8 +1,5 @@
 {
  "family": "whole_times_mixed",
- "grid": [
-  {}
- ],
  "instances": 32,
  "failures": 0,
  "failed": [],
@@ -37,41 +34,49 @@
   "sub.self|number-field": 0.999999
  },
  "largest_result": {
-  "ans.state": 6,
-  "div.qdigit": 6,
-  "frac.unit_count": 6,
-  "mul.fact": 54,
+  "ans.state": 8,
+  "div.qdigit": 8,
+  "frac.unit_count": 8,
+  "mul.fact": 72,
   "mul.one": 9,
   "pv.add_ten": 14,
   "pv.bring_down": 5,
-  "sub.fact": 6,
-  "sub.lend": 4,
+  "sub.fact": 7,
+  "sub.lend": 2,
   "sub.self": 0
  },
  "results": {
   "ans.state": [
    [
     2,
-    3
+    5
    ],
    [
-    6,
-    6
+    8,
+    8
    ]
   ],
   "div.qdigit": [
    [
     1,
-    6
+    5
+   ],
+   [
+    7,
+    8
    ]
   ],
   "frac.unit_count": [
    [
     1,
-    6
+    8
    ]
   ],
   "mul.fact": [
+   [
+    4,
+    4
+   ],
    [
     6,
     6
@@ -98,7 +103,7 @@
    ],
    [
     24,
-    25
+    24
    ],
    [
     27,
@@ -117,12 +122,16 @@
     36
    ],
    [
-    48,
-    48
+    45,
+    45
    ],
    [
-    54,
-    54
+    49,
+    49
+   ],
+   [
+    72,
+    72
    ]
   ],
   "mul.one": [
@@ -134,7 +143,7 @@
   "pv.add_ten": [
    [
     10,
-    10
+    12
    ],
    [
     14,
@@ -143,32 +152,20 @@
   ],
   "pv.bring_down": [
    [
-    1,
-    2
-   ],
-   [
-    4,
+    5,
     5
    ]
   ],
   "sub.fact": [
    [
     1,
-    4
-   ],
-   [
-    6,
-    6
+    7
    ]
   ],
   "sub.lend": [
    [
     1,
-    1
-   ],
-   [
-    4,
-    4
+    2
    ]
   ],
   "sub.self": [
@@ -257,23 +254,23 @@
   "reads": {
    "0|pv.add_ten|0": [
     0,
-    3
+    5
    ],
    "0|pv.bring_down|0": [
     0,
-    4
+    1
    ],
    "0|sub.fact|0": [
     0,
-    5
+    9
    ],
    "1|sub.lend|0": [
     0,
-    3
+    5
    ],
    "1|sub.self|0": [
     0,
-    9
+    10
    ]
   },
   "cells": {
@@ -355,41 +352,40 @@
     }
    }
   ],
-  "thetas": [
+  "seeds": [
    {
+    "seed": 1,
     "theta": {},
     "givens": {
-     "k": 7,
-     "a_n": 1,
-     "a_d": 4,
+     "k": 2,
+     "a_n": 8,
+     "a_d": 9,
      "story": [
       {
-       "text": "Each piece of ribbon is 1/4 yard long, and there are 7 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "text": "Each piece of ribbon is 8/9 yard long, and there are 2 pieces. How many yards of ribbon are there in all, as a mixed number?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          7,
-          1
+          2,
+          8
          ]
         }
        ]
       }
      ]
     }
-   }
-  ],
-  "seeds": [
+   },
    {
-    "seed": 1,
+    "seed": 2,
     "theta": {},
     "givens": {
      "k": 9,
      "a_n": 1,
-     "a_d": 4,
+     "a_d": 8,
      "story": [
       {
-       "text": "Each piece of ribbon is 1/4 yard long, and there are 9 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "text": "Each piece of ribbon is 1/8 yard long, and there are 9 pieces. How many yards of ribbon are there in all, as a mixed number?",
        "asks": [
         {
          "situation": "equal_groups_total",
@@ -404,43 +400,20 @@
     }
    },
    {
-    "seed": 2,
-    "theta": {},
-    "givens": {
-     "k": 8,
-     "a_n": 2,
-     "a_d": 3,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 2/3 yard long, and there are 8 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          8,
-          2
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
     "seed": 3,
     "theta": {},
     "givens": {
-     "k": 8,
+     "k": 3,
      "a_n": 4,
-     "a_d": 6,
+     "a_d": 8,
      "story": [
       {
-       "text": "Each piece of ribbon is 4/6 yard long, and there are 8 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "text": "Each piece of ribbon is 4/8 yard long, and there are 3 pieces. How many yards of ribbon are there in all, as a mixed number?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          8,
+          3,
           4
          ]
         }
@@ -454,17 +427,17 @@
     "theta": {},
     "givens": {
      "k": 9,
-     "a_n": 4,
-     "a_d": 6,
+     "a_n": 8,
+     "a_d": 9,
      "story": [
       {
-       "text": "Each piece of ribbon is 4/6 yard long, and there are 9 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "text": "Each piece of ribbon is 8/9 yard long, and there are 9 pieces. How many yards of ribbon are there in all, as a mixed number?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
           9,
-          4
+          8
          ]
         }
        ]
@@ -476,18 +449,18 @@
     "seed": 5,
     "theta": {},
     "givens": {
-     "k": 4,
-     "a_n": 3,
-     "a_d": 4,
+     "k": 6,
+     "a_n": 2,
+     "a_d": 9,
      "story": [
       {
-       "text": "Each piece of ribbon is 3/4 yard long, and there are 4 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "text": "Each piece of ribbon is 2/9 yard long, and there are 6 pieces. How many yards of ribbon are there in all, as a mixed number?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          4,
-          3
+          6,
+          2
          ]
         }
        ]
@@ -500,17 +473,17 @@
     "theta": {},
     "givens": {
      "k": 6,
-     "a_n": 3,
-     "a_d": 5,
+     "a_n": 1,
+     "a_d": 3,
      "story": [
       {
-       "text": "Each piece of ribbon is 3/5 yard long, and there are 6 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "text": "Each piece of ribbon is 1/3 yard long, and there are 6 pieces. How many yards of ribbon are there in all, as a mixed number?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
           6,
-          3
+          1
          ]
         }
        ]
@@ -522,18 +495,18 @@
     "seed": 7,
     "theta": {},
     "givens": {
-     "k": 5,
-     "a_n": 5,
-     "a_d": 6,
+     "k": 2,
+     "a_n": 3,
+     "a_d": 5,
      "story": [
       {
-       "text": "Each piece of ribbon is 5/6 yard long, and there are 5 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "text": "Each piece of ribbon is 3/5 yard long, and there are 2 pieces. How many yards of ribbon are there in all, as a mixed number?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          5,
-          5
+          2,
+          3
          ]
         }
        ]
@@ -543,144 +516,6 @@
    },
    {
     "seed": 8,
-    "theta": {},
-    "givens": {
-     "k": 9,
-     "a_n": 6,
-     "a_d": 8,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 6/8 yard long, and there are 9 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          9,
-          6
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 9,
-    "theta": {},
-    "givens": {
-     "k": 7,
-     "a_n": 1,
-     "a_d": 4,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 1/4 yard long, and there are 7 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          7,
-          1
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 10,
-    "theta": {},
-    "givens": {
-     "k": 3,
-     "a_n": 2,
-     "a_d": 3,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 2/3 yard long, and there are 3 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          2
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 11,
-    "theta": {},
-    "givens": {
-     "k": 5,
-     "a_n": 2,
-     "a_d": 3,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 2/3 yard long, and there are 5 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          2
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 12,
-    "theta": {},
-    "givens": {
-     "k": 2,
-     "a_n": 4,
-     "a_d": 5,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 4/5 yard long, and there are 2 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
-          4
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 13,
-    "theta": {},
-    "givens": {
-     "k": 8,
-     "a_n": 1,
-     "a_d": 4,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 1/4 yard long, and there are 8 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          8,
-          1
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 14,
     "theta": {},
     "givens": {
      "k": 9,
@@ -703,21 +538,159 @@
     }
    },
    {
-    "seed": 15,
+    "seed": 9,
+    "theta": {},
+    "givens": {
+     "k": 5,
+     "a_n": 7,
+     "a_d": 8,
+     "story": [
+      {
+       "text": "Each piece of ribbon is 7/8 yard long, and there are 5 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 10,
+    "theta": {},
+    "givens": {
+     "k": 9,
+     "a_n": 3,
+     "a_d": 9,
+     "story": [
+      {
+       "text": "Each piece of ribbon is 3/9 yard long, and there are 9 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          9,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 11,
     "theta": {},
     "givens": {
      "k": 2,
-     "a_n": 3,
-     "a_d": 4,
+     "a_n": 5,
+     "a_d": 7,
      "story": [
       {
-       "text": "Each piece of ribbon is 3/4 yard long, and there are 2 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "text": "Each piece of ribbon is 5/7 yard long, and there are 2 pieces. How many yards of ribbon are there in all, as a mixed number?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
           2,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "k": 4,
+     "a_n": 3,
+     "a_d": 9,
+     "story": [
+      {
+       "text": "Each piece of ribbon is 3/9 yard long, and there are 4 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
           3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "k": 6,
+     "a_n": 4,
+     "a_d": 9,
+     "story": [
+      {
+       "text": "Each piece of ribbon is 4/9 yard long, and there are 6 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "k": 2,
+     "a_n": 2,
+     "a_d": 3,
+     "story": [
+      {
+       "text": "Each piece of ribbon is 2/3 yard long, and there are 2 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "k": 9,
+     "a_n": 4,
+     "a_d": 5,
+     "story": [
+      {
+       "text": "Each piece of ribbon is 4/5 yard long, and there are 9 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          9,
+          4
          ]
         }
        ]
@@ -752,12 +725,219 @@
     "seed": 17,
     "theta": {},
     "givens": {
-     "k": 8,
+     "k": 3,
      "a_n": 2,
+     "a_d": 5,
+     "story": [
+      {
+       "text": "Each piece of ribbon is 2/5 yard long, and there are 3 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "k": 3,
+     "a_n": 7,
+     "a_d": 9,
+     "story": [
+      {
+       "text": "Each piece of ribbon is 7/9 yard long, and there are 3 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "k": 7,
+     "a_n": 3,
      "a_d": 6,
      "story": [
       {
-       "text": "Each piece of ribbon is 2/6 yard long, and there are 8 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "text": "Each piece of ribbon is 3/6 yard long, and there are 7 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          7,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "k": 9,
+     "a_n": 5,
+     "a_d": 9,
+     "story": [
+      {
+       "text": "Each piece of ribbon is 5/9 yard long, and there are 9 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          9,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "k": 3,
+     "a_n": 3,
+     "a_d": 4,
+     "story": [
+      {
+       "text": "Each piece of ribbon is 3/4 yard long, and there are 3 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "k": 5,
+     "a_n": 2,
+     "a_d": 5,
+     "story": [
+      {
+       "text": "Each piece of ribbon is 2/5 yard long, and there are 5 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "k": 8,
+     "a_n": 1,
+     "a_d": 4,
+     "story": [
+      {
+       "text": "Each piece of ribbon is 1/4 yard long, and there are 8 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          8,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "k": 6,
+     "a_n": 6,
+     "a_d": 7,
+     "story": [
+      {
+       "text": "Each piece of ribbon is 6/7 yard long, and there are 6 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "k": 4,
+     "a_n": 8,
+     "a_d": 9,
+     "story": [
+      {
+       "text": "Each piece of ribbon is 8/9 yard long, and there are 4 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "k": 8,
+     "a_n": 2,
+     "a_d": 7,
+     "story": [
+      {
+       "text": "Each piece of ribbon is 2/7 yard long, and there are 8 pieces. How many yards of ribbon are there in all, as a mixed number?",
        "asks": [
         {
          "situation": "equal_groups_total",
@@ -772,228 +952,21 @@
     }
    },
    {
-    "seed": 18,
-    "theta": {},
-    "givens": {
-     "k": 6,
-     "a_n": 1,
-     "a_d": 5,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 1/5 yard long, and there are 6 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          1
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 19,
-    "theta": {},
-    "givens": {
-     "k": 6,
-     "a_n": 1,
-     "a_d": 4,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 1/4 yard long, and there are 6 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          1
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 20,
-    "theta": {},
-    "givens": {
-     "k": 4,
-     "a_n": 2,
-     "a_d": 5,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 2/5 yard long, and there are 4 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          4,
-          2
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 21,
-    "theta": {},
-    "givens": {
-     "k": 4,
-     "a_n": 5,
-     "a_d": 8,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 5/8 yard long, and there are 4 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          4,
-          5
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 22,
-    "theta": {},
-    "givens": {
-     "k": 6,
-     "a_n": 4,
-     "a_d": 5,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 4/5 yard long, and there are 6 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          4
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 23,
-    "theta": {},
-    "givens": {
-     "k": 4,
-     "a_n": 4,
-     "a_d": 5,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 4/5 yard long, and there are 4 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          4,
-          4
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 24,
-    "theta": {},
-    "givens": {
-     "k": 4,
-     "a_n": 3,
-     "a_d": 6,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 3/6 yard long, and there are 4 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          4,
-          3
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 25,
+    "seed": 27,
     "theta": {},
     "givens": {
      "k": 7,
-     "a_n": 2,
-     "a_d": 3,
+     "a_n": 7,
+     "a_d": 9,
      "story": [
       {
-       "text": "Each piece of ribbon is 2/3 yard long, and there are 7 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "text": "Each piece of ribbon is 7/9 yard long, and there are 7 pieces. How many yards of ribbon are there in all, as a mixed number?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
           7,
-          2
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 26,
-    "theta": {},
-    "givens": {
-     "k": 5,
-     "a_n": 1,
-     "a_d": 3,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 1/3 yard long, and there are 5 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          1
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 27,
-    "theta": {},
-    "givens": {
-     "k": 9,
-     "a_n": 3,
-     "a_d": 6,
-     "story": [
-      {
-       "text": "Each piece of ribbon is 3/6 yard long, and there are 9 pieces. How many yards of ribbon are there in all, as a mixed number?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          9,
-          3
+          7
          ]
         }
        ]
@@ -1005,18 +978,18 @@
     "seed": 28,
     "theta": {},
     "givens": {
-     "k": 7,
-     "a_n": 3,
-     "a_d": 5,
+     "k": 4,
+     "a_n": 1,
+     "a_d": 3,
      "story": [
       {
-       "text": "Each piece of ribbon is 3/5 yard long, and there are 7 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "text": "Each piece of ribbon is 1/3 yard long, and there are 4 pieces. How many yards of ribbon are there in all, as a mixed number?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          7,
-          3
+          4,
+          1
          ]
         }
        ]
@@ -1028,18 +1001,18 @@
     "seed": 29,
     "theta": {},
     "givens": {
-     "k": 4,
-     "a_n": 3,
-     "a_d": 5,
+     "k": 6,
+     "a_n": 2,
+     "a_d": 3,
      "story": [
       {
-       "text": "Each piece of ribbon is 3/5 yard long, and there are 4 pieces. How many yards of ribbon are there in all, as a mixed number?",
+       "text": "Each piece of ribbon is 2/3 yard long, and there are 6 pieces. How many yards of ribbon are there in all, as a mixed number?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          4,
-          3
+          6,
+          2
          ]
         }
        ]
@@ -1047,6 +1020,7 @@
      ]
     }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

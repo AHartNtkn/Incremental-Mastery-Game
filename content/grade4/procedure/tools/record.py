@@ -514,11 +514,9 @@ def record(only=None, out=None):
         story = "story" in cls.givens
         cert = certs.get(fid)
         ok = bool(cert) and cert["failures"] == 0
-        # the posed pool at every declared parameter value (tools/pool.py; rule 12 as amended 2026-12-01)
-        import pool as PL
-        support = {"method": "pool", "thetas": PL.grid(cls), "pool": f"procedure/pool/{fid}.json",
-                   "instances": (cert or {}).get("instances"),
-                   "empty_thetas": [t["theta"] for t in (cert or {}).get("pool", {}).get("thetas", []) if t["givens"] is None]}
+        # the stored pool the game poses (tools/pool.py; P §7.3 step 1, §7.18 rule 12)
+        support = {"method": "pool", "pool": f"procedure/pool/{fid}.json",
+                   "instances": (cert or {}).get("instances")}
         if cert:
             support["bank"] = cert.get("bank")
         if getattr(cls, "restricted", None):

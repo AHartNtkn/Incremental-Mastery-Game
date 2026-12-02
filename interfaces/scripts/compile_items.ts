@@ -17,9 +17,9 @@
 //                                         method the compiled steps with their mode, template and
 //                                         counts; read by the gates and the dag and durations stages;
 //   interfaces/src/<subject>/instances.json  each compiled family's stored instances (procedure/instances,
-//                                         the subject's instances stage): per seed and per recorded θ
-//                                         the instance's problem, each compiled here so that a refusal
-//                                         is found at the stage, and posed at load (Item.at, atTheta);
+//                                         the subject's instances stage): per stored problem its
+//                                         problem, a sample compiled here so that a refusal is found at
+//                                         the stage, and posed at load (Item.at);
 //   interfaces/src/<subject>/index.ts     the game's module: ITEMS and CATALOGS, made by compileItem at
 //                                         load from items.json and the kit (no item is written by hand).
 //
@@ -140,11 +140,11 @@ const portRecord = (rules: string[], values: string[]) => {
 const kit: TemplateKit = (await import(pathToFileURL(KIT).href)).KIT;
 if (!kit?.responses || !kit.givenCarrier || !kit.productCarrier) refuse(`${KIT.slice(ROOT.length + 1)} exports no KIT with responses(), givenCarrier() and productCarrier() (§7.18 rules 7-10)`);
 
-type InstanceFile = { family: string; seeds: { seed: number; givens: Record<string, unknown>; traces: BankProblem["traces"] }[]; thetas: ({ theta: Record<string, string | number>; givens: Record<string, unknown>; traces: BankProblem["traces"] } | { theta: Record<string, string | number>; instances: 0 })[] };
+type InstanceFile = { family: string; seeds: { seed: number; givens: Record<string, unknown>; traces: BankProblem["traces"] }[] };
 const instDir = INST || join(PROC, "instances");
 const instancesOf = (f: string): InstanceFile | undefined => { const p = join(instDir, `${f}.json`); return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : undefined; };
-// each instance is a problem of its own: the family's id and the seed or the θ's index
-const seedId = (f: string, k: number) => `${f}@${k}`, thetaId = (f: string, i: number) => `${f}@θ${i}`;
+// each instance is a problem of its own: the family's id and the seed
+const seedId = (f: string, k: number) => `${f}@${k}`;
 const bank: BankProblem[] = readdirSync(join(PROC, "bank")).filter((n) => n.endsWith(".json")).sort()
   .map((n) => JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")) as BankProblem).filter((q) => !onlyFamily || q.family === onlyFamily);
 if (onlyFamily && !bank.length) refuse(`no bank problem of family ${onlyFamily}`);
@@ -166,7 +166,6 @@ if (chartFamilies.size) {
   for (const f of new Set(bank.map((q) => q.family).filter((f) => chartFamilies.has(f)))) {
     const inst = instancesOf(f);
     for (const x of inst?.seeds ?? []) traces[seedId(f, x.seed)] = { keys: keysOf(f), ts: x.traces.map((t) => t.steps) };
-    for (const [i, x] of (inst?.thetas ?? []).entries()) if ("traces" in x) traces[thetaId(f, i)] = { keys: keysOf(f), ts: x.traces.map((t) => t.steps) };
   }
   const got = JSON.parse(execFileSync("python3", ["-c",
     "import json,sys; sys.path.insert(0, sys.argv[1]); from chart import place_of, SPLIT; d = json.load(sys.stdin); " +
@@ -180,7 +179,7 @@ if (chartFamilies.size) {
 // call: one call per instance took most of a 5-minute compile
 sortAll([...bank.flatMap((q) => universe(q)), ...[...new Set(bank.map((q) => q.family))].flatMap((f) => {
   const inst = instancesOf(f);
-  return inst ? [...inst.seeds, ...inst.thetas.filter((x): x is Extract<typeof x, { traces: unknown }> => "traces" in x)].flatMap((x) => universe(x)) : [];
+  return inst ? inst.seeds.flatMap((x) => universe(x)) : [];
 })]);
 
 // the probability that random input solves the item on its worked script (G14's number, g14GuessRate)
@@ -194,7 +193,7 @@ const items: Record<string, unknown> = {};
 // per family: its stored instances, each compiled once here (a refusal is a finding about the instance's
 // stored trace or the record, as for a bank problem) and stored for the module to pose at load
 type InstRec = { problem: BankProblem; base: string[]; roles: Record<string, Role>; types: Record<string, unknown>; places?: Record<string, [number, string, number]>[]; written?: string[][]; ports: Record<string, Ports>; sorts: Record<string, Sorted> };
-const instances: Record<string, { seeds: InstRec[]; thetas: { theta: Record<string, string | number>; instance?: InstRec }[]; budget_max: number }> = {};
+const instances: Record<string, { seeds: InstRec[]; budget_max: number }> = {};
 const SAMPLE = 3; // instances compiled per family at build (the first seeds)
 const compileInstances = (q: BankProblem, prompt: string): number | undefined => {
   const f = q.family;
@@ -221,8 +220,7 @@ const compileInstances = (q: BankProblem, prompt: string): number | undefined =>
   };
   let sampled = 0;
   const seeds = inst.seeds.map((x) => one(seedId(f, x.seed), x.givens, x.traces)).filter((x): x is InstRec => !!x);
-  const thetas = inst.thetas.map((x, i) => ({ theta: x.theta, ...("traces" in x ? { instance: one(thetaId(f, i), x.givens, x.traces) } : {}) }));
-  instances[f] = { seeds, thetas, budget_max: max };
+  instances[f] = { seeds, budget_max: max };
   return max;
 };
 // a family the record refuses (no feasible joint build, §7.18 rule 11; the resolution of problem 38's
@@ -418,11 +416,11 @@ if (outFile) { console.log(`compile_items ${subject}: ${Object.keys(items).lengt
 // family, and each instance keeps only its problem and layout: storing them per instance made 9,608 grade 4
 // instances 72 MB
 const shareOf = (v: (typeof instances)[string]) => {
-  const all = [...v.seeds, ...v.thetas.flatMap((t) => (t.instance ? [t.instance] : []))];
+  const all = v.seeds;
   const shared = { base: [...new Set(all.flatMap((x) => x.base))].sort(), roles: Object.assign({}, ...all.map((x) => x.roles)), types: Object.assign({}, ...all.map((x) => x.types)),
     ports: Object.assign({}, ...all.map((x) => x.ports)), sorts: Object.assign({}, ...all.map((x) => x.sorts)) };
   const own = (x: InstRec) => ({ id: x.problem.id, ...(x.places ? { places: x.places, written: x.written } : {}) });
-  return { shared, seeds: v.seeds.map(own), thetas: v.thetas.map((t) => ({ theta: t.theta, ...(t.instance ? { instance: own(t.instance) } : {}) })), budget_max: v.budget_max };
+  return { shared, seeds: v.seeds.map(own), budget_max: v.budget_max };
 };
 writeFileSync(join(OUT, "instances.json"), `{\n${Object.entries(instances).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(shareOf(v))}`).join(",\n")}\n}\n`);
 writeFileSync(join(OUT, "index.ts"), indexSource(subject));

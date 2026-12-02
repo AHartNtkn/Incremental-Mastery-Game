@@ -1,15 +1,12 @@
 {
  "family": "rect_perimeter_units",
- "grid": [
-  {}
- ],
- "instances": 34,
+ "instances": 33,
  "failures": 0,
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.944444,
   "add.decide_carry|word-field": 0.944444,
-  "add.digit_on|number-board": 0.999964,
+  "add.digit_on|number-board": 0.999953,
   "add.digit_on|number-field": 0.999999,
   "add.fact|number-board": 0.999872,
   "add.fact|number-field": 0.999999,
@@ -36,13 +33,13 @@
   "unit.perimeter|word-field": 0.5
  },
  "largest_result": {
-  "add.digit_on": 34,
+  "add.digit_on": 36,
   "add.fact": 19,
   "copy": 3,
   "pv.all_zero": 0,
   "pv.bring_down": 8,
-  "pv.combine": 46,
-  "pv.compose": 84,
+  "pv.combine": 54,
+  "pv.compose": 90,
   "pv.ones": 8,
   "pv.tens": 3
  },
@@ -50,14 +47,14 @@
   "add.digit_on": [
    [
     20,
+    22
+   ],
+   [
+    24,
     24
    ],
    [
     26,
-    26
-   ],
-   [
-    28,
     28
    ],
    [
@@ -65,12 +62,8 @@
     30
    ],
    [
-    32,
-    32
-   ],
-   [
-    34,
-    34
+    36,
+    36
    ]
   ],
   "add.fact": [
@@ -93,7 +86,7 @@
   ],
   "pv.bring_down": [
    [
-    1,
+    2,
     2
    ],
    [
@@ -115,17 +108,29 @@
     26
    ],
    [
+    29,
+    29
+   ],
+   [
     46,
     46
+   ],
+   [
+    54,
+    54
    ]
   ],
   "pv.compose": [
    [
     20,
-    30
+    24
    ],
    [
-    32,
+    26,
+    32
+   ],
+   [
+    34,
     36
    ],
    [
@@ -134,14 +139,14 @@
    ],
    [
     40,
+    40
+   ],
+   [
+    42,
     42
    ],
    [
-    44,
-    44
-   ],
-   [
-    46,
+    45,
     46
    ],
    [
@@ -153,6 +158,10 @@
     50
    ],
    [
+    52,
+    52
+   ],
+   [
     54,
     54
    ],
@@ -161,16 +170,16 @@
     58
    ],
    [
-    60,
-    60
+    62,
+    62
    ],
    [
     64,
     64
    ],
    [
-    66,
-    66
+    68,
+    68
    ],
    [
     70,
@@ -181,21 +190,17 @@
     72
    ],
    [
-    80,
-    80
-   ],
-   [
-    82,
-    82
-   ],
-   [
-    84,
-    84
+    90,
+    90
    ]
   ],
   "pv.ones": [
    [
     0,
+    6
+   ],
+   [
+    8,
     8
    ]
   ],
@@ -216,61 +221,63 @@
    6,
    7,
    8,
+   11,
    12,
    16,
-   21,
-   23,
+   22,
+   24,
+   25,
    32
   ]
  },
  "check_inputs": {},
  "ineligible": {
   "pv.all_zero|number-board": {
-   "reason": "rule 7(a): step s5's binding [('p', ('pv.split', (('p', ('rel.perimeter', (('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 0),), '[20, 15, 20, 15]'), None)), '[20, 15, 20, 15]'), 0),), '[0, 2]'), 0), ('p', ('pv.split', (('p', ('rel.perimeter', (('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 0),), '[20, 15, 20, 15]'), None)), '[20, 15, 20, 15]'), 0),), '[0, 2]'), 0)] is not a legal ordered group under (H), so the pick does not decode to its inputs",
+   "reason": "rule 7(a): step s6's binding [('p', ('pv.split', (('p', ('rel.perimeter', (('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 0),), '[3, 20, 3, 20]'), None)), '[3, 20, 3, 20]'), 1),), '[0, 2]'), 0), ('p', ('pv.split', (('p', ('rel.perimeter', (('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 0),), '[3, 20, 3, 20]'), None)), '[3, 20, 3, 20]'), 1),), '[0, 2]'), 0)] is not a legal ordered group under (H), so the pick does not decode to its inputs",
    "givens": {
-    "l": 20,
-    "w": 15,
-    "unit": "feet",
+    "l": 3,
+    "w": 20,
+    "unit": "meters",
     "story": [
      {
-      "text": "A rectangle is 20 feet long and 15 feet wide. What is its perimeter, and in what unit?",
+      "text": "A rectangle is 3 meters long and 20 meters wide. What is its perimeter, and in what unit?",
       "asks": [
        {
         "situation": "perimeter",
         "q": [
+         3,
          20,
-         15,
-         20,
-         15
+         3,
+         20
         ]
        }
       ],
-      "unit": "feet"
+      "unit": "meters"
      }
     ]
    }
   },
   "pv.all_zero|number-field": {
-   "reason": "rule 7(a): step s5's binding [('p', ('pv.split', (('p', ('rel.perimeter', (('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 0),), '[20, 15, 20, 15]'), None)), '[20, 15, 20, 15]'), 0),), '[0, 2]'), 0), ('p', ('pv.split', (('p', ('rel.perimeter', (('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 0),), '[20, 15, 20, 15]'), None)), '[20, 15, 20, 15]'), 0),), '[0, 2]'), 0)] is not a legal ordered group under (H), so the pick does not decode to its inputs",
+   "reason": "rule 7(a): step s6's binding [('p', ('pv.split', (('p', ('rel.perimeter', (('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 0),), '[3, 20, 3, 20]'), None)), '[3, 20, 3, 20]'), 1),), '[0, 2]'), 0), ('p', ('pv.split', (('p', ('rel.perimeter', (('g', 'story', 0), ('p', ('geo.rect_sides', (('g', 'story', 0),), '[3, 20, 3, 20]'), None)), '[3, 20, 3, 20]'), 1),), '[0, 2]'), 0)] is not a legal ordered group under (H), so the pick does not decode to its inputs",
    "givens": {
-    "l": 20,
-    "w": 15,
-    "unit": "feet",
+    "l": 3,
+    "w": 20,
+    "unit": "meters",
     "story": [
      {
-      "text": "A rectangle is 20 feet long and 15 feet wide. What is its perimeter, and in what unit?",
+      "text": "A rectangle is 3 meters long and 20 meters wide. What is its perimeter, and in what unit?",
       "asks": [
        {
         "situation": "perimeter",
         "q": [
+         3,
          20,
-         15,
-         20,
-         15
+         3,
+         20
         ]
        }
       ],
-      "unit": "feet"
+      "unit": "meters"
      }
     ]
    }
@@ -346,7 +353,7 @@
   ]
  },
  "chart": {
-  "keys": "instance",
+  "keys": "trace",
   "given_rows": 4,
   "columns": 2,
   "rows": {
@@ -355,182 +362,89 @@
    "0|add.fact|0": "working",
    "0|add.fact|1": "working",
    "0|add.fact|2": "working",
-   "0|add.fact|3": "working",
-   "0|add.fact|4": "working",
-   "0|add.fact|5": "working",
    "0|pv.all_zero|0": "answer",
    "0|pv.all_zero|1": "answer",
-   "0|pv.all_zero|2": "answer",
-   "0|pv.all_zero|3": "answer",
-   "0|pv.all_zero|4": "answer",
-   "0|pv.all_zero|5": "answer",
    "0|pv.bring_down|0": "answer",
-   "0|pv.bring_down|1": "answer",
    "0|pv.ones|0": "answer",
    "0|pv.ones|1": "answer",
    "0|pv.ones|2": "answer",
-   "0|pv.ones|3": "answer",
-   "0|pv.ones|4": "answer",
-   "0|pv.ones|5": "answer",
    "1|add.fact|0": "working",
    "1|add.fact|1": "working",
    "1|add.fact|2": "working",
-   "1|add.fact|3": "working",
+   "1|add.fact|3": "answer",
    "1|add.fact|4": "working",
-   "1|add.fact|5": "working",
-   "1|add.fact|6": "working",
-   "1|add.fact|7": "working",
-   "1|add.fact|8": "working",
-   "1|add.fact|9": "answer",
-   "1|add.fact|10": "answer",
-   "1|add.fact|11": "working",
-   "1|add.fact|12": "answer",
+   "1|add.fact|5": "answer",
    "1|copy|0": "answer",
    "1|pv.tens|0": "carry",
    "1|pv.tens|1": "carry",
-   "1|pv.tens|2": "carry",
-   "1|pv.tens|3": "carry",
-   "1|pv.tens|4": "carry",
-   "1|pv.tens|5": "carry"
+   "1|pv.tens|2": "carry"
   },
   "reads": {
    "0|add.digit_on|0": [
     0,
-    15
+    8
    ],
    "0|add.digit_on|1": [
     0,
-    7
+    2
    ],
    "0|add.fact|0": [
-    9,
-    52
+    19,
+    75
    ],
    "0|add.fact|1": [
-    6,
-    30
+    11,
+    42
    ],
    "0|add.fact|2": [
-    8,
-    24
-   ],
-   "0|add.fact|3": [
-    8,
-    21
-   ],
-   "0|add.fact|4": [
-    7,
-    16
-   ],
-   "0|add.fact|5": [
-    3,
-    9
+    2,
+    13
    ],
    "0|pv.all_zero|0": [
     9,
     9
    ],
    "0|pv.all_zero|1": [
-    2,
-    2
-   ],
-   "0|pv.all_zero|2": [
-    1,
-    1
-   ],
-   "0|pv.all_zero|3": [
-    1,
-    1
-   ],
-   "0|pv.all_zero|4": [
-    1,
-    1
-   ],
-   "0|pv.all_zero|5": [
     1,
     1
    ],
    "0|pv.bring_down|0": [
-    8,
-    8
-   ],
-   "0|pv.bring_down|1": [
-    1,
-    1
-   ],
-   "0|pv.ones|0": [
-    28,
-    28
-   ],
-   "0|pv.ones|1": [
-    24,
-    24
-   ],
-   "0|pv.ones|2": [
-    21,
-    21
-   ],
-   "0|pv.ones|3": [
     11,
     11
    ],
-   "0|pv.ones|4": [
+   "0|pv.ones|0": [
+    65,
+    65
+   ],
+   "0|pv.ones|1": [
     4,
     4
    ],
-   "0|pv.ones|5": [
+   "0|pv.ones|2": [
     1,
     1
    ],
    "1|add.fact|0": [
-    12,
-    44
+    34,
+    82
    ],
    "1|add.fact|1": [
-    22,
-    33
+    55,
+    67
    ],
    "1|add.fact|2": [
-    10,
-    28
+    15,
+    24
    ],
    "1|add.fact|3": [
-    25,
-    26
+    13,
+    13
    ],
    "1|add.fact|4": [
-    14,
-    26
+    1,
+    2
    ],
    "1|add.fact|5": [
-    20,
-    26
-   ],
-   "1|add.fact|6": [
-    18,
-    20
-   ],
-   "1|add.fact|7": [
-    5,
-    12
-   ],
-   "1|add.fact|8": [
-    8,
-    12
-   ],
-   "1|add.fact|9": [
-    9,
-    9
-   ],
-   "1|add.fact|10": [
-    6,
-    6
-   ],
-   "1|add.fact|11": [
-    0,
-    1
-   ],
-   "1|add.fact|12": [
     1,
     1
    ],
@@ -540,25 +454,13 @@
    ],
    "1|pv.tens|0": [
     0,
-    28
+    65
    ],
    "1|pv.tens|1": [
     0,
-    24
-   ],
-   "1|pv.tens|2": [
-    0,
-    21
-   ],
-   "1|pv.tens|3": [
-    0,
-    11
-   ],
-   "1|pv.tens|4": [
-    0,
     4
    ],
-   "1|pv.tens|5": [
+   "1|pv.tens|2": [
     0,
     1
    ]
@@ -568,7 +470,7 @@
    "0|working": 3,
    "1|answer": 2,
    "1|carry": 3,
-   "1|working": 5
+   "1|working": 4
   }
  },
  "bank": {
@@ -677,56 +579,29 @@
     }
    }
   ],
-  "thetas": [
-   {
-    "theta": {},
-    "givens": {
-     "l": 6,
-     "w": 18,
-     "unit": "feet",
-     "story": [
-      {
-       "text": "A rectangle is 6 feet long and 18 feet wide. What is its perimeter, and in what unit?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          6,
-          18,
-          6,
-          18
-         ]
-        }
-       ],
-       "unit": "feet"
-      }
-     ]
-    }
-   }
-  ],
   "seeds": [
    {
     "seed": 1,
     "theta": {},
     "givens": {
-     "l": 23,
-     "w": 4,
-     "unit": "feet",
+     "l": 3,
+     "w": 20,
+     "unit": "meters",
      "story": [
       {
-       "text": "A rectangle is 23 feet long and 4 feet wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 3 meters long and 20 meters wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          23,
-          4,
-          23,
-          4
+          3,
+          20,
+          3,
+          20
          ]
         }
        ],
-       "unit": "feet"
+       "unit": "meters"
       }
      ]
     }
@@ -735,24 +610,24 @@
     "seed": 2,
     "theta": {},
     "givens": {
-     "l": 5,
-     "w": 14,
-     "unit": "inches",
+     "l": 11,
+     "w": 2,
+     "unit": "centimeters",
      "story": [
       {
-       "text": "A rectangle is 5 inches long and 14 inches wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 11 centimeters long and 2 centimeters wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          5,
-          14,
-          5,
-          14
+          11,
+          2,
+          11,
+          2
          ]
         }
        ],
-       "unit": "inches"
+       "unit": "centimeters"
       }
      ]
     }
@@ -761,24 +636,24 @@
     "seed": 3,
     "theta": {},
     "givens": {
-     "l": 20,
-     "w": 15,
-     "unit": "feet",
+     "l": 25,
+     "w": 20,
+     "unit": "meters",
      "story": [
       {
-       "text": "A rectangle is 20 feet long and 15 feet wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 25 meters long and 20 meters wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
+          25,
           20,
-          15,
-          20,
-          15
+          25,
+          20
          ]
         }
        ],
-       "unit": "feet"
+       "unit": "meters"
       }
      ]
     }
@@ -787,20 +662,20 @@
     "seed": 4,
     "theta": {},
     "givens": {
-     "l": 10,
-     "w": 3,
+     "l": 9,
+     "w": 20,
      "unit": "centimeters",
      "story": [
       {
-       "text": "A rectangle is 10 centimeters long and 3 centimeters wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 9 centimeters long and 20 centimeters wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          10,
-          3,
-          10,
-          3
+          9,
+          20,
+          9,
+          20
          ]
         }
        ],
@@ -813,20 +688,20 @@
     "seed": 5,
     "theta": {},
     "givens": {
-     "l": 9,
-     "w": 18,
+     "l": 3,
+     "w": 7,
      "unit": "centimeters",
      "story": [
       {
-       "text": "A rectangle is 9 centimeters long and 18 centimeters wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 3 centimeters long and 7 centimeters wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          9,
-          18,
-          9,
-          18
+          3,
+          7,
+          3,
+          7
          ]
         }
        ],
@@ -839,46 +714,20 @@
     "seed": 6,
     "theta": {},
     "givens": {
-     "l": 3,
-     "w": 20,
-     "unit": "inches",
-     "story": [
-      {
-       "text": "A rectangle is 3 inches long and 20 inches wide. What is its perimeter, and in what unit?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          3,
-          20,
-          3,
-          20
-         ]
-        }
-       ],
-       "unit": "inches"
-      }
-     ]
-    }
-   },
-   {
-    "seed": 7,
-    "theta": {},
-    "givens": {
-     "l": 4,
-     "w": 18,
+     "l": 25,
+     "w": 2,
      "unit": "feet",
      "story": [
       {
-       "text": "A rectangle is 4 feet long and 18 feet wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 25 feet long and 2 feet wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          4,
-          18,
-          4,
-          18
+          25,
+          2,
+          25,
+          2
          ]
         }
        ],
@@ -888,27 +737,53 @@
     }
    },
    {
-    "seed": 8,
+    "seed": 7,
     "theta": {},
     "givens": {
-     "l": 7,
-     "w": 4,
-     "unit": "inches",
+     "l": 25,
+     "w": 9,
+     "unit": "centimeters",
      "story": [
       {
-       "text": "A rectangle is 7 inches long and 4 inches wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 25 centimeters long and 9 centimeters wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          7,
-          4,
-          7,
-          4
+          25,
+          9,
+          25,
+          9
          ]
         }
        ],
-       "unit": "inches"
+       "unit": "centimeters"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 8,
+    "theta": {},
+    "givens": {
+     "l": 9,
+     "w": 9,
+     "unit": "meters",
+     "story": [
+      {
+       "text": "A rectangle is 9 meters long and 9 meters wide. What is its perimeter, and in what unit?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          9,
+          9,
+          9,
+          9
+         ]
+        }
+       ],
+       "unit": "meters"
       }
      ]
     }
@@ -917,20 +792,20 @@
     "seed": 9,
     "theta": {},
     "givens": {
-     "l": 22,
-     "w": 19,
+     "l": 3,
+     "w": 2,
      "unit": "feet",
      "story": [
       {
-       "text": "A rectangle is 22 feet long and 19 feet wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 3 feet long and 2 feet wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          22,
-          19,
-          22,
-          19
+          3,
+          2,
+          3,
+          2
          ]
         }
        ],
@@ -943,20 +818,20 @@
     "seed": 10,
     "theta": {},
     "givens": {
-     "l": 21,
-     "w": 6,
+     "l": 5,
+     "w": 16,
      "unit": "feet",
      "story": [
       {
-       "text": "A rectangle is 21 feet long and 6 feet wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 5 feet long and 16 feet wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          21,
-          6,
-          21,
-          6
+          5,
+          16,
+          5,
+          16
          ]
         }
        ],
@@ -969,20 +844,20 @@
     "seed": 11,
     "theta": {},
     "givens": {
-     "l": 8,
-     "w": 17,
+     "l": 16,
+     "w": 3,
      "unit": "meters",
      "story": [
       {
-       "text": "A rectangle is 8 meters long and 17 meters wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 16 meters long and 3 meters wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          8,
-          17,
-          8,
-          17
+          16,
+          3,
+          16,
+          3
          ]
         }
        ],
@@ -995,72 +870,20 @@
     "seed": 12,
     "theta": {},
     "givens": {
-     "l": 24,
-     "w": 18,
-     "unit": "feet",
-     "story": [
-      {
-       "text": "A rectangle is 24 feet long and 18 feet wide. What is its perimeter, and in what unit?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          24,
-          18,
-          24,
-          18
-         ]
-        }
-       ],
-       "unit": "feet"
-      }
-     ]
-    }
-   },
-   {
-    "seed": 13,
-    "theta": {},
-    "givens": {
-     "l": 23,
-     "w": 7,
-     "unit": "centimeters",
-     "story": [
-      {
-       "text": "A rectangle is 23 centimeters long and 7 centimeters wide. What is its perimeter, and in what unit?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          23,
-          7,
-          23,
-          7
-         ]
-        }
-       ],
-       "unit": "centimeters"
-      }
-     ]
-    }
-   },
-   {
-    "seed": 14,
-    "theta": {},
-    "givens": {
-     "l": 13,
-     "w": 19,
+     "l": 7,
+     "w": 13,
      "unit": "inches",
      "story": [
       {
-       "text": "A rectangle is 13 inches long and 19 inches wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 7 inches long and 13 inches wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
+          7,
           13,
-          19,
-          13,
-          19
+          7,
+          13
          ]
         }
        ],
@@ -1070,23 +893,75 @@
     }
    },
    {
-    "seed": 15,
+    "seed": 13,
     "theta": {},
     "givens": {
-     "l": 19,
-     "w": 8,
-     "unit": "centimeters",
+     "l": 17,
+     "w": 18,
+     "unit": "inches",
      "story": [
       {
-       "text": "A rectangle is 19 centimeters long and 8 centimeters wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 17 inches long and 18 inches wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          19,
-          8,
-          19,
-          8
+          17,
+          18,
+          17,
+          18
+         ]
+        }
+       ],
+       "unit": "inches"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "l": 5,
+     "w": 2,
+     "unit": "meters",
+     "story": [
+      {
+       "text": "A rectangle is 5 meters long and 2 meters wide. What is its perimeter, and in what unit?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          5,
+          2,
+          5,
+          2
+         ]
+        }
+       ],
+       "unit": "meters"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "l": 9,
+     "w": 6,
+     "unit": "centimeters",
+     "story": [
+      {
+       "text": "A rectangle is 9 centimeters long and 6 centimeters wide. What is its perimeter, and in what unit?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          9,
+          6,
+          9,
+          6
          ]
         }
        ],
@@ -1099,24 +974,24 @@
     "seed": 16,
     "theta": {},
     "givens": {
-     "l": 17,
-     "w": 19,
-     "unit": "inches",
+     "l": 4,
+     "w": 6,
+     "unit": "meters",
      "story": [
       {
-       "text": "A rectangle is 17 inches long and 19 inches wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 4 meters long and 6 meters wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          17,
-          19,
-          17,
-          19
+          4,
+          6,
+          4,
+          6
          ]
         }
        ],
-       "unit": "inches"
+       "unit": "meters"
       }
      ]
     }
@@ -1125,24 +1000,24 @@
     "seed": 17,
     "theta": {},
     "givens": {
-     "l": 10,
-     "w": 20,
-     "unit": "inches",
+     "l": 25,
+     "w": 6,
+     "unit": "meters",
      "story": [
       {
-       "text": "A rectangle is 10 inches long and 20 inches wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 25 meters long and 6 meters wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          10,
-          20,
-          10,
-          20
+          25,
+          6,
+          25,
+          6
          ]
         }
        ],
-       "unit": "inches"
+       "unit": "meters"
       }
      ]
     }
@@ -1151,20 +1026,20 @@
     "seed": 18,
     "theta": {},
     "givens": {
-     "l": 14,
-     "w": 15,
+     "l": 24,
+     "w": 3,
      "unit": "centimeters",
      "story": [
       {
-       "text": "A rectangle is 14 centimeters long and 15 centimeters wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 24 centimeters long and 3 centimeters wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          14,
-          15,
-          14,
-          15
+          24,
+          3,
+          24,
+          3
          ]
         }
        ],
@@ -1177,20 +1052,20 @@
     "seed": 19,
     "theta": {},
     "givens": {
-     "l": 17,
-     "w": 16,
+     "l": 3,
+     "w": 10,
      "unit": "inches",
      "story": [
       {
-       "text": "A rectangle is 17 inches long and 16 inches wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 3 inches long and 10 inches wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          17,
-          16,
-          17,
-          16
+          3,
+          10,
+          3,
+          10
          ]
         }
        ],
@@ -1204,23 +1079,23 @@
     "theta": {},
     "givens": {
      "l": 4,
-     "w": 9,
-     "unit": "feet",
+     "w": 3,
+     "unit": "centimeters",
      "story": [
       {
-       "text": "A rectangle is 4 feet long and 9 feet wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 4 centimeters long and 3 centimeters wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
           4,
-          9,
+          3,
           4,
-          9
+          3
          ]
         }
        ],
-       "unit": "feet"
+       "unit": "centimeters"
       }
      ]
     }
@@ -1229,20 +1104,20 @@
     "seed": 21,
     "theta": {},
     "givens": {
-     "l": 16,
-     "w": 3,
+     "l": 6,
+     "w": 11,
      "unit": "centimeters",
      "story": [
       {
-       "text": "A rectangle is 16 centimeters long and 3 centimeters wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 6 centimeters long and 11 centimeters wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          16,
-          3,
-          16,
-          3
+          6,
+          11,
+          6,
+          11
          ]
         }
        ],
@@ -1255,24 +1130,24 @@
     "seed": 22,
     "theta": {},
     "givens": {
-     "l": 16,
-     "w": 7,
-     "unit": "centimeters",
+     "l": 14,
+     "w": 2,
+     "unit": "inches",
      "story": [
       {
-       "text": "A rectangle is 16 centimeters long and 7 centimeters wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 14 inches long and 2 inches wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          16,
-          7,
-          16,
-          7
+          14,
+          2,
+          14,
+          2
          ]
         }
        ],
-       "unit": "centimeters"
+       "unit": "inches"
       }
      ]
     }
@@ -1281,72 +1156,20 @@
     "seed": 23,
     "theta": {},
     "givens": {
-     "l": 6,
-     "w": 10,
-     "unit": "inches",
-     "story": [
-      {
-       "text": "A rectangle is 6 inches long and 10 inches wide. What is its perimeter, and in what unit?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          6,
-          10,
-          6,
-          10
-         ]
-        }
-       ],
-       "unit": "inches"
-      }
-     ]
-    }
-   },
-   {
-    "seed": 24,
-    "theta": {},
-    "givens": {
-     "l": 3,
-     "w": 18,
-     "unit": "inches",
-     "story": [
-      {
-       "text": "A rectangle is 3 inches long and 18 inches wide. What is its perimeter, and in what unit?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          3,
-          18,
-          3,
-          18
-         ]
-        }
-       ],
-       "unit": "inches"
-      }
-     ]
-    }
-   },
-   {
-    "seed": 25,
-    "theta": {},
-    "givens": {
-     "l": 23,
-     "w": 2,
+     "l": 20,
+     "w": 6,
      "unit": "feet",
      "story": [
       {
-       "text": "A rectangle is 23 feet long and 2 feet wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 20 feet long and 6 feet wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          23,
-          2,
-          23,
-          2
+          20,
+          6,
+          20,
+          6
          ]
         }
        ],
@@ -1356,22 +1179,126 @@
     }
    },
    {
-    "seed": 26,
+    "seed": 24,
     "theta": {},
     "givens": {
-     "l": 10,
-     "w": 11,
-     "unit": "inches",
+     "l": 13,
+     "w": 3,
+     "unit": "feet",
      "story": [
       {
-       "text": "A rectangle is 10 inches long and 11 inches wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 13 feet long and 3 feet wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          10,
+          13,
+          3,
+          13,
+          3
+         ]
+        }
+       ],
+       "unit": "feet"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "l": 11,
+     "w": 8,
+     "unit": "inches",
+     "story": [
+      {
+       "text": "A rectangle is 11 inches long and 8 inches wide. What is its perimeter, and in what unit?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
           11,
-          10,
+          8,
+          11,
+          8
+         ]
+        }
+       ],
+       "unit": "inches"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "l": 12,
+     "w": 17,
+     "unit": "meters",
+     "story": [
+      {
+       "text": "A rectangle is 12 meters long and 17 meters wide. What is its perimeter, and in what unit?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          12,
+          17,
+          12,
+          17
+         ]
+        }
+       ],
+       "unit": "meters"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "l": 17,
+     "w": 15,
+     "unit": "centimeters",
+     "story": [
+      {
+       "text": "A rectangle is 17 centimeters long and 15 centimeters wide. What is its perimeter, and in what unit?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          17,
+          15,
+          17,
+          15
+         ]
+        }
+       ],
+       "unit": "centimeters"
+      }
+     ]
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "l": 25,
+     "w": 11,
+     "unit": "inches",
+     "story": [
+      {
+       "text": "A rectangle is 25 inches long and 11 inches wide. What is its perimeter, and in what unit?",
+       "asks": [
+        {
+         "situation": "perimeter",
+         "q": [
+          25,
+          11,
+          25,
           11
          ]
         }
@@ -1382,49 +1309,23 @@
     }
    },
    {
-    "seed": 27,
+    "seed": 29,
     "theta": {},
     "givens": {
      "l": 3,
-     "w": 9,
-     "unit": "feet",
-     "story": [
-      {
-       "text": "A rectangle is 3 feet long and 9 feet wide. What is its perimeter, and in what unit?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          3,
-          9,
-          3,
-          9
-         ]
-        }
-       ],
-       "unit": "feet"
-      }
-     ]
-    }
-   },
-   {
-    "seed": 28,
-    "theta": {},
-    "givens": {
-     "l": 6,
-     "w": 4,
+     "w": 17,
      "unit": "centimeters",
      "story": [
       {
-       "text": "A rectangle is 6 centimeters long and 4 centimeters wide. What is its perimeter, and in what unit?",
+       "text": "A rectangle is 3 centimeters long and 17 centimeters wide. What is its perimeter, and in what unit?",
        "asks": [
         {
          "situation": "perimeter",
          "q": [
-          6,
-          4,
-          6,
-          4
+          3,
+          17,
+          3,
+          17
          ]
         }
        ],
@@ -1432,33 +1333,8 @@
       }
      ]
     }
-   },
-   {
-    "seed": 29,
-    "theta": {},
-    "givens": {
-     "l": 22,
-     "w": 18,
-     "unit": "inches",
-     "story": [
-      {
-       "text": "A rectangle is 22 inches long and 18 inches wide. What is its perimeter, and in what unit?",
-       "asks": [
-        {
-         "situation": "perimeter",
-         "q": [
-          22,
-          18,
-          22,
-          18
-         ]
-        }
-       ],
-       "unit": "inches"
-      }
-     ]
-    }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

@@ -1,9 +1,6 @@
 {
  "family": "order_lengths",
- "grid": [
-  {}
- ],
- "instances": 31,
+ "instances": 30,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -70,6 +67,10 @@
    ],
    [
     6,
+    7
+   ],
+   [
+    9,
     10
    ]
   ],
@@ -97,10 +98,6 @@
     12
    ],
    [
-    14,
-    14
-   ],
-   [
     16,
     16
    ],
@@ -112,6 +109,10 @@
   "mul.one": [
    [
     1,
+    6
+   ],
+   [
+    8,
     9
    ]
   ],
@@ -167,10 +168,6 @@
    [
     72,
     72
-   ],
-   [
-    84,
-    84
    ],
    [
     96,
@@ -233,10 +230,6 @@
     60
    ],
    [
-    70,
-    70
-   ],
-   [
     80,
     80
    ],
@@ -275,6 +268,7 @@
    2,
    3,
    4,
+   5,
    6,
    7,
    8,
@@ -282,55 +276,46 @@
    10,
    11,
    12,
-   14,
+   13,
    16,
-   17,
    18,
-   19,
    20,
+   22,
    24,
+   25,
    29,
    30,
    32,
-   33,
-   34,
-   35,
    36,
    40,
-   41,
-   43,
+   47,
    48,
-   49,
-   56,
+   50,
+   54,
    58,
-   59,
    60,
-   66,
-   67,
-   70,
+   62,
    72,
-   74,
-   77,
+   73,
+   75,
+   76,
+   79,
    80,
-   84,
-   86,
-   88,
    90,
-   91,
-   92,
-   95,
    96,
    100,
+   105,
    108,
+   110,
+   111,
    115,
    120,
-   121,
-   130,
-   131,
-   132,
-   137,
-   144,
-   147
+   136,
+   138,
+   141,
+   145,
+   147,
+   149
   ],
   "ord.place|gap-drop": [
    0,
@@ -431,7 +416,7 @@
  },
  "chart": {
   "keys": "trace",
-  "given_rows": 15,
+  "given_rows": 13,
   "columns": 3,
   "rows": {
    "0|mul.fact|0": "working",
@@ -440,22 +425,15 @@
    "0|pv.bring_down|0": "answer",
    "0|pv.bring_down|1": "answer",
    "0|pv.bring_down|2": "answer",
-   "0|pv.bring_down|3": "answer",
    "1|add.fact|0": "working",
-   "1|add.fact|1": "working",
+   "1|add.fact|1": "answer",
    "1|add.fact|2": "answer",
-   "1|add.fact|3": "answer",
    "1|mul.one|0": "working",
-   "1|mul.one|1": "working",
    "1|pv.ones|0": "answer",
    "1|pv.term_hundreds|0": "working",
-   "1|pv.term_hundreds|1": "working",
    "1|pv.term_tens|0": "working",
    "1|pv.term_tens|1": "working",
-   "1|pv.term_tens|2": "working",
-   "1|pv.term_tens|3": "working",
    "1|pv.unit_product|0": "working",
-   "1|pv.unit_product|1": "working",
    "2|copy|0": "answer",
    "2|copy|1": "answer",
    "2|pv.tens|0": "carry"
@@ -463,110 +441,82 @@
   "reads": {
    "0|mul.fact|0": [
     0,
-    16
+    10
    ],
    "0|mul.one|0": [
     0,
     5
    ],
    "0|pv.all_zero|0": [
-    1,
-    1
+    5,
+    5
    ],
    "0|pv.bring_down|0": [
-    28,
-    28
+    26,
+    26
    ],
    "0|pv.bring_down|1": [
-    16,
-    16
+    14,
+    14
    ],
    "0|pv.bring_down|2": [
-    3,
-    3
-   ],
-   "0|pv.bring_down|3": [
     1,
     1
    ],
    "1|add.fact|0": [
-    22,
-    29
+    12,
+    26
    ],
    "1|add.fact|1": [
     14,
-    16
+    14
    ],
    "1|add.fact|2": [
-    3,
-    3
-   ],
-   "1|add.fact|3": [
-    1,
-    1
+    6,
+    6
    ],
    "1|mul.one|0": [
     0,
-    18
-   ],
-   "1|mul.one|1": [
-    0,
-    3
+    15
    ],
    "1|pv.ones|0": [
-    9,
-    9
+    14,
+    14
    ],
    "1|pv.term_hundreds|0": [
     0,
-    18
-   ],
-   "1|pv.term_hundreds|1": [
-    0,
-    3
+    15
    ],
    "1|pv.term_tens|0": [
     0,
-    18
+    15
    ],
    "1|pv.term_tens|1": [
     0,
-    18
-   ],
-   "1|pv.term_tens|2": [
-    0,
-    3
-   ],
-   "1|pv.term_tens|3": [
-    0,
-    3
+    15
    ],
    "1|pv.unit_product|0": [
     0,
-    18
-   ],
-   "1|pv.unit_product|1": [
-    0,
-    3
+    15
    ],
    "2|copy|0": [
-    23,
-    23
+    24,
+    24
    ],
    "2|copy|1": [
-    7,
-    7
+    5,
+    5
    ],
    "2|pv.tens|0": [
     0,
-    9
+    14
    ]
   },
   "cells": {
-   "0|answer": 4,
-   "0|working": 2,
+   "0|answer": 3,
+   "0|working": 1,
    "1|answer": 3,
-   "1|working": 12,
+   "1|working": 6,
    "2|answer": 2,
    "2|carry": 1
   }
@@ -596,43 +546,22 @@
     }
    }
   ],
-  "thetas": [
-   {
-    "theta": {},
-    "givens": {
-     "qs": [
-      2,
-      11,
-      67,
-      4
-     ],
-     "units": [
-      "yd",
-      "ft",
-      "in",
-      "yd"
-     ],
-     "small": "in",
-     "mid": "ft"
-    }
-   }
-  ],
   "seeds": [
    {
     "seed": 1,
     "theta": {},
     "givens": {
      "qs": [
-      34,
-      88,
-      19,
-      12
+      3,
+      138,
+      145,
+      2
      ],
      "units": [
+      "yd",
       "in",
       "in",
-      "in",
-      "ft"
+      "yd"
      ],
      "small": "in",
      "mid": "ft"
@@ -643,15 +572,15 @@
     "theta": {},
     "givens": {
      "qs": [
-      2,
-      4,
-      123,
-      3
+      9,
+      13,
+      1,
+      8
      ],
      "units": [
       "ft",
-      "ft",
       "in",
+      "yd",
       "ft"
      ],
      "small": "in",
@@ -663,16 +592,16 @@
     "theta": {},
     "givens": {
      "qs": [
-      1,
-      29,
-      4,
-      8
+      2,
+      11,
+      73,
+      136
      ],
      "units": [
-      "yd",
+      "ft",
+      "ft",
       "in",
-      "yd",
-      "ft"
+      "in"
      ],
      "small": "in",
      "mid": "ft"
@@ -683,16 +612,16 @@
     "theta": {},
     "givens": {
      "qs": [
-      41,
+      135,
       4,
-      74,
-      6
+      97,
+      1
      ],
      "units": [
       "in",
-      "yd",
+      "ft",
       "in",
-      "ft"
+      "yd"
      ],
      "small": "in",
      "mid": "ft"
@@ -703,16 +632,16 @@
     "theta": {},
     "givens": {
      "qs": [
-      12,
+      1,
+      149,
       3,
-      8,
-      2
+      80
      ],
      "units": [
-      "ft",
       "yd",
-      "ft",
-      "yd"
+      "in",
+      "yd",
+      "in"
      ],
      "small": "in",
      "mid": "ft"
@@ -723,15 +652,15 @@
     "theta": {},
     "givens": {
      "qs": [
-      43,
-      32,
-      91,
+      115,
+      105,
+      3,
       4
      ],
      "units": [
       "in",
       "in",
-      "in",
+      "ft",
       "yd"
      ],
      "small": "in",
@@ -743,16 +672,16 @@
     "theta": {},
     "givens": {
      "qs": [
-      4,
-      2,
-      121,
-      49
+      1,
+      3,
+      12,
+      2
      ],
      "units": [
       "yd",
+      "yd",
       "ft",
-      "in",
-      "in"
+      "yd"
      ],
      "small": "in",
      "mid": "ft"
@@ -763,16 +692,16 @@
     "theta": {},
     "givens": {
      "qs": [
-      45,
+      2,
       1,
-      50,
-      2
+      150,
+      8
      ],
      "units": [
-      "in",
+      "ft",
       "yd",
       "in",
-      "yd"
+      "ft"
      ],
      "small": "in",
      "mid": "ft"
@@ -783,16 +712,16 @@
     "theta": {},
     "givens": {
      "qs": [
-      3,
-      8,
-      1,
-      4
+      76,
+      62,
+      136,
+      11
      ],
      "units": [
-      "yd",
-      "ft",
-      "yd",
-      "yd"
+      "in",
+      "in",
+      "in",
+      "ft"
      ],
      "small": "in",
      "mid": "ft"
@@ -803,16 +732,16 @@
     "theta": {},
     "givens": {
      "qs": [
-      4,
-      2,
-      9,
+      79,
+      1,
+      3,
       4
      ],
      "units": [
-      "ft",
-      "ft",
-      "ft",
-      "yd"
+      "in",
+      "yd",
+      "yd",
+      "ft"
      ],
      "small": "in",
      "mid": "ft"
@@ -823,14 +752,14 @@
     "theta": {},
     "givens": {
      "qs": [
-      12,
-      66,
+      4,
       1,
-      32
+      2,
+      110
      ],
      "units": [
-      "ft",
-      "in",
+      "yd",
+      "yd",
       "yd",
       "in"
      ],
@@ -843,15 +772,15 @@
     "theta": {},
     "givens": {
      "qs": [
-      118,
-      101,
-      4,
-      139
+      131,
+      53,
+      1,
+      123
      ],
      "units": [
       "in",
       "in",
-      "ft",
+      "yd",
       "in"
      ],
      "small": "in",
@@ -863,16 +792,16 @@
     "theta": {},
     "givens": {
      "qs": [
-      95,
-      18,
-      11,
-      4
+      9,
+      6,
+      5,
+      40
      ],
      "units": [
-      "in",
-      "in",
       "ft",
-      "yd"
+      "ft",
+      "ft",
+      "in"
      ],
      "small": "in",
      "mid": "ft"
@@ -884,15 +813,15 @@
     "givens": {
      "qs": [
       2,
-      4,
-      59,
-      92
+      147,
+      3,
+      1
      ],
      "units": [
-      "yd",
-      "yd",
+      "ft",
       "in",
-      "in"
+      "yd",
+      "yd"
      ],
      "small": "in",
      "mid": "ft"
@@ -903,16 +832,16 @@
     "theta": {},
     "givens": {
      "qs": [
-      9,
-      1,
-      2,
-      92
+      3,
+      54,
+      11,
+      5
      ],
      "units": [
+      "yd",
+      "in",
       "ft",
-      "yd",
-      "yd",
-      "in"
+      "ft"
      ],
      "small": "in",
      "mid": "ft"
@@ -923,16 +852,16 @@
     "theta": {},
     "givens": {
      "qs": [
-      77,
-      1,
-      59,
-      3
+      30,
+      2,
+      81,
+      40
      ],
      "units": [
       "in",
-      "yd",
+      "ft",
       "in",
-      "yd"
+      "in"
      ],
      "small": "in",
      "mid": "ft"
@@ -943,16 +872,16 @@
     "theta": {},
     "givens": {
      "qs": [
-      5,
-      56,
+      60,
       10,
-      126
+      9,
+      12
      ],
      "units": [
-      "ft",
       "in",
       "ft",
-      "in"
+      "ft",
+      "ft"
      ],
      "small": "in",
      "mid": "ft"
@@ -963,16 +892,16 @@
     "theta": {},
     "givens": {
      "qs": [
-      145,
-      137,
-      7,
-      3
+      9,
+      96,
+      75,
+      29
      ],
      "units": [
-      "in",
-      "in",
       "ft",
-      "ft"
+      "in",
+      "in",
+      "in"
      ],
      "small": "in",
      "mid": "ft"
@@ -983,16 +912,16 @@
     "theta": {},
     "givens": {
      "qs": [
-      52,
-      8,
-      32,
-      3
+      6,
+      5,
+      40,
+      4
      ],
      "units": [
-      "in",
+      "ft",
       "ft",
       "in",
-      "ft"
+      "yd"
      ],
      "small": "in",
      "mid": "ft"
@@ -1003,9 +932,109 @@
     "theta": {},
     "givens": {
      "qs": [
-      147,
+      25,
+      111,
+      12,
+      76
+     ],
+     "units": [
+      "in",
+      "in",
+      "ft",
+      "in"
+     ],
+     "small": "in",
+     "mid": "ft"
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "qs": [
+      22,
+      6,
+      4,
+      1
+     ],
+     "units": [
+      "in",
+      "ft",
+      "yd",
+      "yd"
+     ],
+     "small": "in",
+     "mid": "ft"
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "qs": [
+      1,
       3,
-      86,
+      47,
+      32
+     ],
+     "units": [
+      "yd",
+      "yd",
+      "in",
+      "in"
+     ],
+     "small": "in",
+     "mid": "ft"
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "qs": [
+      18,
+      53,
+      25,
+      2
+     ],
+     "units": [
+      "in",
+      "in",
+      "in",
+      "yd"
+     ],
+     "small": "in",
+     "mid": "ft"
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "qs": [
+      3,
+      4,
+      4,
+      5
+     ],
+     "units": [
+      "yd",
+      "ft",
+      "yd",
+      "ft"
+     ],
+     "small": "in",
+     "mid": "ft"
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "qs": [
+      141,
+      1,
+      58,
       11
      ],
      "units": [
@@ -1019,120 +1048,20 @@
     }
    },
    {
-    "seed": 21,
-    "theta": {},
-    "givens": {
-     "qs": [
-      7,
-      3,
-      131,
-      3
-     ],
-     "units": [
-      "ft",
-      "ft",
-      "in",
-      "yd"
-     ],
-     "small": "in",
-     "mid": "ft"
-    }
-   },
-   {
-    "seed": 22,
-    "theta": {},
-    "givens": {
-     "qs": [
-      33,
-      11,
-      4,
-      4
-     ],
-     "units": [
-      "in",
-      "ft",
-      "yd",
-      "ft"
-     ],
-     "small": "in",
-     "mid": "ft"
-    }
-   },
-   {
-    "seed": 23,
-    "theta": {},
-    "givens": {
-     "qs": [
-      130,
-      2,
-      88,
-      12
-     ],
-     "units": [
-      "in",
-      "ft",
-      "in",
-      "ft"
-     ],
-     "small": "in",
-     "mid": "ft"
-    }
-   },
-   {
-    "seed": 24,
-    "theta": {},
-    "givens": {
-     "qs": [
-      86,
-      8,
-      11,
-      115
-     ],
-     "units": [
-      "in",
-      "ft",
-      "ft",
-      "in"
-     ],
-     "small": "in",
-     "mid": "ft"
-    }
-   },
-   {
-    "seed": 25,
-    "theta": {},
-    "givens": {
-     "qs": [
-      58,
-      3,
-      2,
-      17
-     ],
-     "units": [
-      "in",
-      "yd",
-      "yd",
-      "in"
-     ],
-     "small": "in",
-     "mid": "ft"
-    }
-   },
-   {
     "seed": 26,
     "theta": {},
     "givens": {
      "qs": [
-      35,
-      4,
-      7,
-      56
+      9,
+      1,
+      11,
+      5
      ],
      "units": [
-      "in",
+      "ft",
       "yd",
       "ft",
-      "in"
+      "ft"
      ],
      "small": "in",
      "mid": "ft"
@@ -1143,16 +1072,16 @@
     "theta": {},
     "givens": {
      "qs": [
-      1,
-      109,
-      2,
-      4
+      12,
+      16,
+      8,
+      1
      ],
      "units": [
-      "yd",
+      "ft",
       "in",
-      "yd",
-      "ft"
+      "ft",
+      "yd"
      ],
      "small": "in",
      "mid": "ft"
@@ -1163,16 +1092,16 @@
     "theta": {},
     "givens": {
      "qs": [
-      2,
-      145,
-      26,
-      96
+      1,
+      14,
+      51,
+      2
      ],
      "units": [
       "yd",
       "in",
       "in",
-      "in"
+      "ft"
      ],
      "small": "in",
      "mid": "ft"
@@ -1183,21 +1112,22 @@
     "theta": {},
     "givens": {
      "qs": [
-      10,
-      77,
-      137,
-      12
+      4,
+      2,
+      1,
+      4
      ],
      "units": [
       "ft",
-      "in",
-      "in",
-      "ft"
+      "yd",
+      "yd",
+      "yd"
      ],
      "small": "in",
      "mid": "ft"
     }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

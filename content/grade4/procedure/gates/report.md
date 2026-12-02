@@ -19,7 +19,7 @@ the route search expands the offered space.
 | G1 contract | 573 | 0 |
 | G2 mode blindness | 573 | 0 |
 | G3 no automation | 573 | 0 |
-| G4 solvability | 489 | 84 |
+| G4 solvability | 488 | 85 |
 | G5 guide never plays | 573 | 0 |
 | G8 wrong options | 573 | 0 |
 | G9 log complete | 573 | 0 |
@@ -28,307 +28,145 @@ the route search expands the offered space.
 | G12 carrier binding | 573 | 0 |
 | G13 display timing | 573 | 0 |
 | G14 guess rate | 572 | 1 |
-| G16 parameter support | 368 | 205 |
+| G16 stored problems | 531 | 42 |
 
 ## Failures
 
 | Gate | Item | Findings |
 |---|---|---|
-| G4 solvability | GEN-between_test-gate | the worked example's moves pass 8 of 29 other seeds |
-| G16 parameter support | GEN-closest_left-cmp.decide_more_places | θ={}: no success within 20001 states |
+| G4 solvability | GEN-between_test-gate | the worked example's moves pass 11 of 29 other seeds |
+| G16 stored problems | GEN-closest_left-cmp.decide_more_places | seed 1 (closest_left@1): no success within 20001 states; seed 2 (closest_left@2): no success within 20001 states; seed 4 (closest_left@4): no success within 20001 states; seed 5 (closest_left@5): no success within 20001 states; seed 6 (closest_left@6): no success within 20001 states; seed 7 (closest_left@7): no success within 20001 states (+18 more) |
+| G16 stored problems | GEN-equiv_test-gate | seed 6: does not compile, so the item poses its own problem in its place; seed 15: does not compile, so the item poses its own problem in its place |
 | G10 solvability | GEN-mixed_sum_test-gate | trace GEN-mixed_sum_test-gate/taught is matched by no admitted route: the interface does not pose this method; trace GEN-mixed_sum_test-gate/taught: mixed numbers by turn each into parts is matched by no admitted route: the interface does not pose this method |
-| G16 parameter support | GEN-round_cards-card.decide_places_free | θ={"unit":100,"want":"greatest"}: no success within 20001 states; θ={"unit":100,"want":"least"}: no success within 20001 states; θ={"unit":1000,"want":"greatest"}: no success within 20001 states |
-| G16 parameter support | GEN-round_cards-card.decide_too_small | θ={"unit":100,"want":"greatest"}: no success within 20001 states; θ={"unit":100,"want":"least"}: no success within 20001 states; θ={"unit":1000,"want":"greatest"}: no success within 20001 states |
-| G16 parameter support | GEN-stated-estimate_total | θ={"terms":3}: no success within 20001 states |
-| G4 solvability | GEN-stated-frac_compare_test | the worked example's moves pass 4 of 29 other seeds |
+| G16 stored problems | GEN-round_cards-card.decide_places_free | seed 1 (round_cards@1): no success within 20001 states; seed 2 (round_cards@2): no success within 20001 states; seed 3 (round_cards@3): no success within 20001 states; seed 4 (round_cards@4): no success within 20001 states; seed 5 (round_cards@5): no success within 20001 states; seed 7 (round_cards@7): no success within 20001 states (+13 more) |
+| G16 stored problems | GEN-round_cards-card.decide_too_small | seed 1 (round_cards@1): no success within 20001 states; seed 2 (round_cards@2): no success within 20001 states; seed 3 (round_cards@3): no success within 20001 states; seed 4 (round_cards@4): no success within 20001 states; seed 5 (round_cards@5): no success within 20001 states; seed 7 (round_cards@7): no success within 20001 states (+13 more) |
+| G16 stored problems | GEN-stated-estimate_total | seed 2 (estimate_total@2): no success within 20001 states; seed 4 (estimate_total@4): no success within 20001 states; seed 5 (estimate_total@5): no success within 20001 states; seed 6 (estimate_total@6): no success within 20001 states; seed 8 (estimate_total@8): no success within 20001 states; seed 10 (estimate_total@10): no success within 20001 states (+17 more) |
+| G16 stored problems | GEN-stated-frac_compare_model | seed 16 (frac_compare_model@16): no success within 20001 states |
 | G4 solvability | GEN-stated-order_whole | a recognition item has the same answers on every seed |
-| G16 parameter support | GEN-stated-round | θ={"n_digits":6,"unit":10}: no success within 20001 states |
-| G16 parameter support | GEN-stated-round_test | θ={"n_digits":6,"unit":10}: no success within 20001 states |
-| G16 parameter support | MCAS-2018-18 | θ={}: no success within 20001 states |
-| G16 parameter support | MCAS-2018-35a | θ={}: no success within 20001 states |
+| G16 stored problems | GEN-stated-round | seed 2 (round@2): no success within 20001 states |
+| G16 stored problems | GEN-stated-round_test | seed 7 (round_test@7): no success within 20001 states |
+| G16 stored problems | MCAS-2018-18 | seed 2 (order_fractions@2): no success within 20001 states; seed 3 (order_fractions@4): no success within 20001 states; seed 4 (order_fractions@5): no success within 20001 states; seed 5 (order_fractions@6): no success within 20001 states; seed 6 (order_fractions@7): no success within 20001 states; seed 8 (order_fractions@9): no success within 20001 states (+17 more) |
+| G4 solvability | MCAS-2018-28 | the worked example's moves pass 3 of 29 other seeds |
+| G16 stored problems | MCAS-2018-28 | seed 15: does not compile, so the item poses its own problem in its place; seed 16: does not compile, so the item poses its own problem in its place; seed 17: does not compile, so the item poses its own problem in its place |
+| G16 stored problems | MCAS-2018-35a | seed 2 (order_fractions@2): no success within 20001 states; seed 3 (order_fractions@4): no success within 20001 states; seed 4 (order_fractions@5): no success within 20001 states; seed 5 (order_fractions@6): no success within 20001 states; seed 6 (order_fractions@7): no success within 20001 states; seed 8 (order_fractions@9): no success within 20001 states (+17 more) |
 | G4 solvability | MCAS-2019-16 | a recognition item has the same answers on every seed |
-| G16 parameter support | MCAS-2019-16 | θ={"n_digits":6,"unit":10}: no success within 20001 states |
+| G16 stored problems | MCAS-2019-16 | seed 7 (round_test@7): no success within 20001 states |
 | G4 solvability | MCAS-2019-25 | a recognition item has the same answers on every seed |
+| G16 stored problems | MCAS-2019-3a | seed 3: ord.place depends on 9 commits, declared at most 8; seed 4: ord.place depends on 9 commits, declared at most 8; seed 5: ord.place depends on 9 commits, declared at most 8; seed 6: ord.place depends on 9 commits, declared at most 8; seed 8 (dec_order@8): no success within 20001 states; seed 9: ord.place depends on 9 commits, declared at most 8 (+9 more) |
+| G16 stored problems | MCAS-2019-3b | seed 1 (dec_closest@1): no success; seed 6 (dec_closest@6): no success; seed 9 (dec_closest@9): no success; seed 14 (dec_closest@14): no success; seed 15 (dec_closest@15): no success; seed 16 (dec_closest@16): no success (+6 more) |
 | G4 solvability | MCAS-2019-5 | a recognition item has the same answers on every seed |
+| G16 stored problems | MCAS-2019-7 | seed 16 (frac_compare_model@16): no success within 20001 states |
 | G4 solvability | MCAS-2021-16b | a recognition item has the same answers on every seed |
 | G4 solvability | MCAS-2021-18 | a recognition item has the same answers on every seed |
-| G16 parameter support | MCAS-2021-18 | θ={"n_digits":6,"unit":10}: no success within 20001 states |
-| G16 parameter support | MCAS-2022-11b | θ={}: no success within 20001 states |
+| G16 stored problems | MCAS-2021-18 | seed 7 (round_test@7): no success within 20001 states |
+| G16 stored problems | MCAS-2021-24a | seed 16 (frac_compare_model@16): no success within 20001 states |
+| G16 stored problems | MCAS-2021-24b | seed 16 (frac_compare_model@16): no success within 20001 states |
+| G16 stored problems | MCAS-2022-11b | seed 6 (order_lengths@6): no success within 20001 states; seed 7 (order_lengths@7): no success within 20001 states; seed 11 (order_lengths@11): no success within 20001 states; seed 13 (order_lengths@13): no success within 20001 states; seed 15 (order_lengths@15): no success within 20001 states; seed 17 (order_lengths@17): no success within 20001 states (+7 more) |
 | G4 solvability | MCAS-2022-16 | a recognition item has the same answers on every seed |
-| G16 parameter support | MCAS-2022-16 | θ={"n_digits":6,"unit":10}: no success within 20001 states |
+| G16 stored problems | MCAS-2022-16 | seed 7 (round_test@7): no success within 20001 states |
 | G4 solvability | MCAS-2022-22c | a recognition item has the same answers on every seed |
 | G4 solvability | MCAS-2022-22d | a recognition item has the same answers on every seed |
-| G16 parameter support | MCAS-2022-22d | θ={"n_digits":6,"unit":10}: no success within 20001 states |
+| G16 stored problems | MCAS-2022-22d | seed 7 (round_test@7): no success within 20001 states |
 | G4 solvability | MCAS-2022-25 | a recognition item has the same answers on every seed |
+| G16 stored problems | MCAS-2022-32a | seed 3: ord.place depends on 9 commits, declared at most 8; seed 4: ord.place depends on 9 commits, declared at most 8; seed 5: ord.place depends on 9 commits, declared at most 8; seed 6: ord.place depends on 9 commits, declared at most 8; seed 8 (dec_order@8): no success within 20001 states; seed 9: ord.place depends on 9 commits, declared at most 8 (+9 more) |
 | G10 solvability | MCAS-2022-32d | trace MCAS-2022-32d/taught is matched by no admitted route: the interface does not pose this method |
+| G16 stored problems | MCAS-2022-32d | seed 1 (dec_closest@1): no success; seed 6 (dec_closest@6): no success; seed 9 (dec_closest@9): no success; seed 14 (dec_closest@14): no success; seed 15 (dec_closest@15): no success; seed 16 (dec_closest@16): no success (+6 more) |
 | G4 solvability | MCAS-2023-16 | a recognition item has the same answers on every seed |
-| G16 parameter support | MCAS-2023-16 | θ={"n_digits":6,"unit":10}: no success within 20001 states |
+| G16 stored problems | MCAS-2023-16 | seed 7 (round_test@7): no success within 20001 states |
 | G4 solvability | MCAS-2023-29b | a recognition item has the same answers on every seed |
 | G4 solvability | MCAS-2023-38 | a recognition item has the same answers on every seed |
+| G16 stored problems | MCAS-2023-4a | seed 16 (frac_compare_model@16): no success within 20001 states |
+| G16 stored problems | MCAS-2023-4b | seed 16 (frac_compare_model@16): no success within 20001 states |
 | G4 solvability | MCAS-2023-6b | a recognition item has the same answers on every seed |
+| G16 stored problems | MCAS-2024-25 | seed 16 (frac_compare_model@16): no success within 20001 states |
 | G10 solvability | MCAS-2024-28c | trace MCAS-2024-28c/taught is matched by no admitted route: the interface does not pose this method |
+| G16 stored problems | MCAS-2024-28c | seed 1 (dec_closest@1): no success; seed 6 (dec_closest@6): no success; seed 9 (dec_closest@9): no success; seed 14 (dec_closest@14): no success; seed 15 (dec_closest@15): no success; seed 16 (dec_closest@16): no success (+6 more) |
 | G4 solvability | MCAS-2024-29 | a recognition item has the same answers on every seed |
 | G4 solvability | MCAS-2024-7c | a recognition item has the same answers on every seed |
 | G4 solvability | MCAS-2024-7d | a recognition item has the same answers on every seed |
-| G16 parameter support | MCAS-2024-7d | θ={"n_digits":6,"unit":10}: no success within 20001 states |
+| G16 stored problems | MCAS-2024-7d | seed 7 (round_test@7): no success within 20001 states |
 | G4 solvability | MCAS-2024-9 | a recognition item has the same answers on every seed |
-| G16 parameter support | MCAS-2024-9 | θ={"n_digits":6,"unit":10}: no success within 20001 states |
+| G16 stored problems | MCAS-2024-9 | seed 7 (round_test@7): no success within 20001 states |
 | G4 solvability | MCAS-2025-35 | a recognition item has the same answers on every seed |
-| G16 parameter support | MCAS-2025-35 | θ={"n_digits":6,"unit":10}: no success within 20001 states |
+| G16 stored problems | MCAS-2025-35 | seed 7 (round_test@7): no success within 20001 states |
 | G4 solvability | MCAS-2025-40 | a recognition item has the same answers on every seed |
 | G4 solvability | MCAS-2025-6 | a recognition item has the same answers on every seed |
 | G10 solvability | MCAS-2025-6 | trace MCAS-2025-6/taught is matched by no admitted route: the interface does not pose this method; trace MCAS-2025-6/taught: rounding 231,198 by find the halfway number is matched by no admitted route: the interface does not pose this method |
 | G14 guess rate | MCAS-2025-6 | random input reaches a passing end state with probability up to 0.0625, above 0.05: redesign the drag so a guess rarely succeeds |
-| G16 parameter support | MCAS-2025-6 | θ={"n_digits":6,"unit":10}: no success within 20001 states |
+| G16 stored problems | MCAS-2025-6 | seed 2 (round@2): no success within 20001 states |
 | G4 solvability | MCAS-2025-7b | a recognition item has the same answers on every seed |
-| G16 parameter support | MCAS-2026-12a | θ={"unit":100,"want":"greatest"}: no success within 20001 states; θ={"unit":100,"want":"least"}: no success within 20001 states; θ={"unit":1000,"want":"greatest"}: no success within 20001 states |
-| G16 parameter support | MCAS-2026-12b | θ={"unit":100,"want":"greatest"}: no success within 20001 states; θ={"unit":100,"want":"least"}: no success within 20001 states; θ={"unit":1000,"want":"greatest"}: no success within 20001 states |
-| G16 parameter support | MCAS-2026-12c | θ={"unit":100,"want":"greatest"}: no success within 20001 states; θ={"unit":100,"want":"least"}: no success within 20001 states; θ={"unit":1000,"want":"greatest"}: no success within 20001 states |
+| G16 stored problems | MCAS-2026-12a | seed 1 (round_cards@1): no success within 20001 states; seed 2 (round_cards@2): no success within 20001 states; seed 3 (round_cards@3): no success within 20001 states; seed 4 (round_cards@4): no success within 20001 states; seed 5 (round_cards@5): no success within 20001 states; seed 7 (round_cards@7): no success within 20001 states (+13 more) |
+| G16 stored problems | MCAS-2026-12b | seed 1 (round_cards@1): no success within 20001 states; seed 2 (round_cards@2): no success within 20001 states; seed 3 (round_cards@3): no success within 20001 states; seed 4 (round_cards@4): no success within 20001 states; seed 5 (round_cards@5): no success within 20001 states; seed 7 (round_cards@7): no success within 20001 states (+13 more) |
+| G16 stored problems | MCAS-2026-12c | seed 1 (round_cards@1): no success within 20001 states; seed 2 (round_cards@2): no success within 20001 states; seed 3 (round_cards@3): no success within 20001 states; seed 4 (round_cards@4): no success within 20001 states; seed 5 (round_cards@5): no success within 20001 states; seed 7 (round_cards@7): no success within 20001 states (+13 more) |
 | G10 solvability | MCAS-2026-12d | trace MCAS-2026-12d/taught: 9746 is matched by no admitted route: the interface does not pose this method |
-| G16 parameter support | MCAS-2026-12d | θ={"unit":100,"want":"greatest"}: no success within 20001 states; θ={"unit":100,"want":"least"}: no success within 20001 states; θ={"unit":1000,"want":"greatest"}: no success within 20001 states |
+| G16 stored problems | MCAS-2026-12d | seed 1 (round_cards@1): no success within 20001 states; seed 2 (round_cards@2): no success within 20001 states; seed 3 (round_cards@3): no success within 20001 states; seed 4 (round_cards@4): no success within 20001 states; seed 5 (round_cards@5): no success within 20001 states; seed 7 (round_cards@7): no success within 20001 states (+13 more) |
+| G16 stored problems | MCAS-2026-24b | seed 16 (frac_compare_model@16): no success within 20001 states |
 | G4 solvability | MCAS-2026-29 | a recognition item has the same answers on every seed |
 | G4 solvability | MCAS-2026-36 | a recognition item has the same answers on every seed |
 | G4 solvability | NYSTP-2023-37 | a recognition item has the same answers on every seed |
-| G16 parameter support | NYSTP-2023-37 | θ={"n_digits":6,"unit":10}: no success within 20001 states |
+| G16 stored problems | NYSTP-2023-37 | seed 2 (round@2): no success within 20001 states |
 | G4 solvability | NYSTP-2023-38 | the worked example's moves pass 90 of 90 other seeds; a recognition item has the same answers on every seed |
 | G4 solvability | NYSTP-2024-12 | a recognition item has the same answers on every seed |
-| G16 parameter support | NYSTP-2024-12 | θ={"n_digits":6,"unit":10}: no success within 20001 states |
+| G16 stored problems | NYSTP-2024-12 | seed 7 (round_test@7): no success within 20001 states |
 | G4 solvability | NYSTP-2024-40 | a recognition item has the same answers on every seed |
 | G4 solvability | NYSTP-2025-14 | a recognition item has the same answers on every seed |
-| G16 parameter support | NYSTP-2025-14 | θ={"n_digits":6,"unit":10}: no success within 20001 states |
+| G16 stored problems | NYSTP-2025-14 | seed 7 (round_test@7): no success within 20001 states |
 | G4 solvability | NYSTP-2026-17 | the worked example's moves pass 1 of 1 other seeds; a recognition item has the same answers on every seed |
 | G4 solvability | NYSTP-2026-18 | a recognition item has the same answers on every seed |
-| G16 parameter support | NYSTP-2026-19 | θ={}: no success within 20001 states |
-| G16 parameter support | anchor-add.decide_carry | family step:add.decide_carry: no recorded parameters to replay |
-| G16 parameter support | anchor-add.digit_on | family step:add.digit_on: no recorded parameters to replay |
-| G16 parameter support | anchor-add.fact | family step:add.fact: no recorded parameters to replay |
-| G16 parameter support | anchor-add.missing_fact | family step:add.missing_fact: no recorded parameters to replay |
-| G16 parameter support | anchor-ang.decide_inner | family step:ang.decide_inner: no recorded parameters to replay |
-| G16 parameter support | anchor-ang.read | family step:ang.read: no recorded parameters to replay |
+| G16 stored problems | NYSTP-2026-19 | seed 1 (closest_left@1): no success within 20001 states; seed 2 (closest_left@2): no success within 20001 states; seed 4 (closest_left@4): no success within 20001 states; seed 5 (closest_left@5): no success within 20001 states; seed 6 (closest_left@6): no success within 20001 states; seed 7 (closest_left@7): no success within 20001 states (+18 more) |
 | G4 solvability | anchor-ang.straight | the worked example's moves pass 29 of 29 other seeds; a recognition item has the same answers on every seed |
-| G16 parameter support | anchor-ang.straight | family step:ang.straight: no recorded parameters to replay |
-| G16 parameter support | anchor-card.decide_fits_high | family step:card.decide_fits_high: no recorded parameters to replay |
-| G16 parameter support | anchor-card.decide_fits_low | family step:card.decide_fits_low: no recorded parameters to replay |
-| G16 parameter support | anchor-card.decide_high_binds | family step:card.decide_high_binds: no recorded parameters to replay |
-| G16 parameter support | anchor-card.decide_low_binds | family step:card.decide_low_binds: no recorded parameters to replay |
-| G16 parameter support | anchor-card.decide_places_free | family step:card.decide_places_free: no recorded parameters to replay |
-| G16 parameter support | anchor-card.largest_left | family step:card.largest_left: no recorded parameters to replay |
-| G16 parameter support | anchor-card.put | family step:card.put: no recorded parameters to replay |
-| G16 parameter support | anchor-card.smallest_left | family step:card.smallest_left: no recorded parameters to replay |
-| G16 parameter support | anchor-cmp.decide_keep | family step:cmp.decide_keep: no recorded parameters to replay |
-| G16 parameter support | anchor-cmp.decide_more_places | family step:cmp.decide_more_places: no recorded parameters to replay |
-| G16 parameter support | anchor-cmp.decide_next_place | family step:cmp.decide_next_place: no recorded parameters to replay |
-| G16 parameter support | anchor-cmp.digits | family step:cmp.digits: no recorded parameters to replay |
-| G16 parameter support | anchor-cmp.whole | family step:cmp.whole: no recorded parameters to replay |
-| G16 parameter support | anchor-cnt.decide_keep | family step:cnt.decide_keep: no recorded parameters to replay |
-| G16 parameter support | anchor-cnt.intervals | family step:cnt.intervals: no recorded parameters to replay |
-| G16 parameter support | anchor-cnt.items | family step:cnt.items: no recorded parameters to replay |
-| G16 parameter support | anchor-cnt.level | family step:cnt.level: no recorded parameters to replay |
+| G16 stored problems | anchor-cnt.items | seed 1 (step:cnt.items@1+step:cnt.items@2+step:cnt.items@3+step:cnt.items@4+step:cnt.items@5+step:cnt.items@6+step:cnt.items@7+step:cnt.items@8+step:cnt.items@9+step:cnt.items@10+step:cnt.items@11+step:cnt.items@12+step:cnt.items@13+step:cnt.items@14+step:cnt.items@15+step:cnt.items@16+step:cnt.items@17): no success within 20001 states; seed 2 (step:cnt.items@2+step:cnt.items@3+step:cnt.items@4+step:cnt.items@5+step:cnt.items@6+step:cnt.items@7+step:cnt.items@8+step:cnt.items@9+step:cnt.items@10+step:cnt.items@11+step:cnt.items@12+step:cnt.items@13+step:cnt.items@14+step:cnt.items@15+step:cnt.items@16+step:cnt.items@17+step:cnt.items@18): no success within 20001 states; seed 3 (step:cnt.items@3+step:cnt.items@4+step:cnt.items@5+step:cnt.items@6+step:cnt.items@7+step:cnt.items@8+step:cnt.items@9+step:cnt.items@10+step:cnt.items@11+step:cnt.items@12+step:cnt.items@13+step:cnt.items@14+step:cnt.items@15+step:cnt.items@16+step:cnt.items@17+step:cnt.items@18+step:cnt.items@19): no success within 20001 states; seed 4 (step:cnt.items@4+step:cnt.items@5+step:cnt.items@6+step:cnt.items@7+step:cnt.items@8+step:cnt.items@9+step:cnt.items@10+step:cnt.items@11+step:cnt.items@12+step:cnt.items@13+step:cnt.items@14+step:cnt.items@15+step:cnt.items@16+step:cnt.items@17+step:cnt.items@18+step:cnt.items@19+step:cnt.items@20): no success within 20001 states; seed 5 (step:cnt.items@5+step:cnt.items@6+step:cnt.items@7+step:cnt.items@8+step:cnt.items@9+step:cnt.items@10+step:cnt.items@11+step:cnt.items@12+step:cnt.items@13+step:cnt.items@14+step:cnt.items@15+step:cnt.items@16+step:cnt.items@17+step:cnt.items@18+step:cnt.items@19+step:cnt.items@20+step:cnt.items@21): no success within 20001 states; seed 6 (step:cnt.items@6+step:cnt.items@7+step:cnt.items@8+step:cnt.items@9+step:cnt.items@10+step:cnt.items@11+step:cnt.items@12+step:cnt.items@13+step:cnt.items@14+step:cnt.items@15+step:cnt.items@16+step:cnt.items@17+step:cnt.items@18+step:cnt.items@19+step:cnt.items@20+step:cnt.items@21+step:cnt.items@22): no success within 20001 states (+23 more) |
 | G4 solvability | anchor-cnt.meth_choose | the worked example's moves pass 20 of 29 other seeds |
-| G16 parameter support | anchor-cnt.meth_choose | family step:cnt.meth_choose: no recorded parameters to replay |
 | G4 solvability | anchor-cnt.meth_next | the worked example's moves pass 19 of 29 other seeds |
-| G16 parameter support | anchor-cnt.meth_next | family step:cnt.meth_next: no recorded parameters to replay |
-| G16 parameter support | anchor-cnt.next | family step:cnt.next: no recorded parameters to replay |
-| G16 parameter support | anchor-cnt.parts | family step:cnt.parts: no recorded parameters to replay |
-| G16 parameter support | anchor-cnt.prev | family step:cnt.prev: no recorded parameters to replay |
-| G16 parameter support | anchor-cnt.shaded | family step:cnt.shaded: no recorded parameters to replay |
 | G4 solvability | anchor-dec.in_units | the worked example's moves pass 90 of 90 other seeds |
-| G16 parameter support | anchor-dec.in_units | family step:dec.in_units: no recorded parameters to replay |
-| G16 parameter support | anchor-dec.read | family step:dec.read: no recorded parameters to replay |
-| G16 parameter support | anchor-dec.read_model | family step:dec.read_model: no recorded parameters to replay |
-| G16 parameter support | anchor-dist.decide_from_candidate | family step:dist.decide_from_candidate: no recorded parameters to replay |
-| G16 parameter support | anchor-div.decide_divide | family step:div.decide_divide: no recorded parameters to replay |
-| G16 parameter support | anchor-div.fact | family step:div.fact: no recorded parameters to replay |
-| G16 parameter support | anchor-div.one | family step:div.one: no recorded parameters to replay |
-| G16 parameter support | anchor-div.qdigit | family step:div.qdigit: no recorded parameters to replay |
 | G4 solvability | anchor-div.self | the worked example's moves pass 3 of 3 other seeds |
-| G16 parameter support | anchor-div.self | family step:div.self: no recorded parameters to replay |
 | G4 solvability | anchor-eq.decide_addend | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-eq.decide_addend | family step:eq.decide_addend: no recorded parameters to replay |
 | G4 solvability | anchor-eq.decide_difference | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-eq.decide_difference | family step:eq.decide_difference: no recorded parameters to replay |
 | G4 solvability | anchor-eq.decide_factor | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-eq.decide_factor | family step:eq.decide_factor: no recorded parameters to replay |
 | G4 solvability | anchor-eq.decide_quotient | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-eq.decide_quotient | family step:eq.decide_quotient: no recorded parameters to replay |
-| G16 parameter support | anchor-eq.write_difference | family step:eq.write_difference: no recorded parameters to replay |
-| G16 parameter support | anchor-eq.write_frac_sum | family step:eq.write_frac_sum: no recorded parameters to replay |
-| G16 parameter support | anchor-eq.write_missing_addend | family step:eq.write_missing_addend: no recorded parameters to replay |
-| G16 parameter support | anchor-eq.write_missing_factor | family step:eq.write_missing_factor: no recorded parameters to replay |
-| G16 parameter support | anchor-eq.write_product | family step:eq.write_product: no recorded parameters to replay |
-| G16 parameter support | anchor-eq.write_quotient | family step:eq.write_quotient: no recorded parameters to replay |
-| G16 parameter support | anchor-eq.write_total | family step:eq.write_total: no recorded parameters to replay |
-| G16 parameter support | anchor-fac.decide_go_on | family step:fac.decide_go_on: no recorded parameters to replay |
-| G16 parameter support | anchor-fac.decide_stop | family step:fac.decide_stop: no recorded parameters to replay |
-| G16 parameter support | anchor-fac.is_prime | family step:fac.is_prime: no recorded parameters to replay |
-| G16 parameter support | anchor-fac.one | family step:fac.one: no recorded parameters to replay |
-| G16 parameter support | anchor-fac.recall_pair | family step:fac.recall_pair: no recorded parameters to replay |
-| G4 solvability | anchor-frac.as_whole | the worked example's moves pass 6 of 6 other seeds |
-| G16 parameter support | anchor-frac.as_whole | family step:frac.as_whole: no recorded parameters to replay |
-| G16 parameter support | anchor-frac.cmp_like | family step:frac.cmp_like: no recorded parameters to replay |
-| G16 parameter support | anchor-frac.decide_num_same | family step:frac.decide_num_same: no recorded parameters to replay |
-| G16 parameter support | anchor-frac.decide_same | family step:frac.decide_same: no recorded parameters to replay |
+| G4 solvability | anchor-frac.as_whole | the worked example's moves pass 9 of 9 other seeds |
 | G4 solvability | anchor-frac.meth_common | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-frac.meth_common | family step:frac.meth_common: no recorded parameters to replay |
 | G4 solvability | anchor-frac.meth_find_scale | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-frac.meth_find_scale | family step:frac.meth_find_scale: no recorded parameters to replay |
 | G4 solvability | anchor-frac.meth_gap | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-frac.meth_gap | family step:frac.meth_gap: no recorded parameters to replay |
 | G4 solvability | anchor-frac.meth_half | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-frac.meth_half | family step:frac.meth_half: no recorded parameters to replay |
 | G4 solvability | anchor-frac.meth_numerators | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-frac.meth_numerators | family step:frac.meth_numerators: no recorded parameters to replay |
 | G4 solvability | anchor-frac.meth_one | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-frac.meth_one | family step:frac.meth_one: no recorded parameters to replay |
 | G4 solvability | anchor-frac.meth_tenths | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-frac.meth_tenths | family step:frac.meth_tenths: no recorded parameters to replay |
-| G16 parameter support | anchor-frac.of_parts | family step:frac.of_parts: no recorded parameters to replay |
-| G16 parameter support | anchor-frac.unit_count | family step:frac.unit_count: no recorded parameters to replay |
-| G16 parameter support | anchor-frac.via_benchmark | family step:frac.via_benchmark: no recorded parameters to replay |
-| G16 parameter support | anchor-frac.via_gap | family step:frac.via_gap: no recorded parameters to replay |
-| G16 parameter support | anchor-frac.via_numerators | family step:frac.via_numerators: no recorded parameters to replay |
-| G16 parameter support | anchor-frac.whole_as | family step:frac.whole_as: no recorded parameters to replay |
 | G4 solvability | anchor-geo.is_square | the worked example's moves pass 1 of 1 other seeds; a recognition item has the same answers on every seed |
-| G16 parameter support | anchor-geo.is_square | family step:geo.is_square: no recorded parameters to replay |
-| G16 parameter support | anchor-geo.rect_sides | family step:geo.rect_sides: no recorded parameters to replay |
 | G4 solvability | anchor-geo.side_count | the worked example's moves pass 90 of 90 other seeds; a recognition item has the same answers on every seed |
-| G16 parameter support | anchor-geo.side_count | family step:geo.side_count: no recorded parameters to replay |
-| G16 parameter support | anchor-ins.decide_here | family step:ins.decide_here: no recorded parameters to replay |
-| G16 parameter support | anchor-line.count_on | family step:line.count_on: no recorded parameters to replay |
-| G16 parameter support | anchor-logic.and | family step:logic.and: no recorded parameters to replay |
-| G16 parameter support | anchor-logic.and_not | family step:logic.and_not: no recorded parameters to replay |
 | G4 solvability | anchor-meth.add_known_first | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-meth.add_known_first | family step:meth.add_known_first: no recorded parameters to replay |
 | G4 solvability | anchor-meth.add_sides | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-meth.add_sides | family step:meth.add_sides: no recorded parameters to replay |
 | G4 solvability | anchor-meth.combine_first | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-meth.combine_first | family step:meth.combine_first: no recorded parameters to replay |
-| G4 solvability | anchor-meth.divide | the worked example's moves pass 12 of 29 other seeds |
-| G16 parameter support | anchor-meth.divide | family step:meth.divide: no recorded parameters to replay |
+| G4 solvability | anchor-meth.divide | the worked example's moves pass 11 of 29 other seeds |
 | G4 solvability | anchor-meth.double_sum | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-meth.double_sum | family step:meth.double_sum: no recorded parameters to replay |
 | G4 solvability | anchor-meth.each_then_add | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-meth.each_then_add | family step:meth.each_then_add: no recorded parameters to replay |
-| G4 solvability | anchor-meth.recall_factor | the worked example's moves pass 12 of 29 other seeds |
-| G16 parameter support | anchor-meth.recall_factor | family step:meth.recall_factor: no recorded parameters to replay |
+| G4 solvability | anchor-meth.recall_factor | the worked example's moves pass 11 of 29 other seeds |
 | G4 solvability | anchor-meth.recall_part | the worked example's moves pass 13 of 29 other seeds |
-| G16 parameter support | anchor-meth.recall_part | family step:meth.recall_part: no recorded parameters to replay |
-| G4 solvability | anchor-meth.subtract | the worked example's moves pass 11 of 29 other seeds |
-| G16 parameter support | anchor-meth.subtract | family step:meth.subtract: no recorded parameters to replay |
+| G4 solvability | anchor-meth.subtract | the worked example's moves pass 13 of 29 other seeds |
 | G4 solvability | anchor-meth.subtract_each | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-meth.subtract_each | family step:meth.subtract_each: no recorded parameters to replay |
 | G4 solvability | anchor-meth.sum_first | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-meth.sum_first | family step:meth.sum_first: no recorded parameters to replay |
 | G4 solvability | anchor-meth.times_each | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-meth.times_each | family step:meth.times_each: no recorded parameters to replay |
 | G4 solvability | anchor-meth.twice_each | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-meth.twice_each | family step:meth.twice_each: no recorded parameters to replay |
-| G16 parameter support | anchor-mix.decide_keep | family step:mix.decide_keep: no recorded parameters to replay |
-| G16 parameter support | anchor-mix.decide_no_trade | family step:mix.decide_no_trade: no recorded parameters to replay |
-| G16 parameter support | anchor-mix.decide_wholes_differ | family step:mix.decide_wholes_differ: no recorded parameters to replay |
-| G4 solvability | anchor-mix.meth_convert | the worked example's moves pass 25 of 29 other seeds |
-| G16 parameter support | anchor-mix.meth_convert | family step:mix.meth_convert: no recorded parameters to replay |
-| G4 solvability | anchor-mix.meth_wholes | the worked example's moves pass 25 of 29 other seeds |
-| G16 parameter support | anchor-mix.meth_wholes | family step:mix.meth_wholes: no recorded parameters to replay |
-| G16 parameter support | anchor-mul.double | family step:mul.double: no recorded parameters to replay |
-| G16 parameter support | anchor-mul.fact | family step:mul.fact: no recorded parameters to replay |
-| G16 parameter support | anchor-mul.missing_fact | family step:mul.missing_fact: no recorded parameters to replay |
-| G16 parameter support | anchor-mul.one | family step:mul.one: no recorded parameters to replay |
-| G16 parameter support | anchor-mul.square_fact | family step:mul.square_fact: no recorded parameters to replay |
-| G16 parameter support | anchor-name.periods | family step:name.periods: no recorded parameters to replay |
-| G16 parameter support | anchor-name.read | family step:name.read: no recorded parameters to replay |
-| G16 parameter support | anchor-ord.by_digit | family step:ord.by_digit: no recorded parameters to replay |
+| G4 solvability | anchor-mix.meth_convert | the worked example's moves pass 24 of 29 other seeds |
+| G4 solvability | anchor-mix.meth_wholes | the worked example's moves pass 24 of 29 other seeds |
 | G4 solvability | anchor-ord.by_places | the worked example's moves pass 90 of 90 other seeds |
-| G16 parameter support | anchor-ord.by_places | family step:ord.by_places: no recorded parameters to replay |
-| G16 parameter support | anchor-ord.decide_next_place | family step:ord.decide_next_place: no recorded parameters to replay |
 | G4 solvability | anchor-ord.meth_insert | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-ord.meth_insert | family step:ord.meth_insert: no recorded parameters to replay |
 | G4 solvability | anchor-ord.meth_line_up | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-ord.meth_line_up | family step:ord.meth_line_up: no recorded parameters to replay |
-| G16 parameter support | anchor-ord.next | family step:ord.next: no recorded parameters to replay |
-| G16 parameter support | anchor-ord.place | family step:ord.place: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.add_ten | family step:pv.add_ten: no recorded parameters to replay |
 | G4 solvability | anchor-pv.all_zero | the worked example's moves pass 3 of 3 other seeds |
-| G16 parameter support | anchor-pv.all_zero | family step:pv.all_zero: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.bring_down | family step:pv.bring_down: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.compose | family step:pv.compose: no recorded parameters to replay |
 | G4 solvability | anchor-pv.count_places | the worked example's moves pass 29 of 29 other seeds; a recognition item has the same answers on every seed |
-| G16 parameter support | anchor-pv.count_places | family step:pv.count_places: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.count_units | family step:pv.count_units: no recorded parameters to replay |
 | G4 solvability | anchor-pv.decide_no_term | the worked example's moves pass 1 of 9 other seeds |
-| G16 parameter support | anchor-pv.decide_no_term | family step:pv.decide_no_term: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.digit_up | family step:pv.digit_up: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.div10 | family step:pv.div10: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.half_unit | family step:pv.half_unit: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.ones | family step:pv.ones: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.place_of | family step:pv.place_of: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.place_ratio | family step:pv.place_ratio: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.split | family step:pv.split: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.tens | family step:pv.tens: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.tens_count | family step:pv.tens_count: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.tenths_of | family step:pv.tenths_of: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.term_hundred_thousands | family step:pv.term_hundred_thousands: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.term_hundreds | family step:pv.term_hundreds: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.term_ten_thousands | family step:pv.term_ten_thousands: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.term_tens | family step:pv.term_tens: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.term_thousands | family step:pv.term_thousands: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.times10 | family step:pv.times10: no recorded parameters to replay |
-| G16 parameter support | anchor-pv.times_pow10 | family step:pv.times_pow10: no recorded parameters to replay |
+| G4 solvability | anchor-pv.ones | the worked example's moves pass 1 of 17 other seeds |
 | G4 solvability | anchor-pv.unit_product | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-pv.unit_product | family step:pv.unit_product: no recorded parameters to replay |
 | G4 solvability | anchor-pv.zero_out | the worked example's moves pass 9 of 9 other seeds |
-| G16 parameter support | anchor-pv.zero_out | family step:pv.zero_out: no recorded parameters to replay |
 | G4 solvability | anchor-rect.meth_divide | the worked example's moves pass 1 of 1 other seeds |
-| G16 parameter support | anchor-rect.meth_divide | family step:rect.meth_divide: no recorded parameters to replay |
 | G4 solvability | anchor-rect.meth_one | the worked example's moves pass 1 of 1 other seeds |
-| G16 parameter support | anchor-rect.meth_one | family step:rect.meth_one: no recorded parameters to replay |
 | G4 solvability | anchor-rect.meth_recall | the worked example's moves pass 1 of 1 other seeds |
-| G16 parameter support | anchor-rect.meth_recall | family step:rect.meth_recall: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.add_to_make | family step:rel.add_to_make: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.area | family step:rel.area: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.area_side | family step:rel.area_side: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.arrays | family step:rel.arrays: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.equal_groups_total | family step:rel.equal_groups_total: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.equation_addend | family step:rel.equation_addend: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.how_many_groups | family step:rel.how_many_groups: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.join | family step:rel.join: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.missing_part | family step:rel.missing_part: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.perimeter | family step:rel.perimeter: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.same_count | family step:rel.same_count: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.share_equally | family step:rel.share_equally: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.square_area | family step:rel.square_area: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.square_perimeter | family step:rel.square_perimeter: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.square_side | family step:rel.square_side: no recorded parameters to replay |
-| G16 parameter support | anchor-rel.take_away | family step:rel.take_away: no recorded parameters to replay |
-| G16 parameter support | anchor-rem.decide_drop | family step:rem.decide_drop: no recorded parameters to replay |
-| G16 parameter support | anchor-rnd.decide_down | family step:rnd.decide_down: no recorded parameters to replay |
-| G16 parameter support | anchor-rnd.decide_down_half | family step:rnd.decide_down_half: no recorded parameters to replay |
 | G4 solvability | anchor-rnd.meth_digit | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-rnd.meth_digit | family step:rnd.meth_digit: no recorded parameters to replay |
 | G4 solvability | anchor-rnd.meth_halfway | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-rnd.meth_halfway | family step:rnd.meth_halfway: no recorded parameters to replay |
-| G16 parameter support | anchor-scale.one_interval | family step:scale.one_interval: no recorded parameters to replay |
 | G4 solvability | anchor-sub.decide_lend_here | the worked example's moves pass 1 of 9 other seeds |
-| G16 parameter support | anchor-sub.decide_lend_here | family step:sub.decide_lend_here: no recorded parameters to replay |
-| G16 parameter support | anchor-sub.decide_no_regroup | family step:sub.decide_no_regroup: no recorded parameters to replay |
-| G16 parameter support | anchor-sub.fact | family step:sub.fact: no recorded parameters to replay |
-| G16 parameter support | anchor-sub.lend | family step:sub.lend: no recorded parameters to replay |
 | G4 solvability | anchor-sub.self | the worked example's moves pass 29 of 29 other seeds |
-| G16 parameter support | anchor-sub.self | family step:sub.self: no recorded parameters to replay |
-| G4 solvability | anchor-test.ends_0_or_5 | the worked example's moves pass 1 of 9 other seeds |
-| G16 parameter support | anchor-test.ends_0_or_5 | family step:test.ends_0_or_5: no recorded parameters to replay |
-| G16 parameter support | anchor-test.equal | family step:test.equal: no recorded parameters to replay |
-| G16 parameter support | anchor-test.even | family step:test.even: no recorded parameters to replay |
-| G16 parameter support | anchor-test.is_equal | family step:test.is_equal: no recorded parameters to replay |
-| G16 parameter support | anchor-test.is_greater | family step:test.is_greater: no recorded parameters to replay |
-| G16 parameter support | anchor-test.is_less | family step:test.is_less: no recorded parameters to replay |
-| G16 parameter support | anchor-test.relation | family step:test.relation: no recorded parameters to replay |
-| G4 solvability | anchor-test.zero | the worked example's moves pass 1 of 5 other seeds |
-| G16 parameter support | anchor-test.zero | family step:test.zero: no recorded parameters to replay |
-| G16 parameter support | anchor-unit.area | family step:unit.area: no recorded parameters to replay |
-| G16 parameter support | anchor-unit.compare | family step:unit.compare: no recorded parameters to replay |
-| G16 parameter support | anchor-unit.factor | family step:unit.factor: no recorded parameters to replay |
-| G16 parameter support | anchor-unit.perimeter | family step:unit.perimeter: no recorded parameters to replay |
+| G4 solvability | anchor-test.ends_0_or_5 | the worked example's moves pass 1 of 7 other seeds |
+| G4 solvability | anchor-test.zero | the worked example's moves pass 1 of 4 other seeds |
 
 ## Not built
 

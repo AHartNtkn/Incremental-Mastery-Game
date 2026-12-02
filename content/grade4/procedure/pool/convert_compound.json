@@ -1,9 +1,6 @@
 {
  "family": "convert_compound",
- "grid": [
-  {}
- ],
- "instances": 32,
+ "instances": 31,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -11,7 +8,7 @@
   "add.decide_carry|word-field": 0.964285,
   "add.fact|number-board": 0.999986,
   "add.fact|number-field": 0.999999,
-  "copy|slot-fill": 0.916666,
+  "copy|slot-fill": 0.923076,
   "mul.fact|number-board": 0.999936,
   "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.999908,
@@ -40,8 +37,8 @@
   "mul.one": 60,
   "pv.all_zero": 0,
   "pv.bring_down": 9,
-  "pv.combine": 549,
-  "pv.compose": 569,
+  "pv.combine": 547,
+  "pv.compose": 599,
   "pv.ones": 3,
   "pv.tens": 1,
   "pv.term_tens": 540,
@@ -51,16 +48,24 @@
   "add.fact": [
    [
     2,
-    2
+    7
    ],
    [
-    4,
+    9,
+    9
+   ],
+   [
+    11,
     13
    ]
   ],
   "copy": [
    [
     1,
+    2
+   ],
+   [
+    4,
     5
    ]
   ],
@@ -86,10 +91,6 @@
     36
    ],
    [
-    42,
-    42
-   ],
-   [
     48,
     48
    ],
@@ -113,144 +114,148 @@
   "pv.bring_down": [
    [
     1,
-    6
+    2
    ],
    [
-    8,
+    5,
+    7
+   ],
+   [
+    9,
     9
    ]
   ],
   "pv.combine": [
    [
-    242,
-    242
+    61,
+    61
    ],
    [
-    330,
-    330
+    63,
+    63
    ],
    [
-    340,
-    340
+    65,
+    65
    ],
    [
-    348,
-    348
+    68,
+    68
    ],
    [
-    421,
-    421
+    122,
+    122
    ],
    [
-    487,
-    487
+    127,
+    127
    ],
    [
-    549,
-    549
+    181,
+    181
+   ],
+   [
+    184,
+    184
+   ],
+   [
+    241,
+    241
+   ],
+   [
+    246,
+    246
+   ],
+   [
+    302,
+    302
+   ],
+   [
+    315,
+    315
+   ],
+   [
+    327,
+    327
+   ],
+   [
+    363,
+    363
+   ],
+   [
+    541,
+    541
+   ],
+   [
+    545,
+    545
+   ],
+   [
+    547,
+    547
    ]
   ],
   "pv.compose": [
    [
-    116,
-    116
+    72,
+    72
    ],
    [
-    150,
-    150
+    79,
+    79
    ],
    [
-    175,
-    175
+    97,
+    97
    ],
    [
-    192,
-    192
+    119,
+    119
    ],
    [
-    204,
-    204
+    131,
+    131
    ],
    [
-    208,
-    208
+    141,
+    141
    ],
    [
-    210,
-    210
+    149,
+    149
    ],
    [
     225,
     225
    ],
    [
-    231,
-    231
-   ],
-   [
-    264,
-    264
-   ],
-   [
-    266,
-    266
+    250,
+    250
    ],
    [
     279,
     279
    ],
    [
-    289,
-    289
+    496,
+    496
    ],
    [
-    391,
-    391
+    539,
+    539
    ],
    [
-    393,
-    393
+    565,
+    565
    ],
    [
-    441,
-    441
-   ],
-   [
-    444,
-    444
-   ],
-   [
-    460,
-    460
-   ],
-   [
-    466,
-    466
-   ],
-   [
-    472,
-    472
-   ],
-   [
-    510,
-    510
-   ],
-   [
-    516,
-    516
-   ],
-   [
-    561,
-    561
-   ],
-   [
-    569,
-    569
+    599,
+    599
    ]
   ],
   "pv.ones": [
    [
-    0,
+    1,
     3
    ]
   ],
@@ -282,10 +287,6 @@
     360
    ],
    [
-    420,
-    420
-   ],
-   [
     480,
     480
    ],
@@ -313,32 +314,22 @@
    7,
    8,
    9,
+   10,
    11,
    12,
-   18,
+   16,
    21,
    24,
-   26,
+   25,
    29,
-   30,
-   31,
-   33,
-   36,
    39,
-   40,
-   42,
-   46,
-   49,
-   52,
+   48,
    54,
-   55,
-   56,
+   59,
    60,
    120,
-   180,
    240,
-   360,
-   420,
+   480,
    540
   ]
  },
@@ -423,32 +414,32 @@
   },
   "reads": {
    "0|pv.all_zero|0": [
-    4,
-    4
+    1,
+    1
    ],
    "0|pv.bring_down|0": [
-    21,
-    21
+    13,
+    13
    ],
    "1|add.fact|0": [
-    17,
-    25
+    11,
+    14
    ],
    "1|pv.ones|0": [
-    8,
-    8
+    3,
+    3
    ],
    "2|add.fact|0": [
-    7,
-    7
+    2,
+    2
    ],
    "2|copy|0": [
-    18,
-    18
+    9,
+    9
    ],
    "2|pv.tens|0": [
     0,
-    8
+    3
    ]
   },
   "cells": {
@@ -511,49 +502,24 @@
     }
    }
   ],
-  "thetas": [
-   {
-    "theta": {},
-    "givens": {
-     "q": 5,
-     "from": "h",
-     "to": "min",
-     "extra": 48,
-     "story": [
-      {
-       "text": "A race takes 5 hours and 48 minutes. How many minutes long is the race?",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          300,
-          48
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   }
-  ],
   "seeds": [
    {
     "seed": 1,
     "theta": {},
     "givens": {
-     "q": 1,
+     "q": 9,
      "from": "h",
      "to": "min",
-     "extra": 56,
+     "extra": 1,
      "story": [
       {
-       "text": "A race takes 1 hours and 56 minutes. How many minutes long is the race?",
+       "text": "A race takes 9 hours and 1 minutes. How many minutes long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          60,
-          56
+          540,
+          1
          ]
         }
        ]
@@ -565,19 +531,19 @@
     "seed": 2,
     "theta": {},
     "givens": {
-     "q": 2,
+     "q": 1,
      "from": "min",
      "to": "s",
-     "extra": 30,
+     "extra": 3,
      "story": [
       {
-       "text": "A race takes 2 minutes and 30 seconds. How many seconds long is the race?",
+       "text": "A race takes 1 minutes and 3 seconds. How many seconds long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          120,
-          30
+          60,
+          3
          ]
         }
        ]
@@ -589,19 +555,19 @@
     "seed": 3,
     "theta": {},
     "givens": {
-     "q": 7,
+     "q": 9,
      "from": "min",
      "to": "s",
-     "extra": 46,
+     "extra": 7,
      "story": [
       {
-       "text": "A race takes 7 minutes and 46 seconds. How many seconds long is the race?",
+       "text": "A race takes 9 minutes and 7 seconds. How many seconds long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          420,
-          46
+          540,
+          7
          ]
         }
        ]
@@ -613,19 +579,19 @@
     "seed": 4,
     "theta": {},
     "givens": {
-     "q": 3,
-     "from": "min",
-     "to": "s",
-     "extra": 28,
+     "q": 1,
+     "from": "h",
+     "to": "min",
+     "extra": 12,
      "story": [
       {
-       "text": "A race takes 3 minutes and 28 seconds. How many seconds long is the race?",
+       "text": "A race takes 1 hours and 12 minutes. How many minutes long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          180,
-          28
+          60,
+          12
          ]
         }
        ]
@@ -637,19 +603,19 @@
     "seed": 5,
     "theta": {},
     "givens": {
-     "q": 6,
-     "from": "min",
-     "to": "s",
-     "extra": 31,
+     "q": 8,
+     "from": "h",
+     "to": "min",
+     "extra": 16,
      "story": [
       {
-       "text": "A race takes 6 minutes and 31 seconds. How many seconds long is the race?",
+       "text": "A race takes 8 hours and 16 minutes. How many minutes long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          360,
-          31
+          480,
+          16
          ]
         }
        ]
@@ -661,19 +627,19 @@
     "seed": 6,
     "theta": {},
     "givens": {
-     "q": 6,
-     "from": "min",
-     "to": "s",
-     "extra": 33,
+     "q": 3,
+     "from": "h",
+     "to": "min",
+     "extra": 4,
      "story": [
       {
-       "text": "A race takes 6 minutes and 33 seconds. How many seconds long is the race?",
+       "text": "A race takes 3 hours and 4 minutes. How many minutes long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          360,
-          33
+          180,
+          4
          ]
         }
        ]
@@ -685,19 +651,19 @@
     "seed": 7,
     "theta": {},
     "givens": {
-     "q": 7,
-     "from": "h",
-     "to": "min",
-     "extra": 40,
+     "q": 4,
+     "from": "min",
+     "to": "s",
+     "extra": 1,
      "story": [
       {
-       "text": "A race takes 7 hours and 40 minutes. How many minutes long is the race?",
+       "text": "A race takes 4 minutes and 1 seconds. How many seconds long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          420,
-          40
+          240,
+          1
          ]
         }
        ]
@@ -709,19 +675,19 @@
     "seed": 8,
     "theta": {},
     "givens": {
-     "q": 4,
+     "q": 1,
      "from": "h",
      "to": "min",
-     "extra": 49,
+     "extra": 1,
      "story": [
       {
-       "text": "A race takes 4 hours and 49 minutes. How many minutes long is the race?",
+       "text": "A race takes 1 hours and 1 minutes. How many minutes long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          240,
-          49
+          60,
+          1
          ]
         }
        ]
@@ -733,19 +699,19 @@
     "seed": 9,
     "theta": {},
     "givens": {
-     "q": 3,
+     "q": 2,
      "from": "min",
      "to": "s",
-     "extra": 51,
+     "extra": 11,
      "story": [
       {
-       "text": "A race takes 3 minutes and 51 seconds. How many seconds long is the race?",
+       "text": "A race takes 2 minutes and 11 seconds. How many seconds long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          180,
-          51
+          120,
+          11
          ]
         }
        ]
@@ -757,19 +723,19 @@
     "seed": 10,
     "theta": {},
     "givens": {
-     "q": 3,
-     "from": "h",
-     "to": "min",
-     "extra": 30,
+     "q": 1,
+     "from": "min",
+     "to": "s",
+     "extra": 59,
      "story": [
       {
-       "text": "A race takes 3 hours and 30 minutes. How many minutes long is the race?",
+       "text": "A race takes 1 minutes and 59 seconds. How many seconds long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          180,
-          30
+          60,
+          59
          ]
         }
        ]
@@ -781,19 +747,19 @@
     "seed": 11,
     "theta": {},
     "givens": {
-     "q": 2,
-     "from": "min",
-     "to": "s",
-     "extra": 55,
+     "q": 9,
+     "from": "h",
+     "to": "min",
+     "extra": 59,
      "story": [
       {
-       "text": "A race takes 2 minutes and 55 seconds. How many seconds long is the race?",
+       "text": "A race takes 9 hours and 59 minutes. How many minutes long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          120,
-          55
+          540,
+          59
          ]
         }
        ]
@@ -805,19 +771,19 @@
     "seed": 12,
     "theta": {},
     "givens": {
-     "q": 6,
-     "from": "h",
-     "to": "min",
-     "extra": 31,
+     "q": 9,
+     "from": "min",
+     "to": "s",
+     "extra": 25,
      "story": [
       {
-       "text": "A race takes 6 hours and 31 minutes. How many minutes long is the race?",
+       "text": "A race takes 9 minutes and 25 seconds. How many seconds long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          360,
-          31
+          540,
+          25
          ]
         }
        ]
@@ -832,16 +798,16 @@
      "q": 9,
      "from": "h",
      "to": "min",
-     "extra": 9,
+     "extra": 5,
      "story": [
       {
-       "text": "A race takes 9 hours and 9 minutes. How many minutes long is the race?",
+       "text": "A race takes 9 hours and 5 minutes. How many minutes long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
           540,
-          9
+          5
          ]
         }
        ]
@@ -853,19 +819,19 @@
     "seed": 14,
     "theta": {},
     "givens": {
-     "q": 7,
+     "q": 1,
      "from": "h",
      "to": "min",
-     "extra": 52,
+     "extra": 37,
      "story": [
       {
-       "text": "A race takes 7 hours and 52 minutes. How many minutes long is the race?",
+       "text": "A race takes 1 hours and 37 minutes. How many minutes long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          420,
-          52
+          60,
+          37
          ]
         }
        ]
@@ -877,19 +843,19 @@
     "seed": 15,
     "theta": {},
     "givens": {
-     "q": 4,
-     "from": "min",
-     "to": "s",
-     "extra": 2,
+     "q": 2,
+     "from": "h",
+     "to": "min",
+     "extra": 21,
      "story": [
       {
-       "text": "A race takes 4 minutes and 2 seconds. How many seconds long is the race?",
+       "text": "A race takes 2 hours and 21 minutes. How many minutes long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          240,
-          2
+          120,
+          21
          ]
         }
        ]
@@ -901,19 +867,19 @@
     "seed": 16,
     "theta": {},
     "givens": {
-     "q": 8,
+     "q": 6,
      "from": "min",
      "to": "s",
-     "extra": 30,
+     "extra": 3,
      "story": [
       {
-       "text": "A race takes 8 minutes and 30 seconds. How many seconds long is the race?",
+       "text": "A race takes 6 minutes and 3 seconds. How many seconds long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          480,
-          30
+          360,
+          3
          ]
         }
        ]
@@ -925,19 +891,19 @@
     "seed": 17,
     "theta": {},
     "givens": {
-     "q": 8,
+     "q": 1,
      "from": "min",
      "to": "s",
-     "extra": 7,
+     "extra": 19,
      "story": [
       {
-       "text": "A race takes 8 minutes and 7 seconds. How many seconds long is the race?",
+       "text": "A race takes 1 minutes and 19 seconds. How many seconds long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          480,
-          7
+          60,
+          19
          ]
         }
        ]
@@ -949,19 +915,19 @@
     "seed": 18,
     "theta": {},
     "givens": {
-     "q": 7,
+     "q": 4,
      "from": "h",
      "to": "min",
-     "extra": 1,
+     "extra": 10,
      "story": [
       {
-       "text": "A race takes 7 hours and 1 minutes. How many minutes long is the race?",
+       "text": "A race takes 4 hours and 10 minutes. How many minutes long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          420,
-          1
+          240,
+          10
          ]
         }
        ]
@@ -973,19 +939,19 @@
     "seed": 19,
     "theta": {},
     "givens": {
-     "q": 4,
+     "q": 5,
      "from": "min",
      "to": "s",
-     "extra": 26,
+     "extra": 15,
      "story": [
       {
-       "text": "A race takes 4 minutes and 26 seconds. How many seconds long is the race?",
+       "text": "A race takes 5 minutes and 15 seconds. How many seconds long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          240,
-          26
+          300,
+          15
          ]
         }
        ]
@@ -997,19 +963,19 @@
     "seed": 20,
     "theta": {},
     "givens": {
-     "q": 8,
+     "q": 5,
      "from": "h",
      "to": "min",
-     "extra": 36,
+     "extra": 2,
      "story": [
       {
-       "text": "A race takes 8 hours and 36 minutes. How many minutes long is the race?",
+       "text": "A race takes 5 hours and 2 minutes. How many minutes long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          480,
-          36
+          300,
+          2
          ]
         }
        ]
@@ -1021,19 +987,19 @@
     "seed": 21,
     "theta": {},
     "givens": {
-     "q": 3,
+     "q": 8,
      "from": "min",
      "to": "s",
-     "extra": 24,
+     "extra": 59,
      "story": [
       {
-       "text": "A race takes 3 minutes and 24 seconds. How many seconds long is the race?",
+       "text": "A race takes 8 minutes and 59 seconds. How many seconds long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          180,
-          24
+          480,
+          59
          ]
         }
        ]
@@ -1045,19 +1011,19 @@
     "seed": 22,
     "theta": {},
     "givens": {
-     "q": 7,
+     "q": 5,
      "from": "h",
      "to": "min",
-     "extra": 21,
+     "extra": 27,
      "story": [
       {
-       "text": "A race takes 7 hours and 21 minutes. How many minutes long is the race?",
+       "text": "A race takes 5 hours and 27 minutes. How many minutes long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          420,
-          21
+          300,
+          27
          ]
         }
        ]
@@ -1069,19 +1035,19 @@
     "seed": 23,
     "theta": {},
     "givens": {
-     "q": 3,
-     "from": "h",
-     "to": "min",
-     "extra": 12,
+     "q": 2,
+     "from": "min",
+     "to": "s",
+     "extra": 29,
      "story": [
       {
-       "text": "A race takes 3 hours and 12 minutes. How many minutes long is the race?",
+       "text": "A race takes 2 minutes and 29 seconds. How many seconds long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          180,
-          12
+          120,
+          29
          ]
         }
        ]
@@ -1093,19 +1059,19 @@
     "seed": 24,
     "theta": {},
     "givens": {
-     "q": 5,
-     "from": "h",
-     "to": "min",
-     "extra": 30,
+     "q": 4,
+     "from": "min",
+     "to": "s",
+     "extra": 6,
      "story": [
       {
-       "text": "A race takes 5 hours and 30 minutes. How many minutes long is the race?",
+       "text": "A race takes 4 minutes and 6 seconds. How many seconds long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          300,
-          30
+          240,
+          6
          ]
         }
        ]
@@ -1117,19 +1083,19 @@
     "seed": 25,
     "theta": {},
     "givens": {
-     "q": 9,
+     "q": 3,
      "from": "h",
      "to": "min",
-     "extra": 21,
+     "extra": 1,
      "story": [
       {
-       "text": "A race takes 9 hours and 21 minutes. How many minutes long is the race?",
+       "text": "A race takes 3 hours and 1 minutes. How many minutes long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          540,
-          21
+          180,
+          1
          ]
         }
        ]
@@ -1141,19 +1107,19 @@
     "seed": 26,
     "theta": {},
     "givens": {
-     "q": 9,
+     "q": 2,
      "from": "min",
      "to": "s",
-     "extra": 29,
+     "extra": 2,
      "story": [
       {
-       "text": "A race takes 9 minutes and 29 seconds. How many seconds long is the race?",
+       "text": "A race takes 2 minutes and 2 seconds. How many seconds long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          540,
-          29
+          120,
+          2
          ]
         }
        ]
@@ -1165,19 +1131,19 @@
     "seed": 27,
     "theta": {},
     "givens": {
-     "q": 4,
+     "q": 2,
      "from": "h",
      "to": "min",
-     "extra": 24,
+     "extra": 7,
      "story": [
       {
-       "text": "A race takes 4 hours and 24 minutes. How many minutes long is the race?",
+       "text": "A race takes 2 hours and 7 minutes. How many minutes long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          240,
-          24
+          120,
+          7
          ]
         }
        ]
@@ -1189,19 +1155,19 @@
     "seed": 28,
     "theta": {},
     "givens": {
-     "q": 5,
+     "q": 1,
      "from": "min",
      "to": "s",
-     "extra": 40,
+     "extra": 8,
      "story": [
       {
-       "text": "A race takes 5 minutes and 40 seconds. How many seconds long is the race?",
+       "text": "A race takes 1 minutes and 8 seconds. How many seconds long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          300,
-          40
+          60,
+          8
          ]
         }
        ]
@@ -1213,19 +1179,19 @@
     "seed": 29,
     "theta": {},
     "givens": {
-     "q": 7,
+     "q": 1,
      "from": "h",
      "to": "min",
-     "extra": 24,
+     "extra": 5,
      "story": [
       {
-       "text": "A race takes 7 hours and 24 minutes. How many minutes long is the race?",
+       "text": "A race takes 1 hours and 5 minutes. How many minutes long is the race?",
        "asks": [
         {
          "situation": "join",
          "q": [
-          420,
-          24
+          60,
+          5
          ]
         }
        ]
@@ -1233,6 +1199,7 @@
      ]
     }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

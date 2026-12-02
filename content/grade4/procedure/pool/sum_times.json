@@ -1,21 +1,19 @@
 {
  "family": "sum_times",
- "grid": [
-  {}
- ],
- "instances": 32,
+ "instances": 31,
  "failures": 0,
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.979166,
   "add.decide_carry|word-field": 0.979166,
-  "add.digit_on|number-board": 0.999994,
+  "add.digit_on|number-board": 0.999984,
   "add.digit_on|number-field": 0.999999,
   "add.fact|number-board": 0.999981,
   "add.fact|number-field": 0.999999,
   "ans.state|answer-field": 1.0,
-  "div.decide_divide|option-drop": 0.998456,
-  "div.decide_divide|word-field": 0.998456,
+  "copy|slot-fill": 0.95238,
+  "div.decide_divide|option-drop": 0.998866,
+  "div.decide_divide|word-field": 0.998866,
   "div.qdigit|number-board": 0.999991,
   "div.qdigit|number-field": 0.999999,
   "frac.decide_same|option-drop": 0.986666,
@@ -55,8 +53,8 @@
   "rel.join|relation-field": 0.999999,
   "sub.decide_lend_here|option-drop": 0.977272,
   "sub.decide_lend_here|word-field": 0.977272,
-  "sub.decide_no_regroup|option-drop": 0.997933,
-  "sub.decide_no_regroup|word-field": 0.997933,
+  "sub.decide_no_regroup|option-drop": 0.998628,
+  "sub.decide_no_regroup|word-field": 0.998628,
   "sub.fact|number-board": 0.999992,
   "sub.fact|number-field": 0.999999,
   "sub.lend|number-board": 0.999895,
@@ -67,23 +65,24 @@
  "largest_result": {
   "add.digit_on": 24,
   "add.fact": 18,
-  "ans.state": 9,
+  "ans.state": 7,
+  "copy": 1,
   "div.qdigit": 9,
   "frac.unit_count": 7,
   "mul.fact": 72,
   "mul.one": 8,
   "pv.add_ten": 14,
   "pv.all_zero": 0,
-  "pv.bring_down": 6,
-  "pv.combine": 55,
-  "pv.compose": 90,
-  "pv.count_units": 10,
+  "pv.bring_down": 8,
+  "pv.combine": 66,
+  "pv.compose": 120,
+  "pv.count_units": 40,
   "pv.ones": 8,
-  "pv.tens": 2,
-  "pv.term_tens": 60,
-  "pv.times_pow10": 50,
-  "sub.fact": 6,
-  "sub.lend": 4,
+  "pv.tens": 1,
+  "pv.term_tens": 120,
+  "pv.times_pow10": 60,
+  "sub.fact": 7,
+  "sub.lend": 5,
   "sub.self": 0
  },
  "results": {
@@ -105,21 +104,23 @@
   ],
   "ans.state": [
    [
-    5,
-    6
+    1,
+    1
    ],
    [
-    9,
-    9
+    3,
+    7
+   ]
+  ],
+  "copy": [
+   [
+    1,
+    1
    ]
   ],
   "div.qdigit": [
    [
     0,
-    7
-   ],
-   [
-    9,
     9
    ]
   ],
@@ -187,16 +188,20 @@
     42
    ],
    [
-    45,
-    45
-   ],
-   [
     48,
-    48
+    49
    ],
    [
     54,
     54
+   ],
+   [
+    56,
+    56
+   ],
+   [
+    64,
+    64
    ],
    [
     72,
@@ -216,7 +221,7 @@
   "pv.add_ten": [
    [
     10,
-    11
+    10
    ],
    [
     14,
@@ -231,32 +236,60 @@
   ],
   "pv.bring_down": [
    [
-    1,
-    6
+    4,
+    5
+   ],
+   [
+    8,
+    8
    ]
   ],
   "pv.combine": [
    [
-    33,
-    33
+    24,
+    24
    ],
    [
-    55,
-    55
+    26,
+    26
+   ],
+   [
+    39,
+    39
+   ],
+   [
+    44,
+    44
+   ],
+   [
+    66,
+    66
    ]
   ],
   "pv.compose": [
    [
     10,
-    12
+    11
+   ],
+   [
+    13,
+    13
+   ],
+   [
+    15,
+    15
    ],
    [
     20,
-    21
+    20
    ],
    [
     24,
     24
+   ],
+   [
+    26,
+    26
    ],
    [
     28,
@@ -267,36 +300,36 @@
     30
    ],
    [
-    32,
-    34
-   ],
-   [
-    36,
-    36
-   ],
-   [
-    40,
+    39,
     40
    ],
    [
-    45,
+    42,
+    42
+   ],
+   [
+    44,
     45
    ],
    [
-    48,
-    48
-   ],
-   [
     50,
-    51
+    50
    ],
    [
     54,
-    55
+    54
    ],
    [
-    72,
-    72
+    60,
+    60
+   ],
+   [
+    66,
+    66
+   ],
+   [
+    68,
+    68
    ],
    [
     75,
@@ -309,29 +342,45 @@
    [
     90,
     90
+   ],
+   [
+    120,
+    120
    ]
   ],
   "pv.count_units": [
-   [
-    0,
-    0
-   ],
    [
     4,
     4
    ],
    [
-    8,
-    8
-   ],
-   [
     10,
     10
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    16,
+    16
+   ],
+   [
+    40,
+    40
    ]
   ],
   "pv.ones": [
    [
     0,
+    0
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    4,
     6
    ],
    [
@@ -342,7 +391,7 @@
   "pv.tens": [
    [
     1,
-    2
+    1
    ]
   ],
   "pv.term_tens": [
@@ -365,40 +414,40 @@
    [
     60,
     60
+   ],
+   [
+    120,
+    120
    ]
   ],
   "pv.times_pow10": [
-   [
-    20,
-    20
-   ],
    [
     30,
     30
    ],
    [
+    40,
+    40
+   ],
+   [
     50,
     50
+   ],
+   [
+    60,
+    60
    ]
   ],
   "sub.fact": [
    [
     1,
-    4
-   ],
-   [
-    6,
-    6
+    7
    ]
   ],
   "sub.lend": [
    [
-    1,
-    2
-   ],
-   [
-    4,
-    4
+    2,
+    5
    ]
   ],
   "sub.self": [
@@ -408,7 +457,24 @@
    ]
   ]
  },
- "responses": {},
+ "responses": {
+  "copy|slot-fill": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12,
+   20,
+   36,
+   42
+  ]
+ },
  "check_inputs": {},
  "ineligible": {},
  "templates": {
@@ -426,6 +492,9 @@
   ],
   "ans.state": [
    "answer-field"
+  ],
+  "copy": [
+   "slot-fill"
   ],
   "div.decide_divide": [
    "option-drop",
@@ -537,81 +606,131 @@
   ]
  },
  "chart": {
-  "keys": "trace",
+  "keys": "instance",
   "given_rows": 4,
-  "columns": 2,
+  "columns": 3,
   "rows": {
-   "0|add.digit_on|0": "working",
    "0|add.fact|0": "working",
    "0|add.fact|1": "working",
    "0|pv.add_ten|0": "regroup",
+   "0|pv.add_ten|1": "regroup",
    "0|pv.all_zero|0": "answer",
+   "0|pv.all_zero|1": "answer",
    "0|pv.bring_down|0": "working",
+   "0|pv.bring_down|1": "working",
+   "0|pv.bring_down|2": "working",
    "0|pv.ones|0": "answer",
    "0|sub.fact|0": "working",
+   "0|sub.fact|1": "working",
    "1|add.fact|0": "working",
    "1|add.fact|1": "working",
-   "1|add.fact|2": "answer",
+   "1|add.fact|2": "working",
+   "1|add.fact|3": "answer",
+   "1|pv.ones|0": "answer",
    "1|pv.tens|0": "carry",
    "1|sub.lend|0": "regroup",
-   "1|sub.self|0": "working"
+   "1|sub.lend|1": "regroup",
+   "1|sub.self|0": "working",
+   "1|sub.self|1": "working",
+   "2|copy|0": "answer",
+   "2|pv.tens|0": "carry"
   },
   "reads": {
-   "0|add.digit_on|0": [
-    0,
-    2
-   ],
    "0|add.fact|0": [
-    0,
-    25
+    3,
+    26
    ],
    "0|add.fact|1": [
     2,
-    14
+    17
    ],
    "0|pv.add_ten|0": [
     0,
-    10
+    8
+   ],
+   "0|pv.add_ten|1": [
+    0,
+    8
    ],
    "0|pv.all_zero|0": [
+    2,
+    2
+   ],
+   "0|pv.all_zero|1": [
     1,
     1
    ],
    "0|pv.bring_down|0": [
-    9,
-    15
+    4,
+    5
+   ],
+   "0|pv.bring_down|1": [
+    0,
+    2
+   ],
+   "0|pv.bring_down|2": [
+    0,
+    1
    ],
    "0|pv.ones|0": [
-    23,
-    23
+    21,
+    21
    ],
    "0|sub.fact|0": [
     0,
-    26
+    15
+   ],
+   "0|sub.fact|1": [
+    0,
+    15
    ],
    "1|add.fact|0": [
-    15,
-    35
+    18,
+    27
    ],
    "1|add.fact|1": [
-    13,
-    20
+    6,
+    15
    ],
    "1|add.fact|2": [
-    7,
-    7
+    6,
+    9
+   ],
+   "1|add.fact|3": [
+    2,
+    2
+   ],
+   "1|pv.ones|0": [
+    1,
+    1
    ],
    "1|pv.tens|0": [
     0,
-    23
+    21
    ],
    "1|sub.lend|0": [
     0,
-    10
+    8
+   ],
+   "1|sub.lend|1": [
+    0,
+    8
    ],
    "1|sub.self|0": [
     0,
-    32
+    17
+   ],
+   "1|sub.self|1": [
+    0,
+    17
+   ],
+   "2|copy|0": [
+    1,
+    1
+   ],
+   "2|pv.tens|0": [
+    0,
+    1
    ]
   },
   "cells": {
@@ -621,7 +740,9 @@
    "1|answer": 1,
    "1|carry": 1,
    "1|regroup": 1,
-   "1|working": 3
+   "1|working": 3,
+   "2|answer": 1,
+   "2|carry": 1
   }
  },
  "bank": {
@@ -750,123 +871,61 @@
     }
    }
   ],
-  "thetas": [
-   {
-    "theta": {},
-    "givens": {
-     "nums": [
-      6,
-      6,
-      6
-     ],
-     "d": 8,
-     "days": 3,
-     "story": [
-      {
-       "text": "Each day a runner runs 6/8 mile, then 6/8 mile, then 6/8 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          6,
-          6,
-          6
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 3 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          18
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          6
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          6
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          6
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   }
-  ],
   "seeds": [
    {
     "seed": 1,
     "theta": {},
     "givens": {
      "nums": [
-      7,
-      5,
-      5
+      1,
+      2,
+      7
      ],
      "d": 8,
-     "days": 2,
+     "days": 6,
      "story": [
       {
-       "text": "Each day a runner runs 7/8 mile, then 5/8 mile, then 5/8 mile.",
+       "text": "Each day a runner runs 1/8 mile, then 2/8 mile, then 7/8 mile.",
        "asks": [
         {
          "situation": "join",
          "q": [
-          7,
-          5,
-          5
+          1,
+          2,
+          7
          ]
         }
        ]
       },
       {
-       "text": "How many miles does the runner run in 2 days?",
+       "text": "How many miles does the runner run in 6 days?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          2,
-          17
+          6,
+          10
          ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
-          2,
+          6,
+          1
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          2
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
           7
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
-          5
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
-          5
          ]
         }
        ]
@@ -879,55 +938,55 @@
     "theta": {},
     "givens": {
      "nums": [
-      3,
       6,
-      1
+      1,
+      6
      ],
      "d": 8,
-     "days": 5,
+     "days": 2,
      "story": [
       {
-       "text": "Each day a runner runs 3/8 mile, then 6/8 mile, then 1/8 mile.",
+       "text": "Each day a runner runs 6/8 mile, then 1/8 mile, then 6/8 mile.",
        "asks": [
         {
          "situation": "join",
          "q": [
-          3,
           6,
-          1
+          1,
+          6
          ]
         }
        ]
       },
       {
-       "text": "How many miles does the runner run in 5 days?",
+       "text": "How many miles does the runner run in 2 days?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          5,
-          10
+          2,
+          13
          ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
-          5,
-          3
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
+          2,
           6
          ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
-          5,
+          2,
           1
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          6
          ]
         }
        ]
@@ -940,55 +999,55 @@
     "theta": {},
     "givens": {
      "nums": [
-      7,
-      7,
-      3
+      1,
+      1,
+      1
      ],
-     "d": 8,
-     "days": 3,
+     "d": 6,
+     "days": 2,
      "story": [
       {
-       "text": "Each day a runner runs 7/8 mile, then 7/8 mile, then 3/8 mile.",
+       "text": "Each day a runner runs 1/6 mile, then 1/6 mile, then 1/6 mile.",
        "asks": [
         {
          "situation": "join",
          "q": [
-          7,
-          7,
-          3
+          1,
+          1,
+          1
          ]
         }
        ]
       },
       {
-       "text": "How many miles does the runner run in 3 days?",
+       "text": "How many miles does the runner run in 2 days?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          3,
-          17
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          7
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          7
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
+          2,
           3
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          1
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          1
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          1
          ]
         }
        ]
@@ -1001,55 +1060,55 @@
     "theta": {},
     "givens": {
      "nums": [
-      4,
-      7,
-      7
+      5,
+      1,
+      1
      ],
-     "d": 8,
-     "days": 2,
+     "d": 6,
+     "days": 6,
      "story": [
       {
-       "text": "Each day a runner runs 4/8 mile, then 7/8 mile, then 7/8 mile.",
+       "text": "Each day a runner runs 5/6 mile, then 1/6 mile, then 1/6 mile.",
        "asks": [
         {
          "situation": "join",
          "q": [
-          4,
-          7,
-          7
+          5,
+          1,
+          1
          ]
         }
        ]
       },
       {
-       "text": "How many miles does the runner run in 2 days?",
+       "text": "How many miles does the runner run in 6 days?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          2,
-          18
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
-          4
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
+          6,
           7
          ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
-          2,
-          7
+          6,
+          5
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          1
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          1
          ]
         }
        ]
@@ -1062,55 +1121,55 @@
     "theta": {},
     "givens": {
      "nums": [
-      5,
-      3,
-      6
+      1,
+      6,
+      5
      ],
-     "d": 8,
-     "days": 6,
+     "d": 7,
+     "days": 2,
      "story": [
       {
-       "text": "Each day a runner runs 5/8 mile, then 3/8 mile, then 6/8 mile.",
+       "text": "Each day a runner runs 1/7 mile, then 6/7 mile, then 5/7 mile.",
        "asks": [
         {
          "situation": "join",
          "q": [
-          5,
-          3,
-          6
+          1,
+          6,
+          5
          ]
         }
        ]
       },
       {
-       "text": "How many miles does the runner run in 6 days?",
+       "text": "How many miles does the runner run in 2 days?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          6,
-          14
+          2,
+          12
          ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
-          6,
-          5
+          2,
+          1
          ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
-          6,
-          3
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
+          2,
           6
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          5
          ]
         }
        ]
@@ -1123,55 +1182,55 @@
     "theta": {},
     "givens": {
      "nums": [
-      3,
       1,
-      3
+      6,
+      1
      ],
-     "d": 5,
-     "days": 4,
+     "d": 7,
+     "days": 5,
      "story": [
       {
-       "text": "Each day a runner runs 3/5 mile, then 1/5 mile, then 3/5 mile.",
+       "text": "Each day a runner runs 1/7 mile, then 6/7 mile, then 1/7 mile.",
        "asks": [
         {
          "situation": "join",
          "q": [
-          3,
           1,
-          3
+          6,
+          1
          ]
         }
        ]
       },
       {
-       "text": "How many miles does the runner run in 4 days?",
+       "text": "How many miles does the runner run in 5 days?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          4,
-          7
+          5,
+          8
          ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
-          4,
-          3
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          4,
+          5,
           1
          ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
-          4,
-          3
+          5,
+          6
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
+          1
          ]
         }
        ]
@@ -1184,22 +1243,83 @@
     "theta": {},
     "givens": {
      "nums": [
+      5,
       7,
-      6,
-      5
+      1
+     ],
+     "d": 8,
+     "days": 2,
+     "story": [
+      {
+       "text": "Each day a runner runs 5/8 mile, then 7/8 mile, then 1/8 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          5,
+          7,
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many miles does the runner run in 2 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          13
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          5
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          7
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 8,
+    "theta": {},
+    "givens": {
+     "nums": [
+      3,
+      7,
+      7
      ],
      "d": 8,
      "days": 4,
      "story": [
       {
-       "text": "Each day a runner runs 7/8 mile, then 6/8 mile, then 5/8 mile.",
+       "text": "Each day a runner runs 3/8 mile, then 7/8 mile, then 7/8 mile.",
        "asks": [
         {
          "situation": "join",
          "q": [
+          3,
           7,
-          6,
-          5
+          7
          ]
         }
        ]
@@ -1211,7 +1331,14 @@
          "situation": "equal_groups_total",
          "q": [
           4,
-          18
+          17
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          3
          ]
         },
         {
@@ -1225,75 +1352,7 @@
          "situation": "equal_groups_total",
          "q": [
           4,
-          6
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          4,
-          5
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 8,
-    "theta": {},
-    "givens": {
-     "nums": [
-      1,
-      3,
-      2
-     ],
-     "d": 4,
-     "days": 5,
-     "story": [
-      {
-       "text": "Each day a runner runs 1/4 mile, then 3/4 mile, then 2/4 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          1,
-          3,
-          2
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 5 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          6
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          1
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          3
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          2
+          7
          ]
         }
        ]
@@ -1306,22 +1365,83 @@
     "theta": {},
     "givens": {
      "nums": [
-      6,
-      5,
+      2,
+      1,
       4
+     ],
+     "d": 7,
+     "days": 4,
+     "story": [
+      {
+       "text": "Each day a runner runs 2/7 mile, then 1/7 mile, then 4/7 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          1,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many miles does the runner run in 4 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          7
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          2
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          1
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 10,
+    "theta": {},
+    "givens": {
+     "nums": [
+      7,
+      1,
+      7
      ],
      "d": 8,
      "days": 6,
      "story": [
       {
-       "text": "Each day a runner runs 6/8 mile, then 5/8 mile, then 4/8 mile.",
+       "text": "Each day a runner runs 7/8 mile, then 1/8 mile, then 7/8 mile.",
        "asks": [
         {
          "situation": "join",
          "q": [
-          6,
-          5,
-          4
+          7,
+          1,
+          7
          ]
         }
        ]
@@ -1340,68 +1460,7 @@
          "situation": "equal_groups_total",
          "q": [
           6,
-          6
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          5
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          4
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 10,
-    "theta": {},
-    "givens": {
-     "nums": [
-      2,
-      1,
-      1
-     ],
-     "d": 4,
-     "days": 6,
-     "story": [
-      {
-       "text": "Each day a runner runs 2/4 mile, then 1/4 mile, then 1/4 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          2,
-          1,
-          1
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 6 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          4
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          2
+          7
          ]
         },
         {
@@ -1415,7 +1474,7 @@
          "situation": "equal_groups_total",
          "q": [
           6,
-          1
+          7
          ]
         }
        ]
@@ -1429,804 +1488,11 @@
     "givens": {
      "nums": [
       1,
-      5,
-      4
-     ],
-     "d": 8,
-     "days": 2,
-     "story": [
-      {
-       "text": "Each day a runner runs 1/8 mile, then 5/8 mile, then 4/8 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          1,
-          5,
-          4
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 2 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
-          10
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
-          1
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
-          5
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
-          4
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 12,
-    "theta": {},
-    "givens": {
-     "nums": [
-      4,
-      2,
-      3
-     ],
-     "d": 5,
-     "days": 4,
-     "story": [
-      {
-       "text": "Each day a runner runs 4/5 mile, then 2/5 mile, then 3/5 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          4,
-          2,
-          3
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 4 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          4,
-          9
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          4,
-          4
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          4,
-          2
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          4,
-          3
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 13,
-    "theta": {},
-    "givens": {
-     "nums": [
-      2,
-      3,
-      3
-     ],
-     "d": 4,
-     "days": 5,
-     "story": [
-      {
-       "text": "Each day a runner runs 2/4 mile, then 3/4 mile, then 3/4 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          2,
-          3,
-          3
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 5 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          8
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          2
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          3
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          3
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 14,
-    "theta": {},
-    "givens": {
-     "nums": [
-      5,
-      1,
-      5
-     ],
-     "d": 6,
-     "days": 5,
-     "story": [
-      {
-       "text": "Each day a runner runs 5/6 mile, then 1/6 mile, then 5/6 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          5,
-          1,
-          5
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 5 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          11
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          5
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          1
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          5
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 15,
-    "theta": {},
-    "givens": {
-     "nums": [
-      5,
-      1,
-      3
-     ],
-     "d": 6,
-     "days": 6,
-     "story": [
-      {
-       "text": "Each day a runner runs 5/6 mile, then 1/6 mile, then 3/6 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          5,
-          1,
-          3
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 6 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          9
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          5
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          1
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          3
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 16,
-    "theta": {},
-    "givens": {
-     "nums": [
-      1,
-      4,
-      4
-     ],
-     "d": 6,
-     "days": 5,
-     "story": [
-      {
-       "text": "Each day a runner runs 1/6 mile, then 4/6 mile, then 4/6 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          1,
-          4,
-          4
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 5 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          9
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          1
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          4
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          5,
-          4
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 17,
-    "theta": {},
-    "givens": {
-     "nums": [
-      2,
-      1,
-      1
-     ],
-     "d": 5,
-     "days": 2,
-     "story": [
-      {
-       "text": "Each day a runner runs 2/5 mile, then 1/5 mile, then 1/5 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          2,
-          1,
-          1
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 2 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
-          4
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
-          2
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
-          1
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
-          1
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 18,
-    "theta": {},
-    "givens": {
-     "nums": [
-      2,
-      3,
-      3
-     ],
-     "d": 4,
-     "days": 6,
-     "story": [
-      {
-       "text": "Each day a runner runs 2/4 mile, then 3/4 mile, then 3/4 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          2,
-          3,
-          3
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 6 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          8
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          2
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          3
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          3
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 19,
-    "theta": {},
-    "givens": {
-     "nums": [
-      5,
-      2,
-      4
-     ],
-     "d": 6,
-     "days": 3,
-     "story": [
-      {
-       "text": "Each day a runner runs 5/6 mile, then 2/6 mile, then 4/6 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          5,
-          2,
-          4
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 3 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          11
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          5
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          2
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          4
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 20,
-    "theta": {},
-    "givens": {
-     "nums": [
-      2,
-      2,
-      2
-     ],
-     "d": 5,
-     "days": 3,
-     "story": [
-      {
-       "text": "Each day a runner runs 2/5 mile, then 2/5 mile, then 2/5 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          2,
-          2,
-          2
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 3 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          6
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          2
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          2
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          2
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 21,
-    "theta": {},
-    "givens": {
-     "nums": [
-      2,
-      1,
-      4
-     ],
-     "d": 5,
-     "days": 3,
-     "story": [
-      {
-       "text": "Each day a runner runs 2/5 mile, then 1/5 mile, then 4/5 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          2,
-          1,
-          4
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 3 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          7
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          2
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          1
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          3,
-          4
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 22,
-    "theta": {},
-    "givens": {
-     "nums": [
-      3,
-      1,
-      4
-     ],
-     "d": 5,
-     "days": 6,
-     "story": [
-      {
-       "text": "Each day a runner runs 3/5 mile, then 1/5 mile, then 4/5 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          3,
-          1,
-          4
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 6 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          8
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          3
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          1
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          4
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 23,
-    "theta": {},
-    "givens": {
-     "nums": [
-      2,
-      2,
-      2
-     ],
-     "d": 4,
-     "days": 6,
-     "story": [
-      {
-       "text": "Each day a runner runs 2/4 mile, then 2/4 mile, then 2/4 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          2,
-          2,
-          2
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 6 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          6
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          2
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          2
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          2
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 24,
-    "theta": {},
-    "givens": {
-     "nums": [
-      1,
       1,
       2
      ],
      "d": 4,
-     "days": 6,
+     "days": 5,
      "story": [
       {
        "text": "Each day a runner runs 1/4 mile, then 1/4 mile, then 2/4 mile.",
@@ -2242,8 +1508,76 @@
        ]
       },
       {
+       "text": "How many miles does the runner run in 5 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
+          4
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
+          1
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
+          1
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      3,
+      4
+     ],
+     "d": 5,
+     "days": 6,
+     "story": [
+      {
+       "text": "Each day a runner runs 4/5 mile, then 3/5 mile, then 4/5 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          3,
+          4
+         ]
+        }
+       ]
+      },
+      {
        "text": "How many miles does the runner run in 6 days?",
        "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          11
+         ]
+        },
         {
          "situation": "equal_groups_total",
          "q": [
@@ -2255,21 +1589,14 @@
          "situation": "equal_groups_total",
          "q": [
           6,
-          1
+          3
          ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
           6,
-          1
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          2
+          4
          ]
         }
        ]
@@ -2278,24 +1605,85 @@
     }
    },
    {
-    "seed": 25,
+    "seed": 13,
     "theta": {},
     "givens": {
      "nums": [
-      2,
-      3,
-      5
+      4,
+      5,
+      1
      ],
      "d": 6,
-     "days": 3,
+     "days": 4,
      "story": [
       {
-       "text": "Each day a runner runs 2/6 mile, then 3/6 mile, then 5/6 mile.",
+       "text": "Each day a runner runs 4/6 mile, then 5/6 mile, then 1/6 mile.",
        "asks": [
         {
          "situation": "join",
          "q": [
-          2,
+          4,
+          5,
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many miles does the runner run in 4 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          10
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          4
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          5
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "nums": [
+      7,
+      3,
+      5
+     ],
+     "d": 8,
+     "days": 3,
+     "story": [
+      {
+       "text": "Each day a runner runs 7/8 mile, then 3/8 mile, then 5/8 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          7,
           3,
           5
          ]
@@ -2309,14 +1697,14 @@
          "situation": "equal_groups_total",
          "q": [
           3,
-          10
+          15
          ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
           3,
-          2
+          7
          ]
         },
         {
@@ -2339,26 +1727,758 @@
     }
    },
    {
-    "seed": 26,
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "nums": [
+      6,
+      7,
+      1
+     ],
+     "d": 8,
+     "days": 6,
+     "story": [
+      {
+       "text": "Each day a runner runs 6/8 mile, then 7/8 mile, then 1/8 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          7,
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many miles does the runner run in 6 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          14
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          6
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          7
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "nums": [
+      1,
+      2,
+      5
+     ],
+     "d": 6,
+     "days": 3,
+     "story": [
+      {
+       "text": "Each day a runner runs 1/6 mile, then 2/6 mile, then 5/6 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          1,
+          2,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many miles does the runner run in 3 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          8
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          1
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          2
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 17,
     "theta": {},
     "givens": {
      "nums": [
       2,
-      1,
-      4
+      4,
+      6
      ],
-     "d": 5,
-     "days": 2,
+     "d": 7,
+     "days": 5,
      "story": [
       {
-       "text": "Each day a runner runs 2/5 mile, then 1/5 mile, then 4/5 mile.",
+       "text": "Each day a runner runs 2/7 mile, then 4/7 mile, then 6/7 mile.",
        "asks": [
         {
          "situation": "join",
          "q": [
           2,
-          1,
+          4,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many miles does the runner run in 5 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
+          12
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
+          2
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
           4
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "nums": [
+      6,
+      7,
+      7
+     ],
+     "d": 8,
+     "days": 2,
+     "story": [
+      {
+       "text": "Each day a runner runs 6/8 mile, then 7/8 mile, then 7/8 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          7,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many miles does the runner run in 2 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          20
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          6
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          7
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "nums": [
+      1,
+      3,
+      2
+     ],
+     "d": 8,
+     "days": 4,
+     "story": [
+      {
+       "text": "Each day a runner runs 1/8 mile, then 3/8 mile, then 2/8 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          1,
+          3,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many miles does the runner run in 4 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          6
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          1
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          3
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "nums": [
+      6,
+      2,
+      3
+     ],
+     "d": 7,
+     "days": 4,
+     "story": [
+      {
+       "text": "Each day a runner runs 6/7 mile, then 2/7 mile, then 3/7 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          2,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many miles does the runner run in 4 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          11
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          6
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          2
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          4,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      5,
+      2
+     ],
+     "d": 7,
+     "days": 6,
+     "story": [
+      {
+       "text": "Each day a runner runs 2/7 mile, then 5/7 mile, then 2/7 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          5,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many miles does the runner run in 6 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          9
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          2
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          5
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "nums": [
+      3,
+      2,
+      1
+     ],
+     "d": 4,
+     "days": 5,
+     "story": [
+      {
+       "text": "Each day a runner runs 3/4 mile, then 2/4 mile, then 1/4 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          3,
+          2,
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many miles does the runner run in 5 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
+          6
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
+          3
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
+          2
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "nums": [
+      4,
+      2,
+      3
+     ],
+     "d": 5,
+     "days": 2,
+     "story": [
+      {
+       "text": "Each day a runner runs 4/5 mile, then 2/5 mile, then 3/5 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          2,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many miles does the runner run in 2 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          9
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          4
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          2
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      7,
+      4
+     ],
+     "d": 8,
+     "days": 3,
+     "story": [
+      {
+       "text": "Each day a runner runs 2/8 mile, then 7/8 mile, then 4/8 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          7,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many miles does the runner run in 3 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          13
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          2
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          7
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "nums": [
+      7,
+      2,
+      1
+     ],
+     "d": 8,
+     "days": 3,
+     "story": [
+      {
+       "text": "Each day a runner runs 7/8 mile, then 2/8 mile, then 1/8 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          7,
+          2,
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many miles does the runner run in 3 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          10
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          7
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          2
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "nums": [
+      7,
+      7,
+      6
+     ],
+     "d": 8,
+     "days": 6,
+     "story": [
+      {
+       "text": "Each day a runner runs 7/8 mile, then 7/8 mile, then 6/8 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          7,
+          7,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many miles does the runner run in 6 days?",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          20
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          7
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          7
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "nums": [
+      2,
+      4,
+      1
+     ],
+     "d": 5,
+     "days": 2,
+     "story": [
+      {
+       "text": "Each day a runner runs 2/5 mile, then 4/5 mile, then 1/5 mile.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          4,
+          1
          ]
         }
        ]
@@ -2384,75 +2504,14 @@
          "situation": "equal_groups_total",
          "q": [
           2,
-          1
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
           4
          ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 27,
-    "theta": {},
-    "givens": {
-     "nums": [
-      2,
-      3,
-      3
-     ],
-     "d": 5,
-     "days": 2,
-     "story": [
-      {
-       "text": "Each day a runner runs 2/5 mile, then 3/5 mile, then 3/5 mile.",
-       "asks": [
-        {
-         "situation": "join",
-         "q": [
-          2,
-          3,
-          3
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many miles does the runner run in 2 days?",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
-          8
-         ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
           2,
-          2
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
-          3
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          2,
-          3
+          1
          ]
         }
        ]
@@ -2465,54 +2524,54 @@
     "theta": {},
     "givens": {
      "nums": [
+      5,
       1,
-      3,
       4
      ],
-     "d": 5,
-     "days": 4,
+     "d": 6,
+     "days": 5,
      "story": [
       {
-       "text": "Each day a runner runs 1/5 mile, then 3/5 mile, then 4/5 mile.",
+       "text": "Each day a runner runs 5/6 mile, then 1/6 mile, then 4/6 mile.",
        "asks": [
         {
          "situation": "join",
          "q": [
+          5,
           1,
-          3,
           4
          ]
         }
        ]
       },
       {
-       "text": "How many miles does the runner run in 4 days?",
+       "text": "How many miles does the runner run in 5 days?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          4,
-          8
+          5,
+          10
          ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
-          4,
+          5,
+          5
+         ]
+        },
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
           1
          ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
-          4,
-          3
-         ]
-        },
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          4,
+          5,
           4
          ]
         }
@@ -2527,54 +2586,54 @@
     "givens": {
      "nums": [
       1,
-      3,
-      2
+      2,
+      1
      ],
      "d": 5,
-     "days": 5,
+     "days": 6,
      "story": [
       {
-       "text": "Each day a runner runs 1/5 mile, then 3/5 mile, then 2/5 mile.",
+       "text": "Each day a runner runs 1/5 mile, then 2/5 mile, then 1/5 mile.",
        "asks": [
         {
          "situation": "join",
          "q": [
           1,
-          3,
-          2
+          2,
+          1
          ]
         }
        ]
       },
       {
-       "text": "How many miles does the runner run in 5 days?",
+       "text": "How many miles does the runner run in 6 days?",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          5,
-          6
+          6,
+          4
          ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
-          5,
+          6,
           1
          ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
-          5,
-          3
+          6,
+          2
          ]
         },
         {
          "situation": "equal_groups_total",
          "q": [
-          5,
-          2
+          6,
+          1
          ]
         }
        ]
@@ -2582,6 +2641,7 @@
      ]
     }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

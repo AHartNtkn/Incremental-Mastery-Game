@@ -36,9 +36,11 @@ const make = (sp: MoveSpec<T>, itemPatch: Partial<Item<T>> = {}) => {
   const item: Item<T> = {
     id: "sum/gate", node: "N.sum", claim: "t.sum", kind: "gate", prompt: "Put them together.", palette: ["t.sum"], budget: 1,
     givens: () => ({ a: 3, b: 4 }), grade: (s) => ({ ok: s.sum === s.a + s.b }), goalLeaves: 1, script: [], problem: "p1",
-    display, family: "sum", givensAt: (th) => ({ a: Number(th.a), b: Number(th.b) }), ...itemPatch,
+    display, family: "sum", ...itemPatch,
   };
-  return { cat, item, e: enumerateRoutes(cat, item) };
+  // the item's stored problems (G16): each a problem of its own, posed at its seed
+  const pool = (gs: { a: number; b: number }[]) => ({ at: (s: number): Item<T> => (s === 0 ? item : { ...item, id: `sum@${s}`, givens: () => gs[s - 1] }), stored: gs.length });
+  return { cat, item, pool, e: enumerateRoutes(cat, item) };
 };
 
 const bank: Record<string, BankProblem> = { p1: { id: "p1", family: "sum", givens: { a: 3, b: 4 }, traces: [{ method: "m", steps: [{ id: "s1", rule: "t.sum", inputs: ["given:a", "given:b"], result: 7, reason: "both amounts go in" }] }] } };
@@ -46,7 +48,6 @@ const tr = (patch: Partial<Translation> = {}): Translation => ({
   conventions: { carriers: ["tile", "slot"], bounds: { epsilon: 0.1, N: 20 } },
   types: { "t.sum": { mode: "drag", template: "drop", min_evidence: 0.9 } },
   columns: { "N.sum": [] },
-  families: { sum: { support: { method: "enumerated", thetas: [{ a: 1, b: 2 }, { a: 5, b: 4 }] } } },
   ...patch,
 });
 
@@ -55,7 +56,7 @@ describe("presentation gates catch planted violations (note 15 §7.18)", () => {
   it("a correct toy item passes G12, G13 and G16", () => {
     expect(g12Carriers(good.cat, good.item, good.e, bank, tr()).findings).toEqual([]);
     expect(g13DisplayTiming(good.cat, good.item, good.e).findings).toEqual([]);
-    expect(g16Support(good.cat, good.item, tr()).findings).toEqual([]);
+    expect(g16Support(good.cat, { ...good.item, ...good.pool([{ a: 1, b: 2 }, { a: 5, b: 4 }]) }).findings).toEqual([]);
   });
   it("G12: an operand that is not the step's input (binding identity)", () => {
     const x = make(spec({ operands: () => ["tile-a"] }));
@@ -96,10 +97,7 @@ describe("presentation gates catch planted violations (note 15 §7.18)", () => {
     expect(g14GuessRate(x.cat, x.item, 1).pass).toBe(false);
     expect(g14GuessRate(make(spec()).cat, make(spec()).item).pass).toBe(false);   // no script to replay
   });
-  it("G16: a recorded parameter at which the item has no success", () => {
-    expect(g16Support(good.cat, good.item, tr({ families: { sum: { support: { method: "enumerated", thetas: [{ a: 9, b: 12 }] } } } })).pass).toBe(false);
-  });
-  it("G16: no recorded support", () => {
-    expect(g16Support(good.cat, good.item, tr({ families: {} })).pass).toBe(false);
+  it("G16: a stored problem with no success", () => {
+    expect(g16Support(good.cat, { ...good.item, ...good.pool([{ a: 1, b: 2 }, { a: 9, b: 12 }]) }).pass).toBe(false);
   });
 });

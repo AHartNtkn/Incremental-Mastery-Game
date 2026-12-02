@@ -1,9 +1,6 @@
 {
  "family": "whole_times_test",
- "grid": [
-  {}
- ],
- "instances": 38,
+ "instances": 37,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -21,12 +18,14 @@
   "frac.decide_num_same|word-field": 0.996666,
   "frac.decide_same|option-drop": 0.996666,
   "frac.decide_same|word-field": 0.996666,
-  "frac.meth_common|option-drop": 0.999966,
-  "frac.meth_common|word-field": 0.999966,
+  "frac.meth_common|option-drop": 0.99995,
+  "frac.meth_common|word-field": 0.99995,
+  "frac.meth_half|option-drop": 0.999966,
+  "frac.meth_half|word-field": 0.999966,
   "frac.meth_numerators|option-drop": 0.999966,
   "frac.meth_numerators|word-field": 0.999966,
-  "frac.meth_one|option-drop": 0.999966,
-  "frac.meth_one|word-field": 0.999966,
+  "frac.meth_one|option-drop": 0.99995,
+  "frac.meth_one|word-field": 0.99995,
   "frac.of_parts|fraction-field": 0.999999,
   "frac.unit_count|number-board": 0.999872,
   "frac.unit_count|number-field": 0.999999,
@@ -38,6 +37,8 @@
   "meth.divide|word-field": 0.999999,
   "meth.recall_factor|option-drop": 0.999999,
   "meth.recall_factor|word-field": 0.999999,
+  "mul.double|number-board": 0.99954,
+  "mul.double|number-field": 0.999999,
   "mul.fact|number-board": 0.999943,
   "mul.fact|number-field": 0.999999,
   "mul.missing_fact|number-board": 0.999977,
@@ -58,41 +59,40 @@
  "largest_result": {
   "add.fact": 8,
   "div.fact": 5,
-  "frac.unit_count": 5,
-  "mul.fact": 45,
+  "frac.unit_count": 9,
+  "mul.double": 8,
+  "mul.fact": 81,
   "mul.missing_fact": 5,
   "mul.one": 80,
   "pv.all_zero": 0,
   "pv.bring_down": 8,
-  "pv.combine": 66,
-  "pv.compose": 80,
+  "pv.combine": 42,
+  "pv.compose": 81,
   "pv.term_tens": 80
  },
  "results": {
   "add.fact": [
    [
     3,
-    3
-   ],
-   [
-    5,
-    5
-   ],
-   [
-    7,
     8
    ]
   ],
   "div.fact": [
    [
-    5,
+    3,
     5
    ]
   ],
   "frac.unit_count": [
    [
     1,
-    5
+    9
+   ]
+  ],
+  "mul.double": [
+   [
+    8,
+    8
    ]
   ],
   "mul.fact": [
@@ -106,6 +106,10 @@
    ],
    [
     8,
+    8
+   ],
+   [
+    10,
     10
    ],
    [
@@ -113,72 +117,28 @@
     12
    ],
    [
-    15,
-    15
+    14,
+    16
    ],
    [
     18,
     18
    ],
    [
-    20,
-    20
+    21,
+    21
    ],
    [
     24,
     25
    ],
    [
-    30,
-    30
+    27,
+    27
    ],
    [
-    32,
-    32
-   ],
-   [
-    45,
-    45
-   ]
-  ],
-  "mul.missing_fact": [
-   [
-    5,
-    5
-   ]
-  ],
-  "mul.one": [
-   [
-    2,
-    6
-   ],
-   [
-    9,
-    10
-   ],
-   [
-    12,
-    13
-   ],
-   [
-    17,
-    17
-   ],
-   [
-    24,
-    25
-   ],
-   [
-    28,
-    28
-   ],
-   [
-    32,
-    32
-   ],
-   [
-    40,
-    40
+    35,
+    35
    ],
    [
     42,
@@ -189,20 +149,60 @@
     45
    ],
    [
-    52,
-    52
+    81,
+    81
+   ]
+  ],
+  "mul.missing_fact": [
+   [
+    3,
+    5
+   ]
+  ],
+  "mul.one": [
+   [
+    2,
+    6
    ],
    [
-    61,
-    61
+    8,
+    8
    ],
    [
-    64,
-    64
+    12,
+    12
    ],
    [
-    66,
-    66
+    14,
+    18
+   ],
+   [
+    24,
+    24
+   ],
+   [
+    28,
+    28
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    35,
+    35
+   ],
+   [
+    37,
+    37
+   ],
+   [
+    45,
+    45
+   ],
+   [
+    58,
+    60
    ],
    [
     80,
@@ -217,12 +217,12 @@
   ],
   "pv.bring_down": [
    [
-    2,
+    1,
     2
    ],
    [
-    4,
-    5
+    5,
+    6
    ],
    [
     8,
@@ -231,46 +231,26 @@
   ],
   "pv.combine": [
    [
-    26,
-    26
-   ],
+    42,
+    42
+   ]
+  ],
+  "pv.compose": [
    [
-    28,
-    28
+    36,
+    36
    ],
    [
     42,
     42
    ],
    [
-    48,
-    48
+    58,
+    58
    ],
    [
-    63,
-    63
-   ],
-   [
-    66,
-    66
-   ]
-  ],
-  "pv.compose": [
-   [
-    32,
-    32
-   ],
-   [
-    52,
-    52
-   ],
-   [
-    54,
-    54
-   ],
-   [
-    70,
-    70
+    60,
+    60
    ],
    [
     75,
@@ -281,8 +261,8 @@
     78
    ],
    [
-    80,
-    80
+    81,
+    81
    ]
   ],
   "pv.term_tens": [
@@ -349,6 +329,10 @@
    "option-drop",
    "word-field"
   ],
+  "frac.meth_half": [
+   "option-drop",
+   "word-field"
+  ],
   "frac.meth_numerators": [
    "option-drop",
    "word-field"
@@ -379,6 +363,10 @@
   "meth.recall_factor": [
    "option-drop",
    "word-field"
+  ],
+  "mul.double": [
+   "number-board",
+   "number-field"
   ],
   "mul.fact": [
    "number-board",
@@ -430,16 +418,16 @@
   },
   "reads": {
    "0|pv.all_zero|0": [
-    2,
-    2
+    1,
+    1
    ],
    "0|pv.bring_down|0": [
     8,
     8
    ],
    "1|add.fact|0": [
-    10,
-    10
+    9,
+    9
    ]
   },
   "cells": {
@@ -455,12 +443,12 @@
    {
     "problem": "MCAS-2018-20",
     "givens": {
-     "k": 22,
-     "a_n": 3,
-     "a_d": 6,
-     "m": 66,
+     "k": 12,
+     "a_n": 5,
+     "a_d": 9,
+     "m": 60,
      "c_n": 1,
-     "c_d": 6
+     "c_d": 9
     }
    },
    {
@@ -477,23 +465,23 @@
    {
     "problem": "MCAS-2024-39",
     "givens": {
-     "k": 26,
+     "k": 14,
      "a_n": 3,
-     "a_d": 4,
+     "a_d": 5,
      "m": 1,
-     "c_n": 78,
-     "c_d": 4
+     "c_n": 42,
+     "c_d": 5
     }
    },
    {
     "problem": "MCAS-2026-8",
     "givens": {
-     "k": 18,
-     "a_n": 3,
-     "a_d": 5,
+     "k": 6,
+     "a_n": 7,
+     "a_d": 8,
      "m": 1,
-     "c_n": 54,
-     "c_d": 5
+     "c_n": 42,
+     "c_d": 8
     }
    },
    {
@@ -541,202 +529,81 @@
     }
    }
   ],
-  "thetas": [
-   {
-    "theta": {},
-    "givens": {
-     "k": 13,
-     "a_n": 1,
-     "a_d": 3,
-     "m": 1,
-     "c_n": 13,
-     "c_d": 3
-    }
-   }
-  ],
   "seeds": [
    {
     "seed": 1,
     "theta": {},
     "givens": {
-     "k": 24,
-     "a_n": 1,
-     "a_d": 4,
-     "m": 1,
-     "c_n": 25,
-     "c_d": 4
+     "k": 3,
+     "a_n": 2,
+     "a_d": 11,
+     "m": 6,
+     "c_n": 1,
+     "c_d": 11
     }
    },
    {
     "seed": 2,
     "theta": {},
     "givens": {
-     "k": 13,
-     "a_n": 4,
-     "a_d": 10,
-     "m": 1,
-     "c_n": 53,
-     "c_d": 10
+     "k": 29,
+     "a_n": 2,
+     "a_d": 3,
+     "m": 59,
+     "c_n": 1,
+     "c_d": 3
     }
    },
    {
     "seed": 3,
     "theta": {},
     "givens": {
-     "k": 20,
-     "a_n": 2,
-     "a_d": 6,
-     "m": 40,
-     "c_n": 1,
-     "c_d": 6
+     "k": 6,
+     "a_n": 1,
+     "a_d": 8,
+     "m": 1,
+     "c_n": 6,
+     "c_d": 8
     }
    },
    {
     "seed": 4,
     "theta": {},
     "givens": {
-     "k": 16,
-     "a_n": 5,
-     "a_d": 8,
-     "m": 1,
-     "c_n": 80,
-     "c_d": 8
+     "k": 18,
+     "a_n": 1,
+     "a_d": 10,
+     "m": 18,
+     "c_n": 1,
+     "c_d": 10
     }
    },
    {
     "seed": 5,
     "theta": {},
     "givens": {
-     "k": 4,
+     "k": 27,
      "a_n": 3,
-     "a_d": 8,
+     "a_d": 12,
      "m": 1,
-     "c_n": 12,
-     "c_d": 8
+     "c_n": 82,
+     "c_d": 12
     }
    },
    {
     "seed": 6,
     "theta": {},
     "givens": {
-     "k": 20,
-     "a_n": 3,
-     "a_d": 6,
-     "m": 61,
-     "c_n": 1,
-     "c_d": 6
+     "k": 2,
+     "a_n": 6,
+     "a_d": 12,
+     "m": 1,
+     "c_n": 13,
+     "c_d": 12
     }
    },
    {
     "seed": 7,
-    "theta": {},
-    "givens": {
-     "k": 5,
-     "a_n": 2,
-     "a_d": 3,
-     "m": 10,
-     "c_n": 1,
-     "c_d": 3
-    }
-   },
-   {
-    "seed": 8,
-    "theta": {},
-    "givens": {
-     "k": 20,
-     "a_n": 4,
-     "a_d": 6,
-     "m": 80,
-     "c_n": 1,
-     "c_d": 6
-    }
-   },
-   {
-    "seed": 9,
-    "theta": {},
-    "givens": {
-     "k": 25,
-     "a_n": 1,
-     "a_d": 5,
-     "m": 25,
-     "c_n": 1,
-     "c_d": 5
-    }
-   },
-   {
-    "seed": 10,
-    "theta": {},
-    "givens": {
-     "k": 13,
-     "a_n": 4,
-     "a_d": 6,
-     "m": 52,
-     "c_n": 1,
-     "c_d": 6
-    }
-   },
-   {
-    "seed": 11,
-    "theta": {},
-    "givens": {
-     "k": 8,
-     "a_n": 4,
-     "a_d": 5,
-     "m": 1,
-     "c_n": 32,
-     "c_d": 5
-    }
-   },
-   {
-    "seed": 12,
-    "theta": {},
-    "givens": {
-     "k": 21,
-     "a_n": 3,
-     "a_d": 5,
-     "m": 64,
-     "c_n": 1,
-     "c_d": 5
-    }
-   },
-   {
-    "seed": 13,
-    "theta": {},
-    "givens": {
-     "k": 26,
-     "a_n": 2,
-     "a_d": 3,
-     "m": 52,
-     "c_n": 1,
-     "c_d": 3
-    }
-   },
-   {
-    "seed": 14,
-    "theta": {},
-    "givens": {
-     "k": 3,
-     "a_n": 3,
-     "a_d": 4,
-     "m": 9,
-     "c_n": 1,
-     "c_d": 4
-    }
-   },
-   {
-    "seed": 15,
-    "theta": {},
-    "givens": {
-     "k": 25,
-     "a_n": 1,
-     "a_d": 5,
-     "m": 1,
-     "c_n": 25,
-     "c_d": 5
-    }
-   },
-   {
-    "seed": 16,
     "theta": {},
     "givens": {
      "k": 12,
@@ -748,61 +615,169 @@
     }
    },
    {
-    "seed": 17,
+    "seed": 8,
+    "theta": {},
+    "givens": {
+     "k": 4,
+     "a_n": 2,
+     "a_d": 3,
+     "m": 8,
+     "c_n": 1,
+     "c_d": 3
+    }
+   },
+   {
+    "seed": 9,
     "theta": {},
     "givens": {
      "k": 2,
-     "a_n": 2,
-     "a_d": 10,
-     "m": 4,
+     "a_n": 8,
+     "a_d": 9,
+     "m": 16,
      "c_n": 1,
-     "c_d": 10
+     "c_d": 9
+    }
+   },
+   {
+    "seed": 10,
+    "theta": {},
+    "givens": {
+     "k": 15,
+     "a_n": 1,
+     "a_d": 12,
+     "m": 1,
+     "c_n": 15,
+     "c_d": 12
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {},
+    "givens": {
+     "k": 2,
+     "a_n": 1,
+     "a_d": 12,
+     "m": 1,
+     "c_n": 2,
+     "c_d": 12
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "k": 3,
+     "a_n": 4,
+     "a_d": 5,
+     "m": 1,
+     "c_n": 12,
+     "c_d": 5
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "k": 30,
+     "a_n": 2,
+     "a_d": 3,
+     "m": 1,
+     "c_n": 61,
+     "c_d": 3
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "k": 17,
+     "a_n": 1,
+     "a_d": 3,
+     "m": 17,
+     "c_n": 1,
+     "c_d": 3
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "k": 5,
+     "a_n": 1,
+     "a_d": 6,
+     "m": 5,
+     "c_n": 1,
+     "c_d": 6
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "k": 29,
+     "a_n": 2,
+     "a_d": 12,
+     "m": 58,
+     "c_n": 1,
+     "c_d": 12
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "k": 20,
+     "a_n": 4,
+     "a_d": 5,
+     "m": 80,
+     "c_n": 1,
+     "c_d": 5
     }
    },
    {
     "seed": 18,
     "theta": {},
     "givens": {
-     "k": 16,
-     "a_n": 2,
-     "a_d": 10,
-     "m": 32,
-     "c_n": 1,
-     "c_d": 10
+     "k": 9,
+     "a_n": 9,
+     "a_d": 12,
+     "m": 1,
+     "c_n": 81,
+     "c_d": 12
     }
    },
    {
     "seed": 19,
     "theta": {},
     "givens": {
-     "k": 14,
-     "a_n": 5,
-     "a_d": 6,
+     "k": 4,
+     "a_n": 1,
+     "a_d": 5,
      "m": 1,
-     "c_n": 70,
-     "c_d": 6
+     "c_n": 4,
+     "c_d": 20
     }
    },
    {
     "seed": 20,
     "theta": {},
     "givens": {
-     "k": 6,
-     "a_n": 3,
-     "a_d": 5,
+     "k": 8,
+     "a_n": 2,
+     "a_d": 6,
      "m": 1,
-     "c_n": 18,
-     "c_d": 5
+     "c_n": 16,
+     "c_d": 6
     }
    },
    {
     "seed": 21,
     "theta": {},
     "givens": {
-     "k": 21,
-     "a_n": 2,
+     "k": 30,
+     "a_n": 1,
      "a_d": 5,
-     "m": 42,
+     "m": 30,
      "c_n": 1,
      "c_d": 5
     }
@@ -812,34 +787,34 @@
     "theta": {},
     "givens": {
      "k": 3,
-     "a_n": 4,
-     "a_d": 8,
-     "m": 12,
-     "c_n": 1,
-     "c_d": 8
+     "a_n": 2,
+     "a_d": 3,
+     "m": 1,
+     "c_n": 6,
+     "c_d": 9
     }
    },
    {
     "seed": 23,
     "theta": {},
     "givens": {
-     "k": 3,
-     "a_n": 3,
-     "a_d": 10,
-     "m": 10,
+     "k": 2,
+     "a_n": 4,
+     "a_d": 5,
+     "m": 8,
      "c_n": 1,
-     "c_d": 10
+     "c_d": 5
     }
    },
    {
     "seed": 24,
     "theta": {},
     "givens": {
-     "k": 12,
-     "a_n": 4,
+     "k": 9,
+     "a_n": 3,
      "a_d": 10,
      "m": 1,
-     "c_n": 48,
+     "c_n": 28,
      "c_d": 10
     }
    },
@@ -847,11 +822,11 @@
     "seed": 25,
     "theta": {},
     "givens": {
-     "k": 14,
-     "a_n": 2,
+     "k": 5,
+     "a_n": 7,
      "a_d": 8,
-     "m": 1,
-     "c_n": 28,
+     "m": 35,
+     "c_n": 1,
      "c_d": 8
     }
    },
@@ -859,50 +834,51 @@
     "seed": 26,
     "theta": {},
     "givens": {
-     "k": 4,
-     "a_n": 1,
-     "a_d": 12,
-     "m": 1,
-     "c_n": 5,
-     "c_d": 12
+     "k": 7,
+     "a_n": 2,
+     "a_d": 9,
+     "m": 14,
+     "c_n": 1,
+     "c_d": 9
     }
    },
    {
     "seed": 27,
     "theta": {},
     "givens": {
-     "k": 13,
+     "k": 21,
      "a_n": 2,
-     "a_d": 10,
+     "a_d": 9,
      "m": 1,
-     "c_n": 27,
-     "c_d": 10
+     "c_n": 43,
+     "c_d": 9
     }
    },
    {
     "seed": 28,
     "theta": {},
     "givens": {
-     "k": 17,
-     "a_n": 1,
-     "a_d": 3,
-     "m": 1,
-     "c_n": 17,
-     "c_d": 3
+     "k": 18,
+     "a_n": 2,
+     "a_d": 7,
+     "m": 37,
+     "c_n": 1,
+     "c_d": 7
     }
    },
    {
     "seed": 29,
     "theta": {},
     "givens": {
-     "k": 5,
-     "a_n": 1,
-     "a_d": 6,
-     "m": 6,
-     "c_n": 1,
-     "c_d": 6
+     "k": 13,
+     "a_n": 6,
+     "a_d": 7,
+     "m": 1,
+     "c_n": 78,
+     "c_d": 7
     }
    }
-  ]
+  ],
+  "passed_over": 0
  }
 }

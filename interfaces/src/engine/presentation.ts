@@ -20,8 +20,8 @@
 //                           script alone. A commit where every response is right, or an item above the
 //                           bound, fails: the drag must be redesigned (never switched to typed input).
 //   (G15 gate columns was withdrawn 2026-12-01 with §7.18 rule 4.)
-//   G16 parameter support   rule 12: the item replays at every instance of the posed pool with a
-//                           success found by the bounded route search.
+//   G16 stored problems     P §7.3 step 1: every problem the item's pool stores (Item.at, seeds 1 to
+//                           Item.stored) has a success found by the bounded route search.
 
 import { flattenings, matchRoute } from "./conformance";
 import { enumerateRoutes, type Enumeration } from "./enumerate";
@@ -220,25 +220,21 @@ export function g14GuessRate<S>(cat: Catalog<S>, item: Item<S>, maxGuess = MAX_G
   return ok(G, f, item.id, { guess: g, derivations: derivations.length });
 }
 
-/** G16: the item over its posed pool (§7.18 rule 12): a success at every recorded parameter, found by
- * the bounded route search (§7.15 item 12). A search that stops before finding one is reported. */
-export function g16Support<S>(cat: Catalog<S>, item: Item<S>, tr: Translation | undefined, opts: { stateLimit?: number } = {}): GateResult {
-  const G = "G16 parameter support";
+/** G16: every problem the item's pool stores (P §7.3 step 1) has a success, found by the bounded route
+ * search (§7.15 item 12). A search that stops before finding one is reported. Seed 0, the item itself,
+ * is G10's. */
+export function g16Support<S>(cat: Catalog<S>, item: Item<S>, opts: { stateLimit?: number } = {}): GateResult {
+  const G = "G16 stored problems";
   const f: string[] = [];
-  if (!item.family) return ok(G, ["the item names no family (Item.family)"], item.id);
-  const sup = tr?.families?.[item.family]?.support;
-  const thetas = sup?.thetas ?? sup?.cells?.map((c) => c.representative);
-  if (!thetas?.length) return ok(G, [`family ${item.family}: no recorded parameters to replay`], item.id);
-  if (!item.atTheta && !item.givensAt) return ok(G, ["the item cannot be instantiated at a parameter (Item.atTheta, Item.givensAt)"], item.id);
-  for (const th of thetas) {
-    const at: Item<S> | undefined = item.atTheta ? item.atTheta(th) : { ...item, givens: () => item.givensAt!(th) };
-    if (!at) continue;
-    const label = JSON.stringify(th);
-    let e: Enumeration;
-    try { e = enumerateRoutes(cat, at, { stateLimit: opts.stateLimit ?? 20_000 }); } catch (x) { f.push(`θ=${label}: ${(x as Error).message}`); continue; }
-    if (!e.routes.length) f.push(`θ=${label}: no success ${e.exhausted ? "" : `within ${e.states} states`}`.trim());
+  if (!item.at || !item.stored) return ok(G, [], item.id, { stored: 0 });
+  for (let s = 1; s <= item.stored; s++) {
+    let at: Item<S>, e: Enumeration;
+    try { at = item.at(s); e = enumerateRoutes(cat, at, { stateLimit: opts.stateLimit ?? 20_000 }); } catch (x) { f.push(`seed ${s}: ${(x as Error).message}`); continue; }
+    // a stored problem that does not compile is posed as the item itself, which repeats the worked example
+    if (at.id === item.id) { f.push(`seed ${s}: does not compile, so the item poses its own problem in its place`); continue; }
+    if (!e.routes.length) f.push(`seed ${s} (${at.id}): no success ${e.exhausted ? "" : `within ${e.states} states`}`.trim());
   }
-  return ok(G, f, item.id);
+  return ok(G, f, item.id, { stored: item.stored });
 }
 
 /** Every presentation gate for a subject's items, in one call (any subject's gate runner uses this). */
@@ -247,7 +243,7 @@ export function presentationGates<S>(cat: Catalog<S>, items: Item<S>[], enums: M
   for (const it of items) {
     const e = enums.get(it.id);
     if (!e) { out.push(ok("G12–G16 presentation", ["no route enumeration for this item"], it.id)); continue; }
-    out.push(g12Carriers(cat, it, e, bank, tr), g13DisplayTiming(cat, it, e), g14GuessRate(cat, it, MAX_GUESS, e), g16Support(cat, it, tr, opts));
+    out.push(g12Carriers(cat, it, e, bank, tr), g13DisplayTiming(cat, it, e), g14GuessRate(cat, it, MAX_GUESS, e), g16Support(cat, it, opts));
   }
   return out;
 }

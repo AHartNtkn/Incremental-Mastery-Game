@@ -6,17 +6,17 @@
   "holds": true
  },
  "givens": {
-  "k": 18,
-  "a_n": 3,
-  "a_d": 5,
+  "k": 6,
+  "a_n": 7,
+  "a_d": 8,
   "m": 1,
-  "c_n": 54,
-  "c_d": 5
+  "c_n": 42,
+  "c_d": 8
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s15",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -25,144 +25,41 @@
       "given:a_n",
       "given:a_d"
      ],
-     "result": 3,
-     "reason": "3/5 is 3 parts of size 1/5"
+     "result": 7,
+     "reason": "7/8 is 7 parts of size 1/8"
     },
     {
      "id": "s2",
-     "rule": "pv.split",
+     "rule": "mul.fact",
      "inputs": [
-      "given:k"
+      "given:k",
+      "step:s1"
      ],
-     "result": [
-      8,
-      1
-     ],
-     "reason": "write the number of groups, 18, in the place-value chart, one digit per place"
+     "result": 42,
+     "reason": "6 × 7"
     },
     {
      "id": "s3",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s1",
-      "step:s2#1"
-     ],
-     "result": 3,
-     "reason": "1 × 3 is 3"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s3"
-     ],
-     "result": 30,
-     "reason": "1 ten × 3 = 3 tens, which is 30"
-    },
-    {
-     "id": "s5",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s2#0",
-      "step:s1"
-     ],
-     "result": 24,
-     "reason": "8 × 3 = 24"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": [
-      0,
-      3
-     ],
-     "reason": "write the first of the partial products, 30, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s7",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": [
-      4,
-      2
-     ],
-     "reason": "write the second of the partial products, 24, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.bring_down",
-     "inputs": [
-      "step:s7#0",
-      "step:s6#0"
-     ],
-     "result": 4,
-     "reason": "4 and a 0 in the ones: bring the 4 down"
-    },
-    {
-     "id": "s9",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s6#1",
-      "step:s7#1"
-     ],
-     "result": 5,
-     "reason": "add the tens digits: 3 + 2"
-    },
-    {
-     "id": "s10",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": "no carry",
-     "reason": "5 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s11",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s9",
-      "step:s8"
-     ],
-     "result": 54,
-     "reason": "read the sum off the chart: 54",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s11",
+      "step:s2",
       "given:a_d"
      ],
      "result": [
-      54,
-      5
+      42,
+      8
      ],
-     "reason": "54 parts of size 1/5 is 54/5"
+     "reason": "42 parts of size 1/8 is 42/8"
     },
     {
-     "id": "s13",
+     "id": "s4",
      "rule": "frac.decide_same",
      "inputs": [
-      "step:s12#1",
+      "step:s3#1",
       "given:c_d"
      ],
      "result": "already the same",
-     "reason": "both are in fifths of the same whole: the parts are already the same size",
+     "reason": "both are in eighths of the same whole: the parts are already the same size",
      "kind": "decision",
      "options": [
       "already the same",
@@ -172,25 +69,25 @@
      "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s14",
+     "id": "s5",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s12#0",
-      "step:s12#1",
+      "step:s3#0",
+      "step:s3#1",
       "given:c_n",
-      "step:s12#1"
+      "step:s3#1"
      ],
      "result": "=",
-     "reason": "both in fifths: compare how many, 54 and 54",
+     "reason": "both in eighths: compare how many, 42 and 42",
      "after": [
-      "step:s13"
+      "step:s4"
      ]
     },
     {
-     "id": "s15",
+     "id": "s6",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s14"
+      "step:s5"
      ],
      "result": true,
      "reason": "the two sides are equal only if the fractions are"

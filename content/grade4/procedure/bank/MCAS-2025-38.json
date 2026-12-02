@@ -6,15 +6,15 @@
   "over1": true
  },
  "givens": {
-  "a_n": 5,
-  "a_d": 4,
-  "c_n": 10,
-  "c_d": 8
+  "a_n": 13,
+  "a_d": 10,
+  "c_n": 15,
+  "c_d": 12
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s7",
+   "answer": "step:s27",
    "steps": [
     {
      "id": "s1",
@@ -41,8 +41,8 @@
       "given:a_d",
       "given:c_d"
      ],
-     "result": "scale one fraction",
-     "reason": "8 is a multiple of 4: rewrite the fraction in fourths as eighths",
+     "result": "use the product of the denominators",
+     "reason": "neither 10 nor 12 is a multiple of the other: use 10 × 12",
      "kind": "decision",
      "options": [
       "already the same",
@@ -56,179 +56,281 @@
     },
     {
      "id": "s3",
-     "rule": "meth.divide",
+     "rule": "pv.times_pow10",
      "inputs": [
       "given:c_d",
       "given:a_d"
      ],
-     "result": "÷",
-     "reason": "divide: 8 ÷ 4",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "result": 120,
+     "reason": "12 × 10: each digit moves 1 place up",
      "after": [
       "step:s2"
      ]
     },
     {
      "id": "s4",
-     "rule": "div.fact",
+     "rule": "pv.split",
      "inputs": [
-      "given:c_d",
-      "given:a_d"
+      "given:a_n"
      ],
-     "result": 2,
-     "reason": "8 ÷ 4: 4 × 2 = 8",
-     "after": [
-      "step:s3"
-     ]
+     "result": [
+      3,
+      1
+     ],
+     "reason": "write the first numerator, 13, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
-     "rule": "mul.fact",
+     "rule": "pv.split",
      "inputs": [
-      "given:a_n",
-      "step:s4"
+      "given:c_d"
      ],
-     "result": 10,
-     "reason": "5 × 2"
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the second denominator, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s6",
-     "rule": "frac.cmp_like",
+     "rule": "mul.one",
      "inputs": [
-      "step:s5",
-      "given:c_d",
-      "given:c_n",
-      "given:c_d"
+      "step:s5#1",
+      "step:s4#1"
      ],
-     "result": "=",
-     "reason": "both in eighths: compare how many, 10 and 10"
+     "result": 1,
+     "reason": "1 × 1 is 1"
     },
     {
      "id": "s7",
-     "rule": "test.is_equal",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s6"
+      "step:s4#1"
      ],
-     "result": true,
-     "reason": "the fractions are equivalent only if the relation is =: it is"
-    }
-   ]
-  },
-  {
-   "method": "taught: the factor from 8 and 4 by ×",
-   "answer": "step:s7",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:a_n",
-      "given:a_d",
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+     "result": 10,
+     "reason": "1 ten is 10"
     },
     {
-     "id": "s2",
-     "rule": "frac.decide_same",
+     "id": "s8",
+     "rule": "pv.term_tens",
      "inputs": [
-      "given:a_d",
-      "given:c_d"
+      "step:s5#1"
      ],
-     "result": "scale one fraction",
-     "reason": "8 is a multiple of 4: rewrite the fraction in fourths as eighths",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the denominators"
-     ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
+     "result": 10,
+     "reason": "1 ten is 10"
     },
     {
-     "id": "s3",
-     "rule": "meth.recall_factor",
+     "id": "s9",
+     "rule": "pv.unit_product",
      "inputs": [
-      "given:c_d",
-      "given:a_d"
+      "step:s7",
+      "step:s8"
      ],
-     "result": "×",
-     "reason": "recall the fact: 4 × ? = 8",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s2"
-     ]
+     "result": 100,
+     "reason": "tens times tens make hundreds"
     },
     {
-     "id": "s4",
-     "rule": "mul.missing_fact",
+     "id": "s10",
+     "rule": "pv.term_hundreds",
      "inputs": [
-      "given:a_d",
-      "given:c_d"
+      "step:s6",
+      "step:s9"
+     ],
+     "result": 100,
+     "reason": "1 hundred: 10 × 10 = 100"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s5#0",
+      "step:s4#1"
      ],
      "result": 2,
-     "reason": "4 × what is 8? 2",
+     "reason": "1 × 2 is 2"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 20,
+     "reason": "1 ten × 2 = 2 tens, which is 20"
+    },
+    {
+     "id": "s13",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s4#0",
+      "step:s5#1"
+     ],
+     "result": 3,
+     "reason": "3 × 1 is 3"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 30,
+     "reason": "3 × 1 ten = 3 tens, which is 30"
+    },
+    {
+     "id": "s15",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s5#0"
+     ],
+     "result": 6,
+     "reason": "3 × 2 = 6"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      0,
+      0,
+      1
+     ],
+     "reason": "write one of the partial products, 100, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write one of the partial products, 20, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write one of the partial products, 30, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": [
+      6
+     ],
+     "reason": "write one of the partial products, 6, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s19#0",
+      "step:s16#0",
+      "step:s17#0",
+      "step:s18#0"
+     ],
+     "result": 6,
+     "reason": "6 and only 0s in the ones: bring the 6 down"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#1",
+      "step:s18#1"
+     ],
+     "result": 5,
+     "reason": "add the tens digits: 2 + 3"
+    },
+    {
+     "id": "s22",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s23",
+     "rule": "copy",
+     "inputs": [
+      "step:s16#2"
+     ],
+     "result": 1,
+     "reason": "nothing else in the hundreds: bring the 1 down",
      "after": [
-      "step:s3"
+      "step:s22"
      ]
     },
     {
-     "id": "s5",
-     "rule": "mul.fact",
+     "id": "s24",
+     "rule": "pv.compose",
      "inputs": [
-      "given:a_n",
-      "step:s4"
+      "step:s23",
+      "step:s21",
+      "step:s20"
      ],
-     "result": 10,
-     "reason": "5 × 2"
+     "result": 156,
+     "reason": "read the sum off the chart: 156"
     },
     {
-     "id": "s6",
+     "id": "s25",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:c_n",
+      "given:a_d"
+     ],
+     "result": 150,
+     "reason": "15 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s26",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s5",
-      "given:c_d",
-      "given:c_n",
-      "given:c_d"
+      "step:s24",
+      "step:s3",
+      "step:s25",
+      "step:s3"
      ],
-     "result": "=",
-     "reason": "both in eighths: compare how many, 10 and 10"
+     "result": ">",
+     "reason": "both in parts of size 1/120: compare how many, 156 and 150"
     },
     {
-     "id": "s7",
+     "id": "s27",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s6"
+      "step:s26"
      ],
-     "result": true,
-     "reason": "the fractions are equivalent only if the relation is =: it is"
+     "result": false,
+     "reason": "the fractions are equivalent only if the relation is =: it is >, so they are not"
     }
    ]
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s8",
+   "answer": "step:s47",
    "steps": [
     {
      "id": "s1",
@@ -255,8 +357,8 @@
       "given:a_n",
       "given:c_n"
      ],
-     "result": "scale one fraction",
-     "reason": "10 is a multiple of 5: scale the fraction with fewer parts",
+     "result": "use the product of the numerators",
+     "reason": "neither 13 nor 15 is a multiple of the other: use 13 × 15",
      "kind": "decision",
      "options": [
       "already the same",
@@ -270,193 +372,492 @@
     },
     {
      "id": "s3",
-     "rule": "meth.divide",
+     "rule": "pv.split",
      "inputs": [
-      "given:c_n",
       "given:a_n"
      ],
-     "result": "÷",
-     "reason": "divide: 10 ÷ 5",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
+     "result": [
+      3,
+      1
      ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "reason": "write the numerator, 13, in the place-value chart, one digit per place",
      "after": [
       "step:s2"
      ]
     },
     {
      "id": "s4",
-     "rule": "div.fact",
+     "rule": "pv.split",
      "inputs": [
-      "given:c_n",
-      "given:a_n"
+      "given:c_n"
      ],
-     "result": 2,
-     "reason": "10 ÷ 5: 5 × 2 = 10",
-     "after": [
-      "step:s3"
-     ]
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write the other numerator, 15, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
-     "rule": "mul.fact",
+     "rule": "mul.one",
      "inputs": [
-      "given:a_n",
-      "step:s4"
+      "step:s4#1",
+      "step:s3#1"
      ],
-     "result": 10,
-     "reason": "5 × 2"
+     "result": 1,
+     "reason": "1 × 1 is 1"
     },
     {
      "id": "s6",
-     "rule": "mul.fact",
+     "rule": "pv.term_tens",
      "inputs": [
-      "given:a_d",
-      "step:s4"
+      "step:s3#1"
      ],
-     "result": 8,
-     "reason": "4 × 2"
+     "result": 10,
+     "reason": "1 ten is 10"
     },
     {
      "id": "s7",
-     "rule": "frac.via_numerators",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s5",
-      "step:s6",
-      "given:c_n",
-      "given:c_d"
+      "step:s4#1"
      ],
-     "result": "=",
-     "reason": "the same number of parts, and both in eighths: the parts are the same size, so the fractions are equal"
+     "result": 10,
+     "reason": "1 ten is 10"
     },
     {
      "id": "s8",
-     "rule": "test.is_equal",
+     "rule": "pv.unit_product",
      "inputs": [
+      "step:s6",
       "step:s7"
      ],
-     "result": true,
-     "reason": "the fractions are equivalent only if the relation is =: it is"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare the sizes of the parts, the factor from 10 and 5 by ×",
-   "answer": "step:s8",
-   "steps": [
+     "result": 100,
+     "reason": "tens times tens make hundreds"
+    },
     {
-     "id": "s1",
-     "rule": "frac.meth_numerators",
+     "id": "s9",
+     "rule": "pv.term_hundreds",
      "inputs": [
-      "given:a_n",
-      "given:a_d",
+      "step:s5",
+      "step:s8"
+     ],
+     "result": 100,
+     "reason": "1 hundred: 10 × 10 = 100"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s4#0",
+      "step:s3#1"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 50,
+     "reason": "1 ten × 5 = 5 tens, which is 50"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#1"
+     ],
+     "result": 3,
+     "reason": "3 × 1 is 3"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 30,
+     "reason": "3 × 1 ten = 3 tens, which is 30"
+    },
+    {
+     "id": "s14",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": 15,
+     "reason": "3 × 5 = 15"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      0,
+      0,
+      1
+     ],
+     "reason": "write one of the partial products, 100, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write one of the partial products, 50, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write one of the partial products, 30, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write one of the partial products, 15, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s18#0",
+      "step:s15#0",
+      "step:s16#0",
+      "step:s17#0"
+     ],
+     "result": 5,
+     "reason": "5 and only 0s in the ones: bring the 5 down"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16#1",
+      "step:s17#1"
+     ],
+     "result": 8,
+     "reason": "add the tens digits: 5 + 3"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20",
+      "step:s18#1"
+     ],
+     "result": 9,
+     "reason": "and the next tens digit: 8 + 1"
+    },
+    {
+     "id": "s22",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "no carry",
+     "reason": "9 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s23",
+     "rule": "copy",
+     "inputs": [
+      "step:s15#2"
+     ],
+     "result": 1,
+     "reason": "nothing else in the hundreds: bring the 1 down",
+     "after": [
+      "step:s22"
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s21",
+      "step:s19"
+     ],
+     "result": 195,
+     "reason": "read the sum off the chart: 195"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.times_pow10",
+     "inputs": [
       "given:c_n",
+      "given:a_d"
+     ],
+     "result": 150,
+     "reason": "15 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.split",
+     "inputs": [
       "given:c_d"
      ],
-     "result": "compare the sizes of the parts",
-     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare the sizes of the parts"
+     "result": [
+      2,
+      1
      ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+     "reason": "write the denominator, 12, in the place-value chart, one digit per place"
     },
     {
-     "id": "s2",
-     "rule": "frac.decide_num_same",
+     "id": "s27",
+     "rule": "mul.one",
      "inputs": [
-      "given:a_n",
-      "given:c_n"
+      "step:s3#1",
+      "step:s26#1"
      ],
-     "result": "scale one fraction",
-     "reason": "10 is a multiple of 5: scale the fraction with fewer parts",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the numerators"
-     ],
-     "feature": "the numerators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s1"
-     ]
+     "result": 1,
+     "reason": "1 × 1 is 1"
     },
     {
-     "id": "s3",
-     "rule": "meth.recall_factor",
+     "id": "s28",
+     "rule": "pv.term_tens",
      "inputs": [
-      "given:c_n",
-      "given:a_n"
+      "step:s26#1"
      ],
-     "result": "×",
-     "reason": "recall the fact: 5 × ? = 10",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s2"
-     ]
+     "result": 10,
+     "reason": "1 ten is 10"
     },
     {
-     "id": "s4",
-     "rule": "mul.missing_fact",
+     "id": "s29",
+     "rule": "pv.term_tens",
      "inputs": [
-      "given:a_n",
-      "given:c_n"
+      "step:s3#1"
+     ],
+     "result": 10,
+     "reason": "1 ten is 10"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.unit_product",
+     "inputs": [
+      "step:s28",
+      "step:s29"
+     ],
+     "result": 100,
+     "reason": "tens times tens make hundreds"
+    },
+    {
+     "id": "s31",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s27",
+      "step:s30"
+     ],
+     "result": 100,
+     "reason": "1 hundred: 10 × 10 = 100"
+    },
+    {
+     "id": "s32",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s3#0",
+      "step:s26#1"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3"
+    },
+    {
+     "id": "s33",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": 30,
+     "reason": "1 ten × 3 = 3 tens, which is 30"
+    },
+    {
+     "id": "s34",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s26#0",
+      "step:s3#1"
      ],
      "result": 2,
-     "reason": "5 × what is 10? 2",
+     "reason": "2 × 1 is 2"
+    },
+    {
+     "id": "s35",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": 20,
+     "reason": "2 × 1 ten = 2 tens, which is 20"
+    },
+    {
+     "id": "s36",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s26#0",
+      "step:s3#0"
+     ],
+     "result": 6,
+     "reason": "2 × 3 = 6"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": [
+      0,
+      0,
+      1
+     ],
+     "reason": "write one of the partial products, 100, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s38",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write one of the partial products, 30, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s39",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write one of the partial products, 20, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s40",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s36"
+     ],
+     "result": [
+      6
+     ],
+     "reason": "write one of the partial products, 6, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s41",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s40#0",
+      "step:s37#0",
+      "step:s38#0",
+      "step:s39#0"
+     ],
+     "result": 6,
+     "reason": "6 and only 0s in the ones: bring the 6 down"
+    },
+    {
+     "id": "s42",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s38#1",
+      "step:s39#1"
+     ],
+     "result": 5,
+     "reason": "add the tens digits: 3 + 2"
+    },
+    {
+     "id": "s43",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s44",
+     "rule": "copy",
+     "inputs": [
+      "step:s37#2"
+     ],
+     "result": 1,
+     "reason": "nothing else in the hundreds: bring the 1 down",
      "after": [
-      "step:s3"
+      "step:s43"
      ]
     },
     {
-     "id": "s5",
-     "rule": "mul.fact",
+     "id": "s45",
+     "rule": "pv.compose",
      "inputs": [
-      "given:a_n",
-      "step:s4"
+      "step:s44",
+      "step:s42",
+      "step:s41"
      ],
-     "result": 10,
-     "reason": "5 × 2"
+     "result": 156,
+     "reason": "read the sum off the chart: 156"
     },
     {
-     "id": "s6",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:a_d",
-      "step:s4"
-     ],
-     "result": 8,
-     "reason": "4 × 2"
-    },
-    {
-     "id": "s7",
+     "id": "s46",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s5",
-      "step:s6",
-      "given:c_n",
-      "given:c_d"
+      "step:s24",
+      "step:s25",
+      "step:s24",
+      "step:s45"
      ],
-     "result": "=",
-     "reason": "the same number of parts, and both in eighths: the parts are the same size, so the fractions are equal"
+     "result": ">",
+     "reason": "the same number of parts: parts of size 1/150 are larger than parts of size 1/156, so 195/150 is greater than 195/156"
     },
     {
-     "id": "s8",
+     "id": "s47",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s7"
+      "step:s46"
      ],
-     "result": true,
-     "reason": "the fractions are equivalent only if the relation is =: it is"
+     "result": false,
+     "reason": "the fractions are equivalent only if the relation is =: it is >, so they are not"
     }
    ]
   }
