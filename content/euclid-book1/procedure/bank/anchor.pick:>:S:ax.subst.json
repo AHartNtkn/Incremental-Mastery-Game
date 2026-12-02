@@ -1,0 +1,72 @@
+{
+ "id": "anchor.pick:>:S:ax.subst",
+ "family": "anchor.pick:>:S:ax.subst",
+ "item": null,
+ "anchor_of": "ax.subst",
+ "written_anchor": "pick:>:S:ax.subst",
+ "taken_from": "psn1894_xvii_4b",
+ "params": {},
+ "givens": {
+  "h1": [
+   ">",
+   [
+    "S:AE",
+    "S:EO"
+   ],
+   [
+    "S:CF",
+    "S:EO"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "S:AE",
+    "S:EO"
+   ],
+   [
+    "S:CF",
+    "S:FO"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      ">",
+      [
+       "S:CF",
+       "S:FO"
+      ],
+      [
+       "S:CF",
+       "S:EO"
+      ]
+     ],
+     "reason": "the squares on OE, EA together equal the squares on OF, FC together: so the squares on OF, FC together are greater than the squares on CF, OE together",
+     "pick": {
+      "goal": ">:S",
+      "menu": [
+       "ax.add_unequal",
+       "ax.cancel",
+       "ax.subst",
+       "ax.subtract_unequal",
+       "ax.trans_unequal",
+       "ax.whole_part_sum",
+       "lem.sq_greater"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

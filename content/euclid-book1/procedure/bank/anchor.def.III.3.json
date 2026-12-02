@@ -1,0 +1,117 @@
+{
+ "id": "anchor.def.III.3",
+ "family": "anchor.def.III.3",
+ "item": null,
+ "anchor_of": "def.III.3",
+ "written_anchor": "def.III.3",
+ "taken_from": "hulme1882_154",
+ "params": {},
+ "givens": {
+  "o1": {
+   "circle": [
+    "X",
+    "M"
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.37,
+    0.5
+   ]
+  },
+  "M": {
+   "pt": "M",
+   "at": [
+    0.5,
+    0.5
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:MX"
+     ],
+     [
+      "s:MY"
+     ]
+    ]
+   ]
+  },
+  "o2": {
+   "circle": [
+    "Y",
+    "M"
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.63,
+    0.5
+   ]
+  },
+  "U": {
+   "pt": "U",
+   "at": [
+    0.585537381,
+    0.377839959
+   ],
+   "on": [
+    {
+     "circle": [
+      "Y",
+      "M"
+     ]
+    }
+   ]
+  },
+  "h1": [
+   "out",
+   "U",
+   "XM"
+  ],
+  "d1": {
+   "seg": "XY"
+  },
+  "d2": {
+   "seg": "UX"
+  },
+  "d3": {
+   "seg": "UY"
+  },
+  "l1": [
+   "line",
+   "YMX"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.III.3",
+     "inputs": [
+      "given:o1",
+      "given:X",
+      "given:M",
+      "given:o2",
+      "given:Y",
+      "given:M",
+      "given:M",
+      "given:U",
+      "given:h1"
+     ],
+     "result": [
+      "touch_out",
+      "XM",
+      "YM",
+      "M"
+     ],
+     "reason": "the circles meet at M and any other point of the circle with centre Y is without the circle with centre X: they meet and do not cut, so they touch at M"
+    }
+   ]
+  }
+ ]
+}

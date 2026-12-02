@@ -4,55 +4,56 @@
  "item": null,
  "anchor_of": "fig.par_on_line",
  "written_anchor": "fig.par_on_line",
- "taken_from": "ont1873a_8",
+ "taken_from": "ont1875_6",
  "params": {},
  "givens": {
   "h1": [
    "par",
-   "BC",
-   "DF"
+   "AB",
+   "EK"
   ],
-  "D": {
-   "pt": "D",
+  "E": {
+   "pt": "E",
    "at": [
-    0.3,
+    0.625,
     0.475
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.375,
+    1.125
+   ],
+   "facts": [
+    [
+     "par",
+     "AB",
+     "EK"
+    ]
    ]
   },
   "F": {
    "pt": "F",
    "at": [
-    1.0,
-    0.425
+    0.5,
+    0.8
    ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:DE"
-     ],
-     [
-      "s:EF"
-     ]
-    ]
-   ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.65,
-    0.45
+   "on": [
+    {
+     "seg": "EK"
+    },
+    {
+     "seg": "BC"
+    }
    ]
   },
   "d1": {
-   "seg": "DE"
-  },
-  "d2": {
-   "seg": "DF"
+   "seg": "EK"
   },
   "l1": [
    "line",
-   "DEF"
+   "EFK"
   ]
  },
  "traces": [
@@ -64,16 +65,16 @@
      "rule": "fig.par_on_line",
      "inputs": [
       "given:h1",
-      "given:D",
-      "given:F",
-      "given:E"
+      "given:E",
+      "given:K",
+      "given:F"
      ],
      "result": [
       "par",
-      "BC",
-      "DE"
+      "AB",
+      "EF"
      ],
-     "reason": "E is on DF, so DE is parallel to BC"
+     "reason": "F is on the parallel through E, so EF is parallel to AB"
     }
    ]
   }

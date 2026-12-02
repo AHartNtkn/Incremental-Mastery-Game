@@ -4,48 +4,26 @@
  "item": null,
  "anchor_of": "c.I11",
  "written_anchor": "c.I11",
- "taken_from": "cop1889_7b",
+ "taken_from": "sa1868_6",
  "params": {},
  "givens": {
-  "D": {
-   "pt": "D",
+  "P": {
+   "pt": "P",
    "at": [
-    0.5,
-    0.25
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:BD"
-     ],
-     [
-      "s:CD"
-     ]
-    ]
+    0.55,
+    0.7
    ]
   },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.15,
-    0.2
-   ]
-  },
-  "C": {
-   "pt": "C",
+  "Q": {
+   "pt": "Q",
    "at": [
     0.85,
-    0.3
+    0.75
    ]
   },
   "d1": {
-   "seg": "BC"
-  },
-  "l1": [
-   "line",
-   "BDC"
-  ]
+   "seg": "PQ"
+  }
  },
  "traces": [
   {
@@ -55,15 +33,15 @@
      "id": "s1",
      "rule": "c.I11",
      "inputs": [
-      "given:D",
-      "given:B",
-      "given:C"
+      "given:P",
+      "given:P",
+      "given:Q"
      ],
      "result": {
       "pt": "K",
       "at": [
-       0.4,
-       0.95
+       0.5,
+       1.0
       ],
       "facts": [
        [
@@ -72,24 +50,24 @@
          "R"
         ],
         [
-         "a:BDK"
+         "a:KPQ"
         ]
        ]
       ]
      },
-     "reason": "at D draw DK at right angles to BC"
+     "reason": "at P draw PK at right angles to PQ, to give a right angle"
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:D",
-      "step:s1"
+      "step:s1",
+      "given:P"
      ],
      "result": {
-      "seg": "DK"
+      "seg": "KP"
      },
-     "reason": "join DK"
+     "reason": "join KP"
     }
    ]
   }

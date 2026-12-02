@@ -1,30 +1,30 @@
 {
- "id": "anchor.pick:=:S:ax.trans",
- "family": "anchor.pick:=:S:ax.trans",
+ "id": "anchor.pick:=:Sn:ax.trans",
+ "family": "anchor.pick:=:Sn:ax.trans",
  "item": null,
  "anchor_of": "ax.trans",
- "written_anchor": "pick:=:S:ax.trans",
- "taken_from": "ont1873a_6",
+ "written_anchor": "pick:=:Sn:ax.trans",
+ "taken_from": "rmc1881jul_2b",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "S:AB",
-    "S:BC"
+    "S:AB"
    ],
    [
-    "S:AC"
+    "S:AE",
+    "n:BCDHKE"
    ]
   ],
   "h2": [
    "=",
    [
-    "S:AC"
+    "S:AB"
    ],
    [
-    "S:AD",
-    "S:CD"
+    "S:AE",
+    "S:EP"
    ]
   ]
  },
@@ -42,24 +42,22 @@
      "result": [
       "=",
       [
-       "S:AB",
-       "S:BC"
+       "S:AE",
+       "S:EP"
       ],
       [
-       "S:AD",
-       "S:CD"
+       "S:AE",
+       "n:BCDHKE"
       ]
      ],
-     "reason": "both equal the square on AC, so the squares on AB, BC together equal the squares on AD, DC",
+     "reason": "both equal the square on AB: the square on AE with the gnomon equals the squares on AE and EP",
      "pick": {
-      "goal": "=:S",
+      "goal": "=:Sn",
       "menu": [
-       "I.47",
        "ax.add",
        "ax.doubles",
        "ax.subst",
-       "ax.trans",
-       "lem.sq_of_equal"
+       "ax.trans"
       ]
      }
     }

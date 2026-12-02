@@ -4,78 +4,69 @@
  "item": null,
  "anchor_of": "c.I12",
  "written_anchor": "c.I12",
- "taken_from": "ont1873b_6",
+ "taken_from": "bom1879_matric_8",
  "params": {},
  "givens": {
-  "A": {
-   "pt": "A",
+  "F": {
+   "pt": "F",
    "at": [
-    0.233159597,
-    0.381607969
+    0.494485258,
+    0.502488055
+   ],
+   "on": [
+    {
+     "seg": "BD"
+    },
+    {
+     "seg": "CE"
+    }
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.833159597,
-    0.381607969
+    0.31,
+    0.39
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.533159597,
-    0.810052371
+    0.71,
+    0.39
    ]
   },
   "d1": {
-   "seg": "AB"
-  },
-  "d2": {
-   "seg": "AC"
-  },
-  "d3": {
    "seg": "BC"
   },
   "D": {
    "pt": "D",
    "at": [
-    0.413159597,
-    0.381607969
+    0.626943542336,
+    0.583253178425
    ]
   },
-  "l1": [
-   "line",
-   "ADB"
-  ],
+  "d2": {
+   "seg": "BD"
+  },
   "E": {
    "pt": "E",
    "at": [
-    0.292377784,
-    0.466180304
+    0.380915642441,
+    0.561765787076
    ]
   },
+  "d3": {
+   "seg": "CE"
+  },
+  "l1": [
+   "line",
+   "BFD"
+  ],
   "l2": [
    "line",
-   "AEC"
-  ],
-  "F": {
-   "pt": "F",
-   "at": [
-    0.694983827,
-    0.578943419
-   ]
-  },
-  "l3": [
-   "line",
-   "BFC"
-  ],
-  "d4": {
-   "seg": "DE"
-  },
-  "d5": {
-   "seg": "DF"
-  }
+   "CFE"
+  ]
  },
  "traces": [
   {
@@ -85,15 +76,15 @@
      "id": "s1",
      "rule": "c.I12",
      "inputs": [
-      "given:A",
+      "given:F",
       "given:B",
       "given:C"
      ],
      "result": {
       "pt": "G",
       "at": [
-       0.635765639984,
-       0.663515755241
+       0.494485258,
+       0.39
       ],
       "facts": [
        [
@@ -102,25 +93,24 @@
          "R"
         ],
         [
-         "a:AGB"
+         "a:BGF"
         ]
        ]
       ]
      },
-     "reason": "from A let fall AG perpendicular to BC",
-     "free": "either extremity of the base: from A to BC, or from B to AC"
+     "reason": "from F draw FG perpendicular to BC"
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:A",
+      "given:F",
       "step:s1"
      ],
      "result": {
-      "seg": "AG"
+      "seg": "FG"
      },
-     "reason": "join AG"
+     "reason": "join FG"
     }
    ]
   }

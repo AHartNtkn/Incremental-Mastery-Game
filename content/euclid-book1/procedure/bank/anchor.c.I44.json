@@ -1,0 +1,174 @@
+{
+ "id": "anchor.c.I44",
+ "family": "anchor.c.I44",
+ "item": null,
+ "anchor_of": "c.I44",
+ "written_anchor": "c.I44",
+ "taken_from": "hulme1882_300b",
+ "params": {},
+ "givens": {
+  "P": {
+   "pt": "P",
+   "at": [
+    0.3,
+    0.8
+   ]
+  },
+  "M": {
+   "pt": "M",
+   "at": [
+    0.6,
+    0.8
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:MP"
+     ],
+     [
+      "s:MQ"
+     ]
+    ]
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.25,
+    0.15
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.1,
+    0.5
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.45,
+    0.45
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.9,
+    0.8
+   ]
+  },
+  "d4": {
+   "seg": "PQ"
+  },
+  "l1": [
+   "line",
+   "PMQ"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I44",
+     "inputs": [
+      "given:P",
+      "given:M",
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:A",
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "points": {
+       "X": [
+        0.483333333333,
+        0.991666666667
+       ],
+       "Y": [
+        0.183333333333,
+        0.991666666667
+       ]
+      },
+      "facts": [
+       [
+        "pg",
+        "MPYX"
+       ],
+       [
+        "=",
+        [
+         "q:MPYX"
+        ],
+        [
+         "t:ABC"
+        ]
+       ],
+       [
+        "=",
+        [
+         "a:ABC"
+        ],
+        [
+         "a:PMX"
+        ]
+       ]
+      ]
+     },
+     "reason": "to the straight line PM apply, in the angle ABC, the parallelogram PMXY equal to the triangle ABC"
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:P",
+      "step:s1#Y"
+     ],
+     "result": {
+      "seg": "PY"
+     },
+     "reason": "join PY"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1#X",
+      "step:s1#Y"
+     ],
+     "result": {
+      "seg": "XY"
+     },
+     "reason": "join XY"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:M",
+      "step:s1#X"
+     ],
+     "result": {
+      "seg": "MX"
+     },
+     "reason": "join MX"
+    }
+   ]
+  }
+ ]
+}

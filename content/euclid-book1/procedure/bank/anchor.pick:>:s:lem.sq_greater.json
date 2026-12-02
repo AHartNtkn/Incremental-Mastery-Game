@@ -1,0 +1,58 @@
+{
+ "id": "anchor.pick:>:s:lem.sq_greater",
+ "family": "anchor.pick:>:s:lem.sq_greater",
+ "item": null,
+ "anchor_of": "lem.sq_greater",
+ "written_anchor": "pick:>:s:lem.sq_greater",
+ "taken_from": "psn1894_xvii_4b",
+ "params": {},
+ "givens": {
+  "h1": [
+   ">",
+   [
+    "S:FO"
+   ],
+   [
+    "S:EO"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "lem.sq_greater",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      ">",
+      [
+       "s:FO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "the greater square stands on the greater straight line: OF is greater than OE",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "I.21",
+       "ax.add_unequal",
+       "ax.halves_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_seg",
+       "ax.whole_part_sum",
+       "lem.sq_greater"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

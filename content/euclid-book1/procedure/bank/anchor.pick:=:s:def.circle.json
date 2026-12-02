@@ -4,78 +4,50 @@
  "item": null,
  "anchor_of": "def.circle",
  "written_anchor": "pick:=:s:def.circle",
- "taken_from": "csc1873may_5",
+ "taken_from": "jc1858_4b",
  "params": {},
  "givens": {
   "o1": {
    "circle": [
-    "O",
-    "A"
-   ]
-  },
-  "O": {
-   "pt": "O",
-   "at": [
-    0.51,
-    0.475
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:AO"
-     ],
-     [
-      "s:CO"
-     ]
-    ]
+    "A",
+    "C"
    ]
   },
   "A": {
    "pt": "A",
    "at": [
-    0.3,
-    0.55
+    0.45432407,
+    0.351194422
    ]
   },
-  "B": {
-   "pt": "B",
+  "C": {
+   "pt": "C",
    "at": [
-    0.585,
-    0.685
+    0.480470793,
+    0.650052832
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.224510737,
+    0.544030705
    ],
    "on": [
     {
      "circle": [
-      "O",
-      "A"
-     ]
-    },
-    {
-     "ray": [
-      "F",
-      "O"
+      "A",
+      "C"
      ]
     }
    ]
   },
-  "F": {
-   "pt": "F",
-   "at": [
-    0.66,
-    0.895
-   ]
-  },
   "d1": {
-   "seg": "FO"
+   "seg": "AC"
   },
   "d2": {
-   "seg": "FO"
-  },
-  "l1": [
-   "line",
-   "FBO"
-  ]
+   "seg": "AD"
+  }
  },
  "traces": [
   {
@@ -86,45 +58,30 @@
      "rule": "def.circle",
      "inputs": [
       "given:o1",
-      "given:O",
       "given:A",
-      "given:B"
+      "given:C",
+      "given:D"
      ],
      "result": [
       "=",
       [
-       "s:AO"
+       "s:AC"
       ],
       [
-       "s:BO"
+       "s:AD"
       ]
      ],
-     "reason": "OB is drawn from the centre to the circle, so it equals OA",
+     "reason": "D is on the circle with centre A through C, so AD equals AC",
      "pick": {
       "goal": "=:s",
       "menu": [
-       "ax.add",
        "ax.common",
-       "ax.doubles",
        "c.I1",
        "c.I10",
-       "c.I3",
-       "def.circle",
-       "fig.seg_sum"
+       "c.I2",
+       "def.circle"
       ]
      }
-    },
-    {
-     "id": "s2",
-     "rule": "g.join",
-     "inputs": [
-      "given:A",
-      "given:O"
-     ],
-     "result": {
-      "seg": "AO"
-     },
-     "reason": "join AO"
     }
    ]
   }

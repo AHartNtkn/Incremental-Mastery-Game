@@ -7,6 +7,13 @@
  "taken_from": "ont1873a_7",
  "params": {},
  "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.225,
+    0.325
+   ]
+  },
   "M": {
    "pt": "M",
    "at": [
@@ -23,20 +30,6 @@
       "s:BM"
      ]
     ]
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.825,
-    0.325
-   ]
-  },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.625,
-    0.675
    ]
   },
   "N": {
@@ -57,14 +50,55 @@
     ]
    ]
   },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.325,
+    0.675
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.825,
+    0.325
+   ]
+  },
   "d1": {
-   "seg": "BC"
+   "seg": "AB"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.625,
+    0.675
+   ]
   },
   "d2": {
-   "seg": "MN"
+   "seg": "CD"
   },
   "d3": {
+   "seg": "AD"
+  },
+  "d4": {
+   "seg": "MN"
+  },
+  "d5": {
+   "seg": "DM"
+  },
+  "d6": {
    "seg": "CM"
+  },
+  "l1": [
+   "line",
+   "AMB"
+  ],
+  "l2": [
+   "line",
+   "CND"
+  ],
+  "d7": {
+   "seg": "BC"
   }
  },
  "traces": [
@@ -75,58 +109,32 @@
      "id": "s1",
      "rule": "fig.area_split",
      "inputs": [
+      "given:A",
       "given:M",
-      "given:B",
-      "given:C",
       "given:N",
+      "given:D",
       "given:M",
-      "given:C"
+      "given:D"
      ],
      "result": [
       "=",
       [
-       "q:BCNM"
+       "q:ADNM"
       ],
       [
-       "t:BCM",
-       "t:CMN"
+       "t:ADM",
+       "t:DMN"
       ]
      ],
-     "reason": "MC divides MBCN into the triangles MBC and MCN",
+     "reason": "MD divides AMND into the triangles AMD and MND",
      "pick": {
       "goal": "=:qt",
       "menu": [
-       "ax.add",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
+       "c.I42",
+       "c.I44",
        "fig.area_split"
       ]
      }
-    },
-    {
-     "id": "s2",
-     "rule": "g.join",
-     "inputs": [
-      "given:C",
-      "given:N"
-     ],
-     "result": {
-      "seg": "CN"
-     },
-     "reason": "join CN"
-    },
-    {
-     "id": "s3",
-     "rule": "g.join",
-     "inputs": [
-      "given:B",
-      "given:M"
-     ],
-     "result": {
-      "seg": "BM"
-     },
-     "reason": "join BM"
     }
    ]
   }

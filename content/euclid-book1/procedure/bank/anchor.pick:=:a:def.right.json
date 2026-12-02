@@ -1,0 +1,128 @@
+{
+ "id": "anchor.pick:=:a:def.right",
+ "family": "anchor.pick:=:a:def.right",
+ "item": null,
+ "anchor_of": "def.right",
+ "written_anchor": "pick:=:a:def.right",
+ "taken_from": "bom1891_matric_1b",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "a:AOB"
+   ],
+   [
+    "a:BOC"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.234634421,
+    0.27733184
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5,
+    0.5
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.765365579,
+    0.72266816
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.628557522,
+    0.346791111
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "d4": {
+   "seg": "BO"
+  },
+  "l1": [
+   "line",
+   "AOC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.right",
+     "inputs": [
+      "given:h1",
+      "given:A",
+      "given:O",
+      "given:C",
+      "given:B"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "R"
+       ],
+       [
+        "a:AOB"
+       ]
+      ],
+      [
+       "=",
+       [
+        "R"
+       ],
+       [
+        "a:BOC"
+       ]
+      ]
+     ],
+     "reason": "BO stands on AC making the adjacent angles equal, so each is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

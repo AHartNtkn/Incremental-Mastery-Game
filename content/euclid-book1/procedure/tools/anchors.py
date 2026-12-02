@@ -110,6 +110,168 @@ def _findings(q):
     return c.errors
 
 
+def build(bank, atom, t, o, qid):
+    """A written anchor's problem and family: the step of occurrence `o` (as
+    `occurrences` yields it) of problem `qid` of `bank`, posed alone on its
+    own figure (module doc). tools/instances.py builds an anchor's other
+    stored problems by it too."""
+    st, vals, fig, drawn = o
+    made = {}
+
+    def made_points(sts):
+        for x in sts:
+            r = x.get("result")
+            if P.is_point(r):
+                made.setdefault(r["pt"], {k: r[k] for k in ("pt", "at", "on") if k in r})
+            made_points(x.get("expansion") or [])
+    def holds(sts):
+        return any(x is st or holds(x.get("expansion") or []) for x in sts)
+    # the points of the one trace the step is taken from: each method
+    # draws its own figure
+    made_points(next(tr["steps"] for tr in bank[qid]["traces"] if holds(tr["steps"])))
+    where = {**made, **{k: v for k, v in bank[qid]["givens"].items() if P.is_point(v)}, **(fig or {})}
+    givens, refs, nf, no = {}, [], 0, 0
+    for v in vals:
+        if P.is_point(v):
+            name = v["pt"]
+        elif isinstance(v, dict):
+            no += 1
+            name = f"o{no}"
+        else:
+            nf += 1
+            name = f"h{nf}"
+        givens[name] = v
+        refs.append(f"given:{name}")
+    for v in vals:
+        for k in points_in(v):
+            if k not in givens and k in where:
+                givens[k] = where[k]
+    # the straight lines and circles drawn on those points when the step
+    # was made, so that what the step speaks of is on the figure (§7.16
+    # rule 1)
+    # and the stated straight lines through them (a datum, note 61 F2):
+    # each one through two of the step's points comes with its own points
+    lines = [v for v in bank[qid]["givens"].values()
+             if isinstance(v, list) and v and v[0] in P.POSITIONAL_FACTS]
+    # and the straight lines the source's constructions put their points on
+    # before the step (P.step_lines: a point cut off from a line lies on it),
+    # which the source figure holds exactly, so they are data here too
+    src = next(tr["steps"] for tr in bank[qid]["traces"] if holds(tr["steps"]))
+    for x, xv, _, _ in _walk(src, bank[qid]["givens"], {}, None, None, []):
+        if x is st:
+            break
+        for L in P.step_lines(x["rule"], xv, x.get("result")):
+            if len(L) >= 3 and L <= set(where):
+                o = ["line", P.order_on_line(sorted(L), {k: tuple(where[k]["at"]) for k in L})]
+                if not any(set(o[1]) <= set(m[1]) for m in lines):
+                    lines.append(o)
+    have = {k for k, v in givens.items() if P.is_point(v)}
+    nd = nl = 0
+    grew = True
+    while grew:
+        grew = False
+        for o in drawn + lines:
+            ps = points_in(o) if not isinstance(o, list) else set(o[1])
+            # a drawn straight line passes through every point a stated
+            # line puts on it
+            on = set(ps)
+            if not isinstance(o, list) and "circle" not in o:
+                for L in lines:
+                    if len(set(L[1]) & ps) >= 2:
+                        on |= set(L[1])
+            if not isinstance(o, list):
+                # and through every point marked or taken on it
+                on |= {k for k, v in where.items() if o in (v.get("on") or [])}
+            if len(on & have) >= 2 and o not in givens.values() and ps <= set(where):
+                for k in sorted(ps - have):
+                    givens[k] = where[k]
+                have |= ps
+                if isinstance(o, list):
+                    nl += 1
+                    givens[f"l{nl}"] = o
+                else:
+                    nd += 1
+                    givens[f"d{nd}"] = o
+                grew = True
+    # the incidences the source figure holds on those straight lines (a
+    # point marked or taken on one, a construction's point on one, a
+    # stated line) become stated lines here: the anchor's figure is the
+    # source's, so they are data, not readings (note 61 F2). A point lies
+    # on a line here only where the source put it there exactly.
+    pts_ = {k: tuple(v["at"]) for k, v in givens.items() if P.is_point(v)}
+    # a line produced is given as drawn: from its start to the farthest of
+    # the figure's points it reaches (a given ray is no drawn line here)
+    for k, v in list(givens.items()):
+        if k.startswith("d") and isinstance(v, dict) and "ray" in v and all(x in pts_ for x in v["ray"]):
+            a, b = v["ray"]
+            u = P.sub(pts_[b], pts_[a])
+            far = max((x for x, q in pts_.items()
+                       if abs(P.cross(u, P.sub(q, pts_[a]))) <= 1e-9 * max(1.0, P.dot(u, u))),
+                      key=lambda x: P.dot(P.sub(pts_[x], pts_[a]), u))
+            givens[k] = {"seg": "".join(sorted(a + far))}
+    # a given may be one fact or several (a step's conjunction carried in)
+    stated = [set(f[1]) for v in givens.values() if isinstance(v, list)
+              for f in P.facts_of(v) if f[0] in P.POSITIONAL_FACTS]
+    for o in [v for v in list(givens.values()) if isinstance(v, dict) and ("seg" in v or "ray" in v)]:
+        a, b = (o.get("seg") or o.get("ray"))[0], (o.get("seg") or o.get("ray"))[-1]
+        if a not in pts_ or b not in pts_:
+            continue
+        u = P.sub(pts_[b], pts_[a])
+        on = [k for k, q in pts_.items()
+              if abs(P.cross(u, P.sub(q, pts_[a]))) <= 1e-9 * max(1.0, P.dot(u, u))]
+        if len(on) >= 3 and not any(set(on) <= L for L in stated):
+            on.sort(key=lambda k: P.dot(P.sub(pts_[k], pts_[a]), u))
+            nl += 1
+            givens[f"l{nl}"] = ["line", "".join(on)]
+            stated.append(set(on))
+    step = {"id": "s1", "rule": st["rule"], "inputs": refs, **{k: st[k] for k in ("result", "reason") if k in st}}
+    for k in ("kind", "options", "feature", "pick", "free"):
+        if k in st:
+            step[k] = st[k]
+    if not t.startswith("pick:"):
+        step.pop("pick", None)   # one application of the rule on its premises: no rival to pick among
+    steps = [step]
+    # a straight line the step speaks of between two points of the
+    # figure, and not drawn, is joined after it: joining is base, so the
+    # anchor still isolates its one atom (§7.16 rule 1; P step 4)
+    res = step.get("result")
+    # the points the step makes: one point, or each point of a construction
+    # that makes several, which a later step takes as "step:s1#X"
+    made = {x["pt"] for x in P.result_points(res)}
+    several = not P.is_point(res)
+    for _ in range(12):
+        pairs = []
+        joined = {"".join(sorted(x["result"]["seg"])) for x in steps[1:]}
+        for f in P.figure_findings(givens, steps):
+            if f.startswith("given "):
+                continue        # a premise's lines come with the figure, above
+            m = re.search(r"straight line ([A-Z]{2}), which is not drawn", f) or \
+                re.search(r"whose side ([A-Z]{2}) is not drawn", f)
+            if m and set(m.group(1)) <= set(givens) | made:
+                pr = "".join(sorted(m.group(1)))
+                if pr not in pairs and pr not in joined:
+                    pairs.append(pr)
+        if not pairs:
+            break
+        for pr in pairs:
+            steps.append({"id": f"s{len(steps) + 1}", "rule": "g.join",
+                          "inputs": [f"given:{x}" if x in givens else ("step:s1#" + x if several else "step:s1") for x in pr],
+                          "result": {"seg": pr}, "reason": f"join {pr}"})
+    aid = f"anchor.{atom}"
+    problem = {"id": aid, "family": aid, "item": None, "anchor_of": st["rule"], "written_anchor": atom,
+                    "taken_from": qid, "params": {}, "givens": givens,
+                    "traces": [{"method": "one_step", "steps": steps}]}
+    fam = {"id": aid, "kind": "anchor", "rule": st["rule"], "givens": sorted(givens),
+           "about": f"one application of {st['rule']} on given premises (P step 4 anchor, outside the support of D)",
+           # the player's goal is the step's result as the trace stores it, phrased by the kit's goal()
+           # (note 15 §7.18 rule 1); a decision's result is its answer, so its goal is what it decides
+           "requested": None,
+           "goal": {"decide": step.get("feature") or "", "plan": step["rule"] == "plan"}
+           if step.get("kind") == "decision" else step.get("result"),
+           "params": {}, "constraints": [], "fixed": {}, "checker": "anchor"}
+    return problem, fam
+
+
 def main():
     for f in (PROC / "bank").glob("anchor.*.json"):
         f.unlink()
@@ -137,156 +299,13 @@ def main():
         # margin); the first one otherwise, for the check to report
         built = None
         for k, o in cands:
-            built = _build(atom, t, o, k)
+            built = build(bank, atom, t, o, k)
             if not _findings(built[0]):
                 break
         else:
-            built = _build(atom, t, cands[0][1], cands[0][0])
+            built = build(bank, atom, t, cands[0][1], cands[0][0])
         fams.append(built[1])
         return built[0]
-
-    def _build(atom, t, o, qid):
-        st, vals, fig, drawn = o
-        made = {}
-
-        def made_points(sts):
-            for x in sts:
-                r = x.get("result")
-                if P.is_point(r):
-                    made.setdefault(r["pt"], {k: r[k] for k in ("pt", "at", "on") if k in r})
-                made_points(x.get("expansion") or [])
-        def holds(sts):
-            return any(x is st or holds(x.get("expansion") or []) for x in sts)
-        # the points of the one trace the step is taken from: each method
-        # draws its own figure
-        made_points(next(tr["steps"] for tr in bank[qid]["traces"] if holds(tr["steps"])))
-        where = {**made, **{k: v for k, v in bank[qid]["givens"].items() if P.is_point(v)}, **(fig or {})}
-        givens, refs, nf, no = {}, [], 0, 0
-        for v in vals:
-            if P.is_point(v):
-                name = v["pt"]
-            elif isinstance(v, dict):
-                no += 1
-                name = f"o{no}"
-            else:
-                nf += 1
-                name = f"h{nf}"
-            givens[name] = v
-            refs.append(f"given:{name}")
-        for v in vals:
-            for k in points_in(v):
-                if k not in givens and k in where:
-                    givens[k] = where[k]
-        # the straight lines and circles drawn on those points when the step
-        # was made, so that what the step speaks of is on the figure (§7.16
-        # rule 1)
-        # and the stated straight lines through them (a datum, note 61 F2):
-        # each one through two of the step's points comes with its own points
-        lines = [v for v in bank[qid]["givens"].values()
-                 if isinstance(v, list) and v and v[0] in P.POSITIONAL_FACTS]
-        have = {k for k, v in givens.items() if P.is_point(v)}
-        nd = nl = 0
-        grew = True
-        while grew:
-            grew = False
-            for o in drawn + lines:
-                ps = points_in(o) if not isinstance(o, list) else set(o[1])
-                # a drawn straight line passes through every point a stated
-                # line puts on it
-                on = set(ps)
-                if not isinstance(o, list) and "circle" not in o:
-                    for L in lines:
-                        if len(set(L[1]) & ps) >= 2:
-                            on |= set(L[1])
-                if not isinstance(o, list):
-                    # and through every point marked or taken on it
-                    on |= {k for k, v in where.items() if o in (v.get("on") or [])}
-                if len(on & have) >= 2 and o not in givens.values() and ps <= set(where):
-                    for k in sorted(ps - have):
-                        givens[k] = where[k]
-                    have |= ps
-                    if isinstance(o, list):
-                        nl += 1
-                        givens[f"l{nl}"] = o
-                    else:
-                        nd += 1
-                        givens[f"d{nd}"] = o
-                    grew = True
-        # the incidences the source figure holds on those straight lines (a
-        # point marked or taken on one, a construction's point on one, a
-        # stated line) become stated lines here: the anchor's figure is the
-        # source's, so they are data, not readings (note 61 F2). A point lies
-        # on a line here only where the source put it there exactly.
-        pts_ = {k: tuple(v["at"]) for k, v in givens.items() if P.is_point(v)}
-        # a line produced is given as drawn: from its start to the farthest of
-        # the figure's points it reaches (a given ray is no drawn line here)
-        for k, v in list(givens.items()):
-            if k.startswith("d") and isinstance(v, dict) and "ray" in v and all(x in pts_ for x in v["ray"]):
-                a, b = v["ray"]
-                u = P.sub(pts_[b], pts_[a])
-                far = max((x for x, q in pts_.items()
-                           if abs(P.cross(u, P.sub(q, pts_[a]))) <= 1e-9 * max(1.0, P.dot(u, u))),
-                          key=lambda x: P.dot(P.sub(pts_[x], pts_[a]), u))
-                givens[k] = {"seg": "".join(sorted(a + far))}
-        stated = [set(v[1]) for v in givens.values() if isinstance(v, list) and v and v[0] in P.POSITIONAL_FACTS]
-        for o in [v for v in list(givens.values()) if isinstance(v, dict) and ("seg" in v or "ray" in v)]:
-            a, b = (o.get("seg") or o.get("ray"))[0], (o.get("seg") or o.get("ray"))[-1]
-            if a not in pts_ or b not in pts_:
-                continue
-            u = P.sub(pts_[b], pts_[a])
-            on = [k for k, q in pts_.items()
-                  if abs(P.cross(u, P.sub(q, pts_[a]))) <= 1e-9 * max(1.0, P.dot(u, u))]
-            if len(on) >= 3 and not any(set(on) <= L for L in stated):
-                on.sort(key=lambda k: P.dot(P.sub(pts_[k], pts_[a]), u))
-                nl += 1
-                givens[f"l{nl}"] = ["line", "".join(on)]
-                stated.append(set(on))
-        step = {"id": "s1", "rule": st["rule"], "inputs": refs, **{k: st[k] for k in ("result", "reason") if k in st}}
-        for k in ("kind", "options", "feature", "pick", "free"):
-            if k in st:
-                step[k] = st[k]
-        if not t.startswith("pick:"):
-            step.pop("pick", None)   # one application of the rule on its premises: no rival to pick among
-        steps = [step]
-        # a straight line the step speaks of between two points of the
-        # figure, and not drawn, is joined after it: joining is base, so the
-        # anchor still isolates its one atom (§7.16 rule 1; P step 4)
-        res = step.get("result")
-        # the points the step makes: one point, or each point of a construction
-        # that makes several, which a later step takes as "step:s1#X"
-        made = {x["pt"] for x in P.result_points(res)}
-        several = not P.is_point(res)
-        for _ in range(12):
-            pairs = []
-            joined = {"".join(sorted(x["result"]["seg"])) for x in steps[1:]}
-            for f in P.figure_findings(givens, steps):
-                if f.startswith("given "):
-                    continue        # a premise's lines come with the figure, above
-                m = re.search(r"straight line ([A-Z]{2}), which is not drawn", f) or \
-                    re.search(r"whose side ([A-Z]{2}) is not drawn", f)
-                if m and set(m.group(1)) <= set(givens) | made:
-                    pr = "".join(sorted(m.group(1)))
-                    if pr not in pairs and pr not in joined:
-                        pairs.append(pr)
-            if not pairs:
-                break
-            for pr in pairs:
-                steps.append({"id": f"s{len(steps) + 1}", "rule": "g.join",
-                              "inputs": [f"given:{x}" if x in givens else ("step:s1#" + x if several else "step:s1") for x in pr],
-                              "result": {"seg": pr}, "reason": f"join {pr}"})
-        aid = f"anchor.{atom}"
-        problem = {"id": aid, "family": aid, "item": None, "anchor_of": st["rule"], "written_anchor": atom,
-                        "taken_from": qid, "params": {}, "givens": givens,
-                        "traces": [{"method": "one_step", "steps": steps}]}
-        fam = {"id": aid, "kind": "anchor", "rule": st["rule"], "givens": sorted(givens),
-               "about": f"one application of {st['rule']} on given premises (P step 4 anchor, outside the support of D)",
-               # the player's goal is the step's result as the trace stores it, phrased by the kit's goal()
-               # (note 15 §7.18 rule 1); a decision's result is its answer, so its goal is what it decides
-               "requested": None,
-               "goal": {"decide": step.get("feature") or "", "plan": step["rule"] == "plan"}
-               if step.get("kind") == "decision" else step.get("result"),
-               "params": {}, "constraints": [], "fixed": {}, "checker": "anchor"}
-        return problem, fam
 
     an = construct.anchor_order(rws, construct.atom_of(spl), write, P)
     written = an["problems"]

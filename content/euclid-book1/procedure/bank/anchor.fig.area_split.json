@@ -57,14 +57,48 @@
     0.675
    ]
   },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.825,
+    0.325
+   ]
+  },
   "d1": {
-   "seg": "AD"
+   "seg": "AB"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.625,
+    0.675
+   ]
   },
   "d2": {
-   "seg": "MN"
+   "seg": "CD"
   },
   "d3": {
+   "seg": "AD"
+  },
+  "d4": {
+   "seg": "MN"
+  },
+  "d5": {
    "seg": "DM"
+  },
+  "d6": {
+   "seg": "CM"
+  },
+  "l1": [
+   "line",
+   "AMB"
+  ],
+  "l2": [
+   "line",
+   "CND"
+  ],
+  "d7": {
+   "seg": "BC"
   }
  },
  "traces": [
@@ -93,30 +127,6 @@
       ]
      ],
      "reason": "MD divides AMND into the triangles AMD and MND"
-    },
-    {
-     "id": "s2",
-     "rule": "g.join",
-     "inputs": [
-      "given:D",
-      "given:N"
-     ],
-     "result": {
-      "seg": "DN"
-     },
-     "reason": "join DN"
-    },
-    {
-     "id": "s3",
-     "rule": "g.join",
-     "inputs": [
-      "given:A",
-      "given:M"
-     ],
-     "result": {
-      "seg": "AM"
-     },
-     "reason": "join AM"
     }
    ]
   }

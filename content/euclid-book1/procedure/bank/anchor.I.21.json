@@ -1,0 +1,97 @@
+{
+ "id": "anchor.I.21",
+ "family": "anchor.I.21",
+ "item": null,
+ "anchor_of": "I.21",
+ "written_anchor": "I.21",
+ "taken_from": "harv1902_09_1b",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.45,
+    0.15
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.15,
+    0.8
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.75
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5,
+    0.55
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "d4": {
+   "seg": "AO"
+  },
+  "d5": {
+   "seg": "BO"
+  },
+  "d6": {
+   "seg": "CO"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.21",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:O"
+     ],
+     "result": [
+      [
+       ">",
+       [
+        "s:AB",
+        "s:AC"
+       ],
+       [
+        "s:BO",
+        "s:CO"
+       ]
+      ],
+      [
+       ">",
+       [
+        "a:BOC"
+       ],
+       [
+        "a:BAC"
+       ]
+      ]
+     ],
+     "reason": "BO and OC are drawn from the ends of the side BC to O within the triangle, so they are together less than BA and AC"
+    }
+   ]
+  }
+ ]
+}

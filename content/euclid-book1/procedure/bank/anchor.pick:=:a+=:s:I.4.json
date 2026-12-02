@@ -1,0 +1,224 @@
+{
+ "id": "anchor.pick:=:a+=:s:I.4",
+ "family": "anchor.pick:=:a+=:s:I.4",
+ "item": null,
+ "anchor_of": "I.4",
+ "written_anchor": "pick:=:a+=:s:I.4",
+ "taken_from": "sa1_1870_10b",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:BP"
+   ],
+   [
+    "s:CQ"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:BQ"
+   ],
+   [
+    "s:CR"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "a:PBQ"
+   ],
+   [
+    "a:QCR"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.714,
+    0.34
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.444,
+    0.34
+   ]
+  },
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.714,
+    0.47
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AP"
+     ],
+     [
+      "s:BQ"
+     ]
+    ]
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.714,
+    0.74
+   ]
+  },
+  "R": {
+   "pt": "R",
+   "at": [
+    0.584,
+    0.74
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AP"
+     ],
+     [
+      "s:CR"
+     ]
+    ]
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.314,
+    0.34
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.314,
+    0.74
+   ]
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "PQ"
+  },
+  "d6": {
+   "seg": "QR"
+  },
+  "l1": [
+   "line",
+   "APB"
+  ],
+  "l2": [
+   "line",
+   "BQC"
+  ],
+  "l3": [
+   "line",
+   "CRD"
+  ],
+  "S": {
+   "pt": "S",
+   "at": [
+    0.314,
+    0.61
+   ]
+  },
+  "l4": [
+   "line",
+   "ASD"
+  ],
+  "d7": {
+   "seg": "RS"
+  },
+  "d8": {
+   "seg": "PS"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.4",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3",
+      "given:B",
+      "given:P",
+      "given:Q",
+      "given:C",
+      "given:Q",
+      "given:R"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:PQ"
+       ],
+       [
+        "s:QR"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BPQ"
+       ],
+       [
+        "a:CQR"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BQP"
+       ],
+       [
+        "a:CRQ"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BPQ"
+       ],
+       [
+        "t:CQR"
+       ]
+      ]
+     ],
+     "reason": "BP, BQ equal CQ, CR and contain equal angles: PQ equals QR, the angle BPQ equals CQR and BQP equals CRQ",
+     "pick": {
+      "goal": "=:a+=:s",
+      "menu": [
+       "I.26",
+       "I.4"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

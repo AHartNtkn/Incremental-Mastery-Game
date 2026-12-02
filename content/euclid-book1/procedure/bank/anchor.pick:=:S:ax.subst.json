@@ -1,0 +1,73 @@
+{
+ "id": "anchor.pick:=:S:ax.subst",
+ "family": "anchor.pick:=:S:ax.subst",
+ "item": null,
+ "anchor_of": "ax.subst",
+ "written_anchor": "pick:=:S:ax.subst",
+ "taken_from": "csc1874jan_6",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "S:AE",
+    "S:CG",
+    "S:EP",
+    "S:GP"
+   ],
+   [
+    "S:AP",
+    "S:CP"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "S:BE"
+   ],
+   [
+    "S:CG"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "S:BE",
+       "S:EP",
+       "S:GP"
+      ],
+      [
+       "S:AP",
+       "S:CP"
+      ]
+     ],
+     "reason": "put the square on EB for its equal, the square on GC",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "lem.sq_of_equal"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

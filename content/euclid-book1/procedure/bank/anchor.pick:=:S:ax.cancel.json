@@ -1,0 +1,58 @@
+{
+ "id": "anchor.pick:=:S:ax.cancel",
+ "family": "anchor.pick:=:S:ax.cancel",
+ "item": null,
+ "anchor_of": "ax.cancel",
+ "written_anchor": "pick:=:S:ax.cancel",
+ "taken_from": "wpi1910_06_3a",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "S:AE",
+    "S:EO"
+   ],
+   [
+    "S:BE",
+    "S:EO"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.cancel",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE"
+      ],
+      [
+       "S:BE"
+      ]
+     ],
+     "reason": "take the square on OE from both: the squares on EA and EB are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

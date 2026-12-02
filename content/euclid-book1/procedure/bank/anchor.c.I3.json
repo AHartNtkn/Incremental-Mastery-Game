@@ -4,31 +4,31 @@
  "item": null,
  "anchor_of": "c.I3",
  "written_anchor": "c.I3",
- "taken_from": "ont1873a_8",
+ "taken_from": "ont1875_7",
  "params": {},
  "givens": {
   "o1": {
    "ray": [
-    "D",
-    "E"
+    "A",
+    "B"
    ]
   },
-  "D": {
-   "pt": "D",
+  "A": {
+   "pt": "A",
    "at": [
-    0.3,
-    0.475
+    0.1875,
+    0.35
    ]
   },
-  "E": {
-   "pt": "E",
+  "B": {
+   "pt": "B",
    "at": [
-    0.65,
-    0.45
+    0.4375,
+    0.65
    ]
   },
   "d1": {
-   "seg": "DE"
+   "seg": "AB"
   }
  },
  "traces": [
@@ -40,42 +40,42 @@
      "rule": "c.I3",
      "inputs": [
       "given:o1",
-      "given:D",
-      "given:E",
-      "given:D",
-      "given:E"
+      "given:A",
+      "given:B",
+      "given:A",
+      "given:B"
      ],
      "result": {
-      "pt": "F",
+      "pt": "E",
       "at": [
-       1.0,
-       0.425
+       0.6875,
+       0.95
       ],
       "facts": [
        [
         "=",
         [
-         "s:DE"
+         "s:AB"
         ],
         [
-         "s:EF"
+         "s:BE"
         ]
        ]
       ]
      },
-     "reason": "from DE produced cut off EF equal to DE"
+     "reason": "from AB produced cut off BE equal to AB"
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:E",
+      "given:B",
       "step:s1"
      ],
      "result": {
-      "seg": "EF"
+      "seg": "BE"
      },
-     "reason": "join EF"
+     "reason": "join BE"
     }
    ]
   }

@@ -1,0 +1,69 @@
+{
+ "id": "anchor.pick:>:s:ax.subst",
+ "family": "anchor.pick:>:s:ax.subst",
+ "item": null,
+ "anchor_of": "ax.subst",
+ "written_anchor": "pick:>:s:ax.subst",
+ "taken_from": "wool1892_06_1b",
+ "params": {},
+ "givens": {
+  "h1": [
+   ">",
+   [
+    "s:AB",
+    "s:BC"
+   ],
+   [
+    "s:AC"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:AC"
+   ],
+   [
+    "s:AD",
+    "s:CD"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AB",
+       "s:BC"
+      ],
+      [
+       "s:AD",
+       "s:CD"
+      ]
+     ],
+     "reason": "so AB, BC together are greater than AD, DC together",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_seg",
+       "ax.whole_part_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

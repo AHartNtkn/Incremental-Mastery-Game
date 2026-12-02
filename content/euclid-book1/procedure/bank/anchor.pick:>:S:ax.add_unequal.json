@@ -1,28 +1,28 @@
 {
- "id": "anchor.pick:>:a:ax.add_unequal",
- "family": "anchor.pick:>:a:ax.add_unequal",
+ "id": "anchor.pick:>:S:ax.add_unequal",
+ "family": "anchor.pick:>:S:ax.add_unequal",
  "item": null,
  "anchor_of": "ax.add_unequal",
- "written_anchor": "pick:>:a:ax.add_unequal",
- "taken_from": "csc1873aug_6",
+ "written_anchor": "pick:>:S:ax.add_unequal",
+ "taken_from": "psn1894_xvii_4b",
  "params": {},
  "givens": {
   "h1": [
    ">",
    [
-    "a:ACF"
+    "S:AE"
    ],
    [
-    "R"
+    "S:CF"
    ]
   ],
   "h2": [
    "=",
    [
-    "a:AFC"
+    "S:EO"
    ],
    [
-    "a:AFC"
+    "S:EO"
    ]
   ]
  },
@@ -40,24 +40,23 @@
      "result": [
       ">",
       [
-       "a:ACF",
-       "a:AFC"
+       "S:AE",
+       "S:EO"
       ],
       [
-       "R",
-       "a:AFC"
+       "S:CF",
+       "S:EO"
       ]
      ],
-     "reason": "add the angle AFC to both: ACF and AFC together are greater than a right angle and AFC",
+     "reason": "add the square on OE to both: the squares on AE, OE together are greater than the squares on CF, OE together",
      "pick": {
-      "goal": ">:a",
+      "goal": ">:S",
       "menu": [
-       "I.16",
-       "I.17",
        "ax.add_unequal",
        "ax.subst",
        "ax.trans_unequal",
-       "ax.whole_part_ang"
+       "ax.whole_part_sum",
+       "lem.sq_greater"
       ]
      }
     }

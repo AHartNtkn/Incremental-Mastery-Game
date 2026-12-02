@@ -1,28 +1,29 @@
 {
- "id": "anchor.pick:=:s:ax.trans",
- "family": "anchor.pick:=:s:ax.trans",
+ "id": "anchor.pick:=:t:ax.subst",
+ "family": "anchor.pick:=:t:ax.subst",
  "item": null,
- "anchor_of": "ax.trans",
- "written_anchor": "pick:=:s:ax.trans",
- "taken_from": "csc1873may_5",
+ "anchor_of": "ax.subst",
+ "written_anchor": "pick:=:t:ax.subst",
+ "taken_from": "harv1901sep_3",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:AO"
+    "t:ABL",
+    "t:BLP"
    ],
    [
-    "s:BO"
+    "t:ABP"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:AO"
+    "t:ABL"
    ],
    [
-    "s:CO"
+    "t:AEL"
    ]
   ]
  },
@@ -32,7 +33,7 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "ax.trans",
+     "rule": "ax.subst",
      "inputs": [
       "given:h1",
       "given:h2"
@@ -40,25 +41,24 @@
      "result": [
       "=",
       [
-       "s:BO"
+       "t:ABP"
       ],
       [
-       "s:CO"
+       "t:AEL",
+       "t:BLP"
       ]
      ],
-     "reason": "OB and OC both equal OA, so OB equals OC",
+     "reason": "put AEL for its equal ABL",
      "pick": {
-      "goal": "=:s",
+      "goal": "=:t",
       "menu": [
+       "I.37",
+       "I.38",
        "ax.add",
-       "ax.common",
        "ax.doubles",
        "ax.subst",
-       "ax.trans",
-       "c.I1",
-       "c.I10",
-       "c.I3",
-       "fig.seg_sum"
+       "fig.area_split",
+       "fig.area_split_tri"
       ]
      }
     }

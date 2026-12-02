@@ -1,0 +1,54 @@
+{
+ "id": "anchor.lem.rect_of_equal",
+ "family": "anchor.lem.rect_of_equal",
+ "item": null,
+ "anchor_of": "lem.rect_of_equal",
+ "written_anchor": "lem.rect_of_equal",
+ "taken_from": "bom1903_3b",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:BD"
+   ],
+   [
+    "s:BD"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:BH"
+   ],
+   [
+    "s:CD"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "lem.rect_of_equal",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "r:BDBH"
+      ],
+      [
+       "r:BDCD"
+      ]
+     ],
+     "reason": "BD is BD and BH equals DC: the rectangle BD, BH is the rectangle BD, DC"
+    }
+   ]
+  }
+ ]
+}

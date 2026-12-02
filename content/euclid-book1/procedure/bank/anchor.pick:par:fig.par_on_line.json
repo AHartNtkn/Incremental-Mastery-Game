@@ -1,0 +1,89 @@
+{
+ "id": "anchor.pick:par:fig.par_on_line",
+ "family": "anchor.pick:par:fig.par_on_line",
+ "item": null,
+ "anchor_of": "fig.par_on_line",
+ "written_anchor": "pick:par:fig.par_on_line",
+ "taken_from": "ont1875_6",
+ "params": {},
+ "givens": {
+  "h1": [
+   "par",
+   "AB",
+   "EK"
+  ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.625,
+    0.475
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.375,
+    1.125
+   ],
+   "facts": [
+    [
+     "par",
+     "AB",
+     "EK"
+    ]
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.5,
+    0.8
+   ],
+   "on": [
+    {
+     "seg": "EK"
+    },
+    {
+     "seg": "BC"
+    }
+   ]
+  },
+  "d1": {
+   "seg": "EK"
+  },
+  "l1": [
+   "line",
+   "EFK"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "given:h1",
+      "given:E",
+      "given:K",
+      "given:F"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "EF"
+     ],
+     "reason": "F is on the parallel through E, so EF is parallel to AB",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

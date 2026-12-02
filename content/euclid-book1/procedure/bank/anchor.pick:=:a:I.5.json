@@ -4,48 +4,73 @@
  "item": null,
  "anchor_of": "I.5",
  "written_anchor": "pick:=:a:I.5",
- "taken_from": "ont1873a_6",
+ "taken_from": "harv1906a_1b",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:AB"
+    "s:AC"
    ],
    [
-    "s:AD"
+    "s:BC"
    ]
   ],
   "A": {
    "pt": "A",
    "at": [
-    0.297966087,
-    0.426465669
+    0.139861519,
+    0.366490297
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.385025924,
-    0.713555524
+    0.583025008,
+    0.444631977
    ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.343224232,
+    0.508886401
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.829226946,
+    0.488044021
+   ]
+  },
+  "d1": {
+   "seg": "AE"
   },
   "D": {
    "pt": "D",
    "at": [
-    0.549195593,
-    0.262503066
+    0.604662295,
+    0.691947304
    ]
-  },
-  "d1": {
-   "seg": "AB"
   },
   "d2": {
    "seg": "AD"
   },
   "d3": {
+   "seg": "BC"
+  },
+  "d4": {
    "seg": "BD"
-  }
+  },
+  "l1": [
+   "line",
+   "ABE"
+  ],
+  "l2": [
+   "line",
+   "ACD"
+  ]
  },
  "traces": [
   {
@@ -58,33 +83,36 @@
       "given:h1",
       "given:A",
       "given:B",
-      "given:D"
+      "given:C"
      ],
      "result": [
       "=",
       [
-       "a:ABD"
+       "a:ABC"
       ],
       [
-       "a:ADB"
+       "a:BAC"
       ]
      ],
-     "reason": "AB equals AD, so the angles at the base BD of the triangle ABD are equal",
+     "reason": "CA equals CB, so the base angles CAB and CBA of the triangle ABC are equal",
      "pick": {
       "goal": "=:a",
       "menu": [
+       "I.13",
        "I.32.cor1",
+       "I.32.ext",
        "I.32.sum",
        "I.5",
-       "ax.add",
        "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
        "c.I11",
        "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
        "c.I9",
-       "fig.ang_sum"
+       "fig.ang_sum",
+       "fig.same_angle"
       ]
      }
     }

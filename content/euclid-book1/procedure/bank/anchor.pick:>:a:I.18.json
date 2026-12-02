@@ -1,0 +1,100 @@
+{
+ "id": "anchor.pick:>:a:I.18",
+ "family": "anchor.pick:>:a:I.18",
+ "item": null,
+ "anchor_of": "I.18",
+ "written_anchor": "pick:>:a:I.18",
+ "taken_from": "bom1897_matric_1b",
+ "params": {},
+ "givens": {
+  "h1": [
+   ">",
+   [
+    "s:AB"
+   ],
+   [
+    "s:AC"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.35,
+    0.15
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.1,
+    0.85
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.75,
+    0.55
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.3925,
+    0.715
+   ]
+  },
+  "l1": [
+   "line",
+   "BDC"
+  ],
+  "d4": {
+   "seg": "AD"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.18",
+     "inputs": [
+      "given:h1",
+      "given:A",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      ">",
+      [
+       "a:ACB"
+      ],
+      [
+       "a:ABC"
+      ]
+     ],
+     "reason": "AB is greater than AC, so in the triangle ABC the angle ACB, opposite AB, is greater than the angle ABC, opposite AC",
+     "pick": {
+      "goal": ">:a",
+      "menu": [
+       "I.16",
+       "I.17",
+       "I.18",
+       "ax.whole_part_ang"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

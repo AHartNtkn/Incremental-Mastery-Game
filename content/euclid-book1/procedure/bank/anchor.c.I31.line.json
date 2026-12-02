@@ -4,70 +4,50 @@
  "item": null,
  "anchor_of": "c.I31.line",
  "written_anchor": "c.I31.line",
- "taken_from": "ont1873a_8",
+ "taken_from": "cop1889_7b",
  "params": {},
  "givens": {
-  "E": {
-   "pt": "E",
-   "at": [
-    0.65,
-    0.45
-   ]
-  },
   "A": {
    "pt": "A",
    "at": [
-    0.45,
-    0.15
+    0.3,
+    0.8
    ]
   },
   "B": {
    "pt": "B",
    "at": [
     0.15,
-    0.8
+    0.2
    ]
-  },
-  "d1": {
-   "seg": "AB"
   },
   "C": {
    "pt": "C",
    "at": [
     0.85,
-    0.75
+    0.3
    ]
   },
+  "d1": {
+   "seg": "AB"
+  },
   "d2": {
-   "seg": "AC"
+   "seg": "BC"
   },
   "d3": {
-   "seg": "BE"
+   "seg": "AC"
   },
   "D": {
    "pt": "D",
    "at": [
-    0.3,
-    0.475
+    0.5,
+    0.25
    ]
   },
   "l1": [
    "line",
-   "ADB"
-  ],
-  "l2": [
-   "line",
-   "AEC"
-  ],
-  "d4": {
-   "seg": "BC"
-  },
-  "d5": {
-   "seg": "DE"
-  },
-  "d6": {
-   "seg": "CD"
-  }
+   "BDC"
+  ]
  },
  "traces": [
   {
@@ -77,37 +57,37 @@
      "id": "s1",
      "rule": "c.I31.line",
      "inputs": [
-      "given:E",
       "given:A",
-      "given:B"
+      "given:B",
+      "given:C"
      ],
      "result": {
-      "pt": "K",
+      "pt": "F",
       "at": [
-       0.35,
-       1.1
+       1.0,
+       0.9
       ],
       "facts": [
        [
         "par",
-        "AB",
-        "EK"
+        "AF",
+        "BC"
        ]
       ]
      },
-     "reason": "through E draw a straight line parallel to AB, so that ADE and DBE lie between the same parallels"
+     "reason": "through A draw the straight line AF parallel to BC"
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:E",
+      "given:A",
       "step:s1"
      ],
      "result": {
-      "seg": "EK"
+      "seg": "AF"
      },
-     "reason": "join EK"
+     "reason": "join AF"
     }
    ]
   }
