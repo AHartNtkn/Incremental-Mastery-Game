@@ -4,9 +4,9 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { recall, S0, TARGET, type Memory } from "./memory";
 import {
-  accrue, buildingIncome, buyItem, canBuy, coinsShown, collectKnowledge, income, maxLevel, newCoins, price, setCoinSchedule, startKnowledge, threshold, unlocked, type Coins,
+  accrue, buildingIncome, buyItem, canBuy, coinsShown, collectKnowledge, income, maxLevel, newCoins, price, setCoinSchedule, startKnowledge, threshold, unlocked, type Coins, currentSchedule,
 } from "./coins";
-import { coinSchedule, referenceRun, ruleS, type CoinSchedule, type ReferencePath } from "./coin-schedule";
+import { coinSchedule, inflation, referenceRun, ruleS, type CoinSchedule, type ReferencePath } from "./coin-schedule";
 import { COIN_BASE_PRODUCTION, COIN_RETURN_DAYS } from "./constants.generated";
 import { DAY_MS, finishLesson, finishReview, newGame, type GameState } from "./game";
 import { normalize } from "../content/schema";
@@ -21,7 +21,10 @@ const built = () => true;
 const K = 1.5;
 const MAX_LEVEL = 8;
 const path: ReferencePath = { returns: Array.from({ length: MAX_LEVEL }, (_, j) => ({ mbar: 1, L: j })), buildings: [{ id: n.id, at: 0 }], monuments: [], puzzles: [] };
-const fixture = (): CoinSchedule => ({ levels: ruleS(path, referenceRun(path, K, {}, COIN_RETURN_DAYS, MAX_LEVEL)), k: K, bonuses: {}, monuments: {}, notes: [], missing: [] });
+const fixture = (): CoinSchedule => {
+  const run = referenceRun(path, K, {}, COIN_RETURN_DAYS, MAX_LEVEL);
+  return { levels: ruleS(path, run), inflation: inflation(path, run, K, {}, COIN_RETURN_DAYS, MAX_LEVEL), k: K, bonuses: {}, monuments: {}, notes: [], missing: [] };
+};
 beforeAll(() => setCoinSchedule(fixture()));
 
 /** Midpoint rule with many cells: the oracle for an integral over [a, b]. */
@@ -73,7 +76,7 @@ describe("levels (Rule S)", () => {
   });
 
   it("opens every workshop free (p(1) = δ₋ · Y_ref(t₁) = 0) with no knowledge needed", () => {
-    expect(price({ node: n.id, level: 1 })).toBe(0);
+    expect(price({ node: n.id, level: 1 }, newCoins(0))).toBe(0);
     expect(threshold({ node: n.id, level: 1 })).toBe(0);
     expect(buyItem(newCoins(0), { node: n.id, level: 1 }, built).levels[n.id]).toBe(1);
   });
@@ -85,7 +88,7 @@ describe("levels (Rule S)", () => {
     expect(buyItem({ ...c, L: 1e12 }, item, built).levels[n.id]).toBe(2);
     expect(unlocked(item, { ...c, L: threshold(item) })).toBe(true);
     if (threshold(item) > 0) expect(() => buyItem({ ...c, L: 0 }, item, built)).toThrow(/locked/);
-    if (price(item) > 0) expect(() => buyItem({ ...c, L: 1e12, m: price(item) / 2 }, item, built)).toThrow(/afford/);
+    if (price(item, c) > 0) expect(() => buyItem({ ...c, L: 1e12, m: price(item, c) / 2 }, item, built)).toThrow(/afford/);
   });
 
   it("lets the player pick the flourishes in any order; only their count sets price and production", () => {
@@ -106,9 +109,19 @@ describe("levels (Rule S)", () => {
 
   it("a lesson changes no coin price", () => {
     let g: GameState = newGame("one");
-    const before = Array.from({ length: MAX_LEVEL }, (_, k) => price({ node: n.id, level: k + 1 }));
+    const before = Array.from({ length: MAX_LEVEL }, (_, k) => price({ node: n.id, level: k + 1 }, g.coins));
     g = finishLesson(g, n, { pass: true, units: { [n.unit]: true } }, true, one).g;
-    expect(Array.from({ length: MAX_LEVEL }, (_, k) => price({ node: n.id, level: k + 1 }))).toEqual(before);
+    expect(Array.from({ length: MAX_LEVEL }, (_, k) => price({ node: n.id, level: k + 1 }, g.coins))).toEqual(before);
+  });
+
+  it("each paid upgrade multiplies every later price by g, and none is above Rule S's (rule II.19)", () => {
+    const q = currentSchedule().inflation;
+    if (!q) return;
+    const item = { node: n.id, level: 2, look: 1 };
+    const c: Coins = { ...newCoins(0), levels: { [n.id]: 1 }, m: 1e15, L: 1e12 };
+    const other = { ...c, levels: { [n.id]: 1, x: 3 } };
+    expect(price(item, other) / price(item, c)).toBeCloseTo(q.g * q.g, 12);
+    expect(price(item, c)).toBeLessThanOrEqual(currentSchedule().levels[1].price);
   });
 });
 

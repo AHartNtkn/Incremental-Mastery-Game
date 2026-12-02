@@ -36,6 +36,12 @@
 //   finish is no later than t_c + δ₋ (see `spacing`).
 // - The run at budget F splits F − 1 in fixed shares s_p, B̄_p = (F − 1)·s_p, the shares iterated to their
 //   fixed point as note 88 §4d states (see `innerBudget`).
+// - Prices in what has been bought (the 123–124 answer, Part II §10, rule II.19): a player who has paid for U
+//   upgrades (levels 2 … ℓ_max, town-wide) pays θ·g^U·p(ℓ) for level ℓ, with p(ℓ) Rule S's price. θ = (1 + λ)/2,
+//   g = 1 + (1 − θ)/(2J), J the reference's paid upgrades, and λ the largest stop ratio of §10.1–10.2 over the
+//   traces whose actions must be kept: the reference's, and (rule (b), the specified-policy reading of §10.3)
+//   the reference policy's with each puzzle's bonus omitted in turn. Those traces then replay exactly, and no
+//   price is above Rule S's (θ·g^U < 1 for U < J, II.20). See `inflation`.
 
 import { COIN_BASE_PRODUCTION, COIN_GATE_LEAD_DAYS, COIN_RETURN_DAYS } from "./constants.generated";
 
@@ -63,9 +69,14 @@ export type CoinInputs = {
 
 export type Level = { price: number; gate: number };
 
+/** Rule II.19's factors: level ℓ costs theta·g^U·levels[ℓ − 1].price after U paid upgrades. */
+export type Inflation = { theta: number; g: number; lambda: number; J: number };
+
 export type CoinSchedule = {
-  /** Level ℓ is levels[ℓ − 1]; levels.length is ℓ_max. */
+  /** Level ℓ is levels[ℓ − 1]; levels.length is ℓ_max. Each price is Rule S's, the base b_ℓ of rule II.19. */
   levels: Level[];
+  /** Rule II.19's factors; undefined while only the openings are offered (θ·g^U is then 1). */
+  inflation?: Inflation;
   /** The level factor; undefined when only openings are offered. */
   k?: number;
   /** The puzzle budget F_max. */
@@ -98,10 +109,22 @@ export class Refusal extends Error {}
 /** One return of the reference run, after its purchases. */
 export type RunReturn = { t: number; income: number; base: number; puzzles: number; coins: number; shareMax: number; levels: number[] };
 
+/** A return's end with an open coin item left unbought (the 123–124 answer, §10.1): the paid upgrades U so far,
+ *  their Rule S cost S_U(1), the coins left, and what stopped the policy. `level` is the cheapest open level's
+ *  Rule S price, when that was unaffordable; `monument` the price of the monument being saved for, when that
+ *  was unaffordable. */
+export type Stop = { U: number; spent: number; coins: number; level?: number; monument?: number };
+
+/** One purchase of the run: a level ℓ ≥ 1 of building `building`, or a monument, at time t. */
+export type Purchase = { t: number; building?: number; level?: number; monument?: string };
+
 export type ReferenceRun = {
   /** p(ℓ) and t_ℓ, by level. */
   prices: number[];
   times: number[];
+  /** Every purchase, in order, and every stop with an open item. */
+  purchases: Purchase[];
+  stops: Stop[];
   /** When the reference buys each monument (and its puzzle opens). */
   monumentBought: Record<string, number>;
   /** Each monument at its opening: its price C_j, the level due then d·Y_ref(o_j), and F_ref(o_j) = Y/X. */
@@ -119,7 +142,7 @@ const completion = (path: ReferencePath) => timeOf(path.returns.length - 1 - 1);
 /** The reference town's purchases along the path at level factor k, puzzle steps `bonus`, price spacing d
  *  and lmax levels per building (Rules S and M), each monument priced at its opening by Rule M″.
  *  Refuses a monument the reference would buy after t_c. */
-export function referenceRun(path: ReferencePath, k: number, bonus: Record<string, number>, d: number, lmax: number): ReferenceRun {
+export function referenceRun(path: ReferencePath, k: number, bonus: Record<string, number>, d: number, lmax: number, opts: { quote?: Inflation; lenient?: boolean } = {}): ReferenceRun {
   if (!(k >= 1)) throw new Refusal(`k must be at least 1 (got ${k})`);
   if (path.returns.length <= 1) throw new Refusal("the reference path needs its returns through t_c + δ₋");
   const order = [...path.buildings].sort((a, b) => a.at - b.at);
@@ -128,7 +151,11 @@ export function referenceRun(path: ReferencePath, k: number, bonus: Record<strin
   const monumentBought: Record<string, number> = {};
   const monumentAt: Record<string, { price: number; level: number; F: number }> = {};
   const returns: RunReturn[] = [];
-  let coins = 0, finish = Infinity;
+  const purchases: Purchase[] = [], stops: Stop[] = [];
+  let coins = 0, finish = Infinity, U = 0, spent = 0;
+  // Under a quote (rule II.19) the U-th paid upgrade costs θ·g^U times its Rule S price; the comparison between
+  // open levels is unchanged, since the factor is common to all of them.
+  const pay = (b: number) => (opts.quote && b > 0 ? opts.quote.theta * Math.pow(opts.quote.g, U) * b : b);
   // The town by level: waiting[l] holds the built buildings at level l in building order (the order the purchase
   // rule below breaks ties by), count[l] how many buildings are at level l. A purchase takes the first building
   // of a level, so each queue stays in building order. The production weight Σ k^(ℓ−1) is summed by level.
@@ -153,6 +180,7 @@ export function referenceRun(path: ReferencePath, k: number, bonus: Record<strin
       if (saving && coins >= monumentAt[saving.id].price) {
         coins -= monumentAt[saving.id].price;
         monumentBought[saving.id] = t;
+        purchases.push({ t, monument: saving.id });
         continue;
       }
       // The cheapest next level among built buildings below ℓ_max, the lower level on a tie, the earlier building
@@ -164,10 +192,16 @@ export function referenceRun(path: ReferencePath, k: number, bonus: Record<strin
         const p = l <= prices.length ? prices[l - 1] : (due ??= d * income());
         if (!best || p < best.p) best = { l, p };
       }
-      if (!best || coins < best.p || (saving && best.p > 0)) break;
+      if (!best || coins < pay(best.p) || (saving && best.p > 0)) {
+        if (saving && best?.p) stops.push({ U, spent, coins, monument: monumentAt[saving.id].price });
+        else if (best) stops.push({ U, spent, coins, level: best.p });
+        break;
+      }
       if (best.l > prices.length) { prices.push(best.p); times.push(t); }
-      coins -= best.p;
+      coins -= pay(best.p);
+      if (best.p > 0) { U++; spent += best.p; }
       const i = waiting[best.l - 1][head[best.l - 1]++];
+      purchases.push({ t, building: i, level: best.l });
       waiting[best.l].push(i);
       levelOf[i] = best.l;
       count[best.l - 1]--; count[best.l]++;
@@ -180,8 +214,8 @@ export function referenceRun(path: ReferencePath, k: number, bonus: Record<strin
     returns.push({ t, income: y, base: base(), puzzles: open().length, coins, shareMax: W > 0 ? weightOf[top] / W : 0, levels: levelOf.slice() });
     coins += y * COIN_RETURN_DAYS;
   }
-  for (const m of mons) if (!(monumentBought[m.id] <= completion(path))) throw new Refusal(`the reference would buy monument ${m.id} after completion (Rule M refuses it)`);
-  return { prices, times, monumentBought, monumentAt, returns, finish };
+  if (!opts.lenient) for (const m of mons) if (!(monumentBought[m.id] <= completion(path))) throw new Refusal(`the reference would buy monument ${m.id} after completion (Rule M refuses it)`);
+  return { prices, times, purchases, stops, monumentBought, monumentAt, returns, finish };
 }
 
 /** Note 88 §4b: the spacing d, the largest at which the reference has bought every level by t_c + δ₋ ("buys
@@ -384,6 +418,38 @@ export function levelFactor(path: ReferencePath, lmax: number): { k: number; inn
   return { k, inner: innerBudget(path, k, lmax), jump };
 }
 
+/** §10.2's stop ratio: the least θ above which the stop stays a stop when every paid level costs at least θ times
+ *  its Rule S price. At an unaffordable level b: (coins + S)/(S + b) (II.14). At an unaffordable monument p_m, whose
+ *  price rule II.19 does not touch: the levels' saving must stay below what would make it affordable, θ·S > coins + S − p_m. */
+const stopRatio = (s: Stop) =>
+  s.level !== undefined ? (s.coins + s.spent) / (s.spent + s.level) : s.spent > 0 ? Math.max(0, (s.coins + s.spent - s.monument!) / s.spent) : 0;
+
+const sameActions = (a: ReferenceRun, b: ReferenceRun) =>
+  a.purchases.length === b.purchases.length && a.purchases.every((p, i) => {
+    const q = b.purchases[i];
+    return p.t === q.t && p.building === q.building && p.level === q.level && p.monument === q.monument;
+  });
+
+/** Rule II.19 (the 123–124 answer, §10.4) on the schedule's run: θ = (1 + λ)/2 and g = 1 + (1 − θ)/(2J), with λ the
+ *  largest stop ratio over the reference's trace and, for rule (b) read as the specified policy (§10.3), its traces
+ *  with each puzzle's bonus omitted in turn, and J the reference's paid upgrades. Replays every one of those traces
+ *  under the quote and refuses if any action or time differs (the theorem says none can). */
+export function inflation(path: ReferencePath, run: ReferenceRun, k: number, bonus: Record<string, number>, d: number, lmax: number): Inflation {
+  const omitted = Object.keys(bonus).map((p) => ({ p, b: { ...bonus, [p]: 0 } }));
+  const traces = [{ p: undefined as string | undefined, b: bonus, run }, ...omitted.map((o) => ({ ...o, run: referenceRun(path, k, o.b, d, lmax, { lenient: true }) }))];
+  const lambda = traces.reduce((l, x) => x.run.stops.reduce((m, s) => Math.max(m, stopRatio(s)), l), 0);
+  if (!(lambda < 1)) throw new Refusal(`a reference stop has ratio ${lambda} ≥ 1, so Rule S did not stop there (rule II.14)`);
+  const J = run.purchases.filter((x) => x.level !== undefined && x.level > 1).length;
+  const theta = (1 + lambda) / 2;
+  const g = J > 0 ? 1 + (1 - theta) / (J + J) : 1;
+  const quote = { theta, g, lambda, J };
+  for (const x of traces) {
+    const again = referenceRun(path, k, x.b, d, lmax, { quote, lenient: true });
+    if (!sameActions(x.run, again)) throw new Refusal(`rule II.19 does not replay the reference${x.p ? ` with puzzle ${x.p} omitted` : ""} (θ = ${theta}, g = ${g})`);
+  }
+  return quote;
+}
+
 /** The schedule from its inputs, or the openings alone with what is missing or why the calculation refused. */
 export function coinSchedule(inputs: CoinInputs): CoinSchedule {
   const missing: string[] = [];
@@ -404,7 +470,8 @@ export function coinSchedule(inputs: CoinInputs): CoinSchedule {
     if (!inputs.path.puzzles.length) notes.push("the course has no puzzles, so k = 1 and levels add no production");
     if (inner.d > COIN_RETURN_DAYS) notes.push(`levels cost d = ${inner.d} days of reference income, more than δ₋, so the reference waits more than a day for some (O1 fails for it; more levels per building would fix it)`);
     const monuments = Object.fromEntries(inputs.path.monuments.map((m) => [m.id, inner.run.monumentAt[m.id].price]));
-    return { levels: ruleS(inputs.path, inner.run), k, budget: inner.F, spacing: inner.d, bonuses, monuments, notes, missing: [] };
+    const quote = inflation(inputs.path, inner.run, k, bonuses, inner.d, inputs.levels);
+    return { levels: ruleS(inputs.path, inner.run), inflation: quote, k, budget: inner.F, spacing: inner.d, bonuses, monuments, notes, missing: [] };
   } catch (e) {
     if (e instanceof Refusal) return openingsOnly([e.message]);
     throw e;

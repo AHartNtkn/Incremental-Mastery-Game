@@ -213,7 +213,7 @@ describe("the level factor (note 88 §4 (c), §4b)", () => {
 
 describe("Rule B′", () => {
   const run = (shares: number[]): ReferenceRun => ({
-    prices: [], times: [], monumentBought: {}, monumentAt: {}, finish: Infinity,
+    prices: [], times: [], purchases: [], stops: [], monumentBought: {}, monumentAt: {}, finish: Infinity,
     returns: shares.map((s, j) => ({ t: j, income: 1, base: 1, puzzles: 0, coins: 0, shareMax: s, levels: [] })),
   });
 

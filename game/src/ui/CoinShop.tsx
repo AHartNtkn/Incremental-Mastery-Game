@@ -32,7 +32,7 @@ const wait = (days: number) => (Number.isFinite(days) ? countdown(days * DAY_MS)
  *  at the level's one price (only the count of levels matters; the player picks which). */
 export function LevelButton({ g, nodes, n, item, onBuy }: { g: GameState; nodes: Node[]; n: Node; item: CoinItem; onBuy: (item: CoinItem) => void }) {
   const t = nowLattice(g);
-  const cost = price(item);
+  const cost = price(item, g.coins);
   const adds = perHour(levelGain(g.coins, g.mem, n, t));
   const picks = item.level === 1 ? [undefined] : Array.from({ length: maxLevel() - 1 }, (_, i) => i + 1).filter((i) => !(g.coins.looks[n.id] ?? []).includes(i));
   const label = (look?: number) => { const f = look === undefined ? workshop(n.id) : lookOf(n.id, look); return `${f.icon} ${f.name}`; };

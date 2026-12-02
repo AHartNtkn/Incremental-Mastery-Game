@@ -11,9 +11,10 @@
 // - A monument is bought once, for its price p_j fixed on the reference at its opening (note 88 §4c Rule M″,
 //   from the coin schedule), once its puzzle's units are learned (content/monuments.ts says when). Buying it
 //   opens its one puzzle.
-// - Level ℓ costs p(ℓ) and needs the town's knowledge L ≥ τ(ℓ), the same on every building (Rule S).
-//   A price depends on the level bought and nothing else, so no action changes it. p, τ, ℓ_max and k
-//   are computed by coin-schedule.ts from the content's coin inputs; none is typed. Until those inputs
+// - Level ℓ costs θ·g^U·p(ℓ), with p(ℓ) Rule S's price and U the upgrades (levels 2 … ℓ_max) this town has paid
+//   for (rule II.19 of the 123–124 answer), and needs the town's knowledge L ≥ τ(ℓ), the same on every building.
+//   Only buying a level changes a price: lessons, reviews, openings and monuments leave U alone. p, τ, θ, g, ℓ_max
+//   and k are computed by coin-schedule.ts from the content's coin inputs; none is typed. Until those inputs
 //   exist only level 1 is offered, which the rule itself makes free and ungated.
 // - L (note 76 §3): node-days of each built node's recall, by the planner's own daily node integral
 //   (value.ts nodeDayFlat), collected at the day stamp of any practice of one of its units.
@@ -183,8 +184,15 @@ export function collectKnowledge(c: Coins, mem: Memory, nodes: Node[], built: (i
 /** A node just built starts accruing node-days at its lesson's day stamp. */
 export const startKnowledge = (c: Coins, id: string, stamp: number): Coins => ({ ...c, from: { ...c.from, [id]: stamp } });
 
-/** Price p(ℓ) of a level (Rule S). */
-export const price = (item: CoinItem) => schedule.levels[item.level - 1].price;
+/** U: the upgrades past the opening this town has paid for, read from its levels. */
+export const upgradesBought = (c: Coins) => Object.values(c.levels).reduce((u, l) => u + Math.max(0, Math.min(l, maxLevel()) - 1), 0);
+
+/** Price of a level now: θ·g^U·p(ℓ) (rule II.19), p(ℓ) Rule S's. */
+export function price(item: CoinItem, c: Coins): number {
+  const b = schedule.levels[item.level - 1].price;
+  const q = schedule.inflation;
+  return q && b > 0 ? q.theta * Math.pow(q.g, upgradesBought(c)) * b : b;
+}
 
 /** Knowledge τ(ℓ) a level needs (Rule S). */
 export const threshold = (item: CoinItem) => schedule.levels[item.level - 1].gate;
@@ -200,14 +208,14 @@ export function nextLevel(c: Coins, id: string): CoinItem | undefined {
 /** Whether building `id`'s next level is open and affordable now. */
 export function canBuy(c: Coins, id: string): boolean {
   const item = nextLevel(c, id);
-  return !!item && unlocked(item, c) && c.m >= price(item);
+  return !!item && unlocked(item, c) && c.m >= price(item, c);
 }
 
 /** Buy a level. Production must have been accrued to now first. */
 export function buyItem(c: Coins, item: CoinItem, built: (id: string) => boolean): Coins {
   if (!built(item.node) || item.level !== levelOf(c, item.node) + 1 || item.level > maxLevel()) throw new Error("not open");
   if (!unlocked(item, c)) throw new Error("locked");
-  const p = price(item);
+  const p = price(item, c);
   if (c.m < p) throw new Error("cannot afford");
   const had = c.looks[item.node] ?? [];
   if (item.level === 1 ? item.look !== undefined : !(Number.isInteger(item.look) && item.look! >= 1 && item.look! < maxLevel() && !had.includes(item.look!))) throw new Error("no such flourish");

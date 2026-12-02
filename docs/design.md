@@ -528,8 +528,9 @@ checked against them. Each is his.
 - *Coin prices by level index (Rule S)*: M9 asks prices to fall for new
   buildings and rise with what is bought, so that the discount cancels the
   growth just as content ends. Rule S's per-level day of income gives new
-  buildings cheap levels, but not prices in what this player has bought
-  (Part C, item 5).
+  buildings cheap levels; rule II.19 (123–124 answer) multiplies it by
+  θ·g^U in what this player has bought, but at a growth too small to see
+  on grade 4 (Part C, item 5; Part D, item 3).
 - *The freed share*: serves M7 under flat prices (a second lesson in one
   session). Whether exponential prices still need it is Part D, item 2.
 - *Failed lessons earn nothing; three wrong answers then a later day*:
@@ -597,10 +598,11 @@ goals as they stand)
 - The freed share and the starting store (decision 2026-11-24, note 14's
   burst result): derived under flat prices and the two-slot store, both
   gone. Part D, item 2.
-- Rule S for coin levels (notes 85, 88, 90): derived from his completion,
-  leave-one-out and balance rules, but without his "exponentially more
-  expensive based on what's already purchased" as a constraint. Part D,
-  item 3.
+- Rule S for coin levels (notes 85, 88, 90), now the base of rule II.19:
+  derived from his completion, leave-one-out and balance rules. Rule II.19
+  adds his "exponentially more expensive based on what's already
+  purchased", but only at a size the reference's replay allows, which on
+  grade 4 is invisible. Part D, item 3.
 - Note 11's Q1 targets (blocking and abundance per session): posed for
   flat prices and one lesson a day.
 
@@ -697,9 +699,12 @@ authority)
    the reference player's income at the time the reference buys it, the
    same on every building whatever the player has bought. It gives new
    buildings cheap early levels, but a price does not depend on what this
-   player has already bought. **Rule S is research, but it was derived
-   without that goal as a constraint**, so it is redone with it: Part D,
-   item 3.
+   player has already bought. Rule II.19 of the
+   [123–124 answer](theory/archive/123-124-consolidated-answer.md) now
+   multiplies it by θ·g^U, U the upgrades this player has paid for, while
+   keeping the reference's outcomes. On grade 4 the growth is about one
+   part in a million over the course, so the goal is met in form only:
+   Part D, item 3.
 6. **Puzzle scoring: convex hull or dominated area?** Settled by Anthony on
    12-01 20:02 in favour of the dominated area (A9). No longer a
    contradiction.
@@ -756,23 +761,38 @@ authority)
    s ≥ P₁(q − f)/(m·L₋·min(d₋/w, 1)) (L₋ and d₋ the least credited and real
    lesson durations, w the ripening window, f the freed share), every chain
    of passed lessons can buy each newly ready topic (121 answer eq. 13). No
-   credit cap is needed (121 answer §6). Open: q itself. The effort needed
-   to buy k ready topics at once grows without bound in q, so no finite q
-   maximises it and another objective is needed (121 answer §8).
-   Asked, self-contained: [ask 123](theory/archive/123-topic-price-multiplier-ask.md).
+   credit cap is needed (121 answer §6). That guarantee covers chains; a
+   lesson that makes several topics ready at once (a fork) can leave none
+   affordable under the least s, and eq. I.11 of the
+   [123–124 answer](theory/archive/123-124-consolidated-answer.md) is the
+   test. Open: q. The goals as stated select none (answer to
+   [ask 123](theory/archive/123-topic-price-multiplier-ask.md), §§1–7). A
+   target two-topic batch-liquidity ratio A fixes it, q = A − 1 (A − 1 + f
+   when the freed share can be spent within the batch), and quantified
+   waiting and pace goals bound it (its §7 table). The q → ∞ token limit is
+   invalid. What remains is to derive A, and s from the forks, from the
+   course.
 3. **Coin prices as a function of upgrades bought.** Does a price rule in
    the count of upgrades the player has bought, town-wide and per building,
    meet A8's completion, leave-one-out and incentive rules, and does Rule S
    already meet his pricing words?
-   [Answer 122](theory/archive/122-coin-prices-in-what-has-been-bought-answer.md):
-   an index of coin-bought production leaves prices unmoved by openings and
-   memory, but β must lie below log(1 + m_j d/Y)/log(1 + d/I) for an upgrade
-   to shorten waits (not every β < 1); one level-specific denominator cannot
-   reproduce Rule S for β > 0; a greatest covered set of members need not
-   exist. β is not settled: the ask did not state note 88's rules, loss
-   measure or the reference's transactions inline.
-   Asked again, self-contained, with a transaction-indexed candidate:
-   [ask 124](theory/archive/124-coin-prices-by-purchases-ask.md).
+   The [123–124 answer](theory/archive/123-124-consolidated-answer.md)
+   (to [ask 124](theory/archive/124-coin-prices-by-purchases-ask.md), Part
+   II) gives rule II.19, now in the game (`coin-schedule.ts` `inflation`,
+   `coins.ts` `price`): after U paid upgrades town-wide, level ℓ costs
+   θ·g^U·b_ℓ, b_ℓ Rule S's price, θ = (1 + λ)/2, g = 1 + (1 − θ)/(2J), λ the
+   largest stop ratio over the reference's trace and its traces with each
+   puzzle omitted, J the reference's paid upgrades. Every purchase raises
+   every later price by g; learning moves no price; the reference's
+   purchases and times replay exactly (checked in the stage); no price is
+   above Rule S's. Minimax over all players is degenerate, and the
+   transaction-indexed candidate fails (II.5–II.9). Open: on grade 4,
+   λ ≈ 1 − 4·10⁻⁶, so g^J ≈ 1 + 10⁻⁶ and the growth cannot be seen. The
+   reference stops with its coins within a fraction of a percent of the
+   next price at most returns, which leaves almost no room. Whether a
+   visible growth (a lower bound on g) can keep the reference's outcomes,
+   with a base other than Rule S's, is the next step; the replay
+   conditions are linear in the base for a fixed g.
 
 4. **The planner's score where some lesson does not fit a day.** Whether
    gain-optimal policies there have finite bias and a Blackwell-optimal
