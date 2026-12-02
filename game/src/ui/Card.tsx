@@ -32,6 +32,7 @@ import { reviewContinues, type ReviewTree } from "../core/review";
 import { LESSON_WRONG_ANSWERS } from "../core/constants.generated";
 import type { Exposure, UnitMem } from "../core/memory";
 import { pickSeed, scoredSeeds as scoredDraw } from "../core/problems";
+import type { Item } from "../../../interfaces/src/engine/types";
 import { MAX_GUESS } from "../../../interfaces/src/engine/presentation";
 
 type Stage = "walk" | "try" | "fix" | "count" | "missed" | "show";
@@ -66,63 +67,72 @@ export function Card(props: {
   // blames the units its end state names (src/core/blame.ts)
   const outcomeIn = (r: NonNullable<typeof scored>, id: string) => (x: RunResult) => outcomeOf(node, x.verdict.ok, x.log,
     pacesOf(x.verdict.ok, x.log, pkg.dag.items?.[id]?.par), x.verdict.ok ? undefined : r.item.judge?.(x.state));
-  const outcome = scored ? outcomeIn(scored, scoredId) : (x: RunResult) => outcomeOf(node, x.verdict.ok, x.log);
   // Every problem posed is a stored one the player has not met, while the family has one left, then the one
   // least likely recalled (note 129 §3; instances.ts): the worked example, each practice instance, each scored
   // item and each review, today or on a later day. "Show me how" walks the problem just missed, on purpose.
   // Items with no stored instances keep a random seed. Each problem met is recorded with how it was met: the
   // worked example as shown ("again"), an answered one by its outcome, one left unanswered as shown.
-  const met = useRef<Record<string, Record<number, UnitMem>>>({ ...props.problems });
-  const pending = useRef<[string, number][]>([]);
-  const shownNow = useRef<[string, number][]>([]);
-  const pose = (id: string, shown = false) => {
-    const it = resolveItem(pkg, id)?.item;
-    const s = it?.at ? pickSeed(it.stored, met.current[id] ?? {}, props.now) : seed();
-    // held as met at once, so no other posing in this card picks it again
-    met.current[id] = { ...met.current[id], [s]: { s: Number.MAX_VALUE, last: props.now } };
-    (shown ? shownNow : pending).current.push([id, s]);
-    return s;
+  // A posing is the item run (a group of stored problems compiled side by side, or the item at one seed) and
+  // the stored problems it poses, each recorded as met (note 129 §3, theory/136). The worked example is the
+  // item's own group (seed 0); every other posing is drawn by scoredSeeds: each member's answer class at
+  // random, then that class's least-recalled problem, until a player without the skill passes the posing
+  // with at most MAX_GUESS (practice is drawn the same way, so it poses what the scored items pose). A
+  // posing is drawn from the memories as they stand plus the card's earlier posings, held as met now, so
+  // drawing is free of side effects and no posing in this card picks a problem another one shows.
+  type Posing = { id: string; item: Item<any>; seed: number; seeds: number[] };
+  const pose = (id: string, before: (Posing | undefined)[], walk = false): Posing => {
+    const it = resolveItem(pkg, id)?.item as Item<any> | undefined;
+    const met: Record<number, UnitMem> = { ...props.problems[id] };
+    for (const q of before) if (q?.id === id) for (const s of q.seeds) met[s] = { s: Number.MAX_VALUE, last: props.now };
+    if (!it?.at) { const s = seed(); return { id, item: it!, seed: s, seeds: [] }; }
+    if (walk) return { id, item: it, seed: 0, seeds: it.members ?? [0] };
+    if (it.draw && it.group) {
+      const drawn = scoredDraw(it.draw, met, props.now, MAX_GUESS);
+      const g = drawn.length > 1 ? it.group(drawn) : undefined;
+      return g && g.seeds.length > 1 ? { id, item: g.item, seed: 0, seeds: g.seeds } : { id, item: it, seed: drawn[0], seeds: drawn.slice(0, 1) };
+    }
+    const s = pickSeed(it.stored, met, props.now);
+    return { id, item: it, seed: s, seeds: [s] };
   };
-  // a scored posing: the least-recalled problem, with the next-least-recalled ones beside it until the
-  // product of their recalls is at most MAX_GUESS (theory/129 §3); one problem while an unmet one is left
-  const poseScored = (id: string) => {
-    const it = resolveItem(pkg, id)?.item;
-    if (!it?.at || !it.group) return [pose(id)];
-    const drawn = scoredDraw(it.stored, met.current[id] ?? {}, props.now, MAX_GUESS);
-    const ss = drawn.length > 1 ? it.group(drawn).seeds : drawn;
-    for (const s of ss) { met.current[id] = { ...met.current[id], [s]: { s: Number.MAX_VALUE, last: props.now } }; pending.current.push([id, s]); }
-    return ss;
-  };
+  // the problems recorded so far: the worked example's as shown once it is on screen, each answered one by its
+  // outcome; closing the card records the rest of what it showed as shown
+  const recorded = useRef(new Set<string>());
   const settle = (id: string, s: number, how: Exposure) => {
-    const k = pending.current.findIndex(([i, x]) => i === id && x === s);
-    if (k >= 0) pending.current.splice(k, 1);
+    const key = `${id}@${s}`;
+    if (recorded.current.has(key)) return;
+    recorded.current.add(key);
     props.onMet(id, s, how);
   };
   const solved = (out: Outcome): Exposure => (out.pass ? gradeOf(out.pace?.[node.unit]) : "again");
-  useEffect(() => {
-    for (const [id, s] of shownNow.current.splice(0)) props.onMet(id, s, "again");
-  });
-  // closing the card leaves its unanswered problems met as shown
-  const close = () => {
-    for (const [id, s] of pending.current.splice(0)) props.onMet(id, s, "again");
-    props.onClose();
-  };
   // Practice may look back at the worked example (Anthony, 2026-12-02 03:01; Math Academy does the same); the
   // practice problem stays as the player left it. Scored items have no look back: note 42 Q2 scores them unaided.
   const [peek, setPeek] = useState(0);
-  const [walkSeed] = useState(() => (kind === "build" && lesson ? pose(node.lessonItems[0], true) : 0));
-  // the practice instances posed so far, one seed each; all but the last were answered wrong (theory/127)
-  const [trySeeds, setTrySeeds] = useState<number[]>(() => (kind === "build" && lesson ? [pose(node.lessonItems[0])] : []));
-  const trySeed = trySeeds[trySeeds.length - 1];
-  const [scoredSeeds, setScoredSeeds] = useState<number[][]>(() => [poseScored(scoredId)]);
+  const [walk] = useState<Posing | undefined>(() => (kind === "build" && lesson ? pose(node.lessonItems[0], [], true) : undefined));
+  // the practice posings so far; all but the last were answered wrong (theory/127). The first is drawn when the
+  // walkthrough ends, so skipping to the scored items shows (and records) no practice problem.
+  const [tries, setTries] = useState<Posing[]>([]);
+  const tried = tries[tries.length - 1];
+  const [counts, setCounts] = useState<Posing[]>([]);
+  const posings = () => [walk, ...tries, ...counts];
+  useEffect(() => { if (walk) for (const s of walk.seeds) settle(walk.id, s, "again"); }, [walk]);
+  // closing the card leaves its unanswered problems met as shown
+  const close = () => {
+    for (const q of posings()) if (q) for (const s of q.seeds) settle(q.id, s, "again");
+    props.onClose();
+  };
   const [results, setResults] = useState<RunResult[]>([]);
-  const countSeeds = scoredSeeds[scoredSeeds.length - 1];
-  // several problems are one item posed at seed 0; one is the item at its seed
-  const counted = scored && countSeeds.length > 1 && scored.item.group ? scored.item.group(countSeeds) : undefined;
-  const countItem = counted?.item ?? scored?.item;
-  const countSeed = counted && counted.seeds.length > 1 ? 0 : countSeeds[0];
-  const [stage, setStage] = useState<Stage>(() =>
-    kind === "build" && lesson && scriptOf(lesson.item, walkSeed).length ? "walk" : kind === "build" && lesson ? "try" : "count");
+  const counting = counts[counts.length - 1];
+  // the k-th scored attempt is judged by the item it was posed on (a drawn group is an item of its own)
+  const outcome = (x: RunResult, k: number) => scored ? outcomeIn({ ...scored, item: counts[k].item }, scoredId)(x) : outcomeOf(node, x.verdict.ok, x.log);
+  const [stage, setStageNow] = useState<Stage>(() =>
+    kind === "build" && lesson && walk && scriptOf(walk.item, walk.seed).length ? "walk" : kind === "build" && lesson ? "try" : "count");
+  // entering practice or the scored items with nothing posed there yet draws the first posing
+  const setStage = (st: Stage) => {
+    if (st === "try" && !tries.length && lesson) setTries([pose(node.lessonItems[0], posings())]);
+    if (st === "count" && !counts.length && scored) setCounts([pose(scoredId, posings())]);
+    setStageNow(st);
+  };
+  useEffect(() => { setStage(stage); }, []);
   const stages: Stage[] = kind === "build" ? ["walk", "try", "count"] : ["count"];
   const dot: Stage = stage === "fix" ? "try" : stage;
   const widget = (id: string) => pkg.dag.items?.[id]?.widget ?? pkg.dag.items?.[id]?.format;
@@ -137,33 +147,34 @@ export function Card(props: {
   // A practice instance answered wrong is corrected by the guide from the player's attempt, then a fresh one
   // is posed; the LESSON_WRONG_ANSWERS-th wrong one fails the lesson, which waits for a later day (theory/127;
   // decision 2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's question window").
-  const wrongTries = trySeeds.length - 1;
+  const wrongTries = tries.length - 1;
   const tryDone = (r: RunResult) => {
-    if (lesson) settle(node.lessonItems[0], trySeed, solved(outcomeIn(lesson, node.lessonItems[0])(r)));
+    const tryOutcome = lesson ? outcomeIn({ ...lesson, item: tried.item }, node.lessonItems[0])(r) : undefined;
+    if (tryOutcome) for (const s of tried.seeds) settle(node.lessonItems[0], s, solved(tryOutcome));
     if (r.verdict.ok || !lesson) return setStage("count");
-    const c = correction(lesson.catalog, lesson.item, trySeed, r.log);
-    setFix({ on: lesson, seed: trySeed, c });
-    if (trySeeds.length >= LESSON_WRONG_ANSWERS) {
-      props.onScored(outcomeIn(lesson, node.lessonItems[0])(r));
+    const c = correction(lesson.catalog, tried.item, tried.seed, r.log);
+    setFix({ on: { ...lesson, item: tried.item }, seed: tried.seed, c });
+    if (tries.length >= LESSON_WRONG_ANSWERS) {
+      props.onScored(tryOutcome!);
       return setStage("missed");
     }
     if (c.script.length > 0) return setStage("fix");
-    setTrySeeds((xs) => [...xs, pose(node.lessonItems[0])]);
+    setTries((xs) => [...xs, pose(node.lessonItems[0], posings())]);
   };
   const nextTry = () => {
-    setTrySeeds((xs) => [...xs, pose(node.lessonItems[0])]);
+    setTries((xs) => [...xs, pose(node.lessonItems[0], posings())]);
     setStage("try");
   };
   const scoredDone = (r: RunResult) => {
-    for (const s of counted?.seeds ?? countSeeds) settle(scoredId, s, solved(outcome(r)));
+    for (const s of counting.seeds) settle(scoredId, s, solved(outcome(r, counts.length - 1)));
     const all = [...results, r];
-    if (scored && countItem) setFix({ on: { ...scored, item: countItem }, seed: countSeed, c: correction(scored.catalog, countItem, countSeed, r.log) });
+    if (scored) setFix({ on: { ...scored, item: counting.item }, seed: counting.seed, c: correction(scored.catalog, counting.item, counting.seed, r.log) });
     let pass: boolean;
     if (kind === "build") {
-      const v = lessonVerdict(all.map((x) => voteOf(node, outcome(x))));
+      const v = lessonVerdict(all.map((x, k) => voteOf(node, outcome(x, k))));
       if (v === "more") {
         setResults(all);
-        setScoredSeeds((xs) => [...xs, poseScored(scoredId)]);
+        setCounts((xs) => [...xs, pose(scoredId, posings())]);
         return;
       }
       pass = v === "pass";
@@ -173,7 +184,7 @@ export function Card(props: {
       const sound = outs.map((o) => o.pass && Object.values(o.units).every(Boolean));
       if (props.reviewTree && reviewContinues(props.reviewTree, sound)) {
         setResults(all);
-        setScoredSeeds((xs) => [...xs, poseScored(scoredId)]);
+        setCounts((xs) => [...xs, pose(scoredId, posings())]);
         return;
       }
       props.onScored(outs);
@@ -193,7 +204,7 @@ export function Card(props: {
   const caption = stage === "walk" ? "Follow the guide. This one doesn't count."
     : stage === "try" ? (wrongTries === 0 ? `Your turn. Undo anything; ${LESSON_WRONG_ANSWERS} wrong answers end it for today.` : `A new one. ${LESSON_WRONG_ANSWERS - wrongTries === 1 ? "One more wrong answer ends" : `${LESSON_WRONG_ANSWERS - wrongTries} more wrong answers end`} it for today.`)
     : stage === "fix" ? (fix?.c.restore.length ? "Not quite. Here's how it goes from where it went wrong." : "Not quite. Here's how it goes.")
-    : stage === "count" ? (scoredSeeds.length > 1 ? "One more to decide. This one counts." : "This one counts.")
+    : stage === "count" ? (counts.length > 1 ? "One more to decide. This one counts." : "This one counts.")
     : stage === "show" ? (fix?.c.restore.length ? "Here's how it goes from where it went wrong." : "Here's how it goes.") : "";
 
   return (
@@ -205,25 +216,25 @@ export function Card(props: {
           {!busy && <button className="ghost close" aria-label="Close" onClick={close}>×</button>}
         </header>
         {caption && !(stage === "try" && peek > 0) && <p className="stage">{caption}{skippable && <> <button className="ghost skip" onClick={() => setStage("count")}>Skip to the ones that count</button></>}</p>}
-        {stage === "walk" && lesson && (
-          <ItemRunner key="walk" catalog={lesson.catalog} item={lesson.item} mode="guide" seed={walkSeed} widget={widget(lesson.item.id)} instrument={instrument(lesson.item)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={() => setStage("try")} />
+        {stage === "walk" && lesson && walk && (
+          <ItemRunner key="walk" catalog={lesson.catalog} item={walk!.item} mode="guide" seed={walk!.seed} widget={widget(lesson.item.id)} instrument={instrument(lesson.item)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={() => setStage("try")} />
         )}
         {stage === "try" && lesson && peek > 0 && (
           <>
             <p className="stage">The worked example. <button className="ghost" onClick={() => setPeek(0)}>Back to my problem</button></p>
-            <ItemRunner key={`peek${peek}`} catalog={lesson.catalog} item={lesson.item} mode="guide" seed={walkSeed} widget={widget(lesson.item.id)} instrument={instrument(lesson.item)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Got it" onDone={() => setPeek(0)} />
+            <ItemRunner key={`peek${peek}`} catalog={lesson.catalog} item={walk!.item} mode="guide" seed={walk!.seed} widget={widget(lesson.item.id)} instrument={instrument(lesson.item)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Got it" onDone={() => setPeek(0)} />
           </>
         )}
-        {stage === "try" && lesson && (
+        {stage === "try" && lesson && tried && (
           <div hidden={peek > 0}>
-            <ItemRunner key={`try${trySeeds.length}`} catalog={lesson.catalog} item={lesson.item} mode="lesson" seed={trySeed} widget={widget(lesson.item.id)} instrument={instrument(lesson.item)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onLookBack={scriptOf(lesson.item, walkSeed).length ? () => setPeek((x) => x + 1) : undefined} onDone={tryDone} />
+            <ItemRunner key={`try${tries.length}`} catalog={lesson.catalog} item={tried.item} mode="lesson" seed={tried.seed} widget={widget(lesson.item.id)} instrument={instrument(lesson.item)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onLookBack={walk && scriptOf(walk.item, walk.seed).length ? () => setPeek((x) => x + 1) : undefined} onDone={tryDone} />
           </div>
         )}
         {stage === "fix" && fix && (
-          <ItemRunner key={`fix${trySeeds.length}`} catalog={fix.on.catalog} item={fix.on.item} mode="guide" seed={fix.seed} resume={fix.c} widget={widget(fix.on.item.id)} instrument={instrument(fix.on.item)} show={show(fix.on.item.id)} dev={props.dev} submitLabel="Next" onDone={nextTry} />
+          <ItemRunner key={`fix${tries.length}`} catalog={fix.on.catalog} item={fix.on.item} mode="guide" seed={fix.seed} resume={fix.c} widget={widget(fix.on.item.id)} instrument={instrument(fix.on.item)} show={show(fix.on.item.id)} dev={props.dev} submitLabel="Next" onDone={nextTry} />
         )}
-        {stage === "count" && scored && (
-          <ItemRunner key={`count${scoredSeeds.length}`} catalog={scored.catalog} item={countItem!} mode="test" seed={countSeed} widget={widget(scored.item.id)} instrument={instrument(scored.item)} show={show(scored.item.id)} dev={props.dev} onDone={scoredDone} />
+        {stage === "count" && scored && counting && (
+          <ItemRunner key={`count${counts.length}`} catalog={scored.catalog} item={counting.item} mode="test" seed={counting.seed} widget={widget(scored.item.id)} instrument={instrument(scored.item)} show={show(scored.item.id)} dev={props.dev} onDone={scoredDone} />
         )}
         {stage === "missed" && (
           <>

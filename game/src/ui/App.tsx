@@ -59,10 +59,10 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   }, [pkg, town]); // eslint-disable-line react-hooks/exhaustive-deps
   const model = useMemo(() => new Model(nodes), [nodes]);
   // each item's stored problems, for the scored groups a day's tasks need (note 129 §3; game.ts withGroups)
-  const storedOf = useMemo(() => (id: string) => { const it = resolveItem(pkg, id)?.item; return it?.group ? it.stored : undefined; }, [pkg]);
+  const drawOf = useMemo(() => (id: string) => { const it = resolveItem(pkg, id)?.item; return it?.draw ? { draw: it.draw, n: it.members?.length ?? 1 } : undefined; }, [pkg]);
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
   const dev = useMemo(() => new URLSearchParams(location.search).has("dev"), []);
-  const [g, setG] = useState<GameState>(() => advance(load(pkg), nodes, model, storedOf));
+  const [g, setG] = useState<GameState>(() => advance(load(pkg), nodes, model, drawOf));
   const [open, setOpen] = useState<Open>(null);
   const [peek, setPeek] = useState<{ id: string; x: number; y: number } | null>(null);
   const [gain, setGain] = useState<{ text: string; k: number } | null>(null);
@@ -71,7 +71,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const [playing, setPlaying] = useState<string | null>(null);
 
   useEffect(() => {
-    const h = setInterval(() => setG((x) => advance(x, nodes, model, storedOf)), 1000);
+    const h = setInterval(() => setG((x) => advance(x, nodes, model, drawOf)), 1000);
     return () => clearInterval(h);
   }, [nodes, model]);
   useEffect(() => {
@@ -107,7 +107,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const [nextResearch, setNextResearch] = useState<Map<string, number>>(new Map());
   const [forecastDone, setForecastDone] = useState(false);
   useEffect(() => {
-    const it = researchForecast(g, nodes, model, storedOf);
+    const it = researchForecast(g, nodes, model, drawOf);
     let h = 0;
     setForecastDone(false);
     const step = () => {
@@ -276,15 +276,16 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           onMet={(item, seed, how) => setG((x) => recordProblem(x, item, seed, how, nowDays(x)))}
           missedText={missedText}
           onScored={(out) => {
+            // applied to the state as it stands after the problems the card has just recorded (onMet)
             if (open.kind === "build" && !Array.isArray(out)) {
               const res = finishLesson(g, card, out, nodes);
-              setG(res.g);
+              setG((x) => finishLesson(x, card, out, nodes).g);
               flash(res.earned);
             } else {
               const res = finishReview(g, card, out, nodes);
               // the day's research is done and the player is still here: the planner plans the extra time
               // (decision 2026-11-24 "No daily goal")
-              setG(pendingReviews(res.g).length ? res.g : studyMore(res.g, nodes, model, storedOf));
+              setG((x) => { const r = finishReview(x, card, out, nodes).g; return pendingReviews(r).length ? r : studyMore(r, nodes, model, drawOf); });
               if ((Array.isArray(out) ? out : [out]).every((o) => o.pass)) flash(res.earned);
             }
           }}
@@ -292,7 +293,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         />
       )}
       {/* Prototype only: move the clock on a day, to see what the town does over time. */}
-      <button className="ffwd" aria-label="Skip ahead a day" title="Skip ahead a day" onClick={() => setG((x) => advance({ ...x, offsetMs: x.offsetMs + DAY_MS }, nodes, model, storedOf))}>⏩</button>
+      <button className="ffwd" aria-label="Skip ahead a day" title="Skip ahead a day" onClick={() => setG((x) => advance({ ...x, offsetMs: x.offsetMs + DAY_MS }, nodes, model, drawOf))}>⏩</button>
       {dev && <DevTools g={g} setG={setG} pkg={pkg} nodes={nodes} />}
     </main>
   );

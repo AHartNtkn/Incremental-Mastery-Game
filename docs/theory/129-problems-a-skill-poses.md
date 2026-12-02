@@ -78,12 +78,12 @@ gives an item whose answer was shown because it was not produced. Each
 later exposure updates it as any FSRS review (`sSuccess`, `sLapse`).
 
 **The bound.** Note 42's verdict is certified for a vote a player without
-the skill passes with probability g ≤ CHANNEL_ERROR = 0.10. Random play
-takes MAX_GUESS = 0.05 of it (P §7.18 rule 9, G14) and the rest is held by
-every way of passing by remembering a problem shown before, at the same
-bound (note 131 §1). So a problem may be posed for a scored vote when its
-recall is at most MAX_GUESS: R(S_p, t) ≤ 0.05, that is, when it was last
-seen at least
+the skill passes with probability g ≤ CHANNEL_ERROR = 0.10, whatever
+that player does; recall of a problem shown before is one way, mixed per
+member with random play (P §7.18 rule 9, G14) and answers chosen without
+the skill (note 131), and the posing holds the mix to MAX_GUESS = 0.05
+([note 136](136-skill-free-pass-of-a-group.md)). A problem alone meets it
+by recall when R(S_p, t) ≤ 0.05, that is, when it was last seen at least
 
   t* = (MAX_GUESS^(1/DECAY) − 1)·S_p/FACT = 1701·S_p days
 
@@ -131,19 +131,16 @@ such a player under the bound, since t* is years.
 
 The existing remedy for a scored problem that is passed without the skill
 too often is P §7.18 rule 9's: pose n problems together, a pass needing
-all of them, n the fewest whose product of pass rates is at most
-MAX_GUESS (note 131 §2 applies it to copying). Recall is such a rate, so
-a scored repeat is posed with the n − 1 next-lowest-recall problems, n the
-fewest with ∏ Rᵢ ≤ MAX_GUESS. The sizes this gives, with a pool of 30:
+all of them. Recall is one way of passing, and a player mixes it per
+member with an answer chosen without the skill and with random play, so
+the group is sized against that mix ([note 136](136-skill-free-pass-of-a-group.md)):
+each member, drawn as its class's least-recalled problem, passes
+skill-free with at most r + (1 − r)·max(m, g₁), r its recall, and members
+are added until the product is at most MAX_GUESS. Where the answer is
+rarely guessed (m and g₁ near 0), this is the product of recalls; the
+sizes it gives then, with a pool of 30:
 
-| path | gap | recall of one problem | n |
-|---|---|---|---|
-| every review failed, daily; problems shown | 27 days | 0.27 | 3 |
-| every review failed, daily; problems solved Hard | 27 days | 0.43 | 4 |
-| lesson failed and retried daily; problems shown | 4 days | 0.59 | 6 |
-| lesson failed and retried daily; problems solved Good | 4 days | 0.89 | 27 |
-
-Built: `problems.ts` `scoredSeeds` draws a scored posing's problems;
+Built: `problems.ts` `scoredSeeds` draws a posing's problems (note 136);
 `Item.group` (`compile.ts` `posedFamily`, the generated grade 4 index's
 `grouping`) compiles stored problems side by side with `together`, the
 same construction the build's groups use. A group posed at play time is
@@ -153,12 +150,13 @@ exceeds a double, and a group of large multi-step problems exceeds it
 (30 of 264 families could not compile six members, `closest_left` not
 two), though each member's count was computed and gated on its own.
 Pool size had nothing to do with it. `Card.tsx` records each member as
-met. Nothing new is drawn: every member is a stored, gated problem
+met by its own seed. Nothing new is drawn: every member is a stored, gated problem
 (`group.test.ts` compiles six stored problems of every one of the 264
 families and replays them to a pass). A group can hold at most the
 pool's 30 problems, whose recalls' product meets the bound while their
 mean recall is at most 0.905; the worst path above (a lesson retried
-the next day, problems solved Good) has 0.89.
+the next day, problems solved Good) has 0.89, and an answer sheet's share
+adds to it (note 136).
 
 **A group does not compound the error of a player who holds the skill.**
 Note 42's certificate is stated for its shared-availability channel: on

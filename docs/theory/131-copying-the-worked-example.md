@@ -3,10 +3,10 @@
 **Status:** resolution (Claude, 2026-12-02), built. Governs: the size of
 a group posed together (interfaces/scripts/compile_items.ts), G4's copy
 test (interfaces/src/engine/gates.ts), distinct pool draws
-(content/grade4/procedure/tools/pool.py). Its finite-set case (§2) is
-built as groups no copy of the example passes (`compile.ts` `groupAt`),
-and its constant case is settled by
-[note 135](135-constant-answer-steps.md).
+(content/grade4/procedure/tools/pool.py). The group size of §2 is
+replaced by [note 136](136-skill-free-pass-of-a-group.md)'s, which holds
+copying mixed per member with recall and random play; its constant case is
+settled by [note 135](135-constant-answer-steps.md).
 
 **The question.** G4 replays the worked example's moves (seed 0) on the
 item's other posed problems and fails the item when they pass on more
@@ -54,33 +54,24 @@ first is a defect, not a property:
   share of the example's result is what copying gets: 21 of 29
   `div.decide_divide` instances answer "divide", like the example.
 
-## 2. The rule: group size from both rates
+## 2. The rule: group size
 
 Where random play passes too often, P §7.18 rule 9's existing remedy
-poses n of the family's problems side by side (`together`), n the fewest
-with g₁ⁿ ≤ MAX_GUESS, g₁ one problem's guess rate. A copy of a group is
-right only when every member's answers are the example group's, so the
-same remedy serves copying, with n computed from both rates:
+poses n of the family's problems side by side (`together`), a pass needing
+every one. Copying is one *answer sheet*, an answer chosen without the
+skill, and a player can copy some members, recall others and guess the
+rest; so the group size and the copy bound are set together with those
+strategies in [note 136](136-skill-free-pass-of-a-group.md): the game draws
+each member's answer class uniformly from those it can still pose, and n
+is the fewest members whose best skill-free mix passes with at most
+MAX_GUESS. G4 replays the worked example's moves on each stored problem
+alone and holds the share of answer classes they pass, to the n, to the
+same bound.
 
-  n = the fewest n ≥ ⌈ln MAX_GUESS / ln g₁⌉ (1 where g₁ ≤ MAX_GUESS)
-      with c(n) ≤ MAX_GUESS,
-
-where c(n) is computed on the groups the game actually poses: at seed 0
-the worked example (the bank problem first, then the family's distinct
-instances in order); at a stored seed k the distinct instances from k on
-(`src/grade4/index.ts` `groupOf`). A copy is right on a group when every
-member's stored solution has the same results as the example group's
-member in the same place. The compiler (`compile_items.ts`) computes it;
-G4 replays the moves in a session and checks the same bound.
-
-Where no group of at most the family's distinct problems brings c(n) to
-the bound, the set of problems is too small for groups of consecutive
-pool problems: they repeat in turn, so a copy is right on at least about
-one in d of them, d the distinct problems. What a constant answer
-reaches decides these. (A group does not raise the error of a player who
-holds the skill: under note 42's channel its members share one item mode,
-note 129 §3.) Copying is a constant answer, and its accuracy on
-the family's draws is c:
+What a constant answer reaches stays as this note found it. (A group does
+not raise the error of a player who holds the skill: under note 42's
+channel its members share one item mode, note 129 §3.) Copying is a
+constant answer, and its accuracy on the family's draws is c:
 
 - where **c ≥ 1 − s** (s = 0.10, note 42), a player who gives the
   example's answer every time meets the accuracy the verdict counts as
@@ -90,14 +81,10 @@ the family's draws is c:
   the unit, so copying it is not a skill-free pass and G4 does not count it
   ([note 135](135-constant-answer-steps.md)); 1 − s ≤ c < 1 stays held to
   the bound.
-- where **c < 1 − s**, a group whose members are independent draws from
-  the family's problems is copied right with probability exactly cⁿ, so
-  n = ⌈ln MAX_GUESS / ln c⌉ meets the bound whatever d is. That needs the
-  groups stored as draws of n problems each, not as runs of consecutive
-  pool problems. Built as `groupAt` (`interfaces/src/engine/compile.ts`):
-  the group at a stored seed is the run from it, except that a group a
-  copy of the example passes changes a member, or two members trade
-  places, so that it does not.
+- where **c < 1 − s**, members drawn independently are copied right with
+  probability at most the copied share to the n, which note 136's draw
+  makes exact where the answer classes are well stocked; where a class
+  holds too few problems no group of them meets the bound (note 136 §4–§5).
 
 ## 3. Result of the build
 
@@ -109,11 +96,12 @@ problems and `anchor-frac.cmp_like` 3. Gates against the run before:
 - G4 319 pass, 70 fail (was 308, 81). Of the three that crossed the
   quarter, two pass. The copy failures left then were the finite sets of §2 and
   `GEN-between_test-gate`, which writes numbers into its chart's given
-  rows. All are now closed: the finite sets by `groupAt` (§2), the
-  constant steps by [note 135](135-constant-answer-steps.md), and chart
+  rows. The constant steps were closed by
+  [note 135](135-constant-answer-steps.md), the finite sets are note
+  136's (a mixing player passes them at 1/2 under any posing of their
+  few problems), and chart
   families that write given rows are grouped with each member writing on
-  its own chart's rows (`compile.ts` `writtenInOf`, `atOf`; G4 passes on
-  every grade 4 item, 2026-12-02).
+  its own chart's rows (`compile.ts` `writtenInOf`, `atOf`).
 - G10 385 pass, 4 fail (was 321, 68), G12 389, 0 (was 325, 64): the gates
   stage looked up a group's stored worked solution under the group's id,
   which is not in the bank, so every group failed both. It now reads the

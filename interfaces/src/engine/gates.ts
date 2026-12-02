@@ -5,6 +5,7 @@ import { annotated, scriptOf } from "./annotate";
 import { enumerateRoutes, isDecisionEvent, type Enumeration } from "./enumerate";
 import { sameMove } from "./guide";
 import { MAX_GUESS } from "./presentation";
+import { freshWorst } from "./skillfree";
 import { Session, type Catalog } from "./session";
 import type { Item, Move, Translation } from "./types";
 
@@ -175,18 +176,37 @@ export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, most = 90, constant:
     if (f.length > 5) break;
   }
   if (it.script.length > it.budget) f.push(`script has ${it.script.length} moves, over the cap ${it.budget}`);
-  // A worked example copied into a test must not pass (review of batch 4): replay the seed-0 script on
-  // other seeds. Copying is a guess, held to the guess bound (theory/131): it may pass at most MAX_GUESS of
-  // the posed problems. Construction scripts are exempt (copying the construction is doing it), and so is
+  // A worked example copied into a test must not pass (review of batch 4). Copying is a guess, held to the
+  // guess bound (theory/131). Construction scripts are exempt (copying the construction is doing it), and so is
   // a script whose every move is of a constant type (theory/135 §2: its answer is the same on every problem,
   // so carrying it from the example is holding the unit).
-  if (!it.script.some((st) => cat.base.some((b) => b.unit === cat.spec(st.move.kind).unit)) && !it.script.every((st) => constant.has(cat.spec(st.move.kind).unit))) {
-    let copied = 0;
-    for (let seed = 1; seed <= fresh; seed++) {
-      const s = new Session(cat, it, "test", () => 0, seed);
-      try { for (const st of it.script) s.commit(st.move); if (s.submit().ok) copied++; } catch { /* not committable on this seed */ }
+  // A player without the skill mixes these per member of a group, with recall of problems met before
+  // (theory/136): on a fresh group as the game draws it (each member's answer class uniform over the classes
+  // posable, game/src/core/problems.ts scoredSeeds), the best mix passes with at most freshWorst, held to
+  // MAX_GUESS. The copy replay below is the same test on moves rather than answers: the worked example's
+  // moves, replayed on each stored problem alone, pass a share of the classes, and a fresh group of n is
+  // copied with that share to the n.
+  const n = it.members?.length ?? 1;
+  if (it.draw) {
+    const w = freshWorst(it.draw, n);
+    if (w > MAX_GUESS) f.push(`a player without the skill passes a fresh group of ${n} with probability ${w.toFixed(3)} (theory/136)`);
+  }
+  const ex = it.one?.(0) ?? it;
+  if (!ex.script.some((st) => cat.base.some((b) => b.unit === cat.spec(st.move.kind).unit)) && !ex.script.every((st) => constant.has(cat.spec(st.move.kind).unit))) {
+    const copiedAt = (seed: number) => {
+      const s = new Session(cat, it.one?.(seed) ?? it, "test", () => 0, it.one ? 0 : seed);
+      try { for (const st of ex.script) s.commit(st.move); return s.submit().ok; } catch { return false; /* not committable on this seed */ }
+    };
+    if (it.draw) {
+      const classes = new Set(it.draw.classes), copied = new Set<number>();
+      for (let seed = 1; seed <= fresh; seed++) if (copiedAt(seed)) copied.add(it.draw.classes[seed]);
+      const rate = (copied.size / classes.size) ** n;
+      if (rate > MAX_GUESS) f.push(`the worked example's moves pass ${copied.size} of ${classes.size} answer classes, so a fresh group of ${n} with probability ${rate.toFixed(3)}`);
+    } else {
+      let copied = 0;
+      for (let seed = 1; seed <= fresh; seed++) if (copiedAt(seed)) copied++;
+      if (copied > fresh * MAX_GUESS) f.push(`the worked example's moves pass ${copied} of ${fresh} other seeds`);
     }
-    if (copied > fresh * MAX_GUESS) f.push(`the worked example's moves pass ${copied} of ${fresh} other seeds`);
   }
   // A recognition item must not have one answer pattern on every seed (review of batch 1): a pattern
   // learned from one worked example would pass every test.

@@ -7,6 +7,7 @@
 // things (G2). Lesson feedback and the oracle live in separate fields that
 // sessions and views reach only where allowed.
 
+import type { Draw } from "./skillfree";
 export type UnitId = string;
 export type Role = "base" | "execute" | "infer" | "recognize" | "choose" | "scope" | "glue";
 
@@ -210,11 +211,17 @@ export interface Item<S> {
   at?(seed: number): Item<S>;
   /** How many stored instances `at` poses before it repeats (seeds 1..stored); G4 replays that many. */
   stored?: number;
-  /** The stored problems at these seeds posed side by side as one item (`together`), each with the group
-   *  it is posed in where the item is grouped: a scored repeat the player may recall is posed with the
-   *  next-least-recalled problems until the product of their recalls meets the guess bound (theory/129 §3).
+  /** The stored problems at these seeds posed side by side as one item (`together`), seed 0 the bank
+   *  problem: the members the game draws for a posing (theory/136; game/src/core/problems.ts scoredSeeds).
    *  Where the whole set does not compile, the longest leading part that does: `seeds` says which. */
   group?(seeds: number[]): { item: Item<S>; seeds: number[] };
+  /** How the game draws the family's stored problems for a posing, and what a player without the skill
+   *  passes on them (engine/skillfree.ts; theory/136). */
+  draw?: Draw;
+  /** The seeds of the problems the item poses at seed 0 (the worked example's group; [0] for one problem). */
+  members?: number[];
+  /** The problem at a seed posed alone, seed 0 the bank problem even where the item is a group (G4). */
+  one?(seed: number): Item<S>;
   /** The act graded on its actual inputs (theory/79 §2.2, rule of review 8 DD1): `inputs` are the
    *  values the act's operands hold, `right` is whether the response is its production's `run` on
    *  them, and `unscored` is set when they are outside the production's bounds. The session uses it

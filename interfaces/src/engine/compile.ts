@@ -1052,28 +1052,6 @@ export function posedFamily(item: Item<CState>, seeds: (() => Item<CState>)[], r
   return self;
 }
 
-/** The group posed at a stored seed (theory/131 §2, theory/135): the n distinct problems from that seed on,
- *  in turn (`from`, which starts at the seed). A copy of the worked example passes a group whose every
- *  member has the example group's member's answers (its stored solution's results) in the same place; where
- *  the run from this seed would be such a group, its last member it can change (the seed's own problem is
- *  never changed) is the next problem of the run whose answers differ there. A run of consecutive problems repeats the example group's tail whenever the seed's
- *  own problem has the example's answers, so no group size can bring the copy rate down on a finite set. */
-export function groupAt<P extends { traces: { steps: { result: unknown }[] }[] }>(example: P[], from: P[], n: number): P[] {
-  const answers = (p: P) => JSON.stringify(p.traces[0]?.steps.map((st) => st.result));
-  const g = Array.from({ length: n }, (_, i) => from[i % from.length]);
-  if (n < 2 || g.some((p, i) => answers(p) !== answers(example[i % example.length]))) return g;
-  for (let i = n - 1; i >= 1; i--) {
-    const other = from.find((p) => !g.includes(p) && answers(p) !== answers(example[i % example.length]));
-    if (other) { g[i] = other; return g; }
-  }
-  // every problem of the set is in the group already: two members with different answers trade places
-  for (let i = n - 1; i >= 1; i--) {
-    const j = g.findIndex((p, k) => k >= 1 && k !== i && answers(p) !== answers(g[i]));
-    if (j >= 1) { [g[i], g[j]] = [g[j], g[i]]; return g; }
-  }
-  return g;
-}
-
 /** n problems of one family posed side by side as one item (G14, Anthony 2026-12-01: a problem should be
  *  solvable only by knowing what to do). A single act with few responses (a yes-or-no decision is 1/2)
  *  cannot be made hard to guess by any drag design, and decoy pieces would leave the prompt unclear about

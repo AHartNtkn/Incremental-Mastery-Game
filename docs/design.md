@@ -274,10 +274,14 @@ available, they should dominate the other options" (11-26 18:58).
   itself a bad thing. It's only a problem to keep repeating problems
   because the solution can be memorized" (12-02 14:27); "We're literally
   modeling forgetting curves" (14:28). Each problem met has its own memory
-  under the game's model, and a scored problem the player may still recall
-  (recall above MAX_GUESS) is posed with the next-least-recalled ones side
-  by side until the product of their recalls is at most MAX_GUESS; the
-  planner prices that group in the day's minutes. Pools are stored and
+  under the game's model. A posing is held against the best a player
+  without the skill can do, mixing per problem recall, an answer chosen
+  without the skill (copying the worked example, the commonest answer) and
+  random play, since note 42's bound is on every such player: each member
+  is its answer class's least-recalled problem, the class drawn at random,
+  and members are added until that player passes with at most MAX_GUESS;
+  every member is recorded as met, and the planner prices the group in the
+  day's minutes ([note 136](theory/136-skill-free-pass-of-a-group.md)). Pools are stored and
   gated; nothing is generated during play ("Why are you generating
   problems on the fly?", 14:25). A pool is chosen, not drawn: its
   sampled problems, then problems picked to be as different from each
