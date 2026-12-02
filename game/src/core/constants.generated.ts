@@ -147,7 +147,7 @@ export const P_STAR = 0.9;
 /** derived: note 42 Q2: at most 2a - 1 scored items. From LESSON_AGREEING_SCORED. */
 export const MAX_SCORED = 3;
 
-/** derived: Math Academy's window: the practice item ends, failed, at the first wrong answer after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
+/** derived: Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
 export const LESSON_WRONG_ANSWERS = 3;
 
 /** derived: note 49 day-log bound: the doubling stages' lengths from the floor to C. From W, FACT, DIFF, S_MAX, HOLD_BASE_FLOOR, HOLD_GROWTH_LOWER, HOLD_CAP_POWER_LOWER. */

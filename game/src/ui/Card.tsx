@@ -4,9 +4,11 @@
 // try one with feedback (practice), then scored items: two, and a third only
 // if they disagree; the majority decides. Every item is a playground (decision
 // 2026-12-01 "Items are playgrounds, not replays of one stored method"): any
-// valid route passes, every move is kept and undo is free. A practice item that
-// ends failed (its third wrong answer) fails the lesson, which waits for a later
-// day, and blames the units its end state names. Research: one that counts. Stages
+// valid route passes, every move is kept and undo is free. Practice is a run of
+// fresh instances, each answered once (theory/127, Math Academy's window counts
+// fresh questions): a wrong one is followed by the guide's correction from the
+// player's own attempt and then a fresh instance; the third wrong one fails the
+// lesson, which waits for a later day, and blames the units its end state names. Research: one that counts. Stages
 // show as dots, with one short line saying whether the current one counts
 // (the player must be able to tell what happens next).
 //
@@ -27,8 +29,9 @@ import { pacesOf } from "../core/pace";
 import { lessonVerdict, mergeOutcomes, voteOf } from "../core/lesson";
 import type { Outcome } from "../core/game";
 import { reviewContinues, type ReviewTree } from "../core/review";
+import { LESSON_WRONG_ANSWERS } from "../core/constants.generated";
 
-type Stage = "walk" | "try" | "count" | "missed" | "show";
+type Stage = "walk" | "try" | "fix" | "count" | "missed" | "show";
 const seed = () => 1 + Math.floor(Math.random() * 1_000_000);
 /** An amount of inspiration, the currency study funds (decision 2026-11-26 "The learning currency is inspiration, not timber"). */
 export const inspiration = (x: number) => `${(Math.round(x) || 0).toLocaleString()} ✨`;
@@ -55,13 +58,17 @@ export function Card(props: {
   const outcomeIn = (r: NonNullable<typeof scored>, id: string) => (x: RunResult) => outcomeOf(node, x.verdict.ok, x.log,
     pacesOf(x.verdict.ok, x.log, pkg.dag.items?.[id]?.par), x.verdict.ok ? undefined : r.item.judge?.(x.state));
   const outcome = scored ? outcomeIn(scored, scoredId) : (x: RunResult) => outcomeOf(node, x.verdict.ok, x.log);
-  const seeds = useMemo(() => ({ walk: seed(), try: seed() }), []);
+  const seeds = useMemo(() => ({ walk: seed() }), []);
+  // the practice instances posed so far, one seed each; all but the last were answered wrong (theory/127)
+  const [trySeeds, setTrySeeds] = useState<number[]>(() => [seed()]);
+  const trySeed = trySeeds[trySeeds.length - 1];
   const [scoredSeeds, setScoredSeeds] = useState<number[]>(() => [seed()]);
   const [results, setResults] = useState<RunResult[]>([]);
   const countSeed = scoredSeeds[scoredSeeds.length - 1];
   const [stage, setStage] = useState<Stage>(() =>
     kind === "build" && lesson && scriptOf(lesson.item, seeds.walk).length ? "walk" : kind === "build" && lesson ? "try" : "count");
   const stages: Stage[] = kind === "build" ? ["walk", "try", "count"] : ["count"];
+  const dot: Stage = stage === "fix" ? "try" : stage;
   const widget = (id: string) => pkg.dag.items?.[id]?.widget ?? pkg.dag.items?.[id]?.format;
   // a compiled item is drawn by the interfaces' renderer; a placeholder keeps the generic view
   const instrument = (id: string) => (pkg.items[id] ? pkg.instrument : undefined);
@@ -70,13 +77,24 @@ export function Card(props: {
   // After a miss the guide resumes from the player's last failed attempt (note 25 C5): their sound commits
   // stay, and it directs the rest, explaining the steps of the skills they got wrong.
   const [fix, setFix] = useState<{ on: NonNullable<typeof scored>; seed: number; c: Correction } | undefined>();
-  // a practice item ended failed: the lesson fails and waits for a later day (decision 2026-12-01 "A lesson
-  // ends at its third wrong answer, from Math Academy's question window")
+  // A practice instance answered wrong is corrected by the guide from the player's attempt, then a fresh one
+  // is posed; the LESSON_WRONG_ANSWERS-th wrong one fails the lesson, which waits for a later day (theory/127;
+  // decision 2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's question window").
+  const wrongTries = trySeeds.length - 1;
   const tryDone = (r: RunResult) => {
     if (r.verdict.ok || !lesson) return setStage("count");
-    setFix({ on: lesson, seed: seeds.try, c: correction(lesson.catalog, lesson.item, seeds.try, r.log) });
-    props.onScored(outcomeIn(lesson, node.lessonItems[0])(r));
-    setStage("missed");
+    const c = correction(lesson.catalog, lesson.item, trySeed, r.log);
+    setFix({ on: lesson, seed: trySeed, c });
+    if (trySeeds.length >= LESSON_WRONG_ANSWERS) {
+      props.onScored(outcomeIn(lesson, node.lessonItems[0])(r));
+      return setStage("missed");
+    }
+    if (c.script.length > 0) return setStage("fix");
+    setTrySeeds((xs) => [...xs, seed()]);
+  };
+  const nextTry = () => {
+    setTrySeeds((xs) => [...xs, seed()]);
+    setStage("try");
   };
   const scoredDone = (r: RunResult) => {
     const all = [...results, r];
@@ -108,13 +126,14 @@ export function Card(props: {
     if (pass) props.onClose();
     else setStage("missed");
   };
-  const busy = stage === "walk" || stage === "try" || stage === "count";
+  const busy = stage === "walk" || stage === "try" || stage === "fix" || stage === "count";
   // A player who already holds the skill goes straight to the scored items (note 25 C6c, "advance the gate";
   // Anthony 2026-11-24 23:18). The release rule is unchanged: note 42's certificate bounds both conditional
   // errors uniformly over every teaching outcome, so it holds with the worked example and practice skipped.
   const skippable = kind === "build" && !!scored && (stage === "walk" || stage === "try");
   const caption = stage === "walk" ? "Follow the guide. This one doesn't count."
-    : stage === "try" ? "Your turn. Undo anything; three wrong answers end it for today."
+    : stage === "try" ? (wrongTries === 0 ? `Your turn. Undo anything; ${LESSON_WRONG_ANSWERS} wrong answers end it for today.` : `A new one. ${LESSON_WRONG_ANSWERS - wrongTries === 1 ? "One more wrong answer ends" : `${LESSON_WRONG_ANSWERS - wrongTries} more wrong answers end`} it for today.`)
+    : stage === "fix" ? (fix?.c.restore.length ? "Not quite. Here's how it goes from where it went wrong." : "Not quite. Here's how it goes.")
     : stage === "count" ? (scoredSeeds.length > 1 ? "One more to decide. This one counts." : "This one counts.")
     : stage === "show" ? (fix?.c.restore.length ? "Here's how it goes from where it went wrong." : "Here's how it goes.") : "";
 
@@ -123,7 +142,7 @@ export function Card(props: {
       <section className="card" role="dialog" aria-label={node.title} onClick={(e) => e.stopPropagation()}>
         <header className="cardhead">
           <h2>{node.title}</h2>
-          {busy && stages.length > 1 && <span className="dots" aria-hidden="true">{stages.map((s) => <i key={s} className={s === stage ? "on" : stages.indexOf(s) < stages.indexOf(stage) ? "done" : ""} />)}</span>}
+          {busy && stages.length > 1 && <span className="dots" aria-hidden="true">{stages.map((s) => <i key={s} className={s === dot ? "on" : stages.indexOf(s) < stages.indexOf(dot) ? "done" : ""} />)}</span>}
           {!busy && <button className="ghost close" aria-label="Close" onClick={props.onClose}>×</button>}
         </header>
         {caption && <p className="stage">{caption}{skippable && <> <button className="ghost skip" onClick={() => setStage("count")}>Skip to the ones that count</button></>}</p>}
@@ -131,7 +150,10 @@ export function Card(props: {
           <ItemRunner key="walk" catalog={lesson.catalog} item={lesson.item} mode="guide" seed={seeds.walk} widget={widget(lesson.item.id)} instrument={instrument(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={() => setStage("try")} />
         )}
         {stage === "try" && lesson && (
-          <ItemRunner key="try" catalog={lesson.catalog} item={lesson.item} mode="lesson" seed={seeds.try} widget={widget(lesson.item.id)} instrument={instrument(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={tryDone} />
+          <ItemRunner key={`try${trySeeds.length}`} catalog={lesson.catalog} item={lesson.item} mode="lesson" seed={trySeed} widget={widget(lesson.item.id)} instrument={instrument(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={tryDone} />
+        )}
+        {stage === "fix" && fix && (
+          <ItemRunner key={`fix${trySeeds.length}`} catalog={fix.on.catalog} item={fix.on.item} mode="guide" seed={fix.seed} resume={fix.c} widget={widget(fix.on.item.id)} instrument={instrument(fix.on.item.id)} show={show(fix.on.item.id)} dev={props.dev} submitLabel="Next" onDone={nextTry} />
         )}
         {stage === "count" && scored && (
           <ItemRunner key={`count${scoredSeeds.length}`} catalog={scored.catalog} item={scored.item} mode="test" seed={countSeed} widget={widget(scored.item.id)} instrument={instrument(scored.item.id)} show={show(scored.item.id)} dev={props.dev} onDone={scoredDone} />

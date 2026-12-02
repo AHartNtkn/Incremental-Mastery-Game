@@ -6,7 +6,7 @@
 import { StrictMode, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import type { CState } from "./engine/compile";
-import { WRONG_SUBMISSIONS, Session, type Catalog, type Mode } from "./engine/session";
+import { Session, type Catalog, type Mode } from "./engine/session";
 import type { Item, Move } from "./engine/types";
 import { ItemView, type Instrument } from "./render/ItemView";
 import "./style.css";
@@ -49,7 +49,7 @@ function Viewer({ c }: { c: Compiled }) {
             <button key={m} className={m === mode ? "on" : ""} onClick={() => setMode(m)}>{m}</button>
           ))}
         </div>
-        <span>{ses.kept} moves kept · {ses.undos} undone{mode === "lesson" ? ` · ${ses.wrongSubmissions} of ${WRONG_SUBMISSIONS} wrong answers` : ""}</span>
+        <span>{ses.kept} moves kept · {ses.undos} undone</span>
       </div>
       <h2>{item.prompt}</h2>
       {guide && <p><b>{guide.goal}</b>{guide.direction ? ` ${guide.direction}` : ""}</p>}

@@ -35,11 +35,13 @@ Features (note 44 item 2; note 67 §4), all counted, none declared:
                      each feedback line shown after a refused commit (in a
                      walk, one line and the step's goal and direction)
   undo               one per undo the session allows
-  done               one per Done (Next, Close) a run ends with, and per failed Done in practice
+  done               one per Done (Next, Close) a run ends with
 
 Executions are priced as the engine runs them (interfaces/src/engine/session.ts, compile.ts; review 2
 of durations). An item is priced in each mode the game runs it in (game/src/ui/Card.tsx):
-  lesson  the practice item: right commits along the methods still alive, each method with its own deps
+  lesson  one practice instance, answered once (theory/127; a lesson poses a fresh instance after each wrong
+          one, up to LESSON_WRONG_ANSWERS, with the correction walk between): right commits along the
+          methods still alive, each method with its own deps
           and after; at every site offered on the way (a step while it is enabled) up to
           cap.refused_per_site refusals, each with feedback.lesson; one refusal more ends the item. No
           item-wide total is enforced, so none is applied. Exact by search; past LIMIT states, or with
@@ -52,9 +54,6 @@ of durations). An item is priced in each mode the game runs it in (game/src/ui/C
   walk    the guided walk of the script (the worked example; "Show me how" after a miss): the directed
           commits, and at each script step up to cap.refused_per_site refused moves, priced at the dearest
           move offered there, with the guide's goal and direction lines.
-A practice item's Done fails while the item is incomplete; the session offers it again only after an
-act, and a refused commit is no act (theory 110 rule 6: cap.done_after_act), so one failed Done and its
-line may come at the start and after each accepted commit or undo.
 The session now bounds neither refused tries nor undo (decision 2026-12-01 "No limits on tries or undo
 inside a lesson or walkthrough"); an item that publishes no such bound gets None as its upper minutes in
 that mode, which nothing reads (the game plans by the typical run). An item is refused when a method can
@@ -239,16 +238,14 @@ def item_row(iid, it, box):
     cmax = max(chi.values())
     shortest = min(sum(clo[x] for x in sigs) for sigs, _ in ms)
 
-    # practice item (lesson mode)
-    # theory 110 rule 6: a failed Done is offered again only after an act, and a refused commit is no act: one
-    # failed Done's line at the start and after each accepted commit or undo
-    cl = {x: chi[x] + dh + sh for x in steps}
+    # one practice instance (lesson mode): a single submission ends it (theory/127)
+    cl = dict(chi)
     r = {x: chi[x] + sh * fb_l for x in steps}
-    exact = _lesson_max(ms, cl, r, per, dh + sh) if not undo["lesson"] else None
+    exact = _lesson_max(ms, cl, r, per) if not undo["lesson"] else None
     if exact is None:   # undo can open other branches: every site of the item, each at its per-site bound
         exact = (max(sum(cl[x] for x in sigs) for sigs, _ in ms) + per * sum(r.values()) + max(r.values())
-                 + undo["lesson"] * (uh + dh + sh + max(cl.values())))
-    lesson = [shortest + dl + sl * prompt, exact + dh + (dh + sh) + sh * prompt if bounded and "lesson" not in free else None]
+                 + undo["lesson"] * (uh + max(cl.values())))
+    lesson = [shortest + dl + sl * prompt, exact + dh + sh * prompt if bounded and "lesson" not in free else None]
 
     # scored item (test mode): every commit kept; a wrong one leaves `done` as it was, so its step stays on offer
     ct = {x: chi[x] + sh * fb_t for x in steps}
@@ -336,8 +333,9 @@ def table(items_record, decl):
 
 def node_minutes(pool, tab):
     """Lesson and review minutes for a node whose items are `pool` (note 42 Q2-Q3; note 44), as the game runs
-    them (game/src/ui/Card.tsx): a lesson is the worked example's guided walk, one practice item, two scored
-    items and a third on disagreement, and on a miss "Show me how", a guided walk of the scored item; a review
+    them (game/src/ui/Card.tsx): a lesson is the worked example's guided walk, one practice instance (a wrong
+    one is followed by its correction walk and a fresh instance, up to LESSON_WRONG_ANSWERS; theory/127; the
+    typical run answers the first right), two scored items and a third on disagreement, and on a miss "Show me how", a guided walk of the scored item; a review
     is one scored item, and on a miss the same walk. The game charges a review its cap times this (game README
     choice 12)."""
     rows = [tab["items"][i] for i in pool if i in tab["items"]]

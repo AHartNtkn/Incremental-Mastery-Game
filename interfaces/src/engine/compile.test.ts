@@ -7,7 +7,7 @@ import { flattenings, g10Conformance, matchRoute } from "./conformance";
 import { enumerateRoutes } from "./enumerate";
 import { g11Presentation } from "./gates";
 import { contextCounts, g12Carriers } from "./presentation";
-import { Session, WRONG_SUBMISSIONS } from "./session";
+import { Session } from "./session";
 import type { Rules } from "./rules";
 import type { Ports, Reading, Sorted } from "./bindings";
 import type { BankProblem, Translation } from "./types";
@@ -179,17 +179,14 @@ describe("compiled items (note 56 §4)", () => {
     expect(sp.accepts(s0, { kind: "add.tens", args: [sp.offers(s0)[0].args[0], JSON.stringify(55)] })).toBe(true);
   });
 
-  it("keeps every move in a lesson and ends the item only at the third wrong end state (decision 2026-12-01 \"Items are playgrounds\", rule 6)", () => {
+  it("keeps every move in a lesson and ends the item at its one submission (theory/127: a try is a fresh problem answered once)", () => {
     const ses = new Session(catalog, item, "lesson", () => 0);
     const wrong = () => ses.offers().find((m) => !catalog.spec(m.kind).verdict(ses.state, m).ok)!;
     for (let i = 0; i < 5; i++) expect(ses.commit(wrong()).accepted).toBe(true); // no move is refused
     expect(ses.refused).toBe(0);
     expect(ses.submit().ok).toBe(false);
-    ses.commit(wrong()); expect(ses.submit().ok).toBe(false);
-    expect(ses.submitted).toBeUndefined();
-    ses.commit(wrong()); expect(ses.submit().ok).toBe(false); // the third wrong submission
     expect(ses.submitted?.ok).toBe(false);
-    expect(ses.wrongSubmissions).toBe(WRONG_SUBMISSIONS);
+    expect(ses.doneOffered()).toBe(false);
   });
 
   it("passes on the end state: a wrong move kept off the answer's derivation, or many extra moves, do not fail it", () => {
@@ -231,8 +228,8 @@ describe("compiled items (note 56 §4)", () => {
     expect(t.canUndo()).toBe(true);
     t.commit(t.offers()[0]);
     expect(t.submit()).toMatchObject({ ok: false, error: expect.not.stringMatching(/cap/) });
-    // a lesson's failed Done is offered again only after an act (rule 6)
-    const l = new Session(catalog, item, "lesson", () => 0);
+    // in play, a failed Done is offered again only after an act (rule 6)
+    const l = new Session(catalog, item, "play", () => 0);
     expect(l.doneOffered()).toBe(true);
     expect(l.submit().ok).toBe(false);
     expect(l.doneOffered()).toBe(false);

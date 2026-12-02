@@ -2193,14 +2193,16 @@ frustration"). The number derived by Claude (thread "Derive the underived
 game constants").
 
 **What.** No move is refused ("Items are playgrounds, not replays of one
-stored method"), so a try is a wrong submitted answer (end state). A
-lesson's practice item ends, failed, at its third wrong answer, and a
+stored method"), so a try is a wrong submitted answer (end state). An
+answer is a fresh problem answered once, as Math Academy counts it
+(decision 2026-12-02 "A lesson's practice tries are fresh problems (note
+127)"). A lesson's practice fails at its third wrong answer, and a
 lesson failed today is not offered again until a later day
 (`lessonChoices`); every other ready lesson stays on offer. Undo stays
 free in every mode. The three is computed, not typed:
 `LESSON_WRONG_ANSWERS = MA_KP_QUESTIONS − LESSON_AGREEING_SCORED`
 (`game/tools/constants.py` `lesson_wrong_answers`), read by
-`interfaces/src/engine/session.ts` as `WRONG_SUBMISSIONS`.
+`game/src/ui/Card.tsx`.
 
 **Why.** Design A6 names Math Academy as the model. Math Academy publishes
 its window: "If a student is unable to demonstrate mastery of a KP within
@@ -2348,7 +2350,7 @@ The guide's delay stays 0 (decision 2026-11-26), and walkthrough timing is still
 3. **An attempt is judged by its end state.** It passes when the goal holds the problem's answer and that answer's derivation (the acts its value was made by, back to the givens) is all right acts. Any valid derivation passes, stored or not. Acts off the derivation (dead ends, abandoned work) are not judged. There is no cap on kept moves; a longer route costs only time.
 4. **Wrong moves are never counted one by one.** Their cost is time, which grades the attempt against par (decision 2026-12-01 "Lessons and reviews are graded by time against par"): all time spent in a unit's component is that unit's time, kept or undone, right or wrong.
 5. **Blame follows the end state.** A passed attempt credits each unit with a right act on the answer's derivation, graded by its time. A failed attempt fails each unit whose wrong act stands in the work toward the goal, and each unit every valid derivation needs that the player never applied rightly. A wrong act the player abandoned or undid docks nothing. Right acts elsewhere are observed as successes (note 25 C7b's point mass).
-6. **A try is a submitted end state.** A lesson's practice item ends, failed, at the third wrong submission (not the third wrong move), and the lesson waits for a later day, as decision 2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's question window" asks; its per-step count is withdrawn because steps are no longer refused.
+6. **A try is a submitted end state.** A lesson's practice fails at the third wrong submission (not the third wrong move), each submission on a fresh instance (decision 2026-12-02 "A lesson's practice tries are fresh problems (note 127)"), and the lesson waits for a later day, as decision 2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's question window" asks; its per-step count is withdrawn because steps are no longer refused.
 7. **The stored worked solution is the intended solution**, one among those an item accepts: the guide the player walks ("Show me how", the first explanation, the correction after a failure), the check that the item is solvable, and the par. It is not the item's definition, and an unstored valid method is accepted, never refused.
 8. **The guess rate (G14) is the chance that random play reaches a passing end state**, which under rule 3 needs a valid derivation, so it is bounded by the sum over valid derivations of each one's product of a/m; the shortest derivation dominates.
 9. **Containment (P §7.13) is read over every valid derivation the item's components admit**, not over the stored traces alone, since those are the routes the item now accepts.
@@ -2410,3 +2412,11 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Why: the 123–124 answer (§4) shows the chain guarantee does not reach a history that pays for two skills before taking either; eq. I.11 fails on all 513 grade 4 forks for that history under option B. With one paid lesson at a time, every purchase is followed by its lesson, the protocol the 121 answer's Theorem 1 covers, so option B's guarantee holds.
 - Code: `game/src/core/game.ts` `unstarted`, `buy`; `game/src/ui/App.tsx` `onBubble`.
 - Supersedes: nothing (the purchase protocol was unstated).
+
+## 2026-12-02: A lesson's practice tries are fresh problems (note 127)
+
+- Who: derived by Claude ([note 127](theory/127-practice-tries-are-fresh-problems.md), thread "Compare initial lessons with Math Academy"); built at the coordinator's request.
+- What: a lesson's practice is a run of fresh instances of its practice item, each answered once (one Done, as a scored item has). A wrong one is followed by the guide's correction from the player's own attempt (note 25 C5), then a fresh instance. The third wrong instance fails the lesson, which waits for a later day; a right one moves on to note 42's scored items, unchanged. Inside an instance the playground is unchanged (every move kept, undo free).
+- Why: decision 2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's question window" copies Math Academy's window, which counts fresh questions, each followed by its solution; the game counted resubmissions of one open instance and could show no correction until the lesson had failed (interfaces §4 asks for one after a wrong problem). Note 42 Q2 allows any teaching before scoring, so its certificate is unchanged. The three is unchanged.
+- Code: `game/src/ui/Card.tsx` (`tryDone`, the `fix` stage); `interfaces/src/engine/session.ts` (a lesson item has one submission); `procedure/durations.py` (one practice instance has one Done).
+- Supersedes: three wrong submissions of one practice instance (decision 2026-12-01 "Items are playgrounds", rule 6, as to what a try is on).

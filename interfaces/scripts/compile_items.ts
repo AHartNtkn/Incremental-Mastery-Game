@@ -30,7 +30,8 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { chartOf, compileItem, placeIn, WRONG_SUBMISSIONS, together, type CState, type TemplateKit } from "../src/engine/compile";
+import { LESSON_WRONG_ANSWERS } from "../../game/src/core/constants.generated";
+import { chartOf, compileItem, placeIn, together, type CState, type TemplateKit } from "../src/engine/compile";
 import { contextCounts, MAX_GUESS } from "../src/engine/presentation";
 import { scriptOf } from "../src/engine/annotate";
 import type { Catalog } from "../src/engine/session";
@@ -303,8 +304,8 @@ for (const q of bank) {
     // playgrounds, not replays of one stored method"): no move is refused and nothing caps the kept moves
     // (kept is the intended solution's length; kept_at_commit lists no mode); Done is offered again only
     // after an act (done_after_act, theory/110 rule 6); undo is unbounded, so none is published; a lesson
-    // item ends at its WRONG_SUBMISSIONS-th wrong end state
-    cap: { kept: c.item.budget, kept_at_commit: Object.fromEntries(Object.entries(KEPT_AT_COMMIT).filter(([, v]) => v)), done_after_act: true, wrong_submissions: WRONG_SUBMISSIONS },
+    // fails at its LESSON_WRONG_ANSWERS-th wrong practice instance, each answered once (theory/127)
+    cap: { kept: c.item.budget, kept_at_commit: Object.fromEntries(Object.entries(KEPT_AT_COMMIT).filter(([, v]) => v)), done_after_act: true, wrong_submissions: LESSON_WRONG_ANSWERS },
     // no mode shows a line after a move: the end state is judged at Done
     feedback: { lesson: null, test: null },
     methods: c.methods.map((m) => ({

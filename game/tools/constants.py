@@ -165,10 +165,11 @@ def max_scored(agreeing):
 
 def lesson_wrong_answers(questions, agreeing):
     """Math Academy's window (decision 2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's
-    question window"): the lesson fails once it can no longer show mastery within `questions` answers. After w
-    wrong answers on the practice item the earliest pass is w wrong, one right, then `agreeing` scored items:
-    w + 1 + agreeing answers. That fits the window while w <= questions - 1 - agreeing, so the practice ends,
-    failed, at its (questions - agreeing)-th wrong answer."""
+    question window"): the lesson fails once it can no longer show mastery within `questions` answers. An answer
+    is a fresh problem answered once, as Math Academy counts it (theory/127). After w wrong practice instances
+    the earliest pass is w wrong, one right, then `agreeing` scored items: w + 1 + agreeing answers. That fits
+    the window while w <= questions - 1 - agreeing, so the practice ends, failed, at its
+    (questions - agreeing)-th wrong instance."""
     w = questions - agreeing
     if w < 1:
         raise Refuse(f"a window of {questions} questions leaves no try for a lesson that needs {agreeing} agreeing scored items")
@@ -333,7 +334,7 @@ def derive(v, kind):
     put("P_STAR", release_threshold(v["LESSON_COST_RATIO"]), "note 42 Q1: p* = C_P / (C_P + C_F)", ["LESSON_COST_RATIO"])
     put("MAX_SCORED", Fraction(max_scored(int(v["LESSON_AGREEING_SCORED"]))), "note 42 Q2: at most 2a - 1 scored items", ["LESSON_AGREEING_SCORED"])
     put("LESSON_WRONG_ANSWERS", Fraction(lesson_wrong_answers(int(v["MA_KP_QUESTIONS"]), int(v["LESSON_AGREEING_SCORED"]))),
-        "Math Academy's window: the practice item ends, failed, at the first wrong answer after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a)",
+        "Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a)",
         ["MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED"])
     block, bits, stages = hold_block(v["W"], v["FACT"], v["DIFF"], v["S_MAX"], v["HOLD_BASE_FLOOR"],
                                      v["HOLD_GROWTH_LOWER"], v["HOLD_CAP_POWER_LOWER"])

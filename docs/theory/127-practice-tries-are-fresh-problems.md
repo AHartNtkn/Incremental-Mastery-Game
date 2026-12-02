@@ -1,9 +1,10 @@
 # 127. A lesson's tries are fresh problems: translating Math Academy's question window
 
-**Status:** resolution (Claude, 2026-12-02), not built. §3 settles the
+**Status:** resolution (Claude, 2026-12-02), built: decision 2026-12-02
+"A lesson's practice tries are fresh problems (note 127)". §3 settles the
 rule from the governing texts; no outside ask is needed (§5). Governs:
 the lesson's practice tries: interfaces/src/engine/session.ts
-(WRONG_SUBMISSIONS), game/src/ui/Card.tsx, procedure/durations.py
+(one submission per lesson item), game/src/ui/Card.tsx, procedure/durations.py
 practice model; question Q-TRIES. Update this line and the index row when
 it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
@@ -13,12 +14,11 @@ of tries" and says "we can copy what Math Academy does" (Anthony,
 answer, from Math Academy's question window" copied Math Academy's
 window of 5 questions and derived the three: after w wrong answers the
 earliest pass takes w + 1 + a answers (a = 2 agreeing scored items, note
-42 Q2), which fits in 5 while w ≤ 2. The game counts those w answers as
-**resubmissions of one practice problem**: the practice item stays open
+42 Q2), which fits in 5 while w ≤ 2. The game counted those w answers as
+**resubmissions of one practice problem**: the practice item stayed open
 after a wrong end state ("Not quite yet. Have another look."), the third
-wrong submission on the same instance fails the lesson, and only then is
-the correction shown (`session.ts` `WRONG_SUBMISSIONS`; `Card.tsx`
-`tryDone`). Math Academy's window counts **fresh questions**. Is the
+wrong submission on the same instance failed the lesson, and only then was
+the correction shown. Math Academy's window counts **fresh questions**. Is the
 translation right, and if not, what is?
 
 ## 1. What Math Academy counts (facts as published, not endorsements)
@@ -95,11 +95,11 @@ the scored items (note 42 Q2, unchanged). The number three is unchanged:
 it is the same window arithmetic, now counting the thing Math Academy
 counts.
 
-## 4. What building it changes
+## 4. What building it changed
 
 - `interfaces/src/engine/session.ts`: lesson mode takes one submission per
-  instance, as test mode does; `WRONG_SUBMISSIONS` counts instances in the
-  card, not submissions in a session.
+  instance, as test mode does; the card counts wrong instances against
+  `LESSON_WRONG_ANSWERS`.
 - `game/src/ui/Card.tsx`: the `try` stage loops over fresh seeds, with the
   correction walk between them; the blame on a failed lesson reads the
   last wrong instance as now.

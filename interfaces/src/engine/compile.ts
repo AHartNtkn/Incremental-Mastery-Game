@@ -199,7 +199,6 @@ export type CompileOptions = {
   rules?: Rules;
 };
 
-export { WRONG_SUBMISSIONS } from "./session";
 
 /** Component k of a value, read as the procedure reads an input `…#k` (procedure/check.py, the trace
  *  checker every stored trace passes): an element of a list, or a fact of a construction's result (an

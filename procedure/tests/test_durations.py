@@ -32,14 +32,14 @@ class Durations(unittest.TestCase):
         r = item_row("q", it(S), BOX)
         self.assertAlmostEqual(r["lesson"][0], 0.1 + 0.1 + 0.05)
         # s1 kept (0.5), one refusal at s1 and one at s2 (0.5 + 0.2 feedback each), and the ending one at s2
-        # and a failed Done's line at the start and after the accepted commit; refusals are no act (110 rule 6)
-        self.assertAlmostEqual(r["lesson"][1], 0.5 + 3 * 0.7 + 0.2 + 2 * 0.2)
+        # and the prompt's line; one practice instance has one Done (theory/127)
+        self.assertAlmostEqual(r["lesson"][1], 0.5 + 3 * 0.7 + 0.2)
 
     def test_no_item_total_and_other_methods_sites(self):
         b = [st("s1"), st("s3", mode="drag", deps=["s1"])]
         r = item_row("q", it(S, b), BOX)
         # after s1 both methods are alive: s2 and s3 are offered; one refusal at each of s1, s2, s3, one more ends
-        self.assertAlmostEqual(r["lesson"][1], 0.5 + 0.7 + 0.7 + 0.6 + 0.7 + 0.2 + 2 * 0.2)
+        self.assertAlmostEqual(r["lesson"][1], 0.5 + 0.7 + 0.7 + 0.6 + 0.7 + 0.2)
 
     def test_dependencies_per_method(self):
         ms = _methods("q", it([st("a1"), st("a2", deps=["a1"])], [st("a2"), st("b1", deps=["a2"])]))
@@ -84,14 +84,15 @@ class Durations(unittest.TestCase):
 
     def test_undo_bound(self):
         r = item_row("q", it(S, undo=(1, 0, 0)), BOX)
-        self.assertAlmostEqual(r["lesson"][1], 1.4 + 1.4 + 0.7 + (0.03 + 0.2 + 0.7) + 0.4)
+        # two commits (1.0), a refusal at each site (1.4) and one more (0.7), an undo and a redo (0.03 + 0.5), the prompt
+        self.assertAlmostEqual(r["lesson"][1], 1.0 + 1.4 + 0.7 + (0.03 + 0.5) + 0.2)
 
     def test_done(self):
-        # every run ends with a Done; a practice item may also fail a Done at the start and after each accepted
-        # commit (110 rule 6); a test's Done covers 110 §4a's F1, budget + 1 commits its F2
+        # every run ends with a Done, and a practice instance has only that one (theory/127); a test's Done
+        # covers 110 §4a's F1, budget + 1 commits its F2
         box = dict(BOX, done=[0.1, 0.3])
         a, b = item_row("q", it(S), BOX), item_row("q", it(S), box)
-        self.assertAlmostEqual(b["lesson"][1] - a["lesson"][1], 3 * 0.3)
+        self.assertAlmostEqual(b["lesson"][1] - a["lesson"][1], 0.3)
         self.assertAlmostEqual(b["test"][1] - a["test"][1], 0.3)
         self.assertAlmostEqual(b["test_any"][0] - a["test_any"][0], 0.1)
         with self.assertRaises(DurationsError):

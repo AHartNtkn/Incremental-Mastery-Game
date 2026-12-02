@@ -2,9 +2,10 @@
 // 2026-12-01 "Items are playgrounds, not replays of one stored method";
 // docs/vision/interfaces-in-anthonys-words.md): every move is kept in every
 // mode, right or wrong, and undo is free. The attempt is judged by its end
-// state at Done. The modes differ only in that: a lesson may submit again
-// after a wrong end state, up to WRONG_SUBMISSIONS (a try is a submission,
-// never a move); a test has one submission; a guide directs the intended
+// state at Done. The modes differ only in that: a lesson (practice) item and
+// a test have one submission each (a try is a fresh problem answered once,
+// theory/127; the lesson's count of wrong tries is kept by the card, which
+// poses a fresh instance after each wrong one); a guide directs the intended
 // solution's moves and advances only on the directed one. What is offered
 // and what a move computes never depend on the mode (G2). A puzzle
 // (puzzle.ts) runs in play mode: every offered move is kept and nothing is
@@ -12,7 +13,6 @@
 
 import type { Frame, Item, LogEntry, Move, MoveSpec, ScriptStep, SkillModule, UnitId, Verdict } from "./types";
 import { Guide } from "./guide";
-import { LESSON_WRONG_ANSWERS } from "../../../game/src/core/constants.generated";
 import { annotated } from "./annotate";
 
 export type Mode = "lesson" | "test" | "guide" | "play";
@@ -63,14 +63,6 @@ export class Catalog<S> {
 
 export type CommitResult = { accepted: boolean; verdict: Verdict; explanation?: string };
 
-/** Wrong end states a lesson item may submit; the last ends it, failed, and the lesson waits for a later
- *  day, as note 42 Q3 ("a fail stops the lesson and reschedules it") and Math Academy do, rather than
- *  letting the player retry without end (Anthony: "a bad idea to give a player infinite retries"). A try is a
- *  submitted end state, since no move is refused ("Items are playgrounds", rule 6). The number is derived
- *  from Math Academy's question window by game/tools/constants.py (decision 2026-12-01 "A lesson ends at its
- *  third wrong answer, from Math Academy's question window"). */
-export const WRONG_SUBMISSIONS = LESSON_WRONG_ANSWERS;
-
 /** Where the budget is enforced: nowhere, at commit or at submission. A longer route costs only time
  *  (decision 2026-12-01 "Items are playgrounds, not replays of one stored method", rule 3); the budget is the
  *  intended solution's length, read by pricing. Undo is free in every mode. */
@@ -88,8 +80,6 @@ export class Session<S> {
   submitted?: Verdict;
   /** Moves the guide did not direct, so did not take (guide mode only). */
   refused = 0;
-  /** Wrong end states submitted so far (lesson mode). */
-  wrongSubmissions = 0;
   /** Commits accepted so far, kept or later undone: what the budget counts (theory/110 rule 3). */
   accepted = 0;
   /** Undos made so far. */
@@ -164,12 +154,12 @@ export class Session<S> {
     return !this.submitted && this.history.length > 0;
   }
 
-  /** Whether Done is offered (theory/110 rule 6): in a guide once the walk is done, in a lesson only
-   *  after a kept commit or an undo since the last failed submission, in a test until it is submitted. */
+  /** Whether Done is offered (theory/110 rule 6): in a guide once the walk is done, in play only after a
+   *  kept commit or an undo since the last failed submission, in a lesson or a test until it is submitted. */
   doneOffered(): boolean {
     if (this.submitted) return false;
     if (this.guide) return this.guide.done;
-    return this.mode === "lesson" || this.mode === "play" ? this.actSinceFail : true;
+    return this.mode === "play" ? this.actSinceFail : true;
   }
 
   private keyOf = (m: Move) => {
@@ -273,10 +263,9 @@ export class Session<S> {
     // the end state decides, however many moves it took: a longer route costs only time ("Items are
     // playgrounds", rules 3 and 4)
     const v: Verdict = this.item.grade(this.state);
-    // a test has one submission; a passing submission ends the item in every mode (theory/110 rule 6); a
-    // lesson ends, failed, at its WRONG_SUBMISSIONS-th wrong end state
-    if (this.mode === "lesson" && !v.ok) this.wrongSubmissions++;
-    if (this.mode === "test" || v.ok || this.wrongSubmissions >= WRONG_SUBMISSIONS) this.submitted = v;
+    // a lesson or a test item has one submission (theory/127: a try is a fresh problem answered once); a
+    // passing submission ends the item in every mode (theory/110 rule 6)
+    if (this.mode === "lesson" || this.mode === "test" || v.ok) this.submitted = v;
     else this.actSinceFail = false;
     this.log.push({
       seq: this.log.length, move: { kind: "submit", args: [] }, unit: "glue", step: "submit", frame: this.frame, accepted: true,
