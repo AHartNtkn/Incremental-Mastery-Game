@@ -1,4 +1,4 @@
-"""Flag documents that may hold an examination paper set on Book I alone.
+"""Flag documents that may hold an examination paper whose items may be Book I's.
 
 Note 50 H3: the search that finds "every form available" is stored so that
 a second builder can rerun it. Usage:
@@ -21,6 +21,13 @@ accepts "who take Book I. only". KNOWN holds the recall check.
 Revision 3 (domain review 2, finding 4): the syllabus rule is written over
 the parts of a heading (a reference to Book I and none to another book),
 not over a list of known headings; KNOWN gains held-out cases.
+
+Revision 4 (2026-12-02, note 39 S3 and note 50 H1 as rewritten): no tag
+decides scope, so a paper on several books, or on Euclid or geometry with
+no book named, holds items that may be Book I's and enters by the trace
+test. The syllabus rule flags a short line that names Euclid, geometry, or
+a list of books that includes Book I, after an examination header; the
+rubric rule is unchanged. KNOWN now expects the wider headings to flag.
 """
 import os
 import re
@@ -48,11 +55,17 @@ RUBRIC = re.compile(
     r"|\bfor\s+(?:book|bk)\.?\s*(?:I|1)\b\W*only\b", re.I)
 
 
+# Revision 4: a list of books that includes Book I ("Books I.-IV.", "Books
+# I., II.", "Euclid I.-VI."), Euclid named alone, or geometry.
+BOOKS_WITH_I = re.compile(r"\bbooks?\W+(?:I|1)\b|\beuclid\W+(?:I|1)\b", re.I)
+SUBJECT = re.compile(r"\beuclid\b|\bgeometr", re.I)
+
+
 def book1_line(l):
-    """A short line naming Book I (or part of it) and no other book."""
+    """A short line naming Euclid, geometry, or a list of books including Book I."""
     if len(l) > 90:
         return False
-    return bool(BOOK1_REF.search(l)) and not OTHER_BOOK.search(l)
+    return bool(BOOK1_REF.search(l) or BOOKS_WITH_I.search(l) or SUBJECT.search(l))
 
 
 def lines(path):
@@ -88,19 +101,25 @@ KNOWN = [
     ("Euclid. Book I., with easy deductions.", True),
     ("Book I. Props. 1 to 32.", True),
     ("Book I. Prop. 1-26.", True),
-    ("Euclid, Books I. and II.", False),
-    ("Euclid, Books I.-IV.", False),
-    ("Euclid I. and II.", False),
-    ("Euclid, Book I. to Book IV.", False),
-    ("Euclid I.—VI.", False),
+    ("Euclid, Books I. and II.", True),
+    ("Euclid, Books I.-IV.", True),
+    ("Euclid I. and II.", True),
+    ("Euclid, Book I. to Book IV.", True),
+    ("Euclid I.—VI.", True),
     ("Book II.", False),
+    # revision 4: wider papers flag; a line on other subjects does not
+    ("Mathematics (Geometry and Trigonometry). 3 hrs.", True),
+    ("I. EUCLID (Books I.— IV. and VI.).", True),
+    ("Mathematics, Section I. Euclid. 3hrs.", True),
+    ("Arithmetic and Logarithms. 3 hrs.", False),
+    ("ALGEBRA.", False),
     # held out: written after revision 2 by domain review 2, not used to write the rule
     ("Book 1.", True),
     ("Bk. I.", True),
     ("Book I. of Euclid.", True),
     ("Euclid, Book I. (Time, 2 hours.)", True),
-    ("Euclid, Books 1 and 2.", False),
-    ("Euclid, Book I. and Book II.", False),
+    ("Euclid, Books 1 and 2.", True),
+    ("Euclid, Book I. and Book II.", True),
 ]
 KNOWN_RUBRIC = [
     ("Candidates who take only Book I. will confine themselves to the first seven questions", True),
