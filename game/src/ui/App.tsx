@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ContentPackage, Node } from "../content/schema";
-import { normalize } from "../content/schema";
+import { normalize, resolveItem } from "../content/schema";
 import { Model } from "../core/planner";
 import { collect, ripeningPerDay, setSkillEconomy, skillEconomy } from "../core/economy";
 import {
@@ -58,9 +58,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     })));
   }, [pkg, town]); // eslint-disable-line react-hooks/exhaustive-deps
   const model = useMemo(() => new Model(nodes), [nodes]);
+  // each item's stored problems, for the scored groups a day's tasks need (note 129 §3; game.ts todaysModel)
+  const storedOf = useMemo(() => (id: string) => { const it = resolveItem(pkg, id)?.item; return it?.group ? it.stored : undefined; }, [pkg]);
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
   const dev = useMemo(() => new URLSearchParams(location.search).has("dev"), []);
-  const [g, setG] = useState<GameState>(() => advance(load(pkg), nodes, model));
+  const [g, setG] = useState<GameState>(() => advance(load(pkg), nodes, model, storedOf));
   const [open, setOpen] = useState<Open>(null);
   const [peek, setPeek] = useState<{ id: string; x: number; y: number } | null>(null);
   const [gain, setGain] = useState<{ text: string; k: number } | null>(null);
@@ -69,7 +71,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const [playing, setPlaying] = useState<string | null>(null);
 
   useEffect(() => {
-    const h = setInterval(() => setG((x) => advance(x, nodes, model)), 1000);
+    const h = setInterval(() => setG((x) => advance(x, nodes, model, storedOf)), 1000);
     return () => clearInterval(h);
   }, [nodes, model]);
   useEffect(() => {
@@ -282,7 +284,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
               const res = finishReview(g, card, out, nodes);
               // the day's research is done and the player is still here: the planner plans the extra time
               // (decision 2026-11-24 "No daily goal")
-              setG(pendingReviews(res.g).length ? res.g : studyMore(res.g, nodes, model));
+              setG(pendingReviews(res.g).length ? res.g : studyMore(res.g, nodes, model, storedOf));
               if ((Array.isArray(out) ? out : [out]).every((o) => o.pass)) flash(res.earned);
             }
           }}
@@ -290,7 +292,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         />
       )}
       {/* Prototype only: move the clock on a day, to see what the town does over time. */}
-      <button className="ffwd" aria-label="Skip ahead a day" title="Skip ahead a day" onClick={() => setG((x) => advance({ ...x, offsetMs: x.offsetMs + DAY_MS }, nodes, model))}>⏩</button>
+      <button className="ffwd" aria-label="Skip ahead a day" title="Skip ahead a day" onClick={() => setG((x) => advance({ ...x, offsetMs: x.offsetMs + DAY_MS }, nodes, model, storedOf))}>⏩</button>
       {dev && <DevTools g={g} setG={setG} pkg={pkg} nodes={nodes} />}
     </main>
   );

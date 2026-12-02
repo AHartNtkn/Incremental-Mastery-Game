@@ -98,7 +98,7 @@ lowest recall now, an unseen problem first (recall 0). With equal
 stabilities this is the problem seen longest ago, the rotation already
 built; with the model it also prefers a problem shown over one solved
 Easy. Built: `memory.ts` `expose` (a problem met), `game.ts`
-`recordProblem` (GameState.problems, per item and seed), `instances.ts`
+`recordProblem` (GameState.problems, per item and seed), `problems.ts`
 `pickSeed`, and `Card.tsx`, which records the worked example as shown, an
 answered problem by its outcome and grade, and a problem left unanswered
 when the card closes as shown.
@@ -143,7 +143,7 @@ fewest with ∏ Rᵢ ≤ MAX_GUESS. The sizes this gives, with a pool of 30:
 | lesson failed and retried daily; problems shown | 4 days | 0.59 | 6 |
 | lesson failed and retried daily; problems solved Good | 4 days | 0.89 | 27 |
 
-Built: `instances.ts` `scoredSeeds` draws a scored posing's problems;
+Built: `problems.ts` `scoredSeeds` draws a scored posing's problems;
 `Item.group` (`compile.ts` `posedFamily`, the generated grade 4 index's
 `grouping`) compiles stored problems side by side with `together`, the
 same construction the build's groups use, and where a set is too large
@@ -172,7 +172,10 @@ lesson retried the next day it is up to 27. Whether to retry tomorrow or
 later is the planner's choice (note 42 Q3), so the planner counts it: a
 task's minutes today are its standard minutes plus the extra members its
 scored items need now. A retry tomorrow then costs what its group costs,
-and the planner's own objective decides whether it is worth it.
+and the planner's own objective decides whether it is worth it. Built: `game.ts`
+`todaysModel` (the day's plan and "study more" use it), `problems.ts`
+`groupSize`. Its limit: the planner's rollouts keep today's minutes on
+later days, overstating a group that will have faded by then.
 
 ## 4. Result of the build
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { pickSeed, scoredSeeds } from "./instances";
-import { expose, recall, W, type UnitMem } from "../core/memory";
+import { groupSize, pickSeed, scoredSeeds } from "./problems";
+import { expose, recall, W, type UnitMem } from "./memory";
 
 describe("pickSeed (note 129 §3)", () => {
   it("poses every unmet problem before any repeat", () => {
@@ -42,5 +42,33 @@ describe("scoredSeeds (note 129 §3)", () => {
     const r = recall(W[0], 27);
     expect(ss.length).toBe(Math.ceil(Math.log(0.05) / Math.log(r)));
     expect(new Set(ss).size).toBe(ss.length);
+  });
+});
+
+describe("groupSize (note 129 §3)", () => {
+  it("is 1 with no stored problems or while an unmet one is left, and grows as recall stays high", () => {
+    expect(groupSize(undefined, undefined, 0)).toBe(1);
+    expect(groupSize(5, { 0: expose(undefined, "good", 0) }, 1)).toBe(1);
+    const met: Record<number, UnitMem> = {};
+    for (let k = 0; k < 6; k++) met[k] = expose(undefined, "again", 0);
+    expect(groupSize(5, met, 2)).toBeGreaterThan(groupSize(5, met, 200));
+  });
+});
+
+describe("todaysModel (note 129 §3)", () => {
+  it("prices a review whose scored problems the player may recall as a group of stored problems", async () => {
+    const { normalize } = await import("../content/schema");
+    const { STUB } = await import("../content/stub-package");
+    const { Model } = await import("./planner");
+    const { newGame, todaysModel } = await import("./game");
+    const nodes = normalize(STUB), model = new Model(nodes);
+    const n = nodes[0], item = n.reviewItems[0];
+    const met: Record<number, UnitMem> = {};
+    for (let k = 0; k < 6; k++) met[k] = expose(undefined, "again", 0);
+    const g = { ...newGame("stub", nodes), problems: { [item]: met } };
+    expect(todaysModel(g, nodes, model, 1)).toBe(model);
+    const today = todaysModel(g, nodes, model, 1, (id) => (id === item ? 5 : undefined));
+    expect(today.reviewMin[0]).toBe(model.reviewMin[0] * groupSize(5, met, 1));
+    expect(today.reviewMin[1]).toBe(model.reviewMin[1]);
   });
 });

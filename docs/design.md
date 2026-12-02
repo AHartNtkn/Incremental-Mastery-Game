@@ -248,13 +248,20 @@ available, they should dominate the other options" (11-26 18:58).
   (11-24 19:55).
 - **No repeated problem.** "I don't think a retry should repeat the same
   problem" (12-02 03:00). Each problem posed, on any day, is one the player
-  has not been shown while the skill's pool has one left; then the one shown
-  longest ago (decision 2026-12-02 "No problem is posed twice while an
-  unseen one is left"). Reviews draw from the same pool after the lesson
-  ("These happen AFTER the lesson. Do we have enough problems for all the
-  skills?", 12-02 03:34), so a pool holds POOL_PROBLEMS = 30: the longest
-  lesson plus the reviews of the slowest player who never fails
-  ([note 129](theory/129-problems-a-skill-poses.md)).
+  has not been shown while the skill's pool has one left; then the one the
+  player is least likely to recall. "repeating a problem is not in and of
+  itself a bad thing. It's only a problem to keep repeating problems
+  because the solution can be memorized" (12-02 14:27); "We're literally
+  modeling forgetting curves" (14:28). Each problem met has its own memory
+  under the game's model, and a scored problem the player may still recall
+  (recall above MAX_GUESS) is posed with the next-least-recalled ones side
+  by side until the product of their recalls is at most MAX_GUESS; the
+  planner prices that group in the day's minutes. Pools are stored and
+  gated; nothing is generated during play ("Why are you generating
+  problems on the fly?", 14:25). A pool holds POOL_PROBLEMS = 30 (the
+  longest lesson plus the reviews of the slowest player who never fails),
+  which keeps every repeat under the bound for any player who never fails
+  a review ([note 129](theory/129-problems-a-skill-poses.md) §2–§3).
 
 ### A6. Mastery, grading and scheduling
 
@@ -842,19 +849,12 @@ authority)
    their regimes, and how the horizon and rollout count are then set by
    the error they allow ([note 120](theory/120-planner-discount-horizon-rollouts.md)).
 5. **A puzzle's ε** ([note 119](theory/119-puzzle-bonus-epsilon.md)).
-6. **Repeats for players who fail reviews.** Pools are stored and gated,
-   never generated during play. Under the game's memory model applied to
-   each problem shown, a repeat may cast a scored vote once its recall is
-   at most MAX_GUESS = 0.05, and 30 stored problems keep every repeat
-   under that for a player who never fails a review
-   ([note 129](theory/129-problems-a-skill-poses.md) §3). No rule caps a
-   skill's posings after repeated failure. For reviews failed daily, P
-   §7.18 rule 9's remedy (pose the n lowest-recall problems together,
-   ∏ Rᵢ ≤ MAX_GUESS) gives n = 3 or 4; for a lesson retried daily it gives
-   6 to 27. A group does not compound the error of a player who holds
-   the skill (note 42's channel draws one mode per item); the planner
-   counts a task's group minutes today, so its objective decides when a
-   retry is worth it.
+6. **What the pools hold.** Pools are stored and gated, and repeats are
+   priced by each problem's recall (A5; [note 129](theory/129-problems-a-skill-poses.md) §3,
+   built). Open: the planner's rollouts keep today's group minutes on
+   later days, which overstates a group that will have faded; a family's
+   parameter ranges are written by hand
+   ([note 132](theory/132-family-ranges.md)).
    Twelve numeric single steps have only 1 to 6 inputs in the sampled
    problems' draws ([note 128](theory/128-single-step-pools.md) §4);
    grade 4's domain was sampled from the 2024 to 2026 forms only, while

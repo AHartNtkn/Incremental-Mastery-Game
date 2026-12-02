@@ -8,7 +8,8 @@ import { Model, SimState, frontier, nextReviewDays, offerNodes, planDay, scoreFi
 import { chooseReviewTree, minutePrice, type ReviewTree } from "./review";
 import { courseSchedule } from "./course-schedule";
 import { accrue, buyItem, buyMonument, collectKnowledge, recordSolution, income, newCoins, startKnowledge, type CoinItem, type Coins } from "./coins";
-import { PLANNER_HORIZON_DAYS, RECENT_DAYS } from "./constants.generated";
+import { LESSON_AGREEING_SCORED, PLANNER_HORIZON_DAYS, RECENT_DAYS } from "./constants.generated";
+import { groupSize } from "./problems";
 import type { Node } from "../content/schema";
 
 export const DAY_MS = 86_400_000;
@@ -58,7 +59,7 @@ export type GameState = {
    *  town's days"). */
   founded: number;
   /** Per item, the memory of each stored problem of its family the player has met, by seed (note 129 §3;
-   *  game/src/ui/instances.ts): unmet problems are posed first, then the one least likely recalled. */
+   *  game/src/core/problems.ts): unmet problems are posed first, then the one least likely recalled. */
   problems: Record<string, Record<number, UnitMem>>;
 };
 
@@ -131,11 +132,29 @@ export function assumedBudget(g: GameState, today: string): number {
 }
 
 /** Bring the state up to the current time: ripen the fields and, on a new day, post prices and plan. */
-export function advance(g: GameState, nodes: Node[], model: Model): GameState {
+/** How many stored problems each item's family holds (the content's `stored`), for the scored groups a day's
+ *  tasks need (note 129 §3); absent where the content is not at hand (the tests' stub). */
+export type StoredOf = (item: string) => number | undefined;
+
+/** The model with today's minutes (note 129 §3): a task whose scored problems the player may still recall is
+ *  posed as a group of stored problems, each extra member a scored item's time, so a review costs
+ *  (n − 1) more items and a lesson (n − 1) more for each of its LESSON_AGREEING_SCORED scored items. The
+ *  planner's own objective then decides whether a retry tomorrow is worth its group. The rollout keeps these
+ *  minutes for later days as well, which overstates a group that will have faded by then. */
+export function todaysModel(g: GameState, nodes: Node[], model: Model, t: number, storedOf?: StoredOf): Model {
+  if (!storedOf) return model;
+  const extra = (item: string | undefined) => (item ? groupSize(storedOf(item), g.problems[item], t) - 1 : 0);
+  const lessonMin = nodes.map((n, i) => model.lessonMin[i] + extra(n.gateItems[0]) * LESSON_AGREEING_SCORED * model.reviewMin[i]);
+  const reviewMin = nodes.map((n, i) => model.reviewMin[i] * (1 + extra(n.reviewItems[0])));
+  if (lessonMin.every((m, i) => m === model.lessonMin[i]) && reviewMin.every((m, i) => m === model.reviewMin[i])) return model;
+  return Object.assign(Object.create(Object.getPrototypeOf(model)) as Model, model, { lessonMin, reviewMin });
+}
+
+export function advance(g: GameState, nodes: Node[], model: Model, storedOf?: StoredOf): GameState {
   const t = nowDays(g);
   g = { ...g, purse: ripen(g.purse, g.tick, t), tick: t, coins: accrue(g.coins, g.mem, nodes, nowLattice(g)) };
   const key = dayKey(nowMs(g));
-  if (g.day?.key !== key) g = startDay(g, nodes, model, key);
+  if (g.day?.key !== key) g = startDay(g, nodes, todaysModel(g, nodes, model, latticeDay(nowMs(g)), storedOf), key);
   return g;
 }
 
@@ -248,9 +267,10 @@ export function remediation(g: GameState, nodes: Node[], model: Model, st: SimSt
 /** The player keeps going after the day's plan: replan with one more standard day's minutes
  *  (decision 2026-11-24 "No daily goal"). Lessons are always offered (lessonChoices), so what this
  *  adds is the research the planner would do with the extra time. */
-export function studyMore(g: GameState, nodes: Node[], model: Model): GameState {
+export function studyMore(g: GameState, nodes: Node[], base: Model, storedOf?: StoredOf): GameState {
   if (!g.day) return g;
   const t = latticeDay(nowMs(g));
+  const model = todaysModel(g, nodes, base, t, storedOf);
   const st = townState(model, g, t);
   // one more standard day, and never less than the longest single task, so any lesson or research fits a round
   const extra = Math.max(TUNING.standardDayMin, ...nodes.map((n) => Math.max(n.lessonMin, n.reviewMin)));

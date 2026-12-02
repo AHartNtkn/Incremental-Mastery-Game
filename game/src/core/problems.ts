@@ -5,7 +5,8 @@
 // once every one has been met, the one the player is least likely to recall now, by the game's memory model
 // applied to each problem (Anthony, 14:27: "if the last time a player saw a problem was a month ago, it's
 // highly unlikely that they remember that problem"; 14:28: "We're literally modeling forgetting curves").
-import { recall, type UnitMem } from "../core/memory";
+import { recall, type UnitMem } from "./memory";
+import { MAX_GUESS } from "../../../interfaces/src/engine/presentation";
 
 export function pickSeed(stored: number | undefined, met: Readonly<Record<number, UnitMem>>, t: number, random: () => number = Math.random): number {
   const all = Array.from({ length: (stored ?? 0) + 1 }, (_, k) => k);
@@ -36,3 +37,8 @@ export function scoredSeeds(stored: number | undefined, met: Readonly<Record<num
   }
   return out;
 }
+
+/** How many stored problems a scored posing of an item needs now (scoredSeeds at MAX_GUESS): 1 while an unmet
+ *  problem is left or for an item with no stored problems. */
+export const groupSize = (stored: number | undefined, met: Readonly<Record<number, UnitMem>> | undefined, t: number): number =>
+  stored ? scoredSeeds(stored, met ?? {}, t, MAX_GUESS, () => 0).length : 1;

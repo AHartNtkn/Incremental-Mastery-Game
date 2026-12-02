@@ -31,7 +31,7 @@ import type { Outcome } from "../core/game";
 import { reviewContinues, type ReviewTree } from "../core/review";
 import { LESSON_WRONG_ANSWERS } from "../core/constants.generated";
 import type { Exposure, UnitMem } from "../core/memory";
-import { pickSeed, scoredSeeds as scoredDraw } from "./instances";
+import { pickSeed, scoredSeeds as scoredDraw } from "../core/problems";
 import { MAX_GUESS } from "../../../interfaces/src/engine/presentation";
 
 type Stage = "walk" | "try" | "fix" | "count" | "missed" | "show";
