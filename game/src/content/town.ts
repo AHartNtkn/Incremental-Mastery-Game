@@ -6,7 +6,7 @@
 //
 // What the files do not author is placed by the stopgap of game/README.md choice 1, and only that: a node with
 // no plot goes on a spiral outside every authored plot (earlier skills nearer the centre); a node with no
-// building.svg gets one of the defaults' stopgap houses and a --hue paint, both by a hash of its topic; an
+// building.svg gets one of the defaults' stopgap houses and a --hue paint, both by a hash of its id; an
 // upgrade with no art file shows its icon at the next spot; the hall stands at the origin and the wonder past
 // the last building. A subject whose town is not authored yet still plays, and the loader says how many
 // buildings are on the stopgap.
@@ -88,10 +88,10 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
   const stopgaps = Object.keys(defaults.art).filter((k) => k.startsWith("stopgap/")).sort();
   const dress = (n: Node, at: Point): Building => {
     const drawn = art[`buildings/${n.id}/building`];
-    const fallback = stopgaps.length ? defaults.art[stopgaps[hash(n.topic + "s") % stopgaps.length]] : undefined;
+    const fallback = stopgaps.length ? defaults.art[stopgaps[hash(n.id + "s") % stopgaps.length]] : undefined;
     const levels = upgradesOf(n.id);
     const ups = Object.fromEntries(levels.flatMap((u) => (art[`buildings/${n.id}/${u.id}`] ? [[u.id, art[`buildings/${n.id}/${u.id}`]]] : [])));
-    return { x: at.x, y: at.y, building: drawn ?? fallback, paint: drawn ? {} : { "--hue": String(hash(n.topic)) }, levels, upgrades: ups, spots: own[n.id]?.spots ?? defaults.building.spots ?? [] };
+    return { x: at.x, y: at.y, building: drawn ?? fallback, paint: drawn ? {} : { "--hue": String(hash(n.id)) }, levels, upgrades: ups, spots: own[n.id]?.spots ?? defaults.building.spots ?? [] };
   };
   const hall = layout.hall ?? { x: 0, y: 0 };
   const plots: Town["plots"] = {};

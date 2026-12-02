@@ -4,6 +4,68 @@
 Anthony's confirmed statement of what this project is and how to work on
 it, and it overrides any conflicting instruction below.
 
+## Anthony's rulings (read first)
+
+These are his standing rulings, the ones threads have broken. Each line
+points to the [`docs/design.md`](docs/design.md) section that quotes him in
+full with the date; that quote is the authority, this list is the index.
+Read the quote, not the line, before you rely on it ("Just stop using
+summaries", 11-30). Check your work against every line before calling it
+done.
+
+1. **Every DAG node is a skill.** Composite skills and harder versions of
+   another skill are skills. "Topic" is not a concept: nothing groups
+   skills into topics, stages or chapters (design.md "Words used in this
+   file", Skill).
+2. **Sources say what content a skill contains, and nothing else.** No
+   curriculum standard, specification, published limit, syllabus, or a
+   source's order, names or organization decides a skill, its problems,
+   their numbers or their difficulty. Appropriateness comes from the skill
+   judgement criteria (procedure P and its gates); if those have a flaw,
+   articulate the flaw. A skill has no "range" (A6).
+3. **Problems are stored, checked sets; nothing is generated during
+   play.** "10 or so per skill, with the selected one being random"
+   (11-24; the count is open, design.md Part D item 6). A generator
+   is an optional tool for exploring a problem space so the stored
+   problems are exceptional and distinct; it is never mandated, and a
+   skill is never defined by a generator's draws (A5, A7).
+4. **Repeating a problem is harmful only when it is recent enough to be
+   remembered**, judged by the game's own forgetting model (A5).
+5. **State the mathematical problem before asking anyone.** "What is the
+   objective, well-defined mathematical problem whose solution would tell
+   you the result" (12-02 13:01). Solve it here when you can; only what
+   you cannot solve goes to the outside researchers, self-contained
+   (rule 11).
+6. **Constants are derived, never put to him as values;** free knobs go to
+   him as candidate constraints ([Research decides the design](#research-decides-the-design-read-first)).
+7. **Buying a skill starts its lesson. Practice retries pose a new
+   problem. Practice has a "See the example" button. A lesson's harvest
+   funds the next skill (option B)** (A4, A5, A7, Part R "Skill prices").
+8. **When what he said is genuinely ambiguous, ask him** ("If there's a
+   genuine ambiguity, make sure to ask", 12-02 16:45): once, on a decision
+   card with a recommended reading, working on that reading meanwhile.
+   What is *right* within his goals is research and never goes to him
+   (rule 2); what he *meant* does (design.md, top).
+
+**Existing code and content are never evidence of the design.** The
+generator ruling was in procedure P step 1 and design.md A7, but grade 4's
+pool code drew problems from generators anyway, and on 12-02 threads built
+pool sizes and "ranges from the published limits" on that code without
+checking it. Before you build on code or content, check it against
+design.md and the procedure that governs it; where they differ, the code
+is the thing to fix, and you say so.
+
+**A ruling is recorded in the turn he gives it.** Whoever receives it
+writes his words, with the date and time (UTC), into the design.md section
+it governs, adds or edits its line above, and checks the code against it.
+A ruling that changes something built also gets its decision in
+`docs/decisions.md`. Write the general rule his words state, not a patch
+for the one failure that prompted them ("Either elaborate on all specific
+failures, or stick to general rules", 11-25 17:04). Why this is not
+optional: he has asked four times whether his feedback was kept
+permanently (11-25 17:03, 12-01 20:13, 12-01 20:49, 12-02 16:43), and it
+was not.
+
 ## Research decides the design (read first)
 
 Anthony, 2026-12-01 21:08: "The research is what the design is supposed to
@@ -243,6 +305,11 @@ is a pointer to it.
     objective and the options, evaluate them yourself as far as you can,
     and send only what that leaves undecided, saying what each possible
     answer would change. If your own derivation decides it, don't send.
+    Start from the problem, not the question: "What is the objective,
+    well-defined mathematical problem whose solution would tell you the
+    result" (Anthony, 2026-12-02 13:01). The researchers are for "an
+    ambiguity or a decision that can be settled by a well-defined math
+    problem that you don't know the solution to" (11-30 22:39).
     **An ask is self-contained** (Anthony, 2026-12-01 23:24: "Researchers
     are external. If a request is not fully self contained, it CANNOT BE
     RESOLVED."). The researchers see only the ask. State inline every

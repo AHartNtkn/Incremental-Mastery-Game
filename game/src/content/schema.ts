@@ -27,8 +27,6 @@ export type DagItem = {
 export type DagNode = {
   id: string;
   title: string;
-  /** One of the subject's topics; nodes of a topic share a quarter of the town. */
-  topic?: string;
   role?: string;
   /** The skill's own memory unit: its step's unit, or for a composite skill its own id. */
   newUnit: string;
@@ -51,7 +49,6 @@ export type DagFile = {
   build?: string;
   base?: unknown;
   units?: Record<string, UnitDecl>;
-  topics?: unknown;
   nodes: DagNode[];
   items?: Record<string, DagItem>;
   capstone?: unknown;
@@ -123,7 +120,6 @@ export function resolveItem(pkg: ContentPackage, id: string | undefined): { item
 export type Node = {
   id: string;
   title: string;
-  topic: string;
   unit: string;
   prereqs: string[];
   components: string[];
@@ -147,7 +143,7 @@ export function normalize(pkg: ContentPackage): Node[] {
     const comps = n.components?.length ? n.components : [unit];
     const m = n.minutes ?? n.est_minutes ?? {};
     return {
-      id: n.id, title: n.title, topic: n.topic ?? n.id, unit, prereqs: n.prereqs ?? [], components: comps,
+      id: n.id, title: n.title, unit, prereqs: n.prereqs ?? [], components: comps,
       lessonItems: lesson.length ? lesson : gate, gateItems: gate, reviewItems: review.length ? review : gate,
       // Defaults are the simulator's standard durations (sim/mastery_sim.py).
       lessonMin: m.lesson ?? STUB_LESSON_MIN + STUB_MIN_PER_UNIT * comps.length,

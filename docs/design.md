@@ -40,6 +40,16 @@ So when the goals and research leave a value underdetermined:
 A value is never fixed by guess and check, by simulating a stand-in
 player (Part B), or by Claude's own choice.
 
+**Properties are guaranteed by derivation, not by playing it out.**
+Anthony, 2026-12-01 21:00: "you are supposed to derive all used content
+*from* the DAG to gaurantee these properties; not guess and check."
+
+**When his words are genuinely ambiguous, ask him.** Anthony, 2026-12-02
+16:45: "If there's a genuine ambiguity, make sure to ask." This is about
+what he said or meant (a goal), and goes to him once, on a decision card
+with a recommended reading, while work goes on under that reading. What
+is right within his goals is never put to him: that is research (above).
+
 Sources for Part A, read in full on 2026-12-01: his project-chat and
 thread messages (`understanding/anthony-project-chat-complete.md`,
 `understanding/anthony-threads-complete.md` in the project folder) and
@@ -65,6 +75,12 @@ result.
   neccessary for proper granularity." So a composite skill, or a harder
   version of another skill, is a skill in its own right, with its own node,
   building, lesson and memory.
+  **There is no "topic".** Every DAG node is a skill, and nothing groups
+  skills into topics, stages or chapters. Anthony, 12-02 01:06: "The
+  original DAG description just had skills. I have no clue what a topic
+  is, and I never approved such a thing." Earlier, 11-25 18:55: "Why would
+  we want topics? And why would we want to limit the number of things the
+  player sees?"
 - **Component**: a skill that another skill's work calls (its call tree).
 - **Lesson**: the first study of a skill, which is its construction. One
   per skill; paying for a skill starts its lesson, and a failed lesson is
@@ -163,6 +179,11 @@ available, they should dominate the other options" (11-26 18:58).
   performing badly lowers it, honestly in both directions: "you can set it
   in such a way that a fast player does actually have 3 times the rate as
   the slow player" (11-24 16:47).
+- **Daily play time is not a quantity to design around.** "I have no clue
+  how you would relate a play time in minutes to the metrics that actually
+  matter, here. I'm starting to think asking about daily play time in the
+  first place was a mistake since it's impossible to even know how much a
+  player can accomplish in that time" (12-02 00:56).
 - **It ripens over about a day.** Anthony accepted one town-wide ripening
   window of about a day (11-24 17:39, "I'll accept your recommendation").
 - **A building stops being worth wringing.** "as you get more and more
@@ -272,6 +293,27 @@ available, they should dominate the other options" (11-26 18:58).
 - **Prerequisites are containment only.** He agreed: "assume only
   containment edges, and the apparent usage of other kinds of edges points
   to a trace deficiency" (11-25 00:54, "Yes" at 00:54:50).
+- **Sources say what content a skill contains, and nothing else.**
+  Anthony, 12-02 16:38: "It goes directly against the philosophy o
+  building a mastery learning DAG to even care about specific sources in
+  the first place. Sources can inform what content a topic contains.
+  That's it. Fixating on a specific source is completely antithetical, and
+  the standards for appropriateness must come from the skill judgement
+  criteria. If those have a flaw, articulate the flaw. Don't incorporate
+  outside standards." (16:30: "what are these, and why would we care what
+  external standards say?") So no curriculum standard, specification,
+  published limit, syllabus, or a source's order or organization decides a
+  skill, its problems, their numbers or their difficulty; what is
+  appropriate comes from procedure P's criteria and gates. The same holds
+  for order: "We should not recapitulate subject matter based on history
+  and how it's historically been taught ... you're turning happenstance
+  into a law of nature when the entire point of mathematically
+  investigating these things is to explicitly not do that" (11-24 20:39),
+  and for names: "the by far most common failure mode is to essentially
+  recapitulate existing descriptions from textbooks and using those as
+  skill nodes" (11-24 20:43). A skill has no "range" to settle: "Why would
+  we care about a skills range at all? Why is this even coming up?"
+  (12-02 16:39).
 - **Skills come from worked examples.** "the only real way to do it was to
   find an example of the skill being exercised ... diagram out ... all of
   the different steps and try and identify what those skills are" (11-24
@@ -334,8 +376,17 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   as long as ... it's kept reasonable", never "distractors in a multiple
   choice quiz" (12-01 18:20).
 - **Problem generators are a tool, not a rule.** They suit some problems
-  and help explore the space "so that the problems feel maximally
-  different", "but it doesn't make sense to mandate them" (12-01 18:10).
+  and help explore the space "so that you could select exceptional and
+  distinct problems so that the problems feel maximally different", "but it
+  doesn't make sense to mandate them" (12-01 18:10). A skill's problems are
+  a stored, checked set picked from what was explored, "10 or so per
+  skill, with the selected one being random" (11-24 19:55); nothing is
+  generated during play: "Why are you generating problems on the fly?"
+  (12-02 14:25), and "I would like you to actually think critically about
+  what problems randomly generating problems can cause. and importantly,
+  whether it is necessary that those problems can arise" (14:26). Building
+  pools from generator draws broke this: "We already discussed generators.
+  Why did you ignore the past decisions on them?" (16:43).
 
 ### A8. Coins: the real-time secondary currency
 
@@ -851,15 +902,12 @@ authority)
 5. **A puzzle's ε** ([note 119](theory/119-puzzle-bonus-epsilon.md)).
 6. **What the pools hold.** Pools are stored and gated, and repeats are
    priced by each problem's recall (A5; [note 129](theory/129-problems-a-skill-poses.md) §3,
-   built). A family's support is the specification's stated range
-   widened to its samples; the weights within it are open
-   ([note 132](theory/132-family-ranges.md) §4).
-   Twelve numeric single steps have only 1 to 6 inputs in the sampled
-   problems' draws ([note 128](theory/128-single-step-pools.md) §4);
-   grade 4's domain was sampled from the 2024 to 2026 forms only, while
-   note 39 S2 takes every administration under the current
-   specifications, so re-running P step 1 on the earlier forms is the
-   governed way to widen them.
+   built). A pool is a selected set of distinct stored problems (A7); a
+   skill has no range or draw weights to settle (A6, Anthony 12-02
+   16:39). How many problems a pool holds, now that a repeat is judged by
+   the player's recall of it (A5) rather than avoided outright, is open:
+   note 129 sized pools at 30 to avoid every repeat for a player who never
+   fails a review, against his "10 or so per skill" (11-24 19:55).
 
 Each is a constraint-satisfaction problem, so each becomes a research note
 (`procedure/note.py new`) whose answer is a procedure that calculates the

@@ -69,15 +69,15 @@ the discomfort itself.
 
 The player has two meaningful inner-loop actions:
 
-1. **Learn** a new topic just past their frontier.
-2. **Review** a topic the spaced-repetition system has flagged as due.
+1. **Learn** a new skill just past their frontier.
+2. **Review** a skill the spaced-repetition system has flagged as due.
 
 Both must hook into the outer incremental loop so that they are **a strong
 determinant of the rate at which the number goes up.**
 
 ## 8. Review timing belongs to the schedule, not the player
 
-Added 2026-11-23 (round 2). The time until a topic's next review is a real game
+Added 2026-11-23 (round 2). The time until a skill's next review is a real game
 mechanic and must be **tangible** to the player, but the player must **not**
 control when reviews become available. Availability comes from the
 spaced-repetition schedule only.
@@ -105,7 +105,7 @@ and where the DAG is communicated subtly rather than literally.
 ## 11. Honest, not harsh
 
 Added 2026-11-23 (round 3). The game's assessment of what the player knows must
-be honest. Being permissive lets players reach topics whose prerequisites
+be honest. Being permissive lets players reach skills whose prerequisites
 aren't yet automatic, and that causes the frustration mastery learning exists
 to prevent. Honest doesn't mean punitive: failure is framed positively (see 9),
 but it's never disguised as success.

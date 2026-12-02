@@ -1,7 +1,7 @@
 # Incremental Mastery Game
 
 An experiment in building an incremental (idle / "number goes up") game whose
-production rate is driven by real mastery learning: learning new topics just
+production rate is driven by real mastery learning: learning new skills just
 past the player's knowledge frontier, and doing spaced-repetition reviews.
 
 The idea in one line: **the outer loop is a shallow, compulsive incremental

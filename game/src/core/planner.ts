@@ -84,7 +84,7 @@ export class SimState {
 
 export const nodeLearned = (m: Model, st: SimState, i: number) => st.learned[m.own[i]] === 1;
 
-export function topicP(m: Model, st: SimState, t = st.t): Float64Array {
+export function skillP(m: Model, st: SimState, t = st.t): Float64Array {
   const r = st.R(t);
   const P = new Float64Array(m.N);
   for (let i = 0; i < m.N; i++) {
@@ -96,7 +96,7 @@ export function topicP(m: Model, st: SimState, t = st.t): Float64Array {
   return P;
 }
 
-const score = (m: Model, st: SimState) => topicP(m, st).reduce((a, b) => a + b, 0);
+const score = (m: Model, st: SimState) => skillP(m, st).reduce((a, b) => a + b, 0);
 
 export function frontier(m: Model, st: SimState): number[] {
   const out: number[] = [];
@@ -153,7 +153,7 @@ function addLessons(m: Model, st: SimState, r: Float64Array, budget: number, act
     tried.add(i);
     if (readiness(m, i, r) < minReady) {
       if (!m.PRE[i].length) continue;
-      const P = topicP(m, st);
+      const P = skillP(m, st);
       const weak = m.PRE[i].reduce((a, b) => (P[b] < P[a] ? b : a));
       if (!reviewed.has(weak) && m.reviewMin[weak] <= budget) {
         acts.push({ kind: "review", node: weak });

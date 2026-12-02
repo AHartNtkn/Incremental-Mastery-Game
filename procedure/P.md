@@ -295,11 +295,13 @@ case, and the gap between them is a leap. The unnamed nodes are the gaps.
    chain from the base to it that adds one atom at a time through atom sets
    that real problems have, adding problems where needed (Proposition 9b).
    This needs hypothesis (Acc) of §7.4: anchors alone do not guarantee it.
-6. *Package.* A stage is a set of bank problems with the same atom set; a
-   topic is a chain of stages along minimal pairs, the first stage being an
-   anchor. Group stages into topics by the lesson-grain criterion of §7.6.
-   Every integrative atom is taught by the stage whose problems first
-   contain it.
+6. *Package.* A stage is a set of bank problems with the same atom set.
+   Every DAG node is one skill with one new unit, taught by one lesson
+   (decision 2026-11-25 "One new unit per lesson"); nothing groups stages
+   or skills into topics (design.md, Skill: Anthony 12-02 01:06, "I have
+   no clue what a topic is, and I never approved such a thing"). Every
+   integrative atom is taught by the stage whose problems first contain
+   it.
 
 Nothing in P reads a name. A proposer (an LLM, an expert) is used only for
 local, checkable tasks: write a trace, write a problem whose trace contains

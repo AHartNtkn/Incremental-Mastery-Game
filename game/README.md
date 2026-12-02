@@ -132,7 +132,7 @@ These fill gaps no decision covers yet. None is settled design.
    art. The stopgap, for whatever the folder leaves out: a fixed spiral
    around the town hall ordered by depth, outside every authored plot,
    and a placeholder house from `game/content/town-defaults/stopgap/`
-   tinted by a hash of the topic (`src/content/town.ts`); the game says
+   tinted by a hash of the skill id (`src/content/town.ts`); the game says
    how many buildings stand on it. Only buildings and plots with work on
    them are drawn.
 2. **Rate** (no longer a choice: decision 2026-12-02 "Skill prices grow by
