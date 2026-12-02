@@ -58,8 +58,13 @@ result.
   186 single-step skills and 97 composite skills, whose work calls other
   skills and whose own memory is for doing them together (P §7.13 rule 1:
   one node per gate problem class, "a skill with its own whole problem").
-  Where his quotes say "skill" or "lesson" for the thing bought, it is a
-  skill.
+  Where his quotes say "topic" or "lesson" for the thing bought, it means
+  a skill.
+  Anthony, 12-02 01:11: "Composite skills are perfectly legitimate, as
+  are skills which are just more complex versions of other skills. This is
+  neccessary for proper granularity." So a composite skill, or a harder
+  version of another skill, is a skill in its own right, with its own node,
+  building, lesson and memory.
 - **Component**: a skill that another skill's work calls (its call tree).
 - **Lesson**: the first study of a skill, which is its construction. One
   per skill; paying for a skill starts its lesson, and a failed lesson is
