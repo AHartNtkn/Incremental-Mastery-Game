@@ -53,31 +53,26 @@ them any step only they use (note 134 C1). The weighting cost is one of
 estimation, which more forms lower (S2); a problem left out is a skill
 that can be missed.
 
-**H3. For a discontinued instrument, the current specification is the
-last.** For each publisher, take the administrations given under the last
-version of the specification whose tags include the declared scope, as far
-as forms of it can be found. A version is fixed by the paper's own headings
-and rubrics, and it changes only when what they declare about the target
-changes: which of its tags cover the declared scope, or the scope such a
-tag names. A change in how many questions a run holds, in the wording of a
-heading or rubric, or in a tag that does not cover the declared scope does
-not start a new version. (Amended 2026-11-26 after domain review 1 of Book I: the first
-text, "a change in a rubric that defines the in-scope run", read literally
-made every paper its own version.) "Can be found" is made reproducible by
-storing the search: the archive, the exact queries, the number of
-documents each returned, and the rule that flagged a document as holding a
-form. Every flagged form under the chosen version is taken.
+**H3. For a discontinued instrument, every administration found is taken.**
+Each publisher's papers are taken over every administration the stored
+search finds, whatever version of its syllabus they were set under.
+"Can be found" is made reproducible by storing the search: the archive,
+the exact queries, the number of documents each returned, and the rule
+that flagged a document as holding a form. Every flagged form is taken
+(a reprint of a form already taken is the same form).
 
-*Why.* S2 restricts forms to the current specification because only those
-estimate the current target. When no version is current, the last one is
-the publisher's final statement of the target. A version is a statement of
-the target, so only a change in what is declared to be examined separates
-two versions. The number of questions in a run is the size of one form's
-sample of the target, not the target; counting it as a version change
-would split forms that sample the same target and shrink the pool S2 asks
-for. Storing the search turns
-"every form available" from a claim about the builder's diligence into a
-procedure a second builder can rerun and get the same forms.
+*Why.* S2 restricts forms to a publisher's current specification because
+for a live instrument only those estimate the current target. A
+discontinued instrument has no current specification, and the target here
+is the subject the goal names (S3, design A6), not any publisher's
+syllabus. The first version of H3 kept only the last version of each
+publisher's syllabus, a version being fixed by the paper's headings and
+rubrics: that let a tag remove papers, and with them any step only their
+items use ([note 134](134-when-the-sample-has-every-skill.md) C1). Older
+administrations sample the same subject, and more forms lower the variance
+of every frequency (S2). Storing the search turns "every form available"
+from a claim about the builder's diligence into a procedure a second
+builder can rerun and get the same forms.
 
 **H4. Class an item by matching its requested result against the text.**
 Each item, or each part of an item that asks for its own result, gets

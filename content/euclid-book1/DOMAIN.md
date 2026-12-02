@@ -29,15 +29,14 @@ archive.org (links in `sources.csv`). All are public domain, so item text
 is stored. Where two reprints of a form exist, the transcription was
 checked against both.
 
-**Current specification (H3, as amended).** Each publisher's forms above are
-the last version of its specification with a Book I tag that the search
-found. A version changes only when the set of tags or the scope a tag names
-changes. Ontario dropped the Book I rubric in 1876 (the 1876 paper says only
-which questions Books I and II candidates omit), so 1873–1875 is its last
-Book I version. Within it the Book I run is the first eight questions on
-1873 (a) and the first seven on the other three papers. The scope the
-rubric names ("only Book I") is the same on all four, so the run length is
-the size of each form's sample, not a new version, and all four are kept.
+**Every administration (H3, rewritten 2026-12-02).** Every form the
+stored search finds is taken, whatever version of its publisher's syllabus
+it was set under, and papers on several books, on part of Book I, or on
+geometry generally are taken too, their items entering by the trace test
+below (note 39 S3; note 50 H1–H3). The three sources above were the first
+build's; the forms the rewritten rules add are listed, with the screen of
+every question, in `procedure/domain/screen/forms.tsv`. Until each form's
+in-D items have families, they stay out of `items.csv`.
 
 **The two 1873 Ontario papers.** Both are headed "Second Class Provincial
 Certificates, 1873". Paper (a) (Book I run 1–8) is printed in Smith 1879
