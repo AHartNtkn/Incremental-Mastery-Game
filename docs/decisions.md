@@ -2511,3 +2511,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: grade 4's D is the 360 `items.csv` rows now in scope; the 129 others stay out by his choice of the demo's goal. No content expansion and no further instrument (NAEP) for grade 4.
 - Why: his reason, 16:58: "The grade 4 choice comes from me feeling its adequate in size. If this was intended for real release, I would have picked the other option." A release would cover all of grade 4. Scope is the goal (note 39 S3), and the goal is his; the part was first picked by standards tags, which A6 forbids, so it needed his word as a goal to stand.
 - Supersedes: the reading "grade 4 mathematics, whole" in the previous entry.
+
+## 2026-12-02: An item is in a subject's domain when the subject alone solves it
+
+- Who: Anthony, 18:24 UTC, on a decision card ("Which later-book exam problems count as Book I problems?"), chose "Any solvable with Book I alone" over the recommended "Only those in Book I's own terms". Context: his 17:04 message that Euclid Book I must be ready for release with no skill missing (design A11).
+- What: note 134 C4 and design A6: an item of a wider instrument is in D when it has a worked solution using only the target's definitions, postulates, axioms and propositions, plus the definition of any notion its statement uses; a property of such a notion is proved inside the solution from the target. An item is out only when no such solution exists. For Book I, notions of Books II–IV (the rectangle contained, touching, segments and arcs, inscribed and circumscribed figures, loci found by Book I conditions) no longer put an item out; every screen verdict that rested on them is redone. Each such definition a solution applies is a production of Π (note 134 §3 step 0).
+- Why: the choice of which problems a master of the subject must solve is his goal; he set it.
+- Supersedes: note 134 C4's "a notion that another part of the same text defines is not the target's", and the list of Book II–IV notions in `content/euclid-book1/DOMAIN.md` "The trace test".

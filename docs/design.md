@@ -325,6 +325,18 @@ available, they should dominate the other options" (11-26 18:58).
   H1). For the grade 4 demo Anthony kept the part
   already built ("Keep the current part", 12-02 16:58): its scope is his
   goal, not the tags that first picked it (`content/grade4/DOMAIN.md`).
+- **An item is in a subject's domain when the subject alone solves it.**
+  Asked "Which later-book exam problems count as Book I problems?",
+  Anthony chose "Any solvable with Book I alone" (12-02 18:24 UTC) over
+  "Only those in Book I's own terms"; the card said of his choice: "Most
+  problems from the next three books come in, since Book I can in
+  principle prove them." So an item of a wider instrument is in when it
+  has a worked solution every step of which applies the subject's own
+  definitions, postulates, axioms and results, or the definition of a
+  notion the item's statement uses; any property of such a notion that
+  the solution needs is proved inside it from the subject. A notion
+  defined only in another part of the text does not by itself put an item
+  out; an item is out when no such solution exists (note 134 C4).
 - **Skills come from worked examples.** "the only real way to do it was to
   find an example of the skill being exercised ... diagram out ... all of
   the different steps and try and identify what those skills are" (11-24
@@ -570,6 +582,15 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   feeling its adequate in size. If this was intended for real release, I
   would have picked the other option." A release would cover all of
   grade 4.
+- **Euclid Book I is for release, with every skill.** Anthony, 12-02
+  17:04 UTC: "The euclid stuff does actually need to be ready for
+  release. If there are skills missing that shouldn't be, that's not
+  acceptable. I also don't understand why the number of exam questions
+  matters. There should be like an order of magnitude more questions than
+  there are skills." So Book I's skill set is complete only by note 134's
+  criterion (every admitted item screened, or the vocabulary covered),
+  and its problem sets are sized by the skills, not by how many exam
+  questions were found.
 - **Not in this version:** placement ("we're not implementing placement for
   this version", 12-01 19:50; on [`wish-list.md`](wish-list.md)).
 

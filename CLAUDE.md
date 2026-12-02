@@ -47,6 +47,12 @@ done.
    card with a recommended reading, working on that reading meanwhile.
    What is *right* within his goals is research and never goes to him
    (rule 2); what he *meant* does (design.md, top).
+9. **An item is in a subject's domain when the subject alone solves
+   it,** whatever later book defines the notions its statement uses
+   (A6, "Any solvable with Book I alone", 12-02 18:24).
+10. **Euclid Book I ships, with every skill.** A missing skill is not
+    acceptable; questions should outnumber skills about tenfold (A11,
+    12-02 17:04).
 
 **Existing code and content are never evidence of the design.** The
 generator ruling was in procedure P step 1 and design.md A7, but grade 4's

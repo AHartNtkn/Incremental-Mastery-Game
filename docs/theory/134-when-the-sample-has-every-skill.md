@@ -62,13 +62,17 @@ target's content. Its worked solution is any valid one: the item is in
 when it has a solution whose statement and every step use only the
 target's own definitions, postulates, axioms and propositions, and its
 stored worked solution is then the shortest such solution (the intended
-solution, §7.16). The item is out when its statement
-needs a notion the target does not have, or when it has no such
-solution. A notion the target has is one it defines or one its
-statements use, and any composition of those (an abbreviation of
-several of its notions counts as theirs). A notion that another part of
-the same text, or another subject, defines is not the target's; the
-subject's domain declaration lists them. A solution that
+solution, §7.16). A notion the item's statement uses that another part of
+the text defines enters the solution by its definition: applying that
+definition is a step (its own production and key), and every property of
+the notion the solution needs is proved inside it from the target (design
+A6, Anthony's choice "Any solvable with Book I alone", 12-02 18:24). The
+item is out only when it has no such solution: when its notion's
+definition cannot be applied with the target's productions (a theory of
+ratio for magnitudes in general, numbers as measures, solids, another
+subject's quantities), or when its result does not follow from the target
+at all. The subject's domain declaration lists the notions so out. A
+solution that
 cites a result outside the target but could be replaced by the target's
 own proof of it does not put the item out: the master of the target
 solves it with the target alone.

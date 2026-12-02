@@ -139,35 +139,33 @@ printed and the rule):
 
 ## The trace test (note 39 S3, note 134 C4)
 
-An item of a paper set on more than Book I is in D exactly when it has a
-worked solution that uses only Book I: its statement needs only notions
-Book I has, and every step applies Book I's definitions, postulates,
-axioms or propositions. Book I's notions are those it defines (point,
-line, surface, angle, right angle, perpendicular, obtuse and acute angle,
-figure, circle, centre, diameter, semicircle, rectilineal figures, the
-kinds of triangle and quadrilateral, parallels) and those its statements
-use (parallelogram and its diameter, the complements about a diameter,
-the square on a straight line, equal figures), with any abbreviation of
-them ("concentric", "a straight line in a circle", "a chord"). Notions
-Book I does not have, each of which puts an item out:
+An item of a paper set on more than Book I is in D exactly when Book I
+alone solves it (Anthony, 12-02 18:24, "Any solvable with Book I alone";
+design A6): it has a worked solution every step of which applies Book I's
+definitions, postulates, axioms or propositions, or the definition of a
+notion the item's statement uses. A notion a later book defines enters by
+its definition (one production per definition), and any property of it the
+solution needs is proved inside the solution from Book I. So these are in
+when Book I solves the item:
 
-- Book II: the rectangle contained by two straight lines; the gnomon.
-- Book III: a straight line or circle touching a circle; distance from
-  the centre (Book III's definition); segments and sectors of a circle,
-  the angle of or in a segment, similar segments; arcs compared as
-  magnitudes (equal arcs, the middle point of an arc), though an arc that
-  only names where points lie is a part of the circumference and passes; equal circles as a
-  defined term is harmless (equal radii) and is not on this list.
-- Book IV: a figure inscribed in or described about another; "placed in
-  a circle".
-- Book V on: ratio, proportion, similar figures, duplicate ratio.
+- Book II: the rectangle contained by two straight lines (a rectangular
+  parallelogram on them), the gnomon.
+- Book III: a straight line or circle touching a circle, distance from the
+  centre, segments and sectors, the angle of or in a segment, arcs (equal
+  arcs, the middle of an arc), equal circles.
+- Book IV: a figure inscribed in or described about another.
+- Loci: the places of a point satisfying conditions, found and proved by
+  Book I.
+
+An item is out only when no such solution exists:
+
+- Book V on: ratio and proportion of magnitudes in general, similar
+  figures, duplicate ratio (Book I has no theory of proportion; a ratio of
+  small whole numbers between like magnitudes reads as multiples and is
+  in when Book I solves it).
 - Other subjects: arithmetic, algebra, trigonometry, measures in numbers
-  (feet, degrees as numbers), solid geometry. A request to define a word
-  Book I does not use (a locus) is out; finding the places of a point that
-  satisfy Book I conditions is in.
-
-The test reads the item's own statement: the same result posed in Book I's
-terms elsewhere is in there.
+  (feet, degrees as numbers), solid geometry, mechanics, conics, limits.
+- A request to define or state something, with nothing to solve.
 
 An item whose statement passes but whose only solution written so far
 cites a result outside Book I is undecided (`U`) until a Book-I-only
