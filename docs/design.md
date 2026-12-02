@@ -811,30 +811,37 @@ authority)
    target two-topic batch-liquidity ratio A fixes it, q = A − 1 (A − 1 + f
    when the freed share can be spent within the batch), and quantified
    waiting and pace goals bound it (its §7 table). The q → ∞ token limit is
-   invalid. The knobs the goals leave free, with candidate constraints
-   for Anthony to pick from (CLAUDE.md, "Research decides the design"):
-   - **q** (range q > 1, or q > 1 + f if refunds can be spent within a
-     batch; no upper bound from the goals). It sets what a second topic
-     bought at once costs (a two-topic batch needs (1 + q) prices), how
-     much each purchase raises the rate per minute (by q), and what not
-     buying while studying forfeits (1 − 1/q of the higher rate). Larger q
-     makes stockpiles weaker and jumps bigger. It also makes a money wait
-     at a fork likelier for a player who fails lessons (123–124 answer
-     I.15), and makes the rate gap between players further apart in
-     purchases wider. Candidates: two topics at once cost three times one
-     (q = 2); each purchase raises the rate by at least half (q ≥ 1.5); a
-     player failing one lesson in five meets a fork money wait at most
-     once in ten forks (an upper bound on q).
-   - **s above its least value** (s ≥ the eq. 13 bound). It sets how many
-     minutes of study one topic costs, P₁/(s·h). At the least s, the
-     shortest lesson pays for the next topic, and longer lessons leave a
-     surplus. Candidates: the shortest lesson always pays for the next
-     topic (the least s); a typical lesson does, so short lessons need
-     reviews to top up; one lesson and that day's reviews do.
-   - **f** (0 ≤ f < 1). The share of a topic's price returned on its first
-     attempt, which cushions a failed lesson. Candidates: no refund (f = 0);
-     the least f with which a failed first attempt never blocks the next
-     ready topic; f fixed by the fork test I.11.
+   invalid. Anthony's picks (12-02 00:49) and what follows from them:
+   - **No refund: f = 0.** "The player should feel the cost." So the
+     reserve is X = (q + 1)·P₁ and s ≥ P₁·q/(m·L₋·min(d₋/w, 1)).
+   - **q from the rate at the game's end**, "~a billion inspiration per
+     day": growth of 1.5 or 2 per purchase is far too fast over hundreds
+     or thousands of topics. With the rate per credited minute s·q^n·h,
+     q = G^(1/N), where G is the end rate over the start rate and N the
+     number of topics. G = 10⁸ gives q ≈ 1.067 for N = 283, 1.019 for
+     N = 1000 and 1.006 for N = 3000. Still free: the start rate (the
+     scale of the first numbers), and whether "a day" means a day at
+     15 minutes or at an hour. What this costs: stockpiles barely weaken
+     (ten ready topics cost 13.7 first prices, not 10), not buying
+     forfeits only 1 − 1/q ≈ 6% of the rate, and money waits at forks
+     last under an hour of ripening (123–124 answer I.16, wait ≤
+     w·p·(q − 1)/(q² + 1)), so the fail-rate candidate no longer matters.
+     q depends on N, so it changes when the course grows.
+   - **Study per topic.** The first lesson is free, roughly the first 5
+     lessons each pay for the next, and after that a lesson alone is not
+     enough: reviews make up the rest, and lessons plus reviews "can
+     unlock available [lessons] at any given time" (read as lessons; he
+     wrote "reviews"). If prices and the rate both grow by q, a topic
+     costs the same P₁/(s·h) study minutes forever, so this needs prices
+     to grow faster than the rate: two multipliers, with the cost in
+     minutes c_n rising from at most a lesson to more than one. Then a
+     player who studies much more than their reviews need is held to
+     about one lesson per (c_n − L) minutes of reviews that come due:
+     fast learners are slowed to the pace their reviews arrive. Still
+     free: how c_n grows past lesson 5 (candidates: lessons cover a fixed
+     share, such as half, of every later price; each topic already
+     learned adds a fixed number of review minutes to the next price;
+     one lesson plus one day's due reviews buys one topic).
 3. **Coin prices, gates, the puzzle budget and k from the course
    alone.** Every coin number the game computes (Rule S's prices and
    gates, the spacing d, F_max and each B̄_p, k, monument prices, Rule B′,
