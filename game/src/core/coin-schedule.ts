@@ -142,7 +142,7 @@ const completion = (path: ReferencePath) => timeOf(path.returns.length - 1 - 1);
 /** The reference town's purchases along the path at level factor k, puzzle steps `bonus`, price spacing d
  *  and lmax levels per building (Rules S and M), each monument priced at its opening by Rule M″.
  *  Refuses a monument the reference would buy after t_c. */
-export function referenceRun(path: ReferencePath, k: number, bonus: Record<string, number>, d: number, lmax: number, opts: { quote?: Inflation; lenient?: boolean } = {}): ReferenceRun {
+export function referenceRun(path: ReferencePath, k: number, bonus: Record<string, number>, d: number, lmax: number, opts: { quote?: Inflation; lenient?: boolean; fixed?: { prices: number[]; monuments: Record<string, number> } } = {}): ReferenceRun {
   if (!(k >= 1)) throw new Refusal(`k must be at least 1 (got ${k})`);
   if (path.returns.length <= 1) throw new Refusal("the reference path needs its returns through t_c + δ₋");
   const order = [...path.buildings].sort((a, b) => a.at - b.at);
@@ -173,7 +173,7 @@ export function referenceRun(path: ReferencePath, k: number, bonus: Record<strin
     const income = () => base() * open().reduce((f, p) => f + (bonus[p.id] ?? 0), 1);
     for (const m of mons) if (m.opens <= j && monumentAt[m.id] === undefined) {
       const x = base(), y = income();
-      monumentAt[m.id] = { price: x * COIN_RETURN_DAYS, level: d * y, F: x > 0 ? y / x : 1 };
+      monumentAt[m.id] = { price: opts.fixed ? opts.fixed.monuments[m.id] : x * COIN_RETURN_DAYS, level: d * y, F: x > 0 ? y / x : 1 };
     }
     for (;;) {
       const saving = mons.find((m) => m.opens <= j && monumentBought[m.id] === undefined);
@@ -189,7 +189,7 @@ export function referenceRun(path: ReferencePath, k: number, bonus: Record<strin
       let due: number | undefined;
       for (let l = 1; l <= lmax; l++) {
         if (head[l - 1] >= waiting[l - 1].length) continue;
-        const p = l <= prices.length ? prices[l - 1] : (due ??= d * income());
+        const p = opts.fixed ? opts.fixed.prices[l - 1] : l <= prices.length ? prices[l - 1] : (due ??= d * income());
         if (!best || p < best.p) best = { l, p };
       }
       if (!best || coins < pay(best.p) || (saving && best.p > 0)) {
@@ -197,7 +197,7 @@ export function referenceRun(path: ReferencePath, k: number, bonus: Record<strin
         else if (best) stops.push({ U, spent, coins, level: best.p });
         break;
       }
-      if (best.l > prices.length) { prices.push(best.p); times.push(t); }
+      if (best.l > prices.length && !opts.fixed) { prices.push(best.p); times.push(t); }
       coins -= pay(best.p);
       if (best.p > 0) { U++; spent += best.p; }
       const i = waiting[best.l - 1][head[best.l - 1]++];
@@ -435,8 +435,11 @@ const sameActions = (a: ReferenceRun, b: ReferenceRun) =>
  *  with each puzzle's bonus omitted in turn, and J the reference's paid upgrades. Replays every one of those traces
  *  under the quote and refuses if any action or time differs (the theorem says none can). */
 export function inflation(path: ReferencePath, run: ReferenceRun, k: number, bonus: Record<string, number>, d: number, lmax: number): Inflation {
+  // The omitted-puzzle traces buy at the schedule's prices, fixed on the reference (Rule S, Rule M″), not at prices
+  // recomputed from their own income.
+  const fixed = { prices: run.prices, monuments: Object.fromEntries(Object.entries(run.monumentAt).map(([m, a]) => [m, a.price])) };
   const omitted = Object.keys(bonus).map((p) => ({ p, b: { ...bonus, [p]: 0 } }));
-  const traces = [{ p: undefined as string | undefined, b: bonus, run }, ...omitted.map((o) => ({ ...o, run: referenceRun(path, k, o.b, d, lmax, { lenient: true }) }))];
+  const traces = [{ p: undefined as string | undefined, b: bonus, run }, ...omitted.map((o) => ({ ...o, run: referenceRun(path, k, o.b, d, lmax, { lenient: true, fixed }) }))];
   const lambda = traces.reduce((l, x) => x.run.stops.reduce((m, s) => Math.max(m, stopRatio(s)), l), 0);
   if (!(lambda < 1)) throw new Refusal(`a reference stop has ratio ${lambda} ≥ 1, so Rule S did not stop there (rule II.14)`);
   const J = run.purchases.filter((x) => x.level !== undefined && x.level > 1).length;
@@ -444,7 +447,7 @@ export function inflation(path: ReferencePath, run: ReferenceRun, k: number, bon
   const g = J > 0 ? 1 + (1 - theta) / (J + J) : 1;
   const quote = { theta, g, lambda, J };
   for (const x of traces) {
-    const again = referenceRun(path, k, x.b, d, lmax, { quote, lenient: true });
+    const again = referenceRun(path, k, x.b, d, lmax, { quote, lenient: true, fixed });
     if (!sameActions(x.run, again)) throw new Refusal(`rule II.19 does not replay the reference${x.p ? ` with puzzle ${x.p} omitted` : ""} (θ = ${theta}, g = ${g})`);
   }
   return quote;
