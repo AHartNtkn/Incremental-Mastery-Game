@@ -3,8 +3,7 @@
 2026-11-25. The first input of the 4th-grade restart (the earlier DAG was
 deleted to start over). It applies
 [note 39](../../docs/theory/39-sampling-the-domain.md) (rules
-S1–S5) to the prototype's content decision of 2026-11-24 ("4th-grade math,
-the simulator's toy-graph slice"). The bank itself (procedure P step 1) is
+S1–S5) to the prototype's content decision of 2026-11-24 ("4th-grade math"). The bank itself (procedure P step 1) is
 pending. Translation of its sampled families follows the
 [resolution of problem 38](../../docs/theory/archive/38-hands-on-task-answer.md).
 
@@ -25,9 +24,11 @@ Considered and not used as the sample:
 - *Curricula and textbooks* (open ones included): practice material, so a
   biased estimator of the target (S1). They can still be read for nothing:
   traces are written in P step 2, not taken from a book.
-- *NAEP grade 4*: a national survey whose framework is not written to one
-  grade's standards; its items are tagged to its own objectives, not to
-  the grade-4 standards, so the slice filter (S3) has nothing to filter on.
+- *NAEP grade 4*: left out under the earlier S3 only because its tags did
+  not match the grade-4 standards the filter read. Under the current S3
+  that reason is gone; whether its released grade 4 items enter is S1 and
+  S2's question (is it an instrument built to sample grade 4 mathematics,
+  with operational forms), not yet settled.
 - *Smarter Balanced*: publishes sample and practice items, not operational
   forms with a full item table.
 
@@ -37,38 +38,24 @@ family written in our own words (S4).
 
 ## Scope (S3)
 
-The slice is the 22 topics of `sim/mastery_sim.py`. Written once as
-publishers' tags (grade-4 standards), whole standards only:
-
-| Slice topics | Standards kept |
-|---|---|
-| place_value | 4.NBT.1, 4.NBT.2 |
-| rounding | 4.NBT.3 |
-| add_multi, sub_multi | 4.NBT.4 |
-| mult_1digit, mult_2digit | 4.NBT.5 |
-| div_remainder, long_division | 4.NBT.6 |
-| factors | 4.OA.4 |
-| word_problems | 4.OA.3 |
-| equiv_fractions, compare_frac | 4.NF.1, 4.NF.2 |
-| add_frac_like, mixed_numbers | 4.NF.3 |
-| frac_times_whole | 4.NF.4 |
-| decimals, compare_dec | 4.NF.5, 4.NF.6, 4.NF.7 |
-| area_perimeter | 4.MD.3 |
-| angles | 4.MD.5, 4.MD.6, 4.MD.7 |
-| unit_conversion | 4.MD.1 |
-| mult_facts, div_facts | none: these are grade-3 standards, and no grade-4 item is a bare fact. They enter D only as steps inside the items above |
-
-Dropped: 4.OA.1, 4.OA.2, 4.OA.5, 4.MD.2, 4.MD.4, 4.G.1–3.
-
-Two consequences of keeping whole standards, both required by S3:
-4.NBT.2 brings in expanded form and number names, and 4.OA.4 brings in
-prime and composite numbers. The deleted run had left those out by name.
+The goal is grade 4 mathematics (Anthony, 11-24 19:55), and the pooled
+grade 4 forms are instruments built to sample it, so every operational
+item of every pooled form is in D (note 39 S3, rewritten 2026-12-02 under
+design A6). No standard or tag decides an item's scope; the `standard`
+column of `items.csv` is the source's record and nothing reads it.
 
 S2 pools every administration under the current specifications: eight
-MCAS forms and four New York releases, 442 items, of which 313 fall in
-the slice (360 rows once constructed-response parts are split, LOG item
-3). `procedure/domain/items.csv` holds the exact rows; LOG item 88 records
-how the 2018–2023 forms were added.
+MCAS forms and four New York releases, 442 items (489 rows once
+constructed-response parts are split). `procedure/domain/items.csv` holds
+the exact rows; LOG item 88 records how the 2018–2023 forms were added.
+
+**Not yet in line.** The bank was built under the earlier S3, which kept
+only the items tagged with the standards matching the old simulator's 22
+topics: 360 rows are `in_scope = yes`, and 129 rows (tagged 4.G, 4.OA.A,
+4.OA.C, 4.MD.A/B and some New York items) are `no`. Under the current S3
+those 129 are in D and need families and traces before `in_scope` is set
+for them (`procedure/check.py` requires a family and a trace for each
+in-scope row).
 
 ## What the bank will store (S4, S5)
 

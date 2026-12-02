@@ -140,11 +140,11 @@ Choosing the skills bundles two further choices that should be kept apart.
    stages into one topic. An optimization that depends on how big a step
    learners can take (§7.6).
 
-Which source material to sample, how to weight it, how a declared scope
-restricts D, and what a build stores as the domain are settled in
+Which source material to sample, how to weight it, what decides a subject's
+scope, and what a build stores as the domain are settled in
 [note 39](../docs/theory/39-sampling-the-domain.md) (rules S1–S5: sample from
-instruments built to sample the target, pool independent forms, filter a
-scope by the publisher's tags, store the domain, and keep the source's
+instruments built to sample the target, pool independent forms, take the goal's
+instruments whole with no filter by tags, store the domain, and keep the source's
 answer format out of the problem).
 
 After the source methods are checked and their units anchored, bind the

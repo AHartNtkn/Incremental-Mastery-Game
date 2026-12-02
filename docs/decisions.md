@@ -175,8 +175,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 
 ## 2026-11-24: Prototype scope
 
-- **Content, first prototype:** 4th-grade math (the simulator's toy-graph
-  slice), with a developer fast-forward for the clock. Anthony playtests it.
+- **Content, first prototype:** 4th-grade math, with a developer fast-forward for the clock. Anthony playtests it.
   It validates the outer loop and that the system hangs together, not the
   learning. A follow-up prototype uses a subject Anthony doesn't know, to
   test real learning.
@@ -2495,6 +2494,13 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 ## 2026-12-02: Exams are content only
 
 - Who: Anthony, 16:54, on a decision card ("May grade 4 problems still come from state exams, filtered by their standards tags?"), chose "Exams as content only".
-- What: exam problems may still be sampled for what a skill contains, but no standard, tag, limit or range decides which skills exist, which problems are in a subject's domain, or how hard they are (design A6; CLAUDE.md ruling 2). Note 39 S3 and grade 4's scope table conflict with this; what declares scope instead is design Part D item 7.
+- What: exam problems may still be sampled for what a skill contains, but no standard, tag, limit or range decides which skills exist, which problems are in a subject's domain, or how hard they are (design A6; CLAUDE.md ruling 2). Note 39 S3 is rewritten under it (next entry).
 - Why: his 16:38 ruling ("Sources can inform what content a topic contains. That's it.") left open whether a source's tags may set scope; he settled it.
-- Supersedes: nothing yet; S3 stands in Q-SAMPLE until its replacement is written.
+- Supersedes: see the next entry.
+
+## 2026-12-02: A subject's scope is its goal, sampled whole (note 39 S3)
+
+- Who: derived by Claude from design A6 (Anthony 12-02 16:38, 16:54) and the DAG procedure, at the coordinator's request.
+- What: the goal names the target; the instruments built to sample it are taken whole; where an instrument covers more than the target, an item is in D exactly when its stored worked solution uses only the target's content. No tag, standard, reporting category or blueprint decides scope. Note 50 H1 follows (multi-part papers enter by the trace test). Grade 4's goal is grade 4 mathematics, so the 129 exam rows the old filter left out are in D and need families and traces; the bank is not yet in line.
+- Why: in a mastery DAG scope is a goal set and its prerequisite closure; P builds the closure from the traces (§7.13), so scope needs only the goal, and goals are Anthony's. The old slice (the simulator's 22 topics, mapped to standards) had no source in his words, and a tag table is a source's organization deciding scope, which A6 forbids.
+- Supersedes: S3 "A declared scope filters by the publisher's tags"; H1's tag filter; the "toy-graph slice" wording of the 2026-11-24 prototype scope.

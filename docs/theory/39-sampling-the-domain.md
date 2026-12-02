@@ -2,7 +2,7 @@
 
 2026-11-25. Procedure only: no subject content. Answers a question the
 procedure leaves open, under the decision of 2026-11-25 that unsettled
-questions are research questions. The application to the 4th-grade slice is
+questions are research questions. The application to grade 4 is
 in [`content/grade4/DOMAIN.md`](../../content/grade4/DOMAIN.md).
 
 ## The question
@@ -15,8 +15,7 @@ exam problems are samples, and a generator can extend them". Its headings
 and named concepts are never input.
 
 That fixes what D is, and what may not be read. It does not say which
-source material to sample, how to weight what is sampled, how a declared
-scope (a slice of a subject) restricts D without reading names, or what a
+source material to sample, how to weight what is sampled, what decides a subject's scope, or what a
 build must record. The deleted 4th-grade run had no sample at all: it
 started from topic names and standards (audit of 2026-11-25, gap 1 and the
 §7.2 row).
@@ -57,22 +56,31 @@ mixture of the publishers' statements of the target rather than one of
 them, and more forms lower the variance of every frequency estimate. Only
 items written under the current specification estimate the current target.
 
-**S3. A declared scope filters by the publisher's tags, never by reading
-names against problems.** When a decision restricts the subject to a slice,
-write the slice once as a set of the publisher's alignment tags, in the
-domain declaration, and keep exactly the items whose primary tag is in the
-set. The tags are then dropped: nothing after the filter reads them, so
-they cannot reach *Trace*, *Split* or any later step.
+**S3. The goal names the target; nothing filters a source's items by its
+tags.** The target is the subject Anthony's goal names (design A11). An
+instrument built to sample that target (S1) is taken whole: every
+operational item of every pooled form is in D. Where an instrument samples
+more than the target (a paper set on several parts of a text when the goal
+is one part), an item is in D exactly when its stored worked solution uses
+only the target's own content, which is checked on the trace (P step 2), not
+read from the item. No publisher's tag, standard, reporting category or
+blueprint decides whether an item is in D; tags are stored on the item row
+as the source's record (S4) and nothing reads them.
 
-*Why.* A scope is a decision about which target to serve, made before P
-runs; §7.2 forbids names as input to the construction, not as the name of
-the domain. Filtering on the publisher's own tags is reproducible (two
-builders with the same table keep the same items) and puts the one
-judgment, which tags a slice means, in one declared table. Filtering by
-reading problems against topic names would be that judgment made item by
-item, unrecorded. Filtering at the tag level also means a tag is kept or
-dropped whole: a builder may not keep half of what one tag covers, since
-that half can only be picked by name.
+*Why.* Design A6: "Sources can inform what content a topic contains. That's
+it" (Anthony, 12-02 16:38), and "Exams as content only" (12-02 16:54): no
+standard or tag decides which skills exist. In a mastery DAG the scope is a
+goal set of skills and its prerequisite closure; procedure P already builds
+the closure (every unit a traced problem executes becomes a skill, §7.13),
+so the only input scope needs is the goal, and the goal is Anthony's
+(design, top: goals come from his words). An instrument built for the named
+target is the sources' own sample of it, and pooling independent publishers
+(S2) keeps any one of them from defining it. A slice narrower than the goal
+needs a criterion; none of his goals gives one, and a tag table or a list of
+topic names would be a source's organization deciding scope, which A6
+forbids. The trace test for an instrument wider than the target uses only
+the goal's content and the stored solution, so two builders reach the same
+set without reading any label.
 
 **S4. The domain is a stored artefact.** Before any trace is written, the
 build stores: each source (publisher, administration, link, licence); one

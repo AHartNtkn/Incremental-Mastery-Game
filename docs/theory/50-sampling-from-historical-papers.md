@@ -8,7 +8,7 @@ the application is in `content/euclid-book1/DOMAIN.md`.
 
 ## The questions
 
-Note 39 assumes a publisher that tags each item (S3), a current
+Note 39 assumes a current
 specification (S2), and a weighting of D taken from the forms (S1). Papers
 set on a classical text differ in four ways.
 
@@ -27,20 +27,18 @@ set on a classical text differ in four ways.
 
 ## Result
 
-**H1. A tag may sit on a paper or on a run of items.** A syllabus line that
-heads a paper or a section, and a rubric that names the questions
-answered under one syllabus, are the publisher's alignment tags at that
-grain. S3 applies at the finest grain the publisher gives: an item is in
-scope when the finest tag that covers it is in the declared set. A form
-on which no publisher tag separates in-scope items from the rest is
-dropped whole, and the build records it as dropped with that reason.
+**H1. A paper on more than the target enters by the trace test.** A paper
+whose own heading or rubric is the target alone is an instrument built for
+it and is taken whole (S3). A paper set on several parts of the text enters
+too: each of its items is in D exactly when its stored worked solution uses
+only the target's own content (S3's trace test). No heading, rubric or
+syllabus line decides whether an item is in D.
 
-*Why.* S3 asks for the publisher's own statement of which items serve which
-target, so that no builder sorts items by reading them. A paper heading or
-a rubric is exactly such a statement, made by the publisher before the
-paper was set. Dropping an untagged form whole keeps the rest of S3: no
-item is read against a name, and since the choice depends only on the
-form's metadata, it does not change the frequencies within any kept form.
+*Why.* Note 39 S3 as rewritten 2026-12-02 (design A6, Anthony 12-02 16:38
+and 16:54: sources say what content a skill contains, and no tag decides
+scope). The first version of H1 filtered by the finest publisher tag and
+dropped a form whole when no tag separated its items; that let a source's
+organization decide which problems are in D.
 
 **H2. A paper set on a proper part of the scope is not a sample of the
 target.** When a paper's tag names a strict subset of the declared scope,
@@ -167,7 +165,7 @@ form gives it, against S1's rule that the forms set the frequencies.
 
 Note 39 gains a pointer to H1–H4 for subjects whose instruments are
 historical papers. Note 15 §7.2 is unchanged. `procedure/check.py` is
-unchanged. `items.csv` gains two columns: `tag_kept` (the S3 filter of
-H1) and `class` (H4). `in_scope` keeps its meaning for the checks: the item
-is in the support of D, that is, its tag is kept and its class has
+unchanged. `items.csv` gains the column `class` (H4); a `tag_kept` column
+written under the first H1 is read by nothing. `in_scope` keeps its meaning for the checks: the item
+is in the support of D, that is, it passes S3 and its class has
 positive weight. Only those items need a family.
