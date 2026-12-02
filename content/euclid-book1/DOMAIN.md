@@ -175,6 +175,14 @@ item is then solved by Book I:
 - "The product of two lines" in an equality of areas is the rectangle they
   contain; a statement that an area is a number, or that needs
   incommensurable cases or limits, is out.
+- A statement about rectangles or angles is in even when its usual proof
+  uses similar triangles, because Book I proves that equiangular triangles
+  ABC, DEF give equal cross rectangles (AB, EF equal to DE, BC): put E at B
+  with D on BC and F on BA; the angle BDF equals the angle A, so A, C, D, F
+  lie on one circle (the converse of the angles in a segment, by reductio),
+  and the two secants from B give the rectangles BA, BF and BC, BD equal
+  (each the square on the tangent, by I.47 and the gnomon). Only a
+  statement that itself asserts a ratio, a proportion or similarity is out.
 
 An item is out only when no such solution exists:
 
