@@ -63,7 +63,11 @@ operational item of every pooled form is in D. Where an instrument samples
 more than the target (a paper set on several parts of a text when the goal
 is one part), an item is in D exactly when its stored worked solution uses
 only the target's own content, which is checked on the trace (P step 2), not
-read from the item. No publisher's tag, standard, reporting category or
+read from the item. A worked solution here is any valid one: the item is in when
+some solution uses only the target's definitions, postulates, axioms and
+propositions, and that solution is then the one stored ([note 134](134-when-the-sample-has-every-skill.md) C4).
+How much of D must be traced before the skill set is complete is note 134
+C1–C3. No publisher's tag, standard, reporting category or
 blueprint decides whether an item is in D; tags are stored on the item row
 as the source's record (S4) and nothing reads them.
 

@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **134**.
+Next free number: **135**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -63,6 +63,7 @@ Next free number: **134**.
 | [128](128-single-step-pools.md) | Claude's research | Rule built (§2); §4 open | a written anchor's posed pool: content/grade4/procedure/tools/instances.py (harvest) |
 | [129](129-problems-a-skill-poses.md) | Claude's research | Rule built (§2, POOL_PROBLEMS = 30); §3 built (each problem's own memory under the game's model; least-recalled posed; a scored repeat grouped until recall ≤ MAX_GUESS; the plan prices the group) | the posed pool's size: POOL_PROBLEMS (game/tools/constants.py), content/grade4/procedure/tools/pool.py SEEDS |
 | [133](133-pool-covers-the-skill.md) | Claude's research | Resolved, built: a scored problem that skips a case observes nothing about it (note 42); blame credits only executed units and the node's own unit; pools need no case cover for the verdict | which problems a family's stored pool holds (content/grade4/procedure/tools/pool.py) |
+| [134](134-when-the-sample-has-every-skill.md) | Claude's research | In progress | How much of an admitted domain must be traced before the skill set is complete: every admitted item, unless every key the productions can form is already covered; screening by proof sketch, full traces for witnesses; the S3 trace test reads existence of a target-only solution |
 
 ## Interfaces
 
