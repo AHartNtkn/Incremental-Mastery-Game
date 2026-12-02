@@ -17,14 +17,15 @@ memory schedule below. There is no limit on lessons a day.
 
 **Players.** The class this question is about is every player who:
 - passes every lesson and every review;
-- studies b minutes a day, with b ≥ 15 and no upper bound (lessons and
-  reviews share b);
+- finishes the course (passes its last lesson) at any calendar time T
+  after starting, from T₋ ≈ 2 days (every lesson back to back) with no
+  upper bound; how it spreads its lessons over that time is free;
 - returns every δ days, 1 ≤ δ ≤ 7, and does each review at the first
   return at or after the moment it falls due;
 - learns the topics in any order the graph allows;
 - buys coin items in any order.
 
-A player who studies 15 minutes a day finishes the course in about 170
+A player who studies about 15 minutes a day finishes the course in about 170
 days; one who studies 3 hours a day finishes in about 14.
 
 **Memory.** Each topic has a stability S. Its recall a time a after its
@@ -102,8 +103,8 @@ The designer's own, quoted where they are his words:
   may raise any coin price.
 
 The goals of the whole game add one more, written for the main currency
-and applying to coins in spirit: "It should not matter much whether a
-player studies 15 minutes or an hour a day."
+and applying to coins in spirit: how fast a player goes should not matter
+much.
 
 ## 3. My own derivation, as far as it goes
 
@@ -116,14 +117,12 @@ player studies 15 minutes or an hour a day."
 2. **Prices fixed by the course alone cannot meet (a) and (b) together
    for every pace.** Let every item's price be a function of the item and
    the course only. Call C the total price of everything.
-   - **A fast player Φ.** Φ studies b minutes a day and finishes at T_Φ,
-     about 2531/b days. Every topic it has is younger than T_Φ + 7 days.
+   - **A fast player Φ.** Φ finishes at T_Φ. Every topic it has is younger than T_Φ + 7 days.
      So by T_Φ + 7 it has earned at most
      E_Φ = u · k^(ℓ_max − 1) · F_max · N · m₊ · (T_Φ + 7), with m₊ the
      amplifier at that age. For (a), Φ buys everything within 7 days of
      finishing, so C ≤ E_Φ.
-   - **A slow player Σ.** Σ studies 15 minutes a day, finishes at T_Σ ≈ 170
-     days, and has no puzzle at all. It buys every item as soon as it can
+   - **A slow player Σ.** Σ finishes at T_Σ ≈ 170 days, and has no puzzle at all. It buys every item as soon as it can
      afford it. Learning at an even rate, it earns at least
      E_Σ ≈ u · N · m₋ · T_Σ / 2 by T_Σ, with m₋ ≈ 1.33 the least
      amplifier.
@@ -135,8 +134,8 @@ player studies 15 minutes or an hour a day."
    E_Σ < C ≤ E_Φ. That is impossible once
    m₋·T_Σ/2 ≥ k^(ℓ_max − 1)·F_max·m₊·(T_Φ + 7). Take F_max near 1.1, so
    k^(ℓ_max − 1)·F_max ≈ 1.21, and m₊ = 3.91 for ages up to 66.8 days. The
-   condition is then T_Φ + 7 ≤ 24 days, which holds for every b above
-   about 150 minutes a day. These bounds are rough: the slow player's
+   condition is then T_Φ + 7 ≤ 24 days, which holds for every T_Φ below
+   about 17 days. These bounds are rough: the slow player's
    amplifier is taken at its least. If prices
    may depend on the player's own purchases, as (P) asks, C depends on the
    order of purchase. The clash then shifts by at most the ratio between
@@ -163,19 +162,20 @@ player studies 15 minutes or an hour a day."
 ## 4. The question
 
 **Class of players.** As in §1: passes every task, any order the graph
-allows, any purchase order, b ≥ 15 minutes a day, returns 1 ≤ δ ≤ 7
+allows, any purchase order, any finishing time T ≥ T₋, returns 1 ≤ δ ≤ 7
 days.
 
 **Questions.**
 1. Is item 2's obstruction correct? If so, give it exactly, as the least
-   b₊ at which no rule fixed by the course meets (a) and (b) for every
-   player with 15 ≤ b ≤ b₊.
+   least finishing time T₊ such that no rule fixed by the course meets
+   (a) and (b) for every player with finishing times between T₊ and
+   170 days.
 2. Among price rules that may use only the information of §1 and that
    meet (P), (Q) and (D), find one that meets (a), (b), (c) and (O1) for
    every player in the class. Give its prices, any gates, k and F_max,
    and each B̄_p, as functions of the course's quantities. If none exists
-   for unbounded b, give the largest b₊ for which one does, and the rule.
-   If the rules conflict for every b₊ ≥ 15, say which ones, and give the
+   for every T ≥ T₋, give the least T₊ for which one does on T ≥ T₊, and
+   the rule. If the rules conflict for every T₊ ≤ 170 days, say which ones, and give the
    least violation under these two measures:
    - the longest wait past the course's end to buy everything, for a
      player with every puzzle at its best;
@@ -187,8 +187,8 @@ days.
    the size of g against how long a missing puzzle delays completion). A
    knob is any quantity a further rule could fix.
 4. Under the rule of question 2, how much does the time to buy everything,
-   measured from the course's end, differ between b = 15 and b = 180
-   minutes a day?
+   measured from the course's end, differ between players finishing in
+   170 days and in 14 days?
 5. Does (P) with the rule of question 2 admit a rate g bounded below by a
    function of the course (say, prices doubling over the course), or must
    g → 1?
@@ -199,7 +199,8 @@ days.
   from a simulated player is deleted.
 - **A list of knobs.** Each knob goes to the designer with two or three
   candidate rules that would fix it, and the game uses the rule he picks.
-- **A largest b₊.** The game states that bound as the pace for which the
-  coin rules are guaranteed, and the rule holds below it.
+- **A least T₊.** The game states that bound as the pace for which the
+  coin rules are guaranteed: they hold for every player finishing in T₊
+  or more.
 - **A conflict between the rules.** It goes back to the designer as a
   choice between them, with the least violations of question 2.

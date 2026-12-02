@@ -811,37 +811,38 @@ authority)
    target two-topic batch-liquidity ratio A fixes it, q = A − 1 (A − 1 + f
    when the freed share can be spent within the batch), and quantified
    waiting and pace goals bound it (its §7 table). The q → ∞ token limit is
-   invalid. Anthony's picks (12-02 00:49) and what follows from them:
+   invalid. Anthony's picks (12-02 00:49, 00:56) and what follows:
    - **No refund: f = 0.** "The player should feel the cost." So the
-     reserve is X = (q + 1)·P₁ and s ≥ P₁·q/(m·L₋·min(d₋/w, 1)).
-   - **q from the rate at the game's end**, "~a billion inspiration per
-     day": growth of 1.5 or 2 per purchase is far too fast over hundreds
-     or thousands of topics. With the rate per credited minute s·q^n·h,
-     q = G^(1/N), where G is the end rate over the start rate and N the
-     number of topics. G = 10⁸ gives q ≈ 1.067 for N = 283, 1.019 for
-     N = 1000 and 1.006 for N = 3000. Still free: the start rate (the
-     scale of the first numbers), and whether "a day" means a day at
-     15 minutes or at an hour. What this costs: stockpiles barely weaken
-     (ten ready topics cost 13.7 first prices, not 10), not buying
-     forfeits only 1 − 1/q ≈ 6% of the rate, and money waits at forks
-     last under an hour of ripening (123–124 answer I.16, wait ≤
-     w·p·(q − 1)/(q² + 1)), so the fail-rate candidate no longer matters.
-     q depends on N, so it changes when the course grows.
-   - **Study per topic.** The first lesson is free, roughly the first 5
-     lessons each pay for the next, and after that a lesson alone is not
-     enough: reviews make up the rest, and lessons plus reviews "can
-     unlock available [lessons] at any given time" (read as lessons; he
-     wrote "reviews"). If prices and the rate both grow by q, a topic
-     costs the same P₁/(s·h) study minutes forever, so this needs prices
-     to grow faster than the rate: two multipliers, with the cost in
-     minutes c_n rising from at most a lesson to more than one. Then a
-     player who studies much more than their reviews need is held to
-     about one lesson per (c_n − L) minutes of reviews that come due:
-     fast learners are slowed to the pace their reviews arrive. Still
-     free: how c_n grows past lesson 5 (candidates: lessons cover a fixed
-     share, such as half, of every later price; each topic already
-     learned adds a fixed number of review minutes to the next price;
-     one lesson plus one day's due reviews buys one topic).
+     reserve is X = (q + 1)·P₁ and s ≥ P₁·q/(m·L₋·p), p = min(d₋/w, 1).
+   - **One multiplier q for prices and rate.** Lessons keep paying for
+     the next topic; the intent is only that a typical player who is
+     ready to learn is not stuck for money (00:56). The least s above
+     makes even the shortest lesson pay for the next topic, which covers
+     his early ramp (first lesson free, the first few each paying for the
+     next). It is also the highest price that keeps that, so saving up
+     buys the fewest topics.
+   - **The scale: the first lesson earns 1, and the day after everything
+     is mastered harvests about 10⁹.** No play-time budget enters. Read
+     "everything mastered" as every topic at the memory model's top
+     stability S_max = 3650 days; a topic there is reviewed once per
+     S_max, so the daily review load is V = Σ_i r_i / S_max (0.54
+     standard minutes on grade 4). With rewards h = ln(1 + S), m =
+     ln(1 + S₀), M = ln(1 + S_max) and the first lesson L₋ earning
+     s·m·L₋ = 1:
+         q^N = 10⁹ · m·L₋ / (M·V),
+     q ≈ 1.0765 on grade 4 (N = 283). All course quantities.
+   - **Still free: how fast a run of lessons must stay affordable.** The
+     least s makes the next topic affordable the moment a lesson ends,
+     however many lessons in a row, while credit ripens over w = 1 day.
+     That needs p = d₋/w ≈ 0.0023, so a topic costs about 1/435 of a
+     lesson's full credit, and one lesson's credit, once ripe, buys about
+     49 topics at q = 1.0765: saving barely limits buying. Requiring only
+     that ripe credit pays for the next topic (p = 1) makes one lesson's
+     credit buy about one topic, and a player racing through lessons
+     waits for credit to ripen (at most a day) after its starting fund.
+     Candidates: always affordable however fast (p = d₋/w); a starting
+     fund of a few topics, then wait for credit (p = 1, X a few prices);
+     halfway.
 3. **Coin prices, gates, the puzzle budget and k from the course
    alone.** Every coin number the game computes (Rule S's prices and
    gates, the spacing d, F_max and each B̄_p, k, monument prices, Rule B′,
