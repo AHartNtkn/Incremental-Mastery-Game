@@ -31,7 +31,8 @@ import type { Outcome } from "../core/game";
 import { reviewContinues, type ReviewTree } from "../core/review";
 import { LESSON_WRONG_ANSWERS } from "../core/constants.generated";
 import type { Exposure, UnitMem } from "../core/memory";
-import { pickSeed } from "./instances";
+import { pickSeed, scoredSeeds as scoredDraw } from "./instances";
+import { MAX_GUESS } from "../../../interfaces/src/engine/presentation";
 
 type Stage = "walk" | "try" | "fix" | "count" | "missed" | "show";
 const seed = () => 1 + Math.floor(Math.random() * 1_000_000);
@@ -82,6 +83,16 @@ export function Card(props: {
     (shown ? shownNow : pending).current.push([id, s]);
     return s;
   };
+  // a scored posing: the least-recalled problem, with the next-least-recalled ones beside it until the
+  // product of their recalls is at most MAX_GUESS (theory/129 §3); one problem while an unmet one is left
+  const poseScored = (id: string) => {
+    const it = resolveItem(pkg, id)?.item;
+    if (!it?.at || !it.group) return [pose(id)];
+    const drawn = scoredDraw(it.stored, met.current[id] ?? {}, props.now, MAX_GUESS);
+    const ss = drawn.length > 1 ? it.group(drawn).seeds : drawn;
+    for (const s of ss) { met.current[id] = { ...met.current[id], [s]: { s: Number.MAX_VALUE, last: props.now } }; pending.current.push([id, s]); }
+    return ss;
+  };
   const settle = (id: string, s: number, how: Exposure) => {
     const k = pending.current.findIndex(([i, x]) => i === id && x === s);
     if (k >= 0) pending.current.splice(k, 1);
@@ -103,9 +114,13 @@ export function Card(props: {
   // the practice instances posed so far, one seed each; all but the last were answered wrong (theory/127)
   const [trySeeds, setTrySeeds] = useState<number[]>(() => (kind === "build" && lesson ? [pose(node.lessonItems[0])] : []));
   const trySeed = trySeeds[trySeeds.length - 1];
-  const [scoredSeeds, setScoredSeeds] = useState<number[]>(() => [pose(scoredId)]);
+  const [scoredSeeds, setScoredSeeds] = useState<number[][]>(() => [poseScored(scoredId)]);
   const [results, setResults] = useState<RunResult[]>([]);
-  const countSeed = scoredSeeds[scoredSeeds.length - 1];
+  const countSeeds = scoredSeeds[scoredSeeds.length - 1];
+  // several problems are one item posed at seed 0; one is the item at its seed
+  const counted = scored && countSeeds.length > 1 && scored.item.group ? scored.item.group(countSeeds) : undefined;
+  const countItem = counted?.item ?? scored?.item;
+  const countSeed = counted && counted.seeds.length > 1 ? 0 : countSeeds[0];
   const [stage, setStage] = useState<Stage>(() =>
     kind === "build" && lesson && scriptOf(lesson.item, walkSeed).length ? "walk" : kind === "build" && lesson ? "try" : "count");
   const stages: Stage[] = kind === "build" ? ["walk", "try", "count"] : ["count"];
@@ -139,15 +154,15 @@ export function Card(props: {
     setStage("try");
   };
   const scoredDone = (r: RunResult) => {
-    settle(scoredId, countSeed, solved(outcome(r)));
+    for (const s of counted?.seeds ?? countSeeds) settle(scoredId, s, solved(outcome(r)));
     const all = [...results, r];
-    if (scored) setFix({ on: scored, seed: countSeed, c: correction(scored.catalog, scored.item, countSeed, r.log) });
+    if (scored && countItem) setFix({ on: { ...scored, item: countItem }, seed: countSeed, c: correction(scored.catalog, countItem, countSeed, r.log) });
     let pass: boolean;
     if (kind === "build") {
       const v = lessonVerdict(all.map((x) => voteOf(node, outcome(x))));
       if (v === "more") {
         setResults(all);
-        setScoredSeeds((xs) => [...xs, pose(scoredId)]);
+        setScoredSeeds((xs) => [...xs, poseScored(scoredId)]);
         return;
       }
       pass = v === "pass";
@@ -157,7 +172,7 @@ export function Card(props: {
       const sound = outs.map((o) => o.pass && Object.values(o.units).every(Boolean));
       if (props.reviewTree && reviewContinues(props.reviewTree, sound)) {
         setResults(all);
-        setScoredSeeds((xs) => [...xs, pose(scoredId)]);
+        setScoredSeeds((xs) => [...xs, poseScored(scoredId)]);
         return;
       }
       props.onScored(outs);
@@ -207,7 +222,7 @@ export function Card(props: {
           <ItemRunner key={`fix${trySeeds.length}`} catalog={fix.on.catalog} item={fix.on.item} mode="guide" seed={fix.seed} resume={fix.c} widget={widget(fix.on.item.id)} instrument={instrument(fix.on.item.id)} show={show(fix.on.item.id)} dev={props.dev} submitLabel="Next" onDone={nextTry} />
         )}
         {stage === "count" && scored && (
-          <ItemRunner key={`count${scoredSeeds.length}`} catalog={scored.catalog} item={scored.item} mode="test" seed={countSeed} widget={widget(scored.item.id)} instrument={instrument(scored.item.id)} show={show(scored.item.id)} dev={props.dev} onDone={scoredDone} />
+          <ItemRunner key={`count${scoredSeeds.length}`} catalog={scored.catalog} item={countItem!} mode="test" seed={countSeed} widget={widget(scored.item.id)} instrument={instrument(scored.item.id)} show={show(scored.item.id)} dev={props.dev} onDone={scoredDone} />
         )}
         {stage === "missed" && (
           <>

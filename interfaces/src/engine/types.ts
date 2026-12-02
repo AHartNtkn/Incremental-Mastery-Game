@@ -208,6 +208,11 @@ export interface Item<S> {
   at?(seed: number): Item<S>;
   /** How many stored instances `at` poses before it repeats (seeds 1..stored); G4 replays that many. */
   stored?: number;
+  /** The stored problems at these seeds posed side by side as one item (`together`), each with the group
+   *  it is posed in where the item is grouped: a scored repeat the player may recall is posed with the
+   *  next-least-recalled problems until the product of their recalls meets the guess bound (theory/129 §3).
+   *  Where the whole set does not compile, the longest leading part that does: `seeds` says which. */
+  group?(seeds: number[]): { item: Item<S>; seeds: number[] };
   /** The item posed on the stored instance at a recorded parameter θ (G16); undefined where the
    *  family's draw has no instance at θ, so there is nothing to replay. */
   atTheta?(theta: Record<string, string | number>): Item<S> | undefined;

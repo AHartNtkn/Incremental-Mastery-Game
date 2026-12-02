@@ -143,6 +143,16 @@ fewest with ∏ Rᵢ ≤ MAX_GUESS. The sizes this gives, with a pool of 30:
 | lesson failed and retried daily; problems shown | 4 days | 0.59 | 6 |
 | lesson failed and retried daily; problems solved Good | 4 days | 0.89 | 27 |
 
+Built: `instances.ts` `scoredSeeds` draws a scored posing's problems;
+`Item.group` (`compile.ts` `posedFamily`, the generated grade 4 index's
+`grouping`) compiles stored problems side by side with `together`, the
+same construction the build's groups use, and where a set is too large
+to compile (three of 61 families tried, multi-step ones whose guess
+count overflows) poses the longest leading part that compiles, short of
+the bound. `Card.tsx` records each member as met. Nothing new is drawn:
+every member is a stored, gated problem (`group.test.ts` replays 61
+families' groups of three to a pass).
+
 **A group does not compound the error of a player who holds the skill.**
 Note 42's certificate is stated for its shared-availability channel: on
 each scored item one channel mode is drawn (all owner bits sound with

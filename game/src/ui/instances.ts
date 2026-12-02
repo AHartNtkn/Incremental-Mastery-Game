@@ -18,3 +18,21 @@ export function pickSeed(stored: number | undefined, met: Readonly<Record<number
   }
   return best;
 }
+
+/** The seeds of one scored posing (theory/129 §3): the least-recalled problem, and while the product of the
+ *  recalls of those taken exceeds `bound`, the next least-recalled. An unmet problem (recall 0) ends it, so
+ *  while one is left a single problem is posed. A pass needs every one, and recalling one problem does not
+ *  recall another, so a player passes them all from memory with the product of their recalls. */
+export function scoredSeeds(stored: number | undefined, met: Readonly<Record<number, UnitMem>>, t: number, bound: number, random: () => number = Math.random): number[] {
+  const left: Record<number, UnitMem> = { ...met }, out: number[] = [];
+  let product = 1;
+  for (let k = 0; k <= (stored ?? 0); k++) {
+    const s = pickSeed(stored, left, t, random);
+    if (out.includes(s)) break;
+    out.push(s);
+    product *= left[s] ? recall(left[s].s, t - left[s].last) : 0;
+    if (product <= bound) break;
+    left[s] = { s: Number.MAX_VALUE, last: t };
+  }
+  return out;
+}

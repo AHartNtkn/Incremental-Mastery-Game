@@ -116,11 +116,27 @@ const posed = (r: Rec, x: Inst) => () => {
   }
   return POSED[id];
 };
+// stored problems posed side by side at play time (theory/129 §3: a scored repeat the player may recall is
+// posed with the next-least-recalled ones): each seed's problem, or the group it is posed in where the item
+// is grouped, joined without repeats, compiled once per set of seeds
+const GROUPS: Record<string, Item<CState>> = {};
+const grouping = (r: Rec, seeds: Inst[]) => (ss: number[]) => {
+  const key = `${r.problem.family}:${ss.join(",")}`;
+  if (!GROUPS[key]) {
+    const members: Rec["problem"][] = [];
+    for (const s of ss) {
+      const x = s === 0 || !seeds.length ? undefined : seeds[(s - 1) % seeds.length];
+      for (const p of x ? groupOf(r, x) ?? [x.problem] : r.together ?? [r.problem]) if (!members.some((m) => m.id === p.id)) members.push(p);
+    }
+    GROUPS[key] = build(r, members[0], undefined, undefined, seeds[0], members).item;
+  }
+  return GROUPS[key];
+};
 for (const [id, r] of Object.entries(data.items as unknown as Record<string, Rec>)) {
   const c = build(r, r.problem, r.places, r.written, undefined, r.together);
   const inst = INSTANCES[r.problem.family];
   const recognize = new Set(Object.entries(r.roles).filter(([, v]) => v === "recognize").map(([k]) => k));
-  ITEMS[id] = inst ? posedFamily(c.item, inst.seeds.map((x) => posed(r, x)), inst.thetas.map((t) => ({ theta: t.theta, ...(t.instance ? { item: posed(r, t.instance) } : {}) })), recognize) : c.item;
+  ITEMS[id] = inst ? posedFamily(c.item, inst.seeds.map((x) => posed(r, x)), inst.thetas.map((t) => ({ theta: t.theta, ...(t.instance ? { item: posed(r, t.instance) } : {}) })), recognize, grouping(r, inst.seeds)) : c.item;
   CATALOGS[id] = c.catalog;
 }
 /** The one catalog the game runs every item against (game/src/content/load.ts reads CATALOG). */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickSeed } from "./instances";
+import { pickSeed, scoredSeeds } from "./instances";
 import { expose, recall, W, type UnitMem } from "../core/memory";
 
 describe("pickSeed (note 129 §3)", () => {
@@ -28,5 +28,19 @@ describe("expose", () => {
     expect(expose(m, "again", 30).s).toBeLessThanOrEqual(m.s);
     expect(expose(m, "good", 30).s).toBeGreaterThan(m.s);
     expect(recall(m.s, 30)).toBeLessThan(1);
+  });
+});
+
+describe("scoredSeeds (note 129 §3)", () => {
+  it("poses one unmet problem alone", () => {
+    expect(scoredSeeds(3, { 0: expose(undefined, "good", 0) }, 1, 0.05).length).toBe(1);
+  });
+  it("adds the next-least-recalled problems until the product of recalls is at most the bound", () => {
+    const met: Record<number, UnitMem> = {};
+    for (let k = 0; k < 10; k++) met[k] = expose(undefined, "again", 0);
+    const ss = scoredSeeds(9, met, 27, 0.05);
+    const r = recall(W[0], 27);
+    expect(ss.length).toBe(Math.ceil(Math.log(0.05) / Math.log(r)));
+    expect(new Set(ss).size).toBe(ss.length);
   });
 });
