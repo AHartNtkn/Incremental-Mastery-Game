@@ -301,12 +301,13 @@ function credit(g: GameState, minutes: number): { g: GameState; earned: number }
   return { g: { ...g, purse: { ...g.purse, fields: [...g.purse.fields, { total: earned, left: earned, start: t }] }, minutes: { ...g.minutes, [key]: (g.minutes[key] ?? 0) + minutes } }, earned };
 }
 
-/** Pay for a construction and start its first lesson. Retakes of a laid-out site are free. */
+/** Pay for a construction and start its first lesson. The site is laid out at payment, so a paid skill stays
+ *  paid: closing its lesson unfinished loses nothing, and every later attempt is free. */
 export function buy(g: GameState, n: Node): GameState {
   if (g.sites[n.id] === "laid") return g;
   const price = priceNow(g);
   if (g.purse.store + 1e-6 < price) throw new Error("cannot afford");
-  return { ...g, purse: { ...g.purse, store: g.purse.store - price } };
+  return { ...g, purse: { ...g.purse, store: g.purse.store - price }, sites: { ...g.sites, [n.id]: "laid" } };
 }
 
 /**

@@ -211,6 +211,16 @@ describe("prerequisite remediation after a failed lesson (note 42 Q3)", () => {
 });
 
 describe("skill economy (decision 2026-12-02)", () => {
+  it("keeps a paid skill paid when its lesson is closed unfinished", () => {
+    const g0 = newGame("stub", nodes);
+    const n = nodes.find((x) => x.prereqs.length === 0)!;
+    const g1 = buy(g0, n);
+    expect(g1.sites[n.id]).toBe("laid");
+    expect(g1.purse.store).toBeLessThan(g0.purse.store);
+    // the lesson was closed: buying again charges nothing
+    expect(canAfford(g1, n)).toBe(true);
+    expect(buy(g1, n).purse.store).toBe(g1.purse.store);
+  });
   it("meets its three rules on the stub course", () => {
     const e = skillEconomy(nodes);
     const m = Math.log1p(S0), M = Math.log1p(S_MAX), L = Math.min(...nodes.map((n) => n.lessonMin));

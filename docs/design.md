@@ -804,10 +804,11 @@ authority)
      a lesson of minutes credits almost nothing within a one-day window).
      The game as built does not allow that history: paying opens the lesson,
      and the purchase count rises only when the lesson ends. But closing the
-     lesson after paying keeps the payment and leaves the site unmarked, so
-     the player pays again. Open: the purchase policy (one paid, unfinished
-     lesson at a time, under which the chain theorem applies, or batches,
-     under which I.11 bounds q) and the fix for an abandoned paid lesson.
+     lesson after paying kept the payment and left the site unmarked, so
+     the player paid again; fixed 12-02: paying lays the site out, so a
+     paid skill stays paid and its later attempts are free. Open: the
+     purchase policy (one paid, unfinished lesson at a time, under which
+     the chain theorem applies, or batches, under which I.11 bounds q).
    - q depends on the number of skills, so growing the course changes the
      prices of a town in progress.
 3. **Coin prices, gates, the puzzle budget and k from the course
