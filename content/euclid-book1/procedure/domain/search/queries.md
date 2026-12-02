@@ -20,18 +20,25 @@ OCR (`no_ocr.txt`) and 3,437 were searched. (The first count, 57, was made
 by hand before the rule was stored.) Every document with text was run
 through `flag.py`; its raw output is `flags_raw.tsv`.
 
-Result of the first rule and of revision 2: 121 flagged lines in 22 documents (`hits.csv`). Every one was read.
-All are reprints of the nine forms in `../forms.json` or the College of
-Preceptors Third Class paper (left out under note 50 H2). Two label
-variants were checked against the questions: later reprints of the Ontario
-1875 paper head it "1876", and OCR reads the 1873 (a) heading as "1878" in
-two scans; the question texts are identical.
 
-Also read by hand while designing the flag rule, before the sets were run:
-the Woolwich admission papers 1885–1894 (`cu31924031287737`) and the
-Sandhurst papers 1881–1889 (`sandhurstmathema00sanduoft`), both papers on
-several books with no finer tag.
+The flag rule is revision 4 of `flag.py` (its docstring gives the rule and
+its history): a short line naming Euclid, geometry, or a list of books
+that includes Book I after an examination header; a "take only Book I"
+rubric; and, in a collection of papers, a paper heading followed by a
+first question. On the 3,437 documents with text it flags 3,760 lines in
+352 documents (`flags_raw.tsv`).
 
-Revision 3 of `flag.py` (after domain review 2) flags 249 lines in 59
-documents, a superset of the 121. Every line is decided in `hits.csv`; no
-new form was found.
+Every flagged document is decided as a whole:
+- 34 were read paper by paper and screened directly (the earlier
+  revisions' lines are decided one by one in `hits.csv`; the Woolwich
+  1885–1894 and Sandhurst 1881–1889 volumes were read by hand while the
+  rule was designed);
+- the other 318 are decided in `documents.tsv`: `forms` (it prints papers
+  set by an examining body, with geometry; each paper listed with its
+  lines and any earlier form it reprints), `copy` (another copy or edition
+  of a decided document), `practice` (textbook exercises or an author's own
+  papers, note 39 S1), `no_geometry`, or `irrelevant` (not examination
+  material).
+
+Every paper of a `forms` document is screened in `../screen/` unless it
+reprints a form already taken (note 50 H3).

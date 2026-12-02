@@ -201,30 +201,24 @@ Rerunnable from `procedure/domain/search/`:
    (c) geometry, geometrical, deductions, riders, mathematical papers or
    examination questions (English). Exact queries and counts are in
    `search/queries.md`.
-2. Each document's OCR text was run through `search/flag.py`, which flags a
-   Book-I-only syllabus line after an examination header, or a "take only
-   Book I" rubric.
-3. Each flagged hit was inspected and recorded in `search/hits.csv` as a
-   form or as rejected, with the reason.
+2. Each document's OCR text was run through `search/flag.py` (revision 4):
+   a short line naming Euclid, geometry, or a list of books that includes
+   Book I after an examination header, a "take only Book I" rubric, or a
+   paper heading in a collection of papers. Under H1 as rewritten no
+   heading decides scope, so the rule looks for any paper that may hold a
+   Book I item.
+3. Every flagged document is decided as a whole (`search/documents.tsv`,
+   and `search/hits.csv` for the lines of the earlier revisions), and every
+   paper of a document that prints examination papers with geometry is
+   screened (`procedure/domain/screen/`), except a reprint of a form
+   already taken.
 
 3,490 documents were listed; 53 have no usable OCR text
 (`search/no_ocr.txt`; an empty file or an archive error page counts as
 none) and 3,437 were searched. `search/fetch.py` reruns the listing and the
-fetch.
-
-The flag rule has had three versions. The first flagged 121 lines in 22
-documents. Revision 3 (after domain review 2) is written over the parts of
-a heading rather than a list of known headings: a short line that refers
-to Book I ("Book I", "Bk. I", "Book 1", "Euclid I", "First Book") and to no
-other book, after an examination header, or a line that says "only" of
-Book I. Its recall check (`python3 -I search/flag.py --test`) has 29 known
-headings and rubrics, 6 of them held out (written by the reviewer, not
-used to write the rule), all classed right. On the 3,437 documents it flags
-249 lines in 59 documents (`search/flags_raw.tsv`), including all 121
-earlier lines. Every line is decided in `search/hits.csv`: all are reprints
-of the nine kept forms, the College of Preceptors Third Class paper (H2),
-the Ontario July 1876 paper (its rubric names Book II), Deakin's practice
-papers (S1), or lines that are not paper headings at all. No new form.
+fetch. The rule flags 3,760 lines in 352 documents
+(`search/flags_raw.tsv`); `search/queries.md` gives the queries, the counts
+and how the documents were decided.
 
 ## Classes and weights (note 50 H4, §7.9 item 7)
 
