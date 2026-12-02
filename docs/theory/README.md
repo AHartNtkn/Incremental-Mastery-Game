@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **136**.
+Next free number: **137**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -87,6 +87,7 @@ Next free number: **136**.
 | [127](127-practice-tries-are-fresh-problems.md) | Claude's research | Resolved, built | the lesson's practice tries: interfaces/src/engine/session.ts (one submission per lesson item), game/src/ui/Card.tsx, procedure/durations.py practice model; Q-TRIES |
 | [131](131-copying-the-worked-example.md) | Claude's research | Rule built; finite sets built as groups no copy passes, constant steps settled by note 135; chart families that write given rows grouped, each member on its own chart | the size of a group posed together (interfaces/scripts/compile_items.ts), G4's copy test (interfaces/src/engine/gates.ts), distinct pool draws (content/grade4/procedure/tools/pool.py) |
 | [135](135-constant-answer-steps.md) | Claude's research | Resolution, built (Anthony chose it 12-02 19:52) | G4's copy and recognition tests for steps whose answer never varies (interfaces/src/engine/gates.ts); the constant steps (interfaces/scripts/compile_items.ts) |
+| [136](136-skill-free-pass-of-a-group.md) | Claude's research | In progress | the skill-free pass rate of a scored posing (G4, G14, group size in compile_items.ts, scoredSeeds in game/src/core/problems.ts) |
 
 ## Scheduler and memory (governs `game/src/core/`)
 
