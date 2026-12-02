@@ -246,6 +246,11 @@ available, they should dominate the other options" (11-26 18:58).
   for a skill can have prerequisites the skill doesn't itself have, and
   these enter the pool of possible problems when its prerequisites are met"
   (11-24 19:55).
+- **No repeated problem.** "I don't think a retry should repeat the same
+  problem" (12-02 03:00). Each problem posed, on any day, is one the player
+  has not been shown while the skill's pool has one left; then the one shown
+  longest ago (decision 2026-12-02 "No problem is posed twice while an
+  unseen one is left").
 
 ### A6. Mastery, grading and scheduling
 
@@ -299,6 +304,12 @@ free; no step a skill covers is ever done for the player; components nest;
 the intended solution is a guide the player walks with their own hands, at
 their own pace; problems are hands-on, not textbook word problems; and the
 common-sense test, "Would you be proud of this?" (11-26 20:17).
+
+- **Practice may look back at the worked example.** "For the look back, I
+  guess it can be fine. The question is how it would be accessed. I guess
+  there could be a button in the problem-solving interface" (12-02 03:01).
+  A "See the example" button in a practice problem; none in a scored item,
+  which note 42 Q2 scores unaided.
 
 - **Every input is a drag; no text input.** "I'm going to be against text
   input ... in the long run ... what we really want are, like, formula

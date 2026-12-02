@@ -57,6 +57,10 @@ export type GameState = {
    *  so the plan is a function of the town's own history (decision 2026-12-01 "The planner's seed counts the
    *  town's days"). */
   founded: number;
+  /** Per item, the stored instances of its family the player has been shown, oldest first, each once
+   *  (game/src/ui/instances.ts): a retry never repeats a problem while an unseen one is left (Anthony,
+   *  2026-12-02 03:00). */
+  seen: Record<string, number[]>;
 };
 
 export const nowMs = (g: GameState) => Date.now() + g.offsetMs;
@@ -102,7 +106,7 @@ export function dayKey(ms: number): string {
 export function newGame(content: string, nodes: Node[]): GameState {
   const g: GameState = {
     content, offsetMs: 0, mem: {}, sites: {}, purse: { store: 0, ripe: 0, fields: [] }, tick: 0,
-    doneReviews: [], lessonsDone: 0, minutes: {}, events: [], coins: newCoins(0), founded: 0,
+    doneReviews: [], lessonsDone: 0, minutes: {}, events: [], coins: newCoins(0), founded: 0, seen: {},
   };
   g.tick = nowDays(g);
   g.coins = newCoins(nowLattice(g));
@@ -113,6 +117,13 @@ export function newGame(content: string, nodes: Node[]): GameState {
 }
 
 export const meanLessonMin = (nodes: Node[]) => nodes.reduce((a, n) => a + n.lessonMin, 0) / Math.max(nodes.length, 1);
+
+/** `seen` with `seed` moved to the newest end. */
+export const withSeen = (seen: readonly number[], seed: number): number[] => [...seen.filter((s) => s !== seed), seed];
+
+/** Record that `item` was posed at `seed` (GameState.seen). */
+export const recordSeen = (g: GameState, item: string, seed: number): GameState =>
+  ({ ...g, seen: { ...g.seen, [item]: withSeen(g.seen[item] ?? [], seed) } });
 
 export const isBuilt = (g: GameState, n: Node) => g.sites[n.id] === "built";
 

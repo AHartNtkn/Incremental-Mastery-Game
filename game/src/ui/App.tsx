@@ -4,7 +4,7 @@ import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
 import { collect, ripeningPerDay, setSkillEconomy, skillEconomy } from "../core/economy";
 import {
-  DAY_MS, advance, buildReward, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
+  DAY_MS, advance, buildReward, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordSeen, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
   pendingReviews, studyMore, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, type Bubble, type PlotView } from "./Town";
@@ -269,6 +269,8 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           kind={open.kind}
           dev={dev}
           reviewTree={g.day?.reviewTrees[card.id]}
+          seen={g.seen}
+          onPosed={(item, seed) => setG((x) => recordSeen(x, item, seed))}
           missedText={missedText}
           onScored={(out) => {
             if (open.kind === "build" && !Array.isArray(out)) {

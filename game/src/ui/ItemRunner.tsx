@@ -1,6 +1,7 @@
-// Runs one item in one mode on the engine's Session. The mode changes only
-// what happens after a commit (lesson: a wrong commit is refused with the
-// reason; test: kept, one submission; guide: only the directed move).
+// Runs one item in one mode on the engine's Session. Every move is kept and
+// undo is free; the modes differ in what ends the item (lesson and test: one
+// submission; guide: only the directed move; play: Done until solved). A
+// practice item may offer a look back at the worked example (onLookBack).
 // The guide shows each step's goal with its direction. When a positive guide
 // delay holds the direction back, a bar counts down to it, so its arrival is
 // never a surprise.
@@ -29,6 +30,9 @@ export function ItemRunner(props: {
   guideDelayMs?: number;
   /** A guided correction: the player's sound commits restored and the script from there (note 25 C5). */
   resume?: { restore: Move[]; script: ScriptStep[] };
+  /** Practice only: show the worked example again (Anthony, 2026-12-02 03:01). Never passed to a scored item,
+   *  which note 42 Q2 requires unaided. */
+  onLookBack?: () => void;
   onDone: (r: RunResult) => void;
 }) {
   const { catalog, item, mode, seed } = props;
@@ -60,8 +64,8 @@ export function ItemRunner(props: {
     const ended = !!session.submitted;
     const v = session.submit();
     refresh();
-    if ((mode === "lesson" || mode === "play") && !v.ok && !ended) {
-      setMsg({ text: mode === "play" ? v.error ?? "Not solved yet." : "Not quite yet. Have another look.", tone: "bad" });
+    if (mode === "play" && !v.ok && !ended) {
+      setMsg({ text: v.error ?? "Not solved yet.", tone: "bad" });
       return;
     }
     props.onDone({ verdict: v, log: session.log, state: session.state, moves: session.moves });
@@ -103,6 +107,7 @@ export function ItemRunner(props: {
       <div className="actions">
         {session.canUndo() && <button className="ghost" aria-label="Undo" title="Undo" onClick={() => { session.undo(); setMsg(null); refresh(); }}>↶</button>}
         {session.closed && <span className="budget">{session.closed}</span>}
+        {props.onLookBack && !session.submitted && <button className="ghost" onClick={props.onLookBack}>See the example</button>}
         {props.dev && !session.guide && <button className="ghost dev" onClick={devSolve}>solve</button>}
         <button className="primary" onClick={submit} disabled={!session.doneOffered() && !session.submitted}>{props.submitLabel ?? "Done"}</button>
       </div>

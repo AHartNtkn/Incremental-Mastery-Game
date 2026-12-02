@@ -2420,3 +2420,17 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Why: decision 2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's question window" copies Math Academy's window, which counts fresh questions, each followed by its solution; the game counted resubmissions of one open instance and could show no correction until the lesson had failed (interfaces §4 asks for one after a wrong problem). Note 42 Q2 allows any teaching before scoring, so its certificate is unchanged. The three is unchanged.
 - Code: `game/src/ui/Card.tsx` (`tryDone`, the `fix` stage); `interfaces/src/engine/session.ts` (a lesson item has one submission); `procedure/durations.py` (one practice instance has one Done).
 - Supersedes: three wrong submissions of one practice instance (decision 2026-12-01 "Items are playgrounds", rule 6, as to what a try is on).
+
+## 2026-12-02: No problem is posed twice while an unseen one is left
+
+- Who: Anthony, 03:00 ("I don't think a retry should repeat the same problem").
+- What: every problem the game poses from an item's family (the worked example, each practice instance, each scored item, each review, on any day, a failed lesson's retry included) is drawn at random from the family's problems (its bank problem and stored instances) that the player has not been shown. Once every one has been shown, the one shown longest ago comes back. "Show me how" walks the problem just missed, on purpose. The town keeps, per item, the problems shown, oldest first (`GameState.seen`); items with no stored instances keep a random seed.
+- Why: a lesson's item, its gate item and its review item are one item on every grade 4 node, and seeds were drawn at random modulo the family's 1 to 11 problems, so a worked example, a practice problem, a scored item and a later retry could repeat one another.
+- Limit: 34 of grade 4's 284 families hold 3 or fewer problems (11 hold only the bank problem), fewer than one worst-case lesson poses (a worked example, three practice problems, three scored items), so in those families a repeat is still forced. Growing those pools is content work (the instances stage).
+- Code: `game/src/ui/instances.ts` `pickSeed`; `game/src/core/game.ts` `recordSeen`, `withSeen`; `game/src/ui/Card.tsx` `pose`.
+
+## 2026-12-02: Practice may look back at the worked example
+
+- Who: Anthony, 03:01 ("For the look back, I guess it can be fine. The question is how it would be accessed. I guess there could be a button in the problem-solving interface."); the choice was put to him by note 127 §6.
+- What: a practice problem shows a "See the example" button among its controls. It opens the worked example's guide (the same problem as the lesson's walk-through) in place of the practice problem, which stays as the player left it; "Back to my problem" or finishing the walk returns to it. Scored items have no such button: note 42 Q2 scores them unaided.
+- Code: `game/src/ui/ItemRunner.tsx` `onLookBack`; `game/src/ui/Card.tsx` (`peek`).

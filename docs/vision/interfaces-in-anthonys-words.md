@@ -194,6 +194,13 @@ With §1, a "try" is an attempt at a problem judged by its end state, not
 a single move: moves are never refused, so there is nothing per move to
 count.
 
+> I don't think a retry should repeat the same problem. (2026-12-02 03:00)
+
+> For the look back, I guess it can be fine. The question is how it would
+> be accessed. I guess there could be a button in the problem-solving
+> interface. (2026-12-02 03:01, on looking back at the worked example
+> while practising)
+
 > if you fail a particular lesson, that should act as negative assignment
 > for sub-skills as well. (2026-12-01 19:02)
 
