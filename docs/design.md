@@ -50,24 +50,21 @@ changes by a new statement of his goals; the design changes by a resolved
 result.
 
 
-**Words used in this file.** One word for each thing; where Anthony's
-quotes use another word for it, the meaning is given here.
-- **Topic**: one node of the content DAG, the thing the player buys with
-  inspiration. On the map it is one **building**. Grade 4 has 283 topics.
-  Anthony's quotes also call it a "skill" ("afford to purchase at least
-  one new skill", 11-23 21:00) or a "lesson" ("the price on all the other
-  lessons would jump", 12-01 20:47); in this file those mean a topic.
-- **Lesson**: the first study of a topic, which is its construction. Each
-  topic has exactly one lesson, so the number of lessons is the number of
-  topics. Paying for a topic starts its lesson; a failed lesson is retaken
-  without paying again.
-- **Review** (research, on screen): any later study of a topic.
-- **Skill** (a *unit* in procedure P and the code): one step-production
-  from the worked solutions, the thing the memory model tracks. Grade 4
-  has 186. A topic's lesson introduces at most one new skill: 186 topics
-  each introduce one, and the other 97 introduce none, practising
-  together skills already learned (DAG nodes with no `newUnit`).
-  So a topic is not a skill: buying is per topic, memory is per skill.
+**Words used in this file.** One word for each thing.
+- **Skill**: one node of the DAG of skills Anthony described ("a directed
+  acyclic graph of all of the different skills", 11-23). It is what the
+  player buys with inspiration, it is one **building** on the map, and it
+  has its own memory (its own forgetting curve). Grade 4 has 283 skills:
+  186 single-step skills and 97 composite skills, whose work calls other
+  skills and whose own memory is for doing them together (P §7.13 rule 1:
+  one node per gate problem class, "a skill with its own whole problem").
+  Where his quotes say "skill" or "lesson" for the thing bought, it is a
+  skill.
+- **Component**: a skill that another skill's work calls (its call tree).
+- **Lesson**: the first study of a skill, which is its construction. One
+  per skill; paying for a skill starts its lesson, and a failed lesson is
+  retaken without paying again.
+- **Review** (research, on screen): any later study of a skill.
 
 ---
 
@@ -104,7 +101,7 @@ There are exactly two, and they are different mechanics on purpose.
 | Name | "something like inspiration or ambition. And then once you collect enough of that, then you can expand the town" (11-26 19:52). Not a physical good: "trying to physicalize the unit into something like timber is probably misguided" (same). | "think of coins as being the secondary currency, since you're just purchasing things outright with it. It's just growing steadily over time" (11-26 19:45). |
 | Where it comes from | Built up by the town and harvested (A3). Not earned by doing lessons: "inspiration currency doesn't come from lessons either. It's built up and harvested. Like, that was already agreed on" (12-01 20:24). | Real-time production from coin upgrades, multiplied by puzzle bonuses (A8, A9). "The secondary currency has nothing to do with lessons" (12-01 20:24). |
 | How it arrives | Grow and harvest (A3). | Continuously, no harvest: "it would make sense not to use bubbles and harvesting for the secondary currency ... You can just have a real-time game, and that gives a cleaner separation in the player's mind between how they interact with the two currencies" (11-26 19:26). |
-| What it buys | New topics, that is, new buildings and the town's expansion (A4). "new buildings and essential infrastructure are tied to learning" (11-26 19:29). | Upgrades of buildings (mostly aesthetic flourishes) and monuments (A8, A9). |
+| What it buys | New skills, that is, new buildings and the town's expansion (A4). "new buildings and essential infrastructure are tied to learning" (11-26 19:29). | Upgrades of buildings (mostly aesthetic flourishes) and monuments (A8, A9). |
 
 The secondary currency must not become the same mechanic as the first:
 "It fundamentally just makes the first and the secondary currency like more
@@ -134,7 +131,7 @@ available, they should dominate the other options" (11-26 18:58).
   accumulates can still be visible during gameplay." What bounds it is that
   study funds it: waiting longer never grows it. This is his answer to the
   15-minute and hour-a-day question (11-24 16:51): paid by study time, the
-  gap per topic falls from 6–8× (calendar time) to about 1.2–1.5×. It is
+  gap per skill falls from 6–8× (calendar time) to about 1.2–1.5×. It is
   built up and harvested, not a payment for finishing a lesson ("inspiration
   currency doesn't come from lessons either. It's built up and harvested",
   12-01 20:24).
@@ -151,7 +148,7 @@ available, they should dominate the other options" (11-26 18:58).
   amount of time until the next review. So that the longer the time, the
   more you harvest. I think that that link is really necessary for the
   system to be coherent as a whole" (11-24 17:39). The rate is
-  **g(I) = log(1 + I)**, I the time until the topic's next review in days
+  **g(I) = log(1 + I)**, I the time until the skill's next review in days
   (Anthony's pick on a decision card, 11-24 18:37).
 - **Reviews are its upgrades.** "reviews should be treated as kind of
   upgrades that increase the rate at which you gain things from a harvest.
@@ -172,10 +169,10 @@ available, they should dominate the other options" (11-26 18:58).
   accept that as a design decision" (19:40). A building whose first lesson
   has not passed is not built, so it grows nothing.
 
-### A4. Buying topics: buildings and lessons
+### A4. Buying skills: buildings and lessons
 
-- **Topics are bought.** "it is actually important that players have to
-  purchase the topics" (11-23 21:00). A topic becomes buyable once its
+- **Skills are bought.** "it is actually important that players have to
+  purchase the topics" (11-23 21:00). A skill becomes buyable once its
   prerequisites are mastered (11-23 20:48).
 - **The first lesson is the construction.** "your idea of the initial
   lesson being the construction process, I think that's actually a really
@@ -196,7 +193,7 @@ available, they should dominate the other options" (11-26 18:58).
   real true progress, to not be bound by the number that progress is
   helping you build up faster?" (11-23 21:00).
 - **Prices are exponential in what has been bought.** Each purchase raises
-  the price of the next, so a pile saved by waiting buys one ready topic,
+  the price of the next, so a pile saved by waiting buys one ready skill,
   not all of them, and not building costs growth that compounds (12-01
   20:47, above). He assumed it from the start: on 11-24 16:43 he spoke of
   "the issue of the doubling of cost with every layer" as part of the
@@ -211,11 +208,11 @@ available, they should dominate the other options" (11-26 18:58).
 - **No cap on lessons.** "The student should be allowed to do as many
   lessons as they want per day" (12-01 18:41). So nothing but the
   prerequisites, what the player can pay for (above), and a failed lesson's
-  wait (A6) limits which topics they buy and learn.
-- **At most one new skill per lesson.** "lessons can bundle several skills
-  into one sitting" "defeats the point of mastery learning" (11-25 01:04).
-  A topic that introduces no new skill practises together skills already
-  learned (the glossary above).
+  wait (A6) limits which skills they buy and learn.
+- **One skill per lesson.** "lessons can bundle several skills into one
+  sitting" "defeats the point of mastery learning" (11-25 01:04). A
+  composite skill's lesson teaches that one skill, doing its components
+  together; the components are learned in their own lessons first.
 - **Finishing a construction frees resources, shown as a reward.** "the
   player should perceive it as a reward rather than a refund. Or framing it
   as 'freeing up resources being used for construction' would make
@@ -231,7 +228,7 @@ available, they should dominate the other options" (11-26 18:58).
   task to do. And we know, as the designers, that task is a review. The
   player doesn't necessarily need to be consciously aware of this" (11-23
   20:48). It belongs to "the same building" as the lesson it reviews, framed
-  as researchers working the topic: "it takes a little while for the
+  as researchers working the skill: "it takes a little while for the
   research bar to fill up. And this is just the time till the next review
   bar" (same).
 - **Positive framing, no decay metaphor.** "the concept of repair ...
@@ -547,13 +544,13 @@ checked against them. Each is his.
 
 **Mechanics checked against M1–M11 (12-01).**
 
-- *Flat topic price* (`priceAt`): breaks M7 and M8. A saved pile buys every
-  ready topic, and waiting loses nothing. To be replaced (Part C, item 2).
+- *Flat skill price* (`priceAt`): breaks M7 and M8. A saved pile buys every
+  ready skill, and waiting loses nothing. To be replaced (Part C, item 2).
 - *Prices posted at the start of each session* (brainstorm 03 B5, accepted
   inside the 11-24 harvest proposal): against M8 as he put it on 12-01 ("the
   price on all the other lessons would jump after the first purchase").
   Posting fixes every price for the session, so a pile buys every ready
-  topic at its posted price. His later words win: prices rise on each
+  skill at its posted price. His later words win: prices rise on each
   purchase (Part C, item 11).
 - *Study-funded harvest*: meets M2 and M5 and bounds what waiting earns. It
   makes waiting earn nothing beyond the last study, so idling's cost is
@@ -586,7 +583,7 @@ this table is the summary by area and must agree with it.
 
 | Area | Result | What it settles |
 |---|---|---|
-| Fair progress across playtimes | [Brainstorm 03](brainstorm/03-fair-progress-across-playtimes.md) measurement; notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md), [14](theory/14-economy-status.md) | Paying by study time cuts the per-topic gap from 6–8× to 1.2–1.5×; g(I) = log(1 + I) has the least fairness cost of the increasing rates; failed lessons earn nothing (narrows the ability spread). |
+| Fair progress across playtimes | [Brainstorm 03](brainstorm/03-fair-progress-across-playtimes.md) measurement; notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md), [14](theory/14-economy-status.md) | Paying by study time cuts the per-skill gap from 6–8× to 1.2–1.5×; g(I) = log(1 + I) has the least fairness cost of the increasing rates; failed lessons earn nothing (narrows the ability spread). |
 | Scheduler | Notes [01](theory/01-formulation.md), [02–08](theory/archive/), [09](theory/09-status-after-three-rounds.md), [10](theory/10-simulation-results.md) | A rollout planner over capped component FSRS, not Math Academy's rules. |
 | Objective and lesson value | Notes [41](theory/archive/41-learned-unit-value-answer.md), [46](theory/46-the-learning-objective.md), [48](theory/archive/48-bias-terminal-value-answer.md), [49](theory/archive/49-planner-certificates-and-quitting-answer.md), [75](theory/75-planner-objective-below-hold.md) | Gain first, then bias; terminal values; planner certificates. |
 | Pass rules and durations | Notes [42](theory/archive/42-pass-rules-answer.md), [44](theory/archive/44-standard-durations-answer.md) | Lesson pass rule, review sizing, a failed lesson stops and is rescheduled; standard durations. |
@@ -594,7 +591,7 @@ this table is the summary by area and must agree with it.
 | Skills and the DAG | Procedure P ([`procedure/P.md`](../procedure/P.md)) from notes 15–37, 39, 43, 50–65 | Skills from worked solutions; containment edges; one new unit per lesson. |
 | Tasks and interfaces | Note [38](theory/archive/38-hands-on-task-answer.md) (P §7.18), notes 56, 69, 78–81, 91, 98, 101, 104 | Hands-on drag tasks, the guess-rate gate, template selection. |
 | Coins | Notes [76](theory/76-side-currency-gated-by-learning.md), [82](theory/82-side-currency-incentives.md), [85](theory/85-coin-parameters-from-the-balance-objective.md), [88](theory/88-puzzle-budget-and-monument-sizes.md), [90](theory/90-reference-path-member.md) | Coins gated by knowledge held; the memory amplifier; the puzzle bonus summed into one multiplier. The budget, k, level spacing, gates, monument prices and puzzle bonuses of notes 85, 88 and 90 are computed on one stand-in player that is in no goal, so they are in Part B, not here. |
-| Topic prices | Notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md); [118 answer](theory/archive/118-exponential-prices-on-the-study-clock-answer.md) | Prices P_i = P₁·q^(i−1) in what has been bought, income per credited minute s·q^n·h with the reward factor h ∈ [m, M], s = P₁/(m·ℓ_min), q ≥ (M/m)(2ℓ_max + r_max)/ℓ_min, and credited study per purchase epoch bounded (one funding lesson's worth of reviews, one may cross, then the funding lesson). Proven: the all-pass player affords the newly eligible topic and never holds the next price after buying (single-slot), when credit is spendable as it is credited. |
+| Skill prices | Notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md); [118 answer](theory/archive/118-exponential-prices-on-the-study-clock-answer.md) | Prices P_i = P₁·q^(i−1) in what has been bought, income per credited minute s·q^n·h with the reward factor h ∈ [m, M], s = P₁/(m·ℓ_min), q ≥ (M/m)(2ℓ_max + r_max)/ℓ_min, and credited study per purchase epoch bounded (one funding lesson's worth of reviews, one may cross, then the funding lesson). Proven: the all-pass player affords the newly eligible skill and never holds the next price after buying (single-slot), when credit is spendable as it is credited. |
 | Puzzles | Notes [95](theory/95-puzzle-set-objective.md), [116](theory/116-puzzle-procedure-stress-test.md) | The puzzle count; how puzzles are generated and chosen (except the tie-break by opening day on the stand-in player, Part B). |
 
 ---
@@ -648,7 +645,7 @@ goal or a derivation, and is to be redone from A8 for every player:
   decides most days.
 
 **Mechanisms with no goal and no derivation**
-- A topic's price as one lesson's minutes × the current rate (`priceAt`),
+- A skill's price as one lesson's minutes × the current rate (`priceAt`),
   flat in what has been bought: against A4 (Part C, item 2). Its trail: the
   11-24 economy discussion had cost doubling with every layer (Anthony
   16:43); brainstorm 03 B5 (Claude) posted prices at each session's start,
@@ -701,7 +698,7 @@ authority)
 **Constants with no derivation (gaps)**
 - The starting store (1.92 prices) and the freed share (0.08): derived from
   the two-slot store, which no longer exists. To be rederived with the
-  topic price curve (Part D, item 2).
+  skill price curve (Part D, item 2).
 - A puzzle's ε (only 0 < ε ≤ g_best is fixed). The constraints pull
   against each other: note 82 R3 wants ε small, the least budget (note 85
   Prop. 1) wants it large, and the leave-one-out rule (A8 (b)) is proved
@@ -733,12 +730,12 @@ authority)
    the study-funded harvest** and describes it as town production
    harvested, never as a lesson reward. (An earlier version of this file
    took the opposite reading; his 11-24 acceptance settles it.)
-2. **Is the harvest capped, and how are topics priced?** Anthony settled
+2. **Is the harvest capped, and how are skills priced?** Anthony settled
    it on 12-01 20:47: no storage cap; prices exponential in what has been
    bought do its work. The storehouse (note 13's two-slot store, removed
    12-01) existed because `priceAt` prices a building flat (one lesson's
    minutes × the town rate), so nothing else stopped a saved pile from
-   buying every ready topic. **Settled by his goal: no cap, and the flat price
+   buying every ready skill. **Settled by his goal: no cap, and the flat price
    (which no research derived) is to be replaced by one exponential in
    what has been bought.** The exact curve is Part D, item 2.
 3. **Does inspiration block lessons beyond a plan, and does each lesson pay
@@ -751,7 +748,7 @@ authority)
    01:26 ("there was a way to set it up so the session length doesn't
    matter"). He also believed the storehouse limit answered it (12-01
    20:18). The storehouse (note 13's two-slot store) answered a different
-   question, note 11 Q1: being able to afford an offered topic but not all
+   question, note 11 Q1: being able to afford an offered skill but not all
    of them. Anthony's 12-01 20:47 answer replaces it with exponential
    prices (item 2).
 5. **How do coin prices grow?** Anthony: each upgrade is "exponentially
@@ -806,47 +803,47 @@ authority)
 ## Part D. What no research covers yet
 
 1. **The leftover playtime gap.** The study-funded harvest leaves about
-   1.2–1.5× more inspiration per topic for the slower-daily player (real
+   1.2–1.5× more inspiration per skill for the slower-daily player (real
    extra reviews). The 11-24 proposal soaked it up with extras that raise
    no income; whether that, or anything, should close it is open.
-2. **The topic price curve.** Within A3–A4 (harvest funded by study, no
+2. **The skill price curve.** Within A3–A4 (harvest funded by study, no
    cap, no lesson cap, "can afford at least one, not all"): the price as a
    function of what has been bought, so that a player who harvests and
-   buys can always afford one newly ready topic but a pile saved by waiting
+   buys can always afford one newly ready skill but a pile saved by waiting
    cannot buy them all, and whether a building's harvest is collected with
    its review or separately. This is note 11 Q1 on his model, and the same
    question for inspiration as item 3 is for coins.
-   The curve's form is settled (Part R, "Topic prices"; answers to
+   The curve's form is settled (Part R, "Skill prices"; answers to
    [118](theory/archive/118-exponential-prices-on-the-study-clock-answer.md) and
    [121](theory/archive/121-ripening-and-exponential-prices-answer.md)):
    P_i = P₁q^(i−1). Day-long ripening does not cap lessons: with a starting
    reserve X = (q + 1 − f)P₁ and income per credited minute
    s ≥ P₁(q − f)/(m·L₋·min(d₋/w, 1)) (L₋ and d₋ the least credited and real
    lesson durations, w the ripening window, f the freed share), every chain
-   of passed lessons can buy each newly ready topic (121 answer eq. 13). No
+   of passed lessons can buy each newly ready skill (121 answer eq. 13). No
    credit cap is needed (121 answer §6). That guarantee covers chains; a
-   lesson that makes several topics ready at once (a fork) can leave none
+   lesson that makes several skills ready at once (a fork) can leave none
    affordable under the least s, and eq. I.11 of the
    [123–124 answer](theory/archive/123-124-consolidated-answer.md) is the
    test. Open: q. The goals as stated select none (answer to
    [ask 123](theory/archive/123-topic-price-multiplier-ask.md), §§1–7). A
-   target two-topic batch-liquidity ratio A fixes it, q = A − 1 (A − 1 + f
+   target two-skill batch-liquidity ratio A fixes it, q = A − 1 (A − 1 + f
    when the freed share can be spent within the batch), and quantified
    waiting and pace goals bound it (its §7 table). The q → ∞ token limit is
    invalid. Anthony's picks (12-02 00:49, 00:56) and what follows:
    - **No refund: f = 0.** "The player should feel the cost." So the
      reserve is X = (q + 1)·P₁ and s ≥ P₁·q/(m·L₋·p), p = min(d₋/w, 1).
    - **One multiplier q for prices and rate.** Lessons keep paying for
-     the next topic; the intent is only that a typical player who is
+     the next skill; the intent is only that a typical player who is
      ready to learn is not stuck for money (00:56). The least s above
-     makes even the shortest lesson pay for the next topic, which covers
+     makes even the shortest lesson pay for the next skill, which covers
      his early ramp (first lesson free, the first few each paying for the
      next). It is also the highest price that keeps that, so saving up
-     buys the fewest topics.
+     buys the fewest skills.
    - **The scale: the first lesson earns 1, and the day after everything
      is mastered harvests about 10⁹.** No play-time budget enters. Read
-     "everything mastered" as every topic at the memory model's top
-     stability S_max = 3650 days; a topic there is reviewed once per
+     "everything mastered" as every skill at the memory model's top
+     stability S_max = 3650 days; a skill there is reviewed once per
      S_max, so the daily review load is V = Σ_i r_i / S_max (0.54
      standard minutes on grade 4). With rewards h = ln(1 + S), m =
      ln(1 + S₀), M = ln(1 + S_max) and the first lesson L₋ earning
@@ -854,16 +851,16 @@ authority)
          q^N = 10⁹ · m·L₋ / (M·V),
      q ≈ 1.0765 on grade 4 (N = 283). All course quantities.
    - **Still free: how fast a run of lessons must stay affordable.** The
-     least s makes the next topic affordable the moment a lesson ends,
+     least s makes the next skill affordable the moment a lesson ends,
      however many lessons in a row, while credit ripens over w = 1 day.
-     That needs p = d₋/w ≈ 0.0023, so a topic costs about 1/435 of a
+     That needs p = d₋/w ≈ 0.0023, so a skill costs about 1/435 of a
      lesson's full credit, and one lesson's credit, once ripe, buys about
-     49 topics at q = 1.0765: saving barely limits buying. Requiring only
-     that ripe credit pays for the next topic (p = 1) makes one lesson's
-     credit buy about one topic, and a player racing through lessons
+     49 skills at q = 1.0765: saving barely limits buying. Requiring only
+     that ripe credit pays for the next skill (p = 1) makes one lesson's
+     credit buy about one skill, and a player racing through lessons
      waits for credit to ripen (at most a day) after its starting fund.
      Candidates: always affordable however fast (p = d₋/w); a starting
-     fund of a few topics, then wait for credit (p = 1, X a few prices);
+     fund of a few skills, then wait for credit (p = 1, X a few prices);
      halfway.
 3. **Coin prices, gates, the puzzle budget and k from the course
    alone.** Every coin number the game computes (Rule S's prices and
