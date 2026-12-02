@@ -2379,3 +2379,11 @@ Measured on 2026-12-01 (note 116 B1): 322 of grade 4's 389 compiled items have e
 
 **Audit of 2026-12-01's removals.** In questions.md under "Answers removed", each with its question, what replaced it and a proposed path. Pending, with no answer in force: Q-PACING and Q-PLAYTIME's leftover surplus (note 117). Replaced by a convention, not a derivation: Q-DURATIONS (careful run; whether a day's plan fits has no answer), Q-DAGCHOICE (least realization), Q-FORCING and Q-ROUTES (bounded search), Q-TEMPLATE (least guessable, then fewest carriers). Replaced and approved by Anthony: Q-LESSONS-PER-DAY, Q-TRIES, Q-UNDO, Q-PLAYGROUND, Q-THETA, Q-ASKS. Nothing was reverted.
 
+
+## 2026-12-02: When the constraints leave a number free, the knobs go to Anthony as candidate constraints
+
+**Who.** Anthony, 2026-12-02 00:30 UTC: "If the constraints aren't enough, to uniquely determine a number, then you have to characterize (or ask researchers to characterize) the knobs which can be used to add new constraints. I would expect you to run common sense suggestions by me, but so far you've just done guess and check."
+
+**What.** When the goals and research do not determine a value: characterize each free knob (what it is, its admissible range under the existing constraints, what each setting trades off), by Claude or by a self-contained research ask; propose common-sense additional constraints to Anthony to pick from; compute the value from the constraints once he picks. He picks goals, never values (12-01 20:54). Until then the value is listed in design.md Part B. A value is never fixed by guess and check, by simulating a stand-in player, or by Claude's own choice.
+
+**Why.** The reference player (notes 85, 88, 90) and the values computed on it were exactly such a fix, with no goal behind it (Anthony 12-02 00:25). Written into CLAUDE.md (top section, rule 2, "How to settle an open question") and design.md (header, Part B); it replaces the wording that underdetermined values never go to him.
