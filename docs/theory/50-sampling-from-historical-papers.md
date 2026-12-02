@@ -165,7 +165,6 @@ form gives it, against S1's rule that the forms set the frequencies.
 
 Note 39 gains a pointer to H1–H4 for subjects whose instruments are
 historical papers. Note 15 §7.2 is unchanged. `procedure/check.py` is
-unchanged. `items.csv` gains the column `class` (H4); a `tag_kept` column
-written under the first H1 is read by nothing. `in_scope` keeps its meaning for the checks: the item
+unchanged. `items.csv` gains the column `class` (H4). `in_scope` keeps its meaning for the checks: the item
 is in the support of D, that is, it passes S3 and its class has
 positive weight. Only those items need a family.

@@ -123,7 +123,9 @@ The `ref` column names the statement matched (for `COP-2C`, the clause).
 `procedure/domain/dropped.csv`, 99 rows, with the document, the tag as
 printed and the rule):
 
-- Papers on several books with no finer publisher tag (H1): RMA Woolwich
+- Papers on several books with no finer publisher tag, dropped under the
+  first H1 (note 50 H1 as rewritten 2026-12-02 admits their items by the
+  trace test instead; not yet applied, size under Counts): RMA Woolwich
   admission (Books I–IV, VI), RMC Sandhurst ("Euclid and Trigonometry"),
   London Matriculation (I–IV), Oxford and Cambridge Locals, Oxford
   Responsions (I–II), Cambridge Previous, Education Department training
@@ -252,7 +254,12 @@ rows in the support of D. Those are 24 parts at weight 1 or ½ (two
 alternatives), the 2 reading rows of `CSC-FA 1874-01 6` (½ each), and the
 10 result rows of the three readings of `COP-2C 1888 3b`, which together
 carry that part's weight 1. Total weight 25, in 34 families. 12 further rows are the Ontario questions outside the
-Book I run (`tag_kept = no`).
+Book I run, not transcribed; note 39 S3 (rewritten 2026-12-02) admits each
+whose worked solution uses only Book I, and that test is not yet applied.
+Applying it to the 98 forms dropped under the first H1 means transcribing
+about 1,000 to 1,150 questions from the scans (the kept forms average about
+11.5 rows each), roughly ten times the present bank, then tracing each one
+to see whether it uses only Book I.
 
 ## Reviews
 

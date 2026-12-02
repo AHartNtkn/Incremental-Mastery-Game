@@ -69,10 +69,10 @@ def main():
                     "part": it.get("part", ""),
                     "standard": form["tag"] if kept else it["tag"],
                     "type": "written",
-                    "tag_kept": "yes" if kept else "no",
                     "class": cls,
                     "ref": it.get("ref", ""),
-                    "class_reason": it.get("class_reason", ""),
+                    "class_reason": it.get("class_reason", "") if kept else
+                        "outside the paper's Book I run; note 39 S3's trace test not yet applied",
                     "in_scope": "yes" if in_scope else "no",
                     "key": "",
                     "pvalue": "",
@@ -94,10 +94,10 @@ def main():
     unused = fams - used
     assert not unused, f"families with no item: {sorted(unused)}"
     n = sum(r["in_scope"] == "yes" for r in irows)
-    k = sum(r["tag_kept"] == "yes" for r in irows)
-    r_ = sum(r["tag_kept"] == "yes" and r["class"] == "R" for r in irows)
-    print(f"{len(srows)} forms, {len(irows)} rows: {k} under a kept tag "
-          f"({r_} reproducing, {n} in the support of D), {len(irows) - k} outside the run; {len(used)} families; "
+    k = sum(r["class"] != "" for r in irows)
+    r_ = sum(r["class"] == "R" for r in irows)
+    print(f"{len(srows)} forms, {len(irows)} rows: {k} in the papers' Book I runs "
+          f"({r_} reproducing, {n} in the support of D), {len(irows) - k} outside them, not yet trace-tested; {len(used)} families; "
           f"total weight {sum(float(r['weight']) for r in irows):g}")
 
 
