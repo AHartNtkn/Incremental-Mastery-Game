@@ -3,7 +3,7 @@
  "grid": [
   {}
  ],
- "instances": 12,
+ "instances": 26,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -34,10 +34,10 @@
   "pv.count_units|number-field": 0.999999,
   "pv.div10|number-board": 0.999964,
   "pv.div10|number-field": 0.999999,
-  "pv.split|chart-field": 0.999411,
+  "pv.split|chart-field": 0.99875,
   "pv.tens_count|number-board": 0.999233,
   "pv.tens_count|number-field": 0.999999,
-  "pv.term_tens|number-field": 1.0,
+  "pv.term_tens|number-field": 0.999999,
   "pv.times_pow10|number-board": 0.999953,
   "pv.times_pow10|number-field": 0.999999,
   "rel.equal_groups_total|relation-field": 0.999999,
@@ -49,19 +49,19 @@
  },
  "largest_result": {
   "cnt.intervals": 10,
-  "cnt.level": 8,
+  "cnt.level": 9,
   "div.fact": 10,
   "div.qdigit": 5,
   "div.self": 1,
-  "mul.fact": 20,
+  "mul.fact": 25,
   "mul.missing_fact": 10,
-  "mul.one": 3,
+  "mul.one": 5,
   "pv.compose": 100,
-  "pv.count_units": 20,
-  "pv.div10": 10,
+  "pv.count_units": 25,
+  "pv.div10": 50,
   "pv.tens_count": 100,
-  "pv.term_tens": 100,
-  "pv.times_pow10": 200,
+  "pv.term_tens": 250,
+  "pv.times_pow10": 600,
   "scale.one_interval": 100,
   "sub.self": 0
  },
@@ -83,11 +83,11 @@
   "cnt.level": [
    [
     1,
-    4
+    6
    ],
    [
     8,
-    8
+    9
    ]
   ],
   "div.fact": [
@@ -130,8 +130,16 @@
     10
    ],
    [
+    15,
+    15
+   ],
+   [
     20,
     20
+   ],
+   [
+    25,
+    25
    ]
   ],
   "mul.missing_fact": [
@@ -152,6 +160,10 @@
    [
     2,
     3
+   ],
+   [
+    5,
+    5
    ]
   ],
   "pv.compose": [
@@ -172,12 +184,20 @@
    [
     20,
     20
+   ],
+   [
+    25,
+    25
    ]
   ],
   "pv.div10": [
    [
     10,
     10
+   ],
+   [
+    50,
+    50
    ]
   ],
   "pv.tens_count": [
@@ -190,6 +210,18 @@
    [
     100,
     100
+   ],
+   [
+    150,
+    150
+   ],
+   [
+    200,
+    200
+   ],
+   [
+    250,
+    250
    ]
   ],
   "pv.times_pow10": [
@@ -202,14 +234,30 @@
     80
    ],
    [
+    90,
+    90
+   ],
+   [
     200,
     200
+   ],
+   [
+    300,
+    300
+   ],
+   [
+    600,
+    600
    ]
   ],
   "scale.one_interval": [
    [
     1,
-    1
+    2
+   ],
+   [
+    5,
+    5
    ],
    [
     10,
@@ -301,7 +349,6 @@
    "number-field"
   ],
   "pv.times_pow10": [
-   "number-board",
    "number-field"
   ],
   "rel.equal_groups_total": [
@@ -474,6 +521,215 @@
       "level": 1
      },
      "label": 200
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 10,
+      "level": 2
+     },
+     "label": 10
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 2,
+      "level": 1
+     },
+     "label": 4
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 2,
+      "level": 1
+     },
+     "label": 200
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 2,
+      "level": 1
+     },
+     "label": 2
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 5,
+      "level": 3
+     },
+     "label": 250
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 2,
+      "level": 1
+     },
+     "label": 2
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 4,
+      "level": 2
+     },
+     "label": 20
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 10,
+      "level": 4
+     },
+     "label": 500
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 5,
+      "level": 3
+     },
+     "label": 500
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 10,
+      "level": 9
+     },
+     "label": 100
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 10,
+      "level": 5
+     },
+     "label": 500
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 4,
+      "level": 3
+     },
+     "label": 20
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 2,
+      "level": 1
+     },
+     "label": 2
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 10,
+      "level": 6
+     },
+     "label": 1000
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 10,
+      "level": 8
+     },
+     "label": 100
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 5,
+      "level": 2
+     },
+     "label": 250
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 5,
+      "level": 1
+     },
+     "label": 5
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 4,
+      "level": 1
+     },
+     "label": 200
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {},
+    "givens": {
+     "scale": {
+      "intervals": 4,
+      "level": 1
+     },
+     "label": 20
     }
    }
   ]

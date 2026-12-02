@@ -150,6 +150,9 @@ export const MAX_SCORED = 3;
 /** derived: Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
 export const LESSON_WRONG_ANSWERS = 3;
 
+/** derived: theory/129: the longest lesson (worked example, LESSON_WRONG_ANSWERS practice, MAX_SCORED scored) plus the reviews from S0_HARD to S_MAX on the all-Hard passing path at TARGET: the distinct problems a skill poses to any player who never fails. From W, DIFF, S_MAX, FSRS_HARD_PENALTY, FACT, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
+export const POOL_PROBLEMS = 30;
+
 /** derived: note 49 day-log bound: the doubling stages' lengths from the floor to C. From W, FACT, DIFF, S_MAX, HOLD_BASE_FLOOR, HOLD_GROWTH_LOWER, HOLD_CAP_POWER_LOWER. */
 export const HOLD_BASE_REVIEWS = 8935;
 

@@ -38,7 +38,7 @@
    "b_digits": 5
   }
  ],
- "instances": 22,
+ "instances": 41,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -51,13 +51,13 @@
   "pv.bring_down|number-field": 0.999999,
   "pv.compose|number-field": 1.0,
   "pv.split|chart-field": 0.999833,
-  "sub.decide_lend_here|option-drop": 0.846153,
-  "sub.decide_lend_here|word-field": 0.846153,
+  "sub.decide_lend_here|option-drop": 0.807692,
+  "sub.decide_lend_here|word-field": 0.807692,
   "sub.decide_no_regroup|option-drop": 0.981481,
   "sub.decide_no_regroup|word-field": 0.981481,
-  "sub.fact|number-board": 0.999952,
+  "sub.fact|number-board": 0.999936,
   "sub.fact|number-field": 0.999999,
-  "sub.lend|number-board": 0.99931,
+  "sub.lend|number-board": 0.999292,
   "sub.lend|number-field": 0.999999,
   "sub.self|number-board": 0.999977,
   "sub.self|number-field": 0.999999
@@ -67,7 +67,7 @@
   "pv.add_ten": 18,
   "pv.all_zero": 0,
   "pv.bring_down": 7,
-  "pv.compose": 863805,
+  "pv.compose": 945403,
   "sub.fact": 9,
   "sub.lend": 9,
   "sub.self": 0
@@ -75,7 +75,7 @@
  "results": {
   "copy": [
    [
-    2,
+    0,
     9
    ]
   ],
@@ -98,17 +98,21 @@
    ],
    [
     3,
-    3
-   ],
-   [
-    5,
     7
    ]
   ],
   "pv.compose": [
    [
+    921,
+    921
+   ],
+   [
     1169,
     1169
+   ],
+   [
+    1353,
+    1353
    ],
    [
     1825,
@@ -123,6 +127,18 @@
     3417
    ],
    [
+    4039,
+    4039
+   ],
+   [
+    4450,
+    4450
+   ],
+   [
+    4907,
+    4907
+   ],
+   [
     6703,
     6703
    ],
@@ -131,12 +147,24 @@
     8190
    ],
    [
+    11768,
+    11768
+   ],
+   [
+    15865,
+    15865
+   ],
+   [
     32543,
     32543
    ],
    [
     35651,
     35651
+   ],
+   [
+    38636,
+    38636
    ],
    [
     45626,
@@ -151,12 +179,28 @@
     53308
    ],
    [
+    58279,
+    58279
+   ],
+   [
     67992,
     67992
    ],
    [
+    69774,
+    69774
+   ],
+   [
     74950,
     74950
+   ],
+   [
+    78804,
+    78804
+   ],
+   [
+    83151,
+    83151
    ],
    [
     83632,
@@ -167,12 +211,28 @@
     83947
    ],
    [
+    89343,
+    89343
+   ],
+   [
     92537,
     92537
    ],
    [
+    93065,
+    93065
+   ],
+   [
+    208240,
+    208240
+   ],
+   [
     228323,
     228323
+   ],
+   [
+    326481,
+    326481
    ],
    [
     369904,
@@ -183,8 +243,16 @@
     439466
    ],
    [
+    469909,
+    469909
+   ],
+   [
     592755,
     592755
+   ],
+   [
+    701628,
+    701628
    ],
    [
     854052,
@@ -193,6 +261,10 @@
    [
     863805,
     863805
+   ],
+   [
+    945403,
+    945403
    ]
   ],
   "sub.fact": [
@@ -236,35 +308,61 @@
    17,
    18,
    190,
+   205,
    234,
+   314,
+   360,
    447,
+   528,
    595,
    748,
+   788,
    993,
+   1173,
    1804,
    2478,
+   2865,
    3213,
+   4360,
+   4465,
+   4567,
+   4873,
+   5642,
    6040,
    7298,
    7384,
    8136,
    8380,
    8650,
+   9138,
    9563,
+   11973,
+   20225,
    38583,
    48279,
    48993,
    54056,
    75376,
+   78912,
+   83511,
    83600,
+   83677,
    84181,
    86110,
+   86297,
+   94985,
+   95930,
+   209413,
    231536,
+   326795,
    370351,
    440459,
+   556206,
    602318,
+   702416,
    862188,
-   912798
+   912798,
+   949868
   ]
  },
  "check_inputs": {},
@@ -327,6 +425,7 @@
    "0|pv.all_zero|0": "answer",
    "0|pv.bring_down|0": "answer",
    "0|sub.fact|0": "answer",
+   "0|sub.self|0": "answer",
    "1|pv.add_ten|0": "regroup",
    "1|pv.bring_down|0": "answer",
    "1|sub.fact|0": "answer",
@@ -345,105 +444,114 @@
    "4|pv.add_ten|0": "regroup",
    "4|sub.fact|0": "answer",
    "4|sub.lend|0": "regroup",
+   "4|sub.self|0": "working",
    "5|copy|0": "answer",
    "5|sub.lend|0": "regroup"
   },
   "reads": {
    "0|pv.add_ten|0": [
     0,
-    8
+    16
    ],
    "0|pv.all_zero|0": [
     2,
     2
    ],
    "0|pv.bring_down|0": [
-    4,
-    4
+    6,
+    6
    ],
    "0|sub.fact|0": [
-    16,
-    16
+    31,
+    31
    ],
-   "1|pv.add_ten|0": [
-    0,
-    10
-   ],
-   "1|pv.bring_down|0": [
+   "0|sub.self|0": [
     2,
     2
    ],
+   "1|pv.add_ten|0": [
+    0,
+    18
+   ],
+   "1|pv.bring_down|0": [
+    4,
+    4
+   ],
    "1|sub.fact|0": [
-    16,
-    16
+    29,
+    29
    ],
    "1|sub.lend|0": [
     0,
-    8
+    16
    ],
    "1|sub.self|0": [
-    4,
-    4
+    8,
+    8
    ],
    "2|pv.add_ten|0": [
     0,
-    14
+    21
    ],
    "2|pv.bring_down|0": [
-    1,
-    1
+    2,
+    2
    ],
    "2|sub.fact|0": [
-    20,
-    20
+    36,
+    36
    ],
    "2|sub.lend|0": [
     0,
-    10
+    18
    ],
    "2|sub.self|0": [
-    1,
-    1
+    3,
+    3
    ],
    "3|copy|0": [
-    6,
-    6
+    11,
+    11
    ],
    "3|pv.add_ten|0": [
     0,
-    10
+    17
    ],
    "3|sub.fact|0": [
-    16,
-    16
+    29,
+    29
    ],
    "3|sub.lend|0": [
     0,
-    14
+    21
    ],
    "4|copy|0": [
-    12,
-    12
+    23,
+    23
    ],
    "4|pv.add_ten|0": [
     0,
-    3
+    5
    ],
    "4|sub.fact|0": [
-    4,
-    4
+    7,
+    7
    ],
    "4|sub.lend|0": [
     0,
-    10
+    17
+   ],
+   "4|sub.self|0": [
+    0,
+    1
    ],
    "5|copy|0": [
-    6,
-    6
+    11,
+    11
    ],
    "5|sub.lend|0": [
     0,
-    3
+    5
    ]
   },
   "cells": {
@@ -457,6 +565,7 @@
    "3|regroup": 2,
    "4|answer": 1,
    "4|regroup": 2,
+   "4|working": 1,
    "5|answer": 1,
    "5|regroup": 1
   }
@@ -689,6 +798,215 @@
     "givens": {
      "a": 6722,
      "b": 4897
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {
+     "a_digits": 4,
+     "b_digits": 5
+    },
+    "givens": {
+     "a": 83677,
+     "b": 4873
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {
+     "a_digits": 5,
+     "b_digits": 3
+    },
+    "givens": {
+     "a": 11973,
+     "b": 205
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {
+     "a_digits": 5,
+     "b_digits": 4
+    },
+    "givens": {
+     "a": 78912,
+     "b": 9138
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {
+     "a_digits": 5,
+     "b_digits": 5
+    },
+    "givens": {
+     "a": 84778,
+     "b": 26499
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {
+     "a_digits": 6,
+     "b_digits": 3
+    },
+    "givens": {
+     "a": 702416,
+     "b": 788
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {
+     "a_digits": 6,
+     "b_digits": 4
+    },
+    "givens": {
+     "a": 209413,
+     "b": 1173
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {
+     "a_digits": 6,
+     "b_digits": 5
+    },
+    "givens": {
+     "a": 125239,
+     "b": 86603
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {
+     "a_digits": 4,
+     "b_digits": 3
+    },
+    "givens": {
+     "a": 1373,
+     "b": 452
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {
+     "a_digits": 4,
+     "b_digits": 4
+    },
+    "givens": {
+     "a": 9475,
+     "b": 5025
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {
+     "a_digits": 4,
+     "b_digits": 5
+    },
+    "givens": {
+     "a": 20225,
+     "b": 4360
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {
+     "a_digits": 5,
+     "b_digits": 3
+    },
+    "givens": {
+     "a": 83511,
+     "b": 360
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {
+     "a_digits": 5,
+     "b_digits": 4
+    },
+    "givens": {
+     "a": 95930,
+     "b": 2865
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {
+     "a_digits": 5,
+     "b_digits": 5
+    },
+    "givens": {
+     "a": 74884,
+     "b": 73531
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {
+     "a_digits": 6,
+     "b_digits": 3
+    },
+    "givens": {
+     "a": 326795,
+     "b": 314
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {
+     "a_digits": 6,
+     "b_digits": 4
+    },
+    "givens": {
+     "a": 949868,
+     "b": 4465
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {
+     "a_digits": 6,
+     "b_digits": 5
+    },
+    "givens": {
+     "a": 556206,
+     "b": 86297
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {
+     "a_digits": 4,
+     "b_digits": 3
+    },
+    "givens": {
+     "a": 4567,
+     "b": 528
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {
+     "a_digits": 4,
+     "b_digits": 4
+    },
+    "givens": {
+     "a": 7692,
+     "b": 2785
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {
+     "a_digits": 4,
+     "b_digits": 5
+    },
+    "givens": {
+     "a": 94985,
+     "b": 5642
     }
    }
   ]

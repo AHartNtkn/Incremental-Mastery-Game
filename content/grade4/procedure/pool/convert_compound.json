@@ -3,24 +3,28 @@
  "grid": [
   {}
  ],
- "instances": 12,
+ "instances": 30,
  "failures": 0,
  "failed": [],
  "least_evidence": {
-  "add.decide_carry|option-drop": 0.970588,
-  "add.decide_carry|word-field": 0.970588,
-  "add.fact|number-board": 0.999991,
+  "add.decide_carry|option-drop": 0.964285,
+  "add.decide_carry|word-field": 0.964285,
+  "add.fact|number-board": 0.999986,
   "add.fact|number-field": 0.999999,
   "copy|slot-fill": 0.933333,
   "mul.fact|number-board": 0.999936,
   "mul.fact|number-field": 0.999999,
+  "mul.one|number-board": 0.999908,
+  "mul.one|number-field": 0.999999,
+  "pv.all_zero|number-board": 0.999999,
+  "pv.all_zero|number-field": 1.0,
   "pv.bring_down|number-board": 0.999999,
-  "pv.bring_down|number-field": 1.0,
+  "pv.bring_down|number-field": 0.999999,
   "pv.combine|number-field": 0.999999,
   "pv.compose|number-field": 1.0,
   "pv.ones|number-board": 0.999864,
   "pv.ones|number-field": 0.999999,
-  "pv.split|chart-field": 0.998,
+  "pv.split|chart-field": 0.9975,
   "pv.tens|number-board": 0.999872,
   "pv.tens|number-field": 0.999999,
   "pv.term_tens|number-field": 0.999999,
@@ -30,13 +34,15 @@
   "unit.factor|number-field": 0.999999
  },
  "largest_result": {
-  "add.fact": 12,
+  "add.fact": 13,
   "copy": 5,
   "mul.fact": 54,
-  "pv.bring_down": 7,
+  "mul.one": 60,
+  "pv.all_zero": 0,
+  "pv.bring_down": 9,
   "pv.combine": 429,
   "pv.compose": 597,
-  "pv.ones": 2,
+  "pv.ones": 3,
   "pv.tens": 1,
   "pv.term_tens": 540,
   "unit.factor": 60
@@ -45,24 +51,12 @@
   "add.fact": [
    [
     2,
-    3
-   ],
-   [
-    7,
-    9
-   ],
-   [
-    12,
-    12
+    13
    ]
   ],
   "copy": [
    [
     1,
-    1
-   ],
-   [
-    3,
     5
    ]
   ],
@@ -92,18 +86,30 @@
     42
    ],
    [
+    48,
+    48
+   ],
+   [
     54,
     54
    ]
   ],
+  "mul.one": [
+   [
+    60,
+    60
+   ]
+  ],
+  "pv.all_zero": [
+   [
+    0,
+    0
+   ]
+  ],
   "pv.bring_down": [
    [
-    3,
-    5
-   ],
-   [
-    7,
-    7
+    1,
+    9
    ]
   ],
   "pv.combine": [
@@ -134,20 +140,84 @@
   ],
   "pv.compose": [
    [
+    73,
+    73
+   ],
+   [
     137,
     137
+   ],
+   [
+    147,
+    147
+   ],
+   [
+    168,
+    169
+   ],
+   [
+    212,
+    213
    ],
    [
     224,
     225
    ],
    [
+    278,
+    278
+   ],
+   [
+    291,
+    291
+   ],
+   [
+    294,
+    294
+   ],
+   [
     384,
     384
    ],
    [
+    452,
+    452
+   ],
+   [
+    463,
+    463
+   ],
+   [
     473,
     473
+   ],
+   [
+    494,
+    494
+   ],
+   [
+    506,
+    506
+   ],
+   [
+    509,
+    509
+   ],
+   [
+    513,
+    513
+   ],
+   [
+    533,
+    533
+   ],
+   [
+    557,
+    557
+   ],
+   [
+    580,
+    580
    ],
    [
     597,
@@ -156,8 +226,8 @@
   ],
   "pv.ones": [
    [
-    2,
-    2
+    0,
+    3
    ]
   ],
   "pv.tens": [
@@ -192,6 +262,10 @@
     420
    ],
    [
+    480,
+    480
+   ],
+   [
     540,
     540
    ]
@@ -216,17 +290,28 @@
    8,
    9,
    12,
+   14,
    17,
    24,
+   27,
+   32,
    36,
+   38,
+   40,
    42,
+   43,
+   48,
+   49,
+   51,
    53,
    54,
    57,
    60,
    120,
+   240,
    360,
    420,
+   480,
    540
   ]
  },
@@ -248,6 +333,15 @@
   "mul.fact": [
    "number-board",
    "number-field"
+  ],
+  "mul.one": [
+   "number-board",
+   "number-field"
+  ],
+  "pv.all_zero": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
   ],
   "pv.bring_down": [
    "number-board",
@@ -292,6 +386,7 @@
   "given_rows": 3,
   "columns": 3,
   "rows": {
+   "0|pv.all_zero|0": "answer",
    "0|pv.bring_down|0": "answer",
    "1|add.fact|0": "working",
    "1|pv.ones|0": "answer",
@@ -300,29 +395,33 @@
    "2|pv.tens|0": "carry"
   },
   "reads": {
+   "0|pv.all_zero|0": [
+    1,
+    1
+   ],
    "0|pv.bring_down|0": [
-    6,
-    6
+    23,
+    23
    ],
    "1|add.fact|0": [
-    4,
-    6
+    16,
+    24
    ],
    "1|pv.ones|0": [
-    2,
-    2
+    8,
+    8
    ],
    "2|add.fact|0": [
-    2,
-    2
+    8,
+    8
    ],
    "2|copy|0": [
-    4,
-    4
+    15,
+    15
    ],
    "2|pv.tens|0": [
     0,
-    2
+    8
    ]
   },
   "cells": {
@@ -621,6 +720,462 @@
          "q": [
           120,
           9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {},
+    "givens": {
+     "q": 9,
+     "from": "h",
+     "to": "min",
+     "extra": 17,
+     "story": [
+      {
+       "text": "A movie lasts 9 hours and 17 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          540,
+          17
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "q": 8,
+     "from": "h",
+     "to": "min",
+     "extra": 26,
+     "story": [
+      {
+       "text": "A movie lasts 8 hours and 26 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          480,
+          26
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "q": 3,
+     "from": "h",
+     "to": "min",
+     "extra": 33,
+     "story": [
+      {
+       "text": "A movie lasts 3 hours and 33 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          180,
+          33
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "q": 2,
+     "from": "h",
+     "to": "min",
+     "extra": 27,
+     "story": [
+      {
+       "text": "A movie lasts 2 hours and 27 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          120,
+          27
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "q": 8,
+     "from": "h",
+     "to": "min",
+     "extra": 14,
+     "story": [
+      {
+       "text": "A movie lasts 8 hours and 14 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          480,
+          14
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "q": 8,
+     "from": "h",
+     "to": "min",
+     "extra": 29,
+     "story": [
+      {
+       "text": "A movie lasts 8 hours and 29 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          480,
+          29
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "q": 7,
+     "from": "h",
+     "to": "min",
+     "extra": 32,
+     "story": [
+      {
+       "text": "A movie lasts 7 hours and 32 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          420,
+          32
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "q": 2,
+     "from": "h",
+     "to": "min",
+     "extra": 27,
+     "story": [
+      {
+       "text": "A movie lasts 2 hours and 27 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          120,
+          27
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "q": 7,
+     "from": "h",
+     "to": "min",
+     "extra": 43,
+     "story": [
+      {
+       "text": "A movie lasts 7 hours and 43 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          420,
+          43
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "q": 3,
+     "from": "h",
+     "to": "min",
+     "extra": 32,
+     "story": [
+      {
+       "text": "A movie lasts 3 hours and 32 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          180,
+          32
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "q": 8,
+     "from": "h",
+     "to": "min",
+     "extra": 53,
+     "story": [
+      {
+       "text": "A movie lasts 8 hours and 53 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          480,
+          53
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "q": 4,
+     "from": "h",
+     "to": "min",
+     "extra": 38,
+     "story": [
+      {
+       "text": "A movie lasts 4 hours and 38 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          240,
+          38
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "q": 4,
+     "from": "h",
+     "to": "min",
+     "extra": 54,
+     "story": [
+      {
+       "text": "A movie lasts 4 hours and 54 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          240,
+          54
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "q": 4,
+     "from": "h",
+     "to": "min",
+     "extra": 51,
+     "story": [
+      {
+       "text": "A movie lasts 4 hours and 51 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          240,
+          51
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "q": 2,
+     "from": "h",
+     "to": "min",
+     "extra": 49,
+     "story": [
+      {
+       "text": "A movie lasts 2 hours and 49 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          120,
+          49
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "q": 8,
+     "from": "h",
+     "to": "min",
+     "extra": 33,
+     "story": [
+      {
+       "text": "A movie lasts 8 hours and 33 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          480,
+          33
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "q": 1,
+     "from": "h",
+     "to": "min",
+     "extra": 13,
+     "story": [
+      {
+       "text": "A movie lasts 1 hours and 13 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          60,
+          13
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "q": 9,
+     "from": "h",
+     "to": "min",
+     "extra": 40,
+     "story": [
+      {
+       "text": "A movie lasts 9 hours and 40 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          540,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {},
+    "givens": {
+     "q": 2,
+     "from": "h",
+     "to": "min",
+     "extra": 48,
+     "story": [
+      {
+       "text": "A movie lasts 2 hours and 48 minutes. How many minutes long is the movie?",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          120,
+          48
          ]
         }
        ]

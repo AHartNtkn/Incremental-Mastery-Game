@@ -262,8 +262,10 @@ case, and the gap between them is a leap. The unnamed nodes are the gaps.
 **Procedure P.**
 
 1. *Sample.* Draw a bank Q₀ from D: the source's exercises and worked
-   examples. **The content unit is a stored set of about ten concrete
-   worked problems per skill** (Anthony, 11-24 and 12-01). Every item,
+   examples. **The content unit is a stored set of concrete worked
+   problems per skill** (Anthony, 11-24 and 12-01), POOL_PROBLEMS of them
+   (30 on grade 4's memory model: the problems a skill poses to any player
+   who never fails a review, [note 129](../docs/theory/129-problems-a-skill-poses.md)). Every item,
    lesson, review and gate poses only stored problems, and nothing
    downstream assumes a problem has a generator. A generator is an optional
    authoring aid, for a skill whose problems suit one. Its best use is
@@ -1698,13 +1700,13 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
 12. **Pose a small pool and compute its properties.** (Amended
     2026-12-01, decision "Process has to earn its place".) A family's
     declared parameter set Θ is the finite pool of instances the game
-    actually poses (about ten per skill, §4 of UNDERSTANDING.md), drawn
+    actually poses (POOL_PROBLEMS per skill, note 129), drawn
     once and stored. Every per-template property the build needs
     (evidence, results, responses, chart sizes) is computed over that
     pool, which is enumerated in full, so nothing below arises. Grade 4's
     pool (`content/grade4/procedure/tools/pool.py`) is a family's bank
     problems, one instance at each declared θ where the draw has one, and
-    10 seeded draws (about ten stored problems per skill). The text
+    POOL_PROBLEMS − 1 seeded draws. The text
     that follows applied to the whole support of the draw and is kept
     for reference only:
     ~~Certify the whole declared parameter set.~~ Sampled seeds prove

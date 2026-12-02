@@ -3,7 +3,7 @@
  "grid": [
   {}
  ],
- "instances": 13,
+ "instances": 32,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -40,7 +40,7 @@
   "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.999998,
   "mul.one|number-field": 0.999999,
-  "pv.add_ten|number-board": 0.999909,
+  "pv.add_ten|number-board": 0.999872,
   "pv.add_ten|number-field": 0.999999,
   "pv.bring_down|number-board": 1.0,
   "pv.bring_down|number-field": 1.0,
@@ -53,46 +53,52 @@
   "pv.split|chart-field": 0.985,
   "pv.tens|number-board": 0.9999,
   "pv.tens|number-field": 0.999999,
+  "pv.tens_count|number-board": 0.999932,
+  "pv.tens_count|number-field": 0.999999,
+  "pv.times_pow10|number-board": 0.999976,
+  "pv.times_pow10|number-field": 0.999999,
   "rel.join|relation-field": 0.999999,
   "rel.take_away|relation-field": 1.0,
-  "sub.decide_lend_here|option-drop": 0.983333,
-  "sub.decide_lend_here|word-field": 0.983333,
-  "sub.decide_no_regroup|option-drop": 0.999228,
-  "sub.decide_no_regroup|word-field": 0.999228,
+  "sub.decide_lend_here|option-drop": 0.971428,
+  "sub.decide_lend_here|word-field": 0.971428,
+  "sub.decide_no_regroup|option-drop": 0.998959,
+  "sub.decide_no_regroup|word-field": 0.998959,
   "sub.fact|number-board": 0.999985,
   "sub.fact|number-field": 0.999999,
-  "sub.lend|number-board": 0.999923,
+  "sub.lend|number-board": 0.999868,
   "sub.lend|number-field": 0.999999,
   "sub.self|number-board": 0.999992,
   "sub.self|number-field": 0.999999
  },
  "largest_result": {
-  "add.fact": 18,
+  "add.fact": 19,
   "ans.state": 4,
-  "cnt.next": 15,
-  "cnt.prev": 13,
-  "copy": 6,
+  "cnt.next": 16,
+  "cnt.prev": 15,
+  "copy": 8,
   "div.qdigit": 8,
-  "frac.unit_count": 7,
-  "frac.whole_as": 8,
+  "frac.unit_count": 9,
+  "frac.whole_as": 10,
   "mul.fact": 64,
-  "mul.one": 6,
-  "pv.add_ten": 15,
-  "pv.bring_down": 7,
-  "pv.combine": 34,
-  "pv.compose": 104,
+  "mul.one": 9,
+  "pv.add_ten": 17,
+  "pv.bring_down": 8,
+  "pv.combine": 99,
+  "pv.compose": 167,
   "pv.count_units": 20,
   "pv.ones": 8,
   "pv.tens": 1,
+  "pv.tens_count": 12,
+  "pv.times_pow10": 90,
   "sub.fact": 13,
-  "sub.lend": 8,
+  "sub.lend": 9,
   "sub.self": 0
  },
  "results": {
   "add.fact": [
    [
     2,
-    18
+    19
    ]
   ],
   "ans.state": [
@@ -107,12 +113,12 @@
     5
    ],
    [
-    12,
-    12
+    9,
+    10
    ],
    [
-    14,
-    15
+    12,
+    16
    ]
   ],
   "cnt.prev": [
@@ -121,73 +127,69 @@
     4
    ],
    [
-    11,
-    11
-   ],
-   [
-    13,
-    13
+    8,
+    15
    ]
   ],
   "copy": [
    [
     1,
     6
+   ],
+   [
+    8,
+    8
    ]
   ],
   "div.qdigit": [
    [
     1,
-    1
-   ],
-   [
-    3,
-    5
-   ],
-   [
-    7,
     8
    ]
   ],
   "frac.unit_count": [
    [
     1,
-    7
+    9
    ]
   ],
   "frac.whole_as": [
    [
     3,
-    8
+    10
    ]
   ],
   "mul.fact": [
    [
+    6,
+    6
+   ],
+   [
     8,
-    9
+    10
    ],
    [
     12,
     12
    ],
    [
-    15,
-    15
+    14,
+    16
    ],
    [
     18,
     18
    ],
    [
-    21,
+    20,
     21
    ],
    [
     24,
-    24
+    25
    ],
    [
-    28,
+    27,
     28
    ],
    [
@@ -203,12 +205,24 @@
     36
    ],
    [
+    40,
+    40
+   ],
+   [
     42,
     42
    ],
    [
+    45,
+    45
+   ],
+   [
     48,
     49
+   ],
+   [
+    54,
+    54
    ],
    [
     56,
@@ -221,47 +235,107 @@
   ],
   "mul.one": [
    [
+    3,
+    3
+   ],
+   [
     6,
-    6
+    7
+   ],
+   [
+    9,
+    9
    ]
   ],
   "pv.add_ten": [
    [
     10,
-    10
-   ],
-   [
-    12,
-    15
+    17
    ]
   ],
   "pv.bring_down": [
    [
-    2,
-    5
-   ],
-   [
-    7,
-    7
+    1,
+    8
    ]
   ],
   "pv.combine": [
    [
-    32,
+    21,
+    21
+   ],
+   [
+    23,
+    23
+   ],
+   [
+    31,
     32
    ],
    [
     34,
     34
+   ],
+   [
+    39,
+    39
+   ],
+   [
+    41,
+    41
+   ],
+   [
+    44,
+    44
+   ],
+   [
+    49,
+    49
+   ],
+   [
+    52,
+    52
+   ],
+   [
+    54,
+    55
+   ],
+   [
+    61,
+    61
+   ],
+   [
+    68,
+    69
+   ],
+   [
+    72,
+    72
+   ],
+   [
+    74,
+    74
+   ],
+   [
+    76,
+    76
+   ],
+   [
+    82,
+    82
+   ],
+   [
+    91,
+    91
+   ],
+   [
+    99,
+    99
    ]
   ],
   "pv.compose": [
    [
     11,
-    11
-   ],
-   [
-    13,
     14
    ],
    [
@@ -269,7 +343,7 @@
     17
    ],
    [
-    20,
+    19,
     20
    ],
    [
@@ -278,50 +352,34 @@
    ],
    [
     25,
-    26
-   ],
-   [
-    28,
-    28
-   ],
-   [
-    30,
     31
    ],
    [
-    34,
+    33,
     34
    ],
    [
     36,
-    40
+    41
    ],
    [
-    44,
-    45
+    43,
+    46
    ],
    [
     48,
-    48
-   ],
-   [
-    50,
     50
    ],
    [
     52,
-    54
+    56
    ],
    [
     58,
     61
    ],
    [
-    65,
-    65
-   ],
-   [
-    67,
+    64,
     68
    ],
    [
@@ -333,27 +391,27 @@
     72
    ],
    [
-    80,
-    80
+    75,
+    75
    ],
    [
-    85,
+    77,
+    78
+   ],
+   [
+    80,
+    81
+   ],
+   [
+    84,
     85
    ],
    [
     87,
-    87
+    88
    ],
    [
     93,
-    93
-   ],
-   [
-    95,
-    95
-   ],
-   [
-    97,
     97
    ],
    [
@@ -361,14 +419,46 @@
     99
    ],
    [
+    101,
+    101
+   ],
+   [
     104,
     104
+   ],
+   [
+    107,
+    107
+   ],
+   [
+    115,
+    115
+   ],
+   [
+    123,
+    123
+   ],
+   [
+    146,
+    146
+   ],
+   [
+    167,
+    167
    ]
   ],
   "pv.count_units": [
    [
     10,
     10
+   ],
+   [
+    15,
+    15
+   ],
+   [
+    17,
+    17
    ],
    [
     20,
@@ -378,10 +468,6 @@
   "pv.ones": [
    [
     0,
-    5
-   ],
-   [
-    8,
     8
    ]
   ],
@@ -391,32 +477,72 @@
     1
    ]
   ],
-  "sub.fact": [
+  "pv.tens_count": [
    [
-    1,
+    4,
+    4
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    8,
     8
    ],
    [
-    11,
-    11
+    10,
+    10
    ],
    [
-    13,
+    12,
+    12
+   ]
+  ],
+  "pv.times_pow10": [
+   [
+    20,
+    20
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    40,
+    40
+   ],
+   [
+    50,
+    50
+   ],
+   [
+    60,
+    60
+   ],
+   [
+    70,
+    70
+   ],
+   [
+    80,
+    80
+   ],
+   [
+    90,
+    90
+   ]
+  ],
+  "sub.fact": [
+   [
+    1,
     13
    ]
   ],
   "sub.lend": [
    [
     0,
-    1
-   ],
-   [
-    4,
-    6
-   ],
-   [
-    8,
-    8
+    9
    ]
   ],
   "sub.self": [
@@ -445,29 +571,55 @@
    14,
    15,
    16,
+   17,
    18,
+   19,
    20,
    21,
    23,
    24,
    25,
+   26,
+   27,
    28,
    30,
    31,
    32,
+   35,
    36,
+   39,
+   40,
    42,
+   44,
    45,
    48,
    49,
    50,
    52,
+   54,
+   55,
    56,
    59,
+   60,
+   61,
    63,
    64,
    65,
-   67
+   66,
+   67,
+   68,
+   69,
+   70,
+   72,
+   74,
+   80,
+   82,
+   90,
+   91,
+   94,
+   99,
+   146,
+   167
   ]
  },
  "check_inputs": {},
@@ -575,6 +727,14 @@
    "number-field",
    "tile-to-cell"
   ],
+  "pv.tens_count": [
+   "number-board",
+   "number-field"
+  ],
+  "pv.times_pow10": [
+   "number-board",
+   "number-field"
+  ],
   "rel.join": [
    "relation-field"
   ],
@@ -612,17 +772,19 @@
    "0|add.fact|2": "working",
    "0|add.fact|3": "working",
    "0|pv.add_ten|0": "regroup",
-   "0|pv.bring_down|0": "answer",
+   "0|pv.bring_down|0": "working",
+   "0|pv.bring_down|1": "working",
    "0|pv.ones|0": "answer",
    "0|pv.ones|1": "answer",
    "0|sub.fact|0": "working",
    "0|sub.fact|1": "working",
    "0|sub.self|0": "answer",
-   "1|add.fact|0": "answer",
+   "1|add.fact|0": "working",
    "1|add.fact|1": "working",
    "1|add.fact|2": "working",
    "1|copy|0": "answer",
    "1|copy|1": "answer",
+   "1|copy|2": "answer",
    "1|pv.add_ten|0": "regroup",
    "1|pv.ones|0": "answer",
    "1|pv.tens|0": "carry",
@@ -631,124 +793,137 @@
    "1|sub.lend|0": "regroup",
    "1|sub.self|0": "working",
    "2|copy|0": "answer",
+   "2|copy|1": "answer",
    "2|pv.tens|0": "carry",
    "2|sub.lend|0": "regroup"
   },
   "reads": {
    "0|add.fact|0": [
-    5,
-    12
+    20,
+    31
    ],
    "0|add.fact|1": [
-    5,
-    10
+    12,
+    22
    ],
    "0|add.fact|2": [
-    4,
-    6
+    6,
+    14
    ],
    "0|add.fact|3": [
-    1,
-    2
+    2,
+    4
    ],
    "0|pv.add_ten|0": [
     0,
-    7
+    17
    ],
    "0|pv.bring_down|0": [
+    11,
+    13
+   ],
+   "0|pv.bring_down|1": [
+    0,
+    1
+   ],
+   "0|pv.ones|0": [
+    24,
+    24
+   ],
+   "0|pv.ones|1": [
     7,
     7
    ],
-   "0|pv.ones|0": [
-    11,
-    11
-   ],
-   "0|pv.ones|1": [
-    4,
-    4
-   ],
    "0|sub.fact|0": [
-    8,
-    11
+    24,
+    28
    ],
    "0|sub.fact|1": [
     0,
-    6
+    10
    ],
    "0|sub.self|0": [
-    3,
-    3
-   ],
-   "1|add.fact|0": [
-    12,
-    12
-   ],
-   "1|add.fact|1": [
-    8,
-    9
-   ],
-   "1|add.fact|2": [
-    3,
-    4
-   ],
-   "1|copy|0": [
-    9,
-    9
-   ],
-   "1|copy|1": [
     4,
     4
    ],
+   "1|add.fact|0": [
+    22,
+    31
+   ],
+   "1|add.fact|1": [
+    16,
+    22
+   ],
+   "1|add.fact|2": [
+    6,
+    7
+   ],
+   "1|copy|0": [
+    21,
+    21
+   ],
+   "1|copy|1": [
+    10,
+    10
+   ],
+   "1|copy|2": [
+    2,
+    2
+   ],
    "1|pv.add_ten|0": [
-    0,
-    1
-   ],
-   "1|pv.ones|0": [
-    1,
-    1
-   ],
-   "1|pv.tens|0": [
-    0,
-    11
-   ],
-   "1|pv.tens|1": [
     0,
     4
    ],
+   "1|pv.ones|0": [
+    6,
+    6
+   ],
+   "1|pv.tens|0": [
+    0,
+    24
+   ],
+   "1|pv.tens|1": [
+    0,
+    7
+   ],
    "1|sub.fact|0": [
-    11,
-    11
+    26,
+    26
    ],
    "1|sub.lend|0": [
     0,
-    6
+    16
    ],
    "1|sub.self|0": [
-    0,
-    8
+    1,
+    17
    ],
    "2|copy|0": [
-    1,
-    1
+    6,
+    6
+   ],
+   "2|copy|1": [
+    2,
+    2
    ],
    "2|pv.tens|0": [
     0,
-    1
+    6
    ],
    "2|sub.lend|0": [
     0,
-    1
+    4
    ]
   },
   "cells": {
-   "0|answer": 4,
+   "0|answer": 3,
    "0|regroup": 1,
    "0|working": 6,
-   "1|answer": 5,
+   "1|answer": 4,
    "1|carry": 2,
    "1|regroup": 2,
-   "1|working": 3,
-   "2|answer": 1,
+   "1|working": 4,
+   "2|answer": 2,
    "2|carry": 1,
    "2|regroup": 1
   }
@@ -1285,6 +1460,785 @@
          "q": [
           2,
           1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {},
+    "givens": {
+     "w1": 2,
+     "n1": 4,
+     "w2": 9,
+     "n2": 3,
+     "w3": 9,
+     "n3": 2,
+     "d": 7,
+     "story": [
+      {
+       "text": "A baker has 2 4/7 cups of flour and buys 9 3/7 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          4,
+          9,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 9 2/7 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          9,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "w1": 4,
+     "n1": 1,
+     "w2": 6,
+     "n2": 2,
+     "w3": 2,
+     "n3": 2,
+     "d": 5,
+     "story": [
+      {
+       "text": "A baker has 4 1/5 cups of flour and buys 6 2/5 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          1,
+          6,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 2 2/5 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          2,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "w1": 6,
+     "n1": 8,
+     "w2": 9,
+     "n2": 9,
+     "w3": 4,
+     "n3": 4,
+     "d": 10,
+     "story": [
+      {
+       "text": "A baker has 6 8/10 cups of flour and buys 9 9/10 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          8,
+          9,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 4 4/10 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          4,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "w1": 5,
+     "n1": 4,
+     "w2": 6,
+     "n2": 1,
+     "w3": 6,
+     "n3": 9,
+     "d": 10,
+     "story": [
+      {
+       "text": "A baker has 5 4/10 cups of flour and buys 6 1/10 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          5,
+          4,
+          6,
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 6 9/10 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          6,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "w1": 7,
+     "n1": 4,
+     "w2": 7,
+     "n2": 2,
+     "w3": 3,
+     "n3": 9,
+     "d": 10,
+     "story": [
+      {
+       "text": "A baker has 7 4/10 cups of flour and buys 7 2/10 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          7,
+          4,
+          7,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 3 9/10 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          3,
+          9
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "w1": 9,
+     "n1": 2,
+     "w2": 6,
+     "n2": 4,
+     "w3": 3,
+     "n3": 1,
+     "d": 6,
+     "story": [
+      {
+       "text": "A baker has 9 2/6 cups of flour and buys 6 4/6 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          9,
+          2,
+          6,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 3 1/6 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          3,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "w1": 9,
+     "n1": 1,
+     "w2": 6,
+     "n2": 2,
+     "w3": 2,
+     "n3": 2,
+     "d": 3,
+     "story": [
+      {
+       "text": "A baker has 9 1/3 cups of flour and buys 6 2/3 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          9,
+          1,
+          6,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 2 2/3 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          2,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "w1": 6,
+     "n1": 1,
+     "w2": 7,
+     "n2": 1,
+     "w3": 8,
+     "n3": 1,
+     "d": 5,
+     "story": [
+      {
+       "text": "A baker has 6 1/5 cups of flour and buys 7 1/5 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          1,
+          7,
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 8 1/5 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          8,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "w1": 9,
+     "n1": 1,
+     "w2": 5,
+     "n2": 5,
+     "w3": 8,
+     "n3": 2,
+     "d": 10,
+     "story": [
+      {
+       "text": "A baker has 9 1/10 cups of flour and buys 5 5/10 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          9,
+          1,
+          5,
+          5
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 8 2/10 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          8,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "w1": 6,
+     "n1": 2,
+     "w2": 5,
+     "n2": 2,
+     "w3": 9,
+     "n3": 2,
+     "d": 3,
+     "story": [
+      {
+       "text": "A baker has 6 2/3 cups of flour and buys 5 2/3 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          2,
+          5,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 9 2/3 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          9,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "w1": 4,
+     "n1": 3,
+     "w2": 8,
+     "n2": 1,
+     "w3": 7,
+     "n3": 2,
+     "d": 4,
+     "story": [
+      {
+       "text": "A baker has 4 3/4 cups of flour and buys 8 1/4 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          3,
+          8,
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 7 2/4 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          7,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "w1": 6,
+     "n1": 3,
+     "w2": 5,
+     "n2": 1,
+     "w3": 5,
+     "n3": 3,
+     "d": 7,
+     "story": [
+      {
+       "text": "A baker has 6 3/7 cups of flour and buys 5 1/7 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          3,
+          5,
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 5 3/7 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          5,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "w1": 6,
+     "n1": 6,
+     "w2": 2,
+     "n2": 4,
+     "w3": 4,
+     "n3": 5,
+     "d": 7,
+     "story": [
+      {
+       "text": "A baker has 6 6/7 cups of flour and buys 2 4/7 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          6,
+          6,
+          2,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 4 5/7 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          4,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "w1": 9,
+     "n1": 4,
+     "w2": 3,
+     "n2": 6,
+     "w3": 1,
+     "n3": 2,
+     "d": 7,
+     "story": [
+      {
+       "text": "A baker has 9 4/7 cups of flour and buys 3 6/7 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          9,
+          4,
+          3,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 1 2/7 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          1,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "w1": 5,
+     "n1": 1,
+     "w2": 9,
+     "n2": 4,
+     "w3": 6,
+     "n3": 2,
+     "d": 5,
+     "story": [
+      {
+       "text": "A baker has 5 1/5 cups of flour and buys 9 4/5 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          5,
+          1,
+          9,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 6 2/5 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          6,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "w1": 1,
+     "n1": 5,
+     "w2": 8,
+     "n2": 3,
+     "w3": 3,
+     "n3": 7,
+     "d": 8,
+     "story": [
+      {
+       "text": "A baker has 1 5/8 cups of flour and buys 8 3/8 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          1,
+          5,
+          8,
+          3
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 3 7/8 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          3,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "w1": 2,
+     "n1": 5,
+     "w2": 6,
+     "n2": 1,
+     "w3": 7,
+     "n3": 2,
+     "d": 9,
+     "story": [
+      {
+       "text": "A baker has 2 5/9 cups of flour and buys 6 1/9 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          5,
+          6,
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 7 2/9 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          7,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "w1": 2,
+     "n1": 3,
+     "w2": 7,
+     "n2": 6,
+     "w3": 1,
+     "n3": 1,
+     "d": 10,
+     "story": [
+      {
+       "text": "A baker has 2 3/10 cups of flour and buys 7 6/10 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          2,
+          3,
+          7,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 1 1/10 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          1,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {},
+    "givens": {
+     "w1": 4,
+     "n1": 9,
+     "w2": 5,
+     "n2": 2,
+     "w3": 1,
+     "n3": 7,
+     "d": 10,
+     "story": [
+      {
+       "text": "A baker has 4 9/10 cups of flour and buys 5 2/10 cups more.",
+       "asks": [
+        {
+         "situation": "join",
+         "q": [
+          4,
+          9,
+          5,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "text": "The baker uses 1 7/10 cups. How many cups of flour are left?",
+       "asks": [
+        {
+         "situation": "take_away",
+         "q": [
+          1,
+          7
          ]
         }
        ]

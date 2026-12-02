@@ -44,7 +44,7 @@ sys.path.insert(0, str(HERE))
 import productions as P     # noqa: E402
 import catalog as C         # noqa: E402
 
-SEEDS = 10
+from pool import SEEDS   # the pool's draws per family (theory/129)
 OUT = PROC / "instances"
 COMMITS = PROC / "instance_commits.json"
 

@@ -8,7 +8,7 @@
    "leftover": "drop"
   }
  ],
- "instances": 13,
+ "instances": 32,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -17,25 +17,27 @@
   "cnt.next|number-field": 0.999999,
   "div.decide_divide|option-drop": 0.986111,
   "div.decide_divide|word-field": 0.986111,
-  "div.qdigit|number-board": 0.999936,
+  "div.qdigit|number-board": 0.999856,
   "div.qdigit|number-field": 0.999999,
-  "mul.fact|number-board": 0.999971,
+  "mul.fact|number-board": 0.999908,
   "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.999953,
   "mul.one|number-field": 0.999999,
   "pv.add_ten|number-board": 0.999646,
   "pv.add_ten|number-field": 0.999999,
+  "pv.bring_down|number-board": 0.999999,
+  "pv.bring_down|number-field": 0.999999,
   "pv.compose|number-field": 0.999999,
   "pv.count_units|number-board": 0.999999,
   "pv.count_units|number-field": 0.999999,
-  "pv.split|chart-field": 0.9975,
+  "pv.split|chart-field": 0.996666,
   "rel.how_many_groups|relation-field": 0.999999,
   "rem.decide_drop|option-drop": 0.958333,
   "rem.decide_drop|word-field": 0.958333,
   "sub.decide_lend_here|option-drop": 0.958333,
   "sub.decide_lend_here|word-field": 0.958333,
-  "sub.decide_no_regroup|option-drop": 0.993055,
-  "sub.decide_no_regroup|word-field": 0.993055,
+  "sub.decide_no_regroup|option-drop": 0.99,
+  "sub.decide_no_regroup|word-field": 0.99,
   "sub.fact|number-board": 0.999964,
   "sub.fact|number-field": 0.999999,
   "sub.lend|number-board": 0.999808,
@@ -44,14 +46,15 @@
   "sub.self|number-field": 0.999999
  },
  "largest_result": {
-  "ans.state": 103,
-  "cnt.next": 139,
-  "div.qdigit": 8,
-  "mul.fact": 72,
+  "ans.state": 312,
+  "cnt.next": 312,
+  "div.qdigit": 9,
+  "mul.fact": 81,
   "mul.one": 9,
   "pv.add_ten": 16,
-  "pv.compose": 138,
-  "pv.count_units": 80,
+  "pv.bring_down": 5,
+  "pv.compose": 312,
+  "pv.count_units": 89,
   "sub.fact": 8,
   "sub.lend": 7,
   "sub.self": 0
@@ -59,24 +62,52 @@
  "results": {
   "ans.state": [
    [
+    5,
+    5
+   ],
+   [
     10,
     10
    ],
    [
     18,
-    18
+    19
+   ],
+   [
+    22,
+    22
+   ],
+   [
+    29,
+    29
    ],
    [
     47,
-    48
+    49
    ],
    [
     52,
     52
    ],
    [
+    55,
+    55
+   ],
+   [
+    70,
+    70
+   ],
+   [
     103,
     103
+   ],
+   [
+    197,
+    197
+   ],
+   [
+    312,
+    312
    ]
   ],
   "cnt.next": [
@@ -101,17 +132,61 @@
     65
    ],
    [
+    71,
+    72
+   ],
+   [
+    84,
+    84
+   ],
+   [
+    98,
+    98
+   ],
+   [
+    129,
+    129
+   ],
+   [
+    136,
+    136
+   ],
+   [
     139,
     139
+   ],
+   [
+    180,
+    180
+   ],
+   [
+    188,
+    188
+   ],
+   [
+    312,
+    312
    ]
   ],
   "div.qdigit": [
    [
     0,
-    8
+    9
    ]
   ],
   "mul.fact": [
+   [
+    6,
+    6
+   ],
+   [
+    9,
+    9
+   ],
+   [
+    14,
+    14
+   ],
    [
     16,
     16
@@ -122,15 +197,27 @@
    ],
    [
     20,
-    20
+    21
    ],
    [
     24,
-    24
+    25
    ],
    [
-    28,
+    27,
     28
+   ],
+   [
+    30,
+    30
+   ],
+   [
+    32,
+    32
+   ],
+   [
+    35,
+    35
    ],
    [
     42,
@@ -151,26 +238,32 @@
    [
     72,
     72
+   ],
+   [
+    81,
+    81
    ]
   ],
   "mul.one": [
    [
     2,
-    2
-   ],
-   [
-    6,
     9
    ]
   ],
   "pv.add_ten": [
    [
     10,
-    10
+    16
+   ]
+  ],
+  "pv.bring_down": [
+   [
+    3,
+    3
    ],
    [
-    12,
-    16
+    5,
+    5
    ]
   ],
   "pv.compose": [
@@ -180,14 +273,14 @@
    ],
    [
     18,
-    18
+    19
    ],
    [
-    23,
+    22,
     23
    ],
    [
-    30,
+    29,
     30
    ],
    [
@@ -196,53 +289,101 @@
    ],
    [
     47,
-    48
+    49
    ],
    [
     52,
     52
    ],
    [
+    55,
+    55
+   ],
+   [
     64,
     64
+   ],
+   [
+    70,
+    71
+   ],
+   [
+    83,
+    83
+   ],
+   [
+    97,
+    97
    ],
    [
     103,
     103
    ],
    [
+    128,
+    128
+   ],
+   [
+    135,
+    135
+   ],
+   [
     138,
     138
+   ],
+   [
+    179,
+    179
+   ],
+   [
+    187,
+    187
+   ],
+   [
+    197,
+    197
+   ],
+   [
+    311,
+    312
    ]
   ],
   "pv.count_units": [
    [
     1,
-    2
+    5
    ],
    [
-    4,
-    5
+    7,
+    8
    ],
    [
     11,
     11
    ],
    [
-    17,
-    18
+    15,
+    15
    ],
    [
-    20,
+    17,
     20
    ],
    [
     22,
-    27
+    29
    ],
    [
     33,
-    34
+    36
+   ],
+   [
+    39,
+    39
+   ],
+   [
+    41,
+    41
    ],
    [
     45,
@@ -250,42 +391,38 @@
    ],
    [
     47,
-    47
-   ],
-   [
-    49,
     49
    ],
    [
     55,
-    55
+    57
    ],
    [
     62,
     62
    ],
    [
-    80,
+    74,
+    74
+   ],
+   [
+    79,
     80
+   ],
+   [
+    88,
+    89
    ]
   ],
   "sub.fact": [
    [
     1,
-    6
-   ],
-   [
-    8,
     8
    ]
   ],
   "sub.lend": [
    [
     1,
-    2
-   ],
-   [
-    4,
     5
    ],
    [
@@ -332,6 +469,10 @@
    "number-field",
    "tile-to-cell"
   ],
+  "pv.bring_down": [
+   "number-board",
+   "number-field"
+  ],
   "pv.compose": [
    "number-field"
   ],
@@ -376,32 +517,43 @@
   "columns": 3,
   "rows": {
    "0|pv.add_ten|0": "regroup",
+   "0|pv.bring_down|0": "working",
    "0|sub.fact|0": "working",
    "1|pv.add_ten|0": "regroup",
+   "1|sub.self|0": "working",
    "2|sub.lend|0": "regroup"
   },
   "reads": {
    "0|pv.add_ten|0": [
     0,
-    6
+    7
+   ],
+   "0|pv.bring_down|0": [
+    0,
+    1
    ],
    "0|sub.fact|0": [
     0,
-    9
+    20
    ],
    "1|pv.add_ten|0": [
     0,
-    3
+    4
+   ],
+   "1|sub.self|0": [
+    0,
+    1
    ],
    "2|sub.lend|0": [
     0,
-    2
+    3
    ]
   },
   "cells": {
    "0|regroup": 1,
    "0|working": 1,
    "1|regroup": 1,
+   "1|working": 1,
    "2|regroup": 1
   }
  },
@@ -728,6 +880,481 @@
           8
          ],
          "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {
+     "leftover": "drop"
+    },
+    "givens": {
+     "a": 84,
+     "b": 8,
+     "story": [
+      {
+       "text": "84 eggs are packed in cartons of 8. How many cartons can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          84,
+          8
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {
+     "leftover": "must_fit"
+    },
+    "givens": {
+     "a": 748,
+     "b": 9,
+     "story": [
+      {
+       "text": "748 people need a ride, and each van holds 9 people. How many vans are needed so that everyone gets a ride?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          748,
+          9
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {
+     "leftover": "drop"
+    },
+    "givens": {
+     "a": 937,
+     "b": 3,
+     "story": [
+      {
+       "text": "937 eggs are packed in cartons of 3. How many cartons can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          937,
+          3
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {
+     "leftover": "must_fit"
+    },
+    "givens": {
+     "a": 749,
+     "b": 4,
+     "story": [
+      {
+       "text": "749 people need a ride, and each van holds 4 people. How many vans are needed so that everyone gets a ride?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          749,
+          4
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {
+     "leftover": "drop"
+    },
+    "givens": {
+     "a": 26,
+     "b": 5,
+     "story": [
+      {
+       "text": "26 eggs are packed in cartons of 5. How many cartons can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          26,
+          5
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {
+     "leftover": "must_fit"
+    },
+    "givens": {
+     "a": 293,
+     "b": 3,
+     "story": [
+      {
+       "text": "293 people need a ride, and each van holds 3 people. How many vans are needed so that everyone gets a ride?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          293,
+          3
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {
+     "leftover": "drop"
+    },
+    "givens": {
+     "a": 282,
+     "b": 4,
+     "story": [
+      {
+       "text": "282 eggs are packed in cartons of 4. How many cartons can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          282,
+          4
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {
+     "leftover": "must_fit"
+    },
+    "givens": {
+     "a": 564,
+     "b": 8,
+     "story": [
+      {
+       "text": "564 people need a ride, and each van holds 8 people. How many vans are needed so that everyone gets a ride?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          564,
+          8
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {
+     "leftover": "drop"
+    },
+    "givens": {
+     "a": 399,
+     "b": 8,
+     "story": [
+      {
+       "text": "399 eggs are packed in cartons of 8. How many cartons can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          399,
+          8
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {
+     "leftover": "must_fit"
+    },
+    "givens": {
+     "a": 951,
+     "b": 7,
+     "story": [
+      {
+       "text": "951 people need a ride, and each van holds 7 people. How many vans are needed so that everyone gets a ride?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          951,
+          7
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {
+     "leftover": "drop"
+    },
+    "givens": {
+     "a": 159,
+     "b": 7,
+     "story": [
+      {
+       "text": "159 eggs are packed in cartons of 7. How many cartons can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          159,
+          7
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {
+     "leftover": "must_fit"
+    },
+    "givens": {
+     "a": 897,
+     "b": 7,
+     "story": [
+      {
+       "text": "897 people need a ride, and each van holds 7 people. How many vans are needed so that everyone gets a ride?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          897,
+          7
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {
+     "leftover": "drop"
+    },
+    "givens": {
+     "a": 268,
+     "b": 9,
+     "story": [
+      {
+       "text": "268 eggs are packed in cartons of 9. How many cartons can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          268,
+          9
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {
+     "leftover": "must_fit"
+    },
+    "givens": {
+     "a": 897,
+     "b": 5,
+     "story": [
+      {
+       "text": "897 people need a ride, and each van holds 5 people. How many vans are needed so that everyone gets a ride?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          897,
+          5
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {
+     "leftover": "drop"
+    },
+    "givens": {
+     "a": 986,
+     "b": 5,
+     "story": [
+      {
+       "text": "986 eggs are packed in cartons of 5. How many cartons can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          986,
+          5
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {
+     "leftover": "must_fit"
+    },
+    "givens": {
+     "a": 498,
+     "b": 7,
+     "story": [
+      {
+       "text": "498 people need a ride, and each van holds 7 people. How many vans are needed so that everyone gets a ride?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          498,
+          7
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {
+     "leftover": "drop"
+    },
+    "givens": {
+     "a": 179,
+     "b": 9,
+     "story": [
+      {
+       "text": "179 eggs are packed in cartons of 9. How many cartons can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          179,
+          9
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {
+     "leftover": "must_fit"
+    },
+    "givens": {
+     "a": 934,
+     "b": 3,
+     "story": [
+      {
+       "text": "934 people need a ride, and each van holds 3 people. How many vans are needed so that everyone gets a ride?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          934,
+          3
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {
+     "leftover": "drop"
+    },
+    "givens": {
+     "a": 335,
+     "b": 6,
+     "story": [
+      {
+       "text": "335 eggs are packed in cartons of 6. How many cartons can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          335,
+          6
+         ],
+         "leftover": "drop"
         }
        ]
       }

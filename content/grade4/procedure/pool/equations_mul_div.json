@@ -3,7 +3,7 @@
  "grid": [
   {}
  ],
- "instances": 12,
+ "instances": 29,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -12,7 +12,7 @@
   "add.fact|number-board": 0.999989,
   "add.fact|number-field": 0.999999,
   "ans.state|answer-field": 0.999999,
-  "copy|slot-fill": 0.9375,
+  "copy|slot-fill": 0.933333,
   "eq.decide_factor|option-drop": 0.75,
   "eq.decide_factor|word-field": 0.75,
   "eq.decide_quotient|option-drop": 0.75,
@@ -22,8 +22,10 @@
   "eq.write_quotient|equation-field": 0.999999,
   "mul.fact|number-board": 0.999906,
   "mul.fact|number-field": 0.999999,
-  "mul.one|number-board": 0.999953,
+  "mul.one|number-board": 0.999906,
   "mul.one|number-field": 0.999999,
+  "pv.all_zero|number-board": 0.999999,
+  "pv.all_zero|number-field": 1.0,
   "pv.bring_down|number-board": 0.999999,
   "pv.bring_down|number-field": 1.0,
   "pv.combine|number-field": 0.999999,
@@ -44,30 +46,19 @@
   "copy": 1,
   "mul.fact": 72,
   "mul.one": 9,
-  "pv.bring_down": 6,
+  "pv.all_zero": 0,
+  "pv.bring_down": 8,
   "pv.combine": 105,
-  "pv.compose": 176,
+  "pv.compose": 198,
   "pv.ones": 2,
   "pv.tens": 1,
-  "pv.term_tens": 160,
-  "pv.times_pow10": 30
+  "pv.term_tens": 180,
+  "pv.times_pow10": 90
  },
  "results": {
   "add.fact": [
    [
     3,
-    3
-   ],
-   [
-    6,
-    7
-   ],
-   [
-    10,
-    10
-   ],
-   [
-    12,
     12
    ]
   ],
@@ -79,11 +70,11 @@
   ],
   "mul.fact": [
    [
-    8,
-    8
+    6,
+    6
    ],
    [
-    10,
+    8,
     10
    ],
    [
@@ -91,8 +82,16 @@
     12
    ],
    [
+    14,
+    14
+   ],
+   [
     16,
     16
+   ],
+   [
+    18,
+    18
    ],
    [
     24,
@@ -111,6 +110,18 @@
     36
    ],
    [
+    40,
+    40
+   ],
+   [
+    42,
+    42
+   ],
+   [
+    54,
+    54
+   ],
+   [
     72,
     72
    ]
@@ -118,19 +129,17 @@
   "mul.one": [
    [
     2,
-    2
-   ],
-   [
-    4,
-    5
-   ],
-   [
-    7,
     7
    ],
    [
     9,
     9
+   ]
+  ],
+  "pv.all_zero": [
+   [
+    0,
+    0
    ]
   ],
   "pv.bring_down": [
@@ -140,13 +149,21 @@
    ],
    [
     4,
-    6
+    8
    ]
   ],
   "pv.combine": [
    [
     48,
     48
+   ],
+   [
+    69,
+    69
+   ],
+   [
+    99,
+    99
    ],
    [
     105,
@@ -159,6 +176,22 @@
     32
    ],
    [
+    34,
+    34
+   ],
+   [
+    36,
+    36
+   ],
+   [
+    42,
+    42
+   ],
+   [
+    57,
+    57
+   ],
+   [
     64,
     64
    ],
@@ -167,25 +200,45 @@
     72
    ],
    [
+    84,
+    84
+   ],
+   [
+    90,
+    90
+   ],
+   [
     105,
     105
+   ],
+   [
+    112,
+    112
+   ],
+   [
+    117,
+    117
    ],
    [
     126,
     126
    ],
    [
+    144,
+    144
+   ],
+   [
     176,
     176
+   ],
+   [
+    198,
+    198
    ]
   ],
   "pv.ones": [
    [
     0,
-    0
-   ],
-   [
-    2,
     2
    ]
   ],
@@ -201,8 +254,20 @@
     20
    ],
    [
+    30,
+    30
+   ],
+   [
     40,
     40
+   ],
+   [
+    50,
+    50
+   ],
+   [
+    60,
+    60
    ],
    [
     70,
@@ -217,14 +282,26 @@
     100
    ],
    [
+    120,
+    120
+   ],
+   [
     160,
     160
+   ],
+   [
+    180,
+    180
    ]
   ],
   "pv.times_pow10": [
    [
     30,
     30
+   ],
+   [
+    90,
+    90
    ]
   ]
  },
@@ -241,19 +318,31 @@
    8,
    9,
    10,
+   11,
    12,
+   13,
    14,
    15,
    16,
+   18,
    22,
+   24,
+   27,
    35,
    36,
+   42,
    70,
    90,
    105,
+   112,
+   117,
+   120,
    126,
+   144,
    160,
-   176
+   176,
+   180,
+   198
   ]
  },
  "check_inputs": {},
@@ -299,6 +388,11 @@
    "number-board",
    "number-field"
   ],
+  "pv.all_zero": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
   "pv.bring_down": [
    "number-board",
    "number-field",
@@ -342,6 +436,7 @@
   "given_rows": 3,
   "columns": 3,
   "rows": {
+   "0|pv.all_zero|0": "answer",
    "0|pv.bring_down|0": "answer",
    "1|add.fact|0": "working",
    "1|pv.ones|0": "answer",
@@ -349,25 +444,29 @@
    "2|pv.tens|0": "carry"
   },
   "reads": {
+   "0|pv.all_zero|0": [
+    2,
+    2
+   ],
    "0|pv.bring_down|0": [
-    12,
-    12
+    30,
+    30
    ],
    "1|add.fact|0": [
-    8,
-    12
+    24,
+    32
    ],
    "1|pv.ones|0": [
-    4,
-    4
+    8,
+    8
    ],
    "2|copy|0": [
-    6,
-    6
+    14,
+    14
    ],
    "2|pv.tens|0": [
     0,
-    4
+    8
    ]
   },
   "cells": {
@@ -844,6 +943,690 @@
          "q": [
           126,
           2
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {},
+    "givens": {
+     "a": 9,
+     "b": 10,
+     "c": 2,
+     "story": [
+      {
+       "text": "Sam buys 9 packs with 10 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          9,
+          10
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 2 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          90,
+          2
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "a": 3,
+     "b": 20,
+     "c": 3,
+     "story": [
+      {
+       "text": "Sam buys 3 packs with 20 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          20
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 3 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          60,
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "a": 3,
+     "b": 23,
+     "c": 3,
+     "story": [
+      {
+       "text": "Sam buys 3 packs with 23 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          23
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 3 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          69,
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "a": 5,
+     "b": 18,
+     "c": 3,
+     "story": [
+      {
+       "text": "Sam buys 5 packs with 18 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          5,
+          18
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 3 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          90,
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "a": 9,
+     "b": 6,
+     "c": 3,
+     "story": [
+      {
+       "text": "Sam buys 9 packs with 6 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          9,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 3 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          54,
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "a": 6,
+     "b": 14,
+     "c": 6,
+     "story": [
+      {
+       "text": "Sam buys 6 packs with 14 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          14
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 6 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          84,
+          6
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "a": 3,
+     "b": 10,
+     "c": 5,
+     "story": [
+      {
+       "text": "Sam buys 3 packs with 10 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          10
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 5 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          30,
+          5
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "a": 3,
+     "b": 6,
+     "c": 9,
+     "story": [
+      {
+       "text": "Sam buys 3 packs with 6 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 9 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          18,
+          9
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "a": 3,
+     "b": 19,
+     "c": 3,
+     "story": [
+      {
+       "text": "Sam buys 3 packs with 19 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          19
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 3 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          57,
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "a": 3,
+     "b": 19,
+     "c": 3,
+     "story": [
+      {
+       "text": "Sam buys 3 packs with 19 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          19
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 3 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          57,
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "a": 7,
+     "b": 16,
+     "c": 4,
+     "story": [
+      {
+       "text": "Sam buys 7 packs with 16 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          7,
+          16
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 4 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          112,
+          4
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "a": 2,
+     "b": 17,
+     "c": 2,
+     "story": [
+      {
+       "text": "Sam buys 2 packs with 17 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          17
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 2 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          34,
+          2
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "a": 6,
+     "b": 24,
+     "c": 6,
+     "story": [
+      {
+       "text": "Sam buys 6 packs with 24 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          6,
+          24
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 6 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          144,
+          6
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "a": 2,
+     "b": 18,
+     "c": 9,
+     "story": [
+      {
+       "text": "Sam buys 2 packs with 18 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          2,
+          18
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 9 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          36,
+          9
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "a": 3,
+     "b": 10,
+     "c": 5,
+     "story": [
+      {
+       "text": "Sam buys 3 packs with 10 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          10
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 5 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          30,
+          5
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "a": 9,
+     "b": 22,
+     "c": 6,
+     "story": [
+      {
+       "text": "Sam buys 9 packs with 22 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          9,
+          22
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 6 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          198,
+          6
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "a": 3,
+     "b": 14,
+     "c": 2,
+     "story": [
+      {
+       "text": "Sam buys 3 packs with 14 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          3,
+          14
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 2 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          42,
+          2
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "a": 9,
+     "b": 11,
+     "c": 3,
+     "story": [
+      {
+       "text": "Sam buys 9 packs with 11 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          9,
+          11
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 3 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          99,
+          3
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {},
+    "givens": {
+     "a": 9,
+     "b": 13,
+     "c": 3,
+     "story": [
+      {
+       "text": "Sam buys 9 packs with 13 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          9,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 3 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          117,
+          3
          ]
         }
        ]

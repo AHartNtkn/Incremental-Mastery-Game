@@ -3,7 +3,7 @@
  "grid": [
   {}
  ],
- "instances": 13,
+ "instances": 32,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -40,9 +40,9 @@
   "mix.meth_wholes|word-field": 0.999999,
   "mul.fact|number-board": 0.999968,
   "mul.fact|number-field": 0.999999,
-  "mul.one|number-board": 0.999997,
+  "mul.one|number-board": 0.999996,
   "mul.one|number-field": 0.999999,
-  "pv.add_ten|number-board": 0.99989,
+  "pv.add_ten|number-board": 0.999885,
   "pv.add_ten|number-field": 0.999999,
   "pv.bring_down|number-board": 1.0,
   "pv.bring_down|number-field": 1.0,
@@ -53,37 +53,40 @@
   "pv.split|chart-field": 0.986666,
   "pv.tens|number-board": 0.999872,
   "pv.tens|number-field": 0.999999,
+  "pv.tens_count|number-board": 0.9999,
+  "pv.tens_count|number-field": 0.999999,
   "pv.times_pow10|number-board": 0.999968,
   "pv.times_pow10|number-field": 0.999999,
   "rel.missing_part|relation-field": 0.999999,
-  "sub.decide_lend_here|option-drop": 0.975,
-  "sub.decide_lend_here|word-field": 0.975,
-  "sub.decide_no_regroup|option-drop": 0.998109,
-  "sub.decide_no_regroup|word-field": 0.998109,
+  "sub.decide_lend_here|option-drop": 0.973684,
+  "sub.decide_lend_here|word-field": 0.973684,
+  "sub.decide_no_regroup|option-drop": 0.9975,
+  "sub.decide_no_regroup|word-field": 0.9975,
   "sub.fact|number-board": 0.999962,
   "sub.fact|number-field": 0.999999,
-  "sub.lend|number-board": 0.999885,
+  "sub.lend|number-board": 0.999879,
   "sub.lend|number-field": 0.999999,
   "sub.self|number-board": 0.999984,
   "sub.self|number-field": 0.999999
  },
  "largest_result": {
-  "add.fact": 18,
+  "add.fact": 19,
   "add.missing_fact": 8,
-  "ans.state": 3,
+  "ans.state": 5,
   "cnt.prev": 8,
-  "copy": 3,
+  "copy": 5,
   "div.qdigit": 7,
   "frac.unit_count": 9,
   "frac.whole_as": 10,
   "mul.fact": 64,
-  "mul.one": 3,
-  "pv.add_ten": 14,
+  "mul.one": 8,
+  "pv.add_ten": 17,
   "pv.bring_down": 7,
   "pv.combine": 81,
-  "pv.compose": 54,
+  "pv.compose": 63,
   "pv.ones": 4,
   "pv.tens": 1,
+  "pv.tens_count": 6,
   "pv.times_pow10": 80,
   "sub.fact": 9,
   "sub.lend": 7,
@@ -93,23 +96,7 @@
   "add.fact": [
    [
     3,
-    6
-   ],
-   [
-    8,
-    8
-   ],
-   [
-    10,
-    12
-   ],
-   [
-    14,
-    15
-   ],
-   [
-    17,
-    18
+    19
    ]
   ],
   "add.missing_fact": [
@@ -126,6 +113,10 @@
    [
     3,
     3
+   ],
+   [
+    5,
+    5
    ]
   ],
   "cnt.prev": [
@@ -134,14 +125,14 @@
     2
    ],
    [
-    5,
+    4,
     8
    ]
   ],
   "copy": [
    [
     2,
-    3
+    5
    ]
   ],
   "div.qdigit": [
@@ -157,11 +148,7 @@
   "frac.unit_count": [
    [
     0,
-    3
-   ],
-   [
-    5,
-    6
+    7
    ],
    [
     9,
@@ -171,14 +158,6 @@
   "frac.whole_as": [
    [
     3,
-    5
-   ],
-   [
-    7,
-    8
-   ],
-   [
-    10,
     10
    ]
   ],
@@ -196,7 +175,7 @@
     12
    ],
    [
-    15,
+    14,
     16
    ],
    [
@@ -213,19 +192,43 @@
    ],
    [
     27,
-    27
+    28
+   ],
+   [
+    30,
+    30
    ],
    [
     32,
     32
    ],
    [
+    35,
+    36
+   ],
+   [
     40,
     40
    ],
    [
+    42,
+    42
+   ],
+   [
+    45,
+    45
+   ],
+   [
     48,
     49
+   ],
+   [
+    54,
+    54
+   ],
+   [
+    56,
+    56
    ],
    [
     64,
@@ -235,17 +238,21 @@
   "mul.one": [
    [
     3,
-    3
+    5
+   ],
+   [
+    7,
+    8
    ]
   ],
   "pv.add_ten": [
    [
-    11,
-    12
+    10,
+    14
    ],
    [
-    14,
-    14
+    16,
+    17
    ]
   ],
   "pv.bring_down": [
@@ -260,8 +267,32 @@
   ],
   "pv.combine": [
    [
+    21,
+    23
+   ],
+   [
     27,
     27
+   ],
+   [
+    31,
+    31
+   ],
+   [
+    34,
+    36
+   ],
+   [
+    40,
+    40
+   ],
+   [
+    42,
+    42
+   ],
+   [
+    56,
+    56
    ],
    [
     64,
@@ -273,17 +304,25 @@
    ],
    [
     79,
-    79
-   ],
-   [
-    81,
     81
    ]
   ],
   "pv.compose": [
    [
+    11,
+    12
+   ],
+   [
+    14,
+    14
+   ],
+   [
     16,
-    16
+    17
+   ],
+   [
+    19,
+    19
    ],
    [
     21,
@@ -291,36 +330,48 @@
    ],
    [
     25,
-    26
-   ],
-   [
-    28,
     29
    ],
    [
-    35,
+    31,
+    31
+   ],
+   [
+    33,
     35
+   ],
+   [
+    39,
+    40
+   ],
+   [
+    43,
+    44
    ],
    [
     47,
     47
    ],
    [
-    52,
-    52
+    50,
+    50
    ],
    [
-    54,
+    52,
     54
+   ],
+   [
+    58,
+    58
+   ],
+   [
+    63,
+    63
    ]
   ],
   "pv.ones": [
    [
-    2,
-    2
-   ],
-   [
-    4,
+    0,
     4
    ]
   ],
@@ -330,7 +381,25 @@
     1
    ]
   ],
+  "pv.tens_count": [
+   [
+    1,
+    1
+   ],
+   [
+    6,
+    6
+   ]
+  ],
   "pv.times_pow10": [
+   [
+    20,
+    20
+   ],
+   [
+    30,
+    30
+   ],
    [
     60,
     60
@@ -352,7 +421,7 @@
   ],
   "sub.lend": [
    [
-    4,
+    1,
     7
    ]
   ],
@@ -384,10 +453,15 @@
    27,
    28,
    32,
+   34,
+   35,
+   40,
+   42,
    48,
    49,
    52,
-   54
+   54,
+   56
   ]
  },
  "check_inputs": {},
@@ -494,6 +568,10 @@
    "number-field",
    "tile-to-cell"
   ],
+  "pv.tens_count": [
+   "number-board",
+   "number-field"
+  ],
   "pv.times_pow10": [
    "number-board",
    "number-field"
@@ -528,56 +606,72 @@
   "columns": 2,
   "rows": {
    "0|add.fact|0": "working",
-   "0|add.fact|1": "answer",
+   "0|add.fact|1": "working",
    "0|pv.add_ten|0": "regroup",
    "0|pv.bring_down|0": "working",
    "0|pv.ones|0": "answer",
+   "0|pv.ones|1": "answer",
    "0|sub.fact|0": "working",
    "0|sub.fact|1": "working",
+   "0|sub.self|0": "answer",
    "1|add.fact|0": "answer",
+   "1|add.fact|1": "answer",
    "1|copy|0": "answer",
    "1|copy|1": "answer",
    "1|pv.tens|0": "carry",
+   "1|pv.tens|1": "carry",
    "1|sub.fact|0": "answer",
    "1|sub.lend|0": "regroup",
    "1|sub.self|0": "working"
   },
   "reads": {
    "0|add.fact|0": [
-    4,
-    6
+    12,
+    21
    ],
    "0|add.fact|1": [
-    3,
-    3
+    4,
+    7
    ],
    "0|pv.add_ten|0": [
     0,
-    5
+    15
    ],
    "0|pv.bring_down|0": [
     1,
-    4
+    5
    ],
    "0|pv.ones|0": [
+    10,
+    10
+   ],
+   "0|pv.ones|1": [
     2,
     2
    ],
    "0|sub.fact|0": [
-    6,
-    9
+    18,
+    27
    ],
    "0|sub.fact|1": [
     0,
-    3
+    7
+   ],
+   "0|sub.self|0": [
+    1,
+    1
    ],
    "1|add.fact|0": [
+    10,
+    10
+   ],
+   "1|add.fact|1": [
     2,
     2
    ],
    "1|copy|0": [
-    7,
-    7
+    17,
+    17
    ],
    "1|copy|1": [
     2,
@@ -585,27 +679,31 @@
    ],
    "1|pv.tens|0": [
     0,
+    10
+   ],
+   "1|pv.tens|1": [
+    0,
     2
    ],
    "1|sub.fact|0": [
-    5,
-    5
+    17,
+    17
    ],
    "1|sub.lend|0": [
     0,
-    5
+    15
    ],
    "1|sub.self|0": [
     0,
-    9
+    20
    ]
   },
   "cells": {
    "0|answer": 2,
    "0|regroup": 1,
-   "0|working": 3,
+   "0|working": 4,
    "1|answer": 3,
-   "1|carry": 1,
+   "1|carry": 2,
    "1|regroup": 1,
    "1|working": 1
   }
@@ -960,6 +1058,519 @@
           3,
           3,
           5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {},
+    "givens": {
+     "w1": 4,
+     "n1": 1,
+     "w2": 5,
+     "n2": 0,
+     "d": 8,
+     "story": [
+      {
+       "text": "A trail is 5 0/8 miles long, and a hiker has walked 4 1/8 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          5,
+          0,
+          4,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "w1": 1,
+     "n1": 5,
+     "w2": 6,
+     "n2": 1,
+     "d": 7,
+     "story": [
+      {
+       "text": "A trail is 6 1/7 miles long, and a hiker has walked 1 5/7 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          6,
+          1,
+          1,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "w1": 5,
+     "n1": 1,
+     "w2": 8,
+     "n2": 4,
+     "d": 6,
+     "story": [
+      {
+       "text": "A trail is 8 4/6 miles long, and a hiker has walked 5 1/6 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          8,
+          4,
+          5,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "w1": 3,
+     "n1": 6,
+     "w2": 5,
+     "n2": 7,
+     "d": 9,
+     "story": [
+      {
+       "text": "A trail is 5 7/9 miles long, and a hiker has walked 3 6/9 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          5,
+          7,
+          3,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "w1": 4,
+     "n1": 1,
+     "w2": 5,
+     "n2": 2,
+     "d": 5,
+     "story": [
+      {
+       "text": "A trail is 5 2/5 miles long, and a hiker has walked 4 1/5 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          5,
+          2,
+          4,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "w1": 5,
+     "n1": 5,
+     "w2": 6,
+     "n2": 0,
+     "d": 6,
+     "story": [
+      {
+       "text": "A trail is 6 0/6 miles long, and a hiker has walked 5 5/6 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          6,
+          0,
+          5,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "w1": 2,
+     "n1": 0,
+     "w2": 6,
+     "n2": 2,
+     "d": 8,
+     "story": [
+      {
+       "text": "A trail is 6 2/8 miles long, and a hiker has walked 2 0/8 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          6,
+          2,
+          2,
+          0
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "w1": 3,
+     "n1": 2,
+     "w2": 4,
+     "n2": 6,
+     "d": 7,
+     "story": [
+      {
+       "text": "A trail is 4 6/7 miles long, and a hiker has walked 3 2/7 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          4,
+          6,
+          3,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "w1": 4,
+     "n1": 7,
+     "w2": 7,
+     "n2": 0,
+     "d": 8,
+     "story": [
+      {
+       "text": "A trail is 7 0/8 miles long, and a hiker has walked 4 7/8 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          7,
+          0,
+          4,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "w1": 3,
+     "n1": 3,
+     "w2": 7,
+     "n2": 4,
+     "d": 5,
+     "story": [
+      {
+       "text": "A trail is 7 4/5 miles long, and a hiker has walked 3 3/5 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          7,
+          4,
+          3,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "w1": 1,
+     "n1": 2,
+     "w2": 8,
+     "n2": 4,
+     "d": 6,
+     "story": [
+      {
+       "text": "A trail is 8 4/6 miles long, and a hiker has walked 1 2/6 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          8,
+          4,
+          1,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "w1": 2,
+     "n1": 5,
+     "w2": 3,
+     "n2": 6,
+     "d": 7,
+     "story": [
+      {
+       "text": "A trail is 3 6/7 miles long, and a hiker has walked 2 5/7 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          3,
+          6,
+          2,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "w1": 1,
+     "n1": 5,
+     "w2": 6,
+     "n2": 5,
+     "d": 8,
+     "story": [
+      {
+       "text": "A trail is 6 5/8 miles long, and a hiker has walked 1 5/8 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          6,
+          5,
+          1,
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "w1": 5,
+     "n1": 3,
+     "w2": 7,
+     "n2": 1,
+     "d": 4,
+     "story": [
+      {
+       "text": "A trail is 7 1/4 miles long, and a hiker has walked 5 3/4 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          7,
+          1,
+          5,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "w1": 2,
+     "n1": 2,
+     "w2": 3,
+     "n2": 4,
+     "d": 10,
+     "story": [
+      {
+       "text": "A trail is 3 4/10 miles long, and a hiker has walked 2 2/10 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          3,
+          4,
+          2,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "w1": 3,
+     "n1": 4,
+     "w2": 6,
+     "n2": 4,
+     "d": 9,
+     "story": [
+      {
+       "text": "A trail is 6 4/9 miles long, and a hiker has walked 3 4/9 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          6,
+          4,
+          3,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "w1": 1,
+     "n1": 7,
+     "w2": 8,
+     "n2": 0,
+     "d": 10,
+     "story": [
+      {
+       "text": "A trail is 8 0/10 miles long, and a hiker has walked 1 7/10 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          8,
+          0,
+          1,
+          7
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "w1": 5,
+     "n1": 2,
+     "w2": 7,
+     "n2": 0,
+     "d": 8,
+     "story": [
+      {
+       "text": "A trail is 7 0/8 miles long, and a hiker has walked 5 2/8 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          7,
+          0,
+          5,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {},
+    "givens": {
+     "w1": 6,
+     "n1": 6,
+     "w2": 7,
+     "n2": 7,
+     "d": 8,
+     "story": [
+      {
+       "text": "A trail is 7 7/8 miles long, and a hiker has walked 6 6/8 miles of it. How many miles are left to walk?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          7,
+          7,
+          6,
+          6
          ]
         }
        ]

@@ -1,7 +1,9 @@
 # 128. Single-step pools large enough for a lesson
 
 **Status:** resolution in part (Claude, 2026-12-02), built for §2;
-§4 is open. Governs: a written anchor's posed pool:
+§3 is asked in ask 130; §4 is open. The pool's target size is now
+POOL_PROBLEMS (note 129), not one lesson's 7; §2's fill rule applies to
+it unchanged. Governs: a written anchor's posed pool:
 content/grade4/procedure/tools/instances.py (harvest). Update this line
 and the index row when it becomes a rule (CLAUDE.md, "How to settle an
 open question" step 4).
@@ -56,18 +58,17 @@ failure (G4 one more pass; G10, G12, G14, G16 unchanged).
 
 ## 3. Pools that cannot grow: the domain is exhausted
 
-36 anchors stay below 7. For 24 of them the step's input is a finite
-symbolic set and the pool already holds all of it: a relation sign
-(`test.is_less`, `test.is_equal`, `test.is_greater`, `test.relation`,
-`cmp.*`, `card.*`, `dist.decide_from_candidate`, `ins.decide_here`,
-`frac.via_gap`, `rnd.decide_down_half`, `mix.decide_wholes_differ`), a
-truth value (`logic.and`, `logic.and_not`, `fac.decide_go_on`), a side
+For 24 of the short anchors the step's input is a finite symbolic set and
+the pool already holds all of it: a relation sign (`test.is_less`,
+`test.is_equal`, `test.is_greater`, `test.relation`, `cmp.*`, `card.*`,
+`dist.decide_from_candidate`, `ins.decide_here`, `frac.via_gap`,
+`rnd.decide_down_half`, `mix.decide_wholes_differ`), a truth value
+(`logic.and`, `logic.and_not`, `fac.decide_go_on`), a side
 (`ang.decide_inner`), a shape name (`geo.side_count`, `ang.full_turn`), a
-unit pair (`unit.factor`). No procedure can pose an unseen problem there:
-none exists. A repeat in those pools is not the failure Anthony named: a
-retry repeats a problem when an unseen one would test the skill better,
-and here the skill's whole content is the finite table the pool already
-holds.
+unit pair (`unit.factor`). No draw can add a problem there. Whether a
+right answer on an already-seen problem of such a skill is evidence of the
+skill, or whether such a skill must be scored some other way, is asked in
+[ask 130](130-when-a-repeat-is-harmful-ask.md) question 3.
 
 ## 4. Open: numeric steps whose sampled inputs are few
 

@@ -2442,3 +2442,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Why: the anchors' pools were bounded by how often the step occurred in about ten draws per family, not by the draws' support (note 128 §1). Pools whose step takes a finite symbolic input already hold the whole domain and cannot grow (§3); twelve numeric steps with few sampled inputs stay open (§4, design Part D item 6).
 - Code: `content/grade4/procedure/tools/instances.py` `harvest`.
 
+## 2026-12-02: A skill's pool holds the problems it poses to any player who never fails (note 129)
+
+- Who: Anthony, 03:34 ("These happen AFTER the lesson. Do we have enough problems for all the skills?"); derived by Claude (note 129).
+- What: each family's posed pool holds POOL_PROBLEMS problems, its bank problem and POOL_PROBLEMS − 1 draws. POOL_PROBLEMS = the longest lesson (1 + LESSON_WRONG_ANSWERS + MAX_SCORED = 7) plus the reviews from S0_HARD to S_MAX on the all-Hard passing path at TARGET (23), so 30, computed by `game/tools/constants.py` `passing_reviews`; `content/grade4/procedure/tools/pool.py` reads it. A player who never fails a review is shown no problem twice on the model's schedule. For players who fail reviews, and for single steps whose inputs are fewer than any such pool, the requirement is a bound on remembering a specific problem, asked in ask 130.
+- Why: the pool of about ten per skill was never derived from what a skill poses, and reviews draw from the same pool as the lesson.
+- Supersedes: about ten stored problems per skill (P §7.3 step 1, §7.18 rule 12; Q-POOL). UNDERSTANDING.md §4's "About 10 problems per skill (11-24)" is Anthony's confirmed text and is left for him to change.
+

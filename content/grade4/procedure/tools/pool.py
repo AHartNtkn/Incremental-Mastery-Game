@@ -19,7 +19,7 @@ seconds: about a hundred instances per family.
 Run from content/grade4/procedure:
     python3 tools/pool.py            (writes pool/<family>.json)
 """
-import csv, hashlib, inspect, itertools, json, math, multiprocessing as mp, pathlib, random, sys
+import csv, hashlib, re, inspect, itertools, json, math, multiprocessing as mp, pathlib, random, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
@@ -31,7 +31,11 @@ import translate as TR       # noqa: E402
 import chart as CH           # noqa: E402
 
 OUT = PROC / "pool"
-SEEDS = 10          # fresh instances per family: about ten stored problems per skill (P.md §7.3)
+# fresh instances per family: the pool holds POOL_PROBLEMS problems (the bank problem and SEEDS draws), the
+# distinct problems a skill poses to any player who never fails a review (theory/129; game constants stage)
+POOL_PROBLEMS = int(re.search(r"export const POOL_PROBLEMS = (\d+);",
+                              (PROC.parents[2] / "game/src/core/constants.generated.ts").read_text()).group(1))
+SEEDS = POOL_PROBLEMS - 1
 TRIES = 10_000      # draws tried for one instance
 
 

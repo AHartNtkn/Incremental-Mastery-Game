@@ -152,6 +152,19 @@ def fsrs_initial_stability(w):
     return w[2]
 
 
+def passing_reviews(w, diff, cap, hard, target):
+    """Reviews a unit takes from its first stability to the cap on the slowest path that never fails: every
+    grade Hard (first stability w[1], each success at the Hard factor), each review at the target recall,
+    where the interval equals the stability (memory.ts sSuccess). Theory/129: no passing player is shown a
+    problem twice while the pool holds this many reviews plus the longest lesson."""
+    s, n = float(w[1]), 0
+    inc = math.exp(float(w[8])) * (11 - float(diff)) * (math.exp(float(w[10]) * (1 - float(target))) - 1) * float(hard)
+    while s < float(cap):
+        s = min(float(cap), s * (1 + inc * s ** (-float(w[9]))))
+        n += 1
+    return n
+
+
 def release_threshold(ratio):
     """Note 42 Q1: release when the first spaced use succeeds with probability p* = C_P / (C_P + C_F)."""
     cp, cf = ratio
@@ -336,6 +349,11 @@ def derive(v, kind):
     put("LESSON_WRONG_ANSWERS", Fraction(lesson_wrong_answers(int(v["MA_KP_QUESTIONS"]), int(v["LESSON_AGREEING_SCORED"]))),
         "Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a)",
         ["MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED"])
+    target = fsrs_target(v["FACT"], v["DECAY"])
+    lesson = 1 + lesson_wrong_answers(int(v["MA_KP_QUESTIONS"]), int(v["LESSON_AGREEING_SCORED"])) + max_scored(int(v["LESSON_AGREEING_SCORED"]))
+    put("POOL_PROBLEMS", Fraction(lesson + passing_reviews(v["W"], v["DIFF"], v["S_MAX"], v["FSRS_HARD_PENALTY"], target)),
+        "theory/129: the longest lesson (worked example, LESSON_WRONG_ANSWERS practice, MAX_SCORED scored) plus the reviews from S0_HARD to S_MAX on the all-Hard passing path at TARGET: the distinct problems a skill poses to any player who never fails",
+        ["W", "DIFF", "S_MAX", "FSRS_HARD_PENALTY", "FACT", "DECAY", "MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED"])
     block, bits, stages = hold_block(v["W"], v["FACT"], v["DIFF"], v["S_MAX"], v["HOLD_BASE_FLOOR"],
                                      v["HOLD_GROWTH_LOWER"], v["HOLD_CAP_POWER_LOWER"])
     hold_uses = ["W", "FACT", "DIFF", "S_MAX", "HOLD_BASE_FLOOR", "HOLD_GROWTH_LOWER", "HOLD_CAP_POWER_LOWER"]

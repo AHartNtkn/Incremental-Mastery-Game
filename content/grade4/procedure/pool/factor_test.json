@@ -3,7 +3,7 @@
  "grid": [
   {}
  ],
- "instances": 13,
+ "instances": 32,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -15,6 +15,8 @@
   "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.999908,
   "mul.one|number-field": 0.999999,
+  "pv.bring_down|number-board": 0.999999,
+  "pv.bring_down|number-field": 0.999999,
   "pv.count_units|number-board": 0.999999,
   "pv.count_units|number-field": 0.999999,
   "pv.split|chart-field": 0.995,
@@ -30,32 +32,41 @@
   "test.ends_0_or_5|word-field": 0.833333,
   "test.even|option-drop": 0.833333,
   "test.even|word-field": 0.833333,
-  "test.zero|option-drop": 0.954545,
-  "test.zero|word-field": 0.954545
+  "test.zero|option-drop": 0.944444,
+  "test.zero|word-field": 0.944444
  },
  "largest_result": {
-  "div.qdigit": 5,
-  "mul.fact": 24,
-  "mul.one": 7,
-  "pv.count_units": 29,
+  "div.qdigit": 6,
+  "mul.fact": 30,
+  "mul.one": 9,
+  "pv.bring_down": 3,
+  "pv.count_units": 33,
   "sub.fact": 5,
   "sub.self": 0
  },
  "results": {
   "div.qdigit": [
    [
-    1,
-    2
-   ],
-   [
-    4,
-    5
+    0,
+    6
    ]
   ],
   "mul.fact": [
    [
+    6,
+    6
+   ],
+   [
     8,
     8
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    18,
+    18
    ],
    [
     20,
@@ -64,36 +75,58 @@
    [
     24,
     24
+   ],
+   [
+    30,
+    30
    ]
   ],
   "mul.one": [
    [
-    4,
+    3,
     4
    ],
    [
     6,
-    7
+    9
+   ]
+  ],
+  "pv.bring_down": [
+   [
+    3,
+    3
    ]
   ],
   "pv.count_units": [
    [
-    8,
+    2,
+    2
+   ],
+   [
+    7,
     9
    ],
    [
-    20,
+    12,
+    13
+   ],
+   [
+    19,
     20
    ],
    [
     29,
     29
+   ],
+   [
+    33,
+    33
    ]
   ],
   "sub.fact": [
    [
     1,
-    2
+    3
    ],
    [
     5,
@@ -124,6 +157,10 @@
    "number-field"
   ],
   "mul.one": [
+   "number-board",
+   "number-field"
+  ],
+  "pv.bring_down": [
    "number-board",
    "number-field"
   ],
@@ -168,9 +205,14 @@
   "given_rows": 2,
   "columns": 2,
   "rows": {
+   "0|pv.bring_down|0": "working",
    "0|sub.fact|0": "working"
   },
   "reads": {
+   "0|pv.bring_down|0": [
+    0,
+    1
+   ],
    "0|sub.fact|0": [
     0,
     1
@@ -288,6 +330,158 @@
     "givens": {
      "n": 35,
      "k": 4
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {},
+    "givens": {
+     "n": 63,
+     "k": 7
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "n": 82,
+     "k": 8
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "n": 93,
+     "k": 2
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "n": 60,
+     "k": 9
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "n": 58,
+     "k": 7
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "n": 93,
+     "k": 6
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "n": 60,
+     "k": 2
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "n": 56,
+     "k": 6
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "n": 49,
+     "k": 5
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "n": 79,
+     "k": 3
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "n": 36,
+     "k": 6
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "n": 97,
+     "k": 9
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "n": 45,
+     "k": 9
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "n": 21,
+     "k": 9
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "n": 72,
+     "k": 8
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "n": 93,
+     "k": 4
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "n": 31,
+     "k": 5
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "n": 26,
+     "k": 6
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {},
+    "givens": {
+     "n": 42,
+     "k": 3
     }
    }
   ]

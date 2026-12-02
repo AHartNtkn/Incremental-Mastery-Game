@@ -250,7 +250,11 @@ available, they should dominate the other options" (11-26 18:58).
   problem" (12-02 03:00). Each problem posed, on any day, is one the player
   has not been shown while the skill's pool has one left; then the one shown
   longest ago (decision 2026-12-02 "No problem is posed twice while an
-  unseen one is left").
+  unseen one is left"). Reviews draw from the same pool after the lesson
+  ("These happen AFTER the lesson. Do we have enough problems for all the
+  skills?", 12-02 03:34), so a pool holds POOL_PROBLEMS = 30: the longest
+  lesson plus the reviews of the slowest player who never fails
+  ([note 129](theory/129-problems-a-skill-poses.md)).
 
 ### A6. Mastery, grading and scheduling
 
@@ -838,12 +842,18 @@ authority)
    their regimes, and how the horizon and rollout count are then set by
    the error they allow ([note 120](theory/120-planner-discount-horizon-rollouts.md)).
 5. **A puzzle's ε** ([note 119](theory/119-puzzle-bonus-epsilon.md)).
-6. **Single steps whose sampled inputs are fewer than a lesson poses.**
-   Twelve grade 4 written anchors take numbers but their source-estimated
-   draws give them 1 to 6 distinct inputs, below the 7 problems one lesson
-   can pose, so a lesson there repeats a problem. Whether to widen them
-   by sampling more source problems, or what P makes of a written anchor
-   in that case ([note 128](theory/128-single-step-pools.md) §4).
+6. **Pools for players who fail reviews, and for single steps with few
+   inputs.** A pool of POOL_PROBLEMS = 30 shows no repeat to a player who
+   never fails a review ([note 129](theory/129-problems-a-skill-poses.md));
+   for everyone else the size needs a law of how long a specific problem's
+   result is remembered, and 24 single steps have fewer possible inputs
+   than any pool size: [ask 130](theory/130-when-a-repeat-is-harmful-ask.md).
+   Twelve numeric single steps have only 1 to 6 inputs in the sampled
+   problems' draws ([note 128](theory/128-single-step-pools.md) §4);
+   grade 4's domain was sampled from the 2024 to 2026 forms only, while
+   note 39 S2 takes every administration under the current
+   specifications, so re-running P step 1 on the earlier forms is the
+   governed way to widen them.
 
 Each is a constraint-satisfaction problem, so each becomes a research note
 (`procedure/note.py new`) whose answer is a procedure that calculates the

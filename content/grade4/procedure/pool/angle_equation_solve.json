@@ -3,11 +3,12 @@
  "grid": [
   {}
  ],
- "instances": 12,
+ "instances": 31,
  "failures": 0,
  "failed": [],
  "least_evidence": {
   "ans.state|answer-field": 0.999999,
+  "copy|slot-fill": 0.90909,
   "eq.decide_addend|option-drop": 0.75,
   "eq.decide_addend|word-field": 0.75,
   "eq.decide_difference|option-drop": 0.75,
@@ -31,26 +32,29 @@
   "sub.fact|number-field": 0.999999,
   "sub.lend|number-board": 0.999425,
   "sub.lend|number-field": 0.999999,
-  "sub.self|number-board": 0.999981,
+  "sub.self|number-board": 0.999971,
   "sub.self|number-field": 0.999999
  },
  "largest_result": {
+  "copy": 3,
   "pv.add_ten": 15,
   "pv.all_zero": 0,
   "pv.bring_down": 6,
-  "pv.compose": 260,
+  "pv.compose": 307,
   "sub.fact": 8,
   "sub.lend": 8,
   "sub.self": 0
  },
  "results": {
+  "copy": [
+   [
+    1,
+    3
+   ]
+  ],
   "pv.add_ten": [
    [
     10,
-    11
-   ],
-   [
-    13,
     13
    ],
    [
@@ -66,11 +70,19 @@
   ],
   "pv.bring_down": [
    [
+    2,
+    2
+   ],
+   [
     5,
     6
    ]
   ],
   "pv.compose": [
+   [
+    12,
+    12
+   ],
    [
     20,
     20
@@ -84,12 +96,24 @@
     27
    ],
    [
+    35,
+    35
+   ],
+   [
     38,
     38
    ],
    [
+    40,
+    40
+   ],
+   [
     45,
-    45
+    47
+   ],
+   [
+    51,
+    51
    ],
    [
     53,
@@ -100,20 +124,60 @@
     56
    ],
    [
+    60,
+    60
+   ],
+   [
+    74,
+    74
+   ],
+   [
     88,
     88
+   ],
+   [
+    103,
+    103
+   ],
+   [
+    105,
+    105
+   ],
+   [
+    110,
+    110
    ],
    [
     151,
     151
    ],
    [
+    170,
+    170
+   ],
+   [
     203,
     203
    ],
    [
+    248,
+    248
+   ],
+   [
     260,
     260
+   ],
+   [
+    268,
+    268
+   ],
+   [
+    273,
+    273
+   ],
+   [
+    307,
+    307
    ]
   ],
   "sub.fact": [
@@ -143,12 +207,38 @@
    ]
   ]
  },
- "responses": {},
+ "responses": {
+  "copy|slot-fill": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   15,
+   30,
+   32,
+   53,
+   87,
+   92,
+   120,
+   135,
+   180,
+   360
+  ]
+ },
  "check_inputs": {},
  "ineligible": {},
  "templates": {
   "ans.state": [
    "answer-field"
+  ],
+  "copy": [
+   "slot-fill"
   ],
   "eq.decide_addend": [
    "option-drop",
@@ -226,6 +316,7 @@
    "1|sub.fact|0": "answer",
    "1|sub.lend|0": "regroup",
    "1|sub.self|0": "answer",
+   "2|copy|0": "answer",
    "2|sub.fact|0": "answer",
    "2|sub.lend|0": "regroup",
    "2|sub.self|0": "working"
@@ -233,51 +324,55 @@
   "reads": {
    "0|pv.add_ten|0": [
     0,
-    16
+    36
    ],
    "0|pv.all_zero|0": [
-    3,
-    3
+    13,
+    13
    ],
    "0|pv.bring_down|0": [
-    2,
-    2
-   ],
-   "0|sub.fact|0": [
-    18,
-    18
-   ],
-   "1|pv.add_ten|0": [
-    0,
-    8
-   ],
-   "1|pv.bring_down|0": [
     4,
     4
    ],
-   "1|sub.fact|0": [
-    17,
-    17
+   "0|sub.fact|0": [
+    44,
+    44
    ],
-   "1|sub.lend|0": [
+   "1|pv.add_ten|0": [
     0,
-    16
+    24
    ],
-   "1|sub.self|0": [
-    2,
-    2
-   ],
-   "2|sub.fact|0": [
+   "1|pv.bring_down|0": [
     6,
     6
    ],
+   "1|sub.fact|0": [
+    47,
+    47
+   ],
+   "1|sub.lend|0": [
+    0,
+    36
+   ],
+   "1|sub.self|0": [
+    8,
+    8
+   ],
+   "2|copy|0": [
+    14,
+    14
+   ],
+   "2|sub.fact|0": [
+    8,
+    8
+   ],
    "2|sub.lend|0": [
     0,
-    8
+    24
    ],
    "2|sub.self|0": [
     0,
-    6
+    10
    ]
   },
   "cells": {
@@ -613,6 +708,481 @@
          "q": [
           90,
           52
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {},
+    "givens": {
+     "whole": 90,
+     "known": [
+      55
+     ],
+     "story": [
+      {
+       "text": "An angle of 90\u00b0 is made of two angles, and one of them measures 55\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          90,
+          55
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "whole": 360,
+     "known": [
+      53
+     ],
+     "story": [
+      {
+       "text": "An angle of 360\u00b0 is made of two angles, and one of them measures 53\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          360,
+          53
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "whole": 180,
+     "known": [
+      10
+     ],
+     "story": [
+      {
+       "text": "An angle of 180\u00b0 is made of two angles, and one of them measures 10\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          180,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "whole": 135,
+     "known": [
+      61
+     ],
+     "story": [
+      {
+       "text": "An angle of 135\u00b0 is made of two angles, and one of them measures 61\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          135,
+          61
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "whole": 120,
+     "known": [
+      97
+     ],
+     "story": [
+      {
+       "text": "An angle of 120\u00b0 is made of two angles, and one of them measures 97\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          120,
+          97
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "whole": 90,
+     "known": [
+      30
+     ],
+     "story": [
+      {
+       "text": "An angle of 90\u00b0 is made of two angles, and one of them measures 30\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          90,
+          30
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "whole": 360,
+     "known": [
+      87
+     ],
+     "story": [
+      {
+       "text": "An angle of 360\u00b0 is made of two angles, and one of them measures 87\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          360,
+          87
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "whole": 120,
+     "known": [
+      75
+     ],
+     "story": [
+      {
+       "text": "An angle of 120\u00b0 is made of two angles, and one of them measures 75\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          120,
+          75
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "whole": 360,
+     "known": [
+      92
+     ],
+     "story": [
+      {
+       "text": "An angle of 360\u00b0 is made of two angles, and one of them measures 92\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          360,
+          92
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "whole": 90,
+     "known": [
+      78
+     ],
+     "story": [
+      {
+       "text": "An angle of 90\u00b0 is made of two angles, and one of them measures 78\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          90,
+          78
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "whole": 135,
+     "known": [
+      30
+     ],
+     "story": [
+      {
+       "text": "An angle of 135\u00b0 is made of two angles, and one of them measures 30\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          135,
+          30
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "whole": 120,
+     "known": [
+      100
+     ],
+     "story": [
+      {
+       "text": "An angle of 120\u00b0 is made of two angles, and one of them measures 100\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          120,
+          100
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "whole": 360,
+     "known": [
+      313
+     ],
+     "story": [
+      {
+       "text": "An angle of 360\u00b0 is made of two angles, and one of them measures 313\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          360,
+          313
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "whole": 120,
+     "known": [
+      74
+     ],
+     "story": [
+      {
+       "text": "An angle of 120\u00b0 is made of two angles, and one of them measures 74\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          120,
+          74
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "whole": 135,
+     "known": [
+      84
+     ],
+     "story": [
+      {
+       "text": "An angle of 135\u00b0 is made of two angles, and one of them measures 84\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          135,
+          84
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "whole": 120,
+     "known": [
+      10
+     ],
+     "story": [
+      {
+       "text": "An angle of 120\u00b0 is made of two angles, and one of them measures 10\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          120,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "whole": 360,
+     "known": [
+      112
+     ],
+     "story": [
+      {
+       "text": "An angle of 360\u00b0 is made of two angles, and one of them measures 112\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          360,
+          112
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "whole": 135,
+     "known": [
+      32
+     ],
+     "story": [
+      {
+       "text": "An angle of 135\u00b0 is made of two angles, and one of them measures 32\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          135,
+          32
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "x"
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {},
+    "givens": {
+     "whole": 120,
+     "known": [
+      80
+     ],
+     "story": [
+      {
+       "text": "An angle of 120\u00b0 is made of two angles, and one of them measures 80\u00b0. Write and solve an equation with the letter x for the measure of the other angle.",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          120,
+          80
          ]
         }
        ]

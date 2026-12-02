@@ -14,10 +14,14 @@
    "d": 6
   }
  ],
- "instances": 14,
+ "instances": 26,
  "failures": 0,
  "failed": [],
  "least_evidence": {
+  "add.decide_carry|option-drop": 0.973684,
+  "add.decide_carry|word-field": 0.973684,
+  "add.fact|number-board": 0.999992,
+  "add.fact|number-field": 0.999999,
   "cnt.intervals|number-board": 0.997701,
   "cnt.intervals|number-field": 0.999999,
   "div.fact|number-board": 0.999908,
@@ -32,17 +36,37 @@
   "mul.fact|number-field": 0.999999,
   "mul.missing_fact|number-board": 0.999908,
   "mul.missing_fact|number-field": 0.999999,
+  "mul.one|number-board": 0.999977,
+  "mul.one|number-field": 0.999999,
+  "pv.bring_down|number-board": 1.0,
+  "pv.bring_down|number-field": 1.0,
+  "pv.combine|number-field": 1.0,
+  "pv.compose|number-field": 1.0,
+  "pv.split|chart-field": 0.998461,
+  "pv.term_tens|number-field": 0.999999,
   "rel.equal_groups_total|relation-field": 0.999999,
   "rel.share_equally|relation-field": 0.999999
  },
  "largest_result": {
+  "add.fact": 3,
   "cnt.intervals": 12,
   "div.fact": 2,
-  "line.count_on": 16,
+  "line.count_on": 34,
   "mul.fact": 16,
-  "mul.missing_fact": 2
+  "mul.missing_fact": 2,
+  "mul.one": 2,
+  "pv.bring_down": 4,
+  "pv.combine": 28,
+  "pv.compose": 34,
+  "pv.term_tens": 20
  },
  "results": {
+  "add.fact": [
+   [
+    3,
+    3
+   ]
+  ],
   "cnt.intervals": [
    [
     2,
@@ -51,6 +75,10 @@
    [
     6,
     6
+   ],
+   [
+    8,
+    8
    ],
    [
     12,
@@ -66,10 +94,6 @@
   "line.count_on": [
    [
     3,
-    3
-   ],
-   [
-    5,
     10
    ],
    [
@@ -77,8 +101,16 @@
     12
    ],
    [
-    16,
+    14,
     16
+   ],
+   [
+    28,
+    28
+   ],
+   [
+    34,
+    34
    ]
   ],
   "mul.fact": [
@@ -95,6 +127,10 @@
     10
    ],
    [
+    14,
+    14
+   ],
+   [
     16,
     16
    ]
@@ -104,12 +140,51 @@
     2,
     2
    ]
+  ],
+  "mul.one": [
+   [
+    2,
+    2
+   ]
+  ],
+  "pv.bring_down": [
+   [
+    4,
+    4
+   ]
+  ],
+  "pv.combine": [
+   [
+    28,
+    28
+   ]
+  ],
+  "pv.compose": [
+   [
+    34,
+    34
+   ]
+  ],
+  "pv.term_tens": [
+   [
+    20,
+    20
+   ]
   ]
  },
  "responses": {},
  "check_inputs": {},
  "ineligible": {},
  "templates": {
+  "add.decide_carry": [
+   "option-drop",
+   "word-field"
+  ],
+  "add.fact": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
   "cnt.intervals": [
    "number-board",
    "number-field"
@@ -138,6 +213,27 @@
    "number-board",
    "number-field"
   ],
+  "mul.one": [
+   "number-board",
+   "number-field"
+  ],
+  "pv.bring_down": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "pv.combine": [
+   "number-field"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
+  "pv.split": [
+   "chart-field"
+  ],
+  "pv.term_tens": [
+   "number-field"
+  ],
   "rel.equal_groups_total": [
    "relation-field"
   ],
@@ -145,7 +241,29 @@
    "relation-field"
   ]
  },
- "chart": null,
+ "chart": {
+  "keys": "trace",
+  "given_rows": 3,
+  "columns": 2,
+  "rows": {
+   "0|pv.bring_down|0": "answer",
+   "1|add.fact|0": "answer"
+  },
+  "reads": {
+   "0|pv.bring_down|0": [
+    2,
+    2
+   ],
+   "1|add.fact|0": [
+    2,
+    2
+   ]
+  },
+  "cells": {
+   "0|answer": 1,
+   "1|answer": 1
+  }
+ },
  "bank": {
   "problems": 2
  },
@@ -350,6 +468,253 @@
      "d": 4,
      "line": {
       "intervals": 4
+     }
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {
+     "d": 6
+    },
+    "givens": {
+     "n": 14,
+     "d": 6,
+     "line": {
+      "intervals": 12
+     }
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {
+     "d": 2
+    },
+    "givens": {
+     "n": 3,
+     "d": 2,
+     "line": {
+      "intervals": 4
+     }
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {
+     "d": 3
+    },
+    "givens": {
+     "n": 8,
+     "d": 3,
+     "line": {
+      "intervals": 3
+     }
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {
+     "d": 4
+    },
+    "givens": {
+     "n": 8,
+     "d": 4,
+     "line": {
+      "intervals": 4
+     }
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {
+     "d": 6
+    },
+    "givens": {
+     "n": 17,
+     "d": 6,
+     "line": {
+      "intervals": 12
+     }
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {
+     "d": 2
+    },
+    "givens": {
+     "n": 3,
+     "d": 2,
+     "line": {
+      "intervals": 4
+     }
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {
+     "d": 3
+    },
+    "givens": {
+     "n": 6,
+     "d": 3,
+     "line": {
+      "intervals": 3
+     }
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {
+     "d": 4
+    },
+    "givens": {
+     "n": 8,
+     "d": 4,
+     "line": {
+      "intervals": 8
+     }
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {
+     "d": 6
+    },
+    "givens": {
+     "n": 10,
+     "d": 6,
+     "line": {
+      "intervals": 6
+     }
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {
+     "d": 2
+    },
+    "givens": {
+     "n": 4,
+     "d": 2,
+     "line": {
+      "intervals": 2
+     }
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {
+     "d": 3
+    },
+    "givens": {
+     "n": 7,
+     "d": 3,
+     "line": {
+      "intervals": 3
+     }
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {
+     "d": 4
+    },
+    "givens": {
+     "n": 6,
+     "d": 4,
+     "line": {
+      "intervals": 4
+     }
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {
+     "d": 6
+    },
+    "givens": {
+     "n": 15,
+     "d": 6,
+     "line": {
+      "intervals": 6
+     }
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {
+     "d": 2
+    },
+    "givens": {
+     "n": 4,
+     "d": 2,
+     "line": {
+      "intervals": 4
+     }
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {
+     "d": 3
+    },
+    "givens": {
+     "n": 5,
+     "d": 3,
+     "line": {
+      "intervals": 6
+     }
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {
+     "d": 4
+    },
+    "givens": {
+     "n": 7,
+     "d": 4,
+     "line": {
+      "intervals": 8
+     }
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {
+     "d": 6
+    },
+    "givens": {
+     "n": 8,
+     "d": 6,
+     "line": {
+      "intervals": 6
+     }
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {
+     "d": 2
+    },
+    "givens": {
+     "n": 3,
+     "d": 2,
+     "line": {
+      "intervals": 2
+     }
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {
+     "d": 3
+    },
+    "givens": {
+     "n": 5,
+     "d": 3,
+     "line": {
+      "intervals": 3
      }
     }
    }

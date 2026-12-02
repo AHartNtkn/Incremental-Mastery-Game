@@ -3,12 +3,12 @@
  "grid": [
   {}
  ],
- "instances": 14,
+ "instances": 33,
  "failures": 0,
  "failed": [],
  "least_evidence": {
-  "add.decide_carry|option-drop": 0.977272,
-  "add.decide_carry|word-field": 0.977272,
+  "add.decide_carry|option-drop": 0.97619,
+  "add.decide_carry|word-field": 0.97619,
   "add.fact|number-board": 0.999993,
   "add.fact|number-field": 0.999999,
   "copy|slot-fill": 0.933333,
@@ -20,6 +20,7 @@
   "pv.all_zero|number-field": 1.0,
   "pv.bring_down|number-board": 1.0,
   "pv.bring_down|number-field": 1.0,
+  "pv.combine|number-field": 0.999999,
   "pv.compose|number-field": 1.0,
   "pv.ones|number-board": 0.999895,
   "pv.ones|number-field": 0.999999,
@@ -28,42 +29,39 @@
   "pv.tens|number-field": 0.999999,
   "pv.term_hundreds|number-field": 0.999999,
   "pv.term_tens|number-field": 0.999999,
-  "pv.unit_product|number-board": 0.999964,
+  "pv.unit_product|number-board": 0.999953,
   "pv.unit_product|number-field": 0.999999
  },
  "largest_result": {
   "add.fact": 18,
-  "copy": 3,
-  "mul.fact": 72,
-  "mul.one": 7,
+  "copy": 7,
+  "mul.fact": 81,
+  "mul.one": 9,
   "pv.all_zero": 0,
-  "pv.bring_down": 8,
-  "pv.compose": 4284,
+  "pv.bring_down": 9,
+  "pv.combine": 2460,
+  "pv.compose": 7954,
   "pv.ones": 8,
   "pv.tens": 1,
-  "pv.term_hundreds": 3600,
-  "pv.term_tens": 720,
+  "pv.term_hundreds": 7200,
+  "pv.term_tens": 810,
   "pv.unit_product": 100
  },
  "results": {
   "add.fact": [
    [
     2,
-    13
-   ],
-   [
-    16,
-    16
-   ],
-   [
-    18,
     18
    ]
   ],
   "copy": [
    [
     1,
-    3
+    4
+   ],
+   [
+    7,
+    7
    ]
   ],
   "mul.fact": [
@@ -84,7 +82,7 @@
     12
    ],
    [
-    15,
+    14,
     16
    ],
    [
@@ -100,8 +98,16 @@
     24
    ],
    [
+    27,
+    28
+   ],
+   [
     30,
     30
+   ],
+   [
+    32,
+    32
    ],
    [
     35,
@@ -112,8 +118,20 @@
     42
    ],
    [
+    45,
+    45
+   ],
+   [
     48,
     48
+   ],
+   [
+    54,
+    54
+   ],
+   [
+    56,
+    56
    ],
    [
     63,
@@ -122,20 +140,16 @@
    [
     72,
     72
+   ],
+   [
+    81,
+    81
    ]
   ],
   "mul.one": [
    [
     1,
-    1
-   ],
-   [
-    3,
-    5
-   ],
-   [
-    7,
-    7
+    9
    ]
   ],
   "pv.all_zero": [
@@ -147,25 +161,71 @@
   "pv.bring_down": [
    [
     1,
-    6
+    9
+   ]
+  ],
+  "pv.combine": [
+   [
+    1530,
+    1530
    ],
    [
-    8,
-    8
+    2460,
+    2460
    ]
   ],
   "pv.compose": [
    [
+    276,
+    276
+   ],
+   [
     420,
     420
+   ],
+   [
+    532,
+    532
+   ],
+   [
+    594,
+    594
+   ],
+   [
+    611,
+    611
+   ],
+   [
+    649,
+    649
+   ],
+   [
+    714,
+    714
+   ],
+   [
+    720,
+    720
    ],
    [
     803,
     803
    ],
    [
+    851,
+    851
+   ],
+   [
+    871,
+    871
+   ],
+   [
     1364,
     1364
+   ],
+   [
+    1368,
+    1368
    ],
    [
     1485,
@@ -174,6 +234,10 @@
    [
     1664,
     1664
+   ],
+   [
+    1725,
+    1725
    ],
    [
     2016,
@@ -186,6 +250,10 @@
    [
     2392,
     2392
+   ],
+   [
+    2686,
+    2686
    ],
    [
     2688,
@@ -208,17 +276,29 @@
     3621
    ],
    [
+    4186,
+    4186
+   ],
+   [
     4284,
     4284
+   ],
+   [
+    4410,
+    4410
+   ],
+   [
+    4557,
+    4557
+   ],
+   [
+    7954,
+    7954
    ]
   ],
   "pv.ones": [
    [
     0,
-    3
-   ],
-   [
-    8,
     8
    ]
   ],
@@ -230,8 +310,24 @@
   ],
   "pv.term_hundreds": [
    [
+    200,
+    200
+   ],
+   [
     300,
     300
+   ],
+   [
+    400,
+    400
+   ],
+   [
+    500,
+    500
+   ],
+   [
+    600,
+    600
    ],
    [
     700,
@@ -258,6 +354,10 @@
     2000
    ],
    [
+    2100,
+    2100
+   ],
+   [
     2400,
     2400
    ],
@@ -268,6 +368,14 @@
    [
     3600,
     3600
+   ],
+   [
+    4200,
+    4200
+   ],
+   [
+    7200,
+    7200
    ]
   ],
   "pv.term_tens": [
@@ -316,6 +424,10 @@
     120
    ],
    [
+    140,
+    140
+   ],
+   [
     150,
     150
    ],
@@ -336,6 +448,14 @@
     210
    ],
    [
+    270,
+    270
+   ],
+   [
+    280,
+    280
+   ],
+   [
     300,
     300
    ],
@@ -344,8 +464,20 @@
     480
    ],
    [
+    540,
+    540
+   ],
+   [
+    560,
+    560
+   ],
+   [
     720,
     720
+   ],
+   [
+    810,
+    810
    ]
   ],
   "pv.unit_product": [
@@ -369,42 +501,70 @@
    9,
    10,
    12,
+   13,
+   14,
    15,
    16,
    18,
    20,
+   21,
+   23,
    24,
+   25,
+   27,
+   28,
    30,
    31,
    32,
    33,
+   34,
    35,
+   36,
    40,
+   42,
    43,
    44,
    45,
    46,
+   48,
    50,
    51,
    52,
+   56,
    60,
+   63,
    65,
+   69,
    70,
    71,
+   72,
+   76,
+   79,
    80,
+   82,
    84,
+   90,
+   97,
    100,
    120,
    150,
    160,
    180,
    200,
+   210,
+   270,
+   280,
    300,
+   560,
+   700,
    1200,
    1500,
    2000,
+   2100,
    2400,
-   3500
+   3500,
+   4200,
+   7200
   ]
  },
  "check_inputs": {},
@@ -440,6 +600,9 @@
    "number-field",
    "tile-to-cell"
   ],
+  "pv.combine": [
+   "number-field"
+  ],
   "pv.compose": [
    "number-field"
   ],
@@ -464,8 +627,7 @@
   ],
   "pv.unit_product": [
    "number-board",
-   "number-field",
-   "tile-to-cell"
+   "number-field"
   ]
  },
  "chart": {
@@ -490,6 +652,7 @@
    "2|add.fact|0": "working",
    "2|add.fact|1": "working",
    "2|add.fact|2": "working",
+   "2|copy|0": "answer",
    "2|pv.bring_down|0": "answer",
    "2|pv.ones|0": "answer",
    "2|pv.tens|0": "carry",
@@ -500,95 +663,99 @@
   "reads": {
    "0|mul.fact|0": [
     0,
-    10
+    21
    ],
    "0|mul.one|0": [
     0,
-    3
+    6
    ],
    "0|pv.all_zero|0": [
-    2,
-    2
+    4,
+    4
    ],
    "0|pv.bring_down|0": [
-    12,
-    12
+    26,
+    26
    ],
    "1|add.fact|0": [
-    4,
-    12
+    6,
+    25
    ],
    "1|add.fact|1": [
-    2,
-    5
+    4,
+    14
    ],
    "1|mul.fact|0": [
     0,
-    12
+    23
    ],
    "1|mul.one|0": [
     0,
-    2
+    10
    ],
    "1|pv.bring_down|0": [
-    2,
-    2
+    5,
+    5
    ],
    "1|pv.ones|0": [
-    6,
-    6
+    15,
+    15
    ],
    "1|pv.term_hundreds|0": [
     0,
-    14
+    33
    ],
    "1|pv.term_tens|0": [
     0,
-    14
+    33
    ],
    "1|pv.term_tens|1": [
     0,
-    14
+    33
    ],
    "1|pv.unit_product|0": [
     0,
-    14
+    33
    ],
    "2|add.fact|0": [
-    5,
-    13
+    10,
+    28
    ],
    "2|add.fact|1": [
-    3,
-    7
+    7,
+    16
    ],
    "2|add.fact|2": [
-    0,
-    2
+    3,
+    5
+   ],
+   "2|copy|0": [
+    1,
+    1
    ],
    "2|pv.bring_down|0": [
     1,
     1
    ],
    "2|pv.ones|0": [
-    5,
-    5
+    8,
+    8
    ],
    "2|pv.tens|0": [
     0,
-    6
+    15
    ],
    "3|add.fact|0": [
-    5,
-    5
-   ],
-   "3|copy|0": [
     7,
     7
    ],
+   "3|copy|0": [
+    12,
+    12
+   ],
    "3|pv.tens|0": [
     0,
-    5
+    8
    ]
   },
   "cells": {
@@ -718,6 +885,158 @@
     "givens": {
      "a": 80,
      "b": 29
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {},
+    "givens": {
+     "a": 93,
+     "b": 49
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "a": 30,
+     "b": 82
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "a": 97,
+     "b": 82
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "a": 60,
+     "b": 20
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "a": 67,
+     "b": 13
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "a": 34,
+     "b": 79
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "a": 12,
+     "b": 23
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "a": 38,
+     "b": 14
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "a": 69,
+     "b": 25
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "a": 23,
+     "b": 37
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "a": 12,
+     "b": 60
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "a": 91,
+     "b": 46
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "a": 14,
+     "b": 51
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "a": 11,
+     "b": 59
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "a": 70,
+     "b": 63
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "a": 22,
+     "b": 27
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "a": 13,
+     "b": 47
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "a": 51,
+     "b": 30
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {},
+    "givens": {
+     "a": 76,
+     "b": 18
     }
    }
   ]
