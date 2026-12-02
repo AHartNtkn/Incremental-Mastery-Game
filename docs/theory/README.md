@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **132**.
+Next free number: **134**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -62,6 +62,7 @@ Next free number: **132**.
 | [89](89-dag-from-a-specified-theory.md) | Claude's research | Answered from existing results; no new rule; no research ask (A1 exit) | what a fully specified theory supplies to procedure P and to judging a DAG; why no research ask is sent (research-asks.md A1) |
 | [128](128-single-step-pools.md) | Claude's research | Rule built (§2); §4 open | a written anchor's posed pool: content/grade4/procedure/tools/instances.py (harvest) |
 | [129](129-problems-a-skill-poses.md) | Claude's research | Rule built (§2, POOL_PROBLEMS = 30); §3 derived (each problem's recall under the game's memory model: 30 stored problems suffice for players who never fail; failing players open) | the posed pool's size: POOL_PROBLEMS (game/tools/constants.py), content/grade4/procedure/tools/pool.py SEEDS |
+| [133](133-pool-covers-the-skill.md) | Claude's research | In progress | which problems a family's stored pool holds (content/grade4/procedure/tools/pool.py) |
 
 ## Interfaces
 
