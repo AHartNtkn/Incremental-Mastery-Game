@@ -2509,5 +2509,5 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 - Who: Anthony, 16:58, on a decision card ("Should the grade 4 demo cover all of grade 4 math?"), chose "Keep the current part".
 - What: grade 4's D is the 360 `items.csv` rows now in scope; the 129 others stay out by his choice of the demo's goal. No content expansion and no further instrument (NAEP) for grade 4.
-- Why: scope is the goal (note 39 S3), and the goal is his; the part was first picked by standards tags, which A6 forbids, so it needed his word as a goal to stand.
+- Why: his reason, 16:58: "The grade 4 choice comes from me feeling its adequate in size. If this was intended for real release, I would have picked the other option." A release would cover all of grade 4. Scope is the goal (note 39 S3), and the goal is his; the part was first picked by standards tags, which A6 forbids, so it needed his word as a goal to stand.
 - Supersedes: the reading "grade 4 mathematics, whole" in the previous entry.

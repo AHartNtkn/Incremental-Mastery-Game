@@ -36,7 +36,9 @@ family written in our own words (S4).
 ## Scope (S3)
 
 The goal is the grade 4 demo as built: asked "Should the grade 4 demo cover
-all of grade 4 math?", Anthony chose "Keep the current part" (12-02 16:58).
+all of grade 4 math?", Anthony chose "Keep the current part" (12-02 16:58):
+"The grade 4 choice comes from me feeling its adequate in size. If this
+was intended for real release, I would have picked the other option."
 So D is the 360 rows of `procedure/domain/items.csv` with `in_scope = yes`;
 the other 129 rows stay out by his choice of goal, not by their tags. No
 standard or tag decides an item's scope (note 39 S3, design A6); the

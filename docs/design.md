@@ -566,7 +566,10 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   the grade 4 skills" (12-01 18:08).
 - **The grade 4 demo's scope is the part already built.** Asked "Should
   the grade 4 demo cover all of grade 4 math?", he chose "Keep the current
-  part" (12-02 16:58).
+  part" (12-02 16:58), and added: "The grade 4 choice comes from me
+  feeling its adequate in size. If this was intended for real release, I
+  would have picked the other option." A release would cover all of
+  grade 4.
 - **Not in this version:** placement ("we're not implementing placement for
   this version", 12-01 19:50; on [`wish-list.md`](wish-list.md)).
 
