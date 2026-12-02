@@ -5,7 +5,7 @@ import { CATALOG, RULES } from "./index";
 import { Session } from "../engine/session";
 import { puzzleItem, scoresOf } from "../engine/puzzle";
 import stored from "../../../content/grade4/procedure/puzzles/share.json";
-// a solution no stored worked solution takes (the cards 7, 8, 2, 4 shared by 6), written by the subject's
+// a solution no stored worked solution takes (the cards 4, 9, 5, 4 shared by 6), written by the subject's
 // teacher (content/grade4/procedure/tools/puzzles.py Share.solve) for this test
 import other from "./puzzles.test.route.json";
 
