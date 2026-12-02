@@ -123,11 +123,13 @@ class Checker:
         if not rows:
             self.fail("Sample: items.csv has no item rows")
         # D's support: the families an in-scope item names. A written anchor lies outside it (§7.3 step 4)
+        # An in-scope item with no family is in D at its weight and is traced
+        # when its family is built for a pool (note 134 C3); a named family must exist
         self.support = {r.get("family", "") for r in rows
-                        if str(r.get("in_scope", "")).strip().lower() in ("1", "true", "yes", "y")}
+                        if str(r.get("in_scope", "")).strip().lower() in ("1", "true", "yes", "y")} - {""}
         for r in rows:
             if str(r.get("in_scope", "")).strip().lower() in ("1", "true", "yes", "y"):
-                if r.get("family", "") not in fams:
+                if r.get("family", "") and r.get("family", "") not in fams:
                     self.fail(f"Sample: in-scope item {r.get('source')}/{r.get('item')} names no family in families.json")
         return fams
 

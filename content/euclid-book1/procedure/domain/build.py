@@ -1,6 +1,17 @@
-"""Build sources.csv and items.csv from forms.json (note 39 S4, note 50).
+"""Build sources.csv and items.csv (note 39 S4, note 50) from the first
+build's transcribed forms (forms.json) and the screen of every other form
+the stored search found (screen/forms.tsv and screen/<document>.tsv; note
+134 C1, C4).
 
 Run from anywhere: python3 content/euclid-book1/procedure/domain/build.py
+
+A screened part's class is R when its verdict is R (H4), N when it is in
+D (verdict D, its sketch in `key`), and empty when it is out of D (O) or
+undecided (U), with the verdict in class_reason. Every part in D has
+weight 1 (note 39 S1, S2) and is in the support of D; it names a family
+when it has one (a bank problem's item), and otherwise is traced when its
+family is built for a pool (note 134 C3). The text of a screened part is
+the screen's note: the requested result in our words.
 """
 import csv
 import json
@@ -82,6 +93,7 @@ def main():
                     "reading": reading,
                     "text": it["text"],
                 })
+    screened(srows, irows, fams)
     with open(HERE / "sources.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(srows[0]))
         w.writeheader()
@@ -93,12 +105,64 @@ def main():
     used = {r["family"] for r in irows if r["family"]}
     unused = fams - used
     assert not unused, f"families with no item: {sorted(unused)}"
-    n = sum(r["in_scope"] == "yes" for r in irows)
-    k = sum(r["class"] != "" for r in irows)
-    r_ = sum(r["class"] == "R" for r in irows)
-    print(f"{len(srows)} forms, {len(irows)} rows: {k} in the papers' Book I runs "
-          f"({r_} reproducing, {n} in the support of D), {len(irows) - k} outside them, not yet trace-tested; {len(used)} families; "
-          f"total weight {sum(float(r['weight']) for r in irows):g}")
+    by = {}
+    for r in irows:
+        k = "in D" if r["in_scope"] == "yes" else "reproducing" if r["class"] == "R" else \
+            "out" if r["class_reason"].startswith("O:") else "undecided"
+        by[k] = by.get(k, 0) + 1
+    print(f"{len(srows)} forms, {len(irows)} parts: " + ", ".join(f"{v} {k}" for k, v in sorted(by.items()))
+          + f"; {len(used)} families; total weight {sum(float(r['weight']) for r in irows):g}")
+
+
+def screened(srows, irows, fams):
+    """Append the screen's forms and parts (note 134 C1, C4)."""
+    sc = HERE / "screen"
+    bank = json.loads((HERE.parent / "tools" / "bank_params.json").read_text())
+    fam_of = {spec["item"]: spec["family"] for spec in bank.values()}
+    forms = {}
+    with open(sc / "forms.tsv", newline="") as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            forms[r["form"]] = r
+            srows.append({
+                "source": r["form"],
+                "publisher": r["publisher"],
+                "administration": r["administration"],
+                "tag": r["heading"],
+                "link": f"https://archive.org/details/{r['document']}",
+                "reprint": f"{r['document']}, lines {r['lines']}",
+                "licence": "Public domain (published before 1930); the requested result stored in our words",
+            })
+    for path in sorted(sc.glob("*.tsv")):
+        if path.name == "forms.tsv":
+            continue
+        with open(path, newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                assert r["form"] in forms, f"{path.name}: form {r['form']} is not in screen/forms.tsv"
+                v = r["verdict"]
+                kind, _, body = v.partition(":")
+                part = f"{r['item']}{r['part']}"
+                fam = fam_of.get(f"{r['form']} {part}", "")
+                if fam and fam not in fams:
+                    fam = ""
+                irows.append({
+                    "source": r["form"],
+                    "year": forms[r["form"]]["administration"],
+                    "item": r["item"],
+                    "part": r["part"],
+                    "standard": forms[r["form"]]["heading"],
+                    "type": "written",
+                    "class": {"R": "R", "D": "N"}.get(kind, ""),
+                    "ref": body if kind == "R" else "",
+                    "class_reason": v if kind in ("O", "U") else "",
+                    "in_scope": "yes" if kind == "D" else "no",
+                    "key": body if kind == "D" else "",
+                    "pvalue": "",
+                    "weight": "1" if kind == "D" else "0",
+                    "family": fam if kind == "D" else "",
+                    "choice": "",
+                    "reading": "",
+                    "text": r["note"] or (f"states {body}" if kind == "R" else ""),
+                })
 
 
 if __name__ == "__main__":
