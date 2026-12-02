@@ -1,0 +1,666 @@
+{
+ "id": "MCAS-2022-23",
+ "family": "mixed_add",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "w1": 7,
+  "n1": 5,
+  "w2": 6,
+  "n2": 4,
+  "d": 9
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.meth_wholes",
+     "inputs": [
+      "given:w1",
+      "given:n1",
+      "given:w2",
+      "given:n2",
+      "given:d"
+     ],
+     "result": "wholes and parts separately",
+     "reason": "wholes and parts separately",
+     "kind": "decision",
+     "options": [
+      "wholes and parts separately",
+      "turn each into parts"
+     ],
+     "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in ninths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:n1",
+      "given:d"
+     ],
+     "result": 5,
+     "reason": "5/9 is 5 parts of size 1/9",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:n2",
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "4/9 is 4 parts of size 1/9"
+    },
+    {
+     "id": "s5",
+     "rule": "add.fact",
+     "inputs": [
+      "given:w1",
+      "given:w2"
+     ],
+     "result": 13,
+     "reason": "7 + 6"
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 9,
+     "reason": "5 + 4"
+    },
+    {
+     "id": "s7",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s6",
+      "given:d"
+     ],
+     "result": "make a whole",
+     "reason": "9 parts are at least 9: they make another whole",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s6",
+      "given:d"
+     ],
+     "result": 0,
+     "reason": "9 − 9: nothing is left",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 14,
+     "reason": "one more whole: 13 + 1"
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s43",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.meth_convert",
+     "inputs": [
+      "given:w1",
+      "given:n1",
+      "given:w2",
+      "given:n2",
+      "given:d"
+     ],
+     "result": "turn each into parts",
+     "reason": "turn each into parts",
+     "kind": "decision",
+     "options": [
+      "wholes and parts separately",
+      "turn each into parts"
+     ],
+     "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in ninths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:n1",
+      "given:d"
+     ],
+     "result": 5,
+     "reason": "5/9 is 5 parts of size 1/9",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:n2",
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "4/9 is 4 parts of size 1/9"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 9,
+     "reason": "a whole is 9/9"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:w1",
+      "step:s5"
+     ],
+     "result": 63,
+     "reason": "7 × 9"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      3,
+      6
+     ],
+     "reason": "write the parts in the wholes, 63, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      5
+     ],
+     "reason": "write the extra parts, 5, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s8#0"
+     ],
+     "result": 8,
+     "reason": "add the ones digits: 3 + 5"
+    },
+    {
+     "id": "s10",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "no carry",
+     "reason": "8 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s11",
+     "rule": "copy",
+     "inputs": [
+      "step:s7#1"
+     ],
+     "result": 6,
+     "reason": "nothing else in the tens: bring the 6 down",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s9"
+     ],
+     "result": 68,
+     "reason": "read the sum off the chart: 68"
+    },
+    {
+     "id": "s13",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:w2",
+      "step:s5"
+     ],
+     "result": 54,
+     "reason": "6 × 9"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      4,
+      5
+     ],
+     "reason": "write the parts in the wholes, 54, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      4
+     ],
+     "reason": "write the extra parts, 4, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s14#0",
+      "step:s15#0"
+     ],
+     "result": 8,
+     "reason": "add the ones digits: 4 + 4"
+    },
+    {
+     "id": "s17",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "no carry",
+     "reason": "8 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s18",
+     "rule": "copy",
+     "inputs": [
+      "step:s14#1"
+     ],
+     "result": 5,
+     "reason": "nothing else in the tens: bring the 5 down",
+     "after": [
+      "step:s17"
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s18",
+      "step:s16"
+     ],
+     "result": 58,
+     "reason": "read the sum off the chart: 58"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9",
+      "step:s16"
+     ],
+     "result": 16,
+     "reason": "add the ones digits: 8 + 8"
+    },
+    {
+     "id": "s21",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": "carry",
+     "reason": "16 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": 6,
+     "reason": "keep the 6 in the ones",
+     "after": [
+      "step:s21"
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 16 goes to the tens as 1"
+    },
+    {
+     "id": "s24",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s11",
+      "step:s18"
+     ],
+     "result": 11,
+     "reason": "add the tens digits: 6 + 5"
+    },
+    {
+     "id": "s25",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s24",
+      "step:s23"
+     ],
+     "result": 12,
+     "reason": "and the 1 carried into the tens: 11 + 1"
+    },
+    {
+     "id": "s26",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "carry",
+     "reason": "12 is 10 or more: carry to the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": 2,
+     "reason": "keep the 2 in the tens",
+     "after": [
+      "step:s26"
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 12 goes to the hundreds as 1"
+    },
+    {
+     "id": "s29",
+     "rule": "copy",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the hundreds"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s29",
+      "step:s27",
+      "step:s22"
+     ],
+     "result": 126,
+     "reason": "read the sum off the chart: 126"
+    },
+    {
+     "id": "s31",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s30",
+      "given:d"
+     ],
+     "result": "make a whole",
+     "reason": "126 parts are at least 9: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s32",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s29",
+      "given:d"
+     ],
+     "result": "zero in this place",
+     "reason": "1 hundred is less than 9: no group of 9 hundreds",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor",
+     "after": [
+      "step:s31"
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s29",
+      "step:s27"
+     ],
+     "result": 12,
+     "reason": "1 hundred left and 2 tens make 12 tens",
+     "after": [
+      "step:s32"
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s33",
+      "given:d"
+     ],
+     "result": "divide",
+     "reason": "12 tens is at least 9: make groups of 9",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s35",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s33",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "how many 9s fit in 12 tens? 1, so 1 in the tens of the quotient",
+     "after": [
+      "step:s34"
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "mul.one",
+     "inputs": [
+      "given:d",
+      "step:s35"
+     ],
+     "result": 9,
+     "reason": "1 × 9 is 9 tens used"
+    },
+    {
+     "id": "s37",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s33",
+      "step:s36"
+     ],
+     "result": 3,
+     "reason": "12 − 9"
+    },
+    {
+     "id": "s38",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s37",
+      "step:s22"
+     ],
+     "result": 36,
+     "reason": "3 tens left and 6 ones make 36 ones"
+    },
+    {
+     "id": "s39",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s38",
+      "given:d"
+     ],
+     "result": "divide",
+     "reason": "36 ones is at least 9: make groups of 9",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s40",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s38",
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "how many 9s fit in 36 ones? 4, so 4 in the ones of the quotient",
+     "after": [
+      "step:s39"
+     ]
+    },
+    {
+     "id": "s41",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s40",
+      "given:d"
+     ],
+     "result": 36,
+     "reason": "4 × 9 = 36 ones used"
+    },
+    {
+     "id": "s42",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s38",
+      "step:s41"
+     ],
+     "result": 0,
+     "reason": "36 − 36: nothing is left"
+    },
+    {
+     "id": "s43",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s35",
+      "step:s40"
+     ],
+     "result": 14,
+     "reason": "read the quotient: the groups from each place off the chart: 14"
+    }
+   ]
+  }
+ ]
+}

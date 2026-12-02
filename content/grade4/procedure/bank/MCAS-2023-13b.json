@@ -1,0 +1,326 @@
+{
+ "id": "MCAS-2023-13b",
+ "family": "mul_2by2",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a": 95,
+  "b": 48
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s27",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      5,
+      9
+     ],
+     "reason": "write the first factor, 95, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "write the second factor, 48, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 36,
+     "reason": "9 × 4 = 36"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 90,
+     "reason": "9 tens is 90"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 40,
+     "reason": "4 tens is 40"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.unit_product",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": 100,
+     "reason": "tens times tens make hundreds"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": 3600,
+     "reason": "36 hundreds: 90 × 40 = 3,600"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#0"
+     ],
+     "result": 72,
+     "reason": "9 × 8 = 72"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 720,
+     "reason": "9 tens × 8 = 72 tens, which is 720"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#1"
+     ],
+     "result": 20,
+     "reason": "5 × 4 = 20"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 200,
+     "reason": "5 × 4 tens = 20 tens, which is 200"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 40,
+     "reason": "5 × 8 = 40"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      0,
+      6,
+      3
+     ],
+     "reason": "write one of the partial products, 3,600, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      0,
+      2,
+      7
+     ],
+     "reason": "write one of the partial products, 720, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      0,
+      0,
+      2
+     ],
+     "reason": "write one of the partial products, 200, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "write one of the partial products, 40, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s13#0",
+      "step:s14#0",
+      "step:s15#0",
+      "step:s16#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s14#1",
+      "step:s16#1"
+     ],
+     "result": 6,
+     "reason": "add the tens digits: 2 + 4"
+    },
+    {
+     "id": "s19",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "no carry",
+     "reason": "6 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#2",
+      "step:s14#2"
+     ],
+     "result": 13,
+     "reason": "add the hundreds digits: 6 + 7",
+     "after": [
+      "step:s19"
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20",
+      "step:s15#2"
+     ],
+     "result": 15,
+     "reason": "and the next hundreds digit: 13 + 2"
+    },
+    {
+     "id": "s22",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "carry",
+     "reason": "15 is 10 or more: carry to the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": 5,
+     "reason": "keep the 5 in the hundreds",
+     "after": [
+      "step:s22"
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 15 goes to the thousands as 1"
+    },
+    {
+     "id": "s25",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#3",
+      "step:s24"
+     ],
+     "result": 4,
+     "reason": "and the 1 carried into the thousands: 3 + 1"
+    },
+    {
+     "id": "s26",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s25",
+      "step:s23",
+      "step:s18",
+      "step:s17"
+     ],
+     "result": 4560,
+     "reason": "read the sum off the chart: 4560",
+     "after": [
+      "step:s26"
+     ]
+    }
+   ]
+  }
+ ]
+}

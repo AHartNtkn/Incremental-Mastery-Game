@@ -1,0 +1,129 @@
+{
+ "id": "MCAS-2023-23",
+ "family": "equiv_numerator",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a_n": 1,
+  "a_d": 3,
+  "D": 12
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.divide",
+     "inputs": [
+      "given:D",
+      "given:a_d"
+     ],
+     "result": "÷",
+     "reason": "divide: 12 ÷ 3",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:D",
+      "given:a_d"
+     ],
+     "result": 4,
+     "reason": "12 ÷ 3: 3 × 4 = 12",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2",
+      "given:a_n"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "given:D"
+     ],
+     "result": [
+      4,
+      12
+     ],
+     "reason": "each part split into 4: 4/12"
+    }
+   ]
+  },
+  {
+   "method": "taught: the factor from 12 and 3 by ×",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:D",
+      "given:a_d"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 3 × ? = 12",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:a_d",
+      "given:D"
+     ],
+     "result": 4,
+     "reason": "3 × what is 12? 4",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2",
+      "given:a_n"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "given:D"
+     ],
+     "result": [
+      4,
+      12
+     ],
+     "reason": "each part split into 4: 4/12"
+    }
+   ]
+  }
+ ]
+}

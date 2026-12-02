@@ -1,0 +1,298 @@
+{
+ "id": "MCAS-2019-28",
+ "family": "div_word",
+ "numbers": "generated from the description",
+ "params": {
+  "a_digits": 4
+ },
+ "givens": {
+  "a": 7359,
+  "b": 3,
+  "story": [
+   {
+    "text": "7,359 stickers are shared equally among 3 friends. How many stickers does each friend get?",
+    "asks": [
+     {
+      "situation": "share_equally",
+      "q": [
+       7359,
+       3
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s22",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.share_equally",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      7359,
+      3
+     ],
+     "reason": "7,359 shared equally among 3: one share times 3 makes 7,359, so the share is the missing factor"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      9,
+      5,
+      3,
+      7
+     ],
+     "reason": "write the stickers, 7,359, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s2#3",
+      "step:s1#1"
+     ],
+     "result": "divide",
+     "reason": "7 thousands is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s4",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s2#3",
+      "step:s1#1"
+     ],
+     "result": 2,
+     "reason": "how many 3s fit in 7 thousands? 2, so 2 in the thousands of the quotient",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4",
+      "step:s1#1"
+     ],
+     "result": 6,
+     "reason": "2 × 3 = 6 thousands used"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#3",
+      "step:s5"
+     ],
+     "result": 1,
+     "reason": "7 − 6"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s6",
+      "step:s2#2"
+     ],
+     "result": 13,
+     "reason": "1 thousand left and 3 hundreds make 13 hundreds"
+    },
+    {
+     "id": "s8",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": "divide",
+     "reason": "13 hundreds is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s9",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": 4,
+     "reason": "how many 3s fit in 13 hundreds? 4, so 4 in the hundreds of the quotient",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9",
+      "step:s1#1"
+     ],
+     "result": 12,
+     "reason": "4 × 3 = 12 hundreds used"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": 1,
+     "reason": "13 − 12"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s11",
+      "step:s2#1"
+     ],
+     "result": 15,
+     "reason": "1 hundred left and 5 tens make 15 tens"
+    },
+    {
+     "id": "s13",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s12",
+      "step:s1#1"
+     ],
+     "result": "divide",
+     "reason": "15 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s14",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s12",
+      "step:s1#1"
+     ],
+     "result": 5,
+     "reason": "how many 3s fit in 15 tens? 5, so 5 in the tens of the quotient",
+     "after": [
+      "step:s13"
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s14",
+      "step:s1#1"
+     ],
+     "result": 15,
+     "reason": "5 × 3 = 15 tens used"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s12",
+      "step:s15"
+     ],
+     "result": 0,
+     "reason": "15 − 15: nothing is left"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s16",
+      "step:s2#0"
+     ],
+     "result": 9,
+     "reason": "nothing left over, so the ones are just the 9 ones"
+    },
+    {
+     "id": "s18",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s17",
+      "step:s1#1"
+     ],
+     "result": "divide",
+     "reason": "9 ones is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s19",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s17",
+      "step:s1#1"
+     ],
+     "result": 3,
+     "reason": "how many 3s fit in 9 ones? 3, so 3 in the ones of the quotient",
+     "after": [
+      "step:s18"
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s19",
+      "step:s1#1"
+     ],
+     "result": 9,
+     "reason": "3 × 3 = 9 ones used"
+    },
+    {
+     "id": "s21",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s17",
+      "step:s20"
+     ],
+     "result": 0,
+     "reason": "9 − 9: nothing is left"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s4",
+      "step:s9",
+      "step:s14",
+      "step:s19"
+     ],
+     "result": 2453,
+     "reason": "read the quotient: the groups from each place off the chart: 2453"
+    }
+   ]
+  }
+ ]
+}

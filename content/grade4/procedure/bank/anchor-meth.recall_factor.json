@@ -1,13 +1,11 @@
 {
  "id": "anchor-meth.recall_factor",
  "family": "step:meth.recall_factor",
- "numbers": "written (the inputs of MCAS-2024-12b step s2)",
+ "numbers": "written (the inputs of MCAS-2018-21 step s4)",
  "params": {},
  "givens": {
-  "in0": [
-   49,
-   7
-  ]
+  "in0": 100,
+  "in1": 10
  },
  "traces": [
   {
@@ -18,10 +16,11 @@
      "id": "s1",
      "rule": "meth.recall_factor",
      "inputs": [
-      "given:in0"
+      "given:in0",
+      "given:in1"
      ],
      "result": "×",
-     "reason": "recall the fact: 7 × ? = 49",
+     "reason": "recall the fact: 10 × ? = 100",
      "kind": "decision",
      "options": [
       "÷",

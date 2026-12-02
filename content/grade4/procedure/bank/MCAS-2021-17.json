@@ -1,0 +1,61 @@
+{
+ "id": "MCAS-2021-17",
+ "family": "to_improper",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "w": 2,
+  "n": 2,
+  "d": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 5,
+     "reason": "a whole is 5/5"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:w",
+      "step:s1"
+     ],
+     "result": 10,
+     "reason": "2 × 5"
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2",
+      "given:n"
+     ],
+     "result": 12,
+     "reason": "10 + 2"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s3",
+      "given:d"
+     ],
+     "result": [
+      12,
+      5
+     ],
+     "reason": "12 parts of size 1/5 is 12/5"
+    }
+   ]
+  }
+ ]
+}

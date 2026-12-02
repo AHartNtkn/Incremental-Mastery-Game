@@ -1,0 +1,168 @@
+{
+ "id": "MCAS-2022-22b",
+ "family": "expanded",
+ "numbers": "generated from the description",
+ "params": {
+  "n_digits": 5
+ },
+ "givens": {
+  "n": 30539
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      9,
+      3,
+      5,
+      0,
+      3
+     ],
+     "reason": "write the number, 30,539, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": "write a term",
+     "reason": "3 in the ten-thousands: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_ten_thousands",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": 30000,
+     "reason": "3 ten-thousands is 30,000",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": "no term",
+     "reason": "0 thousands: nothing to write for this place",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": "write a term",
+     "reason": "5 in the hundreds: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 500,
+     "reason": "5 hundreds is 500",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": "write a term",
+     "reason": "3 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 30,
+     "reason": "3 tens is 30",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": "write a term",
+     "reason": "9 in the ones: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s10",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "step:s6",
+      "step:s8",
+      "step:s1#0"
+     ],
+     "result": [
+      30000,
+      500,
+      30,
+      9
+     ],
+     "reason": "the expanded form: the sum of these values",
+     "after": [
+      "step:s9"
+     ]
+    }
+   ]
+  }
+ ]
+}

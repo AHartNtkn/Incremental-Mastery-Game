@@ -82,7 +82,12 @@ problem whose family is refused, `other_rectangle`). Two routes are
 governed, and neither is a choice to make here:
 
 - sample more source problems (note 39, note 50) whose worked solutions
-  use these steps, so their draws widen; or
+  use these steps, so their draws widen (pooling every MCAS and New York
+  form under the current specifications, 2018–2026, added none: no new
+  item is solved through `other_rectangle`, and `pv.all_zero`,
+  `pv.half_unit`, `test.zero`, `div.self`, `dec.in_units` and
+  `scale.one_interval` take inputs their meaning fixes, so they belong
+  with §3 more than here; grade 4 LOG item 88); or
 - decide, as a rule of procedure P, what a written anchor's Θ is when the
   sampled inputs are fewer than a lesson poses: whether such a step is
   posed alone at all, or only inside sampled rows (note 77 step 1).

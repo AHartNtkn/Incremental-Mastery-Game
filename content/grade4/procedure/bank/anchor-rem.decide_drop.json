@@ -1,23 +1,23 @@
 {
  "id": "anchor-rem.decide_drop",
  "family": "step:rem.decide_drop",
- "numbers": "written (the inputs of MCAS-2026-25 step s41)",
+ "numbers": "written (the inputs of MCAS-2022-29 step s22)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "How many bags of 3 are needed to hold every apple that is left?",
+   "text": "389 people need a ride, and each van holds 3 people. How many vans are needed so that everyone gets a ride?",
    "asks": [
     {
      "situation": "how_many_groups",
      "q": [
-      592,
+      389,
       3
      ],
      "leftover": "must_fit"
     }
    ]
   },
-  "in1": 1
+  "in1": 2
  },
  "traces": [
   {
@@ -32,7 +32,7 @@
       "given:in1"
      ],
      "result": "one more for what is left",
-     "reason": "1 is left over and every one must go somewhere: one more",
+     "reason": "2 are left over and every one must go somewhere: one more",
      "kind": "decision",
      "options": [
       "one more for what is left",
@@ -45,6 +45,70 @@
  ],
  "written_anchor": "rem.decide_drop",
  "theta": [
+  [
+   {
+    "text": "Each poster takes 4 pins. How many posters can be hung with the pins?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       33,
+       4
+      ],
+      "leftover": "drop"
+     }
+    ]
+   },
+   1
+  ],
+  [
+   {
+    "text": "How many bags of 5 do they need to hold every pretzel?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       32,
+       5
+      ],
+      "leftover": "must_fit"
+     }
+    ]
+   },
+   2
+  ],
+  [
+   {
+    "text": "How many trays of 3 plants can be filled?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       80,
+       3
+      ],
+      "leftover": "drop"
+     }
+    ]
+   },
+   2
+  ],
+  [
+   {
+    "text": "389 people need a ride, and each van holds 3 people. How many vans are needed so that everyone gets a ride?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       389,
+       3
+      ],
+      "leftover": "must_fit"
+     }
+    ]
+   },
+   2
+  ],
   [
    {
     "text": "How many bags of 3 are needed to hold every apple that is left?",
@@ -60,6 +124,22 @@
     ]
    },
    1
+  ],
+  [
+   {
+    "text": "110 eggs are packed in cartons of 9. How many cartons can be filled?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       110,
+       9
+      ],
+      "leftover": "drop"
+     }
+    ]
+   },
+   2
   ],
   [
    {

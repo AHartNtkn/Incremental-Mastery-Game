@@ -8,7 +8,7 @@
    "parts": 2
   }
  ],
- "instances": 32,
+ "instances": 36,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -16,7 +16,7 @@
   "add.decide_carry|word-field": 0.944444,
   "add.fact|number-board": 0.999928,
   "add.fact|number-field": 0.999999,
-  "copy|slot-fill": 0.888888,
+  "copy|slot-fill": 0.90909,
   "meth.add_known_first|option-drop": 0.992187,
   "meth.add_known_first|word-field": 0.992187,
   "meth.subtract_each|option-drop": 0.992187,
@@ -36,61 +36,45 @@
   "rel.missing_part|relation-field": 0.999999,
   "sub.decide_lend_here|option-drop": 0.875,
   "sub.decide_lend_here|word-field": 0.875,
-  "sub.decide_no_regroup|option-drop": 0.987654,
-  "sub.decide_no_regroup|word-field": 0.987654,
-  "sub.fact|number-board": 0.999943,
+  "sub.decide_no_regroup|option-drop": 0.979591,
+  "sub.decide_no_regroup|word-field": 0.979591,
+  "sub.fact|number-board": 0.999906,
   "sub.fact|number-field": 0.999999,
   "sub.lend|number-board": 0.999425,
   "sub.lend|number-field": 0.999999,
-  "sub.self|number-board": 0.999982,
+  "sub.self|number-board": 0.999964,
   "sub.self|number-field": 0.999999
  },
  "largest_result": {
   "add.fact": 16,
-  "copy": 1,
-  "pv.add_ten": 17,
+  "copy": 2,
+  "pv.add_ten": 18,
   "pv.all_zero": 0,
-  "pv.bring_down": 7,
-  "pv.compose": 252,
+  "pv.bring_down": 8,
+  "pv.compose": 264,
   "pv.ones": 6,
   "pv.tens": 1,
   "sub.fact": 9,
-  "sub.lend": 8,
+  "sub.lend": 9,
   "sub.self": 0
  },
  "results": {
   "add.fact": [
    [
-    3,
-    11
-   ],
-   [
-    13,
-    14
-   ],
-   [
-    16,
+    2,
     16
    ]
   ],
   "copy": [
    [
     1,
-    1
+    2
    ]
   ],
   "pv.add_ten": [
    [
     10,
-    13
-   ],
-   [
-    15,
-    15
-   ],
-   [
-    17,
-    17
+    18
    ]
   ],
   "pv.all_zero": [
@@ -101,16 +85,16 @@
   ],
   "pv.bring_down": [
    [
-    3,
-    3
+    2,
+    2
    ],
    [
-    5,
-    5
+    4,
+    4
    ],
    [
-    7,
-    7
+    6,
+    8
    ]
   ],
   "pv.compose": [
@@ -119,133 +103,133 @@
     10
    ],
    [
-    20,
-    20
+    13,
+    13
    ],
    [
-    22,
+    16,
+    19
+   ],
+   [
+    23,
     24
    ],
    [
-    30,
-    30
+    27,
+    27
    ],
    [
-    33,
+    29,
+    29
+   ],
+   [
+    31,
+    32
+   ],
+   [
+    34,
     35
    ],
    [
-    41,
-    41
+    40,
+    40
    ],
    [
     44,
     44
    ],
    [
-    47,
-    47
+    48,
+    49
    ],
    [
-    49,
-    50
-   ],
-   [
-    55,
+    57,
     58
    ],
    [
     60,
-    61
+    60
    ],
    [
-    66,
+    67,
     67
    ],
    [
-    69,
-    70
+    77,
+    77
    ],
    [
-    74,
-    74
+    79,
+    79
    ],
    [
-    80,
-    80
+    87,
+    88
    ],
    [
-    86,
-    86
+    91,
+    91
    ],
    [
-    94,
-    94
+    95,
+    95
    ],
    [
-    96,
-    97
+    99,
+    99
    ],
    [
-    100,
-    100
+    103,
+    103
    ],
    [
     105,
     105
    ],
    [
-    113,
-    113
+    107,
+    107
    ],
    [
-    130,
-    131
+    110,
+    110
    ],
    [
-    133,
-    133
+    121,
+    121
    ],
    [
-    140,
-    140
+    128,
+    129
    ],
    [
-    146,
-    146
+    149,
+    149
    ],
    [
-    156,
-    156
+    160,
+    160
    ],
    [
-    170,
-    170
+    191,
+    191
    ],
    [
-    179,
-    179
+    194,
+    194
    ],
    [
-    181,
-    181
+    255,
+    256
    ],
    [
-    252,
-    252
+    264,
+    264
    ]
   ],
   "pv.ones": [
    [
     0,
-    1
-   ],
-   [
-    3,
-    4
-   ],
-   [
-    6,
     6
    ]
   ],
@@ -264,11 +248,7 @@
   "sub.lend": [
    [
     0,
-    3
-   ],
-   [
-    5,
-    8
+    9
    ]
   ],
   "sub.self": [
@@ -297,32 +277,48 @@
    14,
    15,
    16,
-   19,
-   21,
+   17,
+   22,
    23,
+   25,
    26,
    28,
-   35,
+   32,
    37,
-   40,
-   42,
-   49,
-   50,
-   51,
-   53,
+   41,
+   44,
+   45,
+   47,
    54,
    58,
+   59,
+   61,
+   64,
+   67,
    68,
-   71,
-   80,
-   82,
-   88,
-   107,
-   119,
-   125,
-   135,
-   180,
-   360
+   75,
+   84,
+   92,
+   99,
+   128,
+   129,
+   136,
+   142,
+   154,
+   155,
+   165,
+   167,
+   176,
+   187,
+   194,
+   204,
+   248,
+   252,
+   262,
+   274,
+   277,
+   282,
+   320
   ]
  },
  "check_inputs": {},
@@ -415,18 +411,20 @@
    "0|pv.add_ten|0": "regroup",
    "0|pv.add_ten|1": "regroup",
    "0|pv.all_zero|0": "answer",
-   "0|pv.bring_down|0": "answer",
+   "0|pv.bring_down|0": "working",
+   "0|pv.bring_down|1": "answer",
+   "0|pv.bring_down|2": "answer",
    "0|pv.ones|0": "answer",
    "0|sub.fact|0": "working",
    "0|sub.fact|1": "answer",
    "0|sub.fact|2": "answer",
-   "0|sub.self|0": "answer",
+   "0|sub.self|0": "working",
    "0|sub.self|1": "answer",
    "1|add.fact|0": "working",
    "1|add.fact|1": "working",
    "1|pv.add_ten|0": "regroup",
    "1|pv.add_ten|1": "regroup",
-   "1|pv.bring_down|0": "working",
+   "1|pv.bring_down|0": "answer",
    "1|pv.ones|0": "answer",
    "1|pv.tens|0": "carry",
    "1|sub.fact|0": "working",
@@ -434,13 +432,14 @@
    "1|sub.fact|2": "answer",
    "1|sub.lend|0": "regroup",
    "1|sub.lend|1": "regroup",
-   "1|sub.self|0": "answer",
+   "1|sub.self|0": "working",
    "1|sub.self|1": "answer",
+   "2|add.fact|0": "answer",
    "2|copy|0": "working",
    "2|copy|1": "answer",
+   "2|copy|2": "answer",
    "2|pv.tens|0": "carry",
-   "2|sub.fact|0": "working",
-   "2|sub.fact|1": "answer",
+   "2|sub.fact|0": "answer",
    "2|sub.lend|0": "regroup",
    "2|sub.lend|1": "regroup",
    "2|sub.self|0": "working",
@@ -448,136 +447,148 @@
   },
   "reads": {
    "0|add.fact|0": [
-    8,
-    17
+    11,
+    18
    ],
    "0|pv.add_ten|0": [
     0,
-    34
+    31
    ],
    "0|pv.add_ten|1": [
     0,
-    4
+    9
    ],
    "0|pv.all_zero|0": [
-    7,
-    7
+    2,
+    2
    ],
    "0|pv.bring_down|0": [
+    4,
+    5
+   ],
+   "0|pv.bring_down|1": [
+    1,
+    1
+   ],
+   "0|pv.bring_down|2": [
     1,
     1
    ],
    "0|pv.ones|0": [
-    9,
-    9
+    7,
+    7
    ],
    "0|sub.fact|0": [
-    11,
-    28
+    17,
+    33
    ],
    "0|sub.fact|1": [
-    12,
-    12
-   ],
-   "0|sub.fact|2": [
-    12,
-    12
-   ],
-   "0|sub.self|0": [
-    5,
-    5
-   ],
-   "0|sub.self|1": [
-    1,
-    1
-   ],
-   "1|add.fact|0": [
-    7,
+    17,
     17
    ],
+   "0|sub.fact|2": [
+    13,
+    13
+   ],
+   "0|sub.self|0": [
+    1,
+    4
+   ],
+   "0|sub.self|1": [
+    2,
+    2
+   ],
+   "1|add.fact|0": [
+    12,
+    20
+   ],
    "1|add.fact|1": [
-    7,
-    8
+    3,
+    7
    ],
    "1|pv.add_ten|0": [
     0,
-    15
+    19
    ],
    "1|pv.add_ten|1": [
     0,
-    4
+    5
    ],
    "1|pv.bring_down|0": [
-    2,
-    3
+    1,
+    1
    ],
    "1|pv.ones|0": [
-    3,
-    3
+    5,
+    5
    ],
    "1|pv.tens|0": [
     0,
-    9
+    7
    ],
    "1|sub.fact|0": [
     15,
-    31
+    34
    ],
    "1|sub.fact|1": [
-    16,
-    16
+    19,
+    19
    ],
    "1|sub.fact|2": [
-    14,
-    14
+    17,
+    17
    ],
    "1|sub.lend|0": [
     0,
-    34
+    31
    ],
    "1|sub.lend|1": [
     0,
-    4
+    9
    ],
    "1|sub.self|0": [
-    1,
-    1
+    3,
+    4
    ],
    "1|sub.self|1": [
     1,
     1
    ],
-   "2|copy|0": [
-    8,
-    16
-   ],
-   "2|copy|1": [
-    7,
-    7
-   ],
-   "2|pv.tens|0": [
-    0,
-    3
-   ],
-   "2|sub.fact|0": [
-    2,
-    3
-   ],
-   "2|sub.fact|1": [
+   "2|add.fact|0": [
     1,
     1
    ],
+   "2|copy|0": [
+    9,
+    19
+   ],
+   "2|copy|1": [
+    5,
+    5
+   ],
+   "2|copy|2": [
+    1,
+    1
+   ],
+   "2|pv.tens|0": [
+    0,
+    5
+   ],
+   "2|sub.fact|0": [
+    3,
+    3
+   ],
    "2|sub.lend|0": [
     0,
-    16
+    19
    ],
    "2|sub.lend|1": [
     0,
-    3
+    5
    ],
    "2|sub.self|0": [
     0,
-    8
+    9
    ],
    "2|sub.self|1": [
     0,
@@ -587,7 +598,7 @@
   "cells": {
    "0|answer": 2,
    "0|regroup": 2,
-   "0|working": 1,
+   "0|working": 2,
    "1|answer": 2,
    "1|carry": 1,
    "1|regroup": 3,
@@ -599,26 +610,124 @@
   }
  },
  "bank": {
-  "problems": 1
+  "problems": 5
  },
  "pool": {
   "bank": [
    {
+    "problem": "MCAS-2018-28",
+    "givens": {
+     "whole": 108,
+     "known": [
+      40,
+      20
+     ],
+     "story": [
+      {
+       "text": "A 108\u00b0 angle is split into parts, and the known parts measure 40\u00b0 and 20\u00b0. How many degrees is the part that is left?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          108,
+          40,
+          20
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "problem": "MCAS-2019-14",
+    "givens": {
+     "whole": 167,
+     "known": [
+      47,
+      41
+     ],
+     "story": [
+      {
+       "text": "A 167\u00b0 angle is split into parts, and the known parts measure 47\u00b0 and 41\u00b0. How many degrees is the part that is left?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          167,
+          47,
+          41
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "problem": "MCAS-2021-19",
+    "givens": {
+     "whole": 87,
+     "known": [
+      64
+     ],
+     "story": [
+      {
+       "text": "A 87\u00b0 angle is split into parts, and one part measures 64\u00b0. How many degrees is the part that is left?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          87,
+          64
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "problem": "MCAS-2022-34",
+    "givens": {
+     "whole": 142,
+     "known": [
+      84,
+      26
+     ],
+     "story": [
+      {
+       "text": "A 142\u00b0 angle is split into parts, and the known parts measure 84\u00b0 and 26\u00b0. How many degrees is the part that is left?",
+       "asks": [
+        {
+         "situation": "missing_part",
+         "q": [
+          142,
+          84,
+          26
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
     "problem": "MCAS-2024-4",
     "givens": {
-     "whole": 90,
+     "whole": 70,
      "known": [
       25,
       32
      ],
      "story": [
       {
-       "text": "A 90\u00b0 angle is split into parts, and the known parts measure 25\u00b0 and 32\u00b0. How many degrees is the part that is left?",
+       "text": "A 70\u00b0 angle is split into parts, and the known parts measure 25\u00b0 and 32\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          90,
+          70,
           25,
           32
          ]
@@ -635,19 +744,19 @@
      "parts": 1
     },
     "givens": {
-     "whole": 120,
+     "whole": 287,
      "known": [
-      64
+      229
      ],
      "story": [
       {
-       "text": "A 120\u00b0 angle is split into parts, and one part measures 64\u00b0. How many degrees is the part that is left?",
+       "text": "A 287\u00b0 angle is split into parts, and one part measures 229\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          120,
-          64
+          287,
+          229
          ]
         }
        ]
@@ -660,21 +769,21 @@
      "parts": 2
     },
     "givens": {
-     "whole": 135,
+     "whole": 277,
      "known": [
-      13,
-      53
+      16,
+      248
      ],
      "story": [
       {
-       "text": "A 135\u00b0 angle is split into parts, and the known parts measure 13\u00b0 and 53\u00b0. How many degrees is the part that is left?",
+       "text": "A 277\u00b0 angle is split into parts, and the known parts measure 16\u00b0 and 248\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          135,
-          13,
-          53
+          277,
+          16,
+          248
          ]
         }
        ]
@@ -690,21 +799,21 @@
      "parts": 2
     },
     "givens": {
-     "whole": 135,
+     "whole": 282,
      "known": [
-      23,
-      82
+      37,
+      154
      ],
      "story": [
       {
-       "text": "A 135\u00b0 angle is split into parts, and the known parts measure 23\u00b0 and 82\u00b0. How many degrees is the part that is left?",
+       "text": "A 282\u00b0 angle is split into parts, and the known parts measure 37\u00b0 and 154\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          135,
-          23,
-          82
+          282,
+          37,
+          154
          ]
         }
        ]
@@ -718,19 +827,19 @@
      "parts": 1
     },
     "givens": {
-     "whole": 180,
+     "whole": 128,
      "known": [
-      40
+      25
      ],
      "story": [
       {
-       "text": "A 180\u00b0 angle is split into parts, and one part measures 40\u00b0. How many degrees is the part that is left?",
+       "text": "A 128\u00b0 angle is split into parts, and one part measures 25\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          180,
-          40
+          128,
+          25
          ]
         }
        ]
@@ -744,21 +853,21 @@
      "parts": 2
     },
     "givens": {
-     "whole": 180,
+     "whole": 88,
      "known": [
-      21,
-      28
+      38,
+      10
      ],
      "story": [
       {
-       "text": "A 180\u00b0 angle is split into parts, and the known parts measure 21\u00b0 and 28\u00b0. How many degrees is the part that is left?",
+       "text": "A 88\u00b0 angle is split into parts, and the known parts measure 38\u00b0 and 10\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          180,
-          21,
-          28
+          88,
+          38,
+          10
          ]
         }
        ]
@@ -772,19 +881,19 @@
      "parts": 1
     },
     "givens": {
-     "whole": 90,
+     "whole": 53,
      "known": [
-      49
+      29
      ],
      "story": [
       {
-       "text": "A 90\u00b0 angle is split into parts, and one part measures 49\u00b0. How many degrees is the part that is left?",
+       "text": "A 53\u00b0 angle is split into parts, and one part measures 29\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          90,
-          49
+          53,
+          29
          ]
         }
        ]
@@ -798,19 +907,19 @@
      "parts": 2
     },
     "givens": {
-     "whole": 90,
+     "whole": 84,
      "known": [
       21,
       46
      ],
      "story": [
       {
-       "text": "A 90\u00b0 angle is split into parts, and the known parts measure 21\u00b0 and 46\u00b0. How many degrees is the part that is left?",
+       "text": "A 84\u00b0 angle is split into parts, and the known parts measure 21\u00b0 and 46\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          90,
+          84,
           21,
           46
          ]
@@ -826,19 +935,19 @@
      "parts": 1
     },
     "givens": {
-     "whole": 90,
+     "whole": 70,
      "known": [
-      20
+      57
      ],
      "story": [
       {
-       "text": "A 90\u00b0 angle is split into parts, and one part measures 20\u00b0. How many degrees is the part that is left?",
+       "text": "A 70\u00b0 angle is split into parts, and one part measures 57\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          90,
-          20
+          70,
+          57
          ]
         }
        ]
@@ -852,21 +961,21 @@
      "parts": 2
     },
     "givens": {
-     "whole": 180,
+     "whole": 176,
      "known": [
-      88,
-      58
+      92,
+      68
      ],
      "story": [
       {
-       "text": "A 180\u00b0 angle is split into parts, and the known parts measure 88\u00b0 and 58\u00b0. How many degrees is the part that is left?",
+       "text": "A 176\u00b0 angle is split into parts, and the known parts measure 92\u00b0 and 68\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          180,
-          88,
-          58
+          176,
+          92,
+          68
          ]
         }
        ]
@@ -880,19 +989,19 @@
      "parts": 1
     },
     "givens": {
-     "whole": 120,
+     "whole": 327,
      "known": [
-      62
+      220
      ],
      "story": [
       {
-       "text": "A 120\u00b0 angle is split into parts, and one part measures 62\u00b0. How many degrees is the part that is left?",
+       "text": "A 327\u00b0 angle is split into parts, and one part measures 220\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          120,
-          62
+          327,
+          220
          ]
         }
        ]
@@ -906,21 +1015,21 @@
      "parts": 2
     },
     "givens": {
-     "whole": 180,
+     "whole": 274,
      "known": [
-      107,
-      26
+      61,
+      194
      ],
      "story": [
       {
-       "text": "A 180\u00b0 angle is split into parts, and the known parts measure 107\u00b0 and 26\u00b0. How many degrees is the part that is left?",
+       "text": "A 274\u00b0 angle is split into parts, and the known parts measure 61\u00b0 and 194\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          180,
-          107,
-          26
+          274,
+          61,
+          194
          ]
         }
        ]
@@ -934,19 +1043,19 @@
      "parts": 1
     },
     "givens": {
-     "whole": 360,
+     "whole": 172,
      "known": [
-      247
+      128
      ],
      "story": [
       {
-       "text": "A 360\u00b0 angle is split into parts, and one part measures 247\u00b0. How many degrees is the part that is left?",
+       "text": "A 172\u00b0 angle is split into parts, and one part measures 128\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          360,
-          247
+          172,
+          128
          ]
         }
        ]
@@ -960,21 +1069,21 @@
      "parts": 2
     },
     "givens": {
-     "whole": 180,
+     "whole": 136,
      "known": [
-      37,
-      119
+      23,
+      64
      ],
      "story": [
       {
-       "text": "A 180\u00b0 angle is split into parts, and the known parts measure 37\u00b0 and 119\u00b0. How many degrees is the part that is left?",
+       "text": "A 136\u00b0 angle is split into parts, and the known parts measure 23\u00b0 and 64\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          180,
-          37,
-          119
+          136,
+          23,
+          64
          ]
         }
        ]
@@ -988,19 +1097,19 @@
      "parts": 1
     },
     "givens": {
-     "whole": 360,
+     "whole": 187,
      "known": [
-      108
+      59
      ],
      "story": [
       {
-       "text": "A 360\u00b0 angle is split into parts, and one part measures 108\u00b0. How many degrees is the part that is left?",
+       "text": "A 187\u00b0 angle is split into parts, and one part measures 59\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          360,
-          108
+          187,
+          59
          ]
         }
        ]
@@ -1014,21 +1123,21 @@
      "parts": 2
     },
     "givens": {
-     "whole": 135,
+     "whole": 165,
      "known": [
-      42,
-      71
+      45,
+      32
      ],
      "story": [
       {
-       "text": "A 135\u00b0 angle is split into parts, and the known parts measure 42\u00b0 and 71\u00b0. How many degrees is the part that is left?",
+       "text": "A 165\u00b0 angle is split into parts, and the known parts measure 45\u00b0 and 32\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          135,
-          42,
-          71
+          165,
+          45,
+          32
          ]
         }
        ]
@@ -1042,18 +1151,18 @@
      "parts": 1
     },
     "givens": {
-     "whole": 90,
+     "whole": 64,
      "known": [
       46
      ],
      "story": [
       {
-       "text": "A 90\u00b0 angle is split into parts, and one part measures 46\u00b0. How many degrees is the part that is left?",
+       "text": "A 64\u00b0 angle is split into parts, and one part measures 46\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          90,
+          64,
           46
          ]
         }
@@ -1068,21 +1177,21 @@
      "parts": 2
     },
     "givens": {
-     "whole": 360,
+     "whole": 204,
      "known": [
-      125,
-      54
+      67,
+      32
      ],
      "story": [
       {
-       "text": "A 360\u00b0 angle is split into parts, and the known parts measure 125\u00b0 and 54\u00b0. How many degrees is the part that is left?",
+       "text": "A 204\u00b0 angle is split into parts, and the known parts measure 67\u00b0 and 32\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          360,
-          125,
-          54
+          204,
+          67,
+          32
          ]
         }
        ]
@@ -1096,19 +1205,19 @@
      "parts": 1
     },
     "givens": {
-     "whole": 120,
+     "whole": 320,
      "known": [
-      23
+      64
      ],
      "story": [
       {
-       "text": "A 120\u00b0 angle is split into parts, and one part measures 23\u00b0. How many degrees is the part that is left?",
+       "text": "A 320\u00b0 angle is split into parts, and one part measures 64\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          120,
-          23
+          320,
+          64
          ]
         }
        ]
@@ -1122,21 +1231,21 @@
      "parts": 2
     },
     "givens": {
-     "whole": 90,
+     "whole": 62,
      "known": [
-      19,
-      51
+      18,
+      26
      ],
      "story": [
       {
-       "text": "A 90\u00b0 angle is split into parts, and the known parts measure 19\u00b0 and 51\u00b0. How many degrees is the part that is left?",
+       "text": "A 62\u00b0 angle is split into parts, and the known parts measure 18\u00b0 and 26\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          90,
-          19,
-          51
+          62,
+          18,
+          26
          ]
         }
        ]
@@ -1150,19 +1259,19 @@
      "parts": 1
     },
     "givens": {
-     "whole": 135,
+     "whole": 272,
      "known": [
-      80
+      151
      ],
      "story": [
       {
-       "text": "A 135\u00b0 angle is split into parts, and one part measures 80\u00b0. How many degrees is the part that is left?",
+       "text": "A 272\u00b0 angle is split into parts, and one part measures 151\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          135,
-          80
+          272,
+          151
          ]
         }
        ]
@@ -1176,21 +1285,21 @@
      "parts": 2
     },
     "givens": {
-     "whole": 120,
+     "whole": 187,
      "known": [
-      34,
-      52
+      44,
+      14
      ],
      "story": [
       {
-       "text": "A 120\u00b0 angle is split into parts, and the known parts measure 34\u00b0 and 52\u00b0. How many degrees is the part that is left?",
+       "text": "A 187\u00b0 angle is split into parts, and the known parts measure 44\u00b0 and 14\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          120,
-          34,
-          52
+          187,
+          44,
+          14
          ]
         }
        ]
@@ -1204,19 +1313,19 @@
      "parts": 1
     },
     "givens": {
-     "whole": 120,
+     "whole": 351,
      "known": [
-      60
+      316
      ],
      "story": [
       {
-       "text": "A 120\u00b0 angle is split into parts, and one part measures 60\u00b0. How many degrees is the part that is left?",
+       "text": "A 351\u00b0 angle is split into parts, and one part measures 316\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          120,
-          60
+          351,
+          316
          ]
         }
        ]
@@ -1230,21 +1339,21 @@
      "parts": 2
     },
     "givens": {
-     "whole": 135,
+     "whole": 43,
      "known": [
-      69,
-      25
+      11,
+      16
      ],
      "story": [
       {
-       "text": "A 135\u00b0 angle is split into parts, and the known parts measure 69\u00b0 and 25\u00b0. How many degrees is the part that is left?",
+       "text": "A 43\u00b0 angle is split into parts, and the known parts measure 11\u00b0 and 16\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          135,
-          69,
-          25
+          43,
+          11,
+          16
          ]
         }
        ]
@@ -1258,19 +1367,19 @@
      "parts": 1
     },
     "givens": {
-     "whole": 90,
+     "whole": 61,
      "known": [
-      55
+      32
      ],
      "story": [
       {
-       "text": "A 90\u00b0 angle is split into parts, and one part measures 55\u00b0. How many degrees is the part that is left?",
+       "text": "A 61\u00b0 angle is split into parts, and one part measures 32\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          90,
-          55
+          61,
+          32
          ]
         }
        ]
@@ -1284,21 +1393,21 @@
      "parts": 2
     },
     "givens": {
-     "whole": 180,
+     "whole": 129,
      "known": [
-      35,
-      15
+      22,
+      12
      ],
      "story": [
       {
-       "text": "A 180\u00b0 angle is split into parts, and the known parts measure 35\u00b0 and 15\u00b0. How many degrees is the part that is left?",
+       "text": "A 129\u00b0 angle is split into parts, and the known parts measure 22\u00b0 and 12\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          180,
-          35,
-          15
+          129,
+          22,
+          12
          ]
         }
        ]
@@ -1312,19 +1421,19 @@
      "parts": 1
     },
     "givens": {
-     "whole": 135,
+     "whole": 262,
      "known": [
-      39
+      68
      ],
      "story": [
       {
-       "text": "A 135\u00b0 angle is split into parts, and one part measures 39\u00b0. How many degrees is the part that is left?",
+       "text": "A 262\u00b0 angle is split into parts, and one part measures 68\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          135,
-          39
+          262,
+          68
          ]
         }
        ]
@@ -1338,21 +1447,21 @@
      "parts": 2
     },
     "givens": {
-     "whole": 180,
+     "whole": 155,
      "known": [
-      51,
-      119
+      67,
+      54
      ],
      "story": [
       {
-       "text": "A 180\u00b0 angle is split into parts, and the known parts measure 51\u00b0 and 119\u00b0. How many degrees is the part that is left?",
+       "text": "A 155\u00b0 angle is split into parts, and the known parts measure 67\u00b0 and 54\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          180,
-          51,
-          119
+          155,
+          67,
+          54
          ]
         }
        ]
@@ -1366,19 +1475,19 @@
      "parts": 1
     },
     "givens": {
-     "whole": 180,
+     "whole": 95,
      "known": [
-      146
+      78
      ],
      "story": [
       {
-       "text": "A 180\u00b0 angle is split into parts, and one part measures 146\u00b0. How many degrees is the part that is left?",
+       "text": "A 95\u00b0 angle is split into parts, and one part measures 78\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          180,
-          146
+          95,
+          78
          ]
         }
        ]
@@ -1392,21 +1501,21 @@
      "parts": 2
     },
     "givens": {
-     "whole": 135,
+     "whole": 252,
      "known": [
-      19,
-      42
+      28,
+      75
      ],
      "story": [
       {
-       "text": "A 135\u00b0 angle is split into parts, and the known parts measure 19\u00b0 and 42\u00b0. How many degrees is the part that is left?",
+       "text": "A 252\u00b0 angle is split into parts, and the known parts measure 28\u00b0 and 75\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          135,
-          19,
-          42
+          252,
+          28,
+          75
          ]
         }
        ]
@@ -1420,19 +1529,19 @@
      "parts": 1
     },
     "givens": {
-     "whole": 180,
+     "whole": 104,
      "known": [
-      136
+      73
      ],
      "story": [
       {
-       "text": "A 180\u00b0 angle is split into parts, and one part measures 136\u00b0. How many degrees is the part that is left?",
+       "text": "A 104\u00b0 angle is split into parts, and one part measures 73\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          180,
-          136
+          104,
+          73
          ]
         }
        ]
@@ -1446,21 +1555,21 @@
      "parts": 2
     },
     "givens": {
-     "whole": 180,
+     "whole": 109,
      "known": [
-      12,
-      68
+      11,
+      88
      ],
      "story": [
       {
-       "text": "A 180\u00b0 angle is split into parts, and the known parts measure 12\u00b0 and 68\u00b0. How many degrees is the part that is left?",
+       "text": "A 109\u00b0 angle is split into parts, and the known parts measure 11\u00b0 and 88\u00b0. How many degrees is the part that is left?",
        "asks": [
         {
          "situation": "missing_part",
          "q": [
-          180,
-          12,
-          68
+          109,
+          11,
+          88
          ]
         }
        ]

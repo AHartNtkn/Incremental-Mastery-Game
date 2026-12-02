@@ -37,13 +37,18 @@ def _js(v):
     return json.dumps(v, separators=(",", ":"), ensure_ascii=False)
 
 
+RELATIONS = ("<", ">", "=")
+
+
 def _nudge(v):
     """Values near v of the same shape: a whole number moved by one, a numeral in text moved by one,
-    a list with one part moved."""
+    another relation sign, a list with one part moved."""
     if isinstance(v, bool):
         return [not v]
     if _ints(v):
         return [v + 1, v - 1, v + 2, 0, 10 * v + 1]
+    if v in RELATIONS:                    # a relation sign: the other two signs
+        return [w for w in RELATIONS if w != v]
     if isinstance(v, str):
         m = re.search(r"\d+", v)
         if m:

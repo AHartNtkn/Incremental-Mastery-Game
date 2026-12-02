@@ -1,0 +1,317 @@
+{
+ "id": "MCAS-2023-39",
+ "family": "factors",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "n": 25
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s22",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      25
+     ],
+     "reason": "1 is a factor of every number: 1 × 25 = 25"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "the next number to try: 2"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s2",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "2 is below the partner 25 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "write the number, 25, in the place-value chart, one digit per place",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "test.even",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 5: a number is a multiple of 2 when its ones digit is even"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "go on",
+     "reason": "2 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s7",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "the next number to try: 3",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "3 is below the partner 25 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s9",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s7"
+     ],
+     "result": false,
+     "reason": "is 25 in the 3s facts?",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "go on",
+     "reason": "3 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s11",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "the next number to try: 4",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s11",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "4 is below the partner 25 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s13",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s11"
+     ],
+     "result": false,
+     "reason": "is 25 in the 4s facts?",
+     "after": [
+      "step:s12"
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "go on",
+     "reason": "4 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s15",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 5,
+     "reason": "the next number to try: 5",
+     "after": [
+      "step:s14"
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s15",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "5 is below the partner 25 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s17",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s15"
+     ],
+     "result": true,
+     "reason": "is 25 in the 5s facts?",
+     "after": [
+      "step:s16"
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "write the pair",
+     "reason": "5 divides it: write 5 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s19",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s15",
+      "given:n"
+     ],
+     "result": 5,
+     "reason": "5 × what is 25? 5",
+     "after": [
+      "step:s18"
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": 6,
+     "reason": "the next number to try: 6"
+    },
+    {
+     "id": "s21",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s20",
+      "step:s19"
+     ],
+     "result": "stop",
+     "reason": "6 has reached the partner 5: every pair from here on is found",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s22",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1#0",
+      "step:s15",
+      "step:s1#1"
+     ],
+     "result": [
+      1,
+      5,
+      25
+     ],
+     "reason": "the factors, smallest to largest",
+     "after": [
+      "step:s21"
+     ]
+    }
+   ]
+  }
+ ]
+}

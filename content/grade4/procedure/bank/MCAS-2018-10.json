@@ -1,0 +1,46 @@
+{
+ "id": "MCAS-2018-10",
+ "family": "angle_measure",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "base": "right",
+  "ray": [
+   11,
+   169
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.decide_inner",
+     "inputs": [
+      "given:base"
+     ],
+     "result": "inner scale",
+     "reason": "the base ray points right, where the inner scale reads 0",
+     "kind": "decision",
+     "options": [
+      "inner scale",
+      "outer scale"
+     ],
+     "feature": "which scale reads 0 where the base ray lies"
+    },
+    {
+     "id": "s2",
+     "rule": "ang.read",
+     "inputs": [
+      "given:ray",
+      "step:s1"
+     ],
+     "result": 11,
+     "reason": "read that scale where the other ray crosses it"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "id": "MCAS-2018-26",
+ "family": "convert",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "q": 3,
+  "from": "L",
+  "to": "mL"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:from",
+      "given:to"
+     ],
+     "result": 1000,
+     "reason": "how many mL in one L?"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:q",
+      "step:s1"
+     ],
+     "result": [
+      3,
+      1000
+     ],
+     "reason": "3 of the large unit is 3 groups of 1,000 of the small unit"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 3000,
+     "reason": "3 × 1,000"
+    }
+   ]
+  }
+ ]
+}

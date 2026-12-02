@@ -1,0 +1,549 @@
+{
+ "id": "MCAS-2023-16",
+ "family": "round_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "n": 44285,
+  "unit": 100,
+  "target": 44300
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rnd.meth_digit",
+     "inputs": [
+      "given:n",
+      "given:unit"
+     ],
+     "result": "look at the next digit",
+     "reason": "look at the next digit",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      5,
+      8,
+      2,
+      4,
+      4
+     ],
+     "reason": "write the number, 44,285, in the place-value chart, one digit per place",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": "round up",
+     "reason": "the digit after the hundreds is 8, 5 or more: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.digit_up",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 3,
+     "reason": "one more in the hundreds: 2 becomes 3",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens"
+    },
+    {
+     "id": "s7",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": 4,
+     "reason": "the thousands stay 4"
+    },
+    {
+     "id": "s8",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#4"
+     ],
+     "result": 4,
+     "reason": "the ten-thousands stay 4"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s7",
+      "step:s4",
+      "step:s6",
+      "step:s5"
+     ],
+     "result": 44300,
+     "reason": "read the rounded number off the chart: 44300"
+    },
+    {
+     "id": "s10",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s9",
+      "given:target"
+     ],
+     "result": true,
+     "reason": "it rounds to 44,300; the statement says 44,300"
+    }
+   ]
+  },
+  {
+   "method": "taught: rounding 44,285 by find the halfway number",
+   "answer": "step:s33",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rnd.meth_halfway",
+     "inputs": [
+      "given:n",
+      "given:unit"
+     ],
+     "result": "find the halfway number",
+     "reason": "find the halfway number",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      5,
+      8,
+      2,
+      4,
+      4
+     ],
+     "reason": "write the number, 44,285, in the place-value chart, one digit per place",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the tens"
+    },
+    {
+     "id": "s5",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 2,
+     "reason": "the multiple below: the hundreds stay 2"
+    },
+    {
+     "id": "s6",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": 4,
+     "reason": "the multiple below: the thousands stay 4"
+    },
+    {
+     "id": "s7",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#4"
+     ],
+     "result": 4,
+     "reason": "the multiple below: the ten-thousands stay 4"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s6",
+      "step:s5",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 44200,
+     "reason": "read the multiple below off the chart: 44200"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s8",
+      "step:s9"
+     ],
+     "result": 44250,
+     "reason": "no two of them share a place: write each digit in its place, 44,250"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 5,
+     "reason": "count the places of the number: 5"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      0,
+      5,
+      2,
+      4,
+      4
+     ],
+     "reason": "write the halfway number, 44,250, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 5,
+     "reason": "count the places of the halfway number: 5"
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s11",
+      "step:s13"
+     ],
+     "result": "=",
+     "reason": "5 places and 5 places"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2#4",
+      "step:s12#4"
+     ],
+     "result": "=",
+     "reason": "compare the ten-thousands: 4 and 4",
+     "after": [
+      "step:s15"
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "compare the next place",
+     "reason": "the ten-thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2#3",
+      "step:s12#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 4 and 4",
+     "after": [
+      "step:s17"
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2#2",
+      "step:s12#2"
+     ],
+     "result": "=",
+     "reason": "compare the hundreds: 2 and 2",
+     "after": [
+      "step:s19"
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundreds are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2#1",
+      "step:s12#1"
+     ],
+     "result": ">",
+     "reason": "compare the tens: 8 and 5",
+     "after": [
+      "step:s21"
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "settled",
+     "reason": "the tens differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s24",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "round up",
+     "reason": "44,285 is past the halfway number 44,250: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number",
+     "after": [
+      "step:s23"
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "pv.split",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": [
+      0,
+      0,
+      1
+     ],
+     "reason": "write one more unit, 100, in the place-value chart, one digit per place",
+     "after": [
+      "step:s24"
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s3",
+      "step:s25#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s4",
+      "step:s25#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0"
+    },
+    {
+     "id": "s28",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5",
+      "step:s25#2"
+     ],
+     "result": 3,
+     "reason": "add the hundreds digits: 2 + 1"
+    },
+    {
+     "id": "s29",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s30",
+     "rule": "copy",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 4,
+     "reason": "nothing else in the thousands: bring the 4 down",
+     "after": [
+      "step:s29"
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "copy",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "nothing else in the ten-thousands: bring the 4 down"
+    },
+    {
+     "id": "s32",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s31",
+      "step:s30",
+      "step:s28",
+      "step:s27",
+      "step:s26"
+     ],
+     "result": 44300,
+     "reason": "read the sum off the chart: 44300"
+    },
+    {
+     "id": "s33",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s32",
+      "given:target"
+     ],
+     "result": true,
+     "reason": "it rounds to 44,300; the statement says 44,300"
+    }
+   ]
+  }
+ ]
+}

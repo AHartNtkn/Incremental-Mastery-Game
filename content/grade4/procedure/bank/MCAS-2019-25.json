@@ -1,0 +1,238 @@
+{
+ "id": "MCAS-2019-25",
+ "family": "words_compare_test",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "words": "seventy-eight thousand, two hundred seventy-nine",
+  "b": 78369,
+  "op": "<"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s18",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "name.periods",
+     "inputs": [
+      "given:words"
+     ],
+     "result": [
+      "seventy-eight",
+      "two hundred seventy-nine"
+     ],
+     "reason": "split the name at the word “thousand”"
+    },
+    {
+     "id": "s2",
+     "rule": "name.read",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 78,
+     "reason": "read the thousands: “seventy-eight”"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 78000,
+     "reason": "78 thousand is 78,000"
+    },
+    {
+     "id": "s4",
+     "rule": "name.read",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 279,
+     "reason": "read the rest: “two hundred seventy-nine”"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 78279,
+     "reason": "no two of them share a place: write each digit in its place, 78,279"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      9,
+      7,
+      2,
+      8,
+      7
+     ],
+     "reason": "write the number named, 78,279, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 5,
+     "reason": "count the places of the number named: 5"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      9,
+      6,
+      3,
+      8,
+      7
+     ],
+     "reason": "write the other number, 78,369, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 5,
+     "reason": "count the places of the other number: 5"
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s7",
+      "step:s9"
+     ],
+     "result": "=",
+     "reason": "5 places and 5 places"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s6#4",
+      "step:s8#4"
+     ],
+     "result": "=",
+     "reason": "compare the ten-thousands: 7 and 7",
+     "after": [
+      "step:s11"
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "compare the next place",
+     "reason": "the ten-thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s6#3",
+      "step:s8#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 8 and 8",
+     "after": [
+      "step:s13"
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s6#2",
+      "step:s8#2"
+     ],
+     "result": "<",
+     "reason": "compare the hundreds: 2 and 3",
+     "after": [
+      "step:s15"
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s18",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s16",
+      "given:op"
+     ],
+     "result": true,
+     "reason": "the statement says <; the numbers say <",
+     "after": [
+      "step:s17"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -17,7 +17,7 @@
    "terms": 6
   }
  ],
- "instances": 36,
+ "instances": 38,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -27,13 +27,13 @@
   "add.digit_on|number-field": 0.999999,
   "add.fact|number-board": 0.999936,
   "add.fact|number-field": 0.999999,
-  "copy|slot-fill": 0.888888,
+  "copy|slot-fill": 0.875,
   "frac.decide_same|option-drop": 0.979166,
   "frac.decide_same|word-field": 0.979166,
   "frac.unit_count|number-board": 0.999568,
   "frac.unit_count|number-field": 0.999999,
   "pv.compose|number-field": 1.0,
-  "pv.split|chart-field": 0.977777,
+  "pv.split|chart-field": 0.9625,
   "test.equal|option-drop": 0.992187,
   "test.equal|word-field": 0.992187
  },
@@ -42,7 +42,7 @@
   "add.fact": 19,
   "copy": 1,
   "frac.unit_count": 33,
-  "pv.compose": 17
+  "pv.compose": 18
  },
  "results": {
   "add.digit_on": [
@@ -100,7 +100,7 @@
   "pv.compose": [
    [
     17,
-    17
+    18
    ]
   ]
  },
@@ -111,6 +111,7 @@
    3,
    4,
    7,
+   8,
    10,
    18
   ]
@@ -162,12 +163,12 @@
   },
   "reads": {
    "0|add.fact|0": [
-    1,
-    1
+    2,
+    2
    ],
    "1|copy|0": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "cells": {
@@ -176,10 +177,34 @@
   }
  },
  "bank": {
-  "problems": 2
+  "problems": 4
  },
  "pool": {
   "bank": [
+   {
+    "problem": "MCAS-2019-33",
+    "givens": {
+     "nums": [
+      1,
+      1,
+      1
+     ],
+     "d": 3,
+     "t_n": 3
+    }
+   },
+   {
+    "problem": "MCAS-2019-4",
+    "givens": {
+     "nums": [
+      4,
+      4,
+      10
+     ],
+     "d": 10,
+     "t_n": 18
+    }
+   },
    {
     "problem": "MCAS-2025-3c",
     "givens": {
@@ -689,12 +714,12 @@
     },
     "givens": {
      "nums": [
-      1,
-      1,
-      1
+      3,
+      8,
+      4
      ],
-     "d": 3,
-     "t_n": 3
+     "d": 9,
+     "t_n": 15
     }
    },
    {

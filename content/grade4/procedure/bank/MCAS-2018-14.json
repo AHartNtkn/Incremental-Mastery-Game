@@ -1,0 +1,74 @@
+{
+ "id": "MCAS-2018-14",
+ "family": "dec_compare",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "x": "5.74",
+  "y": "6.34"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      574,
+      100
+     ],
+     "reason": "5.74: 574 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:y"
+     ],
+     "result": [
+      634,
+      100
+     ],
+     "reason": "6.34: 634 hundredths"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "already the same",
+     "reason": "both are counted in hundredths: compare the counts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts, so compare how many: 574 and 634",
+     "after": [
+      "step:s3"
+     ]
+    }
+   ]
+  }
+ ]
+}

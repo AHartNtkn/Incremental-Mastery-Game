@@ -1,0 +1,68 @@
+{
+ "id": "MCAS-2022-22a",
+ "family": "from_words",
+ "numbers": "generated from the description",
+ "params": {
+  "digits": 5
+ },
+ "givens": {
+  "words": "ninety thousand, three hundred twenty-six"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "name.periods",
+     "inputs": [
+      "given:words"
+     ],
+     "result": [
+      "ninety",
+      "three hundred twenty-six"
+     ],
+     "reason": "split the name at the word “thousand”"
+    },
+    {
+     "id": "s2",
+     "rule": "name.read",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 90,
+     "reason": "read the thousands: “ninety”"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 90000,
+     "reason": "90 thousand is 90,000"
+    },
+    {
+     "id": "s4",
+     "rule": "name.read",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 326,
+     "reason": "read the rest: “three hundred twenty-six”"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 90326,
+     "reason": "no two of them share a place: write each digit in its place, 90,326"
+    }
+   ]
+  }
+ ]
+}

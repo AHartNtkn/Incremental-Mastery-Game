@@ -1,0 +1,262 @@
+{
+ "id": "MCAS-2021-40",
+ "family": "hours_fraction",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "w": 4,
+  "n": 1,
+  "d": 3,
+  "from": "h",
+  "to": "min"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s21",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:from",
+      "given:to"
+     ],
+     "result": 60,
+     "reason": "how many minutes in one hour?"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:w",
+      "step:s1"
+     ],
+     "result": [
+      4,
+      60
+     ],
+     "reason": "4 of the large unit is 4 groups of 60 of the small unit"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write the small units in one, 60, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3#1",
+      "step:s2#0"
+     ],
+     "result": 24,
+     "reason": "6 × 4 = 24"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 240,
+     "reason": "6 tens × 4 = 24 tens, which is 240"
+    },
+    {
+     "id": "s6",
+     "rule": "rel.share_equally",
+     "inputs": [
+      "step:s1",
+      "given:d"
+     ],
+     "result": [
+      60,
+      3
+     ],
+     "reason": "60 minutes cut into 3 equal parts: one part times 3 makes 60"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6#0"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write the minutes in an hour, 60, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s8",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s7#1",
+      "step:s6#1"
+     ],
+     "result": "divide",
+     "reason": "6 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s9",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s7#1",
+      "step:s6#1"
+     ],
+     "result": 2,
+     "reason": "how many 3s fit in 6 tens? 2, so 2 in the tens of the quotient",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9",
+      "step:s6#1"
+     ],
+     "result": 6,
+     "reason": "2 × 3 = 6 tens used"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s7#1",
+      "step:s10"
+     ],
+     "result": 0,
+     "reason": "6 − 6: nothing is left"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s11",
+      "step:s7#0"
+     ],
+     "result": 0,
+     "reason": "nothing left over, so the ones are just the 0 ones"
+    },
+    {
+     "id": "s13",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s12",
+      "step:s6#1"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s13"
+     ],
+     "result": 20,
+     "reason": "read the quotient: the groups from each place off the chart: 20"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      0,
+      4,
+      2
+     ],
+     "reason": "write the minutes in the whole hours, 240, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write the minutes in the part of an hour, 20, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s15#0",
+      "step:s16#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15#1",
+      "step:s16#1"
+     ],
+     "result": 6,
+     "reason": "add the tens digits: 4 + 2"
+    },
+    {
+     "id": "s19",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "no carry",
+     "reason": "6 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s20",
+     "rule": "copy",
+     "inputs": [
+      "step:s15#2"
+     ],
+     "result": 2,
+     "reason": "nothing else in the hundreds: bring the 2 down",
+     "after": [
+      "step:s19"
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s20",
+      "step:s18",
+      "step:s17"
+     ],
+     "result": 260,
+     "reason": "read the sum off the chart: 260"
+    }
+   ]
+  }
+ ]
+}

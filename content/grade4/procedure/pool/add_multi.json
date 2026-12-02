@@ -66,7 +66,7 @@
    "b_digits": 6
   }
  ],
- "instances": 47,
+ "instances": 50,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -75,6 +75,8 @@
   "add.fact|number-board": 0.999892,
   "add.fact|number-field": 0.999999,
   "copy|slot-fill": 0.875,
+  "pv.all_zero|number-board": 0.999999,
+  "pv.all_zero|number-field": 1.0,
   "pv.bring_down|number-board": 0.999999,
   "pv.bring_down|number-field": 0.999999,
   "pv.compose|number-field": 1.0,
@@ -87,6 +89,7 @@
  "largest_result": {
   "add.fact": 19,
   "copy": 9,
+  "pv.all_zero": 0,
   "pv.bring_down": 8,
   "pv.compose": 1524955,
   "pv.ones": 9,
@@ -103,6 +106,12 @@
    [
     0,
     9
+   ]
+  ],
+  "pv.all_zero": [
+   [
+    0,
+    0
    ]
   ],
   "pv.bring_down": [
@@ -181,6 +190,10 @@
     62427
    ],
    [
+    68002,
+    68002
+   ],
+   [
     69293,
     69293
    ],
@@ -195,6 +208,10 @@
    [
     73339,
     73339
+   ],
+   [
+    74090,
+    74090
    ],
    [
     86443,
@@ -223,6 +240,10 @@
    [
     131923,
     131923
+   ],
+   [
+    170201,
+    170201
    ],
    [
     171922,
@@ -357,7 +378,9 @@
    749,
    824,
    912,
+   1000,
    1735,
+   2027,
    3931,
    4009,
    4131,
@@ -383,6 +406,7 @@
    52261,
    61768,
    62869,
+   65975,
    68469,
    70716,
    73157,
@@ -394,6 +418,7 @@
    95919,
    97706,
    113685,
+   169201,
    175185,
    229104,
    241192,
@@ -428,6 +453,11 @@
   "copy": [
    "slot-fill"
   ],
+  "pv.all_zero": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
   "pv.bring_down": [
    "number-board",
    "number-field",
@@ -460,11 +490,13 @@
    "0|pv.ones|0": "answer",
    "1|add.fact|0": "working",
    "1|add.fact|1": "working",
+   "1|pv.all_zero|0": "answer",
    "1|pv.bring_down|0": "answer",
    "1|pv.ones|0": "answer",
    "1|pv.tens|0": "carry",
    "2|add.fact|0": "working",
    "2|add.fact|1": "working",
+   "2|pv.all_zero|0": "answer",
    "2|pv.bring_down|0": "answer",
    "2|pv.ones|0": "answer",
    "2|pv.tens|0": "carry",
@@ -490,63 +522,71 @@
   "reads": {
    "0|add.fact|0": [
     15,
-    41
+    43
    ],
    "0|pv.bring_down|0": [
-    6,
-    6
+    7,
+    7
    ],
    "0|pv.ones|0": [
-    26,
-    26
+    28,
+    28
    ],
    "1|add.fact|0": [
     13,
-    42
+    44
    ],
    "1|add.fact|1": [
-    6,
-    22
+    7,
+    24
+   ],
+   "1|pv.all_zero|0": [
+    1,
+    1
    ],
    "1|pv.bring_down|0": [
     5,
     5
    ],
    "1|pv.ones|0": [
-    23,
-    23
+    24,
+    24
    ],
    "1|pv.tens|0": [
     0,
-    26
+    28
    ],
    "2|add.fact|0": [
     13,
-    44
+    45
    ],
    "2|add.fact|1": [
     11,
     22
    ],
+   "2|pv.all_zero|0": [
+    1,
+    1
+   ],
    "2|pv.bring_down|0": [
-    3,
-    3
+    4,
+    4
    ],
    "2|pv.ones|0": [
-    20,
-    20
+    21,
+    21
    ],
    "2|pv.tens|0": [
     0,
-    23
+    24
    ],
    "3|add.fact|0": [
     13,
-    32
+    35
    ],
    "3|add.fact|1": [
-    2,
-    11
+    3,
+    12
    ],
    "3|copy|0": [
     11,
@@ -557,24 +597,24 @@
     3
    ],
    "3|pv.ones|0": [
-    17,
-    17
+    19,
+    19
    ],
    "3|pv.tens|0": [
     0,
-    20
+    21
    ],
    "4|add.fact|0": [
-    7,
-    18
+    9,
+    20
    ],
    "4|add.fact|1": [
     1,
     8
    ],
    "4|copy|0": [
-    20,
-    20
+    21,
+    21
    ],
    "4|pv.ones|0": [
     10,
@@ -582,7 +622,7 @@
    ],
    "4|pv.tens|0": [
     0,
-    17
+    19
    ],
    "5|add.fact|0": [
     4,
@@ -593,8 +633,8 @@
     1
    ],
    "5|copy|0": [
-    19,
-    19
+    20,
+    20
    ],
    "5|pv.ones|0": [
     2,
@@ -636,10 +676,31 @@
   }
  },
  "bank": {
-  "problems": 2
+  "problems": 5
  },
  "pool": {
   "bank": [
+   {
+    "problem": "MCAS-2019-26",
+    "givens": {
+     "a": 69079,
+     "b": 5011
+    }
+   },
+   {
+    "problem": "MCAS-2021-6d",
+    "givens": {
+     "a": 169201,
+     "b": 1000
+    }
+   },
+   {
+    "problem": "MCAS-2022-31",
+    "givens": {
+     "a": 65975,
+     "b": 2027
+    }
+   },
    {
     "problem": "MCAS-2024-33",
     "givens": {

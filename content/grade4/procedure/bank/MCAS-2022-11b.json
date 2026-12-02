@@ -1,0 +1,577 @@
+{
+ "id": "MCAS-2022-11b",
+ "family": "order_lengths",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "qs": [
+   120,
+   3,
+   8,
+   100
+  ],
+  "units": [
+   "in",
+   "yd",
+   "ft",
+   "in"
+  ],
+  "small": "in",
+  "mid": "ft"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s45",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:units#1",
+      "given:mid"
+     ],
+     "result": 3,
+     "reason": "how many feet in one yard?"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:qs#1",
+      "step:s1"
+     ],
+     "result": [
+      3,
+      3
+     ],
+     "reason": "3 of the large unit is 3 groups of 3 of the small unit"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 9,
+     "reason": "3 × 3"
+    },
+    {
+     "id": "s4",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:mid",
+      "given:small"
+     ],
+     "result": 12,
+     "reason": "how many inches in one foot?"
+    },
+    {
+     "id": "s5",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": [
+      9,
+      12
+     ],
+     "reason": "9 of the large unit is 9 groups of 12 of the small unit"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5#1"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the small units in one, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s5#0",
+      "step:s6#1"
+     ],
+     "result": 9,
+     "reason": "1 × 9 is 9"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 90,
+     "reason": "1 ten × 9 = 9 tens, which is 90"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s6#0",
+      "step:s5#0"
+     ],
+     "result": 18,
+     "reason": "2 × 9 = 18"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      0,
+      9
+     ],
+     "reason": "write the first of the partial products, 90, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write the second of the partial products, 18, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s11#0",
+      "step:s10#0"
+     ],
+     "result": 8,
+     "reason": "8 and a 0 in the ones: bring the 8 down"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#1",
+      "step:s11#1"
+     ],
+     "result": 10,
+     "reason": "add the tens digits: 9 + 1"
+    },
+    {
+     "id": "s14",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "carry",
+     "reason": "10 is 10 or more: carry to the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 0,
+     "reason": "keep the 0 in the tens",
+     "after": [
+      "step:s14"
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 10 goes to the hundreds as 1"
+    },
+    {
+     "id": "s17",
+     "rule": "copy",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the hundreds"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s17",
+      "step:s15",
+      "step:s12"
+     ],
+     "result": 108,
+     "reason": "read the sum off the chart: 108"
+    },
+    {
+     "id": "s19",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:qs#2",
+      "step:s4"
+     ],
+     "result": [
+      8,
+      12
+     ],
+     "reason": "8 of the large unit is 8 groups of 12 of the small unit"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s19#1"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the small units in one, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s21",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s19#0",
+      "step:s20#1"
+     ],
+     "result": 8,
+     "reason": "1 × 8 is 8"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": 80,
+     "reason": "1 ten × 8 = 8 tens, which is 80"
+    },
+    {
+     "id": "s23",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s20#0",
+      "step:s19#0"
+     ],
+     "result": 16,
+     "reason": "2 × 8 = 16"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write the second of the partial products, 16, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s25#0",
+      "step:s24#0"
+     ],
+     "result": 6,
+     "reason": "6 and a 0 in the ones: bring the 6 down"
+    },
+    {
+     "id": "s27",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s24#1",
+      "step:s25#1"
+     ],
+     "result": 9,
+     "reason": "add the tens digits: 8 + 1"
+    },
+    {
+     "id": "s28",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "no carry",
+     "reason": "9 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s27",
+      "step:s26"
+     ],
+     "result": 96,
+     "reason": "read the sum off the chart: 96",
+     "after": [
+      "step:s28"
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s18",
+      "given:qs#0"
+     ],
+     "result": "<",
+     "reason": "compare 108 inches and 120 inches"
+    },
+    {
+     "id": "s31",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": "go lower",
+     "reason": "108 inches is less than 120 inches: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s32",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s18",
+      "given:qs#0",
+      "step:s30"
+     ],
+     "result": 0,
+     "reason": "place 108 inches at the start of the row: gap 0 of the row from its start",
+     "after": [
+      "step:s31"
+     ]
+    },
+    {
+     "id": "s33",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s29",
+      "given:qs#0"
+     ],
+     "result": "<",
+     "reason": "compare 96 inches and 120 inches"
+    },
+    {
+     "id": "s34",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": "go lower",
+     "reason": "96 inches is less than 120 inches: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s35",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s29",
+      "step:s18"
+     ],
+     "result": "<",
+     "reason": "compare 96 inches and 108 inches",
+     "after": [
+      "step:s34"
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": "go lower",
+     "reason": "96 inches is less than 108 inches: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s37",
+     "rule": "ord.place",
+     "inputs": [
+      "step:s29",
+      "step:s18",
+      "given:qs#0",
+      "step:s33",
+      "step:s35"
+     ],
+     "result": 0,
+     "reason": "place 96 inches at the start of the row: gap 0 of the row from its start",
+     "after": [
+      "step:s36"
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:qs#3",
+      "given:qs#0"
+     ],
+     "result": "<",
+     "reason": "compare 100 inches and 120 inches"
+    },
+    {
+     "id": "s39",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": "go lower",
+     "reason": "100 inches is less than 120 inches: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s40",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:qs#3",
+      "step:s18"
+     ],
+     "result": "<",
+     "reason": "compare 100 inches and 108 inches",
+     "after": [
+      "step:s39"
+     ]
+    },
+    {
+     "id": "s41",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s40"
+     ],
+     "result": "go lower",
+     "reason": "100 inches is less than 108 inches: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s42",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:qs#3",
+      "step:s29"
+     ],
+     "result": ">",
+     "reason": "compare 100 inches and 96 inches",
+     "after": [
+      "step:s41"
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": "place it here",
+     "reason": "100 inches is greater than 96 inches: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s44",
+     "rule": "ord.place",
+     "inputs": [
+      "given:qs#3",
+      "step:s29",
+      "step:s18",
+      "given:qs#0",
+      "step:s38",
+      "step:s40",
+      "step:s42"
+     ],
+     "result": 1,
+     "reason": "place 100 inches just after 96 inches: gap 1 of the row from its start",
+     "after": [
+      "step:s43"
+     ]
+    },
+    {
+     "id": "s45",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s29",
+      "given:qs#3",
+      "step:s18",
+      "given:qs#0"
+     ],
+     "result": [
+      96,
+      100,
+      108,
+      120
+     ],
+     "reason": "least to greatest, in inches"
+    }
+   ]
+  }
+ ]
+}

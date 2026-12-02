@@ -1,0 +1,324 @@
+{
+ "id": "MCAS-2022-29",
+ "family": "div_in_context",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a": 389,
+  "b": 3,
+  "story": [
+   {
+    "text": "389 people need a ride, and each van holds 3 people. How many vans are needed so that everyone gets a ride?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       389,
+       3
+      ],
+      "leftover": "must_fit"
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s23",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.how_many_groups",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      389,
+      3
+     ],
+     "reason": "389 in groups of 3: 3 times the number of groups makes 389, so that number is the missing factor"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      9,
+      8,
+      3
+     ],
+     "reason": "write the number being divided, 389, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s2#2",
+      "step:s1#1"
+     ],
+     "result": "divide",
+     "reason": "3 hundreds is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s4",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s2#2",
+      "step:s1#1"
+     ],
+     "result": 1,
+     "reason": "how many 3s fit in 3 hundreds? 1, so 1 in the hundreds of the quotient",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1#1",
+      "step:s4"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3 hundreds used"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s2#2",
+      "step:s5"
+     ],
+     "result": 0,
+     "reason": "3 − 3: nothing is left"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s6",
+      "step:s2#1"
+     ],
+     "result": 8,
+     "reason": "nothing left over, so the tens are just the 8 tens"
+    },
+    {
+     "id": "s8",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": "divide",
+     "reason": "8 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s9",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": 2,
+     "reason": "how many 3s fit in 8 tens? 2, so 2 in the tens of the quotient",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9",
+      "step:s1#1"
+     ],
+     "result": 6,
+     "reason": "2 × 3 = 6 tens used"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": 2,
+     "reason": "8 − 6"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s11",
+      "step:s2#0"
+     ],
+     "result": 29,
+     "reason": "2 tens left and 9 ones make 29 ones"
+    },
+    {
+     "id": "s13",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s12",
+      "step:s1#1"
+     ],
+     "result": "divide",
+     "reason": "29 ones is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s14",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s12",
+      "step:s1#1"
+     ],
+     "result": 9,
+     "reason": "how many 3s fit in 29 ones? 9, so 9 in the ones of the quotient",
+     "after": [
+      "step:s13"
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s14",
+      "step:s1#1"
+     ],
+     "result": 27,
+     "reason": "9 × 3 = 27 ones used"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": [
+      7,
+      2
+     ],
+     "reason": "write the ones used, 27, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s17",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s2#0",
+      "step:s16#0"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 7, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s18",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s16#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones digits: 9 − 7",
+     "after": [
+      "step:s17"
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s11",
+      "step:s16#1"
+     ],
+     "result": "no regroup",
+     "reason": "2 is at least 2, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s20",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s11",
+      "step:s16#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 2 − 2: nothing is left",
+     "after": [
+      "step:s19"
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s4",
+      "step:s9",
+      "step:s14"
+     ],
+     "result": 129,
+     "reason": "read the quotient: the groups from each place off the chart: 129"
+    },
+    {
+     "id": "s22",
+     "rule": "rem.decide_drop",
+     "inputs": [
+      "given:story#0",
+      "step:s18"
+     ],
+     "result": "one more for what is left",
+     "reason": "2 are left over and every one must go somewhere: one more",
+     "kind": "decision",
+     "options": [
+      "one more for what is left",
+      "drop what is left"
+     ],
+     "feature": "what the question says about every item"
+    },
+    {
+     "id": "s23",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": 130,
+     "reason": "129 + 1",
+     "after": [
+      "step:s22"
+     ]
+    }
+   ]
+  }
+ ]
+}

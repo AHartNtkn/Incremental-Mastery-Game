@@ -1,0 +1,84 @@
+{
+ "id": "MCAS-2018-12a",
+ "family": "frac_add_like",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "nums": [
+   4,
+   2
+  ],
+  "d": 7
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in sevenths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#0",
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "4/7 is 4 parts of size 1/7",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#1",
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "2/7 is 2 parts of size 1/7"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": 6,
+     "reason": "4 + 2"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s4",
+      "given:d"
+     ],
+     "result": [
+      6,
+      7
+     ],
+     "reason": "6 parts of size 1/7 is 6/7"
+    }
+   ]
+  }
+ ]
+}

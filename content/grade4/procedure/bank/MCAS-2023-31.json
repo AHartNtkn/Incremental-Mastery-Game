@@ -1,0 +1,536 @@
+{
+ "id": "MCAS-2023-31",
+ "family": "equiv_test_model",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a_n": 5,
+  "a_d": 6,
+  "model": [
+   12,
+   10
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 12,
+     "reason": "count the equal parts of the model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 10,
+     "reason": "count the shaded parts"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.meth_common",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "step:s2",
+      "step:s1"
+     ],
+     "result": "use a common denominator",
+     "reason": "put both over a common denominator",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:a_d",
+      "step:s1"
+     ],
+     "result": "scale one fraction",
+     "reason": "12 is a multiple of 6: rewrite the fraction in sixths as twelfths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s1",
+      "given:a_d"
+     ],
+     "result": "÷",
+     "reason": "divide: 12 ÷ 6",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s1",
+      "given:a_d"
+     ],
+     "result": 2,
+     "reason": "12 ÷ 6: 6 × 2 = 12",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "step:s6"
+     ],
+     "result": 10,
+     "reason": "5 × 2"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s7",
+      "step:s1",
+      "step:s2",
+      "step:s1"
+     ],
+     "result": "=",
+     "reason": "both in twelfths: compare how many, 10 and 10"
+    },
+    {
+     "id": "s9",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": true,
+     "reason": "the model shows the fraction only if the relation is =: it is"
+    }
+   ]
+  },
+  {
+   "method": "taught: the factor from 12 and 6 by ×",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 12,
+     "reason": "count the equal parts of the model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 10,
+     "reason": "count the shaded parts"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.meth_common",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "step:s2",
+      "step:s1"
+     ],
+     "result": "use a common denominator",
+     "reason": "put both over a common denominator",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:a_d",
+      "step:s1"
+     ],
+     "result": "scale one fraction",
+     "reason": "12 is a multiple of 6: rewrite the fraction in sixths as twelfths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "step:s1",
+      "given:a_d"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 6 × ? = 12",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:a_d",
+      "step:s1"
+     ],
+     "result": 2,
+     "reason": "6 × what is 12? 2",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "step:s6"
+     ],
+     "result": 10,
+     "reason": "5 × 2"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s7",
+      "step:s1",
+      "step:s2",
+      "step:s1"
+     ],
+     "result": "=",
+     "reason": "both in twelfths: compare how many, 10 and 10"
+    },
+    {
+     "id": "s9",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": true,
+     "reason": "the model shows the fraction only if the relation is =: it is"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 12,
+     "reason": "count the equal parts of the model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 10,
+     "reason": "count the shaded parts"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.meth_numerators",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "step:s2",
+      "step:s1"
+     ],
+     "result": "compare the sizes of the parts",
+     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:a_n",
+      "step:s2"
+     ],
+     "result": "scale one fraction",
+     "reason": "10 is a multiple of 5: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s2",
+      "given:a_n"
+     ],
+     "result": "÷",
+     "reason": "divide: 10 ÷ 5",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s2",
+      "given:a_n"
+     ],
+     "result": 2,
+     "reason": "10 ÷ 5: 5 × 2 = 10",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "step:s6"
+     ],
+     "result": 10,
+     "reason": "5 × 2"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "step:s6"
+     ],
+     "result": 12,
+     "reason": "6 × 2"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s7",
+      "step:s8",
+      "step:s2",
+      "step:s1"
+     ],
+     "result": "=",
+     "reason": "the same number of parts, and both in twelfths: the parts are the same size, so the fractions are equal"
+    },
+    {
+     "id": "s10",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": true,
+     "reason": "the model shows the fraction only if the relation is =: it is"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts, the factor from 10 and 5 by ×",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 12,
+     "reason": "count the equal parts of the model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 10,
+     "reason": "count the shaded parts"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.meth_numerators",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "step:s2",
+      "step:s1"
+     ],
+     "result": "compare the sizes of the parts",
+     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:a_n",
+      "step:s2"
+     ],
+     "result": "scale one fraction",
+     "reason": "10 is a multiple of 5: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "step:s2",
+      "given:a_n"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 5 × ? = 10",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:a_n",
+      "step:s2"
+     ],
+     "result": 2,
+     "reason": "5 × what is 10? 2",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "step:s6"
+     ],
+     "result": 10,
+     "reason": "5 × 2"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "step:s6"
+     ],
+     "result": 12,
+     "reason": "6 × 2"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s7",
+      "step:s8",
+      "step:s2",
+      "step:s1"
+     ],
+     "result": "=",
+     "reason": "the same number of parts, and both in twelfths: the parts are the same size, so the fractions are equal"
+    },
+    {
+     "id": "s10",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": true,
+     "reason": "the model shows the fraction only if the relation is =: it is"
+    }
+   ]
+  }
+ ]
+}

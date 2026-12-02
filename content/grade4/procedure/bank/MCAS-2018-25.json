@@ -1,0 +1,119 @@
+{
+ "id": "MCAS-2018-25",
+ "family": "rect_area_units",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "l": 2,
+  "w": 12,
+  "unit": "inches",
+  "story": [
+   {
+    "text": "A rectangle is 2 inches long and 12 inches wide. What is its area, and in what unit?",
+    "asks": [
+     {
+      "situation": "area",
+      "q": [
+       2,
+       12
+      ]
+     }
+    ],
+    "unit": "inches"
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.area",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      2,
+      12
+     ],
+     "reason": "a rectangle 2 by 12 is covered by rows of unit squares: its area is the product of the length and the width"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the width, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#1"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 20,
+     "reason": "1 ten × 2 = 2 tens, which is 20"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s1#0"
+     ],
+     "result": 4,
+     "reason": "2 × 2 = 4"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": 24,
+     "reason": "no two of them share a place: write each digit in its place, 24"
+    },
+    {
+     "id": "s7",
+     "rule": "unit.area",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": "square inches",
+     "reason": "the sides are in inches, so the area is in square inches"
+    },
+    {
+     "id": "s8",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s6",
+      "step:s7"
+     ],
+     "result": [
+      24,
+      "square inches"
+     ],
+     "reason": "the area and its unit"
+    }
+   ]
+  }
+ ]
+}

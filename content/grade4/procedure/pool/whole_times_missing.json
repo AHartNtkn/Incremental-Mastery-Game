@@ -1,0 +1,589 @@
+{
+ "family": "whole_times_missing",
+ "grid": [
+  {}
+ ],
+ "instances": 31,
+ "failures": 0,
+ "failed": [],
+ "least_evidence": {
+  "add.decide_carry|option-drop": 0.970588,
+  "add.decide_carry|word-field": 0.970588,
+  "add.fact|number-board": 0.999991,
+  "add.fact|number-field": 0.999999,
+  "div.fact|number-board": 0.999964,
+  "div.fact|number-field": 0.999999,
+  "div.one|number-board": 0.999964,
+  "div.one|number-field": 0.999999,
+  "frac.decide_same|option-drop": 0.979166,
+  "frac.decide_same|word-field": 0.979166,
+  "frac.unit_count|number-board": 0.999712,
+  "frac.unit_count|number-field": 0.999999,
+  "meth.divide|option-drop": 0.999995,
+  "meth.divide|word-field": 0.999995,
+  "meth.recall_factor|option-drop": 0.999995,
+  "meth.recall_factor|word-field": 0.999995,
+  "mul.fact|number-board": 0.999936,
+  "mul.fact|number-field": 0.999999,
+  "mul.missing_fact|number-board": 0.999964,
+  "mul.missing_fact|number-field": 0.999999,
+  "mul.one|number-board": 0.999936,
+  "mul.one|number-field": 0.999999,
+  "pv.bring_down|number-board": 0.999999,
+  "pv.bring_down|number-field": 1.0,
+  "pv.combine|number-field": 0.999999,
+  "pv.compose|number-field": 1.0,
+  "pv.split|chart-field": 0.998181,
+  "pv.term_tens|number-field": 0.999999,
+  "rel.how_many_groups|relation-field": 0.999999
+ },
+ "largest_result": {
+  "add.fact": 4,
+  "div.fact": 9,
+  "div.one": 9,
+  "frac.unit_count": 8,
+  "mul.fact": 18,
+  "mul.missing_fact": 9,
+  "mul.one": 48,
+  "pv.bring_down": 5,
+  "pv.combine": 24,
+  "pv.compose": 45,
+  "pv.term_tens": 30
+ },
+ "results": {
+  "add.fact": [
+   [
+    3,
+    4
+   ]
+  ],
+  "div.fact": [
+   [
+    2,
+    9
+   ]
+  ],
+  "div.one": [
+   [
+    5,
+    9
+   ]
+  ],
+  "frac.unit_count": [
+   [
+    1,
+    8
+   ]
+  ],
+  "mul.fact": [
+   [
+    4,
+    4
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    15,
+    16
+   ],
+   [
+    18,
+    18
+   ]
+  ],
+  "mul.missing_fact": [
+   [
+    2,
+    9
+   ]
+  ],
+  "mul.one": [
+   [
+    2,
+    3
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    18,
+    18
+   ],
+   [
+    24,
+    24
+   ],
+   [
+    48,
+    48
+   ]
+  ],
+  "pv.bring_down": [
+   [
+    2,
+    2
+   ],
+   [
+    5,
+    5
+   ]
+  ],
+  "pv.combine": [
+   [
+    24,
+    24
+   ]
+  ],
+  "pv.compose": [
+   [
+    32,
+    32
+   ],
+   [
+    42,
+    42
+   ],
+   [
+    45,
+    45
+   ]
+  ],
+  "pv.term_tens": [
+   [
+    20,
+    20
+   ],
+   [
+    30,
+    30
+   ]
+  ]
+ },
+ "responses": {},
+ "check_inputs": {},
+ "ineligible": {},
+ "templates": {
+  "add.decide_carry": [
+   "option-drop",
+   "word-field"
+  ],
+  "add.fact": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "div.fact": [
+   "number-board",
+   "number-field"
+  ],
+  "div.one": [
+   "number-board",
+   "number-field"
+  ],
+  "frac.decide_same": [
+   "option-drop",
+   "word-field"
+  ],
+  "frac.unit_count": [
+   "number-board",
+   "number-field"
+  ],
+  "meth.divide": [
+   "option-drop",
+   "word-field"
+  ],
+  "meth.recall_factor": [
+   "option-drop",
+   "word-field"
+  ],
+  "mul.fact": [
+   "number-board",
+   "number-field"
+  ],
+  "mul.missing_fact": [
+   "number-board",
+   "number-field"
+  ],
+  "mul.one": [
+   "number-board",
+   "number-field"
+  ],
+  "pv.bring_down": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
+  "pv.combine": [
+   "number-field"
+  ],
+  "pv.compose": [
+   "number-field"
+  ],
+  "pv.split": [
+   "chart-field"
+  ],
+  "pv.term_tens": [
+   "number-field"
+  ],
+  "rel.how_many_groups": [
+   "relation-field"
+  ]
+ },
+ "chart": {
+  "keys": "trace",
+  "given_rows": 3,
+  "columns": 2,
+  "rows": {
+   "0|pv.bring_down|0": "answer",
+   "1|add.fact|0": "answer"
+  },
+  "reads": {
+   "0|pv.bring_down|0": [
+    6,
+    6
+   ],
+   "1|add.fact|0": [
+    6,
+    6
+   ]
+  },
+  "cells": {
+   "0|answer": 1,
+   "1|answer": 1
+  }
+ },
+ "bank": {
+  "problems": 1
+ },
+ "pool": {
+  "bank": [
+   {
+    "problem": "NYSTP-2023-19",
+    "givens": {
+     "a_n": 3,
+     "d": 6,
+     "m": 15,
+     "c_n": 1
+    }
+   }
+  ],
+  "thetas": [
+   {
+    "theta": {},
+    "givens": {
+     "a_n": 6,
+     "d": 7,
+     "m": 14,
+     "c_n": 3
+    }
+   }
+  ],
+  "seeds": [
+   {
+    "seed": 1,
+    "theta": {},
+    "givens": {
+     "a_n": 6,
+     "d": 9,
+     "m": 48,
+     "c_n": 1
+    }
+   },
+   {
+    "seed": 2,
+    "theta": {},
+    "givens": {
+     "a_n": 2,
+     "d": 3,
+     "m": 14,
+     "c_n": 1
+    }
+   },
+   {
+    "seed": 3,
+    "theta": {},
+    "givens": {
+     "a_n": 1,
+     "d": 2,
+     "m": 8,
+     "c_n": 1
+    }
+   },
+   {
+    "seed": 4,
+    "theta": {},
+    "givens": {
+     "a_n": 3,
+     "d": 5,
+     "m": 6,
+     "c_n": 2
+    }
+   },
+   {
+    "seed": 5,
+    "theta": {},
+    "givens": {
+     "a_n": 3,
+     "d": 8,
+     "m": 12,
+     "c_n": 2
+    }
+   },
+   {
+    "seed": 6,
+    "theta": {},
+    "givens": {
+     "a_n": 3,
+     "d": 6,
+     "m": 2,
+     "c_n": 3
+    }
+   },
+   {
+    "seed": 7,
+    "theta": {},
+    "givens": {
+     "a_n": 8,
+     "d": 9,
+     "m": 48,
+     "c_n": 1
+    }
+   },
+   {
+    "seed": 8,
+    "theta": {},
+    "givens": {
+     "a_n": 3,
+     "d": 4,
+     "m": 5,
+     "c_n": 3
+    }
+   },
+   {
+    "seed": 9,
+    "theta": {},
+    "givens": {
+     "a_n": 1,
+     "d": 3,
+     "m": 7,
+     "c_n": 1
+    }
+   },
+   {
+    "seed": 10,
+    "theta": {},
+    "givens": {
+     "a_n": 3,
+     "d": 8,
+     "m": 18,
+     "c_n": 1
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {},
+    "givens": {
+     "a_n": 2,
+     "d": 11,
+     "m": 1,
+     "c_n": 8
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
+     "a_n": 1,
+     "d": 2,
+     "m": 6,
+     "c_n": 1
+    }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "a_n": 6,
+     "d": 10,
+     "m": 48,
+     "c_n": 1
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "a_n": 2,
+     "d": 3,
+     "m": 3,
+     "c_n": 2
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "a_n": 2,
+     "d": 5,
+     "m": 4,
+     "c_n": 2
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "a_n": 8,
+     "d": 9,
+     "m": 8,
+     "c_n": 2
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "a_n": 3,
+     "d": 10,
+     "m": 3,
+     "c_n": 4
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "a_n": 3,
+     "d": 6,
+     "m": 3,
+     "c_n": 3
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "a_n": 1,
+     "d": 3,
+     "m": 9,
+     "c_n": 1
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "a_n": 2,
+     "d": 12,
+     "m": 3,
+     "c_n": 4
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "a_n": 1,
+     "d": 2,
+     "m": 5,
+     "c_n": 1
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "a_n": 5,
+     "d": 7,
+     "m": 15,
+     "c_n": 3
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "a_n": 1,
+     "d": 8,
+     "m": 1,
+     "c_n": 7
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "a_n": 6,
+     "d": 10,
+     "m": 6,
+     "c_n": 3
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "a_n": 3,
+     "d": 6,
+     "m": 5,
+     "c_n": 3
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "a_n": 6,
+     "d": 7,
+     "m": 24,
+     "c_n": 1
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "a_n": 2,
+     "d": 3,
+     "m": 8,
+     "c_n": 1
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "a_n": 1,
+     "d": 8,
+     "m": 1,
+     "c_n": 5
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {},
+    "givens": {
+     "a_n": 4,
+     "d": 6,
+     "m": 16,
+     "c_n": 2
+    }
+   }
+  ]
+ }
+}

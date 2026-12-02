@@ -1,9 +1,14 @@
 {
  "family": "div_word",
  "grid": [
-  {}
+  {
+   "a_digits": 3
+  },
+  {
+   "a_digits": 4
+  }
  ],
- "instances": 31,
+ "instances": 33,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -15,10 +20,8 @@
   "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.999964,
   "mul.one|number-field": 0.999999,
-  "pv.add_ten|number-board": 0.999823,
+  "pv.add_ten|number-board": 0.999671,
   "pv.add_ten|number-field": 0.999999,
-  "pv.bring_down|number-board": 0.999999,
-  "pv.bring_down|number-field": 0.999999,
   "pv.compose|number-field": 1.0,
   "pv.count_units|number-board": 0.999999,
   "pv.count_units|number-field": 0.999999,
@@ -32,17 +35,16 @@
   "sub.fact|number-field": 0.999999,
   "sub.lend|number-board": 0.999808,
   "sub.lend|number-field": 0.999999,
-  "sub.self|number-board": 0.999971,
+  "sub.self|number-board": 0.999977,
   "sub.self|number-field": 0.999999
  },
  "largest_result": {
   "div.qdigit": 9,
   "mul.fact": 72,
-  "mul.one": 6,
+  "mul.one": 9,
   "pv.add_ten": 13,
-  "pv.bring_down": 4,
-  "pv.compose": 416,
-  "pv.count_units": 73,
+  "pv.compose": 4921,
+  "pv.count_units": 79,
   "sub.fact": 7,
   "sub.lend": 5,
   "sub.self": 0
@@ -55,6 +57,10 @@
    ]
   ],
   "mul.fact": [
+   [
+    4,
+    4
+   ],
    [
     6,
     6
@@ -69,10 +75,6 @@
    ],
    [
     14,
-    14
-   ],
-   [
-    16,
     16
    ],
    [
@@ -96,7 +98,7 @@
     32
    ],
    [
-    35,
+    36,
     36
    ],
    [
@@ -112,12 +114,16 @@
     48
    ],
    [
+    54,
+    54
+   ],
+   [
     56,
     56
    ],
    [
-    64,
-    64
+    63,
+    63
    ],
    [
     72,
@@ -127,19 +133,13 @@
   "mul.one": [
    [
     2,
-    6
+    9
    ]
   ],
   "pv.add_ten": [
    [
     10,
     13
-   ]
-  ],
-  "pv.bring_down": [
-   [
-    4,
-    4
    ]
   ],
   "pv.compose": [
@@ -150,10 +150,6 @@
    [
     22,
     22
-   ],
-   [
-    24,
-    24
    ],
    [
     37,
@@ -168,28 +164,12 @@
     43
    ],
    [
-    50,
-    50
-   ],
-   [
-    55,
-    55
-   ],
-   [
     62,
     62
    ],
    [
-    72,
-    72
-   ],
-   [
-    79,
+    80,
     80
-   ],
-   [
-    82,
-    82
    ],
    [
     87,
@@ -200,12 +180,8 @@
     92
    ],
    [
-    141,
-    141
-   ],
-   [
-    143,
-    143
+    121,
+    121
    ],
    [
     151,
@@ -228,45 +204,85 @@
     211
    ],
    [
-    228,
-    228
-   ],
-   [
-    283,
-    283
-   ],
-   [
     294,
     294
    ],
    [
-    307,
-    307
+    367,
+    367
    ],
    [
-    327,
-    327
+    511,
+    511
    ],
    [
-    416,
-    416
+    665,
+    665
+   ],
+   [
+    799,
+    799
+   ],
+   [
+    1176,
+    1176
+   ],
+   [
+    1179,
+    1179
+   ],
+   [
+    1197,
+    1197
+   ],
+   [
+    1200,
+    1200
+   ],
+   [
+    1232,
+    1232
+   ],
+   [
+    1686,
+    1686
+   ],
+   [
+    1967,
+    1967
+   ],
+   [
+    2329,
+    2329
+   ],
+   [
+    2453,
+    2453
+   ],
+   [
+    2804,
+    2804
+   ],
+   [
+    4627,
+    4627
+   ],
+   [
+    4921,
+    4921
    ]
   ],
   "pv.count_units": [
    [
     0,
-    4
+    2
+   ],
+   [
+    4,
+    5
    ],
    [
     8,
-    12
-   ],
-   [
-    14,
-    14
-   ],
-   [
-    16,
     16
    ],
    [
@@ -275,14 +291,14 @@
    ],
    [
     24,
-    25
+    31
    ],
    [
-    27,
-    32
+    33,
+    34
    ],
    [
-    35,
+    36,
     36
    ],
    [
@@ -295,36 +311,44 @@
    ],
    [
     42,
-    44
+    43
+   ],
+   [
+    45,
+    45
+   ],
+   [
+    47,
+    47
    ],
    [
     52,
     52
    ],
    [
-    56,
-    56
+    54,
+    54
+   ],
+   [
+    60,
+    60
    ],
    [
     63,
     63
    ],
    [
-    65,
-    65
-   ],
-   [
     72,
     73
+   ],
+   [
+    79,
+    79
    ]
   ],
   "sub.fact": [
    [
     1,
-    5
-   ],
-   [
-    7,
     7
    ]
   ],
@@ -370,10 +394,6 @@
    "number-field",
    "tile-to-cell"
   ],
-  "pv.bring_down": [
-   "number-board",
-   "number-field"
-  ],
   "pv.compose": [
    "number-field"
   ],
@@ -410,32 +430,64 @@
  },
  "chart": {
   "keys": "trace",
-  "given_rows": 2,
-  "columns": 3,
+  "given_rows": 3,
+  "columns": 4,
   "rows": {
    "1|pv.add_ten|0": "regroup",
-   "2|sub.lend|0": "regroup"
+   "2|pv.add_ten|0": "regroup",
+   "2|sub.lend|0": "regroup",
+   "3|sub.lend|0": "regroup"
   },
   "reads": {
    "1|pv.add_ten|0": [
     0,
-    6
+    5
+   ],
+   "2|pv.add_ten|0": [
+    0,
+    2
    ],
    "2|sub.lend|0": [
     0,
-    5
+    3
+   ],
+   "3|sub.lend|0": [
+    0,
+    2
    ]
   },
   "cells": {
    "1|regroup": 1,
-   "2|regroup": 1
+   "2|regroup": 1,
+   "3|regroup": 1
   }
  },
  "bank": {
-  "problems": 1
+  "problems": 2
  },
  "pool": {
   "bank": [
+   {
+    "problem": "MCAS-2019-28",
+    "givens": {
+     "a": 7359,
+     "b": 3,
+     "story": [
+      {
+       "text": "7,359 stickers are shared equally among 3 friends. How many stickers does each friend get?",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          7359,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
    {
     "problem": "MCAS-2026-30",
     "givens": {
@@ -460,19 +512,44 @@
   ],
   "thetas": [
    {
-    "theta": {},
+    "theta": {
+     "a_digits": 3
+    },
     "givens": {
-     "a": 632,
+     "a": 968,
      "b": 8,
      "story": [
       {
-       "text": "632 stickers are shared equally among 8 friends. How many stickers does each friend get?",
+       "text": "968 stickers are shared equally among 8 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          632,
+          968,
           8
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "theta": {
+     "a_digits": 4
+    },
+    "givens": {
+     "a": 1330,
+     "b": 2,
+     "story": [
+      {
+       "text": "1,330 stickers are shared equally among 2 friends. How many stickers does each friend get?",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          1330,
+          2
          ]
         }
        ]
@@ -484,18 +561,20 @@
   "seeds": [
    {
     "seed": 1,
-    "theta": {},
+    "theta": {
+     "a_digits": 4
+    },
     "givens": {
-     "a": 440,
+     "a": 6392,
      "b": 8,
      "story": [
       {
-       "text": "440 stickers are shared equally among 8 friends. How many stickers does each friend get?",
+       "text": "6,392 stickers are shared equally among 8 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          440,
+          6392,
           8
          ]
         }
@@ -506,7 +585,9 @@
    },
    {
     "seed": 2,
-    "theta": {},
+    "theta": {
+     "a_digits": 3
+    },
     "givens": {
      "a": 312,
      "b": 8,
@@ -528,18 +609,20 @@
    },
    {
     "seed": 3,
-    "theta": {},
+    "theta": {
+     "a_digits": 4
+    },
     "givens": {
-     "a": 844,
+     "a": 6744,
      "b": 4,
      "story": [
       {
-       "text": "844 stickers are shared equally among 4 friends. How many stickers does each friend get?",
+       "text": "6,744 stickers are shared equally among 4 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          844,
+          6744,
           4
          ]
         }
@@ -550,7 +633,9 @@
    },
    {
     "seed": 4,
-    "theta": {},
+    "theta": {
+     "a_digits": 3
+    },
     "givens": {
      "a": 522,
      "b": 6,
@@ -572,18 +657,20 @@
    },
    {
     "seed": 5,
-    "theta": {},
+    "theta": {
+     "a_digits": 4
+    },
     "givens": {
-     "a": 296,
+     "a": 4088,
      "b": 8,
      "story": [
       {
-       "text": "296 stickers are shared equally among 8 friends. How many stickers does each friend get?",
+       "text": "4,088 stickers are shared equally among 8 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          296,
+          4088,
           8
          ]
         }
@@ -594,7 +681,9 @@
    },
    {
     "seed": 6,
-    "theta": {},
+    "theta": {
+     "a_digits": 3
+    },
     "givens": {
      "a": 248,
      "b": 4,
@@ -616,18 +705,20 @@
    },
    {
     "seed": 7,
-    "theta": {},
+    "theta": {
+     "a_digits": 4
+    },
     "givens": {
-     "a": 614,
+     "a": 9254,
      "b": 2,
      "story": [
       {
-       "text": "614 stickers are shared equally among 2 friends. How many stickers does each friend get?",
+       "text": "9,254 stickers are shared equally among 2 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          614,
+          9254,
           2
          ]
         }
@@ -638,7 +729,9 @@
    },
    {
     "seed": 8,
-    "theta": {},
+    "theta": {
+     "a_digits": 3
+    },
     "givens": {
      "a": 302,
      "b": 2,
@@ -660,18 +753,20 @@
    },
    {
     "seed": 9,
-    "theta": {},
+    "theta": {
+     "a_digits": 4
+    },
     "givens": {
-     "a": 912,
+     "a": 7868,
      "b": 4,
      "story": [
       {
-       "text": "912 stickers are shared equally among 4 friends. How many stickers does each friend get?",
+       "text": "7,868 stickers are shared equally among 4 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          912,
+          7868,
           4
          ]
         }
@@ -682,7 +777,9 @@
    },
    {
     "seed": 10,
-    "theta": {},
+    "theta": {
+     "a_digits": 3
+    },
     "givens": {
      "a": 301,
      "b": 7,
@@ -704,18 +801,20 @@
    },
    {
     "seed": 11,
-    "theta": {},
+    "theta": {
+     "a_digits": 4
+    },
     "givens": {
-     "a": 858,
+     "a": 7074,
      "b": 6,
      "story": [
       {
-       "text": "858 stickers are shared equally among 6 friends. How many stickers does each friend get?",
+       "text": "7,074 stickers are shared equally among 6 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          858,
+          7074,
           6
          ]
         }
@@ -726,7 +825,9 @@
    },
    {
     "seed": 12,
-    "theta": {},
+    "theta": {
+     "a_digits": 3
+    },
     "givens": {
      "a": 198,
      "b": 9,
@@ -748,18 +849,20 @@
    },
    {
     "seed": 13,
-    "theta": {},
+    "theta": {
+     "a_digits": 4
+    },
     "givens": {
-     "a": 849,
+     "a": 6987,
      "b": 3,
      "story": [
       {
-       "text": "849 stickers are shared equally among 3 friends. How many stickers does each friend get?",
+       "text": "6,987 stickers are shared equally among 3 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          849,
+          6987,
           3
          ]
         }
@@ -770,7 +873,9 @@
    },
    {
     "seed": 14,
-    "theta": {},
+    "theta": {
+     "a_digits": 3
+    },
     "givens": {
      "a": 111,
      "b": 3,
@@ -792,18 +897,20 @@
    },
    {
     "seed": 15,
-    "theta": {},
+    "theta": {
+     "a_digits": 4
+    },
     "givens": {
-     "a": 387,
+     "a": 3303,
      "b": 9,
      "story": [
       {
-       "text": "387 stickers are shared equally among 9 friends. How many stickers does each friend get?",
+       "text": "3,303 stickers are shared equally among 9 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          387,
+          3303,
           9
          ]
         }
@@ -814,7 +921,9 @@
    },
    {
     "seed": 16,
-    "theta": {},
+    "theta": {
+     "a_digits": 3
+    },
     "givens": {
      "a": 340,
      "b": 2,
@@ -836,18 +945,20 @@
    },
    {
     "seed": 17,
-    "theta": {},
+    "theta": {
+     "a_digits": 4
+    },
     "givens": {
-     "a": 216,
+     "a": 1899,
      "b": 9,
      "story": [
       {
-       "text": "216 stickers are shared equally among 9 friends. How many stickers does each friend get?",
+       "text": "1,899 stickers are shared equally among 9 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          216,
+          1899,
           9
          ]
         }
@@ -858,7 +969,9 @@
    },
    {
     "seed": 18,
-    "theta": {},
+    "theta": {
+     "a_digits": 3
+    },
     "givens": {
      "a": 434,
      "b": 7,
@@ -880,18 +993,20 @@
    },
    {
     "seed": 19,
-    "theta": {},
+    "theta": {
+     "a_digits": 4
+    },
     "givens": {
-     "a": 350,
+     "a": 8400,
      "b": 7,
      "story": [
       {
-       "text": "350 stickers are shared equally among 7 friends. How many stickers does each friend get?",
+       "text": "8,400 stickers are shared equally among 7 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          350,
+          8400,
           7
          ]
         }
@@ -902,7 +1017,9 @@
    },
    {
     "seed": 20,
-    "theta": {},
+    "theta": {
+     "a_digits": 3
+    },
     "givens": {
      "a": 140,
      "b": 7,
@@ -924,19 +1041,21 @@
    },
    {
     "seed": 21,
-    "theta": {},
+    "theta": {
+     "a_digits": 4
+    },
     "givens": {
-     "a": 900,
-     "b": 5,
+     "a": 7056,
+     "b": 6,
      "story": [
       {
-       "text": "900 stickers are shared equally among 5 friends. How many stickers does each friend get?",
+       "text": "7,056 stickers are shared equally among 6 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          900,
-          5
+          7056,
+          6
          ]
         }
        ]
@@ -946,7 +1065,9 @@
    },
    {
     "seed": 22,
-    "theta": {},
+    "theta": {
+     "a_digits": 3
+    },
     "givens": {
      "a": 504,
      "b": 3,
@@ -968,18 +1089,20 @@
    },
    {
     "seed": 23,
-    "theta": {},
+    "theta": {
+     "a_digits": 4
+    },
     "givens": {
-     "a": 656,
+     "a": 9856,
      "b": 8,
      "story": [
       {
-       "text": "656 stickers are shared equally among 8 friends. How many stickers does each friend get?",
+       "text": "9,856 stickers are shared equally among 8 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          656,
+          9856,
           8
          ]
         }
@@ -990,7 +1113,9 @@
    },
    {
     "seed": 24,
-    "theta": {},
+    "theta": {
+     "a_digits": 3
+    },
     "givens": {
      "a": 736,
      "b": 8,
@@ -1012,18 +1137,20 @@
    },
    {
     "seed": 25,
-    "theta": {},
+    "theta": {
+     "a_digits": 4
+    },
     "givens": {
-     "a": 981,
+     "a": 8412,
      "b": 3,
      "story": [
       {
-       "text": "981 stickers are shared equally among 3 friends. How many stickers does each friend get?",
+       "text": "8,412 stickers are shared equally among 3 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          981,
+          8412,
           3
          ]
         }
@@ -1034,19 +1161,21 @@
    },
    {
     "seed": 26,
-    "theta": {},
+    "theta": {
+     "a_digits": 3
+    },
     "givens": {
-     "a": 432,
-     "b": 6,
+     "a": 900,
+     "b": 5,
      "story": [
       {
-       "text": "432 stickers are shared equally among 6 friends. How many stickers does each friend get?",
+       "text": "900 stickers are shared equally among 5 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          432,
-          6
+          900,
+          5
          ]
         }
        ]
@@ -1056,18 +1185,20 @@
    },
    {
     "seed": 27,
-    "theta": {},
+    "theta": {
+     "a_digits": 4
+    },
     "givens": {
-     "a": 832,
+     "a": 9842,
      "b": 2,
      "story": [
       {
-       "text": "832 stickers are shared equally among 2 friends. How many stickers does each friend get?",
+       "text": "9,842 stickers are shared equally among 2 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          832,
+          9842,
           2
          ]
         }
@@ -1078,7 +1209,9 @@
    },
    {
     "seed": 28,
-    "theta": {},
+    "theta": {
+     "a_digits": 3
+    },
     "givens": {
      "a": 240,
      "b": 3,
@@ -1100,18 +1233,20 @@
    },
    {
     "seed": 29,
-    "theta": {},
+    "theta": {
+     "a_digits": 4
+    },
     "givens": {
-     "a": 423,
+     "a": 3591,
      "b": 3,
      "story": [
       {
-       "text": "423 stickers are shared equally among 3 friends. How many stickers does each friend get?",
+       "text": "3,591 stickers are shared equally among 3 friends. How many stickers does each friend get?",
        "asks": [
         {
          "situation": "share_equally",
          "q": [
-          423,
+          3591,
           3
          ]
         }

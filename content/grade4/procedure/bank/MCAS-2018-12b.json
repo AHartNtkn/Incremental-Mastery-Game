@@ -1,0 +1,301 @@
+{
+ "id": "MCAS-2018-12b",
+ "family": "frac_compare_test",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a_n": 1,
+  "a_d": 6,
+  "c_n": 5,
+  "c_d": 7,
+  "op": ">"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_common",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "use a common denominator",
+     "reason": "put both over a common denominator",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare each with one half",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 6 nor 7 is a multiple of the other: use 6 × 7",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": 42,
+     "reason": "6 × 7",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.one",
+     "inputs": [
+      "given:c_d",
+      "given:a_n"
+     ],
+     "result": 7,
+     "reason": "1 × 7 is 7"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_n",
+      "given:a_d"
+     ],
+     "result": 30,
+     "reason": "5 × 6"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s4",
+      "step:s3",
+      "step:s5",
+      "step:s3"
+     ],
+     "result": "<",
+     "reason": "both in forty-seconds: compare how many, 7 and 30"
+    },
+    {
+     "id": "s7",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s6",
+      "given:op"
+     ],
+     "result": false,
+     "reason": "the statement says >; the fractions say <"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_numerators",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "compare the sizes of the parts",
+     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare each with one half",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": "scale one fraction",
+     "reason": "5 is a multiple of 1: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "div.one",
+     "inputs": [
+      "given:c_n",
+      "given:a_n"
+     ],
+     "result": 5,
+     "reason": "5 ÷ 1 is 5",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s3",
+      "given:a_n"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "step:s3"
+     ],
+     "result": 30,
+     "reason": "6 × 5"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s4",
+      "step:s5",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: thirtieths are smaller than sevenths, so 5/30 is less than 5/7"
+    },
+    {
+     "id": "s7",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s6",
+      "given:op"
+     ],
+     "result": false,
+     "reason": "the statement says >; the fractions say <"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_half",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "compare each with one half",
+     "reason": "compare each with one half",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare each with one half",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.double",
+     "inputs": [
+      "given:a_n"
+     ],
+     "result": 2,
+     "reason": "the first fraction against one half: double its 1 part, 1 × 2",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s2",
+      "given:a_d"
+     ],
+     "result": "<",
+     "reason": "2 against the 6 parts of the whole: the first fraction is less than one half"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.double",
+     "inputs": [
+      "given:c_n"
+     ],
+     "result": 10,
+     "reason": "the second fraction against one half: double its 5 parts, 5 × 2"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s4",
+      "given:c_d"
+     ],
+     "result": ">",
+     "reason": "10 against the 7 parts of the whole: the second fraction is more than one half"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s3",
+      "step:s5"
+     ],
+     "result": "<",
+     "reason": "where each falls against one half settles it"
+    },
+    {
+     "id": "s7",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s6",
+      "given:op"
+     ],
+     "result": false,
+     "reason": "the statement says >; the fractions say <"
+    }
+   ]
+  }
+ ]
+}

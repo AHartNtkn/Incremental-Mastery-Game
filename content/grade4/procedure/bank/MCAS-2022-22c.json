@@ -1,0 +1,393 @@
+{
+ "id": "MCAS-2022-22c",
+ "family": "forms_compare",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a": 9722,
+  "b": 9803
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s26",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      2,
+      2,
+      7,
+      9
+     ],
+     "reason": "write the first number, 9,722, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": "write a term",
+     "reason": "9 in the thousands: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 9000,
+     "reason": "9 thousands is 9,000",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": "write a term",
+     "reason": "7 in the hundreds: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 700,
+     "reason": "7 hundreds is 700",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": "write a term",
+     "reason": "2 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 20,
+     "reason": "2 tens is 20",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": "write a term",
+     "reason": "2 in the ones: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      3,
+      0,
+      8,
+      9
+     ],
+     "reason": "write the second number, 9,803, in the place-value chart, one digit per place",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s9#3"
+     ],
+     "result": "write a term",
+     "reason": "9 in the thousands: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s9#3"
+     ],
+     "result": 9000,
+     "reason": "9 thousands is 9,000",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s9#2"
+     ],
+     "result": "write a term",
+     "reason": "8 in the hundreds: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s9#2"
+     ],
+     "result": 800,
+     "reason": "8 hundreds is 800",
+     "after": [
+      "step:s12"
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s9#1"
+     ],
+     "result": "no term",
+     "reason": "0 tens: nothing to write for this place",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s9#0"
+     ],
+     "result": "write a term",
+     "reason": "3 in the ones: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0",
+     "after": [
+      "step:s14"
+     ]
+    },
+    {
+     "id": "s16",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 4,
+     "reason": "count the places of the first number: 4",
+     "after": [
+      "step:s15"
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 4,
+     "reason": "count the places of the second number: 4"
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s16",
+      "step:s17"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places"
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#3",
+      "step:s9#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 9 and 9",
+     "after": [
+      "step:s19"
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#2",
+      "step:s9#2"
+     ],
+     "result": "<",
+     "reason": "compare the hundreds: 7 and 8",
+     "after": [
+      "step:s21"
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s24",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "step:s5",
+      "step:s7",
+      "step:s1#0"
+     ],
+     "result": [
+      9000,
+      700,
+      20,
+      2
+     ],
+     "reason": "the first number in expanded form, in its answer box",
+     "after": [
+      "step:s23"
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s11",
+      "step:s13",
+      "step:s9#0"
+     ],
+     "result": [
+      9000,
+      800,
+      3
+     ],
+     "reason": "the second number in expanded form, in its answer box"
+    },
+    {
+     "id": "s26",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s24",
+      "step:s25",
+      "step:s22"
+     ],
+     "result": [
+      [
+       9000,
+       700,
+       20,
+       2
+      ],
+      [
+       9000,
+       800,
+       3
+      ],
+      "<"
+     ],
+     "reason": "both forms and the comparison"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "id": "MCAS-2018-35b",
+ "family": "equiv_test",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a_n": 7,
+  "a_d": 9,
+  "c_n": 3,
+  "c_d": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_common",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "use a common denominator",
+     "reason": "put both over a common denominator",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 9 nor 4 is a multiple of the other: use 9 × 4",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": 36,
+     "reason": "9 × 4",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_d"
+     ],
+     "result": 28,
+     "reason": "7 × 4"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_n",
+      "given:a_d"
+     ],
+     "result": 27,
+     "reason": "3 × 9"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s4",
+      "step:s3",
+      "step:s5",
+      "step:s3"
+     ],
+     "result": ">",
+     "reason": "both in thirty-sixths: compare how many, 28 and 27"
+    },
+    {
+     "id": "s7",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": false,
+     "reason": "the fractions are equivalent only if the relation is =: it is >, so they are not"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_numerators",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "compare the sizes of the parts",
+     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": "use the product of the numerators",
+     "reason": "neither 7 nor 3 is a multiple of the other: use 7 × 3",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": 21,
+     "reason": "7 × 3",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "given:c_n"
+     ],
+     "result": 27,
+     "reason": "9 × 3"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_d",
+      "given:a_n"
+     ],
+     "result": 28,
+     "reason": "4 × 7"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s3",
+      "step:s4",
+      "step:s3",
+      "step:s5"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: twenty-sevenths are larger than twenty-eighths, so 21/27 is greater than 21/28"
+    },
+    {
+     "id": "s7",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": false,
+     "reason": "the fractions are equivalent only if the relation is =: it is >, so they are not"
+    }
+   ]
+  }
+ ]
+}

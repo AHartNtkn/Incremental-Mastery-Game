@@ -1,0 +1,74 @@
+{
+ "id": "MCAS-2021-3",
+ "family": "decimal_test",
+ "numbers": "generated from the description",
+ "params": {
+  "holds": true
+ },
+ "givens": {
+  "x": "0.58",
+  "n": 58,
+  "d": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      58,
+      100
+     ],
+     "reason": "0.58: 58 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1#1",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "both are in hundredths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "given:n",
+      "step:s1#1"
+     ],
+     "result": "=",
+     "reason": "both in hundredths: compare how many, 58 and 58",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": true,
+     "reason": "equal only if they are the same number of same-size parts"
+    }
+   ]
+  }
+ ]
+}

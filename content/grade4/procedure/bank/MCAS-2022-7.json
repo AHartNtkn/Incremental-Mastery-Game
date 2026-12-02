@@ -1,0 +1,57 @@
+{
+ "id": "MCAS-2022-7",
+ "family": "div_exact",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a": 36,
+  "b": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.qdigit",
+     "inputs": [
+      "given:a",
+      "given:b"
+     ],
+     "result": 9,
+     "reason": "how many 4s fit in 36? 9"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1",
+      "given:b"
+     ],
+     "result": 36,
+     "reason": "9 groups of 4 use up 36"
+    },
+    {
+     "id": "s3",
+     "rule": "sub.self",
+     "inputs": [
+      "given:a",
+      "step:s2"
+     ],
+     "result": 0,
+     "reason": "36 − 36: nothing is left"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 9,
+     "reason": "nothing is left over: 9"
+    }
+   ]
+  }
+ ]
+}

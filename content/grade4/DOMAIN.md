@@ -17,8 +17,8 @@ the same numbering.
 
 | Source | Administrations | What each year gives | Licence |
 |---|---|---|---|
-| Massachusetts MCAS, grade 4 mathematics ([releases](https://www.doe.mass.edu/mcas/release.html)) | 2024, 2025, 2026 (Massachusetts Curriculum Framework, 2017) | All 40 operational items: reporting category, standard, item type, one-line description; about half released in full with answer keys | "Permission is hereby granted to copy for non-commercial educational purposes" (from each release document) |
-| New York State Testing Program, grade 4 mathematics ([releases](https://www.nysedregents.org/ei/ei-math.html)) | 2024, 2025, 2026 (Next Generation Learning Standards) | Released items (about 28 to 38 a year) with a map: type, key, credits, standard, and the share of students who answered correctly | Copyright NYSED; no general reproduction grant found |
+| Massachusetts MCAS, grade 4 mathematics ([releases](https://www.doe.mass.edu/mcas/release.html)) | 2018, 2019, 2021–2026 (Massachusetts Curriculum Framework, 2017; no test in 2020). 2018 and 2019 are read from Rhode Island's release of the same form (RICAS), since Massachusetts no longer posts them | All 40 operational items: reporting category, standard, item type, one-line description; about half released in full with answer keys | "Permission is hereby granted to copy for non-commercial educational purposes" (from each release document) |
+| New York State Testing Program, grade 4 mathematics ([releases](https://www.nysedregents.org/ei/ei-math.html)) | 2023–2026 (Next Generation Learning Standards, first tested in 2023) | Released items (about 28 to 38 a year) with a map: type, key, credits, standard, and the share of students who answered correctly | Copyright NYSED; no general reproduction grant found |
 
 Considered and not used as the sample:
 
@@ -64,10 +64,11 @@ Two consequences of keeping whole standards, both required by S3:
 4.NBT.2 brings in expanded form and number names, and 4.OA.4 brings in
 prime and composite numbers. The deleted run had left those out by name.
 
-A first count from the item tables (exact numbers come with the bank):
-about 70% of each form's items fall in the slice, roughly 28–30 of the 40
-MCAS items a year and 20–27 of New York's released items, so the pooled
-bank starts from about 150 in-scope items.
+S2 pools every administration under the current specifications: eight
+MCAS forms and four New York releases, 442 items, of which 313 fall in
+the slice (360 rows once constructed-response parts are split, LOG item
+3). `procedure/domain/items.csv` holds the exact rows; LOG item 88 records
+how the 2018–2023 forms were added.
 
 ## What the bank will store (S4, S5)
 

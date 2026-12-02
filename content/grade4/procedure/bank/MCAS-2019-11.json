@@ -1,0 +1,101 @@
+{
+ "id": "MCAS-2019-11",
+ "family": "digit_ratio",
+ "numbers": "generated from the description",
+ "params": {
+  "digits": 5
+ },
+ "givens": {
+  "a": 86038,
+  "b": 41392,
+  "digit": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      8,
+      3,
+      0,
+      6,
+      8
+     ],
+     "reason": "write the first number, 86,038, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:digit"
+     ],
+     "result": 1,
+     "reason": "find the 3 in the first number: it is in the tens"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s1#1",
+      "step:s2"
+     ],
+     "result": 30,
+     "reason": "a 3 in the tens is worth 30"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      2,
+      9,
+      3,
+      1,
+      4
+     ],
+     "reason": "write the second number, 41,392, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s4",
+      "given:digit"
+     ],
+     "result": 2,
+     "reason": "find the 3 in the second number: it is in the hundreds"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s4#2",
+      "step:s5"
+     ],
+     "result": 300,
+     "reason": "a 3 in the hundreds is worth 300"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "step:s6",
+      "step:s3"
+     ],
+     "result": 10,
+     "reason": "300 is 10 times 30: each place is ten times the one to its right"
+    }
+   ]
+  }
+ ]
+}

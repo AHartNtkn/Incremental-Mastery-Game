@@ -1,0 +1,30 @@
+{
+ "id": "MCAS-2019-34",
+ "family": "decimal_write",
+ "numbers": "generated from the description",
+ "params": {
+  "d": 100
+ },
+ "givens": {
+  "n": 33,
+  "d": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.write",
+     "inputs": [
+      "given:n",
+      "given:d"
+     ],
+     "result": "0.33",
+     "reason": "33 hundredths: the last digit goes in that place"
+    }
+   ]
+  }
+ ]
+}

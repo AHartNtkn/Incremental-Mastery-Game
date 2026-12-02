@@ -3,7 +3,7 @@
  "grid": [
   {}
  ],
- "instances": 31,
+ "instances": 32,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -11,6 +11,7 @@
   "add.decide_carry|word-field": 0.96875,
   "add.fact|number-board": 0.999989,
   "add.fact|number-field": 0.999999,
+  "ans.state|answer-field": 1.0,
   "cnt.next|number-board": 0.999856,
   "cnt.next|number-field": 0.999999,
   "copy|slot-fill": 0.928571,
@@ -58,7 +59,8 @@
  },
  "largest_result": {
   "add.fact": 10,
-  "cnt.next": 31,
+  "ans.state": 40,
+  "cnt.next": 34,
   "copy": 1,
   "div.qdigit": 9,
   "mul.fact": 81,
@@ -67,15 +69,15 @@
   "pv.bring_down": 8,
   "pv.combine": 99,
   "pv.compose": 132,
-  "pv.count_units": 42,
+  "pv.count_units": 46,
   "pv.ones": 0,
   "pv.tens": 1,
   "pv.term_hundreds": 100,
   "pv.term_tens": 90,
   "pv.times_pow10": 110,
   "pv.unit_product": 100,
-  "sub.fact": 8,
-  "sub.lend": 7,
+  "sub.fact": 7,
+  "sub.lend": 5,
   "sub.self": 0
  },
  "results": {
@@ -85,34 +87,72 @@
     3
    ],
    [
-    7,
-    7
-   ],
-   [
-    9,
+    8,
     10
    ]
   ],
-  "cnt.next": [
+  "ans.state": [
    [
     5,
     5
    ],
    [
-    7,
-    18
+    9,
+    10
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    19,
+    19
+   ],
+   [
+    21,
+    21
+   ],
+   [
+    26,
+    26
+   ],
+   [
+    36,
+    36
+   ],
+   [
+    40,
+    40
+   ]
+  ],
+  "cnt.next": [
+   [
+    6,
+    7
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    12,
+    16
+   ],
+   [
+    20,
+    20
    ],
    [
     25,
     25
    ],
    [
-    28,
-    28
-   ],
-   [
-    31,
-    31
+    34,
+    34
    ]
   ],
   "copy": [
@@ -124,13 +164,21 @@
   "div.qdigit": [
    [
     0,
+    6
+   ],
+   [
+    8,
     9
    ]
   ],
   "mul.fact": [
    [
-    8,
-    8
+    6,
+    6
+   ],
+   [
+    9,
+    10
    ],
    [
     12,
@@ -150,7 +198,7 @@
    ],
    [
     20,
-    21
+    20
    ],
    [
     24,
@@ -161,16 +209,24 @@
     28
    ],
    [
+    30,
+    30
+   ],
+   [
     35,
     36
    ],
    [
-    42,
-    42
+    45,
+    45
    ],
    [
     48,
     49
+   ],
+   [
+    54,
+    54
    ],
    [
     56,
@@ -178,11 +234,7 @@
    ],
    [
     63,
-    64
-   ],
-   [
-    72,
-    72
+    63
    ],
    [
     81,
@@ -202,13 +254,21 @@
   "pv.add_ten": [
    [
     10,
+    10
+   ],
+   [
+    12,
     12
    ]
   ],
   "pv.bring_down": [
    [
     1,
-    3
+    2
+   ],
+   [
+    4,
+    4
    ],
    [
     6,
@@ -240,23 +300,39 @@
   "pv.compose": [
    [
     10,
-    17
+    16
+   ],
+   [
+    19,
+    19
+   ],
+   [
+    21,
+    21
    ],
    [
     24,
     24
    ],
    [
-    27,
-    27
+    26,
+    26
    ],
    [
-    30,
-    30
+    33,
+    33
    ],
    [
-    72,
-    72
+    36,
+    36
+   ],
+   [
+    40,
+    40
+   ],
+   [
+    84,
+    84
    ],
    [
     96,
@@ -278,35 +354,55 @@
   "pv.count_units": [
    [
     1,
-    2
+    1
    ],
    [
-    9,
+    3,
+    3
+   ],
+   [
+    8,
+    8
+   ],
+   [
+    10,
     13
    ],
    [
     17,
+    18
+   ],
+   [
+    20,
     21
    ],
    [
-    23,
-    23
+    27,
+    29
    ],
    [
-    26,
-    28
+    31,
+    31
    ],
    [
-    30,
-    30
+    34,
+    34
    ],
    [
-    38,
+    37,
     38
+   ],
+   [
+    40,
+    40
    ],
    [
     42,
     42
+   ],
+   [
+    46,
+    46
    ]
   ],
   "pv.ones": [
@@ -359,16 +455,16 @@
     60
    ],
    [
-    70,
-    70
-   ],
-   [
     80,
     80
    ],
    [
     90,
     90
+   ],
+   [
+    100,
+    100
    ],
    [
     110,
@@ -384,17 +480,21 @@
   "sub.fact": [
    [
     1,
-    8
+    7
    ]
   ],
   "sub.lend": [
    [
     1,
+    1
+   ],
+   [
+    3,
     3
    ],
    [
     5,
-    7
+    5
    ]
   ],
   "sub.self": [
@@ -410,7 +510,7 @@
    1,
    2,
    3,
-   4,
+   5,
    7,
    8,
    9,
@@ -437,6 +537,9 @@
    "number-board",
    "number-field",
    "tile-to-cell"
+  ],
+  "ans.state": [
+   "answer-field"
   ],
   "cnt.next": [
    "number-board",
@@ -547,6 +650,7 @@
    "0|mul.one|0": "working",
    "0|pv.add_ten|0": "regroup",
    "0|pv.bring_down|0": "working",
+   "0|pv.bring_down|1": "working",
    "0|sub.fact|0": "working",
    "1|add.fact|0": "working",
    "1|mul.one|0": "working",
@@ -563,63 +667,67 @@
   "reads": {
    "0|mul.one|0": [
     0,
-    2
+    3
    ],
    "0|pv.add_ten|0": [
     0,
-    10
+    6
    ],
    "0|pv.bring_down|0": [
-    5,
-    6
+    8,
+    9
+   ],
+   "0|pv.bring_down|1": [
+    0,
+    2
    ],
    "0|sub.fact|0": [
     0,
     21
    ],
    "1|add.fact|0": [
-    4,
-    5
+    5,
+    8
    ],
    "1|mul.one|0": [
     0,
-    2
+    3
    ],
    "1|pv.ones|0": [
-    1,
-    1
-   ],
-   "1|pv.term_hundreds|0": [
-    0,
-    2
-   ],
-   "1|pv.term_tens|0": [
-    0,
-    2
-   ],
-   "1|pv.term_tens|1": [
-    0,
-    2
-   ],
-   "1|pv.unit_product|0": [
-    0,
-    2
-   ],
-   "1|sub.lend|0": [
-    0,
-    5
-   ],
-   "1|sub.self|0": [
-    0,
-    10
-   ],
-   "2|copy|0": [
     3,
     3
    ],
-   "2|pv.tens|0": [
+   "1|pv.term_hundreds|0": [
+    0,
+    3
+   ],
+   "1|pv.term_tens|0": [
+    0,
+    3
+   ],
+   "1|pv.term_tens|1": [
+    0,
+    3
+   ],
+   "1|pv.unit_product|0": [
+    0,
+    3
+   ],
+   "1|sub.lend|0": [
     0,
     1
+   ],
+   "1|sub.self|0": [
+    0,
+    7
+   ],
+   "2|copy|0": [
+    6,
+    6
+   ],
+   "2|pv.tens|0": [
+    0,
+    3
    ]
   },
   "cells": {
@@ -633,10 +741,45 @@
   }
  },
  "bank": {
-  "problems": 1
+  "problems": 2
  },
  "pool": {
   "bank": [
+   {
+    "problem": "MCAS-2022-10",
+    "givens": {
+     "rows": 8,
+     "per_row": 10,
+     "size": 3,
+     "story": [
+      {
+       "text": "A garden has 8 rows of 10 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          8,
+          10
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 3 plants can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          80,
+          3
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
    {
     "problem": "NYSTP-2024-44",
     "givens": {
@@ -679,7 +822,7 @@
     "givens": {
      "rows": 11,
      "per_row": 10,
-     "size": 8,
+     "size": 7,
      "story": [
       {
        "text": "A garden has 11 rows of 10 plants.",
@@ -694,15 +837,15 @@
        ]
       },
       {
-       "text": "How many trays of 8 are needed to hold every plant?",
+       "text": "How many trays of 7 plants can be filled?",
        "asks": [
         {
          "situation": "how_many_groups",
          "q": [
           110,
-          8
+          7
          ],
-         "leftover": "must_fit"
+         "leftover": "drop"
         }
        ]
       }
@@ -715,32 +858,32 @@
     "seed": 1,
     "theta": {},
     "givens": {
-     "rows": 10,
-     "per_row": 8,
-     "size": 7,
+     "rows": 12,
+     "per_row": 7,
+     "size": 5,
      "story": [
       {
-       "text": "A garden has 10 rows of 8 plants.",
+       "text": "A garden has 12 rows of 7 plants.",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          10,
-          8
+          12,
+          7
          ]
         }
        ]
       },
       {
-       "text": "How many trays of 7 are needed to hold every plant?",
+       "text": "How many trays of 5 plants can be filled?",
        "asks": [
         {
          "situation": "how_many_groups",
          "q": [
-          80,
-          7
+          84,
+          5
          ],
-         "leftover": "must_fit"
+         "leftover": "drop"
         }
        ]
       }
@@ -753,7 +896,7 @@
     "givens": {
      "rows": 11,
      "per_row": 8,
-     "size": 6,
+     "size": 9,
      "story": [
       {
        "text": "A garden has 11 rows of 8 plants.",
@@ -768,15 +911,15 @@
        ]
       },
       {
-       "text": "How many trays of 6 are needed to hold every plant?",
+       "text": "How many trays of 9 plants can be filled?",
        "asks": [
         {
          "situation": "how_many_groups",
          "q": [
           88,
-          6
+          9
          ],
-         "leftover": "must_fit"
+         "leftover": "drop"
         }
        ]
       }
@@ -787,30 +930,30 @@
     "seed": 3,
     "theta": {},
     "givens": {
-     "rows": 9,
-     "per_row": 7,
-     "size": 4,
+     "rows": 10,
+     "per_row": 10,
+     "size": 3,
      "story": [
       {
-       "text": "A garden has 9 rows of 7 plants.",
+       "text": "A garden has 10 rows of 10 plants.",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          9,
-          7
+          10,
+          10
          ]
         }
        ]
       },
       {
-       "text": "How many trays of 4 are needed to hold every plant?",
+       "text": "How many trays of 3 are needed to hold every plant?",
        "asks": [
         {
          "situation": "how_many_groups",
          "q": [
-          63,
-          4
+          100,
+          3
          ],
          "leftover": "must_fit"
         }
@@ -823,333 +966,9 @@
     "seed": 4,
     "theta": {},
     "givens": {
-     "rows": 11,
-     "per_row": 7,
-     "size": 8,
-     "story": [
-      {
-       "text": "A garden has 11 rows of 7 plants.",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          11,
-          7
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many trays of 8 are needed to hold every plant?",
-       "asks": [
-        {
-         "situation": "how_many_groups",
-         "q": [
-          77,
-          8
-         ],
-         "leftover": "must_fit"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 5,
-    "theta": {},
-    "givens": {
-     "rows": 11,
-     "per_row": 6,
-     "size": 8,
-     "story": [
-      {
-       "text": "A garden has 11 rows of 6 plants.",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          11,
-          6
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many trays of 8 are needed to hold every plant?",
-       "asks": [
-        {
-         "situation": "how_many_groups",
-         "q": [
-          66,
-          8
-         ],
-         "leftover": "must_fit"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 6,
-    "theta": {},
-    "givens": {
-     "rows": 11,
-     "per_row": 11,
-     "size": 4,
-     "story": [
-      {
-       "text": "A garden has 11 rows of 11 plants.",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          11,
-          11
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many trays of 4 are needed to hold every plant?",
-       "asks": [
-        {
-         "situation": "how_many_groups",
-         "q": [
-          121,
-          4
-         ],
-         "leftover": "must_fit"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 7,
-    "theta": {},
-    "givens": {
-     "rows": 9,
-     "per_row": 9,
-     "size": 6,
-     "story": [
-      {
-       "text": "A garden has 9 rows of 9 plants.",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          9,
-          9
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many trays of 6 are needed to hold every plant?",
-       "asks": [
-        {
-         "situation": "how_many_groups",
-         "q": [
-          81,
-          6
-         ],
-         "leftover": "must_fit"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 8,
-    "theta": {},
-    "givens": {
-     "rows": 8,
-     "per_row": 6,
-     "size": 7,
-     "story": [
-      {
-       "text": "A garden has 8 rows of 6 plants.",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          8,
-          6
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many trays of 7 are needed to hold every plant?",
-       "asks": [
-        {
-         "situation": "how_many_groups",
-         "q": [
-          48,
-          7
-         ],
-         "leftover": "must_fit"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 9,
-    "theta": {},
-    "givens": {
-     "rows": 10,
-     "per_row": 8,
-     "size": 9,
-     "story": [
-      {
-       "text": "A garden has 10 rows of 8 plants.",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          10,
-          8
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many trays of 9 are needed to hold every plant?",
-       "asks": [
-        {
-         "situation": "how_many_groups",
-         "q": [
-          80,
-          9
-         ],
-         "leftover": "must_fit"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 10,
-    "theta": {},
-    "givens": {
-     "rows": 8,
-     "per_row": 12,
-     "size": 7,
-     "story": [
-      {
-       "text": "A garden has 8 rows of 12 plants.",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          8,
-          12
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many trays of 7 are needed to hold every plant?",
-       "asks": [
-        {
-         "situation": "how_many_groups",
-         "q": [
-          96,
-          7
-         ],
-         "leftover": "must_fit"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 11,
-    "theta": {},
-    "givens": {
-     "rows": 8,
-     "per_row": 10,
-     "size": 9,
-     "story": [
-      {
-       "text": "A garden has 8 rows of 10 plants.",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          8,
-          10
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many trays of 9 are needed to hold every plant?",
-       "asks": [
-        {
-         "situation": "how_many_groups",
-         "q": [
-          80,
-          9
-         ],
-         "leftover": "must_fit"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 12,
-    "theta": {},
-    "givens": {
-     "rows": 6,
-     "per_row": 7,
-     "size": 9,
-     "story": [
-      {
-       "text": "A garden has 6 rows of 7 plants.",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          7
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many trays of 9 are needed to hold every plant?",
-       "asks": [
-        {
-         "situation": "how_many_groups",
-         "q": [
-          42,
-          9
-         ],
-         "leftover": "must_fit"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 13,
-    "theta": {},
-    "givens": {
      "rows": 10,
      "per_row": 11,
-     "size": 4,
+     "size": 7,
      "story": [
       {
        "text": "A garden has 10 rows of 11 plants.",
@@ -1164,13 +983,13 @@
        ]
       },
       {
-       "text": "How many trays of 4 are needed to hold every plant?",
+       "text": "How many trays of 7 are needed to hold every plant?",
        "asks": [
         {
          "situation": "how_many_groups",
          "q": [
           110,
-          4
+          7
          ],
          "leftover": "must_fit"
         }
@@ -1180,7 +999,187 @@
     }
    },
    {
-    "seed": 14,
+    "seed": 5,
+    "theta": {},
+    "givens": {
+     "rows": 11,
+     "per_row": 6,
+     "size": 7,
+     "story": [
+      {
+       "text": "A garden has 11 rows of 6 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          11,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 7 plants can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          66,
+          7
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 6,
+    "theta": {},
+    "givens": {
+     "rows": 11,
+     "per_row": 11,
+     "size": 3,
+     "story": [
+      {
+       "text": "A garden has 11 rows of 11 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          11,
+          11
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 3 plants can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          121,
+          3
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 7,
+    "theta": {},
+    "givens": {
+     "rows": 7,
+     "per_row": 9,
+     "size": 6,
+     "story": [
+      {
+       "text": "A garden has 7 rows of 9 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          7,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 6 plants can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          63,
+          6
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 8,
+    "theta": {},
+    "givens": {
+     "rows": 8,
+     "per_row": 6,
+     "size": 9,
+     "story": [
+      {
+       "text": "A garden has 8 rows of 6 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          8,
+          6
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 9 plants can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          48,
+          9
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 9,
+    "theta": {},
+    "givens": {
+     "rows": 7,
+     "per_row": 7,
+     "size": 6,
+     "story": [
+      {
+       "text": "A garden has 7 rows of 7 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          7,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 6 are needed to hold every plant?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          49,
+          6
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 10,
     "theta": {},
     "givens": {
      "rows": 11,
@@ -1200,7 +1199,7 @@
        ]
       },
       {
-       "text": "How many trays of 6 are needed to hold every plant?",
+       "text": "How many trays of 6 plants can be filled?",
        "asks": [
         {
          "situation": "how_many_groups",
@@ -1208,7 +1207,7 @@
           77,
           6
          ],
-         "leftover": "must_fit"
+         "leftover": "drop"
         }
        ]
       }
@@ -1216,71 +1215,35 @@
     }
    },
    {
-    "seed": 15,
+    "seed": 11,
     "theta": {},
     "givens": {
-     "rows": 7,
-     "per_row": 10,
-     "size": 9,
+     "rows": 9,
+     "per_row": 9,
+     "size": 5,
      "story": [
       {
-       "text": "A garden has 7 rows of 10 plants.",
+       "text": "A garden has 9 rows of 9 plants.",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          7,
-          10
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many trays of 9 are needed to hold every plant?",
-       "asks": [
-        {
-         "situation": "how_many_groups",
-         "q": [
-          70,
+          9,
           9
-         ],
-         "leftover": "must_fit"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 16,
-    "theta": {},
-    "givens": {
-     "rows": 6,
-     "per_row": 12,
-     "size": 7,
-     "story": [
-      {
-       "text": "A garden has 6 rows of 12 plants.",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          12
          ]
         }
        ]
       },
       {
-       "text": "How many trays of 7 are needed to hold every plant?",
+       "text": "How many trays of 5 plants can be filled?",
        "asks": [
         {
          "situation": "how_many_groups",
          "q": [
-          72,
-          7
+          81,
+          5
          ],
-         "leftover": "must_fit"
+         "leftover": "drop"
         }
        ]
       }
@@ -1288,12 +1251,12 @@
     }
    },
    {
-    "seed": 17,
+    "seed": 12,
     "theta": {},
     "givens": {
      "rows": 8,
      "per_row": 11,
-     "size": 5,
+     "size": 7,
      "story": [
       {
        "text": "A garden has 8 rows of 11 plants.",
@@ -1308,121 +1271,13 @@
        ]
       },
       {
-       "text": "How many trays of 5 are needed to hold every plant?",
+       "text": "How many trays of 7 are needed to hold every plant?",
        "asks": [
         {
          "situation": "how_many_groups",
          "q": [
           88,
-          5
-         ],
-         "leftover": "must_fit"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 18,
-    "theta": {},
-    "givens": {
-     "rows": 9,
-     "per_row": 10,
-     "size": 8,
-     "story": [
-      {
-       "text": "A garden has 9 rows of 10 plants.",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          9,
-          10
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many trays of 8 are needed to hold every plant?",
-       "asks": [
-        {
-         "situation": "how_many_groups",
-         "q": [
-          90,
-          8
-         ],
-         "leftover": "must_fit"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 19,
-    "theta": {},
-    "givens": {
-     "rows": 11,
-     "per_row": 8,
-     "size": 9,
-     "story": [
-      {
-       "text": "A garden has 11 rows of 8 plants.",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          11,
-          8
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many trays of 9 are needed to hold every plant?",
-       "asks": [
-        {
-         "situation": "how_many_groups",
-         "q": [
-          88,
-          9
-         ],
-         "leftover": "must_fit"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 20,
-    "theta": {},
-    "givens": {
-     "rows": 7,
-     "per_row": 7,
-     "size": 4,
-     "story": [
-      {
-       "text": "A garden has 7 rows of 7 plants.",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          7,
           7
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many trays of 4 are needed to hold every plant?",
-       "asks": [
-        {
-         "situation": "how_many_groups",
-         "q": [
-          49,
-          4
          ],
          "leftover": "must_fit"
         }
@@ -1432,21 +1287,57 @@
     }
    },
    {
-    "seed": 21,
+    "seed": 13,
     "theta": {},
     "givens": {
-     "rows": 7,
+     "rows": 10,
      "per_row": 11,
+     "size": 3,
+     "story": [
+      {
+       "text": "A garden has 10 rows of 11 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          10,
+          11
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 3 plants can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          110,
+          3
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "rows": 8,
+     "per_row": 7,
      "size": 6,
      "story": [
       {
-       "text": "A garden has 7 rows of 11 plants.",
+       "text": "A garden has 8 rows of 7 plants.",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          7,
-          11
+          8,
+          7
          ]
         }
        ]
@@ -1457,7 +1348,7 @@
         {
          "situation": "how_many_groups",
          "q": [
-          77,
+          56,
           6
          ],
          "leftover": "must_fit"
@@ -1468,48 +1359,12 @@
     }
    },
    {
-    "seed": 22,
-    "theta": {},
-    "givens": {
-     "rows": 6,
-     "per_row": 6,
-     "size": 5,
-     "story": [
-      {
-       "text": "A garden has 6 rows of 6 plants.",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          6,
-          6
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many trays of 5 are needed to hold every plant?",
-       "asks": [
-        {
-         "situation": "how_many_groups",
-         "q": [
-          36,
-          5
-         ],
-         "leftover": "must_fit"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 23,
+    "seed": 15,
     "theta": {},
     "givens": {
      "rows": 6,
      "per_row": 10,
-     "size": 8,
+     "size": 9,
      "story": [
       {
        "text": "A garden has 6 rows of 10 plants.",
@@ -1524,13 +1379,13 @@
        ]
       },
       {
-       "text": "How many trays of 8 are needed to hold every plant?",
+       "text": "How many trays of 9 are needed to hold every plant?",
        "asks": [
         {
          "situation": "how_many_groups",
          "q": [
           60,
-          8
+          9
          ],
          "leftover": "must_fit"
         }
@@ -1540,20 +1395,56 @@
     }
    },
    {
-    "seed": 24,
+    "seed": 16,
     "theta": {},
     "givens": {
-     "rows": 6,
-     "per_row": 11,
-     "size": 4,
+     "rows": 9,
+     "per_row": 12,
+     "size": 5,
      "story": [
       {
-       "text": "A garden has 6 rows of 11 plants.",
+       "text": "A garden has 9 rows of 12 plants.",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          6,
+          9,
+          12
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 5 plants can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          108,
+          5
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "rows": 7,
+     "per_row": 11,
+     "size": 4,
+     "story": [
+      {
+       "text": "A garden has 7 rows of 11 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          7,
           11
          ]
         }
@@ -1565,7 +1456,7 @@
         {
          "situation": "how_many_groups",
          "q": [
-          66,
+          77,
           4
          ],
          "leftover": "must_fit"
@@ -1576,7 +1467,115 @@
     }
    },
    {
-    "seed": 25,
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "rows": 12,
+     "per_row": 8,
+     "size": 5,
+     "story": [
+      {
+       "text": "A garden has 12 rows of 8 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          12,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 5 plants can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          96,
+          5
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "rows": 9,
+     "per_row": 12,
+     "size": 7,
+     "story": [
+      {
+       "text": "A garden has 9 rows of 12 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          9,
+          12
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 7 are needed to hold every plant?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          108,
+          7
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "rows": 7,
+     "per_row": 7,
+     "size": 9,
+     "story": [
+      {
+       "text": "A garden has 7 rows of 7 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          7,
+          7
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 9 are needed to hold every plant?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          49,
+          9
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 21,
     "theta": {},
     "givens": {
      "rows": 7,
@@ -1596,7 +1595,7 @@
        ]
       },
       {
-       "text": "How many trays of 5 are needed to hold every plant?",
+       "text": "How many trays of 5 plants can be filled?",
        "asks": [
         {
          "situation": "how_many_groups",
@@ -1604,7 +1603,7 @@
           77,
           5
          ],
-         "leftover": "must_fit"
+         "leftover": "drop"
         }
        ]
       }
@@ -1612,48 +1611,12 @@
     }
    },
    {
-    "seed": 26,
-    "theta": {},
-    "givens": {
-     "rows": 8,
-     "per_row": 11,
-     "size": 7,
-     "story": [
-      {
-       "text": "A garden has 8 rows of 11 plants.",
-       "asks": [
-        {
-         "situation": "equal_groups_total",
-         "q": [
-          8,
-          11
-         ]
-        }
-       ]
-      },
-      {
-       "text": "How many trays of 7 are needed to hold every plant?",
-       "asks": [
-        {
-         "situation": "how_many_groups",
-         "q": [
-          88,
-          7
-         ],
-         "leftover": "must_fit"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 27,
+    "seed": 22,
     "theta": {},
     "givens": {
      "rows": 9,
      "per_row": 11,
-     "size": 4,
+     "size": 7,
      "story": [
       {
        "text": "A garden has 9 rows of 11 plants.",
@@ -1668,13 +1631,193 @@
        ]
       },
       {
-       "text": "How many trays of 4 are needed to hold every plant?",
+       "text": "How many trays of 7 plants can be filled?",
        "asks": [
         {
          "situation": "how_many_groups",
          "q": [
           99,
+          7
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "rows": 10,
+     "per_row": 8,
+     "size": 7,
+     "story": [
+      {
+       "text": "A garden has 10 rows of 8 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          10,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 7 are needed to hold every plant?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          80,
+          7
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "rows": 9,
+     "per_row": 12,
+     "size": 8,
+     "story": [
+      {
+       "text": "A garden has 9 rows of 12 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          9,
+          12
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 8 are needed to hold every plant?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          108,
+          8
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "rows": 7,
+     "per_row": 11,
+     "size": 4,
+     "story": [
+      {
+       "text": "A garden has 7 rows of 11 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          7,
+          11
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 4 plants can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          77,
           4
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "rows": 8,
+     "per_row": 11,
+     "size": 6,
+     "story": [
+      {
+       "text": "A garden has 8 rows of 11 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          8,
+          11
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 6 plants can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          88,
+          6
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "rows": 11,
+     "per_row": 11,
+     "size": 5,
+     "story": [
+      {
+       "text": "A garden has 11 rows of 11 plants.",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          11,
+          11
+         ]
+        }
+       ]
+      },
+      {
+       "text": "How many trays of 5 are needed to hold every plant?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          121,
+          5
          ],
          "leftover": "must_fit"
         }
@@ -1689,7 +1832,7 @@
     "givens": {
      "rows": 9,
      "per_row": 10,
-     "size": 7,
+     "size": 8,
      "story": [
       {
        "text": "A garden has 9 rows of 10 plants.",
@@ -1704,13 +1847,13 @@
        ]
       },
       {
-       "text": "How many trays of 7 are needed to hold every plant?",
+       "text": "How many trays of 8 are needed to hold every plant?",
        "asks": [
         {
          "situation": "how_many_groups",
          "q": [
           90,
-          7
+          8
          ],
          "leftover": "must_fit"
         }
@@ -1723,32 +1866,32 @@
     "seed": 29,
     "theta": {},
     "givens": {
-     "rows": 12,
+     "rows": 11,
      "per_row": 9,
      "size": 7,
      "story": [
       {
-       "text": "A garden has 12 rows of 9 plants.",
+       "text": "A garden has 11 rows of 9 plants.",
        "asks": [
         {
          "situation": "equal_groups_total",
          "q": [
-          12,
+          11,
           9
          ]
         }
        ]
       },
       {
-       "text": "How many trays of 7 are needed to hold every plant?",
+       "text": "How many trays of 7 plants can be filled?",
        "asks": [
         {
          "situation": "how_many_groups",
          "q": [
-          108,
+          99,
           7
          ],
-         "leftover": "must_fit"
+         "leftover": "drop"
         }
        ]
       }

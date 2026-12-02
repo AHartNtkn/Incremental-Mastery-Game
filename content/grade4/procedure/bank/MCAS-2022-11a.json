@@ -1,0 +1,184 @@
+{
+ "id": "MCAS-2022-11a",
+ "family": "convert_compound",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "q": 4,
+  "from": "min",
+  "to": "s",
+  "extra": 39,
+  "story": [
+   {
+    "text": "A race takes 4 minutes and 39 seconds. How many seconds long is the race?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       240,
+       39
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s13",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:from",
+      "given:to"
+     ],
+     "result": 60,
+     "reason": "how many s in one min?"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:q",
+      "step:s1"
+     ],
+     "result": [
+      4,
+      60
+     ],
+     "reason": "4 of the large unit is 4 groups of 60 of the small unit"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write the small units in one, 60, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3#1",
+      "step:s2#0"
+     ],
+     "result": 24,
+     "reason": "6 × 4 = 24"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 240,
+     "reason": "6 tens × 4 = 24 tens, which is 240"
+    },
+    {
+     "id": "s6",
+     "rule": "rel.join",
+     "inputs": [
+      "given:story#0",
+      "step:s5"
+     ],
+     "result": [
+      240,
+      39
+     ],
+     "reason": "240 and 39 are put together: the total is their sum"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6#0"
+     ],
+     "result": [
+      0,
+      4,
+      2
+     ],
+     "reason": "write the minutes in the hours, 240, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6#1"
+     ],
+     "result": [
+      9,
+      3
+     ],
+     "reason": "write the extra minutes, 39, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s8#0",
+      "step:s7#0"
+     ],
+     "result": 9,
+     "reason": "9 and a 0 in the ones: bring the 9 down"
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#1",
+      "step:s8#1"
+     ],
+     "result": 7,
+     "reason": "add the tens digits: 4 + 3"
+    },
+    {
+     "id": "s11",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s12",
+     "rule": "copy",
+     "inputs": [
+      "step:s7#2"
+     ],
+     "result": 2,
+     "reason": "nothing else in the hundreds: bring the 2 down",
+     "after": [
+      "step:s11"
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s10",
+      "step:s9"
+     ],
+     "result": 279,
+     "reason": "read the sum off the chart: 279"
+    }
+   ]
+  }
+ ]
+}

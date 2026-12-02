@@ -1,0 +1,254 @@
+{
+ "id": "MCAS-2019-32c",
+ "family": "mul_1digit",
+ "numbers": "generated from the description",
+ "params": {
+  "a_digits": 4
+ },
+ "givens": {
+  "a": 4613,
+  "b": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      3,
+      1,
+      6,
+      4
+     ],
+     "reason": "write the first factor, 4,613, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#3",
+      "given:b"
+     ],
+     "result": 16,
+     "reason": "4 × 4 = 16"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 16000,
+     "reason": "4 thousands × 4 = 16 thousands, which is 16,000"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#2",
+      "given:b"
+     ],
+     "result": 24,
+     "reason": "6 × 4 = 24"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 2400,
+     "reason": "6 hundreds × 4 = 24 hundreds, which is 2,400"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.one",
+     "inputs": [
+      "given:b",
+      "step:s1#1"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 40,
+     "reason": "1 ten × 4 = 4 tens, which is 40"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "given:b"
+     ],
+     "result": 12,
+     "reason": "3 × 4 = 12"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      6,
+      1
+     ],
+     "reason": "write one of the partial products, 16,000, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      0,
+      0,
+      4,
+      2
+     ],
+     "reason": "write one of the partial products, 2,400, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "write one of the partial products, 40, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write one of the partial products, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s12#0",
+      "step:s9#0",
+      "step:s10#0",
+      "step:s11#0"
+     ],
+     "result": 2,
+     "reason": "2 and only 0s in the ones: bring the 2 down"
+    },
+    {
+     "id": "s14",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s11#1",
+      "step:s12#1"
+     ],
+     "result": 5,
+     "reason": "add the tens digits: 4 + 1"
+    },
+    {
+     "id": "s15",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s10#2",
+      "step:s9#2"
+     ],
+     "result": 4,
+     "reason": "4 and a 0 in the hundreds: bring the 4 down",
+     "after": [
+      "step:s15"
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#3",
+      "step:s10#3"
+     ],
+     "result": 8,
+     "reason": "add the thousands digits: 6 + 2"
+    },
+    {
+     "id": "s18",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "no carry",
+     "reason": "8 is less than 10: it stays in the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s19",
+     "rule": "copy",
+     "inputs": [
+      "step:s9#4"
+     ],
+     "result": 1,
+     "reason": "nothing else in the ten-thousands: bring the 1 down",
+     "after": [
+      "step:s18"
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s19",
+      "step:s17",
+      "step:s16",
+      "step:s14",
+      "step:s13"
+     ],
+     "result": 18452,
+     "reason": "read the sum off the chart: 18452"
+    }
+   ]
+  }
+ ]
+}

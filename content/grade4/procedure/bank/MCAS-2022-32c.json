@@ -1,0 +1,244 @@
+{
+ "id": "MCAS-2022-32c",
+ "family": "dec_between",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "x": "0.09",
+  "y": "0.87"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      9,
+      100
+     ],
+     "reason": "0.09: 9 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:y"
+     ],
+     "result": [
+      87,
+      100
+     ],
+     "reason": "0.87: 87 hundredths"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in hundredths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.meth_next",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": "count one past the bound",
+     "reason": "count one past the bound",
+     "kind": "decision",
+     "options": [
+      "count one past the bound",
+      "choose a number and check it"
+     ],
+     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 10,
+     "reason": "one more: 10",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s5",
+      "step:s1#1",
+      "step:s2#0",
+      "step:s1#1"
+     ],
+     "result": "<",
+     "reason": "10 is less than 87"
+    },
+    {
+     "id": "s7",
+     "rule": "dec.write",
+     "inputs": [
+      "step:s5",
+      "step:s1#1"
+     ],
+     "result": "0.10",
+     "reason": "10 hundredths as a decimal"
+    }
+   ]
+  },
+  {
+   "method": "taught: any number in the range by choose a number and check it",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      9,
+      100
+     ],
+     "reason": "0.09: 9 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:y"
+     ],
+     "result": [
+      87,
+      100
+     ],
+     "reason": "0.87: 87 hundredths"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in hundredths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.meth_choose",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": "choose a number and check it",
+     "reason": "choose a number and check it",
+     "kind": "decision",
+     "options": [
+      "count one past the bound",
+      "choose a number and check it"
+     ],
+     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.choose",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 48,
+     "reason": "try 48",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s5",
+      "step:s1#1",
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": ">",
+     "reason": "48 against 9"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s5",
+      "step:s1#1",
+      "step:s2#0",
+      "step:s1#1"
+     ],
+     "result": "<",
+     "reason": "48 against 87"
+    },
+    {
+     "id": "s8",
+     "rule": "cnt.decide_keep",
+     "inputs": [
+      "step:s6",
+      "step:s7"
+     ],
+     "result": "keep it",
+     "reason": "48 is inside the range: keep it",
+     "kind": "decision",
+     "options": [
+      "keep it",
+      "try another"
+     ],
+     "feature": "the number is above the lower bound and below the upper one"
+    },
+    {
+     "id": "s9",
+     "rule": "dec.write",
+     "inputs": [
+      "step:s5",
+      "step:s1#1"
+     ],
+     "result": "0.48",
+     "reason": "48 hundredths as a decimal",
+     "after": [
+      "step:s8"
+     ]
+    }
+   ]
+  }
+ ]
+}

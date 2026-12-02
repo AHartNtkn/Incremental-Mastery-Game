@@ -1,0 +1,100 @@
+{
+ "id": "MCAS-2023-33",
+ "family": "digit_ratio_test",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a": 88452,
+  "b": 86328,
+  "digit": 2,
+  "ratio": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      2,
+      5,
+      4,
+      8,
+      8
+     ],
+     "reason": "write the first number, 88,452, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:digit"
+     ],
+     "result": 0,
+     "reason": "find the 2 in the first number: it is in the ones"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      8,
+      2,
+      3,
+      6,
+      8
+     ],
+     "reason": "write the second number, 86,328, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s3",
+      "given:digit"
+     ],
+     "result": 1,
+     "reason": "find the 2 in the second number: it is in the tens"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s3#1",
+      "step:s4"
+     ],
+     "result": 20,
+     "reason": "a 2 in the tens is worth 20"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "step:s5",
+      "step:s1#0"
+     ],
+     "result": 10,
+     "reason": "20 is 10 times 2: each place is ten times the one to its right"
+    },
+    {
+     "id": "s7",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s6",
+      "given:ratio"
+     ],
+     "result": true,
+     "reason": "it is 10 times; the statement says 10 times"
+    }
+   ]
+  }
+ ]
+}

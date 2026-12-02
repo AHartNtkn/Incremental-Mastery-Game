@@ -1,0 +1,153 @@
+{
+ "id": "MCAS-2023-29a",
+ "family": "expanded_words_test",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "coefs": [
+   3,
+   1,
+   2,
+   7,
+   6
+  ],
+  "units": [
+   10000,
+   1000,
+   100,
+   10,
+   1
+  ],
+  "words": "one thousand, two hundred seventy-six"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:coefs#0",
+      "given:units#0"
+     ],
+     "result": 30000,
+     "reason": "3 × 10,000 = 30,000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:coefs#1",
+      "given:units#1"
+     ],
+     "result": 1000,
+     "reason": "1 × 1,000 = 1,000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:coefs#2",
+      "given:units#2"
+     ],
+     "result": 200,
+     "reason": "2 × 100 = 200"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:coefs#3",
+      "given:units#3"
+     ],
+     "result": 70,
+     "reason": "7 × 10 = 70"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.one",
+     "inputs": [
+      "given:coefs#4",
+      "given:units#4"
+     ],
+     "result": 6,
+     "reason": "6 × 1 is 6"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s1",
+      "step:s2",
+      "step:s3",
+      "step:s4",
+      "step:s5"
+     ],
+     "result": 31276,
+     "reason": "no two of them share a place: write each digit in its place, 31,276"
+    },
+    {
+     "id": "s7",
+     "rule": "name.periods",
+     "inputs": [
+      "given:words"
+     ],
+     "result": [
+      "one",
+      "two hundred seventy-six"
+     ],
+     "reason": "split the name at the word “thousand”"
+    },
+    {
+     "id": "s8",
+     "rule": "name.read",
+     "inputs": [
+      "step:s7#0"
+     ],
+     "result": 1,
+     "reason": "read the thousands: “one”"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 1000,
+     "reason": "1 thousand is 1,000"
+    },
+    {
+     "id": "s10",
+     "rule": "name.read",
+     "inputs": [
+      "step:s7#1"
+     ],
+     "result": 276,
+     "reason": "read the rest: “two hundred seventy-six”"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s9",
+      "step:s10"
+     ],
+     "result": 1276,
+     "reason": "no two of them share a place: write each digit in its place, 1,276"
+    },
+    {
+     "id": "s12",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s6",
+      "step:s11"
+     ],
+     "result": false,
+     "reason": "31,276 and 1,276"
+    }
+   ]
+  }
+ ]
+}

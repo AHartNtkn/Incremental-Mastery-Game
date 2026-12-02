@@ -1,0 +1,144 @@
+{
+ "id": "MCAS-2019-32a",
+ "family": "mul_1digit",
+ "numbers": "generated from the description",
+ "params": {
+  "a_digits": 2
+ },
+ "givens": {
+  "a": 78,
+  "b": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      8,
+      7
+     ],
+     "reason": "write the first factor, 78, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#1",
+      "given:b"
+     ],
+     "result": 21,
+     "reason": "7 × 3 = 21"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 210,
+     "reason": "7 tens × 3 = 21 tens, which is 210"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "given:b"
+     ],
+     "result": 24,
+     "reason": "8 × 3 = 24"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      1,
+      2
+     ],
+     "reason": "write the first of the partial products, 210, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      4,
+      2
+     ],
+     "reason": "write the second of the partial products, 24, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s6#0",
+      "step:s5#0"
+     ],
+     "result": 4,
+     "reason": "4 and a 0 in the ones: bring the 4 down"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s6#1"
+     ],
+     "result": 3,
+     "reason": "add the tens digits: 1 + 2"
+    },
+    {
+     "id": "s9",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s10",
+     "rule": "copy",
+     "inputs": [
+      "step:s5#2"
+     ],
+     "result": 2,
+     "reason": "nothing else in the hundreds: bring the 2 down",
+     "after": [
+      "step:s9"
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s10",
+      "step:s8",
+      "step:s7"
+     ],
+     "result": 234,
+     "reason": "read the sum off the chart: 234"
+    }
+   ]
+  }
+ ]
+}

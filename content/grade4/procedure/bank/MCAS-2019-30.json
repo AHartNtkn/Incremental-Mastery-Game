@@ -1,0 +1,39 @@
+{
+ "id": "MCAS-2019-30",
+ "family": "factor_test",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "n": 59,
+  "k": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      9,
+      5
+     ],
+     "reason": "write the number, 59, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "test.ends_0_or_5",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 9: a number is a multiple of 5 when its ones digit is 0 or 5"
+    }
+   ]
+  }
+ ]
+}

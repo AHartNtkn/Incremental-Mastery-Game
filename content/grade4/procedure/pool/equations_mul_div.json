@@ -3,7 +3,7 @@
  "grid": [
   {}
  ],
- "instances": 32,
+ "instances": 33,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -42,7 +42,7 @@
   "rel.share_equally|relation-field": 0.999999
  },
  "largest_result": {
-  "add.fact": 12,
+  "add.fact": 14,
   "copy": 1,
   "mul.fact": 72,
   "mul.one": 9,
@@ -50,7 +50,7 @@
   "pv.bring_down": 8,
   "pv.combine": 105,
   "pv.compose": 198,
-  "pv.ones": 2,
+  "pv.ones": 4,
   "pv.tens": 1,
   "pv.term_tens": 180,
   "pv.times_pow10": 90
@@ -60,6 +60,10 @@
    [
     3,
     12
+   ],
+   [
+    14,
+    14
    ]
   ],
   "copy": [
@@ -124,6 +128,10 @@
    [
     54,
     54
+   ],
+   [
+    64,
+    64
    ],
    [
     72,
@@ -244,6 +252,10 @@
    [
     0,
     2
+   ],
+   [
+    4,
+    4
    ]
   ],
   "pv.tens": [
@@ -340,6 +352,7 @@
    35,
    36,
    42,
+   64,
    70,
    80,
    90,
@@ -459,24 +472,24 @@
     2
    ],
    "0|pv.bring_down|0": [
-    34,
-    34
+    36,
+    36
    ],
    "1|add.fact|0": [
     26,
-    36
+    38
    ],
    "1|pv.ones|0": [
-    10,
-    10
+    12,
+    12
    ],
    "2|copy|0": [
-    16,
-    16
+    18,
+    18
    ],
    "2|pv.tens|0": [
     0,
-    10
+    12
    ]
   },
   "cells": {
@@ -488,7 +501,7 @@
   }
  },
  "bank": {
-  "problems": 2
+  "problems": 3
  },
  "pool": {
   "bank": [
@@ -525,6 +538,41 @@
        ]
       }
      ]
+    }
+   },
+   {
+    "problem": "MCAS-2023-27",
+    "givens": {
+     "a": 8,
+     "b": 18,
+     "c": 8,
+     "story": [
+      {
+       "text": "Sam buys 8 packs with 18 cards in each,",
+       "asks": [
+        {
+         "situation": "equal_groups_total",
+         "q": [
+          8,
+          18
+         ]
+        }
+       ]
+      },
+      {
+       "text": "and shares all the cards equally among 8 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+       "asks": [
+        {
+         "situation": "share_equally",
+         "q": [
+          144,
+          8
+         ]
+        }
+       ]
+      }
+     ],
+     "letter": "c"
     }
    },
    {

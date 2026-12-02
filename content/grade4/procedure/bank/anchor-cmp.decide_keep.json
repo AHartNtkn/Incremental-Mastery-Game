@@ -1,10 +1,10 @@
 {
  "id": "anchor-cmp.decide_keep",
  "family": "step:cmp.decide_keep",
- "numbers": "written (the inputs of MCAS-2024-28c step s25)",
+ "numbers": "written (the inputs of MCAS-2019-3b step s28)",
  "params": {},
  "givens": {
-  "in0": ">"
+  "in0": "<"
  },
  "traces": [
   {
@@ -17,8 +17,8 @@
      "inputs": [
       "given:in0"
      ],
-     "result": "keep the one you have",
-     "reason": "keep the one you have: it turns on whether the new candidate is closer than the best so far (here \">\")",
+     "result": "take the new one",
+     "reason": "the new one is closer than the best so far: take it",
      "kind": "decision",
      "options": [
       "take the new one",

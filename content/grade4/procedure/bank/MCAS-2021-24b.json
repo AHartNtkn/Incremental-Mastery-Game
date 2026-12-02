@@ -1,0 +1,270 @@
+{
+ "id": "MCAS-2021-24b",
+ "family": "frac_compare_model",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "models": [
+   [
+    8,
+    7
+   ],
+   [
+    6,
+    4
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 8,
+     "reason": "count the equal parts of the first model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 7,
+     "reason": "count the shaded parts of the first model"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 6,
+     "reason": "count the equal parts of the second model"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 4,
+     "reason": "count the shaded parts of the second model"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.meth_common",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": "use a common denominator",
+     "reason": "put both over a common denominator",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 8 nor 6 is a multiple of the other: use 8 × 6",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": 48,
+     "reason": "8 × 6",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": 42,
+     "reason": "7 × 6"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4",
+      "step:s1"
+     ],
+     "result": 32,
+     "reason": "4 × 8"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s8",
+      "step:s7",
+      "step:s9",
+      "step:s7"
+     ],
+     "result": ">",
+     "reason": "both in forty-eighths: compare how many, 42 and 32"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s10",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 8,
+     "reason": "count the equal parts of the first model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 7,
+     "reason": "count the shaded parts of the first model"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 6,
+     "reason": "count the equal parts of the second model"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 4,
+     "reason": "count the shaded parts of the second model"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.meth_numerators",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": "compare the sizes of the parts",
+     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": "use the product of the numerators",
+     "reason": "neither 7 nor 4 is a multiple of the other: use 7 × 4",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": 28,
+     "reason": "7 × 4",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1",
+      "step:s4"
+     ],
+     "result": 32,
+     "reason": "8 × 4"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3",
+      "step:s2"
+     ],
+     "result": 42,
+     "reason": "6 × 7"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s7",
+      "step:s8",
+      "step:s7",
+      "step:s9"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: thirty-seconds are larger than forty-seconds, so 28/32 is greater than 28/42"
+    }
+   ]
+  }
+ ]
+}

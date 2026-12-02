@@ -1,0 +1,226 @@
+{
+ "id": "MCAS-2019-5",
+ "family": "dec_plot",
+ "numbers": "generated from the description",
+ "params": {
+  "zoom": true
+ },
+ "givens": {
+  "x": "0.82",
+  "start": "0.80",
+  "end": "0.90",
+  "line": {
+   "intervals": 10
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s17",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      82,
+      100
+     ],
+     "reason": "0.82: 82 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:start"
+     ],
+     "result": [
+      80,
+      100
+     ],
+     "reason": "0.80: 80 hundredths"
+    },
+    {
+     "id": "s3",
+     "rule": "dec.read",
+     "inputs": [
+      "given:end"
+     ],
+     "result": [
+      90,
+      100
+     ],
+     "reason": "0.90: 90 hundredths"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": [
+      0,
+      9
+     ],
+     "reason": "write the end, 90, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write the start, 80, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s4#0",
+      "step:s5#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#1",
+      "step:s5#1"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 8, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s5#1"
+     ],
+     "result": 1,
+     "reason": "subtract the tens digits: 9 − 8",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s6"
+     ],
+     "result": 10,
+     "reason": "read the difference off the chart: 10"
+    },
+    {
+     "id": "s10",
+     "rule": "cnt.intervals",
+     "inputs": [
+      "given:line"
+     ],
+     "result": 10,
+     "reason": "count the equal intervals between the two labels"
+    },
+    {
+     "id": "s11",
+     "rule": "rel.share_equally",
+     "inputs": [
+      "step:s9",
+      "step:s10"
+     ],
+     "result": [
+      10,
+      10
+     ],
+     "reason": "the 10 hundredths from start to end cut into 10 equal intervals: one interval times 10 makes 10"
+    },
+    {
+     "id": "s12",
+     "rule": "div.self",
+     "inputs": [
+      "step:s11#0",
+      "step:s11#1"
+     ],
+     "result": 1,
+     "reason": "10 ÷ 10 is 1"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      2,
+      8
+     ],
+     "reason": "write the hundredths of the number, 82, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s13#0",
+      "step:s5#0"
+     ],
+     "result": 2,
+     "reason": "2 and a 0 in the ones: bring the 2 down"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s13#1",
+      "step:s5#1"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 8, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s13#1",
+      "step:s5#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 8 − 8: nothing is left",
+     "after": [
+      "step:s15"
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "line.count_on",
+     "inputs": [
+      "step:s14",
+      "step:s12"
+     ],
+     "result": 2,
+     "reason": "each tick is one of the hundredths: count 2 ticks on from 0.80"
+    }
+   ]
+  }
+ ]
+}

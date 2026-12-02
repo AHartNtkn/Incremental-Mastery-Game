@@ -1240,3 +1240,71 @@ failed the translation on one high finding and three medium ones.
       number, a decimal or a fraction.
     - *L-4.* Restrictions are now only the three deliberate corrections
       of item 82, whose masses are stated in the catalogue.
+
+## Every form under the current specifications (P step 1, 2026-12-02)
+
+88. **The sample pools every administration under the current
+    specifications** (note 39 S2). The bank had been drawn from MCAS and
+    New York 2024–2026 only. S2 asks for every administration under the
+    current specifications, so the forms added are MCAS 2018, 2019 and
+    2021–2023 (the 2017 framework; no test in 2020) and New York 2023 (the
+    first Next Generation test). Massachusetts no longer posts its 2018
+    and 2019 release documents; Rhode Island's RICAS release of each year
+    is the same form, and its item table and keys were checked against
+    the Massachusetts item numbering (`sources.csv` cites the RICAS
+    documents). 228 items, 159 of them in the slice (187 rows with
+    constructed-response parts split, LOG item 3), are added; the bank
+    holds 405 problems in 126 families (from 218 in 108).
+    - *Items mapped to families already built*, with the released numbers
+      where legible (LOG item 4). Parts that ask the player to explain,
+      critique or name a reason are folded into the part whose answer they
+      justify, as before (2018-7c's criteria, 2019-3's shortest trail,
+      2021-24 and 2023-4's critiques, 2022-8d). Related-fact items are
+      the quotient they ask for (2022-7); a place where two decimals
+      differ is their comparison (2018-14: a place-by-place comparison
+      step was refused in LOG items 51 and 77); a term asked for its
+      definition is the family whose items use the term (2023-36).
+    - *New families* (`tools/catalog.py`, "families of the items sampled
+      from the 2018–2023 forms"): compare_whole, compare_sum_group, add_then_div, add_sub_story, to_improper,
+      to_mixed, mixed_add, mixed_add_story, hours_fraction, order_lengths,
+      dec_order, order_fractions, from_expanded, whole_times_missing,
+      equation_product, whole_minus_times, circle_degrees. Each takes its
+      parameter ranges from its items and the standard's grade-4 bounds
+      (LOG item 83: Θ contains every sampled problem). A square's area
+      (2021-7) is rect_area_units with equal sides: a family of its own
+      made a containment cycle with rect_area_units in the DAG (§7.13
+      item 2), since each executes the other's whole contract.
+    - *Draws widened* where a new item falls outside its family's Θ
+      (item 83): add_missing (3- or 4-digit sums), mul_1digit (2- to
+      5-digit factors), div_word (3- or 4-digit dividends), round_test
+      (to the nearest 10), from_words (4 to 6 digits), angle_missing,
+      rect_area_units, decimal_test (0.3 written for 30/100),
+      frac_compare_test (=), convert (yards), convert_compound (minutes
+      and seconds), mul_then_group (a leftover dropped).
+    - *Productions*: unit.factor and the conversion checker know yd→ft,
+      ft→in and min→s; `eq.write_total` writes a product equation with its
+      unknown total; fifteen checkers for the new families; port
+      signatures for ord.place, rel.take_away, rel.join and
+      rel.how_many_groups with clause inputs.
+    - *Two fixes the new families showed.* An answer that is a relation
+      sign, stated after the comparison's last decision, had no wrong
+      response for the record to list; `tools/record.py` now offers the
+      other two signs. In hours_fraction a quotient read off the division
+      was added in place-value columns its digits do not occupy (note 79
+      §1), which left `pv.all_zero` with an occurrence outside the chart;
+      the sum now writes the part into the chart. whole_times_missing's
+      prompt wrote its unknown as "?", which split it into three sentences
+      (G11); it is written "□", as the other equations' unknowns are.
+      circle_degrees has one possible problem, the bank's: `tools/pool.py`
+      stopped with an error when no draw gave a problem not yet posed, and
+      its worker pool then hung. A support the bank's problems exhaust now
+      ends the pool with no further seeds, as an exhausted support does
+      after some; a draw that gives nothing at all is still an error.
+    - *What did not widen.* Note 128 §4's twelve steps are unchanged:
+      none of the new items is solved through `other_rectangle`, and the
+      others' inputs are fixed by their meaning (`pv.all_zero` reads only
+      zeros, `pv.half_unit` a place's unit, `test.zero` a remainder under
+      the divisor). The written anchor of `pv.term_thousands` now comes
+      from MCAS-2018-37 (the first use in bank order, §7.3 step 4), whose
+      form takes a digit and its place, so its pool holds 8 problems
+      where the count-of-thousands form held 30.

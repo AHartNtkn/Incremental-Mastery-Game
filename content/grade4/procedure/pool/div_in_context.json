@@ -8,7 +8,7 @@
    "leftover": "drop"
   }
  ],
- "instances": 32,
+ "instances": 34,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -68,6 +68,10 @@
    [
     10,
     10
+   ],
+   [
+    12,
+    12
    ],
    [
     18,
@@ -145,7 +149,7 @@
    ],
    [
     129,
-    129
+    130
    ],
    [
     136,
@@ -269,7 +273,7 @@
   "pv.compose": [
    [
     10,
-    11
+    12
    ],
    [
     18,
@@ -321,7 +325,7 @@
    ],
    [
     128,
-    128
+    129
    ],
    [
     135,
@@ -526,7 +530,7 @@
   "reads": {
    "0|pv.add_ten|0": [
     0,
-    7
+    8
    ],
    "0|pv.bring_down|0": [
     0,
@@ -534,7 +538,7 @@
    ],
    "0|sub.fact|0": [
     0,
-    20
+    22
    ],
    "1|pv.add_ten|0": [
     0,
@@ -558,10 +562,54 @@
   }
  },
  "bank": {
-  "problems": 1
+  "problems": 3
  },
  "pool": {
   "bank": [
+   {
+    "problem": "MCAS-2022-29",
+    "givens": {
+     "a": 389,
+     "b": 3,
+     "story": [
+      {
+       "text": "389 people need a ride, and each van holds 3 people. How many vans are needed so that everyone gets a ride?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          389,
+          3
+         ],
+         "leftover": "must_fit"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "problem": "NYSTP-2023-43",
+    "givens": {
+     "a": 110,
+     "b": 9,
+     "story": [
+      {
+       "text": "110 eggs are packed in cartons of 9. How many cartons can be filled?",
+       "asks": [
+        {
+         "situation": "how_many_groups",
+         "q": [
+          110,
+          9
+         ],
+         "leftover": "drop"
+        }
+       ]
+      }
+     ]
+    }
+   },
    {
     "problem": "NYSTP-2024-39",
     "givens": {

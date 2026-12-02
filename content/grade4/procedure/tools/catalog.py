@@ -27,7 +27,7 @@ import itertools
 from teacher import (Ref, times_one, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
                      add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
-                     mixed_answer, read_dec, PLACE, P, REL_WHY, unit_counts, of_parts, read_rel, TERM, missing_part_fact, whole_as)
+                     mixed_answer, read_dec, PLACE, P, REL_WHY, unit_counts, of_parts, read_rel, TERM, missing_part_fact, whole_as, combine)
 
 FAMILIES = {}
 
@@ -220,10 +220,12 @@ class SubMulti:
         return ans(t, [as_number(t, column_sub(t, t.g("a"), t.g("b")), "the difference")])
 
 
-@family("add_missing", ["a", "s", "story"], "the missing addend: a + ? = s, shown as an equation", {"a_digits": {"values": [3]}, "s_digits": {"values": [4]}}, "missing_addend")
+@family("add_missing", ["a", "s", "story"], "the missing addend: a + ? = s, shown as an equation", {"a_digits": {"values": [3]}, "s_digits": {"values": [3, 4]}}, "missing_addend")
 class AddMissing:
     def draw(r, a_digits=3, s_digits=4):
-        return {"a": ndig(r, a_digits), "s": ndig(r, s_digits)}
+        # the sum three or four digits (MCAS-2018-2, MCAS-2021-10: 147 + ? = 325; LOG item 88)
+        a, s = ndig(r, a_digits), ndig(r, s_digits)
+        return {"a": a, "s": s} if s > a else None
 
     def tell(g):
         # the item names an addend and a sum, no context: an equation (LOG item 58; review 14 L-3)
@@ -235,7 +237,7 @@ class AddMissing:
         return ans(t, [n])
 
 
-@family("mul_1digit", ["a", "b"], "the product a × b", {"a_digits": {"range": [3, 5]}, "b": {"range": [2, 9]}}, "product")
+@family("mul_1digit", ["a", "b"], "the product a × b", {"a_digits": {"range": [2, 5]}, "b": {"range": [2, 9]}}, "product")
 class Mul1Digit:
     def draw(r, a_digits=4, b=None):
         return {"a": ndig(r, a_digits), "b": b or r.randint(2, 9)}
@@ -314,11 +316,13 @@ class DivExact:
         return ans(t, [q], f"nothing is left over: {q.value:,}")
 
 
-@family("div_word", ["a", "b", "story"], "a story: a items shared equally among b; how many each", {"a": {"range": [100, 999]}, "b": {"range": [2, 9]}}, "quotient")
+@family("div_word", ["a", "b", "story"], "a story: a items shared equally among b; how many each", {"a_digits": {"range": [3, 4]}, "b": {"range": [2, 9]}}, "quotient")
 class DivWord:
-    def draw(r):
+    def draw(r, a_digits=3):
+        # a three- or four-digit dividend (MCAS-2026-30; MCAS-2019-28, LOG item 88)
         b = r.randint(2, 9)
-        return {"a": b * r.randint(-(-100 // b), 999 // b), "b": b}
+        lo, hi = 10 ** (a_digits - 1), 10 ** a_digits - 1
+        return {"a": b * r.randint(-(-lo // b), hi // b), "b": b}
 
     def tell(g):
         return {**g, "story": [Pt(f"{g['a']:,} stickers are shared equally among {g['b']} friends. How many stickers does each friend get?",
@@ -364,7 +368,7 @@ class Round:
 
 
 @family("round_test", ["n", "unit", "target"], "whether n rounds to target at the nearest unit",
-        {"n_digits": {"range": [4, 6]}, "unit": {"values": [100, 1000, 10000, 100000]}}, "round_test")
+        {"n_digits": {"range": [4, 6]}, "unit": {"values": [10, 100, 1000, 10000, 100000]}}, "round_test")
 class RoundTest:
     def draw(r, n_digits=5, unit=1000):
         n = ndig(r, n_digits)
@@ -819,9 +823,8 @@ class FracCompareTest:
         g = FracCompare.draw(r)
         if g:
             rel = P._rel(g["a_n"] * g["c_d"], g["c_n"] * g["a_d"])
-            if rel == "=" and holds:     # an equal pair makes neither < nor > true; drawn false, it stays in the box
-                return None
-            g["op"] = rel if holds else r.choice(["<", ">"])
+            # a statement of equality too (NYSTP-2023-32: 2/3 = 4/6; LOG item 88)
+            g["op"] = rel if holds else r.choice(["<", ">", "="])
         return g
 
     def solve(t):
@@ -1430,6 +1433,8 @@ class DecimalTest:
         d = r.choice([10, 100])
         n = r.randint(1, d - 1)
         right = f"0.{n:02d}" if d == 100 else f"0.{n}"
+        if d == 100 and n % 10 == 0 and r.randint(0, 1):      # 30/100 written 0.3 (MCAS-2018-21; LOG item 88)
+            right = f"0.{n // 10}"
         wrong = f"0.{n}" if d == 100 and n < 10 else right[:-1] + str((int(right[-1]) + 1) % 10)
         return {"x": right if holds or r.randint(1, 10) <= 6 else wrong, "n": n, "d": d}
 
@@ -1632,7 +1637,7 @@ class DecClosest:
 
 
 # ============================================================ measurement
-FACTORS = {("L", "mL"): 1000, ("kg", "g"): 1000, ("km", "m"): 1000, ("m", "cm"): 100, ("h", "min"): 60}
+FACTORS = {("L", "mL"): 1000, ("kg", "g"): 1000, ("km", "m"): 1000, ("m", "cm"): 100, ("h", "min"): 60, ("yd", "ft"): 3}
 
 
 def unit_times(t, q, k):
@@ -1644,7 +1649,7 @@ def unit_times(t, q, k):
 
 
 @family("convert", ["q", "from", "to"], "q in the unit `from`, expressed in the smaller unit `to`",
-        {"q": {"range": [2, 9]}, "from": {"values": ["L", "kg", "km", "m", "h"]}}, "converted")
+        {"q": {"range": [2, 9]}, "from": {"values": ["L", "kg", "km", "m", "h", "yd"]}}, "converted")
 class Convert:
     def draw(r):
         f, to = r.choice(list(FACTORS))
@@ -1656,14 +1661,17 @@ class Convert:
 
 
 @family("convert_compound", ["q", "from", "to", "extra", "story"], "q `from` and `extra` `to`, all in `to`, told as a story",
-        {"q": {"range": [1, 9]}, "extra": {"range": [1, 59]}}, "converted")
+        {"q": {"range": [1, 9]}, "extra": {"range": [1, 59]}, "from": {"values": ["h", "min"]}}, "converted")
 class ConvertCompound:
     def draw(r):
-        return {"q": r.randint(1, 9), "from": "h", "to": "min", "extra": r.randint(1, 59)}
+        # hours and minutes, or minutes and seconds (MCAS-2022-11a; LOG item 88)
+        f, to = r.choice([("h", "min"), ("min", "s")])
+        return {"q": r.randint(1, 9), "from": f, "to": to, "extra": r.randint(1, 59)}
 
     def tell(g):
-        m = g["q"] * FACTORS[(g["from"], g["to"])]
-        return {**g, "story": [Pt(f"A movie lasts {g['q']} hours and {g['extra']} minutes. How many minutes long is the movie?", A("join", [m, g["extra"]]))]}
+        m = g["q"] * {("h", "min"): 60, ("min", "s"): 60}[(g["from"], g["to"])]
+        big, small = {"h": "hours", "min": "minutes"}[g["from"]], {"min": "minutes", "s": "seconds"}[g["to"]]
+        return {**g, "story": [Pt(f"A race takes {g['q']} {big} and {g['extra']} {small}. How many {small} long is the race?", A("join", [m, g["extra"]]))]}
 
     def solve(t):
         k = t.step("unit.factor", [t.g("from"), t.g("to")], f"how many {t.givens['to']} in one {t.givens['from']}?")
@@ -1775,10 +1783,11 @@ class RectPerimeter:
 
 
 @family("rect_area_units", ["l", "w", "unit", "story"], "the area of an l by w rectangle and the unit it is measured in",
-        {"l": {"range": [2, 12]}, "w": {"range": [2, 9]}}, "area_units")
+        {"l": {"range": [2, 12]}, "w": {"range": [2, 12]}}, "area_units")
 class RectAreaUnits:
     def draw(r):
-        return {"l": r.randint(2, 12), "w": r.randint(2, 9), "unit": r.choice(["centimeters", "meters", "inches", "feet"])}
+        # a width up to 12 (MCAS-2019-20: 12 by 10 feet; LOG item 88)
+        return {"l": r.randint(2, 12), "w": r.randint(2, 12), "unit": r.choice(["centimeters", "meters", "inches", "feet"])}
 
     def tell(g):
         return {**g, "story": [{**Pt(f"A rectangle is {g['l']} {g['unit']} long and {g['w']} {g['unit']} wide. What is its area, and in what unit?",
@@ -1985,7 +1994,8 @@ class OtherRectangle:
 class AngleMissing:
     def draw(r, parts=1):
         # each known part from 10°, leaving at least 10° (a released item knows 90° of 135°; LOG item 83)
-        whole = r.choice([90, 180, 360, 135, 120])
+        # any whole of at least 20° per part (MCAS-2021-19 splits 87°, MCAS-2018-28 108°, MCAS-2019-14 167°; LOG item 88)
+        whole = r.randint(10 * (parts + 1), 360)
         known = [r.randint(10, whole - 10 * parts) for _ in range(parts)]
         return {"whole": whole, "known": known} if whole - sum(known) >= 10 else None
 
@@ -2146,6 +2156,15 @@ class TurnDegrees:
         return ans(t, [rel_mul(t, t.g("n"), one, f"{t.givens['n']}/{d} of a turn is {t.givens['n']} of those parts of {one.value} degrees", "the parts of the turn", "the degrees in each")])
 
 
+@family("circle_degrees", ["turn"], "how many one-degree angles make a full turn", {}, "circle_degrees", fixed=CIRCLE)
+class CircleDegrees:
+    def draw(r):
+        return dict(CIRCLE)
+
+    def solve(t):
+        return ans(t, [t.step("ang.full_turn", [t.g("turn")], "a full turn is 360 one-degree angles")])
+
+
 @family("count_degrees", ["n"], "the measure of an angle that turns through n one-degree angles", {"n": {"range": [10, 180]}}, "count_degrees")
 class CountDegrees:
     def draw(r):
@@ -2264,16 +2283,20 @@ class MulThenAdd:
 
 
 @family("mul_then_group", ["rows", "per_row", "size", "story"], "how many containers of `size` hold rows × per_row items (every item packed)",
-        {"rows": {"range": [6, 12]}, "per_row": {"range": [6, 12]}, "size": {"range": [4, 9]}}, "chain_mul_group")
+        {"rows": {"range": [6, 12]}, "per_row": {"range": [6, 12]}, "size": {"range": [3, 9]}, "leftover": {"values": ["must_fit", "drop"]}}, "chain_mul_group")
 class MulThenGroup:
     def draw(r):
-        a, b, c = r.randint(6, 12), r.randint(6, 12), r.randint(4, 9)
-        return {"rows": a, "per_row": b, "size": c} if (a * b) % c else None
+        # what is left over packed or dropped, and groups of 3 (MCAS-2022-10: 8 sheets of 10 stickers, 3 to a poster; LOG item 88)
+        a, b, c = r.randint(6, 12), r.randint(6, 12), r.randint(3, 9)
+        return {"rows": a, "per_row": b, "size": c, "leftover": r.choice(["must_fit", "drop"])} if (a * b) % c else None
 
     def tell(g):
-        a, b, c = g["rows"], g["per_row"], g["size"]
-        return {**g, "story": [Pt(f"A garden has {a} rows of {b} plants.", A("equal_groups_total", [a, b])),
-                               Pt(f"How many trays of {c} are needed to hold every plant?", A("how_many_groups", [a * b, c], leftover="must_fit"))]}
+        a, b, c, kind = g["rows"], g["per_row"], g["size"], g.get("leftover", "must_fit")
+        ask = (f"How many trays of {c} are needed to hold every plant?" if kind == "must_fit"
+               else f"How many trays of {c} plants can be filled?")
+        return {"rows": a, "per_row": b, "size": c,
+                "story": [Pt(f"A garden has {a} rows of {b} plants.", A("equal_groups_total", [a, b])),
+                          Pt(ask, A("how_many_groups", [a * b, c], leftover=kind))]}
 
     def solve(t):
         o, xs = setup(t, t.g("story")[0])
@@ -2424,7 +2447,7 @@ def from_words(t, w):
     return parts[0] if len(parts) == 1 else add_any(t, parts[0], parts[1], "the thousands", "the rest")
 
 
-@family("from_words", ["words"], "the number named by `words`, in standard form", {"n": {"range": [1000, 99999]}, "digits": {"range": [4, 5]}}, "from_words")
+@family("from_words", ["words"], "the number named by `words`, in standard form", {"n": {"range": [1000, 999999]}, "digits": {"range": [4, 6]}}, "from_words")
 class FromWords:
     def draw(r, digits=5):
         return {"words": P._words(ndig(r, digits))}
@@ -2618,3 +2641,335 @@ class DivPlaceTest:
     def solve(t):
         k = t.step("pv.place_ratio", [t.g("a"), t.g("b")], f"{t.givens['a']:,} is {t.givens['b']:,} with its digits moved {len(str(t.givens['a'])) - len(str(t.givens['b']))} places left")
         return ans(t, [t.step("test.equal", [k, t.g("c")], f"the quotient is {k.value:,}; the equation says {t.givens['c']:,}")])
+
+
+# ============================================================ families of the items sampled from the 2018–2023 forms
+# (note 39 S2: MCAS 2018, 2019, 2021–2023 and NYSTP 2023 pooled with the forms already sampled; LOG item 88).
+# Each is an item's problem in our own words, worked by the methods the families above already teach.
+@family("compare_whole", ["a", "b"], "the relation between the whole numbers a and b", {"digits": {"range": [4, 6]}}, "relation")
+class CompareWhole:
+    def draw(r, digits=6):
+        a, b = close_pair(r, digits)
+        return {"a": a, "b": b}
+
+    def solve(t):
+        return ans(t, [compare_big(t, t.g("a"), t.g("b"))])
+
+
+@family("compare_sum_group", ["a", "k", "size", "story"], "how many containers of `size` hold a items and k times as many more (every item packed)",
+        {"a": {"range": [2, 12]}, "k": {"range": [2, 5]}, "size": {"range": [3, 9]}}, "chain_times_join_group")
+class CompareSumGroup:
+    def draw(r):
+        a, k, c = r.randint(2, 12), r.randint(2, 5), r.randint(3, 9)
+        return {"a": a, "k": k, "size": c} if (a + k * a) % c else None
+
+    def tell(g):
+        a, k, c = g["a"], g["k"], g["size"]
+        return {**g, "story": [Pt(f"Ana buys {a} pretzels, and Ben buys {k} times as many as Ana.", A("equal_groups_total", [k, a])),
+                               Pt("They put all their pretzels together.", A("join", [a, k * a])),
+                               Pt(f"How many bags of {c} do they need to hold every pretzel?", A("how_many_groups", [a + k * a, c], leftover="must_fit"))]}
+
+    def solve(t):
+        st = t.g("story")
+        o, xs = setup(t, st[0])
+        b = multiply(t, xs[0], xs[1], "the times as many", "Ana's pretzels")
+        o, xs = setup(t, st[1], extra=[t.g("a"), b])
+        n = add_any(t, xs[0], xs[1], "Ana's pretzels", "Ben's pretzels")
+        o, ys = setup(t, st[2], extra=[n])
+        q, rem = divide(t, ys[0], ys[1], "the pretzels")
+        return ans(t, [leftover(t, st[2], q, rem)])
+
+
+@family("add_then_div", ["a", "b", "size", "story"], "(a + b) ÷ size, with what is left over treated as the story says",
+        {"a": {"range": [10, 99]}, "b": {"range": [10, 99]}, "size": {"range": [3, 9]}, "leftover": {"values": ["must_fit", "drop"]}}, "chain_add_div")
+class AddThenDiv:
+    def draw(r):
+        a, b, c = r.randint(10, 99), r.randint(10, 99), r.randint(3, 9)
+        return {"a": a, "b": b, "size": c, "leftover": r.choice(["must_fit", "drop"])} if (a + b) % c else None
+
+    def tell(g):
+        a, b, c, kind = g["a"], g["b"], g["size"], g.get("leftover", "drop")
+        ask = (f"How many bags of {c} are needed to hold every pin?" if kind == "must_fit"
+               else f"Each poster takes {c} pins. How many posters can be hung with the pins?")
+        return {"a": a, "b": b, "size": c,
+                "story": [Pt(f"One box has {a} pins and another has {b} pins.", A("join", [a, b])),
+                          Pt(ask, A("how_many_groups", [a + b, c], leftover=kind))]}
+
+    def solve(t):
+        o, xs = setup(t, t.g("story")[0])
+        n = add_any(t, xs[0], xs[1], "the first box", "the second box")
+        part = t.g("story")[1]
+        o, ys = setup(t, part, extra=[n])
+        q, rem = divide(t, ys[0], ys[1], "the pins")
+        return ans(t, [leftover(t, part, q, rem)])
+
+
+@family("add_sub_story", ["nums", "used", "story"], "the sum of three amounts, less an amount taken away, told as a story",
+        {"terms": {"values": [3]}, "digits": {"values": [4]}}, "chain_add_sub")
+class AddSubStory:
+    def draw(r):
+        ns = [r.randint(1000, 4999) for _ in range(3)]
+        used = r.randint(1000, sum(ns) - 1000)
+        return {"nums": ns, "used": used}
+
+    def tell(g):
+        a, b, c = g["nums"]
+        return {**g, "story": [Pt(f"A library has {a:,} books, a second has {b:,}, and a third has {c:,}.", A("join", [a, b, c])),
+                               Pt(f"They give away {g['used']:,} books. How many books do they have left?", A("take_away", [a + b + c, g["used"]]))]}
+
+    def solve(t):
+        st = t.g("story")
+        o, xs = setup(t, st[0])
+        s = add_many(t, xs, "the books")
+        o, ys = setup(t, st[1], extra=[s])
+        return ans(t, [unknown(t, o.value, ys, lambda a, b: sub_any(t, a, b, "the books in all", "the books given away"))])
+
+
+@family("to_improper", ["w", "n", "d"], "the mixed number w n/d as a fraction", {"w": {"range": [1, 5]}, "d": {"range": [2, 12]}}, "improper")
+class ToImproper:
+    def draw(r):
+        d = r.randint(2, 12)
+        return {"w": r.randint(1, 5), "n": r.randint(1, d - 1), "d": d}
+
+    def solve(t):
+        n = to_improper(t, t.g("w"), t.g("n"), t.g("d"))
+        return ans(t, [of_parts(t, n, t.g("d"))])
+
+
+@family("to_mixed", ["n", "d"], "the fraction n/d (more than 1) as a mixed number", {"d": {"range": [2, 9]}}, "to_mixed")
+class ToMixed:
+    def draw(r):
+        d = r.randint(2, 9)      # the wholes are found by dividing by d, one digit (as whole_times_mixed)
+        n = r.randint(d + 1, 9 * d)
+        return {"n": n, "d": d} if n % d else None
+
+    def solve(t):
+        u = unit_counts(t, [t.g("n")], t.g("d"))[0]
+        w, n = make_wholes(t, u, t.g("d"))
+        return mixed_answer(t, w, n, t.g("d"))
+
+
+def _mixed_add_solve(t, xs, d):
+    """w1 n1/d + w2 n2/d by either taught method (LOG item 40); a second number with no wholes (w2 = 0) adds
+    its parts alone."""
+    m = mix_method(t, [*xs, d])
+    xs[1], xs[3] = unit_counts(t, [xs[1], xs[3]], d)
+    if m == MIX_METHODS[0]:
+        if xs[2].value == 0:
+            n = add_any(t, xs[1], xs[3], "the first parts", "the second parts")
+            w = xs[0]
+            opts = (["make a whole", "keep the fraction"], "the parts make at least one whole")
+            if n.value >= d.value:
+                t.step("mix.decide_keep", [n, d], f"{n.value} parts are at least {d.value}: they make another whole", opts)
+                n = sub_any(t, n, d, "the parts", "one whole's parts")
+                w = t.step("cnt.next", [w], f"one more whole: {w.value} + 1")
+            else:
+                t.step("mix.decide_keep", [n, d], f"{n.value} parts are less than a whole: keep them as a fraction", opts)
+        else:
+            w, n = mixed_add(t, *xs, d)
+        return mixed_answer(t, w, n, d)
+    a = to_improper(t, xs[0], xs[1], d)
+    b = xs[3] if xs[2].value == 0 else to_improper(t, xs[2], xs[3], d)
+    w, n = make_wholes(t, add_any(t, a, b, "the first number's parts", "the second number's parts"), d)
+    return mixed_answer(t, w, n, d)
+
+
+@family("mixed_add", ["w1", "n1", "w2", "n2", "d"], "w1 n1/d + w2 n2/d as a mixed number", {"d": {"range": [3, 10]}, "w": {"range": [1, 9]}}, "mixed_sum")
+class MixedAdd:
+    def draw(r):
+        d = r.randint(3, 10)
+        a, b = r.randint(d + 1, 9 * d), r.randint(d + 1, 9 * d)
+        if a % d == 0 or b % d == 0:      # a whole number: no fraction to add (as mixed_sub, LOG item 82)
+            return None
+        return {"w1": a // d, "n1": a % d, "w2": b // d, "n2": b % d, "d": d}
+
+    def solve(t):
+        return _mixed_add_solve(t, [t.g(k) for k in ("w1", "n1", "w2", "n2")], t.g("d"))
+
+
+@family("mixed_add_story", ["w1", "n1", "w2", "n2", "d", "story"], "w1 n1/d and w2 n2/d put together, told as a story, as a mixed number",
+        {"d": {"range": [3, 10]}, "w": {"range": [0, 9]}}, "mixed_sum")
+class MixedAddStory:
+    def draw(r):
+        d = r.randint(3, 10)
+        a, b = r.randint(d + 1, 9 * d), r.randint(1, 9 * d)
+        return {"w1": a // d, "n1": a % d, "w2": b // d, "n2": b % d, "d": d} if a % d and b % d else None
+
+    def tell(g):
+        w1, n1, w2, n2, d = (g[k] for k in ("w1", "n1", "w2", "n2", "d"))
+        second = f"{n2}/{d}" if w2 == 0 else f"{w2} {n2}/{d}"
+        return {**g, "story": [Pt(f"Rosa mixes {w1} {n1}/{d} gallons of one juice with {second} gallon{'s' if w2 else ''} of another. How many gallons of juice does she make?",
+                                  A("join", [[w1, n1], [w2, n2]]))]}
+
+    def solve(t):
+        g = t.givens
+        st = t.g("story")[0]
+        t.step("rel.join", [st], REL_WHY["join"]([f"{g['w1']} {g['n1']}/{g['d']}", f"{g['n2']}/{g['d']}" if g["w2"] == 0 else f"{g['w2']} {g['n2']}/{g['d']}"]),
+               result=[[g["w1"], g["n1"]], [g["w2"], g["n2"]]])
+        return _mixed_add_solve(t, [t.g(k) for k in ("w1", "n1", "w2", "n2")], t.g("d"))
+
+
+@family("hours_fraction", ["w", "n", "d", "from", "to"], "w n/d hours in minutes", {"w": {"range": [1, 5]}, "d": {"values": [2, 3, 4, 6]}}, "hours_minutes",
+        fixed={"from": "h", "to": "min"})
+class HoursFraction:
+    def draw(r):
+        d = r.choice([2, 3, 4, 6])
+        return {"w": r.randint(1, 5), "n": r.randint(1, d - 1), "d": d}
+
+    def solve(t):
+        k = t.step("unit.factor", [t.g("from"), t.g("to")], "how many minutes in one hour?")
+        m = unit_times(t, t.g("w"), k)
+        # n/d of an hour: the hour's minutes cut into d equal parts, n of them (4.NF.4 with a whole number of minutes)
+        one = rel_div(t, "share_equally", k, t.g("d"), f"{k.value} minutes cut into {t.givens['d']} equal parts: one part times {t.givens['d']} makes {k.value}", "the minutes in an hour")
+        part = one if t.givens["n"] == 1 else rel_mul(t, t.g("n"), one, f"{t.givens['n']} of those parts", "the parts", "the minutes in one part")
+        # the quotient's digits sit in the division, not in a place-value column (note 79 §1): the sum
+        # writes the part into the chart afresh
+        t.charts.pop(part.ref, None)
+        return ans(t, [add_any(t, m, part, "the minutes in the whole hours", "the minutes in the part of an hour")])
+
+
+@family("order_lengths", ["qs", "units", "small", "mid"], "lengths in inches, feet and yards, from least to greatest, as inches",
+        {"lengths": {"values": [4]}}, "lengths_ascending", fixed={"small": "in", "mid": "ft"})
+class OrderLengths:
+    def draw(r):
+        us = [r.choice(["in", "ft", "yd"]) for _ in range(4)]
+        qs = [r.randint(13, 150) if u == "in" else r.randint(2, 12) if u == "ft" else r.randint(1, 4) for u in us]
+        ins = [q * {"in": 1, "ft": 12, "yd": 36}[u] for q, u in zip(qs, us)]
+        return {"qs": qs, "units": us} if len(set(ins)) == 4 and len(set(us)) > 1 else None
+
+    @staticmethod
+    def solve(t, method="insert"):
+        k = {}
+        ins = []
+        for i, u in enumerate(t.givens["units"]):
+            q = t.g("qs")[i]
+            if u == "in":
+                ins.append(q)
+                continue
+            if u == "yd":
+                if "yd" not in k:
+                    k["yd"] = t.step("unit.factor", [t.g("units")[i], t.g("mid")], "how many feet in one yard?")
+                q = unit_times(t, q, k["yd"])
+            if "ft" not in k:
+                k["ft"] = t.step("unit.factor", [t.g("mid"), t.g("small")], "how many inches in one foot?")
+            ins.append(unit_times(t, q, k["ft"]))
+        placed = insert_all(t, ins, lambda x, y: t.step("cmp.whole", [x, y], f"compare {x.value} inches and {y.value} inches"), lambda x: f"{x.value} inches")
+        return ans(t, placed, "least to greatest, in inches")
+
+
+@family("dec_order", ["xs"], "the decimals from least to greatest", {"xs": {"range": [3, 5]}}, "dec_ascending")
+class DecOrder:
+    def draw(r):
+        n = r.randint(3, 5)
+        vs = r.sample(range(1, 200), n)
+        return {"xs": [_fmt(v) for v in vs]} if all(v % 100 for v in vs) else None
+
+    def solve(t):
+        # every decimal counted in hundredths once (4.NF.5, item 36: decimals are compared as counts of one unit),
+        # then the counts placed one by one (insertion, LOG item 34)
+        xs = items(t, "xs")
+        counts, hund = [], None
+        for x in xs:
+            n, d = read_dec(t, x)
+            if d.value == 100:
+                hund = d
+            counts.append((n, d))
+        out = {}
+        for x, (n, d) in zip(xs, counts):
+            if d.value == 10 and hund is not None:
+                n = tenths_as_hundredths(t, n, d, hund)
+            out[x.ref] = n
+        D = hund or counts[0][1]
+        by = {id(out[x.ref]): x for x in xs}
+        placed = insert_all(t, [out[x.ref] for x in xs], lambda a, b: t.step("frac.cmp_like", [a, D, b, D], f"{a.value} against {b.value}"),
+                            lambda a: f"{a.value} {'hundredths' if D.value == 100 else 'tenths'}")
+        return ans(t, [by[id(p)] for p in placed], "least to greatest")
+
+
+@family("order_fractions", ["f1", "f2", "f3"], "the three fractions (each [numerator, denominator]) from least to greatest", {"d": {"range": [2, 12]}}, "frac_ascending")
+class OrderFractions:
+    def draw(r):
+        fs = []
+        for _ in range(3):
+            d = r.randint(2, 12)
+            fs.append([r.randint(1, d - 1), d])
+        vals = [P._F(*f) for f in fs]
+        return {"f1": fs[0], "f2": fs[1], "f3": fs[2]} if len(set(vals)) == 3 else None
+
+    def solve(t):
+        fs = [t.g(k) for k in ("f1", "f2", "f3")]
+        placed = insert_all(t, fs, lambda x, y: frac_compare(t, x[0], x[1], y[0], y[1]), lambda x: f"{x.value[0]}/{x.value[1]}")
+        return ans(t, placed, "least to greatest")
+
+
+@family("from_expanded", ["terms"], "the number whose expanded form is the sum of terms, in standard form", {"terms": {"range": [3, 6]}}, "from_expanded")
+class FromExpanded:
+    def draw(r):
+        k = r.randint(4, 6)
+        places = sorted(r.sample(range(k), r.randint(3, k)), reverse=True)
+        if places[0] != k - 1:
+            return None
+        return {"terms": [r.randint(1, 9) * 10 ** p for p in places]}
+
+    def solve(t):
+        return ans(t, [combine(t, items(t, "terms"))])
+
+
+@family("whole_times_missing", ["a_n", "d", "m", "c_n"], "the whole number □ that makes □ × a_n/d = m × c_n/d true",
+        {"d": {"range": [2, 12]}, "k": {"range": [2, 9]}}, "missing_whole_times")
+class WholeTimesMissing:
+    def draw(r):
+        d = r.randint(2, 12)
+        a, c = r.randint(1, min(9, d - 1)), r.randint(1, d - 1)      # the divisor of the partial quotients is one digit
+        k = r.randint(2, 9)
+        if (k * a) % c:
+            return None
+        return {"a_n": a, "d": d, "m": k * a // c, "c_n": c}
+
+    def solve(t):
+        d = t.g("d")
+        a, c = unit_counts(t, [t.g("a_n"), t.g("c_n")], d)
+        right = c if t.givens["m"] == 1 else multiply(t, t.g("m"), c, "the number of groups", "the parts in each")
+        why = f"{right.value} parts of size 1/{d.value} on the right, in groups of {a.value} parts on the left: the number of groups is the missing factor"
+        return ans(t, [rel_div(t, "how_many_groups", right, a, why, "the parts")])
+
+
+@family("equation_product", ["k", "each", "letter", "story"], "an equation, with a letter for the total, for k equal groups of `each`",
+        {"k": {"range": [2, 9]}, "each": {"range": [2, 24]}}, "equation_total")
+class EquationProduct:
+    def draw(r):
+        return {"k": r.randint(2, 9), "each": r.randint(2, 24), "letter": r.choice(["n", "m"])}
+
+    def tell(g):
+        return {**g, "story": [Pt(f"Tim has {g['k']} packs of markers, and each pack has {g['each']} markers. "
+                                  f"Write an equation with the letter {g['letter']} for the number of markers Tim has.",
+                                  A("equal_groups_total", [g["k"], g["each"]]))]}
+
+    def solve(t):
+        o, xs = setup(t, t.g("story")[0])
+        return ans(t, [t.step("eq.write_total", [xs[0], xs[1], t.g("letter")], f"equal groups: the total is the product, so write {xs[0].value} × {xs[1].value} = {t.givens['letter']}")])
+
+
+@family("whole_minus_times", ["whole", "a_n", "a_d", "k", "story"], "what is left of `whole` after k pieces of a_n/a_d are used, as a mixed number",
+        {"whole": {"range": [2, 9]}, "a_d": {"range": [2, 8]}, "k": {"range": [2, 12]}}, "whole_minus_times")
+class WholeMinusTimes:
+    def draw(r):
+        d = r.randint(2, 8)
+        w, a, k = r.randint(2, 9), r.randint(1, d - 1), r.randint(2, 12)
+        return {"whole": w, "a_n": a, "a_d": d, "k": k} if 0 < w * d - k * a and (w * d - k * a) % d else None
+
+    def tell(g):
+        return {**g, "story": [Pt(f"A cook uses {g['a_n']}/{g['a_d']} pound of meat for each burger and makes {g['k']} burgers.", A("equal_groups_total", [g["k"], g["a_n"]])),
+                               Pt(f"The cook had {g['whole']} pounds of meat. How many pounds are left?", A("take_away", [g["whole"] * g["a_d"], g["k"] * g["a_n"]]))]}
+
+    def solve(t):
+        d = t.g("a_d")
+        u = unit_counts(t, [t.g("a_n")], d)[0]
+        o, xs = setup(t, t.g("story")[0], extra=[u], show=f"{t.givens['k']} × {t.givens['a_n']}/{t.givens['a_d']}")
+        used = multiply(t, xs[0], xs[1], "the burgers", "the parts in each")
+        one = whole_as(t, d)
+        have = multiply(t, t.g("whole"), one, "the pounds", "the parts in one pound")
+        o, ys = setup(t, t.g("story")[1], extra=[have, used])
+        left = unknown(t, o.value, ys, lambda a, b: sub_any(t, a, b, "the parts the cook had", "the parts used"))
+        w, n = make_wholes(t, left, d)
+        return mixed_answer(t, w, n, d)

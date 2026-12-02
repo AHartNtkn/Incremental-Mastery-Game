@@ -214,7 +214,7 @@ def pool(fid):
     # would pass it. The draw at seed k tries the live θs from live[k mod len(live)] on; where none gives a
     # new problem in TRIES draws, the draws' support is exhausted and the pool stops there.
     seen = {key(e["givens"]) for e in bank}
-    seeds = []
+    seeds, drew = [], False
     for k in range(1, SEEDS + 1):
         new = None
         for j in range(len(live)):
@@ -222,14 +222,17 @@ def pool(fid):
             r = random.Random(f"instance:{fid}:{k}")
             for _ in range(TRIES):
                 g = cls.draw(r, **kw)
+                drew = drew or bool(g)
                 if g and key(g) not in seen:
                     new = (kw, g)
                     break
             if new:
                 break
         if new is None:
-            if not seeds:
-                raise SystemExit(f"pool: {fid}: no instance other than the bank's in {TRIES:,} draws (seed {k})")
+            # the support is exhausted, even when the bank's problems are all of it (a family whose
+            # givens are fixed, such as circle_degrees); a draw that gives nothing at all is an error
+            if not drew:
+                raise SystemExit(f"pool: {fid}: no instance in {TRIES:,} draws (seed {k})")
             break
         seen.add(key(new[1]))
         seeds.append({"seed": k, "theta": new[0], "givens": new[1]})
