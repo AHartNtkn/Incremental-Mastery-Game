@@ -2538,7 +2538,16 @@ def no_common_segment(params):
     return g, [("whole_and_part", t)]
 
 
-def main():
+# Families' solvers may also live in tools/solve_<group>.py: each runs in this
+# module's namespace (solver, P, Trace, the helpers above), so a group of
+# families can be written apart from this file.
+for _mod in sorted(HERE.glob("solve_*.py")):
+    exec(compile(_mod.read_text(), str(_mod), "exec"), globals())
+
+
+def main(ids=None):
+    """Write every bank problem, or with ids (bank problem ids) only those,
+    then compute their menus."""
     dom = HERE.parent / "domain"
     fams = {f["id"]: f for f in json.loads((dom / "families.json").read_text())}
     bank_params = json.loads((HERE / "bank_params.json").read_text())
@@ -2549,6 +2558,8 @@ def main():
         raise SystemExit("solve: no solver for " + ", ".join(missing))
     n = 0
     for qid, spec in bank_params.items():
+        if ids and qid not in ids:
+            continue
         fid = spec["family"]
         givens, traces = SOLVERS[fid](spec["params"])
         givens.pop("goal", None)   # the goal is the family's declaration (trace review 1, B4)
@@ -2563,8 +2574,8 @@ def main():
         n += 1
     print(f"wrote {n} bank problems; computing the menus at inference sites")
     import menus
-    menus.main()
+    menus.main(ids)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:] or None)
