@@ -107,13 +107,13 @@ posed as groups, against 64 before; `anchor-div.decide_divide` takes 4
 problems and `anchor-frac.cmp_like` 3. Gates against the run before:
 
 - G4 319 pass, 70 fail (was 308, 81). Of the three that crossed the
-  quarter, two pass. The copy failures left are the finite sets of §2
-  (the method choices and other steps whose answer is the same on every
-  problem, with c = 1; steps with 2 to 17 distinct problems), which wait
-  on the two cases there, and `GEN-between_test-gate`, which writes numbers
-  into its chart's given rows: the compiler does not yet pose such a
-  family as a group (the given rows are one pool, not one per member's
-  chart), so §2's rule cannot reach it.
+  quarter, two pass. The copy failures left then were the finite sets of §2 and
+  `GEN-between_test-gate`, which writes numbers into its chart's given
+  rows. All are now closed: the finite sets by `groupAt` (§2), the
+  constant steps by [note 135](135-constant-answer-steps.md), and chart
+  families that write given rows are grouped with each member writing on
+  its own chart's rows (`compile.ts` `writtenInOf`, `atOf`; G4 passes on
+  every grade 4 item, 2026-12-02).
 - G10 385 pass, 4 fail (was 321, 68), G12 389, 0 (was 325, 64): the gates
   stage looked up a group's stored worked solution under the group's id,
   which is not in the bank, so every group failed both. It now reads the

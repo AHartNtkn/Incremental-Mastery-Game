@@ -7,7 +7,9 @@ replay an item at its other stored problems (G4, G16), so the compiler needs tho
 their worked solutions (docs/tools/item-compiler-and-gates.md §1). This stage writes them,
 by the same taught methods and checks as tools/build.py and tools/pool.py, for every family the record keeps:
 
-  seeds   the pool's chosen problems 1 to SEEDS. Seed 0 is the bank problem.
+  seeds   the family's sampled problems (with `problem`, the bank id, and their stored worked solutions)
+          and then the pool's chosen problems. An item's seed 0 is its own bank problem, and it poses
+          every seed but that one (interfaces/scripts/index_source.ts).
 
 Each instance's traces are in the bank's format ({method, answer, steps}), every method solve_all
 admits. The construction refuses, writing nothing, where the solver changes the givens, a trace does not
@@ -67,10 +69,13 @@ def solved(fid, g, at):
 
 
 def family(fid):
+    """The family's stored problems: its sampled problems, by their stored worked solutions (which their
+    items pose), then the pool's chosen ones. Every item of the family poses all of them but its own."""
     p = json.loads((PROC / "pool" / f"{fid}.json").read_text())["pool"]
-    seeds = [{"seed": e["seed"], "params": e["theta"], "givens": e["givens"],
-              "traces": solved(fid, e["givens"], f"seed {e['seed']}")} for e in p["seeds"]]
-    return {"family": fid, "seeds": seeds}
+    sampled = [json.loads((PROC / "bank" / f"{e['problem']}.json").read_text()) for e in p["bank"]]
+    seeds = [{"params": {}, "givens": q["givens"], "traces": q["traces"], "problem": q["id"]} for q in sampled]
+    seeds += [{"params": e["theta"], "givens": e["givens"], "traces": solved(fid, e["givens"], f"seed {e['seed']}")} for e in p["seeds"]]
+    return {"family": fid, "seeds": [{"seed": k + 1, **e} for k, e in enumerate(seeds)]}
 
 
 def harvest(rule, fams, ok):

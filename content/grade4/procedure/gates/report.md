@@ -19,7 +19,7 @@ the route search expands the offered space.
 | G1 contract | 574 | 0 |
 | G2 mode blindness | 574 | 0 |
 | G3 no automation | 574 | 0 |
-| G4 solvability | 572 | 2 |
+| G4 solvability | 574 | 0 |
 | G5 guide never plays | 574 | 0 |
 | G8 wrong options | 574 | 0 |
 | G9 log complete | 574 | 0 |
@@ -34,8 +34,6 @@ the route search expands the offered space.
 
 | Gate | Item | Findings |
 |---|---|---|
-| G4 solvability | GEN-between_test-gate | the worked example's moves pass 11 of 29 other seeds |
-| G4 solvability | NYSTP-2026-17 | the worked example's moves pass 1 of 1 other seeds; a recognition item has the same answers on every seed |
 
 ## Not built
 

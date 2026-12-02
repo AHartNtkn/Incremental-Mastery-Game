@@ -31,7 +31,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { LESSON_WRONG_ANSWERS } from "../../game/src/core/constants.generated";
-import { chartOf, compileItem, groupAt, placeIn, together, type CState, type TemplateKit } from "../src/engine/compile";
+import { chartOf, compileItem, groupAt, placeIn, together, writtenInOf, type CState, type TemplateKit } from "../src/engine/compile";
 import { contextCounts, MAX_GUESS } from "../src/engine/presentation";
 import { scriptOf } from "../src/engine/annotate";
 import type { Catalog } from "../src/engine/session";
@@ -259,22 +259,23 @@ for (const q of bank) {
   // n (a decision whose whole input is a sign or a flag), they repeat in turn: each is still a response a
   // guess must get right, as a row of drills is. A family with one distinct problem is not grouped (one
   // problem posed n times is not a drill). A chart family's members each get a chart of their own
-  // (chartOf); one that writes numbers into its chart's given rows is not grouped.
+  // (chartOf), and a number a member writes in goes on its own chart's given rows.
   let members: BankProblem[] | undefined;
   {
     const g = guessOf(c.catalog, c.item);
     const inst = instancesOf(q.family);
-    const writes = (id: string) => (written[id] ?? []).some((x) => x.length);
-    if (inst?.seeds.length) {
-      const asProblem = (x: (typeof inst.seeds)[number]) => ({ id: seedId(q.family, x.seed), family: q.family, givens: x.givens, traces: x.traces }) as BankProblem;
+    // the item poses every stored problem of its family but its own (index_source.ts othersOf)
+    const others = inst?.seeds.filter((x) => JSON.stringify(x.givens) !== JSON.stringify(q.givens)) ?? [];
+    if (others.length) {
+      const asProblem = (x: (typeof others)[number]) => ({ id: seedId(q.family, x.seed), family: q.family, givens: x.givens, traces: x.traces }) as BankProblem;
       const distinctOf = (ps: BankProblem[]) => { const seen = new Set<string>(); return ps.filter((p) => { const k = JSON.stringify(p.givens); return seen.has(k) ? false : (seen.add(k), true); }); };
-      const distinct = distinctOf([q, ...inst.seeds.map(asProblem)]);
+      const distinct = distinctOf([q, ...others.map(asProblem)]);
       // copying the worked example is a guess too (theory/131): the share of the posed problems on which
       // the worked example's answers, copied, are right. The group posed at seed 0 is the worked example;
       // at a stored seed k it is the distinct instances from k on (src/grade4/index.ts groupOf), and a copy
       // is right there when every member's answers (its stored solution's results) are the example's.
       const answers = (p: BankProblem) => JSON.stringify(p.traces[0]?.steps.map((st) => st.result));
-      const rows = inst.seeds.map((_, k) => distinctOf([...inst.seeds.slice(k), ...inst.seeds.slice(0, k)].map(asProblem)));
+      const rows = others.map((_, k) => distinctOf([...others.slice(k), ...others.slice(0, k)].map(asProblem)));
       const copyRate = (n: number) => {
         const example = Array.from({ length: n }, (_, i) => distinct[i % distinct.length]), ex = example.map(answers).join("|");
         return rows.filter((d) => groupAt(example, d, n).map(answers).join("|") === ex).length / rows.length;
@@ -286,12 +287,12 @@ for (const q of bank) {
       const byCopy = Array.from({ length: Math.max(0, distinct.length - n + 1) }, (_, i) => n + i).find((m) => copyRate(m) <= MAX_GUESS);
       if (byCopy !== undefined) n = byCopy;
       const chart = chartFamilies.has(q.family);
-      if (n >= 2 && distinct.length >= 2 && (!chart || !distinct.some((p) => writes(p.id)))) {
+      if (n >= 2 && distinct.length >= 2) {
         members = Array.from({ length: n }, (_, i) => distinct[i % distinct.length]);
         const T = together(members, kit);
         const ids = members.map((p) => p.id), fam = tr.families![q.family]!;
         const trG = chart ? { ...tr, families: { ...tr.families, [q.family]: { ...fam, chart: chartOf(fam.chart!, n) } } } : tr;
-        const onChart = chart ? { place: placeIn(ids, (id) => places[id]), writtenIn: () => false } : {};
+        const onChart = chart ? { place: placeIn(ids, (id) => places[id]), writtenIn: writtenInOf(ids, (id) => written[id]) } : {};
         try { c = compileItem(T.problem, trG, T.kit, { prompt, base: new Set(base), roles: sig.roles, ...onChart, ...portOpts(T.problem) }); }
         catch (e) { refusals.push(`${q.id} posed ${n} together: ${(e as Error).message}`); continue; }
       }

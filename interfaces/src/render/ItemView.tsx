@@ -452,6 +452,14 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       }) : <span className="hint">Click what you pick to put it here, in order.</span>}
     </div>
   );
+  // the digits a chart's number row is built from, kept under `key` (one row writer per chart), and the act
+  // its Enter commits: the picked number with those digits
+  const rowWriter = (key: string): RowWriter => ({
+    value: (col) => typed[`${key}#${col}`] ?? "",
+    set: (col, v) => setTyped((cur) => ({ ...cur, [`${key}#${col}`]: v })),
+    enter: () => tryCommit(act(rowField!, picked, fieldResponse(CHART_PARSE, Array.from({ length: PLACES }, (_, k) => typed[`${key}#${PLACES - 1 - k}`] ?? ""))),
+      picked.length ? "Nothing happened: no step writes those cards with that." : "Pick the number first."),
+  });
   const cards = (
     <>
       {!!givens.length && <div className="rack">
@@ -465,16 +473,13 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
         // problems posed together (compile.ts together): one chart per problem, side by side
         <div className="charts">
           {[...new Set(chart.cells.map((c) => c.member ?? 0))].sort((a, b) => a - b).map((k) => (
-            <Chart key={k} chart={{ ...chart, cells: chart.cells.filter((c) => (c.member ?? 0) === k) }} places={instrument.places} display={display} carrier={carrier} onCell={(el) => picked.length && drop(el, picked)} />
+            <Chart key={k} chart={{ ...chart, cells: chart.cells.filter((c) => (c.member ?? 0) === k) }} member={`~${k + 1}`} places={instrument.places} display={display} carrier={carrier} onCell={(el) => picked.length && drop(el, picked)}
+              write={rowField && !disabled ? rowWriter(`${rowField}~${k + 1}`) : undefined} />
           ))}
         </div>
       )}
-      {chart && !chart.cells.some((c) => c.member !== undefined) && <Chart chart={chart} places={instrument.places} write={rowField && !disabled ? {
-        value: (col) => typed[`${rowField}#${col}`] ?? "",
-        set: (col, v) => setTyped((cur) => ({ ...cur, [`${rowField}#${col}`]: v })),
-        enter: () => tryCommit(act(rowField, picked, fieldResponse(CHART_PARSE, Array.from({ length: PLACES }, (_, k) => typed[`${rowField}#${PLACES - 1 - k}`] ?? ""))),
-          picked.length ? "Nothing happened: no step writes those cards with that." : "Pick the number first."),
-      } : undefined} display={display} carrier={carrier} onCell={(el) => picked.length && drop(el, picked)} />}
+      {chart && !chart.cells.some((c) => c.member !== undefined) && <Chart chart={chart} places={instrument.places} write={rowField && !disabled ? rowWriter(rowField) : undefined}
+        display={display} carrier={carrier} onCell={(el) => picked.length && drop(el, picked)} />}
       {chart && item.layout?.tray && templates.some((t) => lawOf(t)?.drop?.on === "chart-cell") && (
         <div className="tray" role="group" aria-label="digit tray">
           {item.layout.tray.map((v) => (
@@ -582,7 +587,7 @@ function Figure({ figure, at, height, picked, pressOn, places }: {
  *  the carry and regroup rows above the numbers written in, the working and answer rows below. Every
  *  cell is a drop target, and none is marked by whether a step can write it now (§7.18 rule 7c). */
 type RowWriter = { value: (col: number) => string; set: (col: number, v: string) => void; enter: () => void };
-function Chart({ chart, display, carrier, onCell, places, write }: { places?: string[]; write?: RowWriter; chart: ChartLayout; display: Carrier[]; carrier: (c: Carrier) => ReactElement; onCell: (el: HTMLElement) => void }) {
+function Chart({ chart, display, carrier, onCell, places, write, member = "" }: { places?: string[]; write?: RowWriter; member?: string; chart: ChartLayout; display: Carrier[]; carrier: (c: Carrier) => ReactElement; onCell: (el: HTMLElement) => void }) {
   const cols = Array.from({ length: chart.columns }, (_, k) => chart.columns - 1 - k);
   const rowsOf = (row: Exclude<ChartCell["row"], "given">) => Math.max(0, ...chart.cells.filter((c) => c.row === row).map((c) => c.index + 1));
   const at = (id: string) => display.find((c) => c.at === id);
@@ -596,9 +601,10 @@ function Chart({ chart, display, carrier, onCell, places, write }: { places?: st
       })}
     </tr>
   );
-  const free = Array.from({ length: givenRows(chart) }, (_, k) => k).find((k) => !at(`row:${k}`));
+  // a group's member's numbers written in are on its own rows (compile.ts atOf: row:<k>~<member>)
+  const free = Array.from({ length: givenRows(chart) }, (_, k) => k).find((k) => !at(`row:${k}${member}`));
   const numberRow = (k: number) => {
-    const here = at(`row:${k}`);
+    const here = at(`row:${k}${member}`);
     if (!here && write && k === free) {
       // the number is built from digit tiles, never typed (Anthony 2026-12-01: no text input): each tile is
       // the next lower place, so the number fills the row from the highest place the player starts at

@@ -327,7 +327,8 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     const rowOfSig = (sig: string, row: string) => (rowsOfSig.get(sig)!.size > 1 ? "working" : row);
     methods.forEach((m, t) => {
       const used = new Map<string, number>();
-      let given = 0;
+      // numbers written in, per member: a group's member writes on its own chart's given rows (chartOf)
+      const given = new Map<string, number>();
       m.steps.forEach((st, k) => {
         const p = opts.place!({ problem: problem.id, trace: t, id: problem.traces[t].steps[k].id });
         if (p) {
@@ -343,9 +344,10 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
           if (!prev) { crOf.set(st.sig, cr); order.push(st.sig); }
           ranks.set(st.sig, (ranks.get(st.sig) ?? new Set()).add(n));
         } else if (opts.writtenIn!({ problem: problem.id, trace: t, id: problem.traces[t].steps[k].id })) {
-          if (given >= givenRows(chart)) throw new Error(`${problem.id}: more numbers are written into the chart than its ${givenRows(chart)} rows`);
-          if (!cellOfSig.has(st.sig)) cellOfSig.set(st.sig, `row:${given}`);
-          given++;
+          const mem = memberOf(problem.traces[t].steps[k].id), on = mem === undefined ? "" : `~${mem + 1}`, n = given.get(on) ?? 0;
+          if (n >= givenRows(chart)) throw new Error(`${problem.id}: more numbers are written into the chart than its ${givenRows(chart)} rows`);
+          if (!cellOfSig.has(st.sig)) cellOfSig.set(st.sig, `row:${on}`);
+          given.set(on, n + 1);
         }
       });
     });
@@ -754,11 +756,12 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   }));
   const stepIndex = new Map([...steps.keys()].map((k, i) => [k, i]));
   const start: CState = { item: problem.id, done: {}, alive: methods.map((m) => m.method), acts: [] };
-  // a number written into the chart takes the next free given row, in the order the player writes them
+  // a number written into the chart takes the next free given row of its chart, in the order the player
+  // writes them (a group's member's rows are its own: row:<k>~<member>)
   const atOf = (s: CState, sig: string) => {
     const c = cellOfSig.get(sig)!;
     if (!c.startsWith("row:")) return c;
-    return `row:${Object.keys(s.done).filter((k) => cellOfSig.get(k)?.startsWith("row:")).indexOf(sig)}`;
+    return `row:${Object.keys(s.done).filter((k) => cellOfSig.get(k) === c).indexOf(sig)}${c.slice(4)}`;
   };
   const display = (s: CState): Carrier[] => [
     ...Object.entries(problem.givens).map(([k, v]) => ({ id: `given:${k}`, template: givenTemplate.get(k)!, value: canon(v), origin: `given:${k}` })),
@@ -1097,6 +1100,14 @@ export function memberOf(id: string): number | undefined {
  *  suffixed as together suffixes the member's steps (each member's products go on its own chart). */
 export function chartOf(chart: ChartLayout, n: number): ChartLayout {
   return { ...chart, cells: Array.from({ length: n }, (_, k) => chart.cells.map((c) => ({ ...c, id: `${c.id}~${k + 1}`, member: k }))).flat() };
+}
+
+/** Whether a group's step writes a number into its member's chart: as that member's own record says. */
+export function writtenInOf(members: string[], writtenOf: (id: string) => string[][] | undefined) {
+  return (at: { trace: number; id: string }) => {
+    const k = memberOf(at.id);
+    return k !== undefined && (writtenOf(members[k])?.[at.trace]?.includes(at.id.replace(/~\d+$/, "")) ?? false);
+  };
 }
 
 /** Where a group's step is placed: its member's own place for the step's id within that member. */
