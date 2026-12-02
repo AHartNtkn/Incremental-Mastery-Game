@@ -39,3 +39,9 @@ for (const hour of [0, 14, 23]) it(`names the day the game then plans, working a
   }
   expect(checked).toBeGreaterThan(0);
 }, 300000);
+
+it("forecasts while a paid lesson is not taken yet, whichever skill it is", () => {
+  const g0 = advance(newGame("stub", nodes), nodes, model);
+  const g = { ...g0, purse: { ...g0.purse, store: 1e9 } };
+  for (const n of nodes.filter((n) => g.sites[n.id] !== "built")) expect(() => researchDays(buy(g, n), nodes, model)).not.toThrow();
+}, 300000);

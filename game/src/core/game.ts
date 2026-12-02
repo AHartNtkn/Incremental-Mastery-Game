@@ -492,7 +492,11 @@ export function completeToday(g: GameState, nodes: Node[]): GameState {
   const byId = new Map(nodes.map((n) => [n.id, n]));
   let h: GameState = { ...g, purse: collect(g.purse) };
   for (const id of pendingReviews(h)) h = finishReview(h, byId.get(id)!, success(byId.get(id)!), nodes).g;
+  // a skill paid for and not yet taken is taken first: no other is bought until it is (unstarted)
+  const paid = unstarted(h);
+  if (paid !== undefined && lessonsLeft(h) > 0) h = finishLesson(h, byId.get(paid)!, success(byId.get(paid)!), nodes).g;
   for (const id of h.day?.lessons ?? []) {
+    if (unstarted(h) !== undefined) break;
     const n = byId.get(id);
     if (!n || lessonsLeft(h) <= 0 || h.sites[id] === "built" || !canAfford(h, n)) continue;
     h = finishLesson(buy(h, n), n, success(n), nodes).g;

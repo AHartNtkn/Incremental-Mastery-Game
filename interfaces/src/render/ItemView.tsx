@@ -460,22 +460,36 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     enter: () => tryCommit(act(rowField!, picked, fieldResponse(CHART_PARSE, Array.from({ length: PLACES }, (_, k) => typed[`${key}#${PLACES - 1 - k}`] ?? ""))),
       picked.length ? "Nothing happened: no step writes those cards with that." : "Pick the number first."),
   });
+  // problems posed together (compile.ts together): each member's givens, chart and products in a panel
+  // of their own, so which number belongs to which problem is never in doubt (ids end ~k, k from 1)
+  const memberOfOrigin = (c: Carrier): number | undefined => { const m = /~(\d+)(?:[#@][^~]*)?$/.exec(c.origin); return m ? Number(m[1]) - 1 : undefined; };
+  const grouped = givens.some((g) => memberOfOrigin(g) !== undefined);
+  const members = grouped ? [...new Set([...givens, ...products].map(memberOfOrigin).filter((k): k is number => k !== undefined))].sort((a, b) => a - b) : [];
+  const shared = grouped ? products.filter((c) => memberOfOrigin(c) === undefined) : products;
   const cards = (
     <>
-      {!!givens.length && <div className="rack">
+      {!grouped && !!givens.length && <div className="rack">
         {givens.map((g) => (
           <div key={g.id} className="given">
             {laidOut(g)}
           </div>
         ))}
       </div>}
-      {chart && chart.cells.some((c) => c.member !== undefined) && (
-        // problems posed together (compile.ts together): one chart per problem, side by side
-        <div className="charts">
-          {[...new Set(chart.cells.map((c) => c.member ?? 0))].sort((a, b) => a - b).map((k) => (
-            <Chart key={k} chart={{ ...chart, cells: chart.cells.filter((c) => (c.member ?? 0) === k) }} member={`~${k + 1}`} places={instrument.places} display={display} carrier={carrier} onCell={(el) => picked.length && drop(el, picked)}
-              write={rowField && !disabled ? rowWriter(`${rowField}~${k + 1}`) : undefined} />
-          ))}
+      {grouped && (
+        <div className="problems">
+          {members.map((k) => {
+            const own = chart?.cells.filter((c) => (c.member ?? 0) === k);
+            const mine = products.filter((c) => memberOfOrigin(c) === k);
+            return (
+              <section key={k} className="problem" aria-label={`problem ${k + 1}`}>
+                <div className="problem-no">{k + 1}</div>
+                <div className="rack">{givens.filter((g) => memberOfOrigin(g) === k).map((g) => <div key={g.id} className="given">{laidOut(g)}</div>)}</div>
+                {chart && own && own.length > 0 && <Chart chart={{ ...chart, cells: own }} member={`~${k + 1}`} places={instrument.places} display={display} carrier={carrier} onCell={(el) => picked.length && drop(el, picked)}
+                  write={rowField && !disabled ? rowWriter(`${rowField}~${k + 1}`) : undefined} />}
+                {!!mine.length && <div className="rack products">{mine.map(laidOut)}</div>}
+              </section>
+            );
+          })}
         </div>
       )}
       {chart && !chart.cells.some((c) => c.member !== undefined) && <Chart chart={chart} places={instrument.places} write={rowField && !disabled ? rowWriter(rowField) : undefined}
@@ -488,7 +502,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
           ))}
         </div>
       )}
-      {!!(products.length + pointFacts.length) && <div className="rack products">{pointFacts.map(carrier)}{products.map(laidOut)}</div>}
+      {!!(shared.length + pointFacts.length) && <div className="rack products">{pointFacts.map(carrier)}{shared.map(laidOut)}</div>}
       <div className="targets">{targets.filter(([t]) => !hasFigure || !onLeft(t)).map(([, e]) => e)}</div>
     </>
   );
@@ -507,7 +521,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
         {cards}
         {note && <p className="msg bad">{note}</p>}
       </>}
-      {drag && <div className="ghost" style={{ left: drag.x + 8, top: drag.y + 8 }}>{drag.ids.map((id) => {
+      {drag && <div className="drag-ghost" style={{ left: drag.x + 8, top: drag.y + 8 }}>{drag.ids.map((id) => {
         if (id.startsWith("tile:")) return label(id.slice(5));
         if (id.startsWith("card:")) { const { t, r } = cardOf(id); return face(lawOf(t)?.pick.state === "tools" ? "tool-card" : "proposition-card", r); }
         if (id.startsWith("maker:")) return "● point";

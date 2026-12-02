@@ -86,7 +86,7 @@
 .place { width: 64px; height: 48px; border: 2px dashed var(--faint); border-radius: 6px; cursor: copy; }
 .field { display: flex; gap: 6px; }
 .field input { font: inherit; font-size: 18px; padding: 6px 8px; width: 12ch; border-radius: 6px; border: 1px solid var(--faint); background: var(--panel); color: var(--ink); }
-.ghost { position: fixed; pointer-events: none; padding: 6px 10px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 16px; z-index: 10; }
+.drag-ghost { position: fixed; pointer-events: none; padding: 6px 10px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 16px; z-index: 10; }
 .field input.cell { width: 44px; text-align: center; }
 /* the chart and digit tray (theory/79 §2) */
 .chart { border-collapse: separate; border-spacing: 4px; margin: 0 auto; }
@@ -130,6 +130,8 @@
 .tilebox .built .tile.placed { font-weight: 600; }
 .tilebox .tiles { display: flex; flex-wrap: wrap; gap: 3px; }
 .tilebox .tiles .tile { min-width: 2em; font-size: 0.9em; opacity: 0.85; }
-/* problems posed together: their charts side by side */
-.charts { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
-.charts .chart { margin: 0; }
+/* problems posed together: one numbered panel per problem, side by side */
+.problems { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.problem { position: relative; display: grid; gap: 8px; align-content: start; padding: 10px 10px 10px 34px; border: 1px solid var(--faint); border-radius: 10px; }
+.problem-no { position: absolute; left: 8px; top: 10px; width: 20px; height: 20px; border-radius: 50%; background: var(--well); color: var(--muted); font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.problem .chart { margin: 0; }

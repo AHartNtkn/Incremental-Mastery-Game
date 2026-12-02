@@ -155,6 +155,8 @@ def commits(occ, types, R=None, families=None):
             offer = None
             if t["template"] == "number-board" and R is not None:
                 offer = R[rule]                               # the detents are R_T (note 78 rule 5)
+                if s["result"] not in offer:                  # the right response must be a detent, or the step cannot be made
+                    raise SystemExit(f"translate: {c['problem']} {s['id']} ({rule}): its result {s['result']} is not a detent of the board (R_T)")
             elif t["template"] == "tile-to-cell" and families is not None:
                 offer = families[c["family"]]["tray"]         # the family's tray (note 79 §2.1)
             if offer is not None:

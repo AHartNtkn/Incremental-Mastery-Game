@@ -126,8 +126,9 @@ export function Card(props: {
   const stages: Stage[] = kind === "build" ? ["walk", "try", "count"] : ["count"];
   const dot: Stage = stage === "fix" ? "try" : stage;
   const widget = (id: string) => pkg.dag.items?.[id]?.widget ?? pkg.dag.items?.[id]?.format;
-  // a compiled item is drawn by the interfaces' renderer; a placeholder keeps the generic view
-  const instrument = (id: string) => (pkg.items[id] ? pkg.instrument : undefined);
+  // a compiled item is drawn by the interfaces' renderer; a placeholder keeps the generic view. Compiled
+  // items are told by their display, not their id: a grouped item's id is its members' ids (compile.ts together)
+  const instrument = (it: { display?: unknown }) => (it.display ? pkg.instrument : undefined);
   const show = (id: string) => (s: any) => pkg.show?.(id, s) ?? (resolveItem(pkg, id)?.item as { show?: (s: any) => string })?.show?.(s) ?? "";
 
   // After a miss the guide resumes from the player's last failed attempt (note 25 C5): their sound commits
@@ -205,24 +206,24 @@ export function Card(props: {
         </header>
         {caption && !(stage === "try" && peek > 0) && <p className="stage">{caption}{skippable && <> <button className="ghost skip" onClick={() => setStage("count")}>Skip to the ones that count</button></>}</p>}
         {stage === "walk" && lesson && (
-          <ItemRunner key="walk" catalog={lesson.catalog} item={lesson.item} mode="guide" seed={walkSeed} widget={widget(lesson.item.id)} instrument={instrument(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={() => setStage("try")} />
+          <ItemRunner key="walk" catalog={lesson.catalog} item={lesson.item} mode="guide" seed={walkSeed} widget={widget(lesson.item.id)} instrument={instrument(lesson.item)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={() => setStage("try")} />
         )}
         {stage === "try" && lesson && peek > 0 && (
           <>
             <p className="stage">The worked example. <button className="ghost" onClick={() => setPeek(0)}>Back to my problem</button></p>
-            <ItemRunner key={`peek${peek}`} catalog={lesson.catalog} item={lesson.item} mode="guide" seed={walkSeed} widget={widget(lesson.item.id)} instrument={instrument(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Got it" onDone={() => setPeek(0)} />
+            <ItemRunner key={`peek${peek}`} catalog={lesson.catalog} item={lesson.item} mode="guide" seed={walkSeed} widget={widget(lesson.item.id)} instrument={instrument(lesson.item)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Got it" onDone={() => setPeek(0)} />
           </>
         )}
         {stage === "try" && lesson && (
           <div hidden={peek > 0}>
-            <ItemRunner key={`try${trySeeds.length}`} catalog={lesson.catalog} item={lesson.item} mode="lesson" seed={trySeed} widget={widget(lesson.item.id)} instrument={instrument(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onLookBack={scriptOf(lesson.item, walkSeed).length ? () => setPeek((x) => x + 1) : undefined} onDone={tryDone} />
+            <ItemRunner key={`try${trySeeds.length}`} catalog={lesson.catalog} item={lesson.item} mode="lesson" seed={trySeed} widget={widget(lesson.item.id)} instrument={instrument(lesson.item)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onLookBack={scriptOf(lesson.item, walkSeed).length ? () => setPeek((x) => x + 1) : undefined} onDone={tryDone} />
           </div>
         )}
         {stage === "fix" && fix && (
-          <ItemRunner key={`fix${trySeeds.length}`} catalog={fix.on.catalog} item={fix.on.item} mode="guide" seed={fix.seed} resume={fix.c} widget={widget(fix.on.item.id)} instrument={instrument(fix.on.item.id)} show={show(fix.on.item.id)} dev={props.dev} submitLabel="Next" onDone={nextTry} />
+          <ItemRunner key={`fix${trySeeds.length}`} catalog={fix.on.catalog} item={fix.on.item} mode="guide" seed={fix.seed} resume={fix.c} widget={widget(fix.on.item.id)} instrument={instrument(fix.on.item)} show={show(fix.on.item.id)} dev={props.dev} submitLabel="Next" onDone={nextTry} />
         )}
         {stage === "count" && scored && (
-          <ItemRunner key={`count${scoredSeeds.length}`} catalog={scored.catalog} item={countItem!} mode="test" seed={countSeed} widget={widget(scored.item.id)} instrument={instrument(scored.item.id)} show={show(scored.item.id)} dev={props.dev} onDone={scoredDone} />
+          <ItemRunner key={`count${scoredSeeds.length}`} catalog={scored.catalog} item={countItem!} mode="test" seed={countSeed} widget={widget(scored.item.id)} instrument={instrument(scored.item)} show={show(scored.item.id)} dev={props.dev} onDone={scoredDone} />
         )}
         {stage === "missed" && (
           <>
@@ -234,7 +235,7 @@ export function Card(props: {
           </>
         )}
         {stage === "show" && fix && (
-          <ItemRunner key="show" catalog={fix.on.catalog} item={fix.on.item} mode="guide" seed={fix.seed} resume={fix.c} widget={widget(fix.on.item.id)} instrument={instrument(fix.on.item.id)} show={show(fix.on.item.id)} dev={props.dev} submitLabel="Close" onDone={close} />
+          <ItemRunner key="show" catalog={fix.on.catalog} item={fix.on.item} mode="guide" seed={fix.seed} resume={fix.c} widget={widget(fix.on.item.id)} instrument={instrument(fix.on.item)} show={show(fix.on.item.id)} dev={props.dev} submitLabel="Close" onDone={close} />
         )}
       </section>
     </div>
