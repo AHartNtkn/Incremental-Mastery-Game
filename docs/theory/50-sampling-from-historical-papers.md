@@ -40,14 +40,18 @@ scope). The first version of H1 filtered by the finest publisher tag and
 dropped a form whole when no tag separated its items; that let a source's
 organization decide which problems are in D.
 
-**H2. A paper set on a proper part of the scope is not a sample of the
-target.** When a paper's tag names a strict subset of the declared scope,
-leave the paper out under S1. A paper whose tag is a strict superset enters
-only through finer tags (H1).
+**H2. A paper set on a proper part of the scope is taken whole.** A
+paper whose tag names part of the target is an instrument built for the
+target's content: each of its items is in D by S3's test (its worked
+solution uses only the target's content), and no tag takes it out.
 
-*Why.* S1 takes forms because they are drawn to represent the target. A
-paper on a part of the scope represents a different target, the part, and
-pooling it would over-weight that part by as many forms as were set on it.
+*Why.* Design A6 (Anthony, 12-02 16:38 and 16:54): no source's tagging
+decides what is in a subject's domain. The first version of H2 left such
+papers out because pooling a part-paper over-weights that part; that let
+the tag "a part of Book I" remove problems the target contains, and with
+them any step only they use (note 134 C1). The weighting cost is one of
+estimation, which more forms lower (S2); a problem left out is a skill
+that can be missed.
 
 **H3. For a discontinued instrument, the current specification is the
 last.** For each publisher, take the administrations given under the last

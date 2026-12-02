@@ -138,6 +138,37 @@ printed and the rule):
 - Practice material (S1): rider collections (Deakin's *Rider papers*),
   textbook exercises, and "test papers" written by textbook authors.
 
+## The trace test (note 39 S3, note 134 C4)
+
+An item of a paper set on more than Book I is in D exactly when it has a
+worked solution that uses only Book I: its statement needs only notions
+Book I has, and every step applies Book I's definitions, postulates,
+axioms or propositions. Book I's notions are those it defines (point,
+line, surface, angle, right angle, perpendicular, obtuse and acute angle,
+figure, circle, centre, diameter, semicircle, rectilineal figures, the
+kinds of triangle and quadrilateral, parallels) and those its statements
+use (parallelogram and its diameter, the complements about a diameter,
+the square on a straight line, equal figures), with any abbreviation of
+them ("concentric", "a straight line in a circle", "a chord"). Notions
+Book I does not have, each of which puts an item out:
+
+- Book II: the rectangle contained by two straight lines; the gnomon.
+- Book III: a straight line or circle touching a circle; distance from
+  the centre (Book III's definition); segments and sectors of a circle,
+  the angle of or in a segment, similar segments; equal circles as a
+  defined term is harmless (equal radii) and is not on this list.
+- Book IV: a figure inscribed in or described about another; "placed in
+  a circle".
+- Book V on: ratio, proportion, similar figures, duplicate ratio.
+- Other subjects: arithmetic, algebra, trigonometry, measures in numbers
+  (feet, degrees as numbers), solid geometry.
+
+An item whose statement passes but whose only solution written so far
+cites a result outside Book I is undecided (`U`) until a Book-I-only
+solution is written or shown not to exist. The screen of every question
+is in `procedure/domain/screen/` (`screen.py` counts it and lists the
+keys its sketches use that no full trace yet has).
+
 ## The search (H3)
 
 Rerunnable from `procedure/domain/search/`:
