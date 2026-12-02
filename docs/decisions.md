@@ -2387,3 +2387,18 @@ Measured on 2026-12-01 (note 116 B1): 322 of grade 4's 389 compiled items have e
 **What.** When the goals and research do not determine a value: characterize each free knob (what it is, its admissible range under the existing constraints, what each setting trades off), by Claude or by a self-contained research ask; propose common-sense additional constraints to Anthony to pick from; compute the value from the constraints once he picks. He picks goals, never values (12-01 20:54). Until then the value is listed in design.md Part B. A value is never fixed by guess and check, by simulating a stand-in player, or by Claude's own choice.
 
 **Why.** The reference player (notes 85, 88, 90) and the values computed on it were exactly such a fix, with no goal behind it (Anthony 12-02 00:25). Written into CLAUDE.md (top section, rule 2, "How to settle an open question") and design.md (header, Part B); it replaces the wording that underdetermined values never go to him.
+
+## 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest
+
+**Who.** Anthony, 2026-12-02 00:49 and 00:56 UTC (no refund; first lesson earns 1; "~a billion inspiration per day" by the end, "what would you harvest the next day" with everything mastered; lessons keep paying for the next skill; "the first lesson to be free, and the first 5 or so reward enough to unlock the next") and 02:04 ("Let's do it B": a lesson's full harvest buys about one next skill). Derivation: design.md Part D item 2, from the 121 answer (Theorem 1, eqs. 7–9) and the 118 answer.
+
+**What.** After n skills bought, the next costs P₁·q^n and a credited minute earns s·q^n·h, h the mean over learned units of ln(1 + S). From the course (N skills, shortest lesson L₋, review minutes r_i) and the memory model (m = ln(1 + S₀), M = ln(1 + S_max)):
+- the first lesson earns 1: s·q·m·L₋ = 1;
+- the day after everything is mastered (every unit at S_max, reviewed once per S_max) harvests 10⁹: s·q^N·M·Σr_i/S_max = 10⁹, so q^(N−1) = 10⁹·m·L₋/(M·Σr_i/S_max);
+- B, one lesson per ripening window always funded (121 answer eq. 8 with J = 1, f = 0): a = s·m·L₋/P₁ = q, so P₁ = 1/q²;
+- the starting fund buys the first six skills back to back (the free first and the "first 5 or so"): X = P₁·max((q⁶ − 1)/(q − 1), q + 1), the second term the least fund of eq. 9;
+- no share of the price is freed on a first attempt.
+
+Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads. On grade 4: q ≈ 1.0768, P₁ ≈ 0.86, a starting fund of about 7.3 first prices.
+
+**Supersedes.** The flat price (one mean lesson's minutes × the rate, posted at the day's start), the town-wide rate scale with its town-hall 1, the starting store of 48/25 buildings and the freed share of 2/25 (decision 2026-11-24 "Finishing a construction frees resources for the next", as to its size and existence).

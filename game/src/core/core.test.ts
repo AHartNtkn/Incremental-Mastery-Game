@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { INSPIRATION_RATE_SCALE, collect, priceAt, rateOf, ripen, TUNING, unripe } from "./economy";
+import { collect, economy, rateOf, reward, ripen, skillEconomy, TUNING, unripe } from "./economy";
 import { recall, S0, S_MAX, sLapse, sSuccess, TARGET } from "./memory";
 import { Model, SimState, frontier, planDay, scoreFirstDays } from "./planner";
-import { DAY_MS, advance, buy, daySeed, finishLesson, finishReview, latticeDay, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs, pendingReviews, studyMore, type GameState } from "./game";
+import { DAY_MS, advance, buy, canAfford, daySeed, finishLesson, finishReview, latticeDay, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs, pendingReviews, studyMore, type GameState } from "./game";
 import { normalize } from "../content/schema";
 import { STUB } from "../content/stub-package";
 
@@ -79,11 +79,11 @@ describe("planner", () => {
   });
 
   it("records the multi-node and single-unit guarantees in the saved day event", () => {
-    const town = advance(newGame("stub"), nodes, model);
+    const town = advance(newGame("stub", nodes), nodes, model);
     expect(town.day?.lessonSlots).toBe(1);
     expect(town.events.at(-1)?.note).toMatch(/gain loss ≤ 0 nodes, bias loss ≤ 2\^188 node-days/);
     const one = [{ ...nodes[0], components: [], prereqs: [] }];
-    const start = advance(newGame("single"), one, new Model(one));
+    const start = advance(newGame("single", nodes), one, new Model(one));
     expect(start.day?.lessonSlots).toBe(1);
     expect(start.events.at(-1)?.note).toMatch(/gain loss ≤ 0 nodes, bias loss ≤ 2\^\d+ node-days/);
   });
@@ -91,9 +91,9 @@ describe("planner", () => {
 
 describe("a few days of play", () => {
   it("runs the loop: buy, build, collect, review", () => {
-    let g: GameState = newGame("stub", meanLessonMin(nodes));
+    let g: GameState = newGame("stub", nodes);
     g = advance(g, nodes, model);
-    const start = TUNING.startBuildings * priceAt(INSPIRATION_RATE_SCALE, meanLessonMin(nodes));
+    const start = economy().fund;
     expect(g.purse.store).toBeCloseTo(start);
     let built = 0, reviews = 0;
     for (let day = 0; day < 30; day++) {
@@ -109,9 +109,9 @@ describe("a few days of play", () => {
           const c = lessonChoices(g, nodes, model)[0];
           if (!c) break;
           const n = byId.get(c)!;
-          if (g.purse.store < g.day!.price && g.sites[c] !== "laid") break;
+          if (!canAfford(g, n)) break;
           g = buy(g, n);
-          g = finishLesson(g, n, { pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) }, true, nodes).g;
+          g = finishLesson(g, n, { pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) }, nodes).g;
           built++;
           continue;
         }
@@ -126,13 +126,14 @@ describe("a few days of play", () => {
     }
     expect(built).toBe(nodes.length);
     expect(reviews).toBeGreaterThan(0);
-    expect(rateOf(g.mem)).toBeGreaterThan(INSPIRATION_RATE_SCALE);
+    expect(rateOf(built, g.mem)).toBeGreaterThan(rateOf(0, {}));
+    expect(reward(g.mem)).toBeGreaterThan(reward({}));
   }, 30000);
 });
 
 describe("lesson offer", () => {
   it("offers every ready lesson, whatever the day planned", () => {
-    let g: GameState = newGame("stub", meanLessonMin(nodes));
+    let g: GameState = newGame("stub", nodes);
     g = advance(g, nodes, model);
     const st = SimState.from(model, g.mem, latticeDay(nowMs(g)));
     const ready = frontier(model, st).map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built");
@@ -143,10 +144,10 @@ describe("lesson offer", () => {
   });
 
   it("holds a lesson failed today until a later day, and keeps the others on offer", () => {
-    let g: GameState = newGame("stub", meanLessonMin(nodes));
+    let g: GameState = newGame("stub", nodes);
     g = advance(g, nodes, model);
     const id = lessonChoices(g, nodes, model)[0], n = byId.get(id)!;
-    g = finishLesson(buy(g, n), n, { pass: false, units: {} }, true, nodes).g;
+    g = finishLesson(buy(g, n), n, { pass: false, units: {} }, nodes).g;
     const today = lessonChoices(g, nodes, model);
     expect(today).not.toContain(id);
     g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
@@ -157,12 +158,12 @@ describe("lesson offer", () => {
 describe("prerequisite remediation after a failed lesson (note 42 Q3)", () => {
   // a town with add built; sub fails with add's commit wrong, and add is weak afterwards
   const failSub = (sAdd: number, days = 1) => {
-    let g: GameState = newGame("stub", meanLessonMin(nodes));
+    let g: GameState = newGame("stub", nodes);
     g = advance({ ...g, purse: { ...g.purse, store: 1e9 } }, nodes, model);
     const add = byId.get("add")!, sub = byId.get("sub")!;
-    g = finishLesson(buy(g, add), add, { pass: true, units: { add: true } }, true, nodes).g;
+    g = finishLesson(buy(g, add), add, { pass: true, units: { add: true } }, nodes).g;
     g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
-    g = finishLesson(buy(g, sub), sub, { pass: false, units: { add: false, sub: false } }, true, nodes).g;
+    g = finishLesson(buy(g, sub), sub, { pass: false, units: { add: false, sub: false } }, nodes).g;
     expect(g.events.filter((e) => e.kind === "lesson").at(-1)!.failed).toEqual(["add"]);
     g = { ...g, mem: { ...g.mem, add: { ...g.mem.add, s: sAdd } } };
     return advance({ ...g, offsetMs: g.offsetMs + days * DAY_MS }, nodes, model);
@@ -199,12 +200,30 @@ describe("prerequisite remediation after a failed lesson (note 42 Q3)", () => {
   });
 
   it("never holds a lesson whose failure blamed no earlier unit", () => {
-    let g: GameState = newGame("stub", meanLessonMin(nodes));
+    let g: GameState = newGame("stub", nodes);
     g = advance(g, nodes, model);
     const add = byId.get("add")!;
-    g = finishLesson(buy(g, add), add, { pass: false, units: { add: false } }, true, nodes).g;
+    g = finishLesson(buy(g, add), add, { pass: false, units: { add: false } }, nodes).g;
     g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
     expect(g.day!.remediate).toEqual({});
     expect(lessonChoices(g, nodes, model)).toContain("add");
+  });
+});
+
+describe("skill economy (decision 2026-12-02)", () => {
+  it("meets its three rules on the stub course", () => {
+    const e = skillEconomy(nodes);
+    const m = Math.log1p(S0), M = Math.log1p(S_MAX), L = Math.min(...nodes.map((n) => n.lessonMin));
+    const V = nodes.reduce((a, n) => a + n.reviewMin, 0) / S_MAX;
+    // the first lesson (after one purchase, at the first stability) earns 1
+    expect(e.s * e.q * m * L).toBeCloseTo(1, 12);
+    // the day after everything is mastered harvests a billion
+    expect(e.s * e.q ** nodes.length * M * V / 1e9).toBeCloseTo(1, 9);
+    // option B: the shortest lesson's credit buys exactly q next prices' worth (a = q)
+    expect((e.s * m * L) / e.P1).toBeCloseTo(e.q, 12);
+    // the fund buys six skills back to back, and not a seventh
+    const cost = (k: number) => Array.from({ length: k }, (_, i) => e.P1 * e.q ** i).reduce((a, b) => a + b, 0);
+    expect(e.fund / cost(6)).toBeGreaterThan(1 - 1e-12);
+    expect(e.fund).toBeLessThan(cost(7));
   });
 });

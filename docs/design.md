@@ -549,8 +549,8 @@ checked against them. Each is his.
 
 **Mechanics checked against M1–M11 (12-01).**
 
-- *Flat skill price* (`priceAt`): breaks M7 and M8. A saved pile buys every
-  ready skill, and waiting loses nothing. To be replaced (Part C, item 2).
+- *Skill prices P₁·q^n* (Part R): meet M7 for one lesson per ripening
+  window and M8 (each purchase raises the next price by q).
 - *Prices posted at the start of each session* (brainstorm 03 B5, accepted
   inside the 11-24 harvest proposal): against M8 as he put it on 12-01 ("the
   price on all the other lessons would jump after the first purchase").
@@ -559,14 +559,12 @@ checked against them. Each is his.
   purchase (Part C, item 11).
 - *Study-funded harvest*: meets M2 and M5 and bounds what waiting earns. It
   makes waiting earn nothing beyond the last study, so idling's cost is
-  only the compounding M8 names, which the flat price removed.
+  only the compounding M8 names.
 - *Coin prices by level index (Rule S)*: M9 asks prices to fall for new
   buildings and rise with what is bought, so that the discount cancels the
   growth just as content ends. Rule S's per-level day of income gives new
   buildings cheap levels, but it and rule II.19 are computed on a
   simulated reference player (Part C, item 5; Part D, item 3).
-- *The freed share*: serves M7 under flat prices (a second lesson in one
-  session). Whether exponential prices still need it is Part D, item 2.
 - *Failed lessons earn nothing; three wrong answers then a later day*:
   meet M5 and M3 (no "maximum frustration", 12-01 19:02).
 - *Puzzle bonuses summed into one multiplier on coins*: meet M10.
@@ -596,7 +594,7 @@ this table is the summary by area and must agree with it.
 | Skills and the DAG | Procedure P ([`procedure/P.md`](../procedure/P.md)) from notes 15–37, 39, 43, 50–65 | Skills from worked solutions; containment edges; one new unit per lesson. |
 | Tasks and interfaces | Note [38](theory/archive/38-hands-on-task-answer.md) (P §7.18), notes 56, 69, 78–81, 91, 98, 101, 104 | Hands-on drag tasks, the guess-rate gate, template selection. |
 | Coins | Notes [76](theory/76-side-currency-gated-by-learning.md), [82](theory/82-side-currency-incentives.md), [85](theory/85-coin-parameters-from-the-balance-objective.md), [88](theory/88-puzzle-budget-and-monument-sizes.md), [90](theory/90-reference-path-member.md) | Coins gated by knowledge held; the memory amplifier; the puzzle bonus summed into one multiplier. The budget, k, level spacing, gates, monument prices and puzzle bonuses of notes 85, 88 and 90 are computed on one stand-in player that is in no goal, so they are in Part B, not here. |
-| Skill prices | Notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md); [118 answer](theory/archive/118-exponential-prices-on-the-study-clock-answer.md) | Prices P_i = P₁·q^(i−1) in what has been bought, income per credited minute s·q^n·h with the reward factor h ∈ [m, M], s = P₁/(m·ℓ_min), q ≥ (M/m)(2ℓ_max + r_max)/ℓ_min, and credited study per purchase epoch bounded (one funding lesson's worth of reviews, one may cross, then the funding lesson). Proven: the all-pass player affords the newly eligible skill and never holds the next price after buying (single-slot), when credit is spendable as it is credited. |
+| Skill prices | Notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md); answers to [118](theory/archive/118-exponential-prices-on-the-study-clock-answer.md), [121](theory/archive/121-ripening-and-exponential-prices-answer.md) (Theorem 1, eqs. 7–9) and [123–124](theory/archive/123-124-consolidated-answer.md); Anthony 12-02 00:49, 00:56, 02:04; decision 2026-12-02 "Skill prices grow by one multiplier, scaled from the first lesson to the end harvest" | After n skills bought, the next costs P₁·q^n and a credited minute earns s·q^n·h, h the mean over learned units of ln(1 + S). The first lesson earns 1 (s·q·m·L₋ = 1); the day after everything is mastered (every unit at S_max) harvests 10⁹, so q^(N−1) = 10⁹·m·L₋/(M·Σr_i/S_max), m = ln(1 + S₀), M = ln(1 + S_max), L₋ the shortest lesson. One lesson per ripening window always funds the next skill (option B, a = q): P₁ = 1/q². The starting fund buys the first six skills back to back, P₁·(q⁶ − 1)/(q − 1), at least eq. 9's (q + 1)·P₁. No share is freed on a first attempt. A player who outruns their ripe credit waits for it, at most one window. Grade 4: q ≈ 1.0768, P₁ ≈ 0.86, fund ≈ 7.3 first prices. `game/src/core/economy.ts` `skillEconomy`. |
 | Puzzles | Notes [95](theory/95-puzzle-set-objective.md), [116](theory/116-puzzle-procedure-stress-test.md) | The puzzle count; how puzzles are generated and chosen (except the tie-break by opening day on the stand-in player, Part B). |
 
 ---
@@ -650,25 +648,12 @@ goal or a derivation, and is to be redone from A8 for every player:
   decides most days.
 
 **Mechanisms with no goal and no derivation**
-- A skill's price as one lesson's minutes × the current rate (`priceAt`),
-  flat in what has been bought: against A4 (Part C, item 2). Its trail: the
-  11-24 economy discussion had cost doubling with every layer (Anthony
-  16:43); brainstorm 03 B5 (Claude) posted prices at each session's start,
-  which he accepted inside the 11-24 17:35 harvest proposal and replaced on
-  12-01 (Part C, item 11); the researchers' answers (notes 12–13) derived
-  exponential prices P_n = κ^(n−1); the game implemented minutes × rate
-  instead, which no research derived.
-- One town-wide rate summed over every learned unit, plus 1 for the town
-  hall (`rateOf`), as the form of each building's grow-and-harvest.
 - Hiding the coin side until a level past the opening exists.
 - Screen and town: every specific icon, label, bar and counter, the town
   hall, and the town's folder layout (`game/TOWN.md`).
 
 **Derivations whose premises no longer hold** (to be redone from the
 goals as they stand)
-- The freed share and the starting store (decision 2026-11-24, note 14's
-  burst result): derived under flat prices and the two-slot store, both
-  gone. Part D, item 2.
 - Rule S for coin levels and rule II.19 (notes 85, 88, 90; 123–124
   answer): computed on a simulated reference player, which Anthony ruled
   out on 12-02. Part D, item 3.
@@ -701,9 +686,6 @@ authority)
   question window"; `game/tools/constants.py` `lesson_wrong_answers`.
 
 **Constants with no derivation (gaps)**
-- The starting store (1.92 prices) and the freed share (0.08): derived from
-  the two-slot store, which no longer exists. To be rederived with the
-  skill price curve (Part D, item 2).
 - A puzzle's ε (only 0 < ε ≤ g_best is fixed). The constraints pull
   against each other: note 82 R3 wants ε small, the least budget (note 85
   Prop. 1) wants it large, and the leave-one-out rule (A8 (b)) is proved
@@ -738,11 +720,11 @@ authority)
 2. **Is the harvest capped, and how are skills priced?** Anthony settled
    it on 12-01 20:47: no storage cap; prices exponential in what has been
    bought do its work. The storehouse (note 13's two-slot store, removed
-   12-01) existed because `priceAt` prices a building flat (one lesson's
+   12-01) existed because the game priced a building flat (one lesson's
    minutes × the town rate), so nothing else stopped a saved pile from
-   buying every ready skill. **Settled by his goal: no cap, and the flat price
-   (which no research derived) is to be replaced by one exponential in
-   what has been bought.** The exact curve is Part D, item 2.
+   buying every ready skill. **Settled by his goal: no cap, and prices
+   exponential in what has been bought** (Part R, "Skill prices", in the
+   game since 12-02).
 3. **Does inspiration block lessons beyond a plan, and does each lesson pay
    for the next?** Note 117 and the 12-01 decision card assumed lessons
    earn inspiration and that coins carry "money that matters". Both are
@@ -811,110 +793,15 @@ authority)
    1.2–1.5× more inspiration per skill for the slower-daily player (real
    extra reviews). The 11-24 proposal soaked it up with extras that raise
    no income; whether that, or anything, should close it is open.
-2. **The skill price curve.** Within A3–A4 (harvest funded by study, no
-   cap, no lesson cap, "can afford at least one, not all"): the price as a
-   function of what has been bought, so that a player who harvests and
-   buys can always afford one newly ready skill but a pile saved by waiting
-   cannot buy them all, and whether a building's harvest is collected with
-   its review or separately. This is note 11 Q1 on his model, and the same
-   question for inspiration as item 3 is for coins.
-   The curve's form is settled (Part R, "Skill prices"; answers to
-   [118](theory/archive/118-exponential-prices-on-the-study-clock-answer.md) and
-   [121](theory/archive/121-ripening-and-exponential-prices-answer.md)):
-   P_i = P₁q^(i−1). Day-long ripening does not cap lessons: with a starting
-   reserve X = (q + 1 − f)P₁ and income per credited minute
-   s ≥ P₁(q − f)/(m·L₋·min(d₋/w, 1)) (L₋ and d₋ the least credited and real
-   lesson durations, w the ripening window, f the freed share), every chain
-   of passed lessons can buy each newly ready skill (121 answer eq. 13). No
-   credit cap is needed (121 answer §6). That guarantee covers chains; a
-   lesson that makes several skills ready at once (a fork) can leave none
-   affordable under the least s, and eq. I.11 of the
-   [123–124 answer](theory/archive/123-124-consolidated-answer.md) is the
-   test. Open: q. The goals as stated select none (answer to
-   [ask 123](theory/archive/123-topic-price-multiplier-ask.md), §§1–7). A
-   target two-skill batch-liquidity ratio A fixes it, q = A − 1 (A − 1 + f
-   when the freed share can be spent within the batch), and quantified
-   waiting and pace goals bound it (its §7 table). The q → ∞ token limit is
-   invalid. Anthony's picks (12-02 00:49, 00:56) and what follows:
-   - **No refund: f = 0.** "The player should feel the cost." So the
-     reserve is X = (q + 1)·P₁ and s ≥ P₁·q/(m·L₋·p), p = min(d₋/w, 1).
-   - **One multiplier q for prices and rate.** Lessons keep paying for
-     the next skill; the intent is only that a typical player who is
-     ready to learn is not stuck for money (00:56). The least s above
-     makes even the shortest lesson pay for the next skill, which covers
-     his early ramp (first lesson free, the first few each paying for the
-     next). It is also the highest price that keeps that, so saving up
-     buys the fewest skills.
-   - **The scale: the first lesson earns 1, and the day after everything
-     is mastered harvests about 10⁹.** No play-time budget enters. Read
-     "everything mastered" as every skill at the memory model's top
-     stability S_max = 3650 days; a skill there is reviewed once per
-     S_max, so the daily review load is V = Σ_i r_i / S_max (0.54
-     standard minutes on grade 4). With rewards h = ln(1 + S), m =
-     ln(1 + S₀), M = ln(1 + S_max) and the first lesson L₋ earning
-     s·m·L₋ = 1:
-         q^N = 10⁹ · m·L₋ / (M·V),
-     q ≈ 1.0765 on grade 4 (N = 283). All course quantities.
-   - **Still free: how fast a run of lessons must stay affordable.**
-     Characterized 12-02 from the [121 answer](theory/archive/121-ripening-and-exponential-prices-answer.md)
-     (Theorem 1, eqs. 4–8). Let the guarantee cover runs of up to J
-     lessons per ripening window w, each at least the shortest lesson.
-     Write a for one shortest lesson's credit in units of the next
-     price (a = s·m·L₋/P₁). With f = 0, such runs are funded forever
-     from a finite starting fund exactly when
-         a ≥ a(J) = J(q − 1)/(1 − q^(−J)),
-     with least fund X(J) = P₁(a(J)·q − 1)/(q − 1). One lesson's credit,
-     once ripe, buys k = log_q(1 + a(q − 1)) skills. On grade 4
-     (q = 1.0765, w/d₋ = 435, median lesson 1.37 × the shortest):
-
-     | J (runs covered) | a(J) | one shortest lesson buys | starting fund buys |
-     |---|---|---|---|
-     | 1 (B) | 1.08 | 1.1 | 1.9 |
-     | 4 | 1.20 | 1.2 | 3.2 |
-     | 10 | 1.47 | 1.4 | 5.8 |
-     | 1/ln q ≈ 14 | 1.64 | 1.6 | about 7 |
-     | 50 | 3.92 | 3.6 | 18.8 |
-     | 435, any pace (A) | 33.3 | 17.2 | 47.6 |
-
-     (The earlier figure of 49 skills per lesson for A used the least
-     fund (q + 1)P₁ of eq. 10; with the larger fund of eq. 7 it is 17.)
-     What the table shows:
-     - Strictly, M7's two halves cannot both hold here: with no refund
-       and w > 0, "the next skill affordable the instant a lesson ends"
-       and "after buying, holding less than the next price, unripe
-       credit included" are
-       incompatible (121 answer §4). Every choice of J gives up part of
-       one of them.
-     - A (J = 435) makes money stop mattering: a lesson buys about 17
-       skills and the starting fund about 48. That contradicts A4
-       ("money should matter"), M6 (his reason for f = 0, "the player
-       should feel the cost"), his 12-02 00:49 rule ("lessons aren't
-       enough for new lessons, requiring some number of reviews to make
-       up the rest ... If they have nothing saved at all, reviews +
-       whatever next harvests will have to cover the next thing") and
-       the 11-24 15:59 edge ("they don't have so much money to spend
-       that it's meaningless"). His no-waiting goal is for "the typical
-       player" (12-02 00:56) and "rarely, if ever" (11-23 21:00), not
-       every pace. So A is excluded by his goals.
-     - a(J) ≈ q^((J+1)/2) stays near 1 while J ≲ 1/ln q (the run over
-       which prices grow e-fold), then grows linearly, a ≈ J(q − 1).
-       Covering runs up to that knee costs money little meaning (a
-       lesson buys 1.6 skills instead of 1.1); past it, meaning falls
-       in proportion to the pace covered.
-     - B (J = 1) waits only when a player outruns their own ripe study:
-       a racer waits for the harvest, never more than one window. A
-       median review earns at least 1.04 next prices (more as memory
-       grows), so a player keeping up with reviews funds about one new
-       skill per ripe review.
-     - J = 1 and the knee J = 1/ln q come from the course (w and q); any
-       other J is a pace a player is assumed to keep, which 12-02 00:56
-       rules out.
-     Candidates for him: J = 1 with a starting fund that runs his early
-     ramp ("the first lesson ... free, and the first 5 or so reward
-     enough to unlock the next", 12-02 00:49: about 7.3 first prices,
-     six skills back to back); or J = 1/ln q (about 14 lessons per
-     window always affordable, a lesson buys about 1.6 skills, its
-     least fund about 10 first prices, seven skills).
+2. **The skill price curve.** Settled 12-02 (Part R, "Skill prices";
+   decision 2026-12-02 "Skill prices grow by one multiplier, scaled from
+   the first lesson to the end harvest"). Still open within it:
+   - Forks: a lesson that makes several skills ready at once can leave none
+     affordable for a player who outruns their ripe credit; eq. I.11 of
+     the [123–124 answer](theory/archive/123-124-consolidated-answer.md) is
+     the test, not yet run on grade 4.
+   - q depends on the number of skills, so growing the course changes the
+     prices of a town in progress.
 3. **Coin prices, gates, the puzzle budget and k from the course
    alone.** Every coin number the game computes (Rule S's prices and
    gates, the spacing d, F_max and each B̄_p, k, monument prices, Rule B′,

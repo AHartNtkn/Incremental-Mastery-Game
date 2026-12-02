@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import type { ContentPackage } from "../content/schema";
+import type { ContentPackage, Node } from "../content/schema";
 import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
-import { collect, ripeningPerDay } from "../core/economy";
+import { collect, ripeningPerDay, setSkillEconomy, skillEconomy } from "../core/economy";
 import {
-  DAY_MS, advance, buildReward, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, finishLesson, finishReview, lessonChoices, meanLessonMin, newGame, nowMs,
+  DAY_MS, advance, buildReward, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
   pendingReviews, studyMore, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, type Bubble, type PlotView } from "./Town";
@@ -30,7 +30,7 @@ function load(pkg: ContentPackage): GameState {
   } catch {
     /* a fresh town */
   }
-  return newGame(pkg.dag.subject, meanLessonMin(normalize(pkg)));
+  return newGame(pkg.dag.subject, normalize(pkg));
 }
 
 // One icon per kind of thing that can happen, used on the bubble and on the bar that leads to it.
@@ -50,6 +50,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   useMemo(() => {
     setUpgrades(Object.fromEntries(Object.entries(town.plots).map(([id, p]) => [id, p.levels])));
     setCoinSchedule(pkg.schedule ?? coinSchedule({}));
+    setSkillEconomy(skillEconomy(nodes));
     // Each monument's puzzle, with what its bonus reads: its metrics' bounds, the curated gap g_best and ε (puzzles.ts).
     setPuzzles(Object.fromEntries(town.monuments.map((m) => {
       const p = puzzles[m.puzzle], bounds = p.metrics.map((x) => ({ worst: x.worst, ideal: x.ideal }));
@@ -83,13 +84,13 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     const h = setTimeout(() => setGain(null), 1800);
     return () => clearTimeout(h);
   }, [gain]);
-  // Task rewards inspire the town: they come in over the day. Finishing a construction inspires the next one at once.
-  const flash = (earned: number, freed = 0) => {
-    const parts = [earned >= 0.5 ? `${ICON.incoming} +${inspiration(earned)} over the day` : "", freed >= 0.5 ? `+${inspiration(freed)} now` : ""].filter(Boolean);
+  // Task rewards inspire the town: they come in over the day.
+  const flash = (earned: number) => {
+    const parts = [earned >= 0.5 ? `${ICON.incoming} +${inspiration(earned)} over the day` : ""].filter(Boolean);
     if (parts.length) setGain({ text: parts.join("  "), k: Date.now() });
   };
 
-  const price = g.day?.price ?? 0;
+  const price = priceNow(g);
   const reviews = pendingReviews(g);
   const choices = lessonChoices(g, nodes, model);
   const built = nodes.filter((n) => g.sites[n.id] === "built");
@@ -268,9 +269,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           missedText={missedText}
           onScored={(out) => {
             if (open.kind === "build" && !Array.isArray(out)) {
-              const res = finishLesson(g, card, out, open.first, nodes);
+              const res = finishLesson(g, card, out, nodes);
               setG(res.g);
-              flash(res.earned, res.freed);
+              flash(res.earned);
             } else {
               const res = finishReview(g, card, out, nodes);
               // the day's research is done and the player is still here: the planner plans the extra time
@@ -284,13 +285,13 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       )}
       {/* Prototype only: move the clock on a day, to see what the town does over time. */}
       <button className="ffwd" aria-label="Skip ahead a day" title="Skip ahead a day" onClick={() => setG((x) => advance({ ...x, offsetMs: x.offsetMs + DAY_MS }, nodes, model))}>⏩</button>
-      {dev && <DevTools g={g} setG={setG} pkg={pkg} lessonMin={meanLessonMin(nodes)} />}
+      {dev && <DevTools g={g} setG={setG} pkg={pkg} nodes={nodes} />}
     </main>
   );
 }
 
 /** Developer tools: only with ?dev in the address. Clock, saves, a new town. */
-function DevTools({ g, setG, pkg, lessonMin }: { g: GameState; setG: (f: (x: GameState) => GameState) => void; pkg: ContentPackage; lessonMin: number }) {
+function DevTools({ g, setG, pkg, nodes }: { g: GameState; setG: (f: (x: GameState) => GameState) => void; pkg: ContentPackage; nodes: Node[] }) {
   const [openPanel, setOpenPanel] = useState(false);
   const [armed, setArmed] = useState(false);
   const jump = (ms: number) => setG((x) => ({ ...x, offsetMs: x.offsetMs + ms }));
@@ -311,7 +312,7 @@ function DevTools({ g, setG, pkg, lessonMin }: { g: GameState; setG: (f: (x: Gam
           a.click();
         }}>Export</button>
         <label className="filebtn">Import<input type="file" accept="application/json" onChange={(e) => e.target.files?.[0]?.text().then((t) => setG(() => JSON.parse(t)))} /></label>
-        <button onClick={() => { if (armed) { setG(() => newGame(pkg.dag.subject, lessonMin)); setArmed(false); } else setArmed(true); }}>{armed ? "Erase and restart" : "New town"}</button>
+        <button onClick={() => { if (armed) { setG(() => newGame(pkg.dag.subject, nodes)); setArmed(false); } else setArmed(true); }}>{armed ? "Erase and restart" : "New town"}</button>
         <button className="ghost" onClick={() => setOpenPanel(false)}>×</button>
       </div>
     </div>

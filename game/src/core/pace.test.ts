@@ -60,13 +60,13 @@ describe("grading each skill by its own time against its par (decision 2026-12-0
   });
   it("starts a passed lesson's new unit at its grade, and grades a review's successes per unit", () => {
     const node = { id: "n", unit: "b", components: ["a", "b"], lessonMin: 4, reviewMin: 1 } as unknown as Node;
-    let g = newGame("x");
+    let g = newGame("x", [node, { ...node, id: "m" }]);
     const d = latticeDay(nowMs(g));
     g = { ...g, mem: { a: { s: 10, last: d - 10 } } };
     const slowB = pacesOf(true, [commit("a", 0, 2_000), commit("b", 2_000, 60_000)], par);
     const fastB = pacesOf(true, [commit("a", 0, 2_000), commit("b", 2_000, 6_000)], par);
-    const slow = finishLesson(g, node, { pass: true, units: { a: true, b: true }, pace: slowB }, true, [node]).g;
-    const fast = finishLesson(g, node, { pass: true, units: { a: true, b: true }, pace: fastB }, true, [node]).g;
+    const slow = finishLesson(g, node, { pass: true, units: { a: true, b: true }, pace: slowB }, [node]).g;
+    const fast = finishLesson(g, node, { pass: true, units: { a: true, b: true }, pace: fastB }, [node]).g;
     expect(slow.mem.b.s).toBe(firstStability.hard);
     expect(fast.mem.b.s).toBe(firstStability.easy);
     expect(slow.mem.a.s).toBe(fast.mem.a.s); // a was as quick in both

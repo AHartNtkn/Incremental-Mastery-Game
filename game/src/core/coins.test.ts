@@ -108,9 +108,9 @@ describe("levels (Rule S)", () => {
   });
 
   it("a lesson changes no coin price", () => {
-    let g: GameState = newGame("one");
+    let g: GameState = newGame("one", [...one, ...one]);
     const before = Array.from({ length: MAX_LEVEL }, (_, k) => price({ node: n.id, level: k + 1 }, g.coins));
-    g = finishLesson(g, n, { pass: true, units: { [n.unit]: true } }, true, one).g;
+    g = finishLesson(g, n, { pass: true, units: { [n.unit]: true } }, one).g;
     expect(Array.from({ length: MAX_LEVEL }, (_, k) => price({ node: n.id, level: k + 1 }, g.coins))).toEqual(before);
   });
 
@@ -135,8 +135,8 @@ describe("knowledge (collected node-days, note 76 §3)", () => {
   });
 
   it("never falls, and a failed review still collects what accrued", () => {
-    let g: GameState = newGame("one");
-    g = finishLesson(g, n, { pass: true, units: { [n.unit]: true } }, true, one).g;
+    let g: GameState = newGame("one", [...one, ...one]);
+    g = finishLesson(g, n, { pass: true, units: { [n.unit]: true } }, one).g;
     const after = (days: number, ok: boolean) => {
       g = { ...g, offsetMs: g.offsetMs + days * DAY_MS };
       g = finishReview(g, n, { pass: ok, units: { [n.unit]: ok } }, one).g;

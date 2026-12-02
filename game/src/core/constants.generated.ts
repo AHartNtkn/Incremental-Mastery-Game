@@ -66,6 +66,15 @@ export const LP_GROUPS = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512];
 /** sourced: The simulator's eps in round_rates: a rate within it of 0 or 1 is at that bound. Source: sim/mastery_sim.py. */
 export const LP_TOLERANCE = 0.000000001;
 
+/** sourced: Anthony 2026-12-02 00:56: the first lesson earns 1. Source: 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest. */
+export const FIRST_LESSON_EARNS = 1;
+
+/** sourced: Anthony 2026-12-02 00:49, 00:56: about a billion inspiration harvested the day after everything is mastered. Source: 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest. */
+export const END_HARVEST = 1000000000;
+
+/** sourced: Anthony 2026-12-02 00:49: the first lesson free and 'the first 5 or so' each unlocking the next: the starting fund buys the first six skills back to back. Source: 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest. */
+export const RAMP_SKILLS = 6;
+
 /** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it. It scores the plan wherever some lesson does not fit the day (on grade 4, 169 of the reference path's 172 days); the ask is docs/theory/120-planner-discount-horizon-rollouts.md. Source: docs/decisions.md. */
 export const DELTA = 1 / 180;
 
@@ -107,9 +116,6 @@ export const LEAF_GRID_PER_DOUBLING = 8;
 
 /** provisional: PROVISIONAL (game/README.md choice 5). Truncation of note 75 §5's maintenance series at 32 basket cycles (T = 32 P days), a computational limit with no certified bound (note 75 §5). Source: docs/theory/75-planner-objective-below-hold.md. */
 export const LEAF_CYCLES = 32;
-
-/** provisional: PROVISIONAL (game/README.md choice 2). Display scale of the inspiration rate (the learning currency, decision 'The learning currency is inspiration, not timber'; coins name the side currency of note 76). Source: game/README.md. */
-export const INSPIRATION_RATE_SCALE = 10;
 
 /** provisional: PROVISIONAL (game/README.md choice 10). Stopgap lesson minutes when the DAG gives none: 8 + 0.5|K| (the simulator's). Source: game/README.md. */
 export const STUB_LESSON_MIN = 8;
@@ -169,17 +175,11 @@ export const PREFIX_V_FLOOR = 9.774253254717213;
 export const PREFIX_V_LESSON = 1.7629188051228863;
 
 export const TUNING = {
-  /** provisional: PROVISIONAL (game/README.md choice 3). Share of a building's price freed when its first lesson is attempted, a reward ('on the order of 5-10% of the price, to be tuned in a prototype'). Its old derivation, 2 - storeBuildings, went with the storehouse capacity. Source: docs/decisions.md. */
-  freedShare: 0.08,
-  /** provisional: PROVISIONAL (game/README.md choice 3). Price = one mean standard lesson's minutes times the rate at day start. Source: game/README.md. */
-  priceLessons: 1,
   /** provisional: PROVISIONAL (game/README.md choice 4). Ripening window, about a day (design.md A3: Anthony accepted one town-wide window of about a day, 11-24 17:39). Source: docs/design.md. */
   ripenDays: 1,
   /** provisional: PROVISIONAL (game/README.md choice 5). The study time the planner assumes for a new player, minutes per day (design.md A10: no daily goal; the planner assumes recent study time, at least 15 minutes). Source: docs/design.md. */
   standardDayMin: 15,
-  /** provisional: PROVISIONAL (game/README.md choice 3). The inspiration a new town starts with, in buildings' worth at the posted price: enough for the first lessons before any study has ripened. It was the storehouse capacity, which is withdrawn (decision 2026-12-01 'The storehouse has no capacity'); the value is kept as a stopgap. Source: game/README.md. */
-  startBuildings: 1.92,
 } as const;
 
 /** Every constant marked provisional above. */
-export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "DELTA", "FIRST_DATES", "INSPIRATION_RATE_SCALE", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "MAX_LEAVES", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.freedShare", "TUNING.priceLessons", "TUNING.ripenDays", "TUNING.standardDayMin", "TUNING.startBuildings"] as const;
+export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "DELTA", "FIRST_DATES", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "MAX_LEAVES", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.ripenDays", "TUNING.standardDayMin"] as const;

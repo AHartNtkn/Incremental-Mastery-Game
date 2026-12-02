@@ -3,12 +3,12 @@
 
 import { S0, S_MAX, firstStability, observe, unitRecall, type Memory } from "./memory";
 import { gradeOf, type Paces } from "./pace";
-import { collect, priceAt, rateOf, ripen, TUNING, type Purse } from "./economy";
+import { bought, collect, economy, rateOf, ripen, setSkillEconomy, skillEconomy, skillPrice, TUNING, type Purse } from "./economy";
 import { Model, SimState, frontier, nextReviewDays, offerNodes, planDay, scoreFirstDays, type Action } from "./planner";
 import { chooseReviewTree, minutePrice, type ReviewTree } from "./review";
 import { courseSchedule } from "./course-schedule";
 import { accrue, buyItem, buyMonument, collectKnowledge, recordSolution, income, newCoins, startKnowledge, type CoinItem, type Coins } from "./coins";
-import { PLANNER_HORIZON_DAYS, RECENT_DAYS, STUB_LESSON_MIN } from "./constants.generated";
+import { PLANNER_HORIZON_DAYS, RECENT_DAYS } from "./constants.generated";
 import type { Node } from "../content/schema";
 
 export const DAY_MS = 86_400_000;
@@ -18,7 +18,6 @@ export type SiteState = "built" | "laid";
 export type DayPlan = {
   key: string;
   start: number;
-  price: number;
   budget: number;
   reviews: string[];
   lessonSlots: number;
@@ -34,7 +33,7 @@ export type DayPlan = {
   rounds: number;
 };
 
-export type Event = { t: number; kind: "lesson" | "review" | "freed" | "day"; node?: string; ok?: boolean; minutes?: number; earned?: number; note?: string;
+export type Event = { t: number; kind: "lesson" | "review" | "day"; node?: string; ok?: boolean; minutes?: number; earned?: number; note?: string;
   /** A failed lesson's call-tree evidence: the earlier units it observed failing (note 42 Q3's remediation reads it). */
   failed?: string[] };
 
@@ -99,7 +98,8 @@ export function dayKey(ms: number): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-export function newGame(content: string, lessonMin = STUB_LESSON_MIN): GameState {
+/** A new town on the course `nodes`, whose skill economy it puts in force and whose starting fund it holds. */
+export function newGame(content: string, nodes: Node[]): GameState {
   const g: GameState = {
     content, offsetMs: 0, mem: {}, sites: {}, purse: { store: 0, ripe: 0, fields: [] }, tick: 0,
     doneReviews: [], lessonsDone: 0, minutes: {}, events: [], coins: newCoins(0), founded: 0,
@@ -107,7 +107,8 @@ export function newGame(content: string, lessonMin = STUB_LESSON_MIN): GameState
   g.tick = nowDays(g);
   g.coins = newCoins(nowLattice(g));
   g.founded = latticeDay(nowMs(g));
-  g.purse.store = TUNING.startBuildings * priceAt(rateOf(g.mem), lessonMin);
+  setSkillEconomy(skillEconomy(nodes));
+  g.purse.store = economy().fund;
   return g;
 }
 
@@ -175,7 +176,6 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
   // alone, so researchDays can replay it exactly before the day comes.
   const t = latticeDay(nowMs(g));
   const budget = assumedBudget(g, key);
-  const price = priceAt(rateOf(g.mem), meanLessonMin(nodes));
   const st = townState(model, g, t);
   const plan = planDay(model, st, budget, daySeed(st.t));
   const remediate = remediation(g, nodes, model, st, budget, plan.actions, daySeed(st.t));
@@ -187,7 +187,7 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
   const extra = [...new Set(Object.values(remediate).flat())].map((id) => idx.get(id)!).filter((i) => !planned.includes(i));
   const sized = sizeReviews(model, st, nodes, [...planned, ...extra], lessonMinutes, budget);
   const day: DayPlan = {
-    key, start: t, price, budget, candidate: plan.candidate, rounds: 1,
+    key, start: t, budget, candidate: plan.candidate, rounds: 1,
     reviews: sized.kept, reviewTrees: sized.trees,
     lessonSlots: lessons.length,
     lessons: lessons.map((a) => nodes[a.node].id),
@@ -286,13 +286,16 @@ export function lessonChoices(g: GameState, nodes: Node[], model: Model): string
   return order.map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built" && !failed.has(id));
 }
 
-export const canAfford = (g: GameState, n: Node) => g.sites[n.id] === "laid" || g.purse.store + 1e-6 >= (g.day?.price ?? Infinity);
+/** The next skill's price now: P₁·q^n after n bought. */
+export const priceNow = (g: GameState) => skillPrice(bought(g.sites));
+
+export const canAfford = (g: GameState, n: Node) => g.sites[n.id] === "laid" || g.purse.store + 1e-6 >= priceNow(g);
 
 /** Outcome of one task, per unit (blame through the call tree). Missing = unobserved. */
 export type Outcome = { pass: boolean; units: Record<string, boolean>; pace?: Paces };
 
 function credit(g: GameState, minutes: number): { g: GameState; earned: number } {
-  const earned = minutes * rateOf(g.mem);
+  const earned = minutes * rateOf(bought(g.sites), g.mem);
   const t = nowDays(g);
   const key = dayKey(nowMs(g));
   return { g: { ...g, purse: { ...g.purse, fields: [...g.purse.fields, { total: earned, left: earned, start: t }] }, minutes: { ...g.minutes, [key]: (g.minutes[key] ?? 0) + minutes } }, earned };
@@ -301,7 +304,7 @@ function credit(g: GameState, minutes: number): { g: GameState; earned: number }
 /** Pay for a construction and start its first lesson. Retakes of a laid-out site are free. */
 export function buy(g: GameState, n: Node): GameState {
   if (g.sites[n.id] === "laid") return g;
-  const price = g.day!.price;
+  const price = priceNow(g);
   if (g.purse.store + 1e-6 < price) throw new Error("cannot afford");
   return { ...g, purse: { ...g.purse, store: g.purse.store - price } };
 }
@@ -338,7 +341,7 @@ function coinPractice(g: GameState, nodes: Node[], day: { at: number; stamp: num
   return box;
 }
 
-export function finishLesson(g: GameState, n: Node, out: Outcome, firstAttempt: boolean, nodes: Node[]): { g: GameState; freed: number; earned: number } {
+export function finishLesson(g: GameState, n: Node, out: Outcome, nodes: Node[]): { g: GameState; earned: number } {
   const t = nowDays(g), day = practiceDay(g);
   const mem = { ...g.mem };
   const cp = coinPractice(g, nodes, day);
@@ -347,9 +350,6 @@ export function finishLesson(g: GameState, n: Node, out: Outcome, firstAttempt: 
   if (out.pass) mem[n.unit] = { s: firstStability[gradeOf(out.pace?.[n.unit])], last: day.stamp };
   const coins = out.pass ? startKnowledge(cp.coins, n.id, day.stamp) : cp.coins;
   let next: GameState = { ...g, mem, coins, sites: { ...g.sites, [n.id]: out.pass ? "built" : "laid" }, lessonsDone: g.lessonsDone + 1 };
-  // Resources freed on the attempt, pass or fail (decisions.md 2026-11-24).
-  const freed = firstAttempt ? TUNING.freedShare * (g.day?.price ?? 0) : 0;
-  next = { ...next, purse: { ...next.purse, store: next.purse.store + freed } };
   let earned = 0;
   if (out.pass) {
     const c = credit(next, n.lessonMin);
@@ -362,8 +362,7 @@ export function finishLesson(g: GameState, n: Node, out: Outcome, firstAttempt: 
   }
   const failedUnits = out.pass ? [] : Object.entries(out.units).filter(([u, ok]) => !ok && u !== n.unit).map(([u]) => u);
   next.events = [...next.events, { t, kind: "lesson", node: n.id, ok: out.pass, minutes: n.lessonMin, earned, ...(failedUnits.length ? { failed: failedUnits } : {}) }];
-  if (freed) next.events.push({ t, kind: "freed", node: n.id, earned: freed });
-  return { g: next, freed, earned };
+  return { g: next, earned };
 }
 
 /** Finish a review of one or more items (theory/42 Q3). Items are applied in order at their
@@ -395,13 +394,14 @@ export const recallOf = (g: GameState, u: string) => unitRecall(g.mem, u, nowLat
  *  coinsPerDay: how much more coin production a day the town then has (note 76 §4 item 9). */
 export type Reward = { inspiration: number; perDay: number; coinsPerDay: number };
 
-function rewardAfter(g: GameState, mem: Memory, minutes: number, nodes: Node[]): Reward {
-  const before = rateOf(g.mem), after = rateOf(mem), t = nowLattice(g);
+function rewardAfter(g: GameState, mem: Memory, minutes: number, nodes: Node[], sites = g.sites): Reward {
+  const t = nowLattice(g);
+  const before = rateOf(bought(g.sites), g.mem), after = rateOf(bought(sites), mem);
   return { inspiration: minutes * after, perDay: (after - before) * TUNING.standardDayMin, coinsPerDay: income(g.coins, mem, nodes, t) - income(g.coins, g.mem, nodes, t) };
 }
 
 export function buildReward(g: GameState, n: Node, nodes: Node[]): Reward {
-  return rewardAfter(g, { ...g.mem, [n.unit]: { s: S0, last: practiceDay(g).stamp } }, n.lessonMin, nodes);
+  return rewardAfter(g, { ...g.mem, [n.unit]: { s: S0, last: practiceDay(g).stamp } }, n.lessonMin, nodes, { ...g.sites, [n.id]: "built" });
 }
 
 export function reviewReward(g: GameState, n: Node, nodes: Node[]): Reward {
@@ -441,8 +441,7 @@ export function completeToday(g: GameState, nodes: Node[]): GameState {
   for (const id of h.day?.lessons ?? []) {
     const n = byId.get(id);
     if (!n || lessonsLeft(h) <= 0 || h.sites[id] === "built" || !canAfford(h, n)) continue;
-    const first = h.sites[id] !== "laid";
-    h = finishLesson(buy(h, n), n, success(n), first, nodes).g;
+    h = finishLesson(buy(h, n), n, success(n), nodes).g;
   }
   return h;
 }

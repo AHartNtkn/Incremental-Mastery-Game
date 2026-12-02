@@ -1,32 +1,69 @@
-// The outer-loop economy (decisions.md 2026-11-24 entries):
-// - Study funds inspiration: each credited task (passed lesson, any review)
-//   adds standard minutes × the town's rate to the fields.
-// - The rate is INSPIRATION_RATE_SCALE × (1 + Σ over learned units of log(1 + I), I the full interval
-//   (days) assigned at the unit's last practice). Under the model's 90% target
-//   I equals the unit's stability. The 1 is the town hall, so a new town
-//   earns something (prototype choice, see game/README.md).
-// - Credited inspiration comes in over one town-wide window (~1 day).
-// - Waiting never brings in more inspiration than the study that funded it (the capped
-//   harvest). The town's store has no capacity: a cap on it would stop a player who studies
-//   more than it holds, and the student may take as many lessons as they want (decision
-//   2026-12-01 "The storehouse has no capacity").
-// - Each building's price is posted at the start of the day.
-// - Attempting a building's first lesson frees a small share of its price.
-// The tunable numbers are below; each names its source in game/constants.inputs.json.
+// The outer-loop economy (decisions.md 2026-11-24 entries; decision 2026-12-02 "Skill prices grow by one
+// multiplier, scaled from the first lesson to the end harvest"; design.md Part D item 2):
+// - Study funds inspiration: each credited task (passed lesson, any review) adds its standard minutes × the
+//   rate to the fields, and they come in over one town-wide window (~1 day).
+// - After n skills bought, the next costs P₁·q^n and a credited minute earns s·q^n·h, h the mean over the
+//   learned units of ln(1 + S) (what the player knows sets how fast it earns; failed reviews lower it).
+// - q, s, P₁ and the starting fund are computed from the course by skillEconomy. No share of a price is
+//   freed on a first attempt.
+// - Waiting never brings in more inspiration than the study that funded it, and the store has no capacity.
 
 import type { Memory } from "./memory";
-import { INSPIRATION_RATE_SCALE, TUNING } from "./constants.generated";
+import { END_HARVEST, FIRST_LESSON_EARNS, RAMP_SKILLS, S0, S_MAX, TUNING } from "./constants.generated";
 
-// TUNING (ripening window, price, freed share, starting store, the assumed study minutes) and
-// INSPIRATION_RATE_SCALE (display scale) are provisional and written by the game-constants stage.
-export { INSPIRATION_RATE_SCALE, TUNING };
-export const rateOf = (mem: Memory) => INSPIRATION_RATE_SCALE * (1 + Object.values(mem).reduce((a, m) => a + Math.log1p(m.s), 0));
+export { TUNING };
+
+/** The skill economy of one course: the multiplier q, the rate scale s, the first price P₁ and the starting fund. */
+export type SkillEconomy = { q: number; s: number; P1: number; fund: number };
+
+/** The decision's rules on the course: N skills, the shortest lesson L₋, the review minutes r_i.
+ *  m and M are the reward ln(1 + S) at the first and the top stability. */
+export function skillEconomy(nodes: { lessonMin: number; reviewMin: number }[]): SkillEconomy {
+  const N = nodes.length;
+  if (N < 1 + 1) throw new Error("a skill economy needs at least two skills");
+  const m = Math.log1p(S0), M = Math.log1p(S_MAX);
+  const L = Math.min(...nodes.map((n) => n.lessonMin));
+  // The day after everything is mastered: every unit at S_max, each reviewed once per S_max days.
+  const V = nodes.reduce((a, n) => a + n.reviewMin, 0) / S_MAX;
+  // s·q·m·L₋ = FIRST_LESSON_EARNS and s·q^N·M·V = END_HARVEST.
+  const q = Math.pow((END_HARVEST * m * L) / (FIRST_LESSON_EARNS * M * V), 1 / (N - 1));
+  const s = FIRST_LESSON_EARNS / (q * m * L);
+  // Option B: one lesson per ripening window always funded, a = s·m·L₋/P₁ = q (121 answer eq. 8, J = 1, f = 0).
+  const P1 = (s * m * L) / q;
+  // The fund buys the first RAMP_SKILLS skills back to back, and never less than eq. 9's least fund (q + 1)·P₁.
+  const ramp = (Math.pow(q, RAMP_SKILLS) - 1) / (q - 1);
+  return { q, s, P1, fund: P1 * Math.max(ramp, q + 1) };
+}
+
+let current: SkillEconomy | undefined;
+
+/** Put a course's economy in force (when its content loads or a town starts). */
+export const setSkillEconomy = (e: SkillEconomy) => { current = e; };
+
+export function economy(): SkillEconomy {
+  if (!current) throw new Error("no skill economy: the content has not been loaded");
+  return current;
+}
+
+/** The skills bought: every site laid out or built. */
+export const bought = (sites: Record<string, unknown>) => Object.keys(sites).length;
+
+/** The next skill's price after n bought. */
+export const skillPrice = (n: number) => economy().P1 * Math.pow(economy().q, n);
+
+/** h: the mean over learned units of ln(1 + S); ln(1 + S₀) before any is learned. */
+export function reward(mem: Memory): number {
+  const s = Object.values(mem);
+  return s.length ? s.reduce((a, u) => a + Math.log1p(u.s), 0) / s.length : Math.log1p(S0);
+}
+
+/** Inspiration per credited minute after n skills bought, on memory `mem`. */
+export const rateOf = (n: number, mem: Memory) => economy().s * Math.pow(economy().q, n) * reward(mem);
 
 export type Batch = { total: number; left: number; start: number };
 /** store: inspiration to spend. ripe: inspiration come in, waiting to be collected. fields: inspiration still coming in. */
 export type Purse = { store: number; ripe: number; fields: Batch[] };
 
-export const priceAt = (rate: number, lessonMin: number) => TUNING.priceLessons * lessonMin * rate;
 
 /** Ripen the fields from t0 to t1 (days) into the ripe pile: each field comes in at total / ripenDays until
  *  it is used up. Exact. */

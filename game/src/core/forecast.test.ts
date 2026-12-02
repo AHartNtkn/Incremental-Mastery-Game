@@ -13,7 +13,7 @@ const nodes = normalize(STUB), model = new Model(nodes), byId = new Map(nodes.ma
 const ok = (id: string) => ({ pass: true, units: Object.fromEntries(byId.get(id)!.components.map((u) => [u, true])) });
 
 for (const hour of [0, 14, 23]) it(`names the day the game then plans, working at ${hour}:00`, () => {
-  let g: GameState = newGame("stub", meanLessonMin(nodes));
+  let g: GameState = newGame("stub", nodes);
   const at = (x: GameState, day: number) => ({ ...x, offsetMs: x.offsetMs + dayStartMs(nowMs(x)) + day * DAY_MS + hour * DAY_MS / 24 - nowMs(x) });
   g = advance(at(g, 1), nodes, model);
   const open: { id: string; due: number }[] = [];
@@ -32,7 +32,7 @@ for (const hour of [0, 14, 23]) it(`names the day the game then plans, working a
     for (const id of pendingReviews(g)) g = finishReview(g, byId.get(id)!, ok(id), nodes).g;
     for (const id of g.day!.lessons) {
       if (lessonsLeft(g) <= 0 || g.sites[id] === "built" || !canAfford(g, byId.get(id)!)) continue;
-      g = finishLesson(buy(g, byId.get(id)!), byId.get(id)!, ok(id), g.sites[id] !== "laid", nodes).g;
+      g = finishLesson(buy(g, byId.get(id)!), byId.get(id)!, ok(id), nodes).g;
     }
     for (const [id, d] of researchDays(g, nodes, model)) if (d <= PLANNER_HORIZON_DAYS && g.sites[id] === "built") open.push({ id, due: day + d });
     g = advance(at(g, 1), nodes, model);

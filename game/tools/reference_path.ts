@@ -18,7 +18,7 @@
 // at the latest return any start builds its j-th building, and the pointwise least m̄ and L.
 //
 // Nothing here is a chosen number. Every rule it applies is the game's function that implements it:
-// normalize, Model, newGame, advance, completeToday, meanLessonMin, courseSchedule, rotationPeriod,
+// normalize, Model, newGame, advance, completeToday, courseSchedule, rotationPeriod,
 // DAY_MS, amplifierDays. The clock is the run's: the time zone is UTC and each return is at a
 // lattice day's start, so the lattice day is the calendar day (residual, note 90 §5).
 
@@ -31,7 +31,7 @@ import { join } from "node:path";
 import { subjects } from "./subjects";
 import { Model } from "../src/core/planner";
 import { courseSchedule, rotationPeriod } from "../src/core/course-schedule";
-import { DAY_MS, advance, buy, canAfford, completeToday, finishLesson, lessonChoices, meanLessonMin, newGame, success, type GameState } from "../src/core/game";
+import { DAY_MS, advance, buy, canAfford, completeToday, finishLesson, lessonChoices, newGame, success, type GameState } from "../src/core/game";
 import { amplifierDays } from "../src/core/coins";
 import { normalize, type DagFile, type Monument, type Node } from "../src/content/schema";
 import type { ReferencePath } from "../src/core/coin-schedule";
@@ -64,7 +64,7 @@ export function runFrom(nodes: Node[], m: Model, subject: string, start: number,
   let clock = start * DAY_MS;
   Date.now = () => clock;
   try {
-    let g: GameState = newGame(subject, meanLessonMin(nodes));
+    let g: GameState = newGame(subject, nodes);
     const run: StartRun = { start, order: [], at: [], budgets: [], regimes: [], held: [], more: [], periods: [], mbar: [], L: [] };
     let end = Infinity;
     for (let j = 0; j < Math.max(end, until); j++) {
@@ -90,7 +90,7 @@ export function runFrom(nodes: Node[], m: Model, subject: string, start: number,
           throw new Refusal(`start ${start}, return ${j}: ${stuck.length} nodes are unbuilt but none is a ready lesson (game.ts lessonChoices is empty), e.g. ${stuck.slice(0, 5).join(", ")}`);
         }
         const n = nodes.find((x) => x.id === id)!;
-        if (canAfford(g, n)) { g = finishLesson(buy(g, n), n, success(n), g.sites[id] !== "laid", nodes).g; run.more.push(j); }
+        if (canAfford(g, n)) { g = finishLesson(buy(g, n), n, success(n), nodes).g; run.more.push(j); }
       }
       const now = nodes.filter((n) => g.sites[n.id] === "built" && !before.has(n.id));
       if (open && !now.length) run.held.push(j);
