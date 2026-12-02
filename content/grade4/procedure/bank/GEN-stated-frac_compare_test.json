@@ -5,9 +5,9 @@
  "params": {},
  "givens": {
   "a_n": 1,
-  "a_d": 10,
+  "a_d": 8,
   "c_n": 1,
-  "c_d": 7,
+  "c_d": 2,
   "op": ">",
   "plan": [
    "compare the sizes of the parts"
@@ -32,6 +32,7 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
+      "compare each with one half",
       "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
@@ -66,7 +67,7 @@
       "given:c_d"
      ],
      "result": "<",
-     "reason": "the same number of parts: tenths are smaller than sevenths, so 1/10 is less than 1/7",
+     "reason": "the same number of parts: eighths are smaller than halves, so 1/8 is less than 1/2",
      "after": [
       "step:s2"
      ]

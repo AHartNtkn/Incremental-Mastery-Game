@@ -851,8 +851,9 @@ authority)
 5. **A puzzle's ε** ([note 119](theory/119-puzzle-bonus-epsilon.md)).
 6. **What the pools hold.** Pools are stored and gated, and repeats are
    priced by each problem's recall (A5; [note 129](theory/129-problems-a-skill-poses.md) §3,
-   built). Open: a family's parameter ranges are written by hand
-   ([note 132](theory/132-family-ranges.md)).
+   built). A family's support is the specification's stated range
+   widened to its samples; the weights within it are open
+   ([note 132](theory/132-family-ranges.md) §4).
    Twelve numeric single steps have only 1 to 6 inputs in the sampled
    problems' draws ([note 128](theory/128-single-step-pools.md) §4);
    grade 4's domain was sampled from the 2024 to 2026 forms only, while

@@ -182,6 +182,17 @@ def A(situation, q, **kw):
     return {"situation": situation, "q": list(q), **kw}
 
 
+# The denominators the specification allows: "Grade 4 expectations in this domain are limited to fractions
+# with denominators 2, 3, 4, 5, 6, 8, 10, 12, and 100" (4.NF and NY-4.NF, every standard; NYSED grade 4
+# crosswalk). A family tagged 4.NF draws its denominators from these (note 132 §3).
+DENOMINATORS = (2, 3, 4, 5, 6, 8, 10, 12, 100)
+
+
+def den(r, lo, hi):
+    """A denominator the specification allows, between lo and hi."""
+    return r.choice([d for d in DENOMINATORS if lo <= d <= hi])
+
+
 def ndig(r, k):
     return r.randint(10 ** (k - 1), 10 ** k - 1)
 
@@ -290,7 +301,7 @@ class MulTest:
         return ans(t, [t.step("test.equal", [p, t.g("c")], f"the product is {p.value:,}; the statement says {t.givens['c']:,}")])
 
 
-@family("div_1digit", ["a", "b"], "the quotient and remainder of a ÷ b", {"a_digits": {"range": [3, 5]}, "b": {"range": [2, 9]}}, "quotient_remainder")
+@family("div_1digit", ["a", "b"], "the quotient and remainder of a ÷ b", {"a_digits": {"range": [3, 4]}, "b": {"range": [2, 9]}}, "quotient_remainder")
 class Div1Digit:
     def draw(r, a_digits=4, b=None, q=None, rem=None):
         if q is not None:
@@ -304,7 +315,7 @@ class Div1Digit:
         return ans(t, [q, rem], f"{t.givens['a']:,} ÷ {t.givens['b']} is {q.value:,} with {rem.value} left over")
 
 
-@family("div_exact", ["a", "b"], "the quotient a ÷ b (it divides exactly)", {"a_digits": {"range": [3, 5]}, "b": {"range": [2, 9]}}, "quotient")
+@family("div_exact", ["a", "b"], "the quotient a ÷ b (it divides exactly)", {"a_digits": {"range": [3, 4]}, "b": {"range": [2, 9]}}, "quotient")
 class DivExact:
     def draw(r, a_digits=4, b=None):
         b = b or r.randint(2, 9)
@@ -702,10 +713,10 @@ class EquivNumerator:
 
 
 @family("equiv_denominator", ["a_n", "a_d", "c_n"], "the denominator that makes c_n/? equal to a_n/a_d",
-        {"a_d": {"range": [3, 6]}, "c_n": {"range": [2, 15]}}, "equiv_denominator")
+        {"a_d": {"values": [3, 4, 5, 6]}, "c_n": {"range": [2, 15]}}, "equiv_denominator")
 class EquivDenominator:
     def draw(r):
-        ad = r.randint(3, 6)
+        ad = den(r, 3, 6)
         an = r.randint(1, ad - 1)
         return {"a_n": an, "a_d": ad, "c_n": an * r.randint(2, 3)}
 
@@ -738,10 +749,10 @@ class EquivNumeratorModel:
         return ans(t, [multiply(t, t.g("a_n"), k, "the numerator", "the parts in each part")])
 
 
-@family("equiv_test_model", ["a_n", "a_d", "model"], "whether the shaded model shows a_n/a_d", {"a_d": {"range": [2, 6]}}, "equiv_test_model")
+@family("equiv_test_model", ["a_n", "a_d", "model"], "whether the shaded model shows a_n/a_d", {"a_d": {"values": [2, 3, 4, 5, 6]}}, "equiv_test_model")
 class EquivTestModel:
     def draw(r):
-        ad = r.randint(2, 6)
+        ad = den(r, 2, 6)
         an = r.randint(1, ad - 1)
         k = r.randint(2, 12 // ad)      # a model is cut into at most 12 parts (cnt.parts); 2/3 on 12 parts is released
         return {"a_n": an, "a_d": ad, "model": [ad * k, an * k + r.choice([0, 0, 1])]}
@@ -753,13 +764,13 @@ class EquivTestModel:
         return ans(t, [t.step("test.is_equal", [rel], "the model shows the fraction only if the relation is =" + (": it is" if rel.value == "=" else f": it is {rel.value}, so it does not"))])
 
 
-@family("equiv_test", ["a_n", "a_d", "c_n", "c_d"], "whether c_n/c_d equals a_n/a_d", {"a_d": {"range": [2, 12]}, "c_d": {"range": [2, 12]}, "over1": {"values": [False, True]}}, "equiv_test")
+@family("equiv_test", ["a_n", "a_d", "c_n", "c_d"], "whether c_n/c_d equals a_n/a_d", {"a_d": {"values": [2, 3, 4, 5, 6, 8, 10, 12]}, "c_d": {"values": [2, 3, 4, 5, 6, 8, 10, 12]}, "over1": {"values": [False, True]}}, "equiv_test")
 class EquivTest:
     def draw(r, over1=False):
         """Two fractions with different denominators from 2 to 12, as declared (a released item compares 5/10
         with 3/6, neither denominator a multiple of the other; LOG item 83). Half the time the second is the
         first's equivalent where one exists. over1: both fractions greater than 1."""
-        ad, cd = r.randint(2, 12), r.randint(2, 12)
+        ad, cd = den(r, 2, 12), den(r, 2, 12)
         if ad == cd:
             return None
         an = r.randint(ad + 1, 2 * ad - 1) if over1 else r.randint(1, ad - 1)
@@ -780,7 +791,7 @@ class EquivTest:
 class FracCompare:
     def draw(r):
         # denominators 2 to 12, as frac_compare_test declares (a released item compares 5/12 with 4/8; LOG item 83)
-        ad, cd = r.randint(2, 12), r.randint(2, 12)
+        ad, cd = den(r, 2, 12), den(r, 2, 12)
         return {"a_n": r.randint(1, ad - 1), "a_d": ad, "c_n": r.randint(1, cd - 1), "c_d": cd} if ad != cd else None
 
     def solve(t):
@@ -794,7 +805,7 @@ def read_model(t, m, which):
 
 
 @family("frac_compare_model", ["models"], "the relation between the fractions shown by two models of the same size and shape",
-        {"parts": {"range": [2, 12]}}, "frac_relation_model")
+        {"parts": {"values": [2, 3, 4, 5, 6, 8, 10, 12]}}, "frac_relation_model")
 class FracCompareModel:
     def draw(r):
         g = FracCompare.draw(r)
@@ -807,7 +818,7 @@ class FracCompareModel:
 
 
 @family("fracs_from_models", ["models"], "the fractions shown by two models of the same size and shape",
-        {"parts": {"range": [2, 12]}}, "fracs_from_models")
+        {"parts": {"values": [2, 3, 4, 5, 6, 8, 10, 12]}}, "fracs_from_models")
 class FracsFromModels(FracCompareModel):
     def solve(t):
         m = items(t, "models")
@@ -816,7 +827,7 @@ class FracsFromModels(FracCompareModel):
 
 
 @family("frac_compare_test", ["a_n", "a_d", "op", "c_n", "c_d"], "whether a_n/a_d op c_n/c_d is true",
-        {"a_d": {"range": [2, 12]}, "c_d": {"range": [2, 12]}, "op": {"values": ["<", ">"]}}, "frac_relation_test")
+        {"a_d": {"values": [2, 3, 4, 5, 6, 8, 10, 12]}, "c_d": {"values": [2, 3, 4, 5, 6, 8, 10, 12]}, "op": {"values": ["<", ">"]}}, "frac_relation_test")
 class FracCompareTest:
     def draw(r, holds=None):
         """holds: the statement drawn true (the option the key marks, LOG items 2, 51)."""
@@ -833,11 +844,11 @@ class FracCompareTest:
 
 
 @family("frac_compare_half", ["a_n", "a_d", "c_n", "c_d"], "the relation between two fractions, found by comparing each with 1/2",
-        {"a_d": {"range": [3, 12]}, "c_d": {"range": [3, 12]}}, "frac_relation")
+        {"a_d": {"values": [3, 4, 5, 6, 8, 10, 12]}, "c_d": {"values": [3, 4, 5, 6, 8, 10, 12]}}, "frac_relation")
 class FracCompareHalf:
     def draw(r):
         # denominators 3 to 12, as declared (a released item compares 3/5 with 4/10; LOG item 83)
-        ad, cd = r.randint(3, 12), r.randint(3, 12)
+        ad, cd = den(r, 3, 12), den(r, 3, 12)
         an, cn = r.randint(1, ad - 1), r.randint(1, cd - 1)
         return {"a_n": an, "a_d": ad, "c_n": cn, "c_d": cd} if (2 * an - ad) * (2 * cn - cd) < 0 else None
 
@@ -871,10 +882,10 @@ class BetweenTest:
         return ans(t, [t.step("logic.and", [a, b], "between means both")])
 
 
-@family("frac_add_like", ["nums", "d"], "the sum of fractions with the same denominator d", {"terms": {"range": [2, 4]}, "d": {"range": [3, 12]}}, "like_sum")
+@family("frac_add_like", ["nums", "d"], "the sum of fractions with the same denominator d", {"terms": {"range": [2, 4]}, "d": {"values": [3, 4, 5, 6, 8, 10, 12]}}, "like_sum")
 class FracAddLike:
     def draw(r, terms=2):
-        d = r.randint(3, 12)
+        d = den(r, 3, 12)
         return {"nums": [r.randint(1, d) for _ in range(terms)], "d": d}
 
     def solve(t):
@@ -883,10 +894,10 @@ class FracAddLike:
 
 
 @family("frac_sub_like", ["models"], "the difference of two fractions with the same denominator, each shown by a shaded model (the larger first)",
-        {"d": {"range": [3, 12]}}, "model_difference")
+        {"d": {"values": [3, 4, 5, 6, 8, 10, 12]}}, "model_difference")
 class FracSubLike:
     def draw(r):
-        d = r.randint(3, 12)
+        d = den(r, 3, 12)
         a = r.randint(2, d)
         return {"models": [[d, a], [d, r.randint(1, a - 1)]]}
 
@@ -900,10 +911,10 @@ class FracSubLike:
 
 
 @family("frac_add_equation", ["nums", "d", "story"], "the equation, with its sum, for a story adding two fractions with the same denominator, the sum more than 1",
-        {"d": {"range": [3, 12]}}, "frac_add_equation")
+        {"d": {"values": [3, 4, 5, 6, 8, 10, 12]}}, "frac_add_equation")
 class FracAddStory:
     def draw(r):
-        d = r.randint(3, 12)
+        d = den(r, 3, 12)
         a, b = r.randint(1, d - 1), r.randint(1, d - 1)
         return {"nums": [a, b], "d": d} if a + b > d else None
 
@@ -921,11 +932,11 @@ class FracAddStory:
 
 
 @family("frac_from_whole_story", ["nums", "d", "story"], "what is left of one whole after taking away nums/d, told as a story",
-        {"d": {"range": [4, 12]}}, "from_whole")
+        {"d": {"values": [4, 5, 6, 8, 10, 12]}}, "from_whole")
 class FracFromWholeStory:
     def draw(r):
         # the parts taken leave some of the whole (a released item takes 3/8 and 4/8; LOG item 83)
-        d = r.randint(4, 12)
+        d = den(r, 4, 12)
         ns = [r.randint(1, d - 2) for _ in range(2)]
         return {"nums": ns, "d": d} if sum(ns) < d else None
 
@@ -943,11 +954,11 @@ class FracFromWholeStory:
         return ans(t, [of_parts(t, left, t.g("d"), f"{left.value} {'part' if left.value == 1 else 'parts'} of size 1/{d} {'is' if left.value == 1 else 'are'} left: {left.value}/{d}")])
 
 
-@family("frac_from_whole", ["nums", "d"], "what is left of one whole after taking away nums/d", {"terms": {"range": [1, 2]}, "d": {"range": [4, 12]}}, "from_whole")
+@family("frac_from_whole", ["nums", "d"], "what is left of one whole after taking away nums/d", {"terms": {"range": [1, 2]}, "d": {"values": [4, 5, 6, 8, 10, 12]}}, "from_whole")
 class FracFromWhole:
     def draw(r, terms=1):
         # the parts taken leave some of the whole (a released item takes 5/8 and 1/8; LOG item 83)
-        d = r.randint(4, 12)
+        d = den(r, 4, 12)
         ns = [r.randint(1, d - terms) for _ in range(terms)]
         return {"nums": ns, "d": d} if sum(ns) < d else None
 
@@ -958,10 +969,10 @@ class FracFromWhole:
         return ans(t, [of_parts(t, left, t.g("d"), f"{left.value} {'part' if left.value == 1 else 'parts'} of size 1/{t.givens['d']} {'is' if left.value == 1 else 'are'} left: {left.value}/{t.givens['d']}")])
 
 
-@family("frac_sum_test", ["nums", "d", "t_n"], "whether the sum of nums/d equals t_n/d", {"terms": {"range": [2, 6]}, "d": {"range": [3, 10]}}, "sum_test")
+@family("frac_sum_test", ["nums", "d", "t_n"], "whether the sum of nums/d equals t_n/d", {"terms": {"range": [2, 6]}, "d": {"values": [3, 4, 5, 6, 8, 10]}}, "sum_test")
 class FracSumTest:
     def draw(r, terms=3):
-        d = r.randint(3, 10)
+        d = den(r, 3, 10)
         nums = [r.randint(1, d) for _ in range(terms)]
         return {"nums": nums, "d": d, "t_n": sum(nums) + r.choice([0, 0, 1])}
 
@@ -975,10 +986,10 @@ class FracSumTest:
 
 
 @family("mixed_add_sub", ["w1", "n1", "w2", "n2", "w3", "n3", "d", "story"], "w1 n1/d + w2 n2/d − w3 n3/d as a mixed number, told as a story",
-        {"d": {"range": [3, 10]}, "w": {"range": [1, 9]}}, "mixed_add_sub")
+        {"d": {"values": [3, 4, 5, 6, 8, 10]}, "w": {"range": [1, 9]}}, "mixed_add_sub")
 class MixedAddSub:
     def draw(r):
-        d = r.randint(3, 10)
+        d = den(r, 3, 10)
         g = {"w1": r.randint(1, 9), "n1": r.randint(1, d - 1), "w2": r.randint(1, 9), "n2": r.randint(1, d - 1),
              "w3": r.randint(1, 9), "n3": r.randint(1, d - 1), "d": d}
         tot = (g["w1"] + g["w2"] - g["w3"]) * d + g["n1"] + g["n2"] - g["n3"]
@@ -1009,13 +1020,13 @@ class MixedAddSub:
         return mixed_answer(t, w, n, d)
 
 
-@family("mixed_sub", ["w1", "n1", "w2", "n2", "d"], "w1 n1/d − w2 n2/d as a mixed number", {"d": {"range": [3, 10]}, "w": {"range": [1, 9]}}, "mixed_difference")
+@family("mixed_sub", ["w1", "n1", "w2", "n2", "d"], "w1 n1/d − w2 n2/d as a mixed number", {"d": {"values": [3, 4, 5, 6, 8, 10]}, "w": {"range": [1, 9]}}, "mixed_difference")
 class MixedSub:
     # rule 12's restricted scope (LOG item 82): two whole numbers (both remainders 0) are left out, since there is
     # no fraction to work; under the earlier draw they were 3.7% of its mass
     restricted = {"lost": "both numbers whole (n1 = n2 = 0): no fraction to work", "lost_mass": 0.0373}
     def draw(r):
-        d = r.randint(3, 10)
+        d = den(r, 3, 10)
         a, b = r.randint(d + 1, 9 * d), r.randint(d + 1, 9 * d)
         a, b = max(a, b), min(a, b)
         if a % d == 0 and b % d == 0:      # two whole numbers: no fraction to work (LOG item 82)
@@ -1034,7 +1045,7 @@ class MixedSub:
         return mixed_answer(t, w, n, d)
 
 
-@family("mixed_missing", ["w1", "n1", "w2", "n2", "d", "story"], "the number to add to w1 n1/d to make w2 n2/d, told as a story", {"d": {"range": [3, 10]}}, "mixed_missing")
+@family("mixed_missing", ["w1", "n1", "w2", "n2", "d", "story"], "the number to add to w1 n1/d to make w2 n2/d, told as a story", {"d": {"values": [3, 4, 5, 6, 8, 10]}}, "mixed_missing")
 class MixedMissing:
     restricted = MixedSub.restricted      # its draw is MixedSub's (LOG item 82)
 
@@ -1065,7 +1076,7 @@ class MixedMissing:
 
 
 @family("mixed_missing_eq", ["w1", "n1", "w2", "n2", "d", "story"], "the unknown addend of w1 n1/d + ? = w2 n2/d, shown as an equation",
-        {"d": {"range": [3, 10]}}, "mixed_missing")
+        {"d": {"values": [3, 4, 5, 6, 8, 10]}}, "mixed_missing")
 class MixedMissingEq(MixedMissing):
     WHY = "the equation: {w1} {n1}/{d} and the unknown make {w2} {n2}/{d}, so the unknown is the missing part"
 
@@ -1074,10 +1085,10 @@ class MixedMissingEq(MixedMissing):
         return {**g, "story": [Pt(f"{w1} {n1}/{d} + □ = {w2} {n2}/{d}. What goes in the box?", A("equation_addend", [w2, n2, w1, n1]))]}
 
 
-@family("to_whole", ["n", "d", "story"], "the fraction that is added to n/d to make 1 whole", {"d": {"range": [2, 12]}}, "to_whole")
+@family("to_whole", ["n", "d", "story"], "the fraction that is added to n/d to make 1 whole", {"d": {"values": [2, 3, 4, 5, 6, 8, 10, 12]}}, "to_whole")
 class ToWhole:
     def draw(r):
-        d = r.randint(2, 12)
+        d = den(r, 2, 12)
         return {"n": r.randint(1, d - 1), "d": d}
 
     def tell(g):
@@ -1093,10 +1104,10 @@ class ToWhole:
 
 
 @family("mixed_from_model", ["shapes"], "the mixed number shown by equal shapes, each cut into the same number of equal parts",
-        {"shapes": {"range": [2, 4]}, "parts": {"range": [3, 12]}}, "mixed_from_model")
+        {"shapes": {"range": [2, 4]}, "parts": {"values": [3, 4, 5, 6, 8, 10, 12]}}, "mixed_from_model")
 class MixedFromModel:
     def draw(r, shapes=3):
-        p = r.randint(3, 12)
+        p = den(r, 3, 12)
         return {"shapes": [[p, p]] * (shapes - 1) + [[p, r.randint(1, p - 1)]]}
 
     def solve(t):
@@ -1116,10 +1127,10 @@ def times_count(t, k, n):
     return multiply(t, k, n, "the number of groups", "the parts in each")
 
 
-@family("whole_times", ["k", "a_n", "a_d"], "k × a_n/a_d as a fraction", {"k": {"range": [2, 9]}, "a_d": {"range": [2, 12]}}, "whole_times")
+@family("whole_times", ["k", "a_n", "a_d"], "k × a_n/a_d as a fraction", {"k": {"range": [2, 9]}, "a_d": {"values": [2, 3, 4, 5, 6, 8, 10, 12]}}, "whole_times")
 class WholeTimes:
     def draw(r):
-        d = r.randint(2, 12)
+        d = den(r, 2, 12)
         return {"k": r.randint(2, 9), "a_n": r.randint(1, min(9, d - 1)), "a_d": d}
 
     def solve(t):
@@ -1146,10 +1157,10 @@ def _times_story(t, mixed):
     return mixed_answer(t, w, rem, t.g("a_d"))
 
 
-@family("whole_times_mixed", ["k", "a_n", "a_d", "story"], "k equal pieces of a_n/a_d, told as a story, as a mixed number", {"k": {"range": [2, 9]}, "a_d": {"range": [3, 9]}}, "whole_times_mixed")
+@family("whole_times_mixed", ["k", "a_n", "a_d", "story"], "k equal pieces of a_n/a_d, told as a story, as a mixed number", {"k": {"range": [2, 9]}, "a_d": {"values": [3, 4, 5, 6, 8]}}, "whole_times_mixed")
 class WholeTimesMixed:
     def draw(r):
-        d = r.randint(3, 9)
+        d = den(r, 3, 9)
         g = {"k": r.randint(2, 9), "a_n": r.randint(1, d - 1), "a_d": d}
         return g if g["k"] * g["a_n"] > d else None
 
@@ -1160,10 +1171,10 @@ class WholeTimesMixed:
         return _times_story(t, True)
 
 
-@family("whole_times_story", ["k", "a_n", "a_d", "story"], "k equal pieces of a_n/a_d, told as a story, as a fraction", {"k": {"range": [2, 9]}, "a_d": {"range": [2, 12]}}, "whole_times")
+@family("whole_times_story", ["k", "a_n", "a_d", "story"], "k equal pieces of a_n/a_d, told as a story, as a fraction", {"k": {"range": [2, 9]}, "a_d": {"values": [2, 3, 4, 5, 6, 8, 10, 12]}}, "whole_times")
 class WholeTimesStory:
     def draw(r):
-        d = r.randint(2, 12)
+        d = den(r, 2, 12)
         return {"k": r.randint(2, 9), "a_n": r.randint(1, min(9, d - 1)), "a_d": d}
 
     def tell(g):
@@ -1175,14 +1186,14 @@ class WholeTimesStory:
 
 
 @family("whole_times_test", ["k", "a_n", "a_d", "m", "c_n", "c_d"], "whether k × a_n/a_d equals m × c_n/c_d",
-        {"k": {"range": [2, 30]}, "a_d": {"range": [3, 12]}, "m": {"range": [1, 82]}}, "whole_times_test")
+        {"k": {"range": [2, 30]}, "a_d": {"values": [3, 4, 5, 6, 8, 10, 12]}, "m": {"range": [1, 82]}}, "whole_times_test")
 class WholeTimesTest:
     def draw(r, holds=None):
         """holds: whether the statement drawn is true (the option the key marks, LOG item 2); None: either."""
         # k from 2 to 30 with k × a_n at most 81, as declared (a released item multiplies by 28); a false
         # statement is off by one part, or has multiplied the denominator too where that stays within 20
         # (a released item sets 5 × 3/4 against 15/20; LOG item 83)
-        d = r.randint(3, 12)
+        d = den(r, 3, 12)
         a = r.randint(1, min(9, d - 1))
         k = r.randint(2, min(30, 81 // a))
         off = r.choice([0, 0, 1]) if holds is None else (0 if holds else 1)
@@ -1203,10 +1214,10 @@ class WholeTimesTest:
         return ans(t, [t.step("test.is_equal", [rel], "the two sides are equal only if the fractions are")])
 
 
-@family("more_than_one", ["k", "a_n", "a_d"], "whether k × a_n/a_d is more than 1", {"k": {"range": [2, 9]}, "a_d": {"range": [2, 10]}}, "more_than_one")
+@family("more_than_one", ["k", "a_n", "a_d"], "whether k × a_n/a_d is more than 1", {"k": {"range": [2, 9]}, "a_d": {"values": [2, 3, 4, 5, 6, 8, 10]}}, "more_than_one")
 class MoreThanOne:
     def draw(r):
-        d = r.randint(2, 10)
+        d = den(r, 2, 10)
         return {"k": r.randint(2, 9), "a_n": r.randint(1, min(9, d - 1)), "a_d": d}
 
     def solve(t):
@@ -1228,10 +1239,10 @@ def same_parts(t, sh):
     return parts
 
 
-@family("model_product", ["shapes"], "the product shown by equal shapes with the same fraction shaded", {"shapes": {"range": [2, 5]}, "parts": {"range": [3, 8]}, "unit": {"values": [False, True]}}, "model_product")
+@family("model_product", ["shapes"], "the product shown by equal shapes with the same fraction shaded", {"shapes": {"range": [2, 5]}, "parts": {"values": [3, 4, 5, 6, 8]}, "unit": {"values": [False, True]}}, "model_product")
 class ModelProduct:
     def draw(r, unit=False):
-        p, s = r.randint(3, 8), r.randint(2, 4)
+        p, s = den(r, 3, 8), r.randint(2, 4)
         return {"shapes": [[p, 1 if unit else r.randint(1, p - 1)]] * s}
 
     def solve(t):
@@ -1247,10 +1258,10 @@ class ModelProduct:
 
 
 @family("model_product_test", ["k", "a_n", "a_d", "shapes"], "whether the model of equal shapes shows k × a_n/a_d",
-        {"shapes": {"range": [2, 5]}, "parts": {"range": [3, 8]}, "unit": {"values": [False, True]}}, "model_product_test")
+        {"shapes": {"range": [2, 5]}, "parts": {"values": [3, 4, 5, 6, 8]}, "unit": {"values": [False, True]}}, "model_product_test")
 class ModelProductTest:
     def draw(r, unit=False):
-        p, k = r.randint(3, 8), r.randint(2, 4)
+        p, k = den(r, 3, 8), r.randint(2, 4)
         n = 1 if unit else r.randint(1, p - 1)
         return {"k": k, "a_n": n, "a_d": p, "shapes": [[p, n]] * k}
 
@@ -1270,10 +1281,10 @@ class ModelProductTest:
 
 
 @family("frac_from_model", ["shapes"], "the fraction shown by equal shapes, each cut into the same number of parts, as one fraction",
-        {"shapes": {"range": [2, 4]}, "parts": {"range": [3, 8]}}, "model_sum")
+        {"shapes": {"range": [2, 4]}, "parts": {"values": [3, 4, 5, 6, 8]}}, "model_sum")
 class FracFromModel:
     def draw(r):
-        p = r.randint(3, 8)
+        p = den(r, 3, 8)
         return {"shapes": [[p, p]] * r.randint(1, 3) + [[p, r.randint(1, p - 1)]]}
 
     def solve(t):
@@ -1285,10 +1296,10 @@ class FracFromModel:
 
 
 @family("sum_times", ["nums", "d", "days", "story"], "days × (the sum of nums/d), as a mixed number, told as a story",
-        {"terms": {"range": [2, 3]}, "d": {"range": [4, 8]}, "days": {"range": [2, 6]}}, "sum_times")
+        {"terms": {"range": [2, 3]}, "d": {"values": [4, 5, 6, 8]}, "days": {"range": [2, 6]}}, "sum_times")
 class SumTimes:
     def draw(r):
-        d = r.randint(4, 8)
+        d = den(r, 4, 8)
         return {"nums": [r.randint(1, d - 1) for _ in range(3)], "d": d, "days": r.randint(2, 6)}
 
     def tell(g):
@@ -1323,10 +1334,10 @@ class SumTimes:
 
 
 @family("mixed_sum_test", ["wholes", "nums", "d", "t_w", "t_n"], "whether wholes + the sum of nums/d equals t_w t_n/d",
-        {"d": {"range": [3, 8]}, "terms": {"range": [2, 6]}}, "mixed_sum_test")
+        {"d": {"values": [3, 4, 5, 6, 8]}, "terms": {"range": [2, 6]}}, "mixed_sum_test")
 class MixedSumTest:
     def draw(r):
-        d = r.randint(3, 8)
+        d = den(r, 3, 8)
         w = r.randint(0, 1)
         nums = [r.randint(1, d) for _ in range(r.randint(2, 6))]      # 2 to 6 fractions, as declared (a released item adds six; LOG item 83)
         tot = w * d + sum(nums) + r.choice([0, 0, 1])
@@ -2725,10 +2736,10 @@ class AddSubStory:
         return ans(t, [unknown(t, o.value, ys, lambda a, b: sub_any(t, a, b, "the books in all", "the books given away"))])
 
 
-@family("to_improper", ["w", "n", "d"], "the mixed number w n/d as a fraction", {"w": {"range": [1, 5]}, "d": {"range": [2, 12]}}, "improper")
+@family("to_improper", ["w", "n", "d"], "the mixed number w n/d as a fraction", {"w": {"range": [1, 5]}, "d": {"values": [2, 3, 4, 5, 6, 8, 10, 12]}}, "improper")
 class ToImproper:
     def draw(r):
-        d = r.randint(2, 12)
+        d = den(r, 2, 12)
         return {"w": r.randint(1, 5), "n": r.randint(1, d - 1), "d": d}
 
     def solve(t):
@@ -2736,10 +2747,10 @@ class ToImproper:
         return ans(t, [of_parts(t, n, t.g("d"))])
 
 
-@family("to_mixed", ["n", "d"], "the fraction n/d (more than 1) as a mixed number", {"d": {"range": [2, 9]}}, "to_mixed")
+@family("to_mixed", ["n", "d"], "the fraction n/d (more than 1) as a mixed number", {"d": {"values": [2, 3, 4, 5, 6, 8]}}, "to_mixed")
 class ToMixed:
     def draw(r):
-        d = r.randint(2, 9)      # the wholes are found by dividing by d, one digit (as whole_times_mixed)
+        d = den(r, 2, 9)      # the wholes are found by dividing by d, one digit (as whole_times_mixed)
         n = r.randint(d + 1, 9 * d)
         return {"n": n, "d": d} if n % d else None
 
@@ -2774,10 +2785,10 @@ def _mixed_add_solve(t, xs, d):
     return mixed_answer(t, w, n, d)
 
 
-@family("mixed_add", ["w1", "n1", "w2", "n2", "d"], "w1 n1/d + w2 n2/d as a mixed number", {"d": {"range": [3, 10]}, "w": {"range": [1, 9]}}, "mixed_sum")
+@family("mixed_add", ["w1", "n1", "w2", "n2", "d"], "w1 n1/d + w2 n2/d as a mixed number", {"d": {"values": [3, 4, 5, 6, 8, 10]}, "w": {"range": [1, 9]}}, "mixed_sum")
 class MixedAdd:
     def draw(r):
-        d = r.randint(3, 10)
+        d = den(r, 3, 10)
         a, b = r.randint(d + 1, 9 * d), r.randint(d + 1, 9 * d)
         if a % d == 0 or b % d == 0:      # a whole number: no fraction to add (as mixed_sub, LOG item 82)
             return None
@@ -2788,10 +2799,10 @@ class MixedAdd:
 
 
 @family("mixed_add_story", ["w1", "n1", "w2", "n2", "d", "story"], "w1 n1/d and w2 n2/d put together, told as a story, as a mixed number",
-        {"d": {"range": [3, 10]}, "w": {"range": [0, 9]}}, "mixed_sum")
+        {"d": {"values": [3, 4, 5, 6, 8, 10]}, "w": {"range": [0, 9]}}, "mixed_sum")
 class MixedAddStory:
     def draw(r):
-        d = r.randint(3, 10)
+        d = den(r, 3, 10)
         a, b = r.randint(d + 1, 9 * d), r.randint(1, 9 * d)
         return {"w1": a // d, "n1": a % d, "w2": b // d, "n2": b % d, "d": d} if a % d and b % d else None
 
@@ -2886,12 +2897,12 @@ class DecOrder:
         return ans(t, [by[id(p)] for p in placed], "least to greatest")
 
 
-@family("order_fractions", ["f1", "f2", "f3"], "the three fractions (each [numerator, denominator]) from least to greatest", {"d": {"range": [2, 12]}}, "frac_ascending")
+@family("order_fractions", ["f1", "f2", "f3"], "the three fractions (each [numerator, denominator]) from least to greatest", {"d": {"values": [2, 3, 4, 5, 6, 8, 10, 12]}}, "frac_ascending")
 class OrderFractions:
     def draw(r):
         fs = []
         for _ in range(3):
-            d = r.randint(2, 12)
+            d = den(r, 2, 12)
             fs.append([r.randint(1, d - 1), d])
         vals = [P._F(*f) for f in fs]
         return {"f1": fs[0], "f2": fs[1], "f3": fs[2]} if len(set(vals)) == 3 else None
@@ -2916,10 +2927,10 @@ class FromExpanded:
 
 
 @family("whole_times_missing", ["a_n", "d", "m", "c_n"], "the whole number □ that makes □ × a_n/d = m × c_n/d true",
-        {"d": {"range": [2, 12]}, "k": {"range": [2, 9]}}, "missing_whole_times")
+        {"d": {"values": [2, 3, 4, 5, 6, 8, 10, 12]}, "k": {"range": [2, 9]}}, "missing_whole_times")
 class WholeTimesMissing:
     def draw(r):
-        d = r.randint(2, 12)
+        d = den(r, 2, 12)
         a, c = r.randint(1, min(9, d - 1)), r.randint(1, d - 1)      # the divisor of the partial quotients is one digit
         k = r.randint(2, 9)
         if (k * a) % c:
@@ -2951,10 +2962,10 @@ class EquationProduct:
 
 
 @family("whole_minus_times", ["whole", "a_n", "a_d", "k", "story"], "what is left of `whole` after k pieces of a_n/a_d are used, as a mixed number",
-        {"whole": {"range": [2, 9]}, "a_d": {"range": [2, 8]}, "k": {"range": [2, 12]}}, "whole_minus_times")
+        {"whole": {"range": [2, 9]}, "a_d": {"values": [2, 3, 4, 5, 6, 8]}, "k": {"range": [2, 12]}}, "whole_minus_times")
 class WholeMinusTimes:
     def draw(r):
-        d = r.randint(2, 8)
+        d = den(r, 2, 8)
         w, a, k = r.randint(2, 9), r.randint(1, d - 1), r.randint(2, 12)
         return {"whole": w, "a_n": a, "a_d": d, "k": k} if 0 < w * d - k * a and (w * d - k * a) % d else None
 

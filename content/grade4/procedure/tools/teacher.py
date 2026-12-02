@@ -817,14 +817,23 @@ def of_parts(t, n, d, why=""):
 
 
 def against_half(t, n, d, what):
-    dbl = t.step("mul.double", [n], f"{what} against one half: double its {n.value} parts, {n.value} × 2")
-    side = {">": "more than", "<": "less than", "=": "exactly"}[P._rel(dbl.value, d.value)]
-    return t.step("cmp.whole", [dbl, d], f"{dbl.value} against the {d.value} parts of the whole: {what} is {side} one half")
+    """Where a fraction falls against one half, found once per fraction in a trace, then reused: a fraction
+    placed against one half in an earlier comparison is not doubled again (as whole_as; review 20 L-2)."""
+    known = t.__dict__.setdefault("against_half", {})
+    if (n.ref, d.ref) not in known:
+        dbl = t.step("mul.double", [n], f"{what} against one half: double its {n.value} parts, {n.value} × 2")
+        side = {">": "more than", "<": "less than", "=": "exactly"}[P._rel(dbl.value, d.value)]
+        known[(n.ref, d.ref)] = t.step("cmp.whole", [dbl, d], f"{dbl.value} against the {d.value} parts of the whole: {what} is {side} one half")
+    return known[(n.ref, d.ref)]
 
 
 def against_one(t, n, d, what):
-    side = {">": "more than", "<": "less than", "=": "exactly"}[P._rel(n.value, d.value)]
-    return t.step("cmp.whole", [n, d], f"{what} against one whole: {n.value} parts against the {d.value} parts of the whole, so it is {side} 1")
+    """Where a fraction falls against one whole, found once per fraction in a trace, then reused."""
+    known = t.__dict__.setdefault("against_one", {})
+    if (n.ref, d.ref) not in known:
+        side = {">": "more than", "<": "less than", "=": "exactly"}[P._rel(n.value, d.value)]
+        known[(n.ref, d.ref)] = t.step("cmp.whole", [n, d], f"{what} against one whole: {n.value} parts against the {d.value} parts of the whole, so it is {side} 1")
+    return known[(n.ref, d.ref)]
 
 
 def frac_compare(t, a_n, a_d, c_n, c_d):

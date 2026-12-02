@@ -5,19 +5,19 @@
  "params": {},
  "givens": {
   "nums": [
-   1,
+   3,
    3
   ],
-  "d": 6,
+  "d": 8,
   "story": [
    {
-    "text": "A bag holds 1 pound of flour. A baker uses 1/6 pound and then 3/6 pound. How much flour is left?",
+    "text": "A bag holds 1 pound of flour. A baker uses 3/8 pound and then 3/8 pound. How much flour is left?",
     "asks": [
      {
       "situation": "take_away",
       "q": [
-       6,
-       1,
+       8,
+       3,
        3
       ]
      }
@@ -36,8 +36,8 @@
      "inputs": [
       "given:d"
      ],
-     "result": 6,
-     "reason": "1 pound is 6/6"
+     "result": 8,
+     "reason": "1 pound is 8/8"
     },
     {
      "id": "s2",
@@ -47,7 +47,7 @@
       "given:d"
      ],
      "result": "already the same",
-     "reason": "all are in sixths: the parts are the same size, so the counts can be worked",
+     "reason": "all are in eighths: the parts are the same size, so the counts can be worked",
      "kind": "decision",
      "options": [
       "already the same",
@@ -63,8 +63,8 @@
       "given:nums#0",
       "given:d"
      ],
-     "result": 1,
-     "reason": "1/6 is 1 part of size 1/6",
+     "result": 3,
+     "reason": "3/8 is 3 parts of size 1/8",
      "after": [
       "step:s2"
      ]
@@ -77,7 +77,7 @@
       "given:d"
      ],
      "result": 3,
-     "reason": "3/6 is 3 parts of size 1/6"
+     "reason": "3/8 is 3 parts of size 1/8"
     },
     {
      "id": "s5",
@@ -89,11 +89,11 @@
       "step:s4"
      ],
      "result": [
-      6,
-      1,
+      8,
+      3,
       3
      ],
-     "reason": "1 and 3 taken from 6: what is left is the other part of 6 (1 = 6/6)"
+     "reason": "3 and 3 taken from 8: what is left is the other part of 8 (1 = 8/8)"
     },
     {
      "id": "s6",
@@ -120,7 +120,7 @@
       "step:s5#1"
      ],
      "result": 5,
-     "reason": "6 − 1",
+     "reason": "8 − 3",
      "after": [
       "step:s6"
      ]
@@ -144,9 +144,9 @@
      ],
      "result": [
       2,
-      6
+      8
      ],
-     "reason": "2 parts of size 1/6 are left: 2/6"
+     "reason": "2 parts of size 1/8 are left: 2/8"
     }
    ]
   },
@@ -160,8 +160,8 @@
      "inputs": [
       "given:d"
      ],
-     "result": 6,
-     "reason": "1 pound is 6/6"
+     "result": 8,
+     "reason": "1 pound is 8/8"
     },
     {
      "id": "s2",
@@ -171,7 +171,7 @@
       "given:d"
      ],
      "result": "already the same",
-     "reason": "all are in sixths: the parts are the same size, so the counts can be worked",
+     "reason": "all are in eighths: the parts are the same size, so the counts can be worked",
      "kind": "decision",
      "options": [
       "already the same",
@@ -187,8 +187,8 @@
       "given:nums#0",
       "given:d"
      ],
-     "result": 1,
-     "reason": "1/6 is 1 part of size 1/6",
+     "result": 3,
+     "reason": "3/8 is 3 parts of size 1/8",
      "after": [
       "step:s2"
      ]
@@ -201,7 +201,7 @@
       "given:d"
      ],
      "result": 3,
-     "reason": "3/6 is 3 parts of size 1/6"
+     "reason": "3/8 is 3 parts of size 1/8"
     },
     {
      "id": "s5",
@@ -213,11 +213,11 @@
       "step:s4"
      ],
      "result": [
-      6,
-      1,
+      8,
+      3,
       3
      ],
-     "reason": "1 and 3 taken from 6: what is left is the other part of 6 (1 = 6/6)"
+     "reason": "3 and 3 taken from 8: what is left is the other part of 8 (1 = 8/8)"
     },
     {
      "id": "s6",
@@ -243,8 +243,8 @@
       "step:s5#1",
       "step:s5#2"
      ],
-     "result": 4,
-     "reason": "1 + 3",
+     "result": 6,
+     "reason": "3 + 3",
      "after": [
       "step:s6"
      ]
@@ -257,7 +257,7 @@
       "step:s7"
      ],
      "result": 2,
-     "reason": "6 − 4"
+     "reason": "8 − 6"
     },
     {
      "id": "s9",
@@ -268,9 +268,9 @@
      ],
      "result": [
       2,
-      6
+      8
      ],
-     "reason": "2 parts of size 1/6 are left: 2/6"
+     "reason": "2 parts of size 1/8 are left: 2/8"
     }
    ]
   }

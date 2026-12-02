@@ -36,8 +36,6 @@
   "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.999977,
   "mul.one|number-field": 0.999999,
-  "pv.add_ten|number-board": 0.99992,
-  "pv.add_ten|number-field": 0.999999,
   "pv.combine|number-field": 1.0,
   "pv.compose|number-field": 1.0,
   "pv.ones|number-board": 0.9999,
@@ -45,51 +43,51 @@
   "pv.split|chart-field": 0.994444,
   "pv.tens|number-board": 0.999904,
   "pv.tens|number-field": 0.999999,
-  "sub.decide_lend_here|option-drop": 0.982142,
-  "sub.decide_lend_here|word-field": 0.982142,
-  "sub.decide_no_regroup|option-drop": 0.9984,
-  "sub.decide_no_regroup|word-field": 0.9984,
   "sub.fact|number-board": 0.999984,
   "sub.fact|number-field": 0.999999,
-  "sub.lend|number-board": 0.999917,
-  "sub.lend|number-field": 0.999999,
   "sub.self|number-board": 0.999981,
   "sub.self|number-field": 0.999999,
   "test.equal|option-drop": 0.99,
   "test.equal|word-field": 0.99
  },
  "largest_result": {
-  "add.digit_on": 35,
+  "add.digit_on": 37,
   "add.fact": 19,
   "copy": 3,
-  "div.qdigit": 3,
+  "div.qdigit": 2,
   "frac.as_whole": 1,
   "frac.unit_count": 8,
   "frac.whole_as": 8,
   "mul.fact": 32,
-  "mul.one": 7,
-  "pv.add_ten": 12,
+  "mul.one": 8,
   "pv.combine": 24,
-  "pv.compose": 35,
-  "pv.ones": 1,
+  "pv.compose": 37,
+  "pv.ones": 3,
   "pv.tens": 1,
-  "sub.fact": 6,
-  "sub.lend": 1,
+  "sub.fact": 5,
   "sub.self": 0
  },
  "results": {
   "add.digit_on": [
    [
     20,
-    28
+    22
+   ],
+   [
+    24,
+    27
    ],
    [
     30,
     30
    ],
    [
-    35,
-    35
+    32,
+    33
+   ],
+   [
+    37,
+    37
    ]
   ],
   "add.fact": [
@@ -107,7 +105,7 @@
   "div.qdigit": [
    [
     1,
-    3
+    2
    ]
   ],
   "frac.as_whole": [
@@ -125,6 +123,10 @@
   "frac.whole_as": [
    [
     3,
+    6
+   ],
+   [
+    8,
     8
    ]
   ],
@@ -146,7 +148,7 @@
     12
    ],
    [
-    14,
+    15,
     16
    ],
    [
@@ -155,7 +157,7 @@
    ],
    [
     20,
-    21
+    20
    ],
    [
     24,
@@ -169,13 +171,11 @@
   "mul.one": [
    [
     3,
-    7
-   ]
-  ],
-  "pv.add_ten": [
+    6
+   ],
    [
-    12,
-    12
+    8,
+    8
    ]
   ],
   "pv.combine": [
@@ -190,22 +190,34 @@
     21
    ],
    [
-    25,
+    23,
+    23
+   ],
+   [
+    27,
     27
    ],
    [
-    31,
-    31
+    30,
+    30
    ],
    [
-    35,
-    35
+    34,
+    34
+   ],
+   [
+    37,
+    37
    ]
   ],
   "pv.ones": [
    [
     0,
     1
+   ],
+   [
+    3,
+    3
    ]
   ],
   "pv.tens": [
@@ -217,13 +229,7 @@
   "sub.fact": [
    [
     1,
-    6
-   ]
-  ],
-  "sub.lend": [
-   [
-    1,
-    1
+    5
    ]
   ],
   "sub.self": [
@@ -245,25 +251,17 @@
    7,
    8,
    9,
-   10,
-   12,
+   11,
    13,
    14,
-   15,
-   16,
-   17,
-   18,
-   20,
+   19,
    21,
-   22,
-   23,
    24,
    25,
    26,
-   27,
-   28,
    32,
-   35
+   33,
+   37
   ]
  },
  "check_inputs": {},
@@ -328,10 +326,6 @@
    "number-board",
    "number-field"
   ],
-  "pv.add_ten": [
-   "number-board",
-   "number-field"
-  ],
   "pv.combine": [
    "number-field"
   ],
@@ -351,19 +345,7 @@
    "number-field",
    "tile-to-cell"
   ],
-  "sub.decide_lend_here": [
-   "option-drop",
-   "word-field"
-  ],
-  "sub.decide_no_regroup": [
-   "option-drop",
-   "word-field"
-  ],
   "sub.fact": [
-   "number-board",
-   "number-field"
-  ],
-  "sub.lend": [
    "number-board",
    "number-field"
   ],
@@ -382,61 +364,38 @@
   "columns": 2,
   "rows": {
    "0|add.fact|0": "working",
-   "0|pv.add_ten|0": "regroup",
    "0|pv.ones|0": "answer",
-   "0|sub.fact|0": "working",
    "1|add.fact|0": "answer",
    "1|copy|0": "answer",
-   "1|pv.tens|0": "carry",
-   "1|sub.lend|0": "regroup",
-   "1|sub.self|0": "working"
+   "1|pv.tens|0": "carry"
   },
   "reads": {
    "0|add.fact|0": [
-    6,
-    9
-   ],
-   "0|pv.add_ten|0": [
-    0,
-    1
+    3,
+    7
    ],
    "0|pv.ones|0": [
-    3,
-    3
-   ],
-   "0|sub.fact|0": [
-    0,
+    4,
     4
    ],
    "1|add.fact|0": [
+    4,
+    4
+   ],
+   "1|copy|0": [
     3,
     3
    ],
-   "1|copy|0": [
-    6,
-    6
-   ],
    "1|pv.tens|0": [
-    0,
-    3
-   ],
-   "1|sub.lend|0": [
-    0,
-    1
-   ],
-   "1|sub.self|0": [
     0,
     4
    ]
   },
   "cells": {
    "0|answer": 1,
-   "0|regroup": 1,
    "0|working": 1,
    "1|answer": 1,
-   "1|carry": 1,
-   "1|regroup": 1,
-   "1|working": 1
+   "1|carry": 1
   }
  },
  "bank": {
@@ -462,12 +421,12 @@
     "givens": {
      "wholes": 1,
      "nums": [
-      4,
-      1
+      7,
+      2
      ],
-     "d": 7,
-     "t_w": 1,
-     "t_n": 5
+     "d": 8,
+     "t_w": 2,
+     "t_n": 1
     }
    },
    {
@@ -508,14 +467,14 @@
      "wholes": 1,
      "nums": [
       1,
-      2,
-      5,
-      7,
-      5
+      4,
+      6,
+      6,
+      8
      ],
-     "d": 7,
-     "t_w": 3,
-     "t_n": 6
+     "d": 8,
+     "t_w": 4,
+     "t_n": 2
     }
    }
   ],
@@ -574,16 +533,14 @@
     "givens": {
      "wholes": 0,
      "nums": [
-      2,
-      6,
-      7,
-      8,
-      2,
-      5
+      4,
+      4,
+      1,
+      3
      ],
-     "d": 8,
+     "d": 4,
      "t_w": 3,
-     "t_n": 7
+     "t_n": 1
     }
    },
    {
@@ -671,15 +628,14 @@
      "wholes": 1,
      "nums": [
       6,
-      7,
-      2,
-      4,
       1,
-      7
+      2,
+      6,
+      1
      ],
-     "d": 8,
-     "t_w": 4,
-     "t_n": 3
+     "d": 6,
+     "t_w": 3,
+     "t_n": 5
     }
    },
    {
@@ -833,14 +789,14 @@
     "givens": {
      "wholes": 1,
      "nums": [
-      5,
-      4,
-      4,
-      5
+      8,
+      8,
+      3,
+      3
      ],
-     "d": 7,
+     "d": 8,
      "t_w": 3,
-     "t_n": 5
+     "t_n": 6
     }
    },
    {
@@ -880,12 +836,12 @@
     "givens": {
      "wholes": 0,
      "nums": [
-      1,
-      4
+      2,
+      3
      ],
-     "d": 8,
-     "t_w": 0,
-     "t_n": 5
+     "d": 4,
+     "t_w": 1,
+     "t_n": 1
     }
    },
    {
@@ -907,17 +863,17 @@
     "seed": 25,
     "theta": {},
     "givens": {
-     "wholes": 0,
+     "wholes": 1,
      "nums": [
-      7,
       3,
       3,
-      5,
-      7
+      3,
+      1,
+      1
      ],
-     "d": 8,
-     "t_w": 3,
-     "t_n": 1
+     "d": 3,
+     "t_w": 4,
+     "t_n": 2
     }
    },
    {
@@ -957,16 +913,16 @@
     "givens": {
      "wholes": 0,
      "nums": [
+      8,
+      3,
+      8,
       5,
-      4,
-      6,
-      2,
-      5,
-      4
+      8,
+      5
      ],
-     "d": 7,
-     "t_w": 3,
-     "t_n": 6
+     "d": 8,
+     "t_w": 4,
+     "t_n": 5
     }
    },
    {

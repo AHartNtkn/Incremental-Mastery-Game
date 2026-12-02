@@ -6,17 +6,17 @@
  "givens": {
   "wholes": 1,
   "nums": [
-   4,
-   1
+   7,
+   2
   ],
-  "d": 7,
-  "t_w": 1,
-  "t_n": 5
+  "d": 8,
+  "t_w": 2,
+  "t_n": 1
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s10",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
@@ -46,7 +46,7 @@
       "given:d"
      ],
      "result": "already the same",
-     "reason": "all are in sevenths: the parts are the same size, so the counts can be worked",
+     "reason": "all are in eighths: the parts are the same size, so the counts can be worked",
      "kind": "decision",
      "options": [
       "already the same",
@@ -65,8 +65,8 @@
       "given:nums#0",
       "given:d"
      ],
-     "result": 4,
-     "reason": "4/7 is 4 parts of size 1/7",
+     "result": 7,
+     "reason": "7/8 is 7 parts of size 1/8",
      "after": [
       "step:s2"
      ]
@@ -78,8 +78,8 @@
       "given:nums#1",
       "given:d"
      ],
-     "result": 1,
-     "reason": "1/7 is 1 part of size 1/7"
+     "result": 2,
+     "reason": "2/8 is 2 parts of size 1/8"
     },
     {
      "id": "s5",
@@ -88,8 +88,8 @@
       "given:t_n",
       "given:d"
      ],
-     "result": 5,
-     "reason": "5/7 is 5 parts of size 1/7"
+     "result": 1,
+     "reason": "1/8 is 1 part of size 1/8"
     },
     {
      "id": "s6",
@@ -98,8 +98,8 @@
       "step:s3",
       "step:s4"
      ],
-     "result": 5,
-     "reason": "4 + 1"
+     "result": 9,
+     "reason": "7 + 2"
     },
     {
      "id": "s7",
@@ -108,8 +108,8 @@
       "step:s6",
       "given:d"
      ],
-     "result": "keep the fraction",
-     "reason": "5 parts are less than a whole: keep them as a fraction",
+     "result": "make a whole",
+     "reason": "9 parts are at least 8: they make wholes",
      "kind": "decision",
      "options": [
       "make a whole",
@@ -119,33 +119,73 @@
     },
     {
      "id": "s8",
-     "rule": "test.equal",
+     "rule": "div.qdigit",
      "inputs": [
-      "given:wholes",
-      "given:t_w"
+      "step:s6",
+      "given:d"
      ],
-     "result": true,
-     "reason": "1 whole and 1 whole",
+     "result": 1,
+     "reason": "how many 8s fit in 9? 1",
      "after": [
       "step:s7"
      ]
     },
     {
      "id": "s9",
-     "rule": "test.equal",
+     "rule": "mul.one",
      "inputs": [
-      "step:s6",
-      "step:s5"
+      "given:d",
+      "step:s8"
      ],
-     "result": true,
-     "reason": "5 parts over and 5 parts over"
+     "result": 8,
+     "reason": "1 × 8 is 8: that is what is used"
     },
     {
      "id": "s10",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s6",
+      "step:s9"
+     ],
+     "result": 1,
+     "reason": "9 − 8"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "given:wholes",
+      "step:s8"
+     ],
+     "result": 2,
+     "reason": "1 + 1"
+    },
+    {
+     "id": "s12",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s11",
+      "given:t_w"
+     ],
+     "result": true,
+     "reason": "2 wholes and 2 wholes"
+    },
+    {
+     "id": "s13",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s10",
+      "step:s5"
+     ],
+     "result": true,
+     "reason": "1 part over and 1 part over"
+    },
+    {
+     "id": "s14",
      "rule": "logic.and",
      "inputs": [
-      "step:s8",
-      "step:s9"
+      "step:s12",
+      "step:s13"
      ],
      "result": true,
      "reason": "equal when both the wholes and the parts over match"
@@ -154,7 +194,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s10",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -184,7 +224,7 @@
       "given:d"
      ],
      "result": "already the same",
-     "reason": "all are in sevenths: the parts are the same size, so the counts can be worked",
+     "reason": "all are in eighths: the parts are the same size, so the counts can be worked",
      "kind": "decision",
      "options": [
       "already the same",
@@ -203,8 +243,8 @@
       "given:nums#0",
       "given:d"
      ],
-     "result": 4,
-     "reason": "4/7 is 4 parts of size 1/7",
+     "result": 7,
+     "reason": "7/8 is 7 parts of size 1/8",
      "after": [
       "step:s2"
      ]
@@ -216,8 +256,8 @@
       "given:nums#1",
       "given:d"
      ],
-     "result": 1,
-     "reason": "1/7 is 1 part of size 1/7"
+     "result": 2,
+     "reason": "2/8 is 2 parts of size 1/8"
     },
     {
      "id": "s5",
@@ -226,8 +266,8 @@
       "given:t_n",
       "given:d"
      ],
-     "result": 5,
-     "reason": "5/7 is 5 parts of size 1/7"
+     "result": 1,
+     "reason": "1/8 is 1 part of size 1/8"
     },
     {
      "id": "s6",
@@ -235,8 +275,8 @@
      "inputs": [
       "given:d"
      ],
-     "result": 7,
-     "reason": "a whole is 7/7"
+     "result": 8,
+     "reason": "a whole is 8/8"
     },
     {
      "id": "s7",
@@ -245,8 +285,8 @@
       "step:s6",
       "step:s3"
      ],
-     "result": 11,
-     "reason": "7 + 4"
+     "result": 15,
+     "reason": "8 + 7"
     },
     {
      "id": "s8",
@@ -255,28 +295,38 @@
       "step:s7",
       "step:s4"
      ],
-     "result": 12,
-     "reason": "11 + 1"
+     "result": 17,
+     "reason": "15 + 2"
     },
     {
      "id": "s9",
-     "rule": "add.fact",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s6",
-      "step:s5"
+      "given:t_w",
+      "step:s6"
      ],
-     "result": 12,
-     "reason": "7 + 5"
+     "result": 16,
+     "reason": "2 × 8"
     },
     {
      "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9",
+      "step:s5"
+     ],
+     "result": 17,
+     "reason": "16 + 1"
+    },
+    {
+     "id": "s11",
      "rule": "test.equal",
      "inputs": [
       "step:s8",
-      "step:s9"
+      "step:s10"
      ],
      "result": true,
-     "reason": "12 parts and 12 parts"
+     "reason": "17 parts and 17 parts"
     }
    ]
   }

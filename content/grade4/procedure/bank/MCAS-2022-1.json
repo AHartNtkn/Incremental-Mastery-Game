@@ -5,19 +5,19 @@
  "params": {},
  "givens": {
   "nums": [
-   5,
-   4
+   3,
+   2
   ],
-  "d": 6,
+  "d": 4,
   "story": [
    {
-    "text": "A recipe uses 5/6 cup of milk and 4/6 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
+    "text": "A recipe uses 3/4 cup of milk and 2/4 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
     "asks": [
      {
       "situation": "join",
       "q": [
-       5,
-       4
+       3,
+       2
       ]
      }
     ]
@@ -37,7 +37,7 @@
       "given:d"
      ],
      "result": "already the same",
-     "reason": "all are in sixths: the parts are the same size, so the counts can be worked",
+     "reason": "all are in fourths: the parts are the same size, so the counts can be worked",
      "kind": "decision",
      "options": [
       "already the same",
@@ -53,8 +53,8 @@
       "given:nums#0",
       "given:d"
      ],
-     "result": 5,
-     "reason": "5/6 is 5 parts of size 1/6",
+     "result": 3,
+     "reason": "3/4 is 3 parts of size 1/4",
      "after": [
       "step:s1"
      ]
@@ -66,8 +66,8 @@
       "given:nums#1",
       "given:d"
      ],
-     "result": 4,
-     "reason": "4/6 is 4 parts of size 1/6"
+     "result": 2,
+     "reason": "2/4 is 2 parts of size 1/4"
     },
     {
      "id": "s4",
@@ -78,10 +78,10 @@
       "step:s3"
      ],
      "result": [
-      5,
-      4
+      3,
+      2
      ],
-     "reason": "5 and 4 are put together: the total is their sum (5/6 + 4/6)"
+     "reason": "3 and 2 are put together: the total is their sum (3/4 + 2/4)"
     },
     {
      "id": "s5",
@@ -90,8 +90,8 @@
       "step:s4#0",
       "step:s4#1"
      ],
-     "result": 9,
-     "reason": "5 + 4"
+     "result": 5,
+     "reason": "3 + 2"
     },
     {
      "id": "s6",
@@ -102,8 +102,8 @@
       "step:s5",
       "given:d"
      ],
-     "result": "5/6 + 4/6 = 9/6",
-     "reason": "same-size parts: 5/6 + 4/6 = 9/6"
+     "result": "3/4 + 2/4 = 5/4",
+     "reason": "same-size parts: 3/4 + 2/4 = 5/4"
     }
    ]
   }

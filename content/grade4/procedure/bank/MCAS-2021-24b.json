@@ -6,8 +6,8 @@
  "givens": {
   "models": [
    [
-    8,
-    7
+    10,
+    8
    ],
    [
     6,
@@ -26,7 +26,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 8,
+     "result": 10,
      "reason": "count the equal parts of the first model"
     },
     {
@@ -35,7 +35,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 7,
+     "result": 8,
      "reason": "count the shaded parts of the first model"
     },
     {
@@ -70,6 +70,7 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
+      "compare what each is short of a whole",
       "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
@@ -82,7 +83,7 @@
       "step:s3"
      ],
      "result": "use the product of the denominators",
-     "reason": "neither 8 nor 6 is a multiple of the other: use 8 × 6",
+     "reason": "neither 10 nor 6 is a multiple of the other: use 10 × 6",
      "kind": "decision",
      "options": [
       "already the same",
@@ -96,13 +97,13 @@
     },
     {
      "id": "s7",
-     "rule": "mul.fact",
+     "rule": "pv.times_pow10",
      "inputs": [
-      "step:s1",
-      "step:s3"
+      "step:s3",
+      "step:s1"
      ],
-     "result": 48,
-     "reason": "8 × 6",
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up",
      "after": [
       "step:s6"
      ]
@@ -114,18 +115,18 @@
       "step:s2",
       "step:s3"
      ],
-     "result": 42,
-     "reason": "7 × 6"
+     "result": 48,
+     "reason": "8 × 6"
     },
     {
      "id": "s9",
-     "rule": "mul.fact",
+     "rule": "pv.times_pow10",
      "inputs": [
       "step:s4",
       "step:s1"
      ],
-     "result": 32,
-     "reason": "4 × 8"
+     "result": 40,
+     "reason": "4 × 10: each digit moves 1 place up"
     },
     {
      "id": "s10",
@@ -137,13 +138,13 @@
       "step:s7"
      ],
      "result": ">",
-     "reason": "both in forty-eighths: compare how many, 42 and 32"
+     "reason": "both in sixtieths: compare how many, 48 and 40"
     }
    ]
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s10",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -151,7 +152,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 8,
+     "result": 10,
      "reason": "count the equal parts of the first model"
     },
     {
@@ -160,7 +161,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 7,
+     "result": 8,
      "reason": "count the shaded parts of the first model"
     },
     {
@@ -195,6 +196,7 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
+      "compare what each is short of a whole",
       "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
@@ -206,8 +208,8 @@
       "step:s2",
       "step:s4"
      ],
-     "result": "use the product of the numerators",
-     "reason": "neither 7 nor 4 is a multiple of the other: use 7 × 4",
+     "result": "scale one fraction",
+     "reason": "8 is a multiple of 4: scale the fraction with fewer parts",
      "kind": "decision",
      "options": [
       "already the same",
@@ -221,48 +223,784 @@
     },
     {
      "id": "s7",
-     "rule": "mul.fact",
+     "rule": "meth.divide",
      "inputs": [
       "step:s2",
       "step:s4"
      ],
-     "result": 28,
-     "reason": "7 × 4",
+     "result": "÷",
+     "reason": "divide: 8 ÷ 4",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
      "after": [
       "step:s6"
      ]
     },
     {
      "id": "s8",
-     "rule": "mul.fact",
+     "rule": "div.fact",
      "inputs": [
-      "step:s1",
+      "step:s2",
       "step:s4"
      ],
-     "result": 32,
-     "reason": "8 × 4"
+     "result": 2,
+     "reason": "8 ÷ 4: 4 × 2 = 8",
+     "after": [
+      "step:s7"
+     ]
     },
     {
      "id": "s9",
      "rule": "mul.fact",
      "inputs": [
+      "step:s4",
+      "step:s8"
+     ],
+     "result": 8,
+     "reason": "4 × 2"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
       "step:s3",
+      "step:s8"
+     ],
+     "result": 12,
+     "reason": "6 × 2"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "step:s9",
+      "step:s10"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: tenths are larger than twelfths, so 8/10 is greater than 8/12"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts, the factor from 8 and 4 by ×",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 10,
+     "reason": "count the equal parts of the first model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 8,
+     "reason": "count the shaded parts of the first model"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 6,
+     "reason": "count the equal parts of the second model"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 4,
+     "reason": "count the shaded parts of the second model"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.meth_numerators",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": "compare the sizes of the parts",
+     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare what each is short of a whole",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": "scale one fraction",
+     "reason": "8 is a multiple of 4: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 4 × ? = 8",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s4",
       "step:s2"
      ],
-     "result": 42,
-     "reason": "6 × 7"
+     "result": 2,
+     "reason": "4 × what is 8? 2",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4",
+      "step:s8"
+     ],
+     "result": 8,
+     "reason": "4 × 2"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3",
+      "step:s8"
+     ],
+     "result": 12,
+     "reason": "6 × 2"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "step:s9",
+      "step:s10"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: tenths are larger than twelfths, so 8/10 is greater than 8/12"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare what each is short of a whole",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 10,
+     "reason": "count the equal parts of the first model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 8,
+     "reason": "count the shaded parts of the first model"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 6,
+     "reason": "count the equal parts of the second model"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 4,
+     "reason": "count the shaded parts of the second model"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.meth_gap",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": "compare what each is short of a whole",
+     "reason": "compare what each is short of a whole",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare what each is short of a whole",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s6",
+     "rule": "meth.subtract",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": "−",
+     "reason": "subtract: 10 − 8",
+     "kind": "decision",
+     "options": [
+      "−",
+      "+"
+     ],
+     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": 2,
+     "reason": "10 − 8",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "meth.subtract",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": "−",
+     "reason": "subtract: 6 − 4",
+     "kind": "decision",
+     "options": [
+      "−",
+      "+"
+     ],
+     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 2,
+     "reason": "6 − 4",
+     "after": [
+      "step:s8"
+     ]
     },
     {
      "id": "s10",
      "rule": "frac.via_numerators",
      "inputs": [
       "step:s7",
-      "step:s8",
-      "step:s7",
-      "step:s9"
+      "step:s1",
+      "step:s9",
+      "step:s3"
+     ],
+     "result": "<",
+     "reason": "each is 2 parts short of a whole: tenths are smaller than sixths, so the first piece missing is smaller"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.via_gap",
+     "inputs": [
+      "step:s10"
      ],
      "result": ">",
-     "reason": "the same number of parts: thirty-seconds are larger than forty-seconds, so 28/32 is greater than 28/42"
+     "reason": "the larger the piece missing from the whole, the smaller the fraction"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare what each is short of a whole, the part from 6 and 4 by +",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 10,
+     "reason": "count the equal parts of the first model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 8,
+     "reason": "count the shaded parts of the first model"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 6,
+     "reason": "count the equal parts of the second model"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 4,
+     "reason": "count the shaded parts of the second model"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.meth_gap",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": "compare what each is short of a whole",
+     "reason": "compare what each is short of a whole",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare what each is short of a whole",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s6",
+     "rule": "meth.subtract",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": "−",
+     "reason": "subtract: 10 − 8",
+     "kind": "decision",
+     "options": [
+      "−",
+      "+"
+     ],
+     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": 2,
+     "reason": "10 − 8",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "meth.recall_part",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": "+",
+     "reason": "recall the fact: 4 + ? = 6",
+     "kind": "decision",
+     "options": [
+      "−",
+      "+"
+     ],
+     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
+    },
+    {
+     "id": "s9",
+     "rule": "add.missing_fact",
+     "inputs": [
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 2,
+     "reason": "4 + what is 6? 2",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s7",
+      "step:s1",
+      "step:s9",
+      "step:s3"
+     ],
+     "result": "<",
+     "reason": "each is 2 parts short of a whole: tenths are smaller than sixths, so the first piece missing is smaller"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.via_gap",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": ">",
+     "reason": "the larger the piece missing from the whole, the smaller the fraction"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare what each is short of a whole, the part from 10 and 8 by +",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 10,
+     "reason": "count the equal parts of the first model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 8,
+     "reason": "count the shaded parts of the first model"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 6,
+     "reason": "count the equal parts of the second model"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 4,
+     "reason": "count the shaded parts of the second model"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.meth_gap",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": "compare what each is short of a whole",
+     "reason": "compare what each is short of a whole",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare what each is short of a whole",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s6",
+     "rule": "meth.recall_part",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": "+",
+     "reason": "recall the fact: 8 + ? = 10",
+     "kind": "decision",
+     "options": [
+      "−",
+      "+"
+     ],
+     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "add.missing_fact",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": 2,
+     "reason": "8 + what is 10? 2",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "meth.subtract",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": "−",
+     "reason": "subtract: 6 − 4",
+     "kind": "decision",
+     "options": [
+      "−",
+      "+"
+     ],
+     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 2,
+     "reason": "6 − 4",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s7",
+      "step:s1",
+      "step:s9",
+      "step:s3"
+     ],
+     "result": "<",
+     "reason": "each is 2 parts short of a whole: tenths are smaller than sixths, so the first piece missing is smaller"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.via_gap",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": ">",
+     "reason": "the larger the piece missing from the whole, the smaller the fraction"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare what each is short of a whole, the part from 10 and 8 by +, the part from 6 and 4 by +",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 10,
+     "reason": "count the equal parts of the first model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 8,
+     "reason": "count the shaded parts of the first model"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 6,
+     "reason": "count the equal parts of the second model"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 4,
+     "reason": "count the shaded parts of the second model"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.meth_gap",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": "compare what each is short of a whole",
+     "reason": "compare what each is short of a whole",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare what each is short of a whole",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s6",
+     "rule": "meth.recall_part",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": "+",
+     "reason": "recall the fact: 8 + ? = 10",
+     "kind": "decision",
+     "options": [
+      "−",
+      "+"
+     ],
+     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "add.missing_fact",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": 2,
+     "reason": "8 + what is 10? 2",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "meth.recall_part",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": "+",
+     "reason": "recall the fact: 4 + ? = 6",
+     "kind": "decision",
+     "options": [
+      "−",
+      "+"
+     ],
+     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
+    },
+    {
+     "id": "s9",
+     "rule": "add.missing_fact",
+     "inputs": [
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 2,
+     "reason": "4 + what is 6? 2",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s7",
+      "step:s1",
+      "step:s9",
+      "step:s3"
+     ],
+     "result": "<",
+     "reason": "each is 2 parts short of a whole: tenths are smaller than sixths, so the first piece missing is smaller"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.via_gap",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": ">",
+     "reason": "the larger the piece missing from the whole, the smaller the fraction"
     }
    ]
   }

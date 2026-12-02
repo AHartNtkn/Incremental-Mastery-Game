@@ -17,50 +17,42 @@
    "terms": 6
   }
  ],
- "instances": 38,
+ "instances": 37,
  "failures": 0,
  "failed": [],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.958333,
   "add.decide_carry|word-field": 0.958333,
-  "add.digit_on|number-board": 0.999988,
+  "add.digit_on|number-board": 0.999992,
   "add.digit_on|number-field": 0.999999,
   "add.fact|number-board": 0.999936,
   "add.fact|number-field": 0.999999,
-  "copy|slot-fill": 0.875,
   "frac.decide_same|option-drop": 0.979166,
   "frac.decide_same|word-field": 0.979166,
   "frac.unit_count|number-board": 0.999568,
   "frac.unit_count|number-field": 0.999999,
   "pv.compose|number-field": 1.0,
-  "pv.split|chart-field": 0.9625,
+  "pv.ones|number-board": 0.999808,
+  "pv.ones|number-field": 0.999999,
+  "pv.split|chart-field": 0.958333,
+  "pv.tens|number-board": 0.999823,
+  "pv.tens|number-field": 0.999999,
   "test.equal|option-drop": 0.992187,
   "test.equal|word-field": 0.992187
  },
  "largest_result": {
-  "add.digit_on": 33,
+  "add.digit_on": 26,
   "add.fact": 19,
-  "copy": 1,
   "frac.unit_count": 33,
-  "pv.compose": 18
+  "pv.compose": 32,
+  "pv.ones": 8,
+  "pv.tens": 1
  },
  "results": {
   "add.digit_on": [
    [
-    20,
-    21
-   ],
-   [
-    25,
-    25
-   ],
-   [
-    27,
-    28
-   ],
-   [
-    33,
-    33
+    26,
+    26
    ]
   ],
   "add.fact": [
@@ -69,28 +61,22 @@
     19
    ]
   ],
-  "copy": [
-   [
-    1,
-    1
-   ]
-  ],
   "frac.unit_count": [
    [
     1,
-    10
+    16
    ],
    [
-    13,
-    15
-   ],
-   [
-    18,
-    21
+    19,
+    20
    ],
    [
     27,
     27
+   ],
+   [
+    29,
+    29
    ],
    [
     33,
@@ -99,23 +85,32 @@
   ],
   "pv.compose": [
    [
-    17,
-    18
+    28,
+    28
+   ],
+   [
+    32,
+    32
+   ]
+  ],
+  "pv.ones": [
+   [
+    2,
+    2
+   ],
+   [
+    8,
+    8
+   ]
+  ],
+  "pv.tens": [
+   [
+    1,
+    1
    ]
   ]
  },
- "responses": {
-  "copy|slot-fill": [
-   0,
-   1,
-   3,
-   4,
-   7,
-   8,
-   10,
-   18
-  ]
- },
+ "responses": {},
  "check_inputs": {},
  "ineligible": {},
  "templates": {
@@ -131,9 +126,6 @@
    "number-board",
    "number-field"
   ],
-  "copy": [
-   "slot-fill"
-  ],
   "frac.decide_same": [
    "option-drop",
    "word-field"
@@ -145,8 +137,18 @@
   "pv.compose": [
    "number-field"
   ],
+  "pv.ones": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
   "pv.split": [
    "chart-field"
+  ],
+  "pv.tens": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
   ],
   "test.equal": [
    "option-drop",
@@ -155,25 +157,48 @@
  },
  "chart": {
   "keys": "trace",
-  "given_rows": 3,
+  "given_rows": 5,
   "columns": 2,
   "rows": {
-   "0|add.fact|0": "answer",
-   "1|copy|0": "answer"
+   "0|add.fact|0": "working",
+   "0|add.fact|1": "working",
+   "0|pv.ones|0": "answer",
+   "1|add.fact|0": "working",
+   "1|add.fact|1": "answer",
+   "1|pv.tens|0": "carry"
   },
   "reads": {
    "0|add.fact|0": [
+    0,
+    2
+   ],
+   "0|add.fact|1": [
+    0,
+    1
+   ],
+   "0|pv.ones|0": [
     2,
     2
    ],
-   "1|copy|0": [
-    2,
+   "1|add.fact|0": [
+    1,
+    2
+   ],
+   "1|add.fact|1": [
+    1,
+    1
+   ],
+   "1|pv.tens|0": [
+    0,
     2
    ]
   },
   "cells": {
    "0|answer": 1,
-   "1|answer": 1
+   "0|working": 2,
+   "1|answer": 1,
+   "1|carry": 1,
+   "1|working": 1
   }
  },
  "bank": {
@@ -197,23 +222,23 @@
     "problem": "MCAS-2019-4",
     "givens": {
      "nums": [
-      4,
-      4,
-      10
+      2,
+      2,
+      5
      ],
-     "d": 10,
-     "t_n": 18
+     "d": 6,
+     "t_n": 9
     }
    },
    {
     "problem": "MCAS-2025-3c",
     "givens": {
      "nums": [
-      4,
-      2
+      2,
+      1
      ],
-     "d": 4,
-     "t_n": 6
+     "d": 3,
+     "t_n": 3
     }
    },
    {
@@ -236,11 +261,11 @@
     },
     "givens": {
      "nums": [
-      4,
+      2,
       1
      ],
-     "d": 4,
-     "t_n": 5
+     "d": 3,
+     "t_n": 3
     }
    },
    {
@@ -249,12 +274,12 @@
     },
     "givens": {
      "nums": [
-      5,
-      7,
-      7
+      3,
+      4,
+      4
      ],
-     "d": 8,
-     "t_n": 20
+     "d": 5,
+     "t_n": 12
     }
    },
    {
@@ -278,14 +303,14 @@
     },
     "givens": {
      "nums": [
+      1,
+      1,
       2,
       2,
-      4,
-      4,
       3
      ],
-     "d": 4,
-     "t_n": 15
+     "d": 3,
+     "t_n": 10
     }
    },
    {
@@ -297,12 +322,12 @@
       2,
       1,
       2,
-      6,
       3,
-      5
+      2,
+      3
      ],
-     "d": 6,
-     "t_n": 20
+     "d": 4,
+     "t_n": 13
     }
    }
   ],
@@ -314,12 +339,12 @@
     },
     "givens": {
      "nums": [
-      2,
-      2,
-      2
+      1,
+      3,
+      1
      ],
-     "d": 4,
-     "t_n": 6
+     "d": 3,
+     "t_n": 5
     }
    },
    {
@@ -329,13 +354,13 @@
     },
     "givens": {
      "nums": [
-      4,
-      4,
-      1,
-      5
+      3,
+      7,
+      8,
+      1
      ],
-     "d": 5,
-     "t_n": 14
+     "d": 8,
+     "t_n": 20
     }
    },
    {
@@ -345,14 +370,14 @@
     },
     "givens": {
      "nums": [
+      2,
+      5,
+      2,
       3,
-      4,
-      6,
-      4,
-      1
+      2
      ],
-     "d": 8,
-     "t_n": 19
+     "d": 5,
+     "t_n": 14
     }
    },
    {
@@ -362,15 +387,15 @@
     },
     "givens": {
      "nums": [
-      5,
-      5,
-      6,
-      9,
       3,
-      5
+      3,
+      3,
+      5,
+      2,
+      3
      ],
-     "d": 10,
-     "t_n": 33
+     "d": 6,
+     "t_n": 19
     }
    },
    {
@@ -394,12 +419,12 @@
     },
     "givens": {
      "nums": [
+      3,
       1,
-      4,
-      4
+      8
      ],
-     "d": 5,
-     "t_n": 10
+     "d": 8,
+     "t_n": 12
     }
    },
    {
@@ -425,14 +450,14 @@
     },
     "givens": {
      "nums": [
-      5,
+      3,
+      2,
+      3,
       4,
-      5,
-      7,
-      6
+      3
      ],
-     "d": 9,
-     "t_n": 27
+     "d": 6,
+     "t_n": 15
     }
    },
    {
@@ -460,11 +485,11 @@
     },
     "givens": {
      "nums": [
-      2,
-      3
+      3,
+      4
      ],
-     "d": 5,
-     "t_n": 5
+     "d": 8,
+     "t_n": 7
     }
    },
    {
@@ -475,11 +500,11 @@
     "givens": {
      "nums": [
       1,
-      5,
-      3
+      3,
+      2
      ],
-     "d": 5,
-     "t_n": 9
+     "d": 4,
+     "t_n": 6
     }
    },
    {
@@ -489,13 +514,13 @@
     },
     "givens": {
      "nums": [
-      7,
-      2,
-      6,
+      4,
+      1,
+      5,
       3
      ],
-     "d": 8,
-     "t_n": 18
+     "d": 5,
+     "t_n": 13
     }
    },
    {
@@ -508,11 +533,11 @@
       4,
       2,
       4,
-      5,
-      4
+      4,
+      1
      ],
-     "d": 5,
-     "t_n": 20
+     "d": 4,
+     "t_n": 16
     }
    },
    {
@@ -523,14 +548,14 @@
     "givens": {
      "nums": [
       1,
+      3,
+      3,
       1,
       1,
-      2,
-      1,
-      4
+      3
      ],
-     "d": 4,
-     "t_n": 10
+     "d": 3,
+     "t_n": 13
     }
    },
    {
@@ -540,11 +565,11 @@
     },
     "givens": {
      "nums": [
-      9,
-      9
+      5,
+      5
      ],
-     "d": 9,
-     "t_n": 19
+     "d": 6,
+     "t_n": 11
     }
    },
    {
@@ -554,12 +579,12 @@
     },
     "givens": {
      "nums": [
-      10,
-      3,
-      4
+      9,
+      9,
+      10
      ],
      "d": 10,
-     "t_n": 18
+     "t_n": 29
     }
    },
    {
@@ -570,12 +595,12 @@
     "givens": {
      "nums": [
       2,
-      5,
       3,
+      4,
       4
      ],
-     "d": 5,
-     "t_n": 15
+     "d": 4,
+     "t_n": 14
     }
    },
    {
@@ -586,13 +611,13 @@
     "givens": {
      "nums": [
       3,
+      2,
       1,
       3,
-      2,
-      4
+      3
      ],
-     "d": 4,
-     "t_n": 14
+     "d": 3,
+     "t_n": 12
     }
    },
    {
@@ -604,13 +629,13 @@
      "nums": [
       2,
       3,
-      5,
-      5,
       2,
-      1
+      1,
+      4,
+      2
      ],
-     "d": 6,
-     "t_n": 18
+     "d": 4,
+     "t_n": 14
     }
    },
    {
@@ -620,11 +645,11 @@
     },
     "givens": {
      "nums": [
-      9,
-      6
+      5,
+      3
      ],
-     "d": 9,
-     "t_n": 15
+     "d": 6,
+     "t_n": 8
     }
    },
    {
@@ -649,13 +674,13 @@
     },
     "givens": {
      "nums": [
+      6,
       1,
       2,
-      5,
-      1
+      5
      ],
      "d": 8,
-     "t_n": 9
+     "t_n": 15
     }
    },
    {
@@ -665,14 +690,14 @@
     },
     "givens": {
      "nums": [
+      4,
+      10,
       5,
       3,
-      2,
-      5,
-      5
+      10
      ],
-     "d": 6,
-     "t_n": 21
+     "d": 10,
+     "t_n": 33
     }
    },
    {
@@ -689,7 +714,7 @@
       1,
       3
      ],
-     "d": 6,
+     "d": 4,
      "t_n": 13
     }
    },
@@ -703,7 +728,7 @@
       2,
       4
      ],
-     "d": 5,
+     "d": 4,
      "t_n": 6
     }
    },
@@ -714,12 +739,12 @@
     },
     "givens": {
      "nums": [
-      3,
-      8,
-      4
+      2,
+      4,
+      2
      ],
-     "d": 9,
-     "t_n": 15
+     "d": 6,
+     "t_n": 8
     }
    },
    {
@@ -763,14 +788,14 @@
     "givens": {
      "nums": [
       3,
-      4,
+      6,
+      7,
       1,
       1,
-      4,
-      5
+      8
      ],
-     "d": 5,
-     "t_n": 18
+     "d": 8,
+     "t_n": 27
     }
    }
   ]

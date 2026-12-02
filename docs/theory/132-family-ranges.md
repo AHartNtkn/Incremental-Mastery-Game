@@ -1,10 +1,10 @@
 # 132. A family's parameter ranges from its sampled problems
 
-**Status:** research (Claude, 2026-12-02); open. Governs: each family's
-declared ranges and generator (content/grade4/procedure/tools/catalog.py
-`@family`, domain/families.json). Update this line and the index row
-when it becomes a rule (CLAUDE.md, "How to settle an open question"
-step 4).
+**Status:** resolution in part (Claude, 2026-12-02): §3's support rule
+is built; the weights within the support (§4) are open. Governs: each
+family's declared ranges and generator
+(content/grade4/procedure/tools/catalog.py `@family`, `DENOMINATORS`,
+domain/families.json).
 
 **The question.** Anthony, 2026-12-02 14:10: "What is a family?" and
 "What do they draw?" A family is one kind of exam problem with its
@@ -59,11 +59,61 @@ too wide poses problems the exam does not ask. Neither is checked now.
    rules out ("Never guess and check").
 
 Option 2 is the only one that is both sourced and usable with one or two
-samples. Whether the grade 4 publishers (MCAS, NYSTP) state such ranges
-for their items is a fact to look up, not a choice; that is the next
-step here. Where they do, each family's ranges are checked against them
-and replaced; where they do not, the question stays open, and is the
-candidate ask: from k samples of a family and a stated superset, which
-estimator of D's support and weights minimizes the expected loss of a
-range too narrow (exam problems never posed) against one too wide
-(problems the exam does not ask), with both losses stated.
+samples.
+
+## 3. The support: the specification's statement, widened to the sample (built)
+
+**What the publishers state.** The grade 4 standards both publishers
+align their items to bound several parameters (NYSED's grade 4 crosswalk,
+https://www.nysed.gov/sites/default/files/programs/curriculum-instruction/nys-math-standards-grade-4-crosswalk.pdf,
+quoting each standard in its CCSS and NY wording; the Massachusetts 2017
+framework did not load and is not quoted):
+
+- 4.NBT: "Grade 4 expectations in this domain are limited to whole
+  numbers less than or equal to 1,000,000."
+- 4.NBT.B.5: "Multiply a whole number of up to four digits by a one-digit
+  whole number, and multiply two two-digit numbers."
+- 4.NBT.B.6: "quotients and remainders with up to four-digit dividends
+  and one-digit divisors."
+- 4.OA.B.4: factor pairs, multiples, primes "in the range 1–100".
+- 4.NF (every standard): "limited to fractions with denominators 2, 3, 4,
+  5, 6, 8, 10, 12, and 100"; mixed numbers with like denominators;
+  decimals to hundredths.
+- 4.MD.A.1, 4.MD.C.6: the units listed; angles in whole degrees.
+
+**The rule.** Note 39 S1 takes the specification as "the publisher's own
+statement of D", and the sampled forms as draws from it. So a parameter's
+support is the range the specification states for the family's tags. A
+released sampled problem is in D by definition, and two exceed the
+statement (NYSTP 2026 #25 multiplies a five-digit number, NYSTP 2024 #24
+has the denominator 20); those values enter through the sample's own θ,
+which every pool already poses (P §7.18 rule 12), and the generator's
+range covers them where they are a range's end (`mul_1digit` keeps five
+digits). The generator draws nothing else outside the statement. Where
+the specification states no bound (the numbers in a story, most
+measurements), the written range stands, unsourced; that is §4's case.
+
+**Measured and fixed.** Of grade 4's 125 drawn families, 19 posed values
+the statement excludes: 17 fraction families drew denominators 7, 9 or 11
+(`randint(2, 12)` and the like), and `div_1digit` and `div_exact` drew
+five-digit dividends though no sampled problem has one. The generator now
+draws denominators from `DENOMINATORS` and dividends of at most four
+digits. Every bank problem the generator writes was drawn again from the
+corrected generator: 35 released items whose numbers are described, not
+shown (note 39 S2), and three stated-method realizations. After the
+rebuild no stored problem of a tagged family is outside the statement
+other than the two sampled ones, and the gates stand where they stood
+(G10 568 of 573). One redrawn instance, an order of three fractions with
+one exactly one half, exposed a trace that placed that fraction against
+one half twice; the step builder now places a fraction against one half,
+or one whole, once per trace and reuses it.
+
+## 4. Open: the weights within the support
+
+The specification bounds the support and says nothing of the weights; one
+or two samples cannot estimate them (§2 option 3). The generators' own
+weights (a digit count uniform in its range, then a value uniform among
+those of that many digits) are written by hand. The candidate ask stands:
+from k samples of a family and a stated support, which estimator of D's
+weights minimizes the expected loss of posing too rarely what the exam
+asks against posing what it rarely asks, with both losses stated.
