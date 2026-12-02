@@ -838,6 +838,12 @@ authority)
    their regimes, and how the horizon and rollout count are then set by
    the error they allow ([note 120](theory/120-planner-discount-horizon-rollouts.md)).
 5. **A puzzle's ε** ([note 119](theory/119-puzzle-bonus-epsilon.md)).
+6. **Single steps whose sampled inputs are fewer than a lesson poses.**
+   Twelve grade 4 written anchors take numbers but their source-estimated
+   draws give them 1 to 6 distinct inputs, below the 7 problems one lesson
+   can pose, so a lesson there repeats a problem. Whether to widen them
+   by sampling more source problems, or what P makes of a written anchor
+   in that case ([note 128](theory/128-single-step-pools.md) §4).
 
 Each is a constraint-satisfaction problem, so each becomes a research note
 (`procedure/note.py new`) whose answer is a procedure that calculates the

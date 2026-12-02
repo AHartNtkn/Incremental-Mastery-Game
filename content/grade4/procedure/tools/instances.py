@@ -17,7 +17,13 @@ end with the answer, or the checker rejects the answer.
 
 A written anchor (step:<rule>, one step posed alone) gets instances over its Θ: the input tuples at which
 that step occurs in the stored worked solutions (the bank's, as construct.anchor defines a written
-anchor's Θ, and the pool's), plus any Θ the anchor stores. Each instance's step takes the result its stored
+anchor's Θ, and the pool's), plus any Θ the anchor stores. Where that Θ holds fewer than SEEDS + 1 tuples
+(the anchor's own and SEEDS more), it is filled from further draws of the families whose stored solutions
+use the step, the same draws (tools/pool.py draw) under seeds "harvest:<family>:<k>", in round robin, until
+it holds SEEDS + 1 tuples, or the draws' Good-Turing estimate of
+the support they have not shown yet, the share of drawn occurrences whose tuple was drawn only once, is
+zero (every tuple drawn so far was drawn at least twice), or pool.TRIES rounds (theory/128: so that one lesson
+need not pose a problem twice where the sampled domain has enough; Anthony 2026-12-02 03:00). Each instance's step takes the result its stored
 solution gives (or the production's run, for a stored Θ tuple no solution shows), refused where the
 production's run or check disagrees, and is written by split_anchor.single_step, the constructor of the
 anchor itself, so its reason is in the anchor's own terms. Its seeds are up to SEEDS tuples, other than
@@ -29,7 +35,7 @@ Each instance's commits ([problem][trace][step id] -> {size, listed}) are writte
 templates, R_T and trays the record stored, by the record's own function (tools/record.py commits), with
 the item compiler's problem ids: <family>@<seed> and <family>@θ<i>, i the θ's index in "thetas".
 """
-import json, pathlib, sys
+import collections, json, pathlib, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
@@ -86,7 +92,31 @@ def _far(a, b):
     return 1.0
 
 
-def anchors(occ):
+def harvest(rule, arity, fams, ok):
+    """Fill `ok` (tuple key -> result) for `rule` from further draws of `fams` (module doc, theory/128)."""
+    import pool as PL
+    import translate as TR
+    live = {f: PL.grid(C.FAMILIES[f]) for f in sorted(fams) if f in C.FAMILIES}
+    k, seen = 0, collections.Counter()
+    while len(ok) < SEEDS + 1 and live and k < PL.TRIES and (k == 0 or 1 in seen.values() or not seen):
+        k += 1
+        probs = []
+        for f, grid in live.items():
+            g = PL.draw(C.FAMILIES[f], f"harvest:{f}:{k}", grid[k % len(grid)])
+            if g is None:
+                continue
+            for method, t in C.FAMILIES[f].solve_all(g):
+                probs.append({"id": f"{f}#harvest{k}", "family": f, "givens": g, "traces": [{"method": method, "steps": t.steps}]})
+        for s, c in TR.contexts_of(probs).get(rule, []):
+            if len(c["inputs"]) == arity:
+                key = json.dumps(c["inputs"], ensure_ascii=False)
+                seen[key] += 1
+                if ok.setdefault(key, s["result"]) != s["result"]:
+                    raise SystemExit(f"instances: {rule} at {key}: two drawn solutions give different results")
+    return ok
+
+
+def anchors(occ, fam_of):
     """Each written anchor's instances over its Θ (module doc)."""
     import split_anchor as SA
     out = {}
@@ -117,6 +147,14 @@ def anchors(occ):
                 raise SystemExit(f"instances: {rule} at {k}: the production's check refuses {r!r}")
             ok[k] = r
         ok.setdefault(json.dumps(own, ensure_ascii=False), st["result"])
+        if len(ok) < SEEDS + 1:
+            fams = {fam_of[c["problem"]] for _, c in occ.get(rule, []) if c["problem"] in fam_of}
+            for k, r in harvest(rule, len(own), fams, dict(ok)).items():
+                if "run" in pr and pr["run"](json.loads(k)) != r:
+                    raise SystemExit(f"instances: {rule} at {k}: the drawn result {r!r} is not the production's")
+                if "check" in pr and not pr["check"](json.loads(k), r):
+                    raise SystemExit(f"instances: {rule} at {k}: the production's check refuses {r!r}")
+                ok.setdefault(k, r)
 
         def inst(k, r):
             ins = json.loads(k)
@@ -158,7 +196,8 @@ def main():
                   for i, e in enumerate(d["thetas"]) if "givens" in e]
     bank = [json.loads(p.read_text()) for p in sorted((PROC / "bank").glob("*.json"))]
     seen = RC.contexts_of(bank + probs)
-    for fid, d in anchors(seen).items():
+    fam_of = {q["id"]: q["family"] for q in bank + probs if not q["id"].startswith("anchor-")}
+    for fid, d in anchors(seen, fam_of).items():
         if rec["families"].get(fid, {}).get("refused") or fid not in rec["families"]:
             continue
         out[fid] = d

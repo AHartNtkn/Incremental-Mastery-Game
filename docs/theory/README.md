@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **128**.
+Next free number: **129**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -60,6 +60,7 @@ Next free number: **128**.
 | [77](77-two-way-decisions-are-one-unit.md) | Claude's research | Adopted rule (decision 2026-11-26, after reviews 1-6): a computed decision is keyed by goal, feature and option set; anchor_order takes a sampled anchor only if its restricted certified support shows every outcome, else writes step:<production> over the bank's inputs plus the production's declared input domain (refused if in_bounds or run fails on it); with no declared domain and one outcome on the bank, the decision is committed but is not a unit; item 13's option key stays for inference picks and method choices | the unit of a decision step whose options are the outcomes of one test (note 15 §7.15 item 13, §7.9 rule 3) |
 | [83](83-declared-relations-and-one-angle-stop.md) | Claude's research | Applied | Every declared relation, snapped incidences included, is read once by its own measure, also through points the statement constructs on its lines and through what the trace holds; a named figure's angle stop is its collapse, by the bend; no reading between figures the statement does not relate; a held line fixes a line only through two points apart; grids cover snapped relations and give short strips' reasons from their counts. Input to the translate stage's certification of the parameter ranges. |
 | [89](89-dag-from-a-specified-theory.md) | Claude's research | Answered from existing results; no new rule; no research ask (A1 exit) | what a fully specified theory supplies to procedure P and to judging a DAG; why no research ask is sent (research-asks.md A1) |
+| [128](128-single-step-pools.md) | Claude's research | Rule built (§2); §4 open | a written anchor's posed pool: content/grade4/procedure/tools/instances.py (harvest) |
 
 ## Interfaces
 

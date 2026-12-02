@@ -2434,3 +2434,11 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Who: Anthony, 03:01 ("For the look back, I guess it can be fine. The question is how it would be accessed. I guess there could be a button in the problem-solving interface."); the choice was put to him by note 127 §6.
 - What: a practice problem shows a "See the example" button among its controls. It opens the worked example's guide (the same problem as the lesson's walk-through) in place of the practice problem, which stays as the player left it; "Back to my problem" or finishing the walk returns to it. Scored items have no such button: note 42 Q2 scores them unaided.
 - Code: `game/src/ui/ItemRunner.tsx` `onLookBack`; `game/src/ui/Card.tsx` (`peek`).
+
+## 2026-12-02: A short single-step pool is filled from further draws (note 128)
+
+- Who: Claude (thread "Compare initial lessons with Math Academy"), at the coordinator's request after Anthony's 03:00 rule that a retry should not repeat a problem.
+- What: a written anchor whose Θ holds fewer than SEEDS + 1 input tuples is filled from further draws of the families whose stored solutions use its step (the pool's own draws and solvers), until it holds SEEDS + 1, or the draws' Good–Turing estimate of their unseen support is zero, or pool.TRIES rounds. Every tuple is checked against the production.
+- Why: the anchors' pools were bounded by how often the step occurred in about ten draws per family, not by the draws' support (note 128 §1). Pools whose step takes a finite symbolic input already hold the whole domain and cannot grow (§3); twelve numeric steps with few sampled inputs stay open (§4, design Part D item 6).
+- Code: `content/grade4/procedure/tools/instances.py` `harvest`.
+

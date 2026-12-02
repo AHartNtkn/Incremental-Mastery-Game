@@ -19,7 +19,7 @@ the route search expands the offered space.
 | G1 contract | 389 | 0 |
 | G2 mode blindness | 389 | 0 |
 | G3 no automation | 389 | 0 |
-| G4 solvability | 309 | 80 |
+| G4 solvability | 310 | 79 |
 | G5 guide never plays | 389 | 0 |
 | G8 wrong options | 389 | 0 |
 | G9 log complete | 389 | 0 |
@@ -139,9 +139,9 @@ the route search expands the offered space.
 | G10 solvability | anchor-cnt.level | no stored worked solution: the item names bank problem anchor-cnt.level+step:cnt.level@1, which is not in the bank (note 15 §7.16 rule 1) |
 | G12 carrier binding | anchor-cnt.level | no stored worked solution to bind against (G10 reports why) |
 | G16 parameter support | anchor-cnt.level | family step:cnt.level: no recorded parameters to replay |
-| G4 solvability | anchor-cnt.meth_choose | the worked example's moves pass 1 of 1 other seeds |
+| G4 solvability | anchor-cnt.meth_choose | the worked example's moves pass 10 of 10 other seeds |
 | G16 parameter support | anchor-cnt.meth_choose | family step:cnt.meth_choose: no recorded parameters to replay |
-| G4 solvability | anchor-cnt.meth_next | the worked example's moves pass 3 of 3 other seeds |
+| G4 solvability | anchor-cnt.meth_next | the worked example's moves pass 10 of 10 other seeds |
 | G16 parameter support | anchor-cnt.meth_next | family step:cnt.meth_next: no recorded parameters to replay |
 | G16 parameter support | anchor-cnt.next | family step:cnt.next: no recorded parameters to replay |
 | G10 solvability | anchor-cnt.parts | no stored worked solution: the item names bank problem anchor-cnt.parts+step:cnt.parts@1, which is not in the bank (note 15 §7.16 rule 1) |
@@ -162,7 +162,7 @@ the route search expands the offered space.
 | G16 parameter support | anchor-div.fact | family step:div.fact: no recorded parameters to replay |
 | G16 parameter support | anchor-div.one | family step:div.one: no recorded parameters to replay |
 | G16 parameter support | anchor-div.qdigit | family step:div.qdigit: no recorded parameters to replay |
-| G4 solvability | anchor-div.self | the worked example's moves pass 2 of 2 other seeds |
+| G4 solvability | anchor-div.self | the worked example's moves pass 3 of 3 other seeds |
 | G16 parameter support | anchor-div.self | family step:div.self: no recorded parameters to replay |
 | G4 solvability | anchor-eq.decide_addend | the worked example's moves pass 10 of 10 other seeds |
 | G10 solvability | anchor-eq.decide_addend | no stored worked solution: the item names bank problem anchor-eq.decide_addend+step:eq.decide_addend@1+step:eq.decide_addend@2+step:eq.decide_addend@3+step:eq.decide_addend@4, which is not in the bank (note 15 §7.16 rule 1) |
@@ -191,10 +191,9 @@ the route search expands the offered space.
 | G16 parameter support | anchor-fac.decide_go_on | family step:fac.decide_go_on: no recorded parameters to replay |
 | G4 solvability | anchor-fac.decide_stop | the worked example's moves pass 8 of 10 other seeds |
 | G16 parameter support | anchor-fac.decide_stop | family step:fac.decide_stop: no recorded parameters to replay |
-| G4 solvability | anchor-fac.is_prime | the worked example's moves pass 2 of 2 other seeds |
+| G4 solvability | anchor-fac.is_prime | the worked example's moves pass 10 of 10 other seeds |
 | G16 parameter support | anchor-fac.is_prime | family step:fac.is_prime: no recorded parameters to replay |
 | G16 parameter support | anchor-fac.one | family step:fac.one: no recorded parameters to replay |
-| G4 solvability | anchor-fac.recall_pair | the worked example's moves pass 90 of 90 other seeds; a recognition item has the same answers on every seed |
 | G16 parameter support | anchor-fac.recall_pair | family step:fac.recall_pair: no recorded parameters to replay |
 | G4 solvability | anchor-frac.as_whole | the worked example's moves pass 9 of 9 other seeds |
 | G16 parameter support | anchor-frac.as_whole | family step:frac.as_whole: no recorded parameters to replay |
@@ -206,13 +205,13 @@ the route search expands the offered space.
 | G16 parameter support | anchor-frac.meth_common | family step:frac.meth_common: no recorded parameters to replay |
 | G4 solvability | anchor-frac.meth_find_scale | the worked example's moves pass 10 of 10 other seeds |
 | G16 parameter support | anchor-frac.meth_find_scale | family step:frac.meth_find_scale: no recorded parameters to replay |
-| G4 solvability | anchor-frac.meth_gap | the worked example's moves pass 7 of 7 other seeds |
+| G4 solvability | anchor-frac.meth_gap | the worked example's moves pass 8 of 8 other seeds |
 | G16 parameter support | anchor-frac.meth_gap | family step:frac.meth_gap: no recorded parameters to replay |
 | G4 solvability | anchor-frac.meth_half | the worked example's moves pass 10 of 10 other seeds |
 | G16 parameter support | anchor-frac.meth_half | family step:frac.meth_half: no recorded parameters to replay |
 | G4 solvability | anchor-frac.meth_numerators | the worked example's moves pass 10 of 10 other seeds |
 | G16 parameter support | anchor-frac.meth_numerators | family step:frac.meth_numerators: no recorded parameters to replay |
-| G4 solvability | anchor-frac.meth_one | the worked example's moves pass 90 of 90 other seeds |
+| G4 solvability | anchor-frac.meth_one | the worked example's moves pass 10 of 10 other seeds |
 | G16 parameter support | anchor-frac.meth_one | family step:frac.meth_one: no recorded parameters to replay |
 | G4 solvability | anchor-frac.meth_tenths | the worked example's moves pass 10 of 10 other seeds |
 | G16 parameter support | anchor-frac.meth_tenths | family step:frac.meth_tenths: no recorded parameters to replay |
@@ -227,7 +226,7 @@ the route search expands the offered space.
 | G10 solvability | anchor-frac.whole_as | no stored worked solution: the item names bank problem anchor-frac.whole_as+step:frac.whole_as@1, which is not in the bank (note 15 §7.16 rule 1) |
 | G12 carrier binding | anchor-frac.whole_as | no stored worked solution to bind against (G10 reports why) |
 | G16 parameter support | anchor-frac.whole_as | family step:frac.whole_as: no recorded parameters to replay |
-| G4 solvability | anchor-geo.is_square | the worked example's moves pass 90 of 90 other seeds; a recognition item has the same answers on every seed |
+| G4 solvability | anchor-geo.is_square | the worked example's moves pass 1 of 1 other seeds; a recognition item has the same answers on every seed |
 | G16 parameter support | anchor-geo.is_square | family step:geo.is_square: no recorded parameters to replay |
 | G16 parameter support | anchor-geo.rect_sides | family step:geo.rect_sides: no recorded parameters to replay |
 | G4 solvability | anchor-geo.side_count | the worked example's moves pass 90 of 90 other seeds; a recognition item has the same answers on every seed |
@@ -281,9 +280,9 @@ the route search expands the offered space.
 | G10 solvability | anchor-mix.decide_wholes_differ | no stored worked solution: the item names bank problem anchor-mix.decide_wholes_differ+step:mix.decide_wholes_differ@1+step:mix.decide_wholes_differ@2+anchor-mix.decide_wholes_differ+step:mix.decide_wholes_differ@1, which is not in the bank (note 15 §7.16 rule 1) |
 | G12 carrier binding | anchor-mix.decide_wholes_differ | no stored worked solution to bind against (G10 reports why) |
 | G16 parameter support | anchor-mix.decide_wholes_differ | family step:mix.decide_wholes_differ: no recorded parameters to replay |
-| G4 solvability | anchor-mix.meth_convert | the worked example's moves pass 2 of 2 other seeds |
+| G4 solvability | anchor-mix.meth_convert | the worked example's moves pass 10 of 10 other seeds |
 | G16 parameter support | anchor-mix.meth_convert | family step:mix.meth_convert: no recorded parameters to replay |
-| G4 solvability | anchor-mix.meth_wholes | the worked example's moves pass 2 of 2 other seeds |
+| G4 solvability | anchor-mix.meth_wholes | the worked example's moves pass 10 of 10 other seeds |
 | G16 parameter support | anchor-mix.meth_wholes | family step:mix.meth_wholes: no recorded parameters to replay |
 | G10 solvability | anchor-mul.double | no stored worked solution: the item names bank problem anchor-mul.double+step:mul.double@1, which is not in the bank (note 15 §7.16 rule 1) |
 | G12 carrier binding | anchor-mul.double | no stored worked solution to bind against (G10 reports why) |
@@ -367,11 +366,11 @@ the route search expands the offered space.
 | G10 solvability | anchor-pv.zero_out | no stored worked solution: the item names bank problem anchor-pv.zero_out+step:pv.zero_out@1, which is not in the bank (note 15 §7.16 rule 1) |
 | G12 carrier binding | anchor-pv.zero_out | no stored worked solution to bind against (G10 reports why) |
 | G16 parameter support | anchor-pv.zero_out | family step:pv.zero_out: no recorded parameters to replay |
-| G4 solvability | anchor-rect.meth_divide | the worked example's moves pass 90 of 90 other seeds |
+| G4 solvability | anchor-rect.meth_divide | the worked example's moves pass 1 of 1 other seeds |
 | G16 parameter support | anchor-rect.meth_divide | family step:rect.meth_divide: no recorded parameters to replay |
-| G4 solvability | anchor-rect.meth_one | the worked example's moves pass 90 of 90 other seeds |
+| G4 solvability | anchor-rect.meth_one | the worked example's moves pass 1 of 1 other seeds |
 | G16 parameter support | anchor-rect.meth_one | family step:rect.meth_one: no recorded parameters to replay |
-| G4 solvability | anchor-rect.meth_recall | the worked example's moves pass 90 of 90 other seeds |
+| G4 solvability | anchor-rect.meth_recall | the worked example's moves pass 1 of 1 other seeds |
 | G16 parameter support | anchor-rect.meth_recall | family step:rect.meth_recall: no recorded parameters to replay |
 | G16 parameter support | anchor-rel.add_to_make | family step:rel.add_to_make: no recorded parameters to replay |
 | G16 parameter support | anchor-rel.area | family step:rel.area: no recorded parameters to replay |
