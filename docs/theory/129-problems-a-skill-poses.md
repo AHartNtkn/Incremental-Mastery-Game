@@ -1,8 +1,10 @@
 # 129. How many distinct problems a skill poses over its life
 
-**Status:** resolution in part (Claude, 2026-12-02). §2 is built
-(`POOL_PROBLEMS`); §3 is open, asked in
-[ask 130](130-when-a-repeat-is-harmful-ask.md). Governs: the posed pool's
+**Status:** resolution (Claude, 2026-12-02). §2 is built
+(`POOL_PROBLEMS`); §3 derives the rule for every player (Anthony, 13:01:
+"What is the objective, well-defined mathematical problem whose solution
+would tell you the result"); its open-family case, drawing problems as a
+pool runs low, is not built yet. Governs: the posed pool's
 size: POOL_PROBLEMS (game/tools/constants.py),
 content/grade4/procedure/tools/pool.py SEEDS. Update this line and the
 index row when it becomes a rule (CLAUDE.md, "How to settle an open
@@ -51,32 +53,66 @@ tree); a review timed earlier than recall 0.9 adds reviews, and a
 multi-item review adds posings. Neither has a closed-form count, which is
 the reason §3 replaces this bound rather than refining it.
 
-## 3. Every player (open: ask 130)
+## 3. Every player: when a repeat can pass a player without the skill
 
 A player who fails reviews is reviewed again with no fixed end, so no
-finite pool avoids repeats for every player, and the requirement cannot
-be "never repeat". What a repeat costs is the reason the rule exists: a
-scored item should show whether the player can do the skill, and a
-problem seen before can be passed by remembering that problem's answer.
-In note 42's channel model this is guessing: the scored vote is sound
-with probability g although the skill is absent. Note 42 Q2 certifies the
-lesson verdict for g ≤ 0.10, and gate G14 holds random play's pass rate
-to MAX_GUESS = 0.05; what is left for passing by remembering a seen
-problem is 0.10 − 0.05 = 0.05.
+finite pool avoids repeats for every player. What a repeat costs is the
+reason the rule exists: a scored problem should show whether the player
+can do the skill, and a problem seen before can be passed by remembering
+its answer. An earlier version of this section asked the outside
+researchers for a law of how fast a specific problem's answer is
+forgotten. That law is an empirical fact about memory and the rule does
+not need it: the worst case decides it.
 
-So the requirement for every player is: the probability that a player
-without the skill passes a problem they were shown before, by recalling
-that problem, stays at most 0.05. With the least-recently-seen rotation, a
-problem returns only after the other N − 1 have been posed, so it returns
-no sooner than (N − 1)/r days after its last showing, r the most problems
-the skill can pose in a day. If a law gives the time h after which the
-recall of a specific problem's answer is at most 0.05 (as a function of
-how often it was shown), the pool size follows: N ≥ r·h + 1. That law is
-the open part; nothing in the project's research gives it, and it is the
-ask in [note 130](130-when-a-repeat-is-harmful-ask.md), with the second
-case it must settle: skills whose input set is finite and smaller than
-any such N (note 128 §3: a relation sign, a truth value, a unit pair),
-where every problem is seen early and often.
+**The problem.** A family's problems are drawn from a distribution D (its
+draws, which estimate the sampled exam problems', P §7.2); the pool P is
+a finite set of them. Note 42's verdict rule is certified for a vote that
+is right with probability at least 1 − s, s = 0.10, when the player holds
+the skill. Take the player with perfect memory who answers right exactly
+the problems shown to them with their answers (worked example,
+correction, or their own right answer). Any player who forgets passes
+fewer repeats, so a bound that holds for this player holds for every
+player.
+
+**The solution.** The game poses a problem the player has not been shown
+while one is left (decision 2026-12-02 "No problem is posed twice while
+an unseen one is left"). Until the pool is used up, every scored problem
+is one the player has never seen, a draw from D like any other, and
+memory adds nothing to it. Once the pool is used up, the perfect-memory
+player passes every repeat. That player's accuracy on a problem drawn
+from D is at least D(P) = 1 − m, m the probability mass of D outside the
+pool. So:
+
+- if **m ≤ s**, knowing every problem in the pool already meets the
+  accuracy the verdict counts as holding the skill, and a repeat cannot
+  pass a player who lacks it. Repeats are harmless; the pool needs no
+  more problems.
+- if **m > s**, a repeat can pass a player who lacks the skill, so the
+  pool must not be used up: it needs at least as many problems as the
+  player is posed. For a player who keeps failing that has no bound, so
+  the pool must grow as it is used, by the same draws that build it
+  (P §7.18 rule 12; `tools/pool.py`).
+
+m is measured, not estimated by a constant: the share of fresh draws of
+D (2,000 per family, at the pool's θs) whose problem is not in the pool.
+At POOL_PROBLEMS = 30, 6 of grade 4's 108 drawn families have m = 0 (their
+draws' support is used up, note 131 §1: `equiv_denominator`,
+`equiv_numerator_model`, `name_figure`, `order_units`, `regroup_units`,
+`turn_degrees`); the other 102 have m from 0.14 to 1. A written anchor
+whose step takes a finite symbolic input (note 128 §3: a relation sign, a
+truth value, a unit pair) holds its whole domain, so m = 0: for those
+skills knowing the table is the skill, and a right answer on a seen
+problem is evidence of it.
+
+**What is left to build.** For the 102 families with m > s, a player who
+fails reviews eventually exhausts 30 problems (after the lesson's 7 and
+23 more posings). Growing their pools as they are used needs new
+instances with stored, step-checked worked solutions, which only the
+subject's trace builder writes, at build time; the game has no trace
+builder at run time. That is engineering, not research: either the
+stored pool is made as large as the posings the game can make within a
+stated horizon, or the trace builder runs in the game (the subject's
+rules already load there through Pyodide).
 
 ## 4. Result of the build
 

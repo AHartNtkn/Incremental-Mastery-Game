@@ -1,7 +1,7 @@
 # 128. Single-step pools large enough for a lesson
 
 **Status:** resolution in part (Claude, 2026-12-02), built for §2;
-§3 is asked in ask 130; §4 is open. The pool's target size is now
+§3 is settled by note 129 §3; §4 is open. The pool's target size is now
 POOL_PROBLEMS (note 129), not one lesson's 7; §2's fill rule applies to
 it unchanged. Governs: a written anchor's posed pool:
 content/grade4/procedure/tools/instances.py (harvest). Update this line
@@ -71,10 +71,10 @@ the pool already holds all of it: a relation sign (`test.is_less`,
 `rnd.decide_down_half`, `mix.decide_wholes_differ`), a truth value
 (`logic.and`, `logic.and_not`, `fac.decide_go_on`), a side
 (`ang.decide_inner`), a shape name (`geo.side_count`, `ang.full_turn`), a
-unit pair (`unit.factor`). No draw can add a problem there. Whether a
-right answer on an already-seen problem of such a skill is evidence of the
-skill, or whether such a skill must be scored some other way, is asked in
-[ask 130](130-when-a-repeat-is-harmful-ask.md) question 3.
+unit pair (`unit.factor`). No draw can add a problem there, and none is needed: the pool holds the
+step's whole domain, so a player who knows every problem in it holds the
+skill, and a right answer on a seen problem is evidence of it (note 129
+§3, m = 0).
 
 ## 4. Open: numeric steps whose sampled inputs are few
 

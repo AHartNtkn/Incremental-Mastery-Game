@@ -3,8 +3,8 @@
 **Status:** resolution (Claude, 2026-12-02), built. Governs: the size of
 a group posed together (interfaces/scripts/compile_items.ts), G4's copy
 test (interfaces/src/engine/gates.ts), distinct pool draws
-(content/grade4/procedure/tools/pool.py). Its finite-set case waits on
-[ask 130](130-when-a-repeat-is-harmful-ask.md) question 3.
+(content/grade4/procedure/tools/pool.py). Its finite-set case (§2) is
+derived and not built.
 
 **The question.** G4 replays the worked example's moves (seed 0) on the
 item's other posed problems and fails the item when they pass on more
@@ -33,7 +33,7 @@ So copying is held to the same bound as random play: c ≤ MAX_GUESS. Both
 are bounds on a strategy that needs no skill; a player uses one of them
 on an attempt, so the item's rate is the larger of the two, and the
 remaining 0.05 of g stays with recall of a problem seen before (note 129
-§3, ask 130). The quarter is replaced by MAX_GUESS in G4.
+§3). The quarter is replaced by MAX_GUESS in G4.
 
 Two things in the pool made c larger than the skill warrants, and the
 first is a defect, not a property:
@@ -72,14 +72,24 @@ member in the same place. The compiler (`compile_items.ts`) computes it;
 G4 replays the moves in a session and checks the same bound.
 
 Where no group of at most the family's distinct problems brings c(n) to
-the bound, the set of problems is too small for any group: its groups
-repeat in turn, so a copy is right on at least about one in d of them, d
-the distinct problems. That is the finite set of ask 130 question 3
-(whether a right answer on such a skill is evidence of it, or the skill
-must be scored inside larger problems); the item keeps the size random
-play gives it, and G4 reports it until that question is answered. It
-includes every method choice whose answer is the same on every problem
-(the `meth.*` anchors), where c = 1 and no group can help.
+the bound, the set of problems is too small for groups of consecutive
+pool problems: they repeat in turn, so a copy is right on at least about
+one in d of them, d the distinct problems. The same worst case as note
+129 §3 decides these. Copying is a constant answer, and its accuracy on
+the family's draws is c:
+
+- where **c ≥ 1 − s** (s = 0.10, note 42), a player who gives the
+  example's answer every time meets the accuracy the verdict counts as
+  holding the skill, so the step posed alone cannot tell the skill from
+  that constant. It includes every method choice whose answer is the same
+  on every problem (the `meth.*` anchors, c = 1). Whether such a step is
+  posed alone at all is the procedure question of note 128 §4 (design
+  Part D).
+- where **c < 1 − s**, a group whose members are independent draws from
+  the family's problems is copied right with probability exactly cⁿ, so
+  n = ⌈ln MAX_GUESS / ln c⌉ meets the bound whatever d is. That needs the
+  groups stored as draws of n problems each, not as runs of consecutive
+  pool problems; it is not built, and G4 reports these items until it is.
 
 ## 3. Result of the build
 
@@ -92,7 +102,7 @@ problems and `anchor-frac.cmp_like` 3. Gates against the run before:
   quarter, two pass. The copy failures left are the finite sets of §2
   (the method choices and other steps whose answer is the same on every
   problem, with c = 1; steps with 2 to 17 distinct problems), which wait
-  on ask 130 question 3, and `GEN-between_test-gate`, which writes numbers
+  on the two cases there, and `GEN-between_test-gate`, which writes numbers
   into its chart's given rows: the compiler does not yet pose such a
   family as a group (the given rows are one pool, not one per member's
   chart), so §2's rule cannot reach it.

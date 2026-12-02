@@ -274,7 +274,7 @@ for (const q of bank) {
       };
       // n the fewest that bring both the random guess (g^n) and the copy rate to MAX_GUESS; where no group
       // of at most the family's distinct problems brings the copy rate there (a finite set of problems,
-      // theory/130 question 3), the random guess alone sizes it and G4 reports the copy
+      // theory/131 §2), the random guess alone sizes it and G4 reports the copy
       let n = g > MAX_GUESS ? Math.ceil(Math.log(MAX_GUESS) / Math.log(g)) : 1;
       const byCopy = Array.from({ length: Math.max(0, distinct.length - n + 1) }, (_, i) => n + i).find((m) => copyRate(m) <= MAX_GUESS);
       if (byCopy !== undefined) n = byCopy;
