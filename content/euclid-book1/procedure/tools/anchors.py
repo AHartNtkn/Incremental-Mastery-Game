@@ -57,7 +57,7 @@ def _walk(steps, givens, res, args, fig, drawn):
             v = {"given": lambda: givens[name], "step": lambda: res[name],
                  "arg": lambda: args[int(name)], "fig": lambda: fig[name]}[kind]()
             if comp:
-                v = P.facts_of(v)[int(comp)] if isinstance(v, dict) else v[int(comp)]
+                v = P.component(v, comp) if isinstance(v, dict) else v[int(comp)]
             vals.append(v)
         if st.get("kind") == "suppose":
             yield from _walk(st["expansion"], givens, {}, [st["supposed"]] + vals, st["figure"], list(drawn))

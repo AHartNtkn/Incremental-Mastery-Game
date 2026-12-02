@@ -74,7 +74,7 @@ def walk(steps, givens, res=None, args=None, fig=None, scope=0, path=""):
             v = {"given": lambda: givens[name], "step": lambda: res[name],
                  "arg": lambda: args[int(name)], "fig": lambda: fig[name]}[kind]()
             if comp:
-                v = P.facts_of(v)[int(comp)]
+                v = P.component(v, comp)
             vals.append(v)
         if st.get("kind") == "suppose":
             CTX[id(st)] = (st["figure"], [st["supposed"]] + vals)
@@ -99,7 +99,7 @@ def try_rule(rule, vals, points):
     if "options" in prod:
         return list(prod["options"](vals))
     if rule in P.WANT:
-        _, facts = P.WANT[rule](vals, "Z")
+        _, facts = P.WANT[rule](vals, P.new_names(rule))
         return [{"facts": facts}]
     raise Unsearchable(rule)
 
@@ -298,7 +298,7 @@ def _menus_for_trace(flat, steps, givens, palette, read_last):
         for ref in st["inputs"]:
             ref, _, comp = str(ref).partition("#")
             if ref.startswith("step:"):
-                used.setdefault((scope, ref[5:]), set()).add(int(comp) if comp else None)
+                used.setdefault((scope, ref[5:]), set()).add(int(comp) if comp.isdigit() else None)
     last = {}
     for st, _, scope in flat:
         last[scope] = st
@@ -366,12 +366,13 @@ def _menus_for_trace(flat, steps, givens, palette, read_last):
         P.READING.update(log=None, known=None)
         r = st["result"]
         if scope == 0 and st.get("kind") != "suppose":
-            if P.is_point(r):
-                m[r["pt"]] = tuple(r["at"])
+            for p in P.result_points(r):
+                m[p["pt"]] = tuple(p["at"])
             for L in P.step_lines(rule, [x for x in (vals or []) if x is not None], r):
                 P.add_line(lines, L)
-        if P.is_point(r):
-            a["pt"][r["pt"]] = {k: r[k] for k in ("pt", "at")}
+        if P.result_points(r):
+            for p in P.result_points(r):
+                a["pt"][p["pt"]] = {k: p[k] for k in ("pt", "at")}
         elif value_type(r) == "obj":
             a["obj"].append(r)
         a["fact"].extend(f for f in P.facts_of(r) if f not in a["fact"])

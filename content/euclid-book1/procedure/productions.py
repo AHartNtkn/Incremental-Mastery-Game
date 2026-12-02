@@ -22,6 +22,11 @@ Values.
   of one proposition) is a conjunction; "#k" reads its k-th fact.
 - A drawn object is {"seg": "AB"}, {"circle": ["C", "P"]} (centre C,
   through P), {"ray": ["A", "B"]} (AB produced beyond B).
+- A construction's result is its new point with the facts it guarantees
+  ({"pt", "at", "facts"}); one that makes a figure of several new points
+  (MAKES: I.42, I.44, I.45, I.46) gives {"points": {name: [x, y], ...},
+  "facts": [...]}, and a later step takes its point X as the component
+  "#X" of that step (`component`), as "#k" takes its k-th fact.
 
 Base (note 43): exactly the gestures of the drag interface, Euclid's
 postulates and the marking of points: join two points, draw a circle,
@@ -959,6 +964,26 @@ def pars_of(v):
     return [(f[1], f[2]) for f in facts_of(v) if f[0] == "par"]
 
 
+def result_points(r):
+    """The points a step's result makes, as point values: a point, or each
+    point of a construction that makes several (MAKES)."""
+    if is_point(r):
+        return [r]
+    if isinstance(r, dict) and isinstance(r.get("points"), dict):
+        return [{"pt": k, "at": list(x)} for k, x in r["points"].items()]
+    return []
+
+
+def component(v, comp):
+    """A step input's component: "#k" the k-th fact of the value, "#X" the
+    point X of a construction that makes several points."""
+    if comp.isdigit():
+        return facts_of(v)[int(comp)]
+    pts = {p["pt"]: p for p in result_points(v)}
+    assert comp in pts, f"no point {comp} in {v}"
+    return pts[comp]
+
+
 def _off_line(p, q, r):
     """The distance of r from the straight line pq."""
     d = dist(p, q)
@@ -1169,6 +1194,13 @@ def step_lines(rule, vals, result):
     out = []
     if isinstance(result, dict) and ("seg" in result or "ray" in result):
         out.append(set(result.get("seg") or result.get("ray")))
+    # a straight line a proposition proves (I.14)
+    out += [set(f[1]) for f in facts_of(result) if f[0] == "line"]
+    if rule == "c.I42" and isinstance(result, dict) and isinstance(result.get("points"), dict):
+        # E on BC, and F, G on the straight line through A parallel to BC
+        E, F, G = result["points"]
+        A, B, C = (v["pt"] for v in vals[:3])
+        out += [{B, E, C}, {A, F, G}]
     if not is_point(result):
         return out
     n = result["pt"]
@@ -1274,7 +1306,7 @@ def reading_findings(givens, steps, family=None):
                 for ref in st["inputs"]:
                     ref, _, comp = str(ref).partition("#")
                     v = vals_of.get(ref)
-                    vals.append(facts_of(v)[int(comp)] if comp else v)
+                    vals.append(component(v, comp) if comp and v is not None else v)
                 if all(v is not None for v in vals):
                     prod = PRODUCTIONS[st["rule"]]
                     READING["log"] = []
@@ -1293,8 +1325,8 @@ def reading_findings(givens, steps, family=None):
                     READING["log"] = None
             vals_of[f"step:{st['id']}"] = r = st["result"]
             if st.get("kind") != "suppose":
-                if is_point(r):
-                    m[r["pt"]] = tuple(r["at"])
+                for p in result_points(r):
+                    m[p["pt"]] = tuple(p["at"])
                 pars += pars_of(r)
                 for L in step_lines(st["rule"], [v for v in (vals or []) if v is not None], r):
                     add_line(lines, L)
@@ -2271,15 +2303,17 @@ def _tri_one(result):
     return ["".join(pts)]
 
 
-def with_triangles(fn, nfacts, ntri, tris_of):
+def with_triangles(fn, nfacts, ntri, tris_of, of_facts=False):
     """A proposition whose hypothesis is "a triangle": after its facts it takes
     the vertices of each triangle it speaks of, which must be those letters
-    and not in one straight line (the figure check of the module docstring)."""
+    and not in one straight line (the figure check of the module docstring).
+    The triangles are read off the result, or off the facts (`of_facts`)
+    where the result does not name them (I.24: the bases alone)."""
     def run(v):
         facts, pts = v[:nfacts], v[nfacts:]
         assert len(pts) == 3 * ntri and all(is_point(p) for p in pts)
         r = fn(facts)
-        want = sorted("".join(sorted(t)) for t in tris_of(r))
+        want = sorted("".join(sorted(t)) for t in tris_of(facts if of_facts else r))
         got = sorted("".join(sorted(p["pt"] for p in pts[3 * i:3 * i + 3])) for i in range(ntri))
         assert want == got, (want, got)
         for i in range(ntri):
@@ -2291,9 +2325,9 @@ def with_triangles(fn, nfacts, ntri, tris_of):
     return run
 
 
-def _treg(pid, fn, nfacts, ntri, tris_of):
-    reg(pid, "infer", arity=nfacts + 3 * ntri, run=with_triangles(fn, nfacts, ntri, tris_of),
-        triangles=(nfacts, lambda facts: tris_of(fn(facts))))
+def _treg(pid, fn, nfacts, ntri, tris_of, of_facts=False):
+    reg(pid, "infer", arity=nfacts + 3 * ntri, run=with_triangles(fn, nfacts, ntri, tris_of, of_facts),
+        triangles=(nfacts, (lambda facts: tris_of(facts)) if of_facts else (lambda facts: tris_of(fn(facts)))))
 
 
 _treg("I.4", _I4, 3, 2, _tri_by_tri)
@@ -2780,7 +2814,7 @@ reg("rec.on_line", "recognize", arity=None, run=_on_line)
 # A construction whose point only names the line it makes: the point is taken
 # where the learner chooses on that line (note 61 F3). (index of the input the
 # line starts from, whether only the ray from it beyond nothing else counts)
-FREE_ON = {"c.I9": (1, True), "c.I11": (0, False), "c.I31.line": (0, False)}
+FREE_ON = {"c.I9": (1, True), "c.I11": (0, False), "c.I31.line": (0, False), "c.I23": (0, True)}
 
 
 def free_place_ok(rule, v, at0, at):
@@ -2919,9 +2953,209 @@ def _want_I9(v, n):
     return (A_[0] + k * w[0], A_[1] + k * w[1]), [eq([ang(B, A, n)], [ang(n, A, C)])]
 
 
+def _want_I2(v, n):
+    """I.2: at the point A place a straight line equal to the straight line BC
+    (inputs A, B, C: A is joined to the end B). Euclid's construction fixes
+    the place: the equilateral triangle on AB with its vertex D on the left of
+    the direction A to B (as c.I1), and the new point on DA produced beyond
+    A, at the distance BC from A."""
+    a, b, c = v
+    A_, B_ = xy(a), xy(b)
+    assert dist(A_, B_) > EPS
+    u = sub(B_, A_)
+    k = 3 ** 0.5 / 2
+    D_ = ((A_[0] + B_[0]) / 2 - k * u[1], (A_[1] + B_[1]) / 2 + k * u[0])
+    at = add_at(A_, sub(A_, D_), dist(B_, xy(c)))
+    return at, [eq([seg(a["pt"], n)], [seg(b["pt"], c["pt"])])]
+
+
+def _want_I22(v, n):
+    """I.22: out of three straight lines FG, AB, CD, any two of which are
+    together greater than the remaining one, construct a triangle on FG: the
+    new point K has FK equal to AB and GK equal to CD, on the left of the
+    direction F to G (as c.I1). Inputs F, G, A, B, C, D, then the three facts
+    that any two are greater than the third (in any order); the facts are read
+    first."""
+    have = [one_fact(x) for x in v[6:9]]
+    assert len(v) == 9 and all(f is not None and f[0] == ">" for f in have)
+    named_seq(v[:2], fact_letters(*have))
+    named_seq(v[2:4], fact_letters(*have))
+    named_seq(v[4:6], fact_letters(*have))
+    F, G, A, B, C, D = names(v[:6])
+    want = [gt([seg(F, G), seg(A, B)], [seg(C, D)]), gt([seg(F, G), seg(C, D)], [seg(A, B)]),
+            gt([seg(A, B), seg(C, D)], [seg(F, G)])]
+    assert sorted(map(str, have)) == sorted(map(str, want)), "not any two of the three greater than the third"
+    F_, G_ = xy(v[0]), xy(v[1])
+    d0, r1, r2 = dist(F_, G_), dist(xy(v[2]), xy(v[3])), dist(xy(v[4]), xy(v[5]))
+    x = (d0 ** 2 + r1 ** 2 - r2 ** 2) / (2 * d0)
+    h2 = r1 ** 2 - x ** 2
+    assert h2 > 0, "the circles do not meet"
+    h = h2 ** 0.5
+    e = (G_[0] - F_[0]) / d0, (G_[1] - F_[1]) / d0
+    at = (F_[0] + x * e[0] - h * e[1], F_[1] + x * e[1] + h * e[0])
+    return at, [eq([seg(F, n)], [seg(A, B)]), eq([seg(G, n)], [seg(C, D)])]
+
+
+def _rotate(u, th):
+    c, s = math.cos(th), math.sin(th)
+    return (u[0] * c - u[1] * s, u[0] * s + u[1] * c)
+
+
+def _turn(v_, w, u):
+    """The signed angle turning the direction v_w onto v_u (radians)."""
+    a, b = sub(w, v_), sub(u, v_)
+    return math.atan2(cross(a, b), dot(a, b))
+
+
+def _want_I23(v, n):
+    """I.23: on the straight line AB, at its point A, construct an angle equal
+    to the angle DCE (inputs A, B, D, C, E). The new point F only names the
+    arm AF (FREE_ON): the angle FAB is DCE turned the same way, F answering
+    to D and B to E, so the order of D and E chooses the side of AB. Its
+    default place is as far from A as D is from C."""
+    a, b, d, c, e = v
+    A_, B_ = xy(a), xy(b)
+    assert dist(A_, B_) > EPS and triangle(xy(d), xy(c), xy(e))
+    w = _rotate(sub(B_, A_), _turn(xy(c), xy(e), xy(d)))
+    at = add_at(A_, w, dist(xy(c), xy(d)))
+    A, B, D, C, E_ = names(v)
+    return at, [eq([ang(n, A, B)], [ang(D, C, E_)])]
+
+
+# Constructions that make several points (a figure): the result is
+# {"points": {name: [x, y], ...}, "facts": [...]}, the points in the order the
+# construction names them, and a later step takes one of them as the step's
+# component "#X" (`component`). The count each makes:
+MAKES = {"c.I42": 3, "c.I44": 2, "c.I45": 2, "c.I46": 2}
+
+
+def _new_names(ns, k):
+    """The k names of the points a construction makes, one letter each."""
+    assert isinstance(ns, str) and len(ns) == k and len(set(ns)) == k, f"{k} new names"
+    return list(ns)
+
+
+def new_names(rule):
+    """Stand-in names for the points a construction makes, where only the
+    kinds of its facts are wanted (the menu search)."""
+    return "zyxw"[:MAKES[rule]] if rule in MAKES else "Z"
+
+
+def _apply(A_, B_, U_, V_, W_, area):
+    """I.44's figure: on AB the parallelogram ABXY whose angle ABX is the angle
+    UVW turned the same way (X answering to U, B to V, A to W), of the area
+    given. Returns the places of X and Y."""
+    th = _turn(V_, W_, U_)
+    assert abs(math.sin(th)) > EPS
+    w = _rotate(sub(A_, B_), th)
+    X_ = add_at(B_, w, area / (dist(A_, B_) * abs(math.sin(th))))
+    return X_, (A_[0] + X_[0] - B_[0], A_[1] + X_[1] - B_[1])
+
+
+def _want_I42(v, ns):
+    """I.42: in the angle UVW construct a parallelogram equal to the triangle
+    ABC (inputs A, B, C, U, V, W). Euclid's figure: E bisects BC, the angle
+    CEF is UVW with F on the straight line through A parallel to BC, and G
+    completes the parallelogram FECG (so B, E, C and F, A, G each lie on one
+    straight line). New points E, F, G."""
+    E, F, G = _new_names(ns, 3)
+    a, b, c, u, vv, w = v
+    A_, B_, C_ = xy(a), xy(b), xy(c)
+    assert triangle(A_, B_, C_) and triangle(xy(u), xy(vv), xy(w))
+    E_ = ((B_[0] + C_[0]) / 2, (B_[1] + C_[1]) / 2)
+    th = abs(_turn(xy(vv), xy(w), xy(u)))
+    sg = side(A_, B_, C_)
+    d = _rotate(sub(C_, E_), sg * th)
+    F_ = add_at(E_, d, _off_line(B_, C_, A_) / math.sin(th))
+    G_ = (C_[0] + F_[0] - E_[0], C_[1] + F_[1] - E_[1])
+    Cn, A, B, U, V, W = c["pt"], a["pt"], b["pt"], u["pt"], vv["pt"], w["pt"]
+    return {E: E_, F: F_, G: G_}, [["pg", fig_name("pg", F + E + Cn + G)], eq([quad(F, E, Cn, G)], [tri(A, B, Cn)]),
+                                   eq([ang(Cn, E, F)], [ang(U, V, W)])]
+
+
+def _want_I44(v, ns):
+    """I.44: to the straight line AB apply, in the angle UVW, a parallelogram
+    equal to the triangle PQR (inputs A, B, U, V, W, P, Q, R): the
+    parallelogram ABXY, its angle ABX the angle UVW turned the same way (the
+    order of U and W chooses the side of AB). New points X, Y."""
+    X, Y = _new_names(ns, 2)
+    a, b, u, vv, w, p, q, r = v
+    assert dist(xy(a), xy(b)) > EPS and triangle(xy(u), xy(vv), xy(w)) and triangle(xy(p), xy(q), xy(r))
+    m = coords(v)
+    A, B, U, V, W, P_, Q, R = names(v)
+    X_, Y_ = _apply(xy(a), xy(b), xy(u), xy(vv), xy(w), _area([P_, Q, R], m))
+    return {X: X_, Y: Y_}, [["pg", fig_name("pg", A + B + X + Y)], eq([quad(A, B, X, Y)], [tri(P_, Q, R)]),
+                            eq([ang(A, B, X)], [ang(U, V, W)])]
+
+
+def _want_I45(v, ns):
+    """I.45, applied to a given straight line (as I.44 from I.42): to the
+    straight line AB apply, in the angle UVW, a parallelogram equal to the
+    rectilineal figure whose corners in order round it are the inputs after
+    U, V, W (four or more, with no re-entrant angle). The parallelogram ABXY
+    as c.I44. New points X, Y."""
+    X, Y = _new_names(ns, 2)
+    poly = v[5:]
+    assert len(poly) >= 4
+    # the figure first, each corner tested as soon as its point is read, so
+    # that a binding that fails is refused early (the menu search)
+    P_, turns = [], set()
+    for p in poly:
+        P_.append(xy(p))
+        if len(P_) >= 3:
+            turns.add(side(P_[-1], P_[-3], P_[-2]))
+            assert turns in ({1}, {-1}), "not a figure without re-entrant angles"
+    k = len(P_)
+    turns |= {side(P_[(i + 2) % k], P_[i], P_[(i + 1) % k]) for i in (k - 2, k - 1)}
+    assert turns in ({1}, {-1}), "not a figure without re-entrant angles"
+    whole = sum(_turn(P_[i], P_[i - 1], P_[(i + 1) % k]) for i in range(k))
+    assert abs(abs(whole) - k * math.pi + 2 * math.pi) < 1e-6, "a figure that turns more than once round"
+    a, b, u, vv, w = v[:5]
+    assert dist(xy(a), xy(b)) > EPS and triangle(xy(u), xy(vv), xy(w))
+    m = coords(v)
+    A, B, U, V, W = names(v[:5])
+    fig = names(poly)
+    X_, Y_ = _apply(xy(a), xy(b), xy(u), xy(vv), xy(w), _area(fig, m))
+    return {X: X_, Y: Y_}, [["pg", fig_name("pg", A + B + X + Y)], eq([quad(A, B, X, Y)], [quad(*fig)]),
+                            eq([ang(A, B, X)], [ang(U, V, W)])]
+
+
+def _want_I46(v, ns):
+    """I.46: on the straight line AB describe a square ABXY, on the left of
+    the direction A to B (as c.I1, c.I11). New points X (next to B), Y."""
+    X, Y = _new_names(ns, 2)
+    a, b = v
+    A_, B_ = xy(a), xy(b)
+    assert dist(A_, B_) > EPS
+    u = sub(B_, A_)
+    return ({X: (B_[0] - u[1], B_[1] + u[0]), Y: (A_[0] - u[1], A_[1] + u[0])},
+            [["sq", fig_name("sq", a["pt"] + b["pt"] + X + Y)]])
+
+
+def _tool_points(v, r, want):
+    """Check the result of a construction that makes several points: each a new
+    name at a new place (one name, one place), at the computed place, with
+    the construction's facts."""
+    if not (isinstance(r, dict) and isinstance(r.get("points"), dict) and "facts" in r and "pt" not in r):
+        return False
+    ns = "".join(r["points"])
+    try:
+        ats, facts = want(v, ns)
+    except AssertionError:
+        return False
+    seen = coords(v)
+    for k in ns:
+        at = tuple(r["points"][k])
+        if not new_place(k, at, seen) or dist(at, ats[k]) >= 1e-6:
+            return False
+        seen[k] = at
+    return sorted(map(str, r["facts"])) == sorted(map(str, facts))
+
+
 WANT = {"c.I9": _want_I9, "c.I10": _want_I10, "c.I12": _want_I12, "c.I3": _want_I3_produced,
         "c.I3.on": _want_I3_on, "c.I11": _want_I11, "c.I1": _want_I1,
-        "c.I31.line": _want_I31_line}
+        "c.I31.line": _want_I31_line, "c.I2": _want_I2, "c.I22": _want_I22, "c.I23": _want_I23,
+        "c.I42": _want_I42, "c.I44": _want_I44, "c.I45": _want_I45, "c.I46": _want_I46}
 
 reg("c.I9", "execute", arity=3, check=lambda v, r: _tool_point(v, r, WANT["c.I9"], "c.I9"))
 reg("c.I10", "execute", arity=2, check=lambda v, r: _tool_point(v, r, WANT["c.I10"]))
@@ -2931,6 +3165,13 @@ reg("c.I3.on", "execute", arity=5, check=lambda v, r: _tool_point(v, r, WANT["c.
 reg("c.I1", "execute", arity=2, check=lambda v, r: _tool_point(v, r, WANT["c.I1"]))
 reg("c.I31.line", "execute", arity=3, check=lambda v, r: _tool_point(v, r, WANT["c.I31.line"], "c.I31.line"))
 reg("c.I11", "execute", arity=3, check=lambda v, r: _tool_point(v, r, WANT["c.I11"], "c.I11"))
+reg("c.I2", "execute", arity=3, check=lambda v, r: _tool_point(v, r, WANT["c.I2"]))
+reg("c.I22", "execute", arity=9, check=lambda v, r: _tool_point(v, r, WANT["c.I22"]))
+reg("c.I23", "execute", arity=5, check=lambda v, r: _tool_point(v, r, WANT["c.I23"], "c.I23"))
+reg("c.I42", "execute", arity=6, check=lambda v, r: _tool_points(v, r, WANT["c.I42"]))
+reg("c.I44", "execute", arity=8, check=lambda v, r: _tool_points(v, r, WANT["c.I44"]))
+reg("c.I45", "execute", arity=None, check=lambda v, r: _tool_points(v, r, WANT["c.I45"]))
+reg("c.I46", "execute", arity=2, check=lambda v, r: _tool_points(v, r, WANT["c.I46"]))
 
 
 
@@ -3065,6 +3306,189 @@ reg("ax.whole_part_sum", "infer", arity=1, run=_whole_part_sum)
 reg("ax.absurd", "infer", arity=2, run=_absurd, contradiction=True)
 reg("ax.not_unequal", "infer", arity=2, run=_not_unequal)
 
+
+# ---- the rest of Book I's theorems (note 134 §3 step 0: Π holds every
+#      statement of the target, not only those the traces so far needed)
+
+def _adjacent(nm, x, y):
+    """x and y are neighbouring corners of the figure named nm."""
+    i = nm.index(x)
+    return y in (nm[(i + 1) % len(nm)], nm[(i - 1) % len(nm)])
+
+
+def _corners_in_order(nm, ps):
+    """The points ps are the corners of the figure nm in its order round it
+    (from any corner, either way), read one point at a time so that a wrong
+    point fails when it is read."""
+    out = []
+    for p in ps:
+        x = p["pt"]
+        assert x in nm and x not in out and (not out or _adjacent(nm, out[-1], x))
+        out.append(x)
+    return out
+
+
+def _I7(v):
+    """I.7: on one straight line AB, two straight lines AC, BC from its ends
+    meeting at C cannot be equal, each to each, to two others AD, BD from the
+    same ends meeting at another point D on the same side of it. Inputs:
+    AC = AD, BC = BD, then A, B, C, D (C and D two places: one name, one
+    place); the result is the contradiction (note 51)."""
+    f1, f2 = one_fact(v[0]), one_fact(v[1])
+    a, b, c, d = v[2:6]
+    named_in((a,), fact_letters(f1))
+    named_in((b,), fact_letters(f2))
+    named_in((c, d), fact_letters(f1) & fact_letters(f2))
+    A, B, C, D = names(v[2:6])
+    assert f1 == eq([seg(A, C)], [seg(A, D)]) and f2 == eq([seg(B, C)], [seg(B, D)]), \
+        "not two pairs of equal straight lines from the ends of AB"
+    assert same_side(xy(c), xy(d), xy(a), xy(b))
+    return ["absurd"]
+
+
+def _I14(v):
+    """I.14: with the straight line AB, at its point B, two straight lines BC,
+    BD not on the same side of it make the adjacent angles ABC, ABD together
+    equal to two right angles: CB and BD are in one straight line. Inputs the
+    equality, then A, B, C, D. The result is the straight line as a proved
+    fact (a proof is one of the sources of an exact relation, note 61 F2)."""
+    f = one_fact(v[0])
+    x, y = eq_sides_of(f)
+    assert ["R", "R"] in (x, y), "not two right angles"
+    angs = x if y == ["R", "R"] else y
+    assert len(angs) == 2 and all(t.startswith("a:") for t in angs), "not two angles"
+    a, b, c, d = v[1:5]
+    named_in((b,), {letters(t)[1] for t in angs})
+    named_in((a,), set(letters(angs[0])[::2]) & set(letters(angs[1])[::2]))
+    named_in((c, d), fact_letters(f))
+    A, B, C, D = names(v[1:5])
+    assert f == eq([ang(A, B, C), ang(A, B, D)], ["R", "R"]), "not the adjacent angles at B"
+    assert opposite_sides(xy(c), xy(d), xy(a), xy(b))
+    return norm(["line", C + B + D])
+
+
+def _I21(v):
+    """I.21: on the side BC of the triangle ABC, two straight lines BD, DC from
+    its ends meet at D within the triangle: they are together less than BA,
+    AC, but contain a greater angle. Inputs A, B, C, D; result both."""
+    a, b, c, d = v
+    A_, B_, C_, D_ = (xy(p) for p in v)
+    assert triangle(A_, B_, C_)
+    assert same_side(D_, A_, B_, C_) and same_side(D_, C_, A_, B_) and same_side(D_, B_, A_, C_), \
+        "D is not within the triangle"
+    A, B, C, D = names(v)
+    return [gt([seg(B, A), seg(A, C)], [seg(B, D), seg(D, C)]), gt([ang(B, D, C)], [ang(B, A, C)])]
+
+
+def _I24(v):
+    """I.24: two triangles have two sides equal to two sides each to each,
+    and the angle contained by the equal sides in one greater than in the
+    other: its base is greater. Inputs AB = DE, AC = DF and the angle BAC
+    greater than EDF; result BC greater than EF."""
+    f1, f2, f3 = (one_fact(x) for x in v[:3])
+    assert f3[0] == ">"
+    g, h = single(f3[1]), single(f3[2])
+    assert g and h and g.startswith("a:") and h.startswith("a:"), "not one angle greater than another"
+    sides = {tuple(sorted(_match_sides(f1))), tuple(sorted(_match_sides(f2)))}
+    X, V, Y = letters(g)
+    U, W, Z = letters(h)
+    assert V != W, "the angles are at one point"
+    for X2, Y2 in ((U, Z), (Z, U)):
+        want = {tuple(sorted([seg(V, X), seg(W, X2)])), tuple(sorted([seg(V, Y), seg(W, Y2)]))}
+        if sides == want:
+            return gt([seg(X, Y)], [seg(X2, Y2)])
+    raise AssertionError("not two sides each to each about the unequal angles")
+
+
+def _I24_tris(facts):
+    """I.24's triangles: one at each angle of its inequality."""
+    f3 = one_fact(facts[2])
+    assert f3 is not None and f3[0] == ">"
+    g, h = single(f3[1]), single(f3[2])
+    assert g and h
+    return [letters(g), letters(h)]
+
+
+def _I25(v):
+    """I.25: two triangles have two sides equal to two sides each to each,
+    and the base of one greater than the base of the other: the angle
+    contained by the equal sides is greater in that one. Inputs AB = DE,
+    AC = DF and BC greater than EF; result the angle BAC greater than EDF."""
+    assert two_sides(one_fact(v[0]), one_fact(v[1]))
+    (p1, q1), (p2, q2) = (_match_sides(one_fact(x)) for x in v[:2])
+    f3 = one_fact(v[2])
+    assert f3[0] == ">"
+    b1, b2 = single(f3[1]), single(f3[2])
+    assert b1 and b2 and b1.startswith("s:") and b2.startswith("s:"), "not one base greater than another"
+    for P1, Q1 in ((p1, q1), (q1, p1)):
+        for P2, Q2 in ((p2, q2), (q2, p2)):
+            c1 = set(letters(P1)) & set(letters(P2))
+            c2 = set(letters(Q1)) & set(letters(Q2))
+            if len(c1) != 1 or len(c2) != 1:
+                continue
+            A, D = c1.pop(), c2.pop()
+            X, Y = letters(P1).replace(A, ""), letters(P2).replace(A, "")
+            U, W = letters(Q1).replace(D, ""), letters(Q2).replace(D, "")
+            if len({A, X, Y}) == 3 and len({D, U, W}) == 3 and b1 == seg(X, Y) and b2 == seg(U, W):
+                return gt([ang(X, A, Y)], [ang(U, D, W)])
+    raise AssertionError("not two sides each to each and their bases")
+
+
+def _I41(v):
+    """I.41: a parallelogram with the same base as a triangle and in the same
+    parallels is double of the triangle. Inputs: the parallel (the base's
+    straight line and the one through the corners opposite it), the
+    parallelogram, its corners in its order (the first two its base), the
+    triangle's vertex, then the points the parallel is written with that are
+    not among them, in the order written, each once; result the
+    parallelogram equal to the triangle twice."""
+    fg = one_fact(v[1])
+    assert fg[0] == "pg"
+    n = _corners_in_order(fg[1], v[2:6])
+    V = v[6]["pt"]
+    fp = one_fact(v[0])
+    assert fp[0] == "par"
+    extras(v, 7)
+    m = coords(v)
+    X, Y = n[0], n[1]
+    on = lambda L, xs: all(collinear(m[L[0]], m[L[1]], m[x], ask=2) for x in xs)
+    base = [L for L in (fp[1], fp[2]) if on(L, (X, Y))]
+    top = [L for L in (fp[1], fp[2]) if on(L, (n[2], n[3], V))]
+    assert base and top and base != top, "not the base's parallel and the parallel through the vertex"
+    return eq([quad(*n)], [tri(X, Y, V), tri(X, Y, V)])
+
+
+def _I43(v):
+    """I.43: in the parallelogram ABCD the complements of the parallelograms
+    about the diameter AC are equal. Inputs: the parallelogram ABCD, the
+    parallelogram about the diameter at A (AEKH), the one at C (CFKG), then
+    A, B, C, D in the first's order, E on AB, F on BC, G on CD, H on DA and K
+    on AC; result the complements EBFK and HKGD equal."""
+    big, p1, p2 = (one_fact(x) for x in v[:3])
+    assert big[0] == "pg" and p1[0] == "pg" and p2[0] == "pg"
+    ps = v[3:12]
+    A, B, C, D = _corners_in_order(big[1], ps[:4])
+    e, f, g, h, k = ps[4:9]
+    named_in((e, h, k), set(p1[1]))
+    named_in((f, g, k), set(p2[1]))
+    E, F, G, H, K = names(ps[4:9])
+    for fig, corner, s1, s2 in ((p1[1], A, E, H), (p2[1], C, F, G)):
+        assert set(fig) == {corner, s1, s2, K} and _adjacent(fig, corner, s1) and _adjacent(fig, corner, s2), \
+            "not a parallelogram about the diameter"
+    m = {p["pt"]: xy(p) for p in ps}
+    for x, y, z in ((A, E, B), (B, F, C), (C, G, D), (D, H, A), (A, K, C)):
+        assert between(m[x], m[y], m[z]), f"{y} is not on {x}{z}"
+    return eq([quad(E, B, F, K)], [quad(H, K, G, D)])
+
+
+reg("I.7", "infer", arity=6, run=_I7, contradiction=True)
+reg("I.14", "infer", arity=5, run=_I14)
+reg("I.21", "infer", arity=4, run=_I21)
+_treg("I.24", _I24, 3, 2, _I24_tris, of_facts=True)
+_treg("I.25", _I25, 3, 2, _tri_by_angle)
+reg("I.41", "infer", arity=None, extras=7, run=_I41)
+reg("I.43", "infer", arity=12, run=_I43)
+
 # ---------------------------------------------------------------- base, readers, checkers
 
 # ---- ports and conclusions (note 57 R3)
@@ -3177,6 +3601,20 @@ DECL = {
     "c.I11": ([_P3], {"=:a"}),
     "c.I12": ([_P3], {"=:a"}),
     "c.I31.line": ([_P3], {"par"}),
+    "I.7": ([["fact:=:s", "fact:=:s"] + _P4], {"absurd"}),
+    "I.14": ([["fact:=:a"] + _P4], {"line"}),
+    "I.21": ([_P4], {">:s", ">:a"}),
+    "I.24": ([["fact:=:s", "fact:=:s", "fact:>:a"]], {">:s"}),
+    "I.25": ([["fact:=:s", "fact:=:s", "fact:>:s"]], {">:a"}),
+    "I.41": ([[PAR, PG] + _P5], {"=:qt"}),
+    "I.43": ([[PG, PG, PG] + [PT] * 9], {"=:q"}),
+    "c.I2": ([_P3], {"=:s"}),
+    "c.I22": ([_P6 + ["fact:>:s"] * 3], {"=:s"}),
+    "c.I23": ([_P5], {"=:a"}),
+    "c.I42": ([_P6], {"pg", "=:qt", "=:a"}),
+    "c.I44": ([[PT] * 8], {"pg", "=:qt", "=:a"}),
+    "c.I45": ([_P5 + ["pt{4,None}"]], {"pg", "=:q", "=:a"}),
+    "c.I46": ([[PT, PT]], {"sq"}),
 }
 
 
@@ -3257,6 +3695,18 @@ SHARE = {
     "c.I11": [{0, 1}, {0, 2}],
     # a cut's ends may be vertices of the figure
     "fig.area_split": lambda n: _cross(range(n - 2), (n - 2, n - 1)),
+    # two triangles may have vertices in common (as I.4, I.8)
+    **{r: _cross((3, 4, 5), (6, 7, 8)) for r in ("I.24", "I.25")},
+    # the triangle's vertex may be a corner of the parallelogram opposite its base
+    "I.41": _cross((4, 5), (6,)),
+    # the three straight lines may have ends in common
+    "c.I22": _cross((0, 1), (2, 3)) + _cross((0, 1), (4, 5)) + _cross((2, 3), (4, 5)),
+    # the given angle may share points with the straight line, and with the
+    # triangle or figure
+    "c.I23": _cross((0, 1), (2, 3, 4)),
+    "c.I42": _cross((0, 1, 2), (3, 4, 5)),
+    "c.I44": _cross((0, 1), (2, 3, 4)) + _cross((0, 1), (5, 6, 7)) + _cross((2, 3, 4), (5, 6, 7)),
+    "c.I45": lambda n: _cross((0, 1), (2, 3, 4)) + _cross((0, 1), range(5, n)) + _cross((2, 3, 4), range(5, n)),
 }
 
 
@@ -3791,7 +4241,8 @@ def _figure_findings(givens, steps):
         for ref in st["inputs"]:
             ref, _, comp = str(ref).partition("#")
             if ref.startswith("step:") and ref[5:] in res:
-                if is_point(res[ref[5:]]) and not comp and PRODUCTIONS[st["rule"]]["role"] != "infer":
+                if (is_point(res[ref[5:]]) and not comp and PRODUCTIONS[st["rule"]]["role"] != "infer") \
+                        or (comp and not comp.isdigit()):
                     continue                 # the point itself, not its facts
                 fs = facts_of(res[ref[5:]])
                 read(fs if not comp else [fs[int(comp)]], f"step {st['id']} ({st['rule']}) uses {ref[5:]}, which")
@@ -3801,7 +4252,8 @@ def _figure_findings(givens, steps):
             vs = []
             for ref in st["inputs"][prod["triangles"][0]:]:
                 kind, _, name = str(ref).partition(":")
-                vs.append(givens[name]["pt"] if kind == "given" else res[name]["pt"])
+                name, _, comp = name.partition("#")
+                vs.append(givens[name]["pt"] if kind == "given" else component(res[name], comp)["pt"] if comp else res[name]["pt"])
             for i in range(0, len(vs) - 2, 3):
                 a, b, c = vs[i:i + 3]
                 for x, y in ((a, b), (b, c), (c, a)):
@@ -3811,11 +4263,11 @@ def _figure_findings(givens, steps):
         if st["rule"] == "g.join" and isinstance(r, dict) and "seg" in r and _covered(m, objs, *r["seg"]):
             # a step a learner does not take (trace review 5 S1, review 6 M3)
             out.append(f"step {st['id']} joins {r['seg']}, which is already drawn")
-        if is_point(r):
-            ok = new_place(r["pt"], tuple(r["at"]), m)
+        for p in result_points(r):
+            ok = new_place(p["pt"], tuple(p["at"]), m)
             if not ok:
-                out.append(f"step {st['id']} ({st['rule']}) puts {r['pt']} at the place of {place_of(tuple(r['at']), m) or r['pt']}")
-            m[r["pt"]] = tuple(r["at"])
+                out.append(f"step {st['id']} ({st['rule']}) puts {p['pt']} at the place of {place_of(tuple(p['at']), m) or p['pt']}")
+            m[p["pt"]] = tuple(p["at"])
         if isinstance(r, dict) and "seg" in r:
             objs.append(("seg", r["seg"][0], r["seg"][1]))
         if isinstance(r, dict) and "ray" in r:
@@ -3834,8 +4286,8 @@ def dead_produces(givens, steps):
     import copy
     m = {k: tuple(v["at"]) for k, v in givens.items() if is_point(v)}
     for st in steps:
-        if is_point(st["result"]):
-            m.setdefault(st["result"]["pt"], tuple(st["result"]["at"]))
+        for p in result_points(st["result"]):
+            m.setdefault(p["pt"], tuple(p["at"]))
     out = []
     base = _figure_findings(givens, steps)
     for i, st in enumerate(steps):
@@ -3886,11 +4338,11 @@ def _builder_refusals(givens, steps):
         if st["rule"] == "g.join" and isinstance(r, dict) and "seg" in r and all(x in m for x in r["seg"]) \
                 and _covered(m, objs, *r["seg"]):
             out.append(f"step {st['id']} joins {r['seg']}, which is already drawn")
-        if is_point(r):
-            ok = new_place(r["pt"], tuple(r["at"]), m)
+        for p in result_points(r):
+            ok = new_place(p["pt"], tuple(p["at"]), m)
             if not ok:
-                out.append(f"step {st['id']} ({st['rule']}) puts {r['pt']} at the place of {place_of(tuple(r['at']), m) or r['pt']}")
-            m[r["pt"]] = tuple(r["at"])
+                out.append(f"step {st['id']} ({st['rule']}) puts {p['pt']} at the place of {place_of(tuple(p['at']), m) or p['pt']}")
+            m[p["pt"]] = tuple(p["at"])
         if isinstance(r, dict) and "seg" in r:
             objs.append(("seg", r["seg"][0], r["seg"][1]))
         if isinstance(r, dict) and "ray" in r:

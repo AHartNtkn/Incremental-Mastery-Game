@@ -211,7 +211,7 @@ def displays(q):
         def car(ref):
             ref, _, comp = str(ref).partition("#")
             kind, _, name = ref.partition(":")
-            k = int(comp) if comp else None
+            k = (int(comp) if comp.isdigit() else comp) if comp else None
             return {"given": lambda: ("g", name, k), "step": lambda: ("p", sigs[name], k),
                     "arg": lambda: ("a", path, int(name), k), "fig": lambda: ("f", path, name, k)}[kind]()
 
@@ -237,6 +237,10 @@ def displays(q):
         for i, f in enumerate(P.facts_of(v) if not isinstance(v, (int, float, str)) else []):
             if key + (i,) in read:
                 disp[key + (i,)] = f
+        # the points of a construction that makes several, each its own component
+        for p in (P.result_points(v) if isinstance(v, dict) and "points" in v else []):
+            if key + (p["pt"],) in read:
+                disp[key + (p["pt"],)] = p
 
     res = []
     for t, out in zip(q["traces"], walked):

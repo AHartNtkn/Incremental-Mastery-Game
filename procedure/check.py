@@ -196,6 +196,10 @@ class Checker:
                             and int(comp) < len(v["facts"]):
                         # a construction's result: a new point with the facts it carries
                         vals[-1] = v["facts"][int(comp)]
+                    elif not comp.isdigit() and isinstance(v, dict) and isinstance(v.get("points"), dict) \
+                            and comp in v["points"]:
+                        # a construction that makes several points: the point named
+                        vals[-1] = {"pt": comp, "at": v["points"][comp]}
                     else:
                         self.fail(f"Trace: {at} input '{ref}#{comp}' names no component of that value")
                         vals[-1] = None

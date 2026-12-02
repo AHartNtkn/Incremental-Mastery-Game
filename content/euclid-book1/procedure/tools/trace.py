@@ -174,6 +174,12 @@ class Trace:
             if not ok:
                 raise ValueError(f"{rule}: {result['pt']} would be at the place of {P.place_of(at, self.coords) or result['pt']}")
             self.coords[result["pt"]] = at
+        made = [] if P.is_point(result) else P.result_points(result)
+        for p in made:
+            at = tuple(p["at"])
+            if not P.new_place(p["pt"], at, self.coords):
+                raise ValueError(f"{rule}: {p['pt']} would be at the place of {P.place_of(at, self.coords) or p['pt']}")
+            self.coords[p["pt"]] = at
         if rule == "g.join" and self.drawn(*(i.value["pt"] for i in inputs)):
             # a step a learner does not take (trace review 5 S1)
             raise ValueError(f"g.join: {inputs[0].value['pt']}{inputs[1].value['pt']} is already drawn")
@@ -187,6 +193,8 @@ class Trace:
         ref = Ref(f"step:{sid}", result)
         if P.is_point(result):
             self.points.setdefault(result["pt"], ref)
+        for p in made:
+            self.points.setdefault(p["pt"], Ref(f"step:{sid}#{p['pt']}", p))
         if isinstance(result, dict) and "seg" in result:
             self.segs.setdefault(result["seg"], ref)
             self.objs.append(("seg", result["seg"][0], result["seg"][1], ref))
@@ -214,8 +222,15 @@ class Trace:
     def tool(self, rule, inputs, name, reason, free=None, at=None):
         """A construction of Book I used as a tool: the new point and its facts.
         A construction whose point only names its line (P.FREE_ON) takes the
-        point at `at` when given (note 61 F3)."""
+        point at `at` when given (note 61 F3). A construction that makes several
+        points (P.MAKES) takes their names as one string, a letter each; a later
+        step takes each point as the step's component "#X" (self.points)."""
         vals = [i.value for i in inputs]
+        if rule in P.MAKES:
+            assert at is None, f"{rule}: its points are fixed"
+            ats, facts = P.WANT[rule](vals, name)
+            res = {"points": {k: [round(ats[k][0], 12), round(ats[k][1], 12)] for k in name}, "facts": facts}
+            return self.step(rule, inputs, reason, result=res, free=free)
         at0, facts = P.WANT[rule](vals, name)
         assert at is None or rule in P.FREE_ON, f"{rule}: its point is fixed"
         # a free point is placed by the one rule (note 61 F3; trace review 8 M2)
@@ -298,6 +313,10 @@ def numeric(f, m):
             return abs(P.cross(P.sub(m[b], m[a]), P.sub(m[d], m[c]))) < 1e-6
         if f[0] in ("sq", "pg", "rh"):
             return True
+        if f[0] == "line":
+            # a proved straight line (I.14): its three points on one line
+            a, b, c = (m[x] for x in f[1])
+            return abs(P.cross(P.sub(b, a), P.sub(c, a))) < 1e-6
     except KeyError:
         return True   # a point not yet in the figure: checked when it is
     raise ValueError(f)
