@@ -1,0 +1,259 @@
+{
+ "id": "jc1858_4b",
+ "family": "circles_meet_once_on_a_side",
+ "item": "JC-1858 4b",
+ "params": {
+  "AC": 0.3,
+  "AB": 0.4,
+  "C_angle_deg": 70,
+  "D_angle_deg": 125,
+  "turn_deg": 15
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.45432407,
+    0.351194422
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.8406944,
+    0.45472204
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.480470793,
+    0.650052832
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.224510737,
+    0.544030705
+   ],
+   "on": [
+    {
+     "circle": [
+      "A",
+      "C"
+     ]
+    }
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "k1": {
+   "circle": [
+    "A",
+    "C"
+   ]
+  },
+  "k2": {
+   "circle": [
+    "B",
+    "C"
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "I.7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "seg": "AC"
+     },
+     "reason": "join AC"
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:D"
+     ],
+     "result": {
+      "seg": "AD"
+     },
+     "reason": "join AD"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "seg": "BC"
+     },
+     "reason": "join BC"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "given:D"
+     ],
+     "result": {
+      "seg": "BD"
+     },
+     "reason": "join BD"
+    },
+    {
+     "id": "s5",
+     "rule": "def.circle",
+     "inputs": [
+      "given:k1",
+      "given:A",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AC"
+      ],
+      [
+       "s:AD"
+      ]
+     ],
+     "reason": "D is on the circle with centre A through C, so AD equals AC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "suppose",
+     "kind": "suppose",
+     "inputs": [
+      "step:s5"
+     ],
+     "supposed": [
+      "on",
+      "D",
+      "BC"
+     ],
+     "figure": {
+      "A": {
+       "pt": "A",
+       "at": [
+        0,
+        0
+       ]
+      },
+      "B": {
+       "pt": "B",
+       "at": [
+        0.6,
+        0
+       ]
+      },
+      "C": {
+       "pt": "C",
+       "at": [
+        0.2,
+        0.4
+       ]
+      },
+      "D": {
+       "pt": "D",
+       "at": [
+        0.4,
+        0.35
+       ]
+      },
+      "k2": {
+       "circle": [
+        "B",
+        "C"
+       ]
+      }
+     },
+     "expansion": [
+      {
+       "id": "s1",
+       "rule": "def.circle",
+       "inputs": [
+        "fig:k2",
+        "fig:B",
+        "fig:C",
+        "fig:D",
+        "arg:0"
+       ],
+       "result": [
+        "=",
+        [
+         "s:BC"
+        ],
+        [
+         "s:BD"
+        ]
+       ],
+       "reason": "if D were on the circle with centre B through C, BD would equal BC",
+       "pick": {
+        "goal": "=:s",
+        "menu": [
+         "ax.add",
+         "ax.common",
+         "ax.doubles",
+         "c.I1",
+         "c.I10",
+         "c.I2",
+         "def.circle"
+        ]
+       }
+      },
+      {
+       "id": "s2",
+       "rule": "I.7",
+       "inputs": [
+        "arg:1",
+        "step:s1",
+        "fig:A",
+        "fig:B",
+        "fig:C",
+        "fig:D"
+       ],
+       "result": [
+        "absurd"
+       ],
+       "reason": "then on AB the straight lines AC, BC from its ends, meeting at C, would equal AD, BD meeting at D on the same side of it, which I.7 shows impossible"
+      }
+     ],
+     "result": [
+      "not",
+      [
+       "on",
+       "D",
+       "BC"
+      ]
+     ],
+     "reason": "suppose D, a point of the first circle on the same side of AB as C, were also on the second circle"
+    }
+   ]
+  }
+ ]
+}

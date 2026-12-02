@@ -512,6 +512,37 @@ describe("a component read `…#k` (procedure/check.py)", () => {
     expect(componentOf(27, 0)).toBeUndefined();
     expect(componentOf("27", 0)).toBeUndefined();
   });
+
+  it("reads a point a construction that makes several points carries (`…#X`, productions.component), as the point value", () => {
+    const made = { points: { E: [0.1, 0.2], F: [0.3, 0.4] }, facts: [["pg", "ABEF"]] };
+    expect(componentOf(made, "F")).toEqual({ pt: "F", at: [0.3, 0.4] });
+    expect(componentOf(made, "0")).toEqual(["pg", "ABEF"]);
+    expect(componentOf(made, "G")).toBeUndefined();
+    expect(componentOf([4, 5], "E")).toBeUndefined();
+  });
+
+  it("lays out a made point a later step reads (`step:s1#F`) on its own carrier, and the stored route passes", () => {
+    const made = { points: { E: [0.5, 0], F: [0.5, 0.5] }, facts: [["pg", "ABEF"]] };
+    const pts: BankProblem = {
+      id: "q2", family: "make2", givens: { A: { pt: "A", at: [0, 0] }, B: { pt: "B", at: [1, 0] } },
+      traces: [{ method: "m", steps: [
+        { id: "s1", rule: "make.two", inputs: ["given:A", "given:B"], result: made, reason: "make E and F" },
+        { id: "s2", rule: "join", inputs: ["given:A", "step:s1#F"], result: { seg: "AF" }, reason: "join AF" },
+        { id: "s3", rule: "state", inputs: ["step:s1#0", "step:s2"], result: ["pg", "ABEF"], reason: "so ABEF" },
+      ] }],
+    };
+    const trP: Translation = { types: { "make.two": { mode: "drag", template: "board" }, join: { mode: "drag", template: "board" }, state: { mode: "drag", template: "board" } },
+      conventions: { carriers: ["point", "answer-slot"] }, families: { make2: { layout_id: "fig" } } };
+    const kitP: TemplateKit = { responses: (_t, step) => [step.result, JSON.stringify("none")], givenCarrier: () => "point", productCarrier: () => "answer-slot" };
+    const { item } = compileItem(pts, trP, kitP, { prompt: "Make them.", base: new Set<string>() });
+    const t = new Session(compileItem(pts, trP, kitP, { prompt: "Make them.", base: new Set<string>() }).catalog, item, "test", () => 0);
+    t.commit(item.script[0].move);
+    const shown = item.display!(t.state);
+    expect(shown.find((c) => c.id.endsWith("#F"))?.value).toBe(JSON.stringify({ pt: "F", at: [0.5, 0.5] }));
+    expect(shown.find((c) => c.id.endsWith("#0"))?.value).toBe(JSON.stringify(["pg", "ABEF"]));
+    for (const st of item.script.slice(1)) expect(t.commit(st.move).verdict.ok).toBe(true);
+    expect(t.submit().ok).toBe(true);
+  });
 });
 
 describe("groupAt (theory/131 §2, theory/135)", () => {

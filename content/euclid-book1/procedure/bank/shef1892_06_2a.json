@@ -1,0 +1,464 @@
+{
+ "id": "shef1892_06_2a",
+ "family": "greater_chord_greater_arc",
+ "item": "SHEF-1892-06 2a",
+ "params": {
+  "OA": 0.25,
+  "BC_deg": 110,
+  "EF_deg": 50,
+  "turn_deg": 0
+ },
+ "givens": {
+  "O": {
+   "pt": "O",
+   "at": [
+    0.534252772,
+    0.518847313
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.784252772,
+    0.518847313
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.659252772,
+    0.735353664
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.428598207,
+    0.74542426
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.288050834,
+    0.562259358
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.342741662,
+    0.358150411
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.428598207,
+    0.292270367
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.534252772,
+    0.268847313
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sEF": {
+   "seg": "EF"
+  },
+  "k": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "h1": [
+   ">",
+   [
+    "s:BC"
+   ],
+   [
+    "s:EF"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "angles_at_the_centre",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:A"
+     ],
+     "result": {
+      "seg": "AO"
+     },
+     "reason": "join OA"
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:B"
+     ],
+     "result": {
+      "seg": "BO"
+     },
+     "reason": "join OB"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:C"
+     ],
+     "result": {
+      "seg": "CO"
+     },
+     "reason": "join OC"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:E"
+     ],
+     "result": {
+      "seg": "EO"
+     },
+     "reason": "join OE"
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:F"
+     ],
+     "result": {
+      "seg": "FO"
+     },
+     "reason": "join OF"
+    },
+    {
+     "id": "s6",
+     "rule": "def.circle",
+     "inputs": [
+      "given:k",
+      "given:O",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:BO"
+      ]
+     ],
+     "reason": "B is on the circle: OB equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "def.circle",
+     "inputs": [
+      "given:k",
+      "given:O",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:CO"
+      ]
+     ],
+     "reason": "C is on the circle: OC equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "def.circle",
+     "inputs": [
+      "given:k",
+      "given:O",
+      "given:A",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "E is on the circle: OE equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "def.circle",
+     "inputs": [
+      "given:k",
+      "given:O",
+      "given:A",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:FO"
+      ]
+     ],
+     "reason": "F is on the circle: OF equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s6",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "OB and OE both equal OA: they are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s7",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CO"
+      ],
+      [
+       "s:FO"
+      ]
+     ],
+     "reason": "OC and OF both equal OA: they are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "I.25",
+     "inputs": [
+      "step:s10",
+      "step:s11",
+      "given:h1",
+      "given:B",
+      "given:O",
+      "given:C",
+      "given:E",
+      "given:O",
+      "given:F"
+     ],
+     "result": [
+      ">",
+      [
+       "a:BOC"
+      ],
+      [
+       "a:EOF"
+      ]
+     ],
+     "reason": "the triangles BOC, EOF have OB, OC equal to OE, OF, and the base BC greater than the base EF: the angle BOC is greater than the angle EOF",
+     "pick": {
+      "goal": ">:a",
+      "menu": [
+       "I.17",
+       "I.21",
+       "I.25",
+       "ax.whole_part_ang"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "def.III.1.arc",
+     "inputs": [
+      "given:k",
+      "given:O",
+      "given:k",
+      "given:O",
+      "step:s12",
+      "given:B",
+      "given:X",
+      "given:C",
+      "given:E",
+      "given:Y",
+      "given:F"
+     ],
+     "result": [
+      ">",
+      [
+       "u:OABXC"
+      ],
+      [
+       "u:OAEYF"
+      ]
+     ],
+     "reason": "apply the circle to itself so that the angle EOF falls on the angle BOC: the less angle falls within the greater, so the arc EYF falls on a part of the arc BXC: the arc BXC is greater than the arc EYF"
+    }
+   ]
+  }
+ ]
+}

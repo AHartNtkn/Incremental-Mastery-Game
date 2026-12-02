@@ -21,7 +21,7 @@ BOM-1879-MATRIC	4		1179	D:c.I45,c.I46,c.I11,c.I10,I.47,I.43,I.36,ax.add,ax.subtr
 BOM-1879-MATRIC	5		1182	D:c.I10,def.II.1,c.I12,c.I46,c.I31.line,I.43,I.34,fig.area_split,I.47,ax.add,ax.subtract	the squares on two sides of a triangle are double the squares on half the base and on the median
 BOM-1879-MATRIC	6		1187	D:c.I3,c.I11,I.4,def.circle,I.17,I.19,def.III.2	III.17: draw a tangent to a circle from a point without or on it
 BOM-1879-MATRIC	7		1191	D:c.I3,c.I11,I.4,def.circle,I.17,I.19,def.III.2,I.5,I.26,I.47,def.II.1,c.I46,c.I31.line,I.34,I.43,I.36,ax.add,ax.subtract,lem.equal_squares,I.8,def.right	III.37: if the rectangle of the secant and its outer part equals the square on the line meeting the circle, that line touches (proved by Book I)
-BOM-1879-MATRIC	8		1198	D:def.IV.5,c.I9,c.I12,I.26,def.circle,I.17,I.19,def.III.2	IV.4: inscribe a circle in a triangle
+BOM-1879-MATRIC	8		1198	D:I.13,I.17,I.19,I.26,ax.cancel,ax.common,ax.subst,ax.trans,ax.trans_unequal,c.I12,c.I9,def.III.2,def.IV.5,def.circle,fig.same_angle,rec.meets,rec.ray	IV.4: inscribe a circle in a triangle
 BOM-1879-MATRIC	9		1200	D:def.IV.3,c.I46,c.I10,c.I3,c.I31.line,c.I23,c.I9	construction without proof of a regular pentagon in a circle
 BOM-1880-MATRIC	1	a	1579	R:I.4	state the four cases of equal triangles (I.4, I.8, I.26 two cases)
 BOM-1880-MATRIC	1	b	1579	D:I.8,I.4,def.right	two isosceles triangles on opposite sides of one base: the join of the vertices bisects the base at right angles
@@ -145,7 +145,7 @@ BOM-1890-MATRIC	6	b	8025	D:def.III.6,def.III.8,c.I23,c.I11,c.I10,I.4,def.circle,
 BOM-1890-MATRIC	7		8033	D:def.IV.6,c.I10,c.I11,rec.meets,I.4,def.circle	IV.5: describe a circle about a triangle
 BOM-1890-MATRIC	8		8035	D:def.IV.6,I.32.sum,ax.subtract,def.III.6,def.III.8,def.circle,I.5,I.32.ext,ax.add,ax.halves,I.26	perpendiculars from the corners produced to the circumscribed circle: their parts beyond the orthocentre are bisected by the sides
 BOM-1891-MATRIC	1	a	8559	R:I.14	
-BOM-1891-MATRIC	1	b	8559	D:def.rhombus,I.8,def.right,ax.add,I.14	rhombus ABCD, O the middle of AC: OB and OD are in one straight line
+BOM-1891-MATRIC	1	b	8559	D:I.14,I.8,ax.add,ax.common,def.rhombus,def.right	rhombus ABCD, O the middle of AC: OB and OD are in one straight line
 BOM-1891-MATRIC	2	a	8569	R:I.41	
 BOM-1891-MATRIC	2	b	8569	D:c.I31.line,I.34,I.41,fig.area_split,ax.add,ax.halves,def.square	two equal lines cutting at right angles: the quadrilateral on their ends is half the square on either
 BOM-1891-MATRIC	3	a	8580	D:def.II.1,c.I46,c.I10,c.I3,c.I31.line,I.47,I.34,I.43,I.36,ax.add,ax.subtract	II.11: divide a line so the rectangle of the whole and one part equals the square on the other
@@ -219,7 +219,7 @@ BOM-1896-MATRIC	6	c	12191	D:def.IV.6,def.IV.3,def.circle,I.5,I.32.sum,fig.ang_su
 BOM-1896-MATRIC	7		12202	D:def.II.1,c.I46,c.I10,c.I3,I.47,c.I31.line,I.34,I.43,I.36,ax.add,ax.subtract,def.IV.7,c.I11,I.4,def.IV.6,c.I12,lem.equal_squares,I.8,def.III.2,I.19,I.5,I.32.sum,I.32.ext,I.6	IV.10: an isosceles triangle with each base angle double the third angle
 BOM-1896-MATRIC	8		12205	D:I.32.cor1,I.4,I.5,I.32.sum,ax.subtract,I.28.int,def.parallelogram,I.34,def.rhombus	regular pentagon ABCDE, diagonals BD and CE meeting in F: ABFE is a rhombus
 BOM-1897-MATRIC	1	a	13249	R:I.19	
-BOM-1897-MATRIC	1	b	13252	D:I.18,I.16,ax.trans_unequal,I.19	D in the side BC: the greater of AB, AC is greater than AD
+BOM-1897-MATRIC	1	b	13252	D:I.16,I.18,I.19,ax.subst,ax.trans_unequal,fig.same_angle	D in the side BC: the greater of AB, AC is greater than AD
 BOM-1897-MATRIC	2	a	13260	R:I.27	
 BOM-1897-MATRIC	2	b	13264	D:c.I3,I.15,I.4,I.27	BA, CA produced to D, E with AD equal to AB and AE to AC: DE is parallel to BC
 BOM-1897-MATRIC	3	a	13268	R:I.44	
@@ -307,7 +307,7 @@ BOM-1903-MATRIC	1	b	22498	D:I.5,ax.halves,I.6,I.13,ax.subtract,c.I10,I.8,def.rig
 BOM-1903-MATRIC	2	a	22503	R:I.38	
 BOM-1903-MATRIC	2	b	22506	D:I.38,fig.area_split_tri,ax.add	AB, BC, CA produced to P, Q, R so that BP, CQ, AR are double of AB, BC, CA: triangle PQR is nineteen times ABC
 BOM-1903-MATRIC	3	a	22511	D:def.II.1,c.I46,c.I31.line,I.29.ext,I.5,I.6,I.34,I.43,fig.area_split,ax.add	II.4: square on the whole equals the squares on the parts with twice their rectangle (proved by Book I)
-BOM-1903-MATRIC	3	b	22515	D:I.47,def.II.1,c.I46,c.I31.line,I.29.ext,I.5,I.6,I.34,I.43,fig.area_split,ax.add,I.48	AD perpendicular to BC with rectangle BD, DC equal to the square on AD: BAC is a right angle
+BOM-1903-MATRIC	3	b	22515	D:I.28.int,I.29.ext,I.30,I.34,I.43,I.47,I.48,I.5,I.6,ax.add,ax.common,ax.subst,ax.trans,c.I31.line,c.I46,def.II.1,def.parallelogram_from,def.square,def.square_from,fig.area_split,fig.par_on_line,fig.same_angle,lem.rect_of_equal,lem.sq_of_equal,lem.square_figure,rec.meets	AD perpendicular to BC with rectangle BD, DC equal to the square on AD: BAC is a right angle
 BOM-1903-MATRIC	4		22519	D:c.I10,def.II.1,c.I12,c.I46,c.I31.line,I.43,I.34,fig.area_split,I.47,ax.add,ax.subtract	quadrilateral with two opposite sides bisected: the squares on the other sides and the diagonals equal the squares on the bisected sides with four times the square on the join of the midpoints
 BOM-1903-MATRIC	5	a	22526	D:def.III.4,def.III.5,def.circle,I.20,c.I12,I.5,I.26,I.47,ax.subtract_unequal,ax.doubles,suppose,ax.absurd	III.15: the diameter is the greatest chord, a nearer chord is greater, and conversely (OCR numbers the item 6)
 BOM-1903-MATRIC	5	b	22532	D:def.circle,I.8,def.right,I.5,I.26,c.I12,I.19,def.III.4,def.III.5,I.47,ax.subtract_unequal,ax.doubles	a chord bisected by a second, that by a third, and so on: the chords continually increase
@@ -320,7 +320,7 @@ BOM-1903-MATRIC	7	b	22547	U:the statement is cut off in the OCR	a triangle with 
 BOM-1904-MATRIC	1	a	23078	R:I.26	
 BOM-1904-MATRIC	1	b	23083	D:c.I12,I.26,I.32.sum,ax.subtract,I.6,fig.seg_sum	isosceles triangle right-angled at A, the bisector of B meets AC in D: AD equals the difference of BC and AB
 BOM-1904-MATRIC	2	a	23087	R:I.43	
-BOM-1904-MATRIC	2	b	23090	D:c.I31.line,I.30,I.43,fig.area_split,I.41,ax.halves	parallelogram ABCD, HKL parallel to AB meeting AD, AC, BC: triangle AHL equals triangle AKD
+BOM-1904-MATRIC	2	b	23090	D:I.30,I.41,I.43,ax.halves,ax.subst,ax.trans,c.I31.line,def.parallelogram,def.parallelogram_from,fig.area_split,fig.par_on_line,rec.meets	parallelogram ABCD, HKL parallel to AB meeting AD, AC, BC: triangle AHL equals triangle AKD
 BOM-1904-MATRIC	3	a	23094	D:def.II.1,c.I46,c.I31.line,I.43,I.34,fig.area_split,ax.add	II.7: squares on the whole and one part equal twice their rectangle with the square on the other part (proved by Book I)
 BOM-1904-MATRIC	3	b	23100	D:def.II.1,c.I46,c.I31.line,I.29.ext,I.5,I.6,I.34,I.43,fig.area_split,ax.add,ax.subtract	AB bisected at O, D in OB: the square on AD equals the square on DB with four times the rectangle AO, OD
 BOM-1904-MATRIC	4		23103	D:def.III.2,suppose,c.I12,I.17,I.19,def.circle,ax.whole_part_sum,ax.absurd,I.47,lem.equal_squares,I.8,I.32.sum,ax.subtract,ax.doubles,ax.add,I.28.int	two perpendicular radii produced cut by a tangent: the other tangents from the points of section are parallel

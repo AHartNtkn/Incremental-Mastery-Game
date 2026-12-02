@@ -704,7 +704,9 @@ def goal_lines(goal):
                 add(v[0], v[1])
             elif k == "a" and len(v) == 3:
                 add(v[1], v[0]); add(v[1], v[2])
-            elif k in ("t", "q") and len(v) >= 3:
+            elif k == "r" and len(v) == 4:
+                add(v[0], v[1]); add(v[2], v[3])
+            elif k in ("t", "q", "n") and len(v) >= 3:
                 for i in range(len(v)):
                     add(v[i], v[(i + 1) % len(v)])
         elif isinstance(x, list):
@@ -1887,7 +1889,7 @@ def _is_parallelogram(v):
     return ["pg", fig_name("pg", A + B + C + D)]
 
 
-reg("def.circle", "infer", arity=4, run=_circle_radii)
+reg("def.circle", "infer", arity=None, run=lambda v: _circle_readings(v))
 reg("def.square", "infer", arity=1, options=_def_square_options, check=lambda v, r: r in _def_square_options(v))
 reg("def.square_from", "infer", arity=None, run=_is_square)
 reg("def.parallelogram", "infer", arity=1, options=_def_parallelogram_options,
@@ -2070,11 +2072,24 @@ def _I26(v):
     """I.26: two angles and one side equal (the side between them, or opposite
     equal angles): the triangles are equal in all respects. Inputs: two angle
     equalities, one side equality, then the six vertices in correspondence."""
-    f1, f2, f3 = (one_fact(x) for x in v[:3])
     ps = v[3:]
+
+    def angle_pair(x):
+        """An equality of one angle with one angle of another triangle: the
+        shape every reading below requires, checked before the next input is
+        read so that a wrong binding is refused early."""
+        f = one_fact(x)
+        t = (single(f[1]), single(f[2]))
+        assert all(isinstance(a, str) and a.startswith("a:") for a in t), "not two angles"
+        sets = {frozenset(letters(a)) for a in t}
+        assert len(sets) == 2 and all(len(x) == 3 for x in sets), "a triangle paired with itself"
+        return f, sets, t
+    f1, tri1, t1_ = angle_pair(v[0])
+    f2, tri2, t2_ = angle_pair(v[1])
+    f3 = one_fact(v[2])
     # the facts name the two triangles: both angle equalities pair the same two
     # vertex sets, and the side equality is a side of each
-    tris = [{frozenset(letters(t)) for t in (single(f[1]), single(f[2]))} for f in (f1, f2)]
+    tris = [tri1, tri2]
     assert tris[0] == tris[1] and all(len(x) == 3 for x in tris[0])
     s1, s2 = (set(letters(x)) for x in _match_sides(f3))
     assert any(s1 <= x for x in tris[0]) and any(s2 <= x for x in tris[0])
@@ -2084,6 +2099,17 @@ def _I26(v):
     assert first in tris[0]
     other = tris[0] - {first}
     assert other, "a triangle paired with itself"
+    # each angle equality pairs the vertex of the first triangle's angle with
+    # the vertex of the other's: a correspondence the points must keep,
+    # checked as each is read (the angle checks below require it)
+    pair = {}
+    for a, b in (t1_, t2_):
+        for x, y in ((a, b), (b, a)):
+            if frozenset(letters(x)) == first:
+                pair[letters(x)[1]] = letters(y)[1]
+    for p, q in zip(ps[:3], ps[3:]):
+        if p["pt"] in pair:
+            assert q["pt"] == pair[p["pt"]], "the correspondence the angles fix"
     named_seq(ps[3:], set(next(iter(other))))
     A, B, C, D, Ee, F = names(ps)
     corr = {A: D, B: Ee, C: F}
@@ -2199,6 +2225,11 @@ def _I28_int(v):
     angles: AB is parallel to CD."""
     f = one_fact(v[0])
     a, b, c, d, e, ff = v[1:]
+    # the fact's shape first (two angles together equal to two right angles),
+    # so that a mismatch fails before any point is read
+    assert f is not None and f[0] == "=" and ["R", "R"] in (f[1], f[2]), "not two right angles"
+    other = f[2] if f[1] == ["R", "R"] else f[1]
+    assert len(other) == 2 and all(isinstance(x, str) and x.startswith("a:") for x in other), "not two angles"
     named_in((b, e, ff, d), fact_letters(f))
     assert _on_two_lines(a, b, e, c, d, ff)
     assert same_side(xy(b), xy(d), xy(e), xy(ff))
@@ -2458,6 +2489,14 @@ def _I39_40(v, same):
     x1, y1, x2, y2, v1, v2 = v[2:]
     assert f[0] == "=" and len(f[1]) == 1 and len(f[2]) == 1
     tris = [set(letters(f[1][0])), set(letters(f[2][0]))]
+    if not same:
+        # the bases' equality next: a side of one triangle equal to a side of
+        # the other (read before any point, so a mismatch fails before points)
+        fb0 = one_fact(v[1])
+        sb = _match_sides(fb0)
+        assert all(x.startswith("s:") for x in sb), "not the bases' equality"
+        l1, l2 = set(letters(sb[0])), set(letters(sb[1]))
+        assert (l1 <= tris[0] and l2 <= tris[1]) or (l1 <= tris[1] and l2 <= tris[0]), "not the bases' equality"
     # X1, Y1, V1 name one triangle of the equality and X2, Y2, V2 the other
     named_in((x1,), tris[0] | tris[1])
     t1 = next(T for T in tris if x1["pt"] in T)
@@ -2510,6 +2549,14 @@ def _def_right(v):
     angles ABD, DBC, then A, B, C, D (A, B, C in one straight line)."""
     f = one_fact(v[0])
     a, b, c, d = v[1:]
+    # the fact first, then each point's name against it as it is read, then
+    # the figure (so that a mismatch fails at the first input that shows it)
+    x, y = _match_sides(f)
+    assert x.startswith("a:") and y.startswith("a:")
+    lx, ly = letters(x), letters(y)
+    assert lx[1] == ly[1], "not adjacent angles"
+    outer = {lx[0], lx[2], ly[0], ly[2]}
+    assert a["pt"] in outer and b["pt"] == lx[1] and c["pt"] in outer and d["pt"] in outer
     assert between(xy(a), xy(b), xy(c)) and not collinear(xy(a), xy(c), xy(d), ask=2)
     A, B, C, D = names(v[1:])
     assert f == eq([ang(A, B, D)], [ang(D, B, C)])
@@ -2978,6 +3025,11 @@ def _want_I22(v, n):
     first."""
     have = [one_fact(x) for x in v[6:9]]
     assert len(v) == 9 and all(f is not None and f[0] == ">" for f in have)
+    # the facts alone must be "any two greater than the third" of three
+    # straight lines, read before any point (a menu search settles the rest)
+    assert all(len(f[1]) == 2 and len(f[2]) == 1 for f in have), "not two together greater than one"
+    three = {x for f in have for x in f[1] + f[2]}
+    assert len(three) == 3 and len({f[2][0] for f in have}) == 3, "not any two of three greater than the third"
     named_seq(v[:2], fact_letters(*have))
     named_seq(v[2:4], fact_letters(*have))
     named_seq(v[4:6], fact_letters(*have))
@@ -3220,11 +3272,17 @@ def _I35_36(v, same):
     assert x.startswith("s:") and y.startswith("s:") and (x == y) == same
     p1 = one_fact(v[2])
     assert p1[0] == "pg"
+    p2 = one_fact(v[3])
+    assert p2[0] == "pg"
+    # each base is a side of its parallelogram (read before the vertices, so
+    # that a mismatch fails before any point is read; the menu search's runs)
+    sides = lambda nm: {"".join(sorted(nm[i] + nm[(i + 1) % 4])) for i in range(4)}
+    bx, by = letters(x), letters(y)
+    assert any(set(sides(p1[1])) >= {"".join(sorted(s1))} and set(sides(p2[1])) >= {"".join(sorted(s2))}
+               for s1, s2 in ((bx, by), (by, bx))), "the bases are not the parallelograms' sides"
     n1 = []
     for k in range(4):
         n1 = vertex(p1[1], q1, k, n1)
-    p2 = one_fact(v[3])
-    assert p2[0] == "pg"
     # the second base first: I.35 is on one base, I.36 on two (trace review 4
     # S3), and the bases' equality names them
     n2 = vertex(p2[1], q2, 0, [])
@@ -3392,7 +3450,7 @@ def _I24(v):
     sides = {tuple(sorted(_match_sides(f1))), tuple(sorted(_match_sides(f2)))}
     X, V, Y = letters(g)
     U, W, Z = letters(h)
-    assert V != W, "the angles are at one point"
+    assert g != h, "one angle given twice"
     for X2, Y2 in ((U, Z), (Z, U)):
         want = {tuple(sorted([seg(V, X), seg(W, X2)])), tuple(sorted([seg(V, Y), seg(W, Y2)]))}
         if sides == want:
@@ -3489,6 +3547,800 @@ _treg("I.25", _I25, 3, 2, _tri_by_angle)
 reg("I.41", "infer", arity=None, extras=7, run=_I41)
 reg("I.43", "infer", arity=12, run=_I43)
 
+
+# --- area: Book II's Definitions 1 and 2, the later books' notions the area
+#     items name (DOMAIN.md, the trace test: a notion a later book defines
+#     enters by its definition, and every property of it the solution needs is
+#     proved inside from Book I). Each is a magnitude term of its own kind, so
+#     that the item's statement can name it and only its definition reads it.
+
+def rect(a, b, c, d):
+    """The term for the rectangle contained by the straight lines AB and CD
+    (Book II Def. 1): "r:" and the two segments' letters, each segment's
+    sorted and the two in order, e.g. "r:ABAF"."""
+    x, y = sorted(["".join(sorted(a + b)), "".join(sorted(c + d))])
+    return "r:" + x + y
+
+
+def gnomon(*vs):
+    """The term for a gnomon (Book II Def. 2), named by the corners of its
+    outline in order round it: "n:" and the least rotation or reflection,
+    as a rectilineal figure is named (`quad`)."""
+    return "n:" + quad(*vs)[2:]
+
+
+def _def_II_1(v):
+    """Book II Def. 1: any rectangular parallelogram is said to be contained by
+    the two straight lines containing the right angle. Inputs: the
+    parallelogram, then the right angle at one of its corners (an angle whose
+    arms are the two sides of the figure at that corner); result: the
+    parallelogram is the rectangle contained by those two sides. Nothing more:
+    that rectangles contained by equal straight lines are equal is a theorem
+    (I.4, I.34), not this definition."""
+    fg, fr = one_fact(v[0]), one_fact(v[1])
+    assert fg is not None and fg[0] == "pg", "not a parallelogram"
+    x, y = eq_sides_of(fr)
+    assert ["R"] in (x, y), "not a right angle"
+    a = single(y if x == ["R"] else x)
+    assert a is not None and a.startswith("a:"), "not a right angle"
+    X, V, Y = letters(a)
+    nm = fg[1]
+    assert all(p in nm for p in (X, V, Y)) and _adjacent(nm, V, X) and _adjacent(nm, V, Y), \
+        "not an angle of the parallelogram"
+    return eq([quad(*nm)], [rect(X, V, V, Y)])
+
+
+def _def_II_2(v):
+    """Book II Def. 2: in any parallelogrammic area, any one of the
+    parallelograms about its diameter with the two complements is called a
+    gnomon. Inputs as I.43's: the parallelogram ABCD, the parallelogram about
+    the diameter AC at A (AEKH, the one the gnomon leaves out), the one at C
+    (CFKG, the one it takes), then A, B, C, D in the first's order, E on AB, F
+    on BC, G on CD, H on DA and K on AC. Result: the gnomon whose outline runs
+    E, B, C, D, H, K is the parallelogram CFKG with the complements EBFK and
+    HKGD."""
+    big, p1, p2 = (one_fact(x) for x in v[:3])
+    assert big[0] == "pg" and p1[0] == "pg" and p2[0] == "pg", "not three parallelograms"
+    ps = v[3:12]
+    A, B, C, D = _corners_in_order(big[1], ps[:4])
+    e, f, g, h, k = ps[4:9]
+    named_in((e, h, k), set(p1[1]))
+    named_in((f, g, k), set(p2[1]))
+    E_, F_, G_, H_, K_ = names(ps[4:9])
+    for fig, corner, s1, s2 in ((p1[1], A, E_, H_), (p2[1], C, F_, G_)):
+        assert set(fig) == {corner, s1, s2, K_} and _adjacent(fig, corner, s1) and _adjacent(fig, corner, s2), \
+            "not a parallelogram about the diameter"
+    m = {p["pt"]: xy(p) for p in ps}
+    for x, y, z in ((A, E_, B), (B, F_, C), (C, G_, D), (D, H_, A), (A, K_, C)):
+        assert between(m[x], m[y], m[z]), f"{y} is not on {x}{z}"
+    return eq([gnomon(E_, B, C, D, H_, K_)], [quad(C, F_, K_, G_), quad(E_, B, F_, K_), quad(H_, K_, G_, D)])
+
+
+reg("def.II.1", "infer", arity=2, run=_def_II_1)
+reg("def.II.2", "infer", arity=12, run=_def_II_2)
+
+
+def _rect_of_equal_options(v):
+    """Rectangles contained by equal straight lines are equal: from AB = PQ and
+    CD = RS, the rectangle contained by AB, CD equals the one contained by PQ,
+    RS. The rectangle counterpart of lem.sq_of_equal, proved inline by I.4 and
+    I.34 (the rectangles' halves cut off by a diameter are triangles with two
+    sides and a right angle equal). It is a unit of its own because Book II
+    speaks of "the rectangle AC, CB" for any rectangle whose sides are equal to
+    AC and CB (Heath's note on Book II Def. 1), so the step is taken tacitly
+    throughout Book II. Inputs: the two equalities (a line equal to itself by
+    ax.common for a side the rectangles share). Which side of the first goes
+    with which of the second is the learner's reading, so both pairings that
+    say something are options. Nothing more: the rectangle as a figure is
+    def.II.1's."""
+    f1, f2 = one_fact(v[0]), one_fact(v[1])
+    a1, b1 = _match_sides(f1)
+    a2, b2 = _match_sides(f2)
+    assert all(x.startswith("s:") for x in (a1, b1, a2, b2)), "not equalities of straight lines"
+    L = lambda x: letters(x)
+    out = []
+    for p, q in (((a1, a2), (b1, b2)), ((a1, b2), (b1, a2))):
+        x, y = rect(*L(p[0]), *L(p[1])), rect(*L(q[0]), *L(q[1]))
+        if x != y and eq([x], [y]) not in out:
+            out.append(eq([x], [y]))
+    assert out, "the rectangles are one"
+    return out
+
+
+reg("lem.rect_of_equal", "infer", arity=2, options=_rect_of_equal_options,
+    check=lambda v, r: r in _rect_of_equal_options(v))
+
+# --- circle: the notions Books III and IV define, each entered by its
+#     definition (DOMAIN.md, the trace test): a definition production concludes
+#     only what its definition says, and every property a solution needs
+#     beyond it is proved from Book I. A circle is named by its centre and
+#     the point it was drawn through ("OA": centre O, through A), as its drawn
+#     object {"circle": ["O", "A"]} is. A point is on a circle when it is the
+#     point the circle was drawn through, was marked or taken on it (its "on"
+#     names it), or a fact ["on", X, "OA"] says so (a datum or a proof; never
+#     read off the figure). The statement kinds:
+#       ["on", X, "OA"], ["in", X, "OA"], ["out", X, "OA"]
+#                                  X on the circumference, within, without (Def. 15)
+#       "c:OA"                     the circle as a magnitude: ["=", ["c:OA"], ["c:PC"]]
+#                                  says the circles are equal (III Def. 1)
+#       ["touch", "OA", "TU"]      the straight line TU touches the circle at T (III Def. 2)
+#       ["touch_out", c1, c2, "T"] the circles touch at T, each without the other
+#                                  (names sorted); ["touch_in", c1, c2, "T"]: c2
+#                                  touches c1 at T within it (III Def. 3)
+#       ["eqdist", "OAB", "PCD"]   the straight line AB is as far from the centre O
+#                                  as CD from the centre P (sorted; III Def. 4)
+#       ["farther", "PCD", "OAB"]  CD is farther from P than AB from O (III Def. 5)
+#       ["segment", "OA", "ADB"]   the segment cut off by AB whose circumference
+#                                  passes through D, A < B (III Def. 6)
+#       ["angle_in", "a:AEB", "OA", "ADB"]  the angle AEB is an angle in that
+#                                  segment (III Def. 8)
+#       ["similar", ["OA", "ADB"], ["PC", "AEB"]]  similar segments (sorted; III Def. 11)
+#       ["in_fig", "DEF", "ABC"]   DEF inscribed in ABC, its k-th angle on the
+#                                  side from the k-th corner (IV Def. 1)
+#       ["in_circle", "ABC", "OA"] the figure inscribed in the circle (IV Def. 3)
+#       ["about_circle", "ABC", "OA"]  the figure described about it (IV Def. 4)
+#       ["circle_in", "OA", "ABC"] the circle inscribed in the figure (IV Def. 5)
+#       ["circle_about", "OA", "ABC"]  the circle described about it (IV Def. 6)
+#       ["fit", "AB", "OA"]        the straight line AB fitted into the circle (IV Def. 7)
+#       ["sector", "OA", "BXC"]    the sector of the circle OA contained by the radii
+#                                  to B and C and the arc BXC (III Def. 10)
+#       "u:OABXC"                  the arc BXC of the circle OA (ends B, C in order of
+#                                  their letters, X a point of it): a magnitude, so
+#                                  ["=", ["u:OABXC"], ["u:PCEYF"]] says two arcs are
+#                                  equal and [">", ...] that one is greater (def.III.1.arc)
+#     A figure is named as its area is (`fig_name`).
+
+def circ(o):
+    """The name of a drawn or given circle: its centre and the point it was drawn through."""
+    assert isinstance(o, dict) and isinstance(o.get("circle"), list) and len(o["circle"]) == 2, "not a circle"
+    return "".join(o["circle"])
+
+
+def on_circle(x, cn, facts=()):
+    """x lies on the circle cn by a step or a datum: the point it was drawn
+    through, a point marked or taken on it, or a fact ["on", x, cn]."""
+    n = x["pt"]
+    return n == cn[1] or {"circle": [cn[0], cn[1]]} in (x.get("on") or []) or \
+        any(one_fact(f) == ["on", n, cn] for f in facts)
+
+
+def _on_all(ps, cn, facts):
+    """Each point lies on the circle, read one point at a time; every fact
+    given is an "on" fact about one of them (no input is idle)."""
+    for p in ps:
+        assert is_point(p) and on_circle(p, cn, facts), f"{p['pt']} is not on the circle {cn} by any step or datum"
+    ns = {p["pt"] for p in ps}
+    for f in facts:
+        g = one_fact(f)
+        assert g is not None and g[0] == "on" and g[1] in ns and g[2] == cn, "a fact that is not one of these points on the circle"
+
+
+def _circle_of(o, c, p):
+    """The circle o with its centre c and the point p it was drawn through."""
+    cn = circ(o)
+    assert o["circle"] == [c["pt"], p["pt"]], "not the circle's centre and the point it was drawn through"
+    return cn
+
+
+def _circle_readings(v):
+    """Def. 15: a circle is a figure contained by one line such that all the
+    straight lines falling on it from the centre are equal. Inputs the circle,
+    its centre C, the point P it was drawn through, then
+    - a point Q on it (marked or taken there): CP equals CQ (the radii);
+    - a point X and the fact that X is on it: CP equals CX;
+    - a point X and CX equal to, less than or greater than CP: X is on the
+      circumference, within the circle or without it (the definition read the
+      other way, as Book III reads it);
+    - a point X and that X is within or without (or not within, not without):
+      CX is less (greater, not less, not greater) than CP."""
+    if len(v) == 4:
+        return _circle_radii(v)
+    o, c, p, x, f = v
+    cn = _circle_of(o, c, p)
+    f = one_fact(f)
+    assert f is not None, "not one fact"
+    C, X = c["pt"], x["pt"]
+    r, d = seg(C, p["pt"]), seg(C, X)
+    readings = [(["on", X, cn], eq([r], [d])), (eq([r], [d]), ["on", X, cn]),
+                (gt([r], [d]), ["in", X, cn]), (gt([d], [r]), ["out", X, cn]),
+                (["in", X, cn], gt([r], [d])), (["out", X, cn], gt([d], [r])),
+                (["not", ["in", X, cn]], ["not", gt([r], [d])]), (["not", ["out", X, cn]], ["not", gt([d], [r])])]
+    for have, out in readings:
+        if f == have:
+            return out
+    raise AssertionError("not where X lies, nor its distance from the centre against the radius")
+
+
+def _equal_circles(v):
+    """III Def. 1: equal circles are those whose radii are equal. Inputs the
+    two circles and their radii equal (each from its centre to the point it
+    was drawn through): the circles are equal; or the circles equal: their
+    radii are equal."""
+    if len(v) == 1:
+        x, y = eq_sides_of(one_fact(v[0]))
+        a, b = single(x), single(y)
+        assert a and b and a.startswith("c:") and b.startswith("c:"), "not two circles equal"
+        return eq([seg(*letters(a))], [seg(*letters(b))])
+    o1, o2, f = v
+    c1, c2 = circ(o1), circ(o2)
+    assert c1 != c2, "one circle given twice"
+    assert one_fact(f) == eq([seg(*c1)], [seg(*c2)]), "not the radii of the two circles equal"
+    return eq(["c:" + c1], ["c:" + c2])
+
+
+def _touch_line(v):
+    """III Def. 2: a straight line touches a circle which, meeting the circle
+    and being produced, does not cut it. Two readings:
+    - the touching line TU and a point X on it other than T: X is not within
+      the circle;
+    - the circle, its centre and the point it was drawn through, a point T on
+      the circle, a point U, and any point X of the straight line TU other
+      than T (taken there freely, so that what is shown of X is shown of every
+      point of the line) without the circle: TU touches the circle at T."""
+    if len(v) == 4:
+        f = one_fact(v[0])
+        assert f is not None and f[0] == "touch", "not a touching line"
+        t_, u, x = v[1:]
+        assert t_["pt"] == f[2][0] and u["pt"] == f[2][1], "not the touching line's points"
+        assert collinear(xy(t_), xy(u), xy(x), ask=2), "X is not on the touching line"
+        return ["not", ["in", x["pt"], f[1]]]
+    o, c, p, t_, u, x, f = v[:7]
+    cn = _circle_of(o, c, p)
+    _on_all([t_], cn, v[7:])
+    T, U, X = t_["pt"], u["pt"], x["pt"]
+    assert one_fact(f) == ["out", X, cn], "not X without the circle"
+    assert collinear(xy(t_), xy(u), xy(x), ask=2), "X is not on the straight line TU"
+    return ["touch", cn, T + U]
+
+
+def _touch_circles(v):
+    """III Def. 3: circles are said to touch one another which, meeting one
+    another, do not cut one another. Two readings:
+    - the touching and a point X of one circle other than the contact: X is
+      not within the other (touching without), or not without the circle it
+      touches within (touching within);
+    - the two circles, each with its centre and the point it was drawn
+      through, a point T on both, and any point X of the second other than T
+      (taken there freely) without the first (within it): the circles touch at
+      T, each without the other (the second within the first)."""
+    if len(v) == 2:
+        f = one_fact(v[0])
+        assert f is not None and f[0] in ("touch_out", "touch_in"), "not two circles touching"
+        c1, c2, T = f[1], f[2], f[3]
+        x = v[1]
+        assert x["pt"] != T, "X is the contact"
+        if f[0] == "touch_in":
+            assert on_circle(x, c2), "X is not on the circle within"
+            return ["not", ["out", x["pt"], c1]]
+        if on_circle(x, c1):
+            return ["not", ["in", x["pt"], c2]]
+        assert on_circle(x, c2), "X is on neither circle"
+        return ["not", ["in", x["pt"], c1]]
+    o1, k1, p1, o2, k2, p2, t_, x, f = v[:9]
+    c1, c2 = _circle_of(o1, k1, p1), _circle_of(o2, k2, p2)
+    assert c1 != c2, "one circle given twice"
+    ons = v[9:]
+    for p in (t_,):
+        assert on_circle(p, c1, ons) and on_circle(p, c2, ons), "T is not on both circles"
+    assert on_circle(x, c2, ons), "X is not on the second circle"
+    for g in ons:
+        g1 = one_fact(g)
+        assert g1 is not None and g1[0] == "on" and g1[1] in (t_["pt"], x["pt"]) and g1[2] in (c1, c2), "an idle fact"
+    T, X = t_["pt"], x["pt"]
+    f = one_fact(f)
+    if f == ["out", X, c1]:
+        a, b = sorted([c1, c2])
+        return ["touch_out", a, b, T]
+    if f == ["in", X, c1]:
+        return ["touch_in", c1, c2, T]
+    raise AssertionError("not X without or within the first circle")
+
+
+def _right_at(f):
+    """A fact saying an angle XEY is a right angle: (the ends X, Y, the vertex E)."""
+    assert f is not None and f[0] == "=", "not a right angle"
+    sides = [x for x in (f[1], f[2]) if x == ["R"]]
+    other = f[2] if f[1] == ["R"] else f[1]
+    assert sides and len(other) == 1 and other[0].startswith("a:"), "not a right angle"
+    X, E, Y = letters(other[0])
+    return (X, Y), E
+
+
+def _foot_on(f, O, E, a, b):
+    """f says the straight line from O falls at right angles on the straight
+    line ab at E (E on ab). Each point is checked against the fact's letters
+    as it is read."""
+    ends, vtx = _right_at(f)
+    assert O["pt"] in ends, "not the perpendicular from this centre"
+    assert E["pt"] == vtx, "not the foot of the perpendicular"
+    other = ends[1] if O["pt"] == ends[0] else ends[0]
+    A, B = a["pt"], b["pt"]
+    assert other in (A, B), "not the perpendicular on this straight line"
+    assert f in (eq([ang(O["pt"], E["pt"], A)], ["R"]), eq([ang(O["pt"], E["pt"], B)], ["R"])), \
+        "not the perpendicular from the centre on the straight line"
+    assert collinear(xy(a), xy(b), xy(E), ask=2), "the foot is not on the straight line"
+
+
+def _foot_points(v, k, f):
+    """Read the centre, foot and ends v[k..k+3] of the perpendicular in f one
+    at a time, checking each against f's letters as it is read; then the
+    whole of _foot_on. The first end is the end of the right angle's arm."""
+    ends, vtx = _right_at(f)
+    O = v[k]
+    assert O["pt"] in ends, "not the perpendicular from this centre"
+    E = v[k + 1]
+    assert E["pt"] == vtx, "not the foot of the perpendicular"
+    other = ends[1] if O["pt"] == ends[0] else ends[0]
+    # the straight line is named first by the point on the right angle's arm
+    # (one name for each straight line, so a menu meets each line once)
+    a = v[k + 2]
+    assert a["pt"] == other, "not the perpendicular on this straight line"
+    b = v[k + 3]
+    _foot_on(f, O, E, a, b)
+    return O, E, a, b
+
+
+def _chord(o, a, b):
+    return o + "".join(sorted(a + b))
+
+
+def _distance(v, rel):
+    """III Defs. 4 and 5: in a circle straight lines are equally distant from
+    the centre when the perpendiculars drawn to them from the centre are
+    equal; and that one is at a greater distance on which the greater
+    perpendicular falls. Inputs: OE equal to PF (Def. 4) or PF greater than
+    OE (Def. 5), the perpendicular OE on AB and PF on CD (each a right angle
+    at its foot), then O, E, A, B, P, F, C, D (O and P the centres, one point
+    for one circle): AB and CD are equally distant, or CD is the farther; or
+    that statement in place of the perpendiculars' relation: the relation.
+    The relation comes first and each perpendicular is matched to it as it is
+    read, before any point, so a wrong choice fails at once."""
+    f0 = one_fact(v[0])
+    assert f0 is not None, "not a fact"
+    stmt_first = f0[0] in ("eqdist", "farther")
+    if stmt_first:
+        assert f0[0] == ("eqdist" if rel == "=" else "farther"), "not the statement of this definition"
+    else:
+        assert f0[0] == rel and len(f0[1]) == 1 and len(f0[2]) == 1, "not the perpendiculars' relation"
+        assert f0[1][0].startswith("s:") and f0[2][0].startswith("s:"), "not the perpendiculars' relation"
+        m1, m2 = set(letters(f0[1][0])), set(letters(f0[2][0]))
+        # the relation names OE and PF in its own order: OE = PF, or PF > OE
+        want = {1: m1, 2: m2} if rel == "=" else {1: m2, 2: m1}
+    perps = []
+    for k in (1, 2):
+        f = one_fact(v[k])
+        e, x = _right_at(f)
+        if not stmt_first:
+            # the perpendicular runs from an end of the right angle to its foot
+            assert any({x, o} == want[k] for o in e), "not the perpendiculars' relation"
+        perps.append(f)
+    assert perps[0] != perps[1], "one perpendicular given twice"
+    if not stmt_first:
+        # the letters the facts fix are held to the inputs' distinctness now,
+        # before any point is read: the feet E, F differ from each other and
+        # from the other centre, and the first end of each straight line (the
+        # arm of its right angle) from the other perpendicular's foot
+        (ea, xa), (eb, xb) = _right_at(perps[0]), _right_at(perps[1])
+        oa = (want[1] - {xa}).pop()
+        ob = (want[2] - {xb}).pop()
+        arm_a = [y for y in ea if y != oa][0]
+        arm_b = [y for y in eb if y != ob][0]
+        assert len({xa, xb, oa}) == 3 and len({xa, xb, ob}) == 3, "a foot given as another point"
+        assert arm_a not in (xb, ob, oa) and arm_b not in (xa, oa, ob), "a straight line through another perpendicular's point"
+    perp1, perp2 = perps
+    if not stmt_first:
+        (e1, x1), (e2, x2) = _right_at(perp1), _right_at(perp2)
+        s1, s2 = [{x1, o} for o in e1], [{x2, o} for o in e2]
+        assert (m1 in s1 and m2 in s2) or (m1 in s2 and m2 in s1), "not the perpendiculars' relation"
+    O, E, A, B = _foot_points(v, 3, perp1)
+    Pp, F, C, D = _foot_points(v, 7, perp2)
+    ab, cd = _chord(O["pt"], A["pt"], B["pt"]), _chord(Pp["pt"], C["pt"], D["pt"])
+    assert ab != cd, "one straight line given twice"
+    if rel == "=":
+        stmt, measure = ["eqdist", *sorted([ab, cd])], eq([seg(O["pt"], E["pt"])], [seg(Pp["pt"], F["pt"])])
+    else:
+        stmt, measure = ["farther", cd, ab], gt([seg(Pp["pt"], F["pt"])], [seg(O["pt"], E["pt"])])
+    if stmt_first:
+        assert f0 == stmt, "not the statement about these straight lines"
+        return measure
+    assert f0 == measure, "not the perpendiculars' relation"
+    return stmt
+
+
+def seg_name(a, d, b):
+    """A segment's name: its base's ends in order of their letters, the point
+    of its circumference between them."""
+    a, b = sorted([a, b])
+    return a + d + b
+
+
+def _segment(v):
+    """III Def. 6: a segment of a circle is the figure contained by a straight
+    line and a circumference of a circle. Inputs the circle, then A, D, B on it
+    (and the facts that put them there, if any): the straight line AB cuts off
+    the segment whose circumference passes through D."""
+    o, a, d, b = v[:4]
+    cn = circ(o)
+    _on_all([a, d, b], cn, v[4:])
+    A, D, B = a["pt"], d["pt"], b["pt"]
+    assert len({A, D, B}) == 3, "one point given twice"
+    return ["segment", cn, seg_name(A, D, B)]
+
+
+def _angle_in(v):
+    """III Def. 8: an angle in a segment is the angle which, when a point is
+    taken on the circumference of the segment and straight lines are joined
+    from it to the extremities of the straight line which is the base of the
+    segment, is contained by the straight lines so joined. Inputs the segment,
+    its base's ends A and B, the point D its circumference passes through, a
+    point E on the circle on the same side of AB as D (or D itself), and the
+    fact that puts E on the circle, if any: the angle AEB is in the segment."""
+    f = one_fact(v[0])
+    assert f is not None and f[0] == "segment", "not a segment"
+    a, d, b, e = v[1:5]
+    cn, nm = f[1], f[2]
+    assert nm == seg_name(a["pt"], d["pt"], b["pt"]) and d["pt"] == nm[1], "not the segment's base and circumference"
+    _on_all([e], cn, v[5:])
+    E = e["pt"]
+    assert E not in (a["pt"], b["pt"]), "E is an end of the base"
+    assert E == d["pt"] or same_side(xy(e), xy(d), xy(a), xy(b)), "E is not on the circumference of the segment"
+    return ["angle_in", ang(a["pt"], E, b["pt"]), cn, nm]
+
+
+def _similar(v):
+    """III Def. 11: similar segments of circles are those which admit equal
+    angles, or in which the angles are equal to one another. Inputs the
+    segments similar and an angle in each: the angles are equal; or an angle
+    in each and the angles equal: the segments are similar."""
+    fs = [one_fact(x) for x in v]
+    assert all(f is not None for f in fs), "not three facts"
+    if fs[0][0] == "similar":
+        s, g, h = fs
+        assert g[0] == "angle_in" and h[0] == "angle_in", "not an angle in each segment"
+        assert sorted([g[2:], h[2:]]) == sorted([s[1], s[2]]), "not an angle in each of the similar segments"
+        return eq([g[1]], [h[1]])
+    g, h, e = fs
+    assert g[0] == "angle_in" and h[0] == "angle_in", "not an angle in each segment"
+    assert g[2:] != h[2:], "one segment given twice"
+    assert e == eq([g[1]], [h[1]]), "not the angles in them equal"
+    return ["similar", *sorted([g[2:], h[2:]])]
+
+
+def _fit(v):
+    """IV Def. 7: a straight line is said to be fitted into a circle when its
+    extremities are on the circumference of the circle. Inputs the circle and
+    the ends A, B (and the facts that put them on it, if any): AB is fitted
+    into it; or AB fitted into it and one end: that end is on the circle."""
+    if len(v) == 2 and one_fact(v[0]) is not None:
+        f = one_fact(v[0])
+        assert f[0] == "fit" and v[1]["pt"] in f[1], "not an end of the straight line fitted"
+        return ["on", v[1]["pt"], f[2]]
+    o, a, b = v[:3]
+    cn = circ(o)
+    _on_all([a, b], cn, v[3:])
+    return ["fit", "".join(sorted(a["pt"] + b["pt"])), cn]
+
+
+def _corners(v):
+    """The figure's corners: the leading points of v, at least three, in order
+    round it (a convex figure: each turns the same way)."""
+    ps = []
+    for x in v:
+        if not is_point(x):
+            break
+        ps.append(x)
+    assert len(ps) >= 3, "not a figure"
+    P_ = [xy(p) for p in ps]
+    n = len(P_)
+    sgn = {side(P_[(i + 2) % n], P_[i], P_[(i + 1) % n]) for i in range(n)}
+    assert sgn in ({1}, {-1}), "not the corners of a figure in order"
+    return ps
+
+
+def _in_circle(kind):
+    """IV Def. 3 (kind "in_circle"): a rectilineal figure is said to be
+    inscribed in a circle when each angle of the inscribed figure lies on the
+    circumference of the circle. IV Def. 6 (kind "circle_about"): a circle is
+    said to be described about a figure when the circumference of the circle
+    passes through each angle of the figure. Inputs the circle, the corners in
+    order, and the facts that put them on it, if any; or the statement and a
+    corner: that corner is on the circle."""
+    def run(v):
+        f = one_fact(v[0])
+        if f is not None and len(v) == 2:
+            assert f[0] == kind, f"not a {kind} statement"
+            fig, cn = (f[1], f[2]) if kind == "in_circle" else (f[2], f[1])
+            assert v[1]["pt"] in fig, "not a corner of the figure"
+            return ["on", v[1]["pt"], cn]
+        o = v[0]
+        cn = circ(o)
+        # the facts follow the corners: read them first (a menu's fact* port
+        # fills them whole), then each corner on the circle and turning one
+        # way, checked as it is read
+        k = len(v)
+        while k > 1 and isinstance(v[k - 1], list):     # a fact, told apart without reading a point
+            k -= 1
+        facts = v[k:]
+        seen, turn = [], None
+        for p in v[1:k]:
+            assert on_circle(p, cn, facts), f"{p['pt']} is not on the circle {cn} by any step or datum"
+            seen.append(xy(p))
+            if len(seen) >= 3:
+                sd = side(seen[-1], seen[-3], seen[-2])
+                assert sd != 0 and sd == (turn or sd), "not the corners of a figure in order"
+                turn = sd
+        ps = _corners(v[1:k])
+        _on_all(ps, cn, facts)
+        nm = fig_name("q", "".join(p["pt"] for p in ps))
+        assert len(set(nm)) == len(nm), "one point given twice"
+        return [kind, nm, cn] if kind == "in_circle" else [kind, cn, nm]
+    return run
+
+
+def _about_circle(kind):
+    """IV Def. 4 (kind "about_circle"): a rectilineal figure is said to be
+    described about a circle when each side of the circumscribed figure
+    touches the circumference of the circle. IV Def. 5 (kind "circle_in"): a
+    circle is said to be inscribed in a figure when the circumference of the
+    circle touches each side of the figure. Inputs the corners in order, then
+    for each side (from the k-th corner to the next) the point where it
+    touches, then the touching of each side (its line named by that point and
+    a corner at an end of the side), all of one circle."""
+    def run(v):
+        pts = [x for x in v if is_point(x)]
+        fs = [one_fact(x) for x in v[len(pts):]]
+        n = len(pts) // 2
+        assert len(pts) == 2 * n and len(fs) == n and all(is_point(x) for x in v[:2 * n]), "not the corners, the contacts and the touchings"
+        ps, ts = _corners(pts[:n]), pts[n:]
+        assert len(ps) == n
+        cns = set()
+        for i in range(n):
+            a, b, t_, f = ps[i], ps[(i + 1) % n], ts[i], fs[i]
+            assert f is not None and f[0] == "touch", "not a touching"
+            assert between(xy(a), xy(t_), xy(b)), f"{t_['pt']} is not on the side {a['pt']}{b['pt']}"
+            assert f[2] in (t_["pt"] + a["pt"], t_["pt"] + b["pt"]), "not the touching of this side at this point"
+            cns.add(f[1])
+        assert len(cns) == 1, "not one circle"
+        cn = cns.pop()
+        nm = fig_name("q", "".join(p["pt"] for p in ps))
+        assert len(set(nm + "".join(t["pt"] for t in ts))) == 2 * n, "one point given twice"
+        return [kind, nm, cn] if kind == "about_circle" else [kind, cn, nm]
+    return run
+
+
+def _in_fig(v):
+    """IV Def. 1: a rectilineal figure is said to be inscribed in a
+    rectilineal figure when the respective angles of the inscribed figure lie
+    on the respective sides of that in which it is inscribed. Inputs the
+    corners of the outer figure in order, then those of the inner, its k-th on
+    the side from the outer's k-th corner to the next."""
+    n = len(v) // 2
+    assert len(v) == 2 * n and n >= 3 and all(is_point(x) for x in v), "not two figures' corners"
+    outer, inner = _corners(v[:n]), v[n:]
+    assert len(outer) == n
+    for i in range(n):
+        a, b, x = outer[i], outer[(i + 1) % n], inner[i]
+        assert between(xy(a), xy(x), xy(b)), f"{x['pt']} is not on the side {a['pt']}{b['pt']}"
+    _corners(inner)
+    ns = [p["pt"] for p in v]
+    assert len(set(ns)) == len(ns), "one point given twice"
+    return ["in_fig", "".join(p["pt"] for p in inner), "".join(p["pt"] for p in outer)]
+
+
+reg("def.III.1", "infer", arity=None, run=_equal_circles)
+reg("def.III.2", "infer", arity=None, run=_touch_line)
+reg("def.III.3", "infer", arity=None, run=_touch_circles)
+reg("def.III.4", "infer", arity=11, run=lambda v: _distance(v, "="))
+reg("def.III.5", "infer", arity=11, run=lambda v: _distance(v, ">"))
+reg("def.III.6", "infer", arity=None, run=_segment)
+reg("def.III.8", "infer", arity=None, run=_angle_in)
+reg("def.III.11", "infer", arity=3, run=_similar)
+
+
+def _sq_greater(v):
+    """The greater straight line has the greater square, and the greater
+    square stands on the greater straight line: the inequality counterpart of
+    lem.sq_of_equal and lem.equal_squares. Book I proves it inline: on the
+    greater AB cut off AE equal to the less CD (I.3) and describe on AB and AE,
+    at A and on one side, the squares ABGF and AEKH (I.46); AH falls on AF and
+    the square on AE lies within the square on AB, so it is the less, the
+    whole being greater than its part (Axiom 8). Conversely, a greater square
+    stands neither on an equal line (lem.sq_of_equal: the squares would be
+    equal) nor on a less one (the first part: its square would be the less),
+    so on the greater. Input one inequality of two straight lines, or of the
+    squares on them; result the other."""
+    f = one_fact(v[0])
+    assert f is not None and f[0] == ">" and len(f[1]) == 1 and len(f[2]) == 1, "not one thing greater than another"
+    x, y = f[1][0], f[2][0]
+    if x.startswith("s:") and y.startswith("s:"):
+        return gt(["S:" + letters(x)], ["S:" + letters(y)])
+    assert x.startswith("S:") and y.startswith("S:"), "not two straight lines nor the squares on them"
+    return gt(["s:" + letters(x)], ["s:" + letters(y)])
+
+
+reg("lem.sq_greater", "infer", arity=1, run=_sq_greater)
+
+
+def arc_term(cn, b, x, c):
+    """The arc of the circle cn from b to c through x, as a magnitude term."""
+    return "u:" + cn + seg_name(b, x, c)
+
+
+def _arcs(v):
+    """III Def. 1 applied to arcs: equal circles are those whose radii are
+    equal, so when applied centre to centre they coincide (Def. 1 as Euclid
+    uses it, by superposition as in I.4). Apply them so that the angle at the
+    one centre falls on the angle at the other: if the angles are equal, their
+    arms coincide (Common Notion 4), the ends of the arcs fall on one another
+    (the radii are equal) and so do the arcs, the circumferences coinciding;
+    if one angle is greater, the less falls within it and its arc is a part
+    of the greater's (Common Notion 5). So an arc is compared with an arc by
+    the angles at the centres standing on them, in one circle or in equal
+    circles. Inputs: the two circles (one circle given twice for one circle),
+    the circles equal (only for two circles), the angles at the centres equal
+    or one greater, then B, X, C on the first circle and E, Y, F on the
+    second, X within the angle BOC and Y within EPF: the arc BXC equals (is
+    greater than) the arc EYF. Inputs in order: the first circle and its
+    centre O, the second circle and its centre P (the same circle and centre
+    again for one circle), the circles equal if two, the angles' relation,
+    then B, X, C, E, Y, F."""
+    o1, O, o2, Pc = v[:4]
+    c1, c2 = circ(o1), circ(o2)
+    assert o1["circle"][0] == O["pt"] and o2["circle"][0] == Pc["pt"], "not the circles' centres"
+    k = 4
+    if c1 != c2:
+        e = one_fact(v[4])
+        assert e is not None and e == eq(["c:" + c1], ["c:" + c2]), "not the circles equal"
+        k = 5
+    f = one_fact(v[k])
+    assert f is not None and f[0] in ("=", ">") and len(f[1]) == 1 and len(f[2]) == 1, "not the angles at the centres equal or unequal"
+    assert len(v) == k + 7, "not three points on each circle"
+    b, x, c, e_, y, ff = v[k + 1:k + 7]
+    for p in (b, x, c):
+        assert on_circle(p, c1), f"{p['pt']} is not on the circle {c1}"
+    for p in (e_, y, ff):
+        assert on_circle(p, c2), f"{p['pt']} is not on the circle {c2}"
+    g1, g2 = ang(b["pt"], O["pt"], c["pt"]), ang(e_["pt"], Pc["pt"], ff["pt"])
+    assert g1 != g2, "one arc given twice"
+    assert f in (eq([g1], [g2]), gt([g1], [g2])), "not the angles at the centres on these arcs"
+    assert inside_angle(xy(x), xy(b), xy(O), xy(c)) and inside_angle(xy(y), xy(e_), xy(Pc), xy(ff)), \
+        "a point of the arc is not within the angle at the centre"
+    return (eq if f[0] == "=" else gt)([arc_term(c1, b["pt"], x["pt"], c["pt"])], [arc_term(c2, e_["pt"], y["pt"], ff["pt"])])
+
+
+reg("def.III.1.arc", "infer", arity=None, run=_arcs)
+
+
+def _sector(v):
+    """III Def. 10: a sector of a circle is the figure which, when an angle is
+    constructed at the centre of the circle, is contained by the straight
+    lines containing the angle and the circumference cut off by them. Inputs
+    the circle, its centre O, then B, X, C on it (and the facts that put them
+    there, if any), X within the angle BOC: the radii OB, OC and the arc BXC
+    contain a sector."""
+    o, c = v[0], v[1]
+    cn = circ(o)
+    assert o["circle"][0] == c["pt"], "not the circle's centre"
+    b, x, cc = v[2:5]
+    _on_all([b, x, cc], cn, v[5:])
+    assert len({b["pt"], x["pt"], cc["pt"]}) == 3, "one point given twice"
+    assert inside_angle(xy(x), xy(b), xy(c), xy(cc)), "the arc's point is not within the angle at the centre"
+    return ["sector", cn, seg_name(b["pt"], x["pt"], cc["pt"])]
+
+
+reg("def.III.10", "infer", arity=None, run=_sector)
+reg("def.IV.1", "infer", arity=None, run=_in_fig)
+reg("def.IV.3", "infer", arity=None, run=_in_circle("in_circle"))
+reg("def.IV.4", "infer", arity=None, run=_about_circle("about_circle"))
+reg("def.IV.5", "infer", arity=None, run=_about_circle("circle_in"))
+reg("def.IV.6", "infer", arity=None, run=_in_circle("circle_about"))
+reg("def.IV.7", "infer", arity=None, run=_fit)
+
+
+def _lines_of_circle_fact(f):
+    """The straight lines a circle statement speaks of (`_lines_named`): a
+    touching line, a segment's base, the arms of an angle in a segment, the
+    perpendiculars' straight lines, a fitted line, a figure's sides."""
+    k = f[0]
+    if k == "touch":
+        return [tuple(f[2])]
+    if k == "segment":
+        return [(f[2][0], f[2][2])]
+    if k == "sector":
+        return [(f[1][0], f[2][0]), (f[1][0], f[2][2])]
+    if k == "angle_in":
+        a, e, b = letters(f[1])
+        return [(e, a), (e, b), (f[3][0], f[3][2])]
+    if k in ("eqdist", "farther"):
+        return [(x[1], x[2]) for x in f[1:]]
+    if k == "fit":
+        return [tuple(f[1])]
+    if k in ("in_circle", "about_circle", "circle_in", "circle_about", "in_fig"):
+        out = []
+        for n in ([f[1]] if k in ("in_circle", "about_circle") else [f[2]] if k != "in_fig" else [f[1], f[2]]):
+            out += [(n[i], n[(i + 1) % len(n)]) for i in range(len(n))]
+        return out
+    return []
+
+
+CIRCLE_LINES = {k: _lines_of_circle_fact for k in
+                ("touch", "segment", "sector", "angle_in", "eqdist", "farther", "fit",
+                 "in_circle", "about_circle", "circle_in", "circle_about", "in_fig")}
+
+
+def _num_on(m, x, cn, tol=1e-6):
+    return abs(dist(m[cn[0]], m[x]) - dist(m[cn[0]], m[cn[1]])) < tol * max(1.0, dist(m[cn[0]], m[cn[1]]))
+
+
+def _line_gap(m, o, a, b):
+    """The distance of the point o from the straight line ab."""
+    u = sub(m[b], m[a])
+    return abs(cross(u, sub(m[o], m[a]))) / math.hypot(*u)
+
+
+def _num_inscribed_angle(m, cn, nm):
+    a, d, b = nm
+    u, w = sub(m[a], m[d]), sub(m[b], m[d])
+    return math.atan2(abs(cross(u, w)), dot(u, w))
+
+
+def circle_numeric(f, m):
+    """Whether the circle statement f holds on the coordinates m (the step
+    builder's independent guard, trace.numeric)."""
+    k = f[0]
+    if k == "on":
+        return _num_on(m, f[1], f[2])
+    if k in ("in", "out"):
+        d, r = dist(m[f[2][0]], m[f[1]]), dist(m[f[2][0]], m[f[2][1]])
+        return d < r - 1e-9 if k == "in" else d > r + 1e-9
+    if k == "touch":
+        cn, (T, U) = f[1], f[2]
+        u, w = sub(m[U], m[T]), sub(m[T], m[cn[0]])
+        return _num_on(m, T, cn) and abs(dot(u, w)) < 1e-6 * math.hypot(*u) * math.hypot(*w)
+    if k in ("touch_out", "touch_in"):
+        c1, c2, T = f[1], f[2], f[3]
+        r1, r2 = dist(m[c1[0]], m[c1[1]]), dist(m[c2[0]], m[c2[1]])
+        d = dist(m[c1[0]], m[c2[0]])
+        want = r1 + r2 if k == "touch_out" else r1 - r2
+        return _num_on(m, T, c1) and _num_on(m, T, c2) and abs(d - want) < 1e-6 * max(1.0, r1 + r2)
+    if k == "segment":
+        return all(_num_on(m, x, f[1]) for x in f[2])
+    if k == "sector":
+        b, x, c = f[2]
+        return all(_num_on(m, y, f[1]) for y in f[2]) and \
+            same_side(m[x], m[c], m[f[1][0]], m[b]) and same_side(m[x], m[b], m[f[1][0]], m[c])
+    if k == "angle_in":
+        a, e, b = letters(f[1])
+        nm = f[3]
+        return _num_on(m, e, f[2]) and (e == nm[1] or side(m[e], m[nm[0]], m[nm[2]]) == side(m[nm[1]], m[nm[0]], m[nm[2]]))
+    if k == "similar":
+        (c1, s1), (c2, s2) = f[1], f[2]
+        return abs(_num_inscribed_angle(m, c1, s1) - _num_inscribed_angle(m, c2, s2)) < 1e-6
+    if k in ("eqdist", "farther"):
+        g1, g2 = (_line_gap(m, x[0], x[1], x[2]) for x in f[1:])
+        return abs(g1 - g2) < 1e-6 if k == "eqdist" else g1 > g2 + 1e-9
+    if k == "fit":
+        return all(_num_on(m, x, f[2]) for x in f[1])
+    if k in ("in_circle", "circle_about"):
+        fig, cn = (f[1], f[2]) if k == "in_circle" else (f[2], f[1])
+        return all(_num_on(m, x, cn) for x in fig)
+    if k in ("about_circle", "circle_in"):
+        fig, cn = (f[1], f[2]) if k == "about_circle" else (f[2], f[1])
+        r = dist(m[cn[0]], m[cn[1]])
+        return all(abs(_line_gap(m, cn[0], fig[i], fig[(i + 1) % len(fig)]) - r) < 1e-6 * max(1.0, r)
+                   for i in range(len(fig)))
+    if k == "in_fig":
+        inner, outer = f[1], f[2]
+        n = len(outer)
+        return all(abs(cross(sub(m[outer[(i + 1) % n]], m[outer[i]]), sub(m[inner[i]], m[outer[i]]))) < 1e-6
+                   for i in range(n))
+    raise ValueError(f)
+
+
+CIRCLE_KINDS = ("on", "in", "out", "touch", "touch_out", "touch_in", "segment", "sector", "angle_in", "similar",
+                "eqdist", "farther", "fit", "in_circle", "about_circle", "circle_in", "circle_about", "in_fig")
+
+
 # ---------------------------------------------------------------- base, readers, checkers
 
 # ---- ports and conclusions (note 57 R3)
@@ -3550,7 +4402,8 @@ DECL = {
     "ax.whole_part_sum": ([[F]], None),
     "ax.absurd": ([[F, F]], {"absurd"}),
     "ax.not_unequal": ([[F, F]], None),
-    "def.circle": ([[OB + ":circle", PT, PT, PT]], {"=:s"}),
+    "def.circle": ([[OB + ":circle", PT, PT, PT], [OB + ":circle", PT, PT, PT, "fact:on|in|out|not:in|not:out|=:s|>:s"]],
+                   {"=:s", ">:s", "on", "in", "out", "not:>:s"}),
     "def.square": ([["fact:sq"]], {"=:s", "=:a"}),
     "def.square_from": ([_P4 + ["fact*"]], {"sq"}),
     "def.parallelogram": ([[PG]], {"par"}),
@@ -3615,6 +4468,35 @@ DECL = {
     "c.I44": ([[PT] * 8], {"pg", "=:qt", "=:a"}),
     "c.I45": ([_P5 + ["pt{4,None}"]], {"pg", "=:q", "=:a"}),
     "c.I46": ([[PT, PT]], {"sq"}),
+    # --- circle: the definitions of Books III and IV (the circle block above)
+    "def.III.1": ([["fact:=:c"], [OB + ":circle", OB + ":circle", "fact:=:s"]], {"=:s", "=:c"}),
+    "def.III.2": ([["fact:touch", PT, PT, PT]] + [[OB + ":circle"] + _P5 + ["fact:out"] + ["fact:on"] * k for k in range(2)],
+                  {"not:in", "touch"}),
+    "def.III.3": ([["fact:touch_out|touch_in", PT]]
+                  + [[OB + ":circle", PT, PT, OB + ":circle", PT, PT, PT, PT, "fact:out|in"] + ["fact:on"] * k for k in range(3)],
+                  {"not:in", "not:out", "touch_out", "touch_in"}),
+    "def.III.4": ([["fact:=:s", "fact:=:a", "fact:=:a"] + [PT] * 8, ["fact:eqdist", "fact:=:a", "fact:=:a"] + [PT] * 8],
+                  {"eqdist", "=:s"}),
+    "def.III.5": ([["fact:>:s", "fact:=:a", "fact:=:a"] + [PT] * 8, ["fact:farther", "fact:=:a", "fact:=:a"] + [PT] * 8],
+                  {"farther", ">:s"}),
+    "def.III.6": ([[OB + ":circle"] + _P3 + ["fact:on"] * k for k in range(4)], {"segment"}),
+    "def.III.8": ([["fact:segment"] + _P4 + ["fact:on"] * k for k in range(2)], {"angle_in"}),
+    "lem.sq_greater": ([["fact:>:s|>:S"]], {">:s", ">:S"}),
+    "def.III.10": ([[OB + ":circle", PT] + _P3 + ["fact:on"] * k for k in range(4)], {"sector"}),
+    "def.III.1.arc": ([[OB + ":circle", PT, OB + ":circle", PT, "fact:=:a|>:a"] + _P6,
+                       [OB + ":circle", PT, OB + ":circle", PT, "fact:=:c", "fact:=:a|>:a"] + _P6], {"=:u", ">:u"}),
+    "def.III.11": ([["fact:similar", "fact:angle_in", "fact:angle_in"], ["fact:angle_in", "fact:angle_in", "fact:=:a"]],
+                   {"=:a", "similar"}),
+    "def.IV.1": ([["pt{6,None}"]], {"in_fig"}),
+    "def.IV.3": ([["fact:in_circle", PT], [OB + ":circle", "pt{3,None}", "fact*"], [OB + ":circle", "pt{3,None}"]], {"in_circle", "on"}),
+    "def.IV.4": ([["pt{6,None}", "fact*"]], {"about_circle"}),
+    "def.IV.5": ([["pt{6,None}", "fact*"]], {"circle_in"}),
+    "def.IV.6": ([["fact:circle_about", PT], [OB + ":circle", "pt{3,None}", "fact*"], [OB + ":circle", "pt{3,None}"]], {"circle_about", "on"}),
+    "def.IV.7": ([["fact:fit", PT]] + [[OB + ":circle", PT, PT] + ["fact:on"] * k for k in range(3)], {"fit", "on"}),
+    # --- area: Book II Defs. 1, 2
+    "def.II.1": ([[PG, "fact:=:a"]], {"=:qr"}),
+    "def.II.2": ([[PG, PG, PG] + [PT] * 9], {"=:nq"}),
+    "lem.rect_of_equal": ([[F, F]], {"=:r"}),
 }
 
 
@@ -3707,6 +4589,16 @@ SHARE = {
     "c.I42": _cross((0, 1, 2), (3, 4, 5)),
     "c.I44": _cross((0, 1), (2, 3, 4)) + _cross((0, 1), (5, 6, 7)) + _cross((2, 3, 4), (5, 6, 7)),
     "c.I45": lambda n: _cross((0, 1), (2, 3, 4)) + _cross((0, 1), range(5, n)) + _cross((2, 3, 4), range(5, n)),
+    # --- circle: the contact may be the point a circle was drawn through; one
+    # centre for two straight lines in one circle, which may have an end in
+    # common; the angle in a segment may be at the point that names it
+    "def.III.2": [{2, 3}],
+    "def.III.3": [{2, 6}, {5, 6}, {2, 5}],
+    "def.III.4": [{3, 7}] + _cross((5, 6), (9, 10)),
+    "def.III.5": [{3, 7}] + _cross((5, 6), (9, 10)),
+    "def.III.8": [{2, 4}],
+    # one circle given twice has one centre; two arcs may share an end or a point
+    "def.III.1.arc": lambda n: [{1, 3}] + _cross(range(n - 6, n - 3), range(n - 3, n)),
 }
 
 
@@ -3727,12 +4619,46 @@ def distinct(rule, v, toks):
                 f"{rule}: one point given twice ({y['pt']}, {x['pt']})"
 
 
+class _Ported(list):
+    """A production's inputs whose typed fact ports are checked as the run
+    reads them: an input is refused before the run sees it, as the eager check
+    did, but only when the run reaches it, so that the production's own
+    fail-first order decides what a search binds first (an eager check of
+    every port read all of a production's facts before any of its checks,
+    and I.26's menus in a figure with many facts ran out of budget)."""
+    def __init__(self, v, rule, ports):
+        super().__init__(v)
+        self.rule, self.ports, self.seen = rule, ports, set()
+
+    def _check(self, i):
+        if i not in self.seen:
+            x = list.__getitem__(self, i)
+            assert any(port_ok(sig[i], x) for sig in self.ports if i < len(sig)) \
+                or all(i >= len(sig) for sig in self.ports), \
+                f"{self.rule}: an input is not of the kind its port takes"
+            self.seen.add(i)
+
+    def __getitem__(self, i):
+        n = list.__len__(self)
+        for k in (range(*i.indices(n)) if isinstance(i, slice) else [i % n if -n <= i < n else i]):
+            if 0 <= k < n:
+                self._check(k)
+        return list.__getitem__(self, i)
+
+    def __iter__(self):
+        for k in range(list.__len__(self)):
+            yield self[k]
+
+
 def _held(rule, fn, many=False):
     def run(v):
         prod = PRODUCTIONS[rule]
         # a typed fact port refuses another kind before the run reads it
-        assert any(all(port_ok(t, x) for t, x in zip(sig, v)) for sig in prod["ports"]), \
-            f"{rule}: an input is not of the kind its port takes"
+        if type(v) is list:
+            v = _Ported(v, rule, prod["ports"])
+        else:
+            assert any(all(port_ok(t, x) for t, x in zip(sig, v)) for sig in prod["ports"]), \
+                f"{rule}: an input is not of the kind its port takes"
         # the counts and the points are held after the run, so that the run
         # reads its inputs in its own order (fail-first) and the search binds
         # only what it reads
@@ -4009,7 +4935,8 @@ def _constructed_names(family, g, steps):
         m.update(coords([st.get("result")]))
         if isinstance(st.get("result"), dict) and "pt" in st["result"]:
             m[st["result"]["pt"]] = tuple(st["result"]["at"])
-    made = {st["result"]["pt"] for st in steps if isinstance(st.get("result"), dict) and "pt" in st["result"]}
+    # every point a step makes, the points of a construction that makes several (MAKES) included
+    made = {p["pt"] for st in steps for p in result_points(st.get("result"))}
     ren = {}
     for name, (kind, *args) in family.get("construct", {}).items():
         if name in made:
@@ -4165,6 +5092,8 @@ def _lines_named(f):
         return [(n[i], n[(i + 1) % len(n)]) for i in range(len(n))]
     if f[0] == "not":
         return _lines_named(f[1])
+    if f[0] in CIRCLE_LINES:
+        return CIRCLE_LINES[f[0]](f)
     if f[0] not in ("=", ">"):
         return out
     for side in f[1:]:
@@ -4178,8 +5107,10 @@ def _lines_named(f):
                 out += [(n[1], n[0]), (n[1], n[2])]
             elif k == "t":
                 out += [(n[0], n[1]), (n[1], n[2]), (n[0], n[2])]
-            elif k == "q":
+            elif k in ("q", "n"):        # a figure, or a gnomon by its outline
                 out += [(n[i], n[(i + 1) % len(n)]) for i in range(len(n))]
+            elif k == "r":               # the rectangle contained by two straight lines
+                out += [(n[0], n[1]), (n[2], n[3])]
     return out
 
 

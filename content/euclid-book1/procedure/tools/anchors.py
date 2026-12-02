@@ -252,7 +252,10 @@ def main():
         # figure, and not drawn, is joined after it: joining is base, so the
         # anchor still isolates its one atom (§7.16 rule 1; P step 4)
         res = step.get("result")
-        made_pt = res["pt"] if P.is_point(res) else None
+        # the points the step makes: one point, or each point of a construction
+        # that makes several, which a later step takes as "step:s1#X"
+        made = {x["pt"] for x in P.result_points(res)}
+        several = not P.is_point(res)
         for _ in range(12):
             pairs = []
             joined = {"".join(sorted(x["result"]["seg"])) for x in steps[1:]}
@@ -261,7 +264,7 @@ def main():
                     continue        # a premise's lines come with the figure, above
                 m = re.search(r"straight line ([A-Z]{2}), which is not drawn", f) or \
                     re.search(r"whose side ([A-Z]{2}) is not drawn", f)
-                if m and set(m.group(1)) <= set(givens) | {made_pt}:
+                if m and set(m.group(1)) <= set(givens) | made:
                     pr = "".join(sorted(m.group(1)))
                     if pr not in pairs and pr not in joined:
                         pairs.append(pr)
@@ -269,7 +272,7 @@ def main():
                 break
             for pr in pairs:
                 steps.append({"id": f"s{len(steps) + 1}", "rule": "g.join",
-                              "inputs": [f"given:{x}" if x in givens else "step:s1" for x in pr],
+                              "inputs": [f"given:{x}" if x in givens else ("step:s1#" + x if several else "step:s1") for x in pr],
                               "result": {"seg": pr}, "reason": f"join {pr}"})
         aid = f"anchor.{atom}"
         problem = {"id": aid, "family": aid, "item": None, "anchor_of": st["rule"], "written_anchor": atom,

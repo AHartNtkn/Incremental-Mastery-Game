@@ -206,13 +206,31 @@ export type CompileOptions = {
 
 /** Component k of a value, read as the procedure reads an input `…#k` (procedure/check.py, the trace
  *  checker every stored trace passes): an element of a list, or a fact of a construction's result (an
- *  object carrying its `facts`); undefined otherwise. A number or a string has no components there, so
- *  none is read off its characters here. */
-export function componentOf(v: unknown, k: number): unknown {
+ *  object carrying its `facts`); for a name X (`…#X`), the point X of a construction that makes several
+ *  points (a result carrying `points`), as the point value {pt, at} the procedure reads there
+ *  (productions.component); undefined otherwise. A number or a string has no components there, so none
+ *  is read off its characters here. */
+export function componentOf(v: unknown, k: number | string): unknown {
+  if (typeof k === "string") {
+    if (/^\d+$/.test(k)) k = Number(k);
+    else {
+      const pts = v !== null && typeof v === "object" ? (v as { points?: unknown }).points : undefined;
+      if (pts === null || typeof pts !== "object" || Array.isArray(pts) || !(k in pts)) return undefined;
+      return { pt: k, at: (pts as Record<string, unknown>)[k] };
+    }
+  }
   if (Array.isArray(v)) return v[k];
   if (v !== null && typeof v === "object" && Array.isArray((v as { facts?: unknown }).facts)) return (v as { facts: unknown[] }).facts[k];
   return undefined;
 }
+
+/** A component's name in an input `…#k`: a place (digits) or a point's name (a letter, then letters,
+ *  digits or primes). A sig never ends in one, since it ends in its canonical result. */
+export const PART = String.raw`(?:\d+|[A-Za-z][A-Za-z0-9']*)`;
+/** The component k as componentOf reads it: a number for a place, else the point's name. */
+export const partKey = (k: string): number | string => (/^\d+$/.test(k) ? Number(k) : k);
+const partOrder = (x: number | string, y: number | string) =>
+  typeof x === typeof y ? (x < y ? -1 : x > y ? 1 : 0) : typeof x === "number" ? -1 : 1;
 
 /** Compile one bank problem into an item and the catalog that runs it. */
 export function compileItem(problem: BankProblem, tr: Translation, kit: TemplateKit, opts: CompileOptions): { catalog: Catalog<CState>; item: Item<CState>; methods: CompiledMethod[]; values: string[]; sites: number } {
@@ -292,10 +310,10 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // commit acts on that component and not on the whole given (§7.18 rules 7a, 10)
   const components = new Map<string, unknown>();
   for (const s of steps.values()) for (const i of s.inputs) {
-    const m = /^given:(.+)#(\d+)$/.exec(i);
+    const m = new RegExp(`^given:(.+)#(${PART})$`).exec(i);
     if (!m || components.has(i)) continue;
     const v = problem.givens[m[1]];
-    const part = componentOf(v, Number(m[2]));
+    const part = componentOf(v, partKey(m[2]));
     if (part === undefined) throw new Error(`${problem.id}: input ${i} names no component of given ${m[1]}`);
     const c = kit.givenCarrier(layoutId, `${m[1]}#${m[2]}`, part);
     if (!published.has(c)) throw new Error(`${problem.id}: layout ${layoutId} puts ${i} on ${c}, which is not a published carrier (§7.18 rules 6, 10)`);
@@ -422,18 +440,21 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   }
   // a component of a product a step reads (a digit of a number written into the chart, step:s1#0) is
   // its own carrier once the product is committed, as a given's component is (§7.18 rules 7a, 10)
-  const productParts = new Map<string, number[]>();
+  const productParts = new Map<string, (number | string)[]>();
   for (const s of steps.values()) for (const i of s.inputs) {
-    const m = /^product:(.+)#(\d+)$/.exec(i);
+    const m = new RegExp(`^product:(.+)#(${PART})$`).exec(i);
     if (!m || !steps.has(m[1])) continue;
-    productParts.set(m[1], [...new Set([...(productParts.get(m[1]) ?? []), Number(m[2])])].sort((x, y) => x - y));
+    productParts.set(m[1], [...new Set([...(productParts.get(m[1]) ?? []), partKey(m[2])])].sort(partOrder));
   }
   // the rules whose products a step reads by component, and the components of a value (an act's product)
   const partRules = new Set([...productParts.keys()].map((sig) => steps.get(sig)!.rule));
-  const actParts = (v: string): [number, unknown][] => {
-    const out: [number, unknown][] = [];
+  const actParts = (v: string): [number | string, unknown][] => {
+    const out: [number | string, unknown][] = [];
     const val = JSON.parse(v) as unknown;
     for (let i = 0; ; i++) { const p = componentOf(val, i); if (p === undefined) break; out.push([i, p]); }
+    // the points of a construction that makes several, by name (a later step reads one as `…#X`)
+    const pts = val !== null && typeof val === "object" && !Array.isArray(val) ? (val as { points?: unknown }).points : undefined;
+    if (pts !== null && typeof pts === "object" && !Array.isArray(pts)) for (const k of Object.keys(pts)) out.push([k, componentOf(val, k)]);
     return out;
   };
   const productTemplate = new Map<string, string>();
@@ -507,23 +528,23 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     const g = /^given:([^#]+)$/.exec(id);
     if (g) return g[1] in problem.givens ? canon(problem.givens[g[1]]) : undefined;
     if (components.has(id)) return canon(components.get(id));
-    const w = /^act:(\d+)(?:#(\d+))?$/.exec(id);
+    const w = new RegExp(`^act:(\\d+)(?:#(${PART}))?$`).exec(id);
     if (w) {
       const x = s.acts[Number(w[1])], v = x ? actProduct(x) : undefined;
       if (v === undefined || w[2] === undefined) return v;
       // a component of an act's product, where its rule's products are read by component (actParts)
       if (!partRules.has(x!.rule)) return undefined;
-      const part = componentOf(JSON.parse(v), Number(w[2]));
+      const part = componentOf(JSON.parse(v), partKey(w[2]));
       return part === undefined ? undefined : canon(part);
     }
-    const p = /^product:(.+?)(?:#(\d+))?$/.exec(id);
+    const p = new RegExp(`^product:(.+?)(?:#(${PART}))?$`).exec(id);
     if (!p) return undefined;
     // a product id may itself end in "#k" only through its part; the sig never does
     const sig = p[1] in s.done ? p[1] : undefined, k = p[2];
     if (sig === undefined) return id.slice(8) in s.done ? s.done[id.slice(8)] : undefined;
     if (k === undefined) return s.done[sig];
-    if (!productParts.get(sig)?.includes(Number(k))) return undefined;
-    const part = componentOf(JSON.parse(s.done[sig]), Number(k));
+    if (!productParts.get(sig)?.includes(partKey(k))) return undefined;
+    const part = componentOf(JSON.parse(s.done[sig]), partKey(k));
     return part === undefined ? undefined : canon(part);
   };
   const sortOf = (v: string): Sorted | undefined => opts.sortOf?.(v) ?? opts.rules?.sorts(JSON.parse(v));
@@ -648,7 +669,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     verdict: (s, m) => { const j = judged(s, rule, m); return j === "right" ? { ok: true } : { ok: false, error: j === "out" ? "outside the rule's inputs" : "not the rule's result on these inputs" }; },
     deps: (s, m) => {
       if (!isPorts(rule, m)) return steps.get(S(m))!.deps;
-      return [...new Set(bindingOf(String(m.args[0]))!.flatMap((i) => (i.startsWith("product:") ? [i.slice(8).replace(/#\d+$/, "")].filter((x) => x in s.done) : i.startsWith("act:") ? [i.replace(/#\d+$/, "")] : [])))];
+      return [...new Set(bindingOf(String(m.args[0]))!.flatMap((i) => (i.startsWith("product:") ? [i.slice(8).replace(new RegExp(`#${PART}$`), "")].filter((x) => x in s.done) : i.startsWith("act:") ? [i.replace(new RegExp(`#${PART}$`), "")] : [])))];
     },
     products: (b, after, m) => {
       const st = stepOfMove(b, rule, m);
@@ -697,16 +718,17 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     return f ?? (carrier && isRecord(v) ? `the ${words(carrier)}` : typeof v === "string" ? v : JSON.stringify(v));
   };
   const inputSaid = (i: string): string => {
-    const g = /^given:([^#]+)(?:#(\d+))?$/.exec(i);
+    const g = new RegExp(`^given:([^#]+)(?:#(${PART}))?$`).exec(i);
     if (g) {
       // a given that is not a value (a story sentence, a record) is named, not spelled out
       const v = g[2] !== undefined ? components.get(i) : problem.givens[g[1]], c = givenTemplate.get(g[2] !== undefined ? `${g[1]}#${g[2]}` : g[1]);
       const f = c ? kit.face?.(c, v) : undefined;
       return f ?? (v !== null && typeof v === "object" && !Array.isArray(v) ? `the ${words(g[1])}` : said(c, v));
     }
-    const p = /^product:(.+?)(?:#(\d+))?$/.exec(i)!, st = steps.get(p[1]);
+    const p = new RegExp(`^product:(.+?)(?:#(${PART}))?$`).exec(i)!, st = steps.get(p[1]);
     const v = st ? JSON.parse(st.result) as unknown : undefined;
-    return said(productTemplate.get(p[1]), p[2] !== undefined && Array.isArray(v) ? v[Number(p[2])] : v);
+    // a list's element, or a point a construction made (…#X); a fact of a result is said as the result
+    return said(productTemplate.get(p[1]), p[2] !== undefined && (Array.isArray(v) || !/^\d+$/.test(p[2])) ? componentOf(v, partKey(p[2])) : v);
   };
   const list = (xs: string[]) => xs.length <= 1 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
   // a typed entry as the field's declared parse reads it, inverted: what the player types
@@ -807,7 +829,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // an act's inputs are carriers that stood before it, so the recursion ends at the givens
   const validCarrier = (s: CState, id: string): boolean => {
     if (id.startsWith("given:") || id.startsWith("product:")) return true;
-    const a = /^act:(\d+)(#\d+)?$/.exec(id), x = a ? s.acts[Number(a[1])] : undefined;
+    const a = new RegExp(`^act:(\\d+)(#${PART})?$`).exec(id), x = a ? s.acts[Number(a[1])] : undefined;
     return !!x && x.ok && x.inputs.every((i) => validCarrier(s, i));
   };
   const wrongBehind = (s: CState, id: string, out: Set<string>, seen = new Set<string>()) => {
@@ -887,9 +909,9 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
       const inputs = st.inputs.map((i) => {
         if (components.has(i)) return components.get(i);
         if (i.startsWith("given:")) return problem.givens[i.slice(6)];
-        const base = i.replace(/^product:/, ""), sig = base in s.done ? base : base.replace(/#\d+$/, "");
+        const base = i.replace(/^product:/, ""), sig = base in s.done ? base : base.replace(new RegExp(`#${PART}$`), "");
         const v = JSON.parse(s.done[sig]);
-        const k = Number(base.slice(sig.length + 1));
+        const k = partKey(base.slice(sig.length + 1));
         return sig === base ? v : componentOf(v, k);
       });
       return { inputs, right: String(m.args[1]) === rightOf.get(st.sig), unscored: false };
@@ -1063,7 +1085,7 @@ export function together(ps: BankProblem[], kit: TemplateKit): { problem: BankPr
   if (ps.length < 2) return { problem: ps[0], kit };
   const suf = (k: number) => `~${k + 1}`;
   const ref = (x: string, k: number) => {
-    const m = /^(given|step):([^#]+)(#\d+)?$/.exec(x);
+    const m = new RegExp(`^(given|step):([^#]+)(#${PART})?$`).exec(x);
     if (m) return `${m[1]}:${m[2]}${suf(k)}${m[3] ?? ""}`;
     const r = /^read:([^:]+):(.+)$/.exec(x);
     return r ? `read:${r[1]}:${r[2]}${suf(k)}` : x;
@@ -1077,7 +1099,7 @@ export function together(ps: BankProblem[], kit: TemplateKit): { problem: BankPr
       steps: ps.flatMap((p, k) => p.traces[t].steps.map((st) => ({ ...st, id: `${st.id}${suf(k)}`, inputs: st.inputs.map((x) => ref(String(x), k)), ...(st.after ? { after: st.after.map((x) => ref(String(x), k)) } : {}) }))),
     })),
   };
-  const member = (name: string): [number, string] => { const m = /^(.*)~(\d+)(#\d+)?$/.exec(name); return m ? [Number(m[2]) - 1, m[1] + (m[3] ?? "")] : [0, name]; };
+  const member = (name: string): [number, string] => { const m = new RegExp(`^(.*)~(\\d+)(#${PART})?$`).exec(name); return m ? [Number(m[2]) - 1, m[1] + (m[3] ?? "")] : [0, name]; };
   const atOf = (at: StepAt): [BankProblem, StepAt] => { const [k, id] = member(at.id); return [ps[k], { problem: ps[k].id, trace: at.trace, id }]; };
   return {
     problem,
@@ -1092,7 +1114,7 @@ export function together(ps: BankProblem[], kit: TemplateKit): { problem: BankPr
 
 /** The member of a group (together) a renamed step or given id belongs to, 0-based; undefined for one problem. */
 export function memberOf(id: string): number | undefined {
-  const m = /~(\d+)(#\d+)?$/.exec(id);
+  const m = new RegExp(`~(\\d+)(#${PART})?$`).exec(id);
   return m ? Number(m[1]) - 1 : undefined;
 }
 

@@ -1,0 +1,1694 @@
+{
+ "id": "psn1894_xvii_4b",
+ "family": "less_chord_farther",
+ "item": "PSN-1894-GEOM-XVII 4b",
+ "params": {
+  "OA": 0.25,
+  "AB": 0.38,
+  "CD": 0.2,
+  "turn_deg": 0
+ },
+ "givens": {
+  "O": {
+   "pt": "O",
+   "at": [
+    0.46838299,
+    0.487113237
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.233459835,
+    0.401608201
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.589312041,
+    0.26830701
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.684889341,
+    0.612113237
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.523955794,
+    0.730858315
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "k": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "h1": [
+   ">",
+   [
+    "s:AB"
+   ],
+   [
+    "s:CD"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "perpendiculars_from_the_centre",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I12",
+     "inputs": [
+      "given:O",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.411385937491,
+       0.334957605691
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:AEO"
+        ]
+       ]
+      ]
+     },
+     "reason": "from the centre O draw OE perpendicular to AB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "c.I12",
+     "inputs": [
+      "given:O",
+      "given:C",
+      "given:D"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.604422566636,
+       0.671485776638
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:CFO"
+        ]
+       ]
+      ]
+     },
+     "reason": "from the centre O draw OF perpendicular to CD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "EO"
+     },
+     "reason": "join OE"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:A"
+     ],
+     "result": {
+      "seg": "AO"
+     },
+     "reason": "join OA"
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:B"
+     ],
+     "result": {
+      "seg": "BO"
+     },
+     "reason": "join OB"
+    },
+    {
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "FO"
+     },
+     "reason": "join OF"
+    },
+    {
+     "id": "s7",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:C"
+     ],
+     "result": {
+      "seg": "CO"
+     },
+     "reason": "join OC"
+    },
+    {
+     "id": "s8",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "given:D"
+     ],
+     "result": {
+      "seg": "DO"
+     },
+     "reason": "join OD"
+    },
+    {
+     "id": "s9",
+     "rule": "rec.ray",
+     "inputs": [
+      "step:s1",
+      "given:A",
+      "given:B"
+     ],
+     "result": "opposite",
+     "reason": "B lies on the straight line EA: on the ray EA, or beyond E",
+     "kind": "decision",
+     "options": [
+      "same",
+      "opposite"
+     ],
+     "feature": "whether B lies on the ray from E through A or on the ray opposite"
+    },
+    {
+     "id": "s10",
+     "rule": "I.13",
+     "inputs": [
+      "given:O",
+      "step:s1",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AEO",
+       "a:BEO"
+      ]
+     ],
+     "reason": "OE stands on the straight line AB: the angles OEA and OEB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s10",
+      "step:s1#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:BEO"
+      ]
+     ],
+     "reason": "the angle AEO is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BEO"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle BEO is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "I.47",
+     "inputs": [
+      "step:s1#0",
+      "given:A",
+      "step:s1",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "S:EO"
+      ],
+      [
+       "S:AO"
+      ]
+     ],
+     "reason": "the triangle OEA is right-angled at E: the square on OA equals the squares on OE and EA"
+    },
+    {
+     "id": "s14",
+     "rule": "I.47",
+     "inputs": [
+      "step:s12",
+      "given:B",
+      "step:s1",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BE",
+       "S:EO"
+      ],
+      [
+       "S:BO"
+      ]
+     ],
+     "reason": "the triangle OEB is right-angled at E: the square on OB equals the squares on OE and EB",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "def.circle",
+     "inputs": [
+      "given:k",
+      "given:O",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:BO"
+      ]
+     ],
+     "reason": "B is on the circle with centre O: OB equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AO"
+      ],
+      [
+       "S:BO"
+      ]
+     ],
+     "reason": "so the squares on OB and OA are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s13",
+      "step:s16"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "S:EO"
+      ],
+      [
+       "S:BO"
+      ]
+     ],
+     "reason": "so the square on OB equals the squares on OE and EA",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s17",
+      "step:s14"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "S:EO"
+      ],
+      [
+       "S:BE",
+       "S:EO"
+      ]
+     ],
+     "reason": "and the squares on OE, EA together equal the squares on OE, EB together",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE"
+      ],
+      [
+       "S:BE"
+      ]
+     ],
+     "reason": "take the square on OE from both: the squares on EA and EB are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "lem.equal_squares",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AE"
+      ],
+      [
+       "s:BE"
+      ]
+     ],
+     "reason": "equal squares stand on equal straight lines: AE equals EB",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "rec.ray",
+     "inputs": [
+      "step:s2",
+      "given:C",
+      "given:D"
+     ],
+     "result": "opposite",
+     "reason": "D lies on the straight line FC: on the ray FC, or beyond F",
+     "kind": "decision",
+     "options": [
+      "same",
+      "opposite"
+     ],
+     "feature": "whether D lies on the ray from F through C or on the ray opposite"
+    },
+    {
+     "id": "s22",
+     "rule": "I.13",
+     "inputs": [
+      "given:O",
+      "step:s2",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:CFO",
+       "a:DFO"
+      ]
+     ],
+     "reason": "OF stands on the straight line CD: the angles OFC and OFD together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s22",
+      "step:s2#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:DFO"
+      ]
+     ],
+     "reason": "the angle CFO is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DFO"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle DFO is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.48",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "I.47",
+     "inputs": [
+      "step:s2#0",
+      "given:C",
+      "step:s2",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "S:CF",
+       "S:FO"
+      ],
+      [
+       "S:CO"
+      ]
+     ],
+     "reason": "the triangle OFC is right-angled at F: the square on OC equals the squares on OF and FC",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "I.47",
+     "inputs": [
+      "step:s24",
+      "given:D",
+      "step:s2",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "S:DF",
+       "S:FO"
+      ],
+      [
+       "S:DO"
+      ]
+     ],
+     "reason": "the triangle OFD is right-angled at F: the square on OD equals the squares on OF and FD",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "def.circle",
+     "inputs": [
+      "given:k",
+      "given:O",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:CO"
+      ]
+     ],
+     "reason": "C is on the circle: OC equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "def.circle",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "def.circle",
+     "inputs": [
+      "given:k",
+      "given:O",
+      "given:A",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "D is on the circle: OD equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "def.circle",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s29",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s27",
+      "step:s28"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "OC and OD both equal OA: they are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s30",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": [
+      "=",
+      [
+       "S:CO"
+      ],
+      [
+       "S:DO"
+      ]
+     ],
+     "reason": "so the squares on OC and OD are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s31",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s25",
+      "step:s30"
+     ],
+     "result": [
+      "=",
+      [
+       "S:CF",
+       "S:FO"
+      ],
+      [
+       "S:DO"
+      ]
+     ],
+     "reason": "so the square on OD equals the squares on OF and FC",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s32",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s31",
+      "step:s26"
+     ],
+     "result": [
+      "=",
+      [
+       "S:CF",
+       "S:FO"
+      ],
+      [
+       "S:DF",
+       "S:FO"
+      ]
+     ],
+     "reason": "and the squares on OF, FC together equal the squares on OF, FD together",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s33",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": [
+      "=",
+      [
+       "S:CF"
+      ],
+      [
+       "S:DF"
+      ]
+     ],
+     "reason": "take the square on OF from both: the squares on FC and FD are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s34",
+     "rule": "lem.equal_squares",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CF"
+      ],
+      [
+       "s:DF"
+      ]
+     ],
+     "reason": "equal squares stand on equal straight lines: CF equals FD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "given:A",
+      "step:s1",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:AE",
+       "s:BE"
+      ]
+     ],
+     "reason": "E is on AB: AB is AE and EB together",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s36",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s35",
+      "step:s20"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:AE",
+       "s:AE"
+      ]
+     ],
+     "reason": "EB equals AE: so AB is twice AE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s37",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "given:C",
+      "step:s2",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CD"
+      ],
+      [
+       "s:CF",
+       "s:DF"
+      ]
+     ],
+     "reason": "F is on CD: CD is CF and FD together",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s38",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s37",
+      "step:s34"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CD"
+      ],
+      [
+       "s:CF",
+       "s:CF"
+      ]
+     ],
+     "reason": "FD equals CF: so CD is twice CF",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s39",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h1",
+      "step:s36"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AE",
+       "s:AE"
+      ],
+      [
+       "s:CD"
+      ]
+     ],
+     "reason": "AB is greater than CD: so twice AE is greater than CD",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "I.21",
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_seg",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s40",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s39",
+      "step:s38"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AE",
+       "s:AE"
+      ],
+      [
+       "s:CF",
+       "s:CF"
+      ]
+     ],
+     "reason": "and CD is twice CF",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "I.21",
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_seg",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s41",
+     "rule": "ax.halves_unequal",
+     "inputs": [
+      "step:s40"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AE"
+      ],
+      [
+       "s:CF"
+      ]
+     ],
+     "reason": "the halves of unequals are unequal in the same order: AE is greater than CF",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "I.21",
+       "ax.add_unequal",
+       "ax.halves_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_seg",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s42",
+     "rule": "lem.sq_greater",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": [
+      ">",
+      [
+       "S:AE"
+      ],
+      [
+       "S:CF"
+      ]
+     ],
+     "reason": "the greater straight line has the greater square: the square on AE is greater than the square on CF",
+     "pick": {
+      "goal": ">:S",
+      "menu": [
+       "ax.whole_part_sum",
+       "lem.sq_greater"
+      ]
+     }
+    },
+    {
+     "id": "s43",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AO"
+      ],
+      [
+       "S:CO"
+      ]
+     ],
+     "reason": "OC equals OA, so the squares on them are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s44",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s13",
+      "step:s43"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "S:EO"
+      ],
+      [
+       "S:CO"
+      ]
+     ],
+     "reason": "so the square on OC equals the squares on OE and EA",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s45",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s44",
+      "step:s25"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "S:EO"
+      ],
+      [
+       "S:CF",
+       "S:FO"
+      ]
+     ],
+     "reason": "so the squares on OE, EA together equal the squares on OF, FC together",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s46",
+     "rule": "ax.common",
+     "inputs": [
+      "given:O",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:EO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "OE is common",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "fig.seg_sum",
+       "lem.equal_squares"
+      ]
+     }
+    },
+    {
+     "id": "s47",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s46"
+     ],
+     "result": [
+      "=",
+      [
+       "S:EO"
+      ],
+      [
+       "S:EO"
+      ]
+     ],
+     "reason": "so the square on OE is the square on OE",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.cancel",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s48",
+     "rule": "ax.add_unequal",
+     "inputs": [
+      "step:s42",
+      "step:s47"
+     ],
+     "result": [
+      ">",
+      [
+       "S:AE",
+       "S:EO"
+      ],
+      [
+       "S:CF",
+       "S:EO"
+      ]
+     ],
+     "reason": "add the square on OE to both: the squares on AE, OE together are greater than the squares on CF, OE together",
+     "pick": {
+      "goal": ">:S",
+      "menu": [
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_sum",
+       "lem.sq_greater"
+      ]
+     }
+    },
+    {
+     "id": "s49",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s48",
+      "step:s45"
+     ],
+     "result": [
+      ">",
+      [
+       "S:CF",
+       "S:FO"
+      ],
+      [
+       "S:CF",
+       "S:EO"
+      ]
+     ],
+     "reason": "the squares on OE, EA together equal the squares on OF, FC together: so the squares on OF, FC together are greater than the squares on CF, OE together",
+     "pick": {
+      "goal": ">:S",
+      "menu": [
+       "ax.add_unequal",
+       "ax.cancel",
+       "ax.subst",
+       "ax.subtract_unequal",
+       "ax.trans_unequal",
+       "ax.whole_part_sum",
+       "lem.sq_greater"
+      ]
+     }
+    },
+    {
+     "id": "s50",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": [
+      ">",
+      [
+       "S:FO"
+      ],
+      [
+       "S:EO"
+      ]
+     ],
+     "reason": "take the square on CF from both: the square on OF is greater than the square on OE",
+     "pick": {
+      "goal": ">:S",
+      "menu": [
+       "ax.add_unequal",
+       "ax.cancel",
+       "ax.subst",
+       "ax.subtract_unequal",
+       "ax.trans_unequal",
+       "ax.whole_part_sum",
+       "lem.sq_greater"
+      ]
+     }
+    },
+    {
+     "id": "s51",
+     "rule": "lem.sq_greater",
+     "inputs": [
+      "step:s50"
+     ],
+     "result": [
+      ">",
+      [
+       "s:FO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "the greater square stands on the greater straight line: OF is greater than OE",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "I.21",
+       "ax.add_unequal",
+       "ax.halves_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_seg",
+       "ax.whole_part_sum",
+       "lem.sq_greater"
+      ]
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "def.III.5",
+     "inputs": [
+      "step:s51",
+      "step:s1#0",
+      "step:s2#0",
+      "given:O",
+      "step:s1",
+      "given:A",
+      "given:B",
+      "given:O",
+      "step:s2",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "farther",
+      "OCD",
+      "OAB"
+     ],
+     "reason": "the perpendicular OF from the centre on CD is greater than the perpendicular OE on AB: CD, the less, is farther from the centre (III Def. 5)"
+    }
+   ]
+  }
+ ]
+}

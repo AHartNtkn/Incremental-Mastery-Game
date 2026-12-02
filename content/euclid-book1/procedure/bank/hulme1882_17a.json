@@ -1,0 +1,206 @@
+{
+ "id": "hulme1882_17a",
+ "family": "triangle_of_three_given_sides",
+ "item": "HULME-1882 17a",
+ "params": {
+  "AB": 0.36,
+  "CD": 0.4,
+  "EF": 0.44,
+  "turn_deg": 0
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.333333333,
+    0.71
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.693333333,
+    0.71
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.283333333,
+    0.46
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.683333333,
+    0.46
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.283333333,
+    0.33
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.723333333,
+    0.33
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sEF": {
+   "seg": "EF"
+  },
+  "h1": [
+   ">",
+   [
+    "s:AB",
+    "s:CD"
+   ],
+   [
+    "s:EF"
+   ]
+  ],
+  "h2": [
+   ">",
+   [
+    "s:AB",
+    "s:EF"
+   ],
+   [
+    "s:CD"
+   ]
+  ],
+  "h3": [
+   ">",
+   [
+    "s:CD",
+    "s:EF"
+   ],
+   [
+    "s:AB"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "I.22",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I22",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D",
+      "given:E",
+      "given:F",
+      "given:h1",
+      "given:h2",
+      "given:h3"
+     ],
+     "result": {
+      "pt": "K",
+      "at": [
+       0.466666666333,
+       1.087123616633
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AK"
+        ],
+        [
+         "s:CD"
+        ]
+       ],
+       [
+        "=",
+        [
+         "s:BK"
+        ],
+        [
+         "s:EF"
+        ]
+       ]
+      ]
+     },
+     "reason": "any two of the three given straight lines are together greater than the third: on AB construct the triangle ABK with AK equal to CD and BK equal to EF",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I22"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "AK"
+     },
+     "reason": "join AK"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "BK"
+     },
+     "reason": "join BK"
+    },
+    {
+     "id": "s4",
+     "rule": "g.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AK"
+       ],
+       [
+        "s:CD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:BK"
+       ],
+       [
+        "s:EF"
+       ]
+      ]
+     ],
+     "reason": "so ABK is the triangle whose sides AB, AK, BK equal the three given straight lines AB, CD, EF"
+    }
+   ]
+  }
+ ]
+}

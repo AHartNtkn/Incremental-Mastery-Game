@@ -69,8 +69,8 @@ def places(givens, steps):
     """Two names at one place in a trace's figure (one name, one place)."""
     m = {k: tuple(v["at"]) for k, v in givens.items() if P.is_point(v)}
     for st in steps:
-        if P.is_point(st["result"]):
-            m[st["result"]["pt"]] = tuple(st["result"]["at"])
+        for q in P.result_points(st["result"]):
+            m[q["pt"]] = tuple(q["at"])
     ks = sorted(m)
     return [f"{a} and {b} at one place" for i, a in enumerate(ks) for b in ks[:i] if math.dist(m[a], m[b]) < 1e-7]
 

@@ -267,8 +267,23 @@ def value(m, t):
         return P.dist(m[l[0]], m[l[1]]) ** 2
     if k == "a":
         return _angle(m, t)
-    if k in ("t", "q"):
+    if k in ("t", "q", "n"):
+        # a gnomon ("n", Book II Def. 2) is the rectilineal figure of its outline
         return _poly_area(m, l)
+    if k == "r":
+        # the rectangle contained by two straight lines (Book II Def. 1)
+        return P.dist(m[l[0]], m[l[1]]) * P.dist(m[l[2]], m[l[3]])
+    if k == "c":
+        # a circle (centre, the point it was drawn through), measured by its radius
+        return P.dist(m[l[0]], m[l[1]])
+    if k == "u":
+        # an arc (circle OA, ends B and C, X a point of it): its length
+        o, a, b, x, c = (m[n] for n in l)
+        th = math.atan2(P.cross(P.sub(b, o), P.sub(c, o)), P.dot(P.sub(b, o), P.sub(c, o)))
+        tx = math.atan2(P.cross(P.sub(b, o), P.sub(x, o)), P.dot(P.sub(b, o), P.sub(x, o)))
+        # the turn from B to C that passes through X
+        full = th % (2 * math.pi) if (tx % (2 * math.pi)) < (th % (2 * math.pi)) else (th % (2 * math.pi)) - 2 * math.pi
+        return abs(full) * P.dist(o, a)
     raise ValueError(t)
 
 
@@ -295,9 +310,18 @@ def rounding_error(m, t):
     if k == "a":
         a, v, b = P.letters(t)
         return (2 * E) / max(P.dist(m[a], m[v]), 1e-12) + (2 * E) / max(P.dist(m[b], m[v]), 1e-12)
-    if k in ("t", "q"):
+    if k in ("t", "q", "n"):
         # each vertex moves by E: the area changes by at most E times the perimeter
         return E * sum(P.dist(m[l[i]], m[l[(i + 1) % len(l)]]) for i in range(len(l))) + len(l) * E * E
+    if k == "r":
+        x, y = P.dist(m[l[0]], m[l[1]]), P.dist(m[l[2]], m[l[3]])
+        return 2 * E * (x + y + 2 * E)
+    if k == "c":
+        return 2 * E
+    if k == "u":
+        o, a, b, x, c = (m[n] for n in l)
+        r = P.dist(o, a)
+        return 2 * math.pi * 2 * E + r * ((2 * E) / max(P.dist(b, o), 1e-12) + (2 * E) / max(P.dist(c, o), 1e-12))
     raise ValueError(t)
 
 
@@ -317,6 +341,11 @@ def numeric(f, m):
             # a proved straight line (I.14): its three points on one line
             a, b, c = (m[x] for x in f[1])
             return abs(P.cross(P.sub(b, a), P.sub(c, a))) < 1e-6
+        if f[0] in P.CIRCLE_KINDS:
+            # the circle statements (productions.py, the circle block)
+            return P.circle_numeric(f, m)
+        if f[0] == "not" and f[1][0] in P.CIRCLE_KINDS + (">",):
+            return not numeric(f[1], m)
     except KeyError:
         return True   # a point not yet in the figure: checked when it is
     raise ValueError(f)
