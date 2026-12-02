@@ -245,8 +245,9 @@ for (const q of bank) {
   const place = places[q.id] ? (at: { trace: number; id: string }) => places[q.id][at.trace]?.[at.id] : undefined;
   const writtenIn = written[q.id] ? (at: { trace: number; id: string }) => written[q.id][at.trace]?.includes(at.id) ?? false : undefined;
   try { c = compileItem(q, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place, writtenIn, ...portOpts(q) }); } catch (e) { refusals.push((e as Error).message); continue; }
-  // an item a random guess solves too often (G14) is posed as n of its family's problems side by side,
-  // n the fewest that bring the guess rate to MAX_GUESS (engine/compile.ts together). The members are the
+  // an item a random guess, or a copy of its worked example, solves too often (G14, G4; theory/131) is posed
+  // as n of its family's problems side by side, n the fewest that bring both rates to MAX_GUESS
+  // (engine/compile.ts together). The members are the
   // family's distinct problems, the bank problem first; where the family has fewer distinct problems than
   // n (a decision whose whole input is a sign or a flag), they repeat in turn: each is still a response a
   // guess must get right, as a row of drills is. A family with one distinct problem is not grouped (one
@@ -257,13 +258,28 @@ for (const q of bank) {
     const g = guessOf(c.catalog, c.item);
     const inst = instancesOf(q.family);
     const writes = (id: string) => (written[id] ?? []).some((x) => x.length);
-    if (g > MAX_GUESS && inst?.seeds.length) {
-      const n = Math.ceil(Math.log(MAX_GUESS) / Math.log(g));
-      const seen = new Set([JSON.stringify(q.givens)]);
-      const distinct = [q, ...inst.seeds.map((x) => ({ id: seedId(q.family, x.seed), family: q.family, givens: x.givens, traces: x.traces }) as BankProblem)
-        .filter((p) => { const k = JSON.stringify(p.givens); return seen.has(k) ? false : (seen.add(k), true); })];
+    if (inst?.seeds.length) {
+      const asProblem = (x: (typeof inst.seeds)[number]) => ({ id: seedId(q.family, x.seed), family: q.family, givens: x.givens, traces: x.traces }) as BankProblem;
+      const distinctOf = (ps: BankProblem[]) => { const seen = new Set<string>(); return ps.filter((p) => { const k = JSON.stringify(p.givens); return seen.has(k) ? false : (seen.add(k), true); }); };
+      const distinct = distinctOf([q, ...inst.seeds.map(asProblem)]);
+      // copying the worked example is a guess too (theory/131): the share of the posed problems on which
+      // the worked example's answers, copied, are right. The group posed at seed 0 is the worked example;
+      // at a stored seed k it is the distinct instances from k on (src/grade4/index.ts groupOf), and a copy
+      // is right there when every member's answers (its stored solution's results) are the example's.
+      const answers = (p: BankProblem) => JSON.stringify(p.traces[0]?.steps.map((st) => st.result));
+      const rows = inst.seeds.map((_, k) => distinctOf([...inst.seeds.slice(k), ...inst.seeds.slice(0, k)].map(asProblem)));
+      const copyRate = (n: number) => {
+        const ex = Array.from({ length: n }, (_, i) => answers(distinct[i % distinct.length])).join("|");
+        return rows.filter((d) => Array.from({ length: n }, (_, i) => answers(d[i % d.length])).join("|") === ex).length / rows.length;
+      };
+      // n the fewest that bring both the random guess (g^n) and the copy rate to MAX_GUESS; where no group
+      // of at most the family's distinct problems brings the copy rate there (a finite set of problems,
+      // theory/130 question 3), the random guess alone sizes it and G4 reports the copy
+      let n = g > MAX_GUESS ? Math.ceil(Math.log(MAX_GUESS) / Math.log(g)) : 1;
+      const byCopy = Array.from({ length: Math.max(0, distinct.length - n + 1) }, (_, i) => n + i).find((m) => copyRate(m) <= MAX_GUESS);
+      if (byCopy !== undefined) n = byCopy;
       const chart = chartFamilies.has(q.family);
-      if (distinct.length >= 2 && (!chart || !distinct.some((p) => writes(p.id)))) {
+      if (n >= 2 && distinct.length >= 2 && (!chart || !distinct.some((p) => writes(p.id)))) {
         members = Array.from({ length: n }, (_, i) => distinct[i % distinct.length]);
         const T = together(members, kit);
         const ids = members.map((p) => p.id), fam = tr.families![q.family]!;

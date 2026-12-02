@@ -1659,7 +1659,13 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
    the problem (more tiles, cards or marks than the solution uses), so a
    random pick is likely wrong. Use them where they help and keep them
    reasonable; they are a design tool, not a required field, and never a
-   multiple-choice list of wrong answers, which is a textbook format. The
+   multiple-choice list of wrong answers, which is a textbook format.
+   Copying the worked example is a guess too
+   ([note 131](../docs/theory/131-copying-the-worked-example.md)): the
+   share of the posed problems on which the example's answers, copied,
+   are right is held to the same bound (gate G4), and an item posed as
+   several problems side by side takes the fewest that bring both rates
+   to it. The
    withdrawn evidence score e, the bounds ε and N, and the amendments of
    notes 78, 80, 81 and 91 are history.
 10. **Initial layout.** Place the public givens and the goal on available

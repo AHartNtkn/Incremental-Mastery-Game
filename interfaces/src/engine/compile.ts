@@ -1003,7 +1003,7 @@ export function together(ps: BankProblem[], kit: TemplateKit): { problem: BankPr
     givens: Object.fromEntries(ps.flatMap((p, k) => Object.entries(p.givens).map(([n, v]) => [`${n}${suf(k)}`, v]))),
     traces: Array.from({ length: nT }, (_, t) => ({
       ...ps[0].traces[t],
-      steps: ps.flatMap((p, k) => p.traces[t].steps.map((st) => ({ ...st, id: `${st.id}${suf(k)}`, inputs: st.inputs.map((x) => ref(String(x), k)) }))),
+      steps: ps.flatMap((p, k) => p.traces[t].steps.map((st) => ({ ...st, id: `${st.id}${suf(k)}`, inputs: st.inputs.map((x) => ref(String(x), k)), ...(st.after ? { after: st.after.map((x) => ref(String(x), k)) } : {}) }))),
     })),
   };
   const member = (name: string): [number, string] => { const m = /^(.*)~(\d+)(#\d+)?$/.exec(name); return m ? [Number(m[2]) - 1, m[1] + (m[3] ?? "")] : [0, name]; };

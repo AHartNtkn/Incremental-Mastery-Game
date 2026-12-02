@@ -1,0 +1,107 @@
+# 131. Copying the worked example is a guess
+
+**Status:** resolution (Claude, 2026-12-02), built. Governs: the size of
+a group posed together (interfaces/scripts/compile_items.ts), G4's copy
+test (interfaces/src/engine/gates.ts), distinct pool draws
+(content/grade4/procedure/tools/pool.py). Its finite-set case waits on
+[ask 130](130-when-a-repeat-is-harmful-ask.md) question 3.
+
+**The question.** G4 replays the worked example's moves (seed 0) on the
+item's other posed problems and fails the item when they pass on more
+than a quarter of them (`copied > fresh / 4`). The quarter has no source.
+After the pool grew to 30 problems (note 129), three items crossed it
+(`GEN-between_test-gate` 8 of 29, `anchor-div.decide_divide` 8 of 29,
+`anchor-frac.cmp_like` 10 of 29) and 63 others already had. What bound
+does copying have to meet, and how is an item built to meet it?
+
+## 1. Copying is a guess, held to the guess bound
+
+A scored item casts one vote on whether the player holds the skill. Note
+42's verdict rule is certified for a vote that a player without the skill
+passes with probability g ≤ 0.10; P §7.18 rule 9 holds the part of that
+which random play takes to MAX_GUESS = 0.05 (gate G14), and note 129 §3
+leaves the rest, 0.05, to every way of passing by remembering a problem
+shown before. Copying the worked example is such a way, and the one every
+player has: the lesson shows the worked example first, so a player who
+has not learned the skill can always reproduce its answers on the scored
+problem. Its pass rate is the share c of the posed problems on which the
+worked example's answers are right. It is a property of the pool, which
+is the whole set the item poses (P §7.18 rule 12), so c is computed
+exactly, not estimated.
+
+So copying is held to the same bound as random play: c ≤ MAX_GUESS. Both
+are bounds on a strategy that needs no skill; a player uses one of them
+on an attempt, so the item's rate is the larger of the two, and the
+remaining 0.05 of g stays with recall of a problem seen before (note 129
+§3, ask 130). The quarter is replaced by MAX_GUESS in G4.
+
+Two things in the pool made c larger than the skill warrants, and the
+first is a defect, not a property:
+
+- **Repeated problems.** `tools/pool.py` drew each seed at its own θ
+  without checking the problems already in the pool, so 89 of 389 items'
+  pools held the same givens twice, some of them the worked example's
+  own. A repeat is a problem posed twice while an unseen one is left
+  (decision 2026-12-02 "No problem is posed twice while an unseen one is
+  left"), and a copy of the example passes it outright. The pool now
+  draws every seed as a problem not yet in it, trying each live θ in
+  turn; where none gives a new problem in TRIES draws, the draws'
+  support is exhausted and the pool stops there (6 families, from 1 to
+  26 seeds).
+- **Few outcomes.** A decision has two or three results, and the pool's
+  share of the example's result is what copying gets: 21 of 29
+  `div.decide_divide` instances answer "divide", like the example.
+
+## 2. The rule: group size from both rates
+
+Where random play passes too often, P §7.18 rule 9's existing remedy
+poses n of the family's problems side by side (`together`), n the fewest
+with g₁ⁿ ≤ MAX_GUESS, g₁ one problem's guess rate. A copy of a group is
+right only when every member's answers are the example group's, so the
+same remedy serves copying, with n computed from both rates:
+
+  n = the fewest n ≥ ⌈ln MAX_GUESS / ln g₁⌉ (1 where g₁ ≤ MAX_GUESS)
+      with c(n) ≤ MAX_GUESS,
+
+where c(n) is computed on the groups the game actually poses: at seed 0
+the worked example (the bank problem first, then the family's distinct
+instances in order); at a stored seed k the distinct instances from k on
+(`src/grade4/index.ts` `groupOf`). A copy is right on a group when every
+member's stored solution has the same results as the example group's
+member in the same place. The compiler (`compile_items.ts`) computes it;
+G4 replays the moves in a session and checks the same bound.
+
+Where no group of at most the family's distinct problems brings c(n) to
+the bound, the set of problems is too small for any group: its groups
+repeat in turn, so a copy is right on at least about one in d of them, d
+the distinct problems. That is the finite set of ask 130 question 3
+(whether a right answer on such a skill is evidence of it, or the skill
+must be scored inside larger problems); the item keeps the size random
+play gives it, and G4 reports it until that question is answered. It
+includes every method choice whose answer is the same on every problem
+(the `meth.*` anchors), where c = 1 and no group can help.
+
+## 3. Result of the build
+
+The pool, record, check-translate, instances, interfaces and gates stages
+rerun (the gates about 12 minutes, the rest about 1.5). 93 items are now
+posed as groups, against 64 before; `anchor-div.decide_divide` takes 4
+problems and `anchor-frac.cmp_like` 3. Gates against the run before:
+
+- G4 319 pass, 70 fail (was 308, 81). Of the three that crossed the
+  quarter, two pass. The copy failures left are the finite sets of §2
+  (the method choices and other steps whose answer is the same on every
+  problem, with c = 1; steps with 2 to 17 distinct problems), which wait
+  on ask 130 question 3, and `GEN-between_test-gate`, which writes numbers
+  into its chart's given rows: the compiler does not yet pose such a
+  family as a group (the given rows are one pool, not one per member's
+  chart), so §2's rule cannot reach it.
+- G10 385 pass, 4 fail (was 321, 68), G12 389, 0 (was 325, 64): the gates
+  stage looked up a group's stored worked solution under the group's id,
+  which is not in the bank, so every group failed both. It now reads the
+  members' stored solutions as one problem, the one `together()` builds
+  (`scripts/run_gates.ts`). The 4 left are earlier failures.
+- `together()` did not rename a step's `after` references, so a group of
+  a family whose steps wait on a decision did not compile (NYSTP-2026-6);
+  it now does.
+- G14 (387, 2) and G16 (195, 194) unchanged.

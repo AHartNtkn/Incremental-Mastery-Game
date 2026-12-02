@@ -25,7 +25,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import type { CState } from "../src/engine/compile";
+import { together, type CState, type TemplateKit } from "../src/engine/compile";
 import { g10Conformance } from "../src/engine/conformance";
 import { enumerateRoutes, type Enumeration } from "../src/engine/enumerate";
 import { g1Contract, g11Presentation, g2ModeBlind, g3NoAutomation, g4Solvable, g5Guide, g8WrongOptions, g9Log, type GateResult, type Registry } from "../src/engine/gates";
@@ -50,6 +50,10 @@ const compiled = JSON.parse(readFileSync(join(ROOT, "interfaces", "src", subject
 const tr: Translation | undefined = existsSync(join(PROC, "translation.json")) ? JSON.parse(readFileSync(join(PROC, "translation.json"), "utf8")) : undefined;
 const bank: Record<string, BankProblem> = {};
 for (const n of readdirSync(join(PROC, "bank"))) if (n.endsWith(".json")) { const q = JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")); bank[q.id] = q; }
+// an item posed as several problems side by side (compile_items.ts; theory/131) is posed on their stored worked
+// solutions read as one problem, the one engine/compile.ts together() makes: that is its stored solution
+for (const r of Object.values(compiled.items as Record<string, { together?: BankProblem[] }>))
+  if (r.together && r.together.length > 1) { const q = together(r.together, {} as TemplateKit).problem; bank[q.id] = q; }
 // The registry G1 checks against: every production with its role, and B = G (note 43 Q1).
 const reg: Registry = { ...JSON.parse(execFileSync("python3", ["-c",
   "import json,sys; sys.path.insert(0, sys.argv[1]); import construct as C; P = C.signature(sys.argv[2]).PRODUCTIONS; " +

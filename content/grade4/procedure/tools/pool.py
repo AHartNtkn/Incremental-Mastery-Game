@@ -209,13 +209,30 @@ def pool(fid):
     live = [t["theta"] for t in thetas if t["givens"] is not None]
     if not live:
         raise SystemExit(f"pool: {fid}: the draw has no instance at any θ in {TRIES:,} draws")
+    # every seed is a problem not yet in the pool (theory/131 §1): a repeat of the bank problem or of an
+    # earlier seed would pose a problem twice while an unseen one is left, and a copy of the worked example
+    # would pass it. The draw at seed k tries the live θs from live[k mod len(live)] on; where none gives a
+    # new problem in TRIES draws, the draws' support is exhausted and the pool stops there.
+    seen = {key(e["givens"]) for e in bank}
     seeds = []
     for k in range(1, SEEDS + 1):
-        kw = live[k % len(live)]
-        g = draw(cls, f"instance:{fid}:{k}", kw)
-        if g is None:
-            raise SystemExit(f"pool: {fid}: no instance in {TRIES:,} draws at {kw} (seed {k})")
-        seeds.append({"seed": k, "theta": kw, "givens": g})
+        new = None
+        for j in range(len(live)):
+            kw = live[(k + j) % len(live)]
+            r = random.Random(f"instance:{fid}:{k}")
+            for _ in range(TRIES):
+                g = cls.draw(r, **kw)
+                if g and key(g) not in seen:
+                    new = (kw, g)
+                    break
+            if new:
+                break
+        if new is None:
+            if not seeds:
+                raise SystemExit(f"pool: {fid}: no instance other than the bank's in {TRIES:,} draws (seed {k})")
+            break
+        seen.add(key(new[1]))
+        seeds.append({"seed": k, "theta": new[0], "givens": new[1]})
     return {"bank": bank, "thetas": thetas, "seeds": seeds}
 
 

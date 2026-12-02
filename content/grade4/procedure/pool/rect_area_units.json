@@ -3,7 +3,7 @@
  "grid": [
   {}
  ],
- "instances": 30,
+ "instances": 31,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -12,6 +12,7 @@
   "add.fact|number-board": 0.999988,
   "add.fact|number-field": 0.999999,
   "ans.state|answer-field": 0.999999,
+  "copy|slot-fill": 0.923076,
   "mul.fact|number-board": 0.999856,
   "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.999872,
@@ -20,7 +21,11 @@
   "pv.bring_down|number-field": 1.0,
   "pv.combine|number-field": 0.999999,
   "pv.compose|number-field": 1.0,
+  "pv.ones|number-board": 0.999846,
+  "pv.ones|number-field": 0.999999,
   "pv.split|chart-field": 0.9975,
+  "pv.tens|number-board": 0.999856,
+  "pv.tens|number-field": 0.999999,
   "pv.term_tens|number-field": 0.999999,
   "pv.times_pow10|number-board": 0.999856,
   "pv.times_pow10|number-field": 0.999999,
@@ -29,13 +34,16 @@
   "unit.area|word-field": 0.5
  },
  "largest_result": {
-  "add.fact": 7,
+  "add.fact": 10,
+  "copy": 1,
   "mul.fact": 72,
-  "mul.one": 6,
-  "pv.bring_down": 2,
+  "mul.one": 9,
+  "pv.bring_down": 8,
   "pv.combine": 66,
-  "pv.compose": 72,
-  "pv.term_tens": 60,
+  "pv.compose": 108,
+  "pv.ones": 0,
+  "pv.tens": 1,
+  "pv.term_tens": 90,
   "pv.times_pow10": 20
  },
  "results": {
@@ -43,6 +51,16 @@
    [
     7,
     7
+   ],
+   [
+    10,
+    10
+   ]
+  ],
+  "copy": [
+   [
+    1,
+    1
    ]
   ],
   "mul.fact": [
@@ -115,12 +133,20 @@
    [
     6,
     6
+   ],
+   [
+    9,
+    9
    ]
   ],
   "pv.bring_down": [
    [
     2,
     2
+   ],
+   [
+    8,
+    8
    ]
   ],
   "pv.combine": [
@@ -141,6 +167,22 @@
    [
     72,
     72
+   ],
+   [
+    108,
+    108
+   ]
+  ],
+  "pv.ones": [
+   [
+    0,
+    0
+   ]
+  ],
+  "pv.tens": [
+   [
+    1,
+    1
    ]
   ],
   "pv.term_tens": [
@@ -155,6 +197,10 @@
    [
     60,
     60
+   ],
+   [
+    90,
+    90
    ]
   ],
   "pv.times_pow10": [
@@ -164,7 +210,19 @@
    ]
   ]
  },
- "responses": {},
+ "responses": {
+  "copy|slot-fill": [
+   0,
+   1,
+   2,
+   8,
+   9,
+   10,
+   12,
+   18,
+   90
+  ]
+ },
  "check_inputs": {},
  "ineligible": {},
  "templates": {
@@ -179,6 +237,9 @@
   ],
   "ans.state": [
    "answer-field"
+  ],
+  "copy": [
+   "slot-fill"
   ],
   "mul.fact": [
    "number-board",
@@ -199,8 +260,18 @@
   "pv.compose": [
    "number-field"
   ],
+  "pv.ones": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
+  ],
   "pv.split": [
    "chart-field"
+  ],
+  "pv.tens": [
+   "number-board",
+   "number-field",
+   "tile-to-cell"
   ],
   "pv.term_tens": [
    "number-field"
@@ -220,24 +291,42 @@
  "chart": {
   "keys": "trace",
   "given_rows": 3,
-  "columns": 2,
+  "columns": 3,
   "rows": {
    "0|pv.bring_down|0": "answer",
-   "1|add.fact|0": "answer"
+   "1|add.fact|0": "working",
+   "1|pv.ones|0": "answer",
+   "2|copy|0": "answer",
+   "2|pv.tens|0": "carry"
   },
   "reads": {
    "0|pv.bring_down|0": [
-    2,
-    2
+    3,
+    3
    ],
    "1|add.fact|0": [
     2,
-    2
+    3
+   ],
+   "1|pv.ones|0": [
+    1,
+    1
+   ],
+   "2|copy|0": [
+    1,
+    1
+   ],
+   "2|pv.tens|0": [
+    0,
+    1
    ]
   },
   "cells": {
    "0|answer": 1,
-   "1|answer": 1
+   "1|answer": 1,
+   "1|working": 1,
+   "2|answer": 1,
+   "2|carry": 1
   }
  },
  "bank": {
@@ -947,22 +1036,22 @@
     "seed": 28,
     "theta": {},
     "givens": {
-     "l": 5,
-     "w": 4,
-     "unit": "inches",
+     "l": 12,
+     "w": 9,
+     "unit": "centimeters",
      "story": [
       {
-       "text": "A rectangle is 5 inches long and 4 inches wide. What is its area, and in what unit?",
+       "text": "A rectangle is 12 centimeters long and 9 centimeters wide. What is its area, and in what unit?",
        "asks": [
         {
          "situation": "area",
          "q": [
-          5,
-          4
+          12,
+          9
          ]
         }
        ],
-       "unit": "inches"
+       "unit": "centimeters"
       }
      ]
     }

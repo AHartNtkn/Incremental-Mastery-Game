@@ -4,6 +4,7 @@
 import { annotated, scriptOf } from "./annotate";
 import { enumerateRoutes, isDecisionEvent, type Enumeration } from "./enumerate";
 import { sameMove } from "./guide";
+import { MAX_GUESS } from "./presentation";
 import { Session, type Catalog } from "./session";
 import type { Item, Move, Translation } from "./types";
 
@@ -173,14 +174,15 @@ export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, most = 90): GateResu
   }
   if (it.script.length > it.budget) f.push(`script has ${it.script.length} moves, over the cap ${it.budget}`);
   // A worked example copied into a test must not pass (review of batch 4): replay the seed-0 script on
-  // other seeds. Construction scripts are exempt (copying the construction is doing it).
+  // other seeds. Copying is a guess, held to the guess bound (theory/131): it may pass at most MAX_GUESS of
+  // the posed problems. Construction scripts are exempt (copying the construction is doing it).
   if (!it.script.some((st) => cat.base.some((b) => b.unit === cat.spec(st.move.kind).unit))) {
     let copied = 0;
     for (let seed = 1; seed <= fresh; seed++) {
       const s = new Session(cat, it, "test", () => 0, seed);
       try { for (const st of it.script) s.commit(st.move); if (s.submit().ok) copied++; } catch { /* not committable on this seed */ }
     }
-    if (copied > fresh / 4) f.push(`the worked example's moves pass ${copied} of ${fresh} other seeds`);
+    if (copied > fresh * MAX_GUESS) f.push(`the worked example's moves pass ${copied} of ${fresh} other seeds`);
   }
   // A recognition item must not have one answer pattern on every seed (review of batch 1): a pattern
   // learned from one worked example would pass every test.

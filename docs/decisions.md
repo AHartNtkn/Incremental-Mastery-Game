@@ -2449,3 +2449,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Why: the pool of about ten per skill was never derived from what a skill poses, and reviews draw from the same pool as the lesson.
 - Supersedes: about ten stored problems per skill (P §7.3 step 1, §7.18 rule 12; Q-POOL). UNDERSTANDING.md §4's "About 10 problems per skill (11-24)" is Anthony's confirmed text and is left for him to change.
 
+
+## 2026-12-02: Copying the worked example is held to the guess bound (note 131)
+
+- Who: Claude (thread "Compare initial lessons with Math Academy"), at the coordinator's request to fix G4's copy failures through the governing procedure.
+- What: the share of an item's posed problems on which the worked example's answers, copied, are right is held to MAX_GUESS, the bound G14 holds random play to (G4, replacing an unsourced quarter). An item posed as several problems side by side takes the fewest that bring both random play's rate and the copy rate to MAX_GUESS (`interfaces/scripts/compile_items.ts`). The pool draws every seed as a problem not yet in it (`content/grade4/procedure/tools/pool.py`); 89 items' pools had held a problem twice.
+- Why: note 42's verdict needs a player without the skill to pass a scored vote with probability at most 0.10; copying the example is a way every player has, and its rate is computed exactly on the pool. Skills whose problems are too few for any group (ask 130 question 3) keep failing G4 until that is answered.
+- Supersedes: G4's "copied > fresh / 4" (no source); pool seeds drawn without regard to the problems already in the pool.

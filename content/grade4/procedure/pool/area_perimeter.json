@@ -3,7 +3,7 @@
  "grid": [
   {}
  ],
- "instances": 28,
+ "instances": 32,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -151,8 +151,16 @@
     40
    ],
    [
+    42,
+    42
+   ],
+   [
     48,
     49
+   ],
+   [
+    54,
+    54
    ],
    [
     56,
@@ -209,6 +217,10 @@
    [
     33,
     33
+   ],
+   [
+    36,
+    36
    ],
    [
     88,
@@ -542,28 +554,28 @@
     1
    ],
    "0|add.fact|0": [
-    5,
-    24
+    6,
+    27
    ],
    "0|add.fact|1": [
-    8,
-    19
+    9,
+    22
    ],
    "0|add.fact|2": [
     2,
-    6
+    7
    ],
    "0|add.fact|3": [
-    5,
-    6
+    6,
+    7
    ],
    "0|add.fact|4": [
     4,
-    5
+    6
    ],
    "0|add.fact|5": [
     1,
-    4
+    5
    ],
    "0|pv.all_zero|0": [
     9,
@@ -578,40 +590,40 @@
     13
    ],
    "0|pv.ones|0": [
-    17,
-    17
+    19,
+    19
    ],
    "0|pv.ones|1": [
-    10,
-    10
-   ],
-   "0|pv.ones|2": [
-    1,
-    1
-   ],
-   "1|add.fact|0": [
-    26,
-    32
-   ],
-   "1|add.fact|1": [
-    20,
-    24
-   ],
-   "1|add.fact|2": [
-    8,
+    12,
     12
    ],
+   "0|pv.ones|2": [
+    2,
+    2
+   ],
+   "1|add.fact|0": [
+    27,
+    35
+   ],
+   "1|add.fact|1": [
+    23,
+    27
+   ],
+   "1|add.fact|2": [
+    9,
+    14
+   ],
    "1|add.fact|3": [
-    10,
-    10
+    12,
+    12
    ],
    "1|add.fact|4": [
     3,
-    6
+    7
    ],
    "1|add.fact|5": [
-    3,
-    6
+    4,
+    7
    ],
    "1|add.fact|6": [
     4,
@@ -627,15 +639,15 @@
    ],
    "1|pv.tens|0": [
     0,
-    17
+    19
    ],
    "1|pv.tens|1": [
     0,
-    10
+    12
    ],
    "1|pv.tens|2": [
     0,
-    1
+    2
    ]
   },
   "cells": {
@@ -1076,11 +1088,11 @@
     "seed": 10,
     "theta": {},
     "givens": {
-     "l": 12,
+     "l": 10,
      "w": 8,
      "story": [
       {
-       "text": "A rectangle is 12 units long and 8 units wide.",
+       "text": "A rectangle is 10 units long and 8 units wide.",
        "asks": []
       },
       {
@@ -1089,16 +1101,16 @@
         {
          "situation": "area",
          "q": [
-          12,
+          10,
           8
          ]
         },
         {
          "situation": "perimeter",
          "q": [
-          12,
+          10,
           8,
-          12,
+          10,
           8
          ]
         }
@@ -1321,41 +1333,6 @@
     "seed": 17,
     "theta": {},
     "givens": {
-     "l": 4,
-     "w": 7,
-     "story": [
-      {
-       "text": "A rectangle is 4 units long and 7 units wide.",
-       "asks": []
-      },
-      {
-       "text": "How many square units cover it, and how many units is it around it?",
-       "asks": [
-        {
-         "situation": "area",
-         "q": [
-          4,
-          7
-         ]
-        },
-        {
-         "situation": "perimeter",
-         "q": [
-          4,
-          7,
-          4,
-          7
-         ]
-        }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "seed": 18,
-    "theta": {},
-    "givens": {
      "l": 11,
      "w": 8,
      "story": [
@@ -1388,14 +1365,49 @@
     }
    },
    {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "l": 6,
+     "w": 3,
+     "story": [
+      {
+       "text": "A rectangle is 6 units long and 3 units wide.",
+       "asks": []
+      },
+      {
+       "text": "How many square units cover it, and how many units is it around it?",
+       "asks": [
+        {
+         "situation": "area",
+         "q": [
+          6,
+          3
+         ]
+        },
+        {
+         "situation": "perimeter",
+         "q": [
+          6,
+          3,
+          6,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
     "seed": 19,
     "theta": {},
     "givens": {
      "l": 9,
-     "w": 2,
+     "w": 6,
      "story": [
       {
-       "text": "A rectangle is 9 units long and 2 units wide.",
+       "text": "A rectangle is 9 units long and 6 units wide.",
        "asks": []
       },
       {
@@ -1405,16 +1417,16 @@
          "situation": "area",
          "q": [
           9,
-          2
+          6
          ]
         },
         {
          "situation": "perimeter",
          "q": [
           9,
-          2,
+          6,
           9,
-          2
+          6
          ]
         }
        ]
@@ -1671,11 +1683,11 @@
     "seed": 27,
     "theta": {},
     "givens": {
-     "l": 9,
-     "w": 2,
+     "l": 7,
+     "w": 6,
      "story": [
       {
-       "text": "A rectangle is 9 units long and 2 units wide.",
+       "text": "A rectangle is 7 units long and 6 units wide.",
        "asks": []
       },
       {
@@ -1684,17 +1696,17 @@
         {
          "situation": "area",
          "q": [
-          9,
-          2
+          7,
+          6
          ]
         },
         {
          "situation": "perimeter",
          "q": [
-          9,
-          2,
-          9,
-          2
+          7,
+          6,
+          7,
+          6
          ]
         }
        ]
@@ -1741,11 +1753,11 @@
     "seed": 29,
     "theta": {},
     "givens": {
-     "l": 10,
-     "w": 8,
+     "l": 12,
+     "w": 3,
      "story": [
       {
-       "text": "A rectangle is 10 units long and 8 units wide.",
+       "text": "A rectangle is 12 units long and 3 units wide.",
        "asks": []
       },
       {
@@ -1754,17 +1766,17 @@
         {
          "situation": "area",
          "q": [
-          10,
-          8
+          12,
+          3
          ]
         },
         {
          "situation": "perimeter",
          "q": [
-          10,
-          8,
-          10,
-          8
+          12,
+          3,
+          12,
+          3
          ]
         }
        ]
