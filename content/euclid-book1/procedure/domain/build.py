@@ -57,9 +57,12 @@ def main():
             if it.get("choice"):
                 alts[it["choice"]] = alts.get(it["choice"], 0) + 1
         for it in form["items"]:
+            if "verdict" in it:   # a part outside the Book I run, screened by the trace test
+                irows.append(screen_row(src, admin, form["tag"], it["item"], it.get("part", ""),
+                                        it["verdict"], it["text"], fams))
+                continue
             cls = it["class"]
-            kept = not it.get("out_of_run")
-            in_scope = kept and cls == "N"
+            in_scope = cls == "N"
             # note 50 H4: weight 0 for reproducing; alternatives share one slot
             weight = (1 / alts[it["choice"]] if it.get("choice") else 1) if in_scope else 0
             # H4: readings that differ are each a problem and share the part's
@@ -72,18 +75,17 @@ def main():
                         for x in rd for r in x["results"]]
             for fam, w, reading in rows:
                 if cls == "N":
-                    assert kept and fam in fams, (src, admin, it["item"], fam)
+                    assert fam in fams, (src, admin, it["item"], fam)
                 irows.append({
                     "source": src,
                     "year": admin,
                     "item": it["item"],
                     "part": it.get("part", ""),
-                    "standard": form["tag"] if kept else it["tag"],
+                    "standard": form["tag"],
                     "type": "written",
                     "class": cls,
                     "ref": it.get("ref", ""),
-                    "class_reason": it.get("class_reason", "") if kept else
-                        "outside the paper's Book I run; note 39 S3's trace test not yet applied",
+                    "class_reason": it.get("class_reason", ""),
                     "in_scope": "yes" if in_scope else "no",
                     "key": "",
                     "pvalue": "",
@@ -114,11 +116,45 @@ def main():
           + f"; {len(used)} families; total weight {sum(float(r['weight']) for r in irows):g}")
 
 
+def _fam_of():
+    bank = json.loads((HERE.parent / "tools" / "bank_params.json").read_text())
+    return {spec["item"]: spec["family"] for spec in bank.values()}
+
+
+FAM_OF = None
+
+
+def screen_row(form, admin, heading, item, part, verdict, note, fams):
+    """One items.csv row for a screened part (note 134 C4; screen/screen.py's verdicts)."""
+    global FAM_OF
+    if FAM_OF is None:
+        FAM_OF = _fam_of()
+    kind, _, body = verdict.partition(":")
+    fam = FAM_OF.get(f"{form} {item}{part}", "")
+    return {
+        "source": form,
+        "year": admin,
+        "item": item,
+        "part": part,
+        "standard": heading,
+        "type": "written",
+        "class": {"R": "R", "D": "N"}.get(kind, ""),
+        "ref": body if kind == "R" else "",
+        "class_reason": verdict if kind in ("O", "U") else "",
+        "in_scope": "yes" if kind == "D" else "no",
+        "key": body if kind == "D" else "",
+        "pvalue": "",
+        "weight": "1" if kind == "D" else "0",
+        "family": fam if kind == "D" and fam in fams else "",
+        "choice": "",
+        "reading": "",
+        "text": note or (f"states {body}" if kind == "R" else ""),
+    }
+
+
 def screened(srows, irows, fams):
     """Append the screen's forms and parts (note 134 C1, C4)."""
     sc = HERE / "screen"
-    bank = json.loads((HERE.parent / "tools" / "bank_params.json").read_text())
-    fam_of = {spec["item"]: spec["family"] for spec in bank.values()}
     forms = {}
     with open(sc / "forms.tsv", newline="") as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
@@ -138,31 +174,9 @@ def screened(srows, irows, fams):
         with open(path, newline="") as fh:
             for r in csv.DictReader(fh, delimiter="\t"):
                 assert r["form"] in forms, f"{path.name}: form {r['form']} is not in screen/forms.tsv"
-                v = r["verdict"]
-                kind, _, body = v.partition(":")
-                part = f"{r['item']}{r['part']}"
-                fam = fam_of.get(f"{r['form']} {part}", "")
-                if fam and fam not in fams:
-                    fam = ""
-                irows.append({
-                    "source": r["form"],
-                    "year": forms[r["form"]]["administration"],
-                    "item": r["item"],
-                    "part": r["part"],
-                    "standard": forms[r["form"]]["heading"],
-                    "type": "written",
-                    "class": {"R": "R", "D": "N"}.get(kind, ""),
-                    "ref": body if kind == "R" else "",
-                    "class_reason": v if kind in ("O", "U") else "",
-                    "in_scope": "yes" if kind == "D" else "no",
-                    "key": body if kind == "D" else "",
-                    "pvalue": "",
-                    "weight": "1" if kind == "D" else "0",
-                    "family": fam if kind == "D" else "",
-                    "choice": "",
-                    "reading": "",
-                    "text": r["note"] or (f"states {body}" if kind == "R" else ""),
-                })
+                irows.append(screen_row(r["form"], forms[r["form"]]["administration"],
+                                        forms[r["form"]]["heading"], r["item"], r["part"], r["verdict"],
+                                        r["note"], fams))
 
 
 if __name__ == "__main__":
