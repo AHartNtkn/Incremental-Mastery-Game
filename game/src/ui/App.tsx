@@ -4,7 +4,7 @@ import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
 import { collect, ripeningPerDay, setSkillEconomy, skillEconomy } from "../core/economy";
 import {
-  DAY_MS, advance, buildReward, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
+  DAY_MS, advance, buildReward, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
   pendingReviews, studyMore, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, type Bubble, type PlotView } from "./Town";
@@ -151,6 +151,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       return setNote({ title: "The wonder", text: allBuilt ? "Everything is ready for it. It isn't in this version yet." : `It can rise once every building stands. ${built.length} of ${nodes.length} stand now.` });
     const n = byId.get(id)!;
     if (g.sites[id] === "built") return setOpen({ id, kind: "research", first: false });
+    const paid = unstarted(g);
+    if (paid !== undefined && paid !== id)
+      return setNote({ title: n.title, text: `First take the lesson you paid for: ${byId.get(paid)!.title}.` });
     if (!canAfford(g, n)) {
       const wait = untilRipe(g.purse, price - g.purse.store);
       return setNote({

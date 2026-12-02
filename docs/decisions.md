@@ -2402,3 +2402,11 @@ Measured on 2026-12-01 (note 116 B1): 322 of grade 4's 389 compiled items have e
 Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads. On grade 4: q ≈ 1.0768, P₁ ≈ 0.86, a starting fund of about 7.3 first prices.
 
 **Supersedes.** The flat price (one mean lesson's minutes × the rate, posted at the day's start), the town-wide rate scale with its town-hall 1, the starting store of 48/25 buildings and the freed share of 2/25 (decision 2026-11-24 "Finishing a construction frees resources for the next", as to its size and existence).
+
+## 2026-12-02: Buying a skill starts its first lesson
+
+- Who: Anthony, 02:42 ("I think it makes sense that buying immediately starts the initial lesson tutorial").
+- What: paying for a skill opens its first lesson, and the player buys no other skill until that lesson is taken (passed or failed). A paid skill stays paid: closing its lesson unfinished loses nothing, and every later attempt is free. Failed lessons do not block purchases (their retries are free and do not break the chain theorem, 123–124 answer §5.1).
+- Why: the 123–124 answer (§4) shows the chain guarantee does not reach a history that pays for two skills before taking either; eq. I.11 fails on all 513 grade 4 forks for that history under option B. With one paid lesson at a time, every purchase is followed by its lesson, the protocol the 121 answer's Theorem 1 covers, so option B's guarantee holds.
+- Code: `game/src/core/game.ts` `unstarted`, `buy`; `game/src/ui/App.tsx` `onBubble`.
+- Supersedes: nothing (the purchase protocol was unstated).

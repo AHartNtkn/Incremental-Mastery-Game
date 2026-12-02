@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { collect, economy, rateOf, reward, ripen, skillEconomy, TUNING, unripe } from "./economy";
 import { recall, S0, S_MAX, sLapse, sSuccess, TARGET } from "./memory";
 import { Model, SimState, frontier, planDay, scoreFirstDays } from "./planner";
-import { DAY_MS, advance, buy, canAfford, daySeed, finishLesson, finishReview, latticeDay, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs, pendingReviews, studyMore, type GameState } from "./game";
+import { DAY_MS, advance, buy, canAfford, daySeed, finishLesson, finishReview, latticeDay, lessonChoices, lessonsLeft, meanLessonMin, newGame, unstarted, nowMs, pendingReviews, studyMore, type GameState } from "./game";
 import { normalize } from "../content/schema";
 import { STUB } from "../content/stub-package";
 
@@ -220,6 +220,12 @@ describe("skill economy (decision 2026-12-02)", () => {
     // the lesson was closed: buying again charges nothing
     expect(canAfford(g1, n)).toBe(true);
     expect(buy(g1, n).purse.store).toBe(g1.purse.store);
+    // one paid lesson at a time: no other skill is bought until this one's lesson is taken
+    expect(unstarted(g1)).toBe(n.id);
+    const other = nodes.find((x) => x.prereqs.length === 0 && x.id !== n.id);
+    if (other) expect(() => buy(g1, other)).toThrow();
+    const g2 = finishLesson(g1, n, { pass: false, units: { [n.unit]: false } }, nodes).g;
+    expect(unstarted(g2)).toBeUndefined();
   });
   it("meets its three rules on the stub course", () => {
     const e = skillEconomy(nodes);

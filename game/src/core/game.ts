@@ -301,10 +301,18 @@ function credit(g: GameState, minutes: number): { g: GameState; earned: number }
   return { g: { ...g, purse: { ...g.purse, fields: [...g.purse.fields, { total: earned, left: earned, start: t }] }, minutes: { ...g.minutes, [key]: (g.minutes[key] ?? 0) + minutes } }, earned };
 }
 
+/** The paid skill whose first lesson has not been taken yet, if any. Buying a skill starts its first lesson
+ *  (Anthony, 2026-12-02 02:42), so a player holds at most one: no other skill is bought until it is taken. That
+ *  is the purchase rule under which one lesson per ripening window always funds the next skill (decision
+ *  2026-12-02 "Skill prices grow by one multiplier, scaled from the first lesson to the end harvest"). */
+export const unstarted = (g: GameState): string | undefined =>
+  Object.keys(g.sites).find((id) => g.sites[id] === "laid" && !g.events.some((e) => e.kind === "lesson" && e.node === id));
+
 /** Pay for a construction and start its first lesson. The site is laid out at payment, so a paid skill stays
  *  paid: closing its lesson unfinished loses nothing, and every later attempt is free. */
 export function buy(g: GameState, n: Node): GameState {
   if (g.sites[n.id] === "laid") return g;
+  if (unstarted(g) !== undefined) throw new Error("a paid lesson is not taken yet");
   const price = priceNow(g);
   if (g.purse.store + 1e-6 < price) throw new Error("cannot afford");
   return { ...g, purse: { ...g.purse, store: g.purse.store - price }, sites: { ...g.sites, [n.id]: "laid" } };
