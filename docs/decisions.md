@@ -2539,3 +2539,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 **Why.** The claim G16 certifies is existence of a success; the worked solution is one, so the witness is exact where a bounded search can only fail to find it. The search's 20,000 states were a cap, not a derived number, and "no success within 20001 states" said nothing about the problem (a closest-decimal problem needed 71,631). The key and bound defects made the search miss routes the session accepts.
 
 **Supersedes.** G16's bounded route search per stored problem.
+
+## 2026-12-02: Where problem sets are few, we author them (note 39 S6)
+
+- Who: Anthony, 19:52.
+- What: a subject with few or no existing problem sets gets an authored problem set aimed at full coverage, with our own worked solutions, from which P derives the skills. Where instruments exist, S1–S5 still govern, and gaps they leave are filled with authored problems and worked solutions. What "full coverage" and "a gap" mean as a test is design Part D item 7.
+- Why: his words (design A6): future subjects are often niche, new or cutting-edge, with few problem sets.
+- Supersedes: note 39's "Where no such instrument exists" paragraph (its weights clause is kept in S6).

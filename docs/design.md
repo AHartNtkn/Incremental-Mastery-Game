@@ -340,6 +340,12 @@ available, they should dominate the other options" (11-26 18:58).
   the solution needs is proved inside it from the subject. A notion
   defined only in another part of the text does not by itself put an item
   out; an item is out when no such solution exists (note 134 C4).
+- **Where problem sets are few, we write our own.** Anthony, 12-02 19:52:
+  "For a lot of domains that I want to add in the future, they aren't like well-established fields. A lot of them are just like niche or obscure or new, or sufficiently cutting edge that there just isn't a lot of problem sets for them. In those cases, what we will end up needing to do is creating our own problem sets with the goal of trying to get full coverage of the subject matter. And then using our own solutions, handwritten solutions, figuring out what the skills are. ... this should be written down as the thing to do when there aren't a large number of problem sets available. And even for subjects where there are some problem sets available, it may be the case that they'll have gaps that we'll need to fill in by creating our own problems with our own work solutions." So a subject without enough problem sets gets an authored set
+  aimed at full coverage, with our own worked solutions, and P derives its
+  skills from them; a subject with instruments is sampled from them and
+  its gaps are filled the same way (note 39 S6). Not needed for grade 4 or
+  Book I.
 - **Skills come from worked examples.** "the only real way to do it was to
   find an example of the skill being exercised ... diagram out ... all of
   the different steps and try and identify what those skills are" (11-24

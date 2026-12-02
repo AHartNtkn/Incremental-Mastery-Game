@@ -22,7 +22,7 @@ started from topic names and standards (audit of 2026-11-25, gap 1 and the
 
 ## Result
 
-Five rules, each applied by the builder alone.
+Six rules, each applied by the builder alone.
 
 **S1. Sample from material built to sample the target.** Where the target
 has an instrument whose purpose is to sample it (an end-of-course or
@@ -115,11 +115,23 @@ Kept, they would put a recognition among foils on every trace, a step the
 target problem does not need. §7.13 grades whole problems, and the trace is
 of the problem.
 
-**Where no such instrument exists.** S1 has nothing to choose from when a
-subject has no assessment (a classical text read on its own, for
-instance). Then the weights of D are a design input, declared and stored
+**S6. Where problem sets are few or missing, author them; fill gaps the
+same way.** When a subject has few or no existing problem sets (a niche,
+obscure, new or cutting-edge field, or a classical text read on its own),
+the build writes its own problem set, aimed at full coverage of the
+subject's content, writes its own worked solutions, and P derives the
+skills from those as from any bank. Where instruments exist, S1–S5 govern
+and the bank is sampled from them; a gap they leave in the subject's
+content is filled with authored problems and worked solutions, stored
+under S4 like every other item and marked as authored. Authored problems
+are never a reason to skip an instrument that exists. Where D has weights
+and no instrument gives them, they are a design input, declared and stored
 under S4, as §7.9 item 7 already says for how much D weighs using,
 reproducing and new problems.
+
+*Why.* Anthony, 2026-12-02 19:52: "For a lot of domains that I want to add in the future, they aren't like well-established fields. A lot of them are just like niche or obscure or new, or sufficiently cutting edge that there just isn't a lot of problem sets for them. In those cases, what we will end up needing to do is creating our own problem sets with the goal of trying to get full coverage of the subject matter. And then using our own solutions, handwritten solutions, figuring out what the skills are. ... this should be written down as the thing to do when there aren't a large number of problem sets available. And even for subjects where there are some problem sets available, it may be the case that they'll have gaps that we'll need to fill in by creating our own problems with our own work solutions." What "full coverage" and "a
+gap" mean as a test a builder can apply alone is open (design Part D item
+7); the current subjects have instruments and do not need it yet.
 
 **Where the instruments are historical papers.** Tags on a whole paper or a
 run of questions, papers on part of the scope, discontinued specifications
@@ -128,5 +140,5 @@ and classing items for §7.9 item 7's weights: see
 
 ## What this changes in note 15
 
-§7.2 gains a pointer to S1–S5. Nothing in §7.3 changes: step 1 still
+§7.2 gains a pointer to S1–S6. Nothing in §7.3 changes: step 1 still
 draws a bank from D; these rules say what to draw from and what to store.

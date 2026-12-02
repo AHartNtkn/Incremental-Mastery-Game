@@ -142,10 +142,12 @@ Choosing the skills bundles two further choices that should be kept apart.
 
 Which source material to sample, how to weight it, what decides a subject's
 scope, and what a build stores as the domain are settled in
-[note 39](../docs/theory/39-sampling-the-domain.md) (rules S1–S5: sample from
+[note 39](../docs/theory/39-sampling-the-domain.md) (rules S1–S6: sample from
 instruments built to sample the target, pool independent forms, take the goal's
 instruments whole with no filter by tags, store the domain, and keep the source's
-answer format out of the problem).
+answer format out of the problem), and S6 says what to do where problem
+sets are few or missing: author them, with our own worked solutions, and
+fill gaps in a sampled bank the same way.
 
 After the source methods are checked and their units anchored, bind the
 givens to visible objects and choose a shared gesture for each step type.
