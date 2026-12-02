@@ -842,13 +842,16 @@ authority)
    their regimes, and how the horizon and rollout count are then set by
    the error they allow ([note 120](theory/120-planner-discount-horizon-rollouts.md)).
 5. **A puzzle's ε** ([note 119](theory/119-puzzle-bonus-epsilon.md)).
-6. **Pools for players who fail reviews.** A pool of POOL_PROBLEMS = 30
-   shows no repeat to a player who never fails a review; for every player,
-   a repeat is harmless where the pool holds all but at most s = 0.10 of
-   the family's draw distribution, and elsewhere the pool must grow as it
-   is used ([note 129](theory/129-problems-a-skill-poses.md) §3). Growing
-   it needs stored, step-checked instances beyond the build's 30, which is
-   not built.
+6. **Repeats for players who fail reviews.** Pools are stored and gated,
+   never generated during play. Under the game's memory model applied to
+   each problem shown, a repeat may cast a scored vote once its recall is
+   at most MAX_GUESS = 0.05, and 30 stored problems keep every repeat
+   under that for a player who never fails a review
+   ([note 129](theory/129-problems-a-skill-poses.md) §3). A player who
+   fails a skill's reviews daily cycles 30 problems in about 27 days, at
+   recall 0.25 or more; no rule caps a skill's posings after repeated
+   failure, and note 42's verdict is not written for a vote whose guess
+   rate exceeds 0.10. Open: what the verdict does with such a repeat.
    Twelve numeric single steps have only 1 to 6 inputs in the sampled
    problems' draws ([note 128](theory/128-single-step-pools.md) §4);
    grade 4's domain was sampled from the 2024 to 2026 forms only, while

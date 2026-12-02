@@ -74,8 +74,8 @@ G4 replays the moves in a session and checks the same bound.
 Where no group of at most the family's distinct problems brings c(n) to
 the bound, the set of problems is too small for groups of consecutive
 pool problems: they repeat in turn, so a copy is right on at least about
-one in d of them, d the distinct problems. The same worst case as note
-129 §3 decides these. Copying is a constant answer, and its accuracy on
+one in d of them, d the distinct problems. What a constant answer
+reaches decides these. Copying is a constant answer, and its accuracy on
 the family's draws is c:
 
 - where **c ≥ 1 − s** (s = 0.10, note 42), a player who gives the

@@ -1,10 +1,12 @@
 # 129. How many distinct problems a skill poses over its life
 
 **Status:** resolution (Claude, 2026-12-02). §2 is built
-(`POOL_PROBLEMS`); §3 derives the rule for every player (Anthony, 13:01:
-"What is the objective, well-defined mathematical problem whose solution
-would tell you the result"); its open-family case, drawing problems as a
-pool runs low, is not built yet. Governs: the posed pool's
+(`POOL_PROBLEMS`); §3 applies the game's memory model to each problem shown
+(Anthony, 13:01: "What is the objective, well-defined mathematical
+problem whose solution would tell you the result"; 14:27–14:28 on
+forgetting): 30 stored problems keep every repeat under the guess bound
+for every player who never fails a review; repeats for players who fail
+reviews are open. Governs: the posed pool's
 size: POOL_PROBLEMS (game/tools/constants.py),
 content/grade4/procedure/tools/pool.py SEEDS. Update this line and the
 index row when it becomes a rule (CLAUDE.md, "How to settle an open
@@ -53,66 +55,88 @@ tree); a review timed earlier than recall 0.9 adds reviews, and a
 multi-item review adds posings. Neither has a closed-form count, which is
 the reason §3 replaces this bound rather than refining it.
 
-## 3. Every player: when a repeat can pass a player without the skill
+## 3. When a repeat can pass a player without the skill
 
-A player who fails reviews is reviewed again with no fixed end, so no
-finite pool avoids repeats for every player. What a repeat costs is the
-reason the rule exists: a scored problem should show whether the player
-can do the skill, and a problem seen before can be passed by remembering
-its answer. An earlier version of this section asked the outside
-researchers for a law of how fast a specific problem's answer is
-forgotten. That law is an empirical fact about memory and the rule does
-not need it: the worst case decides it.
+A repeat is not harmful in itself (Anthony, 14:27: "It's only a problem
+to keep repeating problems because the solution can be memorized. But for
+example, if the last time a player saw a problem was a month ago, it's
+highly unlikely that they remember that problem"; 14:28: "We're
+literally modeling forgetting curves"). A repeat is harmful when the
+player could pass it by recalling that problem rather than by doing the
+skill. The game already models recall: the component FSRS-4.5 curve
+R(S, t) = (1 + FACT·t/S)^DECAY (`memory.ts`), FACT = 19/81, DECAY = −0.5.
+It is applied to each problem a player has been shown as a memory of its
+own.
 
-**The problem.** A family's problems are drawn from a distribution D (its
-draws, which estimate the sampled exam problems', P §7.2); the pool P is
-a finite set of them. Note 42's verdict rule is certified for a vote that
-is right with probability at least 1 − s, s = 0.10, when the player holds
-the skill. Take the player with perfect memory who answers right exactly
-the problems shown to them with their answers (worked example,
-correction, or their own right answer). Any player who forgets passes
-fewer repeats, so a bound that holds for this player holds for every
-player.
+**The model of one problem.** A problem's first exposure sets its
+stability by FSRS-4.5's first-rating rule, the rating being the outcome
+of that posing: a problem the player solved gets the grade the game
+already gives it by time against par (Hard w₁ = 1.4003, Good w₂ = 3.7145,
+Easy w₃ = 13.8206 days); a problem whose solution was shown to them
+(worked example, correction) gets Again, w₀ = 0.4872, the rating FSRS
+gives an item whose answer was shown because it was not produced. Each
+later exposure updates it as any FSRS review (`sSuccess`, `sLapse`).
 
-**The solution.** The game poses a problem the player has not been shown
-while one is left (decision 2026-12-02 "No problem is posed twice while
-an unseen one is left"). Until the pool is used up, every scored problem
-is one the player has never seen, a draw from D like any other, and
-memory adds nothing to it. Once the pool is used up, the perfect-memory
-player passes every repeat. That player's accuracy on a problem drawn
-from D is at least D(P) = 1 − m, m the probability mass of D outside the
-pool. So:
+**The bound.** Note 42's verdict is certified for a vote a player without
+the skill passes with probability g ≤ CHANNEL_ERROR = 0.10. Random play
+takes MAX_GUESS = 0.05 of it (P §7.18 rule 9, G14) and the rest is held by
+every way of passing by remembering a problem shown before, at the same
+bound (note 131 §1). So a problem may be posed for a scored vote when its
+recall is at most MAX_GUESS: R(S_p, t) ≤ 0.05, that is, when it was last
+seen at least
 
-- if **m ≤ s**, knowing every problem in the pool already meets the
-  accuracy the verdict counts as holding the skill, and a repeat cannot
-  pass a player who lacks it. Repeats are harmless; the pool needs no
-  more problems.
-- if **m > s**, a repeat can pass a player who lacks the skill, so the
-  pool must not be used up: it needs at least as many problems as the
-  player is posed. For a player who keeps failing that has no bound, so
-  the pool must grow as it is used, by the same draws that build it
-  (P §7.18 rule 12; `tools/pool.py`).
+  t* = (MAX_GUESS^(1/DECAY) − 1)·S_p/FACT = 1701·S_p days
 
-m is measured, not estimated by a constant: the share of fresh draws of
-D (2,000 per family, at the pool's θs) whose problem is not in the pool.
-At POOL_PROBLEMS = 30, 6 of grade 4's 108 drawn families have m = 0 (their
-draws' support is used up, note 131 §1: `equiv_denominator`,
-`equiv_numerator_model`, `name_figure`, `order_units`, `regroup_units`,
-`turn_degrees`); the other 102 have m from 0.14 to 1. A written anchor
-whose step takes a finite symbolic input (note 128 §3: a relation sign, a
-truth value, a unit pair) holds its whole domain, so m = 0: for those
-skills knowing the table is the skill, and a right answer on a seen
-problem is evidence of it.
+ago: 829 days for a problem shown (Again), 2,382 for one solved Hard,
+6,318 Good, 23,509 Easy. (At a month, the model's recall is 0.25, 0.41,
+0.59 and 0.81: higher than "highly unlikely", because FSRS-4.5's weights
+were fitted to items people study on purpose; it is the model the game
+plans with, so it is the one applied.)
 
-**What is left to build.** For the 102 families with m > s, a player who
-fails reviews eventually exhausts 30 problems (after the lesson's 7 and
-23 more posings). Growing their pools as they are used needs new
-instances with stored, step-checked worked solutions, which only the
-subject's trace builder writes, at build time; the game has no trace
-builder at run time. That is engineering, not research: either the
-stored pool is made as large as the posings the game can make within a
-stated horizon, or the trace builder runs in the game (the subject's
-rules already load there through Pyodide).
+**Rotation.** Among a pool's problems the game poses the one with the
+lowest recall now, an unseen problem first (recall 0). With equal
+stabilities this is the problem seen longest ago, the rotation already
+built; with the model it also prefers a problem shown over one solved
+Easy. Not built: the game records which problems were shown, not each
+one's outcome, and poses the one seen longest ago.
+
+**Pool size for every player who never fails a review.** The pool needs N
+problems where N is the number of posings the skill makes in the first t*
+days: the (N + 1)th posing, the first repeat, then falls at least t*
+after the first. Counting the lesson's 7 posings on day 0 and the reviews
+of §2's paths, with each problem's t* at that path's grade:
+
+| path | t* of a problem solved at the path's grade | posings within it | posings within 829 days (a problem shown) |
+|---|---|---|---|
+| all Hard | 2,382 days | 23 | 20 |
+| all Good | 6,318 days | 14 | 12 |
+| all Easy | 23,509 days | 16 | 10 |
+
+So N = 23 suffices for every player who never fails a review, and the
+build's POOL_PROBLEMS = 30 (§2, which counts every posing to S_MAX) holds
+it with room. Nothing is generated during play: every problem posed is a
+stored problem that went through the gates.
+
+**Players who fail reviews (open).** A failed review leaves the unit's
+stability low, so the next review comes within days. A player who fails
+every review of a skill daily exhausts 30 problems in about 27 days, and
+a lesson retried daily exhausts them in 4; problems then come back with
+recall 0.25 (shown) to 0.89 (solved Good, 4 days), above 0.05. No pool of
+any size built ahead stays under the bound on that path, since t* is
+years. What the game does then is not settled by the existing rules:
+
+- the governing docs do not cap a skill's posings after repeated
+  failure. A failed review is a lapse (`sLapse`) and the planner reviews
+  again; a failed lesson is retried or its prerequisites researched, by
+  the planner's objective (note 42 Q3, decision 2026-12-01 "Prerequisite
+  remediation is decided by the planner's objective"). Neither sends the
+  player back to a fresh lesson or limits how often the skill is posed;
+- a repeat over the bound casts a vote whose g exceeds 0.10, which note
+  42's certificate does not cover. Its true g is computable per posing
+  (0.05 + R·0.95 at most), so the verdict could count it at that g rather
+  than refuse it; note 42's rule is not written for per-vote g.
+
+This is the open part, stated for research in design.md Part D item 6.
 
 ## 4. Result of the build
 
