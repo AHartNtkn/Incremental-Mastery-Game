@@ -684,6 +684,10 @@ authority)
   agreeing scored items), which fits in five only while w ≤ 2. Decision
   2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's
   question window"; `game/tools/constants.py` `lesson_wrong_answers`.
+  The game counts those answers as resubmissions of one practice
+  problem; [note 127](theory/127-practice-tries-are-fresh-problems.md)
+  derives that Math Academy's window counts fresh problems, each wrong
+  one followed by its correction, and gives the rule (not built yet).
 
 **Constants with no derivation (gaps)**
 - A puzzle's ε (only 0 < ε ≤ g_best is fixed). The constraints pull
