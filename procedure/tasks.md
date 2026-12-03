@@ -227,10 +227,9 @@ puzzle thread measures them again once every skill has its problems
 the problems tool builds no problem of it and refuses one with that
 reason; the skill side settles what its problems are.
 
-Outside the repository, the project folder's `grade4/instances-preview/`
-and `previews/add_multi/` hold problems and renders made from sampled
-problems. The project folder is shared by every thread, so no checkout
-narrows it: no brief points at them, and they are to be removed.
+The project folder is shared by every thread, so no checkout narrows it:
+it holds nothing made from sampled problems (its previews of them were
+removed on 2026-12-03).
 
 The wrong methods in grade 4's `procedure/wrong.py` were written by a
 thread that had sampled material. They need no rewrite: each is an
