@@ -1,4 +1,4 @@
-"""Build sources.csv and items.csv (note 39 S4, note 50) from the first
+"""Build sources.csv, items.csv and statements.json (note 39 S4, note 50) from the first
 build's transcribed forms (forms.json) and the screen of every other form
 the stored search found (screen/forms.tsv and screen/<document>.tsv; note
 134 C1, C4).
@@ -38,7 +38,7 @@ FORM_REPRINT = {"CSC-FA": "arnett1874"}
 def main():
     data = json.loads((HERE / "forms.json").read_text())
     # anchor families (P step 4) are practice problems outside the support of D: no item
-    fams = {f["id"] for f in json.loads((HERE / "families.json").read_text()) if f.get("kind") != "anchor"}
+    fams = {f["id"] for f in json.loads((HERE.parent / "families.json").read_text()) if f.get("kind") != "anchor"}
     srows, irows = [], []
     for form in data["forms"]:
         src, admin = form["source"], form["admin"]
@@ -104,6 +104,7 @@ def main():
         w = csv.DictWriter(fh, fieldnames=list(irows[0]))
         w.writeheader()
         w.writerows(irows)
+    statements(irows)
     used = {r["family"] for r in irows if r["family"]}
     unused = fams - used
     assert not unused, f"families with no item: {sorted(unused)}"
@@ -116,8 +117,29 @@ def main():
           + f"; {len(used)} families; total weight {sum(float(r['weight']) for r in irows):g}")
 
 
+def statements(irows):
+    """statements.json, all the skill side reads of the domain (procedure/tasks.md row 1): each traced
+    problem's id, family, figure (its parameters) and weight, the in-scope weight of its family's parts; and
+    each in-scope part no family names yet, by an id of its own, with its weight and its requested result in
+    our words (the screen's note), to be traced when its family is built. Never a part's source, year,
+    heading, class or reference."""
+    bank = json.loads((HERE / "bank_params.json").read_text())
+    w, rest = {}, []
+    for r in irows:
+        if r["in_scope"] != "yes":
+            continue
+        if r["family"]:
+            w[r["family"]] = w.get(r["family"], 0.0) + float(r["weight"])
+        else:
+            rest.append({"id": f"d{len(rest) + 1}", "family": None, "statement": r["text"], "weight": float(r["weight"])})
+    out = [{"id": qid, "family": spec["family"], "params": spec["params"], "weight": w.get(spec["family"], 0.0)}
+           for qid, spec in sorted(bank.items())]
+    assert all(x["weight"] > 0 for x in out), "a traced problem whose family no in-scope part names"
+    (HERE / "statements.json").write_text(json.dumps(out + rest, indent=0, ensure_ascii=False) + "\n")
+
+
 def _fam_of():
-    bank = json.loads((HERE.parent / "tools" / "bank_params.json").read_text())
+    bank = json.loads((HERE / "bank_params.json").read_text())
     return {spec["item"]: spec["family"] for spec in bank.values()}
 
 

@@ -512,14 +512,23 @@ def opening_of(units, dag):
     return len(need)
 
 
-def gate_commits(skills, dag, items):
-    """The most commits a gate item of the skills the design performs takes (M4): the DAG nodes whose taught
-    methods its operations are, so the puzzle is compared with the skill problems it contains."""
-    nodes = {n["id"]: n for n in dag["nodes"]}
-    return max(len(items[g]["script"]) for k in skills for g in nodes[k]["gate"] if g in items)
+def gate_work():
+    """Each skill's item's commits (gate_work.json, written on the problem side by tools/gate_work.py): the
+    numbers M4 compares with, never the skills' problems, which the puzzle task does not see (procedure/tasks.md
+    row 9)."""
+    f = PROC / "gate_work.json"
+    return json.loads(f.read_text()) if f.exists() else {}
 
 
-def measure(D, g, dag, items, base, tally):
+def gate_commits(skills, work):
+    """The most commits the item of a skill the design performs takes (M4): the DAG nodes whose taught methods
+    its operations are, so the puzzle is compared with the skill problems it contains; None where none of
+    them has an item yet."""
+    xs = [work[k] for k in skills if k in work]
+    return max(xs) if xs else None
+
+
+def measure(D, g, dag, work_of, base, tally):
     """M1 to M4 on one candidate (note 116 §4); the admitted candidate's record, or None."""
     worst = [m["worst"] for m in D.box(g)]
     sols = [s for s in D.solutions(g) if all(x < w for x, w in zip(s[0], worst))]
@@ -545,8 +554,8 @@ def measure(D, g, dag, items, base, tally):
         tally["refused"] = tally.get("refused", 0) + 1
         return None
     work = sum(len(t.steps) for t in traces.values())
-    gc = gate_commits(D.skills, dag, items)
-    if work <= gc:                                      # M4, more involved than the skill problems it contains
+    gc = gate_commits(D.skills, work_of)
+    if gc is None or work <= gc:                        # M4, more involved than the skill problems it contains
         return None
     tally["M4"] += 1
     units = {s["rule"] for t in traces.values() for s in t.steps} - base
@@ -650,7 +659,7 @@ def _generate(skills):
     """Designs performing these skills, in a seeded random order, each drawn CANDIDATES times and filtered, until
     one has a passing instance: (the designs' tallies, the passing instances)."""
     dag = json.loads((ROOT / "content/grade4/dag.json").read_text())
-    items = json.loads((ROOT / "interfaces/src/grade4/items.json").read_text())["items"]
+    work = gate_work()
     base = set(dag["base"])
     mine = [D for D in designs() if D.skills == skills]
     random.Random(f"{SEED}-designs-{'+'.join(skills)}").shuffle(mine)
@@ -661,7 +670,7 @@ def _generate(skills):
         for _ in range(CANDIDATES):
             g = D.draw(r)
             tally["drawn"] += 1
-            if g is not None and (a := measure(D, g, dag, items, base, tally)):
+            if g is not None and (a := measure(D, g, dag, work, base, tally)):
                 admitted.append(a)
         report.append(tally)
         if admitted:
@@ -673,7 +682,6 @@ def _generate(skills):
 
 def main():
     dag = json.loads((ROOT / "content/grade4/dag.json").read_text())
-    items = json.loads((ROOT / "interfaces/src/grade4/items.json").read_text())["items"]
     base = set(dag["base"])
     out_dir = PROC / "puzzles"
     out_dir.mkdir(exist_ok=True)

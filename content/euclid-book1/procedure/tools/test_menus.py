@@ -16,7 +16,7 @@ import menus as M  # noqa: E402
 
 P = M.P
 BANK = HERE.parent / "bank"
-FAMS = {f["id"]: f for f in json.loads((HERE.parent / "domain" / "families.json").read_text())}
+FAMS = {f["id"]: f for f in json.loads((HERE.parent / "families.json").read_text())}
 
 
 def problem(pid):
@@ -271,7 +271,7 @@ class Menus(unittest.TestCase):
         import solve, json
         f = solve.FAMILIES["midpoints_line_parallel"]
         saved = f["hyp"]["lines"]
-        spec = json.loads((HERE / "bank_params.json").read_text())["ont1873a_8"]
+        spec = json.loads((HERE.parent / "domain" / "bank_params.json").read_text())["ont1873a_8"]
         try:
             f["hyp"]["lines"] = []
             with self.assertRaises(ValueError):

@@ -10,7 +10,7 @@ share a family share its problem). Each admitted method
 is its own trace (§7.16 rule 11).
 
 Palette and decisions (§7.16 rule 10, §7.12 items 3 and 7, §7.15 item 13,
-note 54). Each family declares its palette in domain/families.json
+note 54). Each family declares its palette in families.json
 (`palette`: the full set of productions in productions.py, less a `mask`
 where the item withholds a result). The learner's open choices under it are
 of four kinds, and each is on the trace:
@@ -59,7 +59,7 @@ SNAP = {}          # family id -> its snap of the parameters (note 61 F4)
 FIGURE = {}        # family id -> its given figure from the parameters, for a snap's move (note 65 K2)
 ANSWER = {}        # family id -> the construction its statement fixes, from the given figure (note 65 K1)
 MARGIN_DEG = P.MARGIN_DEG   # the domain's angle margin (DOMAIN.md; note 61 F4)
-FAMILIES = {f["id"]: f for f in json.loads((HERE.parent / "domain" / "families.json").read_text())}
+FAMILIES = {f["id"]: f for f in json.loads((HERE.parent / "families.json").read_text())}
 
 
 def solver(fid):
@@ -2544,9 +2544,9 @@ for _mod in sorted(HERE.glob("solve_*.py")):
 def main(ids=None):
     """Write every bank problem, or with ids (bank problem ids) only those,
     then compute their menus."""
-    dom = HERE.parent / "domain"
-    fams = {f["id"]: f for f in json.loads((dom / "families.json").read_text())}
-    bank_params = json.loads((HERE / "bank_params.json").read_text())
+    fams = {f["id"]: f for f in json.loads((HERE.parent / "families.json").read_text())}
+    # the sample stage's statements (domain/statements.json, procedure/tasks.md row 1): the traced ones
+    bank_params = {x["id"]: x for x in json.loads((HERE.parent / "domain" / "statements.json").read_text()) if x["family"]}
     outdir = HERE.parent / "bank"
     outdir.mkdir(exist_ok=True)
     missing = sorted({spec["family"] for spec in bank_params.values()} - set(SOLVERS))
@@ -2563,7 +2563,7 @@ def main(ids=None):
             last = t.steps[-1]["result"]
             assert P.CHECKERS[fams[fid]["checker"]](givens, spec["params"], last, family=fams[fid], steps=t.steps), \
                 f"{qid} {m}: the givens are not the family's hypotheses, or the last step does not state its goal"
-        q = {"id": qid, "family": fid, "item": spec["item"], "params": spec["params"], "givens": givens,
+        q = {"id": qid, "family": fid, "params": spec["params"], "givens": givens,
              "traces": [{"method": m, **({"case": t.case} if getattr(t, "case", None) else {}), "steps": t.steps}
                         for m, t in traces]}
         (outdir / f"{qid}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")

@@ -38,20 +38,19 @@ const tableOf = (b?: Bounds) => {
   };
 };
 // a family's instances share its record rows, ports and sorts, stored once (compile_items.ts shareOf); each
-// instance's problem is read from the subject's stored instances (content/<subject>/procedure/instances),
-// not copied into this package
+// instance's problem is read from the subject's posed problems (content/<subject>/procedure/solved), not
+// copied into this package
 type Shared = Pick<Inst, "base" | "roles" | "types" | "ports" | "sorts">;
 type Own = { id: string; prompt?: string; places?: Rec["places"]; written?: Rec["written"] };
 type InstFile = { family: string; seeds: { seed: number; givens: Record<string, unknown>; traces: Rec["problem"]["traces"] }[] };
 let files: Record<string, InstFile>;
 try {
-  files = import.meta.glob<InstFile>(["../../../content/${subject}/procedure/instances/*.json", "../../../content/${subject}/procedure/solved/*.json"], { eager: true, import: "default" });
+  files = import.meta.glob<InstFile>(["../../../content/${subject}/procedure/solved/*.json"], { eager: true, import: "default" });
 } catch { // under node (the gates, the tests): read the same files from disk
   const fsName = "node:fs", pathName = "node:path", urlName = "node:url";
   const fs = (await import(/* @vite-ignore */ fsName)) as typeof import("node:fs"), path = (await import(/* @vite-ignore */ pathName)) as typeof import("node:path"), url = (await import(/* @vite-ignore */ urlName)) as typeof import("node:url");
-  // a subject's skills' problems (procedure/solved, its problems stage), or its stored instances where it has none yet
-  const base = path.join(path.dirname(url.fileURLToPath(import.meta.url)), "../../../content/${subject}/procedure");
-  const dir = fs.existsSync(path.join(base, "problems")) ? path.join(base, "solved") : path.join(base, "instances");
+  // a subject's skills' problems (procedure/solved, its problems stage)
+  const dir = path.join(path.dirname(url.fileURLToPath(import.meta.url)), "../../../content/${subject}/procedure/solved");
   files = fs.existsSync(dir) ? Object.fromEntries(fs.readdirSync(dir).filter((n) => n.endsWith(".json")).map((n) => [n, JSON.parse(fs.readFileSync(path.join(dir, n), "utf8")) as InstFile])) : {};
 }
 // The subject's rules, run on any inputs (engine/rules.ts; decision 2026-12-01 "Items are playgrounds, not
@@ -96,8 +95,8 @@ const build = (r: Rec, one: Rec["problem"], places?: Rec["places"], written?: Re
   CATALOGS[problem.id] = c.catalog;
   return c;
 };
-// an item poses every stored problem of its family but its own: the family's other sampled problems and
-// the pool's chosen ones (content/<subject>/procedure/tools/instances.py family)
+// an item poses every stored problem of its family but its own: the skill's other problems
+// (content/<subject>/procedure/solved)
 const othersOf = (r: Rec): Inst[] => (INSTANCES[r.problem.family]?.seeds ?? []).filter((x) => JSON.stringify(x.problem.givens) !== JSON.stringify(r.problem.givens));
 // a family's stored instance, compiled when first posed and run against the one CATALOG like any item
 const POSED: Record<string, Item<CState>> = {};
@@ -112,7 +111,7 @@ const posed = (r: Rec, x: Inst) => () => {
   return POSED[id];
 };
 // stored problems posed side by side at play time (theory/136: each member drawn by the game, game/src/core/
-// problems.ts scoredSeeds): the problems at the seeds, seed 0 the bank problem, compiled once per set of seeds
+// problems.ts scoredSeeds): the problems at the seeds, seed 0 the worked example, compiled once per set of seeds
 const GROUPS: Record<string, Item<CState>> = {};
 const grouping = (r: Rec, seeds: Inst[]) => (ss: number[]) => {
   const key = \`\${r.problem.family}:\${ss.join(",")}\`;
@@ -126,7 +125,7 @@ const grouping = (r: Rec, seeds: Inst[]) => (ss: number[]) => {
   }
   return GROUPS[key];
 };
-// the bank problem posed alone, where the item is posed as a group (G4 replays its moves on each stored problem)
+// the worked example posed alone, where the item is posed as a group (G4 replays its moves on each stored problem)
 const ONE: Record<string, Item<CState>> = {};
 // (a group's record holds only the rules its members' joined traces use, so the family's shared record, which
 // every stored problem's rules are in, is read with it)

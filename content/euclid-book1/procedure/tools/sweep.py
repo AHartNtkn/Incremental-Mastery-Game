@@ -48,7 +48,7 @@ sys.path.insert(0, str(HERE.parents[3] / "procedure"))
 import solve                                  # noqa: E402
 from trace import P                           # noqa: E402
 
-FAMS = {f["id"]: f for f in json.loads((HERE.parent / "domain" / "families.json").read_text())}
+FAMS = {f["id"]: f for f in json.loads((HERE.parent / "families.json").read_text())}
 W = 3 * math.sin(math.radians(1))             # three margins, as a fraction of a length
 COORD = re.compile(r"[A-Z][xy]|[xy]\d+")
 

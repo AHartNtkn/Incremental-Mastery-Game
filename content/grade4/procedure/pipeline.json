@@ -30,8 +30,8 @@
     ]
    ],
    "outputs": [
-    "domain/families.json",
-    "domain/families.md",
+    "families.json",
+    "families.md",
     "bank/*.json",
     "split.json",
     "anchors.json"
@@ -139,13 +139,18 @@
      "compile",
      "--",
      "grade4"
+    ],
+    [
+     "python3",
+     "tools/gate_work.py"
     ]
    ],
-   "note": "One item per skill, compiled by compileItem from the skill's problems (solved/): the first is the worked example and every other one is posed; a problem that does not compile is left out and listed in items.json not_compiled. The kit (interfaces/src/kits/grade4/) is a chosen input written by the grade 4 thread.",
+   "note": "One item per skill, compiled by compileItem from the skill's problems (solved/): the first is the worked example and every other one is posed; a problem that does not compile is left out and listed in items.json not_compiled. The kit (interfaces/src/kits/grade4/) is a chosen input written by the grade 4 thread. tools/gate_work.py then publishes each skill's item's commits (gate_work.json), the only thing the puzzle task reads of the skills' problems (M4; procedure/tasks.md row 9).",
    "outputs": [
     "/interfaces/src/grade4/items.json",
     "/interfaces/src/grade4/instances.json",
-    "/interfaces/src/grade4/index.ts"
+    "/interfaces/src/grade4/index.ts",
+    "gate_work.json"
    ]
   },
   {
@@ -187,7 +192,7 @@
   {
    "id": "puzzles",
    "governs": "note 116 (how puzzles are made, measured and chosen); note 76 Prop. 8 and §5; note 95 P1; interfaces-in-the-project-leads-words §8",
-   "note": "Reads content/grade4/dag.json (openings are counted in lessons on it, note 116 B5), interfaces/src/grade4/items.json and the translation record. Writes puzzles/*.json and the game's test routes (interfaces/src/grade4/puzzles.test.routes.json). A monument for each puzzle goes in game/content/grade4/town/monuments.json; run the game's reference-path and coin-schedule stages after it.",
+   "note": "Reads content/grade4/dag.json (openings are counted in lessons on it, note 116 B5), gate_work.json (each skill's item's commits, for M4) and the translation record, never the compiled items or the skills' problems (procedure/tasks.md row 9). Writes puzzles/*.json and the game's test routes (interfaces/src/grade4/puzzles.test.routes.json). A monument for each puzzle goes in game/content/grade4/town/monuments.json; run the game's reference-path and coin-schedule stages after it.",
    "run": [
     [
      "python3",

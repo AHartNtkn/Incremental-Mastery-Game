@@ -1,8 +1,10 @@
 """P step 4, Translate (note 15 §7.18; resolution of problem 38; note 69): part 1, the step types.
 
 Publishes Book I's instrument conventions (§7.18 rule 6, content/euclid-book1/TRANSLATE.md §1) as data
-and, for every step type in the bank, the candidate templates with their evidence e = 1 − s − g at
-every commit of every stored trace (rules 7–9), under the published laws: the able responder always
+and, for every step type of the problems the game poses (every skill's problems, solved/, the problems
+stage), the candidate templates with their evidence e = 1 − s − g at every commit of every stored trace
+(rules 7–9). It reads the skill side only through the skill definitions (../skills.json) and the posed
+problems, never the bank or the domain (procedure/tasks.md). Under the published laws the able responder always
 gives a legal correct response (s = 0); the blind responder is uniform on the distinct responses the
 template can produce at that commit (g = a/m). The selection (rule 11) is made by
 `procedure/check.py`'s joint rule on the recorded candidates: this file never declares which types are
@@ -22,7 +24,6 @@ pipeline's types stage runs it). `--out PATH` writes elsewhere, for a look befor
 """
 import collections
 import copy
-import glob
 import itertools
 import json
 import math
@@ -37,6 +38,31 @@ import menus as M  # noqa: E402
 import bindings as BI  # noqa: E402
 sys.path.insert(0, str(HERE.parent.parent.parent / "procedure"))
 import construct as C  # noqa: E402
+
+# the skill side's handoff (procedure/definitions.py): the families' declarations, a written anchor's by its step
+DEFS = json.loads((HERE.parent / "skills.json").read_text())
+
+
+def all_families():
+    """Every family by id; a written anchor's (one step posed alone) shelf is the whole palette."""
+    return {f: {"id": f, **d, **({"palette": {"full": True, "mask": []}} if d.get("kind") == "anchor" else {})}
+            for f, d in DEFS["families"].items()}
+
+
+def posed(families=None):
+    """Every problem the game poses, in the bank's format, from solved/ (tools/problems.py): {id:
+    <family>@<seed>, family, node, params, givens, traces}, with a renamed problem's renaming (`names`) and a
+    step's own goal (`own`)."""
+    out = []
+    for f in sorted((HERE / "solved").glob("*.json")):
+        d = json.loads(f.read_text())
+        if families is not None and d["family"] not in families:
+            continue
+        for s in d["seeds"]:
+            out.append({"id": f"{d['family']}@{s['seed']}", "family": d["family"], "node": d["node"],
+                        "params": s.get("params") or {}, "givens": s["givens"], "traces": s["traces"],
+                        **{k: s[k] for k in ("names", "own") if k in s}})
+    return out
 
 # ---------------------------------------------------------------- the instrument (rule 6; TRANSLATE.md §1)
 CANVAS = {"width": 1280, "height": 720, "unit": "CSS px", "pointer": "mouse", "figure_region": [640, 640]}
@@ -143,14 +169,14 @@ CONVENTIONS = {
     "residual": "the item compiler binds each commit to its trace step's inputs for now: e at that binding is each cite type's "
                 "e_at_binding (note 69 §5); a supposition's e_at_binding is at the carriers of its fact's terms",
     "bounds": {},
-    "faces": json.loads((HERE / "domain" / "faces.json").read_text())["cards"],
+    "faces": json.loads((HERE / "faces.json").read_text())["cards"],
 }
 
 GESTURE_TEMPLATE = {"join": "tool", "produce": "tool", "circle": "tool",
                     "point": "place-on", "mark": "place-on", "state": "state"}
 
 
-# ---------------------------------------------------------------- the commits of the bank
+# ---------------------------------------------------------------- the commits of the posed problems
 def drawn(v):
     """A drawn object's ends as point names: (kind, names) for a segment, ray or circle."""
     if not isinstance(v, dict) or v.get("facts") is not None:
@@ -671,7 +697,7 @@ def counts(rule, st, ctx):
             return [("option-drop", "drag", "free", None)]
         return [("option-drop", "drag", n * b, a)]
     if rule == "suppose":
-        # what is supposed is not the contrary of a card (the bank supposes two different things from one card,
+        # what is supposed is not the contrary of a card (one card can be supposed two different ways,
         # tool review 1, F4): the player picks the carriers the supposition is about and drops them on a
         # relation-chip (TRANSLATE.md §1, "The supposition")
         return [suppose_counts(st, ctx)]
@@ -707,12 +733,7 @@ def evidence(ms):
 
 
 def main():
-    fams = {f["id"]: f for f in json.loads((HERE / "domain" / "families.json").read_text())}
-    # a written anchor's family (split-anchor) declares no palette: its shelf is the whole palette
-    fams.update({f["id"]: {**f, "palette": {"full": True, "mask": []}}
-                 for f in json.loads((HERE / "anchor_families.json").read_text())})
-    problems = [json.loads(pathlib.Path(f).read_text()) for f in sorted(glob.glob(str(HERE / "bank" / "*.json")))]
-    occ = contexts(problems, fams)
+    occ = contexts(posed(), all_families())
     tray(occ)
     global OCC
     OCC = occ
@@ -727,16 +748,19 @@ OCC = {}
 
 
 def tray(occ):
-    """The supposition tray is exactly the relations the stored worked solutions suppose (RELATIONS): refuses a
-    supposition of a relation the tray has no chip for, and a chip no supposition uses."""
+    """The supposition tray is exactly the relations the posed problems' worked solutions suppose (RELATIONS):
+    refuses a supposition of a relation the tray has no chip for; a chip no posed problem supposes yet is
+    reported, since the skills' problems are written a skill at a time."""
     used = {chip_of(st["supposed"]) for st, _ in occ.get("suppose", [])}
-    if used != set(RELATIONS):
-        raise SystemExit(f"translate: the supposition tray {sorted(RELATIONS)} is not the relations the stored worked "
-                         f"solutions suppose {sorted(used)} (TRANSLATE.md §1, \"The supposition\")")
+    if used - set(RELATIONS):
+        raise SystemExit(f"translate: the supposition tray {sorted(RELATIONS)} has no chip for the relations "
+                         f"{sorted(used - set(RELATIONS))} the posed problems suppose (TRANSLATE.md §1, \"The supposition\")")
+    if set(RELATIONS) - used:
+        print(f"translate: no posed problem supposes {sorted(set(RELATIONS) - used)} yet")
 
 
 def type_of(rule):
-    """One step type's candidate rows over every commit of it in the bank."""
+    """One step type's candidate rows over every commit of it in the posed problems."""
     occ = OCC
     rows = collections.OrderedDict()
     binds = []
@@ -773,7 +797,7 @@ def type_of(rule):
             r.update(least_m=min(m for m, _ in row["ms"]), most_a=max(a for _, a in row["ms"]))
         if row.get("free_at"):
             # free commits (note 91 §5 rule 1): recorded beside e, which is taken over the required ones;
-            # with none required, e is null (construct.select, check.py). Free at the bank's instance here;
+            # with none required, e is null (construct.select, check.py). Free at the posed problems here;
             # the record stage certifies freeness over Θ (rule 5)
             r["free_commits"] = row["free_at"]
             if not row["ms"]:
@@ -790,7 +814,7 @@ def type_of(rule):
 
 
 def write(types, occ):
-    rec = {"about": "Book I's step types: candidate templates and their evidence e = 1 - a/m at every commit of the bank "
+    rec = {"about": "Book I's step types: candidate templates and their evidence e = 1 - a/m at every commit of the posed problems "
                     "(note 15 §7.18 rules 6-9; content/euclid-book1/TRANSLATE.md). Written by tools/translate.py; the "
                     "selection (rule 11) is made by procedure/check.py on these candidates.",
            "conventions": CONVENTIONS, "types": types}
@@ -894,13 +918,12 @@ def responses(tpl, rule, st, ctx, m):
 def preview(fid, out):
     """One family's record from the current inputs (decision "A family's items can be previewed without a
     pipeline run"), written to OUT/translation.json; run by `pipeline.py preview` in a scratch copy, so
-    nothing reaches the repository or the ledger. Its support is the bank's problems only: no
+    nothing reaches the repository or the ledger. Its support is the family's posed problems: no
     certificate is made (TRANSLATE.md §4)."""
-    fams = {f["id"]: f for f in json.loads((HERE / "domain" / "families.json").read_text())}
+    fams = all_families()
     if fid not in fams:
         raise SystemExit(f"preview: no family {fid}")
-    problems = [q for q in (json.loads(pathlib.Path(f).read_text()) for f in sorted(glob.glob(str(HERE / "bank" / "*.json"))))
-                if q["family"] == fid]
+    problems = posed({fid})
     occ = contexts(problems, fams)
     rows, commits = type_rows(occ)
     rules = sorted(occ)
@@ -911,7 +934,7 @@ def preview(fid, out):
     rec = {"conventions": CONVENTIONS, "media": [],
            "types": {r: {"mode": c["mode"], "template": c["template"], "min_evidence": c["e"]} for r, c in sorted(tys.items())},
            "families": {fid: {**LAYOUT, "layout_id": LAYOUT["id"], "success": "every step of one stored method committed",
-                              "support": {"status": "preview", "covers": "the bank's problems of the family only; no certificate"}}},
+                              "support": {"status": "preview", "covers": "the family's posed problems only; no certificate"}}},
            "candidates": {"types": rows, "layouts": {fid: [{"id": "figure"}]}},
            "columns": {},
            "commits": {}}

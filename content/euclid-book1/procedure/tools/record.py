@@ -5,22 +5,19 @@ types stage), makes the joint selection by procedure/construct.py's rule 11 (con
 writes translation.json: the published conventions, the selected type per step type (with its free
 commits, note 91), each family's layout and parameter support, the refused types and families (rule
 7(d), decision 2026-11-30 "A family refused under rule 7(d) is a reported obstruction") with their lost
-mass, and the commits the kit reads (TRANSLATE.md §5): per bank problem, trace and step, the listed
-responses, the template's number of distinct responses and the right one.
+mass. The commits the kit reads (TRANSLATE.md §5) are written for every posed problem by the instances
+stage (tools/instances.py), by this file's commits_of.
 
-The supports (§7.18 rule 12). A sampled family's support is its stored pool (tools/pool.py, the pool
-stage): its sampled problem and the problems chosen farthest first from it, each with step-checked
-worked solutions; there is no parameter set to certify. A family with no stored pool yet is
-"outstanding", which check.py --stage translate reports by name. A written anchor's pool is its one
-stored, step-checked problem.
+The supports (§7.18 rule 12). A family's support is its skill's problems (tools/problems.py, the problems
+stage: solved/<node>.json), each with step-checked worked solutions; there is no parameter set to certify.
+It reads the skill side only through the skill definitions (../skills.json) and the posed problems, never
+the bank or the domain (procedure/tasks.md).
 
 Run from content/euclid-book1/procedure:
     python3 tools/record.py                       (writes translation.json; the pipeline's translate stage)
     python3 tools/record.py --preview FAMILY DIR  (one family's record to DIR/translation.json)
 """
 import collections
-import csv
-import glob
 import json
 import multiprocessing
 import pathlib
@@ -30,27 +27,16 @@ HERE = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE / "tools"))
 import translate as T  # noqa: E402
 C, P, M = T.C, T.P, T.M
-
-
-def bank():
-    return [json.loads(pathlib.Path(f).read_text()) for f in sorted(glob.glob(str(HERE / "bank" / "*.json")))]
+DEFS = T.DEFS
 
 
 def families():
-    fams = {f["id"]: f for f in json.loads((HERE / "domain" / "families.json").read_text())}
-    anchors = {f["id"]: {**f, "palette": {"full": True, "mask": []}}
-               for f in json.loads((HERE / "anchor_families.json").read_text())}
+    """The families (skills.json), and apart the written anchors' (one step posed alone), whose shelf is the
+    whole palette."""
+    fams = {f: {"id": f, **d} for f, d in DEFS["families"].items() if d.get("kind") != "anchor"}
+    anchors = {f: {"id": f, **d, "palette": {"full": True, "mask": []}}
+               for f, d in DEFS["families"].items() if d.get("kind") == "anchor"}
     return fams, anchors
-
-
-def weights():
-    """The in-scope weight of each family (domain/items.csv), the mass rule 12 and the refusals state."""
-    w = collections.Counter()
-    with open(HERE / "domain" / "items.csv", newline="") as fh:
-        for r in csv.DictReader(fh):
-            if str(r.get("in_scope", "")).strip().lower() in ("1", "true", "yes", "y"):
-                w[r.get("family", "")] += float(r.get("weight") or 0)
-    return w
 
 
 def candidates():
@@ -98,18 +84,11 @@ def option_faces(problems):
     return dict(sorted(faces.items()))
 
 
-def support(fid, fam, anchor):
-    if anchor:
-        return {"status": "certified", "method": "pool", "instances": 1, "anchor": fid,
-                "covers": "its stored problem, step-checked"}
-    f = HERE / "pool" / f"{fid}.json"
-    if not f.exists():
-        return {"status": "outstanding", "method": "pool",
-                "covers": "no stored pool (run the pool stage, tools/pool.py): an uncovered obligation, reported, not a pass"}
-    p = json.loads(f.read_text())
-    return {"status": "certified", "method": "pool", "pool": f"procedure/pool/{fid}.json", "instances": p["problems"],
-            "covers": "rule 12 over the stored pool: the sampled problem and the chosen ones, each stored with worked "
-                      "solutions step-checked as it was chosen (tools/pool.py); route conformance is the gates'"}
+def support(fid, problems):
+    n = sum(1 for q in problems if q["family"] == fid)
+    return {"status": "certified", "method": "pool", "instances": n,
+            "covers": "rule 12 over the skill's problems (solved/, tools/problems.py), each stored with worked solutions "
+                      "step-checked as it was written; route conformance is the gates'"}
 
 
 _JOBS = []
@@ -131,7 +110,7 @@ def _commits_at(i):
 def commits_of(occ, types):
     """The commits the kit reads (TRANSLATE.md §5), per problem, trace and step: the listed responses,
     the template's number of distinct responses and the right one, for the selected template of every
-    type in `types`. tools/instances.py writes the stored instances' commits by it too. The occurrences
+    type in `types`; tools/instances.py writes every posed problem's by it. The occurrences
     are counted in parallel (each is independent), and written in their order."""
     global _JOBS
     _JOBS = [(rule, st, ctx, (types.get(rule) or {}).get("template")) for rule, os_ in sorted(occ.items())
@@ -150,9 +129,7 @@ def commits_of(occ, types):
 def record(only=None):
     conv, ct = candidates()
     fams, anchors = families()
-    problems = [q for q in bank() if not only or q["family"] == only]
-    allf = {**fams, **anchors}
-    occ = T.contexts(problems, allf)
+    problems = [q for q in T.posed() if not only or q["family"] == only]
     used = {q["family"]: rules_of(q) for q in problems}
     fids = sorted(used)
 
@@ -178,20 +155,16 @@ def record(only=None):
         rec = {"layout": T.LAYOUT["layout"], "layout_id": sel_l.get(f, T.LAYOUT["id"]),
                "success": "the one step committed and accepted by its production" if a
                else "every step of one stored method committed, each accepted by its production",
-               "support": support(f, allf[f], a)}
+               "support": support(f, problems)}
         if f in refused:
             rec["refused"] = f"rule 7(d): its worked solutions use {', '.join(refused[f])}, which has no feasible template"
         out_f[f] = rec
 
-    # the commits the kit reads, for the selected template of every type the build keeps
-    commits = commits_of(occ, types)
-
-    w = weights()
-    total = sum(w.values())
-    lost = sum(w[f] for f in refused)
+    total = DEFS["weight_of"]
+    lost = sum(DEFS["families"][f]["weight"] for f in refused if f in DEFS["families"])
     rec = {"about": "Book I's build record (note 15 §7.18 rule 14): written by tools/record.py from translation_types.json; "
-                    "the selection is construct.select's (rule 11). Each sampled family's support is its stored pool "
-                    "(tools/pool.py; §7.18 rule 12).",
+                    "the selection is construct.select's (rule 11). Each family's support is its skill's problems "
+                    "(tools/problems.py; §7.18 rule 12).",
            "conventions": conv, "media": [], "types": types, "families": out_f, "option_faces": option_faces(problems),
            "refused": {"types": obstructed,
                        "families": {f: {"reason": out_f[f]["refused"], "types": refused[f]} for f in sorted(refused)},
@@ -199,7 +172,7 @@ def record(only=None):
                                      "share": round(lost / total, 6) if total else 0.0}},
            "candidates": {"types": {r: ct[r] for r in sorted(set().union(*used.values())) if r in ct},
                           "layouts": layouts},
-           "columns": {}, "commits": commits}
+           "columns": {}, "commits": {}}
     return rec
 
 
@@ -214,10 +187,9 @@ def main():
         rec = record()
         dest = HERE / "translation.json"
     dest.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n")
-    n = sum(len(s) for q in rec["commits"].values() for s in q.values())
     print(f"record: {len(rec['types'])} step types, {len(rec['families'])} families "
           f"({len(rec['refused']['families'])} refused, {rec['refused']['lost_mass']['share']:.1%} of the in-scope weight), "
-          f"{n} commits -> {dest}")
+          f"-> {dest}")
 
 
 if __name__ == "__main__":

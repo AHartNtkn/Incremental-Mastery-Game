@@ -39,7 +39,7 @@ def main():
     bdir = PROC / "bank"
     for f in bdir.glob("anchor-*.json"):
         f.unlink()
-    fpath = PROC / "domain" / "families.json"
+    fpath = PROC / "families.json"
     fams = [f for f in json.loads(fpath.read_text()) if not f["id"].startswith("step:")]
     bank = [json.loads(f.read_text()) for f in sorted(bdir.glob("*.json"))]
     R = construct.rows(bank, P)

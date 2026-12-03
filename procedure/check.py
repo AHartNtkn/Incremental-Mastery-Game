@@ -105,14 +105,13 @@ class Checker:
         if (d / "statements.json").exists():
             return self.statements(d)
         missing = False
-        for f in ("sources.csv", "items.csv", "families.json"):
-            if not (d / f).exists():
-                self.fail(f"Sample: {d / f} is missing (note 39 S4: the domain is stored before any trace)")
+        for f in (d / "sources.csv", d / "items.csv", self.proc / "families.json"):
+            if not f.exists():
+                self.fail(f"Sample: {f} is missing (note 39 S4: the domain is stored before any trace)")
                 missing = True
         if missing:   # only this step's own findings stop it (procedure-p review 1 F1)
             return {}
-        fams = json.loads((d / "families.json").read_text())
-        fams = {f["id"]: f for f in fams}
+        fams = {f["id"]: f for f in json.loads((self.proc / "families.json").read_text())}
         for fid, f in fams.items():
             for k in ("givens", "requested", "checker"):
                 if k not in f:
@@ -135,9 +134,10 @@ class Checker:
     def statements(self, d):
         """The domain as the skill side reads it: the sample stage's stripped statements (procedure/tasks.md
         row 1), each naming a family of families.json; never the item table's standards or tags."""
-        fams = {f["id"]: f for f in json.loads((d / "families.json").read_text())} if (d / "families.json").exists() else {}
+        fp = self.proc / "families.json"
+        fams = {f["id"]: f for f in json.loads(fp.read_text())} if fp.exists() else {}
         if not fams:
-            self.fail(f"Sample: {d / 'families.json'} is missing (note 39 S4: the domain is stored before any trace)")
+            self.fail(f"Sample: {fp} is missing (note 39 S4: the domain is stored before any trace)")
             return {}
         for fid, f in fams.items():
             for k in ("givens", "requested", "checker"):
@@ -146,9 +146,10 @@ class Checker:
         rows = json.loads((d / "statements.json").read_text())
         if not rows:
             self.fail("Sample: statements.json has no problems")
-        self.support = {r["family"] for r in rows}
+        # a part no family names yet is in D at its weight, traced when its family is built (note 134 C3)
+        self.support = {r["family"] for r in rows if r.get("family")}
         for r in rows:
-            if r["family"] not in fams:
+            if r.get("family") and r["family"] not in fams:
                 self.fail(f"Sample: sampled problem {r['id']} names no family in families.json")
         return fams
 
@@ -307,7 +308,7 @@ class Checker:
         for f in json.loads(p.read_text()):
             fid = f.get("id")
             if f.get("kind") != "anchor":
-                self.fail(f"Anchor: anchor_families.json family {fid} is not of kind 'anchor'; D's families live in domain/families.json")
+                self.fail(f"Anchor: anchor_families.json family {fid} is not of kind 'anchor'; D's families live in families.json")
             elif fid in fams:
                 self.fail(f"Anchor: anchor family {fid} has the id of a domain family (§7.3 step 4: anchors are outside D's support)")
             else:

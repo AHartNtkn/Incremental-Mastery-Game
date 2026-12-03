@@ -448,7 +448,7 @@ def palette_of(fam):
 
 def main(ids=None):
     proc = HERE.parent
-    fams = {f["id"]: f for f in json.loads((proc / "domain" / "families.json").read_text())}
+    fams = {f["id"]: f for f in json.loads((proc / "families.json").read_text())}
     for f in sorted((proc / "bank").glob("*.json")):
         q = json.loads(f.read_text())
         if (ids and q["id"] not in ids) or q["id"].startswith("anchor."):

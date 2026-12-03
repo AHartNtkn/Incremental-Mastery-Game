@@ -261,7 +261,7 @@ the one slot's weight, ½ each (H4, as amended).
   matched statement or family, and the item text.
 - `procedure/domain/build.py`: writes `sources.csv` and `items.csv` from
   it.
-- `procedure/domain/families.json`: one family per in-support part, in
+- `procedure/families.json`: one family per in-support part, in
   our own words. Each family has its givens, requested result, parameters
   with declared ranges, constraints, and its checker (`proof`,
   `construction` or `value_with_proof`, defined in `productions.py` at P

@@ -16,8 +16,8 @@
 //                                         problem, prompt, base, the translation rows it uses, and per
 //                                         method the compiled steps with their mode, template and
 //                                         counts; read by the gates and the dag and durations stages;
-//   interfaces/src/<subject>/instances.json  each compiled family's stored instances (procedure/instances,
-//                                         the subject's instances stage): per stored problem its
+//   interfaces/src/<subject>/instances.json  each compiled skill's other problems (procedure/solved, the
+//                                         problems stage): per stored problem its
 //                                         problem, a sample compiled here so that a refusal is found at
 //                                         the stage, and posed at load (Item.at);
 //   interfaces/src/<subject>/index.ts     the game's module: ITEMS and CATALOGS, made by compileItem at
@@ -51,9 +51,6 @@ const [subject, ...flags] = process.argv.slice(2);
 const flag = (name: string) => { const i = flags.indexOf(`--${name}`); return i < 0 ? undefined : resolve(flags[i + 1] ?? ""); };
 const onlyFamily = flags.includes("--family") ? flags[flags.indexOf("--family") + 1] : undefined;
 const outFile = flag("out");
-// a family's stored instances, from the subject's instances stage (procedure/instances/<family>.json);
-// --instances <dir> reads them from elsewhere (a preview of that stage's output)
-const INST = flag("instances") ?? "";
 if (!subject || (onlyFamily === undefined) !== (outFile === undefined)) {
   console.error("usage: compile_items.ts <subject> [--family <id> --out <items.json>]"); process.exit(2);
 }
@@ -78,8 +75,8 @@ const NAMES_PATH = join(PROC, "..", "names.json");
 const NAMES: { families?: Record<string, { title?: string; goal?: string }>; types?: Record<string, string> } | undefined =
   existsSync(NAMES_PATH) ? JSON.parse(readFileSync(NAMES_PATH, "utf8")) : undefined;
 // each family's declaration, from the skill definitions (content/<subject>/skills.json, procedure/definitions.py):
-// the problem side never reads the sampled material (procedure/tasks.md). An anchor family states its
-// requested result as a value, `goal`, with `requested: null`; the kit's goal() gives its words (§7.18 rule 1)
+// the problem side never reads the sampled material (procedure/tasks.md). One step posed alone states each
+// problem's goal as a value (its `posed` goal, `requested: null`); the kit's goal() gives its words (§7.18 rule 1)
 const SKILLS = join(PROC, "..", "skills.json");
 if (!existsSync(SKILLS)) refuse("no skill definitions (content/<subject>/skills.json): run the dag stage, which writes them");
 const goal = new Map(Object.entries((JSON.parse(readFileSync(SKILLS, "utf8")) as { families: Record<string, { requested?: string | null; goal?: unknown }> }).families));
@@ -169,13 +166,9 @@ type InstanceFile = { family: string; node?: string; whole?: boolean; seeds: { s
 const SOLVED = join(PROC, "solved");
 const solvedFiles: InstanceFile[] = existsSync(SOLVED) ? readdirSync(SOLVED).filter((n) => n.endsWith(".json")).sort().map((n) => JSON.parse(readFileSync(join(SOLVED, n), "utf8")) as InstanceFile) : [];
 const solvedBy = new Map(solvedFiles.map((f) => [f.family, f]));
-const instDir = INST || SOLVED;
-const instancesOf = (f: string): InstanceFile | undefined => {
-  if (!INST) return solvedBy.get(f);
-  const p = join(instDir, `${f}.json`); return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : undefined;
-};
-// the constant step types (theory/135 §3): every occurrence in the subject's stored worked solutions, the bank
-// and every stored pool, has one result. G4 reads them: on such a step the example's answer is the unit.
+const instancesOf = (f: string): InstanceFile | undefined => solvedBy.get(f);
+// the constant step types (theory/135 §3): every occurrence in the posed problems' stored worked solutions
+// has one result. G4 reads them: on such a step the example's answer is the unit.
 const constant: string[] = (() => {
   const seen = new Map<string, Set<string>>();
   const add = (traces: BankProblem["traces"]) => { for (const t of traces ?? []) for (const st of t.steps) { const r = seen.get(st.rule) ?? new Set<string>(); r.add(JSON.stringify(st.result)); seen.set(st.rule, r); } };
@@ -188,8 +181,10 @@ const seedId = (f: string, k: number) => `${f}@${k}`;
 // one step posed alone is marked with the step it is; where its product sits is the record's (skills.json)
 const anchorOf = (f: string) => (f.startsWith("step:") ? { written_anchor: f.slice(5) } : {});
 // each skill's worked example (its first problem) stands for its item; the rest are its instances
-const bank: (BankProblem & { node?: string })[] = solvedFiles.filter((f) => f.seeds.length)
-  .map((f) => ({ id: seedId(f.family, f.seeds[0].seed), family: f.family, node: f.node, givens: f.seeds[0].givens, traces: f.seeds[0].traces, ...anchorOf(f.family) }) as BankProblem & { node?: string })
+// (a worked example that states its own goal, one step posed alone on its own figure, carries it as `posed`)
+type Posed = { requested?: string; goal?: unknown };
+const bank: (BankProblem & { node?: string; posed?: Posed })[] = solvedFiles.filter((f) => f.seeds.length)
+  .map((f) => ({ id: seedId(f.family, f.seeds[0].seed), family: f.family, node: f.node, givens: f.seeds[0].givens, traces: f.seeds[0].traces, ...anchorOf(f.family), ...(f.seeds[0].posed ? { posed: f.seeds[0].posed } : {}) }) as BankProblem & { node?: string; posed?: Posed })
   .filter((q) => !onlyFamily || q.family === onlyFamily);
 if (onlyFamily && !bank.length) refuse(`no problems of family ${onlyFamily}`);
 
@@ -278,10 +273,10 @@ const notBuilt: { problem: string; family: string; reason: string }[] = [];
 for (const q of bank) {
   const refusedBy = (tr.families?.[q.family] as { refused?: unknown } | undefined)?.refused;
   if (refusedBy !== undefined) { notBuilt.push({ problem: q.id, family: q.family, reason: typeof refusedBy === "string" ? refusedBy : JSON.stringify(refusedBy) }); continue; }
-  const fam = goal.get(q.family);
-  // the family's declared goal, verbatim: rewording it would be text with no source; a goal stated as a
-  // value reads as the kit's sentence for it
-  const req = fam?.requested || (fam?.goal !== undefined ? kit.goal?.(fam.goal) : undefined);
+  const fam = { ...goal.get(q.family), ...q.posed };
+  // the family's declared goal, or the worked example's own, verbatim: rewording it would be text with no
+  // source; a goal stated as a value reads as the kit's sentence for it
+  const req = fam.requested || (fam.goal !== undefined ? kit.goal?.(fam.goal) : undefined);
   if (!req) { refusals.push(`${q.id}: family ${q.family} declares no requested result, and no goal the kit's goal() phrases, in skills.json (§7.18 rule 1)`); continue; }
   // the player-facing goal sentence where the subject names its families (content/<subject>/names.json):
   // a family's own goal, or a one-step family's step name

@@ -48,7 +48,7 @@ class PlantedViolations(unittest.TestCase):
         self.assertFails("not produced by procedure P")
 
     def test_no_domain(self):
-        (self.p / "domain" / "families.json").unlink()
+        (self.p / "families.json").unlink()
         self.assertFails("note 39 S4")
 
     def test_answer_only_step(self):

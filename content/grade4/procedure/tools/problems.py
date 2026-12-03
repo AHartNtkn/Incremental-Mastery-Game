@@ -11,7 +11,8 @@ for a node that is a family (its givens, as the family's statement names them), 
     {"node": "<node id>", "problems": [{"inputs": [...], "why": "..."}, ...]}
 
 for a node that is one step posed alone (the step's inputs; `result` too where the step's production
-has no `run` that computes it, and the production's check then accepts it). `why` says what the problem
+has no `run` that computes it, and the production's check then accepts it; `options` and `feature` where
+the step's definition leaves them to each problem, skills.json). `why` says what the problem
 is for: the case it shows, the wrong method it is there to catch.
 
 This tool writes nothing a writer types. For every problem it builds the worked solutions by the taught
@@ -153,7 +154,15 @@ def solve_step(rule, prob):
         raise Refused(f"{rule} has no run: write the result")
     if "check" in pr and not pr["check"](ins, r):
         raise Refused(f"{rule} refuses {r!r} on {ins}")
-    st = dict(anchor_step(rule), id="s1", inputs=[f"given:in{i}" for i in range(len(ins))], result=r)
+    # what the definition leaves to each problem (an option set or deciding feature that differs between the
+    # step's occurrences, procedure/definitions.py) the problem states
+    defn = anchor_step(rule)
+    own = {k: prob[k] for k in ("options", "feature") if k in prob and k not in defn}
+    if defn.get("kind") == "decision" and "options" not in defn and "options" not in own:
+        raise Refused(f"{rule} is a decision whose options differ between its occurrences: write the problem's options")
+    if "options" in own and r not in own["options"]:
+        raise Refused(f"the step's result {r!r} is not one of the written options")
+    st = dict(defn, **own, id="s1", inputs=[f"given:in{i}" for i in range(len(ins))], result=r)
     src = {"id": "x", "givens": {f"in{i}": v for i, v in enumerate(ins)},
            "traces": [{"method": "taught", "steps": [st]}]}
     w = single_step(("x", "taught"), st, [src])

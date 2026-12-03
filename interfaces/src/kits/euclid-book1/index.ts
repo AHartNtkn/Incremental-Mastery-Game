@@ -13,7 +13,7 @@
 // evaluator exists. For option-drop the right response is the result itself.
 //
 // face: the words a carrier shows: a fact in Book I's words, a card by its name and enunciation (the
-// record's conventions.faces, from domain/faces.json), an option chip by what it says.
+// record's conventions.faces, from faces.json), an option chip by what it says.
 //
 // givenCarrier / productCarrier: the carriers of TRANSLATE.md §1 by the value's shape: a point
 // ({pt, at}), a line ({seg}, {ray}), a circle ({circle}), a fact-card (a fact, or a list of facts).

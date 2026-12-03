@@ -9,7 +9,7 @@ candidates are `procedure/translation_types.json`, written by the types stage
 (`procedure/tools/translate.py`); the build's record is
 `procedure/translation.json`, written only by the translate stage, and
 `python3 procedure/check.py content/euclid-book1 --stage translate` checks it.
-Each family's support is its stored pool (§4).
+Each family's support is its skill's problems (§4).
 
 This file states the instrument and the candidates. It declares no
 template for any step type: which one each takes is an output of the
@@ -42,7 +42,7 @@ selection, and every one is a drag (§7.18 rules 6, 8, 11).
 - *fact-card*: a stated relation (a given, or a product), in Book I's words.
 - *proposition-card*: one card of the family's palette (families.json
   "palette"): a proposition, definition, postulate or common notion, by its
-  name and its enunciation shortened (`domain/faces.json`, copied into the
+  name and its enunciation shortened (`procedure/faces.json`, copied into the
   record's `conventions.faces`).
 - *tool-card*: one tool of the tool tray: join, produce, circle.
 - *option-chip*: one option of a decision (the trace's `options`), or one
@@ -87,8 +87,8 @@ note 69 §5 until the production evaluator exists (theory review 2 of note
 (§7.18 rule 8, amended 2026-12-01).
 
 **The supposition** (the step that opens a reductio). What is supposed is
-not the contrary of a card: the bank supposes two different things from
-one card (tool review 1, F4), so no card can be the pick. A supposition is
+not the contrary of a card: one card can be supposed two different ways
+(tool review 1, F4), so no card can be the pick. A supposition is
 a relation among carriers the player can see: two drawn straight lines,
 three points, a point and a circle, two segments of circles stated on
 fact-cards. So the player selects the carriers the supposition is about,
@@ -146,7 +146,7 @@ report says so (note 69 §5).
 
 ## 2. Which templates a step type may use (rules 7–9)
 
-Computed by `tools/translate.py` (the types stage) from the bank's commits, with e at every
+Computed by `tools/translate.py` (the types stage) from the posed problems' commits, with e at every
 commit under the laws above, into `translation_types.json`:
 
 - a decision (a figure case, a plan) takes option-drop: m is its options;
@@ -173,16 +173,19 @@ coverage), never given a = 1.
 
 Not built yet.
 
-## 4. The stored pool (rule 12)
+## 4. A skill's problems (rule 12)
 
-A family's pool is the finite set of problems the game poses for its skill,
-each looked at before release: `procedure/written/<family>.json` (the figure
-in the family's parameters and why it is in the set; `procedure/tools/pool.py`,
-the pool stage; P §7.3 step 1, §7.18 rule 12; P.md "A skill's problems"). Any tool
-may help make it. Its sampled problem is never posed. A problem is kept only
-when its worked solutions pass the bank's checks (replay, figure findings,
-checker, menus) and use only step types the bank shows; otherwise it is
-reported and replaced. A pool short of POOL_PROBLEMS is reported short.
+A skill's problems are the finite set the game poses for it, each looked at
+before release: `procedure/problems/<node>.json`, written by a
+problem-writing thread (procedure/tasks.md rows 6–7): a family's figure in
+its declared parameters, or one step posed alone, taken from a figure of any
+family, each with why it is in the set. `procedure/tools/problems.py` (the
+problems stage; P.md "A skill's problems") writes their worked solutions by
+the taught methods into `procedure/solved/<node>.json` and keeps a problem
+only when they pass every stored worked solution's checks (replay, figure
+findings, checker, menus, a gesture its template can make) and use only the
+skills the node contains; a sampled problem is refused by digest. A set
+short of POOL_PROBLEMS is reported short.
 
 **The centre's reading (note 83's question left to this stage).** A reading
 of two points, one constructed as the midpoint of two others, is that

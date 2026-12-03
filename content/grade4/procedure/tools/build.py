@@ -5,7 +5,7 @@
 Reads domain/statements.json (each sampled problem's id, family, givens and
 weight, written by the sample stage, domain/statements.py: never the item
 table's standards, tags or answer formats, procedure/tasks.md row 2),
-writes domain/families.json and domain/families.md from the catalogue, and
+writes families.json and families.md from the catalogue, and
 writes one bank problem per in-scope item part, each with its worked
 solution written by the family's taught method (tools/teacher.py) and
 step-checked as it is written. procedure/check.py checks the result.
@@ -36,7 +36,7 @@ def instance(fid, givens):
 
 def main():
     fams = families()
-    (PROC / "domain" / "families.json").write_text(json.dumps(fams, indent=1, ensure_ascii=False) + "\n")
+    (PROC / "families.json").write_text(json.dumps(fams, indent=1, ensure_ascii=False) + "\n")
     used = {}
     for st in STATEMENTS:
         used.setdefault(st["family"], []).append(st["id"])
@@ -49,7 +49,7 @@ def main():
                   + (f" (fixed by the family: {', '.join(f'{k} = {v}' for k, v in f['fixed'].items())})" if f["fixed"] else "")
                   + f". Checker: `{f['checker']}`. Items: {', '.join(used.get(f['id'], [])) or 'none'}.")
         md.append("")
-    (PROC / "domain" / "families.md").write_text("\n".join(md))
+    (PROC / "families.md").write_text("\n".join(md))
     unused = [f["id"] for f in fams if f["id"] not in used]
     if unused:
         sys.exit(f"families with no item: {unused}")

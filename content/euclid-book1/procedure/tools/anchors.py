@@ -147,7 +147,7 @@ def build(bank, atom, t, o, qid):
         givens[name] = v
         refs.append(f"given:{name}")
     for v in vals:
-        for k in points_in(v):
+        for k in sorted(points_in(v)):
             if k not in givens and k in where:
                 givens[k] = where[k]
     # the straight lines and circles drawn on those points when the step

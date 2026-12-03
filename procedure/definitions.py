@@ -5,15 +5,19 @@
 Writes content/<subject>/skills.json, the one file the problem side reads from the skill side besides
 dag.json, the step library (productions.py) and the taught methods. It carries no sampled problem:
 
-  families   each family's declaration (domain/families.json, and anchor_families.json where the subject
-             writes one): its givens' names, requested result, checker and the rest of its schema, with its
+  families   each family's declaration (families.json, and anchor_families.json where the subject writes
+             one): its givens' names, requested result, checker and the rest of its schema, with its
              in-scope weight (domain/statements.json, or domain/items.csv where the subject writes no
              statements) under "weight" and whether an in-scope item names it under
-             "in_scope"; "weight_of" is the whole in-scope weight.
+             "in_scope"; "weight_of" is the whole in-scope weight. A written anchor's family is declared
+             by its step alone: the anchor's own figure (its givens and goal) was taken from a sampled
+             problem, so it stays on the skill side, and each of the step's problems states its own.
   steps      for each unit posed alone (a written anchor of the bank, keyed by its unit): the step as its
-             definition states it (rule, kind, options, deciding feature), never its inputs, result
-             or reason; a subject's tools/definitions_hook.py may add what its layout needs
-             (step_extra(anchor, proc) -> dict).
+             definition states it, never its inputs, result or reason: its rule, and its kind, options
+             and deciding feature where every occurrence of the rule in the stored worked solutions has
+             the same one (one that differs between occurrences belongs to a figure, a sampled one
+             included, and each problem of the step states its own); a subject's
+             tools/definitions_hook.py may add what its layout needs (step_extra(anchor, proc) -> dict).
   sampled    per family, the SHA-256 digest of each sampled problem's givens (the problems tool refuses an
              equal problem by digest, never by reading the bank).
 
@@ -28,10 +32,18 @@ import sys
 
 # what a step posed alone keeps of its anchor: the step's definition, never the anchor's own values
 STEP_FIELDS = ("rule", "kind", "options", "feature")
+# what a written anchor's family keeps of its own figure: nothing (module doc, families)
+ANCHOR_FIGURE = ("givens", "goal")
 
 
 def key(x):
     return json.dumps(x, sort_keys=True, ensure_ascii=False, default=str)
+
+
+def walk(steps):
+    for st in steps:
+        yield st
+        yield from walk(st.get("expansion") or [])
 
 
 def digest(givens):
@@ -53,17 +65,19 @@ def hook(proc):
 def build(subject):
     subject = pathlib.Path(subject)
     proc = subject / "procedure"
-    fams = json.loads((proc / "domain" / "families.json").read_text())
+    fams = json.loads((proc / "families.json").read_text())
     if (proc / "anchor_families.json").exists():
-        fams += json.loads((proc / "anchor_families.json").read_text())
+        fams += [{k: v for k, v in f.items() if k not in ANCHOR_FIGURE}
+                 for f in json.loads((proc / "anchor_families.json").read_text())]
     weight, total, in_scope = {}, 0.0, set()
     items = proc / "domain" / "items.csv"
     statements = proc / "domain" / "statements.json"
     if statements.exists():         # the sample stage's stripped statements (procedure/tasks.md row 1)
         for st in json.loads(statements.read_text()):
             total += st["weight"]
-            in_scope.add(st["family"])
-            weight[st["family"]] = weight.get(st["family"], 0.0) + st["weight"]
+            if st.get("family"):    # a part no family names yet weighs in D, untraced
+                in_scope.add(st["family"])
+                weight[st["family"]] = weight.get(st["family"], 0.0) + st["weight"]
     elif items.exists():
         with open(items, newline="") as fh:
             for r in csv.DictReader(fh):
@@ -76,14 +90,22 @@ def build(subject):
                           "in_scope": f["id"] in in_scope} for f in fams}
     h = hook(proc)
     steps, sampled = {}, {}
-    for f in sorted((proc / "bank").glob("*.json")):
-        q = json.loads(f.read_text())
+    bank = [json.loads(f.read_text()) for f in sorted((proc / "bank").glob("*.json"))]
+    # each rule's value of every field at every occurrence, scopes included
+    seen = {}
+    for q in bank:
+        for t in q["traces"]:
+            for st in walk(t["steps"]):
+                for k in STEP_FIELDS:
+                    seen.setdefault((st["rule"], k), set()).add(key(st.get(k)))
+    for q in bank:
         if q.get("written_anchor"):
             # keyed by the unit it anchors; its step is the one of that rule, or the anchor's last
             ss = q["traces"][0]["steps"]
             st = next((x for x in ss if x["rule"] == q["written_anchor"]), ss[-1])
-            steps[q["written_anchor"]] = {"step": {k: st[k] for k in STEP_FIELDS if k in st},
-                                 **(h.step_extra(q, proc) if h else {})}
+            steps[q["written_anchor"]] = {"step": {k: st[k] for k in STEP_FIELDS
+                                                   if k in st and len(seen[(st["rule"], k)]) == 1},
+                                          **(h.step_extra(q, proc) if h else {})}
         else:
             sampled.setdefault(q.get("family"), set()).add(digest(q.get("givens") or {}))
     return {"schema": "skill-definitions/1", "subject": subject.resolve().name,
