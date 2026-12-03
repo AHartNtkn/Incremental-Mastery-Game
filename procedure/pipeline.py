@@ -54,8 +54,7 @@ def run_stage(subject, base, st):
     out = base / st["stdout"] if st.get("stdout") else None
     print(f"{subject}/{st['id']}: running {' ; '.join(' '.join(c) for c in st['run'])}", flush=True)
     for cmd in st["run"]:
-        r = subprocess.run(cmd, cwd=base, stdout=subprocess.PIPE if out else None, text=True,
-                           env=dict(os.environ, PIPELINE_STAGE=st["id"]))
+        r = subprocess.run(cmd, cwd=base, stdout=subprocess.PIPE if out else None, text=True)
         if r.returncode != 0:
             sys.exit(f"{subject}/{st['id']}: {' '.join(cmd)} exited {r.returncode}")
         if out is not None:

@@ -743,37 +743,22 @@ unnoticed, and the "edits to checks need a decision" clause is enforced by
 nothing. Decided:
 
 1. Every derived artefact has one write path: a stage of the subject's
-   `procedure/pipeline.json`, run by `python3 procedure/pipeline.py run`,
-   which records every input and output hash in the subject's
-   `ledger.json`. Stages without a tool are declared with their outputs,
-   and nothing in them is written by hand.
-2. The edit guard (`procedure/hooks/protect.py`, wired in
-   `.claude/settings.json`) refuses editor edits to declared outputs, to
-   ledgers and to `procedure/kernel.json`, refuses creating a research ask
-   except through `procedure/ask.py`, and refuses a commit that HEAD's
-   `procedure/verify.py --commit` rejects.
-3. The kernel (`procedure/kernel.json`) lists the files whose edits change
-   what counts as correct. A procedure-class change is accepted only when
-   blessed with a decisions.md heading added in the same commit; a
-   subject-class change (productions, pipeline declarations) with a
-   decision heading or a governing file. This is the enforcement of rule
-   12's clause.
-4. Reviews are recorded with `pipeline.py review`, which binds the
-   verdict to the reviewed outputs' hashes.
-5. Research asks are built with `procedure/ask.py` (A1–A7 in order; the
-   not-determined row and the question text generated) and sent with
-   `ask.py send`.
-6. `procedure/guard.py` (a check) now also refuses a DAG build unless every
-   stage with a tool is current in its ledger. The rule it implements:
-   "done means the governing procedure produced the work" (2026-11-25);
-   an output with no provenance was not shown to be produced by it.
+   `procedure/pipeline.json`, run by `python3 procedure/pipeline.py run`.
+   Stages without a tool are declared with their outputs, and nothing in
+   them is written by hand.
+2. `procedure/guard.py` refuses a DAG build that `procedure/check.py`
+   refuses. The rule it implements: "done means the governing procedure
+   produced the work" (2026-11-25).
+
+The edit guard, ledgers, kernel list, recorded reviews and the ask
+builder this entry first added were removed by decision 2026-12-01
+"Process has to earn its place".
 
 **Why.** Rail interlocking, jigs, poka-yoke, pin-indexed connectors, LCF
 kernels, double-entry books and hermetic builds each put the guide and the
 block in one object; checklists guide only and tests block only (note 66
 §2). The tools stay editable; the design keeps the trusted part small,
-ties each change of it to governing text, has the verifier before a change
-judge the change, and leaves the record in git (note 66 §4).
+and leaves the record in git (note 66 §4).
 
 ## 2026-11-26. The DAG and the standard durations are built by shared stages (note 67)
 
@@ -857,14 +842,13 @@ not built. Until they are, both tools are reported `missing` (W3).
 **Migration (W10).** Research commits that change a certificate now rerun its stage
 (`python3 procedure/pipeline.py run research <stage>`). Commits that change a game constant
 edit `game/constants.inputs.json` (or the rule in `game/tools/constants.py`) and run
-`python3 procedure/pipeline.py run game constants`; the guard refuses a hand edit of the
-generated file and verify reports one.
+`python3 procedure/pipeline.py run game constants`.
 
 **Why.** Builds items T7 and T8 of `audit-workflow-tools.md` §4, by the procedure of
 `workflow-correction.md`. Governing rules: CLAUDE.md rule 12 (a
 value the procedure determines is computed by the function that implements its rule, never
 typed) and rule 13 / [note 66](theory/66-tools-as-the-only-write-path.md) §3 (one
-write path per derived artefact, with its provenance in a ledger).
+write path per derived artefact).
 
 **Defect measured (W1, at `6dcb8c2`).**
 - The certificate scripts in `docs/theory/certificates/` write no files. Their `.txt` and
@@ -979,16 +963,6 @@ a play tree of 435^k leaves; rule 11 asks for the count, not a cutoff.
 **Why.** Review 1 (docs/reviews/tools/dag-builder-and-durations-review-1.md) failed dag-builder on F1-F3 and F6: the merge reinterpreted a construction error, the call test lost binding identity, and the greedy search was claimed equal to L1's without proof.
 
 **Governs:** procedure/dag.py; note 67
-
-## 2026-11-26. A stage's guard requires only the stages before it
-
-**Who:** Claude (builder of procedure-p and the pipeline tool), at the dag-builder thread's report (note 67 §6).
-
-**What.** `pipeline.py run` and the clean rebuild in `verify.py` give each command the id of the stage being run (`PIPELINE_STAGE`). `guard.provenance_findings` then counts only the stages before that one in the subject's order. Called outside a run, it still counts every stage.
-
-**Why.** Note 15 §7.16's order of work makes a stage depend on the stages before it, not on itself. The guard counted the calling stage too, so `procedure/dag.py`, which calls `require_procedure_p` first (note 67 C11), would refuse its own first run and every rerun. Reported by the dag-builder thread, which cannot change guard.py (W8).
-
-**Governs:** procedure/guard.py; procedure/pipeline.py run
 
 ## 2026-11-26. Compiled items lay out their givens on the family's carriers and run on one catalog
 
@@ -1541,7 +1515,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **Who:** the project lead (project chat, 2026-11-30 00:35 UTC)
 
-**What.** A decision or an ambiguity that a well-defined question can clear up is sent to the outside researchers as an open-problem note, built by `research-asks.md` A1–A9 with `procedure/ask.py`. It is not put to the project lead, and it is not settled by improvisation or by a familiar convention. Claude's part is to orchestrate: decompose the question into the decisions it rests on, settle the inputs that are measurements, derive what can be derived (A4), send the rest as asks, apply each answer by its outcome table, and send follow-up questions until the decision is taken. A question that spans many decisions is run as a program with an index note, as [note 92](theory/92-coordination-research-program.md) does for how content work is coordinated. CLAUDE.md rule 2 and "How to settle an open question" carry this rule.
+**What.** A decision or an ambiguity that a well-defined question can clear up is sent to the outside researchers as a self-contained open-problem note (CLAUDE.md rule 11). It is not put to the project lead, and it is not settled by improvisation or by a familiar convention. Claude's part is to orchestrate: decompose the question into the decisions it rests on, settle the inputs that are measurements, derive what can be derived (A4), send the rest as asks, apply each answer by its outcome table, and send follow-up questions until the decision is taken. A question that spans many decisions is run as a program with an index note, as [note 92](theory/92-coordination-research-program.md) does for how content work is coordinated. CLAUDE.md rule 2 and "How to settle an open question" carry this rule.
 
 **Why.** The project lead, 2026-11-30 00:35 UTC: "You are the orchestrator; orchestrate the research. Just know that if a decision or ambiguity can be cleared up by a well-defined question, it can be sent to external researchers for clarification and possibly full resolution. You need to take note of how this is supposed to work." ([his words](vision/project-lead-in-own-words.md#how-the-work-is-coordinated)). Project memory is off, so the rule lives in the repository's standing guidance, where every coordinator and thread reads it.
 
@@ -2057,11 +2031,11 @@ This covers any check whose verdict is "these bytes equal those bytes", directly
 - a rebuild compared byte for byte with what is stored (`verify.py --full`, `pipeline.py` reproduce);
 - tests that assert two files or records are byte-identical.
 
-Whether something is stale, and whether a stored result may be reused, is decided by what affects results, not by byte identity. What replaces each check is worked out per check (note 115), and each check is removed or replaced by the workflow-correction procedure. Until a check is replaced, it stays only as far as removing it would leave a stage with no rule at all. No new byte-for-byte check is added from today.
+Whether something is stale, and whether a stored result may be reused, is decided by what affects results, not by byte identity. No byte-for-byte check is added.
 
 A digest used as a key for data (for example `certify.py`'s instance digest, which deduplicates instances) is not a check and is not covered.
 
-**Why.** A byte-identity check answers the wrong question. What a check here has to decide is whether something that affects a result changed since the result was made, and byte identity stands in for that badly: it reports a change for a comment, a reformatted JSON file, a fresh clone or a reinstalled library that affects nothing, so it forces recomputation and re-review for nothing (the five-hour recheck of grade 4 rested on it, and note 114 hashed about 107 files for every unit at every check); and where the question is instead "is what is stored exactly what the tool would write", it guards against hand edits that the edit guard and rule 13 already refuse where they are made, so it buys no protection that matters. The information it reaches for is already kept, for free: git records which tracked files changed since any commit, and survives a clone. So staleness and reuse are decided by git's record of what changed and by the form that affects results (a syntax tree, a parsed value), and nothing is hashed to be compared later (note 115 §2). The same standard holds beyond this case: a check whose cost is real and whose verdict decides nothing that matters is waste, and finding and removing such waste is part of the work, without waiting for anyone to point it out.
+**Why.** A byte-identity check answers the wrong question. What a check here has to decide is whether something that affects a result changed since the result was made, and byte identity stands in for that badly: it reports a change for a comment, a reformatted JSON file, a fresh clone or a reinstalled library that affects nothing, so it forces recomputation and re-review for nothing (the five-hour recheck of grade 4 rested on it, and note 114 hashed about 107 files for every unit at every check); and where the question is instead "is what is stored exactly what the tool would write", it guards against hand edits that rule 13 already forbids where they are made, so it buys no protection that matters. The information it reaches for is already kept, for free: git records which tracked files changed since any commit, and survives a clone. So staleness and reuse are decided by git's record of what changed and by the form that affects results (a syntax tree, a parsed value), and nothing is hashed to be compared later (note 115 §2). The same standard holds beyond this case: a check whose cost is real and whose verdict decides nothing that matters is waste, and finding and removing such waste is part of the work, without waiting for anyone to point it out.
 
 **Governs:** every check in the repository: procedure/, interfaces/, game/, tests
 
@@ -2092,10 +2066,10 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
   moved; of the last 50 commits on main, 8 touched content, game or interface source, and most of those
   were answers to reviews or licensing. The project lead: before, "the quality of the output was bad, but there
   was still output being made. Now, I'm waiting days on end for nothing to happen, which is worse than
-  poor quality outputs." UNDERSTANDING.md §6 already said to make the right thing easy and cut checks
+  poor quality outputs." The project lead had already said (11-30 00:25) to make the right thing easy and cut checks
   that only make the wrong thing hard.
 - **Removed:** the commit, merge and push gates (`procedure/githooks`, `procedure/hooks/git_gate.py`)
-  and `procedure/push.py`; the edit guard (`protect.py` is a no-op left for old settings); the kernel
+  and `procedure/push.py`; the edit guard (`procedure/hooks/protect.py`); the kernel
   list and licensing (`procedure/kernel.json`, Licenses lines, `Licensed-by:`); the verifier
   (`procedure/verify.py`); ledgers, staleness and unit reuse (`ledger.json`, `procedure/resume.py`,
   notes 93, 114, 115); tool ownership and tool reviews (`procedure/owners.json`,

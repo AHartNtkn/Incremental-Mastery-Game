@@ -485,8 +485,8 @@ it prevents. Anything not listed here has no standing; remove it if found.
 - With the project lead: explain before acting, and when something he
   said is unclear, ask rather than reply "understood". Treat advice,
   his included, as advice: think it through before acting on it.
-- `procedure/env-setup.sh` sets `pull.rebase`, removes the withdrawn hooks
-  from older clones, and installs the game's and the interfaces' npm
+- `procedure/env-setup.sh` sets `pull.rebase`, points git at
+  `procedure/githooks`, and installs the game's and the interfaces' npm
   packages; `node_modules/` is never tracked.
 - There is no CI and no push gate. Run the tests for what you changed,
   then `git pull --rebase && git push`.
