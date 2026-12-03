@@ -1,16 +1,16 @@
-"""P step 4, Translate: each Book I family's stored pool (P §7.3 step 1; §7.18 rule 12; decision
-2026-12-03 "No stored problem is made by a program").
+"""P step 4, Translate: each Book I family's stored pool (P §7.3 step 1; §7.18 rule 12; CLAUDE.md
+ruling 3).
 
-A family's pool is the problems the game poses for it: the problems written for it by hand, one at a
-time, in written/<family>.json (`[{"params": {...}, "why": "..."}]`:
-the figure the writer chose, in the family's parameters, and why the problem is in the set; see
-written/README.md). Its sampled problems (the bank) are examined only to find skills and are never posed
-(P §7.18 rule 12); a written problem the same as a sampled one is refused. No program makes or picks a pool problem: this tool only writes each written
+A family's pool is the finite, complete set of problems the game poses for it, each one looked at by us:
+the problems in written/<family>.json (`[{"params": {...}, "why": "..."}]`: the figure, in the family's
+parameters, and why the problem is in the set; see written/README.md). How a problem gets there is up to
+us; any tool may help. Its sampled problems (the bank) are examined only to find skills and are never
+posed (P §7.18 rule 12); a written problem the same as a sampled one is refused. This tool writes each
 problem's worked solutions with the family's solver and checks them as the bank's are (tools/sweep.py
 `findings`: the replay of every step, the figure findings, the family's checker; the menus at inference
 sites, tools/menus.py; every step type one the sampled problems' stored worked solutions show). A
-written problem that fails is refused loudly with its reason, and the writer rewrites it. A pool holding
-fewer than POOL_PROBLEMS problems is reported short and is written for, never filled by a program.
+problem that fails is refused loudly with its reason. A pool holding fewer than POOL_PROBLEMS problems
+is reported short.
 
 Each pool problem is stored with its parameters (after the family's snap), its givens and its worked
 solutions in the bank's format; tools/instances.py reads them.

@@ -175,16 +175,14 @@ Not built yet.
 
 ## 4. The stored pool (rule 12)
 
-A family's pool is its sampled problem and the problems written for it by
-hand, one at a time, in `procedure/written/<family>.json` (the figure in
-the family's parameters and why it is in the set; `procedure/tools/pool.py`,
-the pool stage; P §7.3 step 1; decision 2026-12-03 "No stored problem is
-made by a program"). A written problem is kept only when its worked
-solutions pass the bank's checks (replay, figure findings, checker, menus)
-and use only step types the bank shows; otherwise it is reported for
-rewriting. A pool short of 30 is reported short. The sweep stage
-(`sweep.json`) only shows a writer what the family's box holds; nothing it
-draws is stored.
+A family's pool is the finite set of problems the game poses for its skill,
+each looked at before release: `procedure/written/<family>.json` (the figure
+in the family's parameters and why it is in the set; `procedure/tools/pool.py`,
+the pool stage; P §7.3 step 1, §7.18 rule 12; CLAUDE.md ruling 3). Any tool
+may help make it. Its sampled problem is never posed. A problem is kept only
+when its worked solutions pass the bank's checks (replay, figure findings,
+checker, menus) and use only step types the bank shows; otherwise it is
+reported and replaced. A pool short of 30 is reported short.
 
 **The centre's reading (note 83's question left to this stage).** A reading
 of two points, one constructed as the midpoint of two others, is that
