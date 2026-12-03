@@ -13,7 +13,7 @@
 //   method needs that no standing step or right act shows. A standing right act observes its unit's success.
 //   A wrong act that was undone, or that the answer was not made from, observes nothing. When the end state
 //   names nothing, the node's own unit fails.
-// An item without `judge` (a placeholder or the stub) falls back to its standing commits: a standing wrong
+// An item without `judge` (the stub's) falls back to its standing commits: a standing wrong
 // commit fails its unit. An entry the session marks `unscored` observes nothing.
 
 import type { LogEntry, UnitId } from "../../../interfaces/src/engine/types";

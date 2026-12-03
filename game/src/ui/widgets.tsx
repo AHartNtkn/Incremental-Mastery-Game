@@ -4,7 +4,7 @@
 // rendering plus the engine's offered moves as buttons.
 
 import { DraggableRenderer, inOrder, param, translate, type Draggable } from "dragology";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import type { Move } from "../../../interfaces/src/engine/types";
 import type { Session } from "../../../interfaces/src/engine/session";
 import { ItemView, type Instrument } from "../../../interfaces/src/render/ItemView";
@@ -17,33 +17,6 @@ export type WidgetProps = {
   /** The move the guide is directing, if its direction is showing. */
   directed?: Move;
 };
-
-function NumberWidget({ session, commit, disabled }: WidgetProps) {
-  const s = session.state as { widget: string; q: string; value: number | string | null };
-  const free = s.widget === "text";
-  const [text, setText] = useState("");
-  const kind = session.catalog.visible(session.item.palette)[0]?.kind;
-  const go = () => {
-    if ((!free && !/^-?\d+$/.test(text.trim())) || !text.trim() || !kind) return;
-    commit({ kind, args: [free ? text.trim() : Number(text.trim())] });
-    setText("");
-  };
-  return (
-    <div className="numw">
-      {free ? (
-        <p className="numa">Your answer: <span className={s.value === null ? "blank" : "val"}>{s.value ?? "none yet"}</span></p>
-      ) : (
-        <div className="numq">
-          {s.q} = <span className={s.value === null ? "blank" : "val"}>{s.value ?? "?"}</span>
-        </div>
-      )}
-      <div className="row">
-        <input aria-label="Answer" inputMode={free ? "text" : "numeric"} className={free ? "wide" : ""} value={text} disabled={disabled} autoFocus onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && go()} />
-        <button disabled={disabled || !text.trim()} onClick={go}>Enter</button>
-      </div>
-    </div>
-  );
-}
 
 type RectView = { w: number; h: number; max: number };
 const U = 26, OX = 16, OY = 16;
@@ -118,12 +91,12 @@ function GenericWidget({ session, commit, disabled, show, directed }: WidgetProp
 }
 
 
-const WIDGETS: Record<string, (p: WidgetProps) => React.JSX.Element> = { number: NumberWidget, text: NumberWidget, rect: RectWidget };
+const WIDGETS: Record<string, (p: WidgetProps) => React.JSX.Element> = { rect: RectWidget };
 
 export function Widget(p: WidgetProps & { widget?: string; instrument?: Instrument }) {
   // a compiled item draws with the interfaces' own renderer (drag and drop on its layout)
   if (p.instrument) return <ItemView session={p.session} instrument={p.instrument} commit={p.commit} disabled={p.disabled} />;
-  // The state's own widget tag wins (a placeholder item declares "text" whatever the DAG's format).
+  // The state's own widget tag wins over the DAG's.
   const st = p.session.state as { widget?: string; g?: unknown; v?: unknown };
   const W = WIDGETS[st?.widget ?? ""] || (p.widget && WIDGETS[p.widget]) || GenericWidget;
   return <W {...p} />;

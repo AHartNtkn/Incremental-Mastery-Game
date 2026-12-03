@@ -20,7 +20,7 @@
 // scale (note 25 C7a takes log time as the response), and the next band has the same width: up to r^2 times
 // par is Good (medium), and past that is Hard.
 // A failed item has no pace (par prices a correct run), so its right commits are Good; so is a unit with
-// no commit, and every unit of an item with no par (a placeholder or the stub).
+// no commit, and every unit of an item with no par (the stub's).
 
 import type { LogEntry } from "../../../interfaces/src/engine/types";
 import type { Grade } from "./memory";

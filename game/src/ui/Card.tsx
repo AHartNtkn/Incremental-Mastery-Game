@@ -136,7 +136,7 @@ export function Card(props: {
   const stages: Stage[] = kind === "build" ? ["walk", "try", "count"] : ["count"];
   const dot: Stage = stage === "fix" ? "try" : stage;
   const widget = (id: string) => pkg.dag.items?.[id]?.widget ?? pkg.dag.items?.[id]?.format;
-  // a compiled item is drawn by the interfaces' renderer; a placeholder keeps the generic view. Compiled
+  // a compiled item is drawn by the interfaces' renderer; anything else keeps its own view. Compiled
   // items are told by their display, not their id: a grouped item's id is its members' ids (compile.ts together)
   const instrument = (it: { display?: unknown }) => (it.display ? pkg.instrument : undefined);
   const show = (id: string) => (s: any) => pkg.show?.(id, s) ?? (resolveItem(pkg, id)?.item as { show?: (s: any) => string })?.show?.(s) ?? "";

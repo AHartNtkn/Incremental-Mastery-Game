@@ -5,8 +5,8 @@ candidate templates with their evidence e = 1 − s − g at every required comm
 (rules 7–9), under the default laws: the able responder always gives a legal correct response
 (s = 0); the blind responder is uniform on the distinct semantic responses the template can
 produce, one physical target per response (g = a/m). The selection itself (rule 11) is made by
-`procedure/check.py`'s joint rule on the recorded candidates; this file never declares which types
-are typed. See content/grade4/TRANSLATE.md for the conventions' sources and each template's law.
+`procedure/check.py`'s joint rule on the recorded candidates; every candidate is a drag (§7.18
+rule 8). See content/grade4/TRANSLATE.md for the conventions' sources and each template's law.
 
 Run from content/grade4/procedure: python3 tools/translate.py  (writes translation_types.json)
 """
@@ -56,19 +56,19 @@ CONVENTIONS = {
                       "effects": "the value sits in the slot"},
     },
     "field_templates": {
-        "number-field": {"language": f"whole numbers written with at most {DIGITS} digits", "editor": "keypad 0-9, backspace, enter", "parse": "integer"},
+        "number-field": {"language": f"whole numbers written with at most {DIGITS} digits", "editor": "digit tiles placed in the box, the last one taken back, enter", "parse": "integer"},
         # the place labels are part of the declared chart (note 79 §3), lowest place first, in the words the
         # stored reasons use (tools/teacher.py PLACE)
-        "chart-field": {"language": "one digit 0-9 in each place of the chart", "editor": "keypad per cell, enter", "parse": "digits, lowest place first",
+        "chart-field": {"language": "one digit 0-9 in each place of the chart", "editor": "digit tiles placed in each cell, enter", "parse": "digits, lowest place first",
                         "places": list(_PLACE)},
-        "fraction-field": {"language": f"numerator over denominator, each at most {DIGITS} digits", "editor": "keypad per box, enter", "parse": "[n, d]"},
-        "decimal-field": {"language": "0 or more digits, a point, one or two digits", "editor": "keypad with point, enter", "parse": "decimal string"},
-        "count-unit-field": {"language": f"a count of at most {DIGITS} digits and the unit word tenths or hundredths", "editor": "keypad and two unit keys", "parse": "[n, unit]"},
-        "pair-field": {"language": f"two whole numbers of at most {DIGITS} digits", "editor": "keypad per box, enter", "parse": "[a, b]"},
-        "equation-field": {"language": "numbers, one letter and the signs + − × ÷ =", "editor": "keypad with signs and letters, enter", "parse": "equation string"},
-        "relation-field": {"language": "one relation word of the relation vocabulary and its quantities in role boxes", "editor": "relation keys and keypad", "parse": "the role list"},
-        "answer-field": {"language": f"one box per part of the answer, each holding a number of at most {DIGITS} digits, a fraction, a decimal, a word of the item's vocabulary or an equation", "editor": "the editors of those fields, one per box, enter", "parse": "the list of parts"},
-        "word-field": {"language": "one word or phrase of the type's vocabulary", "editor": "keys for the vocabulary's words", "parse": "string"},
+        "fraction-field": {"language": f"numerator over denominator, each at most {DIGITS} digits", "editor": "digit tiles placed in each box, enter", "parse": "[n, d]"},
+        "decimal-field": {"language": "0 or more digits, a point, one or two digits", "editor": "digit tiles and a point tile placed in the box, enter", "parse": "decimal string"},
+        "count-unit-field": {"language": f"a count of at most {DIGITS} digits and the unit word tenths or hundredths", "editor": "digit tiles in the count box and one of two unit tiles, enter", "parse": "[n, unit]"},
+        "pair-field": {"language": f"two whole numbers of at most {DIGITS} digits", "editor": "digit tiles placed in each box, enter", "parse": "[a, b]"},
+        "equation-field": {"language": "numbers, one letter and the signs + − × ÷ =", "editor": "number, sign and letter tiles placed in the box, enter", "parse": "equation string"},
+        "relation-field": {"language": "one relation word of the relation vocabulary and its quantities in role boxes", "editor": "one relation-word tile and digit tiles in the role boxes, enter", "parse": "the role list"},
+        "answer-field": {"language": f"one box per part of the answer, each holding a number of at most {DIGITS} digits, a fraction, a decimal, a word of the item's vocabulary or an equation", "editor": "the tiles of those fields, one box per part, enter", "parse": "the list of parts"},
+        "word-field": {"language": "one word or phrase of the type's vocabulary", "editor": "one tile per word of the vocabulary, placed in the box, enter", "parse": "string"},
     },
     # The pick and drop law of each template as data (note 69 §4 rule 1, §5): a binding (the carriers a
     # commit picks, and where it drops) is legal exactly when it satisfies the template's law.
@@ -94,7 +94,7 @@ CONVENTIONS = {
                        "empty-product": "an empty product place of the item",
                        "gaps-of-row": "the row-gaps of the row the step's other ports are bound to",
                        "places-of-chart": "the place labels of the chart holding the picked digit's number"},
-        "field": "a field template has no drop: its pick binds the step type's ports; the response is typed",
+        "field": "a field template has no drop: its pick binds the step type's ports; the response is built from tiles placed in its boxes",
     },
     "laws": {
         "option-drop": {"pick": {"binds": "ports", "order": "ordered", "state": "any"}, "drop": {"on": "option-chip", "among": "vocabulary"}},
@@ -300,7 +300,7 @@ def _candidates(rule, occ):
 
     # A field (number-field, word-field, relation-field, ...) is built from tiles the player drags into its
     # box: digits, and the signs and words the subject's results for that template use (no text input,
-    # The project lead 2026-12-01; interfaces ItemView). Its count is its language, as when it was typed.
+    # The project lead 2026-12-01; interfaces ItemView). Its count is its language.
     # decisions: the trace's options, picked by dropping the operands on the option's chip
     if pr.get("role") == "choose":
         m = len(occ[0][0].get("options") or [])

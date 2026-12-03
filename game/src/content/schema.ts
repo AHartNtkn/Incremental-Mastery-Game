@@ -105,17 +105,13 @@ export type ContentPackage = {
   show?: (itemId: string, s: any) => string;
   /** The subject's puzzles by id (interfaces/src/<subject>/puzzles.ts, PUZZLES), each held by one monument. */
   puzzles?: Record<string, Puzzle<any>>;
-  /** Placeholder items for DAG items whose module hasn't landed (content/fallback.ts). */
-  fallback?: { catalog: Catalog<any>; items: Record<string, Item<any>> };
   label: string;
 };
 
-/** The item and the catalog it runs on, real module first, then placeholder. */
-export function resolveItem(pkg: ContentPackage, id: string | undefined): { item: Item<any>; catalog: Catalog<any>; placeholder: boolean } | undefined {
-  if (!id) return undefined;
-  if (pkg.items[id]) return { item: pkg.items[id], catalog: pkg.catalog, placeholder: false };
-  if (pkg.fallback?.items[id]) return { item: pkg.fallback.items[id], catalog: pkg.fallback.catalog, placeholder: true };
-  return undefined;
+/** The item and the catalog it runs on. */
+export function resolveItem(pkg: ContentPackage, id: string | undefined): { item: Item<any>; catalog: Catalog<any> } | undefined {
+  if (!id || !pkg.items[id]) return undefined;
+  return { item: pkg.items[id], catalog: pkg.catalog };
 }
 
 /** The normalized node the game uses. */

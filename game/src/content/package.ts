@@ -6,7 +6,7 @@
 
 import type { CoinSchedule } from "../core/coin-schedule";
 import type { ContentPackage, DagFile, TownFiles } from "./schema";
-import { fallbackItems } from "./fallback";
+import { Catalog } from "../../../interfaces/src/engine/session";
 import { townOf } from "./town";
 import { monumentNeeds } from "./monuments";
 import { normalize } from "./schema";
@@ -16,17 +16,14 @@ export type ItemModule = { CATALOG?: ContentPackage["catalog"]; ITEMS?: ContentP
 
 export function assemble(subject: string, dag: DagFile, mod: ItemModule, town?: TownFiles, schedule?: CoinSchedule & { subject?: string }, label?: string): { pkg: ContentPackage; notes: string[] } {
   const items = mod.ITEMS ?? {};
-  const fallback = fallbackItems(dag, (id) => !!items[id]);
   const pkg: ContentPackage = {
-    dag, catalog: mod.CATALOG ?? fallback.catalog, items, show: mod.show, instrument: mod.INSTRUMENT, fallback, puzzles: mod.PUZZLES ?? {},
+    dag, catalog: mod.CATALOG ?? new Catalog([], []), items, show: mod.show, instrument: mod.INSTRUMENT, puzzles: mod.PUZZLES ?? {},
     // A schedule built for another DAG's subject is not this one's (game review 19 F2: never computed at load).
     schedule: schedule && schedule.subject === dag.subject ? schedule : undefined,
     town,
     label: label ?? `${dag.subject ?? subject}, build ${String(dag.built ?? dag.build ?? "?").slice(0, 10)}`,
   };
   const notes: string[] = [];
-  const total = Object.keys(dag.items ?? {}).length, placeholders = Object.keys(fallback.items).length;
-  if (placeholders) notes.push(`${placeholders} of ${total} problem types are placeholders (a fixed typed example) until their interfaces land.`);
   if (!pkg.town) notes.push(`No town is authored for ${subject} (game/content/${subject}/town/): every building is on the stopgap spiral.`);
   else {
     const nodes = normalize(pkg), t = townOf(nodes, pkg.town), off = t.unplaced.length;

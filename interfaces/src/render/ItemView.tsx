@@ -9,7 +9,7 @@
 // A drag picks carriers (a selected group, for a law that binds ports; one card for a law that binds
 // one) and drops them on a target the law names: an option chip, a detent of the number board, an
 // empty product place. A field template has no drop: the pick binds its ports, and the response is
-// typed. For a law that binds ports, the commit is the act of the target's step type on the picked
+// built from tiles. For a law that binds ports, the commit is the act of the target's step type on the picked
 // group with the target's response, whatever the group (theory/69 §4 rule 1): the item takes every
 // legal group, right or wrong, and the verdict is its own. Each such target names one step type: a
 // type's own row of chips, its own board, and its own field where two or more step types of the item
@@ -131,9 +131,9 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
   const face = (template: string, v: unknown) => session.item.face?.(template, parsed(v)) ?? label(v);
   const [note, setNote] = useState<string>();
   const [drag, setDrag] = useState<{ x: number; y: number; ids: string[] }>();
-  const [typed, setTyped] = useState<Record<string, string>>({});
+  const [boxText, setBoxes] = useState<Record<string, string>>({});
   const press = useRef<{ x: number; y: number; id: string; moved: boolean } | undefined>(undefined);
-  useEffect(() => { setPicked([]); setNote(undefined); setTyped({}); }, [s]);
+  useEffect(() => { setPicked([]); setNote(undefined); setBoxes({}); }, [s]);
 
   // what the offers need drawn: per template, its law and the offers made with it
   const byTemplate = useMemo(() => {
@@ -189,7 +189,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     const same = (byTemplate.get(template) ?? []).filter((o) => (kind === undefined || o.kind === kind) && (place !== undefined ? String(o.args[0]) === place : law?.pick.binds === "one" && law.drop?.among !== "operands" ? true : (ordered ? sameSeq : sameSet)(operands(o), pick)));
     const exact = same.find((o) => o.args[1] === response);
     if (exact) return exact;
-    // a response of the template's language the offers do not list (a detent, a typed value)
+    // a response of the template's language the offers do not list (a detent, a value built from tiles)
     const any = same[0];
     if (any && cat.spec(any.kind).accepts(s, { kind: any.kind, args: [any.args[0], response] })) return { kind: any.kind, args: [any.args[0], response] };
     return undefined;
@@ -341,14 +341,14 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     return { h: FRAME, at: (p: Xy): Xy => [FRAME / 2 + (p[0] - cx) * k, FRAME / 2 - (p[1] - cy) * k] };
   }, [figure.map((c) => c.id).join("\n")]); // eslint-disable-line react-hooks/exhaustive-deps -- the visible points
   const chart = item.layout?.chart;
-  // a field that writes a number into the chart, digit by place, is typed into the chart's next free row
+  // a field that writes a number into the chart, digit by place, is built from tiles in the chart's next free row
   const rowField = chart ? templates.find((t) => !lawOf(t)?.drop && instrument.fields?.[t]?.parse === CHART_PARSE) : undefined;
 
   const targets = templates.map((t): [string, ReactElement | ReactElement[] | null] => [t, target(t)]);
   function target(t: string): ReactElement | ReactElement[] | null {
     const law = lawOf(t);
     if (!law) return <p key={t} className="msg bad">No pick and drop law for template {t} in the record.</p>;
-    if (!law.drop && chart && instrument.fields?.[t]?.parse === CHART_PARSE) return null; // typed into the chart's own row
+    if (!law.drop && chart && instrument.fields?.[t]?.parse === CHART_PARSE) return null; // built in the chart's own row
     if (!law.drop) {
       const parse = instrument.fields?.[t]?.parse ?? "string";
       const boxes = boxesOf(parse);
@@ -358,16 +358,16 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       const per = law.pick.binds === "ports" && kinds.length > 1 ? kinds : [undefined];
       return per.map((k) => {
         const at = k === undefined ? t : `${t}:${k}`;
-        const val = (i: number) => typed[`${at}#${i}`] ?? "";
+        const val = (i: number) => boxText[`${at}#${i}`] ?? "";
         const go = () => tryCommit(act(t, picked, fieldResponse(parse, boxes.map((_, i) => val(i))), undefined, k), picked.length ? "Nothing happened: no step takes those cards with that." : "Pick the cards first.");
         const name = k === undefined ? undefined : instrument.names?.[k];
         return (
           <div key={at} className={`field f-${t}`} data-template={t} data-kind={k} role="group" aria-label={name}>
             {name && <div className="caption">{name}</div>}
             {boxes.map((b, i) => b.keys
-              ? <span key={i} className="seg">{b.keys.map((w) => <button key={w} type="button" className={val(i) === w ? "on" : ""} onClick={() => setTyped({ ...typed, [`${at}#${i}`]: w })} disabled={disabled}>{w}</button>)}</span>
+              ? <span key={i} className="seg">{b.keys.map((w) => <button key={w} type="button" className={val(i) === w ? "on" : ""} onClick={() => setBoxes({ ...boxText, [`${at}#${i}`]: w })} disabled={disabled}>{w}</button>)}</span>
               : <TileBox key={i} label={`${name ?? t} ${b.label}`} tiles={tilesOf(parse, b, instrument.fields?.[t]?.tiles)} value={val(i)}
-                  onChange={(v) => setTyped({ ...typed, [`${at}#${i}`]: v })} disabled={disabled} />)}
+                  onChange={(v) => setBoxes({ ...boxText, [`${at}#${i}`]: v })} disabled={disabled} />)}
             <button type="button" onClick={go} disabled={disabled}>Enter</button>
           </div>
         );
@@ -466,9 +466,9 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
   // the digits a chart's number row is built from, kept under `key` (one row writer per chart), and the act
   // its Enter commits: the picked number with those digits
   const rowWriter = (key: string): RowWriter => ({
-    value: (col) => typed[`${key}#${col}`] ?? "",
-    set: (col, v) => setTyped((cur) => ({ ...cur, [`${key}#${col}`]: v })),
-    enter: () => tryCommit(act(rowField!, picked, fieldResponse(CHART_PARSE, Array.from({ length: PLACES }, (_, k) => typed[`${key}#${PLACES - 1 - k}`] ?? ""))),
+    value: (col) => boxText[`${key}#${col}`] ?? "",
+    set: (col, v) => setBoxes((cur) => ({ ...cur, [`${key}#${col}`]: v })),
+    enter: () => tryCommit(act(rowField!, picked, fieldResponse(CHART_PARSE, Array.from({ length: PLACES }, (_, k) => boxText[`${key}#${PLACES - 1 - k}`] ?? ""))),
       picked.length ? "Nothing happened: no step writes those cards with that." : "Pick the number first."),
   });
   // problems posed together (compile.ts together): each member's givens, chart and products in a panel
@@ -736,11 +736,11 @@ export function fieldResponse(parse: string, v: string[]): string {
     }
     case "[n, d]": case "[a, b]": case "[n, unit]": return canon(v.map(int));
     case "decimal string": case "equation string": case "string": return canon(v[0].trim());
-    default: return fieldValue(v[0]); // the role list, the list of parts: typed as JSON
+    default: return fieldValue(v[0]); // the role list, the list of parts: written as JSON
   }
 }
 
-/** A typed string as the move language writes it: a number as a number, anything else as JSON text. */
+/** A field's string as the move language writes it: a number as a number, anything else as JSON text. */
 export function fieldValue(text: string): string {
   const t = text.trim();
   if (/^-?\d+$/.test(t)) return canon(Number(t));

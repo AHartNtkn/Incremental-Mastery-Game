@@ -17,8 +17,7 @@ conforms to its worked solution (resolution §1, fixed-bank theorem). Rule
 
 ## 1. The instrument (rule 6), published before the candidates
 
-The instrument is fixed before any step type is assigned. It contains no
-list of the types to be typed.
+The instrument is fixed before any step type is assigned.
 
 | Convention | Value | Source |
 |---|---|---|
@@ -65,7 +64,8 @@ can be used again. A tile released anywhere other than an empty chart cell
 goes back to the tray and commits nothing. A filled cell is not refilled,
 because the commit is final.
 
-**Field templates** (typed, committed with enter): number-field,
+**Field templates** (built from tiles placed in the field's boxes, never
+typed, then committed with enter; P §7.18 rule 8): number-field,
 chart-field (one digit per place, its places labelled ones, tens, hundreds,
 thousands, ten-thousands, hundred-thousands, millions, lowest first: the words
 the stored reasons use, `tools/teacher.py` `PLACE`; the chart layout draws the
@@ -106,8 +106,8 @@ commit of every instance of every family (§4).
   tuple would do the step's work (resolution §3, "Objects").
 
 The selection is `procedure/check.py`'s joint rule (rule 11) on these
-candidates. Every type with a drag of positive evidence at every commit
-takes a drag; the entry set 𝒯 is what is left, and it is an output.
+candidates. Every candidate is a drag (P §7.18 rule 8), so the entry set 𝒯
+is empty.
 
 ## 3. What the translation changed in the traces
 
