@@ -8,6 +8,14 @@
 
 - *Problems are hands-on tasks, not answers.* There's no text box. A problem is a small playground: any valid route counts, a wrong move costs only time, undo is free, and the stored solution is a guide, never the only accepted route.
 
+**No textbook questions.** We don't make textbook-style questions at all: no prompt with a blank to fill, no answer to type or pick from a list. Every problem is something the player builds or carries out with the pieces on the screen, and the end state they reach is their answer. Multiple choice is one thing this rules out, not the only one. A problem may offer pieces it doesn't need, as long as the set stays reasonable.
+
+**One kit for everything.** Every skill and every puzzle is built from the same library of drag components. A component looks and behaves the same everywhere it appears, so what a player learns about it in one skill carries over to every other.
+
+**Hands, not reading.** Every step is a move on the screen, and the state of the pieces shows what happened. Text explains only what the pieces can't.
+
+**The example uses the same tools.** The worked example is shown in the same interface as the problems: the player walks the solution with their own hands instead of watching it. During practice, a button reopens the worked example. During scored problems, there is no such button.
+
 The engine, subject kits and skill modules described in
 [`docs/brainstorm/08-building-teaching-interfaces.md`](../docs/brainstorm/08-building-teaching-interfaces.md).
 
