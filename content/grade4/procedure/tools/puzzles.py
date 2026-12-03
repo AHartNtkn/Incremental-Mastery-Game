@@ -47,6 +47,8 @@ import record as RC
 import chart as CH
 import productions as P
 import construct as C
+
+MAX_GUESS = C.guess_bound()   # M3 (note 116 §4): the bound on a skill-free pass, G14's for items
 import catalog
 
 # The draws are seeded so the stage reproduces its output.
@@ -338,6 +340,9 @@ class FamDesign:
     def prompt(self, g):
         keep = {"cards": "as few cards", "largest": "numbers as small"}
         t = g["target"]
+        d = self.fixed.get("d")
+        if not isinstance(t, int) and t[1] and isinstance(d, int) and d % t[2] == 0:
+            t = [t[0], t[1] * (d // t[2]), d]           # the target in the design's own parts, as the cards make them
         say = f"{t:,}" if isinstance(t, int) else (f"{t[1]}/{t[2]}" if not t[0] else f"{t[0]}" if not t[1] else f"{t[0]} {t[1]}/{t[2]}")
         return f"{self.K['say'](self.fixed)}. Get the answer as close to {say} as you can, with {' and '.join(keep[m] for m in self.metrics)} as you can, using each card once."
 
@@ -529,7 +534,7 @@ def measure(D, g, dag, items, base, tally):
         return None
     tally["M2"] += 1
     share = sum(len(pts[p]) for p in nd) / len(sols)
-    if share >= 0.02:                                   # M3, the best is rare (G14's precedent; its 2% is open)
+    if share > MAX_GUESS:                               # M3: random play reaches the front at most as often as G14 allows
         return None
     tally["M3"] += 1
     traces = {}
@@ -601,10 +606,14 @@ def write(pick, n_admitted, dag, base, out_dir, routes, pid):
     ct = CH.Tally()
     ct.add(steps)
     d = ct.derive()
-    chart, rows = RC._chart_record(d)
-    layout = {"layout_id": "chart", "chart": chart, "rows": rows, "keys": d["keys"], "tray": RC.TRAY,
-              "places": [{k: list(v) for k, v in pl.items()} for pl in CH.place_of(steps, d["keys"])],
-              "written": [[st["id"] for st in ts if st["rule"] == CH.SPLIT] for ts in steps]}
+    if d is None:
+        # no stored solution writes a chart: the givens on a rack, as the lessons of chart-free families are laid out
+        layout = {"layout_id": "rack", "canvas": rec_t["families"].get(D.skills[0], {}).get("canvas")}
+    else:
+        chart, rows = RC._chart_record(d)
+        layout = {"layout_id": "chart", "chart": chart, "rows": rows, "keys": d["keys"], "tray": RC.TRAY,
+                  "places": [{k: list(v) for k, v in pl.items()} for pl in CH.place_of(steps, d["keys"])],
+                  "written": [[st["id"] for st in ts if st["rule"] == CH.SPLIT] for ts in steps]}
     try:
         commits = RC.commits(occ, types, R, {**rec_t["families"], prob["family"]: layout}).get(prob["id"], {})
     except SystemExit as e:

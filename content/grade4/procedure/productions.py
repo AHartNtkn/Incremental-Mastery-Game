@@ -622,7 +622,7 @@ PRODUCTIONS = {
     "cnt.items": dict(role="execute", arity=1, run=lambda v: len(v[0]), in_bounds=lambda v: isinstance(v[0], list) and 1 <= len(v[0]) <= 12),
     "cnt.true": dict(role="execute", arity=None, run=lambda v: sum(1 for x in v if x is True), in_bounds=lambda v: all(isinstance(x, bool) for x in v)),
     "cnt.intervals": dict(role="execute", arity=1, run=lambda v: v[0]["intervals"], in_bounds=lambda v: isinstance(v[0], dict) and 1 <= v[0].get("intervals", 0) <= 20),
-    "cnt.level": dict(role="execute", arity=1, run=lambda v: v[0]["level"], in_bounds=lambda v: isinstance(v[0], dict) and 0 <= v[0].get("level", -1) <= v[0].get("intervals", 0)),
+    "cnt.level": dict(role="execute", arity=1, run=lambda v: v[0]["level"], in_bounds=lambda v: isinstance(v[0], dict) and 1 <= v[0].get("intervals", 0) <= 20 and 0 <= v[0].get("level", -1) <= v[0]["intervals"]),
     # count ticks on (inputs: how many, and, where it is one unit, the tick's worth it rests on)
     "line.count_on": dict(role="execute", arity=None, run=lambda v: v[0], in_bounds=lambda v: 1 <= len(v) <= 2 and _int(v[0]) and 0 <= v[0] <= 40 and (len(v) == 1 or v[1] == 1)),
     "line.tick_unit": dict(role="execute", arity=3, run=lambda v: (100 // (_dec_h(v[1]) - _dec_h(v[0]))) * v[2] if _dec_h(v[1]) > _dec_h(v[0]) else None,
@@ -671,7 +671,11 @@ PRODUCTIONS = {
     # a square's side from its area, recalled (input: the area): the number that times itself makes it
     "mul.square_fact": dict(role="execute", arity=1, run=lambda v: _isqrt(v[0]),
                             in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100 and _isqrt(v[0]) ** 2 == v[0]),
+    # every pair its check accepts is right, and an item takes any of them (P §7.16 rule 13, decision 2026-12-01
+    # "Items are playgrounds"); a written worked solution recalls the pair with the least factor above 1, or 1
+    # and the number where it has no other (theory/128 §4)
     "fac.recall_pair": dict(role="recognize", arity=1, in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100,
+                            pick=lambda v: next(([a, v[0] // a] for a in [*range(2, 11), 1] if v[0] % a == 0 and a <= v[0] // a <= 10), None),
                             check=lambda v, r: isinstance(r, list) and len(r) == 2 and _int(*r) and 1 <= r[0] <= r[1] <= 10 and r[0] * r[1] == v[0]),
     # a side chosen to try (input: the area): any whole number from 2 to 9
     "fac.pick_side": dict(role="recognize", arity=1, in_bounds=lambda v: _int(*v),
