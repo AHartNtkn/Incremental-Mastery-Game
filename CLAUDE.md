@@ -66,7 +66,7 @@ Locked so far:
 - quality standards, how decisions are made and how the work is done: top of this file;
 - mastery learning, the game loop, the economy, puzzles and the player's screen: top of [`docs/design.md`](docs/design.md);
 - how skills are found and a skill's problems: top of [`procedure/P.md`](procedure/P.md) (they move with those procedures when that file is replaced);
-- interfaces: top of [`interfaces/README.md`](interfaces/README.md).
+- interfaces: top of [`interfaces/README.md`](interfaces/README.md);
 - what the project is: top of [`README.md`](README.md).
 
 ## The project lead's rulings (read first)
