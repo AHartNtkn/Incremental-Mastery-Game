@@ -81,7 +81,8 @@ keeps the history.
   fills through the sub-skill's own interface, opened in place. A problem's
   components are its call tree.
 - **Consequences (Claude):** lessons and tests offer the same moves and
-  compute the same things, differing only in feedback after a move; choices
+  compute the same things, and no mode refuses a move (decision 2026-12-01
+  "Items are playgrounds, not replays of one stored method"); choices
   include wrong options where recognising the right move is a skill; units
   are kept out of a problem only by choosing the problem, never by computing
   them. Open questions are in
@@ -746,16 +747,6 @@ a play tree of 435^k leaves; rule 11 asks for the count, not a cutoff.
 
 **Governs:** interfaces/src/engine/gates.ts
 
-## 2026-11-26. Compiled items take their offers from the display; until then the gate report says so
-
-**Who:** Claude (thread: Build the item compiler and gates stages), by theory/69 on tool review 1 F3
-
-**What.** Theory 69 §4 is the rule for compiled items. Offers come from the display: every legal binding of visible carriers to a step type's ports, each with every response of its template. The verdict alone uses the traces, and an untraced but production-correct act is refused there (§7.16 rule 11). A wrong act sets the product it expresses: kept in a test, shown then refused in a lesson. The counts and the route search cover that space. The compiler follows it once port sorts, a production evaluator and the templates' pick and drop laws exist as data (theory 69 §5). Until then the gates stage's report.md states that G10, G12 and G14 ran on the trace-restricted move space.
-
-**Why.** Review 1 F3: the compiled item bound each offer's operands to a trace step and set no product on a wrong act, against §7.18 rule 7(b) and (c). Theory 69 settles the apparent conflict with §7.16 rule 11 (refusal is a verdict, not a guard on the offer) and finds the inputs the construction needs. Reporting the residual where each gate reports is W9.
-
-**Governs:** interfaces/scripts/run_gates.ts
-
 ## 2026-11-26. Productions declare their port sorts as data (note 69 §5)
 
 **Who:** Claude, the builder of procedure-p ("Build tools that make right work easy"), at the coordinator's request, implementing note 69 §5
@@ -1140,7 +1131,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **Who:** Claude (item-compiler builder)
 
-**What.** TemplateKit gets an optional product(template, step, response, at). It returns the product, as canonical JSON, that a response sets at a step, or undefined when that cannot be computed yet. The compiler offers the kit's responses as before. A response is right exactly when its product is the step's result, and the compiler refuses a step where no listed response, or more than one, gives the result. A right commit sets the step's result. A wrong one kept in a test sets nothing, as now. G10 reads the product a move sets, not its response. Without product(), a response is its own product, so nothing changes for grade 4.
+**What.** TemplateKit gets an optional product(template, step, response, at). It returns the product, as canonical JSON, that a response sets at a step, or undefined when that cannot be computed yet. The compiler offers the kit's responses as before. A response is right exactly when its product is the step's result, and the compiler refuses a step where no listed response, or more than one, gives the result. A right commit sets the step's result. G10 reads the product a move sets, not its response. Without product(), a response is its own product, so nothing changes for grade 4.
 
 **Why.** Book I's cite template (content/euclid-book1/TRANSLATE.md §5, agreed with book1-translate): the player drops a proposition card, so the response is the card and the product is its result on the step's inputs. The trace stores the result, and §7.16 rule 4 makes the result the step's product. A wrong card's product waits on the production evaluator (theory 69 §5).
 

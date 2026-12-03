@@ -448,8 +448,8 @@ commits, and the choice does not arise. Below, "kept =
 budget" is read with that count.
 
 *The offer rule.* Theory 69 §4 is the rule for compiled items (decision
-2026-11-26 "Compiled items take their offers from the display; until
-then the gate report says so"), "in every session mode". Item 1:
+2026-12-01 "Compiled items take an act on every legal binding (note 69
+§4)"), "in every session mode". Item 1:
 "Offers are computed from the display. At each state, for each step type
 on the item's palette, the item offers every legal binding of visible
 carriers to the type's input ports. A binding is legal when the
