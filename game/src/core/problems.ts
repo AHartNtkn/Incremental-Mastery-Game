@@ -29,6 +29,12 @@ export function pickSeed(stored: number | undefined, met: Readonly<Record<number
  *  members are added until the product of r + (1 − r)·rate is at most `bound`. */
 export function scoredSeeds(draw: Draw, met: Readonly<Record<number, UnitMem>>, t: number, bound: number, random: () => number = Math.random): number[] {
   const out: number[] = [];
+  // a step with a declared finite domain is posed whole, in a random order (theory/137)
+  if (draw.whole) {
+    const all = draw.classes.map((_, s) => s);
+    while (all.length) out.push(all.splice(Math.floor(random() * all.length), 1)[0]);
+    return out;
+  }
   let product = 1;
   const r = (s: number) => (met[s] ? recall(met[s].s, Math.max(0, t - met[s].last)) : 0);
   while (product > bound) {
@@ -51,6 +57,7 @@ export function scoredSeeds(draw: Draw, met: Readonly<Record<number, UnitMem>>, 
  *  them when its classes fall on the least-recalled problems. */
 export function groupSize(draw: Draw | undefined, met: Readonly<Record<number, UnitMem>> | undefined, t: number): number {
   if (!draw) return 1;
+  if (draw.whole) return draw.classes.length;
   const r = (s: number) => (met?.[s] ? recall(met[s].s, Math.max(0, t - met[s].last)) : 0);
   const order = draw.classes.map((_, s) => s).sort((a, b) => r(a) - r(b) || a - b);
   let product = 1, n = 0;

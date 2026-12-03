@@ -77,7 +77,9 @@ the pool already holds all of it: a relation sign (`test.is_less`,
 (`ang.decide_inner`), a shape name (`geo.side_count`, `ang.full_turn`), a
 unit pair (`unit.factor`). No draw can add a problem there, and none is needed: the pool holds the
 step's whole domain, so a player who knows every problem in it holds the
-skill, and a right answer on a seen problem is evidence of it.
+skill, and a right answer on a seen problem is evidence of it. Such a
+step is posed as its whole domain, and where even that is guessed above
+the bound it is no unit ([note 137](137-finite-steps-are-not-units.md)).
 
 ## 4. Open: numeric steps whose sampled inputs are few
 

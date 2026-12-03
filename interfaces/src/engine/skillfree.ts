@@ -12,12 +12,27 @@
 // share), and the best mix passes a group with probability at most Π_i (r_i + (1 − r_i)·max(m_i, g1)), r_i the
 // member's recall and g1 one problem's random-play rate. A member whose problem is already in the group, or
 // that no class can supply, adds nothing (factor 1).
+//
+// A step with a declared finite domain is posed whole (theory/137): every stored problem, which is the whole
+// domain, together. Holding those answers is holding the step, so recall is not skill-free there; the best a
+// player without it does is to know how many problems have each answer and guess which: 1 over the number of
+// ways, |V|! / Π_c n_c!.
 
 /** The draw law of an item's stored problems: per seed its answer class (its first stored solution's
  *  results on steps that are not constant), per class the answers (any stored solution's) some problem of
  *  the class accepts, one problem's random-play rate, and whether an answer sheet is a skill-free strategy
  *  at all (not where every step is constant, theory/135, or a construction is copied, G4). */
-export type Draw = { classes: number[]; accepts: number[][]; g1: number; sheet: boolean };
+export type Draw = { classes: number[]; accepts: number[][]; g1: number; sheet: boolean; whole?: boolean };
+
+/** A whole posing's skill-free rate (theory/137): the most of 1 over the ways to give its classes their
+ *  counts, and random play on every member. */
+export function wholeRate(d: Draw): number {
+  const count = new Map<number, number>();
+  for (const c of d.classes) count.set(c, (count.get(c) ?? 0) + 1);
+  let ways = 1, k = 0;
+  for (const m of count.values()) for (let i = 1; i <= m; i++) { k++; ways = (ways * k) / i; }
+  return Math.min(1, Math.max(d.sheet ? 1 / ways : 0, d.g1 ** d.classes.length));
+}
 
 /** The most a skill-free answer on one member passes, the member's class drawn uniformly from `avail`. */
 export function memberRate(d: Draw, avail: readonly number[]): number {
@@ -33,6 +48,7 @@ export function memberRate(d: Draw, avail: readonly number[]): number {
  *  drawn from fewer. Exact (the worst sequence of classes) where the sequences are few; otherwise the
  *  product over members j of the worst rate after any j problems are used, which is never below it. */
 export function freshWorst(d: Draw, n: number): number {
+  if (d.whole) return n >= d.classes.length ? wholeRate(d) : 1;
   const count = new Map<number, number>();
   for (const c of d.classes) count.set(c, (count.get(c) ?? 0) + 1);
   const ids = [...count.keys()].sort((a, b) => a - b);

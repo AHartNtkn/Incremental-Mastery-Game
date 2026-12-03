@@ -177,7 +177,10 @@ def anchors(occ, fam_of, posable=lambda q: True):
                             "written_anchor": a["written_anchor"], "numbers": a["numbers"]}):
                 continue
             seeds.append({"seed": len(seeds) + 1, "params": {}, "givens": g, "traces": tr})
-        out[a["family"]] = {"family": a["family"], "anchor": a["id"], "seeds": seeds}
+        # a step with a declared finite domain is posed whole (note 137): every tuple of it, together
+        dom = pr.get("domain")
+        whole = bool(dom) and {json.dumps(list(t), ensure_ascii=False) for t in dom} <= set(picked) and len(seeds) == len(picked) - 1
+        out[a["family"]] = {"family": a["family"], "anchor": a["id"], "seeds": seeds, **({"whole": True} if whole else {})}
     return out
 
 

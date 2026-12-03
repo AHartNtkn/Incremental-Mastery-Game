@@ -167,7 +167,7 @@ async function main() {
         const { PUZZLES } = (await import(puzzles)) as { PUZZLES: Record<string, PuzzleMoves> };
         const nodes = normalize({ dag: d, catalog: CATALOG, items: {}, label: subject });
         try {
-          monuments = declared.map((m) => ({ id: m.id, puzzle: m.puzzle, needs: monumentNeeds(m, PUZZLES, CATALOG, nodes) }));
+          monuments = declared.map((m) => ({ id: m.id, puzzle: m.puzzle, needs: monumentNeeds(m, PUZZLES, CATALOG, nodes, d.local) }));
         } catch (e) { throw new Refusal((e as Error).message); }
       }
       const out = referencePath(d, monuments);

@@ -31,10 +31,11 @@ export function puzzleOf<P extends PuzzleMoves>(m: Monument, puzzles: Record<str
 }
 
 /** The nodes whose buildings must stand before the monument opens: for each unit its puzzle uses, the node that
- *  introduces it. A base unit needs none. Refuses a unit that no node introduces and no base module owns. */
-export function monumentNeeds(m: Monument, puzzles: Record<string, PuzzleMoves>, catalog: Catalog<any>, nodes: Node[]): string[] {
+ *  introduces it. A base unit needs none, nor does a step that is no unit (`local`, the DAG's: committed as local
+ *  work wherever it occurs, theory/137). Refuses a unit that no node introduces and no base module owns. */
+export function monumentNeeds(m: Monument, puzzles: Record<string, PuzzleMoves>, catalog: Catalog<any>, nodes: Node[], local: readonly string[] = []): string[] {
   const p = puzzleOf(m, puzzles);
-  const base = new Set(catalog.base.map((b) => b.unit));
+  const base = new Set([...catalog.base.map((b) => b.unit), ...local]);
   const introducedBy = new Map(nodes.map((n) => [n.unit, n.id]));
   const needs = new Set<string>();
   for (const u of puzzleUnits(p, catalog)) {

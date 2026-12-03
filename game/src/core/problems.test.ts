@@ -36,6 +36,11 @@ describe("scoredSeeds (theory/136)", () => {
   // twenty problems in two answer classes; one problem's random play passes 0.1
   const two: Draw = { classes: Array.from({ length: 20 }, (_, k) => k % 2), accepts: [[0], [1]], g1: 0.1, sheet: true };
   const many: Draw = { classes: Array.from({ length: 30 }, (_, k) => k), accepts: Array.from({ length: 30 }, (_, k) => [k]), g1: 0.01, sheet: true };
+  it("poses a whole posing's every problem, each once (theory/137)", () => {
+    const ss = scoredSeeds({ ...two, whole: true }, { 3: expose(undefined, "good", 0) }, 0.01, 0.05);
+    expect([...ss].sort((a, b) => a - b)).toEqual(Array.from({ length: 20 }, (_, k) => k));
+    expect(groupSize({ ...two, whole: true }, undefined, 0)).toBe(20);
+  });
   it("poses one unmet problem alone where a skill-free answer is rare", () => {
     expect(scoredSeeds(many, { 0: expose(undefined, "good", 0) }, 1, 0.05).length).toBe(1);
   });

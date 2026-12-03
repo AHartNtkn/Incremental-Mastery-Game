@@ -1016,9 +1016,28 @@ for _canon, _members in ONE_DECISION.items():
     PRODUCTIONS[_canon] = {k: v for k, v in PRODUCTIONS[_canon].items() if k != "picks"}
     for _m in _members[1:]:
         del PRODUCTIONS[_m]
-# Declared finite input domains (note 77, "The declared input domain"): the sign tuples these tests take.
+# Declared finite input domains (note 77, "The declared input domain"; note 137): every input tuple the step
+# takes, where each input is a symbol from a finite set (a relation sign, a truth value, a side, a digit). The
+# tuples are the carrier's values that the production's bounds admit (construct.finite_units refuses any other).
 PRODUCTIONS["cnt.decide_keep"]["domain"] = [[a] for a in "<=>"] + [[a, b] for a in "<=>" for b in "<=>"]
-PRODUCTIONS["card.decide_places_free"]["domain"] = [[a] for a in "<=>"]
+_CARRIERS = {"sign": ["<", "=", ">"], "truth": [True, False], "side": ["left", "right"], "digit": list(range(10))}
+for _rule, (_carrier, _arity) in {
+        "card.decide_places_free": ("sign", 1), "card.decide_fits_high": ("sign", 1), "card.decide_fits_low": ("sign", 1),
+        "card.decide_high_binds": ("sign", 1), "card.decide_low_binds": ("sign", 1), "cmp.decide_keep": ("sign", 1),
+        "cmp.decide_more_places": ("sign", 1), "cmp.decide_next_place": ("sign", 1), "dist.decide_from_candidate": ("sign", 1),
+        "frac.via_gap": ("sign", 1), "ins.decide_here": ("sign", 1), "mix.decide_wholes_differ": ("sign", 1),
+        "rnd.decide_down_half": ("sign", 1), "test.is_equal": ("sign", 1), "test.is_greater": ("sign", 1),
+        "test.is_less": ("sign", 1), "test.relation": ("sign", 2), "fac.decide_go_on": ("truth", 1),
+        "logic.and": ("truth", 2), "logic.and_not": ("truth", 2), "ang.decide_inner": ("side", 1),
+        "pv.decide_no_term": ("digit", 1), "sub.decide_lend_here": ("digit", 1), "test.ends_0_or_5": ("digit", 1)}.items():
+    _p = PRODUCTIONS[_rule]
+    PRODUCTIONS[_rule]["domain"] = [list(t) for t in itertools.product(_CARRIERS[_carrier], repeat=_arity)
+                                    if _p.get("in_bounds", lambda v: True)(list(t))]
+
+# test.zero asks whether anything is left over when a number is shared into groups of a trial divisor; every
+# trial divisor is below 10 (fac.decide_try tries partners under 10; the leftovers of division by a digit are
+# less than the digit), so what is left is 0 to 8 (note 137 §5)
+PRODUCTIONS["test.zero"]["domain"] = [[v] for v in range(9)]
 
 # ---- port sorts (note 69 §5; procedure/construct.py 'port sorts'): the sort of carrier each input takes
 # A sort is the shape of a value as the display carries it. Each production's signatures are the sorts its

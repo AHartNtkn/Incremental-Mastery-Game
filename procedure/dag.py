@@ -203,13 +203,15 @@ def _size_key(iid, it):
             json.dumps(sorted(s["sig"] for m in ms for s in m["steps"])), iid)
 
 
-def build(items_record, split_record, P, routes_record=None, minutes=None, subject="?", equivalences=None, names=None):
+def build(items_record, split_record, P, routes_record=None, minutes=None, subject="?", equivalences=None, names=None, local=()):
     """The DAG dict, or DagError listing every refusal.
 
     `equivalences` is the declared registry equivalence (note 35 L1; note 67 C5): {family: family it is the same
     task as}. Declared-equivalent families are one problem class: one node, whose realizations are both families'."""
     names = names or {}
-    base = set(P.BASE)
+    # a step that is no unit (a constant decision, note 77 rule 3; a finite step no posing certifies, note 137) is
+    # local work of every gate where it occurs: like a base step it is committed, and is no node and no call
+    base = set(P.BASE) | set(local)
     aof = construct.atom_of(split_record)
     atoms_steps = {a: blk["steps"] for a, blk in split_record["atoms"].items()}
     items = items_record["items"]
@@ -468,7 +470,7 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
     unit_rows = {a: {"title": names.get("types", {}).get(a, a), "role": P.PRODUCTIONS.get(atoms_steps[a][0], {}).get("role")} for a in sorted(used)}
     return {"schema": SCHEMA, "subject": subject,
             "build": "procedure/dag.py (note 15 §§7.13-7.15; note 67 §3)",
-            "base": sorted(base), "units": unit_rows, "nodes": out_nodes, "items": dict(sorted(item_rows.items())),
+            "base": sorted(P.BASE), "local": sorted(set(local)), "units": unit_rows, "nodes": out_nodes, "items": dict(sorted(item_rows.items())),
             **({"notes": notes} if notes else {})}
 
 
@@ -497,7 +499,10 @@ def run(subject):
             raise DagError([f"translation.json: families[{F!r}] declares same_task without a 'why' (note 67 C5)"])
     names_path = subject / "names.json"            # player-facing titles, when the subject writes them
     names = json.loads(names_path.read_text()) if names_path.exists() else {}
-    dag = build(rec, json.loads((proc / "split.json").read_text()), P, routes_rec, mins, name, eq, names)
+    an_path = proc / "anchors.json"
+    an = json.loads(an_path.read_text()) if an_path.exists() else {}
+    local = set(an.get("local") or []) | set(an.get("constant") or [])
+    dag = build(rec, json.loads((proc / "split.json").read_text()), P, routes_rec, mins, name, eq, names, local)
     out = subject / "dag.json"
     out.write_text(json.dumps(dag, indent=1) + "\n")
     return dag

@@ -388,6 +388,9 @@ class Checker:
         except ConstructionError as e:
             self.fail(str(e))
             return
+        if an.get("local", []) != built["local"]:
+            self.fail(f"Anchor: anchors.json 'local' is not construct.anchor_order's (finite steps no posing certifies, "
+                      f"note 137: {built['local'][:5]}); rebuild it")
         if an.get("constant", []) != built["constant"]:
             self.fail(f"Anchor: anchors.json 'constant' is not construct.anchor_order's (constant decisions, note 77 rule 3 "
                       f"step 3: {built['constant'][:5]}); rebuild it")

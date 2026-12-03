@@ -158,7 +158,7 @@ const portRecord = (rules: string[], values: string[]) => {
 const kit: TemplateKit = (await import(pathToFileURL(KIT).href)).KIT;
 if (!kit?.responses || !kit.givenCarrier || !kit.productCarrier) refuse(`${KIT.slice(ROOT.length + 1)} exports no KIT with responses(), givenCarrier() and productCarrier() (§7.18 rules 7-10)`);
 
-type InstanceFile = { family: string; seeds: { seed: number; givens: Record<string, unknown>; traces: BankProblem["traces"] }[] };
+type InstanceFile = { family: string; whole?: boolean; seeds: { seed: number; givens: Record<string, unknown>; traces: BankProblem["traces"] }[] };
 const instDir = INST || join(PROC, "instances");
 const instancesOf = (f: string): InstanceFile | undefined => { const p = join(instDir, `${f}.json`); return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : undefined; };
 // the constant step types (theory/135 §3): every occurrence in the subject's stored worked solutions, the bank
@@ -302,7 +302,8 @@ for (const q of bank) {
       // theory/135) or a construction is copied (copying the construction is doing it, G4)
       const steps = pool.flatMap((p) => p.traces.flatMap((t) => t.steps));
       const sheet = !steps.some((st) => base.includes(st.rule)) && steps.some((st) => !constantSet.has(st.rule));
-      draw = { classes, accepts: accepts.map((a) => a.sort((x, y) => x - y)), g1: g, sheet };
+      // a step with a declared finite domain is posed whole, every stored problem together (theory/137)
+      draw = { classes, accepts: accepts.map((a) => a.sort((x, y) => x - y)), g1: g, sheet, ...(inst?.whole ? { whole: true } : {}) };
       const distinct = new Set(pool.map((p) => JSON.stringify(p.givens))).size;
       let n = freshSize(draw, MAX_GUESS) ?? (g > MAX_GUESS ? Math.ceil(Math.log(MAX_GUESS) / Math.log(g)) : 1);
       const chart = chartFamilies.has(q.family);

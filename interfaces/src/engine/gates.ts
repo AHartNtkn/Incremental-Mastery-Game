@@ -200,7 +200,8 @@ export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, most = 90, constant:
     if (it.draw) {
       const classes = new Set(it.draw.classes), copied = new Set<number>();
       for (let seed = 1; seed <= fresh; seed++) if (copiedAt(seed)) copied.add(it.draw.classes[seed]);
-      const rate = (copied.size / classes.size) ** n;
+      // a whole posing holds every class, so copying passes it only where it passes every class (theory/137)
+      const rate = it.draw.whole ? (copied.size === classes.size ? 1 : 0) : (copied.size / classes.size) ** n;
       if (rate > MAX_GUESS) f.push(`the worked example's moves pass ${copied.size} of ${classes.size} answer classes, so a fresh group of ${n} with probability ${rate.toFixed(3)}`);
     } else {
       let copied = 0;

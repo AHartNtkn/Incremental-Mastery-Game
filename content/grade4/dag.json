@@ -6,6 +6,31 @@
   "ans.state",
   "copy"
  ],
+ "local": [
+  "ang.decide_inner",
+  "card.decide_fits_high",
+  "card.decide_fits_low",
+  "card.decide_high_binds",
+  "card.decide_low_binds",
+  "card.decide_places_free",
+  "cmp.decide_keep",
+  "cmp.decide_more_places",
+  "cmp.decide_next_place",
+  "dist.decide_from_candidate",
+  "fac.decide_go_on",
+  "frac.via_gap",
+  "ins.decide_here",
+  "logic.and",
+  "logic.and_not",
+  "mix.decide_wholes_differ",
+  "pv.decide_no_term",
+  "rnd.decide_down_half",
+  "sub.decide_lend_here",
+  "test.is_equal",
+  "test.is_greater",
+  "test.is_less",
+  "test.zero"
+ ],
  "units": {
   "add.decide_carry": {
    "title": "carry or not",
@@ -27,10 +52,6 @@
    "title": "count one-degree angles",
    "role": "recognize"
   },
-  "ang.decide_inner": {
-   "title": "which protractor scale",
-   "role": "choose"
-  },
   "ang.full_turn": {
    "title": "degrees in a full turn",
    "role": "recognize"
@@ -47,26 +68,6 @@
    "title": "degrees in a straight angle",
    "role": "recognize"
   },
-  "card.decide_fits_high": {
-   "title": "not too big",
-   "role": "choose"
-  },
-  "card.decide_fits_low": {
-   "title": "not too small",
-   "role": "choose"
-  },
-  "card.decide_high_binds": {
-   "title": "the top limit",
-   "role": "choose"
-  },
-  "card.decide_low_binds": {
-   "title": "the bottom limit",
-   "role": "choose"
-  },
-  "card.decide_places_free": {
-   "title": "any limit left",
-   "role": "choose"
-  },
   "card.largest_left": {
    "title": "largest card left",
    "role": "recognize"
@@ -78,18 +79,6 @@
   "card.smallest_left": {
    "title": "smallest card left",
    "role": "recognize"
-  },
-  "cmp.decide_keep": {
-   "title": "keep or take",
-   "role": "choose"
-  },
-  "cmp.decide_more_places": {
-   "title": "more places or line up",
-   "role": "choose"
-  },
-  "cmp.decide_next_place": {
-   "title": "next place or settled",
-   "role": "choose"
   },
   "cmp.digits": {
    "title": "compare two digits",
@@ -155,10 +144,6 @@
    "title": "write a decimal",
    "role": "execute"
   },
-  "dist.decide_from_candidate": {
-   "title": "which way to subtract",
-   "role": "choose"
-  },
   "div.decide_divide": {
    "title": "divide or zero here",
    "role": "choose"
@@ -222,10 +207,6 @@
   "eq.write_total": {
    "title": "eq.write_total",
    "role": "execute"
-  },
-  "fac.decide_go_on": {
-   "title": "a pair or go on",
-   "role": "choose"
   },
   "fac.decide_stop": {
    "title": "try or stop",
@@ -299,10 +280,6 @@
    "title": "which side of one half",
    "role": "infer"
   },
-  "frac.via_gap": {
-   "title": "the piece missing",
-   "role": "infer"
-  },
   "frac.via_numerators": {
    "title": "bigger parts",
    "role": "infer"
@@ -327,21 +304,9 @@
    "title": "number of sides",
    "role": "recognize"
   },
-  "ins.decide_here": {
-   "title": "place it or go lower",
-   "role": "choose"
-  },
   "line.count_on": {
    "title": "count the ticks",
    "role": "execute"
-  },
-  "logic.and": {
-   "title": "both true",
-   "role": "infer"
-  },
-  "logic.and_not": {
-   "title": "one but not the other",
-   "role": "infer"
   },
   "meth.add_known_first": {
    "title": "how to take away",
@@ -401,10 +366,6 @@
   },
   "mix.decide_no_trade": {
    "title": "trade a whole or not",
-   "role": "choose"
-  },
-  "mix.decide_wholes_differ": {
-   "title": "wholes or fractions",
    "role": "choose"
   },
   "mix.meth_convert": {
@@ -498,10 +459,6 @@
   "pv.count_units": {
    "title": "the ones left",
    "role": "execute"
-  },
-  "pv.decide_no_term": {
-   "title": "a term or none",
-   "role": "choose"
   },
   "pv.digit_up": {
    "title": "one more in a place",
@@ -667,10 +624,6 @@
    "title": "round up or down",
    "role": "choose"
   },
-  "rnd.decide_down_half": {
-   "title": "past halfway or not",
-   "role": "choose"
-  },
   "rnd.meth_digit": {
    "title": "next digit",
    "role": "choose"
@@ -682,10 +635,6 @@
   "scale.one_interval": {
    "title": "one interval's worth",
    "role": "infer"
-  },
-  "sub.decide_lend_here": {
-   "title": "take one here or further",
-   "role": "choose"
   },
   "sub.decide_no_regroup": {
    "title": "regroup or not",
@@ -719,24 +668,8 @@
    "title": "even",
    "role": "infer"
   },
-  "test.is_equal": {
-   "title": "equal",
-   "role": "infer"
-  },
-  "test.is_greater": {
-   "title": "greater",
-   "role": "infer"
-  },
-  "test.is_less": {
-   "title": "less",
-   "role": "infer"
-  },
   "test.relation": {
    "title": "the sign agrees",
-   "role": "infer"
-  },
-  "test.zero": {
-   "title": "nothing left",
    "role": "infer"
   },
   "unit.area": {
@@ -874,20 +807,49 @@
    }
   },
   {
-   "id": "pv.compose",
-   "title": "Read the answer off the chart",
-   "newUnit": "pv.compose",
+   "id": "pv.add_ten",
+   "title": "Add the ten",
+   "newUnit": "pv.add_ten",
    "composite": false,
    "prereqs": [],
    "components": [
-    "pv.compose"
+    "pv.add_ten"
    ],
    "gate": [
-    "anchor-pv.compose"
+    "anchor-pv.add_ten"
    ],
    "status": "certified",
    "families": [
-    "step:pv.compose"
+    "step:pv.add_ten"
+   ],
+   "minutes": {
+    "lesson": 4.5433319999999995,
+    "review": 3.205
+   },
+   "budget": {
+    "lesson": 7.079165999999999,
+    "review": 3.205
+   },
+   "shortest": {
+    "lesson": 0.470148,
+    "review": 0.032102
+   }
+  },
+  {
+   "id": "rel.equation_addend",
+   "title": "Unknown in an equation",
+   "newUnit": "rel.equation_addend",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "rel.equation_addend"
+   ],
+   "gate": [
+    "anchor-rel.equation_addend"
+   ],
+   "status": "certified",
+   "families": [
+    "step:rel.equation_addend"
    ],
    "minutes": {
     "lesson": 3.306666,
@@ -961,35 +923,6 @@
    }
   },
   {
-   "id": "sub.fact",
-   "title": "Subtract two digits",
-   "newUnit": "sub.fact",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "sub.fact"
-   ],
-   "gate": [
-    "anchor-sub.fact"
-   ],
-   "status": "certified",
-   "families": [
-    "step:sub.fact"
-   ],
-   "minutes": {
-    "lesson": 4.5433319999999995,
-    "review": 3.205
-   },
-   "budget": {
-    "lesson": 7.079165999999999,
-    "review": 3.205
-   },
-   "shortest": {
-    "lesson": 0.470148,
-    "review": 0.032102
-   }
-  },
-  {
    "id": "pv.split",
    "title": "Write in the chart",
    "newUnit": "pv.split",
@@ -1019,20 +952,20 @@
    }
   },
   {
-   "id": "rel.equation_addend",
-   "title": "Unknown in an equation",
-   "newUnit": "rel.equation_addend",
+   "id": "pv.compose",
+   "title": "Read the answer off the chart",
+   "newUnit": "pv.compose",
    "composite": false,
    "prereqs": [],
    "components": [
-    "rel.equation_addend"
+    "pv.compose"
    ],
    "gate": [
-    "anchor-rel.equation_addend"
+    "anchor-pv.compose"
    ],
    "status": "certified",
    "families": [
-    "step:rel.equation_addend"
+    "step:pv.compose"
    ],
    "minutes": {
     "lesson": 3.306666,
@@ -1048,78 +981,20 @@
    }
   },
   {
-   "id": "pv.add_ten",
-   "title": "Add the ten",
-   "newUnit": "pv.add_ten",
+   "id": "sub.fact",
+   "title": "Subtract two digits",
+   "newUnit": "sub.fact",
    "composite": false,
    "prereqs": [],
    "components": [
-    "pv.add_ten"
+    "sub.fact"
    ],
    "gate": [
-    "anchor-pv.add_ten"
+    "anchor-sub.fact"
    ],
    "status": "certified",
    "families": [
-    "step:pv.add_ten"
-   ],
-   "minutes": {
-    "lesson": 4.5433319999999995,
-    "review": 3.205
-   },
-   "budget": {
-    "lesson": 7.079165999999999,
-    "review": 3.205
-   },
-   "shortest": {
-    "lesson": 0.470148,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "sub.decide_lend_here",
-   "title": "Take one here or further",
-   "newUnit": "sub.decide_lend_here",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "sub.decide_lend_here"
-   ],
-   "gate": [
-    "anchor-sub.decide_lend_here"
-   ],
-   "status": "certified",
-   "families": [
-    "step:sub.decide_lend_here"
-   ],
-   "minutes": {
-    "lesson": 8.703330000000001,
-    "review": 6.6850000000000005
-   },
-   "budget": {
-    "lesson": 14.379165,
-    "review": 6.6850000000000005
-   },
-   "shortest": {
-    "lesson": 0.982758,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "pv.bring_down",
-   "title": "Bring a digit down",
-   "newUnit": "pv.bring_down",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.bring_down"
-   ],
-   "gate": [
-    "anchor-pv.bring_down"
-   ],
-   "status": "certified",
-   "families": [
-    "step:pv.bring_down"
+    "step:sub.fact"
    ],
    "minutes": {
     "lesson": 4.5433319999999995,
@@ -1164,35 +1039,6 @@
    }
   },
   {
-   "id": "pv.ones",
-   "title": "Keep the ones",
-   "newUnit": "pv.ones",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.ones"
-   ],
-   "gate": [
-    "anchor-pv.ones"
-   ],
-   "status": "certified",
-   "families": [
-    "step:pv.ones"
-   ],
-   "minutes": {
-    "lesson": 4.5433319999999995,
-    "review": 3.205
-   },
-   "budget": {
-    "lesson": 7.079165999999999,
-    "review": 3.205
-   },
-   "shortest": {
-    "lesson": 0.470148,
-    "review": 0.032102
-   }
-  },
-  {
    "id": "pv.tens",
    "title": "The tens",
    "newUnit": "pv.tens",
@@ -1222,31 +1068,60 @@
    }
   },
   {
-   "id": "rel.take_away",
-   "title": "Take away",
-   "newUnit": "rel.take_away",
+   "id": "pv.ones",
+   "title": "Keep the ones",
+   "newUnit": "pv.ones",
    "composite": false,
    "prereqs": [],
    "components": [
-    "rel.take_away"
+    "pv.ones"
    ],
    "gate": [
-    "anchor-rel.take_away"
+    "anchor-pv.ones"
    ],
    "status": "certified",
    "families": [
-    "step:rel.take_away"
+    "step:pv.ones"
    ],
    "minutes": {
-    "lesson": 3.306666,
-    "review": 2.12
+    "lesson": 4.5433319999999995,
+    "review": 3.205
    },
    "budget": {
-    "lesson": 4.833333,
-    "review": 2.12
+    "lesson": 7.079165999999999,
+    "review": 3.205
    },
    "shortest": {
-    "lesson": 0.299278,
+    "lesson": 0.470148,
+    "review": 0.032102
+   }
+  },
+  {
+   "id": "pv.bring_down",
+   "title": "Bring a digit down",
+   "newUnit": "pv.bring_down",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "pv.bring_down"
+   ],
+   "gate": [
+    "anchor-pv.bring_down"
+   ],
+   "status": "certified",
+   "families": [
+    "step:pv.bring_down"
+   ],
+   "minutes": {
+    "lesson": 4.5433319999999995,
+    "review": 3.205
+   },
+   "budget": {
+    "lesson": 7.079165999999999,
+    "review": 3.205
+   },
+   "shortest": {
+    "lesson": 0.470148,
     "review": 0.032102
    }
   },
@@ -1280,20 +1155,20 @@
    }
   },
   {
-   "id": "sub.self",
-   "title": "A digit take itself",
-   "newUnit": "sub.self",
+   "id": "rel.take_away",
+   "title": "Take away",
+   "newUnit": "rel.take_away",
    "composite": false,
    "prereqs": [],
    "components": [
-    "sub.self"
+    "rel.take_away"
    ],
    "gate": [
-    "anchor-sub.self"
+    "anchor-rel.take_away"
    ],
    "status": "certified",
    "families": [
-    "step:sub.self"
+    "step:rel.take_away"
    ],
    "minutes": {
     "lesson": 3.306666,
@@ -1338,31 +1213,31 @@
    }
   },
   {
-   "id": "rem.decide_drop",
-   "title": "What is left over",
-   "newUnit": "rem.decide_drop",
+   "id": "sub.self",
+   "title": "A digit take itself",
+   "newUnit": "sub.self",
    "composite": false,
    "prereqs": [],
    "components": [
-    "rem.decide_drop"
+    "sub.self"
    ],
    "gate": [
-    "anchor-rem.decide_drop"
+    "anchor-sub.self"
    ],
    "status": "certified",
    "families": [
-    "step:rem.decide_drop"
+    "step:sub.self"
    ],
    "minutes": {
-    "lesson": 8.703330000000001,
-    "review": 6.6850000000000005
+    "lesson": 3.306666,
+    "review": 2.12
    },
    "budget": {
-    "lesson": 14.379165,
-    "review": 6.6850000000000005
+    "lesson": 4.833333,
+    "review": 2.12
    },
    "shortest": {
-    "lesson": 0.982758,
+    "lesson": 0.299278,
     "review": 0.032102
    }
   },
@@ -1392,6 +1267,35 @@
    },
    "shortest": {
     "lesson": 0.299278,
+    "review": 0.032102
+   }
+  },
+  {
+   "id": "rem.decide_drop",
+   "title": "What is left over",
+   "newUnit": "rem.decide_drop",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "rem.decide_drop"
+   ],
+   "gate": [
+    "anchor-rem.decide_drop"
+   ],
+   "status": "certified",
+   "families": [
+    "step:rem.decide_drop"
+   ],
+   "minutes": {
+    "lesson": 8.703330000000001,
+    "review": 6.6850000000000005
+   },
+   "budget": {
+    "lesson": 14.379165,
+    "review": 6.6850000000000005
+   },
+   "shortest": {
+    "lesson": 0.982758,
     "review": 0.032102
    }
   },
@@ -1450,35 +1354,6 @@
    },
    "shortest": {
     "lesson": 0.299278,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "ang.decide_inner",
-   "title": "Which protractor scale",
-   "newUnit": "ang.decide_inner",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "ang.decide_inner"
-   ],
-   "gate": [
-    "anchor-ang.decide_inner"
-   ],
-   "status": "certified",
-   "families": [
-    "step:ang.decide_inner"
-   ],
-   "minutes": {
-    "lesson": 4.723332,
-    "review": 3.295
-   },
-   "budget": {
-    "lesson": 7.304166,
-    "review": 3.295
-   },
-   "shortest": {
-    "lesson": 0.470148,
     "review": 0.032102
    }
   },
@@ -1542,7 +1417,7 @@
   },
   {
    "id": "ang.read",
-   "title": "Read the protractor",
+   "title": "Using a protractor",
    "newUnit": "ang.read",
    "composite": false,
    "prereqs": [],
@@ -1550,19 +1425,21 @@
     "ang.read"
    ],
    "gate": [
+    "MCAS-2018-10",
     "anchor-ang.read"
    ],
    "status": "certified",
    "families": [
+    "angle_measure",
     "step:ang.read"
    ],
    "minutes": {
-    "lesson": 3.306666,
-    "review": 2.12
+    "lesson": 4.633332,
+    "review": 3.25
    },
    "budget": {
-    "lesson": 4.833333,
-    "review": 2.12
+    "lesson": 7.191666,
+    "review": 3.25
    },
    "shortest": {
     "lesson": 0.299278,
@@ -1584,64 +1461,6 @@
    "status": "certified",
    "families": [
     "step:ang.straight"
-   ],
-   "minutes": {
-    "lesson": 3.306666,
-    "review": 2.12
-   },
-   "budget": {
-    "lesson": 4.833333,
-    "review": 2.12
-   },
-   "shortest": {
-    "lesson": 0.299278,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "eq.decide_addend",
-   "title": "Write as a missing part",
-   "newUnit": "eq.decide_addend",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "eq.decide_addend"
-   ],
-   "gate": [
-    "anchor-eq.decide_addend"
-   ],
-   "status": "certified",
-   "families": [
-    "step:eq.decide_addend"
-   ],
-   "minutes": {
-    "lesson": 8.703330000000001,
-    "review": 6.6850000000000005
-   },
-   "budget": {
-    "lesson": 14.379165,
-    "review": 6.6850000000000005
-   },
-   "shortest": {
-    "lesson": 0.982758,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "rel.missing_part",
-   "title": "The missing part",
-   "newUnit": "rel.missing_part",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "rel.missing_part"
-   ],
-   "gate": [
-    "anchor-rel.missing_part"
-   ],
-   "status": "certified",
-   "families": [
-    "step:rel.missing_part"
    ],
    "minutes": {
     "lesson": 3.306666,
@@ -1686,6 +1505,64 @@
    }
   },
   {
+   "id": "rel.missing_part",
+   "title": "The missing part",
+   "newUnit": "rel.missing_part",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "rel.missing_part"
+   ],
+   "gate": [
+    "anchor-rel.missing_part"
+   ],
+   "status": "certified",
+   "families": [
+    "step:rel.missing_part"
+   ],
+   "minutes": {
+    "lesson": 3.306666,
+    "review": 2.12
+   },
+   "budget": {
+    "lesson": 4.833333,
+    "review": 2.12
+   },
+   "shortest": {
+    "lesson": 0.299278,
+    "review": 0.032102
+   }
+  },
+  {
+   "id": "eq.decide_addend",
+   "title": "Write as a missing part",
+   "newUnit": "eq.decide_addend",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "eq.decide_addend"
+   ],
+   "gate": [
+    "anchor-eq.decide_addend"
+   ],
+   "status": "certified",
+   "families": [
+    "step:eq.decide_addend"
+   ],
+   "minutes": {
+    "lesson": 8.703330000000001,
+    "review": 6.6850000000000005
+   },
+   "budget": {
+    "lesson": 14.379165,
+    "review": 6.6850000000000005
+   },
+   "shortest": {
+    "lesson": 0.982758,
+    "review": 0.032102
+   }
+  },
+  {
    "id": "meth.twice_each",
    "title": "Double each side",
    "newUnit": "meth.twice_each",
@@ -1715,20 +1592,20 @@
    }
   },
   {
-   "id": "rel.perimeter",
-   "title": "Distance around",
-   "newUnit": "rel.perimeter",
+   "id": "geo.rect_sides",
+   "title": "Sides of the rectangle",
+   "newUnit": "geo.rect_sides",
    "composite": false,
    "prereqs": [],
    "components": [
-    "rel.perimeter"
+    "geo.rect_sides"
    ],
    "gate": [
-    "anchor-rel.perimeter"
+    "anchor-geo.rect_sides"
    ],
    "status": "certified",
    "families": [
-    "step:rel.perimeter"
+    "step:geo.rect_sides"
    ],
    "minutes": {
     "lesson": 3.306666,
@@ -1744,20 +1621,20 @@
    }
   },
   {
-   "id": "geo.rect_sides",
-   "title": "Sides of the rectangle",
-   "newUnit": "geo.rect_sides",
+   "id": "rel.perimeter",
+   "title": "Distance around",
+   "newUnit": "rel.perimeter",
    "composite": false,
    "prereqs": [],
    "components": [
-    "geo.rect_sides"
+    "rel.perimeter"
    ],
    "gate": [
-    "anchor-geo.rect_sides"
+    "anchor-rel.perimeter"
    ],
    "status": "certified",
    "families": [
-    "step:geo.rect_sides"
+    "step:rel.perimeter"
    ],
    "minutes": {
     "lesson": 3.306666,
@@ -1860,6 +1737,35 @@
    }
   },
   {
+   "id": "frac.decide_same",
+   "title": "Same-size parts or scale",
+   "newUnit": "frac.decide_same",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "frac.decide_same"
+   ],
+   "gate": [
+    "anchor-frac.decide_same"
+   ],
+   "status": "certified",
+   "families": [
+    "step:frac.decide_same"
+   ],
+   "minutes": {
+    "lesson": 6.319998,
+    "review": 4.56
+   },
+   "budget": {
+    "lesson": 9.999998999999999,
+    "review": 4.56
+   },
+   "shortest": {
+    "lesson": 0.6410179999999999,
+    "review": 0.032102
+   }
+  },
+  {
    "id": "cmp.whole",
    "title": "Compare two numbers",
    "newUnit": "cmp.whole",
@@ -1889,31 +1795,31 @@
    }
   },
   {
-   "id": "mix.decide_wholes_differ",
-   "title": "Wholes or fractions",
-   "newUnit": "mix.decide_wholes_differ",
+   "id": "frac.meth_common",
+   "title": "Common denominator",
+   "newUnit": "frac.meth_common",
    "composite": false,
    "prereqs": [],
    "components": [
-    "mix.decide_wholes_differ"
+    "frac.meth_common"
    ],
    "gate": [
-    "anchor-mix.decide_wholes_differ"
+    "anchor-frac.meth_common"
    ],
    "status": "certified",
    "families": [
-    "step:mix.decide_wholes_differ"
+    "step:frac.meth_common"
    ],
    "minutes": {
-    "lesson": 6.049998,
-    "review": 4.425
+    "lesson": 3.486666,
+    "review": 2.21
    },
    "budget": {
-    "lesson": 9.662499,
-    "review": 4.425
+    "lesson": 5.058333,
+    "review": 2.21
    },
    "shortest": {
-    "lesson": 0.6410179999999999,
+    "lesson": 0.299278,
     "review": 0.032102
    }
   },
@@ -1947,49 +1853,20 @@
    }
   },
   {
-   "id": "logic.and",
-   "title": "Both true",
-   "newUnit": "logic.and",
+   "id": "div.fact",
+   "title": "Divide",
+   "newUnit": "div.fact",
    "composite": false,
    "prereqs": [],
    "components": [
-    "logic.and"
+    "div.fact"
    ],
    "gate": [
-    "anchor-logic.and"
+    "anchor-div.fact"
    ],
    "status": "certified",
    "families": [
-    "step:logic.and"
-   ],
-   "minutes": {
-    "lesson": 3.306666,
-    "review": 2.12
-   },
-   "budget": {
-    "lesson": 4.833333,
-    "review": 2.12
-   },
-   "shortest": {
-    "lesson": 0.299278,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "test.is_less",
-   "title": "Less",
-   "newUnit": "test.is_less",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "test.is_less"
-   ],
-   "gate": [
-    "anchor-test.is_less"
-   ],
-   "status": "certified",
-   "families": [
-    "step:test.is_less"
+    "step:div.fact"
    ],
    "minutes": {
     "lesson": 4.5433319999999995,
@@ -2027,238 +1904,6 @@
    "budget": {
     "lesson": 9.324999,
     "review": 4.29
-   },
-   "shortest": {
-    "lesson": 0.6410179999999999,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "div.fact",
-   "title": "Divide",
-   "newUnit": "div.fact",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "div.fact"
-   ],
-   "gate": [
-    "anchor-div.fact"
-   ],
-   "status": "certified",
-   "families": [
-    "step:div.fact"
-   ],
-   "minutes": {
-    "lesson": 4.5433319999999995,
-    "review": 3.205
-   },
-   "budget": {
-    "lesson": 7.079165999999999,
-    "review": 3.205
-   },
-   "shortest": {
-    "lesson": 0.470148,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "frac.meth_common",
-   "title": "Common denominator",
-   "newUnit": "frac.meth_common",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.meth_common"
-   ],
-   "gate": [
-    "anchor-frac.meth_common"
-   ],
-   "status": "certified",
-   "families": [
-    "step:frac.meth_common"
-   ],
-   "minutes": {
-    "lesson": 3.486666,
-    "review": 2.21
-   },
-   "budget": {
-    "lesson": 5.058333,
-    "review": 2.21
-   },
-   "shortest": {
-    "lesson": 0.299278,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "frac.decide_same",
-   "title": "Same-size parts or scale",
-   "newUnit": "frac.decide_same",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.decide_same"
-   ],
-   "gate": [
-    "anchor-frac.decide_same"
-   ],
-   "status": "certified",
-   "families": [
-    "step:frac.decide_same"
-   ],
-   "minutes": {
-    "lesson": 6.319998,
-    "review": 4.56
-   },
-   "budget": {
-    "lesson": 9.999998999999999,
-    "review": 4.56
-   },
-   "shortest": {
-    "lesson": 0.6410179999999999,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "card.decide_fits_high",
-   "title": "Not too big",
-   "newUnit": "card.decide_fits_high",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "card.decide_fits_high"
-   ],
-   "gate": [
-    "anchor-card.decide_fits_high"
-   ],
-   "status": "certified",
-   "families": [
-    "step:card.decide_fits_high"
-   ],
-   "minutes": {
-    "lesson": 6.049998,
-    "review": 4.425
-   },
-   "budget": {
-    "lesson": 9.662499,
-    "review": 4.425
-   },
-   "shortest": {
-    "lesson": 0.6410179999999999,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "card.decide_fits_low",
-   "title": "Not too small",
-   "newUnit": "card.decide_fits_low",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "card.decide_fits_low"
-   ],
-   "gate": [
-    "anchor-card.decide_fits_low"
-   ],
-   "status": "certified",
-   "families": [
-    "step:card.decide_fits_low"
-   ],
-   "minutes": {
-    "lesson": 6.049998,
-    "review": 4.425
-   },
-   "budget": {
-    "lesson": 9.662499,
-    "review": 4.425
-   },
-   "shortest": {
-    "lesson": 0.6410179999999999,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "card.decide_high_binds",
-   "title": "The top limit",
-   "newUnit": "card.decide_high_binds",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "card.decide_high_binds"
-   ],
-   "gate": [
-    "anchor-card.decide_high_binds"
-   ],
-   "status": "certified",
-   "families": [
-    "step:card.decide_high_binds"
-   ],
-   "minutes": {
-    "lesson": 4.723332,
-    "review": 3.295
-   },
-   "budget": {
-    "lesson": 7.304166,
-    "review": 3.295
-   },
-   "shortest": {
-    "lesson": 0.470148,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "card.decide_low_binds",
-   "title": "The bottom limit",
-   "newUnit": "card.decide_low_binds",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "card.decide_low_binds"
-   ],
-   "gate": [
-    "anchor-card.decide_low_binds"
-   ],
-   "status": "certified",
-   "families": [
-    "step:card.decide_low_binds"
-   ],
-   "minutes": {
-    "lesson": 4.723332,
-    "review": 3.295
-   },
-   "budget": {
-    "lesson": 7.304166,
-    "review": 3.295
-   },
-   "shortest": {
-    "lesson": 0.470148,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "card.decide_places_free",
-   "title": "Any limit left",
-   "newUnit": "card.decide_places_free",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "card.decide_places_free"
-   ],
-   "gate": [
-    "anchor-card.decide_places_free"
-   ],
-   "status": "certified",
-   "families": [
-    "step:card.decide_places_free"
-   ],
-   "minutes": {
-    "lesson": 6.049998,
-    "review": 4.425
-   },
-   "budget": {
-    "lesson": 9.662499,
-    "review": 4.425
    },
    "shortest": {
     "lesson": 0.6410179999999999,
@@ -2382,64 +2027,6 @@
    }
   },
   {
-   "id": "dist.decide_from_candidate",
-   "title": "Which way to subtract",
-   "newUnit": "dist.decide_from_candidate",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "dist.decide_from_candidate"
-   ],
-   "gate": [
-    "anchor-dist.decide_from_candidate"
-   ],
-   "status": "certified",
-   "families": [
-    "step:dist.decide_from_candidate"
-   ],
-   "minutes": {
-    "lesson": 4.723332,
-    "review": 3.295
-   },
-   "budget": {
-    "lesson": 7.304166,
-    "review": 3.295
-   },
-   "shortest": {
-    "lesson": 0.470148,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "cmp.decide_keep",
-   "title": "Keep or take",
-   "newUnit": "cmp.decide_keep",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "cmp.decide_keep"
-   ],
-   "gate": [
-    "anchor-cmp.decide_keep"
-   ],
-   "status": "certified",
-   "families": [
-    "step:cmp.decide_keep"
-   ],
-   "minutes": {
-    "lesson": 4.723332,
-    "review": 3.295
-   },
-   "budget": {
-    "lesson": 7.304166,
-    "review": 3.295
-   },
-   "shortest": {
-    "lesson": 0.470148,
-    "review": 0.032102
-   }
-  },
-  {
    "id": "meth.subtract_each",
    "title": "Take each away",
    "newUnit": "meth.subtract_each",
@@ -2498,64 +2085,6 @@
    }
   },
   {
-   "id": "cmp.decide_more_places",
-   "title": "More places or line up",
-   "newUnit": "cmp.decide_more_places",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "cmp.decide_more_places"
-   ],
-   "gate": [
-    "anchor-cmp.decide_more_places"
-   ],
-   "status": "certified",
-   "families": [
-    "step:cmp.decide_more_places"
-   ],
-   "minutes": {
-    "lesson": 4.723332,
-    "review": 3.295
-   },
-   "budget": {
-    "lesson": 7.304166,
-    "review": 3.295
-   },
-   "shortest": {
-    "lesson": 0.470148,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "cmp.decide_next_place",
-   "title": "Next place or settled",
-   "newUnit": "cmp.decide_next_place",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "cmp.decide_next_place"
-   ],
-   "gate": [
-    "anchor-cmp.decide_next_place"
-   ],
-   "status": "certified",
-   "families": [
-    "step:cmp.decide_next_place"
-   ],
-   "minutes": {
-    "lesson": 6.049998,
-    "review": 4.425
-   },
-   "budget": {
-    "lesson": 9.662499,
-    "review": 4.425
-   },
-   "shortest": {
-    "lesson": 0.6410179999999999,
-    "review": 0.032102
-   }
-  },
-  {
    "id": "cmp.digits",
    "title": "Compare two digits",
    "newUnit": "cmp.digits",
@@ -2601,15 +2130,15 @@
     "step:cnt.decide_keep"
    ],
    "minutes": {
-    "lesson": 3.396666,
-    "review": 2.165
+    "lesson": 17.989991999999997,
+    "review": 14.594999999999999
    },
    "budget": {
-    "lesson": 4.945833,
-    "review": 2.165
+    "lesson": 30.887496,
+    "review": 14.594999999999999
    },
    "shortest": {
-    "lesson": 0.299278,
+    "lesson": 2.1788479999999995,
     "review": 0.032102
    }
   },
@@ -2949,15 +2478,15 @@
     "step:test.relation"
    ],
    "minutes": {
-    "lesson": 3.306666,
-    "review": 2.12
+    "lesson": 13.199994,
+    "review": 10.8
    },
    "budget": {
-    "lesson": 4.833333,
-    "review": 2.12
+    "lesson": 22.799997,
+    "review": 10.8
    },
    "shortest": {
-    "lesson": 0.299278,
+    "lesson": 1.6662379999999999,
     "review": 0.032102
    }
   },
@@ -3165,31 +2694,31 @@
    }
   },
   {
-   "id": "ins.decide_here",
-   "title": "Place it or go lower",
-   "newUnit": "ins.decide_here",
+   "id": "div.self",
+   "title": "A number divided by itself",
+   "newUnit": "div.self",
    "composite": false,
    "prereqs": [],
    "components": [
-    "ins.decide_here"
+    "div.self"
    ],
    "gate": [
-    "anchor-ins.decide_here"
+    "anchor-div.self"
    ],
    "status": "certified",
    "families": [
-    "step:ins.decide_here"
+    "step:div.self"
    ],
    "minutes": {
-    "lesson": 4.723332,
-    "review": 3.295
+    "lesson": 3.306666,
+    "review": 2.12
    },
    "budget": {
-    "lesson": 7.304166,
-    "review": 3.295
+    "lesson": 4.833333,
+    "review": 2.12
    },
    "shortest": {
-    "lesson": 0.470148,
+    "lesson": 0.299278,
     "review": 0.032102
    }
   },
@@ -3208,35 +2737,6 @@
    "status": "certified",
    "families": [
     "step:rel.share_equally"
-   ],
-   "minutes": {
-    "lesson": 3.306666,
-    "review": 2.12
-   },
-   "budget": {
-    "lesson": 4.833333,
-    "review": 2.12
-   },
-   "shortest": {
-    "lesson": 0.299278,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "div.self",
-   "title": "A number divided by itself",
-   "newUnit": "div.self",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "div.self"
-   ],
-   "gate": [
-    "anchor-div.self"
-   ],
-   "status": "certified",
-   "families": [
-    "step:div.self"
    ],
    "minutes": {
     "lesson": 3.306666,
@@ -3281,20 +2781,20 @@
    }
   },
   {
-   "id": "test.is_equal",
-   "title": "Equal",
-   "newUnit": "test.is_equal",
+   "id": "pv.place_ratio",
+   "title": "Ten times the place",
+   "newUnit": "pv.place_ratio",
    "composite": false,
    "prereqs": [],
    "components": [
-    "test.is_equal"
+    "pv.place_ratio"
    ],
    "gate": [
-    "anchor-test.is_equal"
+    "anchor-pv.place_ratio"
    ],
    "status": "certified",
    "families": [
-    "step:test.is_equal"
+    "step:pv.place_ratio"
    ],
    "minutes": {
     "lesson": 5.779998,
@@ -3335,35 +2835,6 @@
    },
    "shortest": {
     "lesson": 0.470148,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "pv.place_ratio",
-   "title": "Ten times the place",
-   "newUnit": "pv.place_ratio",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.place_ratio"
-   ],
-   "gate": [
-    "anchor-pv.place_ratio"
-   ],
-   "status": "certified",
-   "families": [
-    "step:pv.place_ratio"
-   ],
-   "minutes": {
-    "lesson": 5.779998,
-    "review": 4.29
-   },
-   "budget": {
-    "lesson": 9.324999,
-    "review": 4.29
-   },
-   "shortest": {
-    "lesson": 0.6410179999999999,
     "review": 0.032102
    }
   },
@@ -3455,20 +2926,20 @@
    }
   },
   {
-   "id": "mul.one",
-   "title": "Times one",
-   "newUnit": "mul.one",
+   "id": "pv.count_units",
+   "title": "The ones left",
+   "newUnit": "pv.count_units",
    "composite": false,
    "prereqs": [],
    "components": [
-    "mul.one"
+    "pv.count_units"
    ],
    "gate": [
-    "anchor-mul.one"
+    "anchor-pv.count_units"
    ],
    "status": "certified",
    "families": [
-    "step:mul.one"
+    "step:pv.count_units"
    ],
    "minutes": {
     "lesson": 3.306666,
@@ -3484,20 +2955,20 @@
    }
   },
   {
-   "id": "pv.count_units",
-   "title": "The ones left",
-   "newUnit": "pv.count_units",
+   "id": "mul.one",
+   "title": "Times one",
+   "newUnit": "mul.one",
    "composite": false,
    "prereqs": [],
    "components": [
-    "pv.count_units"
+    "mul.one"
    ],
    "gate": [
-    "anchor-pv.count_units"
+    "anchor-mul.one"
    ],
    "status": "certified",
    "families": [
-    "step:pv.count_units"
+    "step:mul.one"
    ],
    "minutes": {
     "lesson": 3.306666,
@@ -3803,35 +3274,6 @@
    }
   },
   {
-   "id": "frac.decide_num_same",
-   "title": "Same number of parts",
-   "newUnit": "frac.decide_num_same",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.decide_num_same"
-   ],
-   "gate": [
-    "anchor-frac.decide_num_same"
-   ],
-   "status": "certified",
-   "families": [
-    "step:frac.decide_num_same"
-   ],
-   "minutes": {
-    "lesson": 6.319998,
-    "review": 4.56
-   },
-   "budget": {
-    "lesson": 9.999998999999999,
-    "review": 4.56
-   },
-   "shortest": {
-    "lesson": 0.6410179999999999,
-    "review": 0.032102
-   }
-  },
-  {
    "id": "frac.via_numerators",
    "title": "Bigger parts",
    "newUnit": "frac.via_numerators",
@@ -3854,6 +3296,35 @@
    "budget": {
     "lesson": 9.324999,
     "review": 4.29
+   },
+   "shortest": {
+    "lesson": 0.6410179999999999,
+    "review": 0.032102
+   }
+  },
+  {
+   "id": "frac.decide_num_same",
+   "title": "Same number of parts",
+   "newUnit": "frac.decide_num_same",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "frac.decide_num_same"
+   ],
+   "gate": [
+    "anchor-frac.decide_num_same"
+   ],
+   "status": "certified",
+   "families": [
+    "step:frac.decide_num_same"
+   ],
+   "minutes": {
+    "lesson": 6.319998,
+    "review": 4.56
+   },
+   "budget": {
+    "lesson": 9.999998999999999,
+    "review": 4.56
    },
    "shortest": {
     "lesson": 0.6410179999999999,
@@ -3890,35 +3361,6 @@
    }
   },
   {
-   "id": "frac.via_benchmark",
-   "title": "Which side of one half",
-   "newUnit": "frac.via_benchmark",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.via_benchmark"
-   ],
-   "gate": [
-    "anchor-frac.via_benchmark"
-   ],
-   "status": "certified",
-   "families": [
-    "step:frac.via_benchmark"
-   ],
-   "minutes": {
-    "lesson": 7.0166640000000005,
-    "review": 5.375
-   },
-   "budget": {
-    "lesson": 11.570832,
-    "review": 5.375
-   },
-   "shortest": {
-    "lesson": 0.8118879999999999,
-    "review": 0.032102
-   }
-  },
-  {
    "id": "frac.meth_half",
    "title": "Against one half",
    "newUnit": "frac.meth_half",
@@ -3948,60 +3390,31 @@
    }
   },
   {
-   "id": "rnd.meth_digit",
-   "title": "Next digit",
-   "newUnit": "rnd.meth_digit",
+   "id": "frac.via_benchmark",
+   "title": "Which side of one half",
+   "newUnit": "frac.via_benchmark",
    "composite": false,
    "prereqs": [],
    "components": [
-    "rnd.meth_digit"
+    "frac.via_benchmark"
    ],
    "gate": [
-    "anchor-rnd.meth_digit"
+    "anchor-frac.via_benchmark"
    ],
    "status": "certified",
    "families": [
-    "step:rnd.meth_digit"
+    "step:frac.via_benchmark"
    ],
    "minutes": {
-    "lesson": 3.396666,
-    "review": 2.165
+    "lesson": 7.0166640000000005,
+    "review": 5.375
    },
    "budget": {
-    "lesson": 4.945833,
-    "review": 2.165
+    "lesson": 11.570832,
+    "review": 5.375
    },
    "shortest": {
-    "lesson": 0.299278,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "pv.zero_out",
-   "title": "Write a zero",
-   "newUnit": "pv.zero_out",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.zero_out"
-   ],
-   "gate": [
-    "anchor-pv.zero_out"
-   ],
-   "status": "certified",
-   "families": [
-    "step:pv.zero_out"
-   ],
-   "minutes": {
-    "lesson": 4.5433319999999995,
-    "review": 3.205
-   },
-   "budget": {
-    "lesson": 7.079165999999999,
-    "review": 3.205
-   },
-   "shortest": {
-    "lesson": 0.470148,
+    "lesson": 0.8118879999999999,
     "review": 0.032102
    }
   },
@@ -4093,20 +3506,78 @@
    }
   },
   {
-   "id": "pv.term_thousands",
-   "title": "Value of the thousands",
-   "newUnit": "pv.term_thousands",
+   "id": "rnd.meth_digit",
+   "title": "Next digit",
+   "newUnit": "rnd.meth_digit",
    "composite": false,
    "prereqs": [],
    "components": [
-    "pv.term_thousands"
+    "rnd.meth_digit"
    ],
    "gate": [
-    "anchor-pv.term_thousands"
+    "anchor-rnd.meth_digit"
    ],
    "status": "certified",
    "families": [
-    "step:pv.term_thousands"
+    "step:rnd.meth_digit"
+   ],
+   "minutes": {
+    "lesson": 3.396666,
+    "review": 2.165
+   },
+   "budget": {
+    "lesson": 4.945833,
+    "review": 2.165
+   },
+   "shortest": {
+    "lesson": 0.299278,
+    "review": 0.032102
+   }
+  },
+  {
+   "id": "pv.zero_out",
+   "title": "Write a zero",
+   "newUnit": "pv.zero_out",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "pv.zero_out"
+   ],
+   "gate": [
+    "anchor-pv.zero_out"
+   ],
+   "status": "certified",
+   "families": [
+    "step:pv.zero_out"
+   ],
+   "minutes": {
+    "lesson": 4.5433319999999995,
+    "review": 3.205
+   },
+   "budget": {
+    "lesson": 7.079165999999999,
+    "review": 3.205
+   },
+   "shortest": {
+    "lesson": 0.470148,
+    "review": 0.032102
+   }
+  },
+  {
+   "id": "pv.term_ten_thousands",
+   "title": "Value of the ten-thousands",
+   "newUnit": "pv.term_ten_thousands",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "pv.term_ten_thousands"
+   ],
+   "gate": [
+    "anchor-pv.term_ten_thousands"
+   ],
+   "status": "certified",
+   "families": [
+    "step:pv.term_ten_thousands"
    ],
    "minutes": {
     "lesson": 3.306666,
@@ -4151,49 +3622,20 @@
    }
   },
   {
-   "id": "pv.decide_no_term",
-   "title": "A term or none",
-   "newUnit": "pv.decide_no_term",
+   "id": "pv.term_thousands",
+   "title": "Value of the thousands",
+   "newUnit": "pv.term_thousands",
    "composite": false,
    "prereqs": [],
    "components": [
-    "pv.decide_no_term"
+    "pv.term_thousands"
    ],
    "gate": [
-    "anchor-pv.decide_no_term"
+    "anchor-pv.term_thousands"
    ],
    "status": "certified",
    "families": [
-    "step:pv.decide_no_term"
-   ],
-   "minutes": {
-    "lesson": 8.703330000000001,
-    "review": 6.6850000000000005
-   },
-   "budget": {
-    "lesson": 14.379165,
-    "review": 6.6850000000000005
-   },
-   "shortest": {
-    "lesson": 0.982758,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "pv.term_ten_thousands",
-   "title": "Value of the ten-thousands",
-   "newUnit": "pv.term_ten_thousands",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pv.term_ten_thousands"
-   ],
-   "gate": [
-    "anchor-pv.term_ten_thousands"
-   ],
-   "status": "certified",
-   "families": [
-    "step:pv.term_ten_thousands"
+    "step:pv.term_thousands"
    ],
    "minutes": {
     "lesson": 3.306666,
@@ -4292,35 +3734,6 @@
    },
    "shortest": {
     "lesson": 0.299278,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "fac.decide_go_on",
-   "title": "A pair or go on",
-   "newUnit": "fac.decide_go_on",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "fac.decide_go_on"
-   ],
-   "gate": [
-    "anchor-fac.decide_go_on"
-   ],
-   "status": "certified",
-   "families": [
-    "step:fac.decide_go_on"
-   ],
-   "minutes": {
-    "lesson": 4.723332,
-    "review": 3.295
-   },
-   "budget": {
-    "lesson": 7.304166,
-    "review": 3.295
-   },
-   "shortest": {
-    "lesson": 0.470148,
     "review": 0.032102
    }
   },
@@ -4457,6 +3870,35 @@
     "step:test.ends_0_or_5"
    ],
    "minutes": {
+    "lesson": 14.436660000000002,
+    "review": 11.885000000000002
+   },
+   "budget": {
+    "lesson": 25.045830000000002,
+    "review": 11.885000000000002
+   },
+   "shortest": {
+    "lesson": 1.8371080000000002,
+    "review": 0.032102
+   }
+  },
+  {
+   "id": "test.even",
+   "title": "Even",
+   "newUnit": "test.even",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "test.even"
+   ],
+   "gate": [
+    "anchor-test.even"
+   ],
+   "status": "certified",
+   "families": [
+    "step:test.even"
+   ],
+   "minutes": {
     "lesson": 8.253330000000002,
     "review": 6.460000000000001
    },
@@ -4466,6 +3908,35 @@
    },
    "shortest": {
     "lesson": 0.982758,
+    "review": 0.032102
+   }
+  },
+  {
+   "id": "test.divides",
+   "title": "Multiples and factors",
+   "newUnit": "test.divides",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "test.divides"
+   ],
+   "gate": [
+    "NYSTP-2026-6"
+   ],
+   "status": "certified",
+   "families": [
+    "multiple_factor_test"
+   ],
+   "minutes": {
+    "lesson": 22.036656,
+    "review": 18.485
+   },
+   "budget": {
+    "lesson": 38.745828,
+    "review": 18.485
+   },
+   "shortest": {
+    "lesson": 2.8623279999999998,
     "review": 0.032102
    }
   },
@@ -4495,56 +3966,6 @@
    },
    "shortest": {
     "lesson": 0.470148,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "test.divides",
-   "title": "In the times table",
-   "newUnit": "test.divides",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "test.divides"
-   ],
-   "gate": [],
-   "status": "provisional",
-   "generated_gate": {
-    "forms": [
-     {
-      "rule": "test.divides",
-      "kind": "op",
-      "arity": 2
-     }
-    ]
-   }
-  },
-  {
-   "id": "test.even",
-   "title": "Even",
-   "newUnit": "test.even",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "test.even"
-   ],
-   "gate": [
-    "anchor-test.even"
-   ],
-   "status": "certified",
-   "families": [
-    "step:test.even"
-   ],
-   "minutes": {
-    "lesson": 8.253330000000002,
-    "review": 6.460000000000001
-   },
-   "budget": {
-    "lesson": 13.816665000000002,
-    "review": 6.460000000000001
-   },
-   "shortest": {
-    "lesson": 0.982758,
     "review": 0.032102
    }
   },
@@ -4752,35 +4173,6 @@
    }
   },
   {
-   "id": "frac.via_gap",
-   "title": "The piece missing",
-   "newUnit": "frac.via_gap",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac.via_gap"
-   ],
-   "gate": [
-    "anchor-frac.via_gap"
-   ],
-   "status": "certified",
-   "families": [
-    "step:frac.via_gap"
-   ],
-   "minutes": {
-    "lesson": 4.5433319999999995,
-    "review": 3.205
-   },
-   "budget": {
-    "lesson": 7.079165999999999,
-    "review": 3.205
-   },
-   "shortest": {
-    "lesson": 0.470148,
-    "review": 0.032102
-   }
-  },
-  {
    "id": "frac.whole_as",
    "title": "A whole in parts",
    "newUnit": "frac.whole_as",
@@ -4897,6 +4289,35 @@
    }
   },
   {
+   "id": "rel.area_side",
+   "title": "Side from the area",
+   "newUnit": "rel.area_side",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "rel.area_side"
+   ],
+   "gate": [
+    "anchor-rel.area_side"
+   ],
+   "status": "certified",
+   "families": [
+    "step:rel.area_side"
+   ],
+   "minutes": {
+    "lesson": 3.306666,
+    "review": 2.12
+   },
+   "budget": {
+    "lesson": 4.833333,
+    "review": 2.12
+   },
+   "shortest": {
+    "lesson": 0.299278,
+    "review": 0.032102
+   }
+  },
+  {
    "id": "rel.square_perimeter",
    "title": "Distance around a square",
    "newUnit": "rel.square_perimeter",
@@ -4980,64 +4401,6 @@
    },
    "shortest": {
     "lesson": 0.470148,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "rel.area_side",
-   "title": "Side from the area",
-   "newUnit": "rel.area_side",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "rel.area_side"
-   ],
-   "gate": [
-    "anchor-rel.area_side"
-   ],
-   "status": "certified",
-   "families": [
-    "step:rel.area_side"
-   ],
-   "minutes": {
-    "lesson": 3.306666,
-    "review": 2.12
-   },
-   "budget": {
-    "lesson": 4.833333,
-    "review": 2.12
-   },
-   "shortest": {
-    "lesson": 0.299278,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "logic.and_not",
-   "title": "One but not the other",
-   "newUnit": "logic.and_not",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "logic.and_not"
-   ],
-   "gate": [
-    "anchor-logic.and_not"
-   ],
-   "status": "certified",
-   "families": [
-    "step:logic.and_not"
-   ],
-   "minutes": {
-    "lesson": 3.306666,
-    "review": 2.12
-   },
-   "budget": {
-    "lesson": 4.833333,
-    "review": 2.12
-   },
-   "shortest": {
-    "lesson": 0.299278,
     "review": 0.032102
    }
   },
@@ -5361,35 +4724,6 @@
    }
   },
   {
-   "id": "test.is_greater",
-   "title": "Greater",
-   "newUnit": "test.is_greater",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "test.is_greater"
-   ],
-   "gate": [
-    "anchor-test.is_greater"
-   ],
-   "status": "certified",
-   "families": [
-    "step:test.is_greater"
-   ],
-   "minutes": {
-    "lesson": 5.779998,
-    "review": 4.29
-   },
-   "budget": {
-    "lesson": 9.324999,
-    "review": 4.29
-   },
-   "shortest": {
-    "lesson": 0.6410179999999999,
-    "review": 0.032102
-   }
-  },
-  {
    "id": "pv.unit_product",
    "title": "The place of a product",
    "newUnit": "pv.unit_product",
@@ -5444,35 +4778,6 @@
    },
    "shortest": {
     "lesson": 0.299278,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "test.zero",
-   "title": "Nothing left",
-   "newUnit": "test.zero",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "test.zero"
-   ],
-   "gate": [
-    "anchor-test.zero"
-   ],
-   "status": "certified",
-   "families": [
-    "step:test.zero"
-   ],
-   "minutes": {
-    "lesson": 8.253330000000002,
-    "review": 6.460000000000001
-   },
-   "budget": {
-    "lesson": 13.816665000000002,
-    "review": 6.460000000000001
-   },
-   "shortest": {
-    "lesson": 0.982758,
     "review": 0.032102
    }
   },
@@ -6078,35 +5383,6 @@
    }
   },
   {
-   "id": "rnd.decide_down_half",
-   "title": "Past halfway or not",
-   "newUnit": "rnd.decide_down_half",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "rnd.decide_down_half"
-   ],
-   "gate": [
-    "anchor-rnd.decide_down_half"
-   ],
-   "status": "certified",
-   "families": [
-    "step:rnd.decide_down_half"
-   ],
-   "minutes": {
-    "lesson": 4.723332,
-    "review": 3.295
-   },
-   "budget": {
-    "lesson": 7.304166,
-    "review": 3.295
-   },
-   "shortest": {
-    "lesson": 0.470148,
-    "review": 0.032102
-   }
-  },
-  {
    "id": "rnd.meth_halfway",
    "title": "Halfway number",
    "newUnit": "rnd.meth_halfway",
@@ -6174,7 +5450,6 @@
     "pv.compose",
     "pv.split",
     "rel.equation_addend",
-    "sub.decide_lend_here",
     "sub.decide_no_regroup",
     "sub.fact",
     "sub.lend"
@@ -6184,7 +5459,6 @@
     "pv.compose",
     "pv.split",
     "rel.equation_addend",
-    "sub.decide_lend_here",
     "sub.decide_no_regroup",
     "sub.fact",
     "sub.lend"
@@ -6218,7 +5492,6 @@
     "pv.add_ten",
     "pv.compose",
     "pv.split",
-    "sub.decide_lend_here",
     "sub.decide_no_regroup",
     "sub.fact",
     "sub.lend"
@@ -6227,7 +5500,6 @@
     "pv.add_ten",
     "pv.compose",
     "pv.split",
-    "sub.decide_lend_here",
     "sub.decide_no_regroup",
     "sub.fact",
     "sub.lend"
@@ -6298,63 +5570,6 @@
    }
   },
   {
-   "id": "add_sub_story",
-   "title": "add_sub_story",
-   "newUnit": "add_sub_story",
-   "composite": true,
-   "prereqs": [
-    "add.decide_carry",
-    "add.digit_on",
-    "add.fact",
-    "pv.add_ten",
-    "pv.compose",
-    "pv.ones",
-    "pv.split",
-    "pv.tens",
-    "rel.join",
-    "rel.take_away",
-    "sub.decide_lend_here",
-    "sub.decide_no_regroup",
-    "sub.fact",
-    "sub.lend"
-   ],
-   "components": [
-    "add.decide_carry",
-    "add.digit_on",
-    "add.fact",
-    "pv.add_ten",
-    "pv.compose",
-    "pv.ones",
-    "pv.split",
-    "pv.tens",
-    "rel.join",
-    "rel.take_away",
-    "sub.decide_lend_here",
-    "sub.decide_no_regroup",
-    "sub.fact",
-    "sub.lend"
-   ],
-   "gate": [
-    "MCAS-2018-17"
-   ],
-   "status": "certified",
-   "families": [
-    "add_sub_story"
-   ],
-   "minutes": {
-    "lesson": 52.436640000000004,
-    "review": 44.885000000000005
-   },
-   "budget": {
-    "lesson": 93.54582,
-    "review": 44.885000000000005
-   },
-   "shortest": {
-    "lesson": 6.963208000000002,
-    "review": 0.032102
-   }
-  },
-  {
    "id": "angle_sum",
    "title": "Adding angle parts",
    "newUnit": "angle_sum",
@@ -6394,6 +5609,61 @@
    },
    "shortest": {
     "lesson": 3.033198,
+    "review": 0.032102
+   }
+  },
+  {
+   "id": "add_sub_story",
+   "title": "add_sub_story",
+   "newUnit": "add_sub_story",
+   "composite": true,
+   "prereqs": [
+    "add.decide_carry",
+    "add.digit_on",
+    "add.fact",
+    "pv.add_ten",
+    "pv.compose",
+    "pv.ones",
+    "pv.split",
+    "pv.tens",
+    "rel.join",
+    "rel.take_away",
+    "sub.decide_no_regroup",
+    "sub.fact",
+    "sub.lend"
+   ],
+   "components": [
+    "add.decide_carry",
+    "add.digit_on",
+    "add.fact",
+    "pv.add_ten",
+    "pv.compose",
+    "pv.ones",
+    "pv.split",
+    "pv.tens",
+    "rel.join",
+    "rel.take_away",
+    "sub.decide_no_regroup",
+    "sub.fact",
+    "sub.lend"
+   ],
+   "gate": [
+    "MCAS-2018-17"
+   ],
+   "status": "certified",
+   "families": [
+    "add_sub_story"
+   ],
+   "minutes": {
+    "lesson": 52.436640000000004,
+    "review": 44.885000000000005
+   },
+   "budget": {
+    "lesson": 93.54582,
+    "review": 44.885000000000005
+   },
+   "shortest": {
+    "lesson": 6.963208000000002,
     "review": 0.032102
    }
   },
@@ -6486,39 +5756,6 @@
    },
    "shortest": {
     "lesson": 0.8118879999999999,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "angle_measure",
-   "title": "Using a protractor",
-   "newUnit": "angle_measure",
-   "composite": true,
-   "prereqs": [
-    "ang.decide_inner",
-    "ang.read"
-   ],
-   "components": [
-    "ang.decide_inner",
-    "ang.read"
-   ],
-   "gate": [
-    "MCAS-2018-10"
-   ],
-   "status": "certified",
-   "families": [
-    "angle_measure"
-   ],
-   "minutes": {
-    "lesson": 4.633332,
-    "review": 3.25
-   },
-   "budget": {
-    "lesson": 7.191666,
-    "review": 3.25
-   },
-   "shortest": {
-    "lesson": 0.470148,
     "review": 0.032102
    }
   },
@@ -6686,11 +5923,8 @@
     "frac.cmp_like",
     "frac.decide_same",
     "frac.meth_common",
-    "logic.and",
     "meth.divide",
-    "mix.decide_wholes_differ",
-    "mul.fact",
-    "test.is_less"
+    "mul.fact"
    ],
    "components": [
     "cmp.whole",
@@ -6698,11 +5932,8 @@
     "frac.cmp_like",
     "frac.decide_same",
     "frac.meth_common",
-    "logic.and",
     "meth.divide",
-    "mix.decide_wholes_differ",
-    "mul.fact",
-    "test.is_less"
+    "mul.fact"
    ],
    "gate": [
     "MCAS-2025-36"
@@ -6765,9 +5996,7 @@
    "prereqs": [
     "add.decide_carry",
     "add.fact",
-    "cmp.decide_keep",
     "cmp.whole",
-    "dist.decide_from_candidate",
     "meth.add_known_first",
     "meth.subtract_each",
     "pv.add_ten",
@@ -6777,22 +6006,18 @@
     "pv.split",
     "pv.tens",
     "rel.missing_part",
-    "sub.decide_lend_here",
     "sub.decide_no_regroup",
     "sub.fact",
     "sub.lend",
     "sub.self"
    ],
    "components": [
-    "cmp.decide_keep",
     "cmp.whole",
-    "dist.decide_from_candidate",
     "pv.add_ten",
     "pv.bring_down",
     "pv.compose",
     "pv.split",
     "rel.missing_part",
-    "sub.decide_lend_here",
     "sub.decide_no_regroup",
     "sub.fact",
     "sub.lend",
@@ -7037,16 +6262,12 @@
    "newUnit": "compare_whole",
    "composite": true,
    "prereqs": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place",
     "cmp.digits",
     "cmp.whole",
     "pv.count_places",
     "pv.split"
    ],
    "components": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place",
     "cmp.digits",
     "cmp.whole",
     "pv.count_places",
@@ -7078,8 +6299,6 @@
    "newUnit": "compare_whole_test",
    "composite": true,
    "prereqs": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place",
     "cmp.digits",
     "cmp.whole",
     "pv.count_places",
@@ -7087,8 +6306,6 @@
     "test.relation"
    ],
    "components": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place",
     "cmp.digits",
     "cmp.whole",
     "pv.count_places",
@@ -7240,28 +6457,22 @@
    "newUnit": "dec_closest",
    "composite": true,
    "prereqs": [
-    "cmp.decide_keep",
     "dec.read",
-    "dist.decide_from_candidate",
     "frac.cmp_like",
     "pv.add_ten",
     "pv.compose",
     "pv.split",
-    "sub.decide_lend_here",
     "sub.decide_no_regroup",
     "sub.fact",
     "sub.lend",
     "sub.self"
    ],
    "components": [
-    "cmp.decide_keep",
     "dec.read",
-    "dist.decide_from_candidate",
     "frac.cmp_like",
     "pv.add_ten",
     "pv.compose",
     "pv.split",
-    "sub.decide_lend_here",
     "sub.decide_no_regroup",
     "sub.fact",
     "sub.lend",
@@ -7323,6 +6534,41 @@
    }
   },
   {
+   "id": "decimal_test",
+   "title": "Checking a decimal",
+   "newUnit": "decimal_test",
+   "composite": true,
+   "prereqs": [
+    "dec.read",
+    "frac.cmp_like",
+    "frac.decide_same"
+   ],
+   "components": [
+    "dec.read",
+    "frac.cmp_like",
+    "frac.decide_same"
+   ],
+   "gate": [
+    "MCAS-2022-19"
+   ],
+   "status": "certified",
+   "families": [
+    "decimal_test"
+   ],
+   "minutes": {
+    "lesson": 17.449991999999998,
+    "review": 14.325
+   },
+   "budget": {
+    "lesson": 30.212495999999998,
+    "review": 14.325
+   },
+   "shortest": {
+    "lesson": 2.1788479999999995,
+    "review": 0.032102
+   }
+  },
+  {
    "id": "dec_order",
    "title": "dec_order",
    "newUnit": "dec_order",
@@ -7330,13 +6576,11 @@
    "prereqs": [
     "dec.read",
     "frac.cmp_like",
-    "ins.decide_here",
     "ord.place"
    ],
    "components": [
     "dec.read",
     "frac.cmp_like",
-    "ins.decide_here",
     "ord.place"
    ],
    "gate": [
@@ -7430,43 +6674,6 @@
    },
    "shortest": {
     "lesson": 0.470148,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "decimal_test",
-   "title": "Checking a decimal",
-   "newUnit": "decimal_test",
-   "composite": true,
-   "prereqs": [
-    "dec.read",
-    "frac.cmp_like",
-    "frac.decide_same",
-    "test.is_equal"
-   ],
-   "components": [
-    "dec.read",
-    "frac.cmp_like",
-    "frac.decide_same",
-    "test.is_equal"
-   ],
-   "gate": [
-    "MCAS-2022-19"
-   ],
-   "status": "certified",
-   "families": [
-    "decimal_test"
-   ],
-   "minutes": {
-    "lesson": 17.449991999999998,
-    "review": 14.325
-   },
-   "budget": {
-    "lesson": 30.212495999999998,
-    "review": 14.325
-   },
-   "shortest": {
-    "lesson": 2.1788479999999995,
     "review": 0.032102
    }
   },
@@ -7591,7 +6798,6 @@
     "cnt.parts",
     "cnt.shaded",
     "frac.decide_same",
-    "logic.and",
     "test.equal"
    ],
    "components": [
@@ -7599,7 +6805,6 @@
     "cnt.parts",
     "cnt.shaded",
     "frac.decide_same",
-    "logic.and",
     "test.equal"
    ],
    "gate": [
@@ -7653,169 +6858,6 @@
    },
    "shortest": {
     "lesson": 0.6410179999999999,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "order_lengths",
-   "title": "order_lengths",
-   "newUnit": "order_lengths",
-   "composite": true,
-   "prereqs": [
-    "add.decide_carry",
-    "add.fact",
-    "cmp.whole",
-    "ins.decide_here",
-    "mul.fact",
-    "mul.one",
-    "ord.place",
-    "pv.bring_down",
-    "pv.compose",
-    "pv.ones",
-    "pv.split",
-    "pv.tens",
-    "pv.term_tens",
-    "rel.equal_groups_total",
-    "unit.factor"
-   ],
-   "components": [
-    "add.decide_carry",
-    "add.fact",
-    "cmp.whole",
-    "ins.decide_here",
-    "mul.fact",
-    "mul.one",
-    "ord.place",
-    "pv.bring_down",
-    "pv.compose",
-    "pv.ones",
-    "pv.split",
-    "pv.tens",
-    "pv.term_tens",
-    "rel.equal_groups_total",
-    "unit.factor"
-   ],
-   "gate": [
-    "MCAS-2022-11b"
-   ],
-   "status": "certified",
-   "families": [
-    "order_lengths"
-   ],
-   "minutes": {
-    "lesson": 58.43997,
-    "review": 50.22
-   },
-   "budget": {
-    "lesson": 104.54998499999999,
-    "review": 50.22
-   },
-   "shortest": {
-    "lesson": 7.817558000000002,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "div_1digit",
-   "title": "Dividing with remainders",
-   "newUnit": "div_1digit",
-   "composite": true,
-   "prereqs": [
-    "div.decide_divide",
-    "div.qdigit",
-    "mul.fact",
-    "mul.one",
-    "pv.compose",
-    "pv.count_units",
-    "pv.split",
-    "sub.self"
-   ],
-   "components": [
-    "div.decide_divide",
-    "div.qdigit",
-    "mul.fact",
-    "mul.one",
-    "pv.compose",
-    "pv.count_units",
-    "pv.split",
-    "sub.self"
-   ],
-   "gate": [
-    "NYSTP-2026-13"
-   ],
-   "status": "certified",
-   "families": [
-    "div_1digit"
-   ],
-   "minutes": {
-    "lesson": 23.453322000000004,
-    "review": 19.660000000000004
-   },
-   "budget": {
-    "lesson": 41.216661,
-    "review": 19.660000000000004
-   },
-   "shortest": {
-    "lesson": 3.033198,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "div_in_context",
-   "title": "Grouping with leftovers",
-   "newUnit": "div_in_context",
-   "composite": true,
-   "prereqs": [
-    "div.decide_divide",
-    "div.qdigit",
-    "mul.fact",
-    "mul.one",
-    "pv.add_ten",
-    "pv.compose",
-    "pv.count_units",
-    "pv.split",
-    "rel.how_many_groups",
-    "rem.decide_drop",
-    "sub.decide_lend_here",
-    "sub.decide_no_regroup",
-    "sub.fact",
-    "sub.lend",
-    "sub.self"
-   ],
-   "components": [
-    "div.decide_divide",
-    "div.qdigit",
-    "mul.fact",
-    "mul.one",
-    "pv.add_ten",
-    "pv.compose",
-    "pv.count_units",
-    "pv.split",
-    "rel.how_many_groups",
-    "rem.decide_drop",
-    "sub.decide_lend_here",
-    "sub.decide_no_regroup",
-    "sub.fact",
-    "sub.lend",
-    "sub.self"
-   ],
-   "gate": [
-    "NYSTP-2023-43"
-   ],
-   "status": "certified",
-   "families": [
-    "div_in_context"
-   ],
-   "minutes": {
-    "lesson": 31.143318,
-    "review": 26.305
-   },
-   "budget": {
-    "lesson": 55.029159,
-    "review": 26.305
-   },
-   "shortest": {
-    "lesson": 4.0584180000000005,
     "review": 0.032102
    }
   },
@@ -7926,6 +6968,155 @@
    }
   },
   {
+   "id": "turn_degrees",
+   "title": "Turns as degrees",
+   "newUnit": "turn_degrees",
+   "composite": true,
+   "prereqs": [
+    "ang.full_turn",
+    "div.decide_divide",
+    "div.qdigit",
+    "mul.fact",
+    "pv.compose",
+    "pv.count_units",
+    "pv.split",
+    "rel.share_equally",
+    "sub.self"
+   ],
+   "components": [
+    "ang.full_turn",
+    "div.decide_divide",
+    "div.qdigit",
+    "mul.fact",
+    "pv.compose",
+    "pv.count_units",
+    "pv.split",
+    "rel.share_equally",
+    "sub.self"
+   ],
+   "gate": [
+    "MCAS-2018-38"
+   ],
+   "status": "certified",
+   "families": [
+    "turn_degrees"
+   ],
+   "minutes": {
+    "lesson": 17.089992,
+    "review": 14.145
+   },
+   "budget": {
+    "lesson": 29.762496,
+    "review": 14.145
+   },
+   "shortest": {
+    "lesson": 2.1788479999999995,
+    "review": 0.032102
+   }
+  },
+  {
+   "id": "div_1digit",
+   "title": "Dividing with remainders",
+   "newUnit": "div_1digit",
+   "composite": true,
+   "prereqs": [
+    "div.decide_divide",
+    "div.qdigit",
+    "mul.fact",
+    "mul.one",
+    "pv.compose",
+    "pv.count_units",
+    "pv.split",
+    "sub.self"
+   ],
+   "components": [
+    "div.decide_divide",
+    "div.qdigit",
+    "mul.fact",
+    "mul.one",
+    "pv.compose",
+    "pv.count_units",
+    "pv.split",
+    "sub.self"
+   ],
+   "gate": [
+    "NYSTP-2026-13"
+   ],
+   "status": "certified",
+   "families": [
+    "div_1digit"
+   ],
+   "minutes": {
+    "lesson": 23.453322000000004,
+    "review": 19.660000000000004
+   },
+   "budget": {
+    "lesson": 41.216661,
+    "review": 19.660000000000004
+   },
+   "shortest": {
+    "lesson": 3.033198,
+    "review": 0.032102
+   }
+  },
+  {
+   "id": "div_in_context",
+   "title": "Grouping with leftovers",
+   "newUnit": "div_in_context",
+   "composite": true,
+   "prereqs": [
+    "div.decide_divide",
+    "div.qdigit",
+    "mul.fact",
+    "mul.one",
+    "pv.add_ten",
+    "pv.compose",
+    "pv.count_units",
+    "pv.split",
+    "rel.how_many_groups",
+    "rem.decide_drop",
+    "sub.decide_no_regroup",
+    "sub.fact",
+    "sub.lend",
+    "sub.self"
+   ],
+   "components": [
+    "div.decide_divide",
+    "div.qdigit",
+    "mul.fact",
+    "mul.one",
+    "pv.add_ten",
+    "pv.compose",
+    "pv.count_units",
+    "pv.split",
+    "rel.how_many_groups",
+    "rem.decide_drop",
+    "sub.decide_no_regroup",
+    "sub.fact",
+    "sub.lend",
+    "sub.self"
+   ],
+   "gate": [
+    "NYSTP-2023-43"
+   ],
+   "status": "certified",
+   "families": [
+    "div_in_context"
+   ],
+   "minutes": {
+    "lesson": 31.143318,
+    "review": 26.305
+   },
+   "budget": {
+    "lesson": 55.029159,
+    "review": 26.305
+   },
+   "shortest": {
+    "lesson": 4.0584180000000005,
+    "review": 0.032102
+   }
+  },
+  {
    "id": "mul_then_div",
    "title": "Multiply, then share",
    "newUnit": "mul_then_div",
@@ -7985,6 +7176,63 @@
    }
   },
   {
+   "id": "order_lengths",
+   "title": "order_lengths",
+   "newUnit": "order_lengths",
+   "composite": true,
+   "prereqs": [
+    "add.decide_carry",
+    "add.fact",
+    "cmp.whole",
+    "mul.fact",
+    "mul.one",
+    "ord.place",
+    "pv.bring_down",
+    "pv.compose",
+    "pv.ones",
+    "pv.split",
+    "pv.tens",
+    "pv.term_tens",
+    "rel.equal_groups_total",
+    "unit.factor"
+   ],
+   "components": [
+    "add.decide_carry",
+    "add.fact",
+    "cmp.whole",
+    "mul.fact",
+    "mul.one",
+    "ord.place",
+    "pv.bring_down",
+    "pv.compose",
+    "pv.ones",
+    "pv.split",
+    "pv.tens",
+    "pv.term_tens",
+    "rel.equal_groups_total",
+    "unit.factor"
+   ],
+   "gate": [
+    "MCAS-2022-11b"
+   ],
+   "status": "certified",
+   "families": [
+    "order_lengths"
+   ],
+   "minutes": {
+    "lesson": 58.43997,
+    "review": 50.22
+   },
+   "budget": {
+    "lesson": 104.54998499999999,
+    "review": 50.22
+   },
+   "shortest": {
+    "lesson": 7.817558000000002,
+    "review": 0.032102
+   }
+  },
+  {
    "id": "sub_then_div",
    "title": "Subtract, then group",
    "newUnit": "sub_then_div",
@@ -8002,7 +7250,6 @@
     "rel.how_many_groups",
     "rel.take_away",
     "rem.decide_drop",
-    "sub.decide_lend_here",
     "sub.decide_no_regroup",
     "sub.fact",
     "sub.lend",
@@ -8021,7 +7268,6 @@
     "rel.how_many_groups",
     "rel.take_away",
     "rem.decide_drop",
-    "sub.decide_lend_here",
     "sub.decide_no_regroup",
     "sub.fact",
     "sub.lend",
@@ -8044,53 +7290,6 @@
    },
    "shortest": {
     "lesson": 7.304948000000001,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "turn_degrees",
-   "title": "Turns as degrees",
-   "newUnit": "turn_degrees",
-   "composite": true,
-   "prereqs": [
-    "ang.full_turn",
-    "div.decide_divide",
-    "div.qdigit",
-    "mul.fact",
-    "pv.compose",
-    "pv.count_units",
-    "pv.split",
-    "rel.share_equally",
-    "sub.self"
-   ],
-   "components": [
-    "ang.full_turn",
-    "div.decide_divide",
-    "div.qdigit",
-    "mul.fact",
-    "pv.compose",
-    "pv.count_units",
-    "pv.split",
-    "rel.share_equally",
-    "sub.self"
-   ],
-   "gate": [
-    "MCAS-2018-38"
-   ],
-   "status": "certified",
-   "families": [
-    "turn_degrees"
-   ],
-   "minutes": {
-    "lesson": 17.089992,
-    "review": 14.145
-   },
-   "budget": {
-    "lesson": 29.762496,
-    "review": 14.145
-   },
-   "shortest": {
-    "lesson": 2.1788479999999995,
     "review": 0.032102
    }
   },
@@ -8219,12 +7418,10 @@
     "frac.meth_common",
     "frac.meth_numerators",
     "frac.via_numerators",
-    "mul.fact",
-    "test.is_equal"
+    "mul.fact"
    ],
    "components": [
-    "mul.fact",
-    "test.is_equal"
+    "mul.fact"
    ],
    "gate": [
     "MCAS-2018-35b"
@@ -8373,14 +7570,12 @@
     "frac.meth_numerators",
     "frac.via_benchmark",
     "frac.via_numerators",
-    "ins.decide_here",
     "mul.double",
     "mul.fact",
     "mul.one",
     "ord.place"
    ],
    "components": [
-    "ins.decide_here",
     "mul.fact",
     "ord.place"
    ],
@@ -8401,45 +7596,6 @@
    },
    "shortest": {
     "lesson": 3.989288,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "round",
-   "title": "Rounding",
-   "newUnit": "round",
-   "composite": true,
-   "prereqs": [
-    "pv.compose",
-    "pv.split",
-    "pv.zero_out",
-    "rnd.decide_down",
-    "rnd.meth_digit"
-   ],
-   "components": [
-    "pv.compose",
-    "pv.split",
-    "pv.zero_out",
-    "rnd.decide_down",
-    "rnd.meth_digit"
-   ],
-   "gate": [
-    "GEN-stated-round"
-   ],
-   "status": "certified",
-   "families": [
-    "round"
-   ],
-   "minutes": {
-    "lesson": 12.143328,
-    "review": 9.805
-   },
-   "budget": {
-    "lesson": 20.779164,
-    "review": 9.805
-   },
-   "shortest": {
-    "lesson": 1.495368,
     "review": 0.032102
    }
   },
@@ -8493,37 +7649,41 @@
    }
   },
   {
-   "id": "from_units",
-   "title": "Numbers from place values",
-   "newUnit": "from_units",
+   "id": "round",
+   "title": "Rounding",
+   "newUnit": "round",
    "composite": true,
    "prereqs": [
-    "pv.combine",
-    "pv.term_tens",
-    "pv.term_thousands"
+    "pv.compose",
+    "pv.split",
+    "pv.zero_out",
+    "rnd.decide_down",
+    "rnd.meth_digit"
    ],
    "components": [
-    "pv.combine",
-    "pv.term_tens",
-    "pv.term_thousands"
+    "pv.compose",
+    "pv.split",
+    "pv.zero_out",
+    "rnd.decide_down",
+    "rnd.meth_digit"
    ],
    "gate": [
-    "NYSTP-2025-40"
+    "GEN-stated-round"
    ],
    "status": "certified",
    "families": [
-    "from_units"
+    "round"
    ],
    "minutes": {
-    "lesson": 5.779998,
-    "review": 4.29
+    "lesson": 12.143328,
+    "review": 9.805
    },
    "budget": {
-    "lesson": 9.324999,
-    "review": 4.29
+    "lesson": 20.779164,
+    "review": 9.805
    },
    "shortest": {
-    "lesson": 0.6410179999999999,
+    "lesson": 1.495368,
     "review": 0.032102
    }
   },
@@ -8563,68 +7723,17 @@
    }
   },
   {
-   "id": "forms_compare",
-   "title": "Comparing expanded forms",
-   "newUnit": "forms_compare",
-   "composite": true,
-   "prereqs": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place",
-    "cmp.digits",
-    "cmp.whole",
-    "pv.count_places",
-    "pv.decide_no_term",
-    "pv.split",
-    "pv.term_hundreds",
-    "pv.term_tens",
-    "pv.term_thousands"
-   ],
-   "components": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place",
-    "cmp.digits",
-    "cmp.whole",
-    "pv.count_places",
-    "pv.decide_no_term",
-    "pv.split",
-    "pv.term_hundreds",
-    "pv.term_tens",
-    "pv.term_thousands"
-   ],
-   "gate": [
-    "MCAS-2022-22c"
-   ],
-   "status": "certified",
-   "families": [
-    "forms_compare"
-   ],
-   "minutes": {
-    "lesson": 35.213316000000006,
-    "review": 29.740000000000002
-   },
-   "budget": {
-    "lesson": 62.21665800000001,
-    "review": 29.740000000000002
-   },
-   "shortest": {
-    "lesson": 4.571028,
-    "review": 0.032102
-   }
-  },
-  {
    "id": "expanded",
    "title": "Expanded form",
    "newUnit": "expanded",
    "composite": true,
    "prereqs": [
-    "pv.decide_no_term",
     "pv.split",
     "pv.term_hundreds",
     "pv.term_ten_thousands",
     "pv.term_thousands"
    ],
    "components": [
-    "pv.decide_no_term",
     "pv.split",
     "pv.term_hundreds",
     "pv.term_ten_thousands",
@@ -8651,6 +7760,84 @@
    }
   },
   {
+   "id": "forms_compare",
+   "title": "Comparing expanded forms",
+   "newUnit": "forms_compare",
+   "composite": true,
+   "prereqs": [
+    "cmp.digits",
+    "cmp.whole",
+    "pv.count_places",
+    "pv.split",
+    "pv.term_hundreds",
+    "pv.term_tens",
+    "pv.term_thousands"
+   ],
+   "components": [
+    "cmp.digits",
+    "cmp.whole",
+    "pv.count_places",
+    "pv.split",
+    "pv.term_hundreds",
+    "pv.term_tens",
+    "pv.term_thousands"
+   ],
+   "gate": [
+    "MCAS-2022-22c"
+   ],
+   "status": "certified",
+   "families": [
+    "forms_compare"
+   ],
+   "minutes": {
+    "lesson": 35.213316000000006,
+    "review": 29.740000000000002
+   },
+   "budget": {
+    "lesson": 62.21665800000001,
+    "review": 29.740000000000002
+   },
+   "shortest": {
+    "lesson": 4.571028,
+    "review": 0.032102
+   }
+  },
+  {
+   "id": "from_units",
+   "title": "Numbers from place values",
+   "newUnit": "from_units",
+   "composite": true,
+   "prereqs": [
+    "pv.combine",
+    "pv.term_tens",
+    "pv.term_thousands"
+   ],
+   "components": [
+    "pv.combine",
+    "pv.term_tens",
+    "pv.term_thousands"
+   ],
+   "gate": [
+    "NYSTP-2025-40"
+   ],
+   "status": "certified",
+   "families": [
+    "from_units"
+   ],
+   "minutes": {
+    "lesson": 5.779998,
+    "review": 4.29
+   },
+   "budget": {
+    "lesson": 9.324999,
+    "review": 4.29
+   },
+   "shortest": {
+    "lesson": 0.6410179999999999,
+    "review": 0.032102
+   }
+  },
+  {
    "id": "mul_then_group",
    "title": "Packing into containers",
    "newUnit": "mul_then_group",
@@ -8667,7 +7854,6 @@
     "rel.equal_groups_total",
     "rel.how_many_groups",
     "rem.decide_drop",
-    "sub.decide_lend_here",
     "sub.decide_no_regroup",
     "sub.fact",
     "sub.lend",
@@ -8685,7 +7871,6 @@
     "rel.equal_groups_total",
     "rel.how_many_groups",
     "rem.decide_drop",
-    "sub.decide_lend_here",
     "sub.decide_no_regroup",
     "sub.fact",
     "sub.lend",
@@ -8782,45 +7967,49 @@
    }
   },
   {
-   "id": "prime_test",
-   "title": "Prime or not",
-   "newUnit": "prime_test",
+   "id": "multiple_with_factor_test",
+   "title": "Multiples with a factor",
+   "newUnit": "multiple_with_factor_test",
    "composite": true,
    "prereqs": [
-    "cnt.next",
-    "fac.decide_go_on",
-    "fac.decide_stop",
-    "fac.is_prime",
-    "fac.one",
-    "mul.missing_fact",
+    "div.decide_divide",
+    "div.qdigit",
+    "mul.fact",
+    "mul.one",
+    "pv.count_units",
+    "pv.split",
+    "sub.fact",
+    "sub.self",
     "test.divides"
    ],
    "components": [
-    "cnt.next",
-    "fac.decide_go_on",
-    "fac.decide_stop",
-    "fac.is_prime",
-    "fac.one",
-    "mul.missing_fact",
+    "div.decide_divide",
+    "div.qdigit",
+    "mul.fact",
+    "mul.one",
+    "pv.count_units",
+    "pv.split",
+    "sub.fact",
+    "sub.self",
     "test.divides"
    ],
    "gate": [
-    "MCAS-2022-36"
+    "NYSTP-2025-29"
    ],
    "status": "certified",
    "families": [
-    "prime_test"
+    "multiple_with_factor_test"
    ],
    "minutes": {
-    "lesson": 10.906661999999999,
-    "review": 8.719999999999999
+    "lesson": 23.273322,
+    "review": 19.57
    },
    "budget": {
-    "lesson": 18.533330999999997,
-    "review": 8.719999999999999
+    "lesson": 40.991661,
+    "review": 19.57
    },
    "shortest": {
-    "lesson": 1.3244980000000002,
+    "lesson": 3.033198,
     "review": 0.032102
    }
   },
@@ -8831,7 +8020,6 @@
    "composite": true,
    "prereqs": [
     "cnt.next",
-    "fac.decide_go_on",
     "fac.decide_stop",
     "fac.one",
     "mul.missing_fact",
@@ -8841,7 +8029,6 @@
    ],
    "components": [
     "cnt.next",
-    "fac.decide_go_on",
     "fac.decide_stop",
     "fac.one",
     "mul.missing_fact",
@@ -8870,13 +8057,53 @@
    }
   },
   {
+   "id": "prime_test",
+   "title": "Prime or not",
+   "newUnit": "prime_test",
+   "composite": true,
+   "prereqs": [
+    "cnt.next",
+    "fac.decide_stop",
+    "fac.is_prime",
+    "fac.one",
+    "mul.missing_fact",
+    "test.divides"
+   ],
+   "components": [
+    "cnt.next",
+    "fac.decide_stop",
+    "fac.is_prime",
+    "fac.one",
+    "mul.missing_fact",
+    "test.divides"
+   ],
+   "gate": [
+    "MCAS-2022-36"
+   ],
+   "status": "certified",
+   "families": [
+    "prime_test"
+   ],
+   "minutes": {
+    "lesson": 10.906661999999999,
+    "review": 8.719999999999999
+   },
+   "budget": {
+    "lesson": 18.533330999999997,
+    "review": 8.719999999999999
+   },
+   "shortest": {
+    "lesson": 1.3244980000000002,
+    "review": 0.032102
+   }
+  },
+  {
    "id": "factors_story",
    "title": "Factors in rows",
    "newUnit": "factors_story",
    "composite": true,
    "prereqs": [
     "cnt.next",
-    "fac.decide_go_on",
     "fac.decide_stop",
     "fac.one",
     "mul.missing_fact",
@@ -8885,7 +8112,6 @@
    ],
    "components": [
     "cnt.next",
-    "fac.decide_go_on",
     "fac.decide_stop",
     "fac.one",
     "mul.missing_fact",
@@ -9223,6 +8449,43 @@
    }
   },
   {
+   "id": "more_than_one",
+   "title": "More than one whole?",
+   "newUnit": "more_than_one",
+   "composite": true,
+   "prereqs": [
+    "cmp.whole",
+    "frac.unit_count",
+    "frac.whole_as",
+    "mul.one"
+   ],
+   "components": [
+    "cmp.whole",
+    "frac.unit_count",
+    "frac.whole_as",
+    "mul.one"
+   ],
+   "gate": [
+    "NYSTP-2024-42"
+   ],
+   "status": "certified",
+   "families": [
+    "more_than_one"
+   ],
+   "minutes": {
+    "lesson": 8.253330000000002,
+    "review": 6.460000000000001
+   },
+   "budget": {
+    "lesson": 13.816665000000002,
+    "review": 6.460000000000001
+   },
+   "shortest": {
+    "lesson": 0.982758,
+    "review": 0.032102
+   }
+  },
+  {
    "id": "to_improper",
    "title": "to_improper",
    "newUnit": "to_improper",
@@ -9291,39 +8554,6 @@
    },
    "shortest": {
     "lesson": 0.6410179999999999,
-    "review": 0.032102
-   }
-  },
-  {
-   "id": "multiple_factor_test",
-   "title": "Multiples and factors",
-   "newUnit": "multiple_factor_test",
-   "composite": true,
-   "prereqs": [
-    "logic.and_not",
-    "test.divides"
-   ],
-   "components": [
-    "logic.and_not",
-    "test.divides"
-   ],
-   "gate": [
-    "NYSTP-2026-6"
-   ],
-   "status": "certified",
-   "families": [
-    "multiple_factor_test"
-   ],
-   "minutes": {
-    "lesson": 22.036656,
-    "review": 18.485
-   },
-   "budget": {
-    "lesson": 38.745828,
-    "review": 18.485
-   },
-   "shortest": {
-    "lesson": 2.8623279999999998,
     "review": 0.032102
    }
   },
@@ -9840,45 +9070,6 @@
    }
   },
   {
-   "id": "more_than_one",
-   "title": "More than one whole?",
-   "newUnit": "more_than_one",
-   "composite": true,
-   "prereqs": [
-    "cmp.whole",
-    "frac.unit_count",
-    "frac.whole_as",
-    "mul.one",
-    "test.is_greater"
-   ],
-   "components": [
-    "cmp.whole",
-    "frac.unit_count",
-    "frac.whole_as",
-    "mul.one",
-    "test.is_greater"
-   ],
-   "gate": [
-    "NYSTP-2024-42"
-   ],
-   "status": "certified",
-   "families": [
-    "more_than_one"
-   ],
-   "minutes": {
-    "lesson": 8.253330000000002,
-    "review": 6.460000000000001
-   },
-   "budget": {
-    "lesson": 13.816665000000002,
-    "review": 6.460000000000001
-   },
-   "shortest": {
-    "lesson": 0.982758,
-    "review": 0.032102
-   }
-  },
-  {
    "id": "mul_2by2",
    "title": "Two-digit times two-digit",
    "newUnit": "mul_2by2",
@@ -9963,57 +9154,6 @@
    }
   },
   {
-   "id": "multiple_with_factor_test",
-   "title": "Multiples with a factor",
-   "newUnit": "multiple_with_factor_test",
-   "composite": true,
-   "prereqs": [
-    "div.decide_divide",
-    "div.qdigit",
-    "logic.and",
-    "mul.fact",
-    "mul.one",
-    "pv.count_units",
-    "pv.split",
-    "sub.fact",
-    "sub.self",
-    "test.divides",
-    "test.zero"
-   ],
-   "components": [
-    "div.decide_divide",
-    "div.qdigit",
-    "logic.and",
-    "mul.fact",
-    "mul.one",
-    "pv.count_units",
-    "pv.split",
-    "sub.fact",
-    "sub.self",
-    "test.divides",
-    "test.zero"
-   ],
-   "gate": [
-    "NYSTP-2025-29"
-   ],
-   "status": "certified",
-   "families": [
-    "multiple_with_factor_test"
-   ],
-   "minutes": {
-    "lesson": 23.273322,
-    "review": 19.57
-   },
-   "budget": {
-    "lesson": 40.991661,
-    "review": 19.57
-   },
-   "shortest": {
-    "lesson": 3.033198,
-    "review": 0.032102
-   }
-  },
-  {
    "id": "order_whole",
    "title": "Ordering whole numbers",
    "newUnit": "order_whole",
@@ -10062,12 +9202,10 @@
    "newUnit": "order_units",
    "composite": true,
    "prereqs": [
-    "ins.decide_here",
     "ord.place",
     "unit.compare"
    ],
    "components": [
-    "ins.decide_here",
     "ord.place",
     "unit.compare"
    ],
@@ -10097,10 +9235,6 @@
    "newUnit": "round_cards",
    "composite": true,
    "prereqs": [
-    "card.decide_fits_high",
-    "card.decide_fits_low",
-    "card.decide_high_binds",
-    "card.decide_low_binds",
     "card.put",
     "cmp.digits",
     "cnt.prev",
@@ -10110,16 +9244,11 @@
     "pv.compose",
     "pv.half_unit",
     "pv.split",
-    "sub.decide_lend_here",
     "sub.decide_no_regroup",
     "sub.fact",
     "sub.lend"
    ],
    "components": [
-    "card.decide_fits_high",
-    "card.decide_fits_low",
-    "card.decide_high_binds",
-    "card.decide_low_binds",
     "card.put",
     "cmp.digits",
     "cnt.prev",
@@ -10129,7 +9258,6 @@
     "pv.compose",
     "pv.half_unit",
     "pv.split",
-    "sub.decide_lend_here",
     "sub.decide_no_regroup",
     "sub.fact",
     "sub.lend"
@@ -10682,8 +9810,7 @@
     "cnt.parts",
     "cnt.shaded",
     "frac.meth_half",
-    "frac_compare_half",
-    "test.is_equal"
+    "frac_compare_half"
    ],
    "components": [
     "cmp.whole",
@@ -10691,8 +9818,7 @@
     "cnt.shaded",
     "frac.meth_half",
     "frac.via_benchmark",
-    "mul.double",
-    "test.is_equal"
+    "mul.double"
    ],
    "gate": [
     "GEN-stated-equiv_test_model"
@@ -10797,8 +9923,6 @@
    "newUnit": "words_compare_test",
    "composite": true,
    "prereqs": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place",
     "cmp.digits",
     "cmp.whole",
     "from_words",
@@ -10807,8 +9931,6 @@
     "test.relation"
    ],
    "components": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place",
     "cmp.digits",
     "cmp.whole",
     "name.periods",
@@ -10846,7 +9968,6 @@
    "composite": true,
    "prereqs": [
     "frac_sum_test",
-    "logic.and",
     "mix.decide_keep",
     "mix.meth_convert",
     "mix.meth_wholes"
@@ -10885,7 +10006,6 @@
    "prereqs": [
     "frac.cmp_like",
     "frac.decide_same",
-    "test.is_equal",
     "whole_times"
    ],
    "components": [
@@ -10893,8 +10013,7 @@
     "frac.decide_same",
     "frac.of_parts",
     "frac.unit_count",
-    "mul.fact",
-    "test.is_equal"
+    "mul.fact"
    ],
    "gate": [
     "MCAS-2026-8"
@@ -12311,7 +11430,7 @@
    }
   },
   "MCAS-2018-10": {
-   "node": "angle_measure",
+   "node": "ang.read",
    "kind": "gate",
    "format": "rack",
    "status": "certified",
@@ -16395,7 +15514,7 @@
    }
   },
   "NYSTP-2026-6": {
-   "node": "multiple_factor_test",
+   "node": "test.divides",
    "kind": "gate",
    "format": "rack",
    "status": "certified",
@@ -16582,26 +15701,6 @@
     }
    }
   },
-  "anchor-ang.decide_inner": {
-   "node": "ang.decide_inner",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.112102,
-    "careful": 0.7141660000000001,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "ang.decide_inner": [
-      0.04,
-      0.098333
-     ]
-    }
-   }
-  },
   "anchor-ang.read": {
    "node": "ang.read",
    "kind": "gate",
@@ -16638,106 +15737,6 @@
      "ang.straight": [
       0.04,
       0.075833
-     ]
-    }
-   }
-  },
-  "anchor-card.decide_fits_high": {
-   "node": "card.decide_fits_high",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.152102,
-    "careful": 0.8124990000000001,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "card.decide_fits_high": [
-      0.04,
-      0.098333
-     ]
-    }
-   }
-  },
-  "anchor-card.decide_fits_low": {
-   "node": "card.decide_fits_low",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.152102,
-    "careful": 0.8124990000000001,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "card.decide_fits_low": [
-      0.04,
-      0.098333
-     ]
-    }
-   }
-  },
-  "anchor-card.decide_high_binds": {
-   "node": "card.decide_high_binds",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.112102,
-    "careful": 0.7141660000000001,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "card.decide_high_binds": [
-      0.04,
-      0.098333
-     ]
-    }
-   }
-  },
-  "anchor-card.decide_low_binds": {
-   "node": "card.decide_low_binds",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.112102,
-    "careful": 0.7141660000000001,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "card.decide_low_binds": [
-      0.04,
-      0.098333
-     ]
-    }
-   }
-  },
-  "anchor-card.decide_places_free": {
-   "node": "card.decide_places_free",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.152102,
-    "careful": 0.8124990000000001,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "card.decide_places_free": [
-      0.04,
-      0.098333
      ]
     }
    }
@@ -16802,66 +15801,6 @@
     }
    }
   },
-  "anchor-cmp.decide_keep": {
-   "node": "cmp.decide_keep",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.112102,
-    "careful": 0.7141660000000001,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "cmp.decide_keep": [
-      0.04,
-      0.098333
-     ]
-    }
-   }
-  },
-  "anchor-cmp.decide_more_places": {
-   "node": "cmp.decide_more_places",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.112102,
-    "careful": 0.7141660000000001,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "cmp.decide_more_places": [
-      0.04,
-      0.098333
-     ]
-    }
-   }
-  },
-  "anchor-cmp.decide_next_place": {
-   "node": "cmp.decide_next_place",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.152102,
-    "careful": 0.8124990000000001,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "cmp.decide_next_place": [
-      0.04,
-      0.098333
-     ]
-    }
-   }
-  },
   "anchor-cmp.digits": {
    "node": "cmp.digits",
    "kind": "gate",
@@ -16908,8 +15847,8 @@
    "format": "rack",
    "status": "certified",
    "par": {
-    "fast": 0.072102,
-    "careful": 0.6158330000000001,
+    "fast": 0.512102,
+    "careful": 1.697496,
     "read": [
      0.005435,
      0.466667
@@ -17158,26 +16097,6 @@
      "dec.read_model": [
       0.04,
       0.075833
-     ]
-    }
-   }
-  },
-  "anchor-dist.decide_from_candidate": {
-   "node": "dist.decide_from_candidate",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.112102,
-    "careful": 0.7141660000000001,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "dist.decide_from_candidate": [
-      0.04,
-      0.098333
      ]
     }
    }
@@ -17498,26 +16417,6 @@
      "eq.write_total": [
       0.04,
       0.075833
-     ]
-    }
-   }
-  },
-  "anchor-fac.decide_go_on": {
-   "node": "fac.decide_go_on",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.112102,
-    "careful": 0.7141660000000001,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "fac.decide_go_on": [
-      0.04,
-      0.098333
      ]
     }
    }
@@ -17882,26 +16781,6 @@
     }
    }
   },
-  "anchor-frac.via_gap": {
-   "node": "frac.via_gap",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.112102,
-    "careful": 0.6691659999999999,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "frac.via_gap": [
-      0.04,
-      0.075833
-     ]
-    }
-   }
-  },
   "anchor-frac.via_numerators": {
    "node": "frac.via_numerators",
    "kind": "gate",
@@ -18002,26 +16881,6 @@
     }
    }
   },
-  "anchor-ins.decide_here": {
-   "node": "ins.decide_here",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.112102,
-    "careful": 0.7141660000000001,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "ins.decide_here": [
-      0.04,
-      0.098333
-     ]
-    }
-   }
-  },
   "anchor-line.count_on": {
    "node": "line.count_on",
    "kind": "gate",
@@ -18036,46 +16895,6 @@
     ],
     "commit": {
      "line.count_on": [
-      0.04,
-      0.075833
-     ]
-    }
-   }
-  },
-  "anchor-logic.and": {
-   "node": "logic.and",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.072102,
-    "careful": 0.593333,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "logic.and": [
-      0.04,
-      0.075833
-     ]
-    }
-   }
-  },
-  "anchor-logic.and_not": {
-   "node": "logic.and_not",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.072102,
-    "careful": 0.593333,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "logic.and_not": [
       0.04,
       0.075833
      ]
@@ -18376,26 +17195,6 @@
     ],
     "commit": {
      "mix.decide_no_trade": [
-      0.04,
-      0.098333
-     ]
-    }
-   }
-  },
-  "anchor-mix.decide_wholes_differ": {
-   "node": "mix.decide_wholes_differ",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.152102,
-    "careful": 0.8124990000000001,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "mix.decide_wholes_differ": [
       0.04,
       0.098333
      ]
@@ -18838,26 +17637,6 @@
      "pv.count_units": [
       0.04,
       0.075833
-     ]
-    }
-   }
-  },
-  "anchor-pv.decide_no_term": {
-   "node": "pv.decide_no_term",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.232102,
-    "careful": 1.009165,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "pv.decide_no_term": [
-      0.04,
-      0.098333
      ]
     }
    }
@@ -19662,26 +18441,6 @@
     }
    }
   },
-  "anchor-rnd.decide_down_half": {
-   "node": "rnd.decide_down_half",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.112102,
-    "careful": 0.7141660000000001,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "rnd.decide_down_half": [
-      0.04,
-      0.098333
-     ]
-    }
-   }
-  },
   "anchor-rnd.meth_digit": {
    "node": "rnd.meth_digit",
    "kind": "gate",
@@ -19738,26 +18497,6 @@
      "scale.one_interval": [
       0.04,
       0.075833
-     ]
-    }
-   }
-  },
-  "anchor-sub.decide_lend_here": {
-   "node": "sub.decide_lend_here",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.232102,
-    "careful": 1.009165,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "sub.decide_lend_here": [
-      0.04,
-      0.098333
      ]
     }
    }
@@ -19848,8 +18587,8 @@
    "format": "rack",
    "status": "certified",
    "par": {
-    "fast": 0.232102,
-    "careful": 0.896665,
+    "fast": 0.43210200000000004,
+    "careful": 1.27583,
     "read": [
      0.005435,
      0.466667
@@ -19902,100 +18641,20 @@
     }
    }
   },
-  "anchor-test.is_equal": {
-   "node": "test.is_equal",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.152102,
-    "careful": 0.744999,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "test.is_equal": [
-      0.04,
-      0.075833
-     ]
-    }
-   }
-  },
-  "anchor-test.is_greater": {
-   "node": "test.is_greater",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.152102,
-    "careful": 0.744999,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "test.is_greater": [
-      0.04,
-      0.075833
-     ]
-    }
-   }
-  },
-  "anchor-test.is_less": {
-   "node": "test.is_less",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.112102,
-    "careful": 0.6691659999999999,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "test.is_less": [
-      0.04,
-      0.075833
-     ]
-    }
-   }
-  },
   "anchor-test.relation": {
    "node": "test.relation",
    "kind": "gate",
    "format": "rack",
    "status": "certified",
    "par": {
-    "fast": 0.072102,
-    "careful": 0.593333,
+    "fast": 0.392102,
+    "careful": 1.199997,
     "read": [
      0.005435,
      0.466667
     ],
     "commit": {
      "test.relation": [
-      0.04,
-      0.075833
-     ]
-    }
-   }
-  },
-  "anchor-test.zero": {
-   "node": "test.zero",
-   "kind": "gate",
-   "format": "rack",
-   "status": "certified",
-   "par": {
-    "fast": 0.232102,
-    "careful": 0.896665,
-    "read": [
-     0.005435,
-     0.466667
-    ],
-    "commit": {
-     "test.zero": [
       0.04,
       0.075833
      ]

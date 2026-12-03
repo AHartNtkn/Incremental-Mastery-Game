@@ -287,6 +287,14 @@ case, and the gap between them is a leap. The unnamed nodes are the gaps.
    the pair (hypothesis (A), §7.4; §7.8 item 6). Executions, inferences and
    recognitions always have a separating problem, their own single-step
    gate (§7.15 items 9–10), so they are never merged (§7.17 item 2).
+   A step whose whole input domain V is finite and declared is a unit
+   only if some posing certifies it: recall is the skill there, the best
+   posing is all of V, and a player who knows how many tuples give each
+   result passes it with g* = Π_o n_o! / |V|!. Where g* > MAX_GUESS the
+   step is *local*: it stays on the traces and is committed, and it is
+   taught and graded as local work of every gate where it occurs (§7.14
+   item 3), with no node of its own. Where g* ≤ MAX_GUESS its item poses
+   all of V together ([note 137](../docs/theory/137-finite-steps-are-not-units.md)).
 4. *Anchor.* Order the atoms so that each has an anchor in the bank; write
    anchors where missing. The order is a *requirement* order relative to
    the declared problem formats, not a learning-gate order; the edges

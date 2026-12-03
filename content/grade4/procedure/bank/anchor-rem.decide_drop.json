@@ -1,23 +1,23 @@
 {
  "id": "anchor-rem.decide_drop",
  "family": "step:rem.decide_drop",
- "numbers": "written (the inputs of MCAS-2022-29 step s22)",
+ "numbers": "written (the inputs of MCAS-2019-15 step s21)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "389 people need a ride, and each van holds 3 people. How many vans are needed so that everyone gets a ride?",
+   "text": "Each poster takes 4 pins. How many posters can be hung with the pins?",
    "asks": [
     {
      "situation": "how_many_groups",
      "q": [
-      389,
-      3
+      33,
+      4
      ],
-     "leftover": "must_fit"
+     "leftover": "drop"
     }
    ]
   },
-  "in1": 2
+  "in1": 1
  },
  "traces": [
   {
@@ -31,8 +31,8 @@
       "given:in0",
       "given:in1"
      ],
-     "result": "one more for what is left",
-     "reason": "2 are left over and every one must go somewhere: one more",
+     "result": "drop what is left",
+     "reason": "the 1 left over cannot fill another, and only full ones count",
      "kind": "decision",
      "options": [
       "one more for what is left",
