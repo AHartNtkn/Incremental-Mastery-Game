@@ -30,8 +30,8 @@ on the menu at every later site of the scope with the same goal. A
 production is excluded from a menu only by trying every tuple. Tuples are
 tried lazily (see `search`): a run that fails before reading an input
 settles every tuple that agrees on what it read, which is exact. When a
-search passes LIMIT runs without a binding, the menu is marked incomplete
-(note 54 C3).
+production's search, over all its signatures, passes LIMIT runs without a
+binding, the menu is marked incomplete (note 54 C3).
 """
 import itertools
 import json
@@ -195,6 +195,20 @@ class FactHole(list):
     __eq__ = __ne__ = __lt__ = __le__ = __gt__ = __ge__ = __hash__ = __bool__ = _need
 
 
+class _RefusingLog(list):
+    """The search's reading log: a reading within the margin refuses the run
+    when it is read, before the run reads another hole. The run would be
+    refused after it anyway (the check below), whatever fills the holes it has
+    not read yet, so the subtree is settled by that one run, as for any
+    refusal. Without this, a figure read within the margin early (a corner
+    nearly on a line) was refused only after every later input was branched
+    on (c.I45 on a 24-point figure: 200 000 runs, 40 s, menu incomplete)."""
+    def append(self, x):
+        list.append(self, x)
+        if P.within_margin(x[1]):
+            raise AssertionError("a reading within the margin")
+
+
 def search(rule, sig, a, goal, budget):
     """Is there a tuple on which `rule` has a result with every kind in goal?
     Returns (True, used) when found, (False, used) when every tuple was
@@ -222,7 +236,7 @@ def search(rule, sig, a, goal, budget):
             # reading within the margin, no exact incidence without a datum
             # (note 62 G2, note 64 J6, note 61 F2)
             if P.READING.get("known") is not None:
-                P.READING["log"] = []
+                P.READING["log"] = _RefusingLog()
             rs = try_rule(rule, tup, a["pt"])
             if P.READING.get("log") and any(P.within_margin(d) for _, d, _ in P.READING["log"]):
                 return False
@@ -349,13 +363,18 @@ def _menus_for_trace(flat, steps, givens, palette, read_last):
                     continue
                 verdict = False
                 try:
+                    # one search per production: its signatures share the LIMIT runs (a production
+                    # with a counted port has a signature per count, up to the figure's points)
+                    left = LIMIT
                     for sig in signatures(other, len(a["pt"])):
-                        ok, _ = search(other, sig, a, goal, LIMIT)
+                        ok, ran = search(other, sig, a, goal, left)
+                        left -= ran
                         if ok:
                             verdict = True
                             break
-                        if ok is None:
+                        if ok is None or left <= 0:
                             verdict = None
+                            break
                 except (Unsearchable, Faulted) as e:
                     if isinstance(e, Faulted):
                         FAULTS[str(e).split(":")[0]] = str(e)
