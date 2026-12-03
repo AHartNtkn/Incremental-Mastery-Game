@@ -14,7 +14,7 @@ would change and why, and wait. Every other document is edited freely
 under the rules below. Where any other text disagrees with a locked
 section, the other text is wrong and is fixed.
 
-Locked so far: mastery learning ([`docs/design.md`](docs/design.md#philosophy-mastery-learning)).
+Locked so far: mastery learning ([`docs/design.md`](docs/design.md#philosophy-mastery-learning)); how skills are found ([`procedure/P.md`](procedure/P.md#philosophy-how-skills-are-found), moving with the skill-finding procedure when that file is replaced).
 
 ## Anthony's rulings (read first)
 

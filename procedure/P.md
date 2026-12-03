@@ -1,5 +1,21 @@
 # Procedure P: identifying the skills and building a subject's items
 
+## Philosophy: how skills are found
+
+> **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
+
+**What the search must produce.** Every skill a learner must master to reach the subject's goal, each one something a learner can fail on its own, with nothing left out and nothing taken as already known. A missing skill is never noticed by anyone. It just makes every lesson that needs it fail for a reason no lesson teaches. So completeness matters more than anything else here.
+
+**Find skills by solving problems.** Take a set of problems covering the whole subject and solve each one step by step, as a careful learner would, writing out and checking every step. Use existing problem sets where they exist and cover the subject, and write our own where they're thin or missing. Every step is a candidate skill. A step is its own skill when some problem needs it while everything else in that problem is already held. Two steps are one skill only when no problem could ever need one without the other.
+
+**Sources are evidence, nothing more.** An outside problem shows what the subject contains. Its name, chapter, standard, tags and answer format decide nothing, and it is never posed to a player. Most skills have no name and no problem of their own in any source: they are the steps, choices and combinations that named problems silently bundle. So a correct breakdown comes out far finer than any table of contents, and a breakdown about the size of one has missed most of the skills.
+
+**Edges come from the same solutions.** A comes before B when every way of solving B's problems does A. Nothing else adds an edge: not teaching order, difficulty, relatedness or how a textbook explains B.
+
+**Reproducible.** Given the same problems and solutions, anyone following the procedure gets the same skills and the same graph.
+
+**Where the graph starts.** Each subject states what it assumes every player can already do before starting it, such as reading its notation or counting. That is the base. Anything in the base is never taught or checked, so it is kept as small as possible: a step belongs there only if no player the subject is meant for could plausibly fail it. Everything else is a skill, even when it feels obvious.
+
 The rules for building a subject: procedure P, its order of work, and the
 translation of sampled problems into hands-on items. Moved here verbatim
 from note 15 §7 by decision 2026-12-01 "Revert the Nov 30 framing changes;
