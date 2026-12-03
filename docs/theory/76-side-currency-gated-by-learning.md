@@ -9,7 +9,7 @@ what it may buy, what funds it, and the knowledge index that gates it.
 economy, so the game has long stretches with nothing to do. The project lead
 (2026-11-26, project chat) asks for other interactions, available more
 often, that give the player something to think about and to spend on, as
-the upgrades do in the racing game of [principle 4](../principles.md). His
+the upgrades do in the racing game of [design.md](../design.md) M2. His
 constraint: "actually learning material and reviewing material, when those
 options are available, they should dominate the other options." His
 candidate direction, the same day: a secondary currency for non-learning
@@ -98,7 +98,7 @@ A mechanism **keeps learning dominant** if it has all five properties:
   raise the learning objective: skipping, failing on purpose, or picking a
   lower-value lesson can only lower it.
 - **D5. Nothing breaks.** No outcome (a failed task, an absence) lowers L
-  or takes back side progress ([principle 9](../principles.md)).
+  or takes back side progress (design.md's screen philosophy, "Honest, never harsh").
 
 D1–D2 make learning and side play complements: the player never gives up
 one for the other. D3 makes learning the only way forward once side play
@@ -230,7 +230,7 @@ mechanic; he approved it once it was framed as amplifying upgrades. With
 U_i ≥ 0 bought and fixed, every property of m_i above carries over
 unchanged: building memory up pays, a review left overdue sags production
 gently, a failed review lowers it honestly, and nothing stops or breaks. It
-also gives the racing game's structure (principle 4): what you bought pays
+also gives the racing game's structure (design.md M2): what you bought pays
 more the better you have done the core activity. ∎
 
 **Proposition 8 (open-ended puzzles keep learning dominant under five
@@ -247,8 +247,8 @@ currency rate. It keeps D1–D5 if and only if:
 2. *It is not study.* Puzzle play updates no memory, earns no harvest
    credit, and does not count toward the planner's assumed study time.
    Otherwise the player would schedule practice the scheduler does not
-   control (principle 8), and open-ended play, which is not graded per
-   unit, would enter an honest assessment (principle 11).
+   control (design.md: the player never decides when a review comes up), and open-ended play, which is not graded per
+   unit, would enter an honest assessment (design.md, "Honest, never harsh").
 3. *Its rate is bounded.* Each puzzle has a best possible score or a cap
    on the rate, so optimising unlocked puzzles is finite and D3 holds:
    once they are solved as well as the player can, only learning opens
@@ -284,7 +284,7 @@ puzzle's chosen inputs, and the hypervolume is computed, never typed.
 
 *Where solutions land* (a hint that a better solution exists) may only show
 real solutions. A distribution of invented players' results is the faked
-ranking principle 2 excludes. Real sources are the solutions found while
+ranking design.md's "Honest, never harsh" excludes. Real sources are the solutions found while
 the puzzle set was chosen (see the authoring item of §5), shown for what
 they are, or other players' solutions once there are other players.
 Showing them changes no payoff, so it touches none of D1–D5.
@@ -423,7 +423,7 @@ contributes to the objective. That inspiration-side gap is unchanged by this not
 8. **Nothing timed.** No boosts that run for a period, no offers that
    expire, no streaks, nothing that decays except an overdue
    building's amplifier, which the review restores (D2, D5).
-9. **What the player sees** follows [principle 13](../principles.md): a
+9. **What the player sees** follows [design.md](../design.md)'s screen philosophy: a
    locked level shows how much knowledge it still needs; a building shows what its next review will add
    to its production; a puzzle shows the rate its
    best result earns. Wording and art are governed by the vision documents
@@ -471,7 +471,7 @@ goal; what its puzzles look like remains the open question of brainstorm 05.
 - **Session time.** Dominance here is about returns: every side activity
   pays more after the day's tasks than before them. A player who spends a
   session on puzzles and skips the tasks is choosing that; no economic rule
-  can stop it without punishing play (principle 9).
+  can stop it without punishing play (design.md, "Honest, never harsh").
 - **Practice the model does not see.** Puzzles exercise learned skills,
   and the memory model ignores that (Prop. 8 condition 2). Its estimates
   correct through the scheduled reviews' observed outcomes.
@@ -481,4 +481,4 @@ goal; what its puzzles look like remains the open question of brainstorm 05.
   of that is the same kind of simulator measurement as Prop. 6.
 - **Engagement is not dominance.** Side play may bring a player back more
   often; that is intended. It cannot make them do a task the scheduler did
-  not offer (principle 8), and D1 forbids it from offering one.
+  not offer (design.md: the player never decides when a review comes up), and D1 forbids it from offering one.

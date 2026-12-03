@@ -73,7 +73,7 @@ export const currentSchedule = () => schedule;
 export const maxLevel = () => schedule.levels.length;
 
 /** Whether coins have any use yet: a level past the opening exists to buy. Until then the game shows no
- *  coin side at all (game-ui review 12, principle 13: a currency with nothing to spend it on is noise). */
+ *  coin side at all (game-ui review 12: a currency with nothing to spend it on is noise). */
 export const coinsShown = () => maxLevel() > 1;
 
 export const levelOf = (c: Coins, id: string) => c.levels[id] ?? 0;

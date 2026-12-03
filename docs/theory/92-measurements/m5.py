@@ -56,7 +56,7 @@ KINDS = {
     "unconstructed": "a value typed by hand, a check that certifies its list or cannot fail, or a change without its decision entry (CLAUDE.md rules 12-13, note 56)",
     "check-gap": "a tool or check that crashes, misses a case it claims, or refuses what it should accept (W2; the tool's governing rule)",
     "unreproducible": "an output that does not reproduce from its inputs (CLAUDE.md rule 13, note 66)",
-    "player-facing": "what the player sees misleads or cannot be predicted (docs/principles.md, vision)",
+    "player-facing": "what the player sees misleads or cannot be predicted (docs/design.md screen philosophy, vision)",
     "unmigrated": "work in flight not migrated or a residual not stated (W9, W10)",
     "dag-rule": "a DAG built against note 15 §§7.13-7.14 (legacy build)",
 }

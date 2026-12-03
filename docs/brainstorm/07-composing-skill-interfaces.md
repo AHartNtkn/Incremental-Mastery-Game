@@ -448,7 +448,7 @@ the gate certifies) and makes it exact; see §9, "Fast guides".
     execution part counts as the unit.
   - Both happen right after a failure or in a lesson, with feedback, which
     is not a clean retrieval. How much such practice moves a unit's memory
-    state is the engine's question (principle 12), the same one lessons
+    state is the engine's question (CLAUDE.md's "Calculate, don't guess and check"), the same one lessons
     already raise. Until it is settled, the engine logs guide moves with
     their units and the directed/unaided flag, and doesn't treat them as
     review.

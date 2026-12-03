@@ -175,7 +175,7 @@ These come up whichever concept we pick.
    pile of overdue reviews as a comeback bonus; seasons (Concept F).
 4. **Where the reward lands.** The biggest visual and economic payoff should
    land at the moment of passing a lesson. That's when relief is highest, and
-   it should be the moment the reward outweighs the discomfort (principle 6).
+   it should be the moment the reward outweighs the discomfort (design.md M3).
 5. **Failure.** A failed lesson should feel like "not yet", never cost money.
    A failed review honestly lowers state, and that's fine because it's true.
 6. **Choice at the frontier.** Math Academy mostly picks your next task. The

@@ -288,11 +288,11 @@ spacing are set at that playtest, as recorded stopgaps (review 1 LL3).
 
 Under R1, buying an upgrade raises every goal's price by k^β. A player who
 sees a goal's price jump will read it as a penalty unless the screen says
-what it buys (principle 13; review 1, common-sense look). So the buy
+what it buys (design.md's "The player can always predict what happens next"; review 1, common-sense look). So the buy
 button of every investment shows the wait to the goal it is aimed at
 before and after the purchase, W and W', both at the current income, so
 the numbers are a function of the present state: what happens if nothing
-else changes (principle 13; review 2 MM3). Income moves with the memory
+else changes (design.md's "The player can always predict what happens next"; review 2 MM3). Income moves with the memory
 multipliers before the goal is reached, and the button does not forecast
 that. A ceiling says which learning reopens what.
 

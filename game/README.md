@@ -28,7 +28,7 @@ The screen is the town and one counter (inspiration and its collect button, the 
 it fills and when it fills or stops, when the next day starts, and how many
 of the offered plots can be built today). There is no menu, panel or log.
 Text is only what is essential, and the test is that the player can always
-predict what happens next ([principle 13](../docs/principles.md)): every bar
+predict what happens next ([design.md](../docs/design.md), "Philosophy: the player's screen"): every bar
 shows a ticking countdown and the icon of what comes when it fills. Anything to do shows as a
 bubble over the town; tapping a bubble is the only way into a task. The
 design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-screen.md).
@@ -298,7 +298,7 @@ These fill gaps no decision covers yet. None is settled design.
       in any order (`looks` in the save holds the order for the town's
       look; price and production depend only on the count).
     - *What the player sees.* A coin over a building marks a next level
-      that is open and affordable now (principle 13). A level's button shows its price, what it
+      that is open and affordable now (the player can always predict what happens next). A level's button shows its price, what it
       adds to production an hour, and when it can be bought: the wait for
       the coins at today's income, or the knowledge it still needs and
       that research and lessons add it. A building shows what its next

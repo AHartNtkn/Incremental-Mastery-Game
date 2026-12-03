@@ -139,7 +139,7 @@ Average daily score (± s.e.); final retention in brackets:
    6–9% on the 200-topic graphs. This holds on both synthetic graphs.
 2. **lp gets its score by racing ahead.** It learns 30–50 more topics than
    the planner but keeps only 0.70–0.85 retention. On slow or weak-implicit
-   learners that is exactly the failure principle 11 (honest, not
+   learners that is exactly the failure design.md's "Honest, never harsh" (honest, not
    permissive) warns about: advancing on prerequisites that aren't solid.
    The planner holds 0.89–0.97 in every condition.
 3. **MA-style rules are last in every one of the 12 conditions**, with 3–4×

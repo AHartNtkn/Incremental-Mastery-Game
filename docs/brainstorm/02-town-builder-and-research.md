@@ -2,7 +2,7 @@
 
 Round two (2026-11-23). The project lead's response to round one, plus Claude's
 follow-up thinking. Nothing here is decided, though several of the project lead's
-points were promoted to [`principles.md`](../principles.md) (8 to 10).
+points were adopted in design.md's screen philosophy.
 
 ## The project lead's reactions to round one
 
@@ -15,7 +15,7 @@ points were promoted to [`principles.md`](../principles.md) (8 to 10).
 - **Map (C)**, fog of war especially, has more potential: newly revealed areas
   can harmonize visually with the topics they hold.
 - **Repair / decay framings** (roads breaking, etc.) are rejected. See
-  principle 9.
+  design.md's "Honest, never harsh".
 
 ## The project lead's concept: town / kingdom / institution building
 
@@ -69,7 +69,7 @@ is coming") instead of a threat. It also does three things for free:
    SRS interval. In this framing that reads as "the researchers found loose
    ends; there's a follow-up shortly". It's a small boost now and another
    chance sooner, never a loss.
-3. **The player can't pull reviews early** (principle 8), because the bar
+3. **The player can't pull reviews early** (design.md: the player never decides when a review comes up), because the bar
    simply isn't full.
 
 ### Things to settle inside the research-bar mechanic

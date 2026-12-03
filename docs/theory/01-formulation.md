@@ -279,7 +279,7 @@ average reward instead of discounting).
 - The two genuinely free inputs are v_T (uniform v = "number of things you
   can currently do"; or weight by how much a topic unlocks) and δ (how far
   ahead we care). Those are the only places a human judgement enters.
-- Game tie-in (principle 7) **[Conjecture]**: if outer-loop income is tied to
+- Game tie-in (design.md's game-loop philosophy) **[Conjecture]**: if outer-loop income is tied to
   the marginal value of each action under this objective, then the
   game-optimal and learning-optimal choices coincide by construction.
 
@@ -410,15 +410,11 @@ What remains genuinely empirical **[open, needs data]**:
 - Conjunctive versus compensatory composition of components.
 - Whether negative transfer (1.2) matters for arithmetic procedures.
 
-## 5. Tension with principle 12
+## 5. Math Academy
 
-Principle 12 says "follow Math Academy, don't roll our own". This note
-proposes something different in kind: not a variant of FIRe, but a model in
-which FIRe's published rules are theorems or approximations, so the
-unpublished parts are computed rather than chosen. Where the two disagree
-(multi-path combination; a small down-penalty on failure) the model gives a
-reason. Whether that counts as honouring principle 12 or replacing it is
-the project lead's call, and the principle should be updated to say which.
+Settled: the scheduler is derived from this model, and Math Academy is a
+comparison baseline, not the reference (decision 2026-11-24 "The scheduler
+is derived").
 
 ## 6. Proposed next steps
 

@@ -95,7 +95,7 @@ money = Σ over tasks done  (standard minutes of the task) × r(knowledge)
   pays about the same whatever you studied, scaled by how much you know.
   That's the principle we'd be revising, and it's the project lead's call.
 - **Details to settle:**
-  - *Failed lessons.* Credit their time (it was real study, principle 9
+  - *Failed lessons.* Credit their time (it was real study, design.md's "Honest, never harsh"
     says failure isn't punished), maybe at a reduced rate so failing is
     never the better deal. Since retakes are free and passing is what
     unlocks the next building, there's no incentive to fail on purpose.
@@ -133,7 +133,7 @@ by knowledge. When the store is empty the town rests; it never decays.
 - **Against:** if production *rate* depends on knowledge at drain time
   rather than at charge time, a review between sessions shifts value around;
   minor, but it means the store needs a clear rule. A visible "empty" state
-  can read as a nag, which brushes against principle 9. Prefer A3 unless
+  can read as a nag, which brushes against design.md's "Honest, never harsh". Prefer A3 unless
   the store itself is fun to manage.
 
 ### A5. A small capped offline trickle on top
@@ -156,7 +156,7 @@ capped per day (and not banking beyond, say, one day).
   forfeit income, which theory/11 already found dominated.
 - **Limiting lessons per day** so the hour player can't run ahead: it would
   shrink the gap, but it's artificial waiting and it overrides the
-  scheduler (principle 12). Rejected.
+  scheduler (CLAUDE.md's "Calculate, don't guess and check"). Rejected.
 
 ---
 
@@ -226,8 +226,8 @@ projects**: a capstone that applies many skills is real learning,
 not massed practice, and it's a natural home for long sessions. But the
 scheduler will still hand an hour player more lessons, and we shouldn't
 stop it, so this changes how the hour feels, not the economy. More practice
-on already-learned topics is out: it's massed practice and principle 8 says
-the schedule, not the player, decides review timing.
+on already-learned topics is out: it's massed practice, and the
+schedule, not the player, decides when a review comes up (design.md).
 
 ---
 

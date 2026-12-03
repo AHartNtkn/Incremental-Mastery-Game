@@ -34,7 +34,7 @@ keeps.
 From the decisions and principles that touch it:
 
 - **R1. It measures learning only.** Game-optimal must equal
-  learning-optimal (principle 7; 01 §2.5). The economy and the game loop
+  learning-optimal (design.md's game-loop philosophy; 01 §2.5). The economy and the game loop
   carry motivation, so the learning objective has no term for the
   player's impatience or enjoyment.
 - **R2. Mastery is retained ability.** A skill counts when the learner can

@@ -10,7 +10,7 @@ part the player sees changes.
 
 > **Amended 2026-11-26** after the project lead played the prototype
 > ([his words](../vision/gameplay-in-the-project-leads-words.md#bars-text-and-walkthroughs-after-playing-the-prototype);
-> [principle 13](../principles.md#13-only-essential-text-the-player-can-always-predict-what-happens-next)).
+> [design.md](../design.md), "Philosophy: the player's screen").
 > The rule is **only essential text**, not minimal text: if the player
 > can't predict what will happen, an indicator is missing. Every bar counts
 > down and shows what comes when it fills; walkthroughs never pace their
@@ -121,7 +121,7 @@ available to the player, but it should be presented diagnostically."
   That is what the player needs to plan their attention. Recall, stability
   and the planner's reasoning stay out of sight.
 - A building that did well in a review grows a little. A missed review shows
-  nothing broken; the bubble just comes back sooner (principle 9).
+  nothing broken; the bubble just comes back sooner (design.md, "Honest, never harsh").
 
 ## What is left out of this prototype
 

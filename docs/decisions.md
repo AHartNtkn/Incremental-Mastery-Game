@@ -125,7 +125,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   the player short there, so money blocks a lesson the scheduler offered,
   which is the artificial waiting this mechanism exists to remove. It
   would also make a failed lesson cost something, against "a failed lesson
-  never loses the purchase" (2026-11-23) and principle 9. Freed-on-attempt
+  never loses the purchase" (2026-11-23) and design.md's "Honest, never harsh". Freed-on-attempt
   creates no incentive to fail, since passing frees the same amount and also
   raises income through the review interval. Performance is rewarded by the
   harvest rate, not by this.
@@ -163,7 +163,6 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   and our reconstruction of their rules finished last in every one of the
   simulated conditions, with the largest between-learner spread.
 - Math Academy is a comparison baseline from now on, not the reference.
-  Principle 12 is revised to match.
 - **Why (the project lead):** the research settled it. Taken seriously as a research
   question, the correct scheduler doesn't match Math Academy, which looks like
   a heuristic.
@@ -218,7 +217,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   (illegal moves, moves undone, moves that don't advance toward the goal) and
   time spent are recorded alongside the pass/fail result. How the engine
   turns them into evidence about memory is still an engine question
-  (principle 12). Undo is free in every mode, and every undo is logged;
+  (CLAUDE.md's "Calculate, don't guess and check"). Undo is free in every mode, and every undo is logged;
   time spent is what grading reads ("Lessons and reviews are graded by time
   against par").
 
@@ -1174,7 +1173,7 @@ Grade 4 writes no such file and is unchanged: its check passes.
 - Every bar shows a ticking countdown and the icon of what comes when it fills (`docs/brainstorm/09-the-screen.md`, "Every bar counts down"). Applied in `game/src/ui/`: research bars, the harvest meter and granary, and a day bar.
 - Audit of the whole screen against the test, applied the same day: task rewards are marked as harvest (🌾), which ripens into coins (◆); the counter says when the harvest fills or stops, what to do when it is full, when the next day starts, and how many offered plots can be built today; an unaffordable plot says when it will be affordable; the task card says whether the current problem counts; a miss says when the next try comes; the town hall and the wonder say what they are waiting for.
 
-**Why.** The project lead, 2026-11-26 16:01, after playing the prototype (`docs/vision/gameplay-in-the-project-leads-words.md`): a filling bar alone doesn't show it is moving, there was no indication of what happens when bars fill, and "'Minimal text' should have been phrased 'only essential text'. If the player can't predict what will happen, there's missing indicators." It also follows from his 2026-11-25 rule that the player is told rewards beforehand and that information relevant to attention is available. Recorded as principle 13 in `docs/principles.md`.
+**Why.** The project lead, 2026-11-26 16:01, after playing the prototype (`docs/vision/gameplay-in-the-project-leads-words.md`): a filling bar alone doesn't show it is moving, there was no indication of what happens when bars fill, and "'Minimal text' should have been phrased 'only essential text'. If the player can't predict what will happen, there's missing indicators." It also follows from his 2026-11-25 rule that the player is told rewards beforehand and that information relevant to attention is available. Now stated in design.md's screen philosophy.
 
 **Governs:** What the player sees: docs/brainstorm/09-the-screen.md, game/src/ui/
 

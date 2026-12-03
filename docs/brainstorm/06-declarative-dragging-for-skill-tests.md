@@ -178,7 +178,7 @@ names its error. In the prototypes:
 Two cautions. Steps help attribution only as far as each move type maps to
 known components, which is again the open question. And with free retries and
 undo, a log mixes exploration with the answer. Whether the engine should use
-step-level evidence at all is an engine question (principle 12), not decided
+step-level evidence at all is an engine question (CLAUDE.md's "Calculate, don't guess and check"), not decided
 here.
 
 ### 2.4 The guess rate is computable
