@@ -16,10 +16,15 @@ import { KIT } from "../kits/grade4/index";
 import { CATALOGS, INSTRUMENT, RULES } from "./index";
 import data from "./items.json";
 
+type Fam = NonNullable<Parameters<typeof compileItem>[1]["families"]>[string];
 type Rec = {
-  id: string; family: string; prompt: string; givens: Record<string, unknown>; traces: BankProblem["traces"];
+  id: string; family: string; op: "add" | "sub" | "mul" | "div"; prompt: string; givens: Record<string, unknown>; traces: BankProblem["traces"];
   metrics: { id: string; name: string; worst: number; ideal: number }[]; curated: number[][]; epsilon: number;
   commits: Record<string, Record<string, { size: number; listed: string[] }>>; sorts: Record<string, Sorted>; units: string[];
+  /** The puzzle's layout as the puzzles stage derived it with the subject's chart module (note 79 §2.2), and
+   *  each stored solution's chart places and the steps that write a number in (chart.py place_of, SPLIT). */
+  layout: { layout_id: string; chart?: Fam["chart"]; rows?: Fam["rows"]; tray?: Fam["tray"];
+    places?: Record<string, [number, string, number]>[]; written?: string[][] };
 };
 let files: Record<string, Rec>;
 try {
@@ -40,48 +45,66 @@ const CARRIERS = [...new Set(RECS.flatMap((r) => r.carriers))];
 
 type Made = NonNullable<ReturnType<NonNullable<ReturnType<typeof compileItem>["item"]["made"]>>>[number];
 
-/** Family "share": a stated answer [q, r] whose derivation divides a number made of some cards by one other
- *  card. Read off the valid carriers: every quotient digit (div.qdigit) is taken against one card, b; the other
- *  cards the derivation reads are a's digits, each card once, and q·b + r = a with r < b. */
-function shareOf(made: Made[], givens: Record<string, unknown>): { q: number; r: number; cards: number } | undefined {
+/** The card families (content/grade4/procedure/tools/puzzles.py Cards): numbers made from the cards, each card
+ *  once, combined by the family's operation. Every way the cards a derivation reads split into the operands, in
+ *  every order, with no number starting with 0: [a, b], or for division [the number, the divisor card]. */
+function* operands(digits: number[], op: Rec["op"]): Generator<[number, number]> {
+  const n = digits.length, used = new Array<boolean>(n).fill(false), perm: number[] = [];
+  const num = (xs: number[]) => (xs.length > 1 && xs[0] === 0 ? undefined : Number(xs.join("")));
+  function* go(): Generator<number[]> {
+    if (perm.length === n) { yield [...perm]; return; }
+    for (let i = 0; i < n; i++) if (!used[i]) { used[i] = true; perm.push(digits[i]); yield* go(); perm.pop(); used[i] = false; }
+  }
+  for (const p of go()) {
+    if (op === "div") { const a = num(p.slice(0, n - 1)); if (n >= 3 && a !== undefined) yield [a, p[n - 1]]; continue; }
+    for (let k = 1; k < n; k++) { const a = num(p.slice(0, k)), b = num(p.slice(k)); if (a !== undefined && b !== undefined) yield [a, b]; }
+  }
+}
+
+/** A solution read off the carriers the state made validly (Item.made): a stated answer (ans.state) whose
+ *  derivation reads some cards, each card once, and which is those cards' numbers combined by the family's
+ *  operation. Its scores, in the record's metric order: how far from the target, the cards used, and for
+ *  division what is left over. Every act was judged by its rule, so the answer is right for what it was made
+ *  from; this reads which cards it was made from. */
+function cardsOf(made: Made[], g: Record<string, unknown>, op: Rec["op"]): number[] | undefined {
   const byId = new Map(made.map((x) => [x.id, x]));
   const node = (id: string) => byId.get(id.replace(/#\d+$/, ""));
-  let found: { q: number; r: number; cards: number } | undefined;
+  const target = g.target as number;
+  let found: number[] | undefined;
   for (const ans of made.filter((x) => x.rule === "ans.state")) {
     const v = JSON.parse(ans.value) as unknown;
-    if (!Array.isArray(v) || v.length !== 2 || !v.every((x) => Number.isInteger(x))) continue;
-    const [q, r] = v as number[];
-    const seen = new Set<string>(), leaves = new Set<string>(), divisors = new Set<string>();
+    const seen = new Set<string>(), cards = new Set<string>();
     const walk = (id: string) => {
       if (seen.has(id)) return;
       seen.add(id);
-      if (id.startsWith("given:")) { leaves.add(id); return; }
-      const x = node(id);
-      if (!x) return;
-      if (x.rule === "div.qdigit") divisors.add(x.inputs[1]);
-      x.inputs.forEach(walk);
+      const leaf = /^given:(c\d+)(#\d+)?$/.exec(id);
+      if (leaf) { cards.add(leaf[1]); return; }
+      node(id)?.inputs.forEach(walk);
     };
     ans.inputs.forEach(walk);
-    if (divisors.size !== 1) continue;
-    const bId = [...divisors][0], b = givens[bId.slice(6)];
-    if (!bId.startsWith("given:c") || typeof b !== "number" || r < 0 || r >= b) continue;
-    const digits = [...leaves].filter((id) => id !== bId && /^given:c\d+$/.test(id)).map((id) => givens[id.slice(6)] as number);
-    const a = q * b + r;
-    if (a < 10 || String(a).split("").sort().join() !== digits.map(String).sort().join()) continue;
-    found = { q, r, cards: digits.length + 1 };
+    const digits = [...cards].map((c) => g[c] as number);
+    if (!digits.length) continue;
+    if (op === "div") {
+      if (!Array.isArray(v) || v.length !== 2 || !v.every((x) => Number.isInteger(x))) continue;
+      const [q, r] = v as number[];
+      for (const [a, b] of operands(digits, op)) if (b >= 2 && r >= 0 && r < b && q * b + r === a) { found = [Math.abs(q - target), digits.length, r]; break; }
+      continue;
+    }
+    if (!Number.isInteger(v)) continue;
+    const f = { add: (a: number, b: number) => a + b, sub: (a: number, b: number) => a - b, mul: (a: number, b: number) => a * b }[op];
+    for (const [a, b] of operands(digits, op)) if ((op !== "sub" || a > b) && f(a, b) === v) { found = [Math.abs((v as number) - target), digits.length]; break; }
   }
   return found;
 }
 
-const READINGS: Record<string, (made: Made[], g: Record<string, unknown>) => number[] | undefined> = {
-  "puzzle:share": (made, g) => { const x = shareOf(made, g); return x && [Math.abs(x.q - (g.target as number)), x.cards, x.r]; },
-};
-
 function pose(rec: Rec): Puzzle<CState> {
-  const problem: BankProblem = { id: `puzzle:${rec.id}`, family: rec.family, givens: rec.givens, traces: rec.traces };
+  // the target is the goal, stated in the prompt, not a piece on the table: no worked solution reads it, and on
+  // the rack it would look like one more card to use
+  const { target: _goal, ...pieces } = rec.givens;
+  const problem: BankProblem = { id: `puzzle:${rec.id}`, family: rec.family, givens: pieces, traces: rec.traces };
   const rules = [...new Set(rec.traces.flatMap((t) => t.steps.map((s) => s.rule)))].sort();
   const need = <T,>(k: "types" | "ports" | "roles", r: string): T => { const x = rowOf(k, r); if (x === undefined && k !== "ports") throw new Error(`puzzle ${rec.id}: no ${k} row for ${r} in the grade 4 record`); return x as T; };
-  const tr = { types: Object.fromEntries(rules.map((r) => [r, need<{ mode: string; template: string }>("types", r)])), conventions: { carriers: CARRIERS, laws: INSTRUMENT.laws }, families: { [rec.family]: { layout_id: "rack" } } };
+  const tr = { types: Object.fromEntries(rules.map((r) => [r, need<{ mode: string; template: string }>("types", r)])), conventions: { carriers: CARRIERS, laws: INSTRUMENT.laws }, families: { [rec.family]: { layout_id: rec.layout.layout_id, chart: rec.layout.chart, rows: rec.layout.rows, tray: rec.layout.tray } } };
   const ports = Object.fromEntries(rules.flatMap((r) => { const p = rowOf("ports", r) as Ports | undefined; return p ? [[r, p]] : []; }));
   // each commit's language, as the puzzles stage computed it with the record's own function
   const kit = { ...KIT, responses: (_t: string, st: { rule: string }, _g: unknown, at: { trace: number; id: string }) => {
@@ -91,13 +114,16 @@ function pose(rec: Rec): Puzzle<CState> {
   } } as typeof KIT;
   const c = compileItem(problem, tr as Parameters<typeof compileItem>[1], kit, {
     prompt: rec.prompt, base: new Set(rules.filter((r) => BASE.has(r))), roles: Object.fromEntries(rules.map((r) => [r, need<Role>("roles", r)])),
+    place: rec.layout.places ? (at) => rec.layout.places![at.trace]?.[at.id] : undefined,
+    writtenIn: rec.layout.written ? (at) => rec.layout.written![at.trace]?.includes(at.id) ?? false : undefined,
     ports, sortOf: (v: string) => (v in rec.sorts ? rec.sorts[v] : undefined), reading: (INSTRUMENT as { reading?: Reading }).reading, rules: RULES,
   });
   // the one catalog dispatches by the state's problem (compile.ts mergeCatalogs), so the puzzle's moves run there
   CATALOGS[problem.id] = c.catalog;
-  const read = READINGS[rec.family];
-  if (!read) throw new Error(`puzzle ${rec.id}: no reading for family ${rec.family}`);
-  const scores = (s: CState) => read(c.item.made!(s), rec.givens);
+  if (!["add", "sub", "mul", "div"].includes(rec.op)) throw new Error(`puzzle ${rec.id}: no reading for the operation ${String(rec.op)}`);
+  // one reading per state: every metric reads the same solution
+  let last: [CState, number[] | undefined] | undefined;
+  const scores = (s: CState) => { if (last?.[0] !== s) last = [s, cardsOf(c.item.made!(s), rec.givens, rec.op)]; return last[1]; };
   const metrics: Metric<CState>[] = rec.metrics.map((m, i) => ({ ...m, of: (s) => scores(s)?.[i] ?? m.worst }));
   return {
     id: rec.id, prompt: rec.prompt, moves: rules,
