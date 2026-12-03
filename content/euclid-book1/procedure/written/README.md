@@ -12,4 +12,4 @@ skills and are never posed (P §7.18 rule 12).
   writes their worked solutions with the family's solver and checks them as
   the bank's are; a problem it refuses is replaced.
 
-A pool holding fewer than 30 problems is reported short by `tools/pool.py`.
+A pool holding fewer than POOL_PROBLEMS problems is reported short by `tools/pool.py`.

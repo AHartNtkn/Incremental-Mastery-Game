@@ -1,14 +1,18 @@
 # 129. How many distinct problems a skill poses over its life
 
-**Status:** resolution (Claude, 2026-12-02). §2 is built
-(`POOL_PROBLEMS`); §3 applies the game's memory model to each problem shown
+**Status:** resolution (Claude, 2026-12-02; §3's count corrected
+2026-12-03). §3 applies the game's memory model to each problem shown
 (the project lead, 13:01: "What is the objective, well-defined mathematical
 problem whose solution would tell you the result"; 14:27–14:28 on
-forgetting): 30 stored problems keep every repeat under the guess bound
-for every player who never fails a review; repeats for players who fail
-reviews are open. Governs: the posed pool's
-size: POOL_PROBLEMS (game/tools/constants.py),
-content/grade4/procedure/tools/pool.py SEEDS. Update this line and the
+forgetting), which is the locked criterion ("A skill's problems": "no
+problem comes back while the player could still remember it"): 32 stored
+problems keep every first repeat under the guess bound for every player
+who never fails a review, built as POOL_PROBLEMS
+(`game/tools/constants.py` `posings_within_recall`). §2's count, which
+never repeats a problem to S_MAX on one path, is not that criterion and
+sets nothing. Open: later repeats, reviews timed before the target
+recall or posing several items, and players who fail reviews. Governs:
+the posed pool's size, POOL_PROBLEMS. Update this line and the
 index row when it becomes a rule (CLAUDE.md, "How to settle an open
 question" step 4).
 
@@ -40,14 +44,12 @@ the interval equals the stability), multiplies the stability by
 1 + e^{w₈}(11 − D)S^{−w₉}(e^{w₁₀(1−0.9)} − 1)·FSRS_HARD_PENALTY
 (`memory.ts` `sSuccess`). It takes 23 reviews (intervals 1, 2, 4, 7, 11,
 17, 26, 39, 57, 83, 119, 167, 232, 318, 431, 577, 766, 1008, 1313, 1698,
-2177, 2772, 3504 days). A Good player takes 7, an Easy one 4. So a pool of
-
-  POOL_PROBLEMS = 7 + 23 = 30
-
-poses no player who never fails a review the same problem twice, on the
-model's schedule with one problem per review. `game/tools/constants.py`
-computes it (`passing_reviews`); `tools/pool.py` draws POOL_PROBLEMS − 1
-instances per family (seed 0 is the bank problem).
+2177, 2772, 3504 days). A Good player takes 7, an Easy one 4. So
+7 + 23 = 30 problems pose no player who never fails a review the same
+problem twice before S_MAX, on the model's schedule with one problem per
+review. That is not what the locked criterion asks (a repeat is harmful
+only while the problem could be remembered), and after S_MAX it repeats
+anyway; §3 sets the count. This path is §3's densest schedule.
 
 Two limits of this bound. The planner times reviews by its objective, not
 at recall 0.9, and a review may pose more than one item (note 42 Q3's
@@ -103,21 +105,27 @@ Easy. Built: `memory.ts` `expose` (a problem met), `game.ts`
 answered problem by its outcome and grade, and a problem left unanswered
 when the card closes as shown.
 
-**Pool size for every player who never fails a review.** The pool needs N
-problems where N is the number of posings the skill makes in the first t*
-days: the (N + 1)th posing, the first repeat, then falls at least t*
-after the first. Counting the lesson's 7 posings on day 0 and the reviews
-of §2's paths, with each problem's t* at that path's grade:
+**Pool size for every player who never fails a review.** With N problems
+in rotation, a problem's next posing comes at least N posings after its
+last, so the pool needs N problems where N is the most posings any
+never-failing schedule makes within t* of a problem's first exposure.
+Two things are each at their worst independently. A problem's t* is
+largest when it was solved Easy: 23,509 days. The posings are densest on
+the all-Hard path of §2, with the lesson's 7 on day 0: a player can solve
+one lesson problem fast and later reviews slowly, so the two combine.
+That schedule makes
 
-| path | t* of a problem solved at the path's grade | posings within it | posings within 829 days (a problem shown) |
-|---|---|---|---|
-| all Hard | 2,382 days | 23 | 20 |
-| all Good | 6,318 days | 14 | 12 |
-| all Easy | 23,509 days | 16 | 10 |
+| t* of the problem | posings within it |
+|---|---|
+| 829 days (shown) | 20 |
+| 2,382 days (solved Hard) | 23 |
+| 6,318 days (solved Good) | 26 |
+| 23,509 days (solved Easy) | 32 |
 
-So N = 23 suffices for every player who never fails a review, and the
-build's POOL_PROBLEMS = 30 (§2, which counts every posing to S_MAX) holds
-it with room. Nothing is generated during play: every problem posed is a
+so N = 32 (`posings_within_recall`; POOL_PROBLEMS = 32). A later window
+holds fewer posings, since the intervals only grow. The count first
+written here, 23, paired each path with its own grade's t* and missed
+the mixed case; 30 was §2's count and fell short of it. Nothing is generated during play: every problem posed is a
 stored problem that went through the gates.
 
 **Players who fail (partly open).** A failed review leaves the unit's
@@ -137,8 +145,7 @@ the group is sized against that mix ([note 136](136-skill-free-pass-of-a-group.m
 each member, drawn as its class's least-recalled problem, passes
 skill-free with at most r + (1 − r)·max(m, g₁), r its recall, and members
 are added until the product is at most MAX_GUESS. Where the answer is
-rarely guessed (m and g₁ near 0), this is the product of recalls; the
-sizes it gives then, with a pool of 30:
+rarely guessed (m and g₁ near 0), this is the product of recalls.
 
 Built: `problems.ts` `scoredSeeds` draws a posing's problems (note 136);
 `Item.group` (`compile.ts` `posedFamily`, the generated grade 4 index's
@@ -153,7 +160,7 @@ Pool size had nothing to do with it. `Card.tsx` records each member as
 met by its own seed. Nothing new is drawn: every member is a stored, gated problem
 (`group.test.ts` compiles six stored problems of every one of the 264
 families and replays them to a pass). A group can hold at most the
-pool's 30 problems, whose recalls' product meets the bound while their
+pool's POOL_PROBLEMS problems, whose recalls' product meets the bound while their
 mean recall is at most 0.905; the worst path above (a lesson retried
 the next day, problems solved Good) has 0.89, and an answer sheet's share
 adds to it (note 136).
@@ -186,27 +193,3 @@ the day's plan, "study more" and the research forecast), `planner.ts`
 `planDay` and `continuation`, `problems.ts` `groupSize`. What the rollout
 does not track: problems it would pose on its own later days, which would
 add to their memories.
-
-## 4. Result of the build
-
-The pool, record, check-translate, instances, interfaces and gates stages
-rerun at 29 draws per family (about 6 minutes in all). With the sample
-widened to every form under the current specifications (grade 4 LOG item
-88) and pools drawing only problems not yet in them (note 131 §1), and with
-each written anchor's pool taken over every input form its step occurs in
-(note 128 §1), 232 of 300 families hold 30 problems. Seven sampled families hold fewer
-because their draws' support is smaller: circle_degrees 1 (its givens are
-fixed), regroup_units 2, name_figure 5, turn_degrees 14,
-equiv_numerator_model 20, order_units 24, equiv_denominator 26. The other
-61 short of 30 are written anchors (single steps): the 24 finite-input
-steps of note 128 §3, steps whose input is a
-digit or a place (10 or so possible inputs), the twelve narrow numeric
-steps of note 128 §4, and anchors between 11 and 29 whose further draws
-stopped showing new inputs (note 128 §2's stop rule). Gates against the
-run before: G10 and G12 four more passes each; G4's copy test, now
-replaying 29 seeds instead of 10, finds the worked example's moves also
-passing 8 to 10 other seeds on three more items (`GEN-between_test-gate`,
-`anchor-div.decide_divide`, `anchor-frac.cmp_like`) and one fewer
-(`anchor-test.equal`); those are true properties of those items that ten
-seeds missed, not changes to them. The compiled instances grow from 2.0 to
-3.7 MB.

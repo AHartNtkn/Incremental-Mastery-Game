@@ -18,6 +18,6 @@ Nothing in this folder is written by a program.
 - `steps.json`: `{rule: [{"inputs": [...], "why": "..."}]}`, inputs for a
   single step's pool (`tools/instances.py`).
 
-A pool holding fewer than 30 problems is reported short by `tools/pool.py`
+A pool holding fewer than POOL_PROBLEMS problems is reported short by `tools/pool.py`
 and `tools/instances.py`; it is filled by writing problems here, never by a
 program.

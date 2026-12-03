@@ -327,10 +327,11 @@ available, they should dominate the other options" (11-26 18:58).
   gated; nothing is generated during play ("Why are you generating
   problems on the fly?", 14:25). A pool's problems are our own, written for the
   skill; no problem examined to find skills is ever posed, and no posed
-  problem is made or picked by a program (A7). A pool holds POOL_PROBLEMS = 30 (the
-  longest lesson plus the reviews of the slowest player who never fails),
-  which keeps every repeat under the bound for any player who never fails
-  a review ([note 129](theory/129-problems-a-skill-poses.md) §2–§3).
+  problem is made or picked by a program (A7). A pool holds POOL_PROBLEMS = 32: the
+  posings of the densest never-failing schedule within the time a problem
+  solved Easy stays above the bound, which keeps every first repeat under
+  the bound for any player who never fails a review
+  ([note 129](theory/129-problems-a-skill-poses.md) §3).
 
 ### A6. Mastery, grading and scheduling
 
@@ -957,15 +958,18 @@ authority)
 5. **A puzzle's ε** ([note 119](theory/119-puzzle-bonus-epsilon.md)).
 6. **What the pools hold.** Pools are stored, chosen and gated, and
    repeats are priced by each problem's recall (A5). The count is derived
-   from the game's own forgetting model applied to each problem, not from
-   "10 or so", which was a suggestion: a skill poses at most the longest
-   lesson's 7 problems plus the 23 reviews it takes a player who never
-   fails to reach the longest interval, and with 23 or more stored
-   problems every repeat for such a player comes when the model's recall
-   of that problem is at most MAX_GUESS = 0.05, so POOL_PROBLEMS = 7 + 23
-   = 30 ([note 129](theory/129-problems-a-skill-poses.md) §2–§3, built;
-   `game/tools/constants.py` `passing_reviews`). A player who fails is
-   covered by grouping scored repeats (A5). A pool with fewer
+   from the game's own forgetting model applied to each problem, the
+   locked criterion that no problem comes back while the player could
+   still remember it, not from "10 or so", which was a suggestion. A
+   problem solved Easy stays above recall MAX_GUESS = 0.05 for 23,509 days;
+   the densest schedule of a player who never fails (the longest lesson's
+   7 problems, then every review rated Hard at the target recall) poses 32
+   problems in that time, so POOL_PROBLEMS = 32
+   ([note 129](theory/129-problems-a-skill-poses.md) §3, built;
+   `game/tools/constants.py` `posings_within_recall`). Open: later
+   repeats, reviews the planner times early or poses as several items,
+   and players who fail, who are covered by grouping scored repeats (A5).
+   A pool with fewer
    problems is reported short until problems are written for it (A7).
 
 Each is a constraint-satisfaction problem, so each becomes a research note

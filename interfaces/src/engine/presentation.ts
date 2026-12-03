@@ -29,6 +29,7 @@ import { scriptOf } from "./annotate";
 import type { GateResult } from "./gates";
 import type { Catalog } from "./session";
 import type { BankProblem, Carrier, Item, Move, MoveSpec, Translation } from "./types";
+import { MAX_GUESS } from "../../../game/src/core/constants.generated";
 
 const ok = (gate: string, findings: string[], item?: string, data?: Record<string, unknown>): GateResult => ({ gate, item, pass: findings.length === 0, findings: [...new Set(findings)], data });
 
@@ -194,9 +195,9 @@ export function contextCounts<S>(sp: MoveSpec<S>, s: S, m: Move): { m: number; a
   return { m: resp.size, a: [...resp.values()].filter(Boolean).length };
 }
 
-/** Provisional bound on an item's guess rate (a stopgap: no source fixes the number yet; revisit when
- * the pass rule's tolerance for lucky passes is derived). */
-export const MAX_GUESS = 0.05;
+/** Provisional bound on an item's guess rate (P §7.18 rule 9; no source fixes the number yet). Declared
+ * once in game/constants.inputs.json, where POOL_PROBLEMS is computed from it too. */
+export { MAX_GUESS };
 
 /** G14: a bound on the chance that uniform random responses reach a passing end state (see the header). */
 export function g14GuessRate<S>(cat: Catalog<S>, item: Item<S>, maxGuess = MAX_GUESS, e?: Enumeration): GateResult {

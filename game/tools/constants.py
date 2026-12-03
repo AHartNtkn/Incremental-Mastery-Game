@@ -152,16 +152,28 @@ def fsrs_initial_stability(w):
     return w[2]
 
 
-def passing_reviews(w, diff, cap, hard, target):
-    """Reviews a unit takes from its first stability to the cap on the slowest path that never fails: every
-    grade Hard (first stability w[1], each success at the Hard factor), each review at the target recall,
-    where the interval equals the stability (memory.ts sSuccess). Theory/129: no passing player is shown a
-    problem twice while the pool holds this many reviews plus the longest lesson."""
-    s, n = float(w[1]), 0
+def recall_window(max_guess, fact, decay, s):
+    """Days after a problem's exposure at stability s until the model's recall of it is max_guess:
+    R(s, t) = (1 + fact t / s)^decay <= max_guess exactly when t >= (max_guess^(1/decay) - 1) s / fact."""
+    return (float(max_guess) ** (1 / float(decay)) - 1) * float(s) / float(fact)
+
+
+def posings_within_recall(w, diff, cap, hard, target, lesson, max_guess, fact, decay):
+    """Theory/129 §3 (locked "A skill's problems": "no problem comes back while the player could still remember
+    it"): the distinct problems a skill needs so that, for every player who never fails, no problem's first
+    repeat comes while its recall exceeds max_guess. A problem solved at its first posing has stability at most
+    w[3] (Easy), so its recall stays above max_guess for recall_window(w[3]) days. The densest never-failing
+    schedule is the lesson's posings on day 0, then the all-Hard path (first stability w[1], each success at the
+    Hard factor, each review at the target recall, where the interval equals the stability, memory.ts sSuccess).
+    With N problems in rotation a problem's next posing is at least N posings later, so N is the number of
+    posings that schedule makes in that window."""
+    window = recall_window(max_guess, fact, decay, w[3])
+    s, t, n = float(w[1]), 0.0, int(lesson)
     inc = math.exp(float(w[8])) * (11 - float(diff)) * (math.exp(float(w[10]) * (1 - float(target))) - 1) * float(hard)
-    while s < float(cap):
-        s = min(float(cap), s * (1 + inc * s ** (-float(w[9]))))
+    while t + s < window:
+        t += s
         n += 1
+        s = min(float(cap), s * (1 + inc * s ** (-float(w[9]))))
     return n
 
 
@@ -351,9 +363,10 @@ def derive(v, kind):
         ["MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED"])
     target = fsrs_target(v["FACT"], v["DECAY"])
     lesson = 1 + lesson_wrong_answers(int(v["MA_KP_QUESTIONS"]), int(v["LESSON_AGREEING_SCORED"])) + max_scored(int(v["LESSON_AGREEING_SCORED"]))
-    put("POOL_PROBLEMS", Fraction(lesson + passing_reviews(v["W"], v["DIFF"], v["S_MAX"], v["FSRS_HARD_PENALTY"], target)),
-        "theory/129: the longest lesson (worked example, LESSON_WRONG_ANSWERS practice, MAX_SCORED scored) plus the reviews from S0_HARD to S_MAX on the all-Hard passing path at TARGET: the distinct problems a skill poses to any player who never fails",
-        ["W", "DIFF", "S_MAX", "FSRS_HARD_PENALTY", "FACT", "DECAY", "MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED"])
+    put("POOL_PROBLEMS", Fraction(posings_within_recall(v["W"], v["DIFF"], v["S_MAX"], v["FSRS_HARD_PENALTY"], target, lesson,
+                                                        v["MAX_GUESS"], v["FACT"], v["DECAY"])),
+        "theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET) within the days a problem solved Easy stays above MAX_GUESS recall",
+        ["W", "DIFF", "S_MAX", "FSRS_HARD_PENALTY", "FACT", "DECAY", "MA_KP_QUESTIONS", "LESSON_AGREEING_SCORED", "MAX_GUESS"])
     block, bits, stages = hold_block(v["W"], v["FACT"], v["DIFF"], v["S_MAX"], v["HOLD_BASE_FLOOR"],
                                      v["HOLD_GROWTH_LOWER"], v["HOLD_CAP_POWER_LOWER"])
     hold_uses = ["W", "FACT", "DIFF", "S_MAX", "HOLD_BASE_FLOOR", "HOLD_GROWTH_LOWER", "HOLD_CAP_POWER_LOWER"]

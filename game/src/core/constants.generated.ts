@@ -75,6 +75,9 @@ export const END_HARVEST = 1000000000;
 /** sourced: the project lead 2026-12-02 00:49: the first lesson free and 'the first 5 or so' each unlocking the next: the starting fund buys the first six skills back to back. Source: 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest. */
 export const RAMP_SKILLS = 6;
 
+/** sourced: P §7.18 rule 9: the bound on the chance that a player without the skill passes a posing (G14 random play, G4 copying, note 136 recall mixed in); P marks the number provisional, no source fixes it yet. interfaces/src/engine/presentation.ts reads it from here. Source: procedure/P.md. */
+export const MAX_GUESS = 0.05;
+
 /** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it. It scores the plan wherever some lesson does not fit the day (on grade 4, 169 of the reference path's 172 days); the ask is docs/theory/120-planner-discount-horizon-rollouts.md. Source: docs/decisions.md. */
 export const DELTA = 1 / 180;
 
@@ -150,8 +153,8 @@ export const MAX_SCORED = 3;
 /** derived: Math Academy's window: the practice ends, failed, at the first wrong instance (a fresh problem answered once, theory/127) after which no pass fits in MA_KP_QUESTIONS answers (MA_KP_QUESTIONS - a). From MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
 export const LESSON_WRONG_ANSWERS = 3;
 
-/** derived: theory/129: the longest lesson (worked example, LESSON_WRONG_ANSWERS practice, MAX_SCORED scored) plus the reviews from S0_HARD to S_MAX on the all-Hard passing path at TARGET: the distinct problems a skill poses to any player who never fails. From W, DIFF, S_MAX, FSRS_HARD_PENALTY, FACT, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED. */
-export const POOL_PROBLEMS = 30;
+/** derived: theory/129 §3: the posings of the densest never-failing schedule (the longest lesson on day 0, then the all-Hard path at TARGET) within the days a problem solved Easy stays above MAX_GUESS recall. From W, DIFF, S_MAX, FSRS_HARD_PENALTY, FACT, DECAY, MA_KP_QUESTIONS, LESSON_AGREEING_SCORED, MAX_GUESS. */
+export const POOL_PROBLEMS = 32;
 
 /** derived: note 49 day-log bound: the doubling stages' lengths from the floor to C. From W, FACT, DIFF, S_MAX, HOLD_BASE_FLOOR, HOLD_GROWTH_LOWER, HOLD_CAP_POWER_LOWER. */
 export const HOLD_BASE_REVIEWS = 8935;

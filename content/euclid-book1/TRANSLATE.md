@@ -182,7 +182,7 @@ the pool stage; P §7.3 step 1, §7.18 rule 12; P.md "A skill's problems"). Any 
 may help make it. Its sampled problem is never posed. A problem is kept only
 when its worked solutions pass the bank's checks (replay, figure findings,
 checker, menus) and use only step types the bank shows; otherwise it is
-reported and replaced. A pool short of 30 is reported short.
+reported and replaced. A pool short of POOL_PROBLEMS is reported short.
 
 **The centre's reading (note 83's question left to this stage).** A reading
 of two points, one constructed as the midpoint of two others, is that

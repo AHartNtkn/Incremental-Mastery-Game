@@ -16,6 +16,10 @@
 
 **Where the graph starts.** Each subject states what it assumes every player can already do before starting it, such as reading its notation or counting. That is the base. Anything in the base is never taught or checked, so it is kept as small as possible: a step belongs there only if no player the subject is meant for could plausibly fail it. Everything else is a skill, even when it feels obvious.
 
+Who does each task, and what each may and may never have in view, is
+[`procedure/tasks.md`](tasks.md): every task of content creation is done in
+a thread that never sees what its output must not depend on.
+
 The rules for building a subject: procedure P, its order of work, and the
 translation of sampled problems into hands-on items. Moved here verbatim
 from note 15 §7 by decision 2026-12-01 "Revert the Nov 30 framing changes;
