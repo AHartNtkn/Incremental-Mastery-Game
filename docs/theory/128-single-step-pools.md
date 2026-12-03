@@ -1,7 +1,7 @@
 # 128. Single-step pools large enough for a lesson
 
 **Status:** resolution (Claude, 2026-12-02; §4 2026-12-03), built; §3 is
-settled by note 129 §3; §4 leaves `fac.recall_pair`'s pick open. The pool's target size is now
+settled by note 129 §3; §4 is built. The pool's target size is now
 POOL_PROBLEMS (note 129), not one lesson's 7; §2's fill rule applies to
 it unchanged. Governs: a written anchor's posed pool:
 content/grade4/procedure/tools/instances.py (harvest). Update this line
@@ -117,54 +117,50 @@ Two things can make the estimate short of V, and each has its own answer.
    shows). Three of them give g* > MAX_GUESS and are local (`pv.zero_out`
    and `pv.all_zero` answer 0 on every input, g* = 1; `geo.side_count`,
    g* = 1/3); the other twelve are posed whole.
-2. **The input is a number, and the sampled problems show it at a few
-   values.** Where the draws show the step at 2 and at 30, every input the
-   production admits between them is the same content at the same scale:
-   the sources say the step takes numbers of that size (A6, "sources can
-   inform what content a topic contains"), and only the sample's thinness
-   left the others out. That is a gap in a sampled bank, which is filled
-   with authored problems and worked solutions (note 39 S6; Anthony
-   12-02 19:52). The authored inputs are: at each port, every whole number
-   from 0 to the largest the sampled tuples show there, every symbol they
-   show there, both truth values, port by port inside a dict or list; a
-   port the production ties to another (a number divided by itself) stays
-   tied; each kept only where the production admits it and computes its
-   result (or, for a choice, where its check accepts its pick). Their
-   worked solutions are the production's own step, written by
-   `split_anchor.single_step` as every other instance. They are marked
-   `authored`, come after every sampled and drawn input, and are chosen
-   farthest first like any pool member (P §7.3 step 1).
+2. **The input is a number.** A step that computes on numbers has as many
+   problems as its production admits: no source, standard or sampled size
+   bounds them (Anthony 12-02 16:38: "Sources can inform what content a
+   topic contains. That's it"; 16:39: "Why would we care about a skills
+   range at all?"), and only a step whose inputs are a finite carrier's
+   symbols, recalled as a table, has a finite problem set (case 1). So
+   where the sampled problems and their draws leave the pool short, it is
+   filled with authored problems and worked solutions (note 39 S6;
+   Anthony 12-02 19:52), up to POOL_PROBLEMS. The candidates are every
+   input the production admits (`in_bounds`), explored over the whole
+   numbers to 100 and every one- or two-digit number times a power of ten
+   to 9,900,000, decimals as tenths and hundredths of those, both truth
+   values, and the symbols the sampled tuples show; a port the production
+   ties to another (a number divided by itself) moves with it, and ports
+   bound together (a rectangle's area and its sides) are explored jointly.
+   The exploration bounds the run only, as a generator's settings do for a
+   family's pool (P §7.3 step 1). Each candidate's result is the
+   production's run, or for a choice its pick where the check accepts it.
+   The pool takes them after every sampled and drawn input, farthest first
+   by the pool's distance, which spreads them over every order of
+   magnitude the production admits, with a new result before a repeated
+   one. Appropriateness is judged by P's gates on the compiled items, as
+   for every pool member (G10 solvability, G11 presentation, G14, G16).
+   Their worked solutions are the production's own step, written by
+   `split_anchor.single_step`; they are marked `authored`.
 
-Nothing beyond the sampled scale is authored. A larger input would be a
-claim that D's problems take the step there, which only a problem of D
-showing it can make (a new source under S1–S5, or an authored *problem*
-whose content the sources show and the bank lacks). A step whose admissible
-inputs at or below that scale are fewer than 30 has, on the evidence, all
-of V in its pool: it is complete, as §3's are, and a repeat in it is
-priced by each problem's recall and grouped by note 136, as for any pool.
+**A choice with several right picks.** `fac.recall_pair` recalls a factor
+pair of a number from the times tables, and every pair its check accepts is
+right; the item takes any of them (decision 2026-12-01 "Items are
+playgrounds"). So the pick the written worked solution stores decides
+nothing a player is judged on, and one fixed rule serves: the pair with the
+least factor above 1, or 1 and the number where it has no other
+(`productions.py` `pick`).
 
-**Built.** `productions.py` declares the 15 domains; `tools/instances.py`
-`authored` fills a short anchor after the harvest; `tools/record.py`
-`anchor_results` adds the declared domains' and the authored inputs'
-results to R_T, so each is a detent of its board (note 78 rule 5);
-`rect.meth_one`, `rect.meth_divide` and `rect.meth_recall` now state that
-the sides shown make the area, which every sampled tuple has and the
-authored ones need.
+**Built.** `productions.py` declares the 15 domains and `fac.recall_pair`'s
+pick; `tools/instances.py` `authored` writes the candidates and `chosen`
+picks them; `tools/record.py` `anchor_results` adds the results of the
+declared domains and of the first authored picks to R_T, so each is a
+detent of its board (note 78 rule 5). `rect.meth_one`, `rect.meth_divide`
+and `rect.meth_recall` state that the sides shown make the area, and
+`cnt.level` that its figure has 1 to 20 intervals, as `cnt.intervals`
+does: a figure the display draws.
 
 **Result on grade 4** (2026-12-03). Note 137's test makes 26 steps local
 (was 23) and the DAG has 273 skills (was 276); the 12 finite steps above
-are posed whole; 74 authored inputs fill 10 anchors. Reaching 30:
-`ord.by_places` (its sampled lists all tied; it now ranks lists that
-differ, 27 authored), `rect.meth_recall`, `cnt.intervals`. Filled to every
-admitted input of their sampled scale and complete on the evidence below
-30: `add.decide_carry` 29, `cnt.level` 22, `div.self` 13,
-`scale.one_interval` 13, `div.one` 12, `frac.as_whole` 12, `frac.whole_as`
-12, `pv.div10` 12, `geo.is_square` 5 (the squares among the areas
-other_rectangle poses, sides 1 to 6). Already at their scale: `pv.ones`
-and `pv.tens` 19 (column totals 10 to 30), `line.count_on` 28,
-`pv.tenths_of` 8, `dec.in_units` 1 (a number line's end, 1, in tenths).
-Every gate passes on all 548 items.
-`fac.recall_pair` is a choice with no single right pick, so the fill does
-not write its result; its domain on D is the areas up to 40 with a factor
-pair at most 10, 26 numbers, of which the pool holds 8. Writing its pick
-(a rule for which pair the worked solution recalls) is the one open step.
+are posed whole; 308 authored problems fill 17 anchors, and every written
+anchor now holds 30 problems or its whole finite domain.

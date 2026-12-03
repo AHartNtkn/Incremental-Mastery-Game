@@ -450,20 +450,27 @@ def anchor_results(occ, R):
     pool, the authored fill's (tools/instances.py authored, theory/128 §4). Each is a problem the game poses,
     so its result must be a detent of the board (note 78 rule 5)."""
     import productions as P
-    from instances import authored
+    from instances import authored, chosen
     from pool import POOL_PROBLEMS
     for path in sorted((HERE / "bank").glob("anchor-*.json")):
         a = json.loads(path.read_text())
         st = a["traces"][0]["steps"][0]
         rule, pr = st["rule"], P.PRODUCTIONS[st["rule"]]
-        if rule not in R or "run" not in pr:
+        if rule not in R:
             continue
         seen = {json.dumps(c["inputs"], ensure_ascii=False) for _, c in occ.get(rule, []) if not c["problem"].startswith("anchor-")}
         seen.add(json.dumps([a["givens"][f"in{i}"] for i in range(len(st["inputs"]))], ensure_ascii=False))
         seen |= {json.dumps(list(t), ensure_ascii=False) for t in a.get("theta") or []}
-        res = [pr["run"](json.loads(k)) for k in seen]
+        res = [pr["run"](json.loads(k)) for k in seen if "run" in pr]
         if len(seen) < POOL_PROBLEMS and not pr.get("domain"):
-            res += list(authored(pr, [json.loads(k) for k in seen]).values())
+            # the authored inputs the pool can take: the first ones farthest first, twice what can fill it
+            # (instances passes over one it cannot pose), so the board holds every result it may need
+            fill = authored(pr, [json.loads(k) for k in seen])
+            ok = {**fill, **{k: None for k in seen}}
+            for i, k in enumerate(chosen(ok, set(fill), sorted(seen))):
+                if i >= 2 * POOL_PROBLEMS:
+                    break
+                res.append(fill[k])
         R[rule].update(x for x in res if isinstance(x, int) and not isinstance(x, bool))
 
 

@@ -1008,12 +1008,9 @@ authority)
    inputs are fewer than a pool is settled by [note 128](theory/128-single-step-pools.md)
    §4: a step whose input is a finite carrier's symbol holds its whole
    domain, declared, and note 137 poses it whole or makes it local; a
-   numeric step is filled with authored inputs at or below the largest
-   value its sampled problems show (note 39 S6), and a step with fewer
-   admissible inputs than 30 at that scale holds its whole domain on the
-   evidence. Open: `fac.recall_pair`, a choice with no single right pick,
-   needs the rule for which pair its worked solution recalls before its
-   pool can be filled.
+   numeric step has as many problems as its production admits, and is
+   filled with authored problems (note 39 S6) chosen farthest first among
+   them up to 30, judged by P's gates, with no range from any source.
 
 Each is a constraint-satisfaction problem, so each becomes a research note
 (`procedure/note.py new`) whose answer is a procedure that calculates the
