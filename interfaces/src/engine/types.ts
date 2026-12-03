@@ -194,7 +194,7 @@ export interface Item<S> {
   answersOf?(seed: number): string;
   /** A compiled problem's stored steps, every method's, each with its rule and right response
    *  (compileItem): what a pattern remembered from this problem would answer (G4 via answersOf). */
-  rightSteps?: { rule: string; response: string }[][];
+  rightSteps?: { rule: string; response: string; on?: string[] }[][];
   /** The prompt for a seed, where the letters are drawn per seed. */
   promptFor?(seed: number): string;
   /** Everything visible in state s (G12, G13). Computed from the state only: never from a checker. */

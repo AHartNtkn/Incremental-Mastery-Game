@@ -102,6 +102,11 @@ def solver(fid):
                 dead = t.dead_produces()
                 if dead:
                     raise ValueError(f"{fid} {m}: steps {dead} produce a line no later step uses beyond its end")
+            # a choice of method whose every option is a method stored here has no wrong option: the learner
+            # resolves nothing, and the traces part at their first step that differs (note 140)
+            methods = {m for m, _ in traces}
+            for _, t in traces:
+                t.steps[:] = [x for x in t.steps if not (x.get("rule") == "plan" and set(x.get("options") or []) <= methods)]
             return g, traces
         SOLVERS[fid] = run
         return run

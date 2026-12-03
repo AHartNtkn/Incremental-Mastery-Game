@@ -162,7 +162,7 @@ const portRecord = (rules: string[], values: string[]) => {
 const kit: TemplateKit = (await import(pathToFileURL(KIT).href)).KIT;
 if (!kit?.responses || !kit.givenCarrier || !kit.productCarrier) refuse(`${KIT.slice(ROOT.length + 1)} exports no KIT with responses(), givenCarrier() and productCarrier() (§7.18 rules 7-10)`);
 
-type InstanceFile = { family: string; whole?: boolean; seeds: { seed: number; givens: Record<string, unknown>; traces: BankProblem["traces"] }[] };
+type InstanceFile = { family: string; whole?: boolean; seeds: { seed: number; givens: Record<string, unknown>; traces: BankProblem["traces"]; posed?: { requested?: string; goal?: unknown } }[] };
 const instDir = INST || join(PROC, "instances");
 const instancesOf = (f: string): InstanceFile | undefined => { const p = join(instDir, `${f}.json`); return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : undefined; };
 // the constant step types (theory/135 §3): every occurrence in the subject's stored worked solutions, the bank
@@ -224,34 +224,39 @@ const refusals: string[] = [];
 const items: Record<string, unknown> = {};
 // per family: its stored instances, each compiled once here (a refusal is a finding about the instance's
 // stored trace or the record, as for a bank problem) and stored for the module to pose at load
-type InstRec = { problem: BankProblem; base: string[]; roles: Record<string, Role>; types: Record<string, unknown>; places?: Record<string, [number, string, number]>[]; written?: string[][]; ports: Record<string, Ports>; sorts: Record<string, Sorted> };
+type InstRec = { problem: BankProblem; prompt?: string; base: string[]; roles: Record<string, Role>; types: Record<string, unknown>; places?: Record<string, [number, string, number]>[]; written?: string[][]; ports: Record<string, Ports>; sorts: Record<string, Sorted> };
 const instances: Record<string, { seeds: InstRec[]; budget_max: number }> = {};
 const SAMPLE = 3; // instances compiled per family at build (the first seeds)
-const compileInstances = (q: BankProblem, prompt: string): number | undefined => {
+const compileInstances = (q: BankProblem, familyPrompt: string): number | undefined => {
   const f = q.family;
   if (instances[f]) return instances[f].budget_max;
   const inst = instancesOf(f);
   if (!inst) return undefined;
   let max = 0;
-  const one = (id: string, givens: Record<string, unknown>, traces: BankProblem["traces"]): InstRec | undefined => {
+  const one = (id: string, givens: Record<string, unknown>, traces: BankProblem["traces"], posed?: { requested?: string; goal?: unknown }): InstRec | undefined => {
     const problem: BankProblem = { id, family: f, givens, traces };
+    // a problem posed with its points renamed states its own goal (content/<subject>/procedure/tools/relabel.py)
+    const own = posed ? posed.requested || (posed.goal !== undefined ? kit.goal?.(posed.goal) : undefined) : undefined;
+    const prompt = own ?? familyPrompt;
     const place = places[id] ? (at: { trace: number; id: string }) => places[id][at.trace]?.[at.id] : undefined;
     const writtenIn = written[id] ? (at: { trace: number; id: string }) => written[id][at.trace]?.includes(at.id) ?? false : undefined;
     // the module compiles an instance when it is first posed; here only a sample of each family is
     // compiled, to find a family whose instances do not compile, and the rest are stored as their traces
     // give them (compiling all 9,608 of grade 4's took 10 minutes; Anthony 2026-12-01: no run past ~15)
-    const rules = [...new Set(traces.flatMap((t) => t.steps.map((s) => s.rule)))].filter((r) => tr.types[r]).sort();
+    // every step's rule, a supposition's argument's included
+    const rulesIn = (xs: BankProblem["traces"][number]["steps"]): string[] => xs.flatMap((s) => [s.rule, ...rulesIn(s.expansion ?? [])]);
+    const rules = [...new Set(traces.flatMap((t) => rulesIn(t.steps)))].filter((r) => tr.types[r]).sort();
     max = Math.max(max, ...traces.map((t) => t.steps.length));
     let values = universe(problem);
     if (sampled++ < SAMPLE) {
       try { values = compileItem(problem, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place, writtenIn, ...portOpts(problem) }).values; }
       catch (e) { refusals.push(`instance ${id} of ${q.id}: ${(e as Error).message}`); return undefined; }
     }
-    return { problem, base: base.filter((b) => rules.includes(b)), roles: Object.fromEntries(rules.filter((r) => sig.roles[r]).map((r) => [r, sig.roles[r]])),
+    return { problem, ...(own ? { prompt } : {}), base: base.filter((b) => rules.includes(b)), roles: Object.fromEntries(rules.filter((r) => sig.roles[r]).map((r) => [r, sig.roles[r]])),
       types: Object.fromEntries(rules.map((r) => [r, tr.types[r]])), ...(places[id] ? { places: places[id], written: written[id] } : {}), ...portRecord(rules, values) };
   };
   let sampled = 0;
-  const seeds = inst.seeds.map((x) => one(seedId(f, x.seed), x.givens, x.traces)).filter((x): x is InstRec => !!x);
+  const seeds = inst.seeds.map((x) => one(seedId(f, x.seed), x.givens, x.traces, x.posed)).filter((x): x is InstRec => !!x);
   instances[f] = { seeds, budget_max: max };
   return max;
 };
@@ -465,7 +470,7 @@ const shareOf = (v: (typeof instances)[string]) => {
   const all = v.seeds;
   const shared = { base: [...new Set(all.flatMap((x) => x.base))].sort(), roles: Object.assign({}, ...all.map((x) => x.roles)), types: Object.assign({}, ...all.map((x) => x.types)),
     ports: Object.assign({}, ...all.map((x) => x.ports)), sorts: Object.assign({}, ...all.map((x) => x.sorts)) };
-  const own = (x: InstRec) => ({ id: x.problem.id, ...(x.places ? { places: x.places, written: x.written } : {}) });
+  const own = (x: InstRec) => ({ id: x.problem.id, ...(x.prompt ? { prompt: x.prompt } : {}), ...(x.places ? { places: x.places, written: x.written } : {}) });
   return { shared, seeds: v.seeds.map(own), budget_max: v.budget_max };
 };
 writeFileSync(join(OUT, "instances.json"), `{\n${Object.entries(instances).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(shareOf(v))}`).join(",\n")}\n}\n`);

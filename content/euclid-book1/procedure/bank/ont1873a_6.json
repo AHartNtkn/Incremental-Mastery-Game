@@ -81,19 +81,6 @@
    "method": "isosceles",
    "steps": [
     {
-     "id": "s1",
-     "rule": "plan",
-     "inputs": [],
-     "result": "isosceles",
-     "reason": "use the equal sides AB, AD: the triangle ABD has equal base angles",
-     "kind": "decision",
-     "options": [
-      "isosceles",
-      "squares"
-     ],
-     "feature": "isosceles: AB equals AD, so joining BD makes a triangle with two equal sides; squares: the right angles at B and D both stand opposite AC, so joining AC makes two right-angled triangles on it"
-    },
-    {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
@@ -427,19 +414,6 @@
   {
    "method": "squares",
    "steps": [
-    {
-     "id": "s1",
-     "rule": "plan",
-     "inputs": [],
-     "result": "squares",
-     "reason": "use the right angles: the triangles ABC and ADC are right-angled with the common side AC",
-     "kind": "decision",
-     "options": [
-      "isosceles",
-      "squares"
-     ],
-     "feature": "isosceles: AB equals AD, so joining BD makes a triangle with two equal sides; squares: the right angles at B and D both stand opposite AC, so joining AC makes two right-angled triangles on it"
-    },
     {
      "id": "s2",
      "rule": "g.join",

@@ -57,20 +57,6 @@
    "method": "interior_angles",
    "steps": [
     {
-     "id": "s1",
-     "rule": "plan",
-     "inputs": [],
-     "result": "interior_angles",
-     "reason": "use the interior angles on one side of a side",
-     "kind": "decision",
-     "options": [
-      "interior_angles",
-      "exterior_angle",
-      "diagonal"
-     ],
-     "feature": "interior_angles: a side falls on two sides making the interior angles on one side two right angles (I.28); exterior_angle: a side produced makes an exterior angle equal to the interior opposite angle (I.28); diagonal: a diagonal makes alternate angles equal (I.4, I.27)"
-    },
-    {
      "id": "s2",
      "rule": "def.square",
      "inputs": [
@@ -341,20 +327,6 @@
   {
    "method": "exterior_angle",
    "steps": [
-    {
-     "id": "s1",
-     "rule": "plan",
-     "inputs": [],
-     "result": "exterior_angle",
-     "reason": "produce a side and use the exterior angle",
-     "kind": "decision",
-     "options": [
-      "interior_angles",
-      "exterior_angle",
-      "diagonal"
-     ],
-     "feature": "interior_angles: a side falls on two sides making the interior angles on one side two right angles (I.28); exterior_angle: a side produced makes an exterior angle equal to the interior opposite angle (I.28); diagonal: a diagonal makes alternate angles equal (I.4, I.27)"
-    },
     {
      "id": "s2",
      "rule": "g.produce",
@@ -1013,20 +985,6 @@
   {
    "method": "diagonal",
    "steps": [
-    {
-     "id": "s1",
-     "rule": "plan",
-     "inputs": [],
-     "result": "diagonal",
-     "reason": "join a diagonal and use the alternate angles",
-     "kind": "decision",
-     "options": [
-      "interior_angles",
-      "exterior_angle",
-      "diagonal"
-     ],
-     "feature": "interior_angles: a side falls on two sides making the interior angles on one side two right angles (I.28); exterior_angle: a side produced makes an exterior angle equal to the interior opposite angle (I.28); diagonal: a diagonal makes alternate angles equal (I.4, I.27)"
-    },
     {
      "id": "s2",
      "rule": "g.join",

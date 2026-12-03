@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **139**.
+Next free number: **141**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -64,6 +64,7 @@ Next free number: **139**.
 | [129](129-problems-a-skill-poses.md) | Claude's research | Rule built (§2, POOL_PROBLEMS = 30); §3 built (each problem's own memory under the game's model; least-recalled posed; how a posing is grouped is note 136's; the plan prices the group) | the posed pool's size: POOL_PROBLEMS (game/tools/constants.py), content/grade4/procedure/tools/pool.py SEEDS |
 | [133](133-pool-covers-the-skill.md) | Claude's research | Resolved, built: a scored problem that skips a case observes nothing about it (note 42); blame credits only executed units and the node's own unit; pools need no case cover for the verdict | which problems a family's stored pool holds (content/grade4/procedure/tools/pool.py) |
 | [134](134-when-the-sample-has-every-skill.md) | Claude's research | In progress | How much of an admitted domain must be traced before the skill set is complete: every admitted item, unless every key the productions can form is already covered; screening by proof sketch, full traces for witnesses; the S3 trace test reads existence of a target-only solution |
+| [140](140-free-method-choice.md) | Claude's research | Resolution, built | the plan decision of a stored worked solution (note 54 C4; content/euclid-book1/procedure/tools/solve.py solver) |
 
 ## Interfaces
 
@@ -89,6 +90,7 @@ Next free number: **139**.
 | [135](135-constant-answer-steps.md) | Claude's research | Resolution, built (Anthony chose it 12-02 19:52) | G4's copy and recognition tests for steps whose answer never varies (interfaces/src/engine/gates.ts); the constant steps (interfaces/scripts/compile_items.ts) |
 | [136](136-skill-free-pass-of-a-group.md) | Claude's research | Resolution, built; small answer classes open (§5) | the skill-free pass rate of a posing against a player who mixes recall, answer sheets and random play per member (engine/skillfree.ts; group size in compile_items.ts; G4; scoredSeeds and groupSize in game/src/core/problems.ts; Card.tsx records every member) |
 | [137](137-finite-steps-are-not-units.md) | Claude's research | Resolution, built (23 grade 4 steps local, 3 posed whole; G4 clean) | whether a step with a declared finite input domain is a unit (procedure/construct.py finite_units, anchor_order 'local'); a whole posing's skill-free rate (engine/skillfree.ts wholeRate; scoredSeeds) |
+| [139](139-copying-is-a-gesture.md) | Claude's research | Resolution, built | G4's copy replay (interfaces/src/engine/gates.ts); point lettering of stored problems (content/euclid-book1/procedure/tools/relabel.py, instances.py); a written anchor's other problems (instances.py anchor) |
 
 ## Scheduler and memory (governs `game/src/core/`)
 

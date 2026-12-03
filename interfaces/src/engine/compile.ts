@@ -730,6 +730,8 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // a ports act's carriers, where its binding is a legal group of visible carriers (rule 1)
   const legalIds = (s: CState, rule: string, bind: string): string[] | undefined => {
     const ids = bindingOf(bind);
+    // a step type that takes no input (a method choice, Book I's plan: ports [[]]) is acted on the empty group
+    if (ids && !ids.length) return opts.ports?.[rule]?.sigs.some((sig) => sig.length === 0) ? ids : undefined;
     if (!ids?.length) return undefined;
     // a group is of carriers on the display (a supposition's argument sees only its own scope's)
     const shown = new Set(display(s).map((c) => c.id));
@@ -925,7 +927,18 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     if (!law?.drop) return `Pick ${operands}, then type ${typed(template, right)} in the ${law?.pick.binds === "ports" && own ? `"${own}" ` : ""}${words(template)}.`;
     const resp = said(productTemplate.get(st.sig), right);
     if (law.pick.binds === "one") {
-      const what = law.pick.state === "tray" ? `the ${resp} tile` : resp;
+      // a card picked from the palette or the tool tray is named as its card shows it (ItemView's
+      // proposition-card and tool-card): by the card's name, the face's words before a colon
+      const card = law.pick.state === "palette" || law.pick.state === "tools" ? kit.face?.(law.pick.state === "tools" ? "tool-card" : "proposition-card", right) : undefined;
+      // a point placed from the tray's point-maker (drop among the figure's places): the place is said by
+      // the drawn objects the trace's point lies on, never by its coordinates
+      if (law.drop.among === "places") {
+        const r = JSON.parse(st.result) as { on?: unknown[] };
+        const on = (Array.isArray(r?.on) ? r.on : []).map((o) => said("line", o));
+        const where = on.length >= 2 ? `where ${on[0]} meets ${on[1]}` : on.length === 1 ? `its place on ${on[0]}` : "its place on the figure";
+        return `Drag the point tile to ${where}, to mark ${said("point", r)}.`;
+      }
+      const what = law.pick.state === "tray" ? `the ${resp} tile` : card !== undefined ? `"${card.split(":")[0]}"` : resp;
       return `Drag ${what} onto ${law.drop.among === "operands" ? operands : law.drop.on === "chart-cell" ? "its cell in the chart" : `the empty ${words(law.drop.on)}`}.`;
     }
     // a chip is the response itself (an option, a supposition's relation): it is named by its own face
@@ -1070,7 +1083,11 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     prompt: opts.prompt,
     palette: rules.filter((r) => !opts.base.has(r)),
     budget: Math.max(...methods.map((m) => m.steps.length)),
-    rightSteps: methods.map((m) => m.steps.map((x) => ({ rule: x.rule, response: rightOf.get(x.sig)! }))),
+    // where a response is not its product (Book I's cite: a card dropped on carriers), the carriers it is
+    // dropped on are part of the answer: a given by its id, a product by the step of the method that made it
+    // (theory/139 Rule 1)
+    rightSteps: methods.map((m) => m.steps.map((x) => ({ rule: x.rule, response: rightOf.get(x.sig)!,
+      ...(kit.product ? { on: x.inputs.map((i) => { const base = i.startsWith("product:") ? i.slice(8).replace(/#.*$/, "") : undefined; const k = base === undefined ? -1 : m.steps.findIndex((y) => y.sig === base); return k < 0 ? i : `made:${k}${i.slice(8 + base!.length)}`; }) } : {}) }))),
     givens: () => start,
     grade: (s) => (endState(s).ok ? { ok: true } : { ok: false, error: endState(s).error }),
     judge: (s) => endState(s),
@@ -1251,7 +1268,7 @@ export function posedFamily(item: Item<CState>, seeds: (() => Item<CState>)[], r
     // every stored method's recognitions, not only the worked example's: a player may take any stored
     // method, and a pattern its recognitions share on every problem passes them all
     answersOf: (seed) => { const it = at(seed); return it.rightSteps
-      ? it.rightSteps.map((m) => m.filter((x) => recognize.has(x.rule)).map((x) => `${x.rule}: ${x.response}`).join("; ")).filter((x) => x).join(" / ")
+      ? it.rightSteps.map((m) => m.filter((x) => recognize.has(x.rule)).map((x) => `${x.rule}: ${x.response}${x.on ? ` on ${x.on.join(",")}` : ""}`).join("; ")).filter((x) => x).join(" / ")
       : it.script.filter((st) => recognize.has(st.move.kind)).map((st) => `${st.move.kind}: ${String(st.move.args[1])}`).join("; "); },
     ...(group ? { group: (ss: number[]) => {
       for (let n = ss.length; n >= 2; n--) {

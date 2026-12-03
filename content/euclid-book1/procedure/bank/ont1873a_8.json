@@ -90,19 +90,6 @@
    "method": "equal_triangles",
    "steps": [
     {
-     "id": "s1",
-     "rule": "plan",
-     "inputs": [],
-     "result": "equal_triangles",
-     "reason": "use the equal triangles on the halves of the sides",
-     "kind": "decision",
-     "options": [
-      "equal_triangles",
-      "equal_and_parallel"
-     ],
-     "feature": "equal_triangles: the triangles on the halves of each side are equal (I.38), so DBE and DCE stand between the same parallels (I.39); equal_and_parallel: DE produced to twice its length makes a triangle equal to ADE (I.4), so CF is equal and parallel to DB (I.27, I.33)"
-    },
-    {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
@@ -339,19 +326,6 @@
   {
    "method": "equal_and_parallel",
    "steps": [
-    {
-     "id": "s1",
-     "rule": "plan",
-     "inputs": [],
-     "result": "equal_and_parallel",
-     "reason": "produce DE to twice its length and join its end to C",
-     "kind": "decision",
-     "options": [
-      "equal_triangles",
-      "equal_and_parallel"
-     ],
-     "feature": "equal_triangles: the triangles on the halves of each side are equal (I.38), so DBE and DCE stand between the same parallels (I.39); equal_and_parallel: DE produced to twice its length makes a triangle equal to ADE (I.4), so CF is equal and parallel to DB (I.27, I.33)"
-    },
     {
      "id": "s2",
      "rule": "g.produce",

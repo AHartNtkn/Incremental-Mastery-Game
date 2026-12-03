@@ -32,6 +32,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE / "tools"))
 from trace import P  # noqa: E402
+import relabel as RL  # noqa: E402
 import menus as M  # noqa: E402
 import bindings as BI  # noqa: E402
 sys.path.insert(0, str(HERE.parent.parent.parent / "procedure"))
@@ -218,6 +219,10 @@ def contexts(problems, fams):
     occ = collections.defaultdict(list)
     for q in problems:
         fam = fams[q["family"]]
+        if q.get("names"):      # a stored problem posed with its points renamed (tools/relabel.py)
+            fam = RL.rename_family(fam, q["names"])
+        if q.get("own"):        # a written anchor's other problem, with its own goal (tools/instances.py anchor)
+            fam = {**fam, **q["own"]}
         palette = M.palette_of(fam)
         flats = [list(M.walk(t["steps"], q["givens"])) for t in q["traces"]]
         shown = BI.displays(q)

@@ -18,9 +18,9 @@ Every family the record keeps gets one; a family the record refuses (rule 7(d)) 
 A written anchor (bank/anchor.<atom>.json, one step posed alone on its own figure) gets instances from its
 candidates: every occurrence of its step type in the stored worked solutions of the bank and of the pools,
 built into a one-step problem by the anchor's own constructor (tools/anchors.py build) and kept when its
-replay and figure have no finding (anchors._findings, as for the anchor itself). An anchor's item states
-its family's goal, which is its own step's result (anchor_families.json), so a candidate is kept only when
-it poses that same goal on the same givens' names: the same step taken on another figure. Its seeds are
+replay and figure have no finding (anchors._findings, as for the anchor itself): the same step taken on
+another figure. Each states its own step's result as its goal (`own`; the item poses it as that problem's
+prompt), as the anchor states its own (anchor_families.json). Its seeds are
 up to SEEDS such problems other than the anchor's own, chosen farthest first from it by the pool's
 distance (construct.far; P §7.3 step 1).
 
@@ -32,7 +32,9 @@ index there.
 """
 import argparse
 import json
+import multiprocessing
 import pathlib
+import random
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -40,11 +42,52 @@ PROC = HERE.parent
 sys.path.insert(0, str(HERE))
 import pool as PL       # noqa: E402
 import anchors as AN    # noqa: E402
+import relabel as RL    # noqa: E402
+from relabel import points_of, renaming, rename  # noqa: E402
 import record as RC     # noqa: E402
 
 SEEDS = PL.SEEDS
 OUT = PROC / "instances"
 COMMITS = PROC / "instance_commits.json"
+
+def relabelled(fid, seeds, fam):
+    """The seeds with every one but the sampled problems renamed (tools/relabel.py), each with its
+    renaming (`names`) and its family's statement and goal renamed (`posed`, which the item compiler
+    phrases as the prompt); each renamed problem replayed by the bank's checks."""
+    rng = random.Random(f"relabel:{fid}")
+    taken = set()
+    out = []
+    for e in seeds:
+        if "problem" in e:
+            out.append(e)
+            continue
+        # a written anchor's problem other than its own has its own goal (`own`, anchor below)
+        fe = {**fam, **e.get("own", {})}
+        # the family's letters too: a name the family declares can be one the problem's figure merges away
+        fl = points_of({k: v for k, v in fe.items() if k not in RL.FAMILY_KEEP}, set())
+        m = renaming(points_of({"g": e["givens"], "t": e["traces"]}, fl), rng, taken)
+        if m is None:
+            # a figure that names almost every letter (a pool problem with 25 points) has no other
+            # order-keeping lettering: it is posed as the solver letters it, in the sampled problem's class
+            out.append({**e, "posed": {k: fe[k] for k in ("requested", "goal") if fe.get(k) is not None}} if "own" in e else e)
+            continue
+        r = {**e, "params": rename(e.get("params") or {}, m), "givens": rename(e["givens"], m), "traces": rename(e["traces"], m), "names": m,
+             "posed": {k: rename(fe[k], m) for k in ("requested", "goal") if fe.get(k) is not None}}
+        if "own" in e:
+            r["own"] = rename(e["own"], m)
+        bad = AN._findings({"id": f"{fid}@{e['seed']}", "givens": r["givens"], "traces": r["traces"]})
+        # and the family's own checker, on the family renamed the same way
+        rf = RL.rename_family(fe, m)
+        P_ = AN.P
+        if not bad and rf.get("checker") in P_.CHECKERS:
+            for t in r["traces"]:
+                if not P_.CHECKERS[rf["checker"]](r["givens"], r["params"], t["steps"][-1]["result"], family=rf, steps=t["steps"]):
+                    bad = [f"the family's checker fails ({t['method']})"]
+                    break
+        if bad:
+            raise SystemExit(f"instances: {fid} seed {e['seed']} renamed by {m}: {bad[0][:200]}")
+        out.append(r)
+    return out
 
 
 def family(fid):
@@ -60,28 +103,35 @@ def family(fid):
     return {"family": fid, "seeds": [{"seed": k + 1, **e} for k, e in enumerate(seeds)]}
 
 
-def anchor(a, fam, problems):
+_ANCHORS = {}
+
+
+def _anchor_at(i):
+    a = _ANCHORS["todo"][i]
+    return anchor(a, _ANCHORS["fams"][a["family"]], _ANCHORS["problems"], _ANCHORS["occs"])
+
+
+def anchor(a, fam, problems, occs=None):
     """A written anchor's instances (module doc). a: its bank problem; fam: its family (anchor_families.json);
-    problems: {id: problem} of the stored worked solutions its candidates come from."""
+    problems: {id: problem} of the stored worked solutions its candidates come from; occs: their step
+    occurrences [(id, occurrence)] in that order (anchors.occurrences), computed once for every anchor."""
     atom = a["written_anchor"]
     own = PL.key(a["givens"])
     cands, seen = [], {own}
-    for qid in sorted(problems):
-        for o in AN.occurrences(problems[qid]):
-            st = o[0]
-            if not (AN._matches(st, atom) and AN._usable(o[1])):
-                continue
-            # the goal build gives the anchor family (anchors.build), read before building
-            goal = ({"decide": st.get("feature") or "", "plan": st["rule"] == "plan"}
-                    if st.get("kind") == "decision" else st.get("result"))
-            if goal != fam["goal"]:
-                continue
-            q, f = AN.build(problems, atom, atom, o, qid)
-            # the same goal on the same givens' names: the item's prompt is the family's goal
-            if f["goal"] != fam["goal"] or f["givens"] != fam["givens"] or PL.key(q["givens"]) in seen:
-                continue
-            seen.add(PL.key(q["givens"]))
-            cands.append(q)
+    if occs is None:
+        occs = [(qid, o) for qid in sorted(problems) for o in AN.occurrences(problems[qid])]
+    for qid, o in occs:
+        st = o[0]
+        if not (AN._matches(st, atom) and AN._usable(o[1])):
+            continue
+        q, f = AN.build(problems, atom, atom, o, qid)
+        if PL.key(q["givens"]) in seen:
+            continue
+        seen.add(PL.key(q["givens"]))
+        # the same step on another figure, with its own result as its goal: the item poses each problem
+        # with its own prompt (`posed`)
+        q["own"] = {"goal": f["goal"], "givens": f["givens"]}
+        cands.append(q)
     gs = [q["givens"] for q in cands]
     known = {}
     while True:
@@ -91,8 +141,8 @@ def anchor(a, fam, problems):
         for i in need:
             known[i] = "; ".join(AN._findings(cands[i])) or None
     return {"family": a["family"], "anchor": a["id"],
-            "seeds": [{"seed": k + 1, "params": {}, "givens": cands[i]["givens"], "traces": cands[i]["traces"]}
-                      for k, i in enumerate(chosen)]}
+            "seeds": [{"seed": k + 1, "params": {}, "givens": cands[i]["givens"], "traces": cands[i]["traces"],
+                       "own": cands[i]["own"]} for k, i in enumerate(chosen)]}
 
 
 def main(argv):
@@ -121,15 +171,26 @@ def main(argv):
             if "problem" not in e:
                 problems[f"{fid}@{e['seed']}"] = {"id": f"{fid}@{e['seed']}", "family": fid, "givens": e["givens"],
                                                   "traces": e["traces"]}
+    todo = []
     for path in sorted((PROC / "bank").glob("anchor.*.json")):
         a = json.loads(path.read_text())
         if only and a["family"] not in only:
             continue
         if a["family"] not in rec["families"] or rec["families"][a["family"]].get("refused"):
             continue
-        out[a["family"]] = anchor(a, anchor_fams[a["family"]], problems)
-    probs = [{"id": f"{fid}@{e['seed']}", "family": fid, "givens": e["givens"], "traces": e["traces"]}
-             for fid, d in out.items() for e in d["seeds"]]
+        todo.append(a)
+    if todo:
+        # each anchor's instances are its own: built in parallel, on one list of the step occurrences
+        _ANCHORS.update(problems=problems, fams=anchor_fams, todo=todo,
+                        occs=[(qid, o) for qid in sorted(problems) for o in AN.occurrences(problems[qid])])
+        with multiprocessing.get_context("fork").Pool() as pool_:
+            for a, d in zip(todo, pool_.map(_anchor_at, range(len(todo)), chunksize=1)):
+                out[a["family"]] = d
+        _ANCHORS.clear()
+    for fid, d in out.items():
+        d["seeds"] = relabelled(fid, d["seeds"], fams.get(fid) or anchor_fams[fid])
+    probs = [{"id": f"{fid}@{e['seed']}", "family": fid, "givens": e["givens"], "traces": e["traces"],
+              **({"names": e["names"]} if "names" in e else {}), **({"own": e["own"]} if "own" in e else {})} for fid, d in out.items() for e in d["seeds"]]
     occ = RC.T.contexts(probs, {**fams, **anchor_fams})
     types = {r: t for r, t in rec["types"].items() if t.get("template")}
     missing = sorted(r for r in occ if r not in types)

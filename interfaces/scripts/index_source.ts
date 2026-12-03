@@ -23,7 +23,7 @@ type Rec = { problem: Parameters<typeof compileItem>[0]; prompt: string; base: s
 export const ITEMS: Record<string, Item<CState>> = {};
 /** Each item's own compiled catalog (the gates stage runs these and the merged one). */
 export const CATALOGS: Record<string, Catalog<CState>> = {};
-type Inst = { problem: Rec["problem"]; base: string[]; roles: Rec["roles"]; types: Rec["types"]; places?: Rec["places"]; written?: Rec["written"]; ports: Rec["ports"]; sorts: Rec["sorts"] };
+type Inst = { problem: Rec["problem"]; prompt?: string; base: string[]; roles: Rec["roles"]; types: Rec["types"]; places?: Rec["places"]; written?: Rec["written"]; ports: Rec["ports"]; sorts: Rec["sorts"] };
 const INSTR = data.instrument as unknown as Instrument & { reading?: Reading };
 // a production's run on actual inputs from the item's bounds table (theory/79 §2.2): the result within
 // the bounds, "out" for a tuple over the pool the table does not list, undefined where it cannot say
@@ -41,7 +41,7 @@ const tableOf = (b?: Bounds) => {
 // instance's problem is read from the subject's stored instances (content/<subject>/procedure/instances),
 // not copied into this package
 type Shared = Pick<Inst, "base" | "roles" | "types" | "ports" | "sorts">;
-type Own = { id: string; places?: Rec["places"]; written?: Rec["written"] };
+type Own = { id: string; prompt?: string; places?: Rec["places"]; written?: Rec["written"] };
 type InstFile = { family: string; seeds: { seed: number; givens: Record<string, unknown>; traces: Rec["problem"]["traces"] }[] };
 let files: Record<string, InstFile>;
 try {
@@ -73,7 +73,7 @@ for (const f of Object.values(files)) {
   for (const x of f.seeds) PROBLEMS.set(\`\${f.family}@\${x.seed}\`, { id: \`\${f.family}@\${x.seed}\`, family: f.family, givens: x.givens, traces: x.traces });
 }
 const STORED = instances as unknown as Record<string, { shared: Shared; seeds: Own[] }>;
-const inst = (sh: Shared, x: Own): Inst[] => { const problem = PROBLEMS.get(x.id); return problem ? [{ ...sh, problem, places: x.places, written: x.written }] : []; };
+const inst = (sh: Shared, x: Own): Inst[] => { const problem = PROBLEMS.get(x.id); return problem ? [{ ...sh, problem, prompt: x.prompt, places: x.places, written: x.written }] : []; };
 const INSTANCES: Record<string, { seeds: Inst[] }> = Object.fromEntries(Object.entries(STORED).map(([f, v]) => [f, {
   seeds: v.seeds.flatMap((x) => inst(v.shared, x)) }]));
 const build = (r: Rec, one: Rec["problem"], places?: Rec["places"], written?: Rec["written"], own?: Pick<Inst, "base" | "roles" | "types" | "ports" | "sorts">, group?: Rec["problem"][], sites = true) => {
@@ -104,7 +104,8 @@ const posed = (r: Rec, x: Inst) => () => {
   if (!POSED[id]) {
     // only a sample of each family's instances is compiled at build; one that does not compile here is a
     // defect, reported as it is (G16), never replaced by another problem
-    const c = build(r, x.problem, x.places, x.written, x); CATALOGS[id] = c.catalog; POSED[id] = c.item;
+    // a problem posed with its points renamed states its own goal (compile_items.ts)
+    const c = build(x.prompt ? { ...r, prompt: x.prompt } : r, x.problem, x.places, x.written, x); CATALOGS[id] = c.catalog; POSED[id] = c.item;
   }
   return POSED[id];
 };
@@ -131,8 +132,12 @@ const oneOf = (r: Rec, seeds: Inst[]) => {
   const keep = CATALOGS[r.problem.id], sh = seeds[0];
   const own = sh ? { base: [...new Set([...r.base, ...sh.base])], roles: { ...sh.roles, ...r.roles }, types: { ...sh.types, ...r.types }, ports: { ...sh.ports, ...r.ports }, sorts: { ...sh.sorts, ...r.sorts } } : undefined;
   const it = build(r, r.problem, r.places, r.written, own).item;
+  // its catalog under a key of its own: the bank problem's id is the group's, whose catalog it would replace
+  // (the one catalog dispatches by the state's item)
+  const key = r.problem.id + "@one";
+  CATALOGS[key] = CATALOGS[r.problem.id];
   CATALOGS[r.problem.id] = keep;
-  return it;
+  return { ...it, givens: (seed: number) => ({ ...it.givens(seed), item: key }) };
 };
 for (const [id, r] of Object.entries(data.items as unknown as Record<string, Rec>)) {
   const c = build(r, r.problem, r.places, r.written, undefined, r.together);

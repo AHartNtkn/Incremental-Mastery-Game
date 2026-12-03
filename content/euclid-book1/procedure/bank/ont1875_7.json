@@ -76,19 +76,6 @@
    "case": "D on the side of C",
    "steps": [
     {
-     "id": "s1",
-     "rule": "plan",
-     "inputs": [],
-     "result": "produce_AB",
-     "reason": "produce AB beyond B and cut off BE equal to AB, so that BE is equal to BC too",
-     "kind": "decision",
-     "options": [
-      "produce_AB",
-      "produce_CB"
-     ],
-     "feature": "produce_AB: AB produced beyond B gives a point E with BE equal to BC; produce_CB: CB produced beyond B gives a point E with BE equal to AB; either way the triangle EBD is compared with the triangle on BD and the other equal side"
-    },
-    {
      "id": "s2",
      "rule": "g.produce",
      "inputs": [
@@ -709,19 +696,6 @@
    "method": "produce_CB",
    "case": "D on the far side from A",
    "steps": [
-    {
-     "id": "s1",
-     "rule": "plan",
-     "inputs": [],
-     "result": "produce_CB",
-     "reason": "produce CB beyond B and cut off BE equal to CB, so that BE is equal to BA too",
-     "kind": "decision",
-     "options": [
-      "produce_AB",
-      "produce_CB"
-     ],
-     "feature": "produce_AB: AB produced beyond B gives a point E with BE equal to BC; produce_CB: CB produced beyond B gives a point E with BE equal to AB; either way the triangle EBD is compared with the triangle on BD and the other equal side"
-    },
     {
      "id": "s2",
      "rule": "g.produce",

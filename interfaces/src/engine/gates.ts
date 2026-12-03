@@ -187,17 +187,61 @@ export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, most = 90, constant:
   // moves, replayed on each stored problem alone, pass a share of the classes, and a fresh group of n is
   // copied with that share to the n.
   const n = it.members?.length ?? 1;
-  if (it.draw) {
-    const w = freshWorst(it.draw, n);
-    if (w > MAX_GUESS) f.push(`a player without the skill passes a fresh group of ${n} with probability ${w.toFixed(3)} (theory/136)`);
-  }
+  let unitCopy = false;
   const ex = it.one?.(0) ?? it;
   if (!ex.script.some((st) => cat.base.some((b) => b.unit === cat.spec(st.move.kind).unit)) && !ex.script.every((st) => constant.has(cat.spec(st.move.kind).unit))) {
+    // The copy is the example's gesture, not its step (theory/139): its response dropped on the carriers it
+    // picked. A copier sees carriers, not the steps they serve: a given carrier by its id (a point by its
+    // letter, a fact card by its place), a product by the move that made it. A stored step's move hands its
+    // inputs over with it, so on another problem the copy commits that move only where its inputs are the
+    // carriers copied, and otherwise the act on those carriers.
+    type Ref = { given: string } | { made: number; part: string };
+    const refsOf = (s: Session<S>, made: Map<string, number>, m: Move): Ref[] | undefined =>
+      cat.spec(m.kind).operands?.(s.state, m)?.map((id) => {
+        if (!id.startsWith("product:")) return { given: id };
+        const base = id.slice(8).replace(/#.*$/, "");
+        return made.has(base) ? { made: made.get(base)!, part: id.slice(8 + base.length) } : { given: id };
+      });
+    const gestures: { move: Move; refs?: Ref[] }[] = [];
+    {
+      const s = new Session(cat, ex, "test", () => 0, 0), made = new Map<string, number>();
+      for (const [i, st] of ex.script.entries()) {
+        const before = s.state;
+        gestures.push({ move: st.move, refs: refsOf(s, made, st.move) });
+        s.commit(st.move);
+        for (const p of cat.spec(st.move.kind).products(before, s.state, st.move)) made.set(p, i);
+      }
+    }
     const copiedAt = (seed: number) => {
       const s = new Session(cat, it.one?.(seed) ?? it, "test", () => 0, it.one ? 0 : seed);
-      try { for (const st of ex.script) s.commit(st.move); return s.submit().ok; } catch { return false; /* not committable on this seed */ }
+      const made = new Map<number, string>();
+      try {
+        for (const [i, g] of gestures.entries()) {
+          const spec = cat.spec(g.move.kind), before = s.state;
+          let m = g.move;
+          if (g.refs) {
+            const ids = g.refs.map((r) => ("given" in r ? r.given : made.has(r.made) ? `product:${made.get(r.made)}${r.part}` : undefined));
+            if (ids.some((x) => x === undefined)) return false;
+            const own = spec.operands?.(before, m);
+            if (!own || JSON.stringify(own) !== JSON.stringify(ids)) {
+              m = { kind: m.kind, args: [`@${JSON.stringify(ids)}`, ...m.args.slice(1)] };
+              if (!spec.accepts(before, m)) return false;
+            }
+          }
+          s.commit(m);
+          for (const p of spec.products(before, s.state, m)) made.set(i, p);
+        }
+        return s.submit().ok;
+      } catch { return false; /* not committable on this seed */ }
     };
-    if (it.draw) {
+    // A step posed alone whose piece is its own step type (a card naming the step), copied onto every stored
+    // problem: what the player commits, the card on the carriers shown, is the same wherever the step is posed
+    // alone, so carrying it from the example is holding the unit (theory/139 §3, theory/135 §2)
+    const scored = ex.script.filter((st) => !cat.base.some((b) => b.unit === cat.spec(st.move.kind).unit));
+    const ownPiece = scored.length === 1 && String(scored[0].move.args[1]) === scored[0].move.kind;
+    const copiedAll = () => { for (let seed = 1; seed <= fresh; seed++) if (!copiedAt(seed)) return false; return true; };
+    if (ownPiece && copiedAll()) unitCopy = true;
+    else if (it.draw) {
       const classes = new Set(it.draw.classes), copied = new Set<number>();
       for (let seed = 1; seed <= fresh; seed++) if (copiedAt(seed)) copied.add(it.draw.classes[seed]);
       // a whole posing holds every class, so copying passes it only where it passes every class (theory/137)
@@ -209,12 +253,17 @@ export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, most = 90, constant:
       if (copied > fresh * MAX_GUESS) f.push(`the worked example's moves pass ${copied} of ${fresh} other seeds`);
     }
   }
+  // an answer sheet is not a skill-free strategy where the commit it carries is the unit (theory/135 §2)
+  if (it.draw && !unitCopy) {
+    const w = freshWorst(it.draw, n);
+    if (w > MAX_GUESS) f.push(`a player without the skill passes a fresh group of ${n} with probability ${w.toFixed(3)} (theory/136)`);
+  }
   // A recognition item must not have one answer pattern on every seed (review of batch 1): a pattern
   // learned from one worked example would pass every test.
   // Only recognitions of a type that is not constant are a pattern apart from the unit (theory/135 §3).
   if (it.palette.some((u) => cat.modules.get(u)?.role === "recognize" && !constant.has(u))) {
     if (!it.answersOf) f.push("a recognition item declares no answersOf (its right decisions per seed)");
-    else if (new Set(Array.from({ length: fresh + 1 }, (_, seed) => it.answersOf!(seed))).size < 2) f.push("a recognition item has the same answers on every seed");
+    else if (new Set(Array.from({ length: fresh + 1 }, (_, seed) => it.answersOf!(seed))).size < 2 && !unitCopy) f.push("a recognition item has the same answers on every seed");
   }
   return ok("G4 solvability", f, it.id);
 }

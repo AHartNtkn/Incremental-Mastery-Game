@@ -2623,3 +2623,17 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Why: sampling every administration (LOG item 88) added none of these steps' inputs; Anthony's 12-02 19:52 rule fills gaps in sampled banks with authored problems and worked solutions (note 39 S6); a numeric step has unboundedly many problems and no source sets their range (12-02 16:38-16:39).
 - Supersedes: the open §4 of note 128 and design Part D item 6's "re-run P step 1 on the earlier forms" (done on 12-02, added none).
 - Code: `content/grade4/procedure/productions.py` (domains, the pick; the rectangle choices require the sides shown to make the area; `cnt.level`'s figure has 1 to 20 intervals as `cnt.intervals`'s does), `tools/instances.py` `authored` and `chosen`, `tools/record.py` `anchor_results`.
+
+## 2026-12-03: Copying the worked example copies a gesture (note 139)
+
+- Who: Claude (Book I thread), from note 131's copy bound and note 135 §2.
+- What: G4's copy replay replays the example's gesture, the same piece dropped on the same visible carriers (a given by its id, a product by the move that made it), not its stored step, which handed the copier the carriers. Every stored problem but the sampled one has its points renamed (order-keeping, `tools/relabel.py`), and a written anchor's other problems are every occurrence of its step in the stored worked solutions, each posing its own result. A step posed alone whose piece is the step's own card, copied onto every stored problem, commits the same thing wherever it is posed alone and is the unit (note 135 §2 applied to what the player commits). The bank problem posed alone, which a group item is copied from, has its own catalog key.
+- Why: 182 of 240 Book I items failed G4 because every stored problem of a family used the same letters and 88 anchors had no problem but their own; and the old replay counted a thrown copy as "not copied", so every grouped item passed G4's copy test untested.
+- Result: Book I G4 237 of 239 pass (2 left: a step posable alone with only one answer, a figure with too many letters to rename); grade 4 unchanged, every gate passing.
+
+## 2026-12-03: A choice among admitted methods is not a step (note 140)
+
+- Who: Claude (Book I thread), from P §7.11 item 3 and §7.18 rule 9.
+- What: a method choice is recorded as a decision only where one of its options is not a method the problem stores; where every option is, no option is wrong, and the traces part at their first differing step. Book I's solver drops such steps (`tools/solve.py` `solver`), and its `plan` anchor goes.
+- Why: on Book I every plan step listed only stored methods, so every response was right: seven items failed G8 and G14 on it, and the anchor posed a free pick on no figure.
+- Supersedes: note 54 C4 where every option is admitted.

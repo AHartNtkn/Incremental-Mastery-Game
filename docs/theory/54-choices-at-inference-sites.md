@@ -47,7 +47,9 @@ hit), the step carries `pick: {goal, menu, complete: false}` and the trace
 reports an outstanding obligation instead of a menu.
 
 **C4. A choice of method is a decision step at the start of each trace
-that parts.** Every trace of a problem with several admitted methods
+that parts** (where one of its options is not a method the problem
+stores; where every option is, no option is wrong and there is no step:
+[note 140](140-free-method-choice.md)). Every trace of a problem with several admitted methods
 begins with the same decision step (rule: the subject's registered plan
 production, role `choose`): `options` are the methods' names, `feature`
 is what the learner sees that makes each available, and the result is the

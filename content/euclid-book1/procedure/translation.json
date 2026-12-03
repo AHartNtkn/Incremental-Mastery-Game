@@ -329,7 +329,7 @@
   "I.17": {
    "mode": "drag",
    "template": "cite",
-   "min_evidence": 1.0
+   "min_evidence": 0.999999
   },
   "I.18": {
    "mode": "drag",
@@ -624,7 +624,7 @@
   "c.I31.line": {
    "mode": "drag",
    "template": "cite",
-   "min_evidence": 0.999896
+   "min_evidence": 0.999892
   },
   "c.I42": {
    "mode": "drag",
@@ -860,31 +860,6 @@
    "mode": "drag",
    "template": "state",
    "min_evidence": 0.967742
-  },
-  "plan": {
-   "mode": "drag",
-   "template": "option-drop",
-   "min_evidence": 0.666667,
-   "free_commits": [
-    "cop1889_5b:0:s4",
-    "cop1889_5b:1:s4",
-    "cop1889_5b:2:s4",
-    "cop1889_6b:0:s1",
-    "cop1889_6b:1:s1",
-    "cop1889_6b:2:s1",
-    "cop1889_9:0:s39",
-    "cop1889_9:1:s39",
-    "csc1873may_5:0:s2",
-    "csc1873may_5:1:s2",
-    "ont1873a_6:0:s1",
-    "ont1873a_6:1:s1",
-    "ont1873a_8:0:s1",
-    "ont1873a_8:1:s1",
-    "ont1875_6:0:s1",
-    "ont1875_6:1:s1",
-    "ont1875_7:0:s1",
-    "ont1875_7:1:s1"
-   ]
   },
   "rec.between": {
    "mode": "drag",
@@ -3498,21 +3473,6 @@
     "covers": "rule 12 over a one-instance Θ: the anchor's stored trace, step-checked when written"
    }
   },
-  "anchor.plan": {
-   "layout": "the figure in the square region at its declared scale, its named points labelled and its drawn lines and circles drawn; each given fact on a fact-card; the family's palette as proposition-cards by name; the goal as one goal-card; an empty, unlabelled place for each product",
-   "layout_id": "figure",
-   "success": "the one step committed and accepted by its production",
-   "support": {
-    "status": "certified",
-    "method": "enumerated",
-    "thetas": [
-     {}
-    ],
-    "instances": 1,
-    "anchor": "anchor.plan",
-    "covers": "rule 12 over a one-instance Θ: the anchor's stored trace, step-checked when written"
-   }
-  },
   "anchor.rec.inside": {
    "layout": "the figure in the square region at its declared scale, its named points labelled and its drawn lines and circles drawn; each given fact on a fact-card; the family's palette as proposition-cards by name; the goal as one goal-card; an empty, unlabelled place for each product",
    "layout_id": "figure",
@@ -4342,26 +4302,7 @@
    }
   }
  },
- "option_faces": {
-  "I.11": "draw the perpendicular to AC at O",
-  "I.16": "use I.16: RQ produced beyond Q is QB",
-  "I.17": "use I.17 in the triangle PQR",
-  "I.1_and_I.8": "make the right angles at O from an equilateral triangle on AC",
-  "I.32": "use I.32 in the triangle PQR",
-  "diagonal": "join a diagonal and use the alternate angles",
-  "equal_and_parallel": "produce DE to twice its length and join its end to C",
-  "equal_triangles": "use the equal triangles on the halves of the sides",
-  "exterior_angle": "produce a side and use the exterior angle",
-  "four_squares": "find each square by I.47 at a corner of the square ABCD",
-  "inner_square": "show that EFGH is a square and compare it with ABCD",
-  "interior_angles": "use the interior angles on one side of a side",
-  "isosceles": "use the equal sides AB, AD: the triangle ABD has equal base angles",
-  "parallel_through_C": "through C draw a parallel to AB",
-  "parallel_through_E": "through E draw a parallel to AB",
-  "produce_AB": "produce AB beyond B and cut off BE equal to AB, so that BE is equal to BC too",
-  "produce_CB": "produce CB beyond B and cut off BE equal to CB, so that BE is equal to BA too",
-  "squares": "use the right angles: the triangles ABC and ADC are right-angled with the common side AC"
- },
+ "option_faces": {},
  "refused": {
   "types": {},
   "families": {},
@@ -4409,7 +4350,7 @@
     {
      "mode": "drag",
      "template": "cite",
-     "e": 1.0,
+     "e": 0.999999,
      "carrier": "palette"
     }
    ],
@@ -4881,7 +4822,7 @@
     {
      "mode": "drag",
      "template": "cite",
-     "e": 0.999896,
+     "e": 0.999892,
      "carrier": "palette"
     }
    ],
@@ -5259,34 +5200,6 @@
      "template": "cite",
      "e": 0.997745,
      "carrier": "palette"
-    }
-   ],
-   "plan": [
-    {
-     "mode": "drag",
-     "template": "option-drop",
-     "e": 0.666667,
-     "carrier": "options:plan",
-     "free_commits": [
-      "cop1889_5b:0:s4",
-      "cop1889_5b:1:s4",
-      "cop1889_5b:2:s4",
-      "cop1889_6b:0:s1",
-      "cop1889_6b:1:s1",
-      "cop1889_6b:2:s1",
-      "cop1889_9:0:s39",
-      "cop1889_9:1:s39",
-      "csc1873may_5:0:s2",
-      "csc1873may_5:1:s2",
-      "ont1873a_6:0:s1",
-      "ont1873a_6:1:s1",
-      "ont1873a_8:0:s1",
-      "ont1873a_8:1:s1",
-      "ont1875_6:0:s1",
-      "ont1875_6:1:s1",
-      "ont1875_7:0:s1",
-      "ont1875_7:1:s1"
-     ]
     }
    ],
    "rec.between": [
@@ -7064,16 +6977,6 @@
     }
    ],
    "anchor.pick:par:fig.par_on_line": [
-    {
-     "id": "figure",
-     "requires": {},
-     "medium_commits": 0,
-     "sentences": 1,
-     "cert_cost": 0,
-     "auxiliary_families": 0
-    }
-   ],
-   "anchor.plan": [
     {
      "id": "figure",
      "requires": {},
@@ -24314,16 +24217,6 @@
      ],
      "size": 16383,
      "right": "[[\"par\", \"AB\", \"CD\"], [\"par\", \"AD\", \"BC\"]]"
-    },
-    "s1": {
-     "listed": [
-      "\"interior_angles\"",
-      "\"exterior_angle\"",
-      "\"diagonal\""
-     ],
-     "size": 3,
-     "right": "\"exterior_angle\"",
-     "free": true
     }
    },
    "2": {
@@ -25280,16 +25173,6 @@
      ],
      "size": 4095,
      "right": "[[\"par\", \"AB\", \"CD\"], [\"par\", \"AD\", \"BC\"]]"
-    },
-    "s1": {
-     "listed": [
-      "\"interior_angles\"",
-      "\"exterior_angle\"",
-      "\"diagonal\""
-     ],
-     "size": 3,
-     "right": "\"diagonal\"",
-     "free": true
     }
    },
    "0": {
@@ -26091,16 +25974,6 @@
      ],
      "size": 255,
      "right": "[[\"par\", \"AB\", \"CD\"], [\"par\", \"AD\", \"BC\"]]"
-    },
-    "s1": {
-     "listed": [
-      "\"interior_angles\"",
-      "\"exterior_angle\"",
-      "\"diagonal\""
-     ],
-     "size": 3,
-     "right": "\"interior_angles\"",
-     "free": true
     }
    }
   },
@@ -46060,15 +45933,6 @@
      ],
      "size": 107,
      "right": "lem.square_figure"
-    },
-    "s39": {
-     "listed": [
-      "\"four_squares\"",
-      "\"inner_square\""
-     ],
-     "size": 2,
-     "right": "\"inner_square\"",
-     "free": true
     }
    },
    "0": {
@@ -58135,15 +57999,6 @@
      ],
      "size": 107,
      "right": "lem.square_figure"
-    },
-    "s39": {
-     "listed": [
-      "\"four_squares\"",
-      "\"inner_square\""
-     ],
-     "size": 2,
-     "right": "\"four_squares\"",
-     "free": true
     }
    }
   },
@@ -66917,15 +66772,6 @@
      ],
      "size": 36,
      "right": "produce:F>O"
-    },
-    "s2": {
-     "listed": [
-      "\"I.1_and_I.8\"",
-      "\"I.11\""
-     ],
-     "size": 2,
-     "right": "\"I.1_and_I.8\"",
-     "free": true
     }
    },
    "1": {
@@ -75456,15 +75302,6 @@
      ],
      "size": 36,
      "right": "produce:F>O"
-    },
-    "s2": {
-     "listed": [
-      "\"I.1_and_I.8\"",
-      "\"I.11\""
-     ],
-     "size": 2,
-     "right": "\"I.11\"",
-     "free": true
     }
    }
   },
@@ -99171,15 +99008,6 @@
      "size": 36,
      "right": "produce:C>B"
     },
-    "s1": {
-     "listed": [
-      "\"produce_AB\"",
-      "\"produce_CB\""
-     ],
-     "size": 2,
-     "right": "\"produce_CB\"",
-     "free": true
-    },
     "s5": {
      "listed": [
       "\"same\"",
@@ -100879,15 +100707,6 @@
      ],
      "size": 36,
      "right": "produce:A>B"
-    },
-    "s1": {
-     "listed": [
-      "\"produce_AB\"",
-      "\"produce_CB\""
-     ],
-     "size": 2,
-     "right": "\"produce_AB\"",
-     "free": true
     },
     "s5": {
      "listed": [
@@ -154667,15 +154486,6 @@
      ],
      "size": 60,
      "right": "produce:D>E"
-    },
-    "s1": {
-     "listed": [
-      "\"equal_triangles\"",
-      "\"equal_and_parallel\""
-     ],
-     "size": 2,
-     "right": "\"equal_and_parallel\"",
-     "free": true
     }
    },
    "0": {
@@ -155752,15 +155562,6 @@
      ],
      "size": 126,
      "right": "join:D>L"
-    },
-    "s1": {
-     "listed": [
-      "\"equal_triangles\"",
-      "\"equal_and_parallel\""
-     ],
-     "size": 2,
-     "right": "\"equal_triangles\"",
-     "free": true
     }
    }
   },
@@ -160425,16 +160226,6 @@
      "size": 107,
      "right": "fig.same_angle"
     },
-    "s4": {
-     "listed": [
-      "\"I.17\"",
-      "\"I.16\"",
-      "\"I.32\""
-     ],
-     "size": 3,
-     "right": "\"I.16\"",
-     "free": true
-    },
     "s1": {
      "listed": [
       "\"same\"",
@@ -161235,16 +161026,6 @@
      ],
      "size": 107,
      "right": "fig.same_angle"
-    },
-    "s4": {
-     "listed": [
-      "\"I.17\"",
-      "\"I.16\"",
-      "\"I.32\""
-     ],
-     "size": 3,
-     "right": "\"I.17\"",
-     "free": true
     },
     "s1": {
      "listed": [
@@ -162159,16 +161940,6 @@
      ],
      "size": 107,
      "right": "fig.same_angle"
-    },
-    "s4": {
-     "listed": [
-      "\"I.17\"",
-      "\"I.16\"",
-      "\"I.32\""
-     ],
-     "size": 3,
-     "right": "\"I.32\"",
-     "free": true
     },
     "s1": {
      "listed": [
@@ -199388,15 +199159,6 @@
      "size": 34,
      "right": "[0.5, 0.8]"
     },
-    "s1": {
-     "listed": [
-      "\"parallel_through_E\"",
-      "\"parallel_through_C\""
-     ],
-     "size": 2,
-     "right": "\"parallel_through_E\"",
-     "free": true
-    },
     "s3": {
      "listed": [
       "\"between E and K, between B and C\"",
@@ -201910,15 +201672,6 @@
      ],
      "size": 90,
      "right": "produce:D>E"
-    },
-    "s1": {
-     "listed": [
-      "\"parallel_through_E\"",
-      "\"parallel_through_C\""
-     ],
-     "size": 2,
-     "right": "\"parallel_through_C\"",
-     "free": true
     },
     "s3": {
      "listed": [
@@ -247214,15 +246967,6 @@
      ],
      "size": 107,
      "right": "lem.sq_of_equal"
-    },
-    "s1": {
-     "listed": [
-      "\"isosceles\"",
-      "\"squares\""
-     ],
-     "size": 2,
-     "right": "\"squares\"",
-     "free": true
     }
    },
    "0": {
@@ -248171,15 +247915,6 @@
      ],
      "size": 36,
      "right": "join:B>D"
-    },
-    "s1": {
-     "listed": [
-      "\"isosceles\"",
-      "\"squares\""
-     ],
-     "size": 2,
-     "right": "\"isosceles\"",
-     "free": true
     }
    }
   },
@@ -276891,19 +276626,6 @@
      ],
      "size": 107,
      "right": "lem.square_figure"
-    }
-   }
-  },
-  "anchor.plan": {
-   "0": {
-    "s1": {
-     "listed": [
-      "\"interior_angles\"",
-      "\"exterior_angle\"",
-      "\"diagonal\""
-     ],
-     "size": 3,
-     "right": "\"interior_angles\""
     }
    }
   },
