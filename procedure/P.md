@@ -34,6 +34,26 @@ and traces), `check.py --stage translate` and `interfaces/src/engine/`
 no code refuses yet are listed in
 `docs/audit-research-vs-workflow.md`.
 
+**The graph.** A skill is anything a learner can get wrong on its own: an operation, recognising that a move applies, choosing between moves, or doing several skills together. The graph has one node per skill, and an edge from A to B when doing B always involves doing A. It is a fact about the subject, worked out from its content before release, the same for everyone, and independent of how any skill is presented.
+
+- *The graph is fixed for everyone.* Player data never changes it. Only each player's frontier and memory differ.
+
+## Philosophy: a skill's problems
+
+> **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
+
+**A finite set we have seen.** Each skill has a finite, complete set of problems made for it. Every problem a player can ever be shown is in that set, and we have looked at every one before release. Nothing is posed that nobody has seen. How the set is made is up to us.
+
+**Made for this skill.** Each problem exercises the skill's one new thing on top of the skills it contains, and needs nothing beyond them. Problems examined to find skills are never posed.
+
+**It must take the skill to pass.** Guessing, random moves, copying the worked example (unless what's copied is the skill itself) and likely misunderstandings must not reach a passing answer. A problem that can be passed without the skill doesn't count as evidence, and it is changed.
+
+**It covers the whole skill.** Across the set, every case the skill includes appears, so passing them means being able to do all of it.
+
+**Memory can't stand in for skill.** The set is large enough that no problem comes back while the player could still remember it. A set that's too small is reported short.
+
+- *Every problem is written for its skill*, and there are enough of them that none is repeated while the player could still remember it.
+
 ## 7. Identifying the skills, and their grain
 
 Revised 2026-11-24 after Anthony's follow-ups. Before anything can be

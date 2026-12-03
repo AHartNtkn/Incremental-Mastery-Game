@@ -4,110 +4,25 @@
 
 > **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
 
-**What it is.** A skill is mastered when the learner can do all of it, correctly, without help, every time, to a standard fixed in advance and the same for everyone. Time varies; the standard doesn't. Nothing is taught on top of something not yet mastered. Each learner works at their frontier, the skills whose parts they have all mastered. Mastery has to be shown and then kept.
-
-**The graph.** A skill is anything a learner can get wrong on its own: an operation, recognising that a move applies, choosing between moves, or doing several skills together. The graph has one node per skill, and an edge from A to B when doing B always involves doing A. It is a fact about the subject, worked out from its content before release, the same for everyone, and independent of how any skill is presented. Each lesson adds exactly one new skill on top of skills already mastered.
-
-**The interfaces.** Separately, every skill has an interface built from a shared library of drag components. Every drag is one step, so the interface records, for every attempt, which steps were taken, which went wrong and how long each took. No interface ever performs a step that is a skill, so every step a learner must master is one the learner performs. That recording is what lets blame and credit go to the right step without a separate analysis of each attempt.
+**What it is.** A skill is mastered when the learner can do all of it, correctly, without help, every time, to a standard fixed in advance and the same for everyone. Time varies; the standard doesn't. Nothing is taught on top of something not yet mastered. Each learner works at their frontier, the skills whose parts they have all mastered. Mastery has to be shown and then kept. Each lesson adds exactly one new skill on top of skills already mastered.
 
 **How this game adapts mastery learning:**
-- *Problems are hands-on tasks, not answers.* There's no text box. A problem is a small playground: any valid route counts, a wrong move costs only time, undo is free, and the stored solution is a guide, never the only accepted route.
 - *Mastery includes fluency.* An attempt is graded by its time against par, so slow-but-correct shows up as weakness instead of passing silently.
 - *Blame and credit are per step.* A slow or wrong step counts against the skill it exercises, and a correct one credits it, wherever it happened, using what the interface recorded.
-- *The graph is fixed for everyone.* Player data never changes it. Only each player's frontier and memory differ.
-- *Memory is modelled per skill*, and a planner chooses each day's reviews from that model. The player sees it as things growing and needing tending, not as numbers.
-- *Learning drives the game, never the reverse.* Buying a skill starts its lesson. Reviews keep the town's income up, and forgetting lowers it. Nothing in the game rewards a choice that is worse for learning.
+- *Memory is modelled per skill*, and a planner chooses each day's reviews from that model.
 - *Lessons have limits.* Retries pose a new problem; a lesson that keeps failing ends and comes back later; a failed lesson earns nothing.
-- *Every problem is written for its skill*, and there are enough of them that none is repeated while the player could still remember it.
 
-**How the design is made.** Anthony, 2026-12-01 21:08: "The research is
-what the design is supposed to be based on. I have a few high level goals,
-but the research is a much bigger authority than me; it is what reduces
-ambiguity in the design space and can tell us the right thing to do
-without having to guess and check. If we do find ourselves guessing and
-checking to try satisfying a set of constraints, what we really want is a
-procedure to calculate FROM those constraints. If it's not already covered
-by research, it needs to go up as a research note."
+## Philosophy: the game loop
 
-So the design is built in three layers, and this file has one part for
-each:
+> **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
 
-1. **Goals** (Part A): what Anthony wants the game to be and do, in his
-   words with the date and time (UTC). They set the constraints.
-2. **Research** (Part R): the resolved results that settle the design
-   within those goals, Claude's notes and the outside researchers'
-   answers (archived in [`theory/archive/`](theory/archive/), cited as
-   references). Where a result applies, it governs: his words are not a
-   higher authority than a derivation from his goals.
-3. **The design**: every mechanism and number is a goal stated by him or
-   something computed from the goals by a procedure the research gives.
-   Part B lists what is in use with neither. Part C lists contradictions
-   and how each is settled. Part D lists what no research covers yet; each
-   becomes a research note (`procedure/note.py new`), never a guess.
+- *Learning drives the game, never the reverse.* Buying a skill starts its lesson. Reviews keep the town's income up, and forgetting lowers it. Nothing in the game rewards a choice that is worse for learning.
 
-Nothing is settled by guess and check. Where a set of constraints has to
-be satisfied, the work is a procedure that calculates from them.
+## Philosophy: the player's screen
 
-**When the constraints leave a number free.** Anthony, 2026-12-02 00:30: "If the constraints aren't enough, to uniquely determine a number, then you have to characterize (or ask researchers to characterize) the knobs which can be used to add new constraints. I would expect you to run common sense suggestions by me, but so far you've just done guess and check."
-So when the goals and research leave a value underdetermined:
-1. Characterize the free knobs, yourself or by a self-contained research
-   ask: what each knob is, its admissible values under the existing
-   constraints, and what each setting trades off.
-2. Propose common-sense additional constraints to Anthony to pick from.
-   He picks goals, not values; the value is then computed from the
-   constraints, his pick included.
-3. Until he picks, the value stays in Part B as having no derivation.
-A value is never fixed by guess and check, by simulating a stand-in
-player (Part B), or by Claude's own choice.
+> **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
 
-**Properties are guaranteed by derivation, not by playing it out.**
-Anthony, 2026-12-01 21:00: "you are supposed to derive all used content
-*from* the DAG to gaurantee these properties; not guess and check."
-
-**When his words are genuinely ambiguous, ask him.** Anthony, 2026-12-02
-16:45: "If there's a genuine ambiguity, make sure to ask." This is about
-what he said or meant (a goal), and goes to him once, on a decision card
-with a recommended reading, while work goes on under that reading. What
-is right within his goals is never put to him: that is research (above).
-
-Sources for Part A, read in full on 2026-12-01: his project-chat and
-thread messages (`understanding/anthony-project-chat-complete.md`,
-`understanding/anthony-threads-complete.md` in the project folder) and
-[`vision/`](vision/). Quotes are exact. A decision, note, registry answer
-or piece of code that contradicts this file is fixed to agree with it,
-after [`UNDERSTANDING.md`](../UNDERSTANDING.md) (how to work). Part A
-changes by a new statement of his goals; the design changes by a resolved
-result.
-
-
-**Words used in this file.** One word for each thing.
-- **Skill**: one node of the DAG of skills Anthony described ("a directed
-  acyclic graph of all of the different skills", 11-23). It is what the
-  player buys with inspiration, it is one **building** on the map, and it
-  has its own memory (its own forgetting curve). Grade 4 has 283 skills:
-  186 single-step skills and 97 composite skills, whose work calls other
-  skills and whose own memory is for doing them together (P §7.13 rule 1:
-  one node per gate problem class, "a skill with its own whole problem").
-  Where his quotes say "topic" or "lesson" for the thing bought, it means
-  a skill.
-  Anthony, 12-02 01:11: "Composite skills are perfectly legitimate, as
-  are skills which are just more complex versions of other skills. This is
-  neccessary for proper granularity." So a composite skill, or a harder
-  version of another skill, is a skill in its own right, with its own node,
-  building, lesson and memory.
-  **There is no "topic".** Every DAG node is a skill, and nothing groups
-  skills into topics, stages or chapters. Anthony, 12-02 01:06: "The
-  original DAG description just had skills. I have no clue what a topic
-  is, and I never approved such a thing." Earlier, 11-25 18:55: "Why would
-  we want topics? And why would we want to limit the number of things the
-  player sees?"
-- **Component**: a skill that another skill's work calls (its call tree).
-- **Lesson**: the first study of a skill, which is its construction. One
-  per skill; paying for a skill starts its lesson, and a failed lesson is
-  retaken without paying again.
-- **Review** (research, on screen): any later study of a skill.
-
----
+- *Memory:* The player sees it as things growing and needing tending, not as numbers.
 
 ## Part A. Goals, from Anthony's words
 

@@ -14,7 +14,10 @@ would change and why, and wait. Every other document is edited freely
 under the rules below. Where any other text disagrees with a locked
 section, the other text is wrong and is fixed.
 
-Locked so far: mastery learning ([`docs/design.md`](docs/design.md#philosophy-mastery-learning)); how skills are found ([`procedure/P.md`](procedure/P.md#philosophy-how-skills-are-found), moving with the skill-finding procedure when that file is replaced).
+Locked so far:
+- mastery learning, the game loop and the player's screen: top of [`docs/design.md`](docs/design.md);
+- how skills are found and a skill's problems: top of [`procedure/P.md`](procedure/P.md) (they move with those procedures when that file is replaced);
+- interfaces: top of [`interfaces/README.md`](interfaces/README.md).
 
 ## Anthony's rulings (read first)
 
