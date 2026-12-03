@@ -4,7 +4,7 @@
 
 ## 1. The game, as far as this question needs it
 
-**Skills and memory.** A course has N skills (N = 277 in the first course). A player learns each skill once, by a lesson, at a time of its choosing; it may take every lesson on day 0 or spread them over any number of days. After the lesson, the skill has a stability S = S₀ = 3.7145 days. Its recall a days after its last review is R = (S/(S + c·a))^½ with c = 19/81, so R = 0.9 exactly at a = S (the skill is then "due"). A review at recall R replaces S by
+**Skills and memory.** A course has N skills (N = 273 in the first course). A player learns each skill once, by a lesson, at a time of its choosing; it may take every lesson on day 0 or spread them over any number of days. After the lesson, the skill has a stability S = S₀ = 3.7145 days. Its recall a days after its last review is R = (S/(S + c·a))^½ with c = 19/81, so R = 0.9 exactly at a = S (the skill is then "due"). A review at recall R replaces S by
 
   S′ = min(S_max, S·(1 + e^1.6474 · 6 · S^(−0.1367) · (e^(1.0461·(1 − R)) − 1))),  S_max = 3650 days.
 

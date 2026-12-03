@@ -1,6 +1,6 @@
 {
- "id": "mul-6",
- "family": "puzzle:mul-6",
+ "id": "mul-7",
+ "family": "puzzle:mul-7",
  "design": "m-7c-3d-some-cards+largest",
  "operands": 2,
  "table": {
@@ -1117,11 +1117,11 @@
      "id": "s1",
      "rule": "pv.compose",
      "inputs": [
-      "given:c6",
-      "given:c4"
+      "given:c4",
+      "given:c6"
      ],
-     "result": 48,
-     "reason": "read the first number made from the cards off the chart: 48"
+     "result": 84,
+     "reason": "read the first number made from the cards off the chart: 84"
     },
     {
      "id": "s2",
@@ -1140,10 +1140,10 @@
       "step:s1"
      ],
      "result": [
-      8,
-      4
+      4,
+      8
      ],
-     "reason": "write the first factor, 48, in the place-value chart, one digit per place"
+     "reason": "write the first factor, 84, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -1164,8 +1164,8 @@
       "step:s3#1",
       "step:s4#1"
      ],
-     "result": 20,
-     "reason": "4 × 5 = 20"
+     "result": 40,
+     "reason": "8 × 5 = 40"
     },
     {
      "id": "s6",
@@ -1173,8 +1173,8 @@
      "inputs": [
       "step:s3#1"
      ],
-     "result": 40,
-     "reason": "4 tens is 40"
+     "result": 80,
+     "reason": "8 tens is 80"
     },
     {
      "id": "s7",
@@ -1202,8 +1202,8 @@
       "step:s5",
       "step:s8"
      ],
-     "result": 2000,
-     "reason": "20 hundreds: 40 × 50 = 2,000"
+     "result": 4000,
+     "reason": "40 hundreds: 80 × 50 = 4,000"
     },
     {
      "id": "s10",
@@ -1212,8 +1212,8 @@
       "step:s3#1",
       "step:s4#0"
      ],
-     "result": 4,
-     "reason": "4 × 1 is 4"
+     "result": 8,
+     "reason": "8 × 1 is 8"
     },
     {
      "id": "s11",
@@ -1221,8 +1221,8 @@
      "inputs": [
       "step:s10"
      ],
-     "result": 40,
-     "reason": "4 tens × 1 = 4 tens, which is 40"
+     "result": 80,
+     "reason": "8 tens × 1 = 8 tens, which is 80"
     },
     {
      "id": "s12",
@@ -1231,8 +1231,8 @@
       "step:s3#0",
       "step:s4#1"
      ],
-     "result": 40,
-     "reason": "8 × 5 = 40"
+     "result": 20,
+     "reason": "4 × 5 = 20"
     },
     {
      "id": "s13",
@@ -1240,8 +1240,8 @@
      "inputs": [
       "step:s12"
      ],
-     "result": 400,
-     "reason": "8 × 5 tens = 40 tens, which is 400"
+     "result": 200,
+     "reason": "4 × 5 tens = 20 tens, which is 200"
     },
     {
      "id": "s14",
@@ -1250,8 +1250,8 @@
       "step:s3#0",
       "step:s4#0"
      ],
-     "result": 8,
-     "reason": "8 × 1 is 8"
+     "result": 4,
+     "reason": "4 × 1 is 4"
     },
     {
      "id": "s15",
@@ -1262,8 +1262,8 @@
       "step:s13",
       "step:s14"
      ],
-     "result": 2448,
-     "reason": "no two of them share a place: write each digit in its place, 2,448"
+     "result": 4284,
+     "reason": "no two of them share a place: write each digit in its place, 4,284"
     },
     {
      "id": "s16",
@@ -1271,24 +1271,24 @@
      "inputs": [
       "step:s15"
      ],
-     "result": 2448,
-     "reason": "the answer is 2,448"
+     "result": 4284,
+     "reason": "the answer is 4,284"
     }
    ]
   },
   {
    "method": "another solution 2",
-   "answer": "step:s13",
+   "answer": "step:s12",
    "steps": [
     {
      "id": "s1",
      "rule": "pv.compose",
      "inputs": [
-      "given:c1",
+      "given:c2",
       "given:c6"
      ],
-     "result": 94,
-     "reason": "read the first number made from the cards off the chart: 94"
+     "result": 14,
+     "reason": "read the first number made from the cards off the chart: 14"
     },
     {
      "id": "s2",
@@ -1298,19 +1298,19 @@
      ],
      "result": [
       4,
-      9
+      1
      ],
-     "reason": "write the first factor, 94, in the place-value chart, one digit per place"
+     "reason": "write the first factor, 14, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
-     "rule": "mul.fact",
+     "rule": "mul.one",
      "inputs": [
-      "step:s2#1",
-      "given:c5"
+      "given:c5",
+      "step:s2#1"
      ],
-     "result": 45,
-     "reason": "9 × 5 = 45"
+     "result": 5,
+     "reason": "1 × 5 is 5"
     },
     {
      "id": "s4",
@@ -1318,8 +1318,8 @@
      "inputs": [
       "step:s3"
      ],
-     "result": 450,
-     "reason": "9 tens × 5 = 45 tens, which is 450"
+     "result": 50,
+     "reason": "1 ten × 5 = 5 tens, which is 50"
     },
     {
      "id": "s5",
@@ -1339,10 +1339,9 @@
      ],
      "result": [
       0,
-      5,
-      4
+      5
      ],
-     "reason": "write the first of the partial products, 450, in the place-value chart, one digit per place"
+     "reason": "write the first of the partial products, 50, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -1393,61 +1392,51 @@
     },
     {
      "id": "s11",
-     "rule": "copy",
+     "rule": "pv.compose",
      "inputs": [
-      "step:s6#2"
+      "step:s9",
+      "step:s8"
      ],
-     "result": 4,
-     "reason": "nothing else in the hundreds: bring the 4 down",
+     "result": 70,
+     "reason": "read the sum off the chart: 70",
      "after": [
       "step:s10"
      ]
     },
     {
      "id": "s12",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s11",
-      "step:s9",
-      "step:s8"
-     ],
-     "result": 470,
-     "reason": "read the sum off the chart: 470"
-    },
-    {
-     "id": "s13",
      "rule": "ans.state",
      "inputs": [
-      "step:s12"
+      "step:s11"
      ],
-     "result": 470,
-     "reason": "the answer is 470"
+     "result": 70,
+     "reason": "the answer is 70"
     }
    ]
   },
   {
    "method": "another solution 3",
-   "answer": "step:s29",
+   "answer": "step:s31",
    "steps": [
     {
      "id": "s1",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:c6",
+      "given:c1"
+     ],
+     "result": 49,
+     "reason": "read the first number made from the cards off the chart: 49"
+    },
+    {
+     "id": "s2",
      "rule": "pv.compose",
      "inputs": [
       "given:c7",
       "given:c3"
      ],
      "result": 37,
-     "reason": "read the first number made from the cards off the chart: 37"
-    },
-    {
-     "id": "s2",
-     "rule": "pv.compose",
-     "inputs": [
-      "given:c2",
-      "given:c1"
-     ],
-     "result": 19,
-     "reason": "read the second number made from the cards off the chart: 19"
+     "reason": "read the second number made from the cards off the chart: 37"
     },
     {
      "id": "s3",
@@ -1456,10 +1445,10 @@
       "step:s1"
      ],
      "result": [
-      7,
-      3
+      9,
+      4
      ],
-     "reason": "write the first factor, 37, in the place-value chart, one digit per place"
+     "reason": "write the first factor, 49, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -1468,20 +1457,20 @@
       "step:s2"
      ],
      "result": [
-      9,
-      1
+      7,
+      3
      ],
-     "reason": "write the second factor, 19, in the place-value chart, one digit per place"
+     "reason": "write the second factor, 37, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
-     "rule": "mul.one",
+     "rule": "mul.fact",
      "inputs": [
       "step:s3#1",
       "step:s4#1"
      ],
-     "result": 3,
-     "reason": "3 × 1 is 3"
+     "result": 12,
+     "reason": "4 × 3 = 12"
     },
     {
      "id": "s6",
@@ -1489,8 +1478,8 @@
      "inputs": [
       "step:s3#1"
      ],
-     "result": 30,
-     "reason": "3 tens is 30"
+     "result": 40,
+     "reason": "4 tens is 40"
     },
     {
      "id": "s7",
@@ -1498,8 +1487,8 @@
      "inputs": [
       "step:s4#1"
      ],
-     "result": 10,
-     "reason": "1 ten is 10"
+     "result": 30,
+     "reason": "3 tens is 30"
     },
     {
      "id": "s8",
@@ -1518,8 +1507,8 @@
       "step:s5",
       "step:s8"
      ],
-     "result": 300,
-     "reason": "3 hundreds: 30 × 10 = 300"
+     "result": 1200,
+     "reason": "12 hundreds: 40 × 30 = 1,200"
     },
     {
      "id": "s10",
@@ -1528,8 +1517,8 @@
       "step:s3#1",
       "step:s4#0"
      ],
-     "result": 27,
-     "reason": "3 × 9 = 27"
+     "result": 28,
+     "reason": "4 × 7 = 28"
     },
     {
      "id": "s11",
@@ -1537,18 +1526,18 @@
      "inputs": [
       "step:s10"
      ],
-     "result": 270,
-     "reason": "3 tens × 9 = 27 tens, which is 270"
+     "result": 280,
+     "reason": "4 tens × 7 = 28 tens, which is 280"
     },
     {
      "id": "s12",
-     "rule": "mul.one",
+     "rule": "mul.fact",
      "inputs": [
       "step:s3#0",
       "step:s4#1"
      ],
-     "result": 7,
-     "reason": "7 × 1 is 7"
+     "result": 27,
+     "reason": "9 × 3 = 27"
     },
     {
      "id": "s13",
@@ -1556,8 +1545,8 @@
      "inputs": [
       "step:s12"
      ],
-     "result": 70,
-     "reason": "7 × 1 ten = 7 tens, which is 70"
+     "result": 270,
+     "reason": "9 × 3 tens = 27 tens, which is 270"
     },
     {
      "id": "s14",
@@ -1567,7 +1556,7 @@
       "step:s4#0"
      ],
      "result": 63,
-     "reason": "7 × 9 = 63"
+     "reason": "9 × 7 = 63"
     },
     {
      "id": "s15",
@@ -1578,9 +1567,10 @@
      "result": [
       0,
       0,
-      3
+      2,
+      1
      ],
-     "reason": "write one of the partial products, 300, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 1,200, in the place-value chart, one digit per place"
     },
     {
      "id": "s16",
@@ -1590,10 +1580,10 @@
      ],
      "result": [
       0,
-      7,
+      8,
       2
      ],
-     "reason": "write one of the partial products, 270, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 280, in the place-value chart, one digit per place"
     },
     {
      "id": "s17",
@@ -1603,9 +1593,10 @@
      ],
      "result": [
       0,
-      7
+      7,
+      2
      ],
-     "reason": "write one of the partial products, 70, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 270, in the place-value chart, one digit per place"
     },
     {
      "id": "s18",
@@ -1638,8 +1629,8 @@
       "step:s16#1",
       "step:s17#1"
      ],
-     "result": 14,
-     "reason": "add the tens digits: 7 + 7"
+     "result": 15,
+     "reason": "add the tens digits: 8 + 7"
     },
     {
      "id": "s21",
@@ -1648,8 +1639,8 @@
       "step:s20",
       "step:s18#1"
      ],
-     "result": 20,
-     "reason": "and the next tens digit: 14 + 6"
+     "result": 21,
+     "reason": "and the next tens digit: 15 + 6"
     },
     {
      "id": "s22",
@@ -1658,7 +1649,7 @@
       "step:s21"
      ],
      "result": "carry",
-     "reason": "20 is 10 or more: carry to the hundreds",
+     "reason": "21 is 10 or more: carry to the hundreds",
      "kind": "decision",
      "options": [
       "carry",
@@ -1672,8 +1663,8 @@
      "inputs": [
       "step:s21"
      ],
-     "result": 0,
-     "reason": "keep the 0 in the tens",
+     "result": 1,
+     "reason": "keep the 1 in the tens",
      "after": [
       "step:s22"
      ]
@@ -1685,7 +1676,7 @@
       "step:s21"
      ],
      "result": 2,
-     "reason": "the 2 tens of 20 go to the hundreds as 2"
+     "reason": "the 2 tens of 21 go to the hundreds as 2"
     },
     {
      "id": "s25",
@@ -1694,27 +1685,37 @@
       "step:s15#2",
       "step:s16#2"
      ],
-     "result": 5,
-     "reason": "add the hundreds digits: 3 + 2"
+     "result": 4,
+     "reason": "add the hundreds digits: 2 + 2"
     },
     {
      "id": "s26",
      "rule": "add.fact",
      "inputs": [
       "step:s25",
-      "step:s24"
+      "step:s17#2"
      ],
-     "result": 7,
-     "reason": "and the 2 carried into the hundreds: 5 + 2"
+     "result": 6,
+     "reason": "and the next hundreds digit: 4 + 2"
     },
     {
      "id": "s27",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s26",
+      "step:s24"
+     ],
+     "result": 8,
+     "reason": "and the 2 carried into the hundreds: 6 + 2"
+    },
+    {
+     "id": "s28",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s26"
+      "step:s27"
      ],
      "result": "no carry",
-     "reason": "7 is less than 10: it stays in the hundreds",
+     "reason": "8 is less than 10: it stays in the hundreds",
      "kind": "decision",
      "options": [
       "carry",
@@ -1723,27 +1724,37 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s28",
-     "rule": "pv.compose",
+     "id": "s29",
+     "rule": "copy",
      "inputs": [
-      "step:s26",
-      "step:s23",
-      "step:s19"
+      "step:s15#3"
      ],
-     "result": 703,
-     "reason": "read the sum off the chart: 703",
+     "result": 1,
+     "reason": "nothing else in the thousands: bring the 1 down",
      "after": [
-      "step:s27"
+      "step:s28"
      ]
     },
     {
-     "id": "s29",
+     "id": "s30",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s29",
+      "step:s27",
+      "step:s23",
+      "step:s19"
+     ],
+     "result": 1813,
+     "reason": "read the sum off the chart: 1813"
+    },
+    {
+     "id": "s31",
      "rule": "ans.state",
      "inputs": [
-      "step:s28"
+      "step:s30"
      ],
-     "result": 703,
-     "reason": "the answer is 703"
+     "result": 1813,
+     "reason": "the answer is 1,813"
     }
    ]
   }
@@ -1940,8 +1951,8 @@
    "s1": {
     "size": 1096000000000,
     "listed": [
-     "48",
-     "49"
+     "84",
+     "85"
     ]
    },
    "s2": {
@@ -1954,8 +1965,8 @@
    "s3": {
     "size": 1000,
     "listed": [
-     "[8,4]",
-     "[9,4]"
+     "[4,8]",
+     "[5,8]"
     ]
    },
    "s4": {
@@ -1968,29 +1979,29 @@
    "s5": {
     "size": 32,
     "listed": [
-     "20",
-     "21"
+     "40",
+     "42"
     ]
    },
    "s12": {
     "size": 32,
     "listed": [
-     "40",
-     "42"
+     "20",
+     "21"
     ]
    },
    "s9": {
     "size": 174034561032844200000000,
     "listed": [
-     "2000",
-     "2001"
+     "4000",
+     "4001"
     ]
    },
    "s6": {
     "size": 35546274720750000000,
     "listed": [
-     "40",
-     "41"
+     "80",
+     "81"
     ]
    },
    "s7": {
@@ -2003,22 +2014,22 @@
    "s11": {
     "size": 66133133192480800000000000,
     "listed": [
-     "40",
-     "41"
+     "80",
+     "81"
     ]
    },
    "s13": {
     "size": 30553507534926129604840000000,
     "listed": [
-     "400",
-     "401"
+     "200",
+     "201"
     ]
    },
    "s16": {
     "size": 421638403981980588546937290000000,
     "listed": [
-     "2448",
-     "2449"
+     "4284",
+     "4285"
     ]
    },
    "s8": {
@@ -2029,24 +2040,24 @@
     ]
    },
    "s10": {
-    "size": 35,
-    "listed": [
-     "4",
-     "3"
-    ]
-   },
-   "s14": {
-    "size": 35,
+    "size": 64,
     "listed": [
      "8",
      "7"
     ]
    },
+   "s14": {
+    "size": 64,
+    "listed": [
+     "4",
+     "3"
+    ]
+   },
    "s15": {
     "size": 16865536159279223541877440000000,
     "listed": [
-     "2448",
-     "2449"
+     "4284",
+     "4285"
     ]
    }
   },
@@ -2054,43 +2065,36 @@
    "s1": {
     "size": 1096000000000,
     "listed": [
-     "94",
-     "95"
+     "14",
+     "15"
     ]
    },
-   "s12": {
-    "size": 30553507534926129604840000000,
+   "s11": {
+    "size": 66133133192480800000000000,
     "listed": [
-     "470",
-     "471"
+     "70",
+     "71"
     ]
    },
    "s2": {
     "size": 900,
     "listed": [
-     "[4,9]",
-     "[5,9]"
+     "[4,1]",
+     "[5,1]"
     ]
    },
    "s6": {
-    "size": 14000,
+    "size": 1400,
     "listed": [
-     "[0,5,4]",
-     "[1,5,4]"
+     "[0,5]",
+     "[1,5]"
     ]
    },
    "s7": {
-    "size": 1700,
+    "size": 1600,
     "listed": [
      "[0,2]",
      "[1,2]"
-    ]
-   },
-   "s3": {
-    "size": 32,
-    "listed": [
-     "45",
-     "42"
     ]
    },
    "s5": {
@@ -2103,8 +2107,8 @@
    "s4": {
     "size": 13020613440000000,
     "listed": [
-     "450",
-     "451"
+     "50",
+     "51"
     ]
    },
    "s9": {
@@ -2115,24 +2119,24 @@
     ]
    },
    "s10": {
-    "size": 42,
+    "size": 40,
     "listed": [
      "\"carry\"",
      "\"no carry\""
     ]
    },
-   "s11": {
-    "size": 15,
+   "s12": {
+    "size": 2777591594084193609700000000,
     "listed": [
-     "4",
-     "0"
+     "70",
+     "71"
     ]
    },
-   "s13": {
-    "size": 1405461346606601961833700000000,
+   "s3": {
+    "size": 64,
     "listed": [
-     "470",
-     "471"
+     "5",
+     "4"
     ]
    },
    "s8": {
@@ -2147,67 +2151,81 @@
    "s1": {
     "size": 1096000000000,
     "listed": [
-     "37",
-     "38"
+     "49",
+     "50"
     ]
    },
    "s2": {
     "size": 9864090000000,
     "listed": [
-     "19",
-     "20"
+     "37",
+     "38"
     ]
    },
-   "s28": {
-    "size": 22178876880147752537066334186531558937744697512000000000,
+   "s30": {
+    "size": 72259313168566501311823006371740295776586730366869682240000000,
     "listed": [
-     "703",
-     "704"
+     "1813",
+     "1814"
     ]
    },
    "s3": {
     "size": 1000,
     "listed": [
-     "[7,3]",
-     "[8,3]"
+     "[9,4]",
+     "[10,4]"
     ]
    },
    "s4": {
     "size": 1200,
     "listed": [
-     "[9,1]",
-     "[10,1]"
+     "[7,3]",
+     "[8,3]"
     ]
    },
    "s15": {
-    "size": 24000,
+    "size": 240000,
     "listed": [
-     "[0,0,3]",
-     "[1,0,3]"
+     "[0,0,2,1]",
+     "[1,0,2,1]"
     ]
    },
    "s16": {
-    "size": 26000,
+    "size": 27000,
+    "listed": [
+     "[0,8,2]",
+     "[1,8,2]"
+    ]
+   },
+   "s17": {
+    "size": 30000,
     "listed": [
      "[0,7,2]",
      "[1,7,2]"
     ]
    },
-   "s17": {
-    "size": 2900,
-    "listed": [
-     "[0,7]",
-     "[1,7]"
-    ]
-   },
    "s18": {
-    "size": 3100,
+    "size": 3300,
     "listed": [
      "[3,6]",
      "[4,6]"
     ]
    },
+   "s5": {
+    "size": 32,
+    "listed": [
+     "12",
+     "10"
+    ]
+   },
    "s10": {
+    "size": 32,
+    "listed": [
+     "28",
+     "27"
+    ]
+   },
+   "s12": {
     "size": 32,
     "listed": [
      "27",
@@ -2224,36 +2242,36 @@
    "s9": {
     "size": 174034561032844200000000,
     "listed": [
-     "300",
-     "301"
+     "1200",
+     "1201"
     ]
    },
    "s6": {
     "size": 35546274720750000000,
     "listed": [
-     "30",
-     "31"
+     "40",
+     "41"
     ]
    },
    "s7": {
     "size": 568740395532160000000,
     "listed": [
-     "10",
-     "11"
+     "30",
+     "31"
     ]
    },
    "s11": {
     "size": 66133133192480800000000000,
     "listed": [
-     "270",
-     "271"
+     "280",
+     "281"
     ]
    },
    "s13": {
     "size": 30553507534926129604840000000,
     "listed": [
-     "70",
-     "71"
+     "270",
+     "271"
     ]
    },
    "s19": {
@@ -2266,33 +2284,40 @@
    "s20": {
     "size": 18,
     "listed": [
-     "14",
-     "13"
+     "15",
+     "14"
     ]
    },
    "s25": {
     "size": 18,
     "listed": [
-     "5",
-     "4"
+     "4",
+     "3"
     ]
    },
    "s26": {
     "size": 18,
     "listed": [
-     "7",
-     "6"
+     "6",
+     "5"
+    ]
+   },
+   "s27": {
+    "size": 18,
+    "listed": [
+     "8",
+     "7"
     ]
    },
    "s22": {
-    "size": 72,
+    "size": 76,
     "listed": [
      "\"carry\"",
      "\"no carry\""
     ]
    },
-   "s27": {
-    "size": 80,
+   "s28": {
+    "size": 86,
     "listed": [
      "\"carry\"",
      "\"no carry\""
@@ -2301,8 +2326,8 @@
    "s23": {
     "size": 10,
     "listed": [
-     "0",
-     "1"
+     "1",
+     "0"
     ]
    },
    "s24": {
@@ -2313,10 +2338,17 @@
     ]
    },
    "s29": {
-    "size": 2728001856258173562059159104943381749342597794888790000000,
+    "size": 27,
     "listed": [
-     "703",
-     "704"
+     "1",
+     "0"
+    ]
+   },
+   "s31": {
+    "size": 9755007277756477677096105860184939929839208599527408109390000000,
+    "listed": [
+     "1813",
+     "1814"
     ]
    },
    "s8": {
@@ -2326,25 +2358,11 @@
      "101"
     ]
    },
-   "s5": {
-    "size": 35,
-    "listed": [
-     "3",
-     "2"
-    ]
-   },
-   "s12": {
-    "size": 35,
-    "listed": [
-     "7",
-     "6"
-    ]
-   },
    "s21": {
-    "size": 16,
+    "size": 26,
     "listed": [
-     "20",
-     "21"
+     "21",
+     "20"
     ]
    }
   }
@@ -2374,13 +2392,19 @@
     null
    ]
   ],
-  "10": [
+  "100": [
    [
     "number",
     null
    ]
   ],
-  "100": [
+  "12": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "1200": [
    [
     "number",
     null
@@ -2392,7 +2416,13 @@
     null
    ]
   ],
-  "19": [
+  "15": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "1813": [
    [
     "number",
     null
@@ -2410,13 +2440,13 @@
     null
    ]
   ],
-  "2000": [
+  "200": [
    [
     "number",
     null
    ]
   ],
-  "2448": [
+  "21": [
    [
     "number",
     null
@@ -2458,12 +2488,6 @@
     null
    ]
   ],
-  "300": [
-   [
-    "number",
-    null
-   ]
-  ],
   "35": [
    [
     "number",
@@ -2500,31 +2524,19 @@
     null
    ]
   ],
-  "400": [
+  "4000": [
    [
     "number",
     null
    ]
   ],
-  "45": [
+  "4284": [
    [
     "number",
     null
    ]
   ],
-  "450": [
-   [
-    "number",
-    null
-   ]
-  ],
-  "470": [
-   [
-    "number",
-    null
-   ]
-  ],
-  "48": [
+  "49": [
    [
     "number",
     null
@@ -2554,6 +2566,12 @@
     null
    ]
   ],
+  "6": [
+   [
+    "number",
+    null
+   ]
+  ],
   "63": [
    [
     "number",
@@ -2572,13 +2590,19 @@
     null
    ]
   ],
-  "703": [
+  "8": [
    [
     "number",
     null
    ]
   ],
-  "8": [
+  "80": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "84": [
    [
     "number",
     null
@@ -2590,13 +2614,7 @@
     null
    ]
   ],
-  "94": [
-   [
-    "number",
-    null
-   ]
-  ],
-  "[0, 0, 3]": [
+  "[0, 0, 2, 1]": [
    [
     "numbers",
     null
@@ -2614,19 +2632,13 @@
     null
    ]
   ],
-  "[0, 5, 4]": [
+  "[0, 5]": [
    [
     "numbers",
     null
    ]
   ],
   "[0, 7, 2]": [
-   [
-    "numbers",
-    null
-   ]
-  ],
-  "[0, 7]": [
    [
     "numbers",
     null
@@ -2650,7 +2662,13 @@
     null
    ]
   ],
-  "[4, 9]": [
+  "[4, 1]": [
+   [
+    "numbers",
+    null
+   ]
+  ],
+  "[4, 8]": [
    [
     "numbers",
     null
@@ -2662,19 +2680,13 @@
     null
    ]
   ],
-  "[8, 4]": [
-   [
-    "numbers",
-    null
-   ]
-  ],
-  "[9, 1]": [
-   [
-    "numbers",
-    null
-   ]
-  ],
   "[9, 4, 5]": [
+   [
+    "numbers",
+    null
+   ]
+  ],
+  "[9, 4]": [
    [
     "numbers",
     null
@@ -2687,7 +2699,6 @@
   "add.fact",
   "mul.fact",
   "mul.one",
-  "pv.all_zero",
   "pv.bring_down",
   "pv.combine",
   "pv.compose",
@@ -2698,7 +2709,7 @@
   "pv.term_tens",
   "pv.unit_product"
  ],
- "opens": 15,
+ "opens": 14,
  "skills": [
   "mul_1digit",
   "mul_2by2"
@@ -2884,6 +2895,12 @@
      "index": 0
     },
     {
+     "id": "c2-working-1",
+     "column": 2,
+     "row": "working",
+     "index": 1
+    },
+    {
      "id": "c2-carry-0",
      "column": 2,
      "row": "carry",
@@ -2950,7 +2967,7 @@
    "1|add.fact|1": "answer",
    "1|add.fact|2": "working",
    "1|mul.fact|0": "working",
-   "1|mul.one|0": "working",
+   "1|mul.fact|1": "working",
    "1|pv.ones|0": "answer",
    "1|pv.ones|1": "answer",
    "1|pv.term_hundreds|0": "working",
@@ -2964,11 +2981,12 @@
    "2|add.fact|0": "working",
    "2|add.fact|1": "answer",
    "2|add.fact|2": "working",
-   "2|add.fact|3": "answer",
-   "2|copy|0": "answer",
+   "2|add.fact|3": "working",
+   "2|add.fact|4": "answer",
    "2|pv.tens|0": "carry",
    "2|pv.tens|1": "carry",
-   "3|copy|0": "answer"
+   "3|copy|0": "answer",
+   "3|copy|1": "answer"
   },
   "keys": "instance",
   "tray": [
@@ -3063,18 +3081,13 @@
      1,
      "add.fact",
      1
-    ],
-    "s11": [
-     2,
-     "copy",
-     0
     ]
    },
    {
     "s5": [
      1,
-     "mul.one",
-     0
+     "mul.fact",
+     1
     ],
     "s6": [
      1,
@@ -3135,6 +3148,16 @@
      2,
      "add.fact",
      3
+    ],
+    "s27": [
+     2,
+     "add.fact",
+     4
+    ],
+    "s29": [
+     3,
+     "copy",
+     1
     ]
    }
   ],
