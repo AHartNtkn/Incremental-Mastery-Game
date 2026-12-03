@@ -4,9 +4,17 @@
  "stages": [
   {
    "id": "sample",
-   "governs": "note 39 S1-S5; content/grade4/DOMAIN.md",
-   "note": "Chosen inputs, written from sources: domain/sources.csv, domain/items.csv, tools/mapping.py; written/ holds every problem written by hand (bank items without released numbers, bank extensions, pool problems, single-step inputs); no program writes it.",
-   "outputs": []
+   "governs": "note 39 S1-S5; content/grade4/DOMAIN.md; procedure/tasks.md row 1",
+   "note": "Chosen inputs, written from sources: domain/sources.csv, domain/items.csv, domain/mapping.py (each in-scope item's family and released numbers) and domain/transcribed.json (items whose release does not show their numbers, transcribed by hand). domain/statements.py writes domain/statements.json, each sampled problem's id, family, givens and weight and nothing else: the skill side reads that file, never the item table's standards, tags or answer formats (procedure/tasks.md).",
+   "outputs": [
+    "domain/statements.json"
+   ],
+   "run": [
+    [
+     "python3",
+     "domain/statements.py"
+    ]
+   ]
   },
   {
    "id": "trace",
@@ -27,7 +35,8 @@
     "bank/*.json",
     "split.json",
     "anchors.json"
-   ]
+   ],
+   "note": "Reads domain/statements.json and extend.json (problems written by hand to extend the bank: a step type no sampled problem shows, a gate realization, a stated-method realization; note 39 S6, P §7.3 step 3). Never reads the sample stage's sources (procedure/tasks.md row 2)."
   },
   {
    "id": "check",
@@ -43,16 +52,23 @@
   },
   {
    "id": "dag",
-   "governs": "procedure/P.md §7.3 and \"The graph\" (the DAG from the skills side only: the step library, the traces and the anchors); procedure/guard.py",
+   "governs": "procedure/P.md §7.3 and \"The graph\" (the DAG from the skills side only: the step library, the traces and the anchors); procedure/guard.py; procedure/tasks.md §3 (the skill definitions, the one handoff to the problem side)",
    "run": [
     [
      "python3",
      "../../../procedure/dag.py",
      "../../grade4"
+    ],
+    [
+     "python3",
+     "../../../procedure/definitions.py",
+     "../../grade4"
     ]
    ],
    "outputs": [
-    "/content/grade4/dag.json"
+    "/content/grade4/dag.json",
+    "defined_by.json",
+    "/content/grade4/skills.json"
    ]
   },
   {

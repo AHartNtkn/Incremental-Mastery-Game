@@ -268,23 +268,6 @@ def _rows(rule, os_, certs, Rt, resp, ins, trays, ranks):
     return rows
 
 
-def _source_key(q, src, kind):
-    """A written anchor's step's key in the problem it was written from, under that family's kind of keys
-    (note 101 Rule K): the key its row is read by."""
-    sid = q["numbers"].rsplit(" step ", 1)[1].rstrip(")")
-    rule = q["traces"][0]["steps"][0]["rule"]
-    sq = json.loads((HERE / "bank" / f"{src}.json").read_text())
-    traces = []
-    for t in sq.get("traces") or []:
-        ss = []
-        TR.walk(t["steps"], ss, sq)
-        traces.append([x for x, _ in ss])
-    for st, keys in zip(traces, CH.place_of(traces, kind)):
-        if any(x["id"] == sid and x["rule"] == rule for x in st) and any(x["rule"] == "pv.compose" for x in st) and sid in keys:
-            return keys[sid]
-    return None
-
-
 def _carrier(rule, tpl, os_):
     """The response carrier a candidate shows, for note 81 rule 7's C (decision "Template selection breaks
     remaining ties by the fewest response carriers in the build"): each board, tray, option set and field
@@ -430,7 +413,7 @@ def least_at(q, keys, R):
 def record():
     """translation.json: the conventions, every type's candidates with their evidence over every skill's
     problems, the selection by procedure/check.py's own joint rule, and the family layouts."""
-    import csv, importlib.util
+    import importlib.util
     spec = importlib.util.spec_from_file_location("check", HERE.parent.parent.parent / "procedure" / "check.py")
     chk = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(chk)
@@ -483,7 +466,6 @@ def record():
         for row in ct[rule]:
             row.update(e=0, e_declared=0, ineligible=why)
     layouts, families = {}, {}
-    DOMAIN_FAMS = {f["id"]: f for f in json.loads((HERE / "domain" / "families.json").read_text())}
     for fid in fams:
         cls = C.FAMILIES[fid]
         story = "story" in cls.givens
@@ -528,9 +510,7 @@ def record():
     # anchor's (§7.3 step 4; tools/split_anchor.py: which step it is, and where its product sits); the
     # problems posed are the skill's own (solved/).
     for fid in sorted(f for f in certs if f.startswith("step:")):
-        p = HERE / "bank" / f"anchor-{fid[5:]}.json"
-        q = json.loads(p.read_text())
-        sk = anchor_source_key(q)
+        sk = TR.source_key(fid[5:])
         layouts[fid] = [
             ({"id": "rack", "requires": {}, "medium_commits": 0, "sentences": 1, "cert_cost": 1, "auxiliary_families": 0} if not sk else
              {"id": "rack", "feasible": False, "why": "the step's product has a chart cell in the trace it was written from; its layout is "
@@ -538,9 +518,8 @@ def record():
             {"id": "statement-with-fields", "feasible": False, "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"},
         ]
         if sk:
-            src = q["numbers"].split("the inputs of ", 1)[1].split(" step ", 1)[0]
-            scert = certs.get(json.loads((HERE / "bank" / f"{src}.json").read_text())["family"]) or {}
-            row = (scert.get("chart") or {}).get("rows", {}).get(CH.key_str(_source_key(q, src, (scert.get("chart") or {}).get("keys", "trace")))) \
+            scert = certs.get(TR.source_family(fid[5:])) or {}
+            row = (scert.get("chart") or {}).get("rows", {}).get(CH.key_str(TR.source_key(fid[5:], (scert.get("chart") or {}).get("keys", "trace")))) \
                 or CH.FIXED_ROW.get(sk[1], "working")
             ANCHOR_CHARTS[fid] = ({"given_rows": 1, "columns": 1, "cells": {f"0|{row}": 1}, "rows": {CH.key_str((0, sk[1], 0)): row}},
                                   {CH.key_str((0, sk[1], 0)): row})
@@ -658,11 +637,10 @@ def record():
             bounds[q["id"]] = _bounds(q, fam_types.get(q["family"], set()), trays_sel, R, types)
     # the refusals in one place (resolution of problem 38, Result: a reportable obstruction; its lost source
     # weight is stated, as rule 12's lost scope is): each refused type's reason, each refused family's reason
-    # and types, and the in-scope weight (items.csv) of the refused families out of the whole
-    with open(HERE / "domain" / "items.csv", newline="") as fh:
-        wt = [(r["family"], float(r["weight"] or 0)) for r in csv.DictReader(fh) if r["in_scope"] == "yes"]
-    lost = sum(w for f, w in wt if f in refused)
-    total = sum(w for _, w in wt)
+    # and types, and the in-scope weight of the refused families out of the whole (the skill definitions'
+    # weights, skills.json; the problem side never reads the sampled item table)
+    lost = sum(d["weight"] for f, d in TR.DEFS["families"].items() if f in refused)
+    total = TR.DEFS["weight_of"]
     refusals = {"types": {r: types[r]["refused"] for r in sorted(obstructed)},
                 "families": {f: {"reason": families[f]["refused"], "types": sorted(refused[f])} for f in sorted(refused) if f in families},
                 "lost_mass": {"weight": lost, "of": total, "share": round(lost / total, 6) if total else 0.0}}

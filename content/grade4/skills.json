@@ -1,0 +1,8132 @@
+{
+ "build": "procedure/definitions.py (procedure/tasks.md §3)",
+ "families": {
+  "add_missing": {
+   "checker": "missing_addend",
+   "fixed": {},
+   "givens": [
+    "a",
+    "s",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the missing addend: a + ? = s, shown as an equation",
+   "weight": 3.0
+  },
+  "add_multi": {
+   "checker": "sum",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the sum a + b",
+   "weight": 4.25
+  },
+  "add_sub_story": {
+   "checker": "chain_add_sub",
+   "fixed": {},
+   "givens": [
+    "nums",
+    "used",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the sum of three amounts, less an amount taken away, told as a story",
+   "weight": 1.0
+  },
+  "add_then_div": {
+   "checker": "chain_add_div",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b",
+    "size",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "(a + b) ÷ size, with what is left over treated as the story says",
+   "weight": 1.0
+  },
+  "angle_equation": {
+   "checker": "angle_equation",
+   "fixed": {},
+   "givens": [
+    "whole",
+    "known",
+    "letter",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "an equation, with a letter for the unknown part, for an angle made of a known part and an unknown part",
+   "weight": 1.0
+  },
+  "angle_equation_solve": {
+   "checker": "angle_equation_solve",
+   "fixed": {},
+   "givens": [
+    "whole",
+    "known",
+    "letter",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "an equation for the unknown part of an angle, and its measure",
+   "weight": 1.0
+  },
+  "angle_equation_straight": {
+   "checker": "angle_equation_straight",
+   "fixed": {},
+   "givens": [
+    "known",
+    "letter",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "an equation, with a symbol for the unknown, for the other part of a straight angle split by a ray",
+   "weight": 1.0
+  },
+  "angle_measure": {
+   "checker": "angle_measure",
+   "fixed": {},
+   "givens": [
+    "base",
+    "ray"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the measure of an angle on a protractor: the base ray points right or left, the other ray crosses the two scales at `ray`",
+   "weight": 11.0
+  },
+  "angle_missing": {
+   "checker": "angle_missing",
+   "fixed": {},
+   "givens": [
+    "whole",
+    "known",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the unknown part of an angle made of known parts",
+   "weight": 5.0
+  },
+  "angle_sum": {
+   "checker": "angle_sum",
+   "fixed": {},
+   "givens": [
+    "parts",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the measure of an angle made of the given parts",
+   "weight": 2.0
+  },
+  "area_perimeter": {
+   "checker": "area_perimeter",
+   "fixed": {},
+   "givens": [
+    "l",
+    "w",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the area and the perimeter of an l by w rectangle",
+   "weight": 0.3333
+  },
+  "between_test": {
+   "checker": "between_test",
+   "fixed": {},
+   "givens": [
+    "lo",
+    "mid",
+    "hi"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether the middle mixed number is between the other two (each [whole, numerator, denominator])",
+   "weight": 1.0
+  },
+  "between_units": {
+   "checker": "between_units",
+   "fixed": {
+    "from": "kg",
+    "to": "g"
+   },
+   "givens": [
+    "q",
+    "low",
+    "from",
+    "to"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "a mass in grams more than `low` grams and less than q kilograms",
+   "weight": 0.25
+  },
+  "circle_degrees": {
+   "checker": "circle_degrees",
+   "fixed": {
+    "turn": "circle"
+   },
+   "givens": [
+    "turn"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "how many one-degree angles make a full turn",
+   "weight": 1.0
+  },
+  "circle_fraction": {
+   "checker": "circle_fraction",
+   "fixed": {
+    "turn": "circle"
+   },
+   "givens": [
+    "deg",
+    "turn"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the fraction of a full turn that an angle of deg degrees turns through",
+   "weight": 2.0
+  },
+  "closest_left": {
+   "checker": "closest_left",
+   "fixed": {},
+   "givens": [
+    "goal",
+    "done1",
+    "done2",
+    "cands",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "which candidate is closest to what is left of goal after done1 and then done2",
+   "weight": 1.0
+  },
+  "compare_sum_group": {
+   "checker": "chain_times_join_group",
+   "fixed": {},
+   "givens": [
+    "a",
+    "k",
+    "size",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "how many containers of `size` hold a items and k times as many more (every item packed)",
+   "weight": 1.0
+  },
+  "compare_whole": {
+   "checker": "relation",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the relation between the whole numbers a and b",
+   "weight": 0.5832999999999999
+  },
+  "compare_whole_test": {
+   "checker": "relation_test",
+   "fixed": {},
+   "givens": [
+    "a",
+    "op",
+    "b"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether the statement a op b is true",
+   "weight": 1.0
+  },
+  "convert": {
+   "checker": "converted",
+   "fixed": {},
+   "givens": [
+    "q",
+    "from",
+    "to"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "q in the unit `from`, expressed in the smaller unit `to`",
+   "weight": 4.25
+  },
+  "convert_compound": {
+   "checker": "converted",
+   "fixed": {},
+   "givens": [
+    "q",
+    "from",
+    "to",
+    "extra",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "q `from` and `extra` `to`, all in `to`, told as a story",
+   "weight": 0.75
+  },
+  "count_degrees": {
+   "checker": "count_degrees",
+   "fixed": {},
+   "givens": [
+    "n"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the measure of an angle that turns through n one-degree angles",
+   "weight": 2.0
+  },
+  "dec_between": {
+   "checker": "dec_between",
+   "fixed": {},
+   "givens": [
+    "x",
+    "y"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "a decimal between x and y",
+   "weight": 1.5833
+  },
+  "dec_closest": {
+   "checker": "dec_closest",
+   "fixed": {},
+   "givens": [
+    "x",
+    "cands"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "which of the candidate decimals is closest to x",
+   "weight": 1.0833
+  },
+  "dec_compare": {
+   "checker": "dec_relation",
+   "fixed": {},
+   "givens": [
+    "x",
+    "y"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the relation between the decimals x and y",
+   "weight": 1.5833
+  },
+  "dec_compare_test": {
+   "checker": "dec_relation_test",
+   "fixed": {},
+   "givens": [
+    "x",
+    "op",
+    "y"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether the statement x op y is true",
+   "weight": 7.0
+  },
+  "dec_less_model": {
+   "checker": "dec_less_model",
+   "fixed": {},
+   "givens": [
+    "model"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "a decimal less than the one a decimal model shows (and more than 0)",
+   "weight": 1.0
+  },
+  "dec_order": {
+   "checker": "dec_ascending",
+   "fixed": {},
+   "givens": [
+    "xs"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the decimals from least to greatest",
+   "weight": 0.75
+  },
+  "dec_plot": {
+   "checker": "tick",
+   "fixed": {},
+   "givens": [
+    "x",
+    "start",
+    "end",
+    "line"
+   ],
+   "in_scope": true,
+   "method": "Count the labels and x in x's unit, find what one tick is worth, then how many ticks x is from\nthe start.",
+   "requested": "the tick of a number line from start to end, cut into equal intervals, where x lies",
+   "weight": 5.0
+  },
+  "decimal_test": {
+   "checker": "decimal_test",
+   "fixed": {},
+   "givens": [
+    "x",
+    "n",
+    "d"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether the decimal x equals n/d",
+   "weight": 5.0
+  },
+  "decimal_write": {
+   "checker": "decimal",
+   "fixed": {},
+   "givens": [
+    "n",
+    "d"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "n/d written as a decimal",
+   "weight": 5.0
+  },
+  "digit_ratio": {
+   "checker": "digit_ratio",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b",
+    "digit"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "how many times the value of digit in b is the value of digit in a",
+   "weight": 4.0
+  },
+  "digit_ratio_test": {
+   "checker": "digit_ratio_test",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b",
+    "digit",
+    "ratio"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether the digit's value in b is ratio times its value in a",
+   "weight": 6.0
+  },
+  "div_1digit": {
+   "checker": "quotient_remainder",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the quotient and remainder of a ÷ b",
+   "weight": 8.0
+  },
+  "div_exact": {
+   "checker": "quotient",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the quotient a ÷ b (it divides exactly)",
+   "weight": 7.0
+  },
+  "div_in_context": {
+   "checker": "remainder_in_context",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "how many groups, with what is left over treated as the story says",
+   "weight": 3.0
+  },
+  "div_place_test": {
+   "checker": "place_quotient_test",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b",
+    "c"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether a ÷ b = c, where a and b have the same digits and a has more zeros",
+   "weight": 1.0
+  },
+  "div_word": {
+   "checker": "quotient",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "a story: a items shared equally among b; how many each",
+   "weight": 2.0
+  },
+  "equation_div": {
+   "checker": "equation_and_answer",
+   "fixed": {},
+   "givens": [
+    "total",
+    "each",
+    "letter",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "an equation for the number of items bought, with a letter for the unknown, and its solution",
+   "weight": 1.5
+  },
+  "equation_product": {
+   "checker": "equation_total",
+   "fixed": {},
+   "givens": [
+    "k",
+    "each",
+    "letter",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "an equation, with a letter for the total, for k equal groups of `each`",
+   "weight": 1.0
+  },
+  "equations_mul_div": {
+   "checker": "equations_mul_div",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b",
+    "c",
+    "letter",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "two equations for (a × b) ÷ c: the product found, then the share with a letter",
+   "weight": 2.0
+  },
+  "equiv_denominator": {
+   "checker": "equiv_denominator",
+   "fixed": {},
+   "givens": [
+    "a_n",
+    "a_d",
+    "c_n"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the denominator that makes c_n/? equal to a_n/a_d",
+   "weight": 2.0
+  },
+  "equiv_numerator": {
+   "checker": "equiv_numerator",
+   "fixed": {},
+   "givens": [
+    "a_n",
+    "a_d",
+    "D"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the fraction equal to a_n/a_d with denominator D",
+   "weight": 10.0
+  },
+  "equiv_numerator_model": {
+   "checker": "model_parts_for",
+   "fixed": {},
+   "givens": [
+    "a_n",
+    "a_d",
+    "model"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "how many parts of a model cut into equal parts make a_n/a_d",
+   "weight": 1.0
+  },
+  "equiv_test": {
+   "checker": "equiv_test",
+   "fixed": {},
+   "givens": [
+    "a_n",
+    "a_d",
+    "c_n",
+    "c_d"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether c_n/c_d equals a_n/a_d",
+   "weight": 2.5
+  },
+  "equiv_test_model": {
+   "checker": "equiv_test_model",
+   "fixed": {},
+   "givens": [
+    "a_n",
+    "a_d",
+    "model"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether the shaded model shows a_n/a_d",
+   "weight": 7.0
+  },
+  "estimate_total": {
+   "checker": "estimate_total",
+   "fixed": {},
+   "givens": [
+    "nums",
+    "unit",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "about how many in all, rounding each number to the unit first",
+   "weight": 1.0
+  },
+  "expanded": {
+   "checker": "expanded",
+   "fixed": {},
+   "givens": [
+    "n"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "n written in expanded form",
+   "weight": 2.0833
+  },
+  "expanded_words_test": {
+   "checker": "expanded_words_test",
+   "fixed": {},
+   "givens": [
+    "coefs",
+    "units",
+    "words"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether the expanded form (coefs[i] × units[i], summed) names the same number as `words`",
+   "weight": 1.0
+  },
+  "factor_test": {
+   "checker": "factor_test",
+   "fixed": {},
+   "givens": [
+    "n",
+    "k"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether k is a factor of n",
+   "weight": 6.5
+  },
+  "factors": {
+   "checker": "factors",
+   "fixed": {},
+   "givens": [
+    "n"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "all the factors of n",
+   "weight": 2.5
+  },
+  "factors_story": {
+   "checker": "factors",
+   "fixed": {},
+   "givens": [
+    "n",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "all the factors of n, told as a story of equal rows",
+   "weight": 1.0
+  },
+  "forms_compare": {
+   "checker": "forms_compare",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "a and b in expanded form, and the relation between them",
+   "weight": 1.5
+  },
+  "frac_add_equation": {
+   "checker": "frac_add_equation",
+   "fixed": {},
+   "givens": [
+    "nums",
+    "d",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the equation, with its sum, for a story adding two fractions with the same denominator, the sum more than 1",
+   "weight": 2.0
+  },
+  "frac_add_like": {
+   "checker": "like_sum",
+   "fixed": {},
+   "givens": [
+    "nums",
+    "d"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the sum of fractions with the same denominator d",
+   "weight": 1.75
+  },
+  "frac_compare_half": {
+   "checker": "frac_relation",
+   "fixed": {},
+   "givens": [
+    "a_n",
+    "a_d",
+    "c_n",
+    "c_d"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the relation between two fractions, found by comparing each with 1/2",
+   "weight": 1.0
+  },
+  "frac_compare_model": {
+   "checker": "frac_relation_model",
+   "fixed": {},
+   "givens": [
+    "models"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the relation between the fractions shown by two models of the same size and shape",
+   "weight": 4.1666
+  },
+  "frac_compare_test": {
+   "checker": "frac_relation_test",
+   "fixed": {},
+   "givens": [
+    "a_n",
+    "a_d",
+    "op",
+    "c_n",
+    "c_d"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether a_n/a_d op c_n/c_d is true",
+   "weight": 10.833300000000001
+  },
+  "frac_from_model": {
+   "checker": "model_sum",
+   "fixed": {},
+   "givens": [
+    "shapes"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the fraction shown by equal shapes, each cut into the same number of parts, as one fraction",
+   "weight": 1.0
+  },
+  "frac_from_whole": {
+   "checker": "from_whole",
+   "fixed": {},
+   "givens": [
+    "nums",
+    "d"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "what is left of one whole after taking away nums/d",
+   "weight": 1.25
+  },
+  "frac_from_whole_story": {
+   "checker": "from_whole",
+   "fixed": {},
+   "givens": [
+    "nums",
+    "d",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "what is left of one whole after taking away nums/d, told as a story",
+   "weight": 3.0
+  },
+  "frac_plot": {
+   "checker": "plot_tick",
+   "fixed": {},
+   "givens": [
+    "n",
+    "d",
+    "line"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the tick (counting from 0, with the line's ticks per whole) where n/d lies",
+   "weight": 1.0
+  },
+  "frac_sub_like": {
+   "checker": "model_difference",
+   "fixed": {},
+   "givens": [
+    "models"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the difference of two fractions with the same denominator, each shown by a shaded model (the larger first)",
+   "weight": 1.0
+  },
+  "frac_sum_test": {
+   "checker": "sum_test",
+   "fixed": {},
+   "givens": [
+    "nums",
+    "d",
+    "t_n"
+   ],
+   "in_scope": true,
+   "method": "Counted in parts, both sides. Taking a whole term as 1 first (LOG item 63) is refused here: the\ntarget is a fraction counted in parts, so a whole would be turned back into parts before the test\nand the route saves nothing (review 21 L-3; LOG item 80).",
+   "requested": "whether the sum of nums/d equals t_n/d",
+   "weight": 3.25
+  },
+  "fracs_from_models": {
+   "checker": "fracs_from_models",
+   "fixed": {},
+   "givens": [
+    "models"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the fractions shown by two models of the same size and shape",
+   "weight": 0.5
+  },
+  "from_expanded": {
+   "checker": "from_expanded",
+   "fixed": {},
+   "givens": [
+    "terms"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the number whose expanded form is the sum of terms, in standard form",
+   "weight": 1.0
+  },
+  "from_units": {
+   "checker": "from_units",
+   "fixed": {},
+   "givens": [
+    "c1",
+    "u1",
+    "c2",
+    "u2"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the number made of c1 u1s and c2 u2s, in standard form",
+   "weight": 1.0
+  },
+  "from_words": {
+   "checker": "from_words",
+   "fixed": {},
+   "givens": [
+    "words"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the number named by `words`, in standard form",
+   "weight": 2.0833
+  },
+  "hours_fraction": {
+   "checker": "hours_minutes",
+   "fixed": {
+    "from": "h",
+    "to": "min"
+   },
+   "givens": [
+    "w",
+    "n",
+    "d",
+    "from",
+    "to"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "w n/d hours in minutes",
+   "weight": 1.0
+  },
+  "larger_perimeter": {
+   "checker": "larger_perimeter",
+   "fixed": {
+    "shape": "square"
+   },
+   "givens": [
+    "A1",
+    "s1",
+    "A2",
+    "shape",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the perimeters of rectangle A (its area and one side given) and square B (its area given), and which is larger",
+   "weight": 1.0
+  },
+  "mixed_add": {
+   "checker": "mixed_sum",
+   "fixed": {},
+   "givens": [
+    "w1",
+    "n1",
+    "w2",
+    "n2",
+    "d"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "w1 n1/d + w2 n2/d as a mixed number",
+   "weight": 2.0
+  },
+  "mixed_add_story": {
+   "checker": "mixed_sum",
+   "fixed": {},
+   "givens": [
+    "w1",
+    "n1",
+    "w2",
+    "n2",
+    "d",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "w1 n1/d and w2 n2/d put together, told as a story, as a mixed number",
+   "weight": 1.0
+  },
+  "mixed_add_sub": {
+   "checker": "mixed_add_sub",
+   "fixed": {},
+   "givens": [
+    "w1",
+    "n1",
+    "w2",
+    "n2",
+    "w3",
+    "n3",
+    "d",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "w1 n1/d + w2 n2/d − w3 n3/d as a mixed number, told as a story",
+   "weight": 1.0
+  },
+  "mixed_from_model": {
+   "checker": "mixed_from_model",
+   "fixed": {},
+   "givens": [
+    "shapes"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the mixed number shown by equal shapes, each cut into the same number of equal parts",
+   "weight": 1.0
+  },
+  "mixed_missing": {
+   "checker": "mixed_missing",
+   "fixed": {},
+   "givens": [
+    "w1",
+    "n1",
+    "w2",
+    "n2",
+    "d",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the number to add to w1 n1/d to make w2 n2/d, told as a story",
+   "weight": 1.0
+  },
+  "mixed_missing_eq": {
+   "checker": "mixed_missing",
+   "fixed": {},
+   "givens": [
+    "w1",
+    "n1",
+    "w2",
+    "n2",
+    "d",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the unknown addend of w1 n1/d + ? = w2 n2/d, shown as an equation",
+   "weight": 1.0
+  },
+  "mixed_sub": {
+   "checker": "mixed_difference",
+   "fixed": {},
+   "givens": [
+    "w1",
+    "n1",
+    "w2",
+    "n2",
+    "d"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "w1 n1/d − w2 n2/d as a mixed number",
+   "weight": 3.25
+  },
+  "mixed_sum_test": {
+   "checker": "mixed_sum_test",
+   "fixed": {},
+   "givens": [
+    "wholes",
+    "nums",
+    "d",
+    "t_w",
+    "t_n"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether wholes + the sum of nums/d equals t_w t_n/d",
+   "weight": 3.0
+  },
+  "model_product": {
+   "checker": "model_product",
+   "fixed": {},
+   "givens": [
+    "shapes"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the product shown by equal shapes with the same fraction shaded",
+   "weight": 3.0
+  },
+  "model_product_test": {
+   "checker": "model_product_test",
+   "fixed": {},
+   "givens": [
+    "k",
+    "a_n",
+    "a_d",
+    "shapes"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether the model of equal shapes shows k × a_n/a_d",
+   "weight": 1.0
+  },
+  "more_than_one": {
+   "checker": "more_than_one",
+   "fixed": {},
+   "givens": [
+    "k",
+    "a_n",
+    "a_d"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether k × a_n/a_d is more than 1",
+   "weight": 1.0
+  },
+  "mul_1digit": {
+   "checker": "product",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the product a × b",
+   "weight": 8.3332
+  },
+  "mul_2by2": {
+   "checker": "product",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the product a × b",
+   "weight": 5.6666
+  },
+  "mul_area_model": {
+   "checker": "product",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the product a × b, from the parts of an area model",
+   "weight": 1.0
+  },
+  "mul_tens_by_ones": {
+   "checker": "partial_product",
+   "fixed": {},
+   "givens": [
+    "x",
+    "y"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "one part of an area model: a multiple of ten times a one-digit number",
+   "weight": 1.0
+  },
+  "mul_test": {
+   "checker": "product_test",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b",
+    "c"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether a × b = c",
+   "weight": 3.0
+  },
+  "mul_then_add": {
+   "checker": "chain_mul_add",
+   "fixed": {},
+   "givens": [
+    "n",
+    "p1",
+    "p2",
+    "story"
+   ],
+   "in_scope": true,
+   "method": "Two taught methods (LOG item 52): multiply each and add, or add the prices and multiply once.",
+   "requested": "the total cost: n items at p1 each and n at p2 each",
+   "weight": 2.5
+  },
+  "mul_then_div": {
+   "checker": "chain_mul_div",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b",
+    "c",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "(a × b) ÷ c: groups of equal size, then shared equally",
+   "weight": 1.0
+  },
+  "mul_then_group": {
+   "checker": "chain_mul_group",
+   "fixed": {},
+   "givens": [
+    "rows",
+    "per_row",
+    "size",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "how many containers of `size` hold rows × per_row items (every item packed)",
+   "weight": 2.0
+  },
+  "multiple_factor_test": {
+   "checker": "multiple_factor_test",
+   "fixed": {},
+   "givens": [
+    "m",
+    "of",
+    "b",
+    "factor"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether m is a multiple of `of` and is (or is not) a factor of b",
+   "weight": 1.0
+  },
+  "multiple_with_factor_test": {
+   "checker": "multiple_with_factor",
+   "fixed": {},
+   "givens": [
+    "m",
+    "of",
+    "k"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether m is a multiple of `of` and has k as a factor",
+   "weight": 1.0
+  },
+  "name_figure": {
+   "checker": "figure_name",
+   "fixed": {},
+   "givens": [
+    "figure"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the name of a figure: point, line, line segment, ray or angle",
+   "weight": 1.0
+  },
+  "order_fractions": {
+   "checker": "frac_ascending",
+   "fixed": {},
+   "givens": [
+    "f1",
+    "f2",
+    "f3"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the three fractions (each [numerator, denominator]) from least to greatest",
+   "weight": 1.5
+  },
+  "order_lengths": {
+   "checker": "lengths_ascending",
+   "fixed": {
+    "mid": "ft",
+    "small": "in"
+   },
+   "givens": [
+    "qs",
+    "units",
+    "small",
+    "mid"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "lengths in inches, feet and yards, from least to greatest, as inches",
+   "weight": 0.5
+  },
+  "order_units": {
+   "checker": "units_ascending",
+   "fixed": {},
+   "givens": [
+    "units"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "metric length units from smallest to largest",
+   "weight": 1.0
+  },
+  "order_whole": {
+   "checker": "ascending",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the four numbers from least to greatest",
+   "weight": 2.0
+  },
+  "other_rectangle": {
+   "checker": "other_rectangle",
+   "fixed": {},
+   "givens": [
+    "A",
+    "l"
+   ],
+   "in_scope": true,
+   "method": "Any other pair of sides whose product is A (LOG item 39). Three taught routes: 1 by A (1 is\na factor of every number); a times fact with product A, recalled; or a chosen side k, with A ÷ k\nfound by dividing. Each is checked to be a different rectangle.",
+   "requested": "the side lengths of a different rectangle with the same area A as an l by A/l rectangle",
+   "weight": 0.3333
+  },
+  "prime_test": {
+   "checker": "prime_test",
+   "fixed": {},
+   "givens": [
+    "n"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether n is prime",
+   "weight": 4.0
+  },
+  "rect_area_units": {
+   "checker": "area_units",
+   "fixed": {},
+   "givens": [
+    "l",
+    "w",
+    "unit",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the area of an l by w rectangle and the unit it is measured in",
+   "weight": 4.3332999999999995
+  },
+  "rect_perimeter_units": {
+   "checker": "perimeter_units",
+   "fixed": {},
+   "givens": [
+    "l",
+    "w",
+    "unit",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the perimeter of an l by w rectangle and the unit it is measured in",
+   "weight": 3.3333
+  },
+  "regroup_units": {
+   "checker": "regroup_units",
+   "fixed": {},
+   "givens": [
+    "count",
+    "from_unit",
+    "to_unit"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "count from_units expressed in to_units",
+   "weight": 2.0
+  },
+  "round": {
+   "checker": "rounded",
+   "fixed": {},
+   "givens": [
+    "n",
+    "unit"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "n rounded to the nearest unit",
+   "weight": 2.0
+  },
+  "round_cards": {
+   "checker": "rounds_to_with_cards",
+   "fixed": {},
+   "givens": [
+    "cards",
+    "target",
+    "unit",
+    "want"
+   ],
+   "in_scope": true,
+   "method": "The numbers that round to target lie from lo = target − unit/2 to hi = target + unit/2 − 1. Place\ncards from the highest place. While the number so far matches lo's digits, a card must be at least\nlo's digit in its place; while it matches hi's digits, at most hi's digit. Try the cards from the\nlargest down for the greatest number, from the smallest up for the least, and any card for some\nnumber (one trace per number it can be). If no card is left that fits a place, the card in the\nplace before comes back out and the next one is tried there.",
+   "requested": "the (greatest, least or any) number made of all the cards that rounds to target at the nearest unit",
+   "weight": 1.0
+  },
+  "round_test": {
+   "checker": "round_test",
+   "fixed": {},
+   "givens": [
+    "n",
+    "unit",
+    "target"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether n rounds to target at the nearest unit",
+   "weight": 8.5
+  },
+  "scale_read": {
+   "checker": "scale_read",
+   "fixed": {},
+   "givens": [
+    "scale",
+    "label"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the amount a measuring scale shows: its top mark is labelled `label`, the marks below it cut it into equal intervals",
+   "weight": 0.25
+  },
+  "side_from_area": {
+   "checker": "side_from_area",
+   "fixed": {},
+   "givens": [
+    "A",
+    "l",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the width of a rectangle with area A and length l",
+   "weight": 1.6665999999999999
+  },
+  "square_side": {
+   "checker": "square_side",
+   "fixed": {
+    "shape": "square"
+   },
+   "givens": [
+    "P",
+    "shape",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the side of a square with perimeter P",
+   "weight": 1.0
+  },
+  "step:add.decide_carry": {
+   "checker": "step:add.decide_carry",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of add.decide_carry",
+   "theta": [
+    [
+     20
+    ],
+    [
+     10
+    ],
+    [
+     8
+    ],
+    [
+     6
+    ],
+    [
+     12
+    ],
+    [
+     2
+    ],
+    [
+     13
+    ],
+    [
+     3
+    ],
+    [
+     15
+    ],
+    [
+     4
+    ],
+    [
+     7
+    ],
+    [
+     9
+    ],
+    [
+     18
+    ],
+    [
+     5
+    ],
+    [
+     14
+    ],
+    [
+     11
+    ],
+    [
+     16
+    ],
+    [
+     17
+    ],
+    [
+     22
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:add.digit_on": {
+   "checker": "step:add.digit_on",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of add.digit_on",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:add.fact": {
+   "checker": "step:add.fact",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of add.fact",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:add.missing_fact": {
+   "checker": "step:add.missing_fact",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of add.missing_fact",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:ang.decide_inner": {
+   "checker": "step:ang.decide_inner",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of ang.decide_inner",
+   "theta": [
+    [
+     "right"
+    ],
+    [
+     "left"
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:ang.read": {
+   "checker": "step:ang.read",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of ang.read",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:ang.straight": {
+   "checker": "step:ang.straight",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of ang.straight",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:card.decide_fits_high": {
+   "checker": "step:card.decide_fits_high",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of card.decide_fits_high",
+   "theta": [
+    [
+     "="
+    ],
+    [
+     "<"
+    ],
+    [
+     ">"
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:card.decide_fits_low": {
+   "checker": "step:card.decide_fits_low",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of card.decide_fits_low",
+   "theta": [
+    [
+     ">"
+    ],
+    [
+     "="
+    ],
+    [
+     "<"
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:card.decide_high_binds": {
+   "checker": "step:card.decide_high_binds",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of card.decide_high_binds",
+   "theta": [
+    [
+     "="
+    ],
+    [
+     "<"
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:card.decide_low_binds": {
+   "checker": "step:card.decide_low_binds",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of card.decide_low_binds",
+   "theta": [
+    [
+     ">"
+    ],
+    [
+     "="
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:card.decide_places_free": {
+   "checker": "step:card.decide_places_free",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of card.decide_places_free",
+   "theta": [
+    [
+     "<"
+    ],
+    [
+     "="
+    ],
+    [
+     ">"
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:card.largest_left": {
+   "checker": "step:card.largest_left",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of card.largest_left",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:card.put": {
+   "checker": "step:card.put",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3",
+    "in4",
+    "in5",
+    "in6"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of card.put",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:card.smallest_left": {
+   "checker": "step:card.smallest_left",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of card.smallest_left",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cmp.decide_keep": {
+   "checker": "step:cmp.decide_keep",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cmp.decide_keep",
+   "theta": [
+    [
+     "<"
+    ],
+    [
+     ">"
+    ],
+    [
+     "="
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cmp.decide_more_places": {
+   "checker": "step:cmp.decide_more_places",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cmp.decide_more_places",
+   "theta": [
+    [
+     "="
+    ],
+    [
+     ">"
+    ],
+    [
+     "<"
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cmp.decide_next_place": {
+   "checker": "step:cmp.decide_next_place",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cmp.decide_next_place",
+   "theta": [
+    [
+     "="
+    ],
+    [
+     "<"
+    ],
+    [
+     ">"
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cmp.digits": {
+   "checker": "step:cmp.digits",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cmp.digits",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cmp.whole": {
+   "checker": "step:cmp.whole",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cmp.whole",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cnt.choose": {
+   "checker": "step:cnt.choose",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cnt.choose",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cnt.decide_keep": {
+   "checker": "step:cnt.decide_keep",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cnt.decide_keep",
+   "theta": [
+    [
+     ">",
+     "<"
+    ],
+    [
+     "<"
+    ],
+    [
+     "="
+    ],
+    [
+     ">"
+    ],
+    [
+     "<",
+     "<"
+    ],
+    [
+     "<",
+     "="
+    ],
+    [
+     "<",
+     ">"
+    ],
+    [
+     "=",
+     "<"
+    ],
+    [
+     "=",
+     "="
+    ],
+    [
+     "=",
+     ">"
+    ],
+    [
+     ">",
+     "="
+    ],
+    [
+     ">",
+     ">"
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cnt.intervals": {
+   "checker": "step:cnt.intervals",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cnt.intervals",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cnt.items": {
+   "checker": "step:cnt.items",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cnt.items",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cnt.level": {
+   "checker": "step:cnt.level",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cnt.level",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cnt.meth_choose": {
+   "checker": "step:cnt.meth_choose",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cnt.meth_choose",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cnt.meth_next": {
+   "checker": "step:cnt.meth_next",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cnt.meth_next",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cnt.next": {
+   "checker": "step:cnt.next",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cnt.next",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cnt.parts": {
+   "checker": "step:cnt.parts",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cnt.parts",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cnt.prev": {
+   "checker": "step:cnt.prev",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cnt.prev",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:cnt.shaded": {
+   "checker": "step:cnt.shaded",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of cnt.shaded",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:dec.in_units": {
+   "checker": "step:dec.in_units",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of dec.in_units",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:dec.read": {
+   "checker": "step:dec.read",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of dec.read",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:dec.read_model": {
+   "checker": "step:dec.read_model",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of dec.read_model",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:dist.decide_from_candidate": {
+   "checker": "step:dist.decide_from_candidate",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of dist.decide_from_candidate",
+   "theta": [
+    [
+     "<"
+    ],
+    [
+     ">"
+    ],
+    [
+     "="
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:div.decide_divide": {
+   "checker": "step:div.decide_divide",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of div.decide_divide",
+   "theta": [
+    [
+     3,
+     8
+    ],
+    [
+     30,
+     8
+    ],
+    [
+     63,
+     8
+    ],
+    [
+     72,
+     8
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     36,
+     4
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     16,
+     2
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     11,
+     4
+    ],
+    [
+     37,
+     4
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     53,
+     6
+    ],
+    [
+     57,
+     6
+    ],
+    [
+     32,
+     6
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     20,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     13,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     20,
+     3
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     36,
+     6
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     25,
+     6
+    ],
+    [
+     14,
+     6
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     21,
+     3
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     14,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     42,
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     31,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     26,
+     8
+    ],
+    [
+     25,
+     8
+    ],
+    [
+     19,
+     8
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     12,
+     6
+    ],
+    [
+     35,
+     6
+    ],
+    [
+     52,
+     6
+    ],
+    [
+     48,
+     6
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     49,
+     7
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     12,
+     3
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     13,
+     8
+    ],
+    [
+     56,
+     8
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     11,
+     9
+    ],
+    [
+     20,
+     9
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     42,
+     6
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     17,
+     9
+    ],
+    [
+     80,
+     9
+    ],
+    [
+     13,
+     9
+    ],
+    [
+     42,
+     9
+    ],
+    [
+     18,
+     3
+    ],
+    [
+     30,
+     6
+    ],
+    [
+     29,
+     8
+    ],
+    [
+     51,
+     8
+    ],
+    [
+     33,
+     8
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     26,
+     7
+    ],
+    [
+     59,
+     7
+    ],
+    [
+     30,
+     7
+    ],
+    [
+     28,
+     7
+    ],
+    [
+     17,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     17,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     30,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     20,
+     5
+    ],
+    [
+     23,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     13,
+     7
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:div.fact": {
+   "checker": "step:div.fact",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of div.fact",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:div.one": {
+   "checker": "step:div.one",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of div.one",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:div.qdigit": {
+   "checker": "step:div.qdigit",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of div.qdigit",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:div.self": {
+   "checker": "step:div.self",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of div.self",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:eq.decide_addend": {
+   "checker": "step:eq.decide_addend",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of eq.decide_addend",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:eq.decide_difference": {
+   "checker": "step:eq.decide_difference",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of eq.decide_difference",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:eq.decide_factor": {
+   "checker": "step:eq.decide_factor",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of eq.decide_factor",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:eq.decide_quotient": {
+   "checker": "step:eq.decide_quotient",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of eq.decide_quotient",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:eq.write_difference": {
+   "checker": "step:eq.write_difference",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of eq.write_difference",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:eq.write_frac_sum": {
+   "checker": "step:eq.write_frac_sum",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of eq.write_frac_sum",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:eq.write_missing_addend": {
+   "checker": "step:eq.write_missing_addend",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of eq.write_missing_addend",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:eq.write_missing_factor": {
+   "checker": "step:eq.write_missing_factor",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of eq.write_missing_factor",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:eq.write_product": {
+   "checker": "step:eq.write_product",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of eq.write_product",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:eq.write_quotient": {
+   "checker": "step:eq.write_quotient",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of eq.write_quotient",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:eq.write_total": {
+   "checker": "step:eq.write_total",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of eq.write_total",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:fac.decide_go_on": {
+   "checker": "step:fac.decide_go_on",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of fac.decide_go_on",
+   "theta": [
+    [
+     true
+    ],
+    [
+     false
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:fac.decide_stop": {
+   "checker": "step:fac.decide_stop",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of fac.decide_stop",
+   "theta": [
+    [
+     2,
+     36
+    ],
+    [
+     3,
+     18
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     2,
+     43
+    ],
+    [
+     3,
+     43
+    ],
+    [
+     4,
+     43
+    ],
+    [
+     5,
+     43
+    ],
+    [
+     6,
+     43
+    ],
+    [
+     7,
+     43
+    ],
+    [
+     8,
+     43
+    ],
+    [
+     9,
+     43
+    ],
+    [
+     10,
+     43
+    ],
+    [
+     2,
+     51
+    ],
+    [
+     3,
+     51
+    ],
+    [
+     2,
+     35
+    ],
+    [
+     3,
+     35
+    ],
+    [
+     4,
+     35
+    ],
+    [
+     5,
+     35
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     2,
+     24
+    ],
+    [
+     3,
+     12
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     2,
+     29
+    ],
+    [
+     3,
+     29
+    ],
+    [
+     4,
+     29
+    ],
+    [
+     5,
+     29
+    ],
+    [
+     6,
+     29
+    ],
+    [
+     7,
+     29
+    ],
+    [
+     8,
+     29
+    ],
+    [
+     9,
+     29
+    ],
+    [
+     10,
+     29
+    ],
+    [
+     2,
+     21
+    ],
+    [
+     3,
+     21
+    ],
+    [
+     2,
+     77
+    ],
+    [
+     3,
+     77
+    ],
+    [
+     4,
+     77
+    ],
+    [
+     5,
+     77
+    ],
+    [
+     6,
+     77
+    ],
+    [
+     7,
+     77
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     2,
+     70
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     7,
+     14
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     2,
+     83
+    ],
+    [
+     3,
+     83
+    ],
+    [
+     4,
+     83
+    ],
+    [
+     5,
+     83
+    ],
+    [
+     6,
+     83
+    ],
+    [
+     7,
+     83
+    ],
+    [
+     8,
+     83
+    ],
+    [
+     9,
+     83
+    ],
+    [
+     10,
+     83
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:fac.is_prime": {
+   "checker": "step:fac.is_prime",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of fac.is_prime",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:fac.one": {
+   "checker": "step:fac.one",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of fac.one",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:fac.pick_side": {
+   "checker": "step:fac.pick_side",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of fac.pick_side",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:fac.recall_pair": {
+   "checker": "step:fac.recall_pair",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of fac.recall_pair",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.as_whole": {
+   "checker": "step:frac.as_whole",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.as_whole",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.cmp_like": {
+   "checker": "step:frac.cmp_like",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.cmp_like",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.decide_num_same": {
+   "checker": "step:frac.decide_num_same",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.decide_num_same",
+   "theta": [
+    [
+     5,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     30
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     9,
+     90
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     7,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     7,
+     14
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.decide_same": {
+   "checker": "step:frac.decide_same",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.decide_same",
+   "theta": [
+    [
+     8,
+     8
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     100,
+     10
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     10,
+     100
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     100,
+     100
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     12
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     12,
+     4
+    ],
+    [
+     12,
+     2
+    ],
+    [
+     7,
+     21
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     4,
+     20
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     3,
+     12
+    ],
+    [
+     12,
+     8
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     4,
+     10
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.meth_common": {
+   "checker": "step:frac.meth_common",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.meth_common",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.meth_find_scale": {
+   "checker": "step:frac.meth_find_scale",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.meth_find_scale",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.meth_gap": {
+   "checker": "step:frac.meth_gap",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.meth_gap",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.meth_half": {
+   "checker": "step:frac.meth_half",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.meth_half",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.meth_numerators": {
+   "checker": "step:frac.meth_numerators",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.meth_numerators",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.meth_one": {
+   "checker": "step:frac.meth_one",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.meth_one",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.meth_tenths": {
+   "checker": "step:frac.meth_tenths",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.meth_tenths",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.of_parts": {
+   "checker": "step:frac.of_parts",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.of_parts",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.unit_count": {
+   "checker": "step:frac.unit_count",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.unit_count",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.via_benchmark": {
+   "checker": "step:frac.via_benchmark",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.via_benchmark",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.via_gap": {
+   "checker": "step:frac.via_gap",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.via_gap",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.via_numerators": {
+   "checker": "step:frac.via_numerators",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.via_numerators",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:frac.whole_as": {
+   "checker": "step:frac.whole_as",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of frac.whole_as",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:geo.is_square": {
+   "checker": "step:geo.is_square",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of geo.is_square",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:geo.rect_sides": {
+   "checker": "step:geo.rect_sides",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of geo.rect_sides",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:geo.side_count": {
+   "checker": "step:geo.side_count",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of geo.side_count",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:ins.decide_here": {
+   "checker": "step:ins.decide_here",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of ins.decide_here",
+   "theta": [
+    [
+     "<"
+    ],
+    [
+     ">"
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:line.count_on": {
+   "checker": "step:line.count_on",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of line.count_on",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:logic.and": {
+   "checker": "step:logic.and",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of logic.and",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:logic.and_not": {
+   "checker": "step:logic.and_not",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of logic.and_not",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:meth.add_known_first": {
+   "checker": "step:meth.add_known_first",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of meth.add_known_first",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:meth.add_sides": {
+   "checker": "step:meth.add_sides",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of meth.add_sides",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:meth.combine_first": {
+   "checker": "step:meth.combine_first",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of meth.combine_first",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:meth.divide": {
+   "checker": "step:meth.divide",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of meth.divide",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:meth.double_sum": {
+   "checker": "step:meth.double_sum",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of meth.double_sum",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:meth.each_then_add": {
+   "checker": "step:meth.each_then_add",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of meth.each_then_add",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:meth.recall_factor": {
+   "checker": "step:meth.recall_factor",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of meth.recall_factor",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:meth.recall_part": {
+   "checker": "step:meth.recall_part",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of meth.recall_part",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:meth.subtract": {
+   "checker": "step:meth.subtract",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of meth.subtract",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:meth.subtract_each": {
+   "checker": "step:meth.subtract_each",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of meth.subtract_each",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:meth.sum_first": {
+   "checker": "step:meth.sum_first",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of meth.sum_first",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:meth.times_each": {
+   "checker": "step:meth.times_each",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of meth.times_each",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:meth.twice_each": {
+   "checker": "step:meth.twice_each",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of meth.twice_each",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:mix.decide_keep": {
+   "checker": "step:mix.decide_keep",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of mix.decide_keep",
+   "theta": [
+    [
+     7,
+     6
+    ],
+    [
+     37,
+     6
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     75,
+     8
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     43,
+     8
+    ],
+    [
+     15,
+     4
+    ],
+    [
+     13,
+     5
+    ],
+    [
+     27,
+     8
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     18,
+     4
+    ],
+    [
+     13,
+     3
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     46,
+     10
+    ],
+    [
+     35,
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     20,
+     5
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:mix.decide_no_trade": {
+   "checker": "step:mix.decide_no_trade",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of mix.decide_no_trade",
+   "theta": [
+    [
+     7,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:mix.decide_wholes_differ": {
+   "checker": "step:mix.decide_wholes_differ",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of mix.decide_wholes_differ",
+   "theta": [
+    [
+     "="
+    ],
+    [
+     "<"
+    ],
+    [
+     ">"
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:mix.meth_convert": {
+   "checker": "step:mix.meth_convert",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3",
+    "in4"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of mix.meth_convert",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:mix.meth_wholes": {
+   "checker": "step:mix.meth_wholes",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3",
+    "in4"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of mix.meth_wholes",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:mul.double": {
+   "checker": "step:mul.double",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of mul.double",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:mul.fact": {
+   "checker": "step:mul.fact",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of mul.fact",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:mul.missing_fact": {
+   "checker": "step:mul.missing_fact",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of mul.missing_fact",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:mul.one": {
+   "checker": "step:mul.one",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of mul.one",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:mul.square_fact": {
+   "checker": "step:mul.square_fact",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of mul.square_fact",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:name.periods": {
+   "checker": "step:name.periods",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of name.periods",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:name.read": {
+   "checker": "step:name.read",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of name.read",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:ord.by_digit": {
+   "checker": "step:ord.by_digit",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of ord.by_digit",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:ord.by_places": {
+   "checker": "step:ord.by_places",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of ord.by_places",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:ord.decide_next_place": {
+   "checker": "step:ord.decide_next_place",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of ord.decide_next_place",
+   "theta": [
+    [
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      1
+     ]
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:ord.meth_insert": {
+   "checker": "step:ord.meth_insert",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of ord.meth_insert",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:ord.meth_line_up": {
+   "checker": "step:ord.meth_line_up",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of ord.meth_line_up",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:ord.next": {
+   "checker": "step:ord.next",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2",
+    "in3",
+    "in4",
+    "in5",
+    "in6",
+    "in7",
+    "in8"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of ord.next",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:ord.place": {
+   "checker": "step:ord.place",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of ord.place",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.add_ten": {
+   "checker": "step:pv.add_ten",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.add_ten",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.all_zero": {
+   "checker": "step:pv.all_zero",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.all_zero",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.bring_down": {
+   "checker": "step:pv.bring_down",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.bring_down",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.compose": {
+   "checker": "step:pv.compose",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.compose",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.count_places": {
+   "checker": "step:pv.count_places",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.count_places",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.count_units": {
+   "checker": "step:pv.count_units",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.count_units",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.decide_no_term": {
+   "checker": "step:pv.decide_no_term",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.decide_no_term",
+   "theta": [
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     0
+    ],
+    [
+     6
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     8
+    ],
+    [
+     7
+    ],
+    [
+     5
+    ],
+    [
+     9
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.digit_up": {
+   "checker": "step:pv.digit_up",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.digit_up",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.div10": {
+   "checker": "step:pv.div10",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.div10",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.half_unit": {
+   "checker": "step:pv.half_unit",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.half_unit",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.ones": {
+   "checker": "step:pv.ones",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.ones",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.place_of": {
+   "checker": "step:pv.place_of",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.place_of",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.place_ratio": {
+   "checker": "step:pv.place_ratio",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.place_ratio",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.split": {
+   "checker": "step:pv.split",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.split",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.tens": {
+   "checker": "step:pv.tens",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.tens",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.tens_count": {
+   "checker": "step:pv.tens_count",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.tens_count",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.tenths_of": {
+   "checker": "step:pv.tenths_of",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.tenths_of",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.term_hundred_thousands": {
+   "checker": "step:pv.term_hundred_thousands",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.term_hundred_thousands",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.term_hundreds": {
+   "checker": "step:pv.term_hundreds",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.term_hundreds",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.term_ten_thousands": {
+   "checker": "step:pv.term_ten_thousands",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.term_ten_thousands",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.term_tens": {
+   "checker": "step:pv.term_tens",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.term_tens",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.term_thousands": {
+   "checker": "step:pv.term_thousands",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.term_thousands",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.times10": {
+   "checker": "step:pv.times10",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.times10",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.times_pow10": {
+   "checker": "step:pv.times_pow10",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.times_pow10",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.unit_product": {
+   "checker": "step:pv.unit_product",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.unit_product",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:pv.zero_out": {
+   "checker": "step:pv.zero_out",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of pv.zero_out",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rect.meth_divide": {
+   "checker": "step:rect.meth_divide",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rect.meth_divide",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rect.meth_one": {
+   "checker": "step:rect.meth_one",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rect.meth_one",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rect.meth_recall": {
+   "checker": "step:rect.meth_recall",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rect.meth_recall",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.add_to_make": {
+   "checker": "step:rel.add_to_make",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.add_to_make",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.area": {
+   "checker": "step:rel.area",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.area",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.area_side": {
+   "checker": "step:rel.area_side",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.area_side",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.arrays": {
+   "checker": "step:rel.arrays",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.arrays",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.equal_groups_total": {
+   "checker": "step:rel.equal_groups_total",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.equal_groups_total",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.equation_addend": {
+   "checker": "step:rel.equation_addend",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.equation_addend",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.how_many_groups": {
+   "checker": "step:rel.how_many_groups",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.how_many_groups",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.join": {
+   "checker": "step:rel.join",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.join",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.missing_part": {
+   "checker": "step:rel.missing_part",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.missing_part",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.perimeter": {
+   "checker": "step:rel.perimeter",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.perimeter",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.same_count": {
+   "checker": "step:rel.same_count",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.same_count",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.share_equally": {
+   "checker": "step:rel.share_equally",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.share_equally",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.square_area": {
+   "checker": "step:rel.square_area",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.square_area",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.square_perimeter": {
+   "checker": "step:rel.square_perimeter",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.square_perimeter",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.square_side": {
+   "checker": "step:rel.square_side",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.square_side",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rel.take_away": {
+   "checker": "step:rel.take_away",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1",
+    "in2"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rel.take_away",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rem.decide_drop": {
+   "checker": "step:rem.decide_drop",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rem.decide_drop",
+   "theta": [
+    [
+     {
+      "asks": [
+       {
+        "leftover": "drop",
+        "q": [
+         33,
+         4
+        ],
+        "situation": "how_many_groups"
+       }
+      ],
+      "text": "Each poster takes 4 pins. How many posters can be hung with the pins?"
+     },
+     1
+    ],
+    [
+     {
+      "asks": [
+       {
+        "leftover": "must_fit",
+        "q": [
+         32,
+         5
+        ],
+        "situation": "how_many_groups"
+       }
+      ],
+      "text": "How many bags of 5 do they need to hold every pretzel?"
+     },
+     2
+    ],
+    [
+     {
+      "asks": [
+       {
+        "leftover": "drop",
+        "q": [
+         80,
+         3
+        ],
+        "situation": "how_many_groups"
+       }
+      ],
+      "text": "How many trays of 3 plants can be filled?"
+     },
+     2
+    ],
+    [
+     {
+      "asks": [
+       {
+        "leftover": "must_fit",
+        "q": [
+         254,
+         6
+        ],
+        "situation": "how_many_groups"
+       }
+      ],
+      "text": "254 people need a ride, and each van holds 6 people. How many vans are needed so that everyone gets a ride?"
+     },
+     2
+    ],
+    [
+     {
+      "asks": [
+       {
+        "leftover": "drop",
+        "q": [
+         391,
+         3
+        ],
+        "situation": "how_many_groups"
+       }
+      ],
+      "text": "How many bags of 3 can be filled with the apples that are left?"
+     },
+     1
+    ],
+    [
+     {
+      "asks": [
+       {
+        "leftover": "drop",
+        "q": [
+         110,
+         9
+        ],
+        "situation": "how_many_groups"
+       }
+      ],
+      "text": "110 eggs are packed in cartons of 9. How many cartons can be filled?"
+     },
+     2
+    ],
+    [
+     {
+      "asks": [
+       {
+        "leftover": "drop",
+        "q": [
+         170,
+         9
+        ],
+        "situation": "how_many_groups"
+       }
+      ],
+      "text": "170 eggs are packed in cartons of 9. How many cartons can be filled?"
+     },
+     8
+    ],
+    [
+     {
+      "asks": [
+       {
+        "leftover": "must_fit",
+        "q": [
+         132,
+         9
+        ],
+        "situation": "how_many_groups"
+       }
+      ],
+      "text": "How many trays of 9 are needed to hold every plant?"
+     },
+     6
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rnd.decide_down": {
+   "checker": "step:rnd.decide_down",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rnd.decide_down",
+   "theta": [
+    [
+     4
+    ],
+    [
+     8
+    ],
+    [
+     5
+    ],
+    [
+     1
+    ],
+    [
+     6
+    ],
+    [
+     9
+    ],
+    [
+     0
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     7
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rnd.decide_down_half": {
+   "checker": "step:rnd.decide_down_half",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rnd.decide_down_half",
+   "theta": [
+    [
+     "<"
+    ],
+    [
+     ">"
+    ],
+    [
+     "="
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rnd.meth_digit": {
+   "checker": "step:rnd.meth_digit",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rnd.meth_digit",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:rnd.meth_halfway": {
+   "checker": "step:rnd.meth_halfway",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of rnd.meth_halfway",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:scale.one_interval": {
+   "checker": "step:scale.one_interval",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of scale.one_interval",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:sub.decide_lend_here": {
+   "checker": "step:sub.decide_lend_here",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of sub.decide_lend_here",
+   "theta": [
+    [
+     3
+    ],
+    [
+     6
+    ],
+    [
+     0
+    ],
+    [
+     8
+    ],
+    [
+     7
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     5
+    ],
+    [
+     4
+    ],
+    [
+     9
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:sub.decide_no_regroup": {
+   "checker": "step:sub.decide_no_regroup",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of sub.decide_no_regroup",
+   "theta": [
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     4,
+     9
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     4,
+     7
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     1
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:sub.fact": {
+   "checker": "step:sub.fact",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of sub.fact",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:sub.lend": {
+   "checker": "step:sub.lend",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of sub.lend",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:sub.self": {
+   "checker": "step:sub.self",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of sub.self",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:test.ends_0_or_5": {
+   "checker": "step:test.ends_0_or_5",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of test.ends_0_or_5",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:test.equal": {
+   "checker": "step:test.equal",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of test.equal",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:test.even": {
+   "checker": "step:test.even",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of test.even",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:test.is_equal": {
+   "checker": "step:test.is_equal",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of test.is_equal",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:test.is_greater": {
+   "checker": "step:test.is_greater",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of test.is_greater",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:test.is_less": {
+   "checker": "step:test.is_less",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of test.is_less",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:test.relation": {
+   "checker": "step:test.relation",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of test.relation",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:test.zero": {
+   "checker": "step:test.zero",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of test.zero",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:unit.area": {
+   "checker": "step:unit.area",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of unit.area",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:unit.compare": {
+   "checker": "step:unit.compare",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of unit.compare",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:unit.factor": {
+   "checker": "step:unit.factor",
+   "fixed": {},
+   "givens": [
+    "in0",
+    "in1"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of unit.factor",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "step:unit.perimeter": {
+   "checker": "step:unit.perimeter",
+   "fixed": {},
+   "givens": [
+    "in0"
+   ],
+   "in_scope": false,
+   "method": null,
+   "params": {},
+   "requested": "the result of one step of unit.perimeter",
+   "weight": 0.0,
+   "written": "anchor written where missing (P step 4)"
+  },
+  "straight_test": {
+   "checker": "straight_test",
+   "fixed": {},
+   "givens": [
+    "figure"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether the angle between two rays (their directions in degrees) is a straight angle",
+   "weight": 1.0
+  },
+  "sub_multi": {
+   "checker": "difference",
+   "fixed": {},
+   "givens": [
+    "a",
+    "b"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the difference a − b",
+   "weight": 8.0
+  },
+  "sub_then_div": {
+   "checker": "chain_sub_div",
+   "fixed": {},
+   "givens": [
+    "total",
+    "used",
+    "size",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "(total − used) ÷ size, with what is left over treated as the story says",
+   "weight": 1.0
+  },
+  "sum_times": {
+   "checker": "sum_times",
+   "fixed": {},
+   "givens": [
+    "nums",
+    "d",
+    "days",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "days × (the sum of nums/d), as a mixed number, told as a story",
+   "weight": 1.0
+  },
+  "th_expr": {
+   "checker": "th_expr",
+   "fixed": {
+    "hundredths": 100,
+    "tenths": 10
+   },
+   "givens": [
+    "a",
+    "b",
+    "tenths",
+    "hundredths"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the expression in hundredths equal to a/10 + b/100",
+   "weight": 4.0
+  },
+  "th_expr_model": {
+   "checker": "th_expr_model",
+   "fixed": {},
+   "givens": [
+    "models"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the expression in hundredths for a tenths model and a hundredths model",
+   "weight": 2.0
+  },
+  "th_missing": {
+   "checker": "th_missing_tenths",
+   "fixed": {
+    "hundredths": 100,
+    "tenths": 10
+   },
+   "givens": [
+    "b",
+    "t",
+    "story",
+    "tenths",
+    "hundredths"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the tenths that make ?/10 + b/100 = t/100",
+   "weight": 2.0
+  },
+  "to_improper": {
+   "checker": "improper",
+   "fixed": {},
+   "givens": [
+    "w",
+    "n",
+    "d"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the mixed number w n/d as a fraction",
+   "weight": 1.0
+  },
+  "to_mixed": {
+   "checker": "to_mixed",
+   "fixed": {},
+   "givens": [
+    "n",
+    "d"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the fraction n/d (more than 1) as a mixed number",
+   "weight": 1.0
+  },
+  "to_whole": {
+   "checker": "to_whole",
+   "fixed": {},
+   "givens": [
+    "n",
+    "d",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the fraction that is added to n/d to make 1 whole",
+   "weight": 1.0
+  },
+  "turn_degrees": {
+   "checker": "turn_degrees",
+   "fixed": {
+    "turn": "circle"
+   },
+   "givens": [
+    "n",
+    "d",
+    "turn"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the degrees in n/d of a full turn",
+   "weight": 6.0
+  },
+  "whole_minus_times": {
+   "checker": "whole_minus_times",
+   "fixed": {},
+   "givens": [
+    "whole",
+    "a_n",
+    "a_d",
+    "k",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "what is left of `whole` after k pieces of a_n/a_d are used, as a mixed number",
+   "weight": 1.0
+  },
+  "whole_times": {
+   "checker": "whole_times",
+   "fixed": {},
+   "givens": [
+    "k",
+    "a_n",
+    "a_d"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "k × a_n/a_d as a fraction",
+   "weight": 2.0
+  },
+  "whole_times_missing": {
+   "checker": "missing_whole_times",
+   "fixed": {},
+   "givens": [
+    "a_n",
+    "d",
+    "m",
+    "c_n"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "the whole number □ that makes □ × a_n/d = m × c_n/d true",
+   "weight": 1.0
+  },
+  "whole_times_mixed": {
+   "checker": "whole_times_mixed",
+   "fixed": {},
+   "givens": [
+    "k",
+    "a_n",
+    "a_d",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "k equal pieces of a_n/a_d, told as a story, as a mixed number",
+   "weight": 3.0
+  },
+  "whole_times_story": {
+   "checker": "whole_times",
+   "fixed": {},
+   "givens": [
+    "k",
+    "a_n",
+    "a_d",
+    "story"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "k equal pieces of a_n/a_d, told as a story, as a fraction",
+   "weight": 5.0
+  },
+  "whole_times_test": {
+   "checker": "whole_times_test",
+   "fixed": {},
+   "givens": [
+    "k",
+    "a_n",
+    "a_d",
+    "m",
+    "c_n",
+    "c_d"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether k × a_n/a_d equals m × c_n/c_d",
+   "weight": 8.0
+  },
+  "words_compare_test": {
+   "checker": "words_relation_test",
+   "fixed": {},
+   "givens": [
+    "words",
+    "op",
+    "b"
+   ],
+   "in_scope": true,
+   "method": null,
+   "requested": "whether the statement (number named by words) op b is true",
+   "weight": 2.0
+  }
+ },
+ "sampled": {
+  "add_missing": [
+   "069b2efa2839193195836a148dda0dc31150d6f832474baa7b587c607680b192",
+   "1059aff60c4973626843fe5728f27078f0302120d5e996000a011e261c21d06b",
+   "cca53d35012b2e554b1c5162f9e2f6c37b0523a2580edcadad804a344151a319"
+  ],
+  "add_multi": [
+   "39d643bdaf76578573f7066dfcd16ed61b4657661ce50467ffc2cb63c1701124",
+   "4cabe23ce7666436750b5f6d1e1158401e266f006fbfca3aeb02661383e6eede",
+   "5fdb5a395ccccf2f66f8856a635e951365497d6b5a014c35885ea08a718346f6",
+   "86c5c149e80537a901711d5e1ab11e486e2f2c447f2a0b15fc35c8c81e02c13b",
+   "c36654d18a9b73f89a55efd1cb74e828b450fb11a300dc06233a028247692b3f"
+  ],
+  "add_sub_story": [
+   "ab37bef0951b691454a97abff118aa24ee1d231658095f59279c3dd3dad19881"
+  ],
+  "add_then_div": [
+   "1ac8a3f656e22e33d2e1b4ff4cf0bb6627d08e1054b181192df3a32b6a13938b"
+  ],
+  "angle_equation": [
+   "0bcf92d7f2c402c09039635b6252e0e836b13fb33ab571fbd7b3886dd5288ac7",
+   "8ac653fd39ec2e3a5bd79408d71df6ea138b8bfd90b1af6a2af27a85e94a4e3c"
+  ],
+  "angle_equation_solve": [
+   "1a8298f514601a9fea6631d1427bf06b6720c83308c93762e97e2dd97e8abefa",
+   "2681103116b681d9a3d71a6e6b4d507dbc3b418619d48cbfa8426d7a0bfcbd9e"
+  ],
+  "angle_equation_straight": [
+   "3c6fa32db83ce96749a310416253521a37f41ec3525bfaf59eedc87a33fe8b48",
+   "59ce45fc3b72199dd44019cb4226668a1d1ceb38e272f0abcf11913eb3ff6eb8"
+  ],
+  "angle_measure": [
+   "1bd9adc53b626173fe5e5c29ced5d6555e2e13b76d92be4eba975d4fabb8d5a0",
+   "241448ee6542f7245c9f7f3c19ae76d4f665c276315097bc763152e056f547c7",
+   "4f1a335749843cf0da03d341a04b4748816312f9fbf2fec6b779a4df1a470a1a",
+   "87ccc41c52f8f6429ac86a0b096962c9d08ea0781da995c9949e24a93bed0411",
+   "9b9cab2774e672cb0463a0399ec101aa976449581859ed24ccd831ad3699f989",
+   "a99382aedbe7c77a06a05d5a3f4dd2e29499a4f9aeacd13898b97ce349fa97c8",
+   "adff95a6dc98a619dad5d71a38eab8487ba64b8debd14db98c52976702e4a573",
+   "c7bcf68e65059aab31ed91a38d8112f5df724556420a22fbf083cc912eed2098",
+   "d88a9941a8bad8d0c36ab6afd52d5cf6ee3cf0f2bb63f24e082efb0cac8c0e04",
+   "de72933ff45935a5b2c7699685dd530fc4f13caeeab4be6356cf7d21433f941e",
+   "e325fd06d24a18f9f78bd5889d6613b3ffb356827e521068e659c3a99f510daf"
+  ],
+  "angle_missing": [
+   "04f315472fbe09bab8a837eac55979342a0783ae06a48c76041da5261b878c8c",
+   "3b5c2f19845125a140bf909407f46fcf912f8e8bbcd8b29dfa328f906ce7f42c",
+   "3eea8097e9db7666f968913ee04058ad5cfce5cdfff37d0b7a0fcb03876d8c42",
+   "49009ac9545c3af16ce594ae63ce925b3f55f24ab5c25ab27652d64adcd76bf1",
+   "9ce7194b3226e59bddd5033523aa5adaeb24ec42923c9dcce56785469f7dad9a"
+  ],
+  "angle_sum": [
+   "917bcad9861a7981b717753cc742c8ff59cd251ef2b1ae4ba7c59d24b6ea8e49",
+   "cfc6d856d59d1b73cb5b988e9a108ac3f732bd72f951487b1076fa0433c3c340"
+  ],
+  "area_perimeter": [
+   "3bc017f621e7d9bfdec0264da5ff827b2afc71b337b4ade3a407c665576a5066",
+   "aafaf983f04bfb2a617d0d8d0a53368cb1e6a689e0fd136fa957801ebcfd9894"
+  ],
+  "between_test": [
+   "10f3e2123f36494d95eb850c801f93bfa6a03c29b91dca399935ba50deee31cd",
+   "9736f6d87bc686ed48b4fc26954b561344024742e8092897d2dabc9520b7ca48"
+  ],
+  "between_units": [
+   "07851372bdeed93cf531b398e3935b8d8a25a89847417fd893bc1d9a65a0996b",
+   "1f4f264d204b107b4d204eb71dc73fce67aa76407100362b609aeac9bf0a50e7"
+  ],
+  "circle_degrees": [
+   "2fa8085a4335c74cc7372ce61ab2e9261feb17b995f7b6f225f73f17189bf3c2"
+  ],
+  "circle_fraction": [
+   "849e001a07b7555cf0869d6561e86e1e0de623ab32941055a64e4d46d5c7066c",
+   "bbe506f8cd28226ceefa0da23a5306f530433f200a8eb9fb78e56d6daf6dc86c"
+  ],
+  "closest_left": [
+   "ca207aa8fbf2084c6e45d2d0e3604bf770e827b8a286984bdcb1c1bc4aa37346",
+   "f612b71f879babcb4841f123212b051e676030a565d5a9019c141fe8cb35c16b"
+  ],
+  "compare_sum_group": [
+   "74d867a3fbb00a0471edf697a895f1ea24ca40eb48b73d4dc983cc6150997244"
+  ],
+  "compare_whole": [
+   "41d5be185fc25f4d8663ae317e41e02d8d3508b4e0b48f35caa2d4c6880c518c",
+   "81d2a2ddddd9e150f04e69e97ce1a145644f30396ec039a49f5e21a9320f246a"
+  ],
+  "compare_whole_test": [
+   "7731537c41b4749f3fb3c61c38c74c3a00ba7ba02bb61baeaeb1d2ac15e12d29"
+  ],
+  "convert": [
+   "2fd570010a6c2aca5a395ba6f7891d533d58c4b9640a21c0f78680a9b82078ca",
+   "703ffb2ccd15067321774b191e92b45c790e2c4c287d091d023d18ba7f13c03c",
+   "b8841dc58618212d1edee959c2a135d3f8bd72edf6bdb5f519e0437f90511ad6",
+   "c9849da8aa3a30c1967e542aeabae64b618b2bbaa197a4c7379eed0c8ba0ac4e",
+   "f83996d536b0a25590ec8e86ca738d7cd185ee889776ceac1f7a9d5bddb84980"
+  ],
+  "convert_compound": [
+   "20c51dcee215ca4c2ea9c5e6383bbce3dfb5b30c3c894d64ae8a290f3008dd76",
+   "a5d326f9fad712d31189bdd617e62b5da649f544a7a85e7382f4d4f422542f6f"
+  ],
+  "count_degrees": [
+   "c05673129dda262182ae883d7ee235f3217cbea9cbee7646e984d0a1c3d7df8d",
+   "f03313fbc8528bfc0a73a371708dc20dcc1ad8e020895b24dfeb6ae486b4b5d6"
+  ],
+  "dec_between": [
+   "21c29510e4a9b20609a3aa9657a42e78731dfdc612d9661b84f068db38a383c5",
+   "37d12e809f908b7caccaa39f492dd2848988192556632c6478c55f0dfbba77a6",
+   "478b483714b8bb740933e4c55ccd21388b38aac8c8d99632bdf22db430304a80",
+   "b9f476e5399e20489c501f5b70b7fabdc630560eb4879add0e9460e2c7b121f2"
+  ],
+  "dec_closest": [
+   "45a3c9a07efed349fdc958be9d5262441b6e71b6f622ce44dfb39acf18567681",
+   "4e79e1b116c4ad45ac2a74dfba999ef6a07036b55b72a65297a9796d94b0019c",
+   "5b7a3017c354b322e96eddc32e845b230091cbc1b84c096b899fa35e40f7bf00"
+  ],
+  "dec_compare": [
+   "1bcf4a83408ef07a6728db7b8f37d9857f372415d5846004973546e350528b9e",
+   "4e67b95c10f49007303b09f02c53d35083a6431b474e1e8e7dab46e0d4ee114d",
+   "62c0e41827f4b8013202c11913aee7dc051339e24cb5f10c013b679c0afb6ec5",
+   "98c21e38c951268077e60bdf82f45e3e3b6de278670a34cd585df13a68c9a566"
+  ],
+  "dec_compare_test": [
+   "1f0fbcb0d9dc98a7241753bec7a6d8e4831f5cb4a6b7743b5348a7bbc6f9cc3d",
+   "25a77bd80e9c5053757781068b46f5f332b2b604367cbd2cf549a48a4075eb8f",
+   "3136c3cbcef611124de1750d7abb9379342f324bbaa66925188c7d845e70996e",
+   "4b5e89cc5617c8ed9ff1481f431f095335b224e9707f4cf61912e1181b3678c5",
+   "6bb00e4032dbdc497de88a0bf3fb85847522c14c7cecb7fa5350b7188029116f",
+   "7b2fd65f5766067f1ab3c0a89bb363f9861a7e3156e8e19425dedebb6a338888",
+   "886f1c8d7f4bc6541dfb9cc2ce55bf01281072b5a19c57de29ba38064cd1b8bb"
+  ],
+  "dec_less_model": [
+   "4b0db1780b6eab0a8f0a858910feadc78394a1af71c3c9d1115d6db2a74de9cd",
+   "fb176d9a505eacbc2f958d17ddef2482a0c7d2b77166488f480122081bbdb827"
+  ],
+  "dec_order": [
+   "39472f4a2c929490e41cc62a7b931bdabc370ead11c216a86b8913f6a0e778ba",
+   "fe990dfaba333b03cbc432886d658b3118a85bb8664cf5610a96cb1f03e378af"
+  ],
+  "dec_plot": [
+   "0a83b502a2f61b36c4eef8463ff4df97c4b4b6ee84be5bf401047eafc4753a87",
+   "3945a21a334ac06fc16df2dccb72d7298e5925205affc94e79dcfd96b0b84847",
+   "419b25727c0374604fcdae0cfb8c66cfea1f580cf6431493df3dea3bf6a93614",
+   "5922d54729a65294a3b952c719bd5ea1f1419b78d5d8a8c43bcbfd781e0a6884",
+   "596af91b31fac0714643c763031a2ad60e3d414cd36969d384c5500af874f22c",
+   "c051c1c5b4e40f85bb39d6247a949bdb3e69fa2cfb748f7009f89da993852ca2"
+  ],
+  "decimal_test": [
+   "072bda5fa0fdb23cf25cfe65bd8bea75fb48e79dee681c24772e17045c82a978",
+   "a39f42cbda341d7ef57ca0dfa88230abe90f93cb71735040a6effa60f2669235",
+   "a6e65cff6d40dca6787057df5db40d1efcf30980d8682b8360320882da486e4d",
+   "b3f04a6d01366fc2a636326f907c59bde31f7409d67fe7744b4cc7dc355a088f",
+   "fc79661e87efbe4c9fb9557a3b03bfdf509329b6c0f89a0e37db6faa82936782"
+  ],
+  "decimal_write": [
+   "0449d6e8e0893c43d47cd6f0b44409b8430536bea6c759da7c7e417e6039b77a",
+   "2686410bdca0d797de361ad38ec9f49b086cb8d2597413d772af6d53a6cf74af",
+   "37f28f69792199f84960b57a029fac6ee37f4034044b402d5d19975d68c7c7b6",
+   "6294cabbfb90bc9cb4680bc4bbd5fd34bdd1a4c9d285ea87712a7bf86614f856",
+   "72ffa3d65cb058b927b548e9254933d5c5dd9b3a3449d2b1cb6a5e1993e5b5c1",
+   "e1da1efde211c39226163edf4e77f37e7a5a46e078552d10df71473a8360cafe"
+  ],
+  "digit_ratio": [
+   "33414317a577b797891da6f5c4e1099fa9f45241fd21bac42d4007f41b839877",
+   "5e246eba6484780888fe49655d1f227a1bbcb5129fd31200a2bb6be4746ac1f1",
+   "b6577297ddbebe850b844a76ac0ec5b1ca0a29ff20daf1b75cc423b3c7d87d03",
+   "f55a4f69f3a64bc535d5851eded8941a0ce24f219be1c77e4f435ad27d6add81"
+  ],
+  "digit_ratio_test": [
+   "1f991811dced127fed901a76e2f12e8fffe0f459e37e2f7f78479b7e0fcf8105",
+   "32ae6c46f25068c7890ced3d86ea9b740d805f47f1fb60c587070d061a55111d",
+   "40ad02277ae622b16f900bb28e53ab3d5a851fa4d13cff5763df6fd84e2f556e",
+   "53f952e5fdd2b00d71053d83a2dfa59ce7636be5626f5d7743cddcdcc48abf12",
+   "5c0f457da7069332b98e2be529557b57d4f766a4ca886cb0dcab1d43938a3c5f",
+   "ac770b297655bfe20d376472a0a686a0464623727891b15a4b9daebd97bba163"
+  ],
+  "div_1digit": [
+   "10b45cabf620d11747799e15833df8286e0067d68f28a80268a4080005a38981",
+   "4e7e7a268fa0495bde39e5b2e0358ea2877407fb3aad67b2f5e3110865cfa456",
+   "6bf3684e1f4564e90cf02f0a8e774e53627f46a458fbe9b1e3029bfa4ed369a3",
+   "a4c15386d0fd60cfd80ed9d169badf1fe6becc2d15e56c4bedcaa394e9eebdb6",
+   "aeb4182df4229dd0fb6314b677a895b84acc2dcee40255ab1d6c9764c9d92d1c",
+   "b7608971d8a8be6004e6e8b28705ad2a6c73712771757129ec551889916bc57d",
+   "d11605e1d4961b901b87beb1a96133fd1a6c6e137780c7faeb5c728d3a107f5d",
+   "f7898fbeb9970621f2f1e11eec537d87e350a389ce4d1f01e4a5400ae6176dfb"
+  ],
+  "div_exact": [
+   "1345e2a9d3786456d7756d0dae39e76dcc0ce3b4f4015995c65ac8a019706c8f",
+   "89d1ed8013b697c7e8ac2ed5f42de968fc1fc42b3d751ea6f1bde5427f88ccc0",
+   "938a53274b0805866ab64a1582f292b108f4cbb12a6490d8c16c40cd7430df4b",
+   "9ad2cc662fad0c023989f2e1efba20c7b13f8fa38bfc820faf829d472fd07bec",
+   "e413fe590c2cef6b79543247967e1e67b1639e8aa6b661a6797e037094a33abd",
+   "f0590a03b78a8eb8b27b37db3de262ab6b9bd3bce44e5e6334d953a11589535f",
+   "f4273a7f07dea70d1cb6ffb85202566834aa71f8959ddd9a1b15e3889a529247"
+  ],
+  "div_in_context": [
+   "1962d52f3cb5a526ac39c7de3bfc21bfa0f81a5d70bba97563dc331255fd3701",
+   "3a4170a27e62c07d8abab86ce1f3b195d605497489006ae52679e33c1708d902",
+   "3f0e5d08905078014b7079922f1631e47620dc2645ae705658f529173df77f1d"
+  ],
+  "div_place_test": [
+   "93ce87c587618f41f5ca0b6a4b62e72e40a6a3315d8d3e0fff65b8c27588832c"
+  ],
+  "div_word": [
+   "42f0d26907eca612815fc5d838dfdcae13308cef88c982bf5bb456f038dcca5f",
+   "43d01f69dfbef6d5b12b8f1d3d38e1a7a10f8f7351b8b0ffb4b1c870b50b4932"
+  ],
+  "equation_div": [
+   "6e27a67662174b0bf23f9c30f04f2fe2aaf1e59464d69ae63cb105bb9a75e7f7",
+   "b2d32caa4038874d3c1c712a122569f4ed494b64133d731ba3393c41305d51dd",
+   "d826f75004438b97956f3945e3b6355a2eb10659ec54872b196974f2d28340a1"
+  ],
+  "equation_product": [
+   "1aad18c18568a3b1ac90a478d543de74fd4e3ada5db19d024c4128e8d0e010e2"
+  ],
+  "equations_mul_div": [
+   "498de106ecf9c2c0e4cba043a21920f520efcdd4b24f8817d7695603733118cb",
+   "c2c5b9db6694eb2b61c637b046518d00a292a5deb06e1d6511f172377c40bb6b",
+   "cefb29bcd8392c873591e504804afd07dcd19f9ebee20fc2ca8851413070fdd3"
+  ],
+  "equiv_denominator": [
+   "0ea62ef7b9db8136d8aab0a25770f17766c60a84beedebd8e6ce28143568e19d",
+   "5c3a199fa8fb9ced4874f684a2cadb2f3a1f4f611e5629cbf5e8c14968661973",
+   "de4e8ffc2fdcdee7a6445ca14191260e5e4f5fa5129461e32c80656a7a7fda40"
+  ],
+  "equiv_numerator": [
+   "075809d646100711e47e3513af5fe0b8b31420edd32b318fe62960a6351b033d",
+   "22638446324616230ef8aaaae16095d51efcd9dd2936ee5c150c9751c110a133",
+   "2a64b7c3cf89518975d86e63a05e633b66adeb2d99fd5fe23610f05a832396c7",
+   "a8eaa8816d890ac63f7a474a91b82d6321ff0a0179716d40be1143c08c0eb918",
+   "d5912c988bf81e45bf43e4a023a9a20b74982fd5ea7242103323104d65677ad1",
+   "e779e3eebd39cd0cc9d4c9f95a33e726ad7d692eba4de34cbbb692bee881539a",
+   "f1ef5b9cf525f061bd62a5d695a754e46ad2b9c43e220858eeb4f141ad8da61e",
+   "f8e880bfccf48b9431828b9666f4855454a56d3e33541b8ddb7cc4688ef8d98f",
+   "fe8b1440a85019071655c1c543b4e9cdac4b3c1755f4559be5c1df55e8225f2b"
+  ],
+  "equiv_numerator_model": [
+   "531b3ed962707f42b4981346ea8de58abc4d1282acfa070b36c7143d9ee8c095",
+   "a057173e9f8000a8410c6f9cf82ca9e7ed113f5189f1a0004246af5dd58c4b1c"
+  ],
+  "equiv_test": [
+   "65c100b9bfc73e3f731c515fbb260e7e856f0e9adb6f07b5d2687742ff0c2493",
+   "a629cfbdffcc157adeef918674f6c8552526c5ec741987eefcf57cc28a2fb0f9",
+   "ab90d4f6e8d42916e4bdbd9dee2e7a3015f3f45fe63fd111aa5ad049a1d868dc",
+   "f740124d472688e04a3ebc951c5efa7f8bdef5520ff0560f00019cab6c88e0d7"
+  ],
+  "equiv_test_model": [
+   "1632b3664456cc597175cf1de8eebcea85cd79ea1148e02fa01ac74fe83c61ff",
+   "2c28d2c94af8230da311e5b0055d9c59b1f84e097327fcd14db14ea905798530",
+   "2eb79767b8bb2b1a963de3cb8b77adb4c35fdc6b5bb31f8332c6ac8ee37c3ddf",
+   "7f18d0a984f026bcd02c23cb935ccfe4f506e5579c8e2f05a87c899ae89a93fa",
+   "938602f0f090bc4122994b34327a4a0acc3233263f638b53b871889f6fd7682d",
+   "95c1d76ef05ea268386c94019f9759fda5dd645fa7e58cea4824caca78cadbdb",
+   "c723cd373a690ea0126027e1c904de783a9d334b455c1e65675ff9c82d03fee0",
+   "f48d2d780d1ed2ab036f06ba4772064ed546c336e949a2c14098c2db8750ac27"
+  ],
+  "estimate_total": [
+   "47cb59b1f5ce8448fd9dfaaea49baf2f5b7c63ecce4f68c352316d0acbe6bd0b",
+   "5a2ff13f1166d69ba5485f60b28482c7f438d91fee17c8b3ee00e153a0499779"
+  ],
+  "expanded": [
+   "1c84b6d5eab65c21e133fd52d96d415d2658b316793b353c2f96f145d9f74811",
+   "1ee617aed24f830fb169500741354fc5583ab1f8ae066d139bf0ee0d557d4bb7",
+   "73887b6eb2a8dd00361b6e14a6ec539050e2e3b8e31507526f1385e27fa435d1",
+   "c366c4717cc900837856f02cbeb27c013546f99ccccbed65175ee853b0cb96c6",
+   "db0207ecf045742fd1783ec2816768561167666fb2eab85b23402ea1b193643d"
+  ],
+  "expanded_words_test": [
+   "64737db5be9f6f8096c4c16f90cc62d3fa139ecf49b28b685a37b3a4ccc97045",
+   "64b245b7ec43c97f42b4acd8dddc9f758e3bb5d8b174acbef8fbe14c1eb838e6"
+  ],
+  "factor_test": [
+   "092701dcd67665503007c90ca04df7de7460384d1b6c42c61d4f41e23531c1c6",
+   "38ad10471d07da0d9253c2b10be9d6d1981ab14c2750071406ac576369594d1e",
+   "5dbea5b10cb9ab15baf6a2e5abc12e46da6bc9ee4869eb5edd0595642e15cf3b",
+   "6a13b307eeac7322acf2e4298e7f007bfccdae78de438edc56513e4c935a6529",
+   "75c459a85b480ad822219842a695eb3a92cd4aeb5df2667ee87ee5ef8de15391",
+   "817bb1a8f0510a51ee6b56370b0678e7744bcfaa467e981a7127fb15b2a34b1c",
+   "9353cea4dd4817afda3352242254f2bd57171f4db24b45fcba1d1728ae66f808",
+   "cf5456fb7f8f65faf7ee0da7b1a4ed50b61c686481bf11ff42b43cfc30d47e64"
+  ],
+  "factors": [
+   "122b54fa618ec0a3e5d783f9027cad7fcf65e414148decc3fec1322786ffb58d",
+   "a6d46e9638df29196504454aa30723587be1eae597267e984c1d46a8c624c65e",
+   "d393277ba13674b242149a34b6f060402313cf0367d7d151ec19657fb0fc87c3",
+   "e510ecf8f97f7d817409ef4ebe6b69ac6f7ecd27f991462afb05fc8057d7e9fd"
+  ],
+  "factors_story": [
+   "54b4bad1026739d95ad0401a73e149daee255056c92f5bf82c25b4c942a7613f",
+   "6471e11c68fd4401fcd027096f5590b41381756d7573b008f491f39dbd6a23ac"
+  ],
+  "forms_compare": [
+   "5810657aa7c4ad038eb73f94ba1335c5205fc1d00e203b97a890f1766dad2761",
+   "84cd4f4787ada8394159e6a560ecf9679de0590bd95e9473c9ee2d353447a8f7",
+   "d3ca04d1fc8c72a58e7b24e44a39db867288329ca618d03a9f69bcfec28e6373"
+  ],
+  "frac_add_equation": [
+   "0c613c7c43df182bd403dfbda2f5e9164830c87fa0d69a18f6c829de4a26c356",
+   "61dce3cd7e156c10296bfc67624e76a26ca15f7252dfd397de4889c3b9812c28"
+  ],
+  "frac_add_like": [
+   "17e9c416fc80b0d06aa5ea9da5447e0d40fce98e4394a6f7e7f509912243482b",
+   "7ce47c8e8913a98aef198720f8c6f07370892c64e2e9a1a52aac3eee341ac59b",
+   "e88b89d713ba4bcd8d26ba885005d801d4a2e9b0d91a44900d0807b82f3f7e30"
+  ],
+  "frac_compare_half": [
+   "6568f06383b998fe3d8b149a8aee9d4d1fe86d231b2f68778b6f68b41e197832"
+  ],
+  "frac_compare_model": [
+   "2a2408cb863f52a694cf144e7c593a30c1f726a25d7c84d0982480e728847616",
+   "39e148ed5265beb2317b5082800790710694c33e93d34c08eaeccc9454eb45ab",
+   "407ac494baa13cc0ba6bde22b5436e4a16c6c5071bfaecd4ef71c23ada2fcefb",
+   "a325e941ee372ec47a93f1e81d827649f52071b43b40f3053415d297ebbf43d1",
+   "af97970dc947cef199300e5ad8454b34b51308f4a295fe2419cba5f731d8d56e",
+   "b5ccfcc22e5f9b50258cf5d99bc134fb3665a2eebca83fe4498ea63b9d8cd276",
+   "b9c8a2145cf076cbb694eeb551c436445ba761f2f04ffe8d88edd08694c6c736",
+   "f71f1ebfa79508751da21a62b07c2a83ef854265cd62f989e21d5353d41208de"
+  ],
+  "frac_compare_test": [
+   "0867a47772eabedcfee46c4274ce04588e2580f6e512789f4de7b4b3dd4e3477",
+   "3493f6ed952a5819e0ca674fc69272505c848ac768b37dc6b3b730427cbfd8e3",
+   "3d9efa0f3deeec195fa2eabb11fbaadd21178436d3fc95770753a18a5b77d866",
+   "4e86833b1bb1bdfe224d5ae9f5119542e34cacef2e416c03ba4faa35e15e5e6e",
+   "7c5d51ffaa1761c3706021d3c2f3b151559bb0ddeb03414382a580e7f20b5062",
+   "8b89fbf9e9d3c2c6c47a85c0f16e914fba44dbda5b141a08cf2a627d644fb9b8",
+   "9682dfd914a9e0b29f98f630e7e254a5dad90b3f881996c8c222e3c3b1af5865",
+   "a45d139bce07048e02b720738eddf866dfbac9e2a3e35be10aa7cd979f245ecc",
+   "a59b8ba57a36bbeb723685e9bb87ef32d8ce1235f91b94fef8705609fa312073",
+   "d7b10a1a5569de8e59bc49606b04e33da4988a5f3f97a95f378af0aa58b8d29a",
+   "dd676b7c995bd03b5224d646af9dfecb2dc7fe65a14920e2655deb83f83d5f29",
+   "eced2800ae653a3537145f47f808a12ed59e4d4b6799d47ab4187802ca1d037d",
+   "f0a3c3137538aa5a4305789c1e836f90796f2109af8dc7d15e8a9168eb956ed0"
+  ],
+  "frac_from_model": [
+   "9221e4871c866b038e9538a3bde094548f7a1018c0223ad6c82e70220a551e0f"
+  ],
+  "frac_from_whole": [
+   "17e9c416fc80b0d06aa5ea9da5447e0d40fce98e4394a6f7e7f509912243482b",
+   "fd603c214401f095697c5f35343dab00ce616c6c0c80c275b35e82521c039ba8"
+  ],
+  "frac_from_whole_story": [
+   "9e8009000f9624ac243800f033514bcfef9be54172eef4ce2a9cf1ae05923d48",
+   "ab8ff553e20851fc9f975513ef4860173ed7a9c63d7daaea160f299541d17321",
+   "f99294ed3b21d6330a7fa4945911b630bf63f47a0a26182828a2fd710cc35e5a"
+  ],
+  "frac_plot": [
+   "10885a5e255c728e0b88c8f459a82d558a63c0d8610bad4252665e774330d9a2",
+   "5e90e84ec269285944a4e5a6a404f2d08dd633f9f0c511a79ba0276dff8e0acd"
+  ],
+  "frac_sub_like": [
+   "036368a44fbf46850a7f04bdbf3a63a6bc38c153f8d0c7f987a30e0a43c5b336"
+  ],
+  "frac_sum_test": [
+   "4323582c2d984db03879881f26c966f6f688a0ba807ef42258bbf9cd00b97fe7",
+   "d5670883f8cabd04c8c0d95ca18d05ac77528185f39bcbcc146522aa1a6ec405",
+   "e682356acb7ed557d616d3df5c24c03f7dc42db2f68c9c9e62e5718ba65d510f",
+   "f97a3f4a9701e0f9279d1a4465446e0b3b59a9625c0a71eeed5a9cd783dfb597"
+  ],
+  "fracs_from_models": [
+   "af97970dc947cef199300e5ad8454b34b51308f4a295fe2419cba5f731d8d56e"
+  ],
+  "from_expanded": [
+   "e58bfa29c576bcd5f5f5c81b5573050f49026e129ff1660727c7a7a2df702690"
+  ],
+  "from_units": [
+   "c34e83eff4d7ee36409f610e9e3e16c176d6adbc50f29c7022b83c151dd15936"
+  ],
+  "from_words": [
+   "0bb9c523fad5f97b0472aacd07b0bf2c4c8e2cc1dfe83022088f4bbd0b0ac35b",
+   "9ab2fad8dab8bdabcd93756fe4b64d316922de42984ab587702a299222580f51",
+   "c3b638512ee971b92dc8d53579353c13f2e9a23dcf70a7c6e950c67fc3cdaa80",
+   "c4a894234272d7e1e5f8536e7007b3dd309a118fac20e53c42a5ce454d11b396",
+   "c57c8757b3d9edd838833dffdc32ec5fb125ce4cab4486c9da0f54410c27a510"
+  ],
+  "hours_fraction": [
+   "04abe5e153886d0c68bf4a8712575716b8f5733aec5f61b3f90ac0576e955b78"
+  ],
+  "larger_perimeter": [
+   "ac990a528764294931a04ce6b744305037aa6b48e91efe28a3dead7865b7e7db",
+   "d63c7c6b7503fb74edb66baa4ba48440cba700d73e58cb700aee6926cb2b5fde"
+  ],
+  "mixed_add": [
+   "4459b3d17fa122b2d85d7964fb6c7acce8db1f9188ac27947127fbac0e67a30b",
+   "9d048ab4084f7fafd2f17e85177ea9e6499bf1f0f77b142bc5dc8205221cdc22"
+  ],
+  "mixed_add_story": [
+   "46164c399322a04e254547e99b84141e06f80a44c22db43bb4f4d1f64ee02d70"
+  ],
+  "mixed_add_sub": [
+   "0ac4a7d9d6e95c6ebaecf2a517b8b737c2c3a44bf2c59b30f661b63c3e787b88",
+   "75ec5e5f7fadf3745074192e3ed420e071195e1b69db53d34909829fedddb908"
+  ],
+  "mixed_from_model": [
+   "be3177c6cc3ce2bd6647f83dc4098f9a06d42e80ec5add2aa202dcd09d3c97be"
+  ],
+  "mixed_missing": [
+   "54d08ca0d7d1fec87106b6e58f897d6b1dde14ee98ff279f7e57d25371cc0f4d",
+   "9f6ab9a20bdc9181e049be90e618c33382594ce691fed2589c8641d8f55af6e2"
+  ],
+  "mixed_missing_eq": [
+   "5d4d1ceafc46082bc372cd9aab256ed67ea0b1b3bde185b9c849522950dbbd20",
+   "b44c0060a532671c39dccbec6593e18e3e7ce10832c28f30c0bd2de8e83df72c"
+  ],
+  "mixed_sub": [
+   "416fc374ddd8e3005d642edf3e33a9bec41f3b02a8a7ae9e89f8a8889fe39f3c",
+   "440c4052d61cf9db1dd7ed1362f12cfae5745ed940f7d95f77cded259e3ba485",
+   "5e40d31026a04ac4286567257caad68c6a85ae4bf6810a224c8b47463043aee6",
+   "93cca5e95c3b743e4158605fe40999aa0b77ef8a152072a2666d0468a11c07a1",
+   "bf3e0b5772762217b89c1c35a84988eb7ccff1069eaf183cf216d0b00717d568"
+  ],
+  "mixed_sum_test": [
+   "7a41b80bab229810d6007309d25ac3b3d27bcb364607eb6914fbfafecee1415f",
+   "7bdfda949773a768a1dfdec9e45ef0691df037dac41a5bfc0d6525eee590c20e",
+   "b87300a5d0287a88d584c2a4d6a8c4fa4898f1722eb1f80caaa414c9447f1103",
+   "d17f4ccb788447e89828c2415717169b57e8c9078604998a2ed23ae47fe01ada"
+  ],
+  "model_product": [
+   "29cb9eb5877a31dfcdacf2c5f36c1b05a80f14af7ee538bf7954f63c679906fb",
+   "cb127270678805e828b32699d86e2a567983997be22d42638b4324dd383974e7",
+   "dddaf5287d8b6377f4d4aeca1fe1acb1334d000233f2704e657d08c2007b2c8d"
+  ],
+  "model_product_test": [
+   "2a1445c51f11e4e4a2383c1b95cd693b17c8e543e66a0b2b82ef344d9913b4e7"
+  ],
+  "more_than_one": [
+   "e3f2335371c44034697dbe416b3f7ee6dcf4faf6d10ff05c69badf3a11fbcd5c"
+  ],
+  "mul_1digit": [
+   "0c4a71f2b39a3c4059bde3d3cd23ff1077c093c7060aee2333c8fcdc8aba1d1c",
+   "62638caaff687b9a827e521d673f3c7fcdffe2151c69af968ba3b17643ed4224",
+   "62cf935f493b231eac0a283052df5781a23446515237046f0bf9613f1bd56cad",
+   "721fb591186953c05094c9db562e02ccdee9c56d4d60862ac9e8aa7182b0f0b8",
+   "956e93d848308fe1ce0f58f5ebcebf24b190e93629beb8d2fc3860b6cc3dba62",
+   "97319b637e9d26c639e3c7c460bffc17dff990628e9e9c0f1da1a0f98b58a3e8",
+   "aa10990f35165bb33f25eea84efb04edcd30bae6f4c8ae5c9fe50964f36a1143",
+   "b5147271ac02c297b89a8b4957c62a3d62462ce647257cb987a263bfe961a065",
+   "cfc8c8afdd17565f5f7692807f6b411c1b0eeece6860a4ec39c76c8b18686199",
+   "d49f59766fdc66f38d7f89c529af6e29b8efc22f2b6eeb7780faa70c3655fc18",
+   "fc7d449a3d51f2c82988e0b65289fe90892e388f32ebf3c3333da86ac4c1b721"
+  ],
+  "mul_2by2": [
+   "27ec21c7b854d3a0bb31fd6c82da4efb2cb51fd967d95b5e8a47c02a56764060",
+   "3d9b2c591809fa229b58eab5e3d10a4074e08af90520f452613f58d6bf1671fc",
+   "8e032594854af0202b71eedb56f587b9da31e6c6cf540a0fa956c1a1ad57870b",
+   "a6ba0c5ef365118cefa4d08062225d35076f91e70c4767c611593e731c1ae3ac",
+   "aa5abaecca9a88e56f76a8bc819f0cf482298e9b9bb30f4c393f764577e485fc",
+   "e4d6f806e0015a0eecfcf2204d8f7d3abfb2dadedea94d6efdafc715986dfc51",
+   "f24f29260201f5e93bf4e7c63f4cdd7fe9c379a78e7491d1234142c266ef52f8"
+  ],
+  "mul_area_model": [
+   "52bf742d373e55ee164b121fce3c8b2de4308d169411ecf7b9f9e9d282774275"
+  ],
+  "mul_tens_by_ones": [
+   "dd8c7055b1424eea06e0999bd1569b63344fbc3db18e13021b6b7deaee11038d"
+  ],
+  "mul_test": [
+   "0347600ed92287e3f7f9bfac8b01486e633762765ea75599571032dfffdd81a8",
+   "263fe151ddb4ba7417d6e6901e0177a9aeed115d89d938fdb5cada3d41741a9c",
+   "9c175c7b70a9f414e5a85efcda916b21422ccecdef321fca70d93d72c50526f2"
+  ],
+  "mul_then_add": [
+   "45803dc2bcb57caab9cbbfe8aecc901b3259d6d122b56605351ee07cc6ddd8e4",
+   "5118ddb97acb7745b5e3c0a8eac954222f7b7d4402d49c6222ca94d19eaf2d3c",
+   "8cfc994131b165bbbaf472175c85042bc0d8bb3840de2d8acadfe7a478ee46cd",
+   "9f5a004c97581a3eb095944f0c159f49bb9ee25b70720bdf03bc4f449f9d1eda"
+  ],
+  "mul_then_div": [
+   "7e94b9f2381233f5084b16364e0d1201a127a57680b8e59468d7443943afdf45"
+  ],
+  "mul_then_group": [
+   "4461c45de51f2a250c5ec108835ae054b1cfdbc384ee657bf57ed5d517269f4c",
+   "fb64067be2bff67522a3aef824a7aad98e8eb0f421bdda600ebe78900294a844"
+  ],
+  "multiple_factor_test": [
+   "0d044295864adfbc596efdb109b55878f38cc4bcf8ac22d332fa3f98b0512d0d"
+  ],
+  "multiple_with_factor_test": [
+   "3e03a1fa2003be296d5988aed6dd989d848ea2c44d6c26682d159e0e5546063c",
+   "dba96447a64ca4c31bc24ff9ead62ecac8455cd1070705028c998abee3c71eaf"
+  ],
+  "name_figure": [
+   "cb452551093287cf3ad1a1bbbff6cb3e2f6d6f3c9314c4029c1651846b22c96f"
+  ],
+  "order_fractions": [
+   "27af9b0d929a658943fe85bc0452c36a92081aa94c3f9b85eab18043653dea64",
+   "eb80f902b615f5a218e6bc61ba7ed8aa91688b619f03d5cd2a898ec5794daa8d"
+  ],
+  "order_lengths": [
+   "3b3bd47cd9e5a9f42de9ad8d1a96b52379e898b2360f82b0cb0215d3c8924d4c"
+  ],
+  "order_units": [
+   "85572ff14660a25f6367392afde465a992dbfb5e3b1b14e2c3b46202b2f358a2"
+  ],
+  "order_whole": [
+   "1fcd22013167c0c1e5a419394ef7d30e6cde97585ea98fe67930ede1a65bab0b",
+   "407ead797a0f63fee97973ef212a01b7ed6627314696df31ec4695c0ee01ca91",
+   "8cdcb08f26ebed797e1502199d0985d60162a701dfa575ebaf85941e8351ae61"
+  ],
+  "other_rectangle": [
+   "9d84c0cf40ae79e2f6bb604c7b51efd5ca7f1bf363d31136ac9281c457b0b527",
+   "aca6092ffa4e300f6ec01fa639c865ebe3b6d2f2885b1f8dbfb0618828304516"
+  ],
+  "prime_test": [
+   "055424c17a3081a82ca70551fc3841906bf87ac383df1086bbc16c79a9522395",
+   "516b58ea82726b324a80510ab28cbaded00ae142accf1adff36672d414cd718b",
+   "b867a3a25c79830e76cfe31656f01a7ba653332984d850df2cb480ca7502ced9",
+   "b9aaa28b758e823c1cb3f79be0e69cb2e567140ec75a177d9fea8f3c0c2d4ebd",
+   "e606037a3f438e47796b23c4908125bbfee66992d606149a42fa29e744c274ad"
+  ],
+  "rect_area_units": [
+   "393a6fd3665d601f17919c70d7d38bd734212aedc4b4e524b9a74f943e692fc5",
+   "9932c3128a88ac955f82808dd6eede75027783f1eee78e26ea3d63e39070fe55",
+   "a969d650fa194b2237d4fb76dd8b59ecc5d79460da212f33e6b09fc1d3fa8a8d",
+   "c3eb7f246e327a8a89e7559537e1e8857e9a65d3b570aa4de336b142962bb31e",
+   "ced26ce43c33790c540829f8bf85fa6427799711eff9d3e8da82164f9f78b37b"
+  ],
+  "rect_perimeter_units": [
+   "0be90a1f4c6ef5608e5f9dd627dc1f4faa74c335bd44646f88162d5392fc8a26",
+   "73439f0ce44c294cd51208a670d0e30439fc12491486ef943ce317838fdae32a",
+   "aaafd48c80dbc278787d63a7d9cd099c80a4c7e42d066fa30b74b76b4bab4e29",
+   "bfe9f9fe9e19406f634224bc7636c6b755816b2fb870ba7ebe10f7e1789a33ac"
+  ],
+  "regroup_units": [
+   "6a8fff74b58f7d24a999543ee6cb6146d3202a7c1df11f4efa2435c8b800b84e",
+   "e7e1eb0fef585a05c30f8dd037847ece9f90f8d2c6a78cee11a17bcab7d48c24"
+  ],
+  "round": [
+   "b80686637f5ce6141166610df386889b467c3bb428cf61488ad5cafb56cad58d",
+   "c9b466b6c7ef198dc0558436a1ff65941dc113d7fceb9406c3bc552d1eb95bc6",
+   "fd6a37fcb3589a597e1416445a3f34cda48fb57562634847fa883a84785746a6"
+  ],
+  "round_cards": [
+   "1800f31e84529e3426a95177c407cdb0d68758641423986a78fca5037336ea4a",
+   "20a3f770e5993773d2abdd9c263a4c23a3a4a82587dae1225582c43fb9a4a8bb",
+   "99f4ada2d8ab22bbcc345d949cf38d92562833ad3d81fa64633f6131274346f7",
+   "d1981499bc79506e1f1d390dd2294885fe6c52c97757e0f614b52b8f51ac2560",
+   "d2f3514e626fc9c4ee598d5092480c0457a3ce35b2cb8e2a72e93dd1310755f9",
+   "e244160397e61469b7140b5a7b0c0d9bca30eb03d74aeaa96e2b2b60c8655db2"
+  ],
+  "round_test": [
+   "0166d3c25fd8d047aed57fc4906ae8bb0e532c476beea839d80ea012fb40a159",
+   "124d74f5bdcc99d5b08db145345f37c63a88545e0a2bc6ade59b9ed53e5f92fb",
+   "3975f2690625425fe674317cfd20a0af9798fc63790654d8ea6b0ebf8123abf0",
+   "4a3f8387fb0450dc9175d6353089e64cfef9393e51c0e243794ad625f69a8dee",
+   "6988141d50adc5296b161757693f8f2c8d00b2c1369e7d23325e27539f6419b3",
+   "799d4e880cf643186248a9c6609a688f45d41939b8ce5cb562c810ed9cc513d0",
+   "7ea96fe139fde20a97fe57e73b661a942118c7a704f1d41d08cd00ae29eba951",
+   "7ff89fa3de9389ce81acf37063110992919ba5197baa4d24a140b657ff7f4c6a",
+   "82680d0a67ba728507640693379f81182b4b791db53cf81b096780ab2e422b6f",
+   "caf438a49cace847bb5d7c2c682cc38d8bd6473a9d2246c9e06bcd8d27a68d8e",
+   "fd080ff2e8e3b6b2f79d304b767484fa831ce39ed4dab370903fd43f2a87606c"
+  ],
+  "scale_read": [
+   "03a11c576a73fa65ce2268bf8b2dd28fb8a804e3c9f21df94023f788ee3334ad",
+   "56b654f642038173245208891061912e637f469f59c8c417415d4c0ece2d951e"
+  ],
+  "side_from_area": [
+   "23f942ca1cba0d7b0069a376d8af21b84887de01b0f663e66796d3684cae9f08",
+   "45e8a4b641f045a157917c383b9e038322aece6c777747697b74477669aae64e",
+   "c2d8c464a227a4d13009778ca8435b543a64159dbc47da8385bdb9e5e6d4bd23"
+  ],
+  "square_side": [
+   "a4fa10e76e29640355f311da1b8c50a7fa7f50d8b41e1447e4a78668602cdde8"
+  ],
+  "straight_test": [
+   "4ed15c435d6eabf99e4a5cbe0d41079ecad47929cb79f095c5207f002479cac2"
+  ],
+  "sub_multi": [
+   "08c1557bc3da73c73e8f01276133bcfa98b38a7e65a3106dc0c8e7b50159fec2",
+   "5b7039468c186dc1ac7655da6f60f9f054a223565d2dad01a825752290683639",
+   "6bd32757e8f2eec1560b5abec4651adf6f0a69221f70ee5e6c9aacfc52215076",
+   "8017c11217b136a61ca19ae9c58378a2c97c830997a07a608b02e2f7d4414067",
+   "8768b3a08505d144b98426c40c240f31f3a4d17f922efac024168b80a992ef55",
+   "89c02002a0af7d969f27640ccda6df2e6bad39e3da6222e6249dd4e44b1f4650",
+   "8f46a982592de89443e8c0392b9a73fbed6b5d2058aa1bae08d549945b0a5f2f",
+   "fc0669031c969bf0f04058458829a0ae55ad4ba5c11220588cec69c8b42ddeaa"
+  ],
+  "sub_then_div": [
+   "70a72240f59a3d25a83beb9a12aba8f710f1a6b147a9cf31ce9df98248ddbbde"
+  ],
+  "sum_times": [
+   "299ef9a85c78f385eb183122791ea80c5fbc44121cbabce2df622565be5094ef",
+   "872ca70d38111d133333f7c171b55417d24417ff59135da16d0c9c99711d9850"
+  ],
+  "th_expr": [
+   "361d2adcc73260aa9f1f552a561ce1dc6da0e5511223c5f6e5e11db289dfcbc9",
+   "6cd4e9111886d2dff59f510972098a1bd62c03b5fb87800bb0c863dac5771ade",
+   "bbda59b685f4e0632300b52e6a1490c065d2b4e618c2650252207da5d041400a",
+   "cf9cc9cc06971b56516296ed4ce8ba7a9f2bf0ee668ebed83f4061ff032da246",
+   "f2a606a09500288cbcfa7f8e9d8ab43bd0133c7fa36eb6c77db82e64f4d014f7"
+  ],
+  "th_expr_model": [
+   "47a4af3e2471fc0ea7ee8c678461c13fa0024de9f61a648337ec46892d9d2c13",
+   "7dc936ca6c52ff96cbdc7e64b584a1984e3b25496326b8a3a66de4869b3d11eb",
+   "f5b55eded903f859d8a67737bbd5b64843b7a57f08b5afe6dfd5d376b3107c03"
+  ],
+  "th_missing": [
+   "3bb47b8d885ac1f2cded84ef7d89048b5424ef83c8816f245cfa7c124cf66104",
+   "82e2933da4b928acca4e975f21fc61fc8e6e90823d71168736506724c88090da",
+   "de7f4bf92b0c1ed3519f0ab88159127a589dd6e3803cfeebc9c9fe8372c5d50b"
+  ],
+  "to_improper": [
+   "b0e2978be1c1d8aea645c6569f604e5b2b702cb9a32fc7e44155cab63a2d2130"
+  ],
+  "to_mixed": [
+   "6a27f8674afec059dadd09bbb5384ff5d8f8304216e52038e4277a706de514d4"
+  ],
+  "to_whole": [
+   "8ab8f270465af6291bed70a6c9edb7896bb5c759ace203b7f6b7575ed5047bf6",
+   "e56955b1575f3098230720adf0a9ca3be262b765c66fd4b321a1d069d32423ce"
+  ],
+  "turn_degrees": [
+   "0ef610e3d4147d2ee4362c2b9394161031b42071fa937580e56b004db448f98f",
+   "39b12700569f6bc11b6c7fa41d1f3d9ba11e42d4adda4172f1c3bfc57c0dcacd",
+   "5e7474b654ef61dc43da2d0160783c34446425ce0ce221e05506e608a8302621",
+   "7f57f6a10a344d7c60a6ca94f585883985566600f1b1a0b6743d9b39aff81832",
+   "f0857b8e3e99b9a9c98b4c5069b5060373a8cad0255e5eb9c32545e121b1cb10"
+  ],
+  "whole_minus_times": [
+   "b4dae3ed133bbb7dc6e2f79d8b40951cbc5ea1418afbb1338b3f4c85bf27c10f"
+  ],
+  "whole_times": [
+   "1fcc9649afbf0614916839e03abe2bc1dea072127611b34930cd73f4c9ee6c9d",
+   "891d8c42adfa402d0caf80976f3361e4f41ab33e57c66e3ec5931b2b5b8a24a1"
+  ],
+  "whole_times_missing": [
+   "0ba7048c5a987174b752fbf30f04db8fad39c248064edfc5dab0ef1bbce2e04a"
+  ],
+  "whole_times_mixed": [
+   "512925b60b5c85462011c7c49c9422d42e367f5d23089b530e44c0452f4820bc",
+   "5fa74198ed970ced60e105d2992558a63a2613081fa1c01d253b9272ed944c60",
+   "70b223bdc9e6b5b3d0ef025cb8cec87cc3c8c04bb185e11a374b68152b4d28c4"
+  ],
+  "whole_times_story": [
+   "1068844f12ab173c1b70cf4f041cdf54f237dc9b9c09ef0ec927ce320b924203",
+   "62e0705a192eaff5694e311c2fb29063c2f768ad3b00d4db7c90610b6efee75d",
+   "787b068180cf56aaa52db1046bb41c2c449d3c7d81188f1bb5be49cafa100f63",
+   "cb942a0d1bacfc03f498c72a2fa453707e4f42e8b49695c0b2189a47f38cdfc0",
+   "e2d60d33c6dd4bddefaa3354d4940fce3108e04b47ed648c5707b88f3577d63c"
+  ],
+  "whole_times_test": [
+   "0da69f1221d21b651a4faa72a6221a00e3685e527a500fdfaada284725efb522",
+   "173ddda050e734cd9006ec250a552e1af4e64d313d01f2e9d694577957f952be",
+   "34b76d30e53f0e3bc5f518e4ae0beef2e2fb298f60b5d2591ec2fbdccf17ee45",
+   "47f82ba29bff1fdfcae1ae75efd1371302ae2016d71b5235d036c057f6c87016",
+   "4898a7dee19e9b8b9fa2ed6833efe20543c89d917a8205ffc19784e1c5b70319",
+   "82b5a643dd0f28eb1b9e6d4f4cc1f1f96bff9e5b1a749f0959e59703b9474fde",
+   "a994be7d060904ce42a001aabc920b1a8e591d53232e9645a1442002fa237da9",
+   "bc03b125bbc450f14370b5738041e58622794b69cb5d727177c677465cbacb67"
+  ],
+  "words_compare_test": [
+   "486b57f9777050fbdb850e4538a595dd604ac900818c846161ba58513e8093de",
+   "5f0ad682ce3a120737a9bffb7fbf5d798c9b46ee170811be29caa3ba1b448be4",
+   "e1a297438cdc58e1d6184f4a1fb9cf5973b87ed07b4013c1ec661dddc066bddf"
+  ]
+ },
+ "schema": "skill-definitions/1",
+ "steps": {
+  "add.decide_carry": {
+   "step": {
+    "feature": "the sum in this column is 10 or more",
+    "kind": "decision",
+    "options": [
+     "carry",
+     "no carry"
+    ],
+    "rule": "add.decide_carry"
+   }
+  },
+  "add.digit_on": {
+   "source_family": "add_sub_story",
+   "source_key": {
+    "instance": [
+     0,
+     "add.digit_on",
+     0
+    ],
+    "trace": [
+     0,
+     "add.digit_on",
+     0
+    ]
+   },
+   "step": {
+    "rule": "add.digit_on"
+   }
+  },
+  "add.fact": {
+   "step": {
+    "rule": "add.fact"
+   }
+  },
+  "add.missing_fact": {
+   "step": {
+    "rule": "add.missing_fact"
+   }
+  },
+  "ang.decide_inner": {
+   "step": {
+    "feature": "which scale reads 0 where the base ray lies",
+    "kind": "decision",
+    "options": [
+     "inner scale",
+     "outer scale"
+    ],
+    "rule": "ang.decide_inner"
+   }
+  },
+  "ang.read": {
+   "step": {
+    "rule": "ang.read"
+   }
+  },
+  "ang.straight": {
+   "step": {
+    "rule": "ang.straight"
+   }
+  },
+  "card.decide_fits_high": {
+   "step": {
+    "feature": "the card is at most the digit of the greatest number in this place",
+    "kind": "decision",
+    "options": [
+     "it fits",
+     "too big"
+    ],
+    "rule": "card.decide_fits_high"
+   }
+  },
+  "card.decide_fits_low": {
+   "step": {
+    "feature": "the card is at least the digit of the least number in this place",
+    "kind": "decision",
+    "options": [
+     "it fits",
+     "too small"
+    ],
+    "rule": "card.decide_fits_low"
+   }
+  },
+  "card.decide_high_binds": {
+   "step": {
+    "feature": "the card equals the bound's digit in this place",
+    "kind": "decision",
+    "options": [
+     "still binds",
+     "no longer binds"
+    ],
+    "rule": "card.decide_high_binds"
+   }
+  },
+  "card.decide_low_binds": {
+   "step": {
+    "feature": "the card equals the bound's digit in this place",
+    "kind": "decision",
+    "options": [
+     "still binds",
+     "no longer binds"
+    ],
+    "rule": "card.decide_low_binds"
+   }
+  },
+  "card.decide_places_free": {
+   "step": {
+    "feature": "the cards make fewer places than the greatest number in the range",
+    "kind": "decision",
+    "options": [
+     "still binds",
+     "no longer binds"
+    ],
+    "rule": "card.decide_places_free"
+   }
+  },
+  "card.largest_left": {
+   "step": {
+    "rule": "card.largest_left"
+   }
+  },
+  "card.put": {
+   "step": {
+    "rule": "card.put"
+   }
+  },
+  "card.smallest_left": {
+   "step": {
+    "rule": "card.smallest_left"
+   }
+  },
+  "cmp.decide_keep": {
+   "step": {
+    "feature": "the new candidate is closer than the best so far",
+    "kind": "decision",
+    "options": [
+     "take the new one",
+     "keep the one you have"
+    ],
+    "rule": "cmp.decide_keep"
+   }
+  },
+  "cmp.decide_more_places": {
+   "step": {
+    "feature": "one number has more places",
+    "kind": "decision",
+    "options": [
+     "more places wins",
+     "line up the places"
+    ],
+    "rule": "cmp.decide_more_places"
+   }
+  },
+  "cmp.decide_next_place": {
+   "step": {
+    "feature": "the digits compared so far are equal",
+    "kind": "decision",
+    "options": [
+     "compare the next place",
+     "settled"
+    ],
+    "rule": "cmp.decide_next_place"
+   }
+  },
+  "cmp.digits": {
+   "step": {
+    "rule": "cmp.digits"
+   }
+  },
+  "cmp.whole": {
+   "step": {
+    "rule": "cmp.whole"
+   }
+  },
+  "cnt.choose": {
+   "step": {
+    "rule": "cnt.choose"
+   }
+  },
+  "cnt.decide_keep": {
+   "step": {
+    "feature": "the number is above the lower bound and below the upper one",
+    "kind": "decision",
+    "options": [
+     "keep it",
+     "try another"
+    ],
+    "rule": "cnt.decide_keep"
+   }
+  },
+  "cnt.intervals": {
+   "step": {
+    "rule": "cnt.intervals"
+   }
+  },
+  "cnt.items": {
+   "step": {
+    "rule": "cnt.items"
+   }
+  },
+  "cnt.level": {
+   "step": {
+    "rule": "cnt.level"
+   }
+  },
+  "cnt.meth_choose": {
+   "step": {
+    "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds",
+    "kind": "decision",
+    "options": [
+     "count one past the bound",
+     "choose a number and check it"
+    ],
+    "rule": "cnt.meth_choose"
+   }
+  },
+  "cnt.meth_next": {
+   "step": {
+    "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds",
+    "kind": "decision",
+    "options": [
+     "count one past the bound",
+     "choose a number and check it"
+    ],
+    "rule": "cnt.meth_next"
+   }
+  },
+  "cnt.next": {
+   "step": {
+    "rule": "cnt.next"
+   }
+  },
+  "cnt.parts": {
+   "step": {
+    "rule": "cnt.parts"
+   }
+  },
+  "cnt.prev": {
+   "step": {
+    "rule": "cnt.prev"
+   }
+  },
+  "cnt.shaded": {
+   "step": {
+    "rule": "cnt.shaded"
+   }
+  },
+  "dec.in_units": {
+   "step": {
+    "rule": "dec.in_units"
+   }
+  },
+  "dec.read": {
+   "step": {
+    "rule": "dec.read"
+   }
+  },
+  "dec.read_model": {
+   "step": {
+    "rule": "dec.read_model"
+   }
+  },
+  "dist.decide_from_candidate": {
+   "step": {
+    "feature": "the candidate is above the number",
+    "kind": "decision",
+    "options": [
+     "take the number from it",
+     "take it from the number"
+    ],
+    "rule": "dist.decide_from_candidate"
+   }
+  },
+  "div.decide_divide": {
+   "step": {
+    "feature": "the number of these units is less than the divisor",
+    "kind": "decision",
+    "options": [
+     "divide",
+     "zero in this place"
+    ],
+    "rule": "div.decide_divide"
+   }
+  },
+  "div.fact": {
+   "step": {
+    "rule": "div.fact"
+   }
+  },
+  "div.one": {
+   "step": {
+    "rule": "div.one"
+   }
+  },
+  "div.qdigit": {
+   "step": {
+    "rule": "div.qdigit"
+   }
+  },
+  "div.self": {
+   "step": {
+    "rule": "div.self"
+   }
+  },
+  "eq.decide_addend": {
+   "step": {
+    "feature": "either is a correct equation: the whole less the known part, or the known part plus the unknown",
+    "kind": "decision",
+    "options": [
+     "whole − part",
+     "part + ? = whole"
+    ],
+    "rule": "eq.decide_addend"
+   }
+  },
+  "eq.decide_difference": {
+   "step": {
+    "feature": "either is a correct equation: the whole less the known part, or the known part plus the unknown",
+    "kind": "decision",
+    "options": [
+     "whole − part",
+     "part + ? = whole"
+    ],
+    "rule": "eq.decide_difference"
+   }
+  },
+  "eq.decide_factor": {
+   "step": {
+    "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown",
+    "kind": "decision",
+    "options": [
+     "total ÷ factor",
+     "factor × ? = total"
+    ],
+    "rule": "eq.decide_factor"
+   }
+  },
+  "eq.decide_quotient": {
+   "step": {
+    "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown",
+    "kind": "decision",
+    "options": [
+     "total ÷ factor",
+     "factor × ? = total"
+    ],
+    "rule": "eq.decide_quotient"
+   }
+  },
+  "eq.write_difference": {
+   "step": {
+    "rule": "eq.write_difference"
+   }
+  },
+  "eq.write_frac_sum": {
+   "step": {
+    "rule": "eq.write_frac_sum"
+   }
+  },
+  "eq.write_missing_addend": {
+   "step": {
+    "rule": "eq.write_missing_addend"
+   }
+  },
+  "eq.write_missing_factor": {
+   "step": {
+    "rule": "eq.write_missing_factor"
+   }
+  },
+  "eq.write_product": {
+   "step": {
+    "rule": "eq.write_product"
+   }
+  },
+  "eq.write_quotient": {
+   "step": {
+    "rule": "eq.write_quotient"
+   }
+  },
+  "eq.write_total": {
+   "step": {
+    "rule": "eq.write_total"
+   }
+  },
+  "fac.decide_go_on": {
+   "step": {
+    "feature": "the number tried divides with nothing left",
+    "kind": "decision",
+    "options": [
+     "write the pair",
+     "go on"
+    ],
+    "rule": "fac.decide_go_on"
+   }
+  },
+  "fac.decide_stop": {
+   "step": {
+    "feature": "the number to try is below the last partner found and at most 9",
+    "kind": "decision",
+    "options": [
+     "try it",
+     "stop"
+    ],
+    "rule": "fac.decide_stop"
+   }
+  },
+  "fac.is_prime": {
+   "step": {
+    "rule": "fac.is_prime"
+   }
+  },
+  "fac.one": {
+   "step": {
+    "rule": "fac.one"
+   }
+  },
+  "fac.pick_side": {
+   "step": {
+    "rule": "fac.pick_side"
+   }
+  },
+  "fac.recall_pair": {
+   "step": {
+    "rule": "fac.recall_pair"
+   }
+  },
+  "frac.as_whole": {
+   "step": {
+    "rule": "frac.as_whole"
+   }
+  },
+  "frac.cmp_like": {
+   "step": {
+    "rule": "frac.cmp_like"
+   }
+  },
+  "frac.decide_num_same": {
+   "step": {
+    "feature": "the numerators are equal, or one is a multiple of the other",
+    "kind": "decision",
+    "options": [
+     "already the same",
+     "scale one fraction",
+     "use the product of the numerators"
+    ],
+    "rule": "frac.decide_num_same"
+   }
+  },
+  "frac.decide_same": {
+   "step": {
+    "feature": "the denominators are equal, or one is a multiple of the other",
+    "kind": "decision",
+    "options": [
+     "already the same",
+     "scale one fraction",
+     "use the product of the denominators"
+    ],
+    "rule": "frac.decide_same"
+   }
+  },
+  "frac.meth_common": {
+   "step": {
+    "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it",
+    "kind": "decision",
+    "options": [
+     "use a common denominator",
+     "compare the sizes of the parts"
+    ],
+    "rule": "frac.meth_common"
+   }
+  },
+  "frac.meth_find_scale": {
+   "step": {
+    "feature": "either works when tenths are written as hundredths",
+    "kind": "decision",
+    "options": [
+     "find the scale",
+     "each tenth is ten hundredths"
+    ],
+    "rule": "frac.meth_find_scale"
+   }
+  },
+  "frac.meth_gap": {
+   "step": {
+    "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it",
+    "kind": "decision",
+    "options": [
+     "use a common denominator",
+     "compare what each is short of a whole",
+     "compare the sizes of the parts"
+    ],
+    "rule": "frac.meth_gap"
+   }
+  },
+  "frac.meth_half": {
+   "step": {
+    "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it",
+    "kind": "decision",
+    "options": [
+     "use a common denominator",
+     "compare each with one half",
+     "compare the sizes of the parts"
+    ],
+    "rule": "frac.meth_half"
+   }
+  },
+  "frac.meth_numerators": {
+   "step": {
+    "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it",
+    "kind": "decision",
+    "options": [
+     "use a common denominator",
+     "compare the sizes of the parts"
+    ],
+    "rule": "frac.meth_numerators"
+   }
+  },
+  "frac.meth_one": {
+   "step": {
+    "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it",
+    "kind": "decision",
+    "options": [
+     "use a common denominator",
+     "compare each with one whole",
+     "compare the sizes of the parts"
+    ],
+    "rule": "frac.meth_one"
+   }
+  },
+  "frac.meth_tenths": {
+   "step": {
+    "feature": "either works when tenths are written as hundredths",
+    "kind": "decision",
+    "options": [
+     "find the scale",
+     "each tenth is ten hundredths"
+    ],
+    "rule": "frac.meth_tenths"
+   }
+  },
+  "frac.of_parts": {
+   "step": {
+    "rule": "frac.of_parts"
+   }
+  },
+  "frac.unit_count": {
+   "step": {
+    "rule": "frac.unit_count"
+   }
+  },
+  "frac.via_benchmark": {
+   "step": {
+    "rule": "frac.via_benchmark"
+   }
+  },
+  "frac.via_gap": {
+   "step": {
+    "rule": "frac.via_gap"
+   }
+  },
+  "frac.via_numerators": {
+   "step": {
+    "rule": "frac.via_numerators"
+   }
+  },
+  "frac.whole_as": {
+   "step": {
+    "rule": "frac.whole_as"
+   }
+  },
+  "geo.is_square": {
+   "step": {
+    "rule": "geo.is_square"
+   }
+  },
+  "geo.rect_sides": {
+   "step": {
+    "rule": "geo.rect_sides"
+   }
+  },
+  "geo.side_count": {
+   "step": {
+    "rule": "geo.side_count"
+   }
+  },
+  "ins.decide_here": {
+   "step": {
+    "feature": "the new one is less than the one compared",
+    "kind": "decision",
+    "options": [
+     "go lower",
+     "place it here"
+    ],
+    "rule": "ins.decide_here"
+   }
+  },
+  "line.count_on": {
+   "step": {
+    "rule": "line.count_on"
+   }
+  },
+  "logic.and": {
+   "step": {
+    "rule": "logic.and"
+   }
+  },
+  "logic.and_not": {
+   "step": {
+    "rule": "logic.and_not"
+   }
+  },
+  "meth.add_known_first": {
+   "step": {
+    "feature": "either works: taking the parts away one by one or together leaves the same",
+    "kind": "decision",
+    "options": [
+     "take each away in turn",
+     "add the known parts first"
+    ],
+    "rule": "meth.add_known_first"
+   }
+  },
+  "meth.add_sides": {
+   "step": {
+    "feature": "each works: the four sides are two lengths and two widths",
+    "kind": "decision",
+    "options": [
+     "add the four sides",
+     "double a length plus a width",
+     "double each side and add"
+    ],
+    "rule": "meth.add_sides"
+   }
+  },
+  "meth.combine_first": {
+   "step": {
+    "feature": "either works: the pens and notebooks are bought in the same number",
+    "kind": "decision",
+    "options": [
+     "multiply each, then add",
+     "add the prices, then multiply once"
+    ],
+    "rule": "meth.combine_first"
+   }
+  },
+  "meth.divide": {
+   "step": {
+    "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+    "kind": "decision",
+    "options": [
+     "÷",
+     "×"
+    ],
+    "rule": "meth.divide"
+   }
+  },
+  "meth.double_sum": {
+   "step": {
+    "feature": "each works: the four sides are two lengths and two widths",
+    "kind": "decision",
+    "options": [
+     "add the four sides",
+     "double a length plus a width",
+     "double each side and add"
+    ],
+    "rule": "meth.double_sum"
+   }
+  },
+  "meth.each_then_add": {
+   "step": {
+    "feature": "either works: the pens and notebooks are bought in the same number",
+    "kind": "decision",
+    "options": [
+     "multiply each, then add",
+     "add the prices, then multiply once"
+    ],
+    "rule": "meth.each_then_add"
+   }
+  },
+  "meth.recall_factor": {
+   "step": {
+    "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+    "kind": "decision",
+    "options": [
+     "÷",
+     "×"
+    ],
+    "rule": "meth.recall_factor"
+   }
+  },
+  "meth.recall_part": {
+   "step": {
+    "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
+    "kind": "decision",
+    "options": [
+     "−",
+     "+"
+    ],
+    "rule": "meth.recall_part"
+   }
+  },
+  "meth.subtract": {
+   "step": {
+    "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
+    "kind": "decision",
+    "options": [
+     "−",
+     "+"
+    ],
+    "rule": "meth.subtract"
+   }
+  },
+  "meth.subtract_each": {
+   "step": {
+    "feature": "either works: taking the parts away one by one or together leaves the same",
+    "kind": "decision",
+    "options": [
+     "take each away in turn",
+     "add the known parts first"
+    ],
+    "rule": "meth.subtract_each"
+   }
+  },
+  "meth.sum_first": {
+   "step": {
+    "feature": "either works: the same number of days times each run",
+    "kind": "decision",
+    "options": [
+     "add them, then multiply",
+     "multiply each, then add"
+    ],
+    "rule": "meth.sum_first"
+   }
+  },
+  "meth.times_each": {
+   "step": {
+    "feature": "either works: the same number of days times each run",
+    "kind": "decision",
+    "options": [
+     "add them, then multiply",
+     "multiply each, then add"
+    ],
+    "rule": "meth.times_each"
+   }
+  },
+  "meth.twice_each": {
+   "step": {
+    "feature": "each works: the four sides are two lengths and two widths",
+    "kind": "decision",
+    "options": [
+     "add the four sides",
+     "double a length plus a width",
+     "double each side and add"
+    ],
+    "rule": "meth.twice_each"
+   }
+  },
+  "mix.decide_keep": {
+   "step": {
+    "feature": "the parts make at least one whole",
+    "kind": "decision",
+    "options": [
+     "make a whole",
+     "keep the fraction"
+    ],
+    "rule": "mix.decide_keep"
+   }
+  },
+  "mix.decide_no_trade": {
+   "step": {
+    "feature": "the first fraction's parts are fewer than the second's",
+    "kind": "decision",
+    "options": [
+     "trade a whole",
+     "subtract as is"
+    ],
+    "rule": "mix.decide_no_trade"
+   }
+  },
+  "mix.decide_wholes_differ": {
+   "step": {
+    "feature": "the wholes are equal",
+    "kind": "decision",
+    "options": [
+     "the wholes settle it",
+     "compare the fractions"
+    ],
+    "rule": "mix.decide_wholes_differ"
+   }
+  },
+  "mix.meth_convert": {
+   "step": {
+    "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first",
+    "kind": "decision",
+    "options": [
+     "wholes and parts separately",
+     "turn each into parts"
+    ],
+    "rule": "mix.meth_convert"
+   }
+  },
+  "mix.meth_wholes": {
+   "step": {
+    "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first",
+    "kind": "decision",
+    "options": [
+     "wholes and parts separately",
+     "turn each into parts"
+    ],
+    "rule": "mix.meth_wholes"
+   }
+  },
+  "mul.double": {
+   "step": {
+    "rule": "mul.double"
+   }
+  },
+  "mul.fact": {
+   "step": {
+    "rule": "mul.fact"
+   }
+  },
+  "mul.missing_fact": {
+   "step": {
+    "rule": "mul.missing_fact"
+   }
+  },
+  "mul.one": {
+   "step": {
+    "rule": "mul.one"
+   }
+  },
+  "mul.square_fact": {
+   "step": {
+    "rule": "mul.square_fact"
+   }
+  },
+  "name.periods": {
+   "step": {
+    "rule": "name.periods"
+   }
+  },
+  "name.read": {
+   "step": {
+    "rule": "name.read"
+   }
+  },
+  "ord.by_digit": {
+   "step": {
+    "rule": "ord.by_digit"
+   }
+  },
+  "ord.by_places": {
+   "step": {
+    "rule": "ord.by_places"
+   }
+  },
+  "ord.decide_next_place": {
+   "step": {
+    "feature": "some numbers are still tied",
+    "kind": "decision",
+    "options": [
+     "settled",
+     "compare the next place"
+    ],
+    "rule": "ord.decide_next_place"
+   }
+  },
+  "ord.meth_insert": {
+   "step": {
+    "feature": "either works: lining up compares a place at a time, inserting a number at a time",
+    "kind": "decision",
+    "options": [
+     "line them up",
+     "insert them one by one"
+    ],
+    "rule": "ord.meth_insert"
+   }
+  },
+  "ord.meth_line_up": {
+   "step": {
+    "feature": "either works: lining up compares a place at a time, inserting a number at a time",
+    "kind": "decision",
+    "options": [
+     "line them up",
+     "insert them one by one"
+    ],
+    "rule": "ord.meth_line_up"
+   }
+  },
+  "ord.next": {
+   "step": {
+    "rule": "ord.next"
+   }
+  },
+  "ord.place": {
+   "step": {
+    "rule": "ord.place"
+   }
+  },
+  "pv.add_ten": {
+   "source_family": "div_exact",
+   "source_key": {
+    "instance": [
+     2,
+     "pv.add_ten",
+     0
+    ],
+    "trace": [
+     2,
+     "pv.add_ten",
+     0
+    ]
+   },
+   "step": {
+    "rule": "pv.add_ten"
+   }
+  },
+  "pv.all_zero": {
+   "source_family": "add_sub_story",
+   "source_key": {
+    "instance": [
+     0,
+     "pv.all_zero",
+     0
+    ],
+    "trace": [
+     0,
+     "pv.all_zero",
+     0
+    ]
+   },
+   "step": {
+    "rule": "pv.all_zero"
+   }
+  },
+  "pv.bring_down": {
+   "source_family": "angle_missing",
+   "source_key": {
+    "instance": [
+     0,
+     "pv.bring_down",
+     0
+    ],
+    "trace": [
+     0,
+     "pv.bring_down",
+     0
+    ]
+   },
+   "step": {
+    "rule": "pv.bring_down"
+   }
+  },
+  "pv.compose": {
+   "step": {
+    "rule": "pv.compose"
+   }
+  },
+  "pv.count_places": {
+   "step": {
+    "rule": "pv.count_places"
+   }
+  },
+  "pv.count_units": {
+   "step": {
+    "rule": "pv.count_units"
+   }
+  },
+  "pv.decide_no_term": {
+   "step": {
+    "feature": "the digit in this place is not 0",
+    "kind": "decision",
+    "options": [
+     "write a term",
+     "no term"
+    ],
+    "rule": "pv.decide_no_term"
+   }
+  },
+  "pv.digit_up": {
+   "source_family": "round_test",
+   "source_key": {
+    "instance": [
+     3,
+     "pv.digit_up",
+     0
+    ],
+    "trace": [
+     3,
+     "pv.digit_up",
+     0
+    ]
+   },
+   "step": {
+    "rule": "pv.digit_up"
+   }
+  },
+  "pv.div10": {
+   "step": {
+    "rule": "pv.div10"
+   }
+  },
+  "pv.half_unit": {
+   "step": {
+    "rule": "pv.half_unit"
+   }
+  },
+  "pv.ones": {
+   "source_family": "mul_1digit",
+   "source_key": {
+    "instance": [
+     3,
+     "pv.ones",
+     0
+    ],
+    "trace": [
+     3,
+     "pv.ones",
+     0
+    ]
+   },
+   "step": {
+    "rule": "pv.ones"
+   }
+  },
+  "pv.place_of": {
+   "step": {
+    "rule": "pv.place_of"
+   }
+  },
+  "pv.place_ratio": {
+   "step": {
+    "rule": "pv.place_ratio"
+   }
+  },
+  "pv.split": {
+   "step": {
+    "rule": "pv.split"
+   }
+  },
+  "pv.tens": {
+   "source_family": "add_sub_story",
+   "source_key": {
+    "instance": [
+     1,
+     "pv.tens",
+     0
+    ],
+    "trace": [
+     1,
+     "pv.tens",
+     0
+    ]
+   },
+   "step": {
+    "rule": "pv.tens"
+   }
+  },
+  "pv.tens_count": {
+   "step": {
+    "rule": "pv.tens_count"
+   }
+  },
+  "pv.tenths_of": {
+   "step": {
+    "rule": "pv.tenths_of"
+   }
+  },
+  "pv.term_hundred_thousands": {
+   "step": {
+    "rule": "pv.term_hundred_thousands"
+   }
+  },
+  "pv.term_hundreds": {
+   "step": {
+    "rule": "pv.term_hundreds"
+   }
+  },
+  "pv.term_ten_thousands": {
+   "step": {
+    "rule": "pv.term_ten_thousands"
+   }
+  },
+  "pv.term_tens": {
+   "step": {
+    "rule": "pv.term_tens"
+   }
+  },
+  "pv.term_thousands": {
+   "step": {
+    "rule": "pv.term_thousands"
+   }
+  },
+  "pv.times10": {
+   "step": {
+    "rule": "pv.times10"
+   }
+  },
+  "pv.times_pow10": {
+   "step": {
+    "rule": "pv.times_pow10"
+   }
+  },
+  "pv.unit_product": {
+   "source_family": "mul_2by2",
+   "source_key": {
+    "instance": [
+     1,
+     "pv.unit_product",
+     0
+    ],
+    "trace": [
+     1,
+     "pv.unit_product",
+     0
+    ]
+   },
+   "step": {
+    "rule": "pv.unit_product"
+   }
+  },
+  "pv.zero_out": {
+   "source_family": "round_test",
+   "source_key": {
+    "instance": [
+     0,
+     "pv.zero_out",
+     0
+    ],
+    "trace": [
+     0,
+     "pv.zero_out",
+     0
+    ]
+   },
+   "step": {
+    "rule": "pv.zero_out"
+   }
+  },
+  "rect.meth_divide": {
+   "step": {
+    "feature": "1 by the area always works; a recalled fact works when the area has another pair in the times tables; a chosen side works when the area has another pair with a side from 2 to 10",
+    "kind": "decision",
+    "options": [
+     "1 by the area",
+     "recall a times fact",
+     "choose a side and divide"
+    ],
+    "rule": "rect.meth_divide"
+   }
+  },
+  "rect.meth_one": {
+   "step": {
+    "feature": "1 by the area always works; a recalled fact works when the area has another pair in the times tables; a chosen side works when the area has another pair with a side from 2 to 10",
+    "kind": "decision",
+    "options": [
+     "1 by the area",
+     "recall a times fact",
+     "choose a side and divide"
+    ],
+    "rule": "rect.meth_one"
+   }
+  },
+  "rect.meth_recall": {
+   "step": {
+    "feature": "1 by the area always works; a recalled fact works when the area has another pair in the times tables; a chosen side works when the area has another pair with a side from 2 to 10",
+    "kind": "decision",
+    "options": [
+     "1 by the area",
+     "recall a times fact",
+     "choose a side and divide"
+    ],
+    "rule": "rect.meth_recall"
+   }
+  },
+  "rel.add_to_make": {
+   "step": {
+    "rule": "rel.add_to_make"
+   }
+  },
+  "rel.area": {
+   "step": {
+    "rule": "rel.area"
+   }
+  },
+  "rel.area_side": {
+   "step": {
+    "rule": "rel.area_side"
+   }
+  },
+  "rel.arrays": {
+   "step": {
+    "rule": "rel.arrays"
+   }
+  },
+  "rel.equal_groups_total": {
+   "step": {
+    "rule": "rel.equal_groups_total"
+   }
+  },
+  "rel.equation_addend": {
+   "step": {
+    "rule": "rel.equation_addend"
+   }
+  },
+  "rel.how_many_groups": {
+   "step": {
+    "rule": "rel.how_many_groups"
+   }
+  },
+  "rel.join": {
+   "step": {
+    "rule": "rel.join"
+   }
+  },
+  "rel.missing_part": {
+   "step": {
+    "rule": "rel.missing_part"
+   }
+  },
+  "rel.perimeter": {
+   "step": {
+    "rule": "rel.perimeter"
+   }
+  },
+  "rel.same_count": {
+   "step": {
+    "rule": "rel.same_count"
+   }
+  },
+  "rel.share_equally": {
+   "step": {
+    "rule": "rel.share_equally"
+   }
+  },
+  "rel.square_area": {
+   "step": {
+    "rule": "rel.square_area"
+   }
+  },
+  "rel.square_perimeter": {
+   "step": {
+    "rule": "rel.square_perimeter"
+   }
+  },
+  "rel.square_side": {
+   "step": {
+    "rule": "rel.square_side"
+   }
+  },
+  "rel.take_away": {
+   "step": {
+    "rule": "rel.take_away"
+   }
+  },
+  "rem.decide_drop": {
+   "step": {
+    "feature": "what the question says about every item",
+    "kind": "decision",
+    "options": [
+     "one more for what is left",
+     "drop what is left"
+    ],
+    "rule": "rem.decide_drop"
+   }
+  },
+  "rnd.decide_down": {
+   "step": {
+    "feature": "the digit to the right of the rounding place is 5 or more",
+    "kind": "decision",
+    "options": [
+     "round up",
+     "round down"
+    ],
+    "rule": "rnd.decide_down"
+   }
+  },
+  "rnd.decide_down_half": {
+   "step": {
+    "feature": "the number is at or past the halfway number",
+    "kind": "decision",
+    "options": [
+     "round up",
+     "round down"
+    ],
+    "rule": "rnd.decide_down_half"
+   }
+  },
+  "rnd.meth_digit": {
+   "step": {
+    "feature": "either works: the next digit, or where the number sits against the halfway number",
+    "kind": "decision",
+    "options": [
+     "look at the next digit",
+     "find the halfway number"
+    ],
+    "rule": "rnd.meth_digit"
+   }
+  },
+  "rnd.meth_halfway": {
+   "step": {
+    "feature": "either works: the next digit, or where the number sits against the halfway number",
+    "kind": "decision",
+    "options": [
+     "look at the next digit",
+     "find the halfway number"
+    ],
+    "rule": "rnd.meth_halfway"
+   }
+  },
+  "scale.one_interval": {
+   "step": {
+    "rule": "scale.one_interval"
+   }
+  },
+  "sub.decide_lend_here": {
+   "step": {
+    "feature": "the next place holds 0",
+    "kind": "decision",
+    "options": [
+     "look further left",
+     "take one here"
+    ],
+    "rule": "sub.decide_lend_here"
+   }
+  },
+  "sub.decide_no_regroup": {
+   "step": {
+    "feature": "the top digit is smaller than the digit taken away",
+    "kind": "decision",
+    "options": [
+     "regroup",
+     "no regroup"
+    ],
+    "rule": "sub.decide_no_regroup"
+   }
+  },
+  "sub.fact": {
+   "step": {
+    "rule": "sub.fact"
+   }
+  },
+  "sub.lend": {
+   "source_family": "div_exact",
+   "source_key": {
+    "instance": [
+     3,
+     "sub.lend",
+     0
+    ],
+    "trace": [
+     3,
+     "sub.lend",
+     0
+    ]
+   },
+   "step": {
+    "rule": "sub.lend"
+   }
+  },
+  "sub.self": {
+   "step": {
+    "rule": "sub.self"
+   }
+  },
+  "test.ends_0_or_5": {
+   "step": {
+    "rule": "test.ends_0_or_5"
+   }
+  },
+  "test.equal": {
+   "step": {
+    "rule": "test.equal"
+   }
+  },
+  "test.even": {
+   "step": {
+    "rule": "test.even"
+   }
+  },
+  "test.is_equal": {
+   "step": {
+    "rule": "test.is_equal"
+   }
+  },
+  "test.is_greater": {
+   "step": {
+    "rule": "test.is_greater"
+   }
+  },
+  "test.is_less": {
+   "step": {
+    "rule": "test.is_less"
+   }
+  },
+  "test.relation": {
+   "step": {
+    "rule": "test.relation"
+   }
+  },
+  "test.zero": {
+   "step": {
+    "rule": "test.zero"
+   }
+  },
+  "unit.area": {
+   "step": {
+    "rule": "unit.area"
+   }
+  },
+  "unit.compare": {
+   "step": {
+    "rule": "unit.compare"
+   }
+  },
+  "unit.factor": {
+   "step": {
+    "rule": "unit.factor"
+   }
+  },
+  "unit.perimeter": {
+   "step": {
+    "rule": "unit.perimeter"
+   }
+  }
+ },
+ "subject": "grade4",
+ "weight_of": 312.9993
+}

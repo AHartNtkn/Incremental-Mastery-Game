@@ -123,7 +123,7 @@ def Pt(text, *asks):
 
 
 def tenths_as_hundredths(t, n, ten, hundred):
-    """A count of tenths written as hundredths: two taught methods (4.NF.5; LOG items 75, 76), finding the scale
+    """A count of tenths written as hundredths: two taught methods (LOG items 75, 76), finding the scale
     (100 ÷ 10, then times the count) or each tenth is ten hundredths. ten, hundred: the denominators (Refs)."""
     ms = ["find the scale", "each tenth is ten hundredths"]
     m = t.pick(f"tenths/{n.ref}", ms, f"{n.value} tenths as hundredths")
@@ -335,7 +335,7 @@ def insert_all(t, xs, compare, say):
 
 
 def line_up(t, xs):
-    """Lining up (4.NBT.2): write the numbers in one place-value chart, order them by how many places
+    """Lining up: write the numbers in one place-value chart, order them by how many places
     they have, then, among those still tied, by the digits of each place from the highest. Returns the
     numbers from least to greatest."""
     cs = [chart(t, x, "a number") for x in xs]
@@ -524,7 +524,7 @@ class PrimeTest:
 class EquivNumerator:
     def solve(t):
         if t.givens["a_d"] == 10 and t.givens["D"] == 100:
-            # tenths to hundredths: two taught methods (4.NF.5; LOG items 75, 76)
+            # tenths to hundredths: two taught methods (LOG items 75, 76)
             h = tenths_as_hundredths(t, t.g("a_n"), t.g("a_d"), t.g("D"))
             return ans(t, [h, t.g("D")], f"{h.value}/100")
         k = quotient(t, t.g("D"), t.g("a_d"))
@@ -1052,7 +1052,7 @@ class DecimalTest:
 
 def dec_rel(t):
     """Compare two decimals as counts of one unit: tenths are turned into hundredths when the other
-    has hundredths (4.NF.5: each tenth is ten hundredths)."""
+    has hundredths (each tenth is ten hundredths)."""
     xn, xd = read_dec(t, t.g("x"))
     yn, yd = read_dec(t, t.g("y"))
     opts = (["already the same", "scale one fraction", "use the product of the denominators"],
@@ -1094,7 +1094,7 @@ class DecCompareTest:
 class DecPlot:
     def solve(t):
         """Count the labels and x in x's unit, find what one tick is worth, then how many ticks x is from
-        the start (4.NF.6)."""
+        the start."""
         xn, xd = read_dec(t, t.g("x"))
         unit = "tenths" if xd.value == 10 else "hundredths"
         zero = t.givens["start"] == "0"      # 0 is 0 of any unit: nothing to count or take away
@@ -1205,7 +1205,7 @@ FACTORS = {("L", "mL"): 1000, ("kg", "g"): 1000, ("km", "m"): 1000, ("m", "cm"):
 
 
 def unit_times(t, q, k):
-    """q of the large unit is q groups of the factor (4.MD.1; review 13 S-2)."""
+    """q of the large unit is q groups of the factor (review 13 S-2)."""
     _, xs = read_rel(t, "equal_groups_total", [q, k], f"{q.value} of the large unit is {q.value} groups of {k.value:,} of the small unit")
     if k.value in (10, 100, 1000):
         return t.step("pv.times_pow10", xs, f"{q.value} × {k.value:,}")
@@ -1650,7 +1650,7 @@ WHY_FIGURE = {"point": "one endpoint alone is a point", "line": "a straight path
               "angle": "two rays from one shared endpoint make an angle"}
 
 
-@family("name_figure", ["figure"], "the name of a figure: point, line, line segment, ray or angle (4.G.1)", "figure_name")
+@family("name_figure", ["figure"], "the name of a figure: point, line, line segment, ray or angle", "figure_name")
 class NameFigure:
     def solve(t):
         f = t.g("figure")
@@ -2136,7 +2136,7 @@ class HoursFraction:
     def solve(t):
         k = t.step("unit.factor", [t.g("from"), t.g("to")], "how many minutes in one hour?")
         m = unit_times(t, t.g("w"), k)
-        # n/d of an hour: the hour's minutes cut into d equal parts, n of them (4.NF.4 with a whole number of minutes)
+        # n/d of an hour: the hour's minutes cut into d equal parts, n of them (with a whole number of minutes)
         one = rel_div(t, "share_equally", k, t.g("d"), f"{k.value} minutes cut into {t.givens['d']} equal parts: one part times {t.givens['d']} makes {k.value}", "the minutes in an hour")
         part = one if t.givens["n"] == 1 else rel_mul(t, t.g("n"), one, f"{t.givens['n']} of those parts", "the parts", "the minutes in one part")
         # the quotient's digits sit in the division, not in a place-value column (note 79 §1): the sum
@@ -2170,7 +2170,7 @@ class OrderLengths:
 @family("dec_order", ["xs"], "the decimals from least to greatest", "dec_ascending")
 class DecOrder:
     def solve(t):
-        # every decimal counted in hundredths once (4.NF.5, item 36: decimals are compared as counts of one unit),
+        # every decimal counted in hundredths once (item 36: decimals are compared as counts of one unit),
         # then the counts placed one by one (insertion, LOG item 34)
         xs = items(t, "xs")
         counts, hund = [], None

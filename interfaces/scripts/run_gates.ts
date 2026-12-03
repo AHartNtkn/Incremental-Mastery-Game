@@ -5,7 +5,7 @@
 //   (procedure/pipeline.py runs it from content/<subject>/procedure, after the interfaces stage)
 //
 // Runs every item gate on the subject's compiled items (interfaces/src/<subject>/index.ts, made by the
-// interfaces stage), against the stored worked solutions (procedure/bank), the translation record
+// interfaces stage), against the stored worked solutions of the posed problems (procedure/solved), the translation record
 // (procedure/translation.json) and the registry of productions (procedure/productions.py, roles and
 // the base B through procedure/construct.py). Gates that read the DAG (G6 edges, G7 palette and realized
 // calls, G15 gate columns) are not run here: the DAG is built from these routes after this stage, and
@@ -50,10 +50,9 @@ const { ITEMS, CATALOG, CONSTANT } = (await import(pathToFileURL(MOD).href)) as 
 const constant = new Set(CONSTANT);
 const compiled = JSON.parse(readFileSync(join(ROOT, "interfaces", "src", subject, "items.json"), "utf8")) as { items: Record<string, { methods: { method: string; steps: { sig: string; key: string }[] }[] }>; refused?: { problem: string; family: string; reason: string }[] };
 const tr: Translation | undefined = existsSync(join(PROC, "translation.json")) ? JSON.parse(readFileSync(join(PROC, "translation.json"), "utf8")) : undefined;
+// the stored worked solutions of the problems the game poses: each skill's problems (procedure/solved, its
+// problems stage), each under its posed id, <family>@<seed>; never a sampled problem (procedure/tasks.md)
 const bank: Record<string, BankProblem> = {};
-for (const n of readdirSync(join(PROC, "bank"))) if (n.endsWith(".json")) { const q = JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")); bank[q.id] = q; }
-// a subject that stores each skill's problems (procedure/solved, its problems stage) poses those: each is a
-// stored worked solution under its posed id, <family>@<seed>
 if (existsSync(join(PROC, "solved"))) for (const n of readdirSync(join(PROC, "solved"))) if (n.endsWith(".json")) {
   const f = JSON.parse(readFileSync(join(PROC, "solved", n), "utf8")) as { family: string; seeds: { seed: number; givens: BankProblem["givens"]; traces: BankProblem["traces"] }[] };
   for (const x of f.seeds) bank[`${f.family}@${x.seed}`] = { id: `${f.family}@${x.seed}`, family: f.family, givens: x.givens, traces: x.traces } as BankProblem;

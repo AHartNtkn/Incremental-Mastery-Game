@@ -4,7 +4,8 @@
 //
 // The session judges a pick by src/engine/bindings.ts, which writes again the grammar and the ordered
 // readings that the subject's tools/bindings.py implements (the session cannot run Python). This check
-// is that reproduction (note 56 §3): on every context of every stored trace (bindings.annotate), for each
+// is that reproduction (note 56 §3): on every context of every posed problem's stored trace (procedure/solved,
+// never the sampled bank: procedure/tasks.md; bindings.annotate), for each
 // step type with a `ports` pick, the session's count of legal groups must equal bindings.count under the
 // published reading, and the session must decode the step's own binding, and each other order of it, as
 // bindings.decodes does. It exits non-zero on the first disagreement it lists. A subject without
@@ -38,8 +39,12 @@ laws = T.CONVENTIONS['laws']
 def sorted_(v):
     return [[k, P.REFINE[k](v) if k in getattr(P, 'REFINE', {}) else None] for k, f in P.SORTS.items() if f(v)]
 cases = []
-for f in sorted(glob.glob(sys.argv[2] + '/bank/*.json')):
-    q = json.load(open(f)); ts = [t['steps'] for t in q['traces']]
+posed = []
+for f in sorted(glob.glob(sys.argv[2] + '/solved/*.json')):
+    d = json.load(open(f))
+    posed += [{'id': d['family'] + '@' + str(x['seed']), 'family': d['family'], 'givens': x['givens'], 'traces': x['traces']} for x in d['seeds']]
+for q in posed:
+    ts = [t['steps'] for t in q['traces']]
     ann = BI.annotate(q, ts)
     for (t, sid), a in ann.items():
         st = next(s for s in ts[t] if s['id'] == sid)

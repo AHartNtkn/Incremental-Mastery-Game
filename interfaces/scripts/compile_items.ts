@@ -3,13 +3,13 @@
 //   node --import tsx <repo>/interfaces/scripts/compile_items.ts <subject>
 //   (procedure/pipeline.py runs it from content/<subject>/procedure)
 //
-// Reads the subject's stored worked solutions (procedure/bank/*.json), its translation record
-// (procedure/translation.json, §7.18 rule 14), its family declarations (procedure/domain/families.json,
-// the goal sentence of each family: its `requested` result, §7.18 rules 1 and 10), the base B
-// (procedure/construct.py base_of over productions.py) and the subject's template kit
+// Reads each skill's problems with their stored worked solutions (procedure/solved/*.json, the problems
+// stage), its translation record (procedure/translation.json, §7.18 rule 14), the skill definitions
+// (content/<subject>/skills.json: the goal sentence of each family, its `requested` result, §7.18 rules 1
+// and 10), the base B (procedure/construct.py base_of over productions.py) and the subject's template kit
 // (interfaces/src/kits/<subject>/index.ts, a chosen input written by the subject's thread: each
 // published template's language at a step). It calls compileItem, the one function that builds an
-// item, on every bank problem.
+// item, on every skill's problems. It never reads the sampled material (procedure/tasks.md).
 //
 // Writes, and nothing else:
 //   interfaces/src/<subject>/items.json   the compiled record (schema compiled-items/1): per item its
@@ -77,12 +77,12 @@ const tr: Translation = JSON.parse(readFileSync(TR, "utf8"));
 const NAMES_PATH = join(PROC, "..", "names.json");
 const NAMES: { families?: Record<string, { title?: string; goal?: string }>; types?: Record<string, string> } | undefined =
   existsSync(NAMES_PATH) ? JSON.parse(readFileSync(NAMES_PATH, "utf8")) : undefined;
-const families: { id: string; requested?: string | null; goal?: unknown }[] = JSON.parse(readFileSync(join(PROC, "domain", "families.json"), "utf8"));
-// a subject's anchor families (written by its split-anchor stage) state their requested result as a
-// value, `goal`, with `requested: null`; the kit's goal() gives its words (§7.18 rule 1)
-const ANCHORS = join(PROC, "anchor_families.json");
-if (existsSync(ANCHORS)) families.push(...JSON.parse(readFileSync(ANCHORS, "utf8")));
-const goal = new Map(families.map((f) => [f.id, f]));
+// each family's declaration, from the skill definitions (content/<subject>/skills.json, procedure/definitions.py):
+// the problem side never reads the sampled material (procedure/tasks.md). An anchor family states its
+// requested result as a value, `goal`, with `requested: null`; the kit's goal() gives its words (§7.18 rule 1)
+const SKILLS = join(PROC, "..", "skills.json");
+if (!existsSync(SKILLS)) refuse("no skill definitions (content/<subject>/skills.json): run the dag stage, which writes them");
+const goal = new Map(Object.entries((JSON.parse(readFileSync(SKILLS, "utf8")) as { families: Record<string, { requested?: string | null; goal?: unknown }> }).families));
 // The base B and each production's registered role, from productions.py through procedure/construct.py
 const sig: { base: string[]; roles: Record<string, Role> } = JSON.parse(execFileSync("python3", ["-c",
   "import json,sys; sys.path.insert(0, sys.argv[1]); import construct as C; P = C.signature(sys.argv[2]).PRODUCTIONS; " +
@@ -163,17 +163,15 @@ const kit: TemplateKit = (await import(pathToFileURL(KIT).href)).KIT;
 if (!kit?.responses || !kit.givenCarrier || !kit.productCarrier) refuse(`${KIT.slice(ROOT.length + 1)} exports no KIT with responses(), givenCarrier() and productCarrier() (§7.18 rules 7-10)`);
 
 type InstanceFile = { family: string; node?: string; whole?: boolean; seeds: { seed: number; givens: Record<string, unknown>; traces: BankProblem["traces"]; posed?: { requested?: string; goal?: unknown } }[] };
-// A subject that stores each skill's problems (procedure/solved/<node>.json, its problems stage; P "A skill's
-// problems") poses only those: one item per skill, its first problem the worked example and every other one
-// posed. A subject that does not yet (Book I, until its problems are written) still compiles its bank
-// problems with their stored instances.
+// The game poses each skill's own problems (procedure/solved/<node>.json, the problems stage; P "A skill's
+// problems"), never a sampled one: one item per skill, its first problem the worked example and every other
+// one posed. A subject whose skills have no problems yet compiles no items.
 const SOLVED = join(PROC, "solved");
-const solvedMode = existsSync(join(PROC, "problems"));
-const solvedFiles: InstanceFile[] = solvedMode && existsSync(SOLVED) ? readdirSync(SOLVED).filter((n) => n.endsWith(".json")).sort().map((n) => JSON.parse(readFileSync(join(SOLVED, n), "utf8")) as InstanceFile) : [];
+const solvedFiles: InstanceFile[] = existsSync(SOLVED) ? readdirSync(SOLVED).filter((n) => n.endsWith(".json")).sort().map((n) => JSON.parse(readFileSync(join(SOLVED, n), "utf8")) as InstanceFile) : [];
 const solvedBy = new Map(solvedFiles.map((f) => [f.family, f]));
-const instDir = INST || (solvedMode ? SOLVED : join(PROC, "instances"));
+const instDir = INST || SOLVED;
 const instancesOf = (f: string): InstanceFile | undefined => {
-  if (solvedMode && !INST) return solvedBy.get(f);
+  if (!INST) return solvedBy.get(f);
   const p = join(instDir, `${f}.json`); return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : undefined;
 };
 // the constant step types (theory/135 §3): every occurrence in the subject's stored worked solutions, the bank
@@ -181,27 +179,19 @@ const instancesOf = (f: string): InstanceFile | undefined => {
 const constant: string[] = (() => {
   const seen = new Map<string, Set<string>>();
   const add = (traces: BankProblem["traces"]) => { for (const t of traces ?? []) for (const st of t.steps) { const r = seen.get(st.rule) ?? new Set<string>(); r.add(JSON.stringify(st.result)); seen.set(st.rule, r); } };
-  if (solvedMode) for (const f of solvedFiles) for (const x of f.seeds) add(x.traces);
-  else {
-    for (const n of readdirSync(join(PROC, "bank"))) if (n.endsWith(".json")) add((JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")) as BankProblem).traces);
-    if (existsSync(instDir)) for (const n of readdirSync(instDir)) if (n.endsWith(".json")) for (const x of (JSON.parse(readFileSync(join(instDir, n), "utf8")) as InstanceFile).seeds) add(x.traces);
-  }
+  for (const f of solvedFiles) for (const x of f.seeds) add(x.traces);
   return [...seen].filter(([, v]) => v.size === 1).map(([k]) => k).sort();
 })();
 const constantSet = new Set(constant);
 // each instance is a problem of its own: the family's id and the seed
 const seedId = (f: string, k: number) => `${f}@${k}`;
-// one step posed alone keeps its anchor's definition (which step it is, where its product sits), never its inputs
-const anchorOf = (f: string) => {
-  if (!f.startsWith("step:")) return {};
-  const a = JSON.parse(readFileSync(join(PROC, "bank", `anchor-${f.slice(5)}.json`), "utf8")) as { written_anchor?: string; numbers?: string };
-  return { written_anchor: a.written_anchor, numbers: a.numbers };
-};
-const bank: (BankProblem & { node?: string })[] = (solvedMode
-  ? solvedFiles.filter((f) => f.seeds.length).map((f) => ({ id: seedId(f.family, f.seeds[0].seed), family: f.family, node: f.node, givens: f.seeds[0].givens, traces: f.seeds[0].traces, ...anchorOf(f.family) }) as BankProblem & { node?: string })
-  : readdirSync(join(PROC, "bank")).filter((n) => n.endsWith(".json")).sort().map((n) => JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")) as BankProblem))
+// one step posed alone is marked with the step it is; where its product sits is the record's (skills.json)
+const anchorOf = (f: string) => (f.startsWith("step:") ? { written_anchor: f.slice(5) } : {});
+// each skill's worked example (its first problem) stands for its item; the rest are its instances
+const bank: (BankProblem & { node?: string })[] = solvedFiles.filter((f) => f.seeds.length)
+  .map((f) => ({ id: seedId(f.family, f.seeds[0].seed), family: f.family, node: f.node, givens: f.seeds[0].givens, traces: f.seeds[0].traces, ...anchorOf(f.family) }) as BankProblem & { node?: string })
   .filter((q) => !onlyFamily || q.family === onlyFamily);
-if (onlyFamily && !bank.length) refuse(`no bank problem of family ${onlyFamily}`);
+if (onlyFamily && !bank.length) refuse(`no problems of family ${onlyFamily}`);
 
 // a chart family's products are placed by the subject's one placing function (theory/79 §1), the one
 // its certify stage counts the chart with: procedure/tools/chart.py place_of(traces, keys) -> one
@@ -229,7 +219,7 @@ if (chartFamilies.size) {
   for (const [q, v] of Object.entries(got)) { places[q] = v.places; written[q] = v.written; }
 }
 
-// every value the bank problems and their families' instances can show, sorted by the subject's SORTS in one
+// every value the worked examples and their families' instances can show, sorted by the subject's SORTS in one
 // call: one call per instance took most of a 5-minute compile
 sortAll([...bank.flatMap((q) => universe(q)), ...[...new Set(bank.map((q) => q.family))].flatMap((f) => {
   const inst = instancesOf(f);
@@ -245,7 +235,7 @@ const guessOf = (cat: Catalog<CState>, item: Item<CState>): number => {
 const refusals: string[] = [];
 const items: Record<string, unknown> = {};
 // per family: its stored instances, each compiled once here (a refusal is a finding about the instance's
-// stored trace or the record, as for a bank problem) and stored for the module to pose at load
+// stored trace or the record, as for a worked example) and stored for the module to pose at load
 type InstRec = { problem: BankProblem; prompt?: string; base: string[]; roles: Record<string, Role>; types: Record<string, unknown>; places?: Record<string, [number, string, number]>[]; written?: string[][]; ports: Record<string, Ports>; sorts: Record<string, Sorted> };
 const instances: Record<string, { seeds: InstRec[]; budget_max: number }> = {};
 const SAMPLE = 3; // instances compiled per family at build (the first seeds)
@@ -292,7 +282,7 @@ for (const q of bank) {
   // the family's declared goal, verbatim: rewording it would be text with no source; a goal stated as a
   // value reads as the kit's sentence for it
   const req = fam?.requested || (fam?.goal !== undefined ? kit.goal?.(fam.goal) : undefined);
-  if (!req) { refusals.push(`${q.id}: family ${q.family} declares no requested result in domain/families.json, and no goal the kit's goal() phrases in anchor_families.json (§7.18 rule 1)`); continue; }
+  if (!req) { refusals.push(`${q.id}: family ${q.family} declares no requested result, and no goal the kit's goal() phrases, in skills.json (§7.18 rule 1)`); continue; }
   // the player-facing goal sentence where the subject names its families (content/<subject>/names.json):
   // a family's own goal, or a one-step family's step name
   const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
@@ -308,7 +298,7 @@ for (const q of bank) {
   // and recall of a problem met before; the game draws each member's answer class uniformly from those it can
   // still pose (game/src/core/problems.ts scoredSeeds), so a fresh group of n is passed skill-free with at
   // most freshWorst(draw, n), and n is the fewest that brings it to MAX_GUESS (engine/skillfree.ts). The
-  // members compiled here are the worked example's group: the bank problem, then one problem of each next
+  // members compiled here are the worked example's group: the worked example, then one problem of each next
   // class in turn. Where no group of the family's distinct problems meets the bound (a class too small, or
   // one answer right on every class), random play alone sizes it and G4 reports the rest.
   let members: BankProblem[] | undefined;
@@ -339,7 +329,7 @@ for (const q of bank) {
       let n = freshSize(draw, MAX_GUESS) ?? (g > MAX_GUESS ? Math.ceil(Math.log(MAX_GUESS) / Math.log(g)) : 1);
       const chart = chartFamilies.has(q.family);
       if (n >= 2 && distinct >= 2) {
-        // the worked example's group: the bank problem, then the first unused problem of each next class
+        // the worked example's group: the worked example, then the first unused problem of each next class
         const order: number[] = [0], ks = [...new Set(classes)];
         for (let i = 1; order.length < Math.min(n, pool.length); i++) {
           const c = ks[(ks.indexOf(classes[0]) + i) % ks.length];

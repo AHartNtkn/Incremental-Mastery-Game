@@ -102,6 +102,8 @@ class Checker:
     # ---- step 1: the domain (note 39 S4)
     def domain(self):
         d = self.proc / "domain"
+        if (d / "statements.json").exists():
+            return self.statements(d)
         missing = False
         for f in ("sources.csv", "items.csv", "families.json"):
             if not (d / f).exists():
@@ -128,6 +130,26 @@ class Checker:
             if str(r.get("in_scope", "")).strip().lower() in ("1", "true", "yes", "y"):
                 if r.get("family", "") and r.get("family", "") not in fams:
                     self.fail(f"Sample: in-scope item {r.get('source')}/{r.get('item')} names no family in families.json")
+        return fams
+
+    def statements(self, d):
+        """The domain as the skill side reads it: the sample stage's stripped statements (procedure/tasks.md
+        row 1), each naming a family of families.json; never the item table's standards or tags."""
+        fams = {f["id"]: f for f in json.loads((d / "families.json").read_text())} if (d / "families.json").exists() else {}
+        if not fams:
+            self.fail(f"Sample: {d / 'families.json'} is missing (note 39 S4: the domain is stored before any trace)")
+            return {}
+        for fid, f in fams.items():
+            for k in ("givens", "requested", "checker"):
+                if k not in f:
+                    self.fail(f"Sample: family {fid} has no '{k}'")
+        rows = json.loads((d / "statements.json").read_text())
+        if not rows:
+            self.fail("Sample: statements.json has no problems")
+        self.support = {r["family"] for r in rows}
+        for r in rows:
+            if r["family"] not in fams:
+                self.fail(f"Sample: sampled problem {r['id']} names no family in families.json")
         return fams
 
     # ---- step 2: traces (§7.16 rules 1, 2, 8–12)
@@ -397,13 +419,20 @@ class Checker:
     # ---- step 5: translation into hands-on items (note 15 §7.18)
     def posed(self):
         """The problems the game poses, {family, traces}: every skill's problems (procedure/solved/, the
-        problems stage; P "A skill's problems") where the subject stores them, otherwise its bank problems
-        (a subject whose skills' problems are not written yet)."""
+        problems stage; P "A skill's problems"). A sampled problem is never posed."""
         solved = self.proc / "solved"
-        if (self.proc / "problems").exists():
-            return [{"family": d["family"], "traces": x["traces"]} for f in sorted(solved.glob("*.json"))
-                    for d in [json.loads(f.read_text())] for x in d["seeds"]]
-        return [json.loads(f.read_text()) for f in sorted((self.proc / "bank").glob("*.json"))] if (self.proc / "bank").exists() else []
+        return [{"family": d["family"], "traces": x["traces"]} for f in sorted(solved.glob("*.json"))
+                for d in [json.loads(f.read_text())] for x in d["seeds"]] if solved.exists() else []
+
+    def definitions(self):
+        """The skill definitions the problem side reads (content/<subject>/skills.json, procedure/definitions.py):
+        the translate stage runs in a checkout without the sampled material (procedure/tasks.md)."""
+        p = self.proc.parent / "skills.json"
+        if not p.exists():
+            self.fail("Translate: skills.json is missing (the dag stage writes it with procedure/definitions.py)")
+            return {}
+        self.defs = json.loads(p.read_text())
+        return self.defs["families"]
 
     def used_rules(self):
         used = set()
@@ -467,18 +496,13 @@ class Checker:
                           "e = 1 - s - g > 0 (§7.18 rule 8), and a type without one lists its free commits (note 91 rule 1)")
             elif e is not None and (isinstance(e, bool) or not isinstance(e, (int, float)) or e <= 0):
                 self.fail(f"Translate: step type {rule} has evidence {e!r}; every required commit needs e = 1 - s - g > 0 (§7.18 rule 8)")
-        in_scope = set()
-        with open(self.proc / "domain" / "items.csv", newline="") as fh:
-            for r in csv.DictReader(fh):
-                if str(r.get("in_scope", "")).strip().lower() in ("1", "true", "yes", "y"):
-                    in_scope.add(r.get("family", ""))
+        in_scope = {f for f, d in fams.items() if d.get("in_scope")}
         frec = tr.get("families", {})
-        if (self.proc / "problems").exists():
-            # a family is translated when its skill has problems; one with none yet is short (the problems stage)
-            have = {q["family"] for q in self.posed()}
-            for fid in sorted(in_scope & set(fams) - have):
-                self.outstanding.append(f"family {fid}: its skill has no problems yet")
-            in_scope &= have
+        # a family is translated when its skill has problems; one with none yet is short (the problems stage)
+        have = {q["family"] for q in self.posed()}
+        for fid in sorted(in_scope & set(fams) - have):
+            self.outstanding.append(f"family {fid}: its skill has no problems yet")
+        in_scope &= have
         self.lost_mass(tr, rfams)
         for fid in sorted(in_scope & set(fams) - set(rfams)):
             f = frec.get(fid)
@@ -563,14 +587,8 @@ class Checker:
         if not rfams:
             return
         lm = (tr.get("refused") or {}).get("lost_mass") or {}
-        w = of = 0.0
-        with open(self.proc / "domain" / "items.csv", newline="") as fh:
-            for r in csv.DictReader(fh):
-                if str(r.get("in_scope", "")).strip().lower() in ("1", "true", "yes", "y"):
-                    x = float(r.get("weight") or 0)
-                    of += x
-                    if r.get("family", "") in rfams:
-                        w += x
+        of = self.defs["weight_of"]
+        w = sum(d["weight"] for f, d in self.defs["families"].items() if f in rfams)
         got = (lm.get("weight"), lm.get("of"), lm.get("share"))
         ok = all(isinstance(v, (int, float)) for v in got) and abs(got[0] - w) < 1e-3 and abs(got[1] - of) < 1e-3 \
             and abs(got[2] - (w / of if of else 0)) < 1e-5
@@ -657,13 +675,18 @@ class Checker:
         except ConstructionError as e:
             self.fail(str(e))
             self.ports_ok = False
+        if self.stage == "translate":
+            # the problem side's check: it reads the skill definitions, never the sampled material, whose
+            # checks are the units stage's (procedure/tasks.md)
+            fams = self.definitions()
+            if fams:
+                self.translation(fams, P)
+            return self.errors
         fams = self.domain()
         rows = self.bank(self.with_anchor_families(fams), P)
         atom_of = self.split(rows, P)
         self.anchors(rows, atom_of)
         self.dag_units(atom_of)
-        if self.stage == "translate":
-            self.translation(fams, P)
         return self.errors
 
 

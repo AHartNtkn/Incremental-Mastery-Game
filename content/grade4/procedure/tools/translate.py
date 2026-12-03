@@ -122,7 +122,7 @@ CONVENTIONS = {
 # ---------------------------------------------------------------- vocabularies of option types
 SIGNS = ["<", "=", ">"]
 YESNO = [True, False]
-FIGURE_NAMES = ["point", "line", "line segment", "ray", "angle"]          # 4.G.1's named figures
+FIGURE_NAMES = ["point", "line", "line segment", "ray", "angle"]          # the named figures
 VOCAB = {
     **{r: SIGNS for r in ("cmp.digits", "cmp.whole", "frac.cmp_like", "frac.via_benchmark", "frac.via_gap",
                           "frac.via_numerators", "unit.compare")},
@@ -135,8 +135,8 @@ VOCAB = {
 
 # Steps whose assessed act is writing a form (§7.18 rule 8, resolution §3 (c)–(d)): a menu of
 # completed answers would supply a recognition response instead, so no drag of a finished value
-# is eligible. Each is a standard's written form: numerals and expanded form (4.NBT.2), the chart
-# (4.NBT.1), fractions (4.NF), decimals (4.NF.6), equations (4.OA.2–3).
+# is eligible. Each is a written form the subject uses: numerals and expanded form, the chart,
+# fractions, decimals, equations.
 WRITTEN = {"pv.split": "chart-field", "pv.compose": "number-field", "pv.combine": "number-field",
            "pv.term_tens": "number-field", "pv.term_hundreds": "number-field", "pv.term_thousands": "number-field",
            "pv.term_ten_thousands": "number-field", "pv.term_hundred_thousands": "number-field",
@@ -172,34 +172,26 @@ def flat_ints(v, out):
             flat_ints(x, out)
 
 
-_SOURCE_KEY = {}
+# the skill side's handoff (procedure/definitions.py, procedure/tasks.md §3): each step posed alone, with the
+# family of the trace it was written from and its key there; the problem side never reads that trace
+DEFS = json.loads((HERE.parent / "skills.json").read_text())
+
+
+def source_key(rule, kind="trace"):
+    """A step posed alone whose step has a chart cell in the trace it was written from: its layout is that
+    chart cut to the step's column (note 79 §2.1). The step's key there under `kind` (note 101 Rule K), or
+    None (skills.json, written by grade 4's tools/definitions_hook.py)."""
+    k = ((DEFS["steps"].get(rule) or {}).get("source_key") or {}).get(kind)
+    return tuple(k) if k else None
+
+
+def source_family(rule):
+    return (DEFS["steps"].get(rule) or {}).get("source_family")
 
 
 def anchor_source_key(q):
-    """A written anchor isolates one step of a sampled trace (tools/split_anchor.py, "the inputs of <problem>
-    step <id>"). When that step has a chart cell there, its layout is that trace's chart cut to the step's
-    column (note 79 §2.1): the source's key, or None."""
-    if not q.get("written_anchor"):
-        return None
-    if q["id"] in _SOURCE_KEY:
-        return _SOURCE_KEY[q["id"]]
-    m = re.search(r"the inputs of (\S+) step (\S+?)\)?$", q.get("numbers", ""))
-    key = None
-    if m:
-        src = HERE / "bank" / f"{m.group(1)}.json"
-        if src.exists():
-            sq = json.loads(src.read_text())
-            rule = q["traces"][0]["steps"][0]["rule"]
-            for t in sq.get("traces") or []:
-                steps = []
-                walk(t["steps"], steps, sq)
-                st = [x for x, _ in steps]
-                if any(x["id"] == m.group(2) and x["rule"] == rule for x in st) and any(x["rule"] == "pv.compose" for x in st):
-                    key = CH.place_of([st])[0].get(m.group(2))
-                    if key:
-                        break
-    _SOURCE_KEY[q["id"]] = key
-    return key
+    """The trace key of a posed problem that is one step alone (its `written_anchor`), or None."""
+    return source_key(q["written_anchor"]) if q.get("written_anchor") else None
 
 
 def contexts_of(problems):

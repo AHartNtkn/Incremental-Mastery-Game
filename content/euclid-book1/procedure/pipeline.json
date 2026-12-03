@@ -61,16 +61,23 @@
   },
   {
    "id": "dag",
-   "governs": "note 15 §§7.13-7.15; note 35; note 67 §3; procedure/guard.py",
+   "governs": "note 15 §§7.13-7.15; note 35; note 67 §3; procedure/guard.py; procedure/tasks.md §3 (the skill definitions, the one handoff to the problem side)",
    "run": [
     [
      "python3",
      "../../../procedure/dag.py",
      "../../euclid-book1"
+    ],
+    [
+     "python3",
+     "../../../procedure/definitions.py",
+     "../../euclid-book1"
     ]
    ],
    "outputs": [
-    "/content/euclid-book1/dag.json"
+    "/content/euclid-book1/dag.json",
+    "defined_by.json",
+    "/content/euclid-book1/skills.json"
    ]
   },
   {

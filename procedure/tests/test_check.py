@@ -4,6 +4,7 @@ import json, pathlib, shutil, sys, tempfile, unittest
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
 from check import Checker, joint_best, brute_best  # noqa: E402
+import definitions  # noqa: E402
 
 
 class PlantedViolations(unittest.TestCase):
@@ -11,6 +12,17 @@ class PlantedViolations(unittest.TestCase):
         self.tmp = pathlib.Path(tempfile.mkdtemp())
         shutil.copytree(HERE / "fixture", self.tmp / "s")
         self.p = self.tmp / "s" / "procedure"
+        # the translate stage reads the skill definitions and the posed problems, never the bank
+        # (procedure/tasks.md): the fixture's are made from its bank, as the dag and problems stages would
+        (self.tmp / "s" / "skills.json").write_text(json.dumps(definitions.build(self.tmp / "s")))
+        solved = self.p / "solved"
+        solved.mkdir()
+        by = {}
+        for f in sorted((self.p / "bank").glob("*.json")):
+            q = json.loads(f.read_text())
+            by.setdefault(q["family"], []).append({"seed": len(by.get(q["family"], [])) + 1, "givens": q["givens"], "traces": q["traces"]})
+        for fam, seeds in by.items():
+            (solved / f"{fam}.json").write_text(json.dumps({"node": fam, "family": fam, "seeds": seeds}))
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
@@ -308,6 +320,7 @@ class PlantedViolations(unittest.TestCase):
         (self.p / "domain" / "items.csv").write_text(
             "source,item,tag,type,in_scope,key,family,weight\n"
             "toy,1,T.1,constructed,yes,42,add2,3.0\ntoy,2,T.1,constructed,yes,7,add1,1.0\n")
+        (self.tmp / "s" / "skills.json").write_text(json.dumps(definitions.build(self.tmp / "s")))   # the dag stage reruns
         def f(d):
             for c in d["candidates"]["types"]["u.compose"]:
                 c["e"] = 0

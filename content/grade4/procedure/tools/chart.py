@@ -351,9 +351,10 @@ if __name__ == "__main__":
     import glob, pathlib, sys
     here = pathlib.Path(__file__).resolve().parent.parent
     by = {}
-    for f in sorted(glob.glob(str(here / "bank" / "*.json"))):
-        q = json.load(open(f))
-        by.setdefault(q["family"], Tally()).add([tr["steps"] for tr in q.get("traces") or []])
+    for f in sorted(glob.glob(str(here / "solved" / "*.json"))):     # the posed problems (procedure/tasks.md)
+        d = json.load(open(f))
+        for x in d["seeds"]:
+            by.setdefault(d["family"], Tally()).add([tr["steps"] for tr in x.get("traces") or []])
     for fid, t in sorted(by.items()):
         d = t.derive()
         if d and (len(sys.argv) < 2 or fid in sys.argv[1:]):

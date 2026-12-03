@@ -422,7 +422,7 @@ def build(items_record, split_record, P, subject="?", equivalences=None, names=N
                             f"contracts, so the bank has a circular call, a construction error (§7.13 item 2; note 35 L2). "
                             f"If they are one task, the subject declares it: translation.json families[F].same_task = G with a why (L1; note 67 C5)."
                             for c in cycles])
-        topo = list(graphlib.TopologicalSorter({v: pred[v] for v in sorted(nodes)}).static_order())
+        topo = list(graphlib.TopologicalSorter({v: sorted(pred[v]) for v in sorted(nodes)}).static_order())
         closure = {}
         for v in topo:
             c = set()
@@ -560,15 +560,23 @@ def run(subject):
     proc = subject / "procedure"
     rec = traced_problems(proc / "bank")
     P = construct.signature(proc)
-    tr_path = proc / "translation.json"
-    tr = json.loads(tr_path.read_text()) if tr_path.exists() else {}
-    eq = {F: d["same_task"] for F, d in (tr.get("families") or {}).items() if isinstance(d, dict) and d.get("same_task")}
-    for F in eq:
-        if not str(tr["families"][F].get("why") or "").strip():
-            raise DagError([f"translation.json: families[{F!r}] declares same_task without a 'why' (note 67 C5)"])
+    # registry equivalences (note 35 L1, note 67 C5) come from the step library, never from the problem side's
+    # translation record (procedure/tasks.md: the skill side does not read what the problem side writes)
+    fams = {it["family"] for it in rec["items"].values()}
+    eq = {}
+    for F, d in sorted(getattr(P, "SAME_TASK", {}).items()):
+        canon, why = d if isinstance(d, (tuple, list)) else (d, "")
+        if not str(why or "").strip():
+            raise DagError([f"productions.py: SAME_TASK[{F!r}] declares an equivalence without a reason (note 67 C5)"])
+        if F in fams:
+            eq[F] = canon
     names_path = subject / "names.json"            # player-facing titles, when the subject writes them
     names = json.loads(names_path.read_text()) if names_path.exists() else {}
     dag = build(rec, json.loads((proc / "split.json").read_text()), P, name, eq, names)
+    # dag.json is read by the problem side and the game (procedure/tasks.md §3): it names no sampled problem.
+    # Which bank problems define each node is a skill-side record of its own.
+    defined = {n["id"]: n.pop("defined_by") for n in dag["nodes"]}
+    (proc / "defined_by.json").write_text(json.dumps(defined, indent=1, sort_keys=True) + "\n")
     out = subject / "dag.json"
     out.write_text(json.dumps(dag, indent=1) + "\n")
     return dag

@@ -7,8 +7,8 @@ production, so a step can never state a result its rule does not give)
 and its reason in the learner's terms. The methods below are the methods
 taught in grade 4 for each kind of problem; a family's solution composes
 them. Multiplication and division use the grade 4 place-value strategies
-(partial products, partial quotients: 4.NBT.5, 4.NBT.6), addition and
-subtraction the column methods (4.NBT.4). Every choice a method makes on
+(partial products, partial quotients), addition and
+subtraction the column methods. Every choice a method makes on
 the way is a decision step with its options and the feature that settles
 it (§7.16 rule 10). Revised after the first trace review
 (the first trace review).
@@ -295,7 +295,7 @@ def count_places(t, n, what):
     return t.places[n.ref]
 
 
-# ------------------------------------------------------------------ addition and subtraction (4.NBT.4)
+# ------------------------------------------------------------------ addition and subtraction
 def _bring_down(t, cell, place, others=()):
     """A digit written into the answer row unchanged: nothing, or only 0s, to add to it or take from it.
     Every addition and subtraction writes its answer in a new row, so the digit is always written
@@ -478,7 +478,7 @@ def add_many(t, refs, what="the parts"):
     return as_number(t, column_add_many(t, refs, [f"one of {what}"] * len(refs)), "the sum")
 
 
-# ------------------------------------------------------------------ multiplication: partial products (4.NBT.5)
+# ------------------------------------------------------------------ multiplication: partial products
 def _pow10(x):
     return x in (10, 100, 1000)
 
@@ -497,7 +497,7 @@ def fact_or_one(t, a, b, reason, tail=""):
 
 def multiply(t, a, b, wa="the first factor", wb="the second factor"):
     """a × b. A fact when both are one digit; 1 × a number is that number; a number times 10, 100 or
-    1,000 shifts it; otherwise partial products (4.NBT.5): each nonzero place of one factor times each
+    1,000 shifts it; otherwise partial products: each nonzero place of one factor times each
     nonzero place of the other, then added. Where both places are above the ones, which place the
     product lands in is its own step (tens × tens make hundreds)."""
     if 1 in (a.value, b.value):
@@ -542,9 +542,9 @@ def multiply(t, a, b, wa="the first factor", wb="the second factor"):
     return add_many(t, parts, "the partial products") if len(parts) > 1 else parts[0]
 
 
-# ------------------------------------------------------------------ division: partial quotients (4.NBT.6)
+# ------------------------------------------------------------------ division: partial quotients
 def divide(t, a, b, what="the number being divided", need_q=True):
-    """a ÷ b (b one digit), place by place from the highest (4.NBT.6): how many groups of b the units of
+    """a ÷ b (b one digit), place by place from the highest: how many groups of b the units of
     this place make, what they use up, and what is left, which joins the next place's units.
     Returns (quotient, remainder); without need_q, the quotient's digits are left in the chart
     (a list, highest first) and read off only by a caller that uses it."""
@@ -615,7 +615,7 @@ def quotient(t, a, b, what="the number being divided"):
 
 
 def divides(t, n, k, what="the number"):
-    """Whether k divides n (4.OA.4): a fact when n is in k's facts; for 2, 5 and 10 the ones digit;
+    """Whether k divides n: a fact when n is in k's facts; for 2, 5 and 10 the ones digit;
     otherwise divide and look at what is left (LOG item 30)."""
     if 1 <= k.value <= 10 and n.value <= 10 * k.value:
         return t.step("test.divides", [n, k], f"is {n.value} in the {k.value}s facts?")
@@ -631,7 +631,7 @@ def divides(t, n, k, what="the number"):
     return t.step("test.zero", [r], f"{r.value} left over: {'nothing left, so it divides' if r.value == 0 else 'it does not divide'}")
 
 
-# ------------------------------------------------------------------ factors (4.OA.4)
+# ------------------------------------------------------------------ factors
 def partner(t, n, K):
     """The other factor of a pair, once K is known to divide n: a fact, or the quotient already found."""
     if n.value <= 10 * K.value:
@@ -653,7 +653,7 @@ def pair_decision(t, d, K):
 
 
 def factor_pairs(t, n, first_only=False):
-    """Factor pairs (4.OA.4): 1 and n, then 2, 3, … in turn. Before each number, decide whether to try
+    """Factor pairs: 1 and n, then 2, 3, … in turn. Before each number, decide whether to try
     it: stop when it reaches the partner of the last pair found (every pair from there on is already
     found), or when the times tables are done (10: below 100 every pair other than 1 × n has a member
     of 9 or less; LOG item 29). first_only: stop at the first factor other than 1 (the prime test).
@@ -685,7 +685,7 @@ def factor_pairs(t, n, first_only=False):
     return lo + hi, tests
 
 
-# ------------------------------------------------------------------ comparing and rounding (4.NBT.2, 4.NBT.3)
+# ------------------------------------------------------------------ comparing and rounding
 def compare_big(t, a, b, wa="the first number", wb="the second number"):
     """Compare two whole numbers: first how many places, then place by place from the highest."""
     na, nb = count_places(t, a, wa), count_places(t, b, wb)
@@ -780,7 +780,7 @@ def round_digit(t, n, unit, what="the number"):
     return as_number(t, digits, "the rounded number")
 
 
-# ------------------------------------------------------------------ fractions (4.NF.1, 4.NF.2)
+# ------------------------------------------------------------------ fractions
 def common_scale(t, a_n, a_d, c_n, c_d):
     """Two fractions over one denominator, which is written (review 3 M1). Returns (num1, num2, den)."""
     opts = (["already the same", "scale one fraction", "use the product of the denominators"],
@@ -803,7 +803,7 @@ def common_scale(t, a_n, a_d, c_n, c_d):
 
 
 def unit_counts(t, ns, d):
-    """Fractions over d read as counts of parts of size 1/d (4.NF.3a, 4.NF.4a; review 11 S-1); where there are
+    """Fractions over d read as counts of parts of size 1/d (review 11 S-1); where there are
     several, that their parts are the same size is decided first (review 11 M-1)."""
     if len(ns) > 1:
         t.step("frac.decide_same", [d, d], f"all are in {parts_name(d.value)}: the parts are the same size, so the counts can be worked",
@@ -864,7 +864,7 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
                 a_n, a_d = N, multiply(t, a_d, c_n, "the denominator", "the other numerator")
                 c_n, c_d = N, multiply(t, c_d, a_n0, "the denominator", "the other numerator")
             else:
-                # creating common numerators (4.NF.2): scale the fraction with the smaller numerator (review 11 S-2)
+                # creating common numerators: scale the fraction with the smaller numerator (review 11 S-2)
                 t.step("frac.decide_num_same", [a_n, c_n], f"{max(a_n.value, c_n.value)} is a multiple of {min(a_n.value, c_n.value)}: scale the fraction with fewer parts", nopts)
                 big, small = (a_n, c_n) if a_n.value > c_n.value else (c_n, a_n)
                 k = quotient(t, big, small, "the larger numerator")
@@ -1038,7 +1038,7 @@ def mixed_answer(t, w, n, d):
     return ans(t, [w, f], f"{w.value} {n.value}/{d.value}")
 
 
-# ------------------------------------------------------------------ decimals (4.NF.5–7)
+# ------------------------------------------------------------------ decimals
 def read_dec(t, x):
     """A decimal read as a count of its last place's unit: '0.37' is 37 hundredths."""
     r = t.step("dec.read", [x], f"{x.value}: {P._dec_read(x.value)[0]} {'hundredths' if P._dec_read(x.value)[1] == 100 else 'tenths'}")

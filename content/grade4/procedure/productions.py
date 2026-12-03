@@ -33,7 +33,7 @@ from fractions import Fraction as _F
 
 
 def _figure_name(f):
-    """The 4.G.1 name of a figure drawn as {rays, endpoints, common_endpoint}: a point is one endpoint alone,
+    """The name of a figure drawn as {rays, endpoints, common_endpoint}: a point is one endpoint alone,
     a line segment two endpoints, a line neither, a ray one ray from an endpoint, an angle two rays from one
     shared endpoint; None for any other drawing."""
     r, e = f.get("rays", 0), f.get("endpoints", 1 if f.get("rays") else 0)
@@ -187,7 +187,7 @@ def _num_scale(v):
     return "scale one fraction" if (v[1] % v[0] == 0 or v[0] % v[1] == 0) else "use the product of the numerators"
 
 def _one_settles(an, ad, cn, cd):
-    """Placing each fraction against 1 (4.NF.2: a benchmark such as 1/2; 1 is the other benchmark the bank
+    """Placing each fraction against 1 (a benchmark such as 1/2; 1 is the other benchmark the bank
     uses) settles the order when they fall on different sides of 1, or both are 1 (review 12 S-1)."""
     a, c = _rel(an, ad), _rel(cn, cd)
     return a != c or a == "="
@@ -252,7 +252,7 @@ def _place_gap(v):
 
 def _numerators_apply(an, ad, cn, cd):
     """Comparing by the sizes of the parts applies whenever both numerators are at least 1 (creating
-    common numerators, 4.NF.2: equal already, one scaled, or both scaled by the other's numerator;
+    common numerators: equal already, one scaled, or both scaled by the other's numerator;
     review 13 S-1), unless the fractions are the same."""
     if not (an >= 1 and cn >= 1 and ad != cd):   # parts already the same size: scaling numerators shortens nothing (review 14 M-2)
         return False
@@ -389,7 +389,7 @@ PRODUCTIONS = {
     "pv.zero_out": dict(role="execute", arity=1, run=lambda v: 0, in_bounds=lambda v: _digit(v[0])),
     "pv.digit_up": dict(role="execute", arity=1, run=lambda v: v[0] + 1, in_bounds=lambda v: _digit(v[0])),
     # how a numerator over 10 is written over 100 (inputs: the numerator and the two denominators): find the
-    # scale and multiply, or each tenth is ten hundredths (4.NF.5; review 16 M-3)
+    # scale and multiply, or each tenth is ten hundredths (review 16 M-3)
     "frac.meth_find_scale": dict(role="choose", arity=3, picks="find the scale", in_bounds=lambda v: _int(*v),
                                  check=lambda v, r: r == "find the scale"),
     "frac.meth_tenths": dict(role="choose", arity=3, picks="each tenth is ten hundredths", in_bounds=lambda v: _int(*v),
@@ -498,7 +498,7 @@ PRODUCTIONS = {
                      in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 10 and 0 <= v[0] <= 10 * v[1] and v[0] % v[1] == 0),
     "div.qdigit": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
                        in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 9 and 0 <= v[0] < 10 * v[1]),
-    # divisibility by the ones digit (4.OA.4): input the ones digit
+    # divisibility by the ones digit: input the ones digit
     "test.even": dict(role="infer", arity=1, run=lambda v: v[0] % 2 == 0, in_bounds=lambda v: _digit(v[0])),
     "test.ends_0_or_5": dict(role="infer", arity=1, run=lambda v: v[0] in (0, 5), in_bounds=lambda v: _digit(v[0])),
     "test.ends_0": dict(role="infer", arity=1, run=lambda v: v[0] == 0, in_bounds=lambda v: _digit(v[0])),
@@ -561,7 +561,7 @@ PRODUCTIONS = {
     # how two fractions are compared, where both taught methods apply (inputs: the two numerators and
     # denominators): against one half, or over a common denominator (LOG item 40)
     # how mixed numbers are added or subtracted: wholes and parts separately, or each turned into parts
-    # first (4.NF.3c teaches both; LOG item 40). Either always works.
+    # first (both are taught; LOG item 40). Either always works.
     "mix.meth_wholes": dict(role="choose", arity=None, picks="wholes and parts separately", in_bounds=lambda v: _int(*v),
                             check=lambda v, r: r == "wholes and parts separately"),
     "mix.meth_convert": dict(role="choose", arity=None, picks="turn each into parts", in_bounds=lambda v: _int(*v),
@@ -644,7 +644,7 @@ PRODUCTIONS = {
                      in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2 and v[1] in ("inner scale", "outer scale")),
     "ang.count_degrees": dict(role="recognize", arity=1, run=lambda v: v[0], in_bounds=lambda v: _int(v[0]) and 0 < v[0] <= 360),
     "ang.is_straight": dict(role="recognize", arity=1, run=lambda v: abs(v[0][0] - v[0][1]) == 180, in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2),
-    # 4.G.1's named figures, from what the figure is drawn with (NYSTP-2025-36 offers these five names)
+    # the named figures, from what the figure is drawn with (NYSTP-2025-36 offers these five names)
     "geo.name_angle": dict(role="recognize", arity=1, run=lambda v: _figure_name(v[0]),
                            in_bounds=lambda v: isinstance(v[0], dict) and _figure_name(v[0]) is not None),
     # the sides of a shape: from its name, or from its four sides written out when they are all equal (a square
@@ -653,7 +653,7 @@ PRODUCTIONS = {
                            in_bounds=lambda v: v[0] in ("triangle", "square", "rectangle")),
     # a rectangle whose length and width are equal is a square (inputs: its length and width; LOG item 79)
     "geo.is_square": dict(role="recognize", arity=2, run=lambda v: "square", in_bounds=lambda v: _int(*v) and v[0] == v[1] >= 1),
-    # ten hundredths make a tenth (4.NF.5 in reverse; LOG item 78): a count of hundredths, a multiple of ten, as tenths
+    # ten hundredths make a tenth (tenths as hundredths in reverse; LOG item 78): a count of hundredths, a multiple of ten, as tenths
     "pv.tenths_of": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and v[0] % 10 == 0 and 0 < v[0] <= 990),
 
     # ---- number names
@@ -712,7 +712,7 @@ PRODUCTIONS = {
     "eq.decide_factor": dict(role="choose", arity=1, picks="factor × ? = total", in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2,
                              check=lambda v, r: r == "factor × ? = total"),
     # d/d of a whole is 1 whole (inputs: the parts, the parts in a whole)
-    # a fraction read as a count of unit parts: n/d is n parts of size 1/d (4.NF.3a, 4.NF.4a; review 11 S-1)
+    # a fraction read as a count of unit parts: n/d is n parts of size 1/d (review 11 S-1)
     "frac.unit_count": dict(role="recognize", arity=2, run=lambda v: v[0], in_bounds=lambda v: _int(*v) and v[0] >= 0 and v[1] >= 2),
     # a count of parts of size 1/d named as a fraction: the parts keep their size (inputs: the count, d)
     "frac.of_parts": dict(role="infer", arity=2, run=lambda v: [v[0], v[1]], in_bounds=lambda v: _int(*v) and v[0] >= 0 and v[1] >= 2),
@@ -748,7 +748,7 @@ for _sit in PATTERN:
 for _sym, _name in (("÷", "divide"), ("×", "recall_factor"), ("−", "subtract"), ("+", "recall_part")):
     PRODUCTIONS[f"meth.{_name}"] = _method(_sym)
 # a rectangle's perimeter (input: its four sides): add the four, or add a length and a width and double
-# the sum (4.MD.3, 2 × (l + w)); either always works (LOG item 46)
+# the sum (2 × (l + w)); either always works (LOG item 46)
 _PERIM = lambda v: isinstance(v[0], list) and len(v[0]) == 4 and v[0][0] == v[0][2] and v[0][1] == v[0][3]
 PRODUCTIONS["meth.add_sides"] = dict(role="choose", arity=1, picks="add the four sides", in_bounds=_PERIM,
                                      check=lambda v, r: r == "add the four sides")
@@ -763,7 +763,7 @@ PRODUCTIONS["meth.subtract_each"] = dict(role="choose", arity=None, picks="take 
 PRODUCTIONS["meth.add_known_first"] = dict(role="choose", arity=None, picks="add the known parts first", in_bounds=_SEVERAL,
                                            check=lambda v, r: r == "add the known parts first")
 # equal groups of two kinds with the same count (n at p1 and n at p2; inputs: the three clauses): multiply
-# each and add, or add the prices and multiply once (4.OA.3, the distributive property; LOG item 52)
+# each and add, or add the prices and multiply once (the distributive property; LOG item 52)
 _TWO = lambda v: len(v) == 3 and all(_part(x) for x in v)
 PRODUCTIONS["meth.each_then_add"] = dict(role="choose", arity=3, picks="multiply each, then add", in_bounds=_TWO,
                                          check=lambda v, r: r == "multiply each, then add")
@@ -784,7 +784,7 @@ PRODUCTIONS["ord.meth_insert"] = dict(role="choose", arity=None, picks="insert t
                                       check=lambda v, r: r == "insert them one by one")
 PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and (_part(v[0]) or len(v) == 2 and _int(*v)), check=_rect_sides)
 # equal rows of a number with none left over (input: the clause): the number of rows and the number in each
-# row are a factor pair of it, so the row sizes are its factors (4.OA.4; review 12 M-2)
+# row are a factor pair of it, so the row sizes are its factors (review 12 M-2)
 PRODUCTIONS["rel.arrays"] = dict(role="recognize", arity=1, in_bounds=lambda v: _part(v[0]),
                                  check=lambda v, r: any(a["situation"] == "arrays" and r == a["q"][0] for a in v[0]["asks"]),
                                  accepted_runs=lambda v: [[a["q"][0], a["q"][0]] for a in v[0]["asks"] if a["situation"] == "arrays" and _int(a["q"][0])])

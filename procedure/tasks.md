@@ -94,8 +94,9 @@ statement or numbers. A document that quotes one is fixed.
   side reports the step type and the reason. It never sends a problem; the
   skill side finds its own separating problem.
 - **Sampled-problem refusal.** The skill side publishes a digest of each
-  sampled problem's givens in the form the problems tool compares; the
-  tool refuses an equal problem by digest.
+  sampled problem's givens (`skills.json` "sampled", written by
+  `procedure/definitions.py`); the problems tool refuses an equal problem
+  by digest and never reads the bank.
 - **Puzzles.** The measurement tools read what they need and return
   verdicts; the designer sees no skill's problems through them.
 
@@ -143,18 +144,22 @@ git sparse-checkout set --no-cone <the row's paths>
 ```
 
 Problem-side rows (4–7, 9) exclude, for each subject:
-`content/<subject>/DOMAIN.md`, `content/<subject>/LOG.md`,
-`content/<subject>/procedure/domain/`, `content/<subject>/procedure/bank/`,
-`content/<subject>/procedure/written/`, `split.json`, `anchors.json`,
-`anchor_families.json`, and the subject tools that read them
-(`tools/mapping.py`, `tools/build.py`, `tools/split_anchor.py`). Row 9
-also excludes `content/<subject>/procedure/problems/` and `solved/`.
-Rows 2–3 exclude the sources and the provenance record
-(`domain/sources.csv`, `domain/items.csv`, `tools/mapping.py`), and
-everything the problem side writes: `problems/`, `solved/`, `translation*.json`,
-`instances/`, `gates/`, `durations*.json`, `puzzles/`, the kits and
-compiled items. A tool that fails in a narrowed checkout because a file
-is missing has found a line it crosses; that is fixed in the tool.
+`content/<subject>/DOMAIN.md`, `content/<subject>/LOG.md`, and in
+`content/<subject>/procedure/`: `domain/`, `bank/`, `extend.json`,
+`split.json`, `anchors.json`, `anchor_families.json`, `defined_by.json`,
+and the skill side's tools (`tools/build.py`, `tools/split_anchor.py`,
+`tools/definitions_hook.py`; Book I's `tools/solve.py`, `tools/anchors.py`).
+What they read from the skill side is `content/<subject>/dag.json`,
+`content/<subject>/skills.json`, the step library (`productions.py`) and
+the taught methods. Row 9 also excludes `problems/` and `solved/`.
+Rows 2–3 exclude the sources and the item table
+(`domain/sources.csv`, `domain/items.csv`, `domain/mapping.py`,
+`domain/transcribed.json`, `domain/statements.py`) and read
+`domain/statements.json`, and they exclude everything the problem side
+writes: `problems/`, `solved/`, `translation*.json`, `bounds.json`,
+`gates/`, `durations*.json`, `puzzles/`, the kits and compiled items. A
+tool that fails in a narrowed checkout because a file is missing has
+found a line it crosses; that is fixed in the tool.
 
 The repository's history still holds every file. The brief says not to
 read excluded paths from history either. Making that impossible too would
@@ -163,27 +168,40 @@ not given.
 
 ## 5. Where the current layout crosses these lines
 
-These are the places where, as of 2026-12-03, a problem-side task still
-needs sampled material. Each is fixed in the tool or the layout, not by
-telling threads to look away.
+Grade 4 runs both sides in narrowed checkouts: the trace, check and dag
+stages with the sources, item table and problem side removed give the
+same bank and DAG, and the problems, types, record, check-translate,
+interfaces and gates stages run with the sampled material removed. The
+lines are held by these tools:
 
-- grade 4's trace stage (`tools/build.py`) reads `domain/items.csv`,
-  which carries each item's standard and type, and `tools/mapping.py`:
-  the skill side reads the provenance record. Row 1 is to hand row 2 the
-  stripped statements alone.
-- `procedure/dag.py` writes `defined_by` as bank problem ids, and no
-  skill-definitions file exists: the problem side has no handoff to read
-  (§3).
-- grade 4 `tools/problems.py` reads `bank/anchor-<rule>.json` for a
-  step's options and `bank/*.json` to refuse sampled problems; both are to
-  read the definitions and the digests instead.
-- grade 4 `written/` holds bank problems (`bank.json`, `extend.json`)
-  beside the README for posed problems; the bank's go with the skill side.
-- grade 4's `procedure/domain/families.json` (each family's givens,
-  requested result and checker) is read by the item compiler; what a
-  compiled item needs from it belongs in the skill definitions.
-- Book I still compiles its bank (`tools/pool.py`, `tools/instances.py`
-  read `bank/`): it has no `problems/` folder yet.
+- the sample stage (`domain/statements.py`) writes each sampled
+  problem's id, family, givens and weight, and the trace stage reads only
+  that, never the item table's standards, tags or answer formats; the
+  standards codes once cited in grade 4's step library and taught methods
+  are gone;
+- the dag stage writes `skills.json` (`procedure/definitions.py`), and
+  `dag.json` names no sampled problem (`defined_by.json` keeps that on
+  the skill side); `dag.py` takes the step library's equivalences from
+  `productions.py`, not from the translation record;
+- the problems tool, the types, record and check-translate stages, the
+  item compiler, the gates and the bindings check read `skills.json` and
+  the posed problems, never `bank/`, `domain/` or the item table; a
+  sampled problem is refused by digest;
+- no subject compiles a sampled problem into an item.
+
+Still crossing:
+
+- **Book I's problem side** (its `types`, `sweep`, `pool`, `translate`
+  and `instances` stages) is built on its bank, as grade 4's was before
+  it had per-skill problem sets. It compiles no items now. It needs the
+  port grade 4 has (`problems/` and `solved/`, its stages reading the
+  posed problems and `skills.json`), and its problems written by
+  problem-side threads: the pools in its `written/` were written with
+  the bank in view, so they are not used.
+- **Puzzles** (row 9): grade 4's `puzzles` stage reads the compiled
+  items, which hold every skill's problems. Its designs should take the
+  kit and templates from the record and leave the problems to the
+  measurement M4, which returns a verdict.
 - The project folder's `grade4/instances-preview/` and
   `previews/add_multi/` hold exam-derived problems; they are not given to
   problem-side threads.

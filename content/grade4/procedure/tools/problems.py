@@ -25,7 +25,8 @@ locked section, refusing it loudly with the reason, for the writer to rewrite:
     source) reaches a passing answer on it.
   - The checker accepts the worked answer and refuses some perturbation of it.
   - No problem repeats another of the set, and none is a sampled problem (those are examined only to
-    find skills).
+    find skills): compared by digest with the skill definitions' (../skills.json), never by reading the
+    bank, which the problem side never sees (procedure/tasks.md).
 
 Over the set it reports, without refusing:
 
@@ -35,7 +36,7 @@ Over the set it reports, without refusing:
 
 solved/<node>.json holds each problem's worked solutions in the bank's format, as seeds 1..n.
 """
-import json, math, pathlib, re, sys
+import hashlib, json, math, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
@@ -48,6 +49,8 @@ import translate as TR       # noqa: E402
 import chart as CH           # noqa: E402
 
 SRC = PROC / "problems"
+# the skill side's handoff (procedure/definitions.py): the families, each step posed alone, the sampled digests
+DEFS = json.loads((PROC.parent / "skills.json").read_text())
 OUT = PROC / "solved"
 POOL_PROBLEMS = int(re.search(r"export const POOL_PROBLEMS = (\d+);",
                               (PROC.parents[2] / "game/src/core/constants.generated.ts").read_text()).group(1))
@@ -125,20 +128,13 @@ def solve_family(fid, givens):
 
 # ---- one step posed alone
 
-_ANCHORS = {}
-
-
 def anchor_step(rule):
-    """The step as the skill's definition states it (its options and deciding feature): the anchor the
-    split wrote for it (bank/anchor-<rule>.json). Only the step's definition is read, never its inputs."""
-    if rule not in _ANCHORS:
-        a = json.loads((PROC / "bank" / f"anchor-{rule}.json").read_text())
-        _ANCHORS[rule] = a["traces"][0]["steps"][0]
-    return _ANCHORS[rule]
+    """The step as the skill's definition states it (its options and deciding feature), from skills.json."""
+    return DEFS["steps"][rule]["step"]
 
 
 def solve_step(rule, prob):
-    import split_anchor as SA
+    from single_step import single_step
     pr = P.PRODUCTIONS[rule]
     ins = prob["inputs"]
     if pr.get("arity") is not None and len(ins) != pr["arity"]:
@@ -157,10 +153,10 @@ def solve_step(rule, prob):
         raise Refused(f"{rule} has no run: write the result")
     if "check" in pr and not pr["check"](ins, r):
         raise Refused(f"{rule} refuses {r!r} on {ins}")
-    st = dict(anchor_step(rule), inputs=[f"given:in{i}" for i in range(len(ins))], result=r)
+    st = dict(anchor_step(rule), id="s1", inputs=[f"given:in{i}" for i in range(len(ins))], result=r)
     src = {"id": "x", "givens": {f"in{i}": v for i, v in enumerate(ins)},
            "traces": [{"method": "taught", "steps": [st]}]}
-    w = SA.single_step(("x", "taught"), st, [src])
+    w = single_step(("x", "taught"), st, [src])
     g, traces = w["givens"], w["traces"]
 
     def passes(a):
@@ -241,10 +237,7 @@ def posed(nodes=None):
         d = json.loads(f.read_text())
         if nodes is not None and d["node"] not in nodes:
             continue
-        extra = {}
-        if d["family"].startswith("step:"):
-            a = json.loads((PROC / "bank" / f"anchor-{d['family'][5:]}.json").read_text())
-            extra = {"written_anchor": a["written_anchor"], "numbers": a["numbers"]}
+        extra = {"written_anchor": d["family"][5:]} if d["family"].startswith("step:") else {}
         for s in d["seeds"]:
             out.append({"id": f"{d['family']}@{s['seed']}", "family": d["family"], "node": d["node"],
                         "givens": s["givens"], "traces": s["traces"], **extra})
@@ -260,7 +253,7 @@ def cases_of(node, nodes, traces_by_seed):
     units = set(node["components"]) | ({node["newUnit"]} if not node["composite"] else set())
     for u in units:
         want[f"unit {u}"] = []
-        for opt in anchor_step(u).get("options", []) if (PROC / "bank" / f"anchor-{u}.json").exists() else []:
+        for opt in anchor_step(u).get("options", []) if u in DEFS["steps"] else []:
             want[f"{u} → {opt}"] = []
     for seed, traces in traces_by_seed.items():
         for tr in traces:
@@ -276,17 +269,16 @@ def cases_of(node, nodes, traces_by_seed):
     return want
 
 
-def bank_givens():
-    out = {}
-    for f in sorted((PROC / "bank").glob("*.json")):
-        if f.stem.startswith("anchor-"):
-            continue
-        q = json.loads(f.read_text())
-        out.setdefault(q.get("family"), set()).add(key({k: v for k, v in q["givens"].items() if k != "plan"}))
-    return out
+def sampled_digests():
+    """Per family, the digests of its sampled problems' givens (procedure/definitions.py digest)."""
+    return {f: set(v) for f, v in DEFS["sampled"].items()}
 
 
-def build(nid, nodes, base, bank):
+def digest(givens):
+    return hashlib.sha256(key({k: v for k, v in givens.items() if k != "plan"}).encode()).hexdigest()
+
+
+def build(nid, nodes, base, sampled):
     node = nodes[nid]
     src = json.loads((SRC / f"{nid}.json").read_text())
     if src.get("node") != nid:
@@ -305,7 +297,7 @@ def build(nid, nodes, base, bank):
             else:
                 g, traces, passes = solve_family(fid, p["givens"])
                 k = key(p["givens"])
-                if k in bank.get(fid, ()):
+                if digest(p["givens"]) in sampled.get(fid, ()):
                     raise Refused("it is a sampled problem; those are examined only to find skills")
             if k in seen:
                 raise Refused("it repeats an earlier problem of the set")
@@ -340,7 +332,7 @@ def build(nid, nodes, base, bank):
             e["seed"] = k
     cases = cases_of(node, nodes, {s["seed"]: s["traces"] for s in seeds})
     probs = [{"id": f"{fid}@{s['seed']}", "family": fid, "givens": s["givens"], "traces": s["traces"],
-              **({"written_anchor": node["newUnit"], "numbers": json.loads((PROC / "bank" / f"anchor-{node['newUnit']}.json").read_text())["numbers"]} if step else {})}
+              **({"written_anchor": node["newUnit"]} if step else {})}
              for s in seeds]
     return {"node": nid, "family": fid, "seeds": seeds, "evidence": evidence(probs),
             "uncovered": sorted(c for c, v in cases.items() if not v),
@@ -350,7 +342,7 @@ def build(nid, nodes, base, bank):
 
 def main(argv):
     nodes, base = dag()
-    bank = bank_givens()
+    sampled = sampled_digests()
     todo = argv or sorted(p.stem for p in SRC.glob("*.json"))
     OUT.mkdir(exist_ok=True)
     if not argv:
@@ -361,7 +353,7 @@ def main(argv):
     for nid in todo:
         if nid not in nodes:
             raise SystemExit(f"problems/{nid}.json: no such node in the DAG")
-        rec, refused = build(nid, nodes, base, bank)
+        rec, refused = build(nid, nodes, base, sampled)
         for r in refused:
             print(f"{nid}: REFUSED {r}")
         bad |= bool(refused)
