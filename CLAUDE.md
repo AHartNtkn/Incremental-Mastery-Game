@@ -18,7 +18,7 @@ it, and it overrides any conflicting instruction below.
 
 > **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
-**Goals come from the project lead. Designs are worked out.** The project lead says what the game is for. Everything within those goals is a question with a right answer, and it's ours to work out. We don't settle it by taste, by convention, or by asking the project lead to choose.
+**Goals come from the project lead. Designs are worked out.** The project lead says what the game is for. Everything within those goals is a question with a right answer, and it's ours to work out. We don't settle it by taste, by convention, or by asking the project lead to choose. Once something is worked out, we act on it without waiting for approval.
 
 **Calculate, don't guess and check.** When a design has to meet several constraints, we find a way to calculate it from those constraints. Trying things until something passes is not a method.
 
@@ -28,9 +28,9 @@ it, and it overrides any conflicting instruction below.
 
 **State the problem first.** When we can't settle a question, we write it as a precise mathematical problem whose answer would settle it. We solve it ourselves if we can. Anything we can't solve goes to outside researchers. We write it so that it can be understood with nothing else in hand.
 
-**Only real decisions are attributed.** We record what the project lead actually decided, stated in our own words. A rule we adopt ourselves is stated as ours, with our own reason.
+**Only real decisions are attributed.** We record what the project lead actually decided, stated in our own words. A rule we adopt ourselves is stated as ours, with our own reason. Whoever makes it, a decision states the general rule that covers its case, not a fix for just the one failure that brought it up.
 
-**One current answer.** Each decision has exactly one live version. When it changes, the new text replaces the old rather than sitting beside it. A standing question's answer can only be replaced, never just removed.
+**One current answer.** Each decision has exactly one live version. When it changes, the new text replaces the old rather than sitting beside it. A standing question's answer can only be replaced, never just removed. When two of our documents disagree, we settle it by which one is right, not which is newer, and fix the wrong one right away.
 
 **What exists isn't evidence.** Existing code and content don't show what the design is. They are checked against the design and fixed wherever the two differ.
 
