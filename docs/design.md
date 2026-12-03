@@ -966,11 +966,12 @@ authority)
    and puzzle order by the player's progress through the DAG; the memory
    amplifier by its bounds from the memory model; (c) k^(ℓ_max − 1) =
    F_max needs nothing else. Prices are the open part. With real-time
-   coins and no lesson cap, prices fixed by the course alone cannot meet
-   (a) for a fast player and (b) for a slow one at once, so some price
-   must use the player's own state (its bought production, as in the
-   [122 answer](theory/archive/122-coin-prices-in-what-has-been-bought-answer.md),
-   or its own clock). Asked, self-contained:
+   coins and no lesson cap, prices that depend only on the course and on
+   what the player has bought (Anthony's rule (P) included) fix the total
+   price of everything for every player, and a player who waits before
+   its last lesson earns more than that total, so (b) fails for it (ask
+   126 §3 item 2). Some rule must use the player's state beyond its
+   purchases: its own clock, a cap on stored coins, or its memory. Asked, self-contained:
    [ask 126](theory/126-coin-prices-from-the-course-ask.md). The answers
    to [ask 124](theory/archive/124-coin-prices-by-purchases-ask.md) that
    do not use the reference stand: minimax over all purchase policies is

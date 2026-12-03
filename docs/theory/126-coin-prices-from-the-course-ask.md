@@ -114,46 +114,54 @@ much.
    on the number of topics learned, any part of "not before" can be had
    the same way.
 
-2. **Prices fixed by the course alone cannot meet (a) and (b) together
-   for every pace.** Let every item's price be a function of the item and
-   the course only. Call C the total price of everything.
-   - **A fast player Φ.** Φ finishes at T_Φ. Every topic it has is younger than T_Φ + 7 days.
-     So by T_Φ + 7 it has earned at most
-     E_Φ = u · k^(ℓ_max − 1) · F_max · N · m₊ · (T_Φ + 7), with m₊ the
-     amplifier at that age. For (a), Φ buys everything within 7 days of
-     finishing, so C ≤ E_Φ.
-   - **A slow player Σ.** Σ finishes at T_Σ ≈ 170 days, and has no puzzle at all. It buys every item as soon as it can
-     afford it. Learning at an even rate, it earns at least
-     E_Σ ≈ u · N · m₋ · T_Σ / 2 by T_Σ, with m₋ ≈ 1.33 the least
-     amplifier.
-   - **The clash.** At T_Σ, Σ's coins plus what it has spent equal E_Σ,
-     and what it has spent plus what is left equal C. So if E_Σ ≥ C, Σ can
-     buy everything left the moment it finishes, and (b) fails.
+2. **Prices that depend only on the course and on what the player has
+   bought cannot meet (b) for every player.** This covers (P): the price
+   of the j-th purchase may be any function of the course, the item and
+   the purchases before it. Every player who completes the course buys
+   the same set of items: every level of every building and every
+   monument. So the total price C of buying everything lies between the
+   least and the greatest total over purchase orders, C₋ ≤ C ≤ C₊, and
+   C₊ is a number of the course alone.
+   - **A slow player Σ.** Σ learns every topic but the last, then waits D
+     days before the last lesson, reviewing as due; it holds every puzzle
+     but one. While it waits, N − 1 buildings produce at least
+     u · (N − 1) · m₋ coins a day, with m₋ ≈ 1.33 the least amplifier
+     of a topic reviewed when due and late by at most 7 days, so at
+     least u·(N − 1)·m₋·D in all.
+   - **The clash.** Take D > C₊ / (u·(N − 1)·m₋). When Σ passes its last
+     lesson, everything is open and its coins plus what it has spent are
+     at least C₊. So it buys everything at that return, missing a puzzle,
+     and (b) fails. No choice of k, F_max, the base prices or the rate of
+     (P) avoids this, because D is the player's choice and finishing
+     times have no upper bound.
+   - **Gates on learning do not remove it.** A gate on topics learned
+     opens at the last lesson. A gate on the last topics' memory delays
+     everyone equally, so it keeps Σ from buying everything only by also
+     keeping every player from it, against (a).
+   - **For bounded paces the clash also bites.** A fast player Φ
+     finishing at T_Φ earns at most
+     E_Φ = u · k^(ℓ_max − 1) · F_max · N · m₊ · (T_Φ + 7) by T_Φ + 7
+     (m₊ the amplifier at that age), and (a) needs C₋ ≤ E_Φ. A player
+     finishing at T_Σ ≈ 170 days earns at least about u·N·m₋·T_Σ/2. So (a)
+     for Φ and (b) for Σ together need roughly
+     k^(ℓ_max − 1)·F_max·m₊·(T_Φ + 7) > (C₋/C₊)·m₋·T_Σ/2, which fails for
+     small F_max and short T_Φ (with F_max = 1.1, for every T_Φ below about
+     17 days). F_max is not fixed by any rule here.
 
-   (a) for Φ and (b) for Σ therefore need
-   E_Σ < C ≤ E_Φ. That is impossible once
-   m₋·T_Σ/2 ≥ k^(ℓ_max − 1)·F_max·m₊·(T_Φ + 7). Take F_max near 1.1, so
-   k^(ℓ_max − 1)·F_max ≈ 1.21, and m₊ = 3.91 for ages up to 66.8 days. The
-   condition is then T_Φ + 7 ≤ 24 days, which holds for every T_Φ below
-   about 17 days. These bounds are rough: the slow player's
-   amplifier is taken at its least. If prices
-   may depend on the player's own purchases, as (P) asks, C depends on the
-   order of purchase. The clash then shifts by at most the ratio between
-   the dearest and cheapest orders.
-
-3. **So some price must use the player's own state beyond the course.**
-   Two candidates are already known, and neither is settled.
-   - **A price in the player's bought production.** Let
-     I = I₀ + Σ_i u·(k^(ℓ_i − 1) − 1). Openings and memory never move I,
-     so (D) holds. An upgrade raises I by d and income by F·m_j·d. It
-     shortens the wait for a fixed target, from a zero balance, iff
-     β < log(1 + F·m_j·d/Y) / log(1 + d/I).
-     The normaliser of I is open. It used to come from a simulated
-     player; here it must come from the course.
-   - **A price in the player's own clock**, such as a price proportional
-     to the time since it started. Learning never moves it, so (D) holds,
-     and it removes the pace advantage of item 2. Whether it can meet
-     (b), (O1) and (Q) is not worked out.
+3. **So some rule must use the player's state beyond its purchases.**
+   A price in the player's bought production (I = I₀ + Σ_i u·(k^(ℓ_i − 1) − 1))
+   is a function of its purchases, so item 2 rules it out alone. Candidates
+   that are not:
+   - **A price in the player's own clock**, such as one proportional to
+     the time since it started. Learning never moves it, so (D) holds, and
+     a player who waits pays more. Whether it can meet (a), (b), (O1) and
+     (Q) is not worked out.
+   - **A cap on stored coins**, so a player who waits cannot hoard more
+     than the cap plus 7 days of income. Whether a cap can meet (b) while
+     (O1) and (a) hold is not worked out.
+   - **Prices or gates in the player's memory state** (stabilities,
+     recall). (D) forbids learning from raising a price, which constrains
+     this.
 
    Prices with a common factor g^U after U purchases, times a base b_ℓ
    rising in ℓ, meet (P) and the level ordering of (Q). How large g may be
@@ -166,12 +174,13 @@ allows, any purchase order, any finishing time T ≥ T₋, returns 1 ≤ δ ≤ 
 days.
 
 **Questions.**
-1. Is item 2's obstruction correct? If so, give it exactly, as the least
-   least finishing time T₊ such that no rule fixed by the course meets
-   (a) and (b) for every player with finishing times between T₊ and
-   170 days.
-2. Among price rules that may use only the information of §1 and that
-   meet (P), (Q) and (D), find one that meets (a), (b), (c) and (O1) for
+1. Is item 2's obstruction correct for every rule whose prices depend only
+   on the course and the purchases made? For finishing times bounded by
+   170 days, give the least finishing time T₊ such that no such rule meets
+   (a) and (b) for every player finishing between T₊ and 170 days, as a
+   function of F_max.
+2. Among price rules, with any gates and any cap on stored coins, that
+   may use only the information of §1 and that meet (P), (Q) and (D), find one that meets (a), (b), (c) and (O1) for
    every player in the class. Give its prices, any gates, k and F_max,
    and each B̄_p, as functions of the course's quantities. If none exists
    for every T ≥ T₋, give the least T₊ for which one does on T ≥ T₊, and
