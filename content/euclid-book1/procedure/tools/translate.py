@@ -259,6 +259,8 @@ def contexts(problems, fams):
                     if scope == 0 and st.get("kind") != "suppose":
                         if P.is_point(r):
                             m[r["pt"]] = tuple(r["at"])
+                        if isinstance(r, dict) and isinstance(r.get("points"), dict):
+                            m.update({k: tuple(at) for k, at in r["points"].items()})
                         pars += P.pars_of(r)
                         for L in P.step_lines(st["rule"], [x for x in (vals or []) if x is not None], r):
                             P.add_line(lines, L)
@@ -272,6 +274,10 @@ def add(a, v):
     t = M.value_type(v)
     if t == "pt":
         a["pt"][v["pt"]] = {k: v[k] for k in ("pt", "at")}
+    # a construction that makes several points (I.42, I.44-I.46: {"points": {name: at}, "facts": ...})
+    if isinstance(v, dict) and isinstance(v.get("points"), dict):
+        for k, at in v["points"].items():
+            a["pt"][k] = {"pt": k, "at": list(at)}
     if drawn(v) and v not in a["obj"]:
         a["obj"].append(v)
     a["fact"].extend(f for f in P.facts_of(v) if f not in a["fact"])

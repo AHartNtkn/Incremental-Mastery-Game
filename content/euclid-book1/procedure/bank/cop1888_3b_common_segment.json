@@ -53,17 +53,50 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "g.point",
-     "inputs": [],
+     "rule": "c.I11",
+     "inputs": [
+      "given:B",
+      "given:A",
+      "given:C"
+     ],
      "result": {
       "pt": "E",
       "at": [
        0.442546667,
-       0.751790929
+       1.051790929
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:ABE"
+        ]
+       ]
       ]
      },
-     "reason": "take a point E",
-     "free": "any point E off the straight line AC: the same argument"
+     "reason": "at B draw BE at right angles to AC",
+     "free": "either side of AC: the same argument",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s2",
@@ -105,7 +138,9 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
        "c.I11",
        "c.I12",
        "c.I23",

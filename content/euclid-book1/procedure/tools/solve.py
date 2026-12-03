@@ -2504,23 +2504,14 @@ def no_common_segment(params):
     g.update(segs("AC", "BD"))
     t = Trace(g)
     A, B, C, D = (t.g(x) for x in "ABCD")
-    b = t.coords["B"]
-    u = (t.coords["C"][0] - b[0], t.coords["C"][1] - b[1])
-    r = math.atan2(u[1], u[0])
-    # E is any point off the straight line AC: the argument reads "BD inside
-    # the angle EBC" only in the supposition's figure, where ABD is one
-    # straight line. The method takes E at right angles to AC, as far from B
-    # as the figure's scale, so that no reading is within the margin (note 61
-    # F3, note 64 J6)
-    # apart from every drawn point (one name, one place) and off the line BD
-    # (note 61 F3), turning from the right angle where it must
-    at = next(q for w in (90, 60, 120) for k in (1, 1.5)
-              for q in [(b[0] + k * t.scale * math.cos(r + math.radians(w)), b[1] + k * t.scale * math.sin(r + math.radians(w)))]
-              if all(_apart(t, q, c) for c in t.coords.values())
-              and not P.within_margin(P.off_line_deg(q, b, t.coords["D"], t.scale)))
-    E = t.step("g.point", [], "take a point E",
-               result=pt("E", *at),
-               free="any point E off the straight line AC: the same argument")
+    # E is any point off the straight line AC; it is taken at right angles to
+    # AC at B (Heath's note on I.11 proves "no common segment" so), which
+    # makes it a construction, not a point taken anywhere. The argument reads
+    # "BD inside the angle EBC" only in the supposition's figure, where ABD is
+    # one straight line; in the problem's figure E keeps off the line BD
+    # (note 61 F3), on either side of AC
+    E = free_point(t, "c.I11", [B, A, C], "E", "at B draw BE at right angles to AC",
+                   avoid_lines=[(t.coords["B"], t.coords["D"])], free="either side of AC: the same argument")
     t.step("g.join", [B, E], "join BE")
     s0 = t.step("I.13", [E, B, A, C], "EB stands on the straight line AC: the angles EBA and EBC together equal two right angles")
     sup = P.line_fact("A", "B", "D")
