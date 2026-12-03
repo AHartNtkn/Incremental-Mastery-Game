@@ -9,13 +9,17 @@ writes one bank problem per in-scope item part, each with its worked
 solution written by the family's taught method (tools/teacher.py) and
 step-checked as it is written. procedure/check.py checks the result.
 """
-import csv, json, pathlib, random, re, sys
+import csv, json, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
 sys.path.insert(0, str(HERE))
 import catalog, teacher
 from mapping import MAP
+
+
+WRITTEN_PATH = PROC / "written" / "bank.json"
+WRITTEN = json.loads(WRITTEN_PATH.read_text()) if WRITTEN_PATH.exists() else {}
 
 
 def families():
@@ -27,16 +31,18 @@ def families():
 
 
 def instance(key, fid, givens, kwargs):
+    """A sampled item's problem: its own numbers from the release, or, where the release does not show
+    them, the problem written by hand for the item from its description (written/bank.json). No program
+    draws a bank problem (decision 2026-12-03 "No stored problem is made by a program")."""
     cls = catalog.FAMILIES[fid]
     if givens is not None:
         g = cls.complete(givens) if hasattr(cls, "complete") else dict(givens)
         return cls.finish(g), "released"
-    r = random.Random(key)
-    for _ in range(10000):
-        g = cls.draw(r, **kwargs)
-        if g:
-            return g, "generated from the description"
-    raise RuntimeError(f"{key}: no instance drawn")
+    w = WRITTEN.get(key)
+    if w is None:
+        raise SystemExit(f"{key}: the release does not show its numbers; transcribe them from the source "
+                         f"(tools/mapping.py) or write the problem by hand in written/bank.json")
+    return cls.finish(dict(w["givens"])), "written by hand from the item's description"
 
 
 def main():
@@ -78,9 +84,10 @@ def main():
         q = {"id": key, "family": fid, "numbers": numbers, "params": kwargs, "givens": g, "traces": traces}
         (bank / f"{key}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         n += 1
-    # the bank extended by the generator (§7.3 step 1): instances whose worked solutions show a step type
-    # the support uses and no item's problem shows (tools/extend.py, domain/extend.json)
-    ext = PROC / "domain" / "extend.json"
+    # the bank extended by problems written by hand (§7.3 step 3, note 39 S6): a problem whose worked
+    # solution shows a step type no item's problem shows, a gate realization, or a stated-method
+    # realization (written/extend.json); none is drawn by a program
+    ext = PROC / "written" / "extend.json"
     for e in (json.loads(ext.read_text()) if ext.exists() else []):
         fid, g = e["family"], catalog.FAMILIES[e["family"]].finish(e["givens"])
         if e["type"] == "@stated":
@@ -90,9 +97,9 @@ def main():
             traces = [{"method": "taught", "answer": t.answer[0], "steps": t.steps} for m, t in catalog.FAMILIES[fid].solve_all(g)
                       if m == e["method"]]
             if len(traces) != 1:
-                sys.exit(f"{e['id']}: {len(traces)} methods follow the stated plan; run tools/extend.py again")
+                sys.exit(f"{e['id']}: {len(traces)} methods follow the stated plan; rewrite it in written/extend.json")
             q = {"id": e["id"], "family": fid,
-                 "numbers": f"generated as a stated-method realization of {fid} (note 72 rule 2)",
+                 "numbers": f"written by hand as a stated-method realization of {fid} (note 72 rule 2)",
                  "params": e.get("params", {}), "givens": {**g, "plan": [o for _, o in plan]}, "traces": traces}
             (bank / f"{e['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
             n += 1
@@ -101,9 +108,9 @@ def main():
         # a gate realization (@gate) is chosen on the units of the split, which this stage writes after the
         # bank; whether its lesson adds one unit is decided again by procedure/dag.py (C7, C8)
         if e["type"] != "@gate" and not any(s["rule"] == e["type"] for tr in traces for s in tr["steps"]):
-            sys.exit(f"{e['id']}: its worked solution no longer shows {e['type']}; run tools/extend.py again")
-        q = {"id": e["id"], "family": fid, "numbers": (f"generated to extend the bank (note 15 §7.3 step 1): it shows {e['type']}" if e["type"] != "@gate" else
-                    "generated as a gate realization (note 15 §7.14 items 1 and 4): a method adds at most one unit to the shared ones"),
+            sys.exit(f"{e['id']}: its worked solution no longer shows {e['type']}; rewrite it in written/extend.json")
+        q = {"id": e["id"], "family": fid, "numbers": (f"written by hand to extend the bank: it shows {e['type']}" if e["type"] != "@gate" else
+                    "written by hand as a gate realization (note 15 §7.14 items 1 and 4): a method adds at most one unit to the shared ones"),
              "params": e.get("params", {}), "givens": g, "traces": traces}
         (bank / f"{e['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         n += 1

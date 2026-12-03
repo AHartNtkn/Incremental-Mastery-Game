@@ -269,12 +269,15 @@ case, and the gap between them is a leap. The unnamed nodes are the gaps.
    (30 on grade 4's memory model: the problems a skill poses to any player
    who never fails a review, [note 129](../docs/theory/129-problems-a-skill-poses.md)). Every item,
    lesson, review and gate poses only stored problems, and nothing
-   downstream assumes a problem has a generator. A generator is an optional
-   authoring aid, for a skill whose problems suit one. Its best use is
-   exploring the problem space so that the stored problems can be picked
-   to be as different from each other as possible, rather than ten that feel the
-   same. A generated problem enters the content only once it is stored,
-   with its worked solution.
+   downstream assumes a problem has a generator. Every stored problem is a
+   source problem with its own numbers transcribed from the source, or a
+   problem written by hand, one at a time, as a problem of the skill, with
+   its worked solution (Anthony 12-02 19:52; design A7). A generator may
+   help the writer look at a problem space (Anthony 12-01 18:10); nothing a
+   program outputs is stored, and no program picks among its outputs. A
+   bank item whose numbers the source does not show is transcribed from
+   the source or written by hand, never drawn. A pool short of
+   POOL_PROBLEMS is reported short until problems are written for it.
 2. *Trace.* Write τ(q) for every q in the bank, at the grain of a person's
    steps, and verify each.
 3. *Split.* Group the steps in Σ_D into candidate atoms by co-occurrence in
@@ -1720,14 +1723,13 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     "would you be proud of this?" (Anthony, 2026-11-26) is the test.
 12. **Store the pool and compute its properties.** A family's pool is
     the problems the game poses for it (POOL_PROBLEMS per skill, note
-    129): its sampled problems and problems chosen to be as different
-    from each other as possible (§7.3 step 1), each stored with its
-    step-checked worked solutions. Where the family has a generator, it
-    only proposes candidates; the pool is chosen from them farthest first
-    from the sampled problems, passing over any candidate whose worked
-    solution cannot be written and checked or uses a step type no sampled
-    problem shows. Nothing is drawn by weight, and no parameter range is
-    a property of a skill: there is no parameter set to certify. Every
+    129): its sampled problems and problems written by hand, one at a time,
+    to be as different from each other as possible (§7.3 step 1), each
+    stored with its step-checked worked solutions. No stored problem is
+    made or picked by a program; a written problem whose worked solution
+    cannot be written and checked, or uses a step type no sampled problem
+    shows, is refused and rewritten by hand. A pool short of POOL_PROBLEMS
+    is reported short. There is no parameter set to certify. Every
     per-template property the build needs (evidence, results, responses,
     chart sizes) is computed over the stored pool, which is enumerated in
     full, and G16 checks that every stored problem has a success. Grade

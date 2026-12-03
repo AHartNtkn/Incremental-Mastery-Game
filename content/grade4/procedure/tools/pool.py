@@ -1,17 +1,13 @@
 """P step 4, Translate: each family's stored pool and the template evidence over it (P §7.3 step 1; §7.18
 rule 12).
 
-A family's pool is the problems the game poses for it: its sampled problems (the bank) and stored problems
-chosen to be as different from each other as possible (P §7.3 step 1: a generator is an aid for exploring
-the problem space, "so that the problems feel maximally different", Anthony 2026-12-01 18:10). The family's
-generator proposes candidates: draws from one source seeded "candidate:<family>", cycling through the
-generator's own argument settings, until CANDIDATES distinct problems or TRIES draws in a row give none. The pool is then built
-farthest first: starting from the bank, each next problem is the valid candidate farthest (`far`) from
-every problem already chosen, until the pool holds POOL_PROBLEMS. A candidate is valid when its worked
-solutions are written and step-checked, the checker accepts their answer and rejects a perturbation of it,
-and every step type they use is one a sampled problem shows (`run_instance`); an invalid candidate is
-passed over. The generator's settings bound only what is explored; nothing is drawn by weight, and no
-range is a property of the skill.
+A family's pool is the problems the game poses for it: its sampled problems (the bank) and the problems
+written for it by hand, one at a time, in written/<family>.json (P §7.3 step 1; decision 2026-12-03 "No
+stored problem is made by a program"). No program makes or picks a pool problem: this tool only checks
+and measures the problems it is given. A written problem is refused, loudly, when its worked solution
+cannot be written and checked, the checker rejects its answer or accepts every perturbation of it, or it
+uses a step type no sampled problem shows (`run_instance`); the writer then rewrites it. A pool holding
+fewer than POOL_PROBLEMS problems is reported short.
 
 For every pool problem this tool
 
@@ -43,32 +39,7 @@ OUT = PROC / "pool"
 POOL_PROBLEMS = int(re.search(r"export const POOL_PROBLEMS = (\d+);",
                               (PROC.parents[2] / "game/src/core/constants.generated.ts").read_text()).group(1))
 SEEDS = POOL_PROBLEMS - 1
-TRIES = 10_000      # draws tried for one instance
-# candidates explored per family: bounds the run only (CLAUDE.md: an automated run under about 15 minutes);
-# the pool is the farthest-first choice among them
-CANDIDATES = 1_000
-
-
-def draw_args(cls):
-    """The draw's own keyword arguments (the family decorator wraps it)."""
-    f = cls.draw
-    for c in (f.__closure__ or []):
-        v = c.cell_contents
-        if callable(v) and getattr(v, "__name__", "") == "draw":
-            f = v
-    return [p for p in inspect.signature(f).parameters if p != "r"]
-
-
-def grid(cls):
-    """The generator's argument settings, each combination of its declared argument values: the
-    exploration cycles through them so that every setting proposes candidates."""
-    args = set(draw_args(cls))
-    keys = [k for k in cls.params if k in args]
-    vals = []
-    for k in keys:
-        v = cls.params[k]
-        vals.append(list(v["values"]) if "values" in v else list(range(v["range"][0], v["range"][1] + 1)))
-    return [dict(zip(keys, combo)) for combo in itertools.product(*vals)] or [{}]
+WRITTEN = PROC / "written"
 
 
 def runs(vals):
@@ -197,36 +168,6 @@ def in_scope():
 
 
 
-def draw(cls, seed, kw):
-    """The draw's first instance from a random source seeded with `seed`, or None in TRIES draws."""
-    r = random.Random(seed)
-    for _ in range(TRIES):
-        g = cls.draw(r, **kw)
-        if g:
-            return g
-    return None
-
-
-def candidates(fid, cls, seen):
-    """The generator's proposals not already in `seen`, in the order drawn (module doc): one random source
-    seeded "candidate:<family>", cycling through the settings, until CANDIDATES proposals or TRIES draws
-    in a row give nothing new (the generator has shown everything it proposes)."""
-    settings = grid(cls)
-    r = random.Random(f"candidate:{fid}")
-    out, keys, idle, k = [], set(seen), 0, 0
-    while len(out) < CANDIDATES and idle < TRIES:
-        g = cls.draw(r, **settings[k % len(settings)])
-        kw = settings[k % len(settings)]
-        k += 1
-        if not g or key(g) in keys:
-            idle += 1
-            continue
-        idle = 0
-        keys.add(key(g))
-        out.append((kw, g))
-    return out
-
-
 _RUNS = {}
 
 
@@ -239,31 +180,26 @@ def checked(fid, g, stored=None):
 
 
 def pool(fid):
-    """The family's stored pool: {"bank": [{problem, givens}], "seeds": [{seed, theta, givens}],
-    "passed_over": n}, seeds chosen farthest first among the generator's valid candidates (module doc)."""
-    cls = C.FAMILIES[fid]
+    """The family's stored pool: {"bank": [{problem, givens}], "seeds": [{seed, givens, why}], "short": n},
+    the sampled problems and the problems written for the family by hand (module doc)."""
     bank = []
     for f in sorted((PROC / "bank").glob("*.json")):
         q = json.loads(f.read_text())
         if q.get("family") == fid:
             bank.append({"problem": q["id"], "givens": instance(q)})
-    chosen = [e["givens"] for e in bank]
-    rest = candidates(fid, cls, {key(g) for g in chosen})
-    if not rest and not bank:
-        raise SystemExit(f"pool: {fid}: the generator proposes no problem")
-    # each candidate's distance to the nearest chosen problem, kept up to date as problems are chosen
-    near = [min((far(g, c) for c in chosen), default=math.inf) for _, g in rest]
-    seeds, passed = [], 0
-    while rest and len(seeds) < SEEDS:
-        i = max(range(len(rest)), key=lambda i: (near[i], -i))
-        kw, g = rest.pop(i)
-        near.pop(i)
-        if not checked(fid, g)[0]:
-            passed += 1
-            continue
-        seeds.append({"seed": len(seeds) + 1, "theta": kw, "givens": g})
-        near = [min(d, far(g2, g)) for d, (_, g2) in zip(near, rest)]
-    return {"bank": bank, "seeds": seeds, "passed_over": passed}
+    path = WRITTEN / f"{fid}.json"
+    written = json.loads(path.read_text()) if path.exists() else []
+    seen, seeds = {key(e["givens"]) for e in bank}, []
+    for w in written:
+        g = C.FAMILIES[fid].finish(w["givens"])
+        if key(g) in seen:
+            raise SystemExit(f"pool: {fid}: a written problem repeats a stored one: {w['givens']}")
+        ok, why = checked(fid, g)[:2]
+        if not ok:
+            raise SystemExit(f"pool: {fid}: written problem {w['givens']} is refused: {why}; rewrite it")
+        seen.add(key(g))
+        seeds.append({"seed": len(seeds) + 1, "givens": g, "why": w.get("why", "")})
+    return {"bank": bank, "seeds": seeds, "short": max(0, POOL_PROBLEMS - len(bank) - len(seeds))}
 
 
 def members(p):
@@ -340,7 +276,8 @@ def main(argv):
     with mp.Pool(4) as pl:
         for rec in pl.imap_unordered(evaluate, fams):
             (OUT / f"{rec['family']}.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
-            print(f"{rec['family']:28} {rec['instances']:>4} instances  {rec['failures']} failed", flush=True)
+            print(f"{rec['family']:28} {rec['instances']:>4} instances  {rec['failures']} failed"
+                  + (f"  SHORT by {rec['pool']['short']}: write problems in written/{rec['family']}.json" if rec['pool']['short'] else ""), flush=True)
 
 
 if __name__ == "__main__":

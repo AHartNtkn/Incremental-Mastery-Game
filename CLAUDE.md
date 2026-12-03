@@ -17,23 +17,25 @@ done.
    another skill are skills. "Topic" is not a concept: nothing groups
    skills into topics, stages or chapters (design.md "Words used in this
    file", Skill).
-2. **Sources say what content a skill contains, and nothing else.** No
-   curriculum standard, specification, published limit, syllabus, or a
-   source's order, names, organization or tags decides a skill, which
-   problems are in a subject's domain, their numbers or their difficulty
-   (exams are content only, 12-02 16:54). Appropriateness comes from the skill
-   judgement criteria (procedure P and its gates); if those have a flaw,
-   articulate the flaw. A skill has no "range" (A6). Where problem sets
-   are few or missing, we author our own aimed at full coverage, with our
-   own worked solutions, and fill gaps in sampled banks the same way
-   (12-02 19:52, note 39 S6).
-3. **Problems are stored, checked sets; nothing is generated during
-   play.** "10 or so per skill, with the selected one being random"
-   (11-24; a suggestion: the count, 30, is derived from the game's
-   forgetting model, design.md Part D item 6). A generator
-   is an optional tool for exploring a problem space so the stored
-   problems are exceptional and distinct; it is never mandated, and a
-   skill is never defined by a generator's draws (A5, A7).
+2. **No outside standards; exams are content only.** Outside standards
+   are not incorporated (12-02 16:38). Exam problems say what content a
+   skill contains, and their standards tags do not filter which items are
+   in (card, 12-02 16:54). Where problem sets are few or missing, we write
+   our own aimed at full coverage, with our own worked solutions, and fill
+   gaps in sampled banks the same way (note 39 S6).
+3. **No stored problem is made by a program.** Every stored problem
+   (bank, pool, single-step pool) is a source problem with its own numbers
+   transcribed from the source, or a problem one of us wrote by hand, one
+   at a time, with its worked solution. A generator may help a writer see
+   what a problem space holds; nothing it outputs is stored, and no tool
+   picks among its outputs, since a picker over a generator is still a
+   generator. Nothing is generated during play. The count, 30, is derived
+   from the game's forgetting model (design.md Part D item 6). A pool
+   short of 30 is reported short and written for, never filled by a
+   program. Calling a program's output "candidates", "chosen", "authored"
+   or "generated from the description" does not change what it is: that
+   renaming is how generators came back after he had them removed twice
+   (design.md A7).
 4. **Repeating a problem is harmful only when it is recent enough to be
    remembered**, judged by the game's own forgetting model (A5).
 5. **State the mathematical problem before asking anyone.** "What is the
@@ -102,6 +104,18 @@ done.
     table of what we added and where it contradicts him. Read it whole
     before any work on coins, upgrades, puzzles or monuments, and don't ask
     him anything it answers.
+
+15. **Never build a rule out of his words.** Nothing is written as his
+    ruling that he did not decide, and no reading of what a remark of his
+    "meant" is recorded as if it were his. A rule we adopt is stated as
+    ours, with its own reason. On 12-03 a ruling he never made was
+    written into note 128, a decision, the questions file and code, and
+    used to justify problems up to 9,900,000.
+
+16. **No rule, note or procedure talks about a skill's range.** What
+    problems a skill admits is part of that skill's own definition; the
+    procedure does not assume skills have any particular structure
+    (Anthony, 12-03 13:10).
 
 **Existing code and content are never evidence of the design.** The
 generator ruling was in procedure P step 1 and design.md A7, but grade 4's

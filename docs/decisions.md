@@ -2434,13 +2434,6 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: a practice problem shows a "See the example" button among its controls. It opens the worked example's guide (the same problem as the lesson's walk-through) in place of the practice problem, which stays as the player left it; "Back to my problem" or finishing the walk returns to it. Scored items have no such button: note 42 Q2 scores them unaided.
 - Code: `game/src/ui/ItemRunner.tsx` `onLookBack`; `game/src/ui/Card.tsx` (`peek`).
 
-## 2026-12-02: A short single-step pool is filled from further draws (note 128)
-
-- Who: Claude (thread "Compare initial lessons with Math Academy"), at the coordinator's request after Anthony's 03:00 rule that a retry should not repeat a problem.
-- What: a written anchor whose Θ holds fewer than SEEDS + 1 input tuples is filled from further draws of the families whose stored solutions use its step (the pool's own draws and solvers), until it holds SEEDS + 1, or the draws' Good–Turing estimate of their unseen support is zero, or pool.TRIES rounds. Every tuple is checked against the production.
-- Why: the anchors' pools were bounded by how often the step occurred in about ten draws per family, not by the draws' support (note 128 §1). Pools whose step takes a finite symbolic input already hold the whole domain and cannot grow (§3); twelve numeric steps with few sampled inputs stay open (§4, design Part D item 6).
-- Code: `content/grade4/procedure/tools/instances.py` `harvest`.
-
 ## 2026-12-02: A skill's pool holds the problems it poses to any player who never fails (note 129)
 
 - Who: Anthony, 03:34 ("These happen AFTER the lesson. Do we have enough problems for all the skills?"); derived by Claude (note 129).
@@ -2519,16 +2512,13 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Why: the choice of which problems a master of the subject must solve is his goal; he set it.
 - Supersedes: note 134 C4's "a notion that another part of the same text defines is not the target's", and the list of Book II–IV notions in `content/euclid-book1/DOMAIN.md` "The trace test".
 
-## 2026-12-02. A pool is chosen, not drawn
+## 2026-12-02. Outside standards are not incorporated
 
-**Who.** Anthony, 12-02 16:38–16:43 ("Sources can inform what content a topic contains. That's it ... Don't incorporate outside standards"; "Why would we care about a skills range at all?"; "We already discussed generators. Why did you ignore the past decisions on them?"), applying his 12-01 18:10 words already in P §7.3 step 1 and design A7.
+**Who.** Claude, after Anthony asked on 12-02 why grade 4 used outside standards and why a skill's range came up at all, and why the past decisions on generators were ignored.
 
-**What.** A skill's stored pool is its sampled problems and problems chosen to be as different from each other as possible. Where a generator suits the skill it only proposes candidates; the pool takes them farthest first from the sampled problems (`pool.far`, the distance the single-step pools already used), passing over any whose worked solution cannot be written and checked or uses a step type no sampled problem shows (`content/grade4/procedure/tools/pool.py`). Nothing is drawn by weight and no parameter range is a property of a skill: the per-parameter draws of P §7.18 rule 12 and their coverage checks are removed, gate G16 now checks that every stored problem has a success, and note 39 S4 no longer makes every family a template with declared ranges. Note 132 (ranges from the specification, then from the samples) is deleted and its question withdrawn.
+**What.** No outside standard or source statistic is used. Note 132 (ranges from the specification, then from the samples) is deleted and its question withdrawn; the per-parameter draws of P §7.18 rule 12 and their coverage checks are removed; gate G16 checks that every stored problem has a success. What a pool holds is decided by "2026-12-03: No stored problem is made by a program" below; the farthest-first pick over a generator's candidates that this entry first adopted was itself a generator and is gone.
 
-**Why.** The governing text already said it (P §7.3 step 1: "nothing downstream assumes a problem has a generator ... Its best use is exploring the problem space so that the stored ten can be picked to be as different from each other as possible"). The grade 4 pool code drew its problems at random instead, which raised the range and weight questions; outside standards and source statistics were then brought in to answer them. Euclid Book I's pool still comes from its sweep's draws; its interfaces no longer read the per-parameter instances.
-
-**Supersedes.** P §7.18 rule 12's pool of one draw per declared θ plus seeded draws; note 132; the 2026-12-02 decision text "Family ranges from the published grade 4 limits" in commit 76d0a448 (never recorded as a decision).
-
+**Why.** Anthony 12-02 16:38, replying to a report that a thread had used the published grade 4 standards: "Don't incorporate outside standards." On 12-03 13:10 he added that what problems a skill admits is part of the skill's own definition, so no rule talks about a skill's range.
 
 ## 2026-12-02. Stored problems are shown solvable by their own worked solutions
 
@@ -2616,13 +2606,12 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Supersedes: that argument in ask 126. Ask 126 was rewritten on 12-03 from note 138's derivation: the walls are measured from each player's own last mastery, with no pace input and no cap.
 
 
-## 2026-12-03: A short single-step pool is its whole domain, or filled with authored problems (note 128 §4)
+## 2026-12-03: A short single-step pool is its whole domain, or written for by hand (note 128 §4)
 
-- Who: Claude (thread "Finish grade 4 pools and buildings"), on the demo board's item for the short numeric step pools; the first version capped authored numbers at the sampled scale, which the coordinator pointed out is a range from a source (Anthony 12-02 16:38-16:39), and it was rewritten the same day.
-- What: a written anchor whose sampled and drawn inputs are fewer than POOL_PROBLEMS is completed in one of two ways. Where its input is a symbol of a finite carrier (a digit, signs, units, a shape, a place's unit, a row of empty places, a recalled square or double), its whole domain is declared and note 137 poses it whole or makes it local (15 more grade 4 steps; `pv.zero_out`, `pv.all_zero` and `geo.side_count` become local). Otherwise it is filled to 30 with authored problems: every input its production admits, explored over every order of magnitude, chosen farthest first after the sampled ones, marked `authored`, judged by P's gates. Their results join R_T. `fac.recall_pair`'s worked solution writes the pair with the least factor above 1; the item accepts every valid pair.
-- Why: sampling every administration (LOG item 88) added none of these steps' inputs; Anthony's 12-02 19:52 rule fills gaps in sampled banks with authored problems and worked solutions (note 39 S6); a numeric step has unboundedly many problems and no source sets their range (12-02 16:38-16:39).
-- Supersedes: the open §4 of note 128 and design Part D item 6's "re-run P step 1 on the earlier forms" (done on 12-02, added none).
-- Code: `content/grade4/procedure/productions.py` (domains, the pick; the rectangle choices require the sides shown to make the area; `cnt.level`'s figure has 1 to 20 intervals as `cnt.intervals`'s does), `tools/instances.py` `authored` and `chosen`, `tools/record.py` `anchor_results`.
+- Who: Claude (thread "Finish grade 4 pools and buildings"), rewritten by the thread "Remove generated grade 4 problem pools" the same day.
+- What: a written anchor whose stored inputs are fewer than POOL_PROBLEMS is completed in one of two ways. Where its input is a symbol of a finite carrier (a digit, signs, units, a shape, a place's unit, a row of empty places, a recalled square or double), its whole domain is declared and note 137 poses it whole or makes it local (`pv.zero_out`, `pv.all_zero` and `geo.side_count` are local). Otherwise it is written for by hand, one problem at a time (decision "No stored problem is made by a program"), and reported short until it holds 30. `fac.recall_pair`'s worked solution writes the pair with the least factor above 1; the item accepts every valid pair.
+- Why: sampling every administration (LOG item 88) added none of these steps' inputs; note 39 S6 fills gaps in sampled banks with problems we write.
+- Code: `content/grade4/procedure/productions.py` (domains, the pick), `tools/instances.py` `anchors`.
 
 ## 2026-12-03: Copying the worked example copies a gesture (note 139)
 
@@ -2651,3 +2640,11 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: an item whose known solutions cite results outside the target is in D exactly when its statement holds in every model of the target's axioms (completeness). For Book I the models are the Cartesian planes over Euclidean fields (Hartshorne §§19-23): a universal statement true in the real plane is in (Tarski transfer), a construction is in when its points come from lines and circles, and lengths of curves, areas bounded by arcs, limits and numbers stay out. Such an item enters D with no sketch, since every Book-I-only solution applies Book I's productions, all of them units already.
 - Why: 71 readable parts were left undecided because no Book-I-only solution had been written, and a failed search decides nothing either way.
 - Result: 67 in, 1 out, 3 still unreadable; the screen's 189 undecided parts are all ones whose statements cannot be read.
+
+## 2026-12-03: No stored problem is made by a program
+
+- Who: Claude (thread "Remove generated grade 4 problem pools"), after Anthony asked whether generators had come back after being removed twice (12-03 13:01).
+- What: every stored problem (bank, pool, single-step pool) is a source problem with its own numbers transcribed from the source, or a problem written by hand, one at a time, as a problem of its skill, with its worked solution. A generator may help a writer see a problem space; nothing it outputs is stored and no tool picks among its outputs. A pool short of POOL_PROBLEMS is reported short. CLAUDE.md rulings 2, 3 and 15, design A5, A6, A7 and Part D item 6, P §7.3 step 1 and §7.18 rule 12, note 39 S2 and S4, and note 128 say so.
+- Why: on 12-02 a generator's draws were renamed "candidates" and picked by a distance score; on 12-03 a program enumerated 308 single-step inputs up to 9,900,000 and called them "authored", citing a ruling he never made. Grade 4 also held 196 sampled problems whose numbers a generator drew from the item's description and 45 problems generated to extend the bank. Each time the rule said how a generator could be used, and each time a new name let one back in; a rule about what may be stored leaves no such opening.
+- Supersedes: the farthest-first pick over generator candidates (2026-12-02), the further draws for single-step pools (note 128 §2), the enumerated fill (note 128 §4 as first written), note 39 S2's "the generator writes its instances from the description", and `tools/extend.py`.
+

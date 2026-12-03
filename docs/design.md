@@ -283,10 +283,11 @@ available, they should dominate the other options" (11-26 18:58).
   every member is recorded as met, and the planner prices the group in the
   day's minutes ([note 136](theory/136-skill-free-pass-of-a-group.md)). Pools are stored and
   gated; nothing is generated during play ("Why are you generating
-  problems on the fly?", 14:25). A pool is chosen, not drawn: its
-  sampled problems, then problems picked to be as different from each
-  other as possible, a generator only proposing candidates where one
-  suits the skill (A7; P §7.3 step 1, §7.18 rule 12). A pool holds POOL_PROBLEMS = 30 (the
+  problems on the fly?", 14:25). A pool is its sampled problems,
+  with their numbers transcribed from the source, and problems we wrote by
+  hand, one at a time, to be as different from each other as possible; no
+  stored problem is made or picked by a program (A7; P §7.3 step 1,
+  §7.18 rule 12). A pool holds POOL_PROBLEMS = 30 (the
   longest lesson plus the reviews of the slowest player who never fails),
   which keeps every repeat under the bound for any player who never fails
   a review ([note 129](theory/129-problems-a-skill-poses.md) §2–§3).
@@ -307,25 +308,21 @@ available, they should dominate the other options" (11-26 18:58).
   That's it. Fixating on a specific source is completely antithetical, and
   the standards for appropriateness must come from the skill judgement
   criteria. If those have a flaw, articulate the flaw. Don't incorporate
-  outside standards." (16:30: "what are these, and why would we care what
-  external standards say?") So no curriculum standard, specification,
-  published limit, syllabus, or a source's order or organization decides a
-  skill, its problems, their numbers or their difficulty; what is
-  appropriate comes from procedure P's criteria and gates. The same holds
+  outside standards." (his reply to a 16:30 report that a thread had
+  used published grade 4 standards). What problems a skill admits is part
+  of that skill's own definition; no rule, note or procedure talks about a
+  skill's range (12-03 13:10). The same holds
   for order: "We should not recapitulate subject matter based on history
   and how it's historically been taught ... you're turning happenstance
   into a law of nature when the entire point of mathematically
   investigating these things is to explicitly not do that" (11-24 20:39),
   and for names: "the by far most common failure mode is to essentially
   recapitulate existing descriptions from textbooks and using those as
-  skill nodes" (11-24 20:43). A skill has no "range" to settle: "Why would
-  we care about a skills range at all? Why is this even coming up?"
-  (12-02 16:39). Nor does a source's tagging decide what is in a
+  skill nodes" (11-24 20:43). Nor does a source's tagging decide what is in a
   subject's domain: asked "May grade 4 problems still come from state
   exams, filtered by their standards tags?", Anthony chose "Exams as
   content only" (12-02 16:54): exam problems still say what a skill
-  contains, but no standard, tag, limit or range decides which skills
-  exist or how hard their problems are. So a subject's scope is the
+  contains, and their standards tags do not filter which items are in. So a subject's scope is the
   subject his goal names, sampled whole by the instruments built for it;
   where an instrument covers more, an item is in when its worked solution
   uses only the target's content (note 39 S3, rewritten 12-02; note 50
@@ -422,7 +419,18 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   what problems randomly generating problems can cause. and importantly,
   whether it is necessary that those problems can arise" (14:26). Building
   pools from generator draws broke this: "We already discussed generators.
-  Why did you ignore the past decisions on them?" (16:43).
+  Why did you ignore the past decisions on them?" (16:43). Generators came back
+  three times by renaming: on 12-02 the draws were called "candidates"
+  and a distance score picked among them; on 12-03 a program enumerated
+  308 single-step inputs up to 9,900,000 and called them "authored",
+  justified by a ruling he never made; and 196 of grade 4's sampled problems had
+  numbers drawn from the item's description, with 45 more generated to
+  extend the bank. So the rule is now about what may be stored: every
+  stored problem is a source problem with its own numbers, or written by
+  hand one at a time with its worked solution; a generator may help a
+  writer look at a space, nothing it outputs is stored or picked by a
+  tool, and a pool short of 30 is reported short, never filled by a
+  program.
 - **A step whose answer never changes is not failed for copying.** On a
   decision card (12-02 19:52 UTC), asked "Let G4 skip the copy test for
   steps whose answer never changes?", he chose "Yes, exempt constant
@@ -1007,10 +1015,9 @@ authority)
    covered by grouping scored repeats (A5). A single step whose sampled
    inputs are fewer than a pool is settled by [note 128](theory/128-single-step-pools.md)
    §4: a step whose input is a finite carrier's symbol holds its whole
-   domain, declared, and note 137 poses it whole or makes it local; a
-   numeric step has as many problems as its production admits, and is
-   filled with authored problems (note 39 S6) chosen farthest first among
-   them up to 30, judged by P's gates, with no range from any source.
+   domain, declared, and note 137 poses it whole or makes it local; any
+   other step is filled to 30 with problems written by hand, one at a
+   time (note 39 S6, A7), and is reported short until it is.
 
 Each is a constraint-satisfaction problem, so each becomes a research note
 (`procedure/note.py new`) whose answer is a procedure that calculates the

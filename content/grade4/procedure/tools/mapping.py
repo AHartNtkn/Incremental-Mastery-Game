@@ -6,7 +6,7 @@ item that asks several things. Value: (family, givens, draw arguments).
 `givens` holds the item's own numbers where the release shows them
 (New York's released items; Massachusetts' released items where the
 numbers are legible in the release). `None` means the item is described,
-not released, or its numbers are not legible: the generator writes the
+not released, or its numbers are not legible: its problem is written by hand
 instance from the family and the description (S2), seeded by the key, with
 the draw arguments the description fixes. Where a stem quantifies over its
 answer options, the family is the test of one statement and the candidate
