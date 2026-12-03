@@ -14,6 +14,26 @@ it, and it overrides any conflicting instruction below.
 
 **Would you be proud of it?** This is the last step for everything. When you think something is done, before handing it over, look at the whole of it and ask whether any part of it is something you aren't proud of. If so, it isn't done.
 
+## Philosophy: how decisions are made
+
+> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
+
+**Goals come from the project lead. Designs are worked out.** The project lead says what the game is for. Everything within those goals is a question with a right answer, and it's ours to work out. We don't settle it by taste, by convention, or by asking the project lead to choose.
+
+**Calculate, don't guess and check.** When a design has to meet several constraints, we find a way to calculate it from those constraints. Trying things until something passes is not a method.
+
+**Numbers are derived.** Every constant follows from the constraints. Sometimes the constraints leave a number free. Then we work out what each possible value would trade off, and propose an extra goal that would settle it. The project lead chooses among goals, never among values.
+
+**Ask about meaning, not about design.** When it's genuinely unclear what the project lead meant, we ask once and give our best reading, and we keep working on that reading in the meantime. What's right, given what he meant, is ours to settle.
+
+**State the problem first.** When we can't settle a question, we write it as a precise mathematical problem whose answer would settle it. We solve it ourselves if we can. Anything we can't solve goes to outside researchers. We write it so that it can be understood with nothing else in hand.
+
+**Only real decisions are attributed.** We record what the project lead actually decided, stated in our own words. A rule we adopt ourselves is stated as ours, with our own reason.
+
+**One current answer.** Each decision has exactly one live version. When it changes, the new text replaces the old rather than sitting beside it. A standing question's answer can only be replaced, never just removed.
+
+**What exists isn't evidence.** Existing code and content don't show what the design is. They are checked against the design and fixed wherever the two differ.
+
 ## Philosophy sections are locked (read first)
 
 Each foundational area has a short philosophy section at the top of the
@@ -25,7 +45,7 @@ under the rules below. Where any other text disagrees with a locked
 section, the other text is wrong and is fixed.
 
 Locked so far:
-- quality standards: top of this file;
+- quality standards and how decisions are made: top of this file;
 - mastery learning, the game loop, the economy, puzzles and the player's screen: top of [`docs/design.md`](docs/design.md);
 - how skills are found and a skill's problems: top of [`procedure/P.md`](procedure/P.md) (they move with those procedures when that file is replaced);
 - interfaces: top of [`interfaces/README.md`](interfaces/README.md).
