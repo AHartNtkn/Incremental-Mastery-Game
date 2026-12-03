@@ -378,7 +378,7 @@ for (const q of bank) {
       steps: m.steps.map((s) => {
         const t = tr.types[s.rule];
         const { m: size, a } = lang(s.sig, s.rule);
-        return { sig: s.sig, key: s.key, rule: s.rule, kind: s.kind, path: s.path, ...(s.scope ? { scope: s.scope } : {}), inputs: s.inputs, deps: s.deps, after: s.after, result: s.result,
+        return { sig: s.sig, key: s.key, rule: s.rule, kind: s.kind, path: s.path, ...(s.scope ? { scope: s.scope } : {}), inputs: s.inputs, deps: s.deps, after: s.after, result: s.result, ...(s.pick ? { pick: s.pick } : {}),
           options: s.options?.length ?? null, mode: t.mode, template: t.template, responses: size, accepted: a, reason: s.reason };
       }),
     })),

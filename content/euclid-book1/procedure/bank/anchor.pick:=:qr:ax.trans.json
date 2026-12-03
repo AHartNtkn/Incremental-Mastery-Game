@@ -1,0 +1,64 @@
+{
+ "id": "anchor.pick:=:qr:ax.trans",
+ "family": "anchor.pick:=:qr:ax.trans",
+ "item": null,
+ "anchor_of": "ax.trans",
+ "written_anchor": "pick:=:qr:ax.trans",
+ "taken_from": "mit1889sep_6",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "q:ABCD"
+   ],
+   [
+    "q:ABGF"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "q:ABGF"
+   ],
+   [
+    "r:ABAF"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABCD"
+      ],
+      [
+       "r:ABAF"
+      ]
+     ],
+     "reason": "so the parallelogram ABCD equals the rectangle contained by its base AB and its altitude AF",
+     "pick": {
+      "goal": "=:qr",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "def.II.1"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

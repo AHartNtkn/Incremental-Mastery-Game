@@ -1,0 +1,223 @@
+{
+ "id": "anchor.pick:=:qt:I.41",
+ "family": "anchor.pick:=:qt:I.41",
+ "item": null,
+ "anchor_of": "I.41",
+ "written_anchor": "pick:=:qt:I.41",
+ "taken_from": "bom1904_2b",
+ "params": {},
+ "givens": {
+  "h1": [
+   "par",
+   "AD",
+   "BC"
+  ],
+  "h2": [
+   "pg",
+   "ABLH"
+  ],
+  "H": {
+   "pt": "H",
+   "at": [
+    0.248690492,
+    0.481873844
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.189523935,
+    0.354990754
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.689523935,
+    0.354990754
+   ]
+  },
+  "L": {
+   "pt": "L",
+   "at": [
+    0.748690492,
+    0.481873844
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.337440327,
+    0.67219848
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.837440327,
+    0.67219848
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "CD"
+  },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "AC"
+  },
+  "d6": {
+   "seg": "HL"
+  },
+  "l1": [
+   "line",
+   "AHD"
+  ],
+  "K": {
+   "pt": "K",
+   "at": [
+    0.448690492,
+    0.481873844
+   ]
+  },
+  "l2": [
+   "line",
+   "AKC"
+  ],
+  "l3": [
+   "line",
+   "BLC"
+  ],
+  "l4": [
+   "line",
+   "HKL"
+  ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.389523935,
+    0.354990754
+   ],
+   "on": [
+    {
+     "ray": [
+      "M",
+      "K"
+     ]
+    },
+    {
+     "seg": "AB"
+    }
+   ]
+  },
+  "l5": [
+   "line",
+   "AEB"
+  ],
+  "F": {
+   "pt": "F",
+   "at": [
+    0.537440327,
+    0.67219848
+   ],
+   "on": [
+    {
+     "seg": "KM"
+    },
+    {
+     "seg": "CD"
+    }
+   ]
+  },
+  "l6": [
+   "line",
+   "CFD"
+  ],
+  "M": {
+   "pt": "M",
+   "at": [
+    0.596606884,
+    0.79908157
+   ]
+  },
+  "d7": {
+   "seg": "KM"
+  },
+  "d8": {
+   "seg": "EM"
+  },
+  "l7": [
+   "line",
+   "EKM"
+  ],
+  "l8": [
+   "line",
+   "MFK"
+  ],
+  "l9": [
+   "line",
+   "EKFM"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.41",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:H",
+      "given:A",
+      "given:B",
+      "given:L",
+      "given:L",
+      "given:D",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABLH"
+      ],
+      [
+       "t:AHL",
+       "t:AHL"
+      ]
+     ],
+     "reason": "the parallelogram HABL and the triangle HAL are on the same base HA and between the same parallels AD and BC: the parallelogram is double of the triangle",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:L"
+     ],
+     "result": {
+      "seg": "AL"
+     },
+     "reason": "join AL"
+    }
+   ]
+  }
+ ]
+}

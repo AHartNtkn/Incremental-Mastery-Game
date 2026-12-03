@@ -1,0 +1,74 @@
+{
+ "id": "anchor.rec.between",
+ "family": "anchor.rec.between",
+ "item": null,
+ "anchor_of": "rec.between",
+ "written_anchor": "rec.between",
+ "taken_from": "cop1888_6ii",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.5,
+    0.5
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.75,
+    0.5
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.691511111,
+    0.660696902
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.3,
+    0.25
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "AP"
+  },
+  "d3": {
+   "seg": "AC"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rec.between",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:P",
+      "given:C"
+     ],
+     "result": "AB",
+     "reason": "see which of AB, AP and AC lies between the other two",
+     "kind": "decision",
+     "options": [
+      "AB",
+      "AP",
+      "AC"
+     ],
+     "feature": "which of the three straight lines from A lies inside the angle of the other two"
+    }
+   ]
+  }
+ ]
+}

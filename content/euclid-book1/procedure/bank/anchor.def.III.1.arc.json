@@ -1,0 +1,191 @@
+{
+ "id": "anchor.def.III.1.arc",
+ "family": "anchor.def.III.1.arc",
+ "item": null,
+ "anchor_of": "def.III.1.arc",
+ "written_anchor": "def.III.1.arc",
+ "taken_from": "shef1892_06_2a",
+ "params": {},
+ "givens": {
+  "o1": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.534252772,
+    0.518847313
+   ]
+  },
+  "o2": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "h1": [
+   ">",
+   [
+    "a:BOC"
+   ],
+   [
+    "a:EOF"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.659252772,
+    0.735353664
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.428598207,
+    0.74542426
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.288050834,
+    0.562259358
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.342741662,
+    0.358150411
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.428598207,
+    0.292270367
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.534252772,
+    0.268847313
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.784252772,
+    0.518847313
+   ]
+  },
+  "d1": {
+   "seg": "BC"
+  },
+  "d2": {
+   "seg": "EF"
+  },
+  "d3": {
+   "seg": "AO"
+  },
+  "d4": {
+   "seg": "BO"
+  },
+  "d5": {
+   "seg": "CO"
+  },
+  "d6": {
+   "seg": "EO"
+  },
+  "d7": {
+   "seg": "FO"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.III.1.arc",
+     "inputs": [
+      "given:o1",
+      "given:O",
+      "given:o2",
+      "given:O",
+      "given:h1",
+      "given:B",
+      "given:X",
+      "given:C",
+      "given:E",
+      "given:Y",
+      "given:F"
+     ],
+     "result": [
+      ">",
+      [
+       "u:OABXC"
+      ],
+      [
+       "u:OAEYF"
+      ]
+     ],
+     "reason": "apply the circle to itself so that the angle EOF falls on the angle BOC: the less angle falls within the greater, so the arc EYF falls on a part of the arc BXC: the arc BXC is greater than the arc EYF"
+    }
+   ]
+  }
+ ]
+}

@@ -9,6 +9,10 @@ and recognitions are never merged (§7.15 item 9, §7.17 item 2). The order
 uses sampled problems first and asks for a written anchor only where no
 sampled problem isolates an atom on top of those already placed.
 
+An atom a sampled problem anchors gets a written anchor too: the DAG's
+edges are containment (§7.13), so the atom is its own node, and its gate
+needs a concrete item (§7.15 item 7).
+
 This file supplies only the written anchor (`write` below): one
 application of the rule on given premises, taken from the step's
 occurrence on the row the construction names (or, when that occurrence
@@ -308,13 +312,26 @@ def main():
         return built[0]
 
     an = construct.anchor_order(rws, construct.atom_of(spl), write, P)
-    written = an["problems"]
+    written = list(an["problems"])
+    # An atom a sampled problem anchors is still a node of the DAG, whose edges are containment (§7.13): that
+    # problem's family contains far more than the atom, so the atom's own node has a generated gate, which
+    # needs one concrete item (§7.15 item 7). Its written single step is that item.
+    own = {q["id"] for q in written}
+    for a, qid in sorted(an["anchors"].items()):
+        if qid in own or len(spl["atoms"][a]["steps"]) != 1:
+            continue
+        t = spl["atoms"][a]["steps"][0]
+        rows_ = [r for r in sorted(rws) if r.split("/", 1)[0] == qid and t in rws[r]]
+        q = write(a, rows_[0], t) if rows_ else None
+        if q is not None:
+            written.append(q)
     for q in written:
         (PROC / "bank" / f"{q['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
     (PROC / "anchor_families.json").write_text(json.dumps(fams, indent=1, ensure_ascii=False) + "\n")
     (PROC / "split.json").write_text(json.dumps(spl, indent=1) + "\n")
     (PROC / "anchors.json").write_text(json.dumps({"order": an["order"], "anchors": an["anchors"]}, indent=1) + "\n")
-    print(f"{len(spl['atoms'])} atoms; {len(an['order']) - len(written)} anchored by sampled problems; {len(written)} anchors written")
+    print(f"{len(spl['atoms'])} atoms; {len(an['order']) - len(an['problems'])} anchored by sampled problems; "
+          f"{len(written)} anchors written ({len(written) - len(an['problems'])} for atoms a sampled problem anchors)")
 
 
 if __name__ == "__main__":

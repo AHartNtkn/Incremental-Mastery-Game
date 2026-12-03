@@ -69,6 +69,8 @@ export type CompiledStep = {
   reason: string;
   options?: string[];
   feature?: string;
+  /** The pick's own step type, where the step is picked among rival results (note 54 C2: pick:<goal>:<rule>). */
+  pick?: string;
   /** A supposition (kind "suppose"): the fact supposed, canonical (its `result`, the commit's product). */
   supposed?: string;
   /** A supposition's scope: its figure's number n (its carriers are fig<n>:<name>) and the figure, the
@@ -272,7 +274,7 @@ export function compileMethod(problem: BankProblem, method: { method: string; st
       const sig = sigFor(st.rule, inputs, result);
       sigOf.set(st.id, sig);
       out.push({ sig, path, scope, rule: st.rule, kind: kind as "op" | "decision", inputs, deps, after, result, reason: st.reason,
-        options: st.options?.map(canon), feature: st.feature });
+        options: st.options?.map(canon), feature: st.feature, ...(st.pick ? { pick: `pick:${st.pick.goal}:${st.rule}` } : {}) });
       shown.push({ id: `product:${sig}`, value: st.result });
     }
   };

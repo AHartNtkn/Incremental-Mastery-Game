@@ -1,0 +1,65 @@
+{
+ "id": "anchor.pick:=:q:ax.subst",
+ "family": "anchor.pick:=:q:ax.subst",
+ "item": null,
+ "anchor_of": "ax.subst",
+ "written_anchor": "pick:=:q:ax.subst",
+ "taken_from": "ont1873a_7",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "q:ADNM"
+   ],
+   [
+    "t:BCM",
+    "t:CMN"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "q:BCNM"
+   ],
+   [
+    "t:BCM",
+    "t:CMN"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ADNM"
+      ],
+      [
+       "q:BCNM"
+      ]
+     ],
+     "reason": "MBC and MCN together make MBCN: AMND equals MBCN",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

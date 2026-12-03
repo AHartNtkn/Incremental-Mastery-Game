@@ -2637,3 +2637,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: a method choice is recorded as a decision only where one of its options is not a method the problem stores; where every option is, no option is wrong, and the traces part at their first differing step. Book I's solver drops such steps (`tools/solve.py` `solver`), and its `plan` anchor goes.
 - Why: on Book I every plan step listed only stored methods, so every response was right: seven items failed G8 and G14 on it, and the anchor posed a free pick on no figure.
 - Supersedes: note 54 C4 where every option is admitted.
+
+## 2026-12-03: A pick is its own DAG node, and every atom has a single-step gate
+
+- Who: Claude (Book I thread), from P §7.15 item 13, note 54 C2 and §7.15 item 7.
+- What: (1) `procedure/dag.py` reads a step picked among rival results as two step types on one commit, its rule and its pick (`pick:<goal>:<rule>`, as `construct.step_types` does), so the pick is a unit of its own with the inference as its predecessor; a single picked step posed alone realizes the pick's node. Compiled steps carry their pick (`CompiledStep.pick`). (2) An atom that `construct.anchor_order` anchors by a sampled problem also gets a written single-step anchor (`tools/anchors.py`): the DAG's edges are containment, so the atom is its own node, and its gate needs a concrete item. A supposition stays without one (note 51).
+- Why: the DAG builder read only each step's rule, so Book I's 132 picks were folded into their rules' nodes (several new units in one lesson); and 17 atoms first met in a whole sampled problem were nodes with no item, so no lesson could teach them.
+- Supersedes: nothing written; the builder's behaviour.

@@ -1,0 +1,119 @@
+{
+ "id": "anchor.pick:=:s:c.I1",
+ "family": "anchor.pick:=:s:c.I1",
+ "item": null,
+ "anchor_of": "c.I1",
+ "written_anchor": "pick:=:s:c.I1",
+ "taken_from": "csc1873may_5",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.3,
+    0.55
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.72,
+    0.4
+   ]
+  },
+  "d1": {
+   "seg": "AC"
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.51,
+    0.475
+   ]
+  },
+  "l1": [
+   "line",
+   "AOC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I1",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.639903810568,
+       0.838730669589
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AC"
+        ],
+        [
+         "s:AF"
+        ]
+       ],
+       [
+        "=",
+        [
+         "s:AC"
+        ],
+        [
+         "s:CF"
+        ]
+       ]
+      ]
+     },
+     "reason": "on AC describe the equilateral triangle AFC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     },
+     "free": "either side of AC: the same argument"
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "AF"
+     },
+     "reason": "join AF"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:C",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "CF"
+     },
+     "reason": "join CF"
+    }
+   ]
+  }
+ ]
+}

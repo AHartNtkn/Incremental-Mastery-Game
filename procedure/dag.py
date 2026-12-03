@@ -72,6 +72,10 @@ def route_of(method):
     for s in _one_member(method["steps"]):
         deps = list(dict.fromkeys(list(s.get("deps") or []) + list(s.get("after") or [])))
         out.append((s["sig"], s["rule"], s.get("kind", "op"), list(s.get("inputs") or []), deps))
+        # a step picked among rival results is also its pick's step type (note 54 C2; construct.step_types), on
+        # the same inputs: the choice is a unit of its own, the inference its predecessor (P §7.15 item 13)
+        if s.get("pick"):
+            out.append((s["sig"] + "#pick", s["pick"], "pick", list(s.get("inputs") or []), deps))
     return out
 
 
@@ -282,8 +286,14 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
             if not any(U[i]):
                 bad[F] = f"its gate {i} has no non-base step, so it certifies nothing (§7.15 item 5)"
                 continue
-            if all(len(u) == 1 for u in U[i]) and len(set().union(*U[i])) == 1:
-                x = next(iter(U[i][0]))
+            us = set().union(*U[i])
+            # a step picked among rival results posed alone realizes its pick: the inference is the pick's
+            # predecessor and the choice the new unit (P §7.15 item 13; note 54 C2)
+            picks = {aof[t] for rt in routes[i] for _, t, kind, *_ in rt if kind == "pick"}
+            alone = len(picks) == 1 and all(u == us for u in U[i]) and len(us) == 2 and \
+                all(aof.get(t) in us for rt in routes[i] for _, t, kind, *_ in rt if kind != "pick" and t not in base)
+            if alone or (all(len(u) == 1 for u in U[i]) and len(us) == 1):
+                x = next(iter(picks)) if alone else next(iter(U[i][0]))
                 n = nodes.setdefault(x, {"kind": "step", "unit": x, "items": [], "generated": False, "families": []})
                 n["items"].append(i)
                 n["families"].append(F)
@@ -436,7 +446,7 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
         keep = {i: it for i, it in items.items() if cls(it["family"]) not in dead}
         kept_fams = {it["family"] for it in keep.values()}
         d = build({**items_record, "items": keep}, split_record, P, routes_record, minutes, subject,
-                  {F: G for F, G in eq.items() if F in kept_fams and G in kept_fams}, names)
+                  {F: G for F, G in eq.items() if F in kept_fams and G in kept_fams}, names, local)
         d["notes"] = why + notes + d.get("notes", [])
         d["left_out"] = sorted(set(d.get("left_out", [])) | {G for F in dead for G in members.get(F, [F])})
         return d

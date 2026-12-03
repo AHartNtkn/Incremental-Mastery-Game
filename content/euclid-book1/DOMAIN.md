@@ -305,29 +305,20 @@ the one slot's weight, ½ each (H4, as amended).
 
 ## Counts
 
-9 forms, 92 rows under a kept tag: 56 reproducing parts (weight 0) and 36
-rows in the support of D. Those are 24 parts at weight 1 or ½ (two
-alternatives), the 2 reading rows of `CSC-FA 1874-01 6` (½ each), and the
-10 result rows of the three readings of `COP-2C 1888 3b`, which together
-carry that part's weight 1. Total weight 25, in 34 families. 12 further rows are the Ontario questions outside the
-Book I run, not transcribed; note 39 S3 (rewritten 2026-12-02) admits each
-whose worked solution uses only Book I, and that test is not yet applied.
-Applying it to the 98 forms dropped under the first H1 means transcribing
-about 1,000 to 1,150 questions from the scans (the kept forms average about
-11.5 rows each), roughly ten times the present bank, then tracing each one
-to see whether it uses only Book I.
+Every form listed is screened (`procedure/domain/screen/screen.py`): 1,057
+forms, 13,550 item parts. 1,260 are reproducing (weight 0), 5,592 are out
+(they need a notion Book I does not have), 6,441 are in D with a sketch of
+a Book-I-only solution, and 257 are undecided: 186 cannot be read (a figure
+given only as a diagram the OCR does not hold, or text lost or garbled),
+and 71 have no Book-I-only solution written yet. The D sketches use 110
+keys, every one used by a full trace (note 134 C2 over the decided parts).
 
-## Reviews
-
-- Domain review 1, 2026-11-26: not accepted
-  (2 blocking, 6 should fix, 10 minor). Addressed: note 50 H3 and H4
-  amended (versions, editions per publisher, corollary proofs, pointer-only
-  requests, alternatives); findings 4–18 applied as described above.
-- Domain review 2, 2026-11-26: not accepted
-  (1 blocking, 4 should fix, 4 minor). Addressed: H4 (d) corrected to read
-  a pointer in each admissible edition, and admissible editions defined;
-  H3's wording narrowed to tags covering the declared scope; COP 1888 3b
-  reclassed; flag rule revision 3 with held-out recall cases; the Simson
-  paragraph replaced; `dropped.csv` completed; every bound recorded as
-  restricted; the decision entry explains the scope of weight 0;
-  `class_reason` split from `ref`.
+64 sampled problems are traced in full, one per family, as the witnesses
+of every key (note 134 C3). Split gives 246 units; every unit but the
+supposition has a written single-step problem (245), including the 70 a
+sampled problem anchors, since each is its own node of the DAG. The DAG
+has 308 nodes (307 with items of their own, plus the supposition, whose
+gate is generated). The 309 items pose 7,325 stored problems with worked
+solutions (each family's sampled problem and its pool of 29 chosen ones,
+each anchor's own and the same step taken from the other stored
+solutions).

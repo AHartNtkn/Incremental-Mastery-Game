@@ -1,0 +1,119 @@
+{
+ "id": "anchor.rec.sector",
+ "family": "anchor.rec.sector",
+ "item": null,
+ "anchor_of": "rec.sector",
+ "written_anchor": "rec.sector",
+ "taken_from": "cop1888_3b_about",
+ "params": {},
+ "givens": {
+  "B": {
+   "pt": "B",
+   "at": [
+    0.500416847,
+    0.502364057
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.204974521,
+    0.450269604
+   ],
+   "on": [
+    {
+     "ray": [
+      "A",
+      "B"
+     ]
+    }
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.795859173,
+    0.55445851
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.5525113,
+    0.797806383
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.240609226,
+    0.652364057
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.307580564,
+    0.272550724
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.60302289,
+    0.22045627
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BE"
+  },
+  "d3": {
+   "seg": "BF"
+  },
+  "d4": {
+   "seg": "BG"
+  },
+  "d5": {
+   "seg": "BH"
+  },
+  "d6": {
+   "seg": "AD"
+  },
+  "l1": [
+   "line",
+   "ABD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rec.sector",
+     "inputs": [
+      "given:B",
+      "given:D",
+      "given:A",
+      "given:E",
+      "given:F",
+      "given:G",
+      "given:H"
+     ],
+     "result": "FBG",
+     "reason": "see where AB produced falls among the other lines",
+     "kind": "decision",
+     "options": [
+      "EBF",
+      "FBG",
+      "GBH"
+     ],
+     "feature": "where AB produced falls: between which two of the other lines"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "anchor.pick:=:t:ax.halves",
+ "family": "anchor.pick:=:t:ax.halves",
+ "item": null,
+ "anchor_of": "ax.halves",
+ "written_anchor": "pick:=:t:ax.halves",
+ "taken_from": "bom1904_2b",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "t:ADK",
+    "t:ADK"
+   ],
+   [
+    "t:AHL",
+    "t:AHL"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.halves",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ADK"
+      ],
+      [
+       "t:AHL"
+      ]
+     ],
+     "reason": "halves of equals are equal: the triangle AHL equals the triangle AKD",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "ax.add",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

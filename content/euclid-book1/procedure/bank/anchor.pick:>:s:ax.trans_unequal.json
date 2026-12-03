@@ -1,0 +1,68 @@
+{
+ "id": "anchor.pick:>:s:ax.trans_unequal",
+ "family": "anchor.pick:>:s:ax.trans_unequal",
+ "item": null,
+ "anchor_of": "ax.trans_unequal",
+ "written_anchor": "pick:>:s:ax.trans_unequal",
+ "taken_from": "hulme1882_154",
+ "params": {},
+ "givens": {
+  "h1": [
+   ">",
+   [
+    "s:VX"
+   ],
+   [
+    "s:NX"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:MX"
+   ],
+   [
+    "s:NX"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.trans_unequal",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      ">",
+      [
+       "s:VX"
+      ],
+      [
+       "s:MX"
+      ]
+     ],
+     "reason": "and XN equals XM, the radius: so XV is greater than XM",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "I.21",
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.subtract_unequal",
+       "ax.trans_unequal",
+       "ax.whole_part_seg",
+       "ax.whole_part_sum",
+       "def.circle"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "anchor.pick:=:q:ax.trans",
+ "family": "anchor.pick:=:q:ax.trans",
+ "item": null,
+ "anchor_of": "ax.trans",
+ "written_anchor": "pick:=:q:ax.trans",
+ "taken_from": "ont1873b_7",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "q:BCYX"
+   ],
+   [
+    "t:ACD"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "q:ADYX"
+   ],
+   [
+    "t:ACD"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ADYX"
+      ],
+      [
+       "q:BCYX"
+      ]
+     ],
+     "reason": "and YDAX equals the other half: the line XY divides the parallelogram into equal parts",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

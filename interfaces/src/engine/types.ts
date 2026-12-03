@@ -256,6 +256,8 @@ export type TraceStep = {
   kind?: "op" | "decision" | "call" | "suppose";
   options?: (string | number)[];
   feature?: string;
+  /** A pick among rival results at an inference site (note 54 C1): the goal kind and the menu. */
+  pick?: { goal: string; menu: string[] };
   /** Steps this one follows without consuming their results: the decision that settles it (grade 4 LOG item 87). */
   after?: string[];
   node?: string;
