@@ -62,7 +62,18 @@
 
 > **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
 
+**The town is the screen.** The player looks at a town they are building up. Each skill they learn becomes a building, and the town gets more varied as it grows, so there is always something new to see. The player doesn't place buildings. The layout and the art are ours.
+
+**Tasks come to the player.** When a building has something to do, a bubble appears over it, and doing the task clears the bubble. The task opens in a card over the town and closes when it's done. The player never decides when a review comes up. It comes up when it's due.
+
+**The player can always predict what happens next.** Anything coming up shows when it will arrive and what it will bring. A bar that fills over time also shows a countdown, so the player can see it moving. Before buying something or starting a task, the player can see what they will get for it. Nothing makes the player wait without showing why and for how long. If the player can't predict what something will do, an indicator is missing.
+
+**Only essential text.** Text is short and plain, at most two sentences at a time, and written for people. Nothing on screen is there just because the game has it, such as a log or internal numbers.
+
+**The machinery stays out of sight.** The player never sees the scheduler, the skill graph or their memory estimates. What needs their attention is shown as something to do, not as data about them.
 - *Memory:* The player sees it as things growing and needing tending, not as numbers.
+
+**Honest, never harsh.** A failure is shown plainly and never dressed up as success. Nothing on screen breaks, crumbles or decays to stand for forgetting. Nothing is fake either: no made-up rivals or ranks.
 
 **How the design is made.** Anthony, 2026-12-01 21:08: "The research is
 what the design is supposed to be based on. I have a few high level goals,
