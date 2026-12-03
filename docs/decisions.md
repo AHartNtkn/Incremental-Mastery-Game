@@ -2568,3 +2568,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 **Result.** G4 fails 26 grade 4 decisions whose answer classes hold too few stored problems, and G14 fails 10 of them that had passed by repeating two problems; no posing of those problems holds the mixing player under the bound. Three pools that were short of a domain larger than they stored were filled (two regrouping items, one recall step; note 136 §6). The rest are steps whose whole input is a sign, a truth value or a digit made by the step before: whether P cuts such a step as its own skill is open (note 136 §5).
 
 **Supersedes.** Note 131 §2's group size from the copy and random rates apart, and note 129 §3's group from the product of recalls alone.
+
+## 2026-12-03: The demo is grade 4 alone; Book I is for the release game
+
+- Who: Anthony, 00:54 UTC: "Euclid is not part of the demo, it's going to be part of the release game. The demo just has grade 4 content, and can finish before the euclid content is finished. In particular, after the euclid content is finished, the town art, along with building and upgrade art, will need to be made as we cannot reuse the grade 4 math art."
+- What: the demo's finish depends only on grade 4. Book I stays release work, complete with every skill (2026-12-02 17:04), and its town, building and upgrade art is made new after its content is finished; grade 4's art is never reused for it.
+- Why: his statement of the demo's goal (design.md A11).
+- Supersedes: the reading that the demo holds two subjects.

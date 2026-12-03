@@ -611,6 +611,15 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   criterion (every admitted item screened, or the vocabulary covered),
   and its problem sets are sized by the skills, not by how many exam
   questions were found.
+- **The demo is grade 4 alone; Book I belongs to the release game.**
+  Anthony, 12-03 00:54 UTC: "Euclid is not part of the demo, it's going
+  to be part of the release game. The demo just has grade 4 content, and
+  can finish before the euclid content is finished. In particular, after
+  the euclid content is finished, the town art, along with building and
+  upgrade art, will need to be made as we cannot reuse the grade 4 math
+  art." So the demo is finished when grade 4 is, whatever Book I's state;
+  Book I's town, buildings and upgrades get art of their own, made after
+  its content (its DAG) is finished.
 - **Not in this version:** placement ("we're not implementing placement for
   this version", 12-01 19:50; on [`wish-list.md`](wish-list.md)).
 
