@@ -902,7 +902,7 @@ records a judgment for each entry. It does not check its own outputs.
 
 ## 2026-11-26. Items are compiled per bank problem; G10 matches decisions posed as commits
 
-**Who:** Claude (item compiler and gates thread), from the measurement in docs/tools/item-compiler-and-gates.md §1
+**Who:** Claude (item compiler and gates thread), from a measurement of grade 4's bank at `8057d66`
 
 **What.** - **Items are compiled per bank problem.** `compileItem` keys an item by its
   bank problem; node and claim are set later by the dag stage, which chooses
@@ -1898,7 +1898,7 @@ What it cannot enforce: that a puzzle's declared move set is the one the puzzle 
 
 **What.** A grade 4 stage, instances (tools/instances.py), runs after the record and before interfaces. For each family the record keeps (not refused, not a written anchor) it writes instances/<family>.json: seeds 1-90 (G4's fresh seeds) drawn by the family's own draw seeded 'instance:<family>:<k>' at the grid arguments where the draw has an instance (a proof family's cell representatives), and one instance per parameter the record lists (a cell's recorded instance, or the first instance of the draw's support at the parameter; none, written 'instances: 0', where the draw has none). Each carries every admitted method's worked solution in the bank's format, written by the taught methods (teacher.Trace checks each step by its production) and checked by the family's checker, as tools/build.py and tools/certify.py do. The interfaces stage reads instances/*.json. Seed 0 stays the bank problem. The stage also writes instance_commits.json: each instance's commits ({size, listed} per trace and step, keyed <family>@<seed> and <family>@θ<i> as the item compiler names the instances) by tools/record.py's commits under the record's selected templates, R_T and trays, since the record runs before it; the grade 4 kit reads them beside the record's. For the record to serve every instance, the certify stage records each type's templates that can commit it at every instance of Θ (certificates' templates), and the record makes a template that cannot ineligible (rule 7(d)), counts a family's Θ types in its tray and canvas, and refuses a family whose Θ uses a refused type.
 
-**Why.** docs/tools/item-compiler-and-gates.md §1: G16 and G4's copy test need instances other than the bank problem, and only the subject's trace builder writes worked solutions. Every instance is already in the certified support Θ, and its worked solution is the one certify checks; storing it is a construction by the tools that produce the bank, so nothing is typed.
+**Why.** G16 and G4's copy test need instances other than the bank problem, and only the subject's trace builder writes worked solutions. Every instance is already in the certified support Θ, and its worked solution is the one certify checks; storing it is a construction by the tools that produce the bank, so nothing is typed.
 
 **Governs:** content/grade4/procedure/pipeline.json (stage instances); content/grade4/procedure/tools/instances.py
 
