@@ -75,55 +75,23 @@
 
 **Honest, never harsh.** A failure is shown plainly and never dressed up as success. Nothing on screen breaks, crumbles or decays to stand for forgetting. Nothing is fake either: no made-up rivals or ranks.
 
-**How the design is made.** The project lead, 2026-12-01 21:08: "The research is
-what the design is supposed to be based on. I have a few high level goals,
-but the research is a much bigger authority than me; it is what reduces
-ambiguity in the design space and can tell us the right thing to do
-without having to guess and check. If we do find ourselves guessing and
-checking to try satisfying a set of constraints, what we really want is a
-procedure to calculate FROM those constraints. If it's not already covered
-by research, it needs to go up as a research note."
+**How this file is built.** The locked sections above govern; under them
+the design has three layers:
 
-So the design is built in three layers, and this file has one part for
-each:
-
-1. **Goals** (Part A): what the project lead wants the game to be and do, in his
-   words with the date and time (UTC). They set the constraints.
+1. **Goals** (Part A): what the project lead wants the game to be and do,
+   in his words with the date and time (UTC). They set the constraints.
 2. **Research** (Part R): the resolved results that settle the design
-   within those goals, Claude's notes and the outside researchers'
-   answers (archived in [`theory/archive/`](theory/archive/), cited as
-   references). Where a result applies, it governs: his words are not a
-   higher authority than a derivation from his goals.
-3. **The design**: every mechanism and number is a goal stated by him or
-   something computed from the goals by a procedure the research gives.
-   Part B lists what is in use with neither. Part C lists contradictions
-   and how each is settled. Part D lists what no research covers yet; each
-   becomes a research note (`procedure/note.py new`), never a guess.
-
-Nothing is settled by guess and check. Where a set of constraints has to
-be satisfied, the work is a procedure that calculates from them.
-
-**When the constraints leave a number free.** The project lead, 2026-12-02 00:30: "If the constraints aren't enough, to uniquely determine a number, then you have to characterize (or ask researchers to characterize) the knobs which can be used to add new constraints. I would expect you to run common sense suggestions by me, but so far you've just done guess and check."
-So when the goals and research leave a value underdetermined:
-1. Characterize the free knobs, yourself or by a self-contained research
-   ask: what each knob is, its admissible values under the existing
-   constraints, and what each setting trades off.
-2. Propose common-sense additional constraints to the project lead to pick from.
-   He picks goals, not values; the value is then computed from the
-   constraints, his pick included.
-3. Until he picks, the value stays in Part B as having no derivation.
-A value is never fixed by guess and check, by simulating a stand-in
-player (Part B), or by Claude's own choice.
-
-**Properties are guaranteed by derivation, not by playing it out.**
-The project lead, 2026-12-01 21:00: "you are supposed to derive all used content
-*from* the DAG to gaurantee these properties; not guess and check."
-
-**When his words are genuinely ambiguous, ask him.** The project lead, 2026-12-02
-16:45: "If there's a genuine ambiguity, make sure to ask." This is about
-what he said or meant (a goal), and goes to him once, on a decision card
-with a recommended reading, while work goes on under that reading. What
-is right within his goals is never put to him: that is research (above).
+   within those goals, our notes and the outside researchers' answers
+   (archived in [`theory/archive/`](theory/archive/)). Where a result
+   applies, it governs: his words are not a higher authority than a
+   derivation from his goals ("the research is a much bigger authority
+   than me", 12-01 21:08).
+3. **The design**: every mechanism and number is one of his goals or is
+   computed from them by a procedure the research gives. Part B lists what
+   is in use with neither; a value the constraints leave free stays there
+   until he picks an extra goal that fixes it. Part D lists what no
+   research covers yet; each becomes a research note
+   (`procedure/note.py new`).
 
 Sources for Part A, read in full on 2026-12-01: his project-chat and
 thread messages (`understanding/project-lead-project-chat-complete.md`,
@@ -796,8 +764,8 @@ checked against them. Each is his.
   inside the 11-24 harvest proposal): against M8 as he put it on 12-01 ("the
   price on all the other lessons would jump after the first purchase").
   Posting fixes every price for the session, so a pile buys every ready
-  skill at its posted price. His later words win: prices rise on each
-  purchase (Part C, item 11).
+  skill at its posted price. His later words (12-01 20:47) win: prices rise on each
+  purchase.
 - *Study-funded harvest*: meets M2 and M5 and bounds what waiting earns. It
   makes waiting earn nothing beyond the last study, so idling's cost is
   only the compounding M8 names.
@@ -805,7 +773,7 @@ checked against them. Each is his.
   buildings and rise with what is bought, so that the discount cancels the
   growth just as content ends. Rule S's per-level day of income gives new
   buildings cheap levels, but it and rule II.19 are computed on a
-  simulated reference player (Part C, item 5; Part D, item 3).
+  simulated reference player (Part B; Part D, item 3).
 - *Failed lessons earn nothing; three wrong answers then a later day*:
   meet M5 and M3 (no "maximum frustration", 12-01 19:02).
 - *Puzzle bonuses summed into one multiplier on coins*: meet M10.
@@ -820,7 +788,7 @@ Each row is a resolved result that settles part of the design within the
 goals of Part A. The notes are in [`theory/`](theory/); the researchers'
 answers are in [`theory/archive/`](theory/archive/). Where Part A states a
 specific mechanism and a result here computes a different one from his
-goals, the result governs and the conflict is listed in Part C.
+goals, the result governs.
 The full list of researched answers per governing question, in force or
 not, is [`questions.md` "Research behind each question"](questions.md#research-behind-each-question);
 this table is the summary by area and must agree with it.
@@ -893,9 +861,6 @@ goal or a derivation, and is to be redone from A8 for every player:
 
 **Derivations whose premises no longer hold** (to be redone from the
 goals as they stand)
-- Rule S for coin levels and rule II.19 (notes 85, 88, 90; 123–124
-  answer): computed on a simulated reference player, which the project lead ruled
-  out on 12-02. Part D, item 3.
 - Note 11's Q1 targets (blocking and abundance per session): posed for
   flat prices and one lesson a day.
 
@@ -948,88 +913,6 @@ authority)
 
 ---
 
-## Part C. Contradictions found on 2026-12-01, and how each is settled
-
-1. **Is inspiration paid for doing tasks?** No, and the mechanism in the
-   repo is not that either, though it was described that way on 12-01. The
-   code credits each study task's standard minutes × the town's rate, which
-   is "the town works for the study time, at the rate knowledge sets", the
-   harvest the project lead accepted on 11-24 17:35, ripening over a day and
-   collected. What was wrong was the framing ("lessons earn inspiration")
-   and anything built on it (note 117, the 12-01 card). **This file keeps
-   the study-funded harvest** and describes it as town production
-   harvested, never as a lesson reward. (An earlier version of this file
-   took the opposite reading; his 11-24 acceptance settles it.)
-2. **Is the harvest capped, and how are skills priced?** The project lead settled
-   it on 12-01 20:47: no storage cap; prices exponential in what has been
-   bought do its work. The storehouse (note 13's two-slot store, removed
-   12-01) existed because the game priced a building flat (one lesson's
-   minutes × the town rate), so nothing else stopped a saved pile from
-   buying every ready skill. **Settled by his goal: no cap, and prices
-   exponential in what has been bought** (Part R, "Skill prices", in the
-   game since 12-02).
-3. **Does inspiration block lessons beyond a plan, and does each lesson pay
-   for the next?** Note 117 and the 12-01 decision card assumed lessons
-   earn inspiration and that coins carry "money that matters". Both are
-   against A2. **Note 117 is withdrawn** as framed; note 11 Q1 is restated
-   against this file before any new answer (Part D, item 2).
-4. **What answers "15 minutes or an hour a day"?** The study-funded harvest
-   (item 1), as the project lead accepted on 11-24 17:35 and recalled on 11-27
-   01:26 ("there was a way to set it up so the session length doesn't
-   matter"). He also believed the storehouse limit answered it (12-01
-   20:18). The storehouse (note 13's two-slot store) answered a different
-   question, note 11 Q1: being able to afford an offered skill but not all
-   of them. The project lead's 12-01 20:47 answer replaces it with exponential
-   prices (item 2).
-5. **How do coin prices grow?** The project lead: each upgrade is "exponentially
-   more expensive based on what's already purchased", town-wide, with an
-   implicit discount for new buildings (11-26 22:07, 22:20). The code
-   prices a level by Rule S, one day of a simulated reference player's
-   income, times rule II.19's θ·g^U
-   ([123–124 answer](theory/archive/123-124-consolidated-answer.md)).
-   Both rest on the reference player, and the project lead (12-02 00:25): "there is
-   no reference anywhere. That completely undermines the entire
-   philosophy". Every coin number must come from the course with
-   guarantees for every player. Notes 85, 88 §4 and 90 computed those
-   numbers on one planner run (note 90 itself found that with no lesson
-   cap "there is no fastest member", and kept a run anyway), so they are
-   replaced, not settled: Part D, item 3. The code is unchanged until the
-   replacement is settled.
-6. **Puzzle scoring: convex hull or dominated area?** Settled by the project lead on
-   12-01 20:02 in favour of the dominated area (A9). No longer a
-   contradiction.
-7. **The wonder.** Decisions 2026-11-23 "The first prototype has exactly one
-   project (wonder)" and 2026-11-26 ("Monuments, the wonder included") and
-   the game's wonder still describe a single capstone. The project lead moved to
-   monuments holding puzzles (11-26 19:26, 11-27 00:43). **This file takes
-   monuments with puzzles; the single wonder as a capstone of graded
-   problems is not part of the design.**
-8. **Coins and learning.** Note 76 and decision 2026-11-26 "A second
-   currency ..." tie coin production to memory and gate levels on a
-   knowledge index. That agrees with A8 (amplified by review interval,
-   bottoming out on learning) and with "nothing to do with lessons" (no
-   coins are paid for any task). **No contradiction**, recorded because the
-   two statements look opposed when read alone.
-9. **Already reversed on 12-01, listed for completeness:** a cap on lessons
-   per day (note 47, note 90's λ₊ = 1, the lesson menu of one more than
-   planned) against A4; lessons that refuse wrong moves and accept one
-   stored route (P §7.16 rules 4, 5, 11, notes 68, 110) against A7. Both
-   now agree with this file.
-10. **Ripening length.** The project lead first read ripening as "the time till the
-    next review" (11-24 17:36), then accepted a town-wide window of about a
-    day (11-24 17:39). His later words (11-26 19:41) fit either. **This
-    file keeps the accepted day-long window** and ties the amount to the
-    interval; whether the harvest is collected as its own tap or with the
-    building's review is not fixed by his words (Part D, item 2).
-
-11. **Prices fixed per session or rising per purchase?** Brainstorm 03 B5
-    posted prices at each session's start, and the project lead accepted the 11-24
-    proposal that included it. On 12-01 20:47 he said the price "would jump
-    after the first purchase". **This file takes 12-01:** each purchase
-    raises the next price (A4, A12 M8).
-
----
-
 ## Part D. What no research covers yet
 
 1. **The leftover playtime gap.** The study-funded harvest leaves about
@@ -1046,7 +929,7 @@ authority)
    gates, the spacing d, F_max and each B̄_p, k, monument prices, Rule B′,
    rule II.19's θ and g, and rule (b) and Rule M″ where they bound the
    number of puzzles)
-   is read off a simulated reference player (Part B; Part C, item 5), which gives
+   is read off a simulated reference player (Part B), which gives
    no guarantee for any other player. [Note 138](theory/138-coins-on-the-memory-clock.md)
    derives the replacement as far as it goes. Prices in what has been
    bought fix the total. Levels open on the skill's own stability, the top

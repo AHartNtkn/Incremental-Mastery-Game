@@ -617,6 +617,12 @@ complete.
 - 2026-11-30 00:33, project chat: "Have you forgotten how research questions work in this repo?"
 - 2026-11-30 00:35, project chat: "This is a program. I expect many notes. … You are the orchestrator; orchestrate the research. Just know that if a decision or ambiguity can be cleared up by a well-defined question, it can be sent to external researchers for clarification and possibly full resolution."
 
+**How the design is made (2026-12-01 to 12-02)**
+
+- 2026-12-01 21:00: "you are supposed to derive all used content *from* the DAG to gaurantee these properties; not guess and check."
+- 2026-12-01 21:08: "The research is what the design is supposed to be based on. I have a few high level goals, but the research is a much bigger authority than me; it is what reduces ambiguity in the design space and can tell us the right thing to do without having to guess and check. If we do find ourselves guessing and checking to try satisfying a set of constraints, what we really want is a procedure to calculate FROM those constraints. If it's not already covered by research, it needs to go up as a research note."
+- 2026-12-02 16:45: "If there's a genuine ambiguity, make sure to ask."
+
 ---
 
 ## 13. Statements that pull in different directions

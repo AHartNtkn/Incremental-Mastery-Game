@@ -136,9 +136,8 @@ was not.
 **[`docs/design.md`](docs/design.md) is the game's one design**, in three
 layers: the goals in the project lead's words (Part A), the resolved research that
 settles the design within them (Part R, citing the notes and the archived
-researcher answers), and what is in use with neither (Part B), the
-contradictions and how each is settled (Part C), and what no research
-covers yet (Part D). It governs every mechanic, number, screen and
+researcher answers), what is in use with neither (Part B), and what no
+research covers yet (Part D). It governs every mechanic, number, screen and
 interface. Check every note, decision, registry answer, brief and piece of
 work against it before you rely on it or call it done. When briefing a
 thread, name the design.md sections that govern its work.
