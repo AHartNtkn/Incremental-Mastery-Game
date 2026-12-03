@@ -35,6 +35,7 @@ implementing the rule a second time (note 56 §2).
 A construction refuses (ConstructionError) when its inputs cannot yield a
 valid artefact; it never writes a partial or failing one.
 """
+import functools
 import importlib.util, itertools, json, math, pathlib
 
 ROLES_NEVER_MERGED = {"execute", "infer", "recognize"}
@@ -273,6 +274,19 @@ _TOKEN = _re.compile(r"^(?P<sort>[A-Za-z][\w.-]*)(?::(?P<ref>[^{}*]+))?(?P<rep>\
 
 def parse_token(tok):
     """(sort, refinements or None, lo, hi) for a port token; hi None is unbounded."""
+    if isinstance(tok, str):
+        return _parse_token(tok)
+    return _parse_token_once(tok)
+
+
+@functools.lru_cache(maxsize=None)
+def _parse_token(tok):
+    """parse_token of a string: a pure function of it, so parsed once (the translation's counts parse
+    the same few tokens millions of times)."""
+    return _parse_token_once(tok)
+
+
+def _parse_token_once(tok):
     m = _TOKEN.match(tok) if isinstance(tok, str) else None
     if not m:
         raise ConstructionError(f"Ports: {tok!r} is not a port token (<sort>, <sort>:<r>|..., <sort>{{lo,hi}} or <sort>*)")

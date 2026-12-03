@@ -376,19 +376,36 @@ def cite_counts(st, ctx):
     own = tuple(json.dumps(v, sort_keys=True) for v in vals)
     # each ordering decoded once, not once per card
     decoded = [(o, [json.loads(x) for x in o]) for o in orders] if orders is not None else None
+    # construct.fits reads each input only through its sorts and refinements (construct.sorts_of), so
+    # its verdict is a function of the card and the inputs' sort profiles: decided once per profile
+    prof = {}
+    for v in vals:
+        prof.setdefault(json.dumps(v, sort_keys=True), json.dumps(C.sorts_of(P, v)))
+    fit = {}
+
+    def fits(c, o, vs):
+        k = (c, tuple(prof[x] for x in o))
+        if k not in fit:
+            fit[k] = C.fits(P, c, vs)
+        return fit[k]
+
+    groups = {}                  # the orderings by their sort profile
+    for o, vs in decoded or ():
+        groups.setdefault(tuple(prof[x] for x in o), []).append((o, vs))
     for c in cards:
-        if C.fits(P, c, vals):
+        if fits(c, own, vals):
             m0 += 1
             if c == st["rule"] or gives(run_card(c, vals, ctx), st["result"]):
                 a0 += 1
         if decoded is None:
-            a += count_orderings(vals) if C.fits(P, c, vals) else 0
+            a += count_orderings(vals) if fits(c, own, vals) else 0
             continue
-        for o, vs in decoded:
-            if not C.fits(P, c, vs):
+        for g in groups.values():
+            if not fits(c, g[0][0], g[0][1]):
                 continue
-            if (c == st["rule"] and o == own) or gives(run_card(c, vs, ctx), st["result"]):
-                a += 1
+            for o, vs in g:
+                if (c == st["rule"] and o == own) or gives(run_card(c, vs, ctx), st["result"]):
+                    a += 1
     return max(m, 1), max(a, 1), (m0, a0)
 
 

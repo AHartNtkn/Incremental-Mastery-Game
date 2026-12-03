@@ -22,6 +22,7 @@ import collections
 import csv
 import glob
 import json
+import multiprocessing
 import pathlib
 import sys
 
@@ -112,23 +113,38 @@ def support(fid, fam, anchor):
                       "solutions step-checked as it was chosen (tools/pool.py); route conformance is the gates'"}
 
 
+_JOBS = []
+
+
+def _commits_at(i):
+    """One occurrence's commit for its type's selected template (commits_of), or None."""
+    rule, st, ctx, tpl = _JOBS[i]
+    c = None
+    for t, mode, m, a in T.counts(rule, st, ctx):
+        if t != tpl or m is None:
+            continue
+        size = len(st.get("options") or []) if m == "free" else m
+        listed, size, right = T.responses(t, rule, st, ctx, size)
+        c = {"listed": listed, "size": size, "right": right, **({"free": True} if m == "free" else {})}
+    return c
+
+
 def commits_of(occ, types):
     """The commits the kit reads (TRANSLATE.md §5), per problem, trace and step: the listed responses,
     the template's number of distinct responses and the right one, for the selected template of every
-    type in `types`. tools/instances.py writes the stored instances' commits by it too."""
+    type in `types`. tools/instances.py writes the stored instances' commits by it too. The occurrences
+    are counted in parallel (each is independent), and written in their order."""
+    global _JOBS
+    _JOBS = [(rule, st, ctx, (types.get(rule) or {}).get("template")) for rule, os_ in sorted(occ.items())
+             for st, ctx in os_]
+    _JOBS = [j for j in _JOBS if j[3]]
+    with multiprocessing.get_context("fork").Pool() as pool:
+        got = pool.map(_commits_at, range(len(_JOBS)), chunksize=16)
     commits = {}
-    for rule, os_ in sorted(occ.items()):
-        tpl = (types.get(rule) or {}).get("template")
-        if not tpl:
-            continue
-        for st, ctx in os_:
-            for t, mode, m, a in T.counts(rule, st, ctx):
-                if t != tpl or m is None:
-                    continue
-                size = len(st.get("options") or []) if m == "free" else m
-                listed, size, right = T.responses(t, rule, st, ctx, size)
-                commits.setdefault(ctx["problem"], {}).setdefault(str(ctx["trace"]), {})[ctx["at"]] = \
-                    {"listed": listed, "size": size, "right": right, **({"free": True} if m == "free" else {})}
+    for (rule, st, ctx, _), c in zip(_JOBS, got):
+        if c is not None:
+            commits.setdefault(ctx["problem"], {}).setdefault(str(ctx["trace"]), {})[ctx["at"]] = c
+    _JOBS = []
     return commits
 
 

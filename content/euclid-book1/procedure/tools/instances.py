@@ -26,7 +26,9 @@ distance (construct.far; P §7.3 step 1).
 
 Each instance's commits ([problem][trace][step path] -> {listed, size, right}) are written to COMMITS for the
 selected templates, by the record's own function (tools/record.py commits_of), under the item compiler's
-problem ids <family>@<seed>; the kit reads them beside the record's (interfaces/src/kits/euclid-book1).
+problem ids <family>@<seed>; the kit reads them beside the record's (interfaces/src/kits/euclid-book1). The
+file is {"lists": [...], "commits": {...}}: each distinct listed-responses list once, a commit's `listed` its
+index there.
 """
 import argparse
 import json
@@ -141,8 +143,20 @@ def main(argv):
                 p.unlink()
     for fid, d in out.items():
         (out_dir / f"{fid}.json").write_text(json.dumps(d, separators=(",", ":"), ensure_ascii=False) + "\n")
-    commits_file.write_text("{\n" + ",\n".join(f"{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, separators=(',', ':'), ensure_ascii=False)}"
-                                           for k, v in sorted(commits.items())) + "\n}\n")
+    # each distinct listed-responses list stored once ("lists"), a commit naming its list by index: the same
+    # palette of cards is listed at most cite commits, so writing it at each made the file 85 MB
+    lists, at = [], {}
+    for k in sorted(commits):
+        for tr in commits[k].values():
+            for c in tr.values():
+                key = json.dumps(c["listed"], ensure_ascii=False)
+                if key not in at:
+                    at[key] = len(lists)
+                    lists.append(c["listed"])
+                c["listed"] = at[key]
+    commits_file.write_text('{"lists": [\n' + ",\n".join(json.dumps(x, separators=(",", ":"), ensure_ascii=False) for x in lists)
+                            + '\n],\n"commits": {\n' + ",\n".join(f"{json.dumps(k, ensure_ascii=False)}: {json.dumps(v, separators=(',', ':'), ensure_ascii=False)}"
+                                                         for k, v in sorted(commits.items())) + "\n}}\n")
     print(f"instances: {len(out)} families, {sum(len(d['seeds']) for d in out.values())} instances")
 
 
