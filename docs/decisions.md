@@ -2615,3 +2615,11 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Why: Claude argued (ask 126 §3 item 2, 01:57) that a player who idles before its last lesson breaks (b) under any purchase-based price. Anthony ruled that idling is the wall working.
 - Supersedes: that argument in ask 126, rewritten in the same commit to ask only about players who never idle.
 
+
+## 2026-12-03: A short single-step pool is its whole domain, or filled with authored inputs (note 128 §4)
+
+- Who: Claude (thread "Finish grade 4 pools and buildings"), on the demo board's item for the short numeric step pools.
+- What: a written anchor whose sampled and drawn inputs are fewer than POOL_PROBLEMS is completed in one of two ways. Where its input is a symbol of a finite carrier (a digit, signs, units, a shape, a place's unit, a row of empty places, a recalled square or double), its whole domain is declared and note 137 poses it whole or makes it local (15 more grade 4 steps; `pv.zero_out`, `pv.all_zero` and `geo.side_count` become local). Otherwise it is filled with authored inputs, every input the production admits at or below the largest value the sampled problems show at each port, marked `authored`, after the sampled ones and farthest first. Their results join R_T, so each is a detent of its board.
+- Why: sampling every administration (LOG item 88) added none of these steps' inputs, and Anthony's 12-02 19:52 rule fills gaps in sampled banks with authored problems and worked solutions (note 39 S6). The sampled scale is the evidence of what D asks of the step; a step with fewer admissible inputs than a pool at that scale holds all of its domain and is complete (note 128 §3).
+- Supersedes: the open §4 of note 128 and design Part D item 6's "re-run P step 1 on the earlier forms" (done on 12-02, added none).
+- Code: `content/grade4/procedure/productions.py` (domains; the rectangle choices now require the sides shown to make the area), `tools/instances.py` `authored`, `tools/record.py` `anchor_results`.

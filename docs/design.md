@@ -1003,12 +1003,16 @@ authority)
    of that problem is at most MAX_GUESS = 0.05, so POOL_PROBLEMS = 7 + 23
    = 30 ([note 129](theory/129-problems-a-skill-poses.md) §2–§3, built;
    `game/tools/constants.py` `passing_reviews`). A player who fails is
-   covered by grouping scored repeats (A5). Open: twelve numeric single steps have only 1 to 6 inputs in the sampled
-   problems' draws ([note 128](theory/128-single-step-pools.md) §4);
-   grade 4's domain was sampled from the 2024 to 2026 forms only, while
-   note 39 S2 takes every administration under the current
-   specifications, so re-running P step 1 on the earlier forms is the
-   governed way to widen them.
+   covered by grouping scored repeats (A5). A single step whose sampled
+   inputs are fewer than a pool is settled by [note 128](theory/128-single-step-pools.md)
+   §4: a step whose input is a finite carrier's symbol holds its whole
+   domain, declared, and note 137 poses it whole or makes it local; a
+   numeric step is filled with authored inputs at or below the largest
+   value its sampled problems show (note 39 S6), and a step with fewer
+   admissible inputs than 30 at that scale holds its whole domain on the
+   evidence. Open: `fac.recall_pair`, a choice with no single right pick,
+   needs the rule for which pair its worked solution recalls before its
+   pool can be filled.
 
 Each is a constraint-satisfaction problem, so each becomes a research note
 (`procedure/note.py new`) whose answer is a procedure that calculates the

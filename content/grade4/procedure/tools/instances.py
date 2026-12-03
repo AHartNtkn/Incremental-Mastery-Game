@@ -35,7 +35,7 @@ Each instance's commits ([problem][trace][step id] -> {size, listed}) are writte
 templates, R_T and trays the record stored, by the record's own function (tools/record.py commits), with
 the item compiler's problem ids: <family>@<seed>.
 """
-import collections, json, pathlib, sys
+import collections, json, math, pathlib, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
@@ -116,6 +116,104 @@ def harvest(rule, fams, ok):
     return ok
 
 
+# the most candidate tuples one form of a step is filled from (bounds the run only, as pool.CANDIDATES does)
+AUTHOR_CAP = 20_000
+
+
+def authored(pr, tuples):
+    """Inputs authored to fill a step's pool where the sampled problems and their families' draws leave it
+    short (theory/128 §4; note 39 S6, "fill gaps ... by creating our own problems with our own worked
+    solutions"). For each form (arity and shape) the sampled tuples take, a port takes: a whole number
+    from 0 to the largest the sampled tuples show there, every symbol (word, sign, decimal) the sampled
+    tuples show there, either truth value, and for a dict or a list the same port by port. A port equal to
+    an earlier one in every sampled tuple stays equal to it. So the fill stays inside the scale the sources
+    give the step and adds every input below it that the step's production admits; nothing beyond what a
+    sampled problem shows is invented. Returns {tuple key: result}, the result by the production's run, or
+    for a choice its pick where its check accepts it; a step with neither is not filled."""
+    import itertools
+    if "run" not in pr and "picks" not in pr:
+        return {}
+    ok_in = pr.get("in_bounds") or (lambda v: True)
+
+    def shape(v):
+        if isinstance(v, bool) or v is None:
+            return "b" if isinstance(v, bool) else "n"
+        if isinstance(v, int):
+            return "i"
+        if isinstance(v, dict):
+            return ("d", tuple(sorted((k, shape(x)) for k, x in v.items())))
+        if isinstance(v, list):
+            return ("l", tuple(shape(x) for x in v))
+        return "s"
+
+    def flat(v, path=()):
+        if isinstance(v, dict):
+            for k in sorted(v):
+                yield from flat(v[k], path + (k,))
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                yield from flat(x, path + (i,))
+        else:
+            yield path, v
+
+    def build(tmpl, vals):
+        if isinstance(tmpl, dict):
+            return {k: build(tmpl[k], vals) for k in sorted(tmpl)}
+        if isinstance(tmpl, list):
+            return [build(x, vals) for x in tmpl]
+        return vals.pop(0)
+
+    out = {}
+    forms = {}
+    for t in tuples:
+        forms.setdefault(shape(t), []).append(t)
+    for ts in forms.values():
+        cols = [list(zip(*[list(flat(t)) for t in ts]))[i] for i in range(len(list(flat(ts[0]))))]
+        cols = [[v for _, v in c] for c in cols]
+        # a port equal to an earlier one in every sampled tuple, where the production admits no other value
+        # (a number divided by itself): it stays equal to that port
+        def tied(i, j):
+            if not all(a == b for a, b in zip(cols[i], cols[j])) or not isinstance(cols[j][0], int) or isinstance(cols[j][0], bool):
+                return False
+            vals = [x for _, x in flat(ts[0])]
+            vals[j] += 1
+            try:
+                return not ok_in(build(ts[0], vals))
+            except Exception:
+                return True
+        tie = {j: next((i for i in range(j) if tied(i, j)), None) for j in range(len(cols))}
+        doms = []
+        for j, c in enumerate(cols):
+            if tie[j] is not None:
+                doms.append(None)
+            elif all(isinstance(x, bool) for x in c):
+                doms.append([True, False])
+            elif all(isinstance(x, int) and not isinstance(x, bool) for x in c):
+                doms.append(list(range(0, max(c) + 1)))
+            else:
+                doms.append(sorted(set(json.dumps(x, ensure_ascii=False) for x in c)))
+                doms[-1] = [json.loads(x) for x in doms[-1]]
+        free = [d for d in doms if d is not None]
+        if math.prod(len(d) for d in free) > AUTHOR_CAP:
+            continue
+        for combo in itertools.product(*free):
+            it = iter(combo)
+            vals = []
+            for j in range(len(cols)):
+                vals.append(next(it) if tie[j] is None else vals[tie[j]])
+            v = build(ts[0], list(vals))
+            try:
+                if not ok_in(v):
+                    continue
+                r = pr["run"](v) if "run" in pr else pr["picks"]
+                if r is None or ("check" in pr and not pr["check"](v, r)):
+                    continue
+            except Exception:       # the production is not defined there: not an input of the step
+                continue
+            out.setdefault(json.dumps(v, ensure_ascii=False), r)
+    return out
+
+
 def anchors(occ, fam_of, posable=lambda q: True):
     """Each written anchor's instances, chosen from its candidate tuples (module doc). A tuple at which the
     step's template offers no wrong response (`posable` false) is passed over: random play passes it with
@@ -155,6 +253,17 @@ def anchors(occ, fam_of, posable=lambda q: True):
                 if "check" in pr and not pr["check"](json.loads(k), r):
                     raise SystemExit(f"instances: {rule} at {k}: the production's check refuses {r!r}")
                 ok.setdefault(k, r)
+        wrote = set()
+        if len(ok) < SEEDS + 1 and not pr.get("domain"):
+            # the sampled domain is exhausted below a full pool: fill it with authored inputs (theory/128 §4)
+            # the scale is the sampled problems' (the bank's tuples, the anchor's own and its stored Θ), as the
+            # record's R_T takes it (tools/record.py anchor_results), so every authored result is a detent
+            src = {json.dumps(c["inputs"], ensure_ascii=False) for _, c in occ.get(rule, []) if "@" not in c["problem"]}
+            src |= {json.dumps(own, ensure_ascii=False)} | {json.dumps(list(t), ensure_ascii=False) for t in a.get("theta") or []}
+            for k, r in authored(pr, [json.loads(k) for k in src]).items():
+                if k not in ok:
+                    ok[k] = r
+                    wrote.add(k)
 
         def inst(k, r):
             ins = json.loads(k)
@@ -165,18 +274,26 @@ def anchors(occ, fam_of, posable=lambda q: True):
         keys = sorted(ok)
         picked, rest = [json.dumps(own, ensure_ascii=False)], [k for k in keys if k != json.dumps(own, ensure_ascii=False)]
         seeds = []
+        at = {k: i for i, k in enumerate(keys)}
+        val = {k: json.loads(k) for k in keys}
+        # each remaining tuple's least (new result, distance) to the tuples picked so far, kept as picks are added
+        near = {k: (ok[k] != ok[picked[0]], PL.far(val[k], val[picked[0]])) for k in rest}
         while rest and len(seeds) < SEEDS:
             # farthest first in what the step demands, then in its inputs: a tuple whose result no picked
             # tuple has comes before one that repeats a result (theory/135 §3: a result the pool always
-            # shows is a pattern, not the step), and among those the one farthest from every picked tuple
-            k = max(rest, key=lambda k: (min((ok[k] != ok[p], PL.far(json.loads(k), json.loads(p))) for p in picked), -keys.index(k)))
+            # shows is a pattern, not the step), and among those the one farthest from every picked tuple;
+            # sampled and drawn inputs before authored ones (P §7.3 step 1: the sampled problems, then the
+            # problems chosen to be as different as possible)
+            k = max(rest, key=lambda k: (k not in wrote, near[k], -at[k]))
             rest.remove(k)
             picked.append(k)
+            for x in rest:
+                near[x] = min(near[x], (ok[x] != ok[k], PL.far(val[x], val[k])))
             g, tr = inst(k, ok[k])
             if not posable({"id": f"{a['family']}@{len(seeds) + 1}", "family": a["family"], "givens": g, "traces": tr,
                             "written_anchor": a["written_anchor"], "numbers": a["numbers"]}):
                 continue
-            seeds.append({"seed": len(seeds) + 1, "params": {}, "givens": g, "traces": tr})
+            seeds.append({"seed": len(seeds) + 1, "params": {}, "givens": g, "traces": tr, **({"authored": True} if k in wrote else {})})
         # a step with a declared finite domain is posed whole (note 137): every tuple of it, together
         dom = pr.get("domain")
         whole = bool(dom) and {json.dumps(list(t), ensure_ascii=False) for t in dom} <= set(picked) and len(seeds) == len(picked) - 1
