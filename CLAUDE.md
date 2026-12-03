@@ -67,7 +67,8 @@ Locked so far:
 - mastery learning, the game loop, the economy, puzzles and the player's screen: top of [`docs/design.md`](docs/design.md);
 - how skills are found and a skill's problems: top of [`procedure/P.md`](procedure/P.md) (they move with those procedures when that file is replaced);
 - interfaces: top of [`interfaces/README.md`](interfaces/README.md);
-- what the project is: top of [`README.md`](README.md).
+- what the project is: top of [`README.md`](README.md);
+- puzzle design and quality: top of [note 116](docs/theory/116-puzzle-procedure-stress-test.md).
 
 ## The project lead's rulings (read first)
 

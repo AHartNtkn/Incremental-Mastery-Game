@@ -1,5 +1,23 @@
 # 116. The puzzle-creation procedure, stress-tested on grade 4
 
+## Philosophy: puzzle design and quality
+
+> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
+
+**Made from the finished kit.** Puzzles are designed after the skill graph and its interfaces are complete, from those same components. A puzzle's moves are the moves the player learned in lessons.
+
+**Held to the standard of a good puzzle game.** Each puzzle is a carefully designed piece of work, not a dressed-up exercise. It should be worth playing even for someone who isn't trying to earn anything from it.
+
+**Scores fit the subject.** Each puzzle defines its own scores, chosen to suit what it's about: moves, pieces used, size, or whatever matters there. They're picked so that pushing on one costs something on another.
+
+**Make designs, then choose.** We make many different designs and keep the good ones. A design that fails is dropped or replaced by a different one. It's never adjusted just to get past the tests.
+
+**Qualities are measured, not assumed.** Whether a puzzle has several solutions, real trade-offs, a hard-to-find best answer and more depth than a skill problem is checked on its actual solutions, worked out in full.
+
+**Judged as part of the set.** A puzzle is kept for what it adds to the whole collection. Two good puzzles that ask for the same thought make the set worse than one of them alone.
+
+**Playing it is the final test.** Measurements can't tell whether a puzzle is interesting. Someone has to play it and see whether it asks for a thought worth having.
+
 **Status:** procedure in use (Claude, 2026-12-01; rebuilt 2026-12-03 to generate designs and filter them, CLAUDE.md ruling 12). It runs as grade 4's `puzzles` stage. Open: M3's threshold, and the coin side of the count (ask 126). Governs: how monument puzzles are generated, measured and chosen (note 76 §5, note 95).
 
 **The question.** The project lead, 2026-12-01 19:52 UTC: with grade 4's DAG done, build the monument puzzles, compute how many monuments the demo gets, and stress-test the procedure agreed for making them.
