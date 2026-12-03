@@ -42,6 +42,22 @@
 
 **Numbers are computed.** Every price and rate is worked out from the economy's constraints, these principles among them, not chosen.
 
+## Philosophy: puzzles
+
+> **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
+
+**What a puzzle is.** A puzzle is an open-ended problem built from the same components as the skills. It has many solutions and several scores that pull against each other, such as fewer moves against fewer pieces. There is no single right answer, only better and worse trade-offs.
+
+**Progress is never undone.** A puzzle pays according to the best results the player has reached across all of their solutions. A new solution that's better on any score adds to that and never cancels an earlier one, so it's always worth coming back to improve.
+
+**Harder than a skill problem, using only what's learned.** A puzzle asks for more involved work than any single skill's problems. It opens only once the player has learned every skill its moves use.
+
+**There's something to find.** The best solutions are rare. Casual fiddling shouldn't reach them; finding them takes real thought.
+
+**A set chosen for quality and variety.** Each puzzle is a genuinely different design, not a variation of another, and no two ask for the same combination of skills. Designs keep being made until there are enough good, distinct ones, and the set kept is the best and most varied of them.
+
+**Each puzzle has a home.** Every puzzle lives in its own monument, bought with coins, and pays a lasting boost to coin income that grows with how well it's solved.
+
 ## Philosophy: the player's screen
 
 > **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.

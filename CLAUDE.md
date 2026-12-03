@@ -26,7 +26,7 @@ section, the other text is wrong and is fixed.
 
 Locked so far:
 - quality standards: top of this file;
-- mastery learning, the game loop, the economy and the player's screen: top of [`docs/design.md`](docs/design.md);
+- mastery learning, the game loop, the economy, puzzles and the player's screen: top of [`docs/design.md`](docs/design.md);
 - how skills are found and a skill's problems: top of [`procedure/P.md`](procedure/P.md) (they move with those procedures when that file is replaced);
 - interfaces: top of [`interfaces/README.md`](interfaces/README.md).
 
