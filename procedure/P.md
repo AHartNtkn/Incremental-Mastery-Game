@@ -46,7 +46,7 @@ no code refuses yet are listed in
 
 **Made for this skill.** Each problem exercises the skill's one new thing on top of the skills it contains, and needs nothing beyond them. Problems examined to find skills are never posed.
 
-**It must take the skill to pass.** Guessing, random moves, copying the worked example (unless what's copied is the skill itself) and likely misunderstandings must not reach a passing answer. A problem that can be passed without the skill doesn't count as evidence, and it is changed.
+**It must take the skill to pass.** Guessing, random moves, and copying the worked example (unless what's copied is the skill itself) must not reach a passing answer. Neither may the well-known wrong ways of doing the skill. A wrong method often gives the right answer on some problems and only fails on others. So each problem is chosen so that the common wrong methods give a wrong answer on it. A problem that can be passed without the skill doesn't count as evidence, and it is changed.
 
 **It covers the whole skill.** Across the set, every case the skill includes appears, so passing them means being able to do all of it.
 
