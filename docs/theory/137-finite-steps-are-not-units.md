@@ -7,7 +7,7 @@ declared finite input domain is a unit (`procedure/construct.py`
 `finite_units`, `anchor_order`'s `local`; `procedure/dag.py`), and how a
 finite step that is a unit is posed (`interfaces/src/engine/skillfree.ts`
 `wholeRate`, `game/src/core/problems.ts` `scoredSeeds`). Limits P §7.3
-step 3 and §7.14 item 3; generalizes note 77 rule 3 step 3. Open: §5.
+step 3 and §7.14 item 3; generalizes note 77 rule 3 step 3. Open: §6.
 
 **The question.** P's split makes every step type its own atom, because
 each has a single-step problem in 𝒬 that contains it and nothing else
@@ -73,11 +73,12 @@ On grade 4 (|V|, the result counts, g*):
 | a sign, 2 or 3 admitted | 16 | 1/2 to 1/6 |
 | a truth value (2) or a pair (4) | 3 | 1/2, 1/4 |
 | a digit (10), one special | 2 | 1/10 |
+| a leftover 0 to 8, zero special (§5) | 1 | 1/9 |
 | a digit (10), two special (0 or 5) | 1 | 1/45 |
 | two signs (9), true on 3 | 1 | 1/84 |
 | one or two signs (12), keep on 2 | 1 | 1/66 |
 
-Twenty-two steps have g* > 0.05 and three have g* ≤ 0.05.
+Twenty-three steps have g* > 0.05 and three have g* ≤ 0.05.
 
 ## 3. The rule (built)
 
@@ -101,8 +102,8 @@ Twenty-two steps have g* > 0.05 and three have g* ≤ 0.05.
    input tuple the step takes. `construct.finite_units` refuses a tuple
    outside the production's bounds, and one the bank shows but the domain
    omits. Grade 4 declares the domains of the 25 steps whose inputs are a
-   carrier's symbols, as the tuples the production's bounds admit
-   (`productions.py`).
+   carrier's symbols, as the tuples the production's bounds admit, and
+   `test.zero`'s (§5) (`productions.py`).
 
 ## 4. Built
 
@@ -122,22 +123,29 @@ Twenty-two steps have g* > 0.05 and three have g* ≤ 0.05.
   `compile_items.ts` passes `whole`; `gates.ts` G4's copy replay;
   `problems.ts` `scoredSeeds` and `groupSize` pose every problem.
 
-**Result on grade 4.** 22 steps are local and 3 are posed whole. The DAG
-goes from 301 to 277 nodes, and the compiled items from 574 to 552. G4 has
-551 pass and 1 fail (was 548, 26). G14 has 552 pass and 0 fail (was 564,
+**Result on grade 4.** 23 steps are local and 3 are posed whole. The DAG
+goes from 301 to 276 nodes, and the compiled items from 574 to 551. G4 has
+551 pass and 0 fail (was 548, 26). G14 has 551 pass and 0 fail (was 564,
 10). Every other gate is unchanged.
 
-## 5. Open
+## 5. A numeric step with one special input
 
-- **A numeric step with one special input.** `test.zero` ("is it zero?")
-  takes any number, so it declares no finite domain. Its true class is
-  the one input 0 in any domain. Under the class-uniform draw that class is
-  used up at once, so G4 fails it. A posing of k distinct numbers that
-  holds 0 is guessed with 1/k, so its gate would need 20 numbers posed
-  together. Its sampled inputs are five remainders (note 128 §4). Whether
-  it is local like §3 rule 1, or posed as 20 numbers, turns on whether a
-  domain of all numbers is its domain on D. That is note 128 §4's open
-  question.
+`test.zero` ("is it zero?") accepts any whole number, so its bounds give
+no finite domain, and its true class is the one input 0 in every domain:
+a posing of k distinct inputs that holds 0 is guessed with 1/k. What
+matters is its domain on D (§2), not what its production accepts. On
+grade 4 it is asked of one thing only: what is left over when a number is
+shared into groups of a trial divisor (a subtraction's difference, the
+units left in division place by place, or a number less itself). Every
+trial divisor is a digit (`fac.decide_try` tries partners under 10, and
+division place by place divides by a digit), and what is left is less
+than the divisor. So its domain on D is 0 to 8, which every stored and
+drawn input fits (0, 1, 2, 3, 7). That is declared, g* = 1/9, and the
+step is local by §3 rule 1. Were a subject to ask it of inputs from a
+domain of 20 or more, it would be posed whole instead.
+
+## 6. Open
+
 - **The make-up the player knows.** §2 assumes the player knows how many
   members have each result, as note 136 does. A player who also uses the
   meaning of the symbols (a "<" makes "take the smaller" likely) has a

@@ -43,6 +43,9 @@ game/content/<subject>/town/
   decided by looking at the whole town, and they change for different reasons
   than art. It is small (a point per node) and keyed by node id, so a change
   shows as a one-line diff.
+  When the DAG grows or is recut, `python3 game/tools/place_plots.py <subject>`
+  drops the plots of nodes it no longer has and stands each new node on the
+  free grid cell nearest the plots of its components, moving no standing plot.
 - **Monuments are one file.** A monument is a place and a puzzle, named by
   id; its art, if it has its own, is `monuments/<id>.svg`. The puzzle itself
   is code, the subject's `interfaces/src/<subject>/puzzles.ts` (`PUZZLES`,

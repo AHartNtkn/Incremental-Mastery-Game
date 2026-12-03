@@ -1034,6 +1034,11 @@ for _rule, (_carrier, _arity) in {
     PRODUCTIONS[_rule]["domain"] = [list(t) for t in itertools.product(_CARRIERS[_carrier], repeat=_arity)
                                     if _p.get("in_bounds", lambda v: True)(list(t))]
 
+# test.zero asks whether anything is left over when a number is shared into groups of a trial divisor; every
+# trial divisor is below 10 (fac.decide_try tries partners under 10; the leftovers of division by a digit are
+# less than the digit), so what is left is 0 to 8 (note 137 §5)
+PRODUCTIONS["test.zero"]["domain"] = [[v] for v in range(9)]
+
 # ---- port sorts (note 69 §5; procedure/construct.py 'port sorts'): the sort of carrier each input takes
 # A sort is the shape of a value as the display carries it. Each production's signatures are the sorts its
 # in_bounds admits, as its steps use them in the bank and in the families' draws over Θ; a variadic tail

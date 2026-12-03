@@ -1425,8 +1425,8 @@
   "test.zero": {
    "mode": "drag",
    "template": "option-drop",
-   "min_evidence": 0.5,
-   "ranking_evidence": 0.5
+   "min_evidence": 0.95,
+   "ranking_evidence": 0.95
   },
   "unit.area": {
    "mode": "drag",
@@ -21545,28 +21545,6 @@
     "uncounted": "the givens' cards and figures (no drawing convention declared)"
    }
   },
-  "step:test.zero": {
-   "layout": "the givens in their public order on a neutral rack: numbers as number-cards; the goal as one sentence; an empty, unlabelled place for the product",
-   "layout_id": "rack",
-   "success": "the one step committed and accepted by its production",
-   "support": {
-    "status": "certified",
-    "method": "enumerated",
-    "instances": 1,
-    "anchor": "anchor-test.zero",
-    "certificate": "procedure/bank/anchor-test.zero.json (its one instance, step-checked when written)",
-    "covers": "rule 12 over a one-instance Θ: the stored trace is step-checked (totality, correctness); its evidence and result occur at the same step of the sampled problem it was written from"
-   },
-   "canvas": {
-    "board_detents": {},
-    "chart_cells": 0,
-    "tray_tiles": 0,
-    "option_chips": 2,
-    "cells_needed_lower_bound": 2,
-    "canvas_cells": 435,
-    "uncounted": "the givens' cards and figures (no drawing convention declared)"
-   }
-  },
   "step:unit.area": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards; the goal as one sentence; an empty, unlabelled place for the product",
    "layout_id": "rack",
@@ -24538,8 +24516,8 @@
     {
      "mode": "drag",
      "template": "option-drop",
-     "e": 0.5,
-     "e_declared": 0.5,
+     "e": 0.95,
+     "e_declared": 0.95,
      "carrier": "options:[\"False\", \"True\"]"
     },
     {
@@ -29182,21 +29160,6 @@
     }
    ],
    "step:test.relation": [
-    {
-     "id": "rack",
-     "requires": {},
-     "medium_commits": 0,
-     "sentences": 1,
-     "cert_cost": 1,
-     "auxiliary_families": 0
-    },
-    {
-     "id": "statement-with-fields",
-     "feasible": false,
-     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
-    }
-   ],
-   "step:test.zero": [
     {
      "id": "rack",
      "requires": {},
@@ -101361,17 +101324,6 @@
      "listed": [
       "29",
       "28"
-     ]
-    }
-   }
-  },
-  "anchor-test.zero": {
-   "0": {
-    "s1": {
-     "size": 2,
-     "listed": [
-      "true",
-      "false"
      ]
     }
    }

@@ -2602,9 +2602,9 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 **What.** Where a step's production declares its whole input domain V (a relation sign, a truth value, a side, a digit), holding its answers on V is holding the step, so recall is not skill-free, and the best a player without it does is to know how many tuples give each result and guess which: g* = Π n_o! / |V|!, least on a posing of all of V. Where g* > MAX_GUESS no posing certifies the step and it is no unit: it stays on the traces, the player commits it, and it is taught and graded as local work of every gate where it occurs (P §7.14 item 3), with no node, anchor or lesson (`construct.finite_units`, `anchor_order`'s `local`, `dag.py`). Where g* ≤ MAX_GUESS its item poses all of V together every time (`skillfree.ts` `wholeRate`, `scoredSeeds`). A domain may be declared on any production with a run.
 
-**Why.** P's split made every step type a unit because a single-step problem exists, without asking whether that problem can certify it. On grade 4 that made 22 units of rules over two to ten symbols, each with a domain of two to ten problems, which every player who knows the answers' make-up passes at 1/10 to 1/2 however the problems are posed.
+**Why.** P's split made every step type a unit because a single-step problem exists, without asking whether that problem can certify it. On grade 4 that made 23 units of rules over two to ten symbols, each with a domain of two to ten problems, which every player who knows the answers' make-up passes at 1/10 to 1/2 however the problems are posed.
 
-**Result.** Grade 4: 22 steps local, 3 posed whole; 277 DAG nodes (was 301); G4 551 pass, 1 fail (`test.zero`, numeric, note 137 §5); G14 all pass.
+**Result.** Grade 4: 23 steps local (with `test.zero`, whose domain on D is a leftover 0 to 8, note 137 §5), 3 posed whole; 276 DAG nodes (was 301); G4 and G14 pass every item.
 
 **Supersedes.** The single-step unit of every step with a finite domain (P §7.3 step 3 as applied); note 77 rule 3 step 3 is the case g* = 1 of this rule.
 
