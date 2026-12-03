@@ -29,7 +29,7 @@ def families():
     return out
 
 
-def instance(key, fid, givens, kwargs):
+def instance(key, fid, givens):
     """A sampled item's problem: as the release shows it, or, where the release does not show its numbers,
     the item written out by hand from its description (written/bank.json), so that it can be traced."""
     cls = catalog.FAMILIES[fid]
@@ -70,8 +70,8 @@ def main():
     for p in bank.glob("*.json"):
         p.unlink()
     n = 0
-    for key, (fid, givens, kwargs) in MAP.items():
-        g, numbers = instance(key, fid, givens, kwargs)
+    for key, (fid, givens) in MAP.items():
+        g, numbers = instance(key, fid, givens)
         traces = []
         for method, t in catalog.FAMILIES[fid].solve_all(g):
             if t.givens != g:
