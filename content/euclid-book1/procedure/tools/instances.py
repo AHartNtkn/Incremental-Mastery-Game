@@ -9,8 +9,9 @@ replay an item at its other stored problems (G4, G16), so the compiler reads the
 solutions (interfaces/scripts/compile_items.ts, index_source.ts), in grade 4's format:
 
   seeds   the family's sampled problem (with `problem`, the bank id, and its stored worked solutions), then
-          the pool's chosen problems, with the worked solutions the pool stage wrote and step-checked as it
-          chose them (tools/pool.py valid: the bank's replay, figure findings, checker and menus). An item's
+          the problems written for the family by hand (tools/pool.py), with the worked solutions the pool
+          stage wrote and step-checked (tools/pool.py valid: the bank's replay, figure findings, checker and
+          menus). An item's
           seed 0 is its own bank problem, and it poses every seed but that one (index_source.ts).
 
 Every family the record keeps gets one; a family the record refuses (rule 7(d)) gets none.
@@ -21,8 +22,10 @@ built into a one-step problem by the anchor's own constructor (tools/anchors.py 
 replay and figure have no finding (anchors._findings, as for the anchor itself): the same step taken on
 another figure. Each states its own step's result as its goal (`own`; the item poses it as that problem's
 prompt), as the anchor states its own (anchor_families.json). Its seeds are
-up to SEEDS such problems other than the anchor's own, chosen farthest first from it by the pool's
-distance (construct.far; P §7.3 step 1).
+these problems other than the anchor's own: every one while they are at most SEEDS, else SEEDS of them
+taken farthest first from it by the pool's distance (construct.far). They are steps of stored problems,
+not new problems; nothing here makes a problem (decision 2026-12-03 "No stored problem is made by a
+program").
 
 Each instance's commits ([problem][trace][step path] -> {listed, size, right}) are written to COMMITS for the
 selected templates, by the record's own function (tools/record.py commits_of), under the item compiler's
@@ -46,7 +49,7 @@ import relabel as RL    # noqa: E402
 from relabel import points_of, renaming, rename  # noqa: E402
 import record as RC     # noqa: E402
 
-SEEDS = PL.SEEDS
+SEEDS = PL.POOL_PROBLEMS - 1
 OUT = PROC / "instances"
 COMMITS = PROC / "instance_commits.json"
 

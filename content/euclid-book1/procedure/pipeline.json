@@ -88,8 +88,8 @@
   },
   {
    "id": "pool",
-   "governs": "note 15 §7.3 step 1, §7.18 rule 12 (the stored pool, chosen farthest first); decision 2026-12-02 \"A pool is chosen, not drawn\"",
-   "note": "Each sampled family's stored pool: its bank problem and POOL_PROBLEMS - 1 problems chosen farthest first (construct.far) from the candidates the family's own draw proposes (tools/sweep.py draw), each valid by the bank's checks, menus and step types. The sweep stays a robustness check of the box; it is not the pool. `python3 tools/pool.py <family> ...` runs some families.",
+   "governs": "note 15 §7.3 step 1, §7.18 rule 12; decision 2026-12-03 \"No stored problem is made by a program\"",
+   "note": "Each sampled family's stored pool: its bank problem and the problems written for it by hand in written/<family>.json, each with its worked solutions written by the family's solver and checked as the bank's are (replay, figure findings, checker, menus, step types). A refused written problem is reported for rewriting; a pool short of POOL_PROBLEMS is reported short. `python3 tools/pool.py <family> ...` runs some families.",
    "run": [
     [
      "python3",

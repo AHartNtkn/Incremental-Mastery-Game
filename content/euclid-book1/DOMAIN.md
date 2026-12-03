@@ -326,6 +326,6 @@ supposition has a written single-step problem (245), including the 70 a
 sampled problem anchors, since each is its own node of the DAG. The DAG
 has 308 nodes (307 with items of their own, plus the supposition, whose
 gate is generated). The 309 items pose 7,325 stored problems with worked
-solutions (each family's sampled problem and its pool of 29 chosen ones,
+solutions (each family's sampled problem and the pool problems then stored,
 each anchor's own and the same step taken from the other stored
 solutions).
