@@ -79,6 +79,12 @@ done.
     wall" (12-03 01:59; design.md A8, "Everything is bought about when the
     content ends"). A player who idles to afford something has paid the
     wall, so leave-one-out and completion are never failed by waiting.
+    Daily playtime is not waiting: the coin rules hold for a player who
+    studies 15 minutes a day as for one who studies an hour or more, the
+    standing question Q-PLAYTIME ("how do we make sure that it doesn't
+    matter if the person spends 15 minutes or an hour or more each day?",
+    12-01 20:18; 11-24 16:51). Never ask him about pace again: it is
+    answered there.
 
 **Existing code and content are never evidence of the design.** The
 generator ruling was in procedure P step 1 and design.md A7, but grade 4's

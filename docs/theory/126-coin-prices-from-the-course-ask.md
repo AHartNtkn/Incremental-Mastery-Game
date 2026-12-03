@@ -130,7 +130,9 @@ much.
    last lesson and then can afford everything has met the wall, not
    broken it. So (a) and (b) are tested only on **steady players**: players
    who never pause their learning for longer than one return (7 days), at
-   any daily amount of study.
+   any daily amount of study from 15 minutes up. The designer's standing
+   rule on daily playtime is that it should not matter whether a player
+   spends 15 minutes or an hour or more a day.
 
    - **A fast steady player Φ** finishes at T_Φ. Every topic it has is
      younger than T_Φ + 7 days, so by T_Φ + 7 it has earned at most
