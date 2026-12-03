@@ -3356,9 +3356,12 @@ def _whole_part_sum(v):
 
 
 def _absurd(v):
-    """Two facts that cannot both hold: X equal to Y and X greater than Y (or Y than X)."""
+    """Two facts that cannot both hold: X equal to Y and X greater than Y (or Y than X),
+    or a statement and its denial."""
     f, g = one_fact(v[0]), one_fact(v[1])
     for e, u in ((f, g), (g, f)):
+        if u[0] == "not" and list(u[1]) == list(e):
+            return ["absurd"]
         if e[0] == "=" and u[0] == ">" and sorted([u[1], u[2]]) == sorted([e[1], e[2]]):
             return ["absurd"]
         if e[0] == ">" and u[0] == ">" and e[1] == u[2] and e[2] == u[1]:
@@ -4356,6 +4359,59 @@ CIRCLE_KINDS = ("on", "in", "out", "touch", "touch_out", "touch_in", "segment", 
                 "eqdist", "farther", "fit", "in_circle", "about_circle", "circle_in", "circle_about", "in_fig")
 
 
+# --- segs: the last step of Euclid's indirect proofs of a greater (I.19, I.25):
+#     of two magnitudes, the one neither equal to nor less than the other is
+#     greater (note 134 §3 step 0: Π holds the principle Book I uses)
+
+def _trichotomy(v):
+    """Input: the denial that X equals Y and the denial that Y is greater than X,
+    in either order. Concludes X greater than Y."""
+    f, g = v[0], v[1]
+    for d, u in ((f, g), (g, f)):
+        if d[0] == "not" and u[0] == "not" and d[1][0] == "=" and u[1][0] == ">":
+            e, r = d[1], u[1]
+            assert sorted([e[1], e[2]]) == sorted([r[1], r[2]]), "the denials are not of the same two magnitudes"
+            return gt(r[2], r[1])
+    raise AssertionError("not a denied equality and a denied inequality")
+
+
+reg("ax.trichotomy", "infer", arity=2, run=_trichotomy)
+
+
+# --- quad: the common figure and the denial of a denial (Euclid uses both:
+#     "let the common figure be added", and the conclusion of an indirect
+#     proof stated positively; note 134 §3 step 0, note 51 N3)
+
+def _common_figure(v):
+    """A thing is equal to itself (Common notion 4 read on a figure): the
+    rectilineal figure common to two wholes, a triangle or a four-sided figure
+    named by its vertices in order, equals itself. Kept apart from ax.common,
+    whose three points name an angle."""
+    assert len(v) in (3, 4), "a triangle or a four-sided figure"
+    P_ = [xy(x) for x in v]
+    if len(v) == 3:
+        assert triangle(*P_), "the three points are on one straight line"
+        x = tri(*names(v))
+    else:
+        sgn = {side(P_[(i + 2) % 4], P_[i], P_[(i + 1) % 4]) for i in range(4)}
+        assert sgn in ({1}, {-1}), "not a four-sided figure with its vertices in order"
+        x = quad(*names(v))
+    return ["=", [x], [x]]
+
+
+def _not_not(v):
+    """The denial of a denial: from "not (not X)" conclude X. An indirect proof
+    supposes the contrary of X, reaches the impossible, and so denies the
+    supposition (note 51 N3); this states the result positively."""
+    f = v[0]
+    assert is_fact(f) and f[0] == "not" and is_fact(f[1]) and f[1][0] == "not", "not the denial of a denial"
+    return f[1][1]
+
+
+reg("ax.common_figure", "infer", arity=None, run=_common_figure)
+reg("ax.not_not", "infer", arity=1, run=_not_not)
+
+
 # ---------------------------------------------------------------- base, readers, checkers
 
 # ---- ports and conclusions (note 57 R3)
@@ -4512,6 +4568,11 @@ DECL = {
     "def.II.1": ([[PG, "fact:=:a"]], {"=:qr"}),
     "def.II.2": ([[PG, PG, PG] + [PT] * 9], {"=:nq"}),
     "lem.rect_of_equal": ([[F, F]], {"=:r"}),
+    # --- quad: the common figure, the denial of a denial
+    "ax.common_figure": ([_P3, _P4], {"=:t", "=:q"}),
+    "ax.not_not": ([[F]], None),
+    # --- segs: neither equal nor less, therefore greater
+    "ax.trichotomy": ([[F, F]], None),
 }
 
 
@@ -4716,7 +4777,9 @@ def _held_want(rule, fn):
 # run to it (a ContractError otherwise).
 RELATION = {"ax.trans": "=", "ax.add": "=", "ax.subtract": "=", "ax.halves": "=", "ax.doubles": "=",
             "ax.add_unequal": ">", "ax.trans_unequal": ">", "ax.subtract_unequal": ">",
-            "ax.halves_unequal": ">", "ax.whole_part_sum": ">"}
+            "ax.halves_unequal": ">", "ax.whole_part_sum": ">",
+            # --- segs
+            "ax.trichotomy": ">"}
 
 for _r, (_ports, _kinds) in DECL.items():
     _p = PRODUCTIONS[_r]

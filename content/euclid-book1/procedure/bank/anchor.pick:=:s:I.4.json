@@ -4,129 +4,113 @@
  "item": null,
  "anchor_of": "I.4",
  "written_anchor": "pick:=:s:I.4",
- "taken_from": "hulme1882_56a",
+ "taken_from": "shef1902_06_2a",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:MX"
+    "s:AD"
    ],
    [
-    "s:MY"
+    "s:BD"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:MO"
+    "s:DF"
    ],
    [
-    "s:MO"
+    "s:DF"
    ]
   ],
   "h3": [
    "=",
    [
-    "a:OMX"
+    "a:ADF"
    ],
    [
-    "a:OMY"
+    "a:BDF"
    ]
   ],
-  "M": {
-   "pt": "M",
+  "A": {
+   "pt": "A",
    "at": [
-    0.5105,
-    0.5935
+    0.48,
+    0.72
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.395,
+    0.555
    ],
    "facts": [
     [
      "=",
      [
-      "s:MX"
+      "s:AD"
      ],
      [
-      "s:MY"
+      "s:BD"
      ]
     ]
    ]
   },
-  "O": {
-   "pt": "O",
+  "F": {
+   "pt": "F",
    "at": [
-    0.5105,
-    0.748419334
+    0.51,
+    0.495757576
    ],
    "on": [
     {
-     "circle": [
-      "X",
-      "Z"
-     ]
+     "seg": "DK"
     },
     {
-     "seg": "KM"
+     "ray": [
+      "L",
+      "E"
+     ]
     }
    ]
   },
-  "X": {
-   "pt": "X",
+  "B": {
+   "pt": "B",
    "at": [
-    0.3405,
-    0.5935
-   ]
-  },
-  "Y": {
-   "pt": "Y",
-   "at": [
-    0.6805,
-    0.5935
+    0.31,
+    0.39
    ]
   },
   "d1": {
-   "seg": "XY"
-  },
-  "Z": {
-   "pt": "Z",
-   "at": [
-    0.123955217289,
-    0.671013592876
-   ]
-  },
-  "d2": {
-   "circle": [
-    "X",
-    "Z"
-   ]
+   "seg": "AB"
   },
   "K": {
    "pt": "K",
    "at": [
-    0.5105,
-    0.9335
+    0.725,
+    0.385
    ]
   },
+  "d2": {
+   "seg": "DK"
+  },
   "d3": {
-   "seg": "KM"
+   "seg": "AF"
   },
   "d4": {
-   "seg": "OX"
-  },
-  "d5": {
-   "seg": "OY"
+   "seg": "BF"
   },
   "l1": [
    "line",
-   "XMY"
+   "ADB"
   ],
   "l2": [
    "line",
-   "KOM"
-  ],
-  "d6": {
-   "seg": "XZ"
-  }
+   "DFK"
+  ]
  },
  "traces": [
   {
@@ -139,52 +123,52 @@
       "given:h1",
       "given:h2",
       "given:h3",
-      "given:M",
-      "given:O",
-      "given:X",
-      "given:M",
-      "given:O",
-      "given:Y"
+      "given:A",
+      "given:D",
+      "given:F",
+      "given:B",
+      "given:D",
+      "given:F"
      ],
      "result": [
       [
        "=",
        [
-        "s:OX"
+        "s:AF"
        ],
        [
-        "s:OY"
+        "s:BF"
        ]
       ],
       [
        "=",
        [
-        "a:MOX"
+        "a:DAF"
        ],
        [
-        "a:MOY"
+        "a:DBF"
        ]
       ],
       [
        "=",
        [
-        "a:MXO"
+        "a:AFD"
        ],
        [
-        "a:MYO"
+        "a:BFD"
        ]
       ],
       [
        "=",
        [
-        "t:MOX"
+        "t:ADF"
        ],
        [
-        "t:MOY"
+        "t:BDF"
        ]
       ]
      ],
-     "reason": "XM, MO equal YM, MO and contain equal angles: OX equals OY",
+     "reason": "AD, DF equal BD, DF and contain equal angles: so FA equals FB",
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -192,11 +176,10 @@
        "ax.add",
        "ax.common",
        "ax.doubles",
-       "ax.subst",
-       "ax.trans",
        "c.I1",
        "c.I10",
        "c.I2",
+       "c.I3",
        "fig.seg_sum"
       ]
      }

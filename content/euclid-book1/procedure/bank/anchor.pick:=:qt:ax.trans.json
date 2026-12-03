@@ -4,25 +4,30 @@
  "item": null,
  "anchor_of": "ax.trans",
  "written_anchor": "pick:=:qt:ax.trans",
- "taken_from": "ont1873b_7",
+ "taken_from": "bom1888_matric_2b",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "q:BCYX"
+    "q:ABCD"
    ],
    [
-    "t:ABC"
+    "q:ABFE",
+    "q:CDEF"
    ]
   ],
   "h2": [
    "=",
    [
-    "t:ABC"
+    "q:ABFE",
+    "q:CDEF"
    ],
    [
-    "t:ACD"
+    "t:ABP",
+    "t:ABP",
+    "t:CDP",
+    "t:CDP"
    ]
   ]
  },
@@ -40,13 +45,16 @@
      "result": [
       "=",
       [
-       "q:BCYX"
+       "q:ABCD"
       ],
       [
-       "t:ACD"
+       "t:ABP",
+       "t:ABP",
+       "t:CDP",
+       "t:CDP"
       ]
      ],
-     "reason": "XBCY equals the triangle ABC, which is half the parallelogram",
+     "reason": "so the parallelogram ABCD is double of the triangles PAB and PCD together: they are half of it",
      "pick": {
       "goal": "=:qt",
       "menu": [
@@ -54,6 +62,7 @@
        "ax.add",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I42",
        "c.I44",

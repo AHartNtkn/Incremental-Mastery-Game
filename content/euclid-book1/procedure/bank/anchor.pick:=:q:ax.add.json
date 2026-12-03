@@ -1,0 +1,70 @@
+{
+ "id": "anchor.pick:=:q:ax.add",
+ "family": "anchor.pick:=:q:ax.add",
+ "item": null,
+ "anchor_of": "ax.add",
+ "written_anchor": "pick:=:q:ax.add",
+ "taken_from": "wool1884_11_2b",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "q:ABDE"
+   ],
+   [
+    "q:ALNM"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "q:BCGF"
+   ],
+   [
+    "q:CKNM"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.add",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABDE",
+       "q:BCGF"
+      ],
+      [
+       "q:ALNM",
+       "q:CKNM"
+      ]
+     ],
+     "reason": "add the equals: ABDE and BFGC together equal AMNL and MCKN together",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.35",
+       "I.36",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I45",
+       "fig.area_split"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

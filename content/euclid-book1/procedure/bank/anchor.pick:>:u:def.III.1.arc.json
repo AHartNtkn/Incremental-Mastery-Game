@@ -1,0 +1,198 @@
+{
+ "id": "anchor.pick:>:u:def.III.1.arc",
+ "family": "anchor.pick:>:u:def.III.1.arc",
+ "item": null,
+ "anchor_of": "def.III.1.arc",
+ "written_anchor": "pick:>:u:def.III.1.arc",
+ "taken_from": "shef1892_06_2b",
+ "params": {},
+ "givens": {
+  "o1": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5,
+    0.5
+   ]
+  },
+  "o2": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "h1": [
+   ">",
+   [
+    "a:EOF"
+   ],
+   [
+    "a:BOC"
+   ]
+  ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.270186667,
+    0.307163717
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.526146723,
+    0.201141591
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.759807621,
+    0.35
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.65,
+    0.759807621
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "X": {
+   "pt": "X",
+   "at": [
+    0.526146723,
+    0.798858409
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.397393957,
+    0.781907786
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    }
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.8,
+    0.5
+   ]
+  },
+  "d1": {
+   "seg": "BC"
+  },
+  "d2": {
+   "seg": "EF"
+  },
+  "d3": {
+   "seg": "AO"
+  },
+  "d4": {
+   "seg": "BO"
+  },
+  "d5": {
+   "seg": "CO"
+  },
+  "d6": {
+   "seg": "EO"
+  },
+  "d7": {
+   "seg": "FO"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.III.1.arc",
+     "inputs": [
+      "given:o1",
+      "given:O",
+      "given:o2",
+      "given:O",
+      "given:h1",
+      "given:E",
+      "given:Y",
+      "given:F",
+      "given:B",
+      "given:X",
+      "given:C"
+     ],
+     "result": [
+      ">",
+      [
+       "u:OAEYF"
+      ],
+      [
+       "u:OABXC"
+      ]
+     ],
+     "reason": "apply the circle to itself so that the angle BOC falls on the angle EOF: the arc BXC would fall on a part of the arc EYF, and be less than it",
+     "pick": {
+      "goal": ">:u",
+      "menu": [
+       "ax.add_unequal",
+       "def.III.1.arc"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

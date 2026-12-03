@@ -1,0 +1,72 @@
+{
+ "id": "anchor.pick:=:t:ax.subtract",
+ "family": "anchor.pick:=:t:ax.subtract",
+ "item": null,
+ "anchor_of": "ax.subtract",
+ "written_anchor": "pick:=:t:ax.subtract",
+ "taken_from": "lonm1895_2b",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "t:AEF",
+    "t:CEF"
+   ],
+   [
+    "t:BEF",
+    "t:DEF"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "t:BEF"
+   ],
+   [
+    "t:CEF"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.subtract",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "t:AEF"
+      ],
+      [
+       "t:DEF"
+      ]
+     ],
+     "reason": "take the equal triangles EFC and EFB away: the triangles AEF and DEF are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

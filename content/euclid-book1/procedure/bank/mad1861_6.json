@@ -1,0 +1,680 @@
+{
+ "id": "mad1861_6",
+ "family": "vertex_twice_as_far_triangle_double",
+ "item": "MAD-1861-ENT 6",
+ "params": {
+  "BC": 0.6,
+  "E_frac": 0.45,
+  "EA": 0.55,
+  "angle_deg": 70,
+  "turn_deg": 0
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.619677755,
+    0.861781659
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.161566676,
+    0.344950718
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.761566676,
+    0.344950718
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.525622216,
+    0.603366188
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.431566676,
+    0.344950718
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sAC": {
+   "seg": "AC"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sBD": {
+   "seg": "BD"
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sAE": {
+   "seg": "AE"
+  },
+  "h1": [
+   "=",
+   [
+    "s:AE"
+   ],
+   [
+    "s:DE",
+    "s:DE"
+   ]
+  ],
+  "l1": [
+   "line",
+   "BEC"
+  ],
+  "l2": [
+   "line",
+   "EDA"
+  ]
+ },
+ "traces": [
+  {
+   "method": "halves_of_the_line",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "given:A",
+      "given:D",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AD",
+       "s:DE"
+      ],
+      [
+       "s:AE"
+      ]
+     ],
+     "reason": "D is on AE, so AE is made up of AD and DE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s1",
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AD",
+       "s:DE"
+      ],
+      [
+       "s:DE",
+       "s:DE"
+      ]
+     ],
+     "reason": "both equal AE: AD with DE equals twice DE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AD"
+      ],
+      [
+       "s:DE"
+      ]
+     ],
+     "reason": "take DE from both: AD equals DE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s4",
+     "rule": "c.I31.line",
+     "inputs": [
+      "given:B",
+      "given:A",
+      "given:E"
+     ],
+     "result": {
+      "pt": "K",
+      "at": [
+       -0.026544403,
+       -0.171880223
+      ],
+      "facts": [
+       [
+        "par",
+        "AE",
+        "BK"
+       ]
+      ]
+     },
+     "reason": "through B draw a straight line parallel to AE, so that BAD and BDE lie between the same parallels"
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s4"
+     ],
+     "result": {
+      "seg": "BK"
+     },
+     "reason": "draw the parallel BK"
+    },
+    {
+     "id": "s6",
+     "rule": "c.I31.line",
+     "inputs": [
+      "given:C",
+      "given:A",
+      "given:E"
+     ],
+     "result": {
+      "pt": "L",
+      "at": [
+       0.573455597,
+       -0.171880223
+      ],
+      "facts": [
+       [
+        "par",
+        "AE",
+        "CL"
+       ]
+      ]
+     },
+     "reason": "through C draw a straight line parallel to AE, so that CAD and CDE lie between the same parallels",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "g.join",
+     "inputs": [
+      "given:C",
+      "step:s6"
+     ],
+     "result": {
+      "seg": "CL"
+     },
+     "reason": "draw the parallel CL"
+    },
+    {
+     "id": "s8",
+     "rule": "I.38",
+     "inputs": [
+      "step:s3",
+      "step:s4#0",
+      "given:A",
+      "given:D",
+      "given:D",
+      "given:E",
+      "given:B",
+      "given:B",
+      "step:s4"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABD"
+      ],
+      [
+       "t:BDE"
+      ]
+     ],
+     "reason": "AD equals DE, on one straight line, and B is on the parallel to AE: the triangles BAD and BDE are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.common_figure",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "I.38",
+     "inputs": [
+      "step:s3",
+      "step:s6#0",
+      "given:A",
+      "given:D",
+      "given:D",
+      "given:E",
+      "given:C",
+      "given:C",
+      "step:s6"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ACD"
+      ],
+      [
+       "t:CDE"
+      ]
+     ],
+     "reason": "AD equals DE, on one straight line, and C is on the parallel to AE: the triangles CAD and CDE are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "given:B",
+      "given:A",
+      "given:E",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABD",
+       "t:BDE"
+      ],
+      [
+       "t:ABE"
+      ]
+     ],
+     "reason": "D is on AE: the triangle BAE is made up of BAD and BDE",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "given:C",
+      "given:A",
+      "given:E",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ACD",
+       "t:CDE"
+      ],
+      [
+       "t:ACE"
+      ]
+     ],
+     "reason": "D is on AE: the triangle CAE is made up of CAD and CDE",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABC"
+      ],
+      [
+       "t:ABE",
+       "t:ACE"
+      ]
+     ],
+     "reason": "E is on BC: the triangle ABC is made up of ABE and AEC",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "given:D",
+      "given:B",
+      "given:C",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BCD"
+      ],
+      [
+       "t:BDE",
+       "t:CDE"
+      ]
+     ],
+     "reason": "E is on BC: the triangle DBC is made up of DBE and DEC",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s10",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABE"
+      ],
+      [
+       "t:BDE",
+       "t:BDE"
+      ]
+     ],
+     "reason": "put BDE for its equal BAD: the triangle BAE is twice BDE",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s11",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ACE"
+      ],
+      [
+       "t:CDE",
+       "t:CDE"
+      ]
+     ],
+     "reason": "put CDE for its equal CAD: the triangle CAE is twice CDE",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s12",
+      "step:s14"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABC"
+      ],
+      [
+       "t:ACE",
+       "t:BDE",
+       "t:BDE"
+      ]
+     ],
+     "reason": "put twice BDE for ABE",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s16",
+      "step:s15"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABC"
+      ],
+      [
+       "t:BDE",
+       "t:BDE",
+       "t:CDE",
+       "t:CDE"
+      ]
+     ],
+     "reason": "put twice CDE for AEC: the triangle ABC is twice DBE with twice DEC",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "ax.doubles",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BCD",
+       "t:BCD"
+      ],
+      [
+       "t:BDE",
+       "t:BDE",
+       "t:CDE",
+       "t:CDE"
+      ]
+     ],
+     "reason": "doubles of equals are equal: twice DBC is twice DBE with twice DEC",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s17",
+      "step:s18"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABC"
+      ],
+      [
+       "t:BCD",
+       "t:BCD"
+      ]
+     ],
+     "reason": "both are twice DBE with twice DEC: the triangle ABC is double the triangle DBC",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

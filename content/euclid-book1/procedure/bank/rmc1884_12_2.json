@@ -1,0 +1,509 @@
+{
+ "id": "rmc1884_12_2",
+ "family": "point_on_diameter_greatest_least",
+ "item": "RMC-1884-12 2",
+ "params": {
+  "EA": 0.25,
+  "EF": 0.1,
+  "G_deg": 70,
+  "turn_deg": 5
+ },
+ "givens": {
+  "E": {
+   "pt": "E",
+   "at": [
+    0.467135154,
+    0.449960594
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.218086479,
+    0.428171658
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.566754624,
+    0.458676168
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.716183828,
+    0.47174953
+   ],
+   "on": [
+    {
+     "circle": [
+      "E",
+      "A"
+     ]
+    }
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.531839915,
+    0.69144205
+   ],
+   "on": [
+    {
+     "circle": [
+      "E",
+      "A"
+     ]
+    }
+   ]
+  },
+  "sAD": {
+   "seg": "AD"
+  },
+  "k": {
+   "circle": [
+    "E",
+    "A"
+   ]
+  },
+  "l1": [
+   "line",
+   "AEF"
+  ],
+  "l2": [
+   "line",
+   "EFD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "I.20_twice",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:F",
+      "given:G"
+     ],
+     "result": {
+      "seg": "FG"
+     },
+     "reason": "join FG"
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:E",
+      "given:G"
+     ],
+     "result": {
+      "seg": "EG"
+     },
+     "reason": "join EG"
+    },
+    {
+     "id": "s3",
+     "rule": "def.circle",
+     "inputs": [
+      "given:k",
+      "given:E",
+      "given:A",
+      "given:G"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AE"
+      ],
+      [
+       "s:EG"
+      ]
+     ],
+     "reason": "G is on the circle with centre E: EG equals EA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s4",
+     "rule": "I.20",
+     "inputs": [
+      "given:F",
+      "given:E",
+      "given:G"
+     ],
+     "result": [
+      ">",
+      [
+       "s:EF",
+       "s:EG"
+      ],
+      [
+       "s:FG"
+      ]
+     ],
+     "reason": "in the triangle FEG the sides FE, EG together are greater than FG",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.whole_part_seg"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s4",
+      "step:s3"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AE",
+       "s:EF"
+      ],
+      [
+       "s:FG"
+      ]
+     ],
+     "reason": "EG equals EA: so FE, EA together are greater than FG",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.whole_part_seg"
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "given:F",
+      "given:E",
+      "given:A"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AE",
+       "s:EF"
+      ],
+      [
+       "s:AF"
+      ]
+     ],
+     "reason": "E is on FA: FA is FE and EA together",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s5",
+      "step:s6"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AF"
+      ],
+      [
+       "s:FG"
+      ]
+     ],
+     "reason": "FE and EA together are FA: so FA is greater than FG",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_seg",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "def.circle",
+     "inputs": [
+      "given:k",
+      "given:E",
+      "given:A",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AE"
+      ],
+      [
+       "s:DE"
+      ]
+     ],
+     "reason": "D is on the circle with centre E: ED equals EA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "I.20",
+     "inputs": [
+      "given:E",
+      "given:F",
+      "given:G"
+     ],
+     "result": [
+      ">",
+      [
+       "s:EF",
+       "s:FG"
+      ],
+      [
+       "s:EG"
+      ]
+     ],
+     "reason": "in the triangle EFG the sides EF, FG together are greater than EG",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_seg",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s9",
+      "step:s3"
+     ],
+     "result": [
+      ">",
+      [
+       "s:EF",
+       "s:FG"
+      ],
+      [
+       "s:AE"
+      ]
+     ],
+     "reason": "EG equals EA: so EF, FG together are greater than EA",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_seg",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s10",
+      "step:s8"
+     ],
+     "result": [
+      ">",
+      [
+       "s:EF",
+       "s:FG"
+      ],
+      [
+       "s:DE"
+      ]
+     ],
+     "reason": "and EA equals ED: so EF, FG together are greater than ED",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_seg",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "given:E",
+      "given:F",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DE"
+      ],
+      [
+       "s:DF",
+       "s:EF"
+      ]
+     ],
+     "reason": "F is on ED: ED is EF and FD together",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3.on",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s11",
+      "step:s12"
+     ],
+     "result": [
+      ">",
+      [
+       "s:EF",
+       "s:FG"
+      ],
+      [
+       "s:DF",
+       "s:EF"
+      ]
+     ],
+     "reason": "so EF, FG together are greater than EF, FD together",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_seg",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      ">",
+      [
+       "s:FG"
+      ],
+      [
+       "s:DF"
+      ]
+     ],
+     "reason": "take away the common EF: FG is greater than FD",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal",
+       "ax.cancel",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_seg",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "g.state",
+     "inputs": [
+      "step:s7",
+      "step:s14"
+     ],
+     "result": [
+      [
+       ">",
+       [
+        "s:AF"
+       ],
+       [
+        "s:FG"
+       ]
+      ],
+      [
+       ">",
+       [
+        "s:FG"
+       ],
+       [
+        "s:DF"
+       ]
+      ]
+     ],
+     "reason": "so FA, through the centre, is the greatest of the lines from F to the circumference, and FD, the rest of the diameter, the least"
+    }
+   ]
+  }
+ ]
+}

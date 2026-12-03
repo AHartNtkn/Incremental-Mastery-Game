@@ -4,102 +4,131 @@
  "item": null,
  "anchor_of": "fig.area_split",
  "written_anchor": "fig.area_split",
- "taken_from": "ont1873a_7",
+ "taken_from": "mad1889_mat_3",
  "params": {},
  "givens": {
   "A": {
    "pt": "A",
    "at": [
-    0.225,
-    0.325
-   ]
-  },
-  "M": {
-   "pt": "M",
-   "at": [
-    0.525,
-    0.325
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:AM"
-     ],
-     [
-      "s:BM"
-     ]
-    ]
-   ]
-  },
-  "N": {
-   "pt": "N",
-   "at": [
-    0.475,
-    0.675
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:CN"
-     ],
-     [
-      "s:DN"
-     ]
-    ]
-   ]
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.325,
-    0.675
+    0.237403792,
+    0.248940321
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.825,
-    0.325
+    0.637403792,
+    0.248940321
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.637403792,
+    0.648940321
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.237403792,
+    0.648940321
+   ]
+  },
+  "H": {
+   "pt": "H",
+   "at": [
+    0.237403792,
+    0.602119358
+   ],
+   "on": [
+    {
+     "ray": [
+      "E",
+      "F"
+     ]
+    },
+    {
+     "seg": "AD"
+    }
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.637403792,
+    0.602119358
+   ],
+   "on": [
+    {
+     "seg": "EF"
+    },
+    {
+     "seg": "BC"
+    }
    ]
   },
   "d1": {
    "seg": "AB"
   },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.625,
-    0.675
-   ]
-  },
   "d2": {
-   "seg": "CD"
+   "seg": "BC"
   },
   "d3": {
-   "seg": "AD"
+   "seg": "CD"
   },
   "d4": {
-   "seg": "MN"
+   "seg": "AD"
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.825192417,
+    0.602119358
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.425192417,
+    0.602119358
+   ]
   },
   "d5": {
-   "seg": "DM"
+   "seg": "EF"
   },
   "d6": {
-   "seg": "CM"
+   "seg": "AF"
+  },
+  "d7": {
+   "seg": "AE"
+  },
+  "d8": {
+   "seg": "EH"
   },
   "l1": [
    "line",
-   "AMB"
+   "EFH"
   ],
   "l2": [
    "line",
-   "CND"
+   "AHD"
   ],
-  "d7": {
-   "seg": "BC"
-  }
+  "l3": [
+   "line",
+   "EGF"
+  ],
+  "l4": [
+   "line",
+   "BGC"
+  ],
+  "d9": {
+   "seg": "BE"
+  },
+  "l5": [
+   "line",
+   "EGFH"
+  ]
  },
  "traces": [
   {
@@ -110,23 +139,23 @@
      "rule": "fig.area_split",
      "inputs": [
       "given:A",
-      "given:M",
-      "given:N",
+      "given:B",
+      "given:C",
       "given:D",
-      "given:M",
-      "given:D"
+      "given:H",
+      "given:G"
      ],
      "result": [
       "=",
       [
-       "q:ADNM"
+       "q:ABCD"
       ],
       [
-       "t:ADM",
-       "t:DMN"
+       "q:ABGH",
+       "q:CDHG"
       ]
      ],
-     "reason": "MD divides AMND into the triangles AMD and MND"
+     "reason": "HG cuts the square ABCD into ABGH and HGCD"
     }
    ]
   }

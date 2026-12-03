@@ -1,0 +1,63 @@
+{
+ "id": "anchor.pick:=:t:ax.doubles",
+ "family": "anchor.pick:=:t:ax.doubles",
+ "item": null,
+ "anchor_of": "ax.doubles",
+ "written_anchor": "pick:=:t:ax.doubles",
+ "taken_from": "mad1861_6",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "t:BCD"
+   ],
+   [
+    "t:BDE",
+    "t:CDE"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.doubles",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BCD",
+       "t:BCD"
+      ],
+      [
+       "t:BDE",
+       "t:BDE",
+       "t:CDE",
+       "t:CDE"
+      ]
+     ],
+     "reason": "doubles of equals are equal: twice DBC is twice DBE with twice DEC",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

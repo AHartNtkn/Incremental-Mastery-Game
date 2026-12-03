@@ -42,7 +42,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from trace import P  # noqa: E402
 
-LIMIT = 200_000
+LIMIT = 1_000_000
 CTX = {}
 
 fact_kind, kinds_of = P.fact_kind, P.kinds_of
@@ -326,7 +326,9 @@ def _menus_for_trace(flat, steps, givens, palette, read_last):
         for ref in st["inputs"]:
             ref, _, comp = str(ref).partition("#")
             if ref.startswith("step:"):
-                used.setdefault((scope, ref[5:]), set()).add(int(comp) if comp.isdigit() else None)
+                # "#k" reads the k-th fact; "#X" reads a made point, which is no fact; the whole
+                # result read (no component) reads every fact
+                used.setdefault((scope, ref[5:]), set()).add(int(comp) if comp.isdigit() else "pt" if comp else None)
     last = {}
     for st, _, scope in flat:
         last[scope] = st
@@ -357,7 +359,10 @@ def _menus_for_trace(flat, steps, givens, palette, read_last):
             r = st["result"]
             fs = P.facts_of(r)
             u = set(read_last) if st is last[scope] and scope == 0 else used.get((scope, st["id"]), {None})
-            goal = kinds_of(r) if None in u else frozenset(fact_kind(fs[k]) for k in u if k < len(fs))
+            read = {k for k in u if isinstance(k, int) and k < len(fs)}
+            # only made points read: no fact of the result is used later, and the step is
+            # chosen for the whole of what it makes
+            goal = kinds_of(r) if None in u or not read else frozenset(fact_kind(fs[k]) for k in read)
             menu, incomplete = {rule}, False
             for other in sorted(palette - {rule}):
                 prod = P.PRODUCTIONS[other]

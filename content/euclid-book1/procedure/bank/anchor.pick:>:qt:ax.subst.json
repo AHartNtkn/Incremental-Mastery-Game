@@ -1,0 +1,67 @@
+{
+ "id": "anchor.pick:>:qt:ax.subst",
+ "family": "anchor.pick:>:qt:ax.subst",
+ "item": null,
+ "anchor_of": "ax.subst",
+ "written_anchor": "pick:>:qt:ax.subst",
+ "taken_from": "trip1856_I34",
+ "params": {},
+ "givens": {
+  "h1": [
+   ">",
+   [
+    "t:BDE",
+    "t:BDE"
+   ],
+   [
+    "t:ABD",
+    "t:ABD"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "q:BEDF"
+   ],
+   [
+    "t:BDE",
+    "t:BDE"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      ">",
+      [
+       "q:BEDF"
+      ],
+      [
+       "t:ABD",
+       "t:ABD"
+      ]
+     ],
+     "reason": "put the rhombus EBFD for twice EBD",
+     "pick": {
+      "goal": ">:qt",
+      "menu": [
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

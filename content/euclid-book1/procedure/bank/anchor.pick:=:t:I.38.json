@@ -4,100 +4,103 @@
  "item": null,
  "anchor_of": "I.38",
  "written_anchor": "pick:=:t:I.38",
- "taken_from": "ont1873a_8",
+ "taken_from": "lonm1895_2b",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:AD"
+    "s:BF"
    ],
    [
-    "s:BD"
+    "s:CF"
    ]
   ],
   "h2": [
    "par",
-   "AB",
-   "EK"
+   "AD",
+   "BC"
   ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.258088235,
+    0.323529412
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.533088235,
+    0.323529412
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.808088235,
+    0.323529412
+   ]
+  },
   "A": {
    "pt": "A",
    "at": [
-    0.45,
-    0.15
+    0.308088235,
+    0.723529412
    ]
   },
   "D": {
    "pt": "D",
    "at": [
-    0.3,
-    0.475
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.15,
-    0.8
-   ]
-  },
-  "E": {
-   "pt": "E",
-   "at": [
-    0.65,
-    0.45
-   ]
-  },
-  "K": {
-   "pt": "K",
-   "at": [
-    0.35,
-    1.1
-   ],
-   "facts": [
-    [
-     "par",
-     "AB",
-     "EK"
-    ]
+    0.608088235,
+    0.723529412
    ]
   },
   "d1": {
    "seg": "AB"
   },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.85,
-    0.75
-   ]
-  },
   "d2": {
-   "seg": "AC"
+   "seg": "BC"
   },
   "d3": {
-   "seg": "DE"
-  },
-  "d4": {
-   "seg": "BE"
-  },
-  "d5": {
    "seg": "CD"
   },
+  "d4": {
+   "seg": "AD"
+  },
+  "d5": {
+   "seg": "AC"
+  },
   "d6": {
-   "seg": "EK"
+   "seg": "BD"
+  },
+  "d7": {
+   "seg": "AF"
+  },
+  "d8": {
+   "seg": "DF"
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.484558824,
+    0.582352941
+   ]
   },
   "l1": [
    "line",
-   "ADB"
+   "AEC"
   ],
   "l2": [
    "line",
-   "AEC"
+   "BED"
   ],
-  "d7": {
-   "seg": "BC"
+  "l3": [
+   "line",
+   "BFC"
+  ],
+  "d9": {
+   "seg": "EF"
   }
  },
  "traces": [
@@ -110,29 +113,32 @@
      "inputs": [
       "given:h1",
       "given:h2",
-      "given:A",
-      "given:D",
-      "given:D",
       "given:B",
-      "given:E",
-      "given:E",
-      "given:K"
+      "given:F",
+      "given:F",
+      "given:C",
+      "given:A",
+      "given:A",
+      "given:D"
      ],
      "result": [
       "=",
       [
-       "t:ADE"
+       "t:ABF"
       ],
       [
-       "t:BDE"
+       "t:ACF"
       ]
      ],
-     "reason": "AD equals DB, on one straight line, and E is on the parallel to AB: the triangles ADE and DBE are equal",
+     "reason": "BF equals FC, on one straight line, and A is on the parallel AD: the triangles ABF and AFC are equal",
      "pick": {
       "goal": "=:t",
       "menu": [
        "I.37",
        "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
        "fig.area_split",
        "fig.area_split_tri"
       ]

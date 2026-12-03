@@ -4,27 +4,29 @@
  "item": null,
  "anchor_of": "ax.subtract",
  "written_anchor": "pick:=:s:ax.subtract",
- "taken_from": "sa1_1870_10b",
+ "taken_from": "lonm1911_09_1a",
  "params": {},
  "givens": {
   "h1": [
    "=",
    [
-    "s:AP",
-    "s:BP"
+    "s:AC",
+    "s:BC",
+    "s:BO"
    ],
    [
-    "s:BQ",
-    "s:CQ"
+    "s:AO",
+    "s:CO",
+    "s:CO"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:AP"
+    "s:AO"
    ],
    [
-    "s:BQ"
+    "s:BO"
    ]
   ]
  },
@@ -42,13 +44,15 @@
      "result": [
       "=",
       [
-       "s:BP"
+       "s:AC",
+       "s:BC"
       ],
       [
-       "s:CQ"
+       "s:CO",
+       "s:CO"
       ]
      ],
-     "reason": "take the equal parts AP and BQ: the remainders PB and QC are equal",
+     "reason": "take away the equals OB and AO: AC and BC together are twice OC, so OC is half the sum of AC and BC",
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -57,13 +61,9 @@
        "ax.doubles",
        "ax.subst",
        "ax.subtract",
-       "ax.trans",
        "c.I1",
        "c.I10",
        "c.I2",
-       "c.I3.on",
-       "def.rhombus",
-       "def.square",
        "fig.seg_sum"
       ]
      }

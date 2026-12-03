@@ -1,0 +1,1855 @@
+{
+ "id": "shef1891_09_2b",
+ "family": "touching_circles_common_tangent",
+ "item": "SHEF-1891-09 2b",
+ "params": {
+  "AT": 0.2,
+  "BT": 0.16,
+  "P_angle_deg": 160,
+  "Q_angle_deg": -35,
+  "TU": 0.24,
+  "TV": 0.2,
+  "Y_frac": 0.6,
+  "turn_deg": 10
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.322707428,
+    0.466325912
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.677238219,
+    0.528839256
+   ]
+  },
+  "T": {
+   "pt": "T",
+   "at": [
+    0.519668979,
+    0.501055547
+   ],
+   "on": [
+    {
+     "circle": [
+      "A",
+      "P"
+     ]
+    },
+    {
+     "circle": [
+      "B",
+      "Q"
+     ]
+    },
+    {
+     "seg": "UV"
+    }
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.125745878,
+    0.501055547
+   ]
+  },
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.822247465,
+    0.461220334
+   ]
+  },
+  "U": {
+   "pt": "U",
+   "at": [
+    0.477993416,
+    0.737409408
+   ]
+  },
+  "V": {
+   "pt": "V",
+   "at": [
+    0.554398614,
+    0.304093997
+   ]
+  },
+  "sUV": {
+   "seg": "UV"
+  },
+  "kA": {
+   "circle": [
+    "A",
+    "P"
+   ]
+  },
+  "kB": {
+   "circle": [
+    "B",
+    "Q"
+   ]
+  },
+  "h1": [
+   "touch_out",
+   "AP",
+   "BQ",
+   "T"
+  ],
+  "h2": [
+   "touch",
+   "AP",
+   "TU"
+  ],
+  "h3": [
+   "touch",
+   "BQ",
+   "TU"
+  ],
+  "l1": [
+   "line",
+   "UTV"
+  ]
+ },
+ "traces": [
+  {
+   "method": "perpendiculars_to_the_tangent",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:T"
+     ],
+     "result": {
+      "seg": "AT"
+     },
+     "reason": "join AT"
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "given:T"
+     ],
+     "result": {
+      "seg": "BT"
+     },
+     "reason": "join BT"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:P"
+     ],
+     "result": {
+      "seg": "AP"
+     },
+     "reason": "join AP"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "given:Q"
+     ],
+     "result": {
+      "seg": "BQ"
+     },
+     "reason": "join BQ"
+    },
+    {
+     "id": "s5",
+     "rule": "g.point",
+     "inputs": [
+      "given:sUV",
+      "given:U",
+      "given:V"
+     ],
+     "result": {
+      "pt": "Y",
+      "at": [
+       0.494663641,
+       0.642867864
+      ],
+      "on": [
+       {
+        "seg": "UV"
+       }
+      ]
+     },
+     "reason": "take any point Y of the common tangent other than T",
+     "free": "any point of the tangent other than T, on either side of T: the same argument"
+    },
+    {
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s5"
+     ],
+     "result": {
+      "seg": "AY"
+     },
+     "reason": "join AY"
+    },
+    {
+     "id": "s7",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s5"
+     ],
+     "result": {
+      "seg": "BY"
+     },
+     "reason": "join BY"
+    },
+    {
+     "id": "s8",
+     "rule": "def.circle",
+     "inputs": [
+      "given:kA",
+      "given:A",
+      "given:P",
+      "given:T"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AP"
+      ],
+      [
+       "s:AT"
+      ]
+     ],
+     "reason": "T is on the circle with centre A: AT equals AP",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "def.circle",
+     "inputs": [
+      "given:kB",
+      "given:B",
+      "given:Q",
+      "given:T"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BQ"
+      ],
+      [
+       "s:BT"
+      ]
+     ],
+     "reason": "T is on the circle with centre B: BT equals BQ",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "def.III.2",
+     "inputs": [
+      "given:h2",
+      "given:T",
+      "given:U",
+      "step:s5"
+     ],
+     "result": [
+      "not",
+      [
+       "in",
+       "Y",
+       "AP"
+      ]
+     ],
+     "reason": "TU touches the circle with centre A at T, and Y is a point of it other than T: Y is not within the circle",
+     "pick": {
+      "goal": "not:in",
+      "menu": [
+       "def.III.2",
+       "def.III.3"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "def.circle",
+     "inputs": [
+      "given:kA",
+      "given:A",
+      "given:P",
+      "step:s5",
+      "step:s10"
+     ],
+     "result": [
+      "not",
+      [
+       ">",
+       [
+        "s:AP"
+       ],
+       [
+        "s:AY"
+       ]
+      ]
+     ],
+     "reason": "so AY is not less than AP, the radius"
+    },
+    {
+     "id": "s12",
+     "rule": "suppose",
+     "kind": "suppose",
+     "inputs": [
+      "step:s11",
+      "step:s8"
+     ],
+     "supposed": [
+      ">",
+      [
+       "R"
+      ],
+      [
+       "a:ATU"
+      ]
+     ],
+     "figure": {
+      "A": {
+       "pt": "A",
+       "at": [
+        0.2,
+        0.2
+       ]
+      },
+      "T": {
+       "pt": "T",
+       "at": [
+        0.6,
+        0.2
+       ]
+      },
+      "U": {
+       "pt": "U",
+       "at": [
+        0.45,
+        0.75
+       ]
+      },
+      "P": {
+       "pt": "P",
+       "at": [
+        0.05,
+        0.45
+       ]
+      }
+     },
+     "expansion": [
+      {
+       "id": "s1",
+       "rule": "c.I12",
+       "inputs": [
+        "fig:A",
+        "fig:T",
+        "fig:U"
+       ],
+       "result": {
+        "pt": "Y",
+        "at": [
+         0.572307692308,
+         0.301538461538
+        ],
+        "facts": [
+         [
+          "=",
+          [
+           "R"
+          ],
+          [
+           "a:AYT"
+          ]
+         ]
+        ]
+       },
+       "reason": "from A draw AY perpendicular to TU",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.32.cor1",
+         "I.32.sum",
+         "I.5",
+         "ax.common",
+         "c.I11",
+         "c.I12",
+         "c.I23",
+         "c.I42",
+         "c.I44",
+         "c.I45",
+         "c.I9",
+         "fig.ang_sum"
+        ]
+       }
+      },
+      {
+       "id": "s2",
+       "rule": "fig.same_angle",
+       "inputs": [
+        "fig:U",
+        "fig:T",
+        "fig:A",
+        "step:s1"
+       ],
+       "result": [
+        "=",
+        [
+         "a:ATU"
+        ],
+        [
+         "a:ATY"
+        ]
+       ],
+       "reason": "Y is on TU on the side of U: the angle ATU is the angle ATY",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.cor1",
+         "I.32.ext",
+         "I.32.sum",
+         "I.5",
+         "ax.add",
+         "ax.common",
+         "ax.doubles",
+         "c.I11",
+         "c.I12",
+         "c.I23",
+         "c.I42",
+         "c.I44",
+         "c.I45",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
+      },
+      {
+       "id": "s3",
+       "rule": "ax.subst",
+       "inputs": [
+        "arg:0",
+        "step:s2"
+       ],
+       "result": [
+        ">",
+        [
+         "R"
+        ],
+        [
+         "a:ATY"
+        ]
+       ],
+       "reason": "so a right angle is greater than the angle ATY",
+       "pick": {
+        "goal": ">:a",
+        "menu": [
+         "I.16",
+         "I.17",
+         "ax.add_unequal",
+         "ax.subst",
+         "ax.trans_unequal",
+         "ax.whole_part_ang"
+        ]
+       }
+      },
+      {
+       "id": "s4",
+       "rule": "ax.subst",
+       "inputs": [
+        "step:s3",
+        "step:s1#0"
+       ],
+       "result": [
+        ">",
+        [
+         "a:AYT"
+        ],
+        [
+         "a:ATY"
+        ]
+       ],
+       "reason": "and the angle AYT is a right angle: it is greater than the angle ATY",
+       "pick": {
+        "goal": ">:a",
+        "menu": [
+         "I.16",
+         "I.17",
+         "ax.add_unequal",
+         "ax.subst",
+         "ax.trans_unequal",
+         "ax.whole_part_ang"
+        ]
+       }
+      },
+      {
+       "id": "s5",
+       "rule": "I.19",
+       "inputs": [
+        "step:s4",
+        "fig:A",
+        "fig:T",
+        "step:s1"
+       ],
+       "result": [
+        ">",
+        [
+         "s:AT"
+        ],
+        [
+         "s:AY"
+        ]
+       ],
+       "reason": "the greater angle has the greater side opposite it: AT is greater than AY",
+       "pick": {
+        "goal": ">:s",
+        "menu": [
+         "I.19",
+         "I.20",
+         "ax.whole_part_seg"
+        ]
+       }
+      },
+      {
+       "id": "s6",
+       "rule": "ax.subst",
+       "inputs": [
+        "step:s5",
+        "arg:2"
+       ],
+       "result": [
+        ">",
+        [
+         "s:AP"
+        ],
+        [
+         "s:AY"
+        ]
+       ],
+       "reason": "AT is the radius: so AY is less than the radius",
+       "pick": {
+        "goal": ">:s",
+        "menu": [
+         "I.19",
+         "I.20",
+         "ax.add_unequal",
+         "ax.subst",
+         "ax.trans_unequal",
+         "ax.whole_part_seg"
+        ]
+       }
+      },
+      {
+       "id": "s7",
+       "rule": "ax.absurd",
+       "inputs": [
+        "step:s6",
+        "arg:1"
+       ],
+       "result": [
+        "absurd"
+       ],
+       "reason": "but AY is not less than the radius: impossible"
+      }
+     ],
+     "result": [
+      "not",
+      [
+       ">",
+       [
+        "R"
+       ],
+       [
+        "a:ATU"
+       ]
+      ]
+     ],
+     "reason": "suppose the angle ATU were less than a right angle"
+    },
+    {
+     "id": "s13",
+     "rule": "suppose",
+     "kind": "suppose",
+     "inputs": [
+      "step:s11",
+      "step:s8"
+     ],
+     "supposed": [
+      ">",
+      [
+       "a:ATU"
+      ],
+      [
+       "R"
+      ]
+     ],
+     "figure": {
+      "A": {
+       "pt": "A",
+       "at": [
+        0.2,
+        0.2
+       ]
+      },
+      "T": {
+       "pt": "T",
+       "at": [
+        0.45,
+        0.25
+       ]
+      },
+      "U": {
+       "pt": "U",
+       "at": [
+        0.75,
+        0.75
+       ]
+      },
+      "P": {
+       "pt": "P",
+       "at": [
+        0.05,
+        0.45
+       ]
+      }
+     },
+     "expansion": [
+      {
+       "id": "s1",
+       "rule": "c.I12",
+       "inputs": [
+        "fig:A",
+        "fig:T",
+        "fig:U"
+       ],
+       "result": {
+        "pt": "Y",
+        "at": [
+         0.361764705882,
+         0.102941176471
+        ],
+        "facts": [
+         [
+          "=",
+          [
+           "R"
+          ],
+          [
+           "a:AYT"
+          ]
+         ]
+        ]
+       },
+       "reason": "from A draw AY perpendicular to UT produced",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.32.cor1",
+         "I.32.sum",
+         "I.5",
+         "ax.common",
+         "c.I11",
+         "c.I12",
+         "c.I23",
+         "c.I42",
+         "c.I44",
+         "c.I45",
+         "c.I9",
+         "fig.ang_sum"
+        ]
+       }
+      },
+      {
+       "id": "s2",
+       "rule": "I.13",
+       "inputs": [
+        "fig:A",
+        "fig:T",
+        "fig:U",
+        "step:s1"
+       ],
+       "result": [
+        "=",
+        [
+         "R",
+         "R"
+        ],
+        [
+         "a:ATU",
+         "a:ATY"
+        ]
+       ],
+       "reason": "AT stands on the straight line UY: the angles ATU, ATY together equal two right angles",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.cor1",
+         "I.32.ext",
+         "I.32.sum",
+         "I.5",
+         "ax.add",
+         "ax.common",
+         "ax.doubles",
+         "c.I11",
+         "c.I12",
+         "c.I23",
+         "c.I42",
+         "c.I44",
+         "c.I45",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
+      },
+      {
+       "id": "s3",
+       "rule": "ax.common",
+       "inputs": [
+        "fig:A",
+        "fig:T",
+        "step:s1"
+       ],
+       "result": [
+        "=",
+        [
+         "a:ATY"
+        ],
+        [
+         "a:ATY"
+        ]
+       ],
+       "reason": "the angle ATY equals itself",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.cor1",
+         "I.32.ext",
+         "I.32.sum",
+         "I.5",
+         "ax.add",
+         "ax.common",
+         "ax.doubles",
+         "ax.subst",
+         "c.I11",
+         "c.I12",
+         "c.I23",
+         "c.I42",
+         "c.I44",
+         "c.I45",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
+      },
+      {
+       "id": "s4",
+       "rule": "ax.add_unequal",
+       "inputs": [
+        "arg:0",
+        "step:s3"
+       ],
+       "result": [
+        ">",
+        [
+         "a:ATU",
+         "a:ATY"
+        ],
+        [
+         "R",
+         "a:ATY"
+        ]
+       ],
+       "reason": "add the angle ATY to both: the angles ATU, ATY together are greater than a right angle and the angle ATY",
+       "pick": {
+        "goal": ">:a",
+        "menu": [
+         "I.16",
+         "I.17",
+         "ax.add_unequal",
+         "ax.subst",
+         "ax.trans_unequal",
+         "ax.whole_part_ang"
+        ]
+       }
+      },
+      {
+       "id": "s5",
+       "rule": "ax.subst",
+       "inputs": [
+        "step:s4",
+        "step:s2"
+       ],
+       "result": [
+        ">",
+        [
+         "R",
+         "R"
+        ],
+        [
+         "R",
+         "a:ATY"
+        ]
+       ],
+       "reason": "those two angles are two right angles: two right angles are greater than a right angle and the angle ATY",
+       "pick": {
+        "goal": ">:a",
+        "menu": [
+         "I.16",
+         "I.17",
+         "ax.add_unequal",
+         "ax.cancel",
+         "ax.subst",
+         "ax.subtract_unequal",
+         "ax.trans_unequal",
+         "ax.whole_part_ang"
+        ]
+       }
+      },
+      {
+       "id": "s6",
+       "rule": "ax.cancel",
+       "inputs": [
+        "step:s5"
+       ],
+       "result": [
+        ">",
+        [
+         "R"
+        ],
+        [
+         "a:ATY"
+        ]
+       ],
+       "reason": "take a right angle from both: a right angle is greater than the angle ATY",
+       "pick": {
+        "goal": ">:a",
+        "menu": [
+         "I.16",
+         "I.17",
+         "ax.add_unequal",
+         "ax.cancel",
+         "ax.subst",
+         "ax.subtract_unequal",
+         "ax.trans_unequal",
+         "ax.whole_part_ang"
+        ]
+       }
+      },
+      {
+       "id": "s7",
+       "rule": "ax.subst",
+       "inputs": [
+        "step:s6",
+        "step:s1#0"
+       ],
+       "result": [
+        ">",
+        [
+         "a:AYT"
+        ],
+        [
+         "a:ATY"
+        ]
+       ],
+       "reason": "and the angle AYT is a right angle: it is greater than the angle ATY",
+       "pick": {
+        "goal": ">:a",
+        "menu": [
+         "I.16",
+         "I.17",
+         "ax.add_unequal",
+         "ax.cancel",
+         "ax.subst",
+         "ax.subtract_unequal",
+         "ax.trans_unequal",
+         "ax.whole_part_ang"
+        ]
+       }
+      },
+      {
+       "id": "s8",
+       "rule": "I.19",
+       "inputs": [
+        "step:s7",
+        "fig:A",
+        "fig:T",
+        "step:s1"
+       ],
+       "result": [
+        ">",
+        [
+         "s:AT"
+        ],
+        [
+         "s:AY"
+        ]
+       ],
+       "reason": "the greater angle has the greater side opposite it: AT is greater than AY",
+       "pick": {
+        "goal": ">:s",
+        "menu": [
+         "I.19",
+         "I.20",
+         "ax.whole_part_seg"
+        ]
+       }
+      },
+      {
+       "id": "s9",
+       "rule": "ax.subst",
+       "inputs": [
+        "step:s8",
+        "arg:2"
+       ],
+       "result": [
+        ">",
+        [
+         "s:AP"
+        ],
+        [
+         "s:AY"
+        ]
+       ],
+       "reason": "AT is the radius: so AY is less than the radius",
+       "pick": {
+        "goal": ">:s",
+        "menu": [
+         "I.19",
+         "I.20",
+         "ax.add_unequal",
+         "ax.subst",
+         "ax.trans_unequal",
+         "ax.whole_part_seg"
+        ]
+       }
+      },
+      {
+       "id": "s10",
+       "rule": "ax.absurd",
+       "inputs": [
+        "step:s9",
+        "arg:1"
+       ],
+       "result": [
+        "absurd"
+       ],
+       "reason": "but AY is not less than the radius: impossible"
+      }
+     ],
+     "result": [
+      "not",
+      [
+       ">",
+       [
+        "a:ATU"
+       ],
+       [
+        "R"
+       ]
+      ]
+     ],
+     "reason": "suppose the angle ATU were greater than a right angle"
+    },
+    {
+     "id": "s14",
+     "rule": "ax.not_unequal",
+     "inputs": [
+      "step:s13",
+      "step:s12"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ATU"
+      ]
+     ],
+     "reason": "the angle ATU is neither greater nor less than a right angle: it is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.not_unequal",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "def.III.2",
+     "inputs": [
+      "given:h3",
+      "given:T",
+      "given:U",
+      "step:s5"
+     ],
+     "result": [
+      "not",
+      [
+       "in",
+       "Y",
+       "BQ"
+      ]
+     ],
+     "reason": "TU touches the circle with centre B at T, and Y is a point of it other than T: Y is not within the circle",
+     "pick": {
+      "goal": "not:in",
+      "menu": [
+       "def.III.2",
+       "def.III.3"
+      ]
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "def.circle",
+     "inputs": [
+      "given:kB",
+      "given:B",
+      "given:Q",
+      "step:s5",
+      "step:s15"
+     ],
+     "result": [
+      "not",
+      [
+       ">",
+       [
+        "s:BQ"
+       ],
+       [
+        "s:BY"
+       ]
+      ]
+     ],
+     "reason": "so BY is not less than BQ, the radius"
+    },
+    {
+     "id": "s17",
+     "rule": "suppose",
+     "kind": "suppose",
+     "inputs": [
+      "step:s16",
+      "step:s9"
+     ],
+     "supposed": [
+      ">",
+      [
+       "R"
+      ],
+      [
+       "a:BTU"
+      ]
+     ],
+     "figure": {
+      "B": {
+       "pt": "B",
+       "at": [
+        0.2,
+        0.2
+       ]
+      },
+      "T": {
+       "pt": "T",
+       "at": [
+        0.6,
+        0.2
+       ]
+      },
+      "U": {
+       "pt": "U",
+       "at": [
+        0.45,
+        0.75
+       ]
+      },
+      "Q": {
+       "pt": "Q",
+       "at": [
+        0.05,
+        0.45
+       ]
+      }
+     },
+     "expansion": [
+      {
+       "id": "s1",
+       "rule": "c.I12",
+       "inputs": [
+        "fig:B",
+        "fig:T",
+        "fig:U"
+       ],
+       "result": {
+        "pt": "Y",
+        "at": [
+         0.572307692308,
+         0.301538461538
+        ],
+        "facts": [
+         [
+          "=",
+          [
+           "R"
+          ],
+          [
+           "a:BYT"
+          ]
+         ]
+        ]
+       },
+       "reason": "from B draw BY perpendicular to TU",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.32.cor1",
+         "I.32.sum",
+         "I.5",
+         "ax.common",
+         "c.I11",
+         "c.I12",
+         "c.I23",
+         "c.I42",
+         "c.I44",
+         "c.I45",
+         "c.I9",
+         "fig.ang_sum"
+        ]
+       }
+      },
+      {
+       "id": "s2",
+       "rule": "fig.same_angle",
+       "inputs": [
+        "fig:U",
+        "fig:T",
+        "fig:B",
+        "step:s1"
+       ],
+       "result": [
+        "=",
+        [
+         "a:BTU"
+        ],
+        [
+         "a:BTY"
+        ]
+       ],
+       "reason": "Y is on TU on the side of U: the angle BTU is the angle BTY",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.cor1",
+         "I.32.ext",
+         "I.32.sum",
+         "I.5",
+         "ax.add",
+         "ax.common",
+         "ax.doubles",
+         "c.I11",
+         "c.I12",
+         "c.I23",
+         "c.I42",
+         "c.I44",
+         "c.I45",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
+      },
+      {
+       "id": "s3",
+       "rule": "ax.subst",
+       "inputs": [
+        "arg:0",
+        "step:s2"
+       ],
+       "result": [
+        ">",
+        [
+         "R"
+        ],
+        [
+         "a:BTY"
+        ]
+       ],
+       "reason": "so a right angle is greater than the angle BTY",
+       "pick": {
+        "goal": ">:a",
+        "menu": [
+         "I.16",
+         "I.17",
+         "ax.add_unequal",
+         "ax.subst",
+         "ax.trans_unequal",
+         "ax.whole_part_ang"
+        ]
+       }
+      },
+      {
+       "id": "s4",
+       "rule": "ax.subst",
+       "inputs": [
+        "step:s3",
+        "step:s1#0"
+       ],
+       "result": [
+        ">",
+        [
+         "a:BYT"
+        ],
+        [
+         "a:BTY"
+        ]
+       ],
+       "reason": "and the angle BYT is a right angle: it is greater than the angle BTY",
+       "pick": {
+        "goal": ">:a",
+        "menu": [
+         "I.16",
+         "I.17",
+         "ax.add_unequal",
+         "ax.subst",
+         "ax.trans_unequal",
+         "ax.whole_part_ang"
+        ]
+       }
+      },
+      {
+       "id": "s5",
+       "rule": "I.19",
+       "inputs": [
+        "step:s4",
+        "fig:B",
+        "fig:T",
+        "step:s1"
+       ],
+       "result": [
+        ">",
+        [
+         "s:BT"
+        ],
+        [
+         "s:BY"
+        ]
+       ],
+       "reason": "the greater angle has the greater side opposite it: BT is greater than BY",
+       "pick": {
+        "goal": ">:s",
+        "menu": [
+         "I.19",
+         "I.20",
+         "ax.whole_part_seg"
+        ]
+       }
+      },
+      {
+       "id": "s6",
+       "rule": "ax.subst",
+       "inputs": [
+        "step:s5",
+        "arg:2"
+       ],
+       "result": [
+        ">",
+        [
+         "s:BQ"
+        ],
+        [
+         "s:BY"
+        ]
+       ],
+       "reason": "BT is the radius: so BY is less than the radius",
+       "pick": {
+        "goal": ">:s",
+        "menu": [
+         "I.19",
+         "I.20",
+         "ax.add_unequal",
+         "ax.subst",
+         "ax.trans_unequal",
+         "ax.whole_part_seg"
+        ]
+       }
+      },
+      {
+       "id": "s7",
+       "rule": "ax.absurd",
+       "inputs": [
+        "step:s6",
+        "arg:1"
+       ],
+       "result": [
+        "absurd"
+       ],
+       "reason": "but BY is not less than the radius: impossible"
+      }
+     ],
+     "result": [
+      "not",
+      [
+       ">",
+       [
+        "R"
+       ],
+       [
+        "a:BTU"
+       ]
+      ]
+     ],
+     "reason": "suppose the angle BTU were less than a right angle"
+    },
+    {
+     "id": "s18",
+     "rule": "suppose",
+     "kind": "suppose",
+     "inputs": [
+      "step:s16",
+      "step:s9"
+     ],
+     "supposed": [
+      ">",
+      [
+       "a:BTU"
+      ],
+      [
+       "R"
+      ]
+     ],
+     "figure": {
+      "B": {
+       "pt": "B",
+       "at": [
+        0.2,
+        0.2
+       ]
+      },
+      "T": {
+       "pt": "T",
+       "at": [
+        0.45,
+        0.25
+       ]
+      },
+      "U": {
+       "pt": "U",
+       "at": [
+        0.75,
+        0.75
+       ]
+      },
+      "Q": {
+       "pt": "Q",
+       "at": [
+        0.05,
+        0.45
+       ]
+      }
+     },
+     "expansion": [
+      {
+       "id": "s1",
+       "rule": "c.I12",
+       "inputs": [
+        "fig:B",
+        "fig:T",
+        "fig:U"
+       ],
+       "result": {
+        "pt": "Y",
+        "at": [
+         0.361764705882,
+         0.102941176471
+        ],
+        "facts": [
+         [
+          "=",
+          [
+           "R"
+          ],
+          [
+           "a:BYT"
+          ]
+         ]
+        ]
+       },
+       "reason": "from B draw BY perpendicular to UT produced",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.32.cor1",
+         "I.32.sum",
+         "I.5",
+         "ax.common",
+         "c.I11",
+         "c.I12",
+         "c.I23",
+         "c.I42",
+         "c.I44",
+         "c.I45",
+         "c.I9",
+         "fig.ang_sum"
+        ]
+       }
+      },
+      {
+       "id": "s2",
+       "rule": "I.13",
+       "inputs": [
+        "fig:B",
+        "fig:T",
+        "fig:U",
+        "step:s1"
+       ],
+       "result": [
+        "=",
+        [
+         "R",
+         "R"
+        ],
+        [
+         "a:BTU",
+         "a:BTY"
+        ]
+       ],
+       "reason": "BT stands on the straight line UY: the angles BTU, BTY together equal two right angles",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.cor1",
+         "I.32.ext",
+         "I.32.sum",
+         "I.5",
+         "ax.add",
+         "ax.common",
+         "ax.doubles",
+         "c.I11",
+         "c.I12",
+         "c.I23",
+         "c.I42",
+         "c.I44",
+         "c.I45",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
+      },
+      {
+       "id": "s3",
+       "rule": "ax.common",
+       "inputs": [
+        "fig:B",
+        "fig:T",
+        "step:s1"
+       ],
+       "result": [
+        "=",
+        [
+         "a:BTY"
+        ],
+        [
+         "a:BTY"
+        ]
+       ],
+       "reason": "the angle BTY equals itself",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.cor1",
+         "I.32.ext",
+         "I.32.sum",
+         "I.5",
+         "ax.add",
+         "ax.common",
+         "ax.doubles",
+         "ax.subst",
+         "c.I11",
+         "c.I12",
+         "c.I23",
+         "c.I42",
+         "c.I44",
+         "c.I45",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
+      },
+      {
+       "id": "s4",
+       "rule": "ax.add_unequal",
+       "inputs": [
+        "arg:0",
+        "step:s3"
+       ],
+       "result": [
+        ">",
+        [
+         "a:BTU",
+         "a:BTY"
+        ],
+        [
+         "R",
+         "a:BTY"
+        ]
+       ],
+       "reason": "add the angle BTY to both: the angles BTU, BTY together are greater than a right angle and the angle BTY",
+       "pick": {
+        "goal": ">:a",
+        "menu": [
+         "I.16",
+         "I.17",
+         "ax.add_unequal",
+         "ax.subst",
+         "ax.trans_unequal",
+         "ax.whole_part_ang"
+        ]
+       }
+      },
+      {
+       "id": "s5",
+       "rule": "ax.subst",
+       "inputs": [
+        "step:s4",
+        "step:s2"
+       ],
+       "result": [
+        ">",
+        [
+         "R",
+         "R"
+        ],
+        [
+         "R",
+         "a:BTY"
+        ]
+       ],
+       "reason": "those two angles are two right angles: two right angles are greater than a right angle and the angle BTY",
+       "pick": {
+        "goal": ">:a",
+        "menu": [
+         "I.16",
+         "I.17",
+         "ax.add_unequal",
+         "ax.cancel",
+         "ax.subst",
+         "ax.subtract_unequal",
+         "ax.trans_unequal",
+         "ax.whole_part_ang"
+        ]
+       }
+      },
+      {
+       "id": "s6",
+       "rule": "ax.cancel",
+       "inputs": [
+        "step:s5"
+       ],
+       "result": [
+        ">",
+        [
+         "R"
+        ],
+        [
+         "a:BTY"
+        ]
+       ],
+       "reason": "take a right angle from both: a right angle is greater than the angle BTY",
+       "pick": {
+        "goal": ">:a",
+        "menu": [
+         "I.16",
+         "I.17",
+         "ax.add_unequal",
+         "ax.cancel",
+         "ax.subst",
+         "ax.subtract_unequal",
+         "ax.trans_unequal",
+         "ax.whole_part_ang"
+        ]
+       }
+      },
+      {
+       "id": "s7",
+       "rule": "ax.subst",
+       "inputs": [
+        "step:s6",
+        "step:s1#0"
+       ],
+       "result": [
+        ">",
+        [
+         "a:BYT"
+        ],
+        [
+         "a:BTY"
+        ]
+       ],
+       "reason": "and the angle BYT is a right angle: it is greater than the angle BTY",
+       "pick": {
+        "goal": ">:a",
+        "menu": [
+         "I.16",
+         "I.17",
+         "ax.add_unequal",
+         "ax.cancel",
+         "ax.subst",
+         "ax.subtract_unequal",
+         "ax.trans_unequal",
+         "ax.whole_part_ang"
+        ]
+       }
+      },
+      {
+       "id": "s8",
+       "rule": "I.19",
+       "inputs": [
+        "step:s7",
+        "fig:B",
+        "fig:T",
+        "step:s1"
+       ],
+       "result": [
+        ">",
+        [
+         "s:BT"
+        ],
+        [
+         "s:BY"
+        ]
+       ],
+       "reason": "the greater angle has the greater side opposite it: BT is greater than BY",
+       "pick": {
+        "goal": ">:s",
+        "menu": [
+         "I.19",
+         "I.20",
+         "ax.whole_part_seg"
+        ]
+       }
+      },
+      {
+       "id": "s9",
+       "rule": "ax.subst",
+       "inputs": [
+        "step:s8",
+        "arg:2"
+       ],
+       "result": [
+        ">",
+        [
+         "s:BQ"
+        ],
+        [
+         "s:BY"
+        ]
+       ],
+       "reason": "BT is the radius: so BY is less than the radius",
+       "pick": {
+        "goal": ">:s",
+        "menu": [
+         "I.19",
+         "I.20",
+         "ax.add_unequal",
+         "ax.subst",
+         "ax.trans_unequal",
+         "ax.whole_part_seg"
+        ]
+       }
+      },
+      {
+       "id": "s10",
+       "rule": "ax.absurd",
+       "inputs": [
+        "step:s9",
+        "arg:1"
+       ],
+       "result": [
+        "absurd"
+       ],
+       "reason": "but BY is not less than the radius: impossible"
+      }
+     ],
+     "result": [
+      "not",
+      [
+       ">",
+       [
+        "a:BTU"
+       ],
+       [
+        "R"
+       ]
+      ]
+     ],
+     "reason": "suppose the angle BTU were greater than a right angle"
+    },
+    {
+     "id": "s19",
+     "rule": "ax.not_unequal",
+     "inputs": [
+      "step:s18",
+      "step:s17"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BTU"
+      ]
+     ],
+     "reason": "the angle BTU is neither greater nor less than a right angle: it is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.not_unequal",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s14",
+      "step:s19"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ATU",
+       "a:BTU"
+      ]
+     ],
+     "reason": "the angles ATU and BTU are each a right angle: together they are two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.not_unequal",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "I.14",
+     "inputs": [
+      "step:s20",
+      "given:U",
+      "given:T",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "line",
+      "ATB"
+     ],
+     "reason": "with the straight line UT, at its point T, the straight lines TA, TB on opposite sides of it make the adjacent angles together equal to two right angles: AT and TB are in one straight line: the line of centres AB passes through the point of contact T, and it is perpendicular to the common tangent there"
+    }
+   ]
+  }
+ ]
+}

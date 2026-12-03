@@ -1,0 +1,60 @@
+{
+ "id": "anchor.pick:=:t:ax.cancel",
+ "family": "anchor.pick:=:t:ax.cancel",
+ "item": null,
+ "anchor_of": "ax.cancel",
+ "written_anchor": "pick:=:t:ax.cancel",
+ "taken_from": "sa1878_10",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "t:ABO",
+    "t:ADO"
+   ],
+   [
+    "t:ABO",
+    "t:BCO"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.cancel",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ADO"
+      ],
+      [
+       "t:BCO"
+      ]
+     ],
+     "reason": "take the common triangle ABO from both: the triangles AOD and BOC are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "ax.add",
+       "ax.cancel",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

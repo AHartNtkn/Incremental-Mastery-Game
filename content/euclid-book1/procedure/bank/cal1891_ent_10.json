@@ -1,0 +1,8816 @@
+{
+ "id": "cal1891_ent_10",
+ "family": "four_centres_circles_equal",
+ "item": "CAL-1891-ENT 10",
+ "params": {
+  "BC": 0.3,
+  "B_deg": 70,
+  "C_deg": 50,
+  "turn_deg": 10
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.418536168,
+    0.651870337
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.372455919,
+    0.390536257
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.667898245,
+    0.44263071
+   ]
+  },
+  "I": {
+   "pt": "I",
+   "at": [
+    0.475975829,
+    0.494056167
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.594455082,
+    0.168537094
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.756969748,
+    0.775050086
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.193154176,
+    0.569838
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.534301588,
+    0.509684507
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.415822335,
+    0.83520358
+   ]
+  },
+  "L": {
+   "pt": "L",
+   "at": [
+    0.253307669,
+    0.228690588
+   ]
+  },
+  "M": {
+   "pt": "M",
+   "at": [
+    0.817123241,
+    0.433902674
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCA": {
+   "seg": "AC"
+  },
+  "sAD": {
+   "seg": "AD"
+  },
+  "sBE": {
+   "seg": "BE"
+  },
+  "sCF": {
+   "seg": "CF"
+  },
+  "sEF": {
+   "seg": "EF"
+  },
+  "sFD": {
+   "seg": "DF"
+  },
+  "sDE": {
+   "seg": "DE"
+  },
+  "kP": {
+   "circle": [
+    "P",
+    "D"
+   ]
+  },
+  "kK": {
+   "circle": [
+    "K",
+    "I"
+   ]
+  },
+  "kL": {
+   "circle": [
+    "L",
+    "I"
+   ]
+  },
+  "kM": {
+   "circle": [
+    "M",
+    "I"
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "a:BAI"
+   ],
+   [
+    "a:CAI"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "a:ABI"
+   ],
+   [
+    "a:CBI"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "a:ACI"
+   ],
+   [
+    "a:BCI"
+   ]
+  ],
+  "h4": [
+   "=",
+   [
+    "a:BAF"
+   ],
+   [
+    "a:CAE"
+   ]
+  ],
+  "h5": [
+   "=",
+   [
+    "a:ABF"
+   ],
+   [
+    "a:CBD"
+   ]
+  ],
+  "h6": [
+   "=",
+   [
+    "a:ACE"
+   ],
+   [
+    "a:BCD"
+   ]
+  ],
+  "hP": [
+   "circle_about",
+   "PD",
+   "DEF"
+  ],
+  "hK": [
+   "circle_about",
+   "KI",
+   "IEF"
+  ],
+  "hL": [
+   "circle_about",
+   "LI",
+   "IFD"
+  ],
+  "hM": [
+   "circle_about",
+   "MI",
+   "IDE"
+  ],
+  "l1": [
+   "line",
+   "AID"
+  ],
+  "l2": [
+   "line",
+   "BIE"
+  ],
+  "l3": [
+   "line",
+   "CIF"
+  ],
+  "l4": [
+   "line",
+   "FAE"
+  ],
+  "l5": [
+   "line",
+   "FBD"
+  ],
+  "l6": [
+   "line",
+   "DCE"
+  ]
+ },
+ "traces": [
+  {
+   "method": "supplementary_angles",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.13",
+     "inputs": [
+      "given:I",
+      "given:B",
+      "given:F",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:DBI",
+       "a:FBI"
+      ]
+     ],
+     "reason": "IB stands on the straight line FD: the angles IBF, IBD together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:F",
+      "given:B",
+      "given:I",
+      "given:A"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABF",
+       "a:ABI"
+      ],
+      [
+       "a:FBI"
+      ]
+     ],
+     "reason": "BA is within the angle FBI: it is the angles FBA, ABI together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:I",
+      "given:B",
+      "given:D",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CBD",
+       "a:CBI"
+      ],
+      [
+       "a:DBI"
+      ]
+     ],
+     "reason": "BC is within the angle IBD: it is the angles IBC, CBD together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s4",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABF",
+       "a:ABI",
+       "a:DBI"
+      ]
+     ],
+     "reason": "so the angles FBA, ABI, IBD together are two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s4",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABF",
+       "a:ABI",
+       "a:CBD",
+       "a:CBI"
+      ]
+     ],
+     "reason": "and the angles FBA, ABI, IBC, CBD together are two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s5",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABF",
+       "a:CBD",
+       "a:CBI",
+       "a:CBI"
+      ]
+     ],
+     "reason": "the angle ABI equals the angle IBC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s6",
+      "given:h5"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:CBD",
+       "a:CBD",
+       "a:CBI",
+       "a:CBI"
+      ]
+     ],
+     "reason": "the angle ABF equals the angle CBD: twice the angles IBC, CBD are two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:CBD",
+       "a:CBI"
+      ]
+     ],
+     "reason": "halves of equals: the angles IBC, CBD together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s8",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABI",
+       "a:CBD"
+      ]
+     ],
+     "reason": "the angle IBC equals the angle ABI",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s9",
+      "given:h5"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABF",
+       "a:ABI"
+      ]
+     ],
+     "reason": "and the angle CBD equals the angle ABF: the angles ABI, ABF together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "I.13",
+     "inputs": [
+      "given:I",
+      "given:C",
+      "given:D",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:DCI",
+       "a:ECI"
+      ]
+     ],
+     "reason": "IC stands on the straight line DE: the angles ICD, ICE together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:D",
+      "given:C",
+      "given:I",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCD",
+       "a:BCI"
+      ],
+      [
+       "a:DCI"
+      ]
+     ],
+     "reason": "CB is within the angle DCI: it is the angles DCB, BCI together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:I",
+      "given:C",
+      "given:E",
+      "given:A"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACE",
+       "a:ACI"
+      ],
+      [
+       "a:ECI"
+      ]
+     ],
+     "reason": "CA is within the angle ICE: it is the angles ICA, ACE together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s11",
+      "step:s12"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BCD",
+       "a:BCI",
+       "a:ECI"
+      ]
+     ],
+     "reason": "so the angles DCB, BCI, ICE together are two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s14",
+      "step:s13"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ACE",
+       "a:ACI",
+       "a:BCD",
+       "a:BCI"
+      ]
+     ],
+     "reason": "and the angles DCB, BCI, ICA, ACE together are two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s15",
+      "given:h3"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ACE",
+       "a:ACI",
+       "a:ACI",
+       "a:BCD"
+      ]
+     ],
+     "reason": "the angle BCI equals the angle ICA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s16",
+      "given:h6"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ACE",
+       "a:ACE",
+       "a:ACI",
+       "a:ACI"
+      ]
+     ],
+     "reason": "the angle BCD equals the angle ACE: twice the angles ICA, ACE are two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ACE",
+       "a:ACI"
+      ]
+     ],
+     "reason": "halves of equals: the angles ICA, ACE together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s18",
+      "given:h3"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ACE",
+       "a:BCI"
+      ]
+     ],
+     "reason": "the angle ICA equals the angle BCI",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s19",
+      "given:h6"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BCD",
+       "a:BCI"
+      ]
+     ],
+     "reason": "and the angle ACE equals the angle BCD: the angles BCI, BCD together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "I.13",
+     "inputs": [
+      "given:I",
+      "given:A",
+      "given:E",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:EAI",
+       "a:FAI"
+      ]
+     ],
+     "reason": "IA stands on the straight line EF: the angles IAE, IAF together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:E",
+      "given:A",
+      "given:I",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CAE",
+       "a:CAI"
+      ],
+      [
+       "a:EAI"
+      ]
+     ],
+     "reason": "AC is within the angle EAI: it is the angles EAC, CAI together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:I",
+      "given:A",
+      "given:F",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAF",
+       "a:BAI"
+      ],
+      [
+       "a:FAI"
+      ]
+     ],
+     "reason": "AB is within the angle IAF: it is the angles IAB, BAF together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s21",
+      "step:s22"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:CAE",
+       "a:CAI",
+       "a:FAI"
+      ]
+     ],
+     "reason": "so the angles EAC, CAI, IAF together are two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s24",
+      "step:s23"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BAF",
+       "a:BAI",
+       "a:CAE",
+       "a:CAI"
+      ]
+     ],
+     "reason": "and the angles EAC, CAI, IAB, BAF together are two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s25",
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BAF",
+       "a:BAI",
+       "a:BAI",
+       "a:CAE"
+      ]
+     ],
+     "reason": "the angle CAI equals the angle IAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s26",
+      "given:h4"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BAF",
+       "a:BAF",
+       "a:BAI",
+       "a:BAI"
+      ]
+     ],
+     "reason": "the angle CAE equals the angle BAF: twice the angles IAB, BAF are two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BAF",
+       "a:BAI"
+      ]
+     ],
+     "reason": "halves of equals: the angles IAB, BAF together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s29",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s28",
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BAF",
+       "a:CAI"
+      ]
+     ],
+     "reason": "the angle IAB equals the angle CAI",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s30",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s29",
+      "given:h4"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:CAE",
+       "a:CAI"
+      ]
+     ],
+     "reason": "and the angle BAF equals the angle CAE: the angles CAI, CAE together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s31",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:I",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BCI",
+       "a:BIC",
+       "a:CBI"
+      ]
+     ],
+     "reason": "the three angles of the triangle IBC together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s32",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:D",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BCD",
+       "a:BDC",
+       "a:CBD"
+      ]
+     ],
+     "reason": "the three angles of the triangle DBC together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s33",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s31",
+      "step:s32"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:BCD",
+       "a:BCI",
+       "a:BDC",
+       "a:BIC",
+       "a:CBD",
+       "a:CBI"
+      ]
+     ],
+     "reason": "so the angles of the two triangles IBC, DBC together equal four right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s34",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s33",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:BCD",
+       "a:BCI",
+       "a:BDC",
+       "a:BIC"
+      ]
+     ],
+     "reason": "the angles IBC, CBD together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s34",
+      "step:s20"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "R",
+       "a:BDC",
+       "a:BIC"
+      ]
+     ],
+     "reason": "and the angles ICB, BCD together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s36",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BDC",
+       "a:BIC"
+      ]
+     ],
+     "reason": "take two right angles from both: the angles BIC, BDC together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s37",
+     "rule": "I.15",
+     "inputs": [
+      "given:B",
+      "given:E",
+      "given:C",
+      "given:F",
+      "given:I"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BIC"
+      ],
+      [
+       "a:EIF"
+      ]
+     ],
+     "reason": "BE and CF cut at I: the vertical angles BIC, EIF are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s38",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s36",
+      "step:s37"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BDC",
+       "a:EIF"
+      ]
+     ],
+     "reason": "so the angles EIF, BDC together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s39",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "given:D",
+      "given:C",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BDC"
+      ],
+      [
+       "a:CDF"
+      ]
+     ],
+     "reason": "F is on DB produced: the angle BDC is the angle FDC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s40",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:C",
+      "given:D",
+      "given:F",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CDF"
+      ],
+      [
+       "a:EDF"
+      ]
+     ],
+     "reason": "E is on DC produced: the angle CDF is the angle EDF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s41",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s38",
+      "step:s39"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:CDF",
+       "a:EIF"
+      ]
+     ],
+     "reason": "so the angles EIF, FDC together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s42",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s41",
+      "step:s40"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:EDF",
+       "a:EIF"
+      ]
+     ],
+     "reason": "that is, the angles EIF, EDF together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s43",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:I",
+      "given:C",
+      "given:A"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ACI",
+       "a:AIC",
+       "a:CAI"
+      ]
+     ],
+     "reason": "the three angles of the triangle ICA together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s44",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:E",
+      "given:C",
+      "given:A"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ACE",
+       "a:AEC",
+       "a:CAE"
+      ]
+     ],
+     "reason": "the three angles of the triangle ECA together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s45",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s43",
+      "step:s44"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:ACE",
+       "a:ACI",
+       "a:AEC",
+       "a:AIC",
+       "a:CAE",
+       "a:CAI"
+      ]
+     ],
+     "reason": "so the angles of the two triangles ICA, ECA together equal four right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s46",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s45",
+      "step:s18"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:AEC",
+       "a:AIC",
+       "a:CAE",
+       "a:CAI"
+      ]
+     ],
+     "reason": "the angles ICA, ACE together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s47",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s46",
+      "step:s30"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "R",
+       "a:AEC",
+       "a:AIC"
+      ]
+     ],
+     "reason": "and the angles IAC, CAE together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s48",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s47"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AEC",
+       "a:AIC"
+      ]
+     ],
+     "reason": "take two right angles from both: the angles CIA, CEA together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s49",
+     "rule": "I.15",
+     "inputs": [
+      "given:C",
+      "given:F",
+      "given:A",
+      "given:D",
+      "given:I"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AIC"
+      ],
+      [
+       "a:DIF"
+      ]
+     ],
+     "reason": "CF and AD cut at I: the vertical angles CIA, FID are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s50",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s48",
+      "step:s49"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AEC",
+       "a:DIF"
+      ]
+     ],
+     "reason": "so the angles FID, CEA together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s51",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:C",
+      "given:E",
+      "given:A",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AEC"
+      ],
+      [
+       "a:AED"
+      ]
+     ],
+     "reason": "D is on EC produced: the angle CEA is the angle DEA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:A",
+      "given:E",
+      "given:D",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AED"
+      ],
+      [
+       "a:DEF"
+      ]
+     ],
+     "reason": "F is on EA produced: the angle AED is the angle FED",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s53",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s50",
+      "step:s51"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AED",
+       "a:DIF"
+      ]
+     ],
+     "reason": "so the angles FID, DEA together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s53",
+      "step:s52"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:DEF",
+       "a:DIF"
+      ]
+     ],
+     "reason": "that is, the angles FID, FED together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:I",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABI",
+       "a:AIB",
+       "a:BAI"
+      ]
+     ],
+     "reason": "the three angles of the triangle IAB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s56",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:F",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABF",
+       "a:AFB",
+       "a:BAF"
+      ]
+     ],
+     "reason": "the three angles of the triangle FAB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s57",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s55",
+      "step:s56"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:ABF",
+       "a:ABI",
+       "a:AFB",
+       "a:AIB",
+       "a:BAF",
+       "a:BAI"
+      ]
+     ],
+     "reason": "so the angles of the two triangles IAB, FAB together equal four right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s58",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s57",
+      "step:s28"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:ABF",
+       "a:ABI",
+       "a:AFB",
+       "a:AIB"
+      ]
+     ],
+     "reason": "the angles IAB, BAF together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s59",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s58",
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "R",
+       "a:AFB",
+       "a:AIB"
+      ]
+     ],
+     "reason": "and the angles IBA, ABF together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s60",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s59"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AFB",
+       "a:AIB"
+      ]
+     ],
+     "reason": "take two right angles from both: the angles AIB, AFB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s61",
+     "rule": "I.15",
+     "inputs": [
+      "given:A",
+      "given:D",
+      "given:B",
+      "given:E",
+      "given:I"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AIB"
+      ],
+      [
+       "a:DIE"
+      ]
+     ],
+     "reason": "AD and BE cut at I: the vertical angles AIB, DIE are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s62",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s60",
+      "step:s61"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AFB",
+       "a:DIE"
+      ]
+     ],
+     "reason": "so the angles DIE, AFB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s63",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:A",
+      "given:F",
+      "given:B",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AFB"
+      ],
+      [
+       "a:BFE"
+      ]
+     ],
+     "reason": "E is on FA produced: the angle AFB is the angle EFB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s64",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "given:F",
+      "given:E",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BFE"
+      ],
+      [
+       "a:DFE"
+      ]
+     ],
+     "reason": "D is on FB produced: the angle BFE is the angle DFE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s65",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s62",
+      "step:s63"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BFE",
+       "a:DIE"
+      ]
+     ],
+     "reason": "so the angles DIE, EFB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s66",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s65",
+      "step:s64"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:DFE",
+       "a:DIE"
+      ]
+     ],
+     "reason": "that is, the angles DIE, DFE together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s67",
+     "rule": "g.join",
+     "inputs": [
+      "given:P",
+      "given:D"
+     ],
+     "result": {
+      "seg": "DP"
+     },
+     "reason": "join PD"
+    },
+    {
+     "id": "s68",
+     "rule": "g.join",
+     "inputs": [
+      "given:P",
+      "given:E"
+     ],
+     "result": {
+      "seg": "EP"
+     },
+     "reason": "join PE"
+    },
+    {
+     "id": "s69",
+     "rule": "g.join",
+     "inputs": [
+      "given:P",
+      "given:F"
+     ],
+     "result": {
+      "seg": "FP"
+     },
+     "reason": "join PF"
+    },
+    {
+     "id": "s70",
+     "rule": "def.IV.6",
+     "inputs": [
+      "given:hP",
+      "given:E"
+     ],
+     "result": [
+      "on",
+      "E",
+      "PD"
+     ],
+     "reason": "the circle is described about the triangle DEF, so it passes through E (IV Def. 6)"
+    },
+    {
+     "id": "s71",
+     "rule": "def.circle",
+     "inputs": [
+      "given:kP",
+      "given:P",
+      "given:D",
+      "given:E",
+      "step:s70"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DP"
+      ],
+      [
+       "s:EP"
+      ]
+     ],
+     "reason": "E is on the circle with centre P: PE equals PD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s72",
+     "rule": "def.IV.6",
+     "inputs": [
+      "given:hP",
+      "given:F"
+     ],
+     "result": [
+      "on",
+      "F",
+      "PD"
+     ],
+     "reason": "and it passes through F",
+     "pick": {
+      "goal": "on",
+      "menu": [
+       "def.IV.6",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s73",
+     "rule": "def.circle",
+     "inputs": [
+      "given:kP",
+      "given:P",
+      "given:D",
+      "given:F",
+      "step:s72"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DP"
+      ],
+      [
+       "s:FP"
+      ]
+     ],
+     "reason": "F is on the circle: PF equals PD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s74",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s71",
+      "step:s73"
+     ],
+     "result": [
+      "=",
+      [
+       "s:EP"
+      ],
+      [
+       "s:FP"
+      ]
+     ],
+     "reason": "PE and PF both equal PD: they are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s75",
+     "rule": "I.5",
+     "inputs": [
+      "step:s71",
+      "given:D",
+      "given:E",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DEP"
+      ],
+      [
+       "a:EDP"
+      ]
+     ],
+     "reason": "PE equals PD: the angles PED, PDE are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s76",
+     "rule": "I.5",
+     "inputs": [
+      "step:s73",
+      "given:D",
+      "given:F",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DFP"
+      ],
+      [
+       "a:FDP"
+      ]
+     ],
+     "reason": "PF equals PD: the angles PFD, PDF are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s77",
+     "rule": "I.5",
+     "inputs": [
+      "step:s74",
+      "given:E",
+      "given:F",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EFP"
+      ],
+      [
+       "a:FEP"
+      ]
+     ],
+     "reason": "PE equals PF: the angles PEF, PFE are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s78",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:E",
+      "given:D",
+      "given:F",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EDF"
+      ],
+      [
+       "a:EDP",
+       "a:FDP"
+      ]
+     ],
+     "reason": "P is within the angle EDF: it is the angles EDP, PDF together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s79",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:D",
+      "given:E",
+      "given:F",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DEF"
+      ],
+      [
+       "a:DEP",
+       "a:FEP"
+      ]
+     ],
+     "reason": "P is within the angle DEF: it is the angles DEP, PEF together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s80",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:D",
+      "given:F",
+      "given:E",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DFE"
+      ],
+      [
+       "a:DFP",
+       "a:EFP"
+      ]
+     ],
+     "reason": "P is within the angle DFE: it is the angles DFP, PFE together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s81",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:D",
+      "given:E",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:DEF",
+       "a:DFE",
+       "a:EDF"
+      ]
+     ],
+     "reason": "the three angles of the triangle DEF together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s82",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s81",
+      "step:s78"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:DEF",
+       "a:DFE",
+       "a:EDP",
+       "a:FDP"
+      ]
+     ],
+     "reason": "the angle at D is the angles EDP, PDF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s83",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s82",
+      "step:s79"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:DEP",
+       "a:DFE",
+       "a:EDP",
+       "a:FDP",
+       "a:FEP"
+      ]
+     ],
+     "reason": "the angle at E is the angles DEP, PEF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s84",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s83",
+      "step:s80"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:DEP",
+       "a:DFP",
+       "a:EDP",
+       "a:EFP",
+       "a:FDP",
+       "a:FEP"
+      ]
+     ],
+     "reason": "the angle at F is the angles DFP, PFE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s85",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s84",
+      "step:s75"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:DFP",
+       "a:EDP",
+       "a:EDP",
+       "a:EFP",
+       "a:FDP",
+       "a:FEP"
+      ]
+     ],
+     "reason": "the angle DEP equals the angle EDP",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s86",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s85",
+      "step:s76"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:EDP",
+       "a:EDP",
+       "a:EFP",
+       "a:FDP",
+       "a:FDP",
+       "a:FEP"
+      ]
+     ],
+     "reason": "the angle DFP equals the angle PDF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s87",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s86",
+      "step:s77"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:EDP",
+       "a:EDP",
+       "a:FDP",
+       "a:FDP",
+       "a:FEP",
+       "a:FEP"
+      ]
+     ],
+     "reason": "the angle PFE equals the angle PEF: twice the angles EDP, PDF, PEF are two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s88",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s87"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EDP",
+       "a:FDP",
+       "a:FEP"
+      ]
+     ],
+     "reason": "halves of equals: the angles EDP, PDF, PEF together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s89",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s88",
+      "step:s78"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EDF",
+       "a:FEP"
+      ]
+     ],
+     "reason": "the angles EDP, PDF are the angle EDF: it and the angle PEF together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s90",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s88",
+      "step:s75"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DEP",
+       "a:FDP",
+       "a:FEP"
+      ]
+     ],
+     "reason": "the angle EDP equals the angle DEP",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s91",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s90",
+      "step:s79"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DEF",
+       "a:FDP"
+      ]
+     ],
+     "reason": "the angles DEP, PEF are the angle DEF: it and the angle PDF together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s92",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s88",
+      "step:s76"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DFP",
+       "a:EDP",
+       "a:FEP"
+      ]
+     ],
+     "reason": "the angle PDF equals the angle DFP",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s93",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s92",
+      "step:s77"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DFP",
+       "a:EDP",
+       "a:EFP"
+      ]
+     ],
+     "reason": "the angle PEF equals the angle PFE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s94",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s93",
+      "step:s80"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DFE",
+       "a:EDP"
+      ]
+     ],
+     "reason": "the angles DFP, PFE are the angle DFE: it and the angle PDE together are a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s95",
+     "rule": "g.join",
+     "inputs": [
+      "given:K",
+      "given:I"
+     ],
+     "result": {
+      "seg": "IK"
+     },
+     "reason": "join KI"
+    },
+    {
+     "id": "s96",
+     "rule": "g.join",
+     "inputs": [
+      "given:K",
+      "given:E"
+     ],
+     "result": {
+      "seg": "EK"
+     },
+     "reason": "join KE"
+    },
+    {
+     "id": "s97",
+     "rule": "g.join",
+     "inputs": [
+      "given:K",
+      "given:F"
+     ],
+     "result": {
+      "seg": "FK"
+     },
+     "reason": "join KF"
+    },
+    {
+     "id": "s98",
+     "rule": "def.IV.6",
+     "inputs": [
+      "given:hK",
+      "given:E"
+     ],
+     "result": [
+      "on",
+      "E",
+      "KI"
+     ],
+     "reason": "the circle KI is described about the triangle IEF, so it passes through E",
+     "pick": {
+      "goal": "on",
+      "menu": [
+       "def.IV.6",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s99",
+     "rule": "def.circle",
+     "inputs": [
+      "given:kK",
+      "given:K",
+      "given:I",
+      "given:E",
+      "step:s98"
+     ],
+     "result": [
+      "=",
+      [
+       "s:EK"
+      ],
+      [
+       "s:IK"
+      ]
+     ],
+     "reason": "E is on the circle with centre K: KE equals KI",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s100",
+     "rule": "def.IV.6",
+     "inputs": [
+      "given:hK",
+      "given:F"
+     ],
+     "result": [
+      "on",
+      "F",
+      "KI"
+     ],
+     "reason": "and it passes through F",
+     "pick": {
+      "goal": "on",
+      "menu": [
+       "def.IV.6",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s101",
+     "rule": "def.circle",
+     "inputs": [
+      "given:kK",
+      "given:K",
+      "given:I",
+      "given:F",
+      "step:s100"
+     ],
+     "result": [
+      "=",
+      [
+       "s:FK"
+      ],
+      [
+       "s:IK"
+      ]
+     ],
+     "reason": "F is on the circle: KF equals KI",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s102",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s99",
+      "step:s101"
+     ],
+     "result": [
+      "=",
+      [
+       "s:EK"
+      ],
+      [
+       "s:FK"
+      ]
+     ],
+     "reason": "KE and KF both equal KI: they are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s103",
+     "rule": "I.5",
+     "inputs": [
+      "step:s99",
+      "given:E",
+      "given:I",
+      "given:K"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EIK"
+      ],
+      [
+       "a:IEK"
+      ]
+     ],
+     "reason": "KE equals KI: the angles KEI, KIE are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s104",
+     "rule": "I.5",
+     "inputs": [
+      "step:s101",
+      "given:F",
+      "given:I",
+      "given:K"
+     ],
+     "result": [
+      "=",
+      [
+       "a:FIK"
+      ],
+      [
+       "a:IFK"
+      ]
+     ],
+     "reason": "KF equals KI: the angles KFI, KIF are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s105",
+     "rule": "I.5",
+     "inputs": [
+      "step:s102",
+      "given:E",
+      "given:F",
+      "given:K"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EFK"
+      ],
+      [
+       "a:FEK"
+      ]
+     ],
+     "reason": "KE equals KF: the angles KEF, KFE are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s106",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:E",
+      "given:I",
+      "given:F",
+      "given:K"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EIF"
+      ],
+      [
+       "a:EIK",
+       "a:FIK"
+      ]
+     ],
+     "reason": "K is within the angle EIF: it is the angles EIK, KIF together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s107",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:I",
+      "given:E",
+      "given:K",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "a:FEI",
+       "a:FEK"
+      ],
+      [
+       "a:IEK"
+      ]
+     ],
+     "reason": "EF is within the angle IEK: it is the angles IEF, FEK together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s108",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:I",
+      "given:F",
+      "given:K",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EFI",
+       "a:EFK"
+      ],
+      [
+       "a:IFK"
+      ]
+     ],
+     "reason": "FE is within the angle IFK: it is the angles IFE, EFK together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s109",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s106",
+      "step:s103"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EIF"
+      ],
+      [
+       "a:FIK",
+       "a:IEK"
+      ]
+     ],
+     "reason": "the angle EIK equals the angle IEK",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s110",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s109",
+      "step:s104"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EIF"
+      ],
+      [
+       "a:IEK",
+       "a:IFK"
+      ]
+     ],
+     "reason": "the angle KIF equals the angle IFK",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s111",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s110",
+      "step:s107"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EIF"
+      ],
+      [
+       "a:FEI",
+       "a:FEK",
+       "a:IFK"
+      ]
+     ],
+     "reason": "the angle IEK is the angles IEF, FEK",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s112",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s111",
+      "step:s108"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EFI",
+       "a:EFK",
+       "a:FEI",
+       "a:FEK"
+      ],
+      [
+       "a:EIF"
+      ]
+     ],
+     "reason": "the angle IFK is the angles IFE, EFK",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s113",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s112",
+      "step:s105"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EFI",
+       "a:FEI",
+       "a:FEK",
+       "a:FEK"
+      ],
+      [
+       "a:EIF"
+      ]
+     ],
+     "reason": "the angle EFK equals the angle FEK: the angle EIF is the angles IEF, IFE and twice the angle FEK",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s114",
+     "rule": "ax.common",
+     "inputs": [
+      "given:E",
+      "given:I",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EIF"
+      ],
+      [
+       "a:EIF"
+      ]
+     ],
+     "reason": "the angle EIF equals itself",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s115",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s113",
+      "step:s114"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EFI",
+       "a:EIF",
+       "a:FEI",
+       "a:FEK",
+       "a:FEK"
+      ],
+      [
+       "a:EIF",
+       "a:EIF"
+      ]
+     ],
+     "reason": "add the angle EIF to both: twice it is the three angles of the triangle IEF and twice the angle FEK",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s116",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:I",
+      "given:E",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:EFI",
+       "a:EIF",
+       "a:FEI"
+      ]
+     ],
+     "reason": "the three angles of the triangle IEF together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s117",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s115",
+      "step:s116"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "a:FEK",
+       "a:FEK"
+      ],
+      [
+       "a:EIF",
+       "a:EIF"
+      ]
+     ],
+     "reason": "so twice the angle EIF is two right angles and twice the angle FEK",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s118",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s117"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "a:FEK"
+      ],
+      [
+       "a:EIF"
+      ]
+     ],
+     "reason": "halves of equals: the angle EIF is a right angle and the angle FEK",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s119",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s42",
+      "step:s118"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:EDF",
+       "a:FEK"
+      ]
+     ],
+     "reason": "so a right angle, the angle FEK and the angle EDF together are two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s120",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s119",
+      "step:s89"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "a:EDF",
+       "a:FEK"
+      ],
+      [
+       "R",
+       "a:EDF",
+       "a:FEP"
+      ]
+     ],
+     "reason": "and the angle EDF with the angle PEF is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s121",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s120"
+     ],
+     "result": [
+      "=",
+      [
+       "a:FEK"
+      ],
+      [
+       "a:FEP"
+      ]
+     ],
+     "reason": "take away a right angle and the angle EDF: the angle FEK equals the angle PEF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s122",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s105",
+      "step:s121"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EFK"
+      ],
+      [
+       "a:FEP"
+      ]
+     ],
+     "reason": "the angle KFE equals the angle KEF, which equals the angle PEF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s123",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s122",
+      "step:s77"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EFK"
+      ],
+      [
+       "a:EFP"
+      ]
+     ],
+     "reason": "and the angle PEF equals the angle PFE: the angle KFE equals the angle PFE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s124",
+     "rule": "ax.common",
+     "inputs": [
+      "given:E",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "s:EF"
+      ],
+      [
+       "s:EF"
+      ]
+     ],
+     "reason": "EF is common to the triangles KEF, PEF",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s125",
+     "rule": "I.26",
+     "inputs": [
+      "step:s121",
+      "step:s123",
+      "step:s124",
+      "given:K",
+      "given:E",
+      "given:F",
+      "given:P",
+      "given:E",
+      "given:F"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:EK"
+       ],
+       [
+        "s:EP"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:FK"
+       ],
+       [
+        "s:FP"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:EKF"
+       ],
+       [
+        "a:EPF"
+       ]
+      ]
+     ],
+     "reason": "the triangles KEF, PEF have the angles at E, F equal and the side EF between them common: they are equal in all respects",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s126",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s99",
+      "step:s125#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:EP"
+      ],
+      [
+       "s:IK"
+      ]
+     ],
+     "reason": "KI equals KE, which equals PE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s127",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s126",
+      "step:s71"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DP"
+      ],
+      [
+       "s:IK"
+      ]
+     ],
+     "reason": "and PE is a radius of the circle P: KI equals its radius",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s128",
+     "rule": "def.III.1",
+     "inputs": [
+      "given:kK",
+      "given:kP",
+      "step:s127"
+     ],
+     "result": [
+      "=",
+      [
+       "c:KI"
+      ],
+      [
+       "c:PD"
+      ]
+     ],
+     "reason": "the radii are equal: the circle about IEF equals the circle about the three escribed centres (III Def. 1)"
+    },
+    {
+     "id": "s129",
+     "rule": "g.join",
+     "inputs": [
+      "given:L",
+      "given:I"
+     ],
+     "result": {
+      "seg": "IL"
+     },
+     "reason": "join LI"
+    },
+    {
+     "id": "s130",
+     "rule": "g.join",
+     "inputs": [
+      "given:L",
+      "given:D"
+     ],
+     "result": {
+      "seg": "DL"
+     },
+     "reason": "join LD"
+    },
+    {
+     "id": "s131",
+     "rule": "g.join",
+     "inputs": [
+      "given:L",
+      "given:F"
+     ],
+     "result": {
+      "seg": "FL"
+     },
+     "reason": "join LF"
+    },
+    {
+     "id": "s132",
+     "rule": "def.IV.6",
+     "inputs": [
+      "given:hL",
+      "given:D"
+     ],
+     "result": [
+      "on",
+      "D",
+      "LI"
+     ],
+     "reason": "the circle LI is described about the triangle IDF, so it passes through D",
+     "pick": {
+      "goal": "on",
+      "menu": [
+       "def.IV.6",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s133",
+     "rule": "def.circle",
+     "inputs": [
+      "given:kL",
+      "given:L",
+      "given:I",
+      "given:D",
+      "step:s132"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DL"
+      ],
+      [
+       "s:IL"
+      ]
+     ],
+     "reason": "D is on the circle with centre L: LD equals LI",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.III.1",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s134",
+     "rule": "def.IV.6",
+     "inputs": [
+      "given:hL",
+      "given:F"
+     ],
+     "result": [
+      "on",
+      "F",
+      "LI"
+     ],
+     "reason": "and it passes through F",
+     "pick": {
+      "goal": "on",
+      "menu": [
+       "def.IV.6",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s135",
+     "rule": "def.circle",
+     "inputs": [
+      "given:kL",
+      "given:L",
+      "given:I",
+      "given:F",
+      "step:s134"
+     ],
+     "result": [
+      "=",
+      [
+       "s:FL"
+      ],
+      [
+       "s:IL"
+      ]
+     ],
+     "reason": "F is on the circle: LF equals LI",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.III.1",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s136",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s133",
+      "step:s135"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DL"
+      ],
+      [
+       "s:FL"
+      ]
+     ],
+     "reason": "LD and LF both equal LI: they are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.III.1",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s137",
+     "rule": "I.5",
+     "inputs": [
+      "step:s133",
+      "given:D",
+      "given:I",
+      "given:L"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DIL"
+      ],
+      [
+       "a:IDL"
+      ]
+     ],
+     "reason": "LD equals LI: the angles LDI, LID are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s138",
+     "rule": "I.5",
+     "inputs": [
+      "step:s135",
+      "given:F",
+      "given:I",
+      "given:L"
+     ],
+     "result": [
+      "=",
+      [
+       "a:FIL"
+      ],
+      [
+       "a:IFL"
+      ]
+     ],
+     "reason": "LF equals LI: the angles LFI, LIF are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s139",
+     "rule": "I.5",
+     "inputs": [
+      "step:s136",
+      "given:D",
+      "given:F",
+      "given:L"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DFL"
+      ],
+      [
+       "a:FDL"
+      ]
+     ],
+     "reason": "LD equals LF: the angles LDF, LFD are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s140",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:D",
+      "given:I",
+      "given:F",
+      "given:L"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DIF"
+      ],
+      [
+       "a:DIL",
+       "a:FIL"
+      ]
+     ],
+     "reason": "L is within the angle DIF: it is the angles DIL, LIF together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s141",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:I",
+      "given:D",
+      "given:L",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "a:FDI",
+       "a:FDL"
+      ],
+      [
+       "a:IDL"
+      ]
+     ],
+     "reason": "DF is within the angle IDL: it is the angles IDF, FDL together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s142",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:I",
+      "given:F",
+      "given:L",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DFI",
+       "a:DFL"
+      ],
+      [
+       "a:IFL"
+      ]
+     ],
+     "reason": "FD is within the angle IFL: it is the angles IFD, DFL together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s143",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s140",
+      "step:s137"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DIF"
+      ],
+      [
+       "a:FIL",
+       "a:IDL"
+      ]
+     ],
+     "reason": "the angle DIL equals the angle IDL",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s144",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s143",
+      "step:s138"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DIF"
+      ],
+      [
+       "a:IDL",
+       "a:IFL"
+      ]
+     ],
+     "reason": "the angle LIF equals the angle IFL",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s145",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s144",
+      "step:s141"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DIF"
+      ],
+      [
+       "a:FDI",
+       "a:FDL",
+       "a:IFL"
+      ]
+     ],
+     "reason": "the angle IDL is the angles IDF, FDL",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s146",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s145",
+      "step:s142"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DFI",
+       "a:DFL",
+       "a:FDI",
+       "a:FDL"
+      ],
+      [
+       "a:DIF"
+      ]
+     ],
+     "reason": "the angle IFL is the angles IFD, DFL",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s147",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s146",
+      "step:s139"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DFI",
+       "a:FDI",
+       "a:FDL",
+       "a:FDL"
+      ],
+      [
+       "a:DIF"
+      ]
+     ],
+     "reason": "the angle DFL equals the angle FDL: the angle DIF is the angles IDF, IFD and twice the angle FDL",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s148",
+     "rule": "ax.common",
+     "inputs": [
+      "given:D",
+      "given:I",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DIF"
+      ],
+      [
+       "a:DIF"
+      ]
+     ],
+     "reason": "the angle DIF equals itself",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s149",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s147",
+      "step:s148"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DFI",
+       "a:DIF",
+       "a:FDI",
+       "a:FDL",
+       "a:FDL"
+      ],
+      [
+       "a:DIF",
+       "a:DIF"
+      ]
+     ],
+     "reason": "add the angle DIF to both: twice it is the three angles of the triangle IDF and twice the angle FDL",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s150",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:I",
+      "given:D",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:DFI",
+       "a:DIF",
+       "a:FDI"
+      ]
+     ],
+     "reason": "the three angles of the triangle IDF together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s151",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s149",
+      "step:s150"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "a:FDL",
+       "a:FDL"
+      ],
+      [
+       "a:DIF",
+       "a:DIF"
+      ]
+     ],
+     "reason": "so twice the angle DIF is two right angles and twice the angle FDL",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s152",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s151"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "a:FDL"
+      ],
+      [
+       "a:DIF"
+      ]
+     ],
+     "reason": "halves of equals: the angle DIF is a right angle and the angle FDL",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s153",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s54",
+      "step:s152"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:DEF",
+       "a:FDL"
+      ]
+     ],
+     "reason": "so a right angle, the angle FDL and the angle DEF together are two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s154",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s153",
+      "step:s91"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "a:DEF",
+       "a:FDL"
+      ],
+      [
+       "R",
+       "a:DEF",
+       "a:FDP"
+      ]
+     ],
+     "reason": "and the angle DEF with the angle PDF is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s155",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s154"
+     ],
+     "result": [
+      "=",
+      [
+       "a:FDL"
+      ],
+      [
+       "a:FDP"
+      ]
+     ],
+     "reason": "take away a right angle and the angle DEF: the angle FDL equals the angle PDF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s156",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s139",
+      "step:s155"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DFL"
+      ],
+      [
+       "a:FDP"
+      ]
+     ],
+     "reason": "the angle LFD equals the angle LDF, which equals the angle PDF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s157",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s156",
+      "step:s76"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DFL"
+      ],
+      [
+       "a:DFP"
+      ]
+     ],
+     "reason": "and the angle PDF equals the angle PFD: the angle LFD equals the angle PFD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s158",
+     "rule": "ax.common",
+     "inputs": [
+      "given:D",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DF"
+      ],
+      [
+       "s:DF"
+      ]
+     ],
+     "reason": "DF is common to the triangles LDF, PDF",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.III.1",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s159",
+     "rule": "I.26",
+     "inputs": [
+      "step:s155",
+      "step:s157",
+      "step:s158",
+      "given:L",
+      "given:D",
+      "given:F",
+      "given:P",
+      "given:D",
+      "given:F"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:DL"
+       ],
+       [
+        "s:DP"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:FL"
+       ],
+       [
+        "s:FP"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:DLF"
+       ],
+       [
+        "a:DPF"
+       ]
+      ]
+     ],
+     "reason": "the triangles LDF, PDF have the angles at D, F equal and the side DF between them common: they are equal in all respects",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.III.1",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s160",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s133",
+      "step:s159#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DP"
+      ],
+      [
+       "s:IL"
+      ]
+     ],
+     "reason": "LI equals LD, which equals PD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.III.1",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s161",
+     "rule": "def.III.1",
+     "inputs": [
+      "given:kL",
+      "given:kP",
+      "step:s160"
+     ],
+     "result": [
+      "=",
+      [
+       "c:LI"
+      ],
+      [
+       "c:PD"
+      ]
+     ],
+     "reason": "the radii are equal: the circle about IDF equals the circle about the three escribed centres (III Def. 1)",
+     "pick": {
+      "goal": "=:c",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "def.III.1"
+      ]
+     }
+    },
+    {
+     "id": "s162",
+     "rule": "g.join",
+     "inputs": [
+      "given:M",
+      "given:I"
+     ],
+     "result": {
+      "seg": "IM"
+     },
+     "reason": "join MI"
+    },
+    {
+     "id": "s163",
+     "rule": "g.join",
+     "inputs": [
+      "given:M",
+      "given:D"
+     ],
+     "result": {
+      "seg": "DM"
+     },
+     "reason": "join MD"
+    },
+    {
+     "id": "s164",
+     "rule": "g.join",
+     "inputs": [
+      "given:M",
+      "given:E"
+     ],
+     "result": {
+      "seg": "EM"
+     },
+     "reason": "join ME"
+    },
+    {
+     "id": "s165",
+     "rule": "def.IV.6",
+     "inputs": [
+      "given:hM",
+      "given:D"
+     ],
+     "result": [
+      "on",
+      "D",
+      "MI"
+     ],
+     "reason": "the circle MI is described about the triangle IDE, so it passes through D",
+     "pick": {
+      "goal": "on",
+      "menu": [
+       "def.IV.6",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s166",
+     "rule": "def.circle",
+     "inputs": [
+      "given:kM",
+      "given:M",
+      "given:I",
+      "given:D",
+      "step:s165"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DM"
+      ],
+      [
+       "s:IM"
+      ]
+     ],
+     "reason": "D is on the circle with centre M: MD equals MI",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.III.1",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s167",
+     "rule": "def.IV.6",
+     "inputs": [
+      "given:hM",
+      "given:E"
+     ],
+     "result": [
+      "on",
+      "E",
+      "MI"
+     ],
+     "reason": "and it passes through E",
+     "pick": {
+      "goal": "on",
+      "menu": [
+       "def.IV.6",
+       "def.circle"
+      ]
+     }
+    },
+    {
+     "id": "s168",
+     "rule": "def.circle",
+     "inputs": [
+      "given:kM",
+      "given:M",
+      "given:I",
+      "given:E",
+      "step:s167"
+     ],
+     "result": [
+      "=",
+      [
+       "s:EM"
+      ],
+      [
+       "s:IM"
+      ]
+     ],
+     "reason": "E is on the circle: ME equals MI",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.III.1",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s169",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s166",
+      "step:s168"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DM"
+      ],
+      [
+       "s:EM"
+      ]
+     ],
+     "reason": "MD and ME both equal MI: they are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.III.1",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s170",
+     "rule": "I.5",
+     "inputs": [
+      "step:s166",
+      "given:D",
+      "given:I",
+      "given:M"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DIM"
+      ],
+      [
+       "a:IDM"
+      ]
+     ],
+     "reason": "MD equals MI: the angles MDI, MID are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s171",
+     "rule": "I.5",
+     "inputs": [
+      "step:s168",
+      "given:E",
+      "given:I",
+      "given:M"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EIM"
+      ],
+      [
+       "a:IEM"
+      ]
+     ],
+     "reason": "ME equals MI: the angles MEI, MIE are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s172",
+     "rule": "I.5",
+     "inputs": [
+      "step:s169",
+      "given:D",
+      "given:E",
+      "given:M"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DEM"
+      ],
+      [
+       "a:EDM"
+      ]
+     ],
+     "reason": "MD equals ME: the angles MDE, MED are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s173",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:D",
+      "given:I",
+      "given:E",
+      "given:M"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DIE"
+      ],
+      [
+       "a:DIM",
+       "a:EIM"
+      ]
+     ],
+     "reason": "M is within the angle DIE: it is the angles DIM, MIE together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s174",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:I",
+      "given:D",
+      "given:M",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EDI",
+       "a:EDM"
+      ],
+      [
+       "a:IDM"
+      ]
+     ],
+     "reason": "DE is within the angle IDM: it is the angles IDE, EDM together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s175",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:I",
+      "given:E",
+      "given:M",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DEI",
+       "a:DEM"
+      ],
+      [
+       "a:IEM"
+      ]
+     ],
+     "reason": "ED is within the angle IEM: it is the angles IED, DEM together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s176",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s173",
+      "step:s170"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DIE"
+      ],
+      [
+       "a:EIM",
+       "a:IDM"
+      ]
+     ],
+     "reason": "the angle DIM equals the angle IDM",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s177",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s176",
+      "step:s171"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DIE"
+      ],
+      [
+       "a:IDM",
+       "a:IEM"
+      ]
+     ],
+     "reason": "the angle MIE equals the angle IEM",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s178",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s177",
+      "step:s174"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DIE"
+      ],
+      [
+       "a:EDI",
+       "a:EDM",
+       "a:IEM"
+      ]
+     ],
+     "reason": "the angle IDM is the angles IDE, EDM",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s179",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s178",
+      "step:s175"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DEI",
+       "a:DEM",
+       "a:EDI",
+       "a:EDM"
+      ],
+      [
+       "a:DIE"
+      ]
+     ],
+     "reason": "the angle IEM is the angles IED, DEM",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s180",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s179",
+      "step:s172"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DEI",
+       "a:EDI",
+       "a:EDM",
+       "a:EDM"
+      ],
+      [
+       "a:DIE"
+      ]
+     ],
+     "reason": "the angle DEM equals the angle EDM: the angle DIE is the angles IDE, IED and twice the angle EDM",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s181",
+     "rule": "ax.common",
+     "inputs": [
+      "given:D",
+      "given:I",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DIE"
+      ],
+      [
+       "a:DIE"
+      ]
+     ],
+     "reason": "the angle DIE equals itself",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s182",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s180",
+      "step:s181"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DEI",
+       "a:DIE",
+       "a:EDI",
+       "a:EDM",
+       "a:EDM"
+      ],
+      [
+       "a:DIE",
+       "a:DIE"
+      ]
+     ],
+     "reason": "add the angle DIE to both: twice it is the three angles of the triangle IDE and twice the angle EDM",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s183",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:I",
+      "given:D",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:DEI",
+       "a:DIE",
+       "a:EDI"
+      ]
+     ],
+     "reason": "the three angles of the triangle IDE together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s184",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s182",
+      "step:s183"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "a:EDM",
+       "a:EDM"
+      ],
+      [
+       "a:DIE",
+       "a:DIE"
+      ]
+     ],
+     "reason": "so twice the angle DIE is two right angles and twice the angle EDM",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s185",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s184"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "a:EDM"
+      ],
+      [
+       "a:DIE"
+      ]
+     ],
+     "reason": "halves of equals: the angle DIE is a right angle and the angle EDM",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s186",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s66",
+      "step:s185"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:DFE",
+       "a:EDM"
+      ]
+     ],
+     "reason": "so a right angle, the angle EDM and the angle DFE together are two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s187",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s186",
+      "step:s94"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "a:DFE",
+       "a:EDM"
+      ],
+      [
+       "R",
+       "a:DFE",
+       "a:EDP"
+      ]
+     ],
+     "reason": "and the angle DFE with the angle PDE is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s188",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s187"
+     ],
+     "result": [
+      "=",
+      [
+       "a:EDM"
+      ],
+      [
+       "a:EDP"
+      ]
+     ],
+     "reason": "take away a right angle and the angle DFE: the angle EDM equals the angle PDE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s189",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s172",
+      "step:s188"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DEM"
+      ],
+      [
+       "a:EDP"
+      ]
+     ],
+     "reason": "the angle MED equals the angle MDE, which equals the angle PDE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s190",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s189",
+      "step:s75"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DEM"
+      ],
+      [
+       "a:DEP"
+      ]
+     ],
+     "reason": "and the angle PDE equals the angle PED: the angle MED equals the angle PED",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s191",
+     "rule": "ax.common",
+     "inputs": [
+      "given:D",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DE"
+      ],
+      [
+       "s:DE"
+      ]
+     ],
+     "reason": "DE is common to the triangles MDE, PDE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.III.1",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s192",
+     "rule": "I.26",
+     "inputs": [
+      "step:s188",
+      "step:s190",
+      "step:s191",
+      "given:M",
+      "given:D",
+      "given:E",
+      "given:P",
+      "given:D",
+      "given:E"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:DM"
+       ],
+       [
+        "s:DP"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:EM"
+       ],
+       [
+        "s:EP"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:DME"
+       ],
+       [
+        "a:DPE"
+       ]
+      ]
+     ],
+     "reason": "the triangles MDE, PDE have the angles at D, E equal and the side DE between them common: they are equal in all respects",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.III.1",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s193",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s166",
+      "step:s192#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DP"
+      ],
+      [
+       "s:IM"
+      ]
+     ],
+     "reason": "MI equals MD, which equals PD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "def.III.1",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s194",
+     "rule": "def.III.1",
+     "inputs": [
+      "given:kM",
+      "given:kP",
+      "step:s193"
+     ],
+     "result": [
+      "=",
+      [
+       "c:MI"
+      ],
+      [
+       "c:PD"
+      ]
+     ],
+     "reason": "the radii are equal: the circle about IDE equals the circle about the three escribed centres (III Def. 1)",
+     "pick": {
+      "goal": "=:c",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "def.III.1"
+      ]
+     }
+    },
+    {
+     "id": "s195",
+     "rule": "g.state",
+     "inputs": [
+      "step:s128",
+      "step:s161",
+      "step:s194"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "c:KI"
+       ],
+       [
+        "c:PD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "c:LI"
+       ],
+       [
+        "c:PD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "c:MI"
+       ],
+       [
+        "c:PD"
+       ]
+      ]
+     ],
+     "reason": "each of the circles through the in-centre and two escribed centres equals the circle through the three escribed centres: the four are equal"
+    }
+   ]
+  }
+ ]
+}

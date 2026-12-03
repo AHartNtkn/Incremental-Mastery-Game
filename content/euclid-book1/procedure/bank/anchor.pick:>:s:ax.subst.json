@@ -4,27 +4,26 @@
  "item": null,
  "anchor_of": "ax.subst",
  "written_anchor": "pick:>:s:ax.subst",
- "taken_from": "wool1892_06_1b",
+ "taken_from": "rmc1884_12_2",
  "params": {},
  "givens": {
   "h1": [
    ">",
    [
-    "s:AB",
-    "s:BC"
+    "s:EF",
+    "s:EG"
    ],
    [
-    "s:AC"
+    "s:FG"
    ]
   ],
   "h2": [
    "=",
    [
-    "s:AC"
+    "s:AE"
    ],
    [
-    "s:AD",
-    "s:CD"
+    "s:EG"
    ]
   ]
  },
@@ -42,24 +41,21 @@
      "result": [
       ">",
       [
-       "s:AB",
-       "s:BC"
+       "s:AE",
+       "s:EF"
       ],
       [
-       "s:AD",
-       "s:CD"
+       "s:FG"
       ]
      ],
-     "reason": "so AB, BC together are greater than AD, DC together",
+     "reason": "EG equals EA: so FE, EA together are greater than FG",
      "pick": {
       "goal": ">:s",
       "menu": [
        "I.20",
        "ax.add_unequal",
        "ax.subst",
-       "ax.trans_unequal",
-       "ax.whole_part_seg",
-       "ax.whole_part_sum"
+       "ax.whole_part_seg"
       ]
      }
     }

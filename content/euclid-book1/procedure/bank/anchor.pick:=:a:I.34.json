@@ -1,0 +1,111 @@
+{
+ "id": "anchor.pick:=:a:I.34",
+ "family": "anchor.pick:=:a:I.34",
+ "item": null,
+ "anchor_of": "I.34",
+ "written_anchor": "pick:=:a:I.34",
+ "taken_from": "wool1889_11_2a",
+ "params": {},
+ "givens": {
+  "h1": [
+   "pg",
+   "ABCD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.34",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AB"
+       ],
+       [
+        "s:CD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AD"
+       ],
+       [
+        "s:BC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BAD"
+       ],
+       [
+        "a:BCD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABC"
+       ],
+       [
+        "a:ADC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABC"
+       ],
+       [
+        "t:ACD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABD"
+       ],
+       [
+        "t:BCD"
+       ]
+      ]
+     ],
+     "reason": "the opposite angles of the parallelogram are equal: BCD to DAB, and CDA to ABC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.sum",
+       "I.34",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

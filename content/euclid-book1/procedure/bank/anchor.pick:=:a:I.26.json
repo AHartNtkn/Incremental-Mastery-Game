@@ -1,0 +1,192 @@
+{
+ "id": "anchor.pick:=:a:I.26",
+ "family": "anchor.pick:=:a:I.26",
+ "item": null,
+ "anchor_of": "I.26",
+ "written_anchor": "pick:=:a:I.26",
+ "taken_from": "est1897_sel_8",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "a:BEC"
+   ],
+   [
+    "a:BFC"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "a:BCE"
+   ],
+   [
+    "a:CBF"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "s:BC"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "B": {
+   "pt": "B",
+   "at": [
+    0.28377338,
+    0.286589478
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.654975318,
+    0.546507874
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.776177256,
+    0.373413567
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.338464207,
+    0.490698425
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.436877889,
+    0.857983283
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "AC"
+  },
+  "d3": {
+   "seg": "BC"
+  },
+  "d4": {
+   "seg": "BE"
+  },
+  "d5": {
+   "seg": "CF"
+  },
+  "l1": [
+   "line",
+   "AEC"
+  ],
+  "l2": [
+   "line",
+   "AFB"
+  ],
+  "O": {
+   "pt": "O",
+   "at": [
+    0.509731949,
+    0.444807372
+   ]
+  },
+  "l3": [
+   "line",
+   "BOE"
+  ],
+  "l4": [
+   "line",
+   "COF"
+  ],
+  "d6": {
+   "seg": "AO"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.26",
+     "inputs": [
+      "given:h1",
+      "given:h2",
+      "given:h3",
+      "given:B",
+      "given:E",
+      "given:C",
+      "given:C",
+      "given:F",
+      "given:B"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BE"
+       ],
+       [
+        "s:CF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:BF"
+       ],
+       [
+        "s:CE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BCF"
+       ],
+       [
+        "a:CBE"
+       ]
+      ]
+     ],
+     "reason": "the triangles BEC and CFB have the right angles at E and F equal, the angles at C and B equal, and the side BC, opposite the right angles, common: so the remaining angles EBC and FCB are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

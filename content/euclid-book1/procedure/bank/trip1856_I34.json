@@ -1,0 +1,3257 @@
+{
+ "id": "trip1856_I34",
+ "family": "rhombus_greatest_given_diagonals",
+ "item": "TRIP-1856-RID I.34",
+ "params": {
+  "AB": 0.5,
+  "AD": 0.3,
+  "angle_A_deg": 60,
+  "turn_deg": 0
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.175,
+    0.370096189
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.675,
+    0.370096189
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.825,
+    0.629903811
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.325,
+    0.629903811
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.5,
+    0.5
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sDA": {
+   "seg": "AD"
+  },
+  "sAC": {
+   "seg": "AC"
+  },
+  "sBD": {
+   "seg": "BD"
+  },
+  "h1": [
+   "pg",
+   "ABCD"
+  ],
+  "l1": [
+   "line",
+   "AOC"
+  ],
+  "l2": [
+   "line",
+   "BOD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "triangles_on_the_diagonal",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.parallelogram",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "CD"
+     ],
+     "reason": "the opposite sides AB and DC of the parallelogram are parallel",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "def.parallelogram"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "I.34",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AB"
+       ],
+       [
+        "s:CD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AD"
+       ],
+       [
+        "s:BC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BAD"
+       ],
+       [
+        "a:BCD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABC"
+       ],
+       [
+        "a:ADC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABC"
+       ],
+       [
+        "t:ACD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABD"
+       ],
+       [
+        "t:BCD"
+       ]
+      ]
+     ],
+     "reason": "the opposite sides of the parallelogram are equal, and the diameter BD bisects it"
+    },
+    {
+     "id": "s3",
+     "rule": "I.29.alt",
+     "inputs": [
+      "step:s1",
+      "given:B",
+      "given:A",
+      "given:C",
+      "given:D",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACD"
+      ],
+      [
+       "a:BAC"
+      ]
+     ],
+     "reason": "AC falls on the parallels AB and DC: the alternate angles BAC and ACD are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s4",
+     "rule": "I.29.alt",
+     "inputs": [
+      "step:s1",
+      "given:A",
+      "given:B",
+      "given:D",
+      "given:C",
+      "given:B",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABD"
+      ],
+      [
+       "a:BDC"
+      ]
+     ],
+     "reason": "BD falls on the parallels AB and DC: the alternate angles ABD and BDC are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:C",
+      "given:A",
+      "given:B",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAC"
+      ],
+      [
+       "a:BAO"
+      ]
+     ],
+     "reason": "O is on AC, so the angle BAO is the angle BAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:A",
+      "given:C",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACD"
+      ],
+      [
+       "a:DCO"
+      ]
+     ],
+     "reason": "O is on CA, so the angle OCD is the angle ACD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:D",
+      "given:B",
+      "given:A",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABD"
+      ],
+      [
+       "a:ABO"
+      ]
+     ],
+     "reason": "O is on BD, so the angle ABO is the angle ABD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "given:D",
+      "given:C",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BDC"
+      ],
+      [
+       "a:CDO"
+      ]
+     ],
+     "reason": "O is on DB, so the angle ODC is the angle BDC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s5",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACD"
+      ],
+      [
+       "a:BAO"
+      ]
+     ],
+     "reason": "so the angle BAO equals the angle ACD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s9",
+      "step:s6"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAO"
+      ],
+      [
+       "a:DCO"
+      ]
+     ],
+     "reason": "and so equals the angle OCD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s7",
+      "step:s4"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABO"
+      ],
+      [
+       "a:BDC"
+      ]
+     ],
+     "reason": "so the angle ABO equals the angle BDC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s11",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABO"
+      ],
+      [
+       "a:CDO"
+      ]
+     ],
+     "reason": "and so equals the angle ODC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "I.26",
+     "inputs": [
+      "step:s10",
+      "step:s12",
+      "step:s2#0",
+      "given:A",
+      "given:B",
+      "given:O",
+      "given:C",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BO"
+       ],
+       [
+        "s:DO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AO"
+       ],
+       [
+        "s:CO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:AOB"
+       ],
+       [
+        "a:COD"
+       ]
+      ]
+     ],
+     "reason": "the triangles AOB and COD have the angles at A and C equal, the angles at B and D equal, and the sides AB, CD between them equal: so AO equals CO and BO equals DO",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "c.I11",
+     "inputs": [
+      "given:O",
+      "given:D",
+      "given:B"
+     ],
+     "result": {
+      "pt": "K",
+      "at": [
+       0.759807622,
+       0.85
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:DOK"
+        ]
+       ]
+      ]
+     },
+     "reason": "at O draw OK at right angles to BD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "g.circle",
+     "inputs": [
+      "given:O",
+      "given:A"
+     ],
+     "result": {
+      "circle": [
+       "O",
+       "A"
+      ]
+     },
+     "reason": "with centre O and radius OA describe a circle"
+    },
+    {
+     "id": "s16",
+     "rule": "g.join",
+     "inputs": [
+      "given:O",
+      "step:s14"
+     ],
+     "result": {
+      "seg": "KO"
+     },
+     "reason": "join OK"
+    },
+    {
+     "id": "s17",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s15",
+      "step:s16",
+      "given:O",
+      "given:A",
+      "step:s14",
+      "given:O"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.708613847,
+       0.781034274
+      ],
+      "on": [
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       },
+       {
+        "seg": "KO"
+       }
+      ]
+     },
+     "reason": "mark F where the circle meets the straight line through O at right angles to BD"
+    },
+    {
+     "id": "s18",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s16",
+      "step:s14",
+      "given:O"
+     ],
+     "result": {
+      "ray": [
+       "K",
+       "O"
+      ]
+     },
+     "reason": "produce KO beyond O"
+    },
+    {
+     "id": "s19",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s15",
+      "step:s18",
+      "given:O",
+      "given:A",
+      "step:s14",
+      "given:O"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.291386153,
+       0.218965726
+      ],
+      "on": [
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       },
+       {
+        "ray": [
+         "K",
+         "O"
+        ]
+       }
+      ]
+     },
+     "reason": "mark E where the circle meets the straight line through O at right angles to BD"
+    },
+    {
+     "id": "s20",
+     "rule": "def.circle",
+     "inputs": [
+      "step:s15",
+      "given:O",
+      "given:A",
+      "step:s19"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "OE is drawn from the centre to the circle, so it equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "def.circle",
+     "inputs": [
+      "step:s15",
+      "given:O",
+      "given:A",
+      "step:s17"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:FO"
+      ]
+     ],
+     "reason": "OF is drawn from the centre to the circle, so it equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "g.join",
+     "inputs": [
+      "step:s19",
+      "given:B"
+     ],
+     "result": {
+      "seg": "BE"
+     },
+     "reason": "join EB"
+    },
+    {
+     "id": "s23",
+     "rule": "g.join",
+     "inputs": [
+      "step:s19",
+      "given:D"
+     ],
+     "result": {
+      "seg": "DE"
+     },
+     "reason": "join ED"
+    },
+    {
+     "id": "s24",
+     "rule": "g.join",
+     "inputs": [
+      "step:s17",
+      "given:B"
+     ],
+     "result": {
+      "seg": "BF"
+     },
+     "reason": "join FB"
+    },
+    {
+     "id": "s25",
+     "rule": "g.join",
+     "inputs": [
+      "step:s17",
+      "given:D"
+     ],
+     "result": {
+      "seg": "DF"
+     },
+     "reason": "join FD"
+    },
+    {
+     "id": "s26",
+     "rule": "I.13",
+     "inputs": [
+      "step:s14",
+      "given:O",
+      "given:B",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BOK",
+       "a:DOK"
+      ]
+     ],
+     "reason": "KO stands on BD: the angles KOB and KOD together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s26",
+      "step:s14#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:BOK"
+      ]
+     ],
+     "reason": "the angle KOD is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BOK"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle KOB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s29",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s14",
+      "given:O",
+      "given:B",
+      "step:s17"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOF"
+      ],
+      [
+       "a:BOK"
+      ]
+     ],
+     "reason": "F is on OK, so the angle BOF is the angle BOK",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s30",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s29",
+      "step:s28"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BOF"
+      ]
+     ],
+     "reason": "so the angle BOF is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s31",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s14",
+      "given:O",
+      "given:D",
+      "step:s17"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DOF"
+      ],
+      [
+       "a:DOK"
+      ]
+     ],
+     "reason": "F is on OK, so the angle DOF is the angle DOK",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s32",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s31",
+      "step:s14#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DOF"
+      ]
+     ],
+     "reason": "so the angle DOF is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s33",
+     "rule": "I.15",
+     "inputs": [
+      "given:B",
+      "given:D",
+      "step:s19",
+      "step:s17",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOE"
+      ],
+      [
+       "a:DOF"
+      ]
+     ],
+     "reason": "BD and EF cut at O: the vertical angles BOE and DOF are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s34",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s33",
+      "step:s32"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BOE"
+      ]
+     ],
+     "reason": "so the angle BOE is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "I.15",
+     "inputs": [
+      "given:D",
+      "given:B",
+      "step:s19",
+      "step:s17",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOF"
+      ],
+      [
+       "a:DOE"
+      ]
+     ],
+     "reason": "BD and EF cut at O: the vertical angles DOE and BOF are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s36",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s35",
+      "step:s30"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DOE"
+      ]
+     ],
+     "reason": "so the angle DOE is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s37",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s20",
+      "step:s21"
+     ],
+     "result": [
+      "=",
+      [
+       "s:EO"
+      ],
+      [
+       "s:FO"
+      ]
+     ],
+     "reason": "OE and OF both equal OA, so OE equals OF",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s38",
+     "rule": "ax.common",
+     "inputs": [
+      "given:O",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BO"
+      ],
+      [
+       "s:BO"
+      ]
+     ],
+     "reason": "OB is common to the triangles EOB and FOB",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s39",
+     "rule": "ax.common",
+     "inputs": [
+      "given:O",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "OD is common to the triangles EOD and FOD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s40",
+     "rule": "ax.common",
+     "inputs": [
+      "given:O",
+      "step:s19"
+     ],
+     "result": [
+      "=",
+      [
+       "s:EO"
+      ],
+      [
+       "s:EO"
+      ]
+     ],
+     "reason": "OE is common to the triangles EOB and EOD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s41",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s34",
+      "step:s30"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOE"
+      ],
+      [
+       "a:BOF"
+      ]
+     ],
+     "reason": "the angles BOE and BOF are right angles, so they are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s42",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s36",
+      "step:s32"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DOE"
+      ],
+      [
+       "a:DOF"
+      ]
+     ],
+     "reason": "the angles DOE and DOF are right angles, so they are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s43",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s34",
+      "step:s36"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOE"
+      ],
+      [
+       "a:DOE"
+      ]
+     ],
+     "reason": "the angles BOE and DOE are right angles, so they are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.29.alt",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s44",
+     "rule": "I.4",
+     "inputs": [
+      "step:s37",
+      "step:s38",
+      "step:s41",
+      "given:B",
+      "step:s19",
+      "given:O",
+      "given:B",
+      "step:s17",
+      "given:O"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BE"
+       ],
+       [
+        "s:BF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:EBO"
+       ],
+       [
+        "a:FBO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BEO"
+       ],
+       [
+        "a:BFO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BEO"
+       ],
+       [
+        "t:BFO"
+       ]
+      ]
+     ],
+     "reason": "OE, OB equal OF, OB and contain equal angles: EB equals FB, and the triangles EOB and FOB are equal",
+     "pick": {
+      "goal": "=:s+=:t",
+      "menu": [
+       "I.34",
+       "I.4"
+      ]
+     }
+    },
+    {
+     "id": "s45",
+     "rule": "I.4",
+     "inputs": [
+      "step:s37",
+      "step:s39",
+      "step:s42",
+      "given:D",
+      "step:s19",
+      "given:O",
+      "given:D",
+      "step:s17",
+      "given:O"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:DE"
+       ],
+       [
+        "s:DF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:EDO"
+       ],
+       [
+        "a:FDO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:DEO"
+       ],
+       [
+        "a:DFO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:DEO"
+       ],
+       [
+        "t:DFO"
+       ]
+      ]
+     ],
+     "reason": "OE, OD equal OF, OD and contain equal angles: ED equals FD, and the triangles EOD and FOD are equal",
+     "pick": {
+      "goal": "=:s+=:t",
+      "menu": [
+       "I.34",
+       "I.4"
+      ]
+     }
+    },
+    {
+     "id": "s46",
+     "rule": "I.4",
+     "inputs": [
+      "step:s13#0",
+      "step:s40",
+      "step:s43",
+      "given:B",
+      "step:s19",
+      "given:O",
+      "given:D",
+      "step:s19",
+      "given:O"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BE"
+       ],
+       [
+        "s:DE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:EBO"
+       ],
+       [
+        "a:EDO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BEO"
+       ],
+       [
+        "a:DEO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BEO"
+       ],
+       [
+        "t:DEO"
+       ]
+      ]
+     ],
+     "reason": "OB, OE equal OD, OE and contain equal angles: EB equals ED",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s47",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "step:s19",
+      "given:O",
+      "step:s17"
+     ],
+     "result": [
+      "=",
+      [
+       "s:EF"
+      ],
+      [
+       "s:EO",
+       "s:FO"
+      ]
+     ],
+     "reason": "O is on EF, so EF is made up of EO and OF",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s48",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s47",
+      "step:s20"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO",
+       "s:FO"
+      ],
+      [
+       "s:EF"
+      ]
+     ],
+     "reason": "put OA for its equal OE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s49",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s48",
+      "step:s21"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO",
+       "s:AO"
+      ],
+      [
+       "s:EF"
+      ]
+     ],
+     "reason": "put OA for its equal OF: EF is twice OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s50",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "given:A",
+      "given:O",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AC"
+      ],
+      [
+       "s:AO",
+       "s:CO"
+      ]
+     ],
+     "reason": "O is on AC, so AC is made up of AO and OC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s51",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s50",
+      "step:s13#1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AC"
+      ],
+      [
+       "s:AO",
+       "s:AO"
+      ]
+     ],
+     "reason": "put AO for its equal OC: AC is twice AO",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s49",
+      "step:s51"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AC"
+      ],
+      [
+       "s:EF"
+      ]
+     ],
+     "reason": "both are twice OA: EF equals AC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I2",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s53",
+     "rule": "c.I31.line",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:D"
+     ],
+     "result": {
+      "pt": "L",
+      "at": [
+       -0.175,
+       0.629903811
+      ],
+      "facts": [
+       [
+        "par",
+        "AL",
+        "BD"
+       ]
+      ]
+     },
+     "reason": "through A draw a straight line parallel to BD",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram"
+      ]
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "rec.meets",
+     "inputs": [
+      "given:A",
+      "step:s53",
+      "step:s14",
+      "given:O"
+     ],
+     "result": "beyond A, beyond O",
+     "reason": "the straight line AL meets KO beyond A, beyond O",
+     "kind": "decision",
+     "options": [
+      "between A and L, between K and O",
+      "between A and L, beyond O",
+      "between A and L, beyond K",
+      "between A and L, at K",
+      "between A and L, at O",
+      "beyond L, between K and O",
+      "beyond L, beyond O",
+      "beyond L, beyond K",
+      "beyond L, at K",
+      "beyond L, at O",
+      "beyond A, between K and O",
+      "beyond A, beyond O",
+      "beyond A, beyond K",
+      "beyond A, at K",
+      "beyond A, at O",
+      "at A, between K and O",
+      "at A, beyond O",
+      "at A, beyond K",
+      "at L, between K and O",
+      "at L, beyond O",
+      "at L, beyond K"
+     ],
+     "feature": "where the straight line AL meets the straight line KO: between A and L, beyond L, beyond A or at either, and between K and O, beyond either end or at either"
+    },
+    {
+     "id": "s55",
+     "rule": "g.join",
+     "inputs": [
+      "step:s53",
+      "given:A"
+     ],
+     "result": {
+      "seg": "AL"
+     },
+     "reason": "join LA"
+    },
+    {
+     "id": "s56",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s55",
+      "step:s53",
+      "given:A"
+     ],
+     "result": {
+      "ray": [
+       "L",
+       "A"
+      ]
+     },
+     "reason": "produce LA beyond A, towards KO"
+    },
+    {
+     "id": "s57",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s56",
+      "step:s18",
+      "given:A",
+      "step:s53",
+      "step:s14",
+      "given:O"
+     ],
+     "result": {
+      "pt": "G",
+      "at": [
+       0.32236842,
+       0.260703507
+      ],
+      "on": [
+       {
+        "ray": [
+         "L",
+         "A"
+        ]
+       },
+       {
+        "ray": [
+         "K",
+         "O"
+        ]
+       }
+      ]
+     },
+     "reason": "mark G where it meets KO"
+    },
+    {
+     "id": "s58",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s53#0",
+      "given:A",
+      "step:s53",
+      "step:s57"
+     ],
+     "result": [
+      "par",
+      "AG",
+      "BD"
+     ],
+     "reason": "G is on the parallel through A, so AG is parallel to BD",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "I.33",
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s59",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s57"
+     ],
+     "result": {
+      "seg": "BG"
+     },
+     "reason": "join BG"
+    },
+    {
+     "id": "s60",
+     "rule": "g.join",
+     "inputs": [
+      "given:D",
+      "step:s57"
+     ],
+     "result": {
+      "seg": "DG"
+     },
+     "reason": "join DG"
+    },
+    {
+     "id": "s61",
+     "rule": "I.37",
+     "inputs": [
+      "step:s58",
+      "given:B",
+      "given:D",
+      "given:A",
+      "step:s57"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABD"
+      ],
+      [
+       "t:BDG"
+      ]
+     ],
+     "reason": "the triangles ABD and GBD are on the same base BD and between the same parallels BD and AG: they are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "I.38",
+       "I.4",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s62",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "step:s19",
+      "given:B",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BDE"
+      ],
+      [
+       "t:BEO",
+       "t:DEO"
+      ]
+     ],
+     "reason": "O is on BD: the triangle EBD is made up of EBO and EOD",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "I.38",
+       "I.4",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s63",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "given:B",
+      "given:O",
+      "step:s19",
+      "step:s57"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BEG",
+       "t:BGO"
+      ],
+      [
+       "t:BEO"
+      ]
+     ],
+     "reason": "G is on OE: the triangle BOE is made up of BOG and BGE",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "I.38",
+       "I.4",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s64",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "given:D",
+      "given:O",
+      "step:s19",
+      "step:s57"
+     ],
+     "result": [
+      "=",
+      [
+       "t:DEG",
+       "t:DGO"
+      ],
+      [
+       "t:DEO"
+      ]
+     ],
+     "reason": "G is on OE: the triangle DOE is made up of DOG and DGE",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "I.38",
+       "I.4",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s65",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "step:s57",
+      "given:B",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BDG"
+      ],
+      [
+       "t:BGO",
+       "t:DGO"
+      ]
+     ],
+     "reason": "O is on BD: the triangle GBD is made up of GBO and GOD",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "I.38",
+       "I.4",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s66",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s62",
+      "step:s63"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BDE"
+      ],
+      [
+       "t:BEG",
+       "t:BGO",
+       "t:DEO"
+      ]
+     ],
+     "reason": "put BOG and BGE for BOE",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "I.38",
+       "I.4",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s67",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s66",
+      "step:s64"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BDE"
+      ],
+      [
+       "t:BEG",
+       "t:BGO",
+       "t:DEG",
+       "t:DGO"
+      ]
+     ],
+     "reason": "put DOG and DGE for DOE",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "I.38",
+       "I.4",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s68",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s67",
+      "step:s65"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BDE"
+      ],
+      [
+       "t:BDG",
+       "t:BEG",
+       "t:DEG"
+      ]
+     ],
+     "reason": "put GBD for GBO and GOD: EBD is GBD with BGE and DGE",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "I.38",
+       "I.4",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s69",
+     "rule": "ax.whole_part_sum",
+     "inputs": [
+      "step:s68"
+     ],
+     "result": [
+      [
+       ">",
+       [
+        "t:BDE"
+       ],
+       [
+        "t:BDG"
+       ]
+      ],
+      [
+       ">",
+       [
+        "t:BDE"
+       ],
+       [
+        "t:BEG"
+       ]
+      ],
+      [
+       ">",
+       [
+        "t:BDE"
+       ],
+       [
+        "t:DEG"
+       ]
+      ]
+     ],
+     "reason": "the whole triangle EBD is greater than its part GBD"
+    },
+    {
+     "id": "s70",
+     "rule": "ax.trans_unequal",
+     "inputs": [
+      "step:s69#0",
+      "step:s61"
+     ],
+     "result": [
+      ">",
+      [
+       "t:BDE"
+      ],
+      [
+       "t:ABD"
+      ]
+     ],
+     "reason": "GBD equals ABD, so the triangle EBD is greater than ABD",
+     "pick": {
+      "goal": ">:t",
+      "menu": [
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s71",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D",
+      "given:B",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABCD"
+      ],
+      [
+       "t:ABD",
+       "t:BCD"
+      ]
+     ],
+     "reason": "the diameter BD cuts ABCD into ABD and BCD",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s72",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s71",
+      "step:s2#5"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABCD"
+      ],
+      [
+       "t:ABD",
+       "t:ABD"
+      ]
+     ],
+     "reason": "put ABD for its equal BCD: the parallelogram is double ABD",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s73",
+     "rule": "fig.area_split",
+     "inputs": [
+      "step:s19",
+      "given:B",
+      "step:s17",
+      "given:D",
+      "given:B",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BEDF"
+      ],
+      [
+       "t:BDE",
+       "t:BDF"
+      ]
+     ],
+     "reason": "the diameter BD cuts EBFD into EBD and FBD",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s74",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "step:s17",
+      "given:B",
+      "given:D",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BDF"
+      ],
+      [
+       "t:BFO",
+       "t:DFO"
+      ]
+     ],
+     "reason": "O is on BD: the triangle FBD is made up of FBO and FOD",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "I.38",
+       "I.4",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s75",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s44#3",
+      "step:s45#3"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BEO",
+       "t:DEO"
+      ],
+      [
+       "t:BFO",
+       "t:DFO"
+      ]
+     ],
+     "reason": "add the equals: EOB and EOD together equal FOB and FOD together",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "I.38",
+       "I.4",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s76",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s62",
+      "step:s75"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BDE"
+      ],
+      [
+       "t:BFO",
+       "t:DFO"
+      ]
+     ],
+     "reason": "EBD is EOB with EOD, which equal FOB with FOD",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "I.38",
+       "I.4",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s77",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s76",
+      "step:s74"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BDE"
+      ],
+      [
+       "t:BDF"
+      ]
+     ],
+     "reason": "which make FBD: the triangles EBD and FBD are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "I.38",
+       "I.4",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s78",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s73",
+      "step:s77"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BEDF"
+      ],
+      [
+       "t:BDE",
+       "t:BDE"
+      ]
+     ],
+     "reason": "put EBD for its equal FBD: the rhombus is double EBD",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "I.41",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s79",
+     "rule": "ax.add_unequal",
+     "inputs": [
+      "step:s70",
+      "step:s70"
+     ],
+     "result": [
+      ">",
+      [
+       "t:BDE",
+       "t:BDE"
+      ],
+      [
+       "t:ABD",
+       "t:ABD"
+      ]
+     ],
+     "reason": "the doubles of unequals: twice EBD is greater than twice ABD",
+     "pick": {
+      "goal": ">:t",
+      "menu": [
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s80",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s79",
+      "step:s78"
+     ],
+     "result": [
+      ">",
+      [
+       "q:BEDF"
+      ],
+      [
+       "t:ABD",
+       "t:ABD"
+      ]
+     ],
+     "reason": "put the rhombus EBFD for twice EBD",
+     "pick": {
+      "goal": ">:qt",
+      "menu": [
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_sum"
+      ]
+     }
+    },
+    {
+     "id": "s81",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s80",
+      "step:s72"
+     ],
+     "result": [
+      ">",
+      [
+       "q:BEDF"
+      ],
+      [
+       "q:ABCD"
+      ]
+     ],
+     "reason": "put the parallelogram ABCD for twice ABD: EBFD is greater than ABCD",
+     "pick": {
+      "goal": ">:q",
+      "menu": [
+       "ax.subst",
+       "ax.trans_unequal"
+      ]
+     }
+    },
+    {
+     "id": "s82",
+     "rule": "g.state",
+     "inputs": [
+      "step:s44#0",
+      "step:s45#0",
+      "step:s46#0",
+      "step:s52",
+      "step:s81"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BE"
+       ],
+       [
+        "s:BF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:DE"
+       ],
+       [
+        "s:DF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:BE"
+       ],
+       [
+        "s:DE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AC"
+       ],
+       [
+        "s:EF"
+       ]
+      ],
+      [
+       ">",
+       [
+        "q:BEDF"
+       ],
+       [
+        "q:ABCD"
+       ]
+      ]
+     ],
+     "reason": "EBFD has its four sides equal, so it is a rhombus, and its diagonals BD and EF equal those of ABCD; and it is greater than the parallelogram ABCD"
+    }
+   ]
+  }
+ ]
+}

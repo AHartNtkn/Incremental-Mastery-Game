@@ -1,0 +1,65 @@
+{
+ "id": "anchor.pick:>:q:ax.whole_part_sum",
+ "family": "anchor.pick:>:q:ax.whole_part_sum",
+ "item": null,
+ "anchor_of": "ax.whole_part_sum",
+ "written_anchor": "pick:>:q:ax.whole_part_sum",
+ "taken_from": "lonm1904_01_7",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "q:BEFK",
+    "q:FKMP"
+   ],
+   [
+    "q:BEPM"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.whole_part_sum",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      [
+       ">",
+       [
+        "q:BEPM"
+       ],
+       [
+        "q:BEFK"
+       ]
+      ],
+      [
+       ">",
+       [
+        "q:BEPM"
+       ],
+       [
+        "q:FKMP"
+       ]
+      ]
+     ],
+     "reason": "the whole BEPM is greater than its part BEFK",
+     "pick": {
+      "goal": ">:q",
+      "menu": [
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

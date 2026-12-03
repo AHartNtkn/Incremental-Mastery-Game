@@ -4,36 +4,36 @@
  "item": null,
  "anchor_of": "c.I46",
  "written_anchor": "c.I46",
- "taken_from": "bom1903_3b",
+ "taken_from": "rmc1881jul_1a",
  "params": {},
  "givens": {
   "C": {
    "pt": "C",
    "at": [
-    0.8,
-    0.442717804
+    0.54,
+    0.5
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.3,
-    0.442717804
+    0.72,
+    0.5
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.24,
+    0.5
    ]
   },
   "d1": {
-   "seg": "BC"
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.45,
-    0.442717804
-   ]
+   "seg": "AB"
   },
   "l1": [
    "line",
-   "BDC"
+   "ACB"
   ]
  },
  "traces": [
@@ -49,59 +49,59 @@
      ],
      "result": {
       "points": {
-       "X": [
-        0.3,
-        -0.057282196
+       "E": [
+        0.72,
+        0.68
        ],
-       "Y": [
-        0.8,
-        -0.057282196
+       "D": [
+        0.54,
+        0.68
        ]
       },
       "facts": [
        [
         "sq",
-        "BCYX"
+        "BCDE"
        ]
       ]
      },
-     "reason": "on CB describe the square CBXY, on the side away from A"
+     "reason": "on CB describe the square CBED"
     },
     {
      "id": "s2",
      "rule": "g.join",
      "inputs": [
       "given:C",
-      "step:s1#Y"
+      "step:s1#D"
      ],
      "result": {
-      "seg": "CY"
+      "seg": "CD"
      },
-     "reason": "join CY"
+     "reason": "join CD"
     },
     {
      "id": "s3",
      "rule": "g.join",
      "inputs": [
-      "step:s1#X",
-      "step:s1#Y"
+      "step:s1#D",
+      "step:s1#E"
      ],
      "result": {
-      "seg": "XY"
+      "seg": "DE"
      },
-     "reason": "join XY"
+     "reason": "join DE"
     },
     {
      "id": "s4",
      "rule": "g.join",
      "inputs": [
       "given:B",
-      "step:s1#X"
+      "step:s1#E"
      ],
      "result": {
-      "seg": "BX"
+      "seg": "BE"
      },
-     "reason": "join BX"
+     "reason": "join BE"
     }
    ]
   }

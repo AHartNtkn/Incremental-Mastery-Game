@@ -1,0 +1,81 @@
+{
+ "id": "anchor.pick:=:a:ax.not_unequal",
+ "family": "anchor.pick:=:a:ax.not_unequal",
+ "item": null,
+ "anchor_of": "ax.not_unequal",
+ "written_anchor": "pick:=:a:ax.not_unequal",
+ "taken_from": "shef1891_09_2b",
+ "params": {},
+ "givens": {
+  "h1": [
+   "not",
+   [
+    ">",
+    [
+     "a:ATU"
+    ],
+    [
+     "R"
+    ]
+   ]
+  ],
+  "h2": [
+   "not",
+   [
+    ">",
+    [
+     "R"
+    ],
+    [
+     "a:ATU"
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.not_unequal",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ATU"
+      ]
+     ],
+     "reason": "the angle ATU is neither greater nor less than a right angle: it is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.not_unequal",
+       "c.I11",
+       "c.I12",
+       "c.I23",
+       "c.I42",
+       "c.I44",
+       "c.I45",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

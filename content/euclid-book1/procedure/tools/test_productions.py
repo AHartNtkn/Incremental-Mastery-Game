@@ -546,10 +546,56 @@ class AreaDefinitions(unittest.TestCase):
         with self.assertRaises(AssertionError):      # nothing to say: the rectangles are one
             P.PRODUCTIONS["lem.rect_of_equal"]["options"]([same, same])
 
+    # --- quad: the common figure and the denial of a denial
+    def test_common_figure(self):
+        ps = [pt("A", 0, 0), pt("B", 4, 0), pt("C", 5, 3), pt("D", 1, 3)]
+        r = run("ax.common_figure", ps)
+        self.assertEqual(r, ["=", [P.quad(*"ABCD")], [P.quad(*"ABCD")]])
+        self.assertEqual(P.fact_kind(r), "=:q")
+        self.assertTrue(true_in(r, *ps))
+        r = run("ax.common_figure", ps[:3])
+        self.assertEqual(r, ["=", [P.tri(*"ABC")], [P.tri(*"ABC")]])
+        self.assertTrue(true_in(r, *ps))
+        with self.assertRaises(AssertionError):      # the corners out of order: not a figure
+            run("ax.common_figure", [ps[0], ps[2], ps[1], ps[3]])
+        with self.assertRaises(AssertionError):      # three points on one straight line
+            run("ax.common_figure", [pt("A", 0, 0), pt("B", 1, 0), pt("C", 2, 0)])
+
+    def test_not_not(self):
+        ps = [pt("A", 0, 0), pt("K", 1, 1), pt("C", 2, 2)]
+        r = run("ax.not_not", [["not", ["not", ["line", "AKC"]]]])
+        self.assertEqual(r, ["line", "AKC"])
+        self.assertTrue(true_in(r, *ps))
+        with self.assertRaises(AssertionError):      # a single denial is not a positive statement
+            run("ax.not_not", [["not", ["line", "AKC"]]])
+
+    def test_quad_declared(self):
+        for r in ("ax.common_figure", "ax.not_not"):
+            self.assertIn("ports", P.PRODUCTIONS[r], r)
+
     def test_area_declared(self):
         for r in ("def.II.1", "def.II.2", "lem.rect_of_equal"):
             self.assertIn("ports", P.PRODUCTIONS[r], r)
             self.assertIsNotNone(P.PRODUCTIONS[r]["concludes"], r)
+
+
+# --- segs: neither equal nor less, therefore greater
+class Trichotomy(unittest.TestCase):
+    def test_trichotomy(self):
+        AB, CD = [P.seg("A", "B")], [P.seg("C", "D")]
+        ne = ["not", P.eq(AB, CD)]
+        nl = ["not", P.gt(CD, AB)]
+        self.assertEqual(run("ax.trichotomy", [ne, nl]), P.gt(AB, CD))
+        self.assertEqual(run("ax.trichotomy", [nl, ne]), P.gt(AB, CD))
+        # arcs, as in the converse of III.28's argument
+        u, w = ["u:OAAXB"], ["u:OAAZC"]
+        self.assertEqual(run("ax.trichotomy", [["not", P.eq(u, w)], ["not", P.gt(w, u)]]), P.gt(u, w))
+        with self.assertRaises(AssertionError):      # not the same two magnitudes
+            run("ax.trichotomy", [ne, ["not", P.gt([P.seg("E", "F")], AB)]])
+        with self.assertRaises(AssertionError):      # an inequality held, not denied
+            run("ax.trichotomy", [ne, P.gt(CD, AB)])
+        self.assertEqual(P.RELATION["ax.trichotomy"], ">")
+        self.assertIn("ports", P.PRODUCTIONS["ax.trichotomy"])
 
 
 if __name__ == "__main__":

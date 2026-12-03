@@ -4,69 +4,38 @@
  "item": null,
  "anchor_of": "c.I31.line",
  "written_anchor": "pick:par:c.I31.line",
- "taken_from": "ont1873a_8",
+ "taken_from": "ocsb1911_6b",
  "params": {},
  "givens": {
-  "D": {
-   "pt": "D",
+  "P": {
+   "pt": "P",
    "at": [
-    0.3,
-    0.475
+    0.681510451,
+    0.460349034
    ]
   },
   "A": {
    "pt": "A",
    "at": [
-    0.45,
-    0.15
+    0.114948075,
+    0.317605558
    ]
   },
-  "C": {
-   "pt": "C",
+  "Q": {
+   "pt": "Q",
    "at": [
-    0.85,
-    0.75
-   ]
-  },
-  "B": {
-   "pt": "B",
-   "at": [
-    0.15,
-    0.8
+    0.562864466,
+    0.634813283
    ]
   },
   "d1": {
-   "seg": "AB"
+   "seg": "AP"
   },
   "d2": {
-   "seg": "BC"
+   "seg": "AQ"
   },
   "d3": {
-   "seg": "AC"
-  },
-  "d4": {
-   "seg": "CD"
-  },
-  "l1": [
-   "line",
-   "ADB"
-  ],
-  "E": {
-   "pt": "E",
-   "at": [
-    0.65,
-    0.45
-   ]
-  },
-  "l2": [
-   "line",
-   "AEC"
-  ],
-  "d5": {
-   "seg": "DE"
-  },
-  "d6": {
-   "seg": "BE"
+   "seg": "PQ"
   }
  },
  "traces": [
@@ -77,29 +46,31 @@
      "id": "s1",
      "rule": "c.I31.line",
      "inputs": [
-      "given:D",
+      "given:P",
       "given:A",
-      "given:C"
+      "given:Q"
      ],
      "result": {
-      "pt": "L",
+      "pt": "K",
       "at": [
-       0.7,
-       1.075
+       1.129426842,
+       0.777556759
       ],
       "facts": [
        [
         "par",
-        "AC",
-        "DL"
+        "AQ",
+        "KP"
        ]
       ]
      },
-     "reason": "through D draw a straight line parallel to AC, so that ADE and EDC lie between the same parallels",
+     "reason": "through P draw a straight line parallel to AQ",
      "pick": {
       "goal": "par",
       "menu": [
+       "I.39",
        "c.I31.line",
+       "def.parallelogram",
        "fig.par_on_line"
       ]
      }
@@ -108,13 +79,13 @@
      "id": "s2",
      "rule": "g.join",
      "inputs": [
-      "given:D",
-      "step:s1"
+      "step:s1",
+      "given:P"
      ],
      "result": {
-      "seg": "DL"
+      "seg": "KP"
      },
-     "reason": "join DL"
+     "reason": "join KP"
     }
    ]
   }

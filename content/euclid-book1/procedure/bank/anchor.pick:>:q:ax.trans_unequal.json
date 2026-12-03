@@ -1,0 +1,63 @@
+{
+ "id": "anchor.pick:>:q:ax.trans_unequal",
+ "family": "anchor.pick:>:q:ax.trans_unequal",
+ "item": null,
+ "anchor_of": "ax.trans_unequal",
+ "written_anchor": "pick:>:q:ax.trans_unequal",
+ "taken_from": "mad1889_mat_3",
+ "params": {},
+ "givens": {
+  "h1": [
+   ">",
+   [
+    "q:ABCD"
+   ],
+   [
+    "q:ABGH"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "q:ABEF"
+   ],
+   [
+    "q:ABGH"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.trans_unequal",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      ">",
+      [
+       "q:ABCD"
+      ],
+      [
+       "q:ABEF"
+      ]
+     ],
+     "reason": "and ABGH equals the rhombus: so the square ABCD is greater than the rhombus ABEF",
+     "pick": {
+      "goal": ">:q",
+      "menu": [
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

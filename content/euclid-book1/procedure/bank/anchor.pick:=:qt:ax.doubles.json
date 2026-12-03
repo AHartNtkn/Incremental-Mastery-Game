@@ -1,0 +1,60 @@
+{
+ "id": "anchor.pick:=:qt:ax.doubles",
+ "family": "anchor.pick:=:qt:ax.doubles",
+ "item": null,
+ "anchor_of": "ax.doubles",
+ "written_anchor": "pick:=:qt:ax.doubles",
+ "taken_from": "prin1904_06_6b",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "q:AEDF"
+   ],
+   [
+    "t:ADE",
+    "t:ADF"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.doubles",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "q:AEDF",
+       "q:AEDF"
+      ],
+      [
+       "t:ADE",
+       "t:ADE",
+       "t:ADF",
+       "t:ADF"
+      ]
+     ],
+     "reason": "doubles of equals are equal: the quadrilateral AEDF taken twice is AED and AFD each taken twice",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

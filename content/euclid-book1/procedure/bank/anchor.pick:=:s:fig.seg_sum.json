@@ -4,47 +4,51 @@
  "item": null,
  "anchor_of": "fig.seg_sum",
  "written_anchor": "pick:=:s:fig.seg_sum",
- "taken_from": "wool1892_06_1b",
+ "taken_from": "lonm1911_09_1a",
  "params": {},
  "givens": {
   "A": {
    "pt": "A",
    "at": [
-    0.326190539,
-    0.427495377
+    0.253017731,
+    0.447502298
    ]
   },
-  "D": {
-   "pt": "D",
+  "O": {
+   "pt": "O",
    "at": [
-    0.566190539178,
-    0.427495377
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:AB"
-     ],
-     [
-      "s:AD"
-     ]
-    ]
+    0.419302823,
+    0.482847286
    ]
   },
   "C": {
    "pt": "C",
    "at": [
-    0.746190539,
-    0.427495377
+    0.742091531,
+    0.551458143
    ]
   },
   "d1": {
    "seg": "AC"
   },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.585587915,
+    0.518192273
+   ]
+  },
   "l1": [
    "line",
-   "ADC"
+   "AOB"
+  ],
+  "l2": [
+   "line",
+   "OBC"
+  ],
+  "l3": [
+   "line",
+   "AOBC"
   ]
  },
  "traces": [
@@ -56,7 +60,7 @@
      "rule": "fig.seg_sum",
      "inputs": [
       "given:A",
-      "given:D",
+      "given:O",
       "given:C"
      ],
      "result": [
@@ -65,11 +69,11 @@
        "s:AC"
       ],
       [
-       "s:AD",
-       "s:CD"
+       "s:AO",
+       "s:CO"
       ]
      ],
-     "reason": "D is on AC: AC is AD and DC together",
+     "reason": "O is on AC: AC is AO and OC together",
      "pick": {
       "goal": "=:s",
       "menu": [
@@ -79,7 +83,6 @@
        "c.I1",
        "c.I10",
        "c.I2",
-       "c.I3.on",
        "fig.seg_sum"
       ]
      }

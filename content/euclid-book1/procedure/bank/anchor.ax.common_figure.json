@@ -1,0 +1,231 @@
+{
+ "id": "anchor.ax.common_figure",
+ "family": "anchor.ax.common_figure",
+ "item": null,
+ "anchor_of": "ax.common_figure",
+ "written_anchor": "ax.common_figure",
+ "taken_from": "potts_shc_I128",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.131532893,
+    0.321004212
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.531532893,
+    0.321004212
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.641413641,
+    0.556644237
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.241413641,
+    0.556644237
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.700580198,
+    0.683527327
+   ]
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.300580198,
+    0.683527327
+   ]
+  },
+  "d3": {
+   "seg": "AD"
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.671532893,
+    0.321004212
+   ]
+  },
+  "d4": {
+   "seg": "BE"
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.781413641,
+    0.556644237
+   ]
+  },
+  "d5": {
+   "seg": "FG"
+  },
+  "d6": {
+   "seg": "AC"
+  },
+  "l1": [
+   "line",
+   "ABE"
+  ],
+  "l2": [
+   "line",
+   "AGD"
+  ],
+  "l3": [
+   "line",
+   "GKF"
+  ],
+  "l4": [
+   "line",
+   "BKC"
+  ],
+  "L": {
+   "pt": "L",
+   "at": [
+    0.501413642,
+    0.556644237
+   ],
+   "on": [
+    {
+     "seg": "AC"
+    },
+    {
+     "seg": "FG"
+    }
+   ]
+  },
+  "l5": [
+   "line",
+   "ALC"
+  ],
+  "l6": [
+   "line",
+   "FLG"
+  ],
+  "N": {
+   "pt": "N",
+   "at": [
+    0.391532894,
+    0.321004212
+   ],
+   "on": [
+    {
+     "ray": [
+      "Y",
+      "L"
+     ]
+    },
+    {
+     "seg": "AB"
+    }
+   ]
+  },
+  "l7": [
+   "line",
+   "ANB"
+  ],
+  "M": {
+   "pt": "M",
+   "at": [
+    0.560580199,
+    0.683527327
+   ],
+   "on": [
+    {
+     "seg": "LY"
+    },
+    {
+     "seg": "CD"
+    }
+   ]
+  },
+  "l8": [
+   "line",
+   "CMD"
+  ],
+  "d7": {
+   "seg": "CD"
+  },
+  "d8": {
+   "seg": "EF"
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.670460947,
+    0.919167352
+   ]
+  },
+  "d9": {
+   "seg": "LY"
+  },
+  "d10": {
+   "seg": "NY"
+  },
+  "l9": [
+   "line",
+   "NLY"
+  ],
+  "l10": [
+   "line",
+   "LMY"
+  ],
+  "l11": [
+   "line",
+   "ANBE"
+  ],
+  "l12": [
+   "line",
+   "FKLG"
+  ],
+  "l13": [
+   "line",
+   "NLMY"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.common_figure",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:K",
+      "given:G"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABKG"
+      ],
+      [
+       "q:ABKG"
+      ]
+     ],
+     "reason": "the parallelogram ABKG is common to both figures"
+    }
+   ]
+  }
+ ]
+}

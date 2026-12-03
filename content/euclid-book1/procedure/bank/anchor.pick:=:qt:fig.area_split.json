@@ -4,101 +4,51 @@
  "item": null,
  "anchor_of": "fig.area_split",
  "written_anchor": "pick:=:qt:fig.area_split",
- "taken_from": "ont1873a_7",
+ "taken_from": "mit1894_06_2",
  "params": {},
  "givens": {
   "A": {
    "pt": "A",
    "at": [
-    0.225,
-    0.325
-   ]
-  },
-  "M": {
-   "pt": "M",
-   "at": [
-    0.525,
-    0.325
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:AM"
-     ],
-     [
-      "s:BM"
-     ]
-    ]
-   ]
-  },
-  "N": {
-   "pt": "N",
-   "at": [
-    0.475,
-    0.675
-   ],
-   "facts": [
-    [
-     "=",
-     [
-      "s:CN"
-     ],
-     [
-      "s:DN"
-     ]
-    ]
-   ]
-  },
-  "D": {
-   "pt": "D",
-   "at": [
-    0.325,
-    0.675
+    0.106396933,
+    0.377360191
    ]
   },
   "B": {
    "pt": "B",
    "at": [
-    0.825,
-    0.325
+    0.401839258,
+    0.429454644
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.453603067,
+    0.622639809
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.158160742,
+    0.570545356
    ]
   },
   "d1": {
    "seg": "AB"
   },
-  "C": {
-   "pt": "C",
-   "at": [
-    0.625,
-    0.675
-   ]
-  },
   "d2": {
-   "seg": "CD"
+   "seg": "BC"
   },
   "d3": {
-   "seg": "AD"
+   "seg": "CD"
   },
   "d4": {
-   "seg": "MN"
+   "seg": "AD"
   },
   "d5": {
-   "seg": "DM"
-  },
-  "d6": {
-   "seg": "CM"
-  },
-  "l1": [
-   "line",
-   "AMB"
-  ],
-  "l2": [
-   "line",
-   "CND"
-  ],
-  "d7": {
-   "seg": "BC"
+   "seg": "BD"
   }
  },
  "traces": [
@@ -110,26 +60,27 @@
      "rule": "fig.area_split",
      "inputs": [
       "given:A",
-      "given:M",
-      "given:N",
+      "given:B",
+      "given:C",
       "given:D",
-      "given:M",
+      "given:B",
       "given:D"
      ],
      "result": [
       "=",
       [
-       "q:ADNM"
+       "q:ABCD"
       ],
       [
-       "t:ADM",
-       "t:DMN"
+       "t:ABD",
+       "t:BCD"
       ]
      ],
-     "reason": "MD divides AMND into the triangles AMD and MND",
+     "reason": "the diameter BD divides ABCD into the triangles ABD and BCD",
      "pick": {
       "goal": "=:qt",
       "menu": [
+       "I.41",
        "c.I42",
        "c.I44",
        "fig.area_split"

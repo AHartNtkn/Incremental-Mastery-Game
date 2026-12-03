@@ -1,0 +1,114 @@
+{
+ "id": "anchor.pick:not:in:def.III.2",
+ "family": "anchor.pick:not:in:def.III.2",
+ "item": null,
+ "anchor_of": "def.III.2",
+ "written_anchor": "pick:not:in:def.III.2",
+ "taken_from": "shef1891_09_2b",
+ "params": {},
+ "givens": {
+  "h1": [
+   "touch",
+   "AP",
+   "TU"
+  ],
+  "T": {
+   "pt": "T",
+   "at": [
+    0.519668979,
+    0.501055547
+   ],
+   "on": [
+    {
+     "circle": [
+      "A",
+      "P"
+     ]
+    },
+    {
+     "circle": [
+      "B",
+      "Q"
+     ]
+    },
+    {
+     "seg": "UV"
+    }
+   ]
+  },
+  "U": {
+   "pt": "U",
+   "at": [
+    0.477993416,
+    0.737409408
+   ]
+  },
+  "Y": {
+   "pt": "Y",
+   "at": [
+    0.494663641,
+    0.642867864
+   ],
+   "on": [
+    {
+     "seg": "UV"
+    }
+   ]
+  },
+  "V": {
+   "pt": "V",
+   "at": [
+    0.554398614,
+    0.304093997
+   ]
+  },
+  "d1": {
+   "seg": "UV"
+  },
+  "l1": [
+   "line",
+   "UTV"
+  ],
+  "l2": [
+   "line",
+   "UYV"
+  ],
+  "l3": [
+   "line",
+   "UYTV"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.III.2",
+     "inputs": [
+      "given:h1",
+      "given:T",
+      "given:U",
+      "given:Y"
+     ],
+     "result": [
+      "not",
+      [
+       "in",
+       "Y",
+       "AP"
+      ]
+     ],
+     "reason": "TU touches the circle with centre A at T, and Y is a point of it other than T: Y is not within the circle",
+     "pick": {
+      "goal": "not:in",
+      "menu": [
+       "def.III.2",
+       "def.III.3"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

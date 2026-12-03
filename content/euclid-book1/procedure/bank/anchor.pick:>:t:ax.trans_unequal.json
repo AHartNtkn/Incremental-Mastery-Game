@@ -1,0 +1,63 @@
+{
+ "id": "anchor.pick:>:t:ax.trans_unequal",
+ "family": "anchor.pick:>:t:ax.trans_unequal",
+ "item": null,
+ "anchor_of": "ax.trans_unequal",
+ "written_anchor": "pick:>:t:ax.trans_unequal",
+ "taken_from": "ocsb1911_6b",
+ "params": {},
+ "givens": {
+  "h1": [
+   ">",
+   [
+    "t:ABQ"
+   ],
+   [
+    "t:AQX"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "t:APQ"
+   ],
+   [
+    "t:AQX"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.trans_unequal",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      ">",
+      [
+       "t:ABQ"
+      ],
+      [
+       "t:APQ"
+      ]
+     ],
+     "reason": "AQX equals APQ, so the triangle ABQ is greater than APQ",
+     "pick": {
+      "goal": ">:t",
+      "menu": [
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.trans_unequal",
+       "ax.whole_part_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

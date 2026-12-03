@@ -1,0 +1,625 @@
+{
+ "id": "prin1904_06_6b",
+ "family": "quadrilateral_half_the_triangle",
+ "item": "PRIN-1904-06 6b",
+ "params": {
+  "BC": 0.6,
+  "D_frac": 0.35,
+  "height": 0.45,
+  "turn_deg": 0
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.455,
+    0.8
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.245,
+    0.35
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.845,
+    0.35
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.455,
+    0.35
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.35,
+    0.575
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.65,
+    0.575
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCA": {
+   "seg": "AC"
+  },
+  "sAD": {
+   "seg": "AD"
+  },
+  "h1": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:ADB"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:AE"
+   ],
+   [
+    "s:BE"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "s:AF"
+   ],
+   [
+    "s:CF"
+   ]
+  ],
+  "l1": [
+   "line",
+   "BDC"
+  ],
+  "l2": [
+   "line",
+   "AEB"
+  ],
+  "l3": [
+   "line",
+   "AFC"
+  ]
+ },
+ "traces": [
+  {
+   "method": "halves_of_the_sides",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:D",
+      "given:E"
+     ],
+     "result": {
+      "seg": "DE"
+     },
+     "reason": "join DE"
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:D",
+      "given:F"
+     ],
+     "result": {
+      "seg": "DF"
+     },
+     "reason": "join DF"
+    },
+    {
+     "id": "s3",
+     "rule": "c.I31.line",
+     "inputs": [
+      "given:D",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "K",
+      "at": [
+       0.245,
+       -0.1
+      ],
+      "facts": [
+       [
+        "par",
+        "AB",
+        "DK"
+       ]
+      ]
+     },
+     "reason": "through D draw a straight line parallel to AB, so that AED and EBD lie between the same parallels"
+    },
+    {
+     "id": "s4",
+     "rule": "c.I31.line",
+     "inputs": [
+      "given:D",
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "pt": "L",
+      "at": [
+       0.845,
+       -0.1
+      ],
+      "facts": [
+       [
+        "par",
+        "AC",
+        "DL"
+       ]
+      ]
+     },
+     "reason": "through D draw a straight line parallel to AC, so that AFD and FCD lie between the same parallels",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "given:D",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "DK"
+     },
+     "reason": "draw the parallel DK"
+    },
+    {
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "given:D",
+      "step:s4"
+     ],
+     "result": {
+      "seg": "DL"
+     },
+     "reason": "draw the parallel DL"
+    },
+    {
+     "id": "s7",
+     "rule": "I.38",
+     "inputs": [
+      "given:h2",
+      "step:s3#0",
+      "given:A",
+      "given:E",
+      "given:E",
+      "given:B",
+      "given:D",
+      "given:D",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ADE"
+      ],
+      [
+       "t:BDE"
+      ]
+     ],
+     "reason": "AE equals EB, on one straight line, and D is on the parallel to AB: the triangles AED and EBD are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.common_figure",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "I.38",
+     "inputs": [
+      "given:h3",
+      "step:s4#0",
+      "given:A",
+      "given:F",
+      "given:F",
+      "given:C",
+      "given:D",
+      "given:D",
+      "step:s4"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ADF"
+      ],
+      [
+       "t:CDF"
+      ]
+     ],
+     "reason": "AF equals FC, on one straight line, and D is on the parallel to AC: the triangles AFD and FCD are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "given:D",
+      "given:A",
+      "given:B",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABD"
+      ],
+      [
+       "t:ADE",
+       "t:BDE"
+      ]
+     ],
+     "reason": "E is on AB: the triangle ABD is made up of AED and EBD",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s9",
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABD"
+      ],
+      [
+       "t:ADE",
+       "t:ADE"
+      ]
+     ],
+     "reason": "put AED for its equal EBD: the triangle ABD is double of AED",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "given:D",
+      "given:A",
+      "given:C",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ACD"
+      ],
+      [
+       "t:ADF",
+       "t:CDF"
+      ]
+     ],
+     "reason": "F is on AC: the triangle ACD is made up of AFD and FCD",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s11",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ACD"
+      ],
+      [
+       "t:ADF",
+       "t:ADF"
+      ]
+     ],
+     "reason": "put AFD for its equal FCD: the triangle ACD is double of AFD",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s10",
+      "step:s12"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABD",
+       "t:ACD"
+      ],
+      [
+       "t:ADE",
+       "t:ADE",
+       "t:ADF",
+       "t:ADF"
+      ]
+     ],
+     "reason": "add the equals: the triangles ABD and ACD together are double of AED and AFD together",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "fig.area_split_tri",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABC"
+      ],
+      [
+       "t:ABD",
+       "t:ACD"
+      ]
+     ],
+     "reason": "D is on BC: the triangle ABC is made up of ABD and ADC",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s14",
+      "step:s13"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ABC"
+      ],
+      [
+       "t:ADE",
+       "t:ADE",
+       "t:ADF",
+       "t:ADF"
+      ]
+     ],
+     "reason": "so the triangle ABC is double of AED and AFD together",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.common_figure",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:A",
+      "given:E",
+      "given:D",
+      "given:F",
+      "given:A",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "q:AEDF"
+      ],
+      [
+       "t:ADE",
+       "t:ADF"
+      ]
+     ],
+     "reason": "AD cuts the quadrilateral AEDF into AED and AFD",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "ax.doubles",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      "=",
+      [
+       "q:AEDF",
+       "q:AEDF"
+      ],
+      [
+       "t:ADE",
+       "t:ADE",
+       "t:ADF",
+       "t:ADF"
+      ]
+     ],
+     "reason": "doubles of equals are equal: the quadrilateral AEDF taken twice is AED and AFD each taken twice",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s15",
+      "step:s17"
+     ],
+     "result": [
+      "=",
+      [
+       "q:AEDF",
+       "q:AEDF"
+      ],
+      [
+       "t:ABC"
+      ]
+     ],
+     "reason": "so the triangle ABC is double of the quadrilateral EDFA: the quadrilateral is half the triangle",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I42",
+       "c.I44",
+       "fig.area_split"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

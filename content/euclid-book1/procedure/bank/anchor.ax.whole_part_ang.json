@@ -1,0 +1,85 @@
+{
+ "id": "anchor.ax.whole_part_ang",
+ "family": "anchor.ax.whole_part_ang",
+ "item": null,
+ "anchor_of": "ax.whole_part_ang",
+ "written_anchor": "ax.whole_part_ang",
+ "taken_from": "sa1_1883_8b",
+ "params": {},
+ "givens": {
+  "B": {
+   "pt": "B",
+   "at": [
+    0.219596047,
+    0.362618694
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.356404105,
+    0.738495742
+   ]
+  },
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.810480699,
+    0.4668076
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.613519149,
+    0.432077965
+   ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "d2": {
+   "seg": "BC"
+  },
+  "d3": {
+   "seg": "AC"
+  },
+  "d4": {
+   "seg": "CQ"
+  },
+  "d5": {
+   "seg": "AQ"
+  },
+  "l1": [
+   "line",
+   "BCQ"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.whole_part_ang",
+     "inputs": [
+      "given:B",
+      "given:A",
+      "given:Q",
+      "given:C"
+     ],
+     "result": [
+      ">",
+      [
+       "a:BAQ"
+      ],
+      [
+       "a:BAC"
+      ]
+     ],
+     "reason": "AC lies inside the angle BAQ: the whole angle BAQ is greater than its part BAC"
+    }
+   ]
+  }
+ ]
+}

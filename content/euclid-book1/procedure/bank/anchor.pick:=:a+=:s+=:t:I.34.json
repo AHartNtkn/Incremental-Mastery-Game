@@ -1,0 +1,93 @@
+{
+ "id": "anchor.pick:=:a+=:s+=:t:I.34",
+ "family": "anchor.pick:=:a+=:s+=:t:I.34",
+ "item": null,
+ "anchor_of": "I.34",
+ "written_anchor": "pick:=:a+=:s+=:t:I.34",
+ "taken_from": "mit1894_06_2",
+ "params": {},
+ "givens": {
+  "h1": [
+   "pg",
+   "ABCD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.34",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AB"
+       ],
+       [
+        "s:CD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AD"
+       ],
+       [
+        "s:BC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BAD"
+       ],
+       [
+        "a:BCD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABC"
+       ],
+       [
+        "a:ADC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABC"
+       ],
+       [
+        "t:ACD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABD"
+       ],
+       [
+        "t:BCD"
+       ]
+      ]
+     ],
+     "reason": "the opposite sides and angles of the parallelogram ABCD are equal, and the diameter BD bisects it",
+     "pick": {
+      "goal": "=:a+=:s+=:t",
+      "menu": [
+       "I.34",
+       "I.4"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

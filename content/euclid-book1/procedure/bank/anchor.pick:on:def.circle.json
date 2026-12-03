@@ -1,0 +1,96 @@
+{
+ "id": "anchor.pick:on:def.circle",
+ "family": "anchor.pick:on:def.circle",
+ "item": null,
+ "anchor_of": "def.circle",
+ "written_anchor": "pick:on:def.circle",
+ "taken_from": "wool1894_06_8b",
+ "params": {},
+ "givens": {
+  "o1": {
+   "circle": [
+    "O",
+    "P"
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.241551028,
+    0.280258779
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.310673254,
+    0.410258779
+   ]
+  },
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.359137414,
+    0.368866477
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "s:OP"
+   ],
+   [
+    "s:OQ"
+   ]
+  ],
+  "d1": {
+   "circle": [
+    "P",
+    "O"
+   ]
+  },
+  "d2": {
+   "circle": [
+    "Q",
+    "O"
+   ]
+  },
+  "d3": {
+   "seg": "OP"
+  },
+  "d4": {
+   "seg": "OQ"
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.circle",
+     "inputs": [
+      "given:o1",
+      "given:O",
+      "given:P",
+      "given:Q",
+      "given:h1"
+     ],
+     "result": [
+      "on",
+      "Q",
+      "OP"
+     ],
+     "reason": "OQ equals OP: Q is on the circle with centre O through P, wherever the line of given length stands",
+     "pick": {
+      "goal": "on",
+      "menu": [
+       "def.IV.6",
+       "def.circle"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

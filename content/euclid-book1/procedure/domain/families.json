@@ -1,5 +1,2424 @@
 [
  {
+  "id": "iv10_smaller_circle_equal",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "F",
+   "O"
+  ],
+  "requested": "the figure of IV.10: AB is cut at C so that the rectangle AB, BC equals the square on AC; BD, equal to AC, is fitted into the circle with centre A through B; F is the centre of the circle about ACD and O of the circle about ABD: the circle ACD (the smaller circle) equals the circle about ABD",
+  "params": {
+   "AB": {
+    "range": [
+     0.48,
+     0.56
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "the figure is determined by AB alone (the cut of II.11 and the fitted line); D above AB",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "=",
+     [
+      "S:AC"
+     ],
+     [
+      "r:ABBC"
+     ]
+    ],
+    [
+     "=",
+     [
+      "s:AC"
+     ],
+     [
+      "s:BD"
+     ]
+    ],
+    [
+     "fit",
+     "BD",
+     "AB"
+    ],
+    [
+     "circle_about",
+     "FA",
+     "ACD"
+    ],
+    [
+     "circle_about",
+     "OA",
+     "ABD"
+    ]
+   ],
+   "lines": [
+    "ACB"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "c:FA"
+    ],
+    [
+     "c:OA"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {}
+ },
+ {
+  "id": "four_centres_circles_equal",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "I",
+   "D",
+   "E",
+   "F",
+   "P",
+   "K",
+   "L",
+   "M"
+  ],
+  "requested": "in the triangle ABC, I is the centre of the inscribed circle and D, E, F the centres of the escribed circles opposite A, B, C; P, K, L, M are the centres of the circles through D, E, F; I, E, F; I, F, D; I, D, E: the four circles are equal",
+  "params": {
+   "BC": {
+    "range": [
+     0.28,
+     0.32
+    ],
+    "real": true
+   },
+   "B_deg": {
+    "range": [
+     62,
+     78
+    ],
+    "real": true
+   },
+   "C_deg": {
+    "range": [
+     45,
+     56
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "B_deg and C_deg are the angles of the triangle at B and C; the in-centre and escribed centres are where the bisectors of its angles, within and without, meet (the item's data: each bisector within, IA, IB, IC, and each straight line without making equal angles with the two sides)",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "=",
+     [
+      "a:BAI"
+     ],
+     [
+      "a:CAI"
+     ]
+    ],
+    [
+     "=",
+     [
+      "a:ABI"
+     ],
+     [
+      "a:CBI"
+     ]
+    ],
+    [
+     "=",
+     [
+      "a:ACI"
+     ],
+     [
+      "a:BCI"
+     ]
+    ],
+    [
+     "=",
+     [
+      "a:BAF"
+     ],
+     [
+      "a:CAE"
+     ]
+    ],
+    [
+     "=",
+     [
+      "a:ABF"
+     ],
+     [
+      "a:CBD"
+     ]
+    ],
+    [
+     "=",
+     [
+      "a:ACE"
+     ],
+     [
+      "a:BCD"
+     ]
+    ],
+    [
+     "circle_about",
+     "PD",
+     "DEF"
+    ],
+    [
+     "circle_about",
+     "KI",
+     "IEF"
+    ],
+    [
+     "circle_about",
+     "LI",
+     "IFD"
+    ],
+    [
+     "circle_about",
+     "MI",
+     "IDE"
+    ]
+   ],
+   "lines": [
+    "AID",
+    "BIE",
+    "CIF",
+    "FAE",
+    "FBD",
+    "DCE"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "c:KI"
+    ],
+    [
+     "c:PD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "c:LI"
+    ],
+    [
+     "c:PD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "c:MI"
+    ],
+    [
+     "c:PD"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {}
+ },
+ {
+  "id": "circumcentre_on_circle_about_vertex",
+  "kind": "proof",
+  "givens": [
+   "O",
+   "A",
+   "B",
+   "C",
+   "D",
+   "P",
+   "Q"
+  ],
+  "requested": "a straight line of given length moves with its ends on two fixed straight lines through O; in one place it is AB, in another CD (CD equal to AB), and P, Q are the centres of the circles about OAB, OCD: Q is on the circle with centre O through P, so the centre of the circle about OAB lies on a circle about O",
+  "params": {
+   "AB": {
+    "range": [
+     0.22,
+     0.3
+    ],
+    "real": true
+   },
+   "angle_deg": {
+    "range": [
+     55,
+     70
+    ],
+    "real": true
+   },
+   "A_deg": {
+    "range": [
+     70,
+     80
+    ],
+    "real": true
+   },
+   "C_deg": {
+    "range": [
+     42,
+     58
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "the fixed lines make the angle angle_deg at O; A_deg and C_deg are the angles OAB and OCD, C_deg the less, so that C is beyond A on the first line and D nearer O than B on the second (the line has moved); AB and CD both of the given length AB",
+   "every angle of the triangles OAB and OCD less than a right angle (A_deg greater than a right angle less angle_deg; the angles at B and D are what remains of two right angles), so that the centres P and Q are within them",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "=",
+     [
+      "s:AB"
+     ],
+     [
+      "s:CD"
+     ]
+    ],
+    [
+     "circle_about",
+     "PO",
+     "OAB"
+    ],
+    [
+     "circle_about",
+     "QO",
+     "OCD"
+    ]
+   ],
+   "lines": [
+    "OAC",
+    "ODB"
+   ]
+  },
+  "goal": [
+   [
+    "on",
+    "Q",
+    "OP"
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {}
+ },
+ {
+  "id": "greater_arc_greater_chord",
+  "kind": "proof",
+  "givens": [
+   "O",
+   "A",
+   "B",
+   "X",
+   "C",
+   "E",
+   "Y",
+   "F"
+  ],
+  "requested": "in a circle (centre O) the greater arc has the greater chord: the arc BXC being greater than the arc EYF, the chord BC is greater than the chord EF",
+  "params": {
+   "OA": {
+    "range": [
+     0.2,
+     0.3
+    ],
+    "real": true
+   },
+   "BC_deg": {
+    "range": [
+     80,
+     140
+    ],
+    "real": true
+   },
+   "EF_deg": {
+    "range": [
+     30,
+     70
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "BC_deg and EF_deg are the angles at the centre on the two arcs, each less than two right angles, BC_deg the greater: the arc BXC is the greater (the item's datum)",
+   "X and Y are points of the arcs the chords subtend (the less arcs), naming them",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    ">",
+    [
+     "u:OABXC"
+    ],
+    [
+     "u:OAEYF"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    ">",
+    [
+     "s:BC"
+    ],
+    [
+     "s:EF"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {}
+ },
+ {
+  "id": "parallels_through_outer_point",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "G",
+   "D",
+   "E"
+  ],
+  "requested": "through a point G without the triangle ABC, GD and GE are drawn parallel to CA and CB, and through A and B, AD and BE parallel to CG, meeting GD and GE in D and E: DE equals AB",
+  "params": {
+   "AB": {
+    "range": [
+     0.25,
+     0.4
+    ],
+    "real": true
+   },
+   "angle_A_deg": {
+    "range": [
+     50,
+     70
+    ],
+    "real": true
+   },
+   "angle_B_deg": {
+    "range": [
+     50,
+     70
+    ],
+    "real": true
+   },
+   "CG": {
+    "range": [
+     0.12,
+     0.25
+    ],
+    "real": true
+   },
+   "CG_deg": {
+    "range": [
+     80,
+     100
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "angle_A_deg and angle_B_deg are the angles of the triangle at A and B; CG_deg is the direction of CG from AB, so that G lies beyond C, without the triangle, and CG is parallel to neither CA nor CB (the parallelograms ADGC, BEGC are not flat)",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "par",
+    "AC",
+    "DG"
+   ],
+   [
+    "par",
+    "BC",
+    "EG"
+   ],
+   [
+    "par",
+    "AD",
+    "CG"
+   ],
+   [
+    "par",
+    "BE",
+    "CG"
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "s:AB"
+    ],
+    [
+     "s:DE"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABC"
+   ]
+  }
+ },
+ {
+  "id": "half_sum_from_the_middle",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "O",
+   "B",
+   "C"
+  ],
+  "requested": "O is the middle point of the straight line AB, and C is any point in AB produced: OC is half the sum of AC and BC",
+  "params": {
+   "AB": {
+    "range": [
+     0.2,
+     0.4
+    ],
+    "real": true
+   },
+   "BC": {
+    "range": [
+     0.08,
+     0.3
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "AB and BC are the given lengths; C is on AB produced beyond B (the item's 'any point in AB produced'; produced beyond A is the same figure lettered the other way)",
+   "half the sum read as multiples: AC and BC together are twice OC",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "=",
+     [
+      "s:AO"
+     ],
+     [
+      "s:BO"
+     ]
+    ]
+   ],
+   "lines": [
+    "AOB",
+    "OBC"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "s:AC",
+     "s:BC"
+    ],
+    [
+     "s:CO",
+     "s:CO"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {}
+ },
+ {
+  "id": "equally_distant_chords_equal",
+  "kind": "proof",
+  "givens": [
+   "O",
+   "A",
+   "B",
+   "P",
+   "C",
+   "D"
+  ],
+  "requested": "in equal circles (centres O and P) straight lines AB and CD equally distant from the centres are equal",
+  "params": {
+   "OA": {
+    "range": [
+     0.12,
+     0.2
+    ],
+    "real": true
+   },
+   "AB": {
+    "range": [
+     0.12,
+     0.3
+    ],
+    "real": true
+   },
+   "gap": {
+    "range": [
+     0.03,
+     0.1
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "AB less than the diameter 2*OA, and greater than a fifth of it (DOMAIN.md ratio bounds); CD is drawn equally distant, so of the same length",
+   "the circles apart (gap between them), so that each figure is read on its own",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "c:OA"
+    ],
+    [
+     "c:PC"
+    ]
+   ],
+   [
+    "eqdist",
+    "OAB",
+    "PCD"
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "s:AB"
+    ],
+    [
+     "s:CD"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {}
+ },
+ {
+  "id": "nearer_chord_greater",
+  "kind": "proof",
+  "givens": [
+   "O",
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "of two straight lines AB, CD in a circle (centre O), CD farther from the centre than AB: AB, the nearer, is the greater",
+  "params": {
+   "OA": {
+    "range": [
+     0.2,
+     0.3
+    ],
+    "real": true
+   },
+   "AB": {
+    "range": [
+     0.25,
+     0.45
+    ],
+    "real": true
+   },
+   "CD": {
+    "range": [
+     0.1,
+     0.22
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "AB greater than CD and both less than the diameter 2*OA: CD is then the farther from the centre (the item's datum)",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "farther",
+    "OCD",
+    "OAB"
+   ]
+  ],
+  "goal": [
+   [
+    ">",
+    [
+     "s:AB"
+    ],
+    [
+     "s:CD"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {}
+ },
+ {
+  "id": "point_on_diameter_greatest_least",
+  "kind": "proof",
+  "givens": [
+   "E",
+   "A",
+   "F",
+   "D",
+   "G"
+  ],
+  "requested": "F a point in the diameter AD of a circle (centre E), not the centre, and G any other point of the circumference: of the lines from F to the circumference FA, through the centre, is the greatest, FG being less, and FD, the rest of the diameter, the least",
+  "params": {
+   "EA": {
+    "range": [
+     0.2,
+     0.3
+    ],
+    "real": true
+   },
+   "EF": {
+    "range": [
+     0.06,
+     0.15
+    ],
+    "real": true
+   },
+   "G_deg": {
+    "range": [
+     40,
+     140
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "EF less than EA: F is between E and D on the diameter AED",
+   "G_deg places G on the circumference off the diameter (any point of it: the same argument)",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [],
+   "lines": [
+    "AEF",
+    "EFD"
+   ]
+  },
+  "goal": [
+   [
+    ">",
+    [
+     "s:AF"
+    ],
+    [
+     "s:FG"
+    ]
+   ],
+   [
+    ">",
+    [
+     "s:FG"
+    ],
+    [
+     "s:DF"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {}
+ },
+ {
+  "id": "perpendicular_at_middle_through_centre",
+  "kind": "proof",
+  "givens": [
+   "O",
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "the circle with centre O is described about the triangle ABC, and D is the middle point of BC: the perpendicular to BC at D passes through O (OD is at right angles to BC)",
+  "params": {
+   "OA": {
+    "range": [
+     0.2,
+     0.3
+    ],
+    "real": true
+   },
+   "B_deg": {
+    "range": [
+     200,
+     230
+    ],
+    "real": true
+   },
+   "C_deg": {
+    "range": [
+     310,
+     340
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "A is at 90 degrees on the circle, B_deg and C_deg place B and C, so that the triangle has its centre O off BC and OD is not flat",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "circle_about",
+     "OA",
+     "ABC"
+    ],
+    [
+     "=",
+     [
+      "s:BD"
+     ],
+     [
+      "s:CD"
+     ]
+    ]
+   ],
+   "lines": [
+    "BDC"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:BDO"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABC"
+   ]
+  }
+ },
+ {
+  "id": "equal_chords_at_a_third_trisect",
+  "kind": "proof",
+  "givens": [
+   "O",
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "from a point A of the circumference of a circle (centre O, AD the diameter through A) two equal chords AB, AC are drawn, each making with the diameter an angle a third of a right angle: A, B and C trisect the circumference",
+  "params": {
+   "OA": {
+    "range": [
+     0.2,
+     0.3
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "the angles BAD, CAD are each a third of a right angle (the item's 30 degrees): with AB equal to AC the figure is fixed up to its size and turn",
+   "the arcs AB, BC, CA are named by points X, D, Z of them (D, the end of the diameter, is on the arc BC)",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "=",
+     [
+      "s:AB"
+     ],
+     [
+      "s:AC"
+     ]
+    ],
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:BAD",
+      "a:BAD",
+      "a:BAD"
+     ]
+    ],
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:CAD",
+      "a:CAD",
+      "a:CAD"
+     ]
+    ]
+   ],
+   "lines": [
+    "AOD"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "u:OAAXB"
+    ],
+    [
+     "u:OABDC"
+    ]
+   ],
+   [
+    "=",
+    [
+     "u:OAAZC"
+    ],
+    [
+     "u:OABDC"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {},
+  "construct": {
+   "X": [
+    "made"
+   ],
+   "Z": [
+    "made"
+   ]
+  }
+ },
+ {
+  "id": "crossed_triangles_equal",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "R"
+  ],
+  "requested": "ACB and ADB are two triangles on the same side of AB, AC equal to BD and AD equal to BC, and AD and BC meet in R: the triangles ARC and BRD are equal in all respects (the remaining sides AR, BR and RC, RD, and the remaining angles RAC, RBD)",
+  "params": {
+   "AB": {
+    "range": [
+     0.3,
+     0.6
+    ],
+    "real": true
+   },
+   "u": {
+    "range": [
+     -0.4,
+     0.35
+    ],
+    "real": true
+   },
+   "h": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "C is at (u*AB, h) and D at ((1-u)*AB, h) from A on AB: AC equals BD and AD equals BC (the item's data), and u less than one half so that AD and BC cross (the item's R)",
+   "'equal in all respects' read as the parts I.26 states: the remaining sides and the remaining angle",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings)"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "=",
+     [
+      "s:AC"
+     ],
+     [
+      "s:BD"
+     ]
+    ],
+    [
+     "=",
+     [
+      "s:AD"
+     ],
+     [
+      "s:BC"
+     ]
+    ]
+   ],
+   "lines": [
+    "ARD",
+    "BRC"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "s:AR"
+    ],
+    [
+     "s:BR"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:CR"
+    ],
+    [
+     "s:DR"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:CAR"
+    ],
+    [
+     "a:DBR"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABC",
+    "ABD"
+   ],
+   "on_lines": [
+    "R"
+   ]
+  }
+ },
+ {
+  "id": "isosceles_perpendiculars_bisect",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "E",
+   "F",
+   "O"
+  ],
+  "requested": "perpendiculars BE, CF are drawn from the angles at the base of the isosceles triangle ABC to the opposite sides, meeting at O: AO bisects the angle at the vertex and the angle FOE between the perpendiculars",
+  "params": {
+   "BC": {
+    "range": [
+     0.3,
+     0.6
+    ],
+    "real": true
+   },
+   "base_angle_deg": {
+    "range": [
+     50,
+     80
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "AB equals AC; the base angles between 50 and 80 degrees, so that the vertical angle is acute and the feet E, F fall on the sides AC, AB",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings)"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "=",
+     [
+      "s:AB"
+     ],
+     [
+      "s:AC"
+     ]
+    ],
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:BEC"
+     ]
+    ],
+    [
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:BFC"
+     ]
+    ]
+   ],
+   "lines": [
+    "AEC",
+    "AFB",
+    "BOE",
+    "COF"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "a:BAO"
+    ],
+    [
+     "a:CAO"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:AOE"
+    ],
+    [
+     "a:AOF"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABC"
+   ],
+   "on_lines": [
+    "E",
+    "F",
+    "O"
+   ],
+   "draws": [
+    "BE",
+    "CF",
+    "AO"
+   ]
+  }
+ },
+ {
+  "id": "parallelogram_one_right_angle",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "the parallelogram ABCD has the angle DAB a right angle: all its angles are right angles",
+  "params": {
+   "AB": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "AD": {
+    "range": [
+     0.15,
+     0.5
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "the parallelogram with a right angle at A is fixed by its sides AB, AD up to position, scale and turn",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings)"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "pg",
+    "ABCD"
+   ],
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:BAD"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:ABC"
+    ]
+   ],
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:BCD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:ADC"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  }
+ },
+ {
+  "id": "angle_exceeds_the_others_obtuse",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C"
+  ],
+  "requested": "the angle BAC of the triangle ABC is greater than the other two angles together: the triangle is obtuse-angled (BAC is greater than a right angle)",
+  "params": {
+   "angle_A_deg": {
+    "range": [
+     92,
+     150
+    ],
+    "real": true
+   },
+   "B_share": {
+    "range": [
+     0.25,
+     0.75
+    ],
+    "real": true
+   },
+   "AB": {
+    "range": [
+     0.3,
+     0.6
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "the angle at A greater than the other two together, i.e. greater than 90 degrees, by at least the margin; B_share is the angle B's share of the other two",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings)"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    ">",
+    [
+     "a:BAC"
+    ],
+    [
+     "a:ABC",
+     "a:ACB"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    ">",
+    [
+     "a:BAC"
+    ],
+    [
+     "R"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABC"
+   ]
+  }
+ },
+ {
+  "id": "quadrilateral_two_adjacent_sides_equal",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "in the quadrilateral ABCD the sides AB and BC are equal and the angle A (DAB) is greater than the angle C (BCD): the side CD is longer than AD",
+  "params": {
+   "AB": {
+    "range": [
+     0.25,
+     0.45
+    ],
+    "real": true
+   },
+   "angle_B_deg": {
+    "range": [
+     70,
+     130
+    ],
+    "real": true
+   },
+   "angle_A_deg": {
+    "range": [
+     60,
+     120
+    ],
+    "real": true
+   },
+   "angle_C_deg": {
+    "range": [
+     50,
+     110
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "angle_A_deg greater than angle_C_deg (the item's datum) and the quadrilateral convex: the angles at A, B, C together less than 360 degrees less the margin, D where the sides from A and C meet",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings)"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "s:AB"
+    ],
+    [
+     "s:BC"
+    ]
+   ],
+   [
+    ">",
+    [
+     "a:BAD"
+    ],
+    [
+     "a:BCD"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    ">",
+    [
+     "s:CD"
+    ],
+    [
+     "s:AD"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  }
+ },
+ {
+  "id": "equilateral_side_produced",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "Q"
+  ],
+  "requested": "ABC is an equilateral triangle and Q a point of BC produced beyond C: Q is nearer to A than to B (QB is greater than QA)",
+  "params": {
+   "AB": {
+    "range": [
+     0.25,
+     0.45
+    ],
+    "real": true
+   },
+   "CQ_over_BC": {
+    "range": [
+     0.2,
+     2.0
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "the equilateral triangle stated by two equalities of its sides; Q on BC produced beyond C",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings)"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "=",
+     [
+      "s:AB"
+     ],
+     [
+      "s:BC"
+     ]
+    ],
+    [
+     "=",
+     [
+      "s:AC"
+     ],
+     [
+      "s:BC"
+     ]
+    ]
+   ],
+   "lines": [
+    "BCQ"
+   ]
+  },
+  "goal": [
+   [
+    ">",
+    [
+     "s:BQ"
+    ],
+    [
+     "s:AQ"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABC"
+   ],
+   "on_lines": [
+    "Q"
+   ]
+  }
+ },
+ {
+  "id": "parallelograms_two_sides_and_angle",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H"
+  ],
+  "requested": "the parallelograms ABCD and EFGH have the adjacent sides AB, AD equal to EF, EH and the included angles DAB, HEF equal: the parallelograms are equal (in every respect: the remaining sides and angles each to each, and the areas)",
+  "params": {
+   "AB": {
+    "range": [
+     0.15,
+     0.3
+    ],
+    "real": true
+   },
+   "AD": {
+    "range": [
+     0.1,
+     0.25
+    ],
+    "real": true
+   },
+   "angle_A_deg": {
+    "range": [
+     40,
+     140
+    ],
+    "real": true
+   },
+   "turn1_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   },
+   "turn2_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "the two parallelograms have the given sides and angle; each is placed apart from the other, turned freely",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings)"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "pg",
+    "ABCD"
+   ],
+   [
+    "pg",
+    "EFGH"
+   ],
+   [
+    "=",
+    [
+     "s:AB"
+    ],
+    [
+     "s:EF"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:AD"
+    ],
+    [
+     "s:EH"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:BAD"
+    ],
+    [
+     "a:FEH"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "s:BC"
+    ],
+    [
+     "s:FG"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:CD"
+    ],
+    [
+     "s:GH"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ABC"
+    ],
+    [
+     "a:EFG"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:BCD"
+    ],
+    [
+     "a:FGH"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ADC"
+    ],
+    [
+     "a:EHG"
+    ]
+   ],
+   [
+    "=",
+    [
+     "q:ABCD"
+    ],
+    [
+     "q:EFGH"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "equal: the item's usage (two parallelograms equal when they agree in two sides and the included angle) is equality in every respect, so the remaining sides and angles each to each and the areas",
+  "figure": {
+   "named": [
+    "ABCD",
+    "EFGH"
+   ]
+  }
+ },
+ {
+  "id": "rhombus_greatest_given_diagonals",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "O"
+  ],
+  "requested": "of all parallelograms having diagonals of given lengths the rhombus is the greatest: ABCD a parallelogram whose diagonals AC, BD meet in O; the rhombus EBFD with the diagonal BD and the other diagonal EF equal to AC is greater than ABCD",
+  "params": {
+   "AB": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "AD": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "angle_A_deg": {
+    "range": [
+     1,
+     179
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "ABCD not a rhombus (AB not equal to AD) and not right-angled at O: the parallelogram is not itself the rhombus, so the comparison is strict",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "pg",
+     "ABCD"
+    ]
+   ],
+   "lines": [
+    "AOC",
+    "BOD"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "s:BE"
+    ],
+    [
+     "s:BF"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:DE"
+    ],
+    [
+     "s:DF"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:BE"
+    ],
+    [
+     "s:DE"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:AC"
+    ],
+    [
+     "s:EF"
+    ]
+   ],
+   [
+    ">",
+    [
+     "q:BEDF"
+    ],
+    [
+     "q:ABCD"
+    ]
+   ]
+  ],
+  "construct": {
+   "E": [
+    "made"
+   ],
+   "F": [
+    "made"
+   ]
+  },
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  }
+ },
+ {
+  "id": "trapezium_diagonal_triangles",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "O"
+  ],
+  "requested": "ABCD a trapezium with AB parallel to CD, its diagonals AC and BD meeting in O: the triangles AOD and BOC are equal",
+  "params": {
+   "AB": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "DC": {
+    "range": [
+     0.1,
+     0.6
+    ],
+    "real": true
+   },
+   "height": {
+    "range": [
+     0.1,
+     0.6
+    ],
+    "real": true
+   },
+   "D_offset": {
+    "range": [
+     -0.4,
+     0.6
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "A at (0, 0), B at (AB, 0), D at (D_offset, height), C at (D_offset + DC, height): AB and DC parallel and in the same sense, so ABCD is a (convex) trapezium; O where AC and BD meet",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "par",
+     "AB",
+     "CD"
+    ]
+   ],
+   "lines": [
+    "AOC",
+    "BOD"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "t:ADO"
+    ],
+    [
+     "t:BCO"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  }
+ },
+ {
+  "id": "trapezium_middle_triangles",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "requested": "ABCD a quadrilateral with AD parallel to BC, E the meeting of its diagonals and F the middle point of BC: the triangles AEF and DEF are equal",
+  "params": {
+   "BC": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "AD": {
+    "range": [
+     0.1,
+     0.6
+    ],
+    "real": true
+   },
+   "height": {
+    "range": [
+     0.1,
+     0.6
+    ],
+    "real": true
+   },
+   "A_offset": {
+    "range": [
+     -0.4,
+     0.6
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "B at (0, 0), C at (BC, 0), A at (A_offset, height), D at (A_offset + AD, height): AD and BC parallel and in the same sense, so ABCD is a (convex) quadrilateral; E where AC and BD meet, F the middle of BC",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "par",
+     "AD",
+     "BC"
+    ],
+    [
+     "=",
+     [
+      "s:BF"
+     ],
+     [
+      "s:CF"
+     ]
+    ]
+   ],
+   "lines": [
+    "AEC",
+    "BED",
+    "BFC"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "t:AEF"
+    ],
+    [
+     "t:DEF"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   [
+    "A",
+    "E",
+    "F"
+   ],
+   [
+    "D",
+    "E",
+    "F"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  }
+ },
+ {
+  "id": "vertex_twice_as_far_triangle_double",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "requested": "triangles ABC and DBC on the common base BC and on the same side of it, the straight line through the vertices A and D meeting the base in E, and EA double ED: the triangle ABC is double the triangle DBC",
+  "params": {
+   "BC": {
+    "range": [
+     0.3,
+     0.7
+    ],
+    "real": true
+   },
+   "E_frac": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "EA": {
+    "range": [
+     0.2,
+     0.7
+    ],
+    "real": true
+   },
+   "angle_deg": {
+    "range": [
+     1,
+     179
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "E strictly between B and C (E_frac in (0, 1)): the case of the item in which the line through the vertices cuts the base itself, the vertices on the same side; the item's other cases (the base produced, the vertices on opposite sides) are this argument with the parts added or taken away",
+   "A at EA from E making the angle angle_deg with EC, D the middle of EA (the item's 'double': EA is twice ED)",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "=",
+     [
+      "s:AE"
+     ],
+     [
+      "s:DE",
+      "s:DE"
+     ]
+    ]
+   ],
+   "lines": [
+    "BEC",
+    "EDA"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "t:ABC"
+    ],
+    [
+     "t:BCD",
+     "t:BCD"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C"
+   ],
+   [
+    "D",
+    "B",
+    "C"
+   ],
+   [
+    "A",
+    "B",
+    "E"
+   ],
+   [
+    "A",
+    "C",
+    "E"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABC",
+    "DBC"
+   ]
+  },
+  "reading": "double: the triangle ABC is the triangle DBC taken twice, and EA is ED taken twice (screen reading conventions, small whole-number ratios read as multiples)"
+ },
+ {
+  "id": "parallelogram_inner_triangle_less",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "P",
+   "Q"
+  ],
+  "requested": "ABCD a parallelogram, P a point of BC between B and C and Q a point of CD between C and D: the triangle APQ is less than the triangle ABD",
+  "params": {
+   "AB": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "AD": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "angle_A_deg": {
+    "range": [
+     1,
+     179
+    ],
+    "real": true
+   },
+   "P_frac": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Q_frac": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "P strictly between B and C (P_frac = BP/BC in (0, 1)) and Q strictly between C and D (Q_frac = CQ/CD in (0, 1)), as the statement has them",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "pg",
+     "ABCD"
+    ]
+   ],
+   "lines": [
+    "BPC",
+    "CQD"
+   ]
+  },
+  "goal": [
+   [
+    ">",
+    [
+     "t:ABD"
+    ],
+    [
+     "t:APQ"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   [
+    "A",
+    "P",
+    "Q"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  }
+ },
+ {
   "id": "square_on_diagonal",
   "kind": "construction",
   "givens": [
@@ -7155,5 +9574,1460 @@
   "figure": {
    "named": []
   }
+ },
+ {
+  "id": "two_triangles_half_parallelogram",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "P"
+  ],
+  "requested": "P any point within the parallelogram ABCD: the triangles PAB and PCD together are half the parallelogram",
+  "params": {
+   "AB": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "AD": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "angle_A_deg": {
+    "range": [
+     1,
+     179
+    ],
+    "real": true
+   },
+   "P_u": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "P_v": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "P strictly within the parallelogram (P_u, P_v in (0, 1)): P = A + P_u AB + P_v AD",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "pg",
+    "ABCD"
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "q:ABCD"
+    ],
+    [
+     "t:ABP",
+     "t:ABP",
+     "t:CDP",
+     "t:CDP"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "half the parallelogram: the parallelogram is double of the two triangles together (the triangles taken twice)",
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   [
+    "P",
+    "A",
+    "B"
+   ],
+   [
+    "P",
+    "B",
+    "C"
+   ],
+   [
+    "P",
+    "C",
+    "D"
+   ],
+   [
+    "P",
+    "D",
+    "A"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  }
+ },
+ {
+  "id": "square_eight_times",
+  "kind": "construction",
+  "givens": [
+   "A",
+   "B"
+  ],
+  "requested": "a square equal to eight times the given square, the square on the given straight line AB, with its construction justified",
+  "params": {
+   "AB": {
+    "range": [
+     0.06,
+     0.09
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "the given square is given by its side AB: its size and place are free and the canvas fixes them (DOMAIN.md); AB is short enough that the figure, whose extent is about four times AB, stays on the canvas",
+   "the perpendiculars are taken on the sides the method names (BC on the left of AB, CE on the left of AC, EF on the left of AE); another side is the same construction",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [],
+  "goal": [
+   [
+    "sq",
+    "AFXY"
+   ],
+   [
+    "=",
+    [
+     "q:AFXY"
+    ],
+    [
+     "S:AB",
+     "S:AB",
+     "S:AB",
+     "S:AB",
+     "S:AB",
+     "S:AB",
+     "S:AB",
+     "S:AB"
+    ]
+   ]
+  ],
+  "construct": {
+   "C": [
+    "made"
+   ],
+   "E": [
+    "made"
+   ],
+   "F": [
+    "made"
+   ],
+   "X": [
+    "made"
+   ],
+   "Y": [
+    "made"
+   ]
+  },
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "a given square: the square on a given straight line (its side), as I.46 describes it; eight times it: the square on AB taken eight times",
+  "figure": {}
+ },
+ {
+  "id": "obtuse_from_greater_square",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C"
+  ],
+  "requested": "in the triangle ABC the square on BC is greater than the squares on BA, AC together: the angle BAC is obtuse",
+  "params": {
+   "AB": {
+    "range": [
+     0.15,
+     0.35
+    ],
+    "real": true
+   },
+   "AC": {
+    "range": [
+     0.15,
+     0.35
+    ],
+    "real": true
+   },
+   "angle_A_deg": {
+    "range": [
+     91,
+     170
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "the angle at A exceeds a right angle: the datum (the square on BC greater than the squares on BA, AC together) holds exactly there (I.47 and the theorem itself); the box is the triangles with that angle obtuse",
+   "AB, AC each at least a fifth of BC (DOMAIN.md, the named figure)",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    ">",
+    [
+     "S:BC"
+    ],
+    [
+     "S:AB",
+     "S:AC"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    ">",
+    [
+     "a:BAC"
+    ],
+    [
+     "R"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "obtuse: greater than a right angle (Def. 11)",
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABC"
+   ]
+  }
+ },
+ {
+  "id": "parallelogram_double_triangles_cut_off",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "K"
+  ],
+  "requested": "E a point in the side AB of the parallelogram ABCD, ED and EC joined, and a straight line HK parallel to AB (H on AD, K on BC) cutting ED and EC in F and G: the parallelogram AHKB is double of either of the triangles EDG and ECF",
+  "params": {
+   "AB": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "AD": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "angle_A_deg": {
+    "range": [
+     1,
+     179
+    ],
+    "real": true
+   },
+   "E_frac": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "k": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "E strictly between A and B (AE = E_frac AB) and H strictly between A and D (AH = k AD): the parallel meets AD, ED, EC and BC themselves, as the statement has it",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "pg",
+     "ABCD"
+    ],
+    [
+     "par",
+     "AB",
+     "HK"
+    ]
+   ],
+   "lines": [
+    "AEB",
+    "AHD",
+    "BKC",
+    "DFE",
+    "CGE",
+    "HFK",
+    "HGK"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "q:ABKH"
+    ],
+    [
+     "t:DEG",
+     "t:DEG"
+    ]
+   ],
+   [
+    "=",
+    [
+     "q:ABKH"
+    ],
+    [
+     "t:CEF",
+     "t:CEF"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "double of the triangle: the parallelogram equals the triangle taken twice",
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  }
+ },
+ {
+  "id": "rectangle_whole_and_part",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C"
+  ],
+  "requested": "the straight line AB is divided at C into any two parts: the rectangle contained by the whole AB and the part BC (Book II Def. 1) is equal to the rectangle contained by the two parts AC, CB together with the square on CB",
+  "params": {
+   "AC": {
+    "range": [
+     0.1,
+     0.35
+    ],
+    "real": true
+   },
+   "CB": {
+    "range": [
+     0.1,
+     0.35
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "C falls between A and B (the item's \"divided into two parts\"); AC and CB each at least a fifth of AB (DOMAIN.md, the named figure)",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [],
+   "lines": [
+    "ACB"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "r:ABBC"
+    ],
+    [
+     "S:BC",
+     "r:ACBC"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "rectangle contained by two straight lines: Book II Def. 1 (DOMAIN.md, the trace test); the part named is CB",
+  "figure": {}
+ },
+ {
+  "id": "square_greater_than_rhombus",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "requested": "a square ABCD and a rhombus ABEF stand on the same base AB, on the same side of it: which has the larger area, and why (the square)",
+  "params": {
+   "side": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "angle_deg": {
+    "range": [
+     1,
+     179
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "|angle_deg - 90| >= 1: a rhombus is not right-angled (Def. 22); at a right angle it is the square itself; left out with the 1° margin (note 61 F4)",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "bounds": [
+   {
+    "differ": [
+     "a:BAF",
+     "R"
+    ]
+   }
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "sq",
+    "ABCD"
+   ],
+   [
+    "rh",
+    "ABEF"
+   ]
+  ],
+  "goal": [
+   [
+    ">",
+    [
+     "q:ABCD"
+    ],
+    [
+     "q:ABEF"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "which has the larger area: the square, stated as the square greater than the rhombus",
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   [
+    "A",
+    "B",
+    "E",
+    "F"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD",
+    "ABEF"
+   ]
+  }
+ },
+ {
+  "id": "touching_circles_common_tangent",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "T",
+   "P",
+   "Q",
+   "U",
+   "V"
+  ],
+  "requested": "two circles, with centres A and B (through P and Q), touching one another without at T, and the straight line UV through T touching both there (their common tangent): the line of centres AB passes through T and is perpendicular to UV (what the common chord bisected at right angles by the line of centres becomes when the circles touch)",
+  "params": {
+   "AT": {
+    "range": [
+     0.15,
+     0.25
+    ],
+    "real": true
+   },
+   "BT": {
+    "range": [
+     0.12,
+     0.22
+    ],
+    "real": true
+   },
+   "P_angle_deg": {
+    "range": [
+     120,
+     240
+    ],
+    "real": true
+   },
+   "Q_angle_deg": {
+    "range": [
+     -60,
+     60
+    ],
+    "real": true
+   },
+   "TU": {
+    "range": [
+     0.18,
+     0.3
+    ],
+    "real": true
+   },
+   "TV": {
+    "range": [
+     0.15,
+     0.3
+    ],
+    "real": true
+   },
+   "Y_frac": {
+    "range": [
+     0.3,
+     0.8
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "the circles touch without at T: T is on AB with AT and TB the radii; UV is perpendicular to AB at T, T between U and V (the figure the statement describes; the statement's data are the touchings, never read off the figure)",
+   "P on the circle with centre A away from T, Q on the circle with centre B away from T (each circle is given by its centre and a point of it)",
+   "Y_frac places the free point Y on TU (any point of the tangent other than T: the same argument)",
+   "the check reads the straight line ATB; the right angles ATU and BTU that the perpendicular to the tangent states are its premises (I.14), each proved in the trace",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "touch_out",
+     "AP",
+     "BQ",
+     "T"
+    ],
+    [
+     "touch",
+     "AP",
+     "TU"
+    ],
+    [
+     "touch",
+     "BQ",
+     "TU"
+    ]
+   ],
+   "lines": [
+    "UTV"
+   ]
+  },
+  "goal": [
+   [
+    "line",
+    "ATB"
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "touching: III Def. 2 (a line) and III Def. 3 (circles), entering by their definitions (DOMAIN.md, the trace test)",
+  "figure": {}
+ },
+ {
+  "id": "parallelograms_on_two_sides",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "K",
+   "L"
+  ],
+  "requested": "on the sides AB, BC of a triangle ABC the parallelograms ABDE, BFGC are described without it, and ED, GF produced meet in H: the parallelogram ACKL described on AC, on the side away from B, with its adjacent sides AL, CK equal and parallel to HB, equals the two parallelograms together",
+  "params": {
+   "Ax": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Ay": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Bx": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "By": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Cx": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "Cy": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "ux": {
+    "range": [
+     -0.5,
+     0.5
+    ],
+    "real": true
+   },
+   "uy": {
+    "range": [
+     -0.5,
+     0.5
+    ],
+    "real": true
+   },
+   "wx": {
+    "range": [
+     -0.5,
+     0.5
+    ],
+    "real": true
+   },
+   "wy": {
+    "range": [
+     -0.5,
+     0.5
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "D = B + u, E = A + u, F = B + w, G = C + w; each parallelogram falls without the triangle (on the side of its base away from the third corner), and ED, GF are not parallel: H is where they meet; L = A + (B - H), K = C + (B - H), so that ACKL falls on the side of AC away from B",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "pg",
+     "ABDE"
+    ],
+    [
+     "pg",
+     "BCGF"
+    ],
+    [
+     "pg",
+     "ACKL"
+    ],
+    [
+     "par",
+     "AL",
+     "BH"
+    ],
+    [
+     "=",
+     [
+      "s:AL"
+     ],
+     [
+      "s:BH"
+     ]
+    ]
+   ],
+   "lines": [
+    "EDH",
+    "GFH"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "q:ABDE",
+     "q:BCGF"
+    ],
+    [
+     "q:ACKL"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "equal in area to these two parallelograms: equal to the two together",
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABC",
+    "ABDE",
+    "BFGC",
+    "ACKL"
+   ]
+  }
+ },
+ {
+  "id": "quadrilateral_half_the_triangle",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "requested": "in the triangle ABC, D the foot of the perpendicular from A on the base BC and E, F the middle points of AB, AC: the quadrilateral EDFA is half the triangle ABC",
+  "params": {
+   "BC": {
+    "range": [
+     0.3,
+     0.8
+    ],
+    "real": true
+   },
+   "D_frac": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "height": {
+    "range": [
+     0.2,
+     0.8
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "D strictly between B and C (D_frac in (0, 1)): the angles at B and C acute, so that the perpendicular falls within the base, as the figure the statement describes",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "=",
+     [
+      "a:ADB"
+     ],
+     [
+      "R"
+     ]
+    ],
+    [
+     "=",
+     [
+      "s:AE"
+     ],
+     [
+      "s:BE"
+     ]
+    ],
+    [
+     "=",
+     [
+      "s:AF"
+     ],
+     [
+      "s:CF"
+     ]
+    ]
+   ],
+   "lines": [
+    "BDC",
+    "AEB",
+    "AFC"
+   ]
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "q:AEDF",
+     "q:AEDF"
+    ],
+    [
+     "t:ABC"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "one-half that of the triangle: the triangle equals the quadrilateral taken twice",
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABC"
+   ]
+  }
+ },
+ {
+  "id": "squares_sum_constant_circle",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "P",
+   "Q"
+  ],
+  "requested": "A, B two fixed points, and P, Q two points the sum of whose squares on their distances from A and B is the same constant: P and Q are equally distant from O, the middle point of AB, so that the locus of such a point is a circle whose centre is O",
+  "params": {
+   "AB": {
+    "range": [
+     0.45,
+     0.7
+    ],
+    "real": true
+   },
+   "OP": {
+    "range": [
+     0.12,
+     0.3
+    ],
+    "real": true
+   },
+   "P_deg": {
+    "range": [
+     20,
+     80
+    ],
+    "real": true
+   },
+   "Q_deg": {
+    "range": [
+     20,
+     80
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "the constant is the sum for the point Q: the item's fixed constant, named by a point that has it",
+   "P and Q on one side of AB with their feet on AB between O and B (P_deg, Q_deg between 20 and 80 degrees from OB, OP less than OB): Euclid's II.9 figure at each foot; a foot between A and O is the same figure with A and B exchanged (lettering), a foot beyond A or B is II.10's figure, another case of the item",
+   "OP below OB, so that each foot falls within AB",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "S:AP",
+     "S:BP"
+    ],
+    [
+     "S:AQ",
+     "S:BQ"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "s:OP"
+    ],
+    [
+     "s:OQ"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "the constant: the sum of the squares for one point Q of the locus; a circle whose centre is O: OP equals OQ",
+  "figure": {}
+ },
+ {
+  "id": "equal_rectangles_common_angle",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "K"
+  ],
+  "requested": "two rectangles of equal area ABCD, AEFG placed with a common angle at A, AB on AE and AD on AG; EF and DC produced meet in H, FG and BC meet in K: HK passes through A",
+  "params": {
+   "AB": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "AD": {
+    "range": [
+     0.2,
+     0.6
+    ],
+    "real": true
+   },
+   "AE": {
+    "range": [
+     0.2,
+     0.8
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "AE longer than AB, so that AG = AB.AD/AE is shorter than AD (the lettering puts E beyond B and G within AD; the other case is the same with the rectangles exchanged)",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "pg",
+     "ABCD"
+    ],
+    [
+     "pg",
+     "AEFG"
+    ],
+    [
+     "=",
+     [
+      "a:BAD"
+     ],
+     [
+      "R"
+     ]
+    ],
+    [
+     "=",
+     [
+      "q:ABCD"
+     ],
+     [
+      "q:AEFG"
+     ]
+    ]
+   ],
+   "lines": [
+    "ABE",
+    "AGD",
+    "EFH",
+    "DCH",
+    "GKF",
+    "BKC"
+   ]
+  },
+  "goal": [
+   [
+    "line",
+    "AKH"
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "HK passes through A: A, K, H are in one straight line",
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   [
+    "A",
+    "E",
+    "F",
+    "G"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD",
+    "AEFG"
+   ]
+  }
+ },
+ {
+  "id": "equilateral_parallelogram_greatest",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "K"
+  ],
+  "requested": "of equiangular parallelograms with equal perimeters the equilateral one is the greatest: the equilateral parallelogram ABCD and the parallelogram AEFG placed with their equal angles at A, AB on AE and AD on AG, GF meeting BC in K; ABCD is greater than AEFG",
+  "params": {
+   "side": {
+    "range": [
+     0.2,
+     0.5
+    ],
+    "real": true
+   },
+   "x_frac": {
+    "range": [
+     0.0,
+     1.0
+    ],
+    "real": true
+   },
+   "angle_A_deg": {
+    "range": [
+     1,
+     179
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "AE = side + x, AG = side - x with 0 < x < side (x_frac in (0, 1)): AEFG is not equilateral, E lies beyond B and G within AD (the other case is the same with AB and AD exchanged)",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "base": [
+    [
+     "pg",
+     "ABCD"
+    ],
+    [
+     "pg",
+     "AEFG"
+    ],
+    [
+     "=",
+     [
+      "s:AB"
+     ],
+     [
+      "s:AD"
+     ]
+    ],
+    [
+     "=",
+     [
+      "s:AB",
+      "s:AD",
+      "s:BC",
+      "s:CD"
+     ],
+     [
+      "s:AE",
+      "s:AG",
+      "s:EF",
+      "s:FG"
+     ]
+    ]
+   ],
+   "lines": [
+    "ABE",
+    "AGD",
+    "GKF",
+    "BKC"
+   ]
+  },
+  "goal": [
+   [
+    ">",
+    [
+     "q:ABCD"
+    ],
+    [
+     "q:AEFG"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "the greatest: the equilateral parallelogram is greater than any other equiangular one of the same perimeter, shown on one placed with it at the common angle",
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   [
+    "A",
+    "E",
+    "F",
+    "G"
+   ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD",
+    "AEFG"
+   ]
+  }
+ },
+ {
+  "id": "square_diagonal_less_than_rectangle",
+  "kind": "proof",
+  "givens": [
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H"
+  ],
+  "requested": "Euclid's II.14 figure: BCDE a rectangle with BE greater than ED, BE produced to F with EF equal to ED, G the middle point of BF, and DE produced to H with GH equal to GB, so that the square on EH equals the rectangle: the diagonal of the square on EH is less than the diagonal BD of the rectangle",
+  "params": {
+   "BE": {
+    "range": [
+     0.35,
+     0.6
+    ],
+    "real": true
+   },
+   "ED": {
+    "range": [
+     0.12,
+     0.3
+    ],
+    "real": true
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ],
+    "real": true
+   }
+  },
+  "constraints": [
+   "ED less than BE: a rectangle with BE equal to ED is itself the square (II.14), and its diagonal is not less; the greater side is named BE, as in II.14",
+   "H on DE produced beyond E, on the side of BF away from the rectangle (II.14's semicircle)",
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it (note 65 K1; productions.item_readings); a circle's points are on it by the statement's data (their \"on\"), never read off the figure"
+  ],
+  "bounds": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "pg",
+    "BCDE"
+   ],
+   [
+    "line",
+    "BGF"
+   ],
+   [
+    "line",
+    "BEF"
+   ],
+   [
+    "line",
+    "DEH"
+   ],
+   [
+    "=",
+    [
+     "a:BED"
+    ],
+    [
+     "R"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:EF"
+    ],
+    [
+     "s:DE"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:BG"
+    ],
+    [
+     "s:FG"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:GH"
+    ],
+    [
+     "s:BG"
+    ]
+   ],
+   [
+    ">",
+    [
+     "s:BE"
+    ],
+    [
+     "s:DE"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    ">",
+    [
+     "s:BD"
+    ],
+    [
+     "s:EX"
+    ]
+   ]
+  ],
+  "construct": {
+   "X": [
+    "made"
+   ]
+  },
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "the diagonal of the square: EX, the square EHXY on EH described in the figure; less than that of the rectangle: EX less than BD",
+  "figure": {}
  }
 ]
