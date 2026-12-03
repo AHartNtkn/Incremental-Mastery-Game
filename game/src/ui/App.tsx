@@ -97,7 +97,6 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const choices = lessonChoices(g, nodes, model);
   const built = nodes.filter((n) => g.sites[n.id] === "built");
   const builtOn = builtDays(g.events);
-  const allBuilt = built.length === nodes.length;
   const ripe = g.purse.ripe;
   const forecast = inflowForecast(g.purse);
   const perHour = ripeningPerDay(g.purse) / 24;
@@ -149,8 +148,6 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     if (id === "hall")
       return setNote({ title: "Town hall", text: `A new day starts in ${countdown(day.left)}. That's when the day's research is chosen.` });
     if (id.startsWith("monument:")) return setMonument(id.slice(9));
-    if (id === "wonder")
-      return setNote({ title: "The wonder", text: allBuilt ? "Everything is ready for it. It isn't in this version yet." : `It can rise once every building stands. ${built.length} of ${nodes.length} stand now.` });
     const n = byId.get(id)!;
     if (g.sites[id] === "built") return setOpen({ id, kind: "research", first: false });
     const paid = unstarted(g);
@@ -204,7 +201,6 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           const bought = g.coins.monuments.includes(m.id);
           return { id: m.id, open, bubble: label ? { kind: bought ? "research" : "build", label, dim: !bought && !canBuyMonument(g.coins, m.id, open) } : undefined };
         })}
-        wonder={{ open: allBuilt, show: built.length >= Math.min(3, nodes.length), label: `🏠 ${built.length} of ${nodes.length}` }}
         onBubble={onBubble}
         onBuilding={(id) => { setNote(null); setPeek(peek?.id === id ? null : { id, x: 0, y: 0 }); }}
         onGround={() => { setPeek(null); setNote(null); setMonument(null); }}

@@ -54,7 +54,6 @@ export type GameState = {
   events: Event[];
   /** The second currency and the knowledge that gates it (coins.ts, README choice 14). */
   coins: Coins;
-  wonderDone?: boolean;
   /** The lattice day the town was founded. The planner's rollout seed counts days from it, not calendar days,
    *  so the plan is a function of the town's own history (decision 2026-12-01 "The planner's seed counts the
    *  town's days"). */

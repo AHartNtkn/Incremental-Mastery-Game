@@ -1,6 +1,6 @@
-// The town fills the screen. Where every plot, the hall and the wonder stand,
+// The town fills the screen. Where every plot and the hall stand,
 // every piece of art (ground, foundations, each building and each of its
-// upgrades, sites, hall, wonder, monuments) and how a building grows come
+// upgrades, sites, hall, monuments) and how a building grows come
 // from the town (game/src/content/town.ts, read from the subject's town
 // folder, game/TOWN.md), the same for every player. This file draws the
 // sprites it is given and decides no look. Only built buildings and plots with work on them are drawn, so
@@ -60,18 +60,17 @@ export function Town(props: {
   /** Each monument of the town file and whether it is open (its puzzle's units learned); only open ones show,
    *  with their bubble (its price, or what its puzzle adds) when there is one. */
   monuments: { id: string; open: boolean; bubble?: Bubble }[];
-  wonder: { open: boolean; show: boolean; label?: string };
   hall?: Bubble;
-  onBubble: (id: string | "hall" | "wonder") => void;
+  onBubble: (id: string | "hall") => void;
   onBuilding: (id: string, at: { x: number; y: number }) => void;
   onGround: () => void;
 }) {
-  const { hall, wonder, plots, scenery, growth } = props.town;
+  const { hall, plots, scenery, growth } = props.town;
   const ground = scenery.ground;
   const placeOf = new Map(props.town.monuments.map((m) => [m.id, m]));
   const bubbleOf = new Map(props.monuments.map((m) => [m.id, m.bubble]));
   const shown = props.monuments.filter((m) => m.open && placeOf.has(m.id)).map((m) => placeOf.get(m.id)!);
-  const pts = [hall, ...props.plots.map((p) => plots[p.node.id]), ...shown, ...(props.wonder.show ? [wonder] : [])];
+  const pts = [hall, ...props.plots.map((p) => plots[p.node.id]), ...shown];
   const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
   let x0 = Math.min(...xs) - 110, x1 = Math.max(...xs) + 110, y0 = Math.min(...ys) - 120, y1 = Math.max(...ys) + 80;
   // A phone held upright gets a narrower frame, so the town isn't drawn tiny.
@@ -120,12 +119,6 @@ export function Town(props: {
           {bubbleOf.get(m.id) && <g transform="translate(0,-30)"><BubbleMark b={bubbleOf.get(m.id)!} onClick={() => props.onBubble(`monument:${m.id}`)} /></g>}
         </g>
       ))}
-      {props.wonder.show && (
-        <g className={`wonder ${props.wonder.open ? "open" : ""}`} transform={`translate(${wonder.x},${wonder.y})`} onClick={(e) => { e.stopPropagation(); props.onBubble("wonder"); }}>
-          <Art sprite={props.wonder.open ? scenery["wonder-open"] ?? scenery.wonder : scenery.wonder} />
-          {props.wonder.label && <text y={48} textAnchor="middle" className="count">{props.wonder.label}</text>}
-        </g>
-      )}
     </svg>
   );
 }

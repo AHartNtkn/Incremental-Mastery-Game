@@ -79,8 +79,6 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
 - **Tapping a building** gives its research countdown; tapping the town
   hall says when the next day starts and that it brings the day's plots and
   research.
-- **The wonder** appears once a few buildings stand and opens when every
-  building stands. Its capstone is not built yet.
 
 ## Content contract
 
@@ -118,7 +116,7 @@ These fill gaps no decision covers yet. None is settled design.
 1. **One building per DAG node.** The town is data: each subject's folder
    `game/content/<subject>/town/`, laid out in [`TOWN.md`](TOWN.md)
    (decision 2026-12-01 "The town is a folder per subject, with a folder
-   per building"): `layout.json` places the hall, the wonder and every
+   per building"): `layout.json` places the hall and every
    plot; `monuments.json` the
    monuments, each naming its one puzzle in the subject's
    `interfaces/src/<subject>/puzzles.ts` (each opens when the units its
@@ -311,5 +309,4 @@ These fill gaps no decision covers yet. None is settled design.
       player's non-dominated set; the puzzle's bonus is note 85's B_p(g)
       on the hypervolume gap of that set (note 76 Prop. 8, note 82 R3),
       and income is X·F with F = 1 + Σ B_p (`src/core/puzzles.ts`,
-      `coins.ts`). The real puzzles wait for the skill graph; the wonder
-      stays as it is.
+      `coins.ts`). The real puzzles wait for the skill graph.

@@ -65,9 +65,9 @@ export type Point = { x: number; y: number };
  *  file's width and height (the ground repeats as a tile of that size). */
 export type Sprite = { svg: string; width?: number; height?: number };
 
-/** layout.json: where the hall, the wonder and each node's plot stand (plots keyed by node id), and how a
+/** layout.json: where the hall and each node's plot stand (plots keyed by node id), and how a
  *  building grows with its research (drawn at scale base + step × growth). */
-export type Layout = { hall?: Point; wonder?: Point; plots?: Record<string, Point>; growth?: { base: number; step: number } };
+export type Layout = { hall?: Point; plots?: Record<string, Point>; growth?: { base: number; step: number } };
 
 /** buildings/<node>/building.json: the building's own upgrades, in level order (note 88 §4b: level 1 opens the
  *  workshop, the first entry, and every later level is one upgrade the player picks in any order; every building

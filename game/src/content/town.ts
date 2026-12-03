@@ -7,8 +7,7 @@
 // What the files do not author is placed by the stopgap of game/README.md choice 1, and only that: a node with
 // no plot goes on a spiral outside every authored plot (earlier skills nearer the centre); a node with no
 // building.svg gets one of the defaults' stopgap houses and a --hue paint, both by a hash of its id; an
-// upgrade with no art file shows its icon at the next spot; the hall stands at the origin and the wonder past
-// the last building. A subject whose town is not authored yet still plays, and the loader says how many
+// upgrade with no art file shows its icon at the next spot; the hall stands at the origin. A subject whose town is not authored yet still plays, and the loader says how many
 // buildings are on the stopgap.
 
 import type { Flourish, Monument, Node, Point, Sprite, TownFiles } from "./schema";
@@ -19,12 +18,11 @@ import { TOWN_DEFAULTS, type TownDefaults } from "./art";
 export type Building = Point & { building?: Sprite; paint: Record<string, string>; levels: Flourish[]; upgrades: Record<string, Sprite>; spots: Point[] };
 
 /** The parts of the town that are not buildings, each one SVG file of scenery/. */
-export const SCENERY = ["ground", "foundation", "site", "site-laid", "hall", "wonder", "wonder-open", "monument"] as const;
+export const SCENERY = ["ground", "foundation", "site", "site-laid", "hall", "monument"] as const;
 
 /** The town as drawn: every node placed, every sprite chosen. */
 export type Town = {
   hall: Point;
-  wonder: Point;
   plots: Record<string, Building>;
   /** ℓ_max: the number of upgrades every building has (note 88 §4b). */
   levels: number;
@@ -96,9 +94,9 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
   const hall = layout.hall ?? { x: 0, y: 0 };
   const plots: Town["plots"] = {};
   for (const n of nodes) if (authored[n.id]) plots[n.id] = dress(n, authored[n.id]);
-  // The stopgap spiral starts outside every authored place (plots, the wonder, the monuments), so it never lands
+  // The stopgap spiral starts outside every authored place (plots and monuments), so it never lands
   // on one (game review 21 F1).
-  const authoredPlaces = [...Object.values(plots), ...(layout.wonder ? [layout.wonder] : []), ...monuments];
+  const authoredPlaces = [...Object.values(plots), ...monuments];
   const reach = Math.max(0, ...authoredPlaces.map((p) => Math.hypot(p.x - hall.x, (p.y - hall.y) / 0.72)));
   let k = 1;
   while (reach > 0 && SPACING * Math.sqrt(k + 3.2) < reach + SPACING) k++;
@@ -107,11 +105,9 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
     const s = spiral(k++);
     plots[n.id] = dress(n, { x: hall.x + s.x, y: hall.y + s.y });
   }
-  const far = spiral(k + 3);
   const scenery = Object.fromEntries(SCENERY.map((p) => [p, art[`scenery/${p}`] ?? defaults.art[`scenery/${p}`]]));
   return {
     hall,
-    wonder: layout.wonder ?? { x: hall.x + far.x, y: hall.y + far.y },
     plots,
     levels: counts.size ? [...counts][0] : 0,
     scenery,

@@ -9,14 +9,14 @@ have its own art. Art is real SVG files, never text inside JSON.
 
 ```
 game/content/<subject>/town/
-  layout.json              where things stand: hall, wonder, each plot (by node id), growth
+  layout.json              where things stand: hall, each plot (by node id), growth
   monuments.json           each monument: id, place, the id of its one puzzle
   buildings/<node id>/     one folder per building, named by its DAG node
     building.json          the building's own upgrades in level order (id, icon, name)
     building.svg           the building
     <upgrade id>.svg       the art each upgrade adds, one file per upgrade
   scenery/                 the parts that are not buildings, each optional
-    ground.svg foundation.svg site.svg site-laid.svg hall.svg wonder.svg wonder-open.svg monument.svg
+    ground.svg foundation.svg site.svg site-laid.svg hall.svg monument.svg
   monuments/<id>.svg       a monument's own art, optional
 ```
 

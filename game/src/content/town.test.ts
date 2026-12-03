@@ -7,9 +7,9 @@ import { STUB_MODULE } from "./stub";
 import { STUB } from "./stub-package";
 
 const nodes = normalize(STUB);
-const file = (plots: Layout["plots"], extra: TownFiles & { wonder?: Layout["wonder"]; hall?: Layout["hall"] } = {}): TownFiles => {
-  const { wonder, hall, ...rest } = extra;
-  return { layout: { plots, wonder, hall }, ...rest };
+const file = (plots: Layout["plots"], extra: TownFiles & { hall?: Layout["hall"] } = {}): TownFiles => {
+  const { hall, ...rest } = extra;
+  return { layout: { plots, hall }, ...rest };
 };
 
 describe("the town is read from the town file (decision 2026-11-23 'Fixed, authored town layout')", () => {
@@ -21,15 +21,13 @@ describe("the town is read from the town file (decision 2026-11-23 'Fixed, autho
       expect(t.plots[n.id].building).toBe(STUB.town!.art![`buildings/${n.id}/building`]);
     }
     expect(t.hall).toEqual(STUB.town!.layout!.hall);
-    expect(t.wonder).toEqual(STUB.town!.layout!.wonder);
     for (const n of nodes) expect(t.plots[n.id].levels).toEqual(STUB.town!.buildings![n.id].upgrades);
     expect(t.levels).toBe(STUB.town!.buildings![nodes[0].id].upgrades!.length);
   });
-  it("puts an authored plot, hall, wonder and look exactly where the file says", () => {
-    const t = townOf(nodes, file({ [nodes[0].id]: { x: 500, y: -40 } }, { hall: { x: 10, y: 20 }, wonder: { x: -300, y: 0 } }));
+  it("puts an authored plot, hall and look exactly where the file says", () => {
+    const t = townOf(nodes, file({ [nodes[0].id]: { x: 500, y: -40 } }, { hall: { x: 10, y: 20 } }));
     expect(t.plots[nodes[0].id]).toMatchObject({ x: 500, y: -40 });
     expect(t.hall).toEqual({ x: 10, y: 20 });
-    expect(t.wonder).toEqual({ x: -300, y: 0 });
   });
   it("places what the file leaves out on the stopgap spiral, outside every authored plot", () => {
     const placed = { [nodes[0].id]: { x: 200, y: 0 }, [nodes[1].id]: { x: -150, y: 90 } };
@@ -38,12 +36,12 @@ describe("the town is read from the town file (decision 2026-11-23 'Fixed, autho
     const reach = Math.max(...Object.values(placed).map((p) => Math.hypot(p.x, p.y / 0.72)));
     for (const id of t.unplaced) expect(Math.hypot(t.plots[id].x, t.plots[id].y / 0.72)).toBeGreaterThan(reach);
   });
-  it("keeps the stopgap spiral off an authored wonder and monuments (game review 21 F1)", () => {
+  it("keeps the stopgap spiral off authored monuments (game review 21 F1)", () => {
     for (const k of [1, 2, 3, 4]) {
       const plots = Object.fromEntries(nodes.slice(0, k).map((n, i) => [n.id, { x: 40 * i, y: 30 }]));
-      const wonder = { x: 83, y: 192 }, monument = { id: "m", x: -150, y: -260, puzzle: "p" };
-      const t = townOf(nodes, file(plots, { wonder, monuments: [monument] }));
-      for (const id of t.unplaced) for (const p of [wonder, monument]) expect(Math.hypot(t.plots[id].x - p.x, t.plots[id].y - p.y)).toBeGreaterThan(60);
+      const monument = { id: "m", x: -150, y: -260, puzzle: "p" };
+      const t = townOf(nodes, file(plots, { monuments: [monument] }));
+      for (const id of t.unplaced) for (const p of [monument]) expect(Math.hypot(t.plots[id].x - p.x, t.plots[id].y - p.y)).toBeGreaterThan(60);
     }
   });
   it("with no town files, places every node on the stopgap with the default building's upgrades", () => {

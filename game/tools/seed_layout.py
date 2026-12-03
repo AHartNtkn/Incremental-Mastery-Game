@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DX, DY = 135.0, 115.0   # grid spacing: room for a building and all its upgrades side by side and row on row
-R_INNER = 200.0         # no plot nearer the hall than this, clear of the hall and the wonder
+R_INNER = 200.0         # no plot nearer the hall than this, clear of the hall
 SQUASH = 0.8            # the disc is drawn a little flattened, as the town is seen at a slant
 
 
@@ -64,7 +64,7 @@ def main(subject: str) -> None:
         at += len(members)
         for nid, (x, y) in zip(members, mine):
             plots[nid] = {"x": round(x), "y": round(y)}
-    layout = {"hall": {"x": 0, "y": 0}, "wonder": {"x": 0, "y": -130}, "plots": plots}
+    layout = {"hall": {"x": 0, "y": 0}, "plots": plots}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(layout, indent=1) + "\n")
     print(f"{out}: {len(plots)} plots in {len(order)} districts")

@@ -318,7 +318,7 @@ Only the project lead withdraws a question. Cite his message.
 
 | ID | Question | Withdrawn by |
 |---|---|---|
-| Q-WONDER | What are the wonder's (single capstone project's) problems? | The project lead moved from one wonder to monuments that each hold a puzzle (11-26 19:26, 11-27 00:43); design.md Part C item 7. Its successor is Q-MONUMENT and Q-PUZZLESET. |
+| Q-WONDER | What are the wonder's (single capstone project's) problems? | The project lead moved from one wonder to monuments that each hold a puzzle (11-26 19:26, 11-27 00:43); the wonder is gone from the game. Its successor is Q-MONUMENT and Q-PUZZLESET. |
 | Q-REVIEWROUNDS | How many independent readers review a theory note, and when is a round clean? (notes 96, 97, 103, 107, 113) | The project lead, decision 2026-12-01 "Process has to earn its place" |
 | Q-STALENESS | How does a stage know which of its units to rerun, and when a stage is stale? (notes 93, 114, 115) | The project lead, same decision: no automated run over about 15 minutes, git says what changed |
 | Q-LICENCE | Who may change a tool, and how is a change licensed? (notes 66 in part, 87, 108) | The project lead, same decision |

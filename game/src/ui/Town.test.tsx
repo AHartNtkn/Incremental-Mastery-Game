@@ -9,7 +9,7 @@ import { STUB } from "../content/stub-package";
 const nodes = normalize(STUB);
 const town = townOf(nodes, { ...STUB.town!, monuments: [{ id: "w", x: 300, y: -200, puzzle: "field" }] });
 const draw = (open: boolean) => renderToStaticMarkup(createElement(Town, {
-  plots: [], town, monuments: [{ id: "w", open }], wonder: { open: false, show: false },
+  plots: [], town, monuments: [{ id: "w", open }],
   onBubble: () => {}, onBuilding: () => {}, onGround: () => {},
 }));
 
@@ -26,7 +26,7 @@ describe("the town draws the town file's monuments", () => {
     const t = townOf(nodes, { layout: { plots: { [id]: { x: 0, y: 0 } } }, buildings: Object.fromEntries(nodes.map((n) => [n.id, { upgrades: two }])),
       art: { [`buildings/${id}/building`]: { svg: "<g class='h0'/>" }, [`buildings/${id}/workshop`]: { svg: "<g class='mill'/>" } } });
     const plot = (bought: number) => renderToStaticMarkup(createElement(Town, {
-      plots: [{ node: nodes[0], state: "built", fill: 0, growth: 0, flourishes: t.plots[id].levels.slice(0, bought) }], town: t, monuments: [], wonder: { open: false, show: false },
+      plots: [{ node: nodes[0], state: "built", fill: 0, growth: 0, flourishes: t.plots[id].levels.slice(0, bought) }], town: t, monuments: [],
       onBubble: () => {}, onBuilding: () => {}, onGround: () => {},
     }));
     expect(plot(0)).toContain("<g class='h0'/>");
