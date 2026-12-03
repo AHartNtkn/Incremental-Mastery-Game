@@ -1,5 +1,25 @@
 # The game's design
 
+## Philosophy: mastery learning
+
+> **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
+
+**What it is.** A skill is mastered when the learner can do all of it, correctly, without help, every time, to a standard fixed in advance and the same for everyone. Time varies; the standard doesn't. Nothing is taught on top of something not yet mastered. Each learner works at their frontier, the skills whose parts they have all mastered. Mastery has to be shown and then kept.
+
+**The graph.** A skill is anything a learner can get wrong on its own: an operation, recognising that a move applies, choosing between moves, or doing several skills together. The graph has one node per skill, and an edge from A to B when doing B always involves doing A. It is a fact about the subject, worked out from its content before release, the same for everyone, and independent of how any skill is presented. Each lesson adds exactly one new skill on top of skills already mastered.
+
+**The interfaces.** Separately, every skill has an interface built from a shared library of drag components. Every drag is one step, so the interface records, for every attempt, which steps were taken, which went wrong and how long each took. No interface ever performs a step that is a skill, so every step a learner must master is one the learner performs. That recording is what lets blame and credit go to the right step without a separate analysis of each attempt.
+
+**How this game adapts mastery learning:**
+- *Problems are hands-on tasks, not answers.* There's no text box. A problem is a small playground: any valid route counts, a wrong move costs only time, undo is free, and the stored solution is a guide, never the only accepted route.
+- *Mastery includes fluency.* An attempt is graded by its time against par, so slow-but-correct shows up as weakness instead of passing silently.
+- *Blame and credit are per step.* A slow or wrong step counts against the skill it exercises, and a correct one credits it, wherever it happened, using what the interface recorded.
+- *The graph is fixed for everyone.* Player data never changes it. Only each player's frontier and memory differ.
+- *Memory is modelled per skill*, and a planner chooses each day's reviews from that model. The player sees it as things growing and needing tending, not as numbers.
+- *Learning drives the game, never the reverse.* Buying a skill starts its lesson. Reviews keep the town's income up, and forgetting lowers it. Nothing in the game rewards a choice that is worse for learning.
+- *Lessons have limits.* Retries pose a new problem; a lesson that keeps failing ends and comes back later; a failed lesson earns nothing.
+- *Every problem is written for its skill*, and there are enough of them that none is repeated while the player could still remember it.
+
 **How the design is made.** Anthony, 2026-12-01 21:08: "The research is
 what the design is supposed to be based on. I have a few high level goals,
 but the research is a much bigger authority than me; it is what reduces

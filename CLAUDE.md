@@ -4,6 +4,18 @@
 Anthony's confirmed statement of what this project is and how to work on
 it, and it overrides any conflicting instruction below.
 
+## Philosophy sections are locked (read first)
+
+Each foundational area has a short philosophy section at the top of the
+file it governs, marked **Locked**. These sections are what all other work
+is checked against. Nobody edits a locked section without Anthony's
+approval of that specific change: propose the change to him with what
+would change and why, and wait. Every other document is edited freely
+under the rules below. Where any other text disagrees with a locked
+section, the other text is wrong and is fixed.
+
+Locked so far: mastery learning ([`docs/design.md`](docs/design.md#philosophy-mastery-learning)).
+
 ## Anthony's rulings (read first)
 
 These are his standing rulings, the ones threads have broken. Each line
