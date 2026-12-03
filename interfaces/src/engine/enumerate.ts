@@ -1,4 +1,4 @@
-// Route enumeration through the real interface code (brainstorm 08 §3, G6–G7).
+// Route enumeration through the real interface code (brainstorm 08 §3).
 //
 // Breadth-first over sets of committed moves, keyed by the moves' label-free
 // canonical keys, so reorderings of the same moves are one node. Only sound

@@ -652,8 +652,7 @@ records a judgment for each entry. It does not check its own outputs.
   subtrees counted once (`Item.stateKey`), exactly (rule 11), instead of
   stopping at a node limit.
 - **Item gates run as a stage** (`interfaces/scripts/run_gates.ts`, the
-  gates stage after interfaces): P, G1–G5, G8–G14, G16. G6, G7 and G15 read
-  the DAG and belong after the dag stage.
+  gates stage after interfaces): P, G1–G5, G8–G14, G16.
 
 **Why.** Measured on grade 4's stored bank (docs/tools/item-compiler-and-gates.md
 §1): 241 of 262 problems compiled and G10 passed 19 of 218 exhausted items.

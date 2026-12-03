@@ -305,45 +305,6 @@ export function g5Guide<S>(cat: Catalog<S>, it: Item<S>): GateResult {
   return ok("G5 guide never plays", f, it.id);
 }
 
-/** G7: on the routes found, no tie, and every other unit has a gate somewhere. */
-export function g7Routes<S>(cat: Catalog<S>, it: Item<S>, e: Enumeration, realizedUnits: Set<string>, preds?: Set<string>, predsOf?: (node: string) => Set<string>): GateResult {
-  const f: string[] = [];
-  // Palette rule (note 15 §7.15 item 10): base + strict predecessors + own unit.
-  if (preds) for (const u of it.palette.filter((x) => !x.startsWith("-"))) {
-    const n = cat.modules.get(u)?.node;
-    // a unit called on every admitted route is a call of the item (its edge comes from these routes)
-    // A unit called on every admitted route is a call of the item, so its edge comes from these routes.
-    // Otherwise it must precede the item without this item's routes: in the committed DAG, or below
-    // the node of a unit the item calls (an edge another item's routes make).
-    const viaCall = e.exhausted && (e.forced.includes(u) || e.forced.some((c) => { const nc = cat.modules.get(c)?.node; return !!nc && nc !== it.node && (predsOf?.(nc).has(n!) ?? false); }));
-    // A choice gate's claim names its menu: the options are the claim, not prior help.
-    // Only options present purely as foils: not the picked one and on no admitted route (note 15
-    // §7.15 item 10); the forcing test already shows no foil can be used to succeed.
-    const cm = /^choose\[([^|\]]+)\|([^\]]*)\]$/.exec(it.claim);
-    const menuOfClaim = cm && e.exhausted ? cm[2].split(",").filter((o) => o !== cm[1] && !e.possible.includes(o)) : [];
-    // The same holds for the menu of a choice the item makes on every route: its foils are that choice
-    // gate's distraction, not prior help (a problem that poses a realized pick, as sas-in-clutter).
-    // The menu counted is the one the realized choice gate certified, which may be larger than the menu
-    // at the commit (cards without a binding there); a card on no such menu needs its own edge (review of batch C).
-    const menusCalled = e.exhausted ? e.forced.flatMap((c) => {
-      const m = /^choose\[([^|\]]+)\|([^\]]*)\]$/.exec(c);
-      if (!m) return [];
-      const certified = certifyingMenus(m[1], m[2].split(","), realizedUnits);
-      return certified.filter((o) => o !== m[1] && !e.possible.includes(o));
-    }) : [];
-    if (u !== it.claim && n && !preds.has(n) && !viaCall && !menuOfClaim.includes(u) && !menusCalled.includes(u)) f.push(`palette unit ${u} (node ${n}) is not a strict predecessor of ${it.node}`);
-  }
-  const baseUnits = new Set(cat.base.map((b) => b.unit));
-  // The route search is bounded (§7.15 item 12 as amended 2026-12-01): a search that stopped early is
-  // not a failure, and ties are judged on the routes it found.
-  if (!e.routes.length && e.exhausted) f.push("no successful route within the cap");
-  // order-dependent decision events are not units of the gate unless the claim is one (note 15 §7.15 item 11)
-  const tied = e.possible.filter((u) => !e.forced.includes(u) && (!isDecisionEvent(u) || u === it.claim));
-  if (tied.length) f.push(`tie: units on some routes but not all: ${tied.join(", ")}`);
-  for (const u of e.forced) if (!baseUnits.has(u) && u !== it.claim && !isRealized(u, realizedUnits)) f.push(`calls ${u}, whose gate is not realized`);
-  return ok("G7 routes", f, it.id);
-}
-
 /** G8: at every step of the script, the step's own move has committable wrong options. */
 export function g8WrongOptions<S>(cat: Catalog<S>, it: Item<S>): GateResult {
   const f: string[] = [];

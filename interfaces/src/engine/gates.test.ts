@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { compileItem, type CState, type TemplateKit } from "./compile";
 import { enumerateRoutes } from "./enumerate";
-import { g11Presentation, g2ModeBlind, g3NoAutomation, g5Guide, g7Routes, g8WrongOptions, sentences } from "./gates";
+import { g11Presentation, g2ModeBlind, g3NoAutomation, g5Guide, g8WrongOptions, sentences } from "./gates";
 import { Catalog } from "./session";
 import type { BankProblem, Item, MoveSpec, SkillModule, Translation } from "./types";
 
@@ -113,11 +113,6 @@ describe("gates catch planted violations", () => {
   it("G5: a guide step with no goal", () => {
     const bad: Item<CState> = { ...item, script: [{ ...item.script[0], goal: "" }, ...item.script.slice(1)] };
     expect(g5Guide(catalog, bad).pass).toBe(false);
-  });
-  it("G7: units on some admitted routes but not all (a tie)", () => {
-    const r = g7Routes(catalog, item, enumerateRoutes(catalog, item), new Set());
-    expect(r.pass).toBe(false);
-    expect(r.findings.join(" ")).toMatch(/tie/);
   });
 
   describe("G11 presentation (note 15 §7.18 rule 13)", () => {

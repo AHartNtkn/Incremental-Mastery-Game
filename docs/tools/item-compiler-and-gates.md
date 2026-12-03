@@ -123,14 +123,6 @@ declared `requested` result, verbatim (§7.18 rules 1, 10).
   is posed with only the trace's result accepted: another right value
   would be a route no trace matches (§7.16 rule 11). Whether such steps
   need a trace per accepted value is the subject's.
-- Graph gates (G6, G7, G15) read the DAG and run after the dag stage; they
-  are not part of this stage. Until that stage exists they run nowhere.
-- The session enforces the move cap on kept commits at submit; in a lesson
-  or guided walk the third refusal at one commit site ends the item
-  (theory/68 §5, decision "A lesson item allows three tries at each commit
-  site"), published in `items.json`'s `cap` as `refused_per_site` and
-  `refused_in_lesson` = 2s + 1, s every step a drop target names and every
-  legal group of a ports type on the item's largest display.
 
 ## Items posed together (G14, 2026-12-01)
 

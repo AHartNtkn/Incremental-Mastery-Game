@@ -164,7 +164,7 @@ and the notes above, which cite them; the status column says where.
 | [24](archive/24-procedure-inputs-ask.md) | Question | Answered by 26 | — |
 | [26](archive/26-procedure-inputs-answer.md) | Answer | Partly applied | §7.10. Item 3 (keys) applied; items 2 (width cap) and 4 (tool unlock) never set. |
 | [27](archive/27-gates-generators-ties-ask.md) | Question | Answered by 28 | — |
-| [28](archive/28-gates-generators-ties-answer.md) | Answer | Partly applied | §7.11. G6–G7 (derived grammar) applied for Book I. |
+| [28](archive/28-gates-generators-ties-answer.md) | Answer | Partly applied | §7.11. |
 | [29](archive/29-scale-delays-decisions-ask.md) | Question | Answered by 31 | — |
 | [30](archive/30-rigid-realization-ask.md) | Question | Answered by 32 | — |
 | [31](archive/31-scale-delays-decisions-answer.md) | Answer | Answered | §7.12 (pricing, decisions). |
@@ -173,7 +173,7 @@ and the notes above, which cite them; the status column says where.
 | [34](archive/34-content-blind-pricing-answer.md) | Answer | Applied (K1) | §7.14. K1 lesson availability is a gate; K2–K3 review pricing not recorded by any build. |
 | [35](archive/35-containment-gate-answer.md) | Answer | Applied | §7.14 (gates from the registry). |
 | [36](archive/36-certifying-route-sets-ask.md) | Question | Answered by 37 | — |
-| [37](archive/37-certifying-route-sets-answer.md) | Answer | Applied | §7.15 item 12; gate G7 and brainstorm 08 §4.1. |
+| [37](archive/37-certifying-route-sets-answer.md) | Answer | Applied | §7.15 item 12. |
 | [38](archive/38-hands-on-tasks-ask.md) | Question | Answered by 38 resolution | — |
 | [38 resolution](archive/38-hands-on-task-answer.md) | Answer | Applied | Note 15 §7.18 (P's *Translate* step; §7.16 rule 4 and order of work point to it); `procedure/` step 5 (`translation.json`, `check.py --stage translate`); gates G11–G16. What code cannot check is in the audit. |
 | [43](archive/43-declaring-the-base-ask.md) | Question | Answered | Common base and placement without learner data. |

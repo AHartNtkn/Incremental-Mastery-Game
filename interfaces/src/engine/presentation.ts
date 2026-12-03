@@ -19,7 +19,6 @@
 //                           search keys reorderings of one derivation as one route. With no search, the
 //                           script alone. A commit where every response is right, or an item above the
 //                           bound, fails: the drag must be redesigned (never switched to typed input).
-//   (G15 gate columns was withdrawn 2026-12-01 with §7.18 rule 4.)
 //   G16 stored problems     P §7.3 step 1: every problem the item's pool stores (Item.at, seeds 1 to
 //                           Item.stored) has a success found by the bounded route search.
 
