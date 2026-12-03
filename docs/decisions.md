@@ -2575,3 +2575,9 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: the demo's finish depends only on grade 4. Book I stays release work, complete with every skill (2026-12-02 17:04), and its town, building and upgrade art is made new after its content is finished; grade 4's art is never reused for it.
 - Why: his statement of the demo's goal (design.md A11).
 - Supersedes: the reading that the demo holds two subjects.
+
+## 2026-12-03: The subjects test the workflow; they are not the repo's point
+
+- Who: Anthony, 00:55 UTC: "Neither content DAGs is the point of this repo. They are just the first things being made with the repo's workflow; used to test it, etc."
+- What: grade 4 and Euclid Book I are described everywhere as the first content made with the workflow, used to test it, never as the repo's goal.
+- Why: his statement of the repo's purpose (design.md A11).

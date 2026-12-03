@@ -611,6 +611,10 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   criterion (every admitted item screened, or the vocabulary covered),
   and its problem sets are sized by the skills, not by how many exam
   questions were found.
+- **The subjects test the workflow; they are not the point.** Anthony,
+  12-03 00:55 UTC: "Neither content DAGs is the point of this repo. They are just the first things being made with the repo's workflow; used to test it, etc." So grade 4 and Book I are the first content the
+  workflow makes and the means of testing it; the repo's goal is the game
+  and the workflow that builds any subject's content.
 - **The demo is grade 4 alone; Book I belongs to the release game.**
   Anthony, 12-03 00:54 UTC: "Euclid is not part of the demo, it's going
   to be part of the release game. The demo just has grade 4 content, and
