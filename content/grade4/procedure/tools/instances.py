@@ -84,7 +84,11 @@ def harvest(rule, fams, ok):
     import translate as TR
     live = {f: PL.grid(C.FAMILIES[f]) for f in sorted(fams) if f in C.FAMILIES}
     k, seen = 0, collections.Counter()
-    while len(ok) < SEEDS + 1 and live and k < PL.TRIES and (k == 0 or 1 in seen.values() or not seen):
+    # the Good-Turing stop counts only once the draws hold as many occurrences as the pool needs tuples: fewer
+    # occurrences than that cannot show that the support is smaller than the pool (fac.recall_pair stopped at
+    # one to three tuples, where its draws show eleven; theory/136 §6)
+    pr = P.PRODUCTIONS[rule]
+    while len(ok) < SEEDS + 1 and live and k < PL.TRIES and (k == 0 or 1 in seen.values() or sum(seen.values()) < SEEDS + 1):
         k += 1
         probs = []
         for f, grid in live.items():
@@ -97,10 +101,17 @@ def harvest(rule, fams, ok):
                 continue
             for method, t in solutions:
                 probs.append({"id": f"{f}#harvest{k}", "family": f, "givens": g, "traces": [{"method": method, "steps": t.steps}]})
+        # a tuple counts once per drawn problem: its methods (and a step repeated in one) are not independent
+        # draws, and counting them apiece showed no tuple once after a few problems (theory/136 §6)
+        drawn = set()
         for s, c in TR.contexts_of(probs).get(rule, []):
             key = json.dumps(c["inputs"], ensure_ascii=False)
-            seen[key] += 1
-            if ok.setdefault(key, s["result"]) != s["result"]:
+            if (c["problem"], key) not in drawn:
+                drawn.add((c["problem"], key))
+                seen[key] += 1
+            # a step with no run is a choice (several right results, its check judges each): the first drawn
+            # is stored, as for the stored solutions (anchors)
+            if ok.setdefault(key, s["result"]) != s["result"] and "run" in pr:
                 raise SystemExit(f"instances: {rule} at {key}: two drawn solutions give different results")
     return ok
 

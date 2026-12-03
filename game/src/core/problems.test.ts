@@ -47,7 +47,9 @@ describe("scoredSeeds (theory/136)", () => {
   it("prefers unmet problems, and adds members while recall stays high", () => {
     const met: Record<number, UnitMem> = {};
     for (let k = 0; k < 18; k++) met[k] = expose(undefined, "again", 0);
-    const ss = scoredSeeds(two, met, 0.01, 0.05);
+    // classes drawn in turn (0, 1, 0, ...): each class's unmet problem comes first
+    let i = 0;
+    const ss = scoredSeeds(two, met, 0.01, 0.05, () => (i++ % 4 < 2 ? 0 : 0.99));
     expect(ss.slice(0, 2).sort()).toEqual([18, 19]);
     expect(ss.length).toBeGreaterThan(5);
   });

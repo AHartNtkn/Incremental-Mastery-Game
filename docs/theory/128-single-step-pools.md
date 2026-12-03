@@ -45,7 +45,11 @@ same draws as the pool (`pool.draw`, seeds `harvest:<family>:<k>`), worked
 by the same solvers, in round robin, until Θ holds SEEDS + 1 tuples, or
 the draws' Good–Turing estimate of their unseen support (the share of
 drawn occurrences whose tuple was drawn once) is zero, or `pool.TRIES`
-rounds. Each new tuple's result is checked against the production's `run`
+rounds. A tuple counts once per drawn problem, and the Good–Turing stop
+applies only after SEEDS + 1 drawn occurrences: a tuple every draw makes
+(a decision with few cases) otherwise read as nothing unseen after two
+draws. A choice step (one with no `run`) keeps the first result drawn for
+a tuple. Each new tuple's result is checked against the production's `run`
 and `check`, and its instance is written by `split_anchor.single_step`, as
 before. Nothing is invented: every tuple is one the source-estimated
 draws produce (P §7.2), and SEEDS is the existing per-skill count.
