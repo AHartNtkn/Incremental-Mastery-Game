@@ -31,7 +31,7 @@ export function assemble(subject: string, dag: DagFile, mod: ItemModule, town?: 
   else {
     const nodes = normalize(pkg), t = townOf(nodes, pkg.town), off = t.unplaced.length;
     // A monument whose puzzle is missing, or whose moves name no unit of this subject, refuses here, before the town is drawn.
-    for (const m of t.monuments) monumentNeeds(m, pkg.puzzles!, pkg.catalog, nodes);
+    for (const m of t.monuments) monumentNeeds(m, pkg.puzzles!, pkg.catalog, nodes, dag.local);
     if (off) notes.push(`${off} of ${nodes.length} buildings have no place in game/content/${subject}/town/layout.json yet and stand on the stopgap spiral.`);
   }
   if (!pkg.schedule) notes.push(`No coin schedule is built for ${subject} yet (python3 procedure/pipeline.py run game coin-schedule): only workshop openings are offered.`);

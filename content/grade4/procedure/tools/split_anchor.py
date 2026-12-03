@@ -68,7 +68,7 @@ def main():
             if len(us) == 1:
                 alone |= us
     for atom in sorted(spl["atoms"]):
-        if atom in alone:
+        if atom in alone or atom in an["local"] or atom in an["constant"]:   # not units (note 77 rule 3, note 137)
             continue
         rules = set(spl["atoms"][atom]["steps"])
         hit = next(((q["id"], t["method"], st["rule"]) for q in bank if not q.get("written_anchor")
@@ -77,6 +77,11 @@ def main():
             w = write(atom, f"{hit[0]}/{hit[1]}", hit[2])
             if all(x["id"] != w["id"] for x in written):
                 written.append(w)
+    # a finite step is posed whole (note 137): its single-step problem carries its declared domain as Θ
+    fin = construct.finite_units(aof, P, construct.guess_bound(), inputs)
+    for q in written:
+        if q.get("written_anchor") in fin and "theta" not in q:   # a decision's Θ is already set (note 77 rule 3)
+            q["theta"] = fin[q["written_anchor"]]["domain"]
     for q in written:
         (bdir / f"{q['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         rule = q["family"].split(":", 1)[1]
@@ -86,9 +91,9 @@ def main():
                      **({"theta": q["theta"]} if "theta" in q else {})})
     fpath.write_text(json.dumps(fams, indent=1, ensure_ascii=False) + "\n")
     (PROC / "split.json").write_text(json.dumps(spl, indent=1) + "\n")
-    (PROC / "anchors.json").write_text(json.dumps({"order": an["order"], "anchors": an["anchors"], "constant": an["constant"]}, indent=1) + "\n")
+    (PROC / "anchors.json").write_text(json.dumps({"order": an["order"], "anchors": an["anchors"], "constant": an["constant"], "local": an["local"]}, indent=1) + "\n")
     print(f"{len(spl['atoms'])} atoms, {len(an['order']) - len(an['problems'])} anchored by sampled problems, "
-          f"{len(written)} single-step problems written")
+          f"{len(written)} single-step problems written, {len(an['local'])} local (note 137)")
 
 
 # Anchor reasons in the learner's terms, from what the anchor shows (review 3 L1, review 4): v the inputs,

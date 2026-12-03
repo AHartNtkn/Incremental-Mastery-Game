@@ -563,6 +563,14 @@ describe("skill-free pass of a group (theory/136)", () => {
     expect(freshWorst(skew, 2)).toBe(0.5);
     expect(freshSize(skew, 0.05)).toBeUndefined();
   });
+  it("a whole posing is guessed with one over the ways to give its classes their counts (theory/137)", () => {
+    // ten digits, two of one answer: 45 ways; three signs, two of one answer: 3 ways
+    const digits = { classes: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0], accepts: [[0], [1]], g1: 0.5, sheet: true, whole: true };
+    expect(freshWorst(digits, 10)).toBeCloseTo(1 / 45);
+    expect(freshWorst(digits, 9)).toBe(1);
+    expect(freshSize(digits, 0.05)).toBe(10);
+    expect(freshSize({ ...digits, classes: [0, 0, 1] }, 0.05)).toBeUndefined();
+  });
   it("an answer right on two classes counts both", () => {
     expect(memberRate({ classes: [0, 1, 2], accepts: [[0], [0, 1], [2]], g1: 0, sheet: true }, [0, 1, 2])).toBeCloseTo(2 / 3);
   });

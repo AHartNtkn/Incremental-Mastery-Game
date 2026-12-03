@@ -2595,3 +2595,15 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: the puzzles stage generates puzzle designs at random from the kit's design space (note 116 §2), with no cap, until each set of skills has an instance that passes M1 to M4, and keeps one per set of skills. The count is one per set of skills the designs perform (7), before ask 126's coin conditions. All 7 sets have a puzzle (27 designs generated), and each holds a monument in `game/content/grade4/town/monuments.json`.
 - Why: the earlier stage filtered draws of four hand-designed kinds whose target rule had been tuned to pass, which is not generate-then-filter.
 - Supersedes: the card families of the decision "Grade 4's puzzles: card families, openings on the DAG, three monuments" above (its openings on the DAG and M4 stand).
+
+## 2026-12-03. A step whose whole input is a few symbols is a unit only where a posing certifies it
+
+**Who.** Claude, from note 42's verdict rule and note 135 §2 (note 137); asked by Anthony, 12-03 00:19: "What is an example of a skill that only has 2 or 3 problems?"
+
+**What.** Where a step's production declares its whole input domain V (a relation sign, a truth value, a side, a digit), holding its answers on V is holding the step, so recall is not skill-free, and the best a player without it does is to know how many tuples give each result and guess which: g* = Π n_o! / |V|!, least on a posing of all of V. Where g* > MAX_GUESS no posing certifies the step and it is no unit: it stays on the traces, the player commits it, and it is taught and graded as local work of every gate where it occurs (P §7.14 item 3), with no node, anchor or lesson (`construct.finite_units`, `anchor_order`'s `local`, `dag.py`). Where g* ≤ MAX_GUESS its item poses all of V together every time (`skillfree.ts` `wholeRate`, `scoredSeeds`). A domain may be declared on any production with a run.
+
+**Why.** P's split made every step type a unit because a single-step problem exists, without asking whether that problem can certify it. On grade 4 that made 22 units of rules over two to ten symbols, each with a domain of two to ten problems, which every player who knows the answers' make-up passes at 1/10 to 1/2 however the problems are posed.
+
+**Result.** Grade 4: 22 steps local, 3 posed whole; 277 DAG nodes (was 301); G4 551 pass, 1 fail (`test.zero`, numeric, note 137 §5); G14 all pass.
+
+**Supersedes.** The single-step unit of every step with a finite domain (P §7.3 step 3 as applied); note 77 rule 3 step 3 is the case g* = 1 of this rule.

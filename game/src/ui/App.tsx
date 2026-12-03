@@ -46,7 +46,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const town = useMemo(() => townOf(nodes, pkg.town), [nodes, pkg]);
   // What each monument needs built before it opens, derived from its puzzle's moves (src/content/monuments.ts).
   const puzzles = pkg.puzzles ?? {};
-  const monumentNeedsById = useMemo(() => new Map(town.monuments.map((m) => [m.id, monumentNeeds(m, puzzles, pkg.catalog, nodes)])), [town, pkg, nodes]); // eslint-disable-line react-hooks/exhaustive-deps
+  const monumentNeedsById = useMemo(() => new Map(town.monuments.map((m) => [m.id, monumentNeeds(m, puzzles, pkg.catalog, nodes, pkg.dag.local)])), [town, pkg, nodes]); // eslint-disable-line react-hooks/exhaustive-deps
   useMemo(() => {
     setUpgrades(Object.fromEntries(Object.entries(town.plots).map(([id, p]) => [id, p.levels])));
     setCoinSchedule(pkg.schedule ?? coinSchedule({}));

@@ -397,7 +397,7 @@ def _generate(skills):
 def main():
     dag = json.loads((ROOT / "content/grade4/dag.json").read_text())
     items = json.loads((ROOT / "interfaces/src/grade4/items.json").read_text())["items"]
-    base = set(dag["base"])
+    base = set(dag["base"]) | set(dag.get("local") or [])   # local steps are no units (note 137)
     out_dir = PROC / "puzzles"
     out_dir.mkdir(exist_ok=True)
     for p in out_dir.glob("*.json"):

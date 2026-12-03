@@ -139,13 +139,15 @@ before. Where no n works, random play alone sizes it, and G4 reports it.
 
 **Result.** 115 items are posed as groups (102 before): sizes 2 (66), 3
 (22), 4 (2), 5 (25). Gates against the run before: G4 548 pass, 26 fail
-(574, 0); G14 564, 10 (574, 0); every other gate unchanged. In the
+(574, 0); G14 564, 10 (574, 0); every other gate unchanged. After note
+137 (22 finite steps local, 3 posed whole), G4 has 551 pass and 1 fail and
+G14 552 pass and 0 fail, of 552 items. In the
 browser, a carry-or-not lesson posed a 5-problem worked example, practice
 groups and scored groups with no problem repeated while its class had an
 unmet one, and recorded every member shown (20 problems after one
 lesson).
 
-The 26 G4 failures are decisions whose answer classes hold too few stored
+The 26 G4 failures (before note 137) were decisions whose answer classes hold too few stored
 problems (§6). A posing can hold each problem once, so once a small class
 is used up the rest of the group is certain for a player who knows the
 answers' make-up: no group of these problems holds that player under
@@ -159,10 +161,9 @@ one.
 
 - **Small classes.** Where the domain itself is small (§6: a step whose
   whole input is a sign, a truth value or a digit made by the step before
-  it), no posing of its problems meets the bound. Such a step is a rule
-  over a few symbols cut off from the step that makes its input, and
-  whether procedure P should cut it as its own skill at all is a research
-  question, as the constant step was (note 135).
+  it), note 137 settles it: recall is the skill there, the best posing is
+  the whole domain, and a step that posing cannot hold to the bound is no
+  unit. One numeric step, `test.zero`, is open (note 137 §5).
 - **A better draw for small classes.** Drawing the whole class vector
   uniformly among those the class sizes allow is optimal for the sheet
   (1 over their number: classes of 4 and 3 give 25 vectors at n = 5,
@@ -204,4 +205,6 @@ small, or is the stored pool short (Anthony 12-03 00:19)?
   cut it off from the comparison that feeds it. Every such step is a rule
   over a small alphabet whose cases the player must all know, so a player
   who knows the cases' make-up passes at 1/2 per member while the cases
-  last. That the skill has two problems is evidence the cut is wrong (§5).
+  last. That the skill has two problems is evidence the cut is wrong:
+  note 137 makes 22 of these 26 local work of the gates that use them,
+  poses 3 as their whole domain, and leaves `test.zero` open.

@@ -48,6 +48,8 @@ export type DagFile = {
   built?: string;
   build?: string;
   base?: unknown;
+  /** Steps that are no unit (procedure/dag.py; theory/137): committed where they occur, introduced by no node. */
+  local?: string[];
   units?: Record<string, UnitDecl>;
   nodes: DagNode[];
   items?: Record<string, DagItem>;
