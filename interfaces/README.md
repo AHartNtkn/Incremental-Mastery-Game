@@ -2,7 +2,7 @@
 
 ## Philosophy: interfaces
 
-> **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
+> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 **The interfaces.** Separately, every skill has an interface built from a shared library of drag components. Every drag is one step, so the interface records, for every attempt, which steps were taken, which went wrong and how long each took. No interface ever performs a step that is a skill, so every step a learner must master is one the learner performs. That recording is what lets blame and credit go to the right step without a separate analysis of each attempt.
 

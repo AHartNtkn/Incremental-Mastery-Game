@@ -2,7 +2,7 @@
 
 ## Philosophy: mastery learning
 
-> **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
+> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 **What it is.** A skill is mastered when the learner can do all of it, correctly, without help, every time, to a standard fixed in advance and the same for everyone. Time varies; the standard doesn't. Nothing is taught on top of something not yet mastered. Each learner works at their frontier, the skills whose parts they have all mastered. Mastery has to be shown and then kept. Each lesson adds exactly one new skill on top of skills already mastered.
 
@@ -14,7 +14,7 @@
 
 ## Philosophy: the game loop
 
-> **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
+> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 - *Learning drives the game, never the reverse.* Buying a skill starts its lesson. Reviews keep the town's income up, and forgetting lowers it. Nothing in the game rewards a choice that is worse for learning.
 
@@ -26,7 +26,7 @@
 
 ## Philosophy: the economy
 
-> **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
+> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 **Two currencies, two jobs.** Inspiration comes from learning. The town builds it up from the skills the player holds, and the player harvests it and spends it on new skills, which are new buildings and new parts of the town. Coins are a steady real-time income spent on upgrades and monuments, things to do between study sessions. Finishing a lesson or review never awards coins, and coins never buy learning content. Instead, how well the player knows their skills sets how far coin income can grow and multiplies it.
 
@@ -44,7 +44,7 @@
 
 ## Philosophy: puzzles
 
-> **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
+> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 **What a puzzle is.** A puzzle is an open-ended problem built from the same components as the skills. It has many solutions and several scores that pull against each other, such as fewer moves against fewer pieces. There is no single right answer, only better and worse trade-offs.
 
@@ -60,7 +60,7 @@
 
 ## Philosophy: the player's screen
 
-> **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
+> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
 **The town is the screen.** The player looks at a town they are building up. Each skill they learn becomes a building, and the town gets more varied as it grows, so there is always something new to see. The player doesn't place buildings. The layout and the art are ours.
 
