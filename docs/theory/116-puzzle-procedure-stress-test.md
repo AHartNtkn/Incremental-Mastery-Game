@@ -28,7 +28,7 @@
 
 ## 1. The procedure as agreed
 
-Quoted from `understanding/anthony-chat-verbatim.md` (project files) and the notes.
+Quoted from `understanding/project-lead-chat-verbatim.md` (project files) and the notes.
 
 - **What a puzzle is.** "A little slot to put in a declarative dragging interface. And then the API for that declarative dragging interface is basically a puzzle that could be solved in a bunch of different ways… based on the solution, you get a number out… it's not a question with a definitive answer" (line 890; the Euclid example: "constructing a particular figure in a minimum number of moves"). Zachtronics is named for that open-endedness (the project lead, 2026-12-01 20:00). Several metrics, part of the puzzle's API: "the number of moves, or… the number of unique moves… speed versus cost versus footprint", and "you can fixate on one particular aspect… without undoing previous progress" (915). Hand-made per topic, far fewer than skills, "much more complicated than the actual skill problems themselves" (905). One per monument (1070). Note 76 Prop. 8: opens when the units its moves use are learned, is not study, has a bounded rate and a persistent best.
 - **How it pays.** Each puzzle a boost of the same nature, sized by how well it was solved (980); the boosts add, then multiply coin income (985; note 85 rule B). The score combines all the player's solutions: note 76 Prop. 8's hypervolume, which the project lead accepted on 2026-12-01 20:02 as the area of a radial chart of the metrics.

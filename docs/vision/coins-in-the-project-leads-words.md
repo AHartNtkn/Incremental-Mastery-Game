@@ -21,7 +21,7 @@ answered (section 9); he has been asked three times.**
 **Sources, read in full on 2026-12-03:** every top-level message in the
 project chat from 2026-11-23 to 2026-12-03 02:03 (he writes almost
 everything there); his messages inside threads to 2026-12-01
-(`understanding/anthony-threads-complete.md` in the project folder) and
+(`understanding/project-lead-threads-complete.md` in the project folder) and
 the coin, pricing, design and monument threads since; `docs/vision/`;
 `docs/design.md`, `docs/decisions.md` and the rulings in `CLAUDE.md`.
 Each message appears once, under the subject it is mainly about, whole
@@ -276,7 +276,7 @@ He has answered this repeatedly. Do not ask it again.
 
 > This was discussed earlier. My understanding is that there was a way to set it up so the session length doesn't matter.
 
-*Note (ours):* Context from the record's list of corrections (`anthony-chat-verbatim.md`); the record's Context line shows only the rate-limit notice that came between.
+*Note (ours):* Context from the record's list of corrections (`project-lead-chat-verbatim.md`); the record's Context line shows only the rate-limit notice that came between.
 
 **2026-11-30 00:25 UTC**, project chat (`cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVJb5m3TYMtX7jN5W2Szef1a`). *Answering (ours):* our status reply that missed his two unanswered messages.
 

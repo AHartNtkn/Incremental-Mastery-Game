@@ -3,8 +3,8 @@
 This is the governing statement of how the game's skill interfaces,
 lessons, tests, worked examples and puzzles are meant to work. Every
 point is the project lead's own words, quoted with the date (UTC) and where he said
-it. Sources: `understanding/anthony-chat-verbatim.md` and
-`anthony-threads-verbatim.md` in the project folder (his messages to
+it. Sources: `understanding/project-lead-chat-verbatim.md` and
+`project-lead-threads-verbatim.md` in the project folder (his messages to
 2026-11-30, read in full on 2026-12-01 for this file) and his project-chat
 messages of 2026-12-01. Anything built for interfaces, items, lessons,
 tests, walkthroughs or puzzles must follow this file. Where a decision,

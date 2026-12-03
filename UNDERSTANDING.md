@@ -1,6 +1,6 @@
 # What this project is, and how I should work on it (draft for the project lead to check)
 
-Written from all 229 of your messages, read in full (anthony-chat-verbatim.md, beside this file). Every point is tied to your own words, with the date. Nothing here goes into the repo until you've checked it.
+Written from all 229 of your messages, read in full (project-lead-chat-verbatim.md, beside this file). Every point is tied to your own words, with the date. Nothing here goes into the repo until you've checked it.
 
 ## 1. The goal
 An incremental game whose shallow outer loop (numbers going up, with the town being built) is driven by an inner mastery-learning loop: learning new skills just past the frontier, plus reviews scheduled by spaced repetition. How well the player actually learns has to be a strong determinant of how fast the number goes up (11-23).

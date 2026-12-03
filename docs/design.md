@@ -126,8 +126,8 @@ with a recommended reading, while work goes on under that reading. What
 is right within his goals is never put to him: that is research (above).
 
 Sources for Part A, read in full on 2026-12-01: his project-chat and
-thread messages (`understanding/anthony-project-chat-complete.md`,
-`understanding/anthony-threads-complete.md` in the project folder) and
+thread messages (`understanding/project-lead-project-chat-complete.md`,
+`understanding/project-lead-threads-complete.md` in the project folder) and
 [`vision/`](vision/). Quotes are exact. A decision, note, registry answer
 or piece of code that contradicts this file is fixed to agree with it,
 after [`UNDERSTANDING.md`](../UNDERSTANDING.md) (how to work). Part A
