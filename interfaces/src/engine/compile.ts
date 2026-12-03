@@ -168,9 +168,24 @@ export function readyIn(steps: CompiledStep[], done: (sig: string) => boolean, s
 /** Resolve a trace's steps to canonical steps. Refuses calls (not yet compiled). A supposition's steps
  *  follow it, in its scope (see the header); `bind` gives its commit's carriers (TemplateKit.binding), and
  *  `scopes` numbers the suppositions of an item's methods, one number per supposition commit. */
+/** A 64-bit digest of a string, as 16 hex digits (two 32-bit multiply-xorshift hashes, cyrb53's mixing):
+ *  a step's sig (compileMethod). Pure and deterministic, so the compiler and the module compiling again at load agree. */
+export function digest(text: string): string {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 2654435761);
+    h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+}
+
 export function compileMethod(problem: BankProblem, method: { method: string; steps: TraceStep[] },
   bind?: (step: CompiledStep, shown: Visible[]) => string[] | undefined, scopes: Map<string, number> = new Map()): CompiledMethod {
   const out: CompiledStep[] = [];
+  const contentCount = new Map<string, number>(); // a step's content -> its occurrences so far in the method
   const where = (path: string) => `${problem.id}/${method.method} step ${path}`;
   // one scope's steps: `args` are the carriers of arg:0, arg:1, ... (the fact supposed, then what is carried
   // in), `fig` the supposition's figure number, `shown` the carriers visible in the scope so far
@@ -217,10 +232,14 @@ export function compileMethod(problem: BankProblem, method: { method: string; st
       if (scope && !deps.length && !after.includes(scope)) after.push(scope);
       // a step repeated in one method (the same rule on the same inputs again) is a second commit
       // (§7.16 rule 4: every trace step is one commit); its k-th occurrence is shared across methods
+      // the sig is a digest of the step's content: an input names its source step by that step's sig, so
+      // the content written out in full nests every earlier step's and grows exponentially with a proof's
+      // depth (one Book I item's sigs reached 53 MB). Equal content still gives one sig (shared by methods).
       const sigFor = (rule: string, ins: string[], result: string) => {
         const b = `${rule}(${ins.join(",")})=${result}`;
-        const n = out.filter((o) => o.sig === b || o.sig.startsWith(`${b}@`)).length;
-        return n ? `${b}@${n + 1}` : b;
+        const n = (contentCount.get(b) ?? 0) + 1;
+        contentCount.set(b, n);
+        return `${rule}|${digest(b)}${n > 1 ? `@${n}` : ""}`; // a repeat keeps its @k (the move key reads it)
       };
       if (kind === "suppose") {
         // the commit binds the carriers of the supposed fact's terms; its inputs are carried into the argument

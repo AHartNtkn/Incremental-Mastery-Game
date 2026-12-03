@@ -166,9 +166,51 @@
    ]
   },
   {
+   "id": "gates",
+   "governs": "note 15 §7.16 rule 5, §7.18 rule 13; brainstorm 08 §§2-5; docs/tools/item-compiler-and-gates.md",
+   "run": [
+    [
+     "npm",
+     "--prefix",
+     "../../../interfaces",
+     "run",
+     "-s",
+     "gates:subject",
+     "--",
+     "euclid-book1"
+    ]
+   ],
+   "note": "Item gates P, G1-G5, G8-G14, G16 on the compiled items; routes.json is what the dag stage reads. G6, G7 and G15 read the DAG and run after it.",
+   "outputs": [
+    "gates/report.md",
+    "gates/routes.json"
+   ]
+  },
+  {
+   "id": "durations",
+   "governs": "note 44; note 42 Q2-Q3; note 67 §4",
+   "run": [
+    [
+     "python3",
+     "../../../procedure/durations.py",
+     "../../euclid-book1"
+    ]
+   ],
+   "note": "durations.json is the declared cost box (note 44 item 3), from its sources.",
+   "outputs": [
+    "durations.out.json"
+   ]
+  },
+  {
    "id": "dag",
-   "governs": "note 15 §7.13 (containment); procedure/guard.py",
-   "note": "No tool yet. The old builders (content/euclid-book1/*.py) refuse to run.",
+   "governs": "note 15 §§7.13-7.15; note 35; note 67 §3; procedure/guard.py",
+   "run": [
+    [
+     "python3",
+     "../../../procedure/dag.py",
+     "../../euclid-book1"
+    ]
+   ],
    "outputs": [
     "/content/euclid-book1/dag.json"
    ]

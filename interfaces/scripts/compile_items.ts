@@ -31,7 +31,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { LESSON_WRONG_ANSWERS } from "../../game/src/core/constants.generated";
-import { chartOf, compileItem, placeIn, together, writtenInOf, type CState, type TemplateKit } from "../src/engine/compile";
+import { chartOf, compileItem, componentOf, placeIn, together, writtenInOf, type CState, type TemplateKit } from "../src/engine/compile";
 import { contextCounts, MAX_GUESS } from "../src/engine/presentation";
 import { freshSize, type Draw } from "../src/engine/skillfree";
 import { scriptOf } from "../src/engine/annotate";
@@ -122,7 +122,11 @@ const universe = (q: { givens: Record<string, unknown>; traces: BankProblem["tra
   const rec = (v: unknown) => {
     out.add(JSON.stringify(v));
     if (Array.isArray(v)) v.forEach(rec);
-    else if (typeof v === "number" || typeof v === "string") for (const ch of String(v)) out.add(JSON.stringify(ch));
+    else if (v !== null && typeof v === "object" && (v as { points?: unknown }).points && typeof (v as { points?: unknown }).points === "object") {
+      // a construction that makes several points: each point is a component (compile.ts componentOf)
+      for (const k of Object.keys((v as { points: object }).points)) rec(componentOf(v, k));
+      ((v as { facts?: unknown[] }).facts ?? []).forEach(rec);
+    } else if (typeof v === "number" || typeof v === "string") for (const ch of String(v)) out.add(JSON.stringify(ch));
   };
   Object.values(q.givens).forEach(rec);
   const steps = (xs: BankProblem["traces"][number]["steps"]) => {

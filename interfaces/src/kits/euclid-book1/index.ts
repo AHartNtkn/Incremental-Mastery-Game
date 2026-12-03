@@ -2,7 +2,8 @@
 // (content/euclid-book1/TRANSLATE.md §5).
 //
 // responses: what a template offers at one commit, read from the translation record's `commits`
-// (content/euclid-book1/procedure/tools/record.py), per bank problem, trace and the step's scope path
+// (content/euclid-book1/procedure/tools/record.py), and for a stored instance from instance_commits.json
+// (tools/instances.py, by the record's function), per problem, trace and the step's scope path
 // (its id, inside a supposition "<supposition id>/<id>"; the compiler's at.id): the
 // listed responses, the template's number of distinct responses there (m, every card on every legal
 // binding for cite, note 69 §4 rule 4) and the listed response whose product is the step's result.
@@ -18,6 +19,8 @@
 // ({pt, at}), a line ({seg}, {ray}), a circle ({circle}), a fact-card (a fact, or a list of facts).
 import type { CompiledStep, Language, StepAt, TemplateKit, Visible } from "../../engine/compile";
 import record from "../../../../content/euclid-book1/procedure/translation.json";
+// the stored instances' commits (content/euclid-book1/procedure/tools/instances.py), keyed <family>@<seed>
+import instanceCommits from "../../../../content/euclid-book1/procedure/instance_commits.json";
 
 type Commit = { size: number; listed: string[]; right: string };
 const REC = record as unknown as {
@@ -25,7 +28,20 @@ const REC = record as unknown as {
   conventions: { faces?: Record<string, string>; relations?: Record<string, { words: string }> };
   option_faces?: Record<string, string>;
 };
-const COMMITS = REC.commits;
+// instance_commits.json stores each distinct listed-responses list once; a commit names its list by index
+const INST = instanceCommits as unknown as {
+  lists: string[][];
+  commits: Record<string, Record<string, Record<string, Omit<Commit, "listed"> & { listed: number }>>>;
+};
+const decoded: typeof REC.commits = {};
+for (const [p, ts] of Object.entries(INST.commits)) {
+  decoded[p] = {};
+  for (const [t, ss] of Object.entries(ts)) {
+    decoded[p][t] = {};
+    for (const [id, c] of Object.entries(ss)) decoded[p][t][id] = { ...c, listed: INST.lists[c.listed] };
+  }
+}
+const COMMITS = { ...REC.commits, ...decoded };
 const CARDS = REC.conventions?.faces ?? {};
 // a relation-chip of the supposition tray, by its relation's words (TRANSLATE.md §1, "The supposition")
 const RELATIONS = (REC.conventions?.relations ?? {}) as Record<string, { words: string; ports?: string[] }>;
@@ -115,7 +131,7 @@ const isPlace = (v: unknown) => {
 
 function commitAt(at: StepAt, step: CompiledStep, template: string): Commit {
   const c = COMMITS?.[at.problem]?.[String(at.trace)]?.[at.id];
-  if (!c) throw new Error(`euclid-book1 kit: the translation record has no commit ${at.problem} trace ${at.trace} ${at.id} (${step.rule}, ${template}); run the translate stage`);
+  if (!c) throw new Error(`euclid-book1 kit: the translation record has no commit ${at.problem} trace ${at.trace} ${at.id} (${step.rule}, ${template}); run the translate and instances stages`);
   return c;
 }
 
@@ -151,6 +167,12 @@ export function goal(value: unknown): string | undefined {
   if (typeof value.decide === "string") return value.plan ? "Choose a method." : value.decide ? cap(`decide ${value.decide}`) : undefined;
   if (typeof value.pt === "string")
     return Array.isArray(value.facts) && value.facts.length ? cap(`find a point ${value.pt} such that ${facts(value.facts)}`) : cap(`mark the point ${value.pt}`);
+  // a construction that makes several points (productions.MAKES): {points: {name: place}, facts}
+  if (isObj(value.points)) {
+    const ns = Object.keys(value.points as Record<string, unknown>);
+    const named = ns.length === 1 ? `a point ${ns[0]}` : `points ${ns.slice(0, -1).join(", ")} and ${ns[ns.length - 1]}`;
+    return Array.isArray(value.facts) && value.facts.length ? cap(`find ${named} such that ${facts(value.facts)}`) : cap(`mark ${named}`);
+  }
   const f = figure("line", value) ?? figure("circle", value);
   return f ? cap(`draw ${f}`) : undefined;
 }
