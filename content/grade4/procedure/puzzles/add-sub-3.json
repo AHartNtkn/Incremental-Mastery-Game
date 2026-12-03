@@ -1,6 +1,6 @@
 {
- "id": "add-sub-4",
- "family": "puzzle:add-sub-4",
+ "id": "add-sub-3",
+ "family": "puzzle:add-sub-3",
  "design": "as-6c-4d-all-largest",
  "operands": 3,
  "table": {
@@ -547,21 +547,21 @@
      "id": "s1",
      "rule": "pv.compose",
      "inputs": [
-      "given:c1",
+      "given:c6",
       "given:c5"
      ],
-     "result": 30,
-     "reason": "read the first number made from the cards off the chart: 30"
+     "result": 20,
+     "reason": "read the first number made from the cards off the chart: 20"
     },
     {
      "id": "s2",
      "rule": "pv.compose",
      "inputs": [
-      "given:c4",
+      "given:c2",
       "given:c3"
      ],
-     "result": 10,
-     "reason": "read the second number made from the cards off the chart: 10"
+     "result": 40,
+     "reason": "read the second number made from the cards off the chart: 40"
     },
     {
      "id": "s3",
@@ -571,9 +571,9 @@
      ],
      "result": [
       0,
-      3
+      2
      ],
-     "reason": "write the first number, 30, in the place-value chart, one digit per place"
+     "reason": "write the first number, 20, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -583,9 +583,9 @@
      ],
      "result": [
       0,
-      1
+      4
      ],
-     "reason": "write the second number, 10, in the place-value chart, one digit per place"
+     "reason": "write the second number, 40, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
@@ -604,8 +604,8 @@
       "step:s3#1",
       "step:s4#1"
      ],
-     "result": 4,
-     "reason": "add the tens digits: 3 + 1"
+     "result": 6,
+     "reason": "add the tens digits: 2 + 4"
     },
     {
      "id": "s7",
@@ -614,7 +614,7 @@
       "step:s6"
      ],
      "result": "no carry",
-     "reason": "4 is less than 10: it stays in the tens",
+     "reason": "6 is less than 10: it stays in the tens",
      "kind": "decision",
      "options": [
       "carry",
@@ -629,8 +629,8 @@
       "step:s6",
       "step:s5"
      ],
-     "result": 40,
-     "reason": "read the sum off the chart: 40",
+     "result": 60,
+     "reason": "read the sum off the chart: 60",
      "after": [
       "step:s7"
      ]
@@ -639,12 +639,12 @@
      "id": "s9",
      "rule": "pv.split",
      "inputs": [
-      "given:c2"
+      "given:c1"
      ],
      "result": [
-      4
+      3
      ],
-     "reason": "write the number taken away, 4, in the place-value chart, one digit per place"
+     "reason": "write the number taken away, 3, in the place-value chart, one digit per place"
     },
     {
      "id": "s10",
@@ -654,7 +654,7 @@
       "step:s9#0"
      ],
      "result": "regroup",
-     "reason": "0 is less than 4, so take a ten from the next place",
+     "reason": "0 is less than 3, so take a ten from the next place",
      "kind": "decision",
      "options": [
       "regroup",
@@ -669,7 +669,7 @@
       "step:s6"
      ],
      "result": "take one here",
-     "reason": "the tens hold 4: take one here",
+     "reason": "the tens hold 6: take one here",
      "kind": "decision",
      "options": [
       "look further left",
@@ -686,8 +686,8 @@
      "inputs": [
       "step:s6"
      ],
-     "result": 3,
-     "reason": "take one from the tens: 4 becomes 3",
+     "result": 5,
+     "reason": "take one from the tens: 6 becomes 5",
      "after": [
       "step:s11"
      ]
@@ -708,8 +708,8 @@
       "step:s13",
       "step:s9#0"
      ],
-     "result": 6,
-     "reason": "subtract the ones digits: 10 − 4"
+     "result": 7,
+     "reason": "subtract the ones digits: 10 − 3"
     },
     {
      "id": "s15",
@@ -717,8 +717,8 @@
      "inputs": [
       "step:s12"
      ],
-     "result": 3,
-     "reason": "nothing else in the tens: bring the 3 down"
+     "result": 5,
+     "reason": "nothing else in the tens: bring the 5 down"
     },
     {
      "id": "s16",
@@ -727,8 +727,8 @@
       "step:s15",
       "step:s14"
      ],
-     "result": 36,
-     "reason": "read the difference off the chart: 36"
+     "result": 57,
+     "reason": "read the difference off the chart: 57"
     },
     {
      "id": "s17",
@@ -736,8 +736,8 @@
      "inputs": [
       "step:s16"
      ],
-     "result": 36,
-     "reason": "the answer is 36"
+     "result": 57,
+     "reason": "the answer is 57"
     }
    ]
   },
@@ -749,130 +749,102 @@
      "id": "s1",
      "rule": "pv.compose",
      "inputs": [
-      "given:c1",
-      "given:c3"
+      "given:c2",
+      "given:c6"
      ],
-     "result": 30,
-     "reason": "read the second number made from the cards off the chart: 30"
+     "result": 42,
+     "reason": "read the first number made from the cards off the chart: 42"
     },
     {
      "id": "s2",
-     "rule": "pv.compose",
+     "rule": "pv.split",
      "inputs": [
-      "given:c6",
-      "given:c2"
+      "step:s1"
      ],
-     "result": 24,
-     "reason": "read the third number made from the cards off the chart: 24"
+     "result": [
+      2,
+      4
+     ],
+     "reason": "write the first number, 42, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
-     "rule": "pv.combine",
+     "rule": "pv.split",
      "inputs": [
-      "given:c5",
-      "step:s1"
+      "given:c4"
      ],
-     "result": 30,
-     "reason": "no two of them share a place: write each digit in its place, 30"
+     "result": [
+      1
+     ],
+     "reason": "write the second number, 1, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
-     "rule": "pv.split",
+     "rule": "add.fact",
      "inputs": [
-      "step:s3"
+      "step:s2#0",
+      "step:s3#0"
      ],
-     "result": [
-      0,
-      3
-     ],
-     "reason": "write the larger number, 30, in the place-value chart, one digit per place"
+     "result": 3,
+     "reason": "add the ones digits: 2 + 1"
     },
     {
      "id": "s5",
-     "rule": "pv.split",
+     "rule": "add.decide_carry",
      "inputs": [
-      "step:s2"
+      "step:s4"
      ],
-     "result": [
-      4,
-      2
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
      ],
-     "reason": "write the number taken away, 24, in the place-value chart, one digit per place"
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s6",
-     "rule": "sub.decide_no_regroup",
+     "rule": "copy",
      "inputs": [
-      "step:s4#0",
-      "step:s5#0"
+      "step:s2#1"
      ],
-     "result": "regroup",
-     "reason": "0 is less than 4, so take a ten from the next place",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "result": 4,
+     "reason": "nothing else in the tens: bring the 4 down",
+     "after": [
+      "step:s5"
+     ]
     },
     {
      "id": "s7",
-     "rule": "sub.decide_lend_here",
+     "rule": "pv.compose",
      "inputs": [
-      "step:s4#1"
+      "step:s6",
+      "step:s4"
      ],
-     "result": "take one here",
-     "reason": "the tens hold 3: take one here",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0",
-     "after": [
-      "step:s6"
-     ]
+     "result": 43,
+     "reason": "read the sum off the chart: 43"
     },
     {
      "id": "s8",
-     "rule": "sub.lend",
+     "rule": "pv.split",
      "inputs": [
-      "step:s4#1"
+      "given:c1"
      ],
-     "result": 2,
-     "reason": "take one from the tens: 3 becomes 2",
-     "after": [
-      "step:s7"
-     ]
+     "result": [
+      3
+     ],
+     "reason": "write the number taken away, 3, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s4#0"
-     ],
-     "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
-    },
-    {
-     "id": "s10",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s9",
-      "step:s5#0"
-     ],
-     "result": 6,
-     "reason": "subtract the ones digits: 10 − 4"
-    },
-    {
-     "id": "s11",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s8",
-      "step:s5#1"
+      "step:s4",
+      "step:s8#0"
      ],
      "result": "no regroup",
-     "reason": "2 is at least 2, so subtract the tens as they are",
+     "reason": "3 is at least 3, so subtract the ones as they are",
      "kind": "decision",
      "options": [
       "regroup",
@@ -881,26 +853,45 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s12",
+     "id": "s10",
      "rule": "sub.self",
      "inputs": [
-      "step:s8",
-      "step:s5#1"
+      "step:s4",
+      "step:s8#0"
      ],
      "result": 0,
-     "reason": "subtract the tens digits: 2 − 2: nothing is left",
+     "reason": "subtract the ones digits: 3 − 3: nothing is left",
      "after": [
-      "step:s11"
+      "step:s9"
      ]
+    },
+    {
+     "id": "s11",
+     "rule": "copy",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 4,
+     "reason": "nothing else in the tens: bring the 4 down"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s10"
+     ],
+     "result": 40,
+     "reason": "read the difference off the chart: 40"
     },
     {
      "id": "s13",
      "rule": "ans.state",
      "inputs": [
-      "step:s10"
+      "step:s12"
      ],
-     "result": 6,
-     "reason": "the answer is 6"
+     "result": 40,
+     "reason": "the answer is 40"
     }
    ]
   }
@@ -1000,64 +991,64 @@
    "s1": {
     "size": 136990000000,
     "listed": [
-     "30",
-     "31"
+     "20",
+     "21"
     ]
    },
    "s2": {
     "size": 1096000000000,
     "listed": [
-     "10",
-     "11"
+     "40",
+     "41"
     ]
    },
    "s8": {
     "size": 35546274720750000000,
     "listed": [
-     "40",
-     "41"
+     "60",
+     "61"
     ]
    },
    "s16": {
     "size": 1388795797042096800210000000,
     "listed": [
-     "36",
-     "37"
+     "57",
+     "58"
     ]
    },
    "s3": {
     "size": 900,
     "listed": [
-     "[0,3]",
-     "[1,3]"
+     "[0,2]",
+     "[1,2]"
     ]
    },
    "s4": {
     "size": 1100,
     "listed": [
-     "[0,1]",
-     "[1,1]"
+     "[0,4]",
+     "[1,4]"
     ]
    },
    "s9": {
     "size": 160,
     "listed": [
-     "[4]",
-     "[5]"
+     "[3]",
+     "[4]"
     ]
    },
    "s15": {
-    "size": 13,
+    "size": 16,
     "listed": [
-     "3",
+     "5",
      "0"
     ]
    },
    "s17": {
     "size": 122214030139704518520010000000,
     "listed": [
-     "36",
-     "37"
+     "57",
+     "58"
     ]
    },
    "s5": {
@@ -1070,8 +1061,8 @@
    "s6": {
     "size": 18,
     "listed": [
-     "4",
-     "3"
+     "6",
+     "5"
     ]
    },
    "s7": {
@@ -1098,8 +1089,8 @@
    "s12": {
     "size": 10,
     "listed": [
-     "3",
-     "2"
+     "5",
+     "4"
     ]
    },
    "s13": {
@@ -1112,8 +1103,8 @@
    "s14": {
     "size": 15,
     "listed": [
-     "6",
-     "5"
+     "7",
+     "6"
     ]
    }
   },
@@ -1121,89 +1112,89 @@
    "s1": {
     "size": 136990000000,
     "listed": [
-     "30",
-     "31"
-    ]
-   },
-   "s2": {
-    "size": 1096000000000,
-    "listed": [
-     "24",
-     "25"
-    ]
-   },
-   "s3": {
-    "size": 9864090000000,
-    "listed": [
-     "30",
-     "31"
-    ]
-   },
-   "s4": {
-    "size": 1000,
-    "listed": [
-     "[0,3]",
-     "[1,3]"
-    ]
-   },
-   "s5": {
-    "size": 1200,
-    "listed": [
-     "[4,2]",
-     "[5,2]"
-    ]
-   },
-   "s13": {
-    "size": 696138244131440410000000,
-    "listed": [
-     "6",
-     "7"
-    ]
-   },
-   "s6": {
-    "size": 392,
-    "listed": [
-     "\"regroup\"",
-     "\"no regroup\""
-    ]
-   },
-   "s11": {
-    "size": 578,
-    "listed": [
-     "\"regroup\"",
-     "\"no regroup\""
+     "42",
+     "43"
     ]
    },
    "s7": {
-    "size": 28,
+    "size": 169267974850000000,
     "listed": [
-     "\"look further left\"",
-     "\"take one here\""
-    ]
-   },
-   "s8": {
-    "size": 10,
-    "listed": [
-     "2",
-     "1"
-    ]
-   },
-   "s9": {
-    "size": 10,
-    "listed": [
-     "10",
-     "11"
-    ]
-   },
-   "s10": {
-    "size": 15,
-    "listed": [
-     "6",
-     "5"
+     "43",
+     "44"
     ]
    },
    "s12": {
-    "size": 2890000000,
+    "size": 9668586724046890000000,
+    "listed": [
+     "40",
+     "41"
+    ]
+   },
+   "s2": {
+    "size": 800,
+    "listed": [
+     "[2,4]",
+     "[3,4]"
+    ]
+   },
+   "s3": {
+    "size": 100,
+    "listed": [
+     "[1]",
+     "[2]"
+    ]
+   },
+   "s8": {
+    "size": 140,
+    "listed": [
+     "[3]",
+     "[4]"
+    ]
+   },
+   "s6": {
+    "size": 8,
+    "listed": [
+     "4",
+     "0"
+    ]
+   },
+   "s11": {
+    "size": 10,
+    "listed": [
+     "4",
+     "0"
+    ]
+   },
+   "s13": {
+    "size": 522103683098553850000000,
+    "listed": [
+     "40",
+     "41"
+    ]
+   },
+   "s4": {
+    "size": 18,
+    "listed": [
+     "3",
+     "2"
+    ]
+   },
+   "s5": {
+    "size": 24,
+    "listed": [
+     "\"carry\"",
+     "\"no carry\""
+    ]
+   },
+   "s9": {
+    "size": 450,
+    "listed": [
+     "\"regroup\"",
+     "\"no regroup\""
+    ]
+   },
+   "s10": {
+    "size": 2250000000,
     "listed": [
      "0",
      "1"
@@ -1260,19 +1251,13 @@
     null
    ]
   ],
-  "24": [
+  "20": [
    [
     "number",
     null
    ]
   ],
   "3": [
-   [
-    "number",
-    null
-   ]
-  ],
-  "30": [
    [
     "number",
     null
@@ -1290,12 +1275,6 @@
     null
    ]
   ],
-  "36": [
-   [
-    "number",
-    null
-   ]
-  ],
   "4": [
    [
     "number",
@@ -1308,19 +1287,55 @@
     null
    ]
   ],
+  "42": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "43": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "5": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "57": [
+   [
+    "number",
+    null
+   ]
+  ],
   "6": [
    [
     "number",
     null
    ]
   ],
-  "[0, 1]": [
+  "60": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "7": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "[0, 2]": [
    [
     "numbers",
     null
    ]
   ],
-  "[0, 3]": [
+  "[0, 4]": [
    [
     "numbers",
     null
@@ -1338,13 +1353,19 @@
     null
    ]
   ],
-  "[4, 2]": [
+  "[1]": [
    [
     "numbers",
     null
    ]
   ],
-  "[4]": [
+  "[2, 4]": [
+   [
+    "numbers",
+    null
+   ]
+  ],
+  "[3]": [
    [
     "numbers",
     null
@@ -1394,18 +1415,6 @@
      "index": 2
     },
     {
-     "id": "c0-working-0",
-     "column": 0,
-     "row": "working",
-     "index": 0
-    },
-    {
-     "id": "c0-working-1",
-     "column": 0,
-     "row": "working",
-     "index": 1
-    },
-    {
      "id": "c0-regroup-0",
      "column": 0,
      "row": "regroup",
@@ -1440,12 +1449,6 @@
      "column": 1,
      "row": "given",
      "index": 2
-    },
-    {
-     "id": "c1-working-0",
-     "column": 1,
-     "row": "working",
-     "index": 0
     },
     {
      "id": "c1-regroup-0",
@@ -1492,22 +1495,19 @@
    ]
   },
   "rows": {
-   "0|ans.state|0": "working",
+   "0|add.fact|0": "answer",
    "0|pv.add_ten|0": "regroup",
-   "0|pv.add_ten|1": "regroup",
    "0|pv.all_zero|0": "answer",
    "0|pv.bring_down|0": "answer",
    "0|sub.fact|0": "answer",
-   "0|sub.fact|1": "working",
+   "0|sub.self|0": "answer",
    "1|add.fact|0": "answer",
    "1|copy|0": "answer",
    "1|copy|1": "answer",
    "1|sub.lend|0": "regroup",
-   "1|sub.lend|1": "regroup",
-   "1|sub.self|0": "working",
    "2|copy|0": "answer"
   },
-  "keys": "instance",
+  "keys": "trace",
   "tray": [
    0,
    1,
@@ -1567,34 +1567,29 @@
     "s15": [
      1,
      "copy",
-     1
+     0
     ]
    },
    {
-    "s8": [
-     1,
-     "sub.lend",
-     1
-    ],
-    "s9": [
+    "s4": [
      0,
-     "pv.add_ten",
-     1
+     "add.fact",
+     0
+    ],
+    "s6": [
+     1,
+     "copy",
+     0
     ],
     "s10": [
      0,
-     "sub.fact",
-     1
-    ],
-    "s12": [
-     1,
      "sub.self",
      0
     ],
-    "s13": [
-     0,
-     "ans.state",
-     0
+    "s11": [
+     1,
+     "copy",
+     1
     ]
    }
   ],
@@ -1609,13 +1604,14 @@
     "s9"
    ],
    [
-    "s4",
-    "s5"
+    "s2",
+    "s3",
+    "s8"
    ]
   ]
  },
  "measures": {
-  "admitted_with_these_skills": 26,
+  "admitted_with_these_skills": 102,
   "solutions": 420,
   "front": 2,
   "share_on_front": 0.01905,

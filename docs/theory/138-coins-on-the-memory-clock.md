@@ -59,11 +59,22 @@ Two kinds of fix, neither settled here:
 
 Additive puzzle bonuses cap δ_p below 1/P. So the spread across δ ≤ 7 must stay below about 1/P minus the wall, or the leave-one-out wall fails for some player who returns at least every 7 days, which Anthony said the game must serve (11-27 00:12). Whether some real-time income rule and some gates on the player's own state achieve that is a well-defined problem. It is [ask 126](126-coin-prices-from-the-course-ask.md).
 
-## 6. What stays open
+## 6. How the total splits across purchases, and why it is still open
+
+Walls (a) and (b) depend only on the total C (§1), so the split of C across purchases is free as far as they go. The other rules constrain it: prices exponential in what has been bought (11-26 22:07), new buildings' first upgrades cheap (22:20), always an incentive to build up (21:42), and something affordable within a return (O1). Rule G makes this hard.
+
+**The gates open at only a few moments.** A skill's stability changes only at reviews, so a building's levels open at its review days. For a player who returns daily, that is day 0 (levels 1 to 3), then day 4 (level 4), 20 (5 and 6), 73 (7), 232 (8 and 9), 664 (10), 1744 (11) and 4252 (12) after the lesson. One building earns, with every level bought as it opens and every puzzle at its best (F_max = 2), 56,166 base coins by its top gate. Between gates it earns 0, 9, 56, 291, 1,180, 4,344, 13,304 and 36,867. So:
+- **Two thirds of everything a building earns comes in the last 2,508 days**, after its level 11 opens, when it has nothing left to buy until level 12 at mastery.
+- **Any split that lets every level be bought soon after it opens** (O1) puts about 66% of C on the 273 top levels. Each one then costs about 2,250 days of its own building's final income. For about 7 years before its top gate, a player who keeps up has nothing to buy but monuments, and "always an incentive to build up" fails.
+- **A split that spreads purchases evenly** cannot fit either. J = 11·N = 3,003 upgrades share a total of D = 3,417 days of final income, so even equal prices cost 1.14 days of final income each. And most levels open in the first 664 days, when income is a small fraction of its final rate.
+
+So the clash is between mastery at S_max (11.6 years after a lesson on the memory model, which is when Rule G puts the end) and the mid-course rules, not between those rules and the walls. Ask 126 question 2 states it.
+
+## 7. What stays open
 
 1. **Returns every δ ≥ 3 days** (§5): ask 126 question 1.
-2. **The mid-course shape of the prices** (θ, g, b_ℓ): at every return some open item is affordable or will be at the next (O1), and no player meets a coin wall before its end. Ask 126 question 2.
-3. **Monument prices** (one a session if wanted, more than a level; 11-27 01:09) on this clock. Ask 126 question 2.
+2. **The split** (§6): ask 126 question 2, now with the gate structure above.
+3. **Monument prices** (one a session if wanted, more than a level; 11-27 01:09) on this clock: ask 126 question 2.
 4. **F_max**, between the "best upgrade" floor (11-26 22:10) and no upper bound from the walls (§4).
 
-Until ask 126 is answered, the game's coin numbers stay computed on the reference player (design Part B), as docs/questions.md records.
+Until ask 126 is answered, the game's coin numbers stay computed on the reference player (design Part B), as docs/questions.md records. Its gates, total and walls are not put into the game alone: without a split there are no prices to put there, and any split chosen now would be a guess.

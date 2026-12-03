@@ -473,7 +473,7 @@ his words above.
 | **Dominated area** in place of the convex hull for a puzzle's score | note 82, A9 | Agrees: he accepted it (12-01 20:02). |
 | A puzzle's bonus step **ε**, the budget **F_max**, the level factor **k**, the balance rule k^(ℓ_max − 1) = F_max | notes 85, 88, 119 | Ours, derived from his 11-27 00:20 rules; every value computed on the reference player falls under the first row. |
 | **Monument price** Rule M″ (the reference's base coins over the return after opening) | note 88 §4c | Built on the reference player (first row). His rule is 11-27 01:09. |
-| The **puzzle count**: one puzzle per set of skills with a passing design, 8 of 19 for grade 4 | note 116 §5; note 138 §4 | Ours. The coin bound from leave-one-out with his month's wall (12-03 01:59) is P ≤ about 1700/(30 + T/2) for a course of T days, for players who return daily; 8 holds up to a course of about a year. Not a contradiction. |
+| The **puzzle count**: one puzzle per set of skills with a passing design, 10 of 19 for grade 4 | note 116 §5; note 138 §4 | Ours. The coin bound from leave-one-out with his month's wall (12-03 01:59) is P ≤ about 1700/(30 + T/2) for a course of T days, for players who return daily; 10 holds up to a course of about 280 days. Not a contradiction. |
 | **Generation batch of 120%** of the puzzle count | CLAUDE.md ruling 12 for a few minutes on 12-03 | His own words (01:30), replaced by him at 01:38: no batch size. Already fixed. |
 
 **Readings of ours he rejected** (listed so nobody repeats them): coin

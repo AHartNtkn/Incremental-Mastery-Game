@@ -1,0 +1,1505 @@
+{
+ "id": "div-7",
+ "family": "puzzle:div-7",
+ "design": "d-7c-3d-some-left",
+ "operands": 2,
+ "table": {
+  "[[3,654],[218,0]]": [
+   5,
+   0
+  ],
+  "[[3,650],[216,2]]": [
+   7,
+   2
+  ],
+  "[[3,659],[219,2]]": [
+   4,
+   2
+  ],
+  "[[3,658],[219,1]]": [
+   4,
+   1
+  ],
+  "[[3,645],[215,0]]": [
+   8,
+   0
+  ],
+  "[[3,640],[213,1]]": [
+   10,
+   1
+  ],
+  "[[3,649],[216,1]]": [
+   7,
+   1
+  ],
+  "[[3,648],[216,0]]": [
+   7,
+   0
+  ],
+  "[[3,605],[201,2]]": [
+   22,
+   2
+  ],
+  "[[3,604],[201,1]]": [
+   22,
+   1
+  ],
+  "[[3,609],[203,0]]": [
+   20,
+   0
+  ],
+  "[[3,608],[202,2]]": [
+   21,
+   2
+  ],
+  "[[3,695],[231,2]]": [
+   8,
+   2
+  ],
+  "[[3,694],[231,1]]": [
+   8,
+   1
+  ],
+  "[[3,690],[230,0]]": [
+   7,
+   0
+  ],
+  "[[3,698],[232,2]]": [
+   9,
+   2
+  ],
+  "[[3,685],[228,1]]": [
+   5,
+   1
+  ],
+  "[[3,684],[228,0]]": [
+   5,
+   0
+  ],
+  "[[3,680],[226,2]]": [
+   3,
+   2
+  ],
+  "[[3,689],[229,2]]": [
+   6,
+   2
+  ],
+  "[[4,963],[240,3]]": [
+   17,
+   3
+  ],
+  "[[4,965],[241,1]]": [
+   18,
+   1
+  ],
+  "[[4,960],[240,0]]": [
+   17,
+   0
+  ],
+  "[[4,968],[242,0]]": [
+   19,
+   0
+  ],
+  "[[4,936],[234,0]]": [
+   11,
+   0
+  ],
+  "[[4,935],[233,3]]": [
+   10,
+   3
+  ],
+  "[[4,930],[232,2]]": [
+   9,
+   2
+  ],
+  "[[4,938],[234,2]]": [
+   11,
+   2
+  ],
+  "[[4,956],[239,0]]": [
+   16,
+   0
+  ],
+  "[[4,953],[238,1]]": [
+   15,
+   1
+  ],
+  "[[4,950],[237,2]]": [
+   14,
+   2
+  ],
+  "[[4,958],[239,2]]": [
+   16,
+   2
+  ],
+  "[[4,906],[226,2]]": [
+   3,
+   2
+  ],
+  "[[4,903],[225,3]]": [
+   2,
+   3
+  ],
+  "[[4,905],[226,1]]": [
+   3,
+   1
+  ],
+  "[[4,908],[227,0]]": [
+   4,
+   0
+  ],
+  "[[4,983],[245,3]]": [
+   22,
+   3
+  ],
+  "[[4,980],[245,0]]": [
+   22,
+   0
+  ],
+  "[[4,863],[215,3]]": [
+   8,
+   3
+  ],
+  "[[4,865],[216,1]]": [
+   7,
+   1
+  ],
+  "[[4,860],[215,0]]": [
+   8,
+   0
+  ],
+  "[[4,869],[217,1]]": [
+   6,
+   1
+  ],
+  "[[4,836],[209,0]]": [
+   14,
+   0
+  ],
+  "[[4,835],[208,3]]": [
+   15,
+   3
+  ],
+  "[[4,830],[207,2]]": [
+   16,
+   2
+  ],
+  "[[4,839],[209,3]]": [
+   14,
+   3
+  ],
+  "[[4,856],[214,0]]": [
+   9,
+   0
+  ],
+  "[[4,853],[213,1]]": [
+   10,
+   1
+  ],
+  "[[4,850],[212,2]]": [
+   11,
+   2
+  ],
+  "[[4,859],[214,3]]": [
+   9,
+   3
+  ],
+  "[[4,806],[201,2]]": [
+   22,
+   2
+  ],
+  "[[4,805],[201,1]]": [
+   22,
+   1
+  ],
+  "[[4,809],[202,1]]": [
+   21,
+   1
+  ],
+  "[[4,896],[224,0]]": [
+   1,
+   0
+  ],
+  "[[4,893],[223,1]]": [
+   0,
+   1
+  ],
+  "[[4,895],[223,3]]": [
+   0,
+   3
+  ],
+  "[[4,890],[222,2]]": [
+   1,
+   2
+  ]
+ },
+ "metric_ids": [
+  "distance",
+  "left"
+ ],
+ "prompt": "Make a number from some of the cards and divide it by one other card. Get the answer as close to 223 as you can, with as little left over as you can, using each card once.",
+ "givens": {
+  "c1": 6,
+  "c2": 3,
+  "c3": 5,
+  "c4": 4,
+  "c5": 0,
+  "c6": 9,
+  "c7": 8,
+  "target": 223
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s18",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:c7",
+      "given:c6",
+      "given:c2"
+     ],
+     "result": 893,
+     "reason": "read the first number made from the cards off the chart: 893"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      3,
+      9,
+      8
+     ],
+     "reason": "write the number being divided, 893, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s2#2",
+      "given:c4"
+     ],
+     "result": "divide",
+     "reason": "8 hundreds is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s4",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s2#2",
+      "given:c4"
+     ],
+     "result": 2,
+     "reason": "how many 4s fit in 8 hundreds? 2, so 2 in the hundreds of the quotient",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4",
+      "given:c4"
+     ],
+     "result": 8,
+     "reason": "2 × 4 = 8 hundreds used"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s2#2",
+      "step:s5"
+     ],
+     "result": 0,
+     "reason": "8 − 8: nothing is left"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s6",
+      "step:s2#1"
+     ],
+     "result": 9,
+     "reason": "nothing left over, so the tens are just the 9 tens"
+    },
+    {
+     "id": "s8",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s7",
+      "given:c4"
+     ],
+     "result": "divide",
+     "reason": "9 tens is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s9",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s7",
+      "given:c4"
+     ],
+     "result": 2,
+     "reason": "how many 4s fit in 9 tens? 2, so 2 in the tens of the quotient",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9",
+      "given:c4"
+     ],
+     "result": 8,
+     "reason": "2 × 4 = 8 tens used"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": 1,
+     "reason": "9 − 8"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s11",
+      "step:s2#0"
+     ],
+     "result": 13,
+     "reason": "1 ten left and 3 ones make 13 ones"
+    },
+    {
+     "id": "s13",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s12",
+      "given:c4"
+     ],
+     "result": "divide",
+     "reason": "13 ones is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s14",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s12",
+      "given:c4"
+     ],
+     "result": 3,
+     "reason": "how many 4s fit in 13 ones? 3, so 3 in the ones of the quotient",
+     "after": [
+      "step:s13"
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s14",
+      "given:c4"
+     ],
+     "result": 12,
+     "reason": "3 × 4 = 12 ones used"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s12",
+      "step:s15"
+     ],
+     "result": 1,
+     "reason": "13 − 12"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s4",
+      "step:s9",
+      "step:s14"
+     ],
+     "result": 223,
+     "reason": "read the quotient: the groups from each place off the chart: 223"
+    },
+    {
+     "id": "s18",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s17",
+      "step:s16"
+     ],
+     "result": [
+      223,
+      1
+     ],
+     "reason": "893 ÷ 4 is 223 with 1 left over"
+    }
+   ]
+  },
+  {
+   "method": "another solution 1",
+   "answer": "step:s28",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:c6",
+      "given:c3",
+      "given:c2"
+     ],
+     "result": 953,
+     "reason": "read the first number made from the cards off the chart: 953"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      3,
+      5,
+      9
+     ],
+     "reason": "write the number being divided, 953, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s2#2",
+      "given:c1"
+     ],
+     "result": "divide",
+     "reason": "9 hundreds is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s4",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s2#2",
+      "given:c1"
+     ],
+     "result": 1,
+     "reason": "how many 6s fit in 9 hundreds? 1, so 1 in the hundreds of the quotient",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.one",
+     "inputs": [
+      "given:c1",
+      "step:s4"
+     ],
+     "result": 6,
+     "reason": "1 × 6 is 6 hundreds used"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#2",
+      "step:s5"
+     ],
+     "result": 3,
+     "reason": "9 − 6"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s6",
+      "step:s2#1"
+     ],
+     "result": 35,
+     "reason": "3 hundreds left and 5 tens make 35 tens"
+    },
+    {
+     "id": "s8",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s7",
+      "given:c1"
+     ],
+     "result": "divide",
+     "reason": "35 tens is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s9",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s7",
+      "given:c1"
+     ],
+     "result": 5,
+     "reason": "how many 6s fit in 35 tens? 5, so 5 in the tens of the quotient",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9",
+      "given:c1"
+     ],
+     "result": 30,
+     "reason": "5 × 6 = 30 tens used"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write the tens used, 30, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s2#1",
+      "step:s11#0"
+     ],
+     "result": 5,
+     "reason": "5 and a 0 in the tens: bring the 5 down"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s6",
+      "step:s11#1"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 3, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s14",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s6",
+      "step:s11#1"
+     ],
+     "result": 0,
+     "reason": "subtract the hundreds digits: 3 − 3: nothing is left",
+     "after": [
+      "step:s13"
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s12",
+      "step:s2#0"
+     ],
+     "result": 53,
+     "reason": "5 tens left and 3 ones make 53 ones"
+    },
+    {
+     "id": "s16",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s15",
+      "given:c1"
+     ],
+     "result": "divide",
+     "reason": "53 ones is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s17",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s15",
+      "given:c1"
+     ],
+     "result": 8,
+     "reason": "how many 6s fit in 53 ones? 8, so 8 in the ones of the quotient",
+     "after": [
+      "step:s16"
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s17",
+      "given:c1"
+     ],
+     "result": 48,
+     "reason": "8 × 6 = 48 ones used"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": [
+      8,
+      4
+     ],
+     "reason": "write the ones used, 48, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s20",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s2#0",
+      "step:s19#0"
+     ],
+     "result": "regroup",
+     "reason": "3 is less than 8, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s21",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "take one here",
+     "reason": "the tens hold 5: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s20"
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 4,
+     "reason": "take one from the tens: 5 becomes 4",
+     "after": [
+      "step:s21"
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 13,
+     "reason": "the ten you took joins the ones: 3 becomes 13"
+    },
+    {
+     "id": "s24",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s23",
+      "step:s19#0"
+     ],
+     "result": 5,
+     "reason": "subtract the ones digits: 13 − 8"
+    },
+    {
+     "id": "s25",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s22",
+      "step:s19#1"
+     ],
+     "result": "no regroup",
+     "reason": "4 is at least 4, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s26",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s22",
+      "step:s19#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 4 − 4: nothing is left",
+     "after": [
+      "step:s25"
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s4",
+      "step:s9",
+      "step:s17"
+     ],
+     "result": 158,
+     "reason": "read the quotient: the groups from each place off the chart: 158"
+    },
+    {
+     "id": "s28",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s27",
+      "step:s24"
+     ],
+     "result": [
+      158,
+      5
+     ],
+     "reason": "953 ÷ 6 is 158 with 5 left over"
+    }
+   ]
+  }
+ ],
+ "metrics": [
+  {
+   "id": "distance",
+   "name": "away from the target",
+   "worst": 23,
+   "ideal": 0
+  },
+  {
+   "id": "left",
+   "name": "left over",
+   "worst": 9,
+   "ideal": 0
+  }
+ ],
+ "curated": [
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   0
+  ]
+ ],
+ "epsilon": 0.043478260869565216,
+ "commits": {
+  "0": {
+   "s1": {
+    "size": 1096000000000,
+    "listed": [
+     "893",
+     "894"
+    ]
+   },
+   "s17": {
+    "size": 702730673303300980911550000000,
+    "listed": [
+     "223",
+     "224"
+    ]
+   },
+   "s2": {
+    "size": 9000,
+    "listed": [
+     "[3,9,8]",
+     "[4,9,8]"
+    ]
+   },
+   "s3": {
+    "size": 288,
+    "listed": [
+     "\"divide\"",
+     "\"zero in this place\""
+    ]
+   },
+   "s8": {
+    "size": 512,
+    "listed": [
+     "\"divide\"",
+     "\"zero in this place\""
+    ]
+   },
+   "s13": {
+    "size": 800,
+    "listed": [
+     "\"divide\"",
+     "\"zero in this place\""
+    ]
+   },
+   "s4": {
+    "size": 10,
+    "listed": [
+     "2",
+     "1"
+    ]
+   },
+   "s9": {
+    "size": 10,
+    "listed": [
+     "2",
+     "1"
+    ]
+   },
+   "s14": {
+    "size": 10,
+    "listed": [
+     "3",
+     "2"
+    ]
+   },
+   "s5": {
+    "size": 32,
+    "listed": [
+     "8",
+     "9"
+    ]
+   },
+   "s10": {
+    "size": 32,
+    "listed": [
+     "8",
+     "9"
+    ]
+   },
+   "s15": {
+    "size": 32,
+    "listed": [
+     "12",
+     "10"
+    ]
+   },
+   "s6": {
+    "size": 1960000000,
+    "listed": [
+     "0",
+     "1"
+    ]
+   },
+   "s7": {
+    "size": 74,
+    "listed": [
+     "9",
+     "8"
+    ]
+   },
+   "s12": {
+    "size": 74,
+    "listed": [
+     "13",
+     "12"
+    ]
+   },
+   "s11": {
+    "size": 15,
+    "listed": [
+     "1",
+     "2"
+    ]
+   },
+   "s16": {
+    "size": 15,
+    "listed": [
+     "1",
+     "2"
+    ]
+   },
+   "s18": {
+    "size": 67462144637116894167607510000000,
+    "listed": [
+     "[223,1]",
+     "[224,1]"
+    ]
+   }
+  },
+  "1": {
+   "s1": {
+    "size": 1096000000000,
+    "listed": [
+     "953",
+     "954"
+    ]
+   },
+   "s27": {
+    "size": 223519928920024787795467279255047310000000,
+    "listed": [
+     "158",
+     "159"
+    ]
+   },
+   "s2": {
+    "size": 9000,
+    "listed": [
+     "[3,5,9]",
+     "[4,5,9]"
+    ]
+   },
+   "s11": {
+    "size": 1800,
+    "listed": [
+     "[0,3]",
+     "[1,3]"
+    ]
+   },
+   "s19": {
+    "size": 2500,
+    "listed": [
+     "[8,4]",
+     "[9,4]"
+    ]
+   },
+   "s3": {
+    "size": 288,
+    "listed": [
+     "\"divide\"",
+     "\"zero in this place\""
+    ]
+   },
+   "s8": {
+    "size": 512,
+    "listed": [
+     "\"divide\"",
+     "\"zero in this place\""
+    ]
+   },
+   "s16": {
+    "size": 1058,
+    "listed": [
+     "\"divide\"",
+     "\"zero in this place\""
+    ]
+   },
+   "s4": {
+    "size": 10,
+    "listed": [
+     "1",
+     "0"
+    ]
+   },
+   "s9": {
+    "size": 10,
+    "listed": [
+     "5",
+     "4"
+    ]
+   },
+   "s17": {
+    "size": 10,
+    "listed": [
+     "8",
+     "7"
+    ]
+   },
+   "s10": {
+    "size": 32,
+    "listed": [
+     "30",
+     "28"
+    ]
+   },
+   "s18": {
+    "size": 32,
+    "listed": [
+     "48",
+     "49"
+    ]
+   },
+   "s14": {
+    "size": 4410000000,
+    "listed": [
+     "0",
+     "1"
+    ]
+   },
+   "s26": {
+    "size": 9000000000,
+    "listed": [
+     "0",
+     "1"
+    ]
+   },
+   "s7": {
+    "size": 74,
+    "listed": [
+     "35",
+     "34"
+    ]
+   },
+   "s15": {
+    "size": 74,
+    "listed": [
+     "53",
+     "52"
+    ]
+   },
+   "s6": {
+    "size": 15,
+    "listed": [
+     "3",
+     "2"
+    ]
+   },
+   "s24": {
+    "size": 15,
+    "listed": [
+     "5",
+     "4"
+    ]
+   },
+   "s28": {
+    "size": 57221101803526345675639623489464452290000000,
+    "listed": [
+     "[158,5]",
+     "[159,5]"
+    ]
+   },
+   "s5": {
+    "size": 64,
+    "listed": [
+     "6",
+     "5"
+    ]
+   },
+   "s12": {
+    "size": 9,
+    "listed": [
+     "5",
+     "4"
+    ]
+   },
+   "s13": {
+    "size": 882,
+    "listed": [
+     "\"regroup\"",
+     "\"no regroup\""
+    ]
+   },
+   "s20": {
+    "size": 1458,
+    "listed": [
+     "\"regroup\"",
+     "\"no regroup\""
+    ]
+   },
+   "s25": {
+    "size": 1800,
+    "listed": [
+     "\"regroup\"",
+     "\"no regroup\""
+    ]
+   },
+   "s21": {
+    "size": 54,
+    "listed": [
+     "\"look further left\"",
+     "\"take one here\""
+    ]
+   },
+   "s22": {
+    "size": 10,
+    "listed": [
+     "4",
+     "3"
+    ]
+   },
+   "s23": {
+    "size": 10,
+    "listed": [
+     "13",
+     "12"
+    ]
+   }
+  }
+ },
+ "sorts": {
+  "\"divide\"": [
+   [
+    "word",
+    null
+   ]
+  ],
+  "\"no regroup\"": [
+   [
+    "word",
+    null
+   ]
+  ],
+  "\"regroup\"": [
+   [
+    "word",
+    null
+   ]
+  ],
+  "\"take one here\"": [
+   [
+    "word",
+    null
+   ]
+  ],
+  "0": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "1": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "12": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "13": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "158": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "2": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "223": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "3": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "30": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "35": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "4": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "48": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "5": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "53": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "6": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "8": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "893": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "9": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "953": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "[0, 3]": [
+   [
+    "numbers",
+    null
+   ]
+  ],
+  "[158, 5]": [
+   [
+    "numbers",
+    null
+   ]
+  ],
+  "[223, 1]": [
+   [
+    "numbers",
+    null
+   ]
+  ],
+  "[3, 5, 9]": [
+   [
+    "numbers",
+    null
+   ]
+  ],
+  "[3, 9, 8]": [
+   [
+    "numbers",
+    null
+   ]
+  ],
+  "[8, 4]": [
+   [
+    "numbers",
+    null
+   ]
+  ]
+ },
+ "units": [
+  "div.decide_divide",
+  "div.qdigit",
+  "mul.fact",
+  "mul.one",
+  "pv.add_ten",
+  "pv.bring_down",
+  "pv.compose",
+  "pv.count_units",
+  "pv.split",
+  "sub.decide_no_regroup",
+  "sub.fact",
+  "sub.lend",
+  "sub.self"
+ ],
+ "opens": 13,
+ "skills": [
+  "div_1digit"
+ ],
+ "layout": {
+  "layout_id": "chart",
+  "chart": {
+   "columns": 3,
+   "given_rows": 3,
+   "cells": [
+    {
+     "id": "c0-given-0",
+     "column": 0,
+     "row": "given",
+     "index": 0
+    },
+    {
+     "id": "c0-given-1",
+     "column": 0,
+     "row": "given",
+     "index": 1
+    },
+    {
+     "id": "c0-given-2",
+     "column": 0,
+     "row": "given",
+     "index": 2
+    },
+    {
+     "id": "c0-working-0",
+     "column": 0,
+     "row": "working",
+     "index": 0
+    },
+    {
+     "id": "c0-regroup-0",
+     "column": 0,
+     "row": "regroup",
+     "index": 0
+    },
+    {
+     "id": "c1-given-0",
+     "column": 1,
+     "row": "given",
+     "index": 0
+    },
+    {
+     "id": "c1-given-1",
+     "column": 1,
+     "row": "given",
+     "index": 1
+    },
+    {
+     "id": "c1-given-2",
+     "column": 1,
+     "row": "given",
+     "index": 2
+    },
+    {
+     "id": "c2-given-0",
+     "column": 2,
+     "row": "given",
+     "index": 0
+    },
+    {
+     "id": "c2-given-1",
+     "column": 2,
+     "row": "given",
+     "index": 1
+    },
+    {
+     "id": "c2-given-2",
+     "column": 2,
+     "row": "given",
+     "index": 2
+    }
+   ]
+  },
+  "rows": {
+   "0|pv.add_ten|0": "regroup",
+   "0|sub.fact|0": "working"
+  },
+  "keys": "trace",
+  "tray": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "places": [
+   {},
+   {
+    "s23": [
+     0,
+     "pv.add_ten",
+     0
+    ],
+    "s24": [
+     0,
+     "sub.fact",
+     0
+    ]
+   }
+  ],
+  "written": [
+   [
+    "s2"
+   ],
+   [
+    "s2",
+    "s11",
+    "s19"
+   ]
+  ]
+ },
+ "measures": {
+  "admitted_with_these_skills": 14,
+  "solutions": 57,
+  "front": 2,
+  "share_on_front": 0.03509,
+  "front_work_commits": 36,
+  "gate_commits": 17
+ }
+}
