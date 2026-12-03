@@ -1,27 +1,24 @@
 {
  "id": "MCAS-2024-40",
  "family": "estimate_total",
- "numbers": "generated from the description",
- "params": {
-  "terms": 3
- },
+ "numbers": "written by hand from the item's description",
  "givens": {
   "nums": [
-   893,
-   497,
-   856
+   648,
+   352,
+   715
   ],
   "unit": 100,
   "story": [
    {
-    "text": "A store sells 893, 497 and 856 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
+    "text": "A store sells 648, 352 and 715 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
     "asks": [
      {
       "situation": "join",
       "q": [
-       900,
-       500,
-       900
+       600,
+       400,
+       700
       ]
      }
     ]
@@ -56,11 +53,11 @@
       "given:nums#0"
      ],
      "result": [
-      3,
-      9,
-      8
+      8,
+      4,
+      6
      ],
-     "reason": "write the number of books, 893, in the place-value chart, one digit per place",
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
      "after": [
       "step:s1"
      ]
@@ -71,8 +68,8 @@
      "inputs": [
       "step:s2#1"
      ],
-     "result": "round up",
-     "reason": "the digit after the hundreds is 9, 5 or more: round up",
+     "result": "round down",
+     "reason": "the digit after the hundreds is 4, less than 5: round down, the hundreds stay",
      "kind": "decision",
      "options": [
       "round up",
@@ -82,12 +79,12 @@
     },
     {
      "id": "s4",
-     "rule": "pv.digit_up",
+     "rule": "pv.zero_out",
      "inputs": [
-      "step:s2#2"
+      "step:s2#0"
      ],
-     "result": 9,
-     "reason": "one more in the hundreds: 8 becomes 9",
+     "result": 0,
+     "reason": "0 in the ones",
      "after": [
       "step:s3"
      ]
@@ -96,30 +93,30 @@
      "id": "s5",
      "rule": "pv.zero_out",
      "inputs": [
-      "step:s2#0"
-     ],
-     "result": 0,
-     "reason": "0 in the ones"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.zero_out",
-     "inputs": [
       "step:s2#1"
      ],
      "result": 0,
      "reason": "0 in the tens"
     },
     {
+     "id": "s6",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 6,
+     "reason": "the hundreds stay 6"
+    },
+    {
      "id": "s7",
      "rule": "pv.compose",
      "inputs": [
-      "step:s4",
       "step:s6",
-      "step:s5"
+      "step:s5",
+      "step:s4"
      ],
-     "result": 900,
-     "reason": "read the rounded number off the chart: 900"
+     "result": 600,
+     "reason": "read the rounded number off the chart: 600"
     },
     {
      "id": "s8",
@@ -144,11 +141,11 @@
       "given:nums#1"
      ],
      "result": [
-      7,
-      9,
-      4
+      2,
+      5,
+      3
      ],
-     "reason": "write the number of books, 497, in the place-value chart, one digit per place",
+     "reason": "write the number of books, 352, in the place-value chart, one digit per place",
      "after": [
       "step:s8"
      ]
@@ -160,7 +157,7 @@
       "step:s9#1"
      ],
      "result": "round up",
-     "reason": "the digit after the hundreds is 9, 5 or more: round up",
+     "reason": "the digit after the hundreds is 5, 5 or more: round up",
      "kind": "decision",
      "options": [
       "round up",
@@ -174,8 +171,8 @@
      "inputs": [
       "step:s9#2"
      ],
-     "result": 5,
-     "reason": "one more in the hundreds: 4 becomes 5",
+     "result": 4,
+     "reason": "one more in the hundreds: 3 becomes 4",
      "after": [
       "step:s10"
      ]
@@ -206,8 +203,8 @@
       "step:s13",
       "step:s12"
      ],
-     "result": 500,
-     "reason": "read the rounded number off the chart: 500"
+     "result": 400,
+     "reason": "read the rounded number off the chart: 400"
     },
     {
      "id": "s15",
@@ -232,11 +229,11 @@
       "given:nums#2"
      ],
      "result": [
-      6,
       5,
-      8
+      1,
+      7
      ],
-     "reason": "write the number of books, 856, in the place-value chart, one digit per place",
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
      "after": [
       "step:s15"
      ]
@@ -247,8 +244,8 @@
      "inputs": [
       "step:s16#1"
      ],
-     "result": "round up",
-     "reason": "the digit after the hundreds is 5, 5 or more: round up",
+     "result": "round down",
+     "reason": "the digit after the hundreds is 1, less than 5: round down, the hundreds stay",
      "kind": "decision",
      "options": [
       "round up",
@@ -258,12 +255,12 @@
     },
     {
      "id": "s18",
-     "rule": "pv.digit_up",
+     "rule": "pv.zero_out",
      "inputs": [
-      "step:s16#2"
+      "step:s16#0"
      ],
-     "result": 9,
-     "reason": "one more in the hundreds: 8 becomes 9",
+     "result": 0,
+     "reason": "0 in the ones",
      "after": [
       "step:s17"
      ]
@@ -272,30 +269,30 @@
      "id": "s19",
      "rule": "pv.zero_out",
      "inputs": [
-      "step:s16#0"
-     ],
-     "result": 0,
-     "reason": "0 in the ones"
-    },
-    {
-     "id": "s20",
-     "rule": "pv.zero_out",
-     "inputs": [
       "step:s16#1"
      ],
      "result": 0,
      "reason": "0 in the tens"
     },
     {
+     "id": "s20",
+     "rule": "copy",
+     "inputs": [
+      "step:s16#2"
+     ],
+     "result": 7,
+     "reason": "the hundreds stay 7"
+    },
+    {
      "id": "s21",
      "rule": "pv.compose",
      "inputs": [
-      "step:s18",
       "step:s20",
-      "step:s19"
+      "step:s19",
+      "step:s18"
      ],
-     "result": 900,
-     "reason": "read the rounded number off the chart: 900"
+     "result": 700,
+     "reason": "read the rounded number off the chart: 700"
     },
     {
      "id": "s22",
@@ -307,11 +304,11 @@
       "step:s21"
      ],
      "result": [
-      900,
-      500,
-      900
+      600,
+      400,
+      700
      ],
-     "reason": "900 and 500 and 900 are put together: the total is their sum"
+     "reason": "600 and 400 and 700 are put together: the total is their sum"
     },
     {
      "id": "s23",
@@ -322,9 +319,9 @@
      "result": [
       0,
       0,
-      9
+      6
      ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
+     "reason": "write one of the rounded numbers, 600, in the place-value chart, one digit per place"
     },
     {
      "id": "s24",
@@ -335,9 +332,9 @@
      "result": [
       0,
       0,
-      5
+      4
      ],
-     "reason": "write one of the rounded numbers, 500, in the place-value chart, one digit per place"
+     "reason": "write one of the rounded numbers, 400, in the place-value chart, one digit per place"
     },
     {
      "id": "s25",
@@ -348,9 +345,9 @@
      "result": [
       0,
       0,
-      9
+      7
      ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
+     "reason": "write one of the rounded numbers, 700, in the place-value chart, one digit per place"
     },
     {
      "id": "s26",
@@ -381,18 +378,18 @@
       "step:s23#2",
       "step:s24#2"
      ],
-     "result": 14,
-     "reason": "add the hundreds digits: 9 + 5"
+     "result": 10,
+     "reason": "add the hundreds digits: 6 + 4"
     },
     {
      "id": "s29",
-     "rule": "add.digit_on",
+     "rule": "add.fact",
      "inputs": [
       "step:s28",
       "step:s25#2"
      ],
-     "result": 23,
-     "reason": "and the next hundreds digit: 14 + 9"
+     "result": 17,
+     "reason": "and the next hundreds digit: 10 + 7"
     },
     {
      "id": "s30",
@@ -401,7 +398,7 @@
       "step:s29"
      ],
      "result": "carry",
-     "reason": "23 is 10 or more: carry to the thousands",
+     "reason": "17 is 10 or more: carry to the thousands",
      "kind": "decision",
      "options": [
       "carry",
@@ -415,8 +412,8 @@
      "inputs": [
       "step:s29"
      ],
-     "result": 3,
-     "reason": "keep the 3 in the hundreds",
+     "result": 7,
+     "reason": "keep the 7 in the hundreds",
      "after": [
       "step:s30"
      ]
@@ -427,8 +424,8 @@
      "inputs": [
       "step:s29"
      ],
-     "result": 2,
-     "reason": "the 2 tens of 23 go to the thousands as 2"
+     "result": 1,
+     "reason": "the 1 ten of 17 goes to the thousands as 1"
     },
     {
      "id": "s33",
@@ -436,8 +433,8 @@
      "inputs": [
       "step:s32"
      ],
-     "result": 2,
-     "reason": "write the carried 2 in the thousands"
+     "result": 1,
+     "reason": "write the carried 1 in the thousands"
     },
     {
      "id": "s34",
@@ -448,14 +445,14 @@
       "step:s27",
       "step:s26"
      ],
-     "result": 2300,
-     "reason": "read the sum off the chart: 2300"
+     "result": 1700,
+     "reason": "read the sum off the chart: 1700"
     }
    ]
   },
   {
-   "method": "taught: rounding 856 by find the halfway number",
-   "answer": "step:s43",
+   "method": "taught: rounding 715 by find the halfway number",
+   "answer": "step:s37",
    "steps": [
     {
      "id": "s1",
@@ -480,11 +477,11 @@
       "given:nums#0"
      ],
      "result": [
-      3,
-      9,
-      8
+      8,
+      4,
+      6
      ],
-     "reason": "write the number of books, 893, in the place-value chart, one digit per place",
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
      "after": [
       "step:s1"
      ]
@@ -495,8 +492,8 @@
      "inputs": [
       "step:s2#1"
      ],
-     "result": "round up",
-     "reason": "the digit after the hundreds is 9, 5 or more: round up",
+     "result": "round down",
+     "reason": "the digit after the hundreds is 4, less than 5: round down, the hundreds stay",
      "kind": "decision",
      "options": [
       "round up",
@@ -506,12 +503,12 @@
     },
     {
      "id": "s4",
-     "rule": "pv.digit_up",
+     "rule": "pv.zero_out",
      "inputs": [
-      "step:s2#2"
+      "step:s2#0"
      ],
-     "result": 9,
-     "reason": "one more in the hundreds: 8 becomes 9",
+     "result": 0,
+     "reason": "0 in the ones",
      "after": [
       "step:s3"
      ]
@@ -520,30 +517,30 @@
      "id": "s5",
      "rule": "pv.zero_out",
      "inputs": [
-      "step:s2#0"
-     ],
-     "result": 0,
-     "reason": "0 in the ones"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.zero_out",
-     "inputs": [
       "step:s2#1"
      ],
      "result": 0,
      "reason": "0 in the tens"
     },
     {
+     "id": "s6",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 6,
+     "reason": "the hundreds stay 6"
+    },
+    {
      "id": "s7",
      "rule": "pv.compose",
      "inputs": [
-      "step:s4",
       "step:s6",
-      "step:s5"
+      "step:s5",
+      "step:s4"
      ],
-     "result": 900,
-     "reason": "read the rounded number off the chart: 900"
+     "result": 600,
+     "reason": "read the rounded number off the chart: 600"
     },
     {
      "id": "s8",
@@ -568,11 +565,11 @@
       "given:nums#1"
      ],
      "result": [
-      7,
-      9,
-      4
+      2,
+      5,
+      3
      ],
-     "reason": "write the number of books, 497, in the place-value chart, one digit per place",
+     "reason": "write the number of books, 352, in the place-value chart, one digit per place",
      "after": [
       "step:s8"
      ]
@@ -584,7 +581,7 @@
       "step:s9#1"
      ],
      "result": "round up",
-     "reason": "the digit after the hundreds is 9, 5 or more: round up",
+     "reason": "the digit after the hundreds is 5, 5 or more: round up",
      "kind": "decision",
      "options": [
       "round up",
@@ -598,8 +595,8 @@
      "inputs": [
       "step:s9#2"
      ],
-     "result": 5,
-     "reason": "one more in the hundreds: 4 becomes 5",
+     "result": 4,
+     "reason": "one more in the hundreds: 3 becomes 4",
      "after": [
       "step:s10"
      ]
@@ -630,8 +627,8 @@
       "step:s13",
       "step:s12"
      ],
-     "result": 500,
-     "reason": "read the rounded number off the chart: 500"
+     "result": 400,
+     "reason": "read the rounded number off the chart: 400"
     },
     {
      "id": "s15",
@@ -656,11 +653,11 @@
       "given:nums#2"
      ],
      "result": [
-      6,
       5,
-      8
+      1,
+      7
      ],
-     "reason": "write the number of books, 856, in the place-value chart, one digit per place",
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
      "after": [
       "step:s15"
      ]
@@ -689,8 +686,8 @@
      "inputs": [
       "step:s16#2"
      ],
-     "result": 8,
-     "reason": "the multiple below: the hundreds stay 8"
+     "result": 7,
+     "reason": "the multiple below: the hundreds stay 7"
     },
     {
      "id": "s20",
@@ -700,8 +697,8 @@
       "step:s18",
       "step:s17"
      ],
-     "result": 800,
-     "reason": "read the multiple below off the chart: 800"
+     "result": 700,
+     "reason": "read the multiple below off the chart: 700"
     },
     {
      "id": "s21",
@@ -719,8 +716,8 @@
       "step:s20",
       "step:s21"
      ],
-     "result": 850,
-     "reason": "no two of them share a place: write each digit in its place, 850"
+     "result": 750,
+     "reason": "no two of them share a place: write each digit in its place, 750"
     },
     {
      "id": "s23",
@@ -729,8 +726,8 @@
       "given:nums#2",
       "step:s22"
      ],
-     "result": ">",
-     "reason": "856 against the halfway number 850"
+     "result": "<",
+     "reason": "715 against the halfway number 750"
     },
     {
      "id": "s24",
@@ -738,8 +735,8 @@
      "inputs": [
       "step:s23"
      ],
-     "result": "round up",
-     "reason": "856 is past the halfway number 850: round up",
+     "result": "round down",
+     "reason": "715 is below the halfway number 750: round down to 700",
      "kind": "decision",
      "options": [
       "round up",
@@ -749,3073 +746,112 @@
     },
     {
      "id": "s25",
-     "rule": "pv.split",
-     "inputs": [
-      "given:unit"
-     ],
-     "result": [
-      0,
-      0,
-      1
-     ],
-     "reason": "write one more unit, 100, in the place-value chart, one digit per place",
-     "after": [
-      "step:s24"
-     ]
-    },
-    {
-     "id": "s26",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s17",
-      "step:s25#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s27",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s18",
-      "step:s25#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s28",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s19",
-      "step:s25#2"
-     ],
-     "result": 9,
-     "reason": "add the hundreds digits: 8 + 1"
-    },
-    {
-     "id": "s29",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s28"
-     ],
-     "result": "no carry",
-     "reason": "9 is less than 10: it stays in the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s30",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s28",
-      "step:s27",
-      "step:s26"
-     ],
-     "result": 900,
-     "reason": "read the sum off the chart: 900",
-     "after": [
-      "step:s29"
-     ]
-    },
-    {
-     "id": "s31",
      "rule": "rel.join",
      "inputs": [
       "given:story#0",
       "step:s7",
       "step:s14",
-      "step:s30"
+      "step:s20"
      ],
      "result": [
-      900,
-      500,
-      900
+      600,
+      400,
+      700
      ],
-     "reason": "900 and 500 and 900 are put together: the total is their sum"
-    },
-    {
-     "id": "s32",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s31#0"
-     ],
-     "result": [
-      0,
-      0,
-      9
-     ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s33",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s31#1"
-     ],
-     "result": [
-      0,
-      0,
-      5
-     ],
-     "reason": "write one of the rounded numbers, 500, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s34",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s31#2"
-     ],
-     "result": [
-      0,
-      0,
-      9
-     ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s35",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s32#0",
-      "step:s33#0",
-      "step:s34#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s36",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s32#1",
-      "step:s33#1",
-      "step:s34#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s37",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s32#2",
-      "step:s33#2"
-     ],
-     "result": 14,
-     "reason": "add the hundreds digits: 9 + 5"
-    },
-    {
-     "id": "s38",
-     "rule": "add.digit_on",
-     "inputs": [
-      "step:s37",
-      "step:s34#2"
-     ],
-     "result": 23,
-     "reason": "and the next hundreds digit: 14 + 9"
-    },
-    {
-     "id": "s39",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s38"
-     ],
-     "result": "carry",
-     "reason": "23 is 10 or more: carry to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s40",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s38"
-     ],
-     "result": 3,
-     "reason": "keep the 3 in the hundreds",
-     "after": [
-      "step:s39"
-     ]
-    },
-    {
-     "id": "s41",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s38"
-     ],
-     "result": 2,
-     "reason": "the 2 tens of 23 go to the thousands as 2"
-    },
-    {
-     "id": "s42",
-     "rule": "copy",
-     "inputs": [
-      "step:s41"
-     ],
-     "result": 2,
-     "reason": "write the carried 2 in the thousands"
-    },
-    {
-     "id": "s43",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s42",
-      "step:s40",
-      "step:s36",
-      "step:s35"
-     ],
-     "result": 2300,
-     "reason": "read the sum off the chart: 2300"
-    }
-   ]
-  },
-  {
-   "method": "taught: rounding 497 by find the halfway number",
-   "answer": "step:s43",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rnd.meth_digit",
-     "inputs": [
-      "given:nums#0",
-      "given:unit"
-     ],
-     "result": "look at the next digit",
-     "reason": "look at the next digit",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s2",
-     "rule": "pv.split",
-     "inputs": [
-      "given:nums#0"
-     ],
-     "result": [
-      3,
-      9,
-      8
-     ],
-     "reason": "write the number of books, 893, in the place-value chart, one digit per place",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "rnd.decide_down",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": "round up",
-     "reason": "the digit after the hundreds is 9, 5 or more: round up",
-     "kind": "decision",
-     "options": [
-      "round up",
-      "round down"
-     ],
-     "feature": "the digit to the right of the rounding place is 5 or more"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.digit_up",
-     "inputs": [
-      "step:s2#2"
-     ],
-     "result": 9,
-     "reason": "one more in the hundreds: 8 becomes 9",
-     "after": [
-      "step:s3"
-     ]
-    },
-    {
-     "id": "s5",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s2#0"
-     ],
-     "result": 0,
-     "reason": "0 in the ones"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 0,
-     "reason": "0 in the tens"
-    },
-    {
-     "id": "s7",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s4",
-      "step:s6",
-      "step:s5"
-     ],
-     "result": 900,
-     "reason": "read the rounded number off the chart: 900"
-    },
-    {
-     "id": "s8",
-     "rule": "rnd.meth_halfway",
-     "inputs": [
-      "given:nums#1",
-      "given:unit"
-     ],
-     "result": "find the halfway number",
-     "reason": "find the halfway number",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s9",
-     "rule": "pv.split",
-     "inputs": [
-      "given:nums#1"
-     ],
-     "result": [
-      7,
-      9,
-      4
-     ],
-     "reason": "write the number of books, 497, in the place-value chart, one digit per place",
-     "after": [
-      "step:s8"
-     ]
-    },
-    {
-     "id": "s10",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s9#0"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the ones"
-    },
-    {
-     "id": "s11",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s9#1"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the tens"
-    },
-    {
-     "id": "s12",
-     "rule": "copy",
-     "inputs": [
-      "step:s9#2"
-     ],
-     "result": 4,
-     "reason": "the multiple below: the hundreds stay 4"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s12",
-      "step:s11",
-      "step:s10"
-     ],
-     "result": 400,
-     "reason": "read the multiple below off the chart: 400"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.half_unit",
-     "inputs": [
-      "given:unit"
-     ],
-     "result": 50,
-     "reason": "half of 100 is 50"
-    },
-    {
-     "id": "s15",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s13",
-      "step:s14"
-     ],
-     "result": 450,
-     "reason": "no two of them share a place: write each digit in its place, 450"
-    },
-    {
-     "id": "s16",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:nums#1",
-      "step:s15"
-     ],
-     "result": ">",
-     "reason": "497 against the halfway number 450"
-    },
-    {
-     "id": "s17",
-     "rule": "rnd.decide_down_half",
-     "inputs": [
-      "step:s16"
-     ],
-     "result": "round up",
-     "reason": "497 is past the halfway number 450: round up",
-     "kind": "decision",
-     "options": [
-      "round up",
-      "round down"
-     ],
-     "feature": "the number is at or past the halfway number"
-    },
-    {
-     "id": "s18",
-     "rule": "pv.split",
-     "inputs": [
-      "given:unit"
-     ],
-     "result": [
-      0,
-      0,
-      1
-     ],
-     "reason": "write one more unit, 100, in the place-value chart, one digit per place",
-     "after": [
-      "step:s17"
-     ]
-    },
-    {
-     "id": "s19",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s10",
-      "step:s18#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s20",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s11",
-      "step:s18#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s21",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s12",
-      "step:s18#2"
-     ],
-     "result": 5,
-     "reason": "add the hundreds digits: 4 + 1"
-    },
-    {
-     "id": "s22",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s21"
-     ],
-     "result": "no carry",
-     "reason": "5 is less than 10: it stays in the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s23",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s21",
-      "step:s20",
-      "step:s19"
-     ],
-     "result": 500,
-     "reason": "read the sum off the chart: 500",
-     "after": [
-      "step:s22"
-     ]
-    },
-    {
-     "id": "s24",
-     "rule": "rnd.meth_digit",
-     "inputs": [
-      "given:nums#2",
-      "given:unit"
-     ],
-     "result": "look at the next digit",
-     "reason": "look at the next digit",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s25",
-     "rule": "pv.split",
-     "inputs": [
-      "given:nums#2"
-     ],
-     "result": [
-      6,
-      5,
-      8
-     ],
-     "reason": "write the number of books, 856, in the place-value chart, one digit per place",
+     "reason": "600 and 400 and 700 are put together: the total is their sum",
      "after": [
       "step:s24"
      ]
     },
     {
      "id": "s26",
-     "rule": "rnd.decide_down",
-     "inputs": [
-      "step:s25#1"
-     ],
-     "result": "round up",
-     "reason": "the digit after the hundreds is 5, 5 or more: round up",
-     "kind": "decision",
-     "options": [
-      "round up",
-      "round down"
-     ],
-     "feature": "the digit to the right of the rounding place is 5 or more"
-    },
-    {
-     "id": "s27",
-     "rule": "pv.digit_up",
-     "inputs": [
-      "step:s25#2"
-     ],
-     "result": 9,
-     "reason": "one more in the hundreds: 8 becomes 9",
-     "after": [
-      "step:s26"
-     ]
-    },
-    {
-     "id": "s28",
-     "rule": "pv.zero_out",
+     "rule": "pv.split",
      "inputs": [
       "step:s25#0"
      ],
-     "result": 0,
-     "reason": "0 in the ones"
-    },
-    {
-     "id": "s29",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s25#1"
-     ],
-     "result": 0,
-     "reason": "0 in the tens"
-    },
-    {
-     "id": "s30",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s27",
-      "step:s29",
-      "step:s28"
-     ],
-     "result": 900,
-     "reason": "read the rounded number off the chart: 900"
-    },
-    {
-     "id": "s31",
-     "rule": "rel.join",
-     "inputs": [
-      "given:story#0",
-      "step:s7",
-      "step:s23",
-      "step:s30"
-     ],
-     "result": [
-      900,
-      500,
-      900
-     ],
-     "reason": "900 and 500 and 900 are put together: the total is their sum"
-    },
-    {
-     "id": "s32",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s31#0"
-     ],
      "result": [
       0,
       0,
-      9
+      6
      ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s33",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s31#1"
-     ],
-     "result": [
-      0,
-      0,
-      5
-     ],
-     "reason": "write one of the rounded numbers, 500, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s34",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s31#2"
-     ],
-     "result": [
-      0,
-      0,
-      9
-     ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s35",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s32#0",
-      "step:s33#0",
-      "step:s34#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s36",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s32#1",
-      "step:s33#1",
-      "step:s34#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s37",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s32#2",
-      "step:s33#2"
-     ],
-     "result": 14,
-     "reason": "add the hundreds digits: 9 + 5"
-    },
-    {
-     "id": "s38",
-     "rule": "add.digit_on",
-     "inputs": [
-      "step:s37",
-      "step:s34#2"
-     ],
-     "result": 23,
-     "reason": "and the next hundreds digit: 14 + 9"
-    },
-    {
-     "id": "s39",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s38"
-     ],
-     "result": "carry",
-     "reason": "23 is 10 or more: carry to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s40",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s38"
-     ],
-     "result": 3,
-     "reason": "keep the 3 in the hundreds",
-     "after": [
-      "step:s39"
-     ]
-    },
-    {
-     "id": "s41",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s38"
-     ],
-     "result": 2,
-     "reason": "the 2 tens of 23 go to the thousands as 2"
-    },
-    {
-     "id": "s42",
-     "rule": "copy",
-     "inputs": [
-      "step:s41"
-     ],
-     "result": 2,
-     "reason": "write the carried 2 in the thousands"
-    },
-    {
-     "id": "s43",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s42",
-      "step:s40",
-      "step:s36",
-      "step:s35"
-     ],
-     "result": 2300,
-     "reason": "read the sum off the chart: 2300"
-    }
-   ]
-  },
-  {
-   "method": "taught: rounding 497 by find the halfway number, rounding 856 by find the halfway number",
-   "answer": "step:s51",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rnd.meth_digit",
-     "inputs": [
-      "given:nums#0",
-      "given:unit"
-     ],
-     "result": "look at the next digit",
-     "reason": "look at the next digit",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s2",
-     "rule": "pv.split",
-     "inputs": [
-      "given:nums#0"
-     ],
-     "result": [
-      3,
-      9,
-      8
-     ],
-     "reason": "write the number of books, 893, in the place-value chart, one digit per place",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "rnd.decide_down",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": "round up",
-     "reason": "the digit after the hundreds is 9, 5 or more: round up",
-     "kind": "decision",
-     "options": [
-      "round up",
-      "round down"
-     ],
-     "feature": "the digit to the right of the rounding place is 5 or more"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.digit_up",
-     "inputs": [
-      "step:s2#2"
-     ],
-     "result": 9,
-     "reason": "one more in the hundreds: 8 becomes 9",
-     "after": [
-      "step:s3"
-     ]
-    },
-    {
-     "id": "s5",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s2#0"
-     ],
-     "result": 0,
-     "reason": "0 in the ones"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 0,
-     "reason": "0 in the tens"
-    },
-    {
-     "id": "s7",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s4",
-      "step:s6",
-      "step:s5"
-     ],
-     "result": 900,
-     "reason": "read the rounded number off the chart: 900"
-    },
-    {
-     "id": "s8",
-     "rule": "rnd.meth_halfway",
-     "inputs": [
-      "given:nums#1",
-      "given:unit"
-     ],
-     "result": "find the halfway number",
-     "reason": "find the halfway number",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s9",
-     "rule": "pv.split",
-     "inputs": [
-      "given:nums#1"
-     ],
-     "result": [
-      7,
-      9,
-      4
-     ],
-     "reason": "write the number of books, 497, in the place-value chart, one digit per place",
-     "after": [
-      "step:s8"
-     ]
-    },
-    {
-     "id": "s10",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s9#0"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the ones"
-    },
-    {
-     "id": "s11",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s9#1"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the tens"
-    },
-    {
-     "id": "s12",
-     "rule": "copy",
-     "inputs": [
-      "step:s9#2"
-     ],
-     "result": 4,
-     "reason": "the multiple below: the hundreds stay 4"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s12",
-      "step:s11",
-      "step:s10"
-     ],
-     "result": 400,
-     "reason": "read the multiple below off the chart: 400"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.half_unit",
-     "inputs": [
-      "given:unit"
-     ],
-     "result": 50,
-     "reason": "half of 100 is 50"
-    },
-    {
-     "id": "s15",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s13",
-      "step:s14"
-     ],
-     "result": 450,
-     "reason": "no two of them share a place: write each digit in its place, 450"
-    },
-    {
-     "id": "s16",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:nums#1",
-      "step:s15"
-     ],
-     "result": ">",
-     "reason": "497 against the halfway number 450"
-    },
-    {
-     "id": "s17",
-     "rule": "rnd.decide_down_half",
-     "inputs": [
-      "step:s16"
-     ],
-     "result": "round up",
-     "reason": "497 is past the halfway number 450: round up",
-     "kind": "decision",
-     "options": [
-      "round up",
-      "round down"
-     ],
-     "feature": "the number is at or past the halfway number"
-    },
-    {
-     "id": "s18",
-     "rule": "pv.split",
-     "inputs": [
-      "given:unit"
-     ],
-     "result": [
-      0,
-      0,
-      1
-     ],
-     "reason": "write one more unit, 100, in the place-value chart, one digit per place",
-     "after": [
-      "step:s17"
-     ]
-    },
-    {
-     "id": "s19",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s10",
-      "step:s18#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s20",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s11",
-      "step:s18#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s21",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s12",
-      "step:s18#2"
-     ],
-     "result": 5,
-     "reason": "add the hundreds digits: 4 + 1"
-    },
-    {
-     "id": "s22",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s21"
-     ],
-     "result": "no carry",
-     "reason": "5 is less than 10: it stays in the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s23",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s21",
-      "step:s20",
-      "step:s19"
-     ],
-     "result": 500,
-     "reason": "read the sum off the chart: 500",
-     "after": [
-      "step:s22"
-     ]
-    },
-    {
-     "id": "s24",
-     "rule": "rnd.meth_halfway",
-     "inputs": [
-      "given:nums#2",
-      "given:unit"
-     ],
-     "result": "find the halfway number",
-     "reason": "find the halfway number",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s25",
-     "rule": "pv.split",
-     "inputs": [
-      "given:nums#2"
-     ],
-     "result": [
-      6,
-      5,
-      8
-     ],
-     "reason": "write the number of books, 856, in the place-value chart, one digit per place",
-     "after": [
-      "step:s24"
-     ]
-    },
-    {
-     "id": "s26",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s25#0"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the ones"
+     "reason": "write one of the rounded numbers, 600, in the place-value chart, one digit per place"
     },
     {
      "id": "s27",
-     "rule": "pv.zero_out",
+     "rule": "pv.split",
      "inputs": [
       "step:s25#1"
      ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the tens"
+     "result": [
+      0,
+      0,
+      4
+     ],
+     "reason": "write one of the rounded numbers, 400, in the place-value chart, one digit per place"
     },
     {
      "id": "s28",
-     "rule": "copy",
+     "rule": "pv.split",
      "inputs": [
       "step:s25#2"
      ],
-     "result": 8,
-     "reason": "the multiple below: the hundreds stay 8"
+     "result": [
+      0,
+      0,
+      7
+     ],
+     "reason": "write one of the rounded numbers, 700, in the place-value chart, one digit per place"
     },
     {
      "id": "s29",
-     "rule": "pv.compose",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s28",
-      "step:s27",
-      "step:s26"
+      "step:s26#0",
+      "step:s27#0",
+      "step:s28#0"
      ],
-     "result": 800,
-     "reason": "read the multiple below off the chart: 800"
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s30",
-     "rule": "pv.half_unit",
+     "rule": "pv.all_zero",
      "inputs": [
-      "given:unit"
+      "step:s26#1",
+      "step:s27#1",
+      "step:s28#1"
      ],
-     "result": 50,
-     "reason": "half of 100 is 50"
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0"
     },
     {
      "id": "s31",
-     "rule": "pv.combine",
+     "rule": "add.fact",
      "inputs": [
-      "step:s29",
-      "step:s30"
+      "step:s26#2",
+      "step:s27#2"
      ],
-     "result": 850,
-     "reason": "no two of them share a place: write each digit in its place, 850"
+     "result": 10,
+     "reason": "add the hundreds digits: 6 + 4"
     },
     {
      "id": "s32",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:nums#2",
-      "step:s31"
-     ],
-     "result": ">",
-     "reason": "856 against the halfway number 850"
-    },
-    {
-     "id": "s33",
-     "rule": "rnd.decide_down_half",
-     "inputs": [
-      "step:s32"
-     ],
-     "result": "round up",
-     "reason": "856 is past the halfway number 850: round up",
-     "kind": "decision",
-     "options": [
-      "round up",
-      "round down"
-     ],
-     "feature": "the number is at or past the halfway number"
-    },
-    {
-     "id": "s34",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s26",
-      "step:s18#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0",
-     "after": [
-      "step:s33"
-     ]
-    },
-    {
-     "id": "s35",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s27",
-      "step:s18#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s36",
      "rule": "add.fact",
      "inputs": [
-      "step:s28",
-      "step:s18#2"
-     ],
-     "result": 9,
-     "reason": "add the hundreds digits: 8 + 1"
-    },
-    {
-     "id": "s37",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s36"
-     ],
-     "result": "no carry",
-     "reason": "9 is less than 10: it stays in the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s38",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s36",
-      "step:s35",
-      "step:s34"
-     ],
-     "result": 900,
-     "reason": "read the sum off the chart: 900",
-     "after": [
-      "step:s37"
-     ]
-    },
-    {
-     "id": "s39",
-     "rule": "rel.join",
-     "inputs": [
-      "given:story#0",
-      "step:s7",
-      "step:s23",
-      "step:s38"
-     ],
-     "result": [
-      900,
-      500,
-      900
-     ],
-     "reason": "900 and 500 and 900 are put together: the total is their sum"
-    },
-    {
-     "id": "s40",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s39#0"
-     ],
-     "result": [
-      0,
-      0,
-      9
-     ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s41",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s39#1"
-     ],
-     "result": [
-      0,
-      0,
-      5
-     ],
-     "reason": "write one of the rounded numbers, 500, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s42",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s39#2"
-     ],
-     "result": [
-      0,
-      0,
-      9
-     ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s43",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s40#0",
-      "step:s41#0",
-      "step:s42#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s44",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s40#1",
-      "step:s41#1",
-      "step:s42#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s45",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s40#2",
-      "step:s41#2"
-     ],
-     "result": 14,
-     "reason": "add the hundreds digits: 9 + 5"
-    },
-    {
-     "id": "s46",
-     "rule": "add.digit_on",
-     "inputs": [
-      "step:s45",
-      "step:s42#2"
-     ],
-     "result": 23,
-     "reason": "and the next hundreds digit: 14 + 9"
-    },
-    {
-     "id": "s47",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s46"
-     ],
-     "result": "carry",
-     "reason": "23 is 10 or more: carry to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s48",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s46"
-     ],
-     "result": 3,
-     "reason": "keep the 3 in the hundreds",
-     "after": [
-      "step:s47"
-     ]
-    },
-    {
-     "id": "s49",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s46"
-     ],
-     "result": 2,
-     "reason": "the 2 tens of 23 go to the thousands as 2"
-    },
-    {
-     "id": "s50",
-     "rule": "copy",
-     "inputs": [
-      "step:s49"
-     ],
-     "result": 2,
-     "reason": "write the carried 2 in the thousands"
-    },
-    {
-     "id": "s51",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s50",
-      "step:s48",
-      "step:s44",
-      "step:s43"
-     ],
-     "result": 2300,
-     "reason": "read the sum off the chart: 2300"
-    }
-   ]
-  },
-  {
-   "method": "taught: rounding 893 by find the halfway number",
-   "answer": "step:s43",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rnd.meth_halfway",
-     "inputs": [
-      "given:nums#0",
-      "given:unit"
-     ],
-     "result": "find the halfway number",
-     "reason": "find the halfway number",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s2",
-     "rule": "pv.split",
-     "inputs": [
-      "given:nums#0"
-     ],
-     "result": [
-      3,
-      9,
-      8
-     ],
-     "reason": "write the number of books, 893, in the place-value chart, one digit per place",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s2#0"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the ones"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the tens"
-    },
-    {
-     "id": "s5",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#2"
-     ],
-     "result": 8,
-     "reason": "the multiple below: the hundreds stay 8"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s5",
-      "step:s4",
-      "step:s3"
-     ],
-     "result": 800,
-     "reason": "read the multiple below off the chart: 800"
-    },
-    {
-     "id": "s7",
-     "rule": "pv.half_unit",
-     "inputs": [
-      "given:unit"
-     ],
-     "result": 50,
-     "reason": "half of 100 is 50"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s6",
-      "step:s7"
-     ],
-     "result": 850,
-     "reason": "no two of them share a place: write each digit in its place, 850"
-    },
-    {
-     "id": "s9",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:nums#0",
-      "step:s8"
-     ],
-     "result": ">",
-     "reason": "893 against the halfway number 850"
-    },
-    {
-     "id": "s10",
-     "rule": "rnd.decide_down_half",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": "round up",
-     "reason": "893 is past the halfway number 850: round up",
-     "kind": "decision",
-     "options": [
-      "round up",
-      "round down"
-     ],
-     "feature": "the number is at or past the halfway number"
-    },
-    {
-     "id": "s11",
-     "rule": "pv.split",
-     "inputs": [
-      "given:unit"
-     ],
-     "result": [
-      0,
-      0,
-      1
-     ],
-     "reason": "write one more unit, 100, in the place-value chart, one digit per place",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s3",
-      "step:s11#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s4",
-      "step:s11#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s14",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5",
-      "step:s11#2"
-     ],
-     "result": 9,
-     "reason": "add the hundreds digits: 8 + 1"
-    },
-    {
-     "id": "s15",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": "no carry",
-     "reason": "9 is less than 10: it stays in the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s16",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s14",
-      "step:s13",
-      "step:s12"
-     ],
-     "result": 900,
-     "reason": "read the sum off the chart: 900",
-     "after": [
-      "step:s15"
-     ]
-    },
-    {
-     "id": "s17",
-     "rule": "rnd.meth_digit",
-     "inputs": [
-      "given:nums#1",
-      "given:unit"
-     ],
-     "result": "look at the next digit",
-     "reason": "look at the next digit",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s18",
-     "rule": "pv.split",
-     "inputs": [
-      "given:nums#1"
-     ],
-     "result": [
-      7,
-      9,
-      4
-     ],
-     "reason": "write the number of books, 497, in the place-value chart, one digit per place",
-     "after": [
-      "step:s17"
-     ]
-    },
-    {
-     "id": "s19",
-     "rule": "rnd.decide_down",
-     "inputs": [
-      "step:s18#1"
-     ],
-     "result": "round up",
-     "reason": "the digit after the hundreds is 9, 5 or more: round up",
-     "kind": "decision",
-     "options": [
-      "round up",
-      "round down"
-     ],
-     "feature": "the digit to the right of the rounding place is 5 or more"
-    },
-    {
-     "id": "s20",
-     "rule": "pv.digit_up",
-     "inputs": [
-      "step:s18#2"
-     ],
-     "result": 5,
-     "reason": "one more in the hundreds: 4 becomes 5",
-     "after": [
-      "step:s19"
-     ]
-    },
-    {
-     "id": "s21",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s18#0"
-     ],
-     "result": 0,
-     "reason": "0 in the ones"
-    },
-    {
-     "id": "s22",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s18#1"
-     ],
-     "result": 0,
-     "reason": "0 in the tens"
-    },
-    {
-     "id": "s23",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s20",
-      "step:s22",
-      "step:s21"
-     ],
-     "result": 500,
-     "reason": "read the rounded number off the chart: 500"
-    },
-    {
-     "id": "s24",
-     "rule": "rnd.meth_digit",
-     "inputs": [
-      "given:nums#2",
-      "given:unit"
-     ],
-     "result": "look at the next digit",
-     "reason": "look at the next digit",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s25",
-     "rule": "pv.split",
-     "inputs": [
-      "given:nums#2"
-     ],
-     "result": [
-      6,
-      5,
-      8
-     ],
-     "reason": "write the number of books, 856, in the place-value chart, one digit per place",
-     "after": [
-      "step:s24"
-     ]
-    },
-    {
-     "id": "s26",
-     "rule": "rnd.decide_down",
-     "inputs": [
-      "step:s25#1"
-     ],
-     "result": "round up",
-     "reason": "the digit after the hundreds is 5, 5 or more: round up",
-     "kind": "decision",
-     "options": [
-      "round up",
-      "round down"
-     ],
-     "feature": "the digit to the right of the rounding place is 5 or more"
-    },
-    {
-     "id": "s27",
-     "rule": "pv.digit_up",
-     "inputs": [
-      "step:s25#2"
-     ],
-     "result": 9,
-     "reason": "one more in the hundreds: 8 becomes 9",
-     "after": [
-      "step:s26"
-     ]
-    },
-    {
-     "id": "s28",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s25#0"
-     ],
-     "result": 0,
-     "reason": "0 in the ones"
-    },
-    {
-     "id": "s29",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s25#1"
-     ],
-     "result": 0,
-     "reason": "0 in the tens"
-    },
-    {
-     "id": "s30",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s27",
-      "step:s29",
-      "step:s28"
-     ],
-     "result": 900,
-     "reason": "read the rounded number off the chart: 900"
-    },
-    {
-     "id": "s31",
-     "rule": "rel.join",
-     "inputs": [
-      "given:story#0",
-      "step:s16",
-      "step:s23",
-      "step:s30"
-     ],
-     "result": [
-      900,
-      500,
-      900
-     ],
-     "reason": "900 and 500 and 900 are put together: the total is their sum"
-    },
-    {
-     "id": "s32",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s31#0"
-     ],
-     "result": [
-      0,
-      0,
-      9
-     ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s33",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s31#1"
-     ],
-     "result": [
-      0,
-      0,
-      5
-     ],
-     "reason": "write one of the rounded numbers, 500, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s34",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s31#2"
-     ],
-     "result": [
-      0,
-      0,
-      9
-     ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s35",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s32#0",
-      "step:s33#0",
-      "step:s34#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s36",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s32#1",
-      "step:s33#1",
-      "step:s34#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s37",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s32#2",
-      "step:s33#2"
-     ],
-     "result": 14,
-     "reason": "add the hundreds digits: 9 + 5"
-    },
-    {
-     "id": "s38",
-     "rule": "add.digit_on",
-     "inputs": [
-      "step:s37",
-      "step:s34#2"
-     ],
-     "result": 23,
-     "reason": "and the next hundreds digit: 14 + 9"
-    },
-    {
-     "id": "s39",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s38"
-     ],
-     "result": "carry",
-     "reason": "23 is 10 or more: carry to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s40",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s38"
-     ],
-     "result": 3,
-     "reason": "keep the 3 in the hundreds",
-     "after": [
-      "step:s39"
-     ]
-    },
-    {
-     "id": "s41",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s38"
-     ],
-     "result": 2,
-     "reason": "the 2 tens of 23 go to the thousands as 2"
-    },
-    {
-     "id": "s42",
-     "rule": "copy",
-     "inputs": [
-      "step:s41"
-     ],
-     "result": 2,
-     "reason": "write the carried 2 in the thousands"
-    },
-    {
-     "id": "s43",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s42",
-      "step:s40",
-      "step:s36",
-      "step:s35"
-     ],
-     "result": 2300,
-     "reason": "read the sum off the chart: 2300"
-    }
-   ]
-  },
-  {
-   "method": "taught: rounding 893 by find the halfway number, rounding 856 by find the halfway number",
-   "answer": "step:s51",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rnd.meth_halfway",
-     "inputs": [
-      "given:nums#0",
-      "given:unit"
-     ],
-     "result": "find the halfway number",
-     "reason": "find the halfway number",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s2",
-     "rule": "pv.split",
-     "inputs": [
-      "given:nums#0"
-     ],
-     "result": [
-      3,
-      9,
-      8
-     ],
-     "reason": "write the number of books, 893, in the place-value chart, one digit per place",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s2#0"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the ones"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the tens"
-    },
-    {
-     "id": "s5",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#2"
-     ],
-     "result": 8,
-     "reason": "the multiple below: the hundreds stay 8"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s5",
-      "step:s4",
-      "step:s3"
-     ],
-     "result": 800,
-     "reason": "read the multiple below off the chart: 800"
-    },
-    {
-     "id": "s7",
-     "rule": "pv.half_unit",
-     "inputs": [
-      "given:unit"
-     ],
-     "result": 50,
-     "reason": "half of 100 is 50"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s6",
-      "step:s7"
-     ],
-     "result": 850,
-     "reason": "no two of them share a place: write each digit in its place, 850"
-    },
-    {
-     "id": "s9",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:nums#0",
-      "step:s8"
-     ],
-     "result": ">",
-     "reason": "893 against the halfway number 850"
-    },
-    {
-     "id": "s10",
-     "rule": "rnd.decide_down_half",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": "round up",
-     "reason": "893 is past the halfway number 850: round up",
-     "kind": "decision",
-     "options": [
-      "round up",
-      "round down"
-     ],
-     "feature": "the number is at or past the halfway number"
-    },
-    {
-     "id": "s11",
-     "rule": "pv.split",
-     "inputs": [
-      "given:unit"
-     ],
-     "result": [
-      0,
-      0,
-      1
-     ],
-     "reason": "write one more unit, 100, in the place-value chart, one digit per place",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s3",
-      "step:s11#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s4",
-      "step:s11#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s14",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5",
-      "step:s11#2"
-     ],
-     "result": 9,
-     "reason": "add the hundreds digits: 8 + 1"
-    },
-    {
-     "id": "s15",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": "no carry",
-     "reason": "9 is less than 10: it stays in the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s16",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s14",
-      "step:s13",
-      "step:s12"
-     ],
-     "result": 900,
-     "reason": "read the sum off the chart: 900",
-     "after": [
-      "step:s15"
-     ]
-    },
-    {
-     "id": "s17",
-     "rule": "rnd.meth_digit",
-     "inputs": [
-      "given:nums#1",
-      "given:unit"
-     ],
-     "result": "look at the next digit",
-     "reason": "look at the next digit",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s18",
-     "rule": "pv.split",
-     "inputs": [
-      "given:nums#1"
-     ],
-     "result": [
-      7,
-      9,
-      4
-     ],
-     "reason": "write the number of books, 497, in the place-value chart, one digit per place",
-     "after": [
-      "step:s17"
-     ]
-    },
-    {
-     "id": "s19",
-     "rule": "rnd.decide_down",
-     "inputs": [
-      "step:s18#1"
-     ],
-     "result": "round up",
-     "reason": "the digit after the hundreds is 9, 5 or more: round up",
-     "kind": "decision",
-     "options": [
-      "round up",
-      "round down"
-     ],
-     "feature": "the digit to the right of the rounding place is 5 or more"
-    },
-    {
-     "id": "s20",
-     "rule": "pv.digit_up",
-     "inputs": [
-      "step:s18#2"
-     ],
-     "result": 5,
-     "reason": "one more in the hundreds: 4 becomes 5",
-     "after": [
-      "step:s19"
-     ]
-    },
-    {
-     "id": "s21",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s18#0"
-     ],
-     "result": 0,
-     "reason": "0 in the ones"
-    },
-    {
-     "id": "s22",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s18#1"
-     ],
-     "result": 0,
-     "reason": "0 in the tens"
-    },
-    {
-     "id": "s23",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s20",
-      "step:s22",
-      "step:s21"
-     ],
-     "result": 500,
-     "reason": "read the rounded number off the chart: 500"
-    },
-    {
-     "id": "s24",
-     "rule": "rnd.meth_halfway",
-     "inputs": [
-      "given:nums#2",
-      "given:unit"
-     ],
-     "result": "find the halfway number",
-     "reason": "find the halfway number",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s25",
-     "rule": "pv.split",
-     "inputs": [
-      "given:nums#2"
-     ],
-     "result": [
-      6,
-      5,
-      8
-     ],
-     "reason": "write the number of books, 856, in the place-value chart, one digit per place",
-     "after": [
-      "step:s24"
-     ]
-    },
-    {
-     "id": "s26",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s25#0"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the ones"
-    },
-    {
-     "id": "s27",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s25#1"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the tens"
-    },
-    {
-     "id": "s28",
-     "rule": "copy",
-     "inputs": [
-      "step:s25#2"
-     ],
-     "result": 8,
-     "reason": "the multiple below: the hundreds stay 8"
-    },
-    {
-     "id": "s29",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s28",
-      "step:s27",
-      "step:s26"
-     ],
-     "result": 800,
-     "reason": "read the multiple below off the chart: 800"
-    },
-    {
-     "id": "s30",
-     "rule": "pv.half_unit",
-     "inputs": [
-      "given:unit"
-     ],
-     "result": 50,
-     "reason": "half of 100 is 50"
-    },
-    {
-     "id": "s31",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s29",
-      "step:s30"
-     ],
-     "result": 850,
-     "reason": "no two of them share a place: write each digit in its place, 850"
-    },
-    {
-     "id": "s32",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:nums#2",
-      "step:s31"
-     ],
-     "result": ">",
-     "reason": "856 against the halfway number 850"
-    },
-    {
-     "id": "s33",
-     "rule": "rnd.decide_down_half",
-     "inputs": [
-      "step:s32"
-     ],
-     "result": "round up",
-     "reason": "856 is past the halfway number 850: round up",
-     "kind": "decision",
-     "options": [
-      "round up",
-      "round down"
-     ],
-     "feature": "the number is at or past the halfway number"
-    },
-    {
-     "id": "s34",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s26",
-      "step:s11#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0",
-     "after": [
-      "step:s33"
-     ]
-    },
-    {
-     "id": "s35",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s27",
-      "step:s11#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s36",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s28",
-      "step:s11#2"
-     ],
-     "result": 9,
-     "reason": "add the hundreds digits: 8 + 1"
-    },
-    {
-     "id": "s37",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s36"
-     ],
-     "result": "no carry",
-     "reason": "9 is less than 10: it stays in the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s38",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s36",
-      "step:s35",
-      "step:s34"
-     ],
-     "result": 900,
-     "reason": "read the sum off the chart: 900",
-     "after": [
-      "step:s37"
-     ]
-    },
-    {
-     "id": "s39",
-     "rule": "rel.join",
-     "inputs": [
-      "given:story#0",
-      "step:s16",
-      "step:s23",
-      "step:s38"
-     ],
-     "result": [
-      900,
-      500,
-      900
-     ],
-     "reason": "900 and 500 and 900 are put together: the total is their sum"
-    },
-    {
-     "id": "s40",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s39#0"
-     ],
-     "result": [
-      0,
-      0,
-      9
-     ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s41",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s39#1"
-     ],
-     "result": [
-      0,
-      0,
-      5
-     ],
-     "reason": "write one of the rounded numbers, 500, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s42",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s39#2"
-     ],
-     "result": [
-      0,
-      0,
-      9
-     ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s43",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s40#0",
-      "step:s41#0",
-      "step:s42#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s44",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s40#1",
-      "step:s41#1",
-      "step:s42#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s45",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s40#2",
-      "step:s41#2"
-     ],
-     "result": 14,
-     "reason": "add the hundreds digits: 9 + 5"
-    },
-    {
-     "id": "s46",
-     "rule": "add.digit_on",
-     "inputs": [
-      "step:s45",
-      "step:s42#2"
-     ],
-     "result": 23,
-     "reason": "and the next hundreds digit: 14 + 9"
-    },
-    {
-     "id": "s47",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s46"
-     ],
-     "result": "carry",
-     "reason": "23 is 10 or more: carry to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s48",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s46"
-     ],
-     "result": 3,
-     "reason": "keep the 3 in the hundreds",
-     "after": [
-      "step:s47"
-     ]
-    },
-    {
-     "id": "s49",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s46"
-     ],
-     "result": 2,
-     "reason": "the 2 tens of 23 go to the thousands as 2"
-    },
-    {
-     "id": "s50",
-     "rule": "copy",
-     "inputs": [
-      "step:s49"
-     ],
-     "result": 2,
-     "reason": "write the carried 2 in the thousands"
-    },
-    {
-     "id": "s51",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s50",
-      "step:s48",
-      "step:s44",
-      "step:s43"
-     ],
-     "result": 2300,
-     "reason": "read the sum off the chart: 2300"
-    }
-   ]
-  },
-  {
-   "method": "taught: rounding 893 by find the halfway number, rounding 497 by find the halfway number",
-   "answer": "step:s51",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rnd.meth_halfway",
-     "inputs": [
-      "given:nums#0",
-      "given:unit"
-     ],
-     "result": "find the halfway number",
-     "reason": "find the halfway number",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s2",
-     "rule": "pv.split",
-     "inputs": [
-      "given:nums#0"
-     ],
-     "result": [
-      3,
-      9,
-      8
-     ],
-     "reason": "write the number of books, 893, in the place-value chart, one digit per place",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s2#0"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the ones"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the tens"
-    },
-    {
-     "id": "s5",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#2"
-     ],
-     "result": 8,
-     "reason": "the multiple below: the hundreds stay 8"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s5",
-      "step:s4",
-      "step:s3"
-     ],
-     "result": 800,
-     "reason": "read the multiple below off the chart: 800"
-    },
-    {
-     "id": "s7",
-     "rule": "pv.half_unit",
-     "inputs": [
-      "given:unit"
-     ],
-     "result": 50,
-     "reason": "half of 100 is 50"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s6",
-      "step:s7"
-     ],
-     "result": 850,
-     "reason": "no two of them share a place: write each digit in its place, 850"
-    },
-    {
-     "id": "s9",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:nums#0",
-      "step:s8"
-     ],
-     "result": ">",
-     "reason": "893 against the halfway number 850"
-    },
-    {
-     "id": "s10",
-     "rule": "rnd.decide_down_half",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": "round up",
-     "reason": "893 is past the halfway number 850: round up",
-     "kind": "decision",
-     "options": [
-      "round up",
-      "round down"
-     ],
-     "feature": "the number is at or past the halfway number"
-    },
-    {
-     "id": "s11",
-     "rule": "pv.split",
-     "inputs": [
-      "given:unit"
-     ],
-     "result": [
-      0,
-      0,
-      1
-     ],
-     "reason": "write one more unit, 100, in the place-value chart, one digit per place",
-     "after": [
-      "step:s10"
-     ]
-    },
-    {
-     "id": "s12",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s3",
-      "step:s11#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s4",
-      "step:s11#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s14",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5",
-      "step:s11#2"
-     ],
-     "result": 9,
-     "reason": "add the hundreds digits: 8 + 1"
-    },
-    {
-     "id": "s15",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": "no carry",
-     "reason": "9 is less than 10: it stays in the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s16",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s14",
-      "step:s13",
-      "step:s12"
-     ],
-     "result": 900,
-     "reason": "read the sum off the chart: 900",
-     "after": [
-      "step:s15"
-     ]
-    },
-    {
-     "id": "s17",
-     "rule": "rnd.meth_halfway",
-     "inputs": [
-      "given:nums#1",
-      "given:unit"
-     ],
-     "result": "find the halfway number",
-     "reason": "find the halfway number",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s18",
-     "rule": "pv.split",
-     "inputs": [
-      "given:nums#1"
-     ],
-     "result": [
-      7,
-      9,
-      4
-     ],
-     "reason": "write the number of books, 497, in the place-value chart, one digit per place",
-     "after": [
-      "step:s17"
-     ]
-    },
-    {
-     "id": "s19",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s18#0"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the ones"
-    },
-    {
-     "id": "s20",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s18#1"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the tens"
-    },
-    {
-     "id": "s21",
-     "rule": "copy",
-     "inputs": [
-      "step:s18#2"
-     ],
-     "result": 4,
-     "reason": "the multiple below: the hundreds stay 4"
-    },
-    {
-     "id": "s22",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s21",
-      "step:s20",
-      "step:s19"
-     ],
-     "result": 400,
-     "reason": "read the multiple below off the chart: 400"
-    },
-    {
-     "id": "s23",
-     "rule": "pv.half_unit",
-     "inputs": [
-      "given:unit"
-     ],
-     "result": 50,
-     "reason": "half of 100 is 50"
-    },
-    {
-     "id": "s24",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s22",
-      "step:s23"
-     ],
-     "result": 450,
-     "reason": "no two of them share a place: write each digit in its place, 450"
-    },
-    {
-     "id": "s25",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:nums#1",
-      "step:s24"
-     ],
-     "result": ">",
-     "reason": "497 against the halfway number 450"
-    },
-    {
-     "id": "s26",
-     "rule": "rnd.decide_down_half",
-     "inputs": [
-      "step:s25"
-     ],
-     "result": "round up",
-     "reason": "497 is past the halfway number 450: round up",
-     "kind": "decision",
-     "options": [
-      "round up",
-      "round down"
-     ],
-     "feature": "the number is at or past the halfway number"
-    },
-    {
-     "id": "s27",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s19",
-      "step:s11#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0",
-     "after": [
-      "step:s26"
-     ]
-    },
-    {
-     "id": "s28",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s20",
-      "step:s11#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s29",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s21",
-      "step:s11#2"
-     ],
-     "result": 5,
-     "reason": "add the hundreds digits: 4 + 1"
-    },
-    {
-     "id": "s30",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s29"
-     ],
-     "result": "no carry",
-     "reason": "5 is less than 10: it stays in the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s31",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s29",
-      "step:s28",
-      "step:s27"
-     ],
-     "result": 500,
-     "reason": "read the sum off the chart: 500",
-     "after": [
-      "step:s30"
-     ]
-    },
-    {
-     "id": "s32",
-     "rule": "rnd.meth_digit",
-     "inputs": [
-      "given:nums#2",
-      "given:unit"
-     ],
-     "result": "look at the next digit",
-     "reason": "look at the next digit",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s33",
-     "rule": "pv.split",
-     "inputs": [
-      "given:nums#2"
-     ],
-     "result": [
-      6,
-      5,
-      8
-     ],
-     "reason": "write the number of books, 856, in the place-value chart, one digit per place",
-     "after": [
-      "step:s32"
-     ]
-    },
-    {
-     "id": "s34",
-     "rule": "rnd.decide_down",
-     "inputs": [
-      "step:s33#1"
-     ],
-     "result": "round up",
-     "reason": "the digit after the hundreds is 5, 5 or more: round up",
-     "kind": "decision",
-     "options": [
-      "round up",
-      "round down"
-     ],
-     "feature": "the digit to the right of the rounding place is 5 or more"
-    },
-    {
-     "id": "s35",
-     "rule": "pv.digit_up",
-     "inputs": [
-      "step:s33#2"
-     ],
-     "result": 9,
-     "reason": "one more in the hundreds: 8 becomes 9",
-     "after": [
-      "step:s34"
-     ]
-    },
-    {
-     "id": "s36",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s33#0"
-     ],
-     "result": 0,
-     "reason": "0 in the ones"
-    },
-    {
-     "id": "s37",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s33#1"
-     ],
-     "result": 0,
-     "reason": "0 in the tens"
-    },
-    {
-     "id": "s38",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s35",
-      "step:s37",
-      "step:s36"
-     ],
-     "result": 900,
-     "reason": "read the rounded number off the chart: 900"
-    },
-    {
-     "id": "s39",
-     "rule": "rel.join",
-     "inputs": [
-      "given:story#0",
-      "step:s16",
       "step:s31",
-      "step:s38"
+      "step:s28#2"
      ],
-     "result": [
-      900,
-      500,
-      900
-     ],
-     "reason": "900 and 500 and 900 are put together: the total is their sum"
+     "result": 17,
+     "reason": "and the next hundreds digit: 10 + 7"
     },
     {
-     "id": "s40",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s39#0"
-     ],
-     "result": [
-      0,
-      0,
-      9
-     ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s41",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s39#1"
-     ],
-     "result": [
-      0,
-      0,
-      5
-     ],
-     "reason": "write one of the rounded numbers, 500, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s42",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s39#2"
-     ],
-     "result": [
-      0,
-      0,
-      9
-     ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s43",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s40#0",
-      "step:s41#0",
-      "step:s42#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s44",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s40#1",
-      "step:s41#1",
-      "step:s42#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s45",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s40#2",
-      "step:s41#2"
-     ],
-     "result": 14,
-     "reason": "add the hundreds digits: 9 + 5"
-    },
-    {
-     "id": "s46",
-     "rule": "add.digit_on",
-     "inputs": [
-      "step:s45",
-      "step:s42#2"
-     ],
-     "result": 23,
-     "reason": "and the next hundreds digit: 14 + 9"
-    },
-    {
-     "id": "s47",
+     "id": "s33",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s46"
+      "step:s32"
      ],
      "result": "carry",
-     "reason": "23 is 10 or more: carry to the thousands",
+     "reason": "17 is 10 or more: carry to the thousands",
      "kind": "decision",
      "options": [
       "carry",
@@ -3824,52 +860,1131 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s48",
+     "id": "s34",
      "rule": "pv.ones",
      "inputs": [
-      "step:s46"
+      "step:s32"
      ],
-     "result": 3,
-     "reason": "keep the 3 in the hundreds",
+     "result": 7,
+     "reason": "keep the 7 in the hundreds",
      "after": [
-      "step:s47"
+      "step:s33"
      ]
     },
     {
-     "id": "s49",
+     "id": "s35",
      "rule": "pv.tens",
      "inputs": [
-      "step:s46"
+      "step:s32"
      ],
-     "result": 2,
-     "reason": "the 2 tens of 23 go to the thousands as 2"
+     "result": 1,
+     "reason": "the 1 ten of 17 goes to the thousands as 1"
     },
     {
-     "id": "s50",
+     "id": "s36",
      "rule": "copy",
      "inputs": [
-      "step:s49"
+      "step:s35"
      ],
-     "result": 2,
-     "reason": "write the carried 2 in the thousands"
+     "result": 1,
+     "reason": "write the carried 1 in the thousands"
     },
     {
-     "id": "s51",
+     "id": "s37",
      "rule": "pv.compose",
      "inputs": [
-      "step:s50",
-      "step:s48",
-      "step:s44",
-      "step:s43"
+      "step:s36",
+      "step:s34",
+      "step:s30",
+      "step:s29"
      ],
-     "result": 2300,
-     "reason": "read the sum off the chart: 2300"
+     "result": 1700,
+     "reason": "read the sum off the chart: 1700"
     }
    ]
   },
   {
-   "method": "taught: rounding 893 by find the halfway number, rounding 497 by find the halfway number, rounding 856 by find the halfway number",
-   "answer": "step:s59",
+   "method": "taught: rounding 352 by find the halfway number",
+   "answer": "step:s43",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rnd.meth_digit",
+     "inputs": [
+      "given:nums#0",
+      "given:unit"
+     ],
+     "result": "look at the next digit",
+     "reason": "look at the next digit",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#0"
+     ],
+     "result": [
+      8,
+      4,
+      6
+     ],
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": "round down",
+     "reason": "the digit after the hundreds is 4, less than 5: round down, the hundreds stay",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens"
+    },
+    {
+     "id": "s6",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 6,
+     "reason": "the hundreds stay 6"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s5",
+      "step:s4"
+     ],
+     "result": 600,
+     "reason": "read the rounded number off the chart: 600"
+    },
+    {
+     "id": "s8",
+     "rule": "rnd.meth_halfway",
+     "inputs": [
+      "given:nums#1",
+      "given:unit"
+     ],
+     "result": "find the halfway number",
+     "reason": "find the halfway number",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#1"
+     ],
+     "result": [
+      2,
+      5,
+      3
+     ],
+     "reason": "write the number of books, 352, in the place-value chart, one digit per place",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s9#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s9#1"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the tens"
+    },
+    {
+     "id": "s12",
+     "rule": "copy",
+     "inputs": [
+      "step:s9#2"
+     ],
+     "result": 3,
+     "reason": "the multiple below: the hundreds stay 3"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s11",
+      "step:s10"
+     ],
+     "result": 300,
+     "reason": "read the multiple below off the chart: 300"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s13",
+      "step:s14"
+     ],
+     "result": 350,
+     "reason": "no two of them share a place: write each digit in its place, 350"
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:nums#1",
+      "step:s15"
+     ],
+     "result": ">",
+     "reason": "352 against the halfway number 350"
+    },
+    {
+     "id": "s17",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "round up",
+     "reason": "352 is past the halfway number 350: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.split",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": [
+      0,
+      0,
+      1
+     ],
+     "reason": "write one more unit, 100, in the place-value chart, one digit per place",
+     "after": [
+      "step:s17"
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s10",
+      "step:s18#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s11",
+      "step:s18#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12",
+      "step:s18#2"
+     ],
+     "result": 4,
+     "reason": "add the hundreds digits: 3 + 1"
+    },
+    {
+     "id": "s22",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s21",
+      "step:s20",
+      "step:s19"
+     ],
+     "result": 400,
+     "reason": "read the sum off the chart: 400",
+     "after": [
+      "step:s22"
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "rnd.meth_digit",
+     "inputs": [
+      "given:nums#2",
+      "given:unit"
+     ],
+     "result": "look at the next digit",
+     "reason": "look at the next digit",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#2"
+     ],
+     "result": [
+      5,
+      1,
+      7
+     ],
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
+     "after": [
+      "step:s24"
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s25#1"
+     ],
+     "result": "round down",
+     "reason": "the digit after the hundreds is 1, less than 5: round down, the hundreds stay",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s25#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "after": [
+      "step:s26"
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s25#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens"
+    },
+    {
+     "id": "s29",
+     "rule": "copy",
+     "inputs": [
+      "step:s25#2"
+     ],
+     "result": 7,
+     "reason": "the hundreds stay 7"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s29",
+      "step:s28",
+      "step:s27"
+     ],
+     "result": 700,
+     "reason": "read the rounded number off the chart: 700"
+    },
+    {
+     "id": "s31",
+     "rule": "rel.join",
+     "inputs": [
+      "given:story#0",
+      "step:s7",
+      "step:s23",
+      "step:s30"
+     ],
+     "result": [
+      600,
+      400,
+      700
+     ],
+     "reason": "600 and 400 and 700 are put together: the total is their sum"
+    },
+    {
+     "id": "s32",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s31#0"
+     ],
+     "result": [
+      0,
+      0,
+      6
+     ],
+     "reason": "write one of the rounded numbers, 600, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s33",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s31#1"
+     ],
+     "result": [
+      0,
+      0,
+      4
+     ],
+     "reason": "write one of the rounded numbers, 400, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s34",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s31#2"
+     ],
+     "result": [
+      0,
+      0,
+      7
+     ],
+     "reason": "write one of the rounded numbers, 700, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s35",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s32#0",
+      "step:s33#0",
+      "step:s34#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s36",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s32#1",
+      "step:s33#1",
+      "step:s34#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0"
+    },
+    {
+     "id": "s37",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s32#2",
+      "step:s33#2"
+     ],
+     "result": 10,
+     "reason": "add the hundreds digits: 6 + 4"
+    },
+    {
+     "id": "s38",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s37",
+      "step:s34#2"
+     ],
+     "result": 17,
+     "reason": "and the next hundreds digit: 10 + 7"
+    },
+    {
+     "id": "s39",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": "carry",
+     "reason": "17 is 10 or more: carry to the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s40",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": 7,
+     "reason": "keep the 7 in the hundreds",
+     "after": [
+      "step:s39"
+     ]
+    },
+    {
+     "id": "s41",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 17 goes to the thousands as 1"
+    },
+    {
+     "id": "s42",
+     "rule": "copy",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the thousands"
+    },
+    {
+     "id": "s43",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s42",
+      "step:s40",
+      "step:s36",
+      "step:s35"
+     ],
+     "result": 1700,
+     "reason": "read the sum off the chart: 1700"
+    }
+   ]
+  },
+  {
+   "method": "taught: rounding 352 by find the halfway number, rounding 715 by find the halfway number",
+   "answer": "step:s46",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rnd.meth_digit",
+     "inputs": [
+      "given:nums#0",
+      "given:unit"
+     ],
+     "result": "look at the next digit",
+     "reason": "look at the next digit",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#0"
+     ],
+     "result": [
+      8,
+      4,
+      6
+     ],
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": "round down",
+     "reason": "the digit after the hundreds is 4, less than 5: round down, the hundreds stay",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens"
+    },
+    {
+     "id": "s6",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 6,
+     "reason": "the hundreds stay 6"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s5",
+      "step:s4"
+     ],
+     "result": 600,
+     "reason": "read the rounded number off the chart: 600"
+    },
+    {
+     "id": "s8",
+     "rule": "rnd.meth_halfway",
+     "inputs": [
+      "given:nums#1",
+      "given:unit"
+     ],
+     "result": "find the halfway number",
+     "reason": "find the halfway number",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#1"
+     ],
+     "result": [
+      2,
+      5,
+      3
+     ],
+     "reason": "write the number of books, 352, in the place-value chart, one digit per place",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s9#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s9#1"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the tens"
+    },
+    {
+     "id": "s12",
+     "rule": "copy",
+     "inputs": [
+      "step:s9#2"
+     ],
+     "result": 3,
+     "reason": "the multiple below: the hundreds stay 3"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s11",
+      "step:s10"
+     ],
+     "result": 300,
+     "reason": "read the multiple below off the chart: 300"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s13",
+      "step:s14"
+     ],
+     "result": 350,
+     "reason": "no two of them share a place: write each digit in its place, 350"
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:nums#1",
+      "step:s15"
+     ],
+     "result": ">",
+     "reason": "352 against the halfway number 350"
+    },
+    {
+     "id": "s17",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "round up",
+     "reason": "352 is past the halfway number 350: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.split",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": [
+      0,
+      0,
+      1
+     ],
+     "reason": "write one more unit, 100, in the place-value chart, one digit per place",
+     "after": [
+      "step:s17"
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s10",
+      "step:s18#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s11",
+      "step:s18#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12",
+      "step:s18#2"
+     ],
+     "result": 4,
+     "reason": "add the hundreds digits: 3 + 1"
+    },
+    {
+     "id": "s22",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s21",
+      "step:s20",
+      "step:s19"
+     ],
+     "result": 400,
+     "reason": "read the sum off the chart: 400",
+     "after": [
+      "step:s22"
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "rnd.meth_halfway",
+     "inputs": [
+      "given:nums#2",
+      "given:unit"
+     ],
+     "result": "find the halfway number",
+     "reason": "find the halfway number",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#2"
+     ],
+     "result": [
+      5,
+      1,
+      7
+     ],
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
+     "after": [
+      "step:s24"
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s25#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s25#1"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the tens"
+    },
+    {
+     "id": "s28",
+     "rule": "copy",
+     "inputs": [
+      "step:s25#2"
+     ],
+     "result": 7,
+     "reason": "the multiple below: the hundreds stay 7"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s28",
+      "step:s27",
+      "step:s26"
+     ],
+     "result": 700,
+     "reason": "read the multiple below off the chart: 700"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50"
+    },
+    {
+     "id": "s31",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s29",
+      "step:s30"
+     ],
+     "result": 750,
+     "reason": "no two of them share a place: write each digit in its place, 750"
+    },
+    {
+     "id": "s32",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:nums#2",
+      "step:s31"
+     ],
+     "result": "<",
+     "reason": "715 against the halfway number 750"
+    },
+    {
+     "id": "s33",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "round down",
+     "reason": "715 is below the halfway number 750: round down to 700",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number"
+    },
+    {
+     "id": "s34",
+     "rule": "rel.join",
+     "inputs": [
+      "given:story#0",
+      "step:s7",
+      "step:s23",
+      "step:s29"
+     ],
+     "result": [
+      600,
+      400,
+      700
+     ],
+     "reason": "600 and 400 and 700 are put together: the total is their sum",
+     "after": [
+      "step:s33"
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s34#0"
+     ],
+     "result": [
+      0,
+      0,
+      6
+     ],
+     "reason": "write one of the rounded numbers, 600, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s36",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s34#1"
+     ],
+     "result": [
+      0,
+      0,
+      4
+     ],
+     "reason": "write one of the rounded numbers, 400, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s34#2"
+     ],
+     "result": [
+      0,
+      0,
+      7
+     ],
+     "reason": "write one of the rounded numbers, 700, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s38",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s35#0",
+      "step:s36#0",
+      "step:s37#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s39",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s35#1",
+      "step:s36#1",
+      "step:s37#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0"
+    },
+    {
+     "id": "s40",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s35#2",
+      "step:s36#2"
+     ],
+     "result": 10,
+     "reason": "add the hundreds digits: 6 + 4"
+    },
+    {
+     "id": "s41",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s40",
+      "step:s37#2"
+     ],
+     "result": 17,
+     "reason": "and the next hundreds digit: 10 + 7"
+    },
+    {
+     "id": "s42",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": "carry",
+     "reason": "17 is 10 or more: carry to the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s43",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": 7,
+     "reason": "keep the 7 in the hundreds",
+     "after": [
+      "step:s42"
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 17 goes to the thousands as 1"
+    },
+    {
+     "id": "s45",
+     "rule": "copy",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the thousands"
+    },
+    {
+     "id": "s46",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s45",
+      "step:s43",
+      "step:s39",
+      "step:s38"
+     ],
+     "result": 1700,
+     "reason": "read the sum off the chart: 1700"
+    }
+   ]
+  },
+  {
+   "method": "taught: rounding 648 by find the halfway number",
+   "answer": "step:s37",
    "steps": [
     {
      "id": "s1",
@@ -3894,11 +2009,11 @@
       "given:nums#0"
      ],
      "result": [
-      3,
-      9,
-      8
+      8,
+      4,
+      6
      ],
-     "reason": "write the number of books, 893, in the place-value chart, one digit per place",
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
      "after": [
       "step:s1"
      ]
@@ -3927,8 +2042,8 @@
      "inputs": [
       "step:s2#2"
      ],
-     "result": 8,
-     "reason": "the multiple below: the hundreds stay 8"
+     "result": 6,
+     "reason": "the multiple below: the hundreds stay 6"
     },
     {
      "id": "s6",
@@ -3938,8 +2053,8 @@
       "step:s4",
       "step:s3"
      ],
-     "result": 800,
-     "reason": "read the multiple below off the chart: 800"
+     "result": 600,
+     "reason": "read the multiple below off the chart: 600"
     },
     {
      "id": "s7",
@@ -3957,8 +2072,8 @@
       "step:s6",
       "step:s7"
      ],
-     "result": 850,
-     "reason": "no two of them share a place: write each digit in its place, 850"
+     "result": 650,
+     "reason": "no two of them share a place: write each digit in its place, 650"
     },
     {
      "id": "s9",
@@ -3967,8 +2082,8 @@
       "given:nums#0",
       "step:s8"
      ],
-     "result": ">",
-     "reason": "893 against the halfway number 850"
+     "result": "<",
+     "reason": "648 against the halfway number 650"
     },
     {
      "id": "s10",
@@ -3976,8 +2091,8 @@
      "inputs": [
       "step:s9"
      ],
-     "result": "round up",
-     "reason": "893 is past the halfway number 850: round up",
+     "result": "round down",
+     "reason": "648 is below the halfway number 650: round down to 600",
      "kind": "decision",
      "options": [
       "round up",
@@ -3987,264 +2102,104 @@
     },
     {
      "id": "s11",
-     "rule": "pv.split",
+     "rule": "rnd.meth_digit",
      "inputs": [
+      "given:nums#1",
       "given:unit"
      ],
-     "result": [
-      0,
-      0,
-      1
+     "result": "look at the next digit",
+     "reason": "look at the next digit",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
      ],
-     "reason": "write one more unit, 100, in the place-value chart, one digit per place",
+     "feature": "either works: the next digit, or where the number sits against the halfway number",
      "after": [
       "step:s10"
      ]
     },
     {
      "id": "s12",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s3",
-      "step:s11#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s4",
-      "step:s11#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s14",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5",
-      "step:s11#2"
-     ],
-     "result": 9,
-     "reason": "add the hundreds digits: 8 + 1"
-    },
-    {
-     "id": "s15",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": "no carry",
-     "reason": "9 is less than 10: it stays in the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s16",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s14",
-      "step:s13",
-      "step:s12"
-     ],
-     "result": 900,
-     "reason": "read the sum off the chart: 900",
-     "after": [
-      "step:s15"
-     ]
-    },
-    {
-     "id": "s17",
-     "rule": "rnd.meth_halfway",
-     "inputs": [
-      "given:nums#1",
-      "given:unit"
-     ],
-     "result": "find the halfway number",
-     "reason": "find the halfway number",
-     "kind": "decision",
-     "options": [
-      "look at the next digit",
-      "find the halfway number"
-     ],
-     "feature": "either works: the next digit, or where the number sits against the halfway number"
-    },
-    {
-     "id": "s18",
      "rule": "pv.split",
      "inputs": [
       "given:nums#1"
      ],
      "result": [
-      7,
-      9,
-      4
+      2,
+      5,
+      3
      ],
-     "reason": "write the number of books, 497, in the place-value chart, one digit per place",
+     "reason": "write the number of books, 352, in the place-value chart, one digit per place",
      "after": [
-      "step:s17"
+      "step:s11"
      ]
     },
     {
-     "id": "s19",
-     "rule": "pv.zero_out",
+     "id": "s13",
+     "rule": "rnd.decide_down",
      "inputs": [
-      "step:s18#0"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the ones"
-    },
-    {
-     "id": "s20",
-     "rule": "pv.zero_out",
-     "inputs": [
-      "step:s18#1"
-     ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the tens"
-    },
-    {
-     "id": "s21",
-     "rule": "copy",
-     "inputs": [
-      "step:s18#2"
-     ],
-     "result": 4,
-     "reason": "the multiple below: the hundreds stay 4"
-    },
-    {
-     "id": "s22",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s21",
-      "step:s20",
-      "step:s19"
-     ],
-     "result": 400,
-     "reason": "read the multiple below off the chart: 400"
-    },
-    {
-     "id": "s23",
-     "rule": "pv.half_unit",
-     "inputs": [
-      "given:unit"
-     ],
-     "result": 50,
-     "reason": "half of 100 is 50"
-    },
-    {
-     "id": "s24",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s22",
-      "step:s23"
-     ],
-     "result": 450,
-     "reason": "no two of them share a place: write each digit in its place, 450"
-    },
-    {
-     "id": "s25",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:nums#1",
-      "step:s24"
-     ],
-     "result": ">",
-     "reason": "497 against the halfway number 450"
-    },
-    {
-     "id": "s26",
-     "rule": "rnd.decide_down_half",
-     "inputs": [
-      "step:s25"
+      "step:s12#1"
      ],
      "result": "round up",
-     "reason": "497 is past the halfway number 450: round up",
+     "reason": "the digit after the hundreds is 5, 5 or more: round up",
      "kind": "decision",
      "options": [
       "round up",
       "round down"
      ],
-     "feature": "the number is at or past the halfway number"
+     "feature": "the digit to the right of the rounding place is 5 or more"
     },
     {
-     "id": "s27",
-     "rule": "pv.all_zero",
+     "id": "s14",
+     "rule": "pv.digit_up",
      "inputs": [
-      "step:s19",
-      "step:s11#0"
+      "step:s12#2"
      ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0",
+     "result": 4,
+     "reason": "one more in the hundreds: 3 becomes 4",
      "after": [
-      "step:s26"
+      "step:s13"
      ]
     },
     {
-     "id": "s28",
-     "rule": "pv.all_zero",
+     "id": "s15",
+     "rule": "pv.zero_out",
      "inputs": [
-      "step:s20",
-      "step:s11#1"
+      "step:s12#0"
      ],
      "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
+     "reason": "0 in the ones"
     },
     {
-     "id": "s29",
-     "rule": "add.fact",
+     "id": "s16",
+     "rule": "pv.zero_out",
      "inputs": [
-      "step:s21",
-      "step:s11#2"
+      "step:s12#1"
      ],
-     "result": 5,
-     "reason": "add the hundreds digits: 4 + 1"
+     "result": 0,
+     "reason": "0 in the tens"
     },
     {
-     "id": "s30",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s29"
-     ],
-     "result": "no carry",
-     "reason": "5 is less than 10: it stays in the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s31",
+     "id": "s17",
      "rule": "pv.compose",
      "inputs": [
-      "step:s29",
-      "step:s28",
-      "step:s27"
+      "step:s14",
+      "step:s16",
+      "step:s15"
      ],
-     "result": 500,
-     "reason": "read the sum off the chart: 500",
-     "after": [
-      "step:s30"
-     ]
+     "result": 400,
+     "reason": "read the rounded number off the chart: 400"
     },
     {
-     "id": "s32",
-     "rule": "rnd.meth_halfway",
+     "id": "s18",
+     "rule": "rnd.meth_digit",
      "inputs": [
       "given:nums#2",
       "given:unit"
      ],
-     "result": "find the halfway number",
-     "reason": "find the halfway number",
+     "result": "look at the next digit",
+     "reason": "look at the next digit",
      "kind": "decision",
      "options": [
       "look at the next digit",
@@ -4253,61 +2208,309 @@
      "feature": "either works: the next digit, or where the number sits against the halfway number"
     },
     {
-     "id": "s33",
+     "id": "s19",
      "rule": "pv.split",
      "inputs": [
       "given:nums#2"
      ],
      "result": [
-      6,
       5,
-      8
+      1,
+      7
      ],
-     "reason": "write the number of books, 856, in the place-value chart, one digit per place",
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
      "after": [
-      "step:s32"
+      "step:s18"
      ]
     },
     {
-     "id": "s34",
+     "id": "s20",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s19#1"
+     ],
+     "result": "round down",
+     "reason": "the digit after the hundreds is 1, less than 5: round down, the hundreds stay",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s21",
      "rule": "pv.zero_out",
      "inputs": [
-      "step:s33#0"
+      "step:s19#0"
      ],
      "result": 0,
-     "reason": "the multiple below: 0 in the ones"
+     "reason": "0 in the ones",
+     "after": [
+      "step:s20"
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s19#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens"
+    },
+    {
+     "id": "s23",
+     "rule": "copy",
+     "inputs": [
+      "step:s19#2"
+     ],
+     "result": 7,
+     "reason": "the hundreds stay 7"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s22",
+      "step:s21"
+     ],
+     "result": 700,
+     "reason": "read the rounded number off the chart: 700"
+    },
+    {
+     "id": "s25",
+     "rule": "rel.join",
+     "inputs": [
+      "given:story#0",
+      "step:s6",
+      "step:s17",
+      "step:s24"
+     ],
+     "result": [
+      600,
+      400,
+      700
+     ],
+     "reason": "600 and 400 and 700 are put together: the total is their sum"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s25#0"
+     ],
+     "result": [
+      0,
+      0,
+      6
+     ],
+     "reason": "write one of the rounded numbers, 600, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s25#1"
+     ],
+     "result": [
+      0,
+      0,
+      4
+     ],
+     "reason": "write one of the rounded numbers, 400, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s25#2"
+     ],
+     "result": [
+      0,
+      0,
+      7
+     ],
+     "reason": "write one of the rounded numbers, 700, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s26#0",
+      "step:s27#0",
+      "step:s28#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s26#1",
+      "step:s27#1",
+      "step:s28#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0"
+    },
+    {
+     "id": "s31",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s26#2",
+      "step:s27#2"
+     ],
+     "result": 10,
+     "reason": "add the hundreds digits: 6 + 4"
+    },
+    {
+     "id": "s32",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s31",
+      "step:s28#2"
+     ],
+     "result": 17,
+     "reason": "and the next hundreds digit: 10 + 7"
+    },
+    {
+     "id": "s33",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "carry",
+     "reason": "17 is 10 or more: carry to the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s34",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": 7,
+     "reason": "keep the 7 in the hundreds",
+     "after": [
+      "step:s33"
+     ]
     },
     {
      "id": "s35",
-     "rule": "pv.zero_out",
+     "rule": "pv.tens",
      "inputs": [
-      "step:s33#1"
+      "step:s32"
      ],
-     "result": 0,
-     "reason": "the multiple below: 0 in the tens"
+     "result": 1,
+     "reason": "the 1 ten of 17 goes to the thousands as 1"
     },
     {
      "id": "s36",
      "rule": "copy",
      "inputs": [
-      "step:s33#2"
+      "step:s35"
      ],
-     "result": 8,
-     "reason": "the multiple below: the hundreds stay 8"
+     "result": 1,
+     "reason": "write the carried 1 in the thousands"
     },
     {
      "id": "s37",
      "rule": "pv.compose",
      "inputs": [
       "step:s36",
-      "step:s35",
-      "step:s34"
+      "step:s34",
+      "step:s30",
+      "step:s29"
      ],
-     "result": 800,
-     "reason": "read the multiple below off the chart: 800"
+     "result": 1700,
+     "reason": "read the sum off the chart: 1700"
+    }
+   ]
+  },
+  {
+   "method": "taught: rounding 648 by find the halfway number, rounding 715 by find the halfway number",
+   "answer": "step:s40",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rnd.meth_halfway",
+     "inputs": [
+      "given:nums#0",
+      "given:unit"
+     ],
+     "result": "find the halfway number",
+     "reason": "find the halfway number",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
     },
     {
-     "id": "s38",
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#0"
+     ],
+     "result": [
+      8,
+      4,
+      6
+     ],
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the tens"
+    },
+    {
+     "id": "s5",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 6,
+     "reason": "the multiple below: the hundreds stay 6"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 600,
+     "reason": "read the multiple below off the chart: 600"
+    },
+    {
+     "id": "s7",
      "rule": "pv.half_unit",
      "inputs": [
       "given:unit"
@@ -4316,33 +2519,33 @@
      "reason": "half of 100 is 50"
     },
     {
-     "id": "s39",
+     "id": "s8",
      "rule": "pv.combine",
      "inputs": [
-      "step:s37",
-      "step:s38"
+      "step:s6",
+      "step:s7"
      ],
-     "result": 850,
-     "reason": "no two of them share a place: write each digit in its place, 850"
+     "result": 650,
+     "reason": "no two of them share a place: write each digit in its place, 650"
     },
     {
-     "id": "s40",
+     "id": "s9",
      "rule": "cmp.whole",
      "inputs": [
-      "given:nums#2",
-      "step:s39"
+      "given:nums#0",
+      "step:s8"
      ],
-     "result": ">",
-     "reason": "856 against the halfway number 850"
+     "result": "<",
+     "reason": "648 against the halfway number 650"
     },
     {
-     "id": "s41",
+     "id": "s10",
      "rule": "rnd.decide_down_half",
      "inputs": [
-      "step:s40"
+      "step:s9"
      ],
-     "result": "round up",
-     "reason": "856 is past the halfway number 850: round up",
+     "result": "round down",
+     "reason": "648 is below the halfway number 650: round down to 600",
      "kind": "decision",
      "options": [
       "round up",
@@ -4351,37 +2554,1446 @@
      "feature": "the number is at or past the halfway number"
     },
     {
-     "id": "s42",
+     "id": "s11",
+     "rule": "rnd.meth_digit",
+     "inputs": [
+      "given:nums#1",
+      "given:unit"
+     ],
+     "result": "look at the next digit",
+     "reason": "look at the next digit",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#1"
+     ],
+     "result": [
+      2,
+      5,
+      3
+     ],
+     "reason": "write the number of books, 352, in the place-value chart, one digit per place",
+     "after": [
+      "step:s11"
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s12#1"
+     ],
+     "result": "round up",
+     "reason": "the digit after the hundreds is 5, 5 or more: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.digit_up",
+     "inputs": [
+      "step:s12#2"
+     ],
+     "result": 4,
+     "reason": "one more in the hundreds: 3 becomes 4",
+     "after": [
+      "step:s13"
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s12#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s12#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s14",
+      "step:s16",
+      "step:s15"
+     ],
+     "result": 400,
+     "reason": "read the rounded number off the chart: 400"
+    },
+    {
+     "id": "s18",
+     "rule": "rnd.meth_halfway",
+     "inputs": [
+      "given:nums#2",
+      "given:unit"
+     ],
+     "result": "find the halfway number",
+     "reason": "find the halfway number",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#2"
+     ],
+     "result": [
+      5,
+      1,
+      7
+     ],
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
+     "after": [
+      "step:s18"
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s19#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s19#1"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the tens"
+    },
+    {
+     "id": "s22",
+     "rule": "copy",
+     "inputs": [
+      "step:s19#2"
+     ],
+     "result": 7,
+     "reason": "the multiple below: the hundreds stay 7"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s22",
+      "step:s21",
+      "step:s20"
+     ],
+     "result": 700,
+     "reason": "read the multiple below off the chart: 700"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s23",
+      "step:s24"
+     ],
+     "result": 750,
+     "reason": "no two of them share a place: write each digit in its place, 750"
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:nums#2",
+      "step:s25"
+     ],
+     "result": "<",
+     "reason": "715 against the halfway number 750"
+    },
+    {
+     "id": "s27",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "round down",
+     "reason": "715 is below the halfway number 750: round down to 700",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number"
+    },
+    {
+     "id": "s28",
+     "rule": "rel.join",
+     "inputs": [
+      "given:story#0",
+      "step:s6",
+      "step:s17",
+      "step:s23"
+     ],
+     "result": [
+      600,
+      400,
+      700
+     ],
+     "reason": "600 and 400 and 700 are put together: the total is their sum",
+     "after": [
+      "step:s27"
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s28#0"
+     ],
+     "result": [
+      0,
+      0,
+      6
+     ],
+     "reason": "write one of the rounded numbers, 600, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s28#1"
+     ],
+     "result": [
+      0,
+      0,
+      4
+     ],
+     "reason": "write one of the rounded numbers, 400, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s31",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s28#2"
+     ],
+     "result": [
+      0,
+      0,
+      7
+     ],
+     "reason": "write one of the rounded numbers, 700, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s32",
      "rule": "pv.all_zero",
+     "inputs": [
+      "step:s29#0",
+      "step:s30#0",
+      "step:s31#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s33",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s29#1",
+      "step:s30#1",
+      "step:s31#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0"
+    },
+    {
+     "id": "s34",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s29#2",
+      "step:s30#2"
+     ],
+     "result": 10,
+     "reason": "add the hundreds digits: 6 + 4"
+    },
+    {
+     "id": "s35",
+     "rule": "add.fact",
      "inputs": [
       "step:s34",
-      "step:s11#0"
+      "step:s31#2"
      ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0",
+     "result": 17,
+     "reason": "and the next hundreds digit: 10 + 7"
+    },
+    {
+     "id": "s36",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": "carry",
+     "reason": "17 is 10 or more: carry to the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": 7,
+     "reason": "keep the 7 in the hundreds",
      "after": [
-      "step:s41"
+      "step:s36"
      ]
     },
     {
-     "id": "s43",
+     "id": "s38",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 17 goes to the thousands as 1"
+    },
+    {
+     "id": "s39",
+     "rule": "copy",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the thousands"
+    },
+    {
+     "id": "s40",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s39",
+      "step:s37",
+      "step:s33",
+      "step:s32"
+     ],
+     "result": 1700,
+     "reason": "read the sum off the chart: 1700"
+    }
+   ]
+  },
+  {
+   "method": "taught: rounding 648 by find the halfway number, rounding 352 by find the halfway number",
+   "answer": "step:s46",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rnd.meth_halfway",
+     "inputs": [
+      "given:nums#0",
+      "given:unit"
+     ],
+     "result": "find the halfway number",
+     "reason": "find the halfway number",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#0"
+     ],
+     "result": [
+      8,
+      4,
+      6
+     ],
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the tens"
+    },
+    {
+     "id": "s5",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 6,
+     "reason": "the multiple below: the hundreds stay 6"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 600,
+     "reason": "read the multiple below off the chart: 600"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s6",
+      "step:s7"
+     ],
+     "result": 650,
+     "reason": "no two of them share a place: write each digit in its place, 650"
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:nums#0",
+      "step:s8"
+     ],
+     "result": "<",
+     "reason": "648 against the halfway number 650"
+    },
+    {
+     "id": "s10",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "round down",
+     "reason": "648 is below the halfway number 650: round down to 600",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number"
+    },
+    {
+     "id": "s11",
+     "rule": "rnd.meth_halfway",
+     "inputs": [
+      "given:nums#1",
+      "given:unit"
+     ],
+     "result": "find the halfway number",
+     "reason": "find the halfway number",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#1"
+     ],
+     "result": [
+      2,
+      5,
+      3
+     ],
+     "reason": "write the number of books, 352, in the place-value chart, one digit per place",
+     "after": [
+      "step:s11"
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s12#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s12#1"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the tens"
+    },
+    {
+     "id": "s15",
+     "rule": "copy",
+     "inputs": [
+      "step:s12#2"
+     ],
+     "result": 3,
+     "reason": "the multiple below: the hundreds stay 3"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s14",
+      "step:s13"
+     ],
+     "result": 300,
+     "reason": "read the multiple below off the chart: 300"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s16",
+      "step:s17"
+     ],
+     "result": 350,
+     "reason": "no two of them share a place: write each digit in its place, 350"
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:nums#1",
+      "step:s18"
+     ],
+     "result": ">",
+     "reason": "352 against the halfway number 350"
+    },
+    {
+     "id": "s20",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "round up",
+     "reason": "352 is past the halfway number 350: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.split",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": [
+      0,
+      0,
+      1
+     ],
+     "reason": "write one more unit, 100, in the place-value chart, one digit per place",
+     "after": [
+      "step:s20"
+     ]
+    },
+    {
+     "id": "s22",
      "rule": "pv.all_zero",
      "inputs": [
-      "step:s35",
-      "step:s11#1"
+      "step:s13",
+      "step:s21#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s14",
+      "step:s21#1"
      ],
      "result": 0,
      "reason": "every digit in the tens is 0: write 0"
     },
     {
+     "id": "s24",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15",
+      "step:s21#2"
+     ],
+     "result": 4,
+     "reason": "add the hundreds digits: 3 + 1"
+    },
+    {
+     "id": "s25",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s24",
+      "step:s23",
+      "step:s22"
+     ],
+     "result": 400,
+     "reason": "read the sum off the chart: 400",
+     "after": [
+      "step:s25"
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "rnd.meth_digit",
+     "inputs": [
+      "given:nums#2",
+      "given:unit"
+     ],
+     "result": "look at the next digit",
+     "reason": "look at the next digit",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#2"
+     ],
+     "result": [
+      5,
+      1,
+      7
+     ],
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
+     "after": [
+      "step:s27"
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s28#1"
+     ],
+     "result": "round down",
+     "reason": "the digit after the hundreds is 1, less than 5: round down, the hundreds stay",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s28#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "after": [
+      "step:s29"
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s28#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens"
+    },
+    {
+     "id": "s32",
+     "rule": "copy",
+     "inputs": [
+      "step:s28#2"
+     ],
+     "result": 7,
+     "reason": "the hundreds stay 7"
+    },
+    {
+     "id": "s33",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s32",
+      "step:s31",
+      "step:s30"
+     ],
+     "result": 700,
+     "reason": "read the rounded number off the chart: 700"
+    },
+    {
+     "id": "s34",
+     "rule": "rel.join",
+     "inputs": [
+      "given:story#0",
+      "step:s6",
+      "step:s26",
+      "step:s33"
+     ],
+     "result": [
+      600,
+      400,
+      700
+     ],
+     "reason": "600 and 400 and 700 are put together: the total is their sum"
+    },
+    {
+     "id": "s35",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s34#0"
+     ],
+     "result": [
+      0,
+      0,
+      6
+     ],
+     "reason": "write one of the rounded numbers, 600, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s36",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s34#1"
+     ],
+     "result": [
+      0,
+      0,
+      4
+     ],
+     "reason": "write one of the rounded numbers, 400, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s34#2"
+     ],
+     "result": [
+      0,
+      0,
+      7
+     ],
+     "reason": "write one of the rounded numbers, 700, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s38",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s35#0",
+      "step:s36#0",
+      "step:s37#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s39",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s35#1",
+      "step:s36#1",
+      "step:s37#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0"
+    },
+    {
+     "id": "s40",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s35#2",
+      "step:s36#2"
+     ],
+     "result": 10,
+     "reason": "add the hundreds digits: 6 + 4"
+    },
+    {
+     "id": "s41",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s40",
+      "step:s37#2"
+     ],
+     "result": 17,
+     "reason": "and the next hundreds digit: 10 + 7"
+    },
+    {
+     "id": "s42",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": "carry",
+     "reason": "17 is 10 or more: carry to the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s43",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": 7,
+     "reason": "keep the 7 in the hundreds",
+     "after": [
+      "step:s42"
+     ]
+    },
+    {
+     "id": "s44",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 17 goes to the thousands as 1"
+    },
+    {
+     "id": "s45",
+     "rule": "copy",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the thousands"
+    },
+    {
+     "id": "s46",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s45",
+      "step:s43",
+      "step:s39",
+      "step:s38"
+     ],
+     "result": 1700,
+     "reason": "read the sum off the chart: 1700"
+    }
+   ]
+  },
+  {
+   "method": "taught: rounding 648 by find the halfway number, rounding 352 by find the halfway number, rounding 715 by find the halfway number",
+   "answer": "step:s49",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rnd.meth_halfway",
+     "inputs": [
+      "given:nums#0",
+      "given:unit"
+     ],
+     "result": "find the halfway number",
+     "reason": "find the halfway number",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#0"
+     ],
+     "result": [
+      8,
+      4,
+      6
+     ],
+     "reason": "write the number of books, 648, in the place-value chart, one digit per place",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the tens"
+    },
+    {
+     "id": "s5",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 6,
+     "reason": "the multiple below: the hundreds stay 6"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 600,
+     "reason": "read the multiple below off the chart: 600"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s6",
+      "step:s7"
+     ],
+     "result": 650,
+     "reason": "no two of them share a place: write each digit in its place, 650"
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:nums#0",
+      "step:s8"
+     ],
+     "result": "<",
+     "reason": "648 against the halfway number 650"
+    },
+    {
+     "id": "s10",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "round down",
+     "reason": "648 is below the halfway number 650: round down to 600",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number"
+    },
+    {
+     "id": "s11",
+     "rule": "rnd.meth_halfway",
+     "inputs": [
+      "given:nums#1",
+      "given:unit"
+     ],
+     "result": "find the halfway number",
+     "reason": "find the halfway number",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#1"
+     ],
+     "result": [
+      2,
+      5,
+      3
+     ],
+     "reason": "write the number of books, 352, in the place-value chart, one digit per place",
+     "after": [
+      "step:s11"
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s12#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s12#1"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the tens"
+    },
+    {
+     "id": "s15",
+     "rule": "copy",
+     "inputs": [
+      "step:s12#2"
+     ],
+     "result": 3,
+     "reason": "the multiple below: the hundreds stay 3"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s14",
+      "step:s13"
+     ],
+     "result": 300,
+     "reason": "read the multiple below off the chart: 300"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s16",
+      "step:s17"
+     ],
+     "result": 350,
+     "reason": "no two of them share a place: write each digit in its place, 350"
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:nums#1",
+      "step:s18"
+     ],
+     "result": ">",
+     "reason": "352 against the halfway number 350"
+    },
+    {
+     "id": "s20",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "round up",
+     "reason": "352 is past the halfway number 350: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.split",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": [
+      0,
+      0,
+      1
+     ],
+     "reason": "write one more unit, 100, in the place-value chart, one digit per place",
+     "after": [
+      "step:s20"
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s13",
+      "step:s21#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s14",
+      "step:s21#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0"
+    },
+    {
+     "id": "s24",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15",
+      "step:s21#2"
+     ],
+     "result": 4,
+     "reason": "add the hundreds digits: 3 + 1"
+    },
+    {
+     "id": "s25",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s24",
+      "step:s23",
+      "step:s22"
+     ],
+     "result": 400,
+     "reason": "read the sum off the chart: 400",
+     "after": [
+      "step:s25"
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "rnd.meth_halfway",
+     "inputs": [
+      "given:nums#2",
+      "given:unit"
+     ],
+     "result": "find the halfway number",
+     "reason": "find the halfway number",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#2"
+     ],
+     "result": [
+      5,
+      1,
+      7
+     ],
+     "reason": "write the number of books, 715, in the place-value chart, one digit per place",
+     "after": [
+      "step:s27"
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s28#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s28#1"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the tens"
+    },
+    {
+     "id": "s31",
+     "rule": "copy",
+     "inputs": [
+      "step:s28#2"
+     ],
+     "result": 7,
+     "reason": "the multiple below: the hundreds stay 7"
+    },
+    {
+     "id": "s32",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s31",
+      "step:s30",
+      "step:s29"
+     ],
+     "result": 700,
+     "reason": "read the multiple below off the chart: 700"
+    },
+    {
+     "id": "s33",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50"
+    },
+    {
+     "id": "s34",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s32",
+      "step:s33"
+     ],
+     "result": 750,
+     "reason": "no two of them share a place: write each digit in its place, 750"
+    },
+    {
+     "id": "s35",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:nums#2",
+      "step:s34"
+     ],
+     "result": "<",
+     "reason": "715 against the halfway number 750"
+    },
+    {
+     "id": "s36",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": "round down",
+     "reason": "715 is below the halfway number 750: round down to 700",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number"
+    },
+    {
+     "id": "s37",
+     "rule": "rel.join",
+     "inputs": [
+      "given:story#0",
+      "step:s6",
+      "step:s26",
+      "step:s32"
+     ],
+     "result": [
+      600,
+      400,
+      700
+     ],
+     "reason": "600 and 400 and 700 are put together: the total is their sum",
+     "after": [
+      "step:s36"
+     ]
+    },
+    {
+     "id": "s38",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s37#0"
+     ],
+     "result": [
+      0,
+      0,
+      6
+     ],
+     "reason": "write one of the rounded numbers, 600, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s39",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s37#1"
+     ],
+     "result": [
+      0,
+      0,
+      4
+     ],
+     "reason": "write one of the rounded numbers, 400, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s40",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s37#2"
+     ],
+     "result": [
+      0,
+      0,
+      7
+     ],
+     "reason": "write one of the rounded numbers, 700, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s41",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s38#0",
+      "step:s39#0",
+      "step:s40#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s42",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s38#1",
+      "step:s39#1",
+      "step:s40#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0"
+    },
+    {
+     "id": "s43",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s38#2",
+      "step:s39#2"
+     ],
+     "result": 10,
+     "reason": "add the hundreds digits: 6 + 4"
+    },
+    {
      "id": "s44",
      "rule": "add.fact",
      "inputs": [
-      "step:s36",
-      "step:s11#2"
+      "step:s43",
+      "step:s40#2"
      ],
-     "result": 9,
-     "reason": "add the hundreds digits: 8 + 1"
+     "result": 17,
+     "reason": "and the next hundreds digit: 10 + 7"
     },
     {
      "id": "s45",
@@ -4389,8 +4001,8 @@
      "inputs": [
       "step:s44"
      ],
-     "result": "no carry",
-     "reason": "9 is less than 10: it stays in the hundreds",
+     "result": "carry",
+     "reason": "17 is 10 or more: carry to the thousands",
      "kind": "decision",
      "options": [
       "carry",
@@ -4400,171 +4012,45 @@
     },
     {
      "id": "s46",
-     "rule": "pv.compose",
+     "rule": "pv.ones",
      "inputs": [
-      "step:s44",
-      "step:s43",
-      "step:s42"
+      "step:s44"
      ],
-     "result": 900,
-     "reason": "read the sum off the chart: 900",
+     "result": 7,
+     "reason": "keep the 7 in the hundreds",
      "after": [
       "step:s45"
      ]
     },
     {
      "id": "s47",
-     "rule": "rel.join",
+     "rule": "pv.tens",
      "inputs": [
-      "given:story#0",
-      "step:s16",
-      "step:s31",
-      "step:s46"
+      "step:s44"
      ],
-     "result": [
-      900,
-      500,
-      900
-     ],
-     "reason": "900 and 500 and 900 are put together: the total is their sum"
+     "result": 1,
+     "reason": "the 1 ten of 17 goes to the thousands as 1"
     },
     {
      "id": "s48",
-     "rule": "pv.split",
+     "rule": "copy",
      "inputs": [
-      "step:s47#0"
+      "step:s47"
      ],
-     "result": [
-      0,
-      0,
-      9
-     ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
+     "result": 1,
+     "reason": "write the carried 1 in the thousands"
     },
     {
      "id": "s49",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s47#1"
-     ],
-     "result": [
-      0,
-      0,
-      5
-     ],
-     "reason": "write one of the rounded numbers, 500, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s50",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s47#2"
-     ],
-     "result": [
-      0,
-      0,
-      9
-     ],
-     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s51",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s48#0",
-      "step:s49#0",
-      "step:s50#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s52",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s48#1",
-      "step:s49#1",
-      "step:s50#1"
-     ],
-     "result": 0,
-     "reason": "every digit in the tens is 0: write 0"
-    },
-    {
-     "id": "s53",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s48#2",
-      "step:s49#2"
-     ],
-     "result": 14,
-     "reason": "add the hundreds digits: 9 + 5"
-    },
-    {
-     "id": "s54",
-     "rule": "add.digit_on",
-     "inputs": [
-      "step:s53",
-      "step:s50#2"
-     ],
-     "result": 23,
-     "reason": "and the next hundreds digit: 14 + 9"
-    },
-    {
-     "id": "s55",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s54"
-     ],
-     "result": "carry",
-     "reason": "23 is 10 or more: carry to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s56",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s54"
-     ],
-     "result": 3,
-     "reason": "keep the 3 in the hundreds",
-     "after": [
-      "step:s55"
-     ]
-    },
-    {
-     "id": "s57",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s54"
-     ],
-     "result": 2,
-     "reason": "the 2 tens of 23 go to the thousands as 2"
-    },
-    {
-     "id": "s58",
-     "rule": "copy",
-     "inputs": [
-      "step:s57"
-     ],
-     "result": 2,
-     "reason": "write the carried 2 in the thousands"
-    },
-    {
-     "id": "s59",
      "rule": "pv.compose",
      "inputs": [
-      "step:s58",
-      "step:s56",
-      "step:s52",
-      "step:s51"
+      "step:s48",
+      "step:s46",
+      "step:s42",
+      "step:s41"
      ],
-     "result": 2300,
-     "reason": "read the sum off the chart: 2300"
+     "result": 1700,
+     "reason": "read the sum off the chart: 1700"
     }
    ]
   }

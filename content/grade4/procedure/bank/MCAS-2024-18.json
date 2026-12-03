@@ -1,12 +1,11 @@
 {
  "id": "MCAS-2024-18",
  "family": "convert",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "q": 3,
-  "from": "L",
-  "to": "mL"
+  "q": 6,
+  "to": "g",
+  "from": "kg"
  },
  "traces": [
   {
@@ -21,7 +20,7 @@
       "given:to"
      ],
      "result": 1000,
-     "reason": "how many mL in one L?"
+     "reason": "how many g in one kg?"
     },
     {
      "id": "s2",
@@ -31,10 +30,10 @@
       "step:s1"
      ],
      "result": [
-      3,
+      6,
       1000
      ],
-     "reason": "3 of the large unit is 3 groups of 1,000 of the small unit"
+     "reason": "6 of the large unit is 6 groups of 1,000 of the small unit"
     },
     {
      "id": "s3",
@@ -43,8 +42,8 @@
       "step:s2#0",
       "step:s2#1"
      ],
-     "result": 3000,
-     "reason": "3 × 1,000"
+     "result": 6000,
+     "reason": "6 × 1,000"
     }
    ]
   }

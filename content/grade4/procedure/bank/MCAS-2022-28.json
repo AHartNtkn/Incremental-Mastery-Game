@@ -1,17 +1,16 @@
 {
  "id": "MCAS-2022-28",
  "family": "turn_degrees",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "n": 2,
-  "d": 8,
+  "n": 5,
+  "d": 6,
   "turn": "circle"
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s30",
+   "answer": "step:s16",
    "steps": [
     {
      "id": "s1",
@@ -31,9 +30,9 @@
      ],
      "result": [
       360,
-      8
+      6
      ],
-     "reason": "1/8 of a full turn: the 360 degrees cut into 8 equal parts, so one part times 8 makes 360"
+     "reason": "1/6 of a full turn: the 360 degrees cut into 6 equal parts, so one part times 6 makes 360"
     },
     {
      "id": "s3",
@@ -56,7 +55,7 @@
       "step:s2#1"
      ],
      "result": "zero in this place",
-     "reason": "3 hundreds is less than 8: no group of 8 hundreds",
+     "reason": "3 hundreds is less than 6: no group of 6 hundreds",
      "kind": "decision",
      "options": [
       "divide",
@@ -85,7 +84,7 @@
       "step:s2#1"
      ],
      "result": "divide",
-     "reason": "36 tens is at least 8: make groups of 8",
+     "reason": "36 tens is at least 6: make groups of 6",
      "kind": "decision",
      "options": [
       "divide",
@@ -100,8 +99,8 @@
       "step:s5",
       "step:s2#1"
      ],
-     "result": 4,
-     "reason": "how many 8s fit in 36 tens? 4, so 4 in the tens of the quotient",
+     "result": 6,
+     "reason": "how many 6s fit in 36 tens? 6, so 6 in the tens of the quotient",
      "after": [
       "step:s6"
      ]
@@ -113,273 +112,92 @@
       "step:s7",
       "step:s2#1"
      ],
-     "result": 32,
-     "reason": "4 × 8 = 32 tens used"
+     "result": 36,
+     "reason": "6 × 6 = 36 tens used"
     },
     {
      "id": "s9",
-     "rule": "pv.split",
+     "rule": "sub.self",
      "inputs": [
+      "step:s5",
       "step:s8"
      ],
-     "result": [
-      2,
-      3
-     ],
-     "reason": "write the tens used, 32, in the place-value chart, one digit per place"
+     "result": 0,
+     "reason": "36 − 36: nothing is left"
     },
     {
      "id": "s10",
-     "rule": "sub.decide_no_regroup",
+     "rule": "pv.count_units",
      "inputs": [
-      "step:s3#1",
-      "step:s9#0"
+      "step:s9",
+      "step:s3#0"
      ],
-     "result": "no regroup",
-     "reason": "6 is at least 2, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "result": 0,
+     "reason": "nothing left over, so the ones are just the 0 ones"
     },
     {
      "id": "s11",
-     "rule": "sub.fact",
+     "rule": "div.qdigit",
      "inputs": [
-      "step:s3#1",
-      "step:s9#0"
+      "step:s10",
+      "step:s2#1"
      ],
-     "result": 4,
-     "reason": "subtract the tens digits: 6 − 2",
-     "after": [
-      "step:s10"
-     ]
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient"
     },
     {
      "id": "s12",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s3#2",
-      "step:s9#1"
-     ],
-     "result": "no regroup",
-     "reason": "3 is at least 3, so subtract the hundreds as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s13",
-     "rule": "sub.self",
-     "inputs": [
-      "step:s3#2",
-      "step:s9#1"
-     ],
-     "result": 0,
-     "reason": "subtract the hundreds digits: 3 − 3: nothing is left",
-     "after": [
-      "step:s12"
-     ]
-    },
-    {
-     "id": "s14",
-     "rule": "pv.count_units",
-     "inputs": [
-      "step:s11",
-      "step:s3#0"
-     ],
-     "result": 40,
-     "reason": "4 tens left and 0 ones make 40 ones"
-    },
-    {
-     "id": "s15",
-     "rule": "div.decide_divide",
-     "inputs": [
-      "step:s14",
-      "step:s2#1"
-     ],
-     "result": "divide",
-     "reason": "40 ones is at least 8: make groups of 8",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor"
-    },
-    {
-     "id": "s16",
-     "rule": "div.qdigit",
-     "inputs": [
-      "step:s14",
-      "step:s2#1"
-     ],
-     "result": 5,
-     "reason": "how many 8s fit in 40 ones? 5, so 5 in the ones of the quotient",
-     "after": [
-      "step:s15"
-     ]
-    },
-    {
-     "id": "s17",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s16",
-      "step:s2#1"
-     ],
-     "result": 40,
-     "reason": "5 × 8 = 40 ones used"
-    },
-    {
-     "id": "s18",
-     "rule": "sub.self",
-     "inputs": [
-      "step:s14",
-      "step:s17"
-     ],
-     "result": 0,
-     "reason": "40 − 40: nothing is left"
-    },
-    {
-     "id": "s19",
      "rule": "pv.compose",
      "inputs": [
       "step:s7",
-      "step:s16"
+      "step:s11"
      ],
-     "result": 45,
-     "reason": "read the quotient: the groups from each place off the chart: 45"
+     "result": 60,
+     "reason": "read the quotient: the groups from each place off the chart: 60"
     },
     {
-     "id": "s20",
+     "id": "s13",
      "rule": "rel.equal_groups_total",
      "inputs": [
       "given:n",
-      "step:s19"
-     ],
-     "result": [
-      2,
-      45
-     ],
-     "reason": "2/8 of a turn is 2 of those parts of 45 degrees"
-    },
-    {
-     "id": "s21",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s20#1"
+      "step:s12"
      ],
      "result": [
       5,
-      4
+      60
      ],
-     "reason": "write the degrees in each, 45, in the place-value chart, one digit per place"
+     "reason": "5/6 of a turn is 5 of those parts of 60 degrees"
     },
     {
-     "id": "s22",
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13#1"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write the degrees in each, 60, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s15",
      "rule": "mul.fact",
      "inputs": [
-      "step:s21#1",
-      "step:s20#0"
+      "step:s14#1",
+      "step:s13#0"
      ],
-     "result": 8,
-     "reason": "4 × 2 = 8"
+     "result": 30,
+     "reason": "6 × 5 = 30"
     },
     {
-     "id": "s23",
+     "id": "s16",
      "rule": "pv.term_tens",
      "inputs": [
-      "step:s22"
+      "step:s15"
      ],
-     "result": 80,
-     "reason": "4 tens × 2 = 8 tens, which is 80"
-    },
-    {
-     "id": "s24",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s21#0",
-      "step:s20#0"
-     ],
-     "result": 10,
-     "reason": "5 × 2 = 10"
-    },
-    {
-     "id": "s25",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s23"
-     ],
-     "result": [
-      0,
-      8
-     ],
-     "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s26",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s24"
-     ],
-     "result": [
-      0,
-      1
-     ],
-     "reason": "write the second of the partial products, 10, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s27",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s25#0",
-      "step:s26#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s28",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s25#1",
-      "step:s26#1"
-     ],
-     "result": 9,
-     "reason": "add the tens digits: 8 + 1"
-    },
-    {
-     "id": "s29",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s28"
-     ],
-     "result": "no carry",
-     "reason": "9 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s30",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s28",
-      "step:s27"
-     ],
-     "result": 90,
-     "reason": "read the sum off the chart: 90",
-     "after": [
-      "step:s29"
-     ]
+     "result": 300,
+     "reason": "6 tens × 5 = 30 tens, which is 300"
     }
    ]
   }

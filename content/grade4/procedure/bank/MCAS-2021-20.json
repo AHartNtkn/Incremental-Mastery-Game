@@ -1,15 +1,12 @@
 {
  "id": "MCAS-2021-20",
  "family": "frac_compare_test",
- "numbers": "generated from the description",
- "params": {
-  "holds": true
- },
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a_n": 2,
-  "a_d": 3,
-  "c_n": 3,
-  "c_d": 7,
+  "a_n": 7,
+  "a_d": 10,
+  "c_n": 2,
+  "c_d": 3,
   "op": ">"
  },
  "traces": [
@@ -31,7 +28,6 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare each with one half",
       "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
@@ -44,7 +40,7 @@
       "given:c_d"
      ],
      "result": "use the product of the denominators",
-     "reason": "neither 3 nor 7 is a multiple of the other: use 3 × 7",
+     "reason": "neither 10 nor 3 is a multiple of the other: use 10 × 3",
      "kind": "decision",
      "options": [
       "already the same",
@@ -58,13 +54,13 @@
     },
     {
      "id": "s3",
-     "rule": "mul.fact",
+     "rule": "pv.times_pow10",
      "inputs": [
-      "given:a_d",
-      "given:c_d"
+      "given:c_d",
+      "given:a_d"
      ],
-     "result": 21,
-     "reason": "3 × 7",
+     "result": 30,
+     "reason": "3 × 10: each digit moves 1 place up",
      "after": [
       "step:s2"
      ]
@@ -76,18 +72,18 @@
       "given:a_n",
       "given:c_d"
      ],
-     "result": 14,
-     "reason": "2 × 7"
+     "result": 21,
+     "reason": "7 × 3"
     },
     {
      "id": "s5",
-     "rule": "mul.fact",
+     "rule": "pv.times_pow10",
      "inputs": [
       "given:c_n",
       "given:a_d"
      ],
-     "result": 9,
-     "reason": "3 × 3"
+     "result": 20,
+     "reason": "2 × 10: each digit moves 1 place up"
     },
     {
      "id": "s6",
@@ -99,7 +95,7 @@
       "step:s3"
      ],
      "result": ">",
-     "reason": "both in twenty-firsts: compare how many, 14 and 9"
+     "reason": "both in thirtieths: compare how many, 21 and 20"
     },
     {
      "id": "s7",
@@ -131,7 +127,6 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare each with one half",
       "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
@@ -144,7 +139,7 @@
       "given:c_n"
      ],
      "result": "use the product of the numerators",
-     "reason": "neither 2 nor 3 is a multiple of the other: use 2 × 3",
+     "reason": "neither 7 nor 2 is a multiple of the other: use 7 × 2",
      "kind": "decision",
      "options": [
       "already the same",
@@ -163,21 +158,21 @@
       "given:a_n",
       "given:c_n"
      ],
-     "result": 6,
-     "reason": "2 × 3",
+     "result": 14,
+     "reason": "7 × 2",
      "after": [
       "step:s2"
      ]
     },
     {
      "id": "s4",
-     "rule": "mul.fact",
+     "rule": "pv.times_pow10",
      "inputs": [
-      "given:a_d",
-      "given:c_n"
+      "given:c_n",
+      "given:a_d"
      ],
-     "result": 9,
-     "reason": "3 × 3"
+     "result": 20,
+     "reason": "2 × 10: each digit moves 1 place up"
     },
     {
      "id": "s5",
@@ -186,8 +181,8 @@
       "given:c_d",
       "given:a_n"
      ],
-     "result": 14,
-     "reason": "7 × 2"
+     "result": 21,
+     "reason": "3 × 7"
     },
     {
      "id": "s6",
@@ -199,93 +194,7 @@
       "step:s5"
      ],
      "result": ">",
-     "reason": "the same number of parts: ninths are larger than fourteenths, so 6/9 is greater than 6/14"
-    },
-    {
-     "id": "s7",
-     "rule": "test.relation",
-     "inputs": [
-      "step:s6",
-      "given:op"
-     ],
-     "result": true,
-     "reason": "the statement says >; the fractions say >"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare each with one half",
-   "answer": "step:s7",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_half",
-     "inputs": [
-      "given:a_n",
-      "given:a_d",
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": "compare each with one half",
-     "reason": "compare each with one half",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
-     "rule": "mul.double",
-     "inputs": [
-      "given:a_n"
-     ],
-     "result": 4,
-     "reason": "the first fraction against one half: double its 2 parts, 2 × 2",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s2",
-      "given:a_d"
-     ],
-     "result": ">",
-     "reason": "4 against the 3 parts of the whole: the first fraction is more than one half"
-    },
-    {
-     "id": "s4",
-     "rule": "mul.double",
-     "inputs": [
-      "given:c_n"
-     ],
-     "result": 6,
-     "reason": "the second fraction against one half: double its 3 parts, 3 × 2"
-    },
-    {
-     "id": "s5",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s4",
-      "given:c_d"
-     ],
-     "result": "<",
-     "reason": "6 against the 7 parts of the whole: the second fraction is less than one half"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.via_benchmark",
-     "inputs": [
-      "step:s3",
-      "step:s5"
-     ],
-     "result": ">",
-     "reason": "where each falls against one half settles it"
+     "reason": "the same number of parts: twentieths are larger than twenty-firsts, so 14/20 is greater than 14/21"
     },
     {
      "id": "s7",

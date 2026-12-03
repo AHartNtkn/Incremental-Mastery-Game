@@ -1,44 +1,43 @@
 {
  "id": "MCAS-2023-27",
  "family": "equations_mul_div",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a": 8,
-  "b": 18,
-  "c": 8,
+  "a": 6,
+  "b": 12,
+  "c": 4,
+  "letter": "c",
   "story": [
    {
-    "text": "Sam buys 8 packs with 18 cards in each,",
+    "text": "Sam buys 6 packs with 12 cards in each,",
     "asks": [
      {
       "situation": "equal_groups_total",
       "q": [
-       8,
-       18
+       6,
+       12
       ]
      }
     ]
    },
    {
-    "text": "and shares all the cards equally among 8 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+    "text": "and shares all the cards equally among 4 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
     "asks": [
      {
       "situation": "share_equally",
       "q": [
-       144,
-       8
+       72,
+       4
       ]
      }
     ]
    }
-  ],
-  "letter": "c"
+  ]
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s19",
+   "answer": "step:s16",
    "steps": [
     {
      "id": "s1",
@@ -47,10 +46,10 @@
       "given:story#0"
      ],
      "result": [
-      8,
-      18
+      6,
+      12
      ],
-     "reason": "equal groups, 8 and 18, and the total is wanted: it is the product of the two"
+     "reason": "equal groups, 6 and 12, and the total is wanted: it is the product of the two"
     },
     {
      "id": "s2",
@@ -59,10 +58,10 @@
       "step:s1#1"
      ],
      "result": [
-      8,
+      2,
       1
      ],
-     "reason": "write the cards in a pack, 18, in the place-value chart, one digit per place"
+     "reason": "write the cards in a pack, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -71,8 +70,8 @@
       "step:s1#0",
       "step:s2#1"
      ],
-     "result": 8,
-     "reason": "1 × 8 is 8"
+     "result": 6,
+     "reason": "1 × 6 is 6"
     },
     {
      "id": "s4",
@@ -80,8 +79,8 @@
      "inputs": [
       "step:s3"
      ],
-     "result": 80,
-     "reason": "1 ten × 8 = 8 tens, which is 80"
+     "result": 60,
+     "reason": "1 ten × 6 = 6 tens, which is 60"
     },
     {
      "id": "s5",
@@ -90,8 +89,8 @@
       "step:s2#0",
       "step:s1#0"
      ],
-     "result": 64,
-     "reason": "8 × 8 = 64"
+     "result": 12,
+     "reason": "2 × 6 = 12"
     },
     {
      "id": "s6",
@@ -101,9 +100,9 @@
      ],
      "result": [
       0,
-      8
+      6
      ],
-     "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place"
+     "reason": "write the first of the partial products, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -112,10 +111,10 @@
       "step:s5"
      ],
      "result": [
-      4,
-      6
+      2,
+      1
      ],
-     "reason": "write the second of the partial products, 64, in the place-value chart, one digit per place"
+     "reason": "write the second of the partial products, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -124,8 +123,8 @@
       "step:s7#0",
       "step:s6#0"
      ],
-     "result": 4,
-     "reason": "4 and a 0 in the ones: bring the 4 down"
+     "result": 2,
+     "reason": "2 and a 0 in the ones: bring the 2 down"
     },
     {
      "id": "s9",
@@ -134,8 +133,8 @@
       "step:s6#1",
       "step:s7#1"
      ],
-     "result": 14,
-     "reason": "add the tens digits: 8 + 6"
+     "result": 7,
+     "reason": "add the tens digits: 6 + 1"
     },
     {
      "id": "s10",
@@ -143,8 +142,8 @@
      "inputs": [
       "step:s9"
      ],
-     "result": "carry",
-     "reason": "14 is 10 or more: carry to the hundreds",
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
      "kind": "decision",
      "options": [
       "carry",
@@ -154,75 +153,47 @@
     },
     {
      "id": "s11",
-     "rule": "pv.ones",
+     "rule": "pv.compose",
      "inputs": [
-      "step:s9"
+      "step:s9",
+      "step:s8"
      ],
-     "result": 4,
-     "reason": "keep the 4 in the tens",
+     "result": 72,
+     "reason": "read the sum off the chart: 72",
      "after": [
       "step:s10"
      ]
     },
     {
      "id": "s12",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 14 goes to the hundreds as 1"
-    },
-    {
-     "id": "s13",
-     "rule": "copy",
-     "inputs": [
-      "step:s12"
-     ],
-     "result": 1,
-     "reason": "write the carried 1 in the hundreds"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s13",
-      "step:s11",
-      "step:s8"
-     ],
-     "result": 144,
-     "reason": "read the sum off the chart: 144"
-    },
-    {
-     "id": "s15",
      "rule": "eq.write_product",
      "inputs": [
       "step:s1#0",
       "step:s1#1",
-      "step:s14"
+      "step:s11"
      ],
-     "result": "8 × 18 = 144",
+     "result": "6 × 12 = 72",
      "reason": "write the first equation, with the number of cards found"
     },
     {
-     "id": "s16",
+     "id": "s13",
      "rule": "rel.share_equally",
      "inputs": [
       "given:story#1",
       "given:story#0",
-      "step:s14"
+      "step:s11"
      ],
      "result": [
-      144,
-      8
+      72,
+      4
      ],
-     "reason": "144 shared equally among 8: one share times 8 makes 144, so the share is the missing factor"
+     "reason": "72 shared equally among 4: one share times 4 makes 72, so the share is the missing factor"
     },
     {
-     "id": "s17",
+     "id": "s14",
      "rule": "eq.decide_quotient",
      "inputs": [
-      "step:s16"
+      "step:s13"
      ],
      "result": "total ÷ factor",
      "reason": "write it as total ÷ factor",
@@ -234,29 +205,29 @@
      "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"
     },
     {
-     "id": "s18",
+     "id": "s15",
      "rule": "eq.write_quotient",
      "inputs": [
-      "step:s16#0",
-      "step:s16#1",
+      "step:s13#0",
+      "step:s13#1",
       "given:letter"
      ],
-     "result": "144 ÷ 8 = c",
+     "result": "72 ÷ 4 = c",
      "reason": "write the equation, with the letter c for each friend's cards",
      "after": [
-      "step:s17"
+      "step:s14"
      ]
     },
     {
-     "id": "s19",
+     "id": "s16",
      "rule": "ans.state",
      "inputs": [
-      "step:s15",
-      "step:s18"
+      "step:s12",
+      "step:s15"
      ],
      "result": [
-      "8 × 18 = 144",
-      "144 ÷ 8 = c"
+      "6 × 12 = 72",
+      "72 ÷ 4 = c"
      ],
      "reason": "the two equations"
     }
@@ -264,7 +235,7 @@
   },
   {
    "method": "taught: the equation by factor × ? = total",
-   "answer": "step:s19",
+   "answer": "step:s16",
    "steps": [
     {
      "id": "s1",
@@ -273,10 +244,10 @@
       "given:story#0"
      ],
      "result": [
-      8,
-      18
+      6,
+      12
      ],
-     "reason": "equal groups, 8 and 18, and the total is wanted: it is the product of the two"
+     "reason": "equal groups, 6 and 12, and the total is wanted: it is the product of the two"
     },
     {
      "id": "s2",
@@ -285,10 +256,10 @@
       "step:s1#1"
      ],
      "result": [
-      8,
+      2,
       1
      ],
-     "reason": "write the cards in a pack, 18, in the place-value chart, one digit per place"
+     "reason": "write the cards in a pack, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -297,8 +268,8 @@
       "step:s1#0",
       "step:s2#1"
      ],
-     "result": 8,
-     "reason": "1 × 8 is 8"
+     "result": 6,
+     "reason": "1 × 6 is 6"
     },
     {
      "id": "s4",
@@ -306,8 +277,8 @@
      "inputs": [
       "step:s3"
      ],
-     "result": 80,
-     "reason": "1 ten × 8 = 8 tens, which is 80"
+     "result": 60,
+     "reason": "1 ten × 6 = 6 tens, which is 60"
     },
     {
      "id": "s5",
@@ -316,8 +287,8 @@
       "step:s2#0",
       "step:s1#0"
      ],
-     "result": 64,
-     "reason": "8 × 8 = 64"
+     "result": 12,
+     "reason": "2 × 6 = 12"
     },
     {
      "id": "s6",
@@ -327,9 +298,9 @@
      ],
      "result": [
       0,
-      8
+      6
      ],
-     "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place"
+     "reason": "write the first of the partial products, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -338,10 +309,10 @@
       "step:s5"
      ],
      "result": [
-      4,
-      6
+      2,
+      1
      ],
-     "reason": "write the second of the partial products, 64, in the place-value chart, one digit per place"
+     "reason": "write the second of the partial products, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -350,8 +321,8 @@
       "step:s7#0",
       "step:s6#0"
      ],
-     "result": 4,
-     "reason": "4 and a 0 in the ones: bring the 4 down"
+     "result": 2,
+     "reason": "2 and a 0 in the ones: bring the 2 down"
     },
     {
      "id": "s9",
@@ -360,8 +331,8 @@
       "step:s6#1",
       "step:s7#1"
      ],
-     "result": 14,
-     "reason": "add the tens digits: 8 + 6"
+     "result": 7,
+     "reason": "add the tens digits: 6 + 1"
     },
     {
      "id": "s10",
@@ -369,8 +340,8 @@
      "inputs": [
       "step:s9"
      ],
-     "result": "carry",
-     "reason": "14 is 10 or more: carry to the hundreds",
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
      "kind": "decision",
      "options": [
       "carry",
@@ -380,75 +351,47 @@
     },
     {
      "id": "s11",
-     "rule": "pv.ones",
+     "rule": "pv.compose",
      "inputs": [
-      "step:s9"
+      "step:s9",
+      "step:s8"
      ],
-     "result": 4,
-     "reason": "keep the 4 in the tens",
+     "result": 72,
+     "reason": "read the sum off the chart: 72",
      "after": [
       "step:s10"
      ]
     },
     {
      "id": "s12",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 14 goes to the hundreds as 1"
-    },
-    {
-     "id": "s13",
-     "rule": "copy",
-     "inputs": [
-      "step:s12"
-     ],
-     "result": 1,
-     "reason": "write the carried 1 in the hundreds"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s13",
-      "step:s11",
-      "step:s8"
-     ],
-     "result": 144,
-     "reason": "read the sum off the chart: 144"
-    },
-    {
-     "id": "s15",
      "rule": "eq.write_product",
      "inputs": [
       "step:s1#0",
       "step:s1#1",
-      "step:s14"
+      "step:s11"
      ],
-     "result": "8 × 18 = 144",
+     "result": "6 × 12 = 72",
      "reason": "write the first equation, with the number of cards found"
     },
     {
-     "id": "s16",
+     "id": "s13",
      "rule": "rel.share_equally",
      "inputs": [
       "given:story#1",
       "given:story#0",
-      "step:s14"
+      "step:s11"
      ],
      "result": [
-      144,
-      8
+      72,
+      4
      ],
-     "reason": "144 shared equally among 8: one share times 8 makes 144, so the share is the missing factor"
+     "reason": "72 shared equally among 4: one share times 4 makes 72, so the share is the missing factor"
     },
     {
-     "id": "s17",
+     "id": "s14",
      "rule": "eq.decide_factor",
      "inputs": [
-      "step:s16"
+      "step:s13"
      ],
      "result": "factor × ? = total",
      "reason": "write it as factor × ? = total",
@@ -460,29 +403,29 @@
      "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"
     },
     {
-     "id": "s18",
+     "id": "s15",
      "rule": "eq.write_missing_factor",
      "inputs": [
-      "step:s16#1",
+      "step:s13#1",
       "given:letter",
-      "step:s16#0"
+      "step:s13#0"
      ],
-     "result": "8 × c = 144",
+     "result": "4 × c = 72",
      "reason": "write the equation, with the letter c for each friend's cards",
      "after": [
-      "step:s17"
+      "step:s14"
      ]
     },
     {
-     "id": "s19",
+     "id": "s16",
      "rule": "ans.state",
      "inputs": [
-      "step:s15",
-      "step:s18"
+      "step:s12",
+      "step:s15"
      ],
      "result": [
-      "8 × 18 = 144",
-      "8 × c = 144"
+      "6 × 12 = 72",
+      "4 × c = 72"
      ],
      "reason": "the two equations"
     }

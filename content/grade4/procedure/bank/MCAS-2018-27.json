@@ -1,12 +1,11 @@
 {
  "id": "MCAS-2018-27",
  "family": "equiv_numerator",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
   "a_n": 1,
   "a_d": 2,
-  "D": 12
+  "D": 10
  },
  "traces": [
   {
@@ -21,7 +20,7 @@
       "given:a_d"
      ],
      "result": "÷",
-     "reason": "divide: 12 ÷ 2",
+     "reason": "divide: 10 ÷ 2",
      "kind": "decision",
      "options": [
       "÷",
@@ -36,8 +35,8 @@
       "given:D",
       "given:a_d"
      ],
-     "result": 6,
-     "reason": "12 ÷ 2: 2 × 6 = 12",
+     "result": 5,
+     "reason": "10 ÷ 2: 2 × 5 = 10",
      "after": [
       "step:s1"
      ]
@@ -49,8 +48,8 @@
       "step:s2",
       "given:a_n"
      ],
-     "result": 6,
-     "reason": "1 × 6 is 6"
+     "result": 5,
+     "reason": "1 × 5 is 5"
     },
     {
      "id": "s4",
@@ -60,15 +59,15 @@
       "given:D"
      ],
      "result": [
-      6,
-      12
+      5,
+      10
      ],
-     "reason": "each part split into 6: 6/12"
+     "reason": "each part split into 5: 5/10"
     }
    ]
   },
   {
-   "method": "taught: the factor from 12 and 2 by ×",
+   "method": "taught: the factor from 10 and 2 by ×",
    "answer": "step:s4",
    "steps": [
     {
@@ -79,7 +78,7 @@
       "given:a_d"
      ],
      "result": "×",
-     "reason": "recall the fact: 2 × ? = 12",
+     "reason": "recall the fact: 2 × ? = 10",
      "kind": "decision",
      "options": [
       "÷",
@@ -94,8 +93,8 @@
       "given:a_d",
       "given:D"
      ],
-     "result": 6,
-     "reason": "2 × what is 12? 6",
+     "result": 5,
+     "reason": "2 × what is 10? 5",
      "after": [
       "step:s1"
      ]
@@ -107,8 +106,8 @@
       "step:s2",
       "given:a_n"
      ],
-     "result": 6,
-     "reason": "1 × 6 is 6"
+     "result": 5,
+     "reason": "1 × 5 is 5"
     },
     {
      "id": "s4",
@@ -118,10 +117,10 @@
       "given:D"
      ],
      "result": [
-      6,
-      12
+      5,
+      10
      ],
-     "reason": "each part split into 6: 6/12"
+     "reason": "each part split into 5: 5/10"
     }
    ]
   }

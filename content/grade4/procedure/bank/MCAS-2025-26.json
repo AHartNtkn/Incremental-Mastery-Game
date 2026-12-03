@@ -1,12 +1,11 @@
 {
  "id": "MCAS-2025-26",
  "family": "dec_compare_test",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "x": "1.27",
-  "y": "1.26",
-  "op": "<"
+  "x": "0.81",
+  "y": "0.18",
+  "op": ">"
  },
  "traces": [
   {
@@ -20,10 +19,10 @@
       "given:x"
      ],
      "result": [
-      127,
+      81,
       100
      ],
-     "reason": "1.27: 127 hundredths"
+     "reason": "0.81: 81 hundredths"
     },
     {
      "id": "s2",
@@ -32,10 +31,10 @@
       "given:y"
      ],
      "result": [
-      126,
+      18,
       100
      ],
-     "reason": "1.26: 126 hundredths"
+     "reason": "0.18: 18 hundredths"
     },
     {
      "id": "s3",
@@ -64,7 +63,7 @@
       "step:s2#1"
      ],
      "result": ">",
-     "reason": "same-size parts, so compare how many: 127 and 126",
+     "reason": "same-size parts, so compare how many: 81 and 18",
      "after": [
       "step:s3"
      ]
@@ -76,8 +75,8 @@
       "step:s4",
       "given:op"
      ],
-     "result": false,
-     "reason": "the statement says <; the decimals say >"
+     "result": true,
+     "reason": "the statement says >; the decimals say >"
     }
    ]
   }

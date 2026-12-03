@@ -1,29 +1,26 @@
 {
  "id": "MCAS-2023-29a",
  "family": "expanded_words_test",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
   "coefs": [
-   3,
-   1,
+   4,
    2,
-   7,
-   6
+   9,
+   3
   ],
   "units": [
-   10000,
    1000,
    100,
    10,
    1
   ],
-  "words": "one thousand, two hundred seventy-six"
+  "words": "four thousand, two hundred ninety-three"
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s12",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -32,8 +29,8 @@
       "given:coefs#0",
       "given:units#0"
      ],
-     "result": 30000,
-     "reason": "3 × 10,000 = 30,000"
+     "result": 4000,
+     "reason": "4 × 1,000 = 4,000"
     },
     {
      "id": "s2",
@@ -42,8 +39,8 @@
       "given:coefs#1",
       "given:units#1"
      ],
-     "result": 1000,
-     "reason": "1 × 1,000 = 1,000"
+     "result": 200,
+     "reason": "2 × 100 = 200"
     },
     {
      "id": "s3",
@@ -52,100 +49,89 @@
       "given:coefs#2",
       "given:units#2"
      ],
-     "result": 200,
-     "reason": "2 × 100 = 200"
+     "result": 90,
+     "reason": "9 × 10 = 90"
     },
     {
      "id": "s4",
-     "rule": "pv.times_pow10",
+     "rule": "mul.one",
      "inputs": [
       "given:coefs#3",
       "given:units#3"
      ],
-     "result": 70,
-     "reason": "7 × 10 = 70"
+     "result": 3,
+     "reason": "3 × 1 is 3"
     },
     {
      "id": "s5",
-     "rule": "mul.one",
-     "inputs": [
-      "given:coefs#4",
-      "given:units#4"
-     ],
-     "result": 6,
-     "reason": "6 × 1 is 6"
-    },
-    {
-     "id": "s6",
      "rule": "pv.combine",
      "inputs": [
       "step:s1",
       "step:s2",
       "step:s3",
-      "step:s4",
-      "step:s5"
+      "step:s4"
      ],
-     "result": 31276,
-     "reason": "no two of them share a place: write each digit in its place, 31,276"
+     "result": 4293,
+     "reason": "no two of them share a place: write each digit in its place, 4,293"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "name.periods",
      "inputs": [
       "given:words"
      ],
      "result": [
-      "one",
-      "two hundred seventy-six"
+      "four",
+      "two hundred ninety-three"
      ],
      "reason": "split the name at the word “thousand”"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "name.read",
      "inputs": [
-      "step:s7#0"
+      "step:s6#0"
      ],
-     "result": 1,
-     "reason": "read the thousands: “one”"
+     "result": 4,
+     "reason": "read the thousands: “four”"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 4000,
+     "reason": "4 thousand is 4,000"
     },
     {
      "id": "s9",
-     "rule": "pv.term_thousands",
+     "rule": "name.read",
      "inputs": [
-      "step:s8"
+      "step:s6#1"
      ],
-     "result": 1000,
-     "reason": "1 thousand is 1,000"
+     "result": 293,
+     "reason": "read the rest: “two hundred ninety-three”"
     },
     {
      "id": "s10",
-     "rule": "name.read",
+     "rule": "pv.combine",
      "inputs": [
-      "step:s7#1"
+      "step:s8",
+      "step:s9"
      ],
-     "result": 276,
-     "reason": "read the rest: “two hundred seventy-six”"
+     "result": 4293,
+     "reason": "no two of them share a place: write each digit in its place, 4,293"
     },
     {
      "id": "s11",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s9",
-      "step:s10"
-     ],
-     "result": 1276,
-     "reason": "no two of them share a place: write each digit in its place, 1,276"
-    },
-    {
-     "id": "s12",
      "rule": "test.equal",
      "inputs": [
-      "step:s6",
-      "step:s11"
+      "step:s5",
+      "step:s10"
      ],
-     "result": false,
-     "reason": "31,276 and 1,276"
+     "result": true,
+     "reason": "4,293 and 4,293"
     }
    ]
   }

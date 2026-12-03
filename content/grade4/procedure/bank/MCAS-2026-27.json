@@ -1,19 +1,15 @@
 {
  "id": "MCAS-2026-27",
  "family": "sub_multi",
- "numbers": "generated from the description",
- "params": {
-  "a_digits": 6,
-  "b_digits": 4
- },
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a": 602318,
-  "b": 9563
+  "a": 402150,
+  "b": 8376
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s25",
+   "answer": "step:s28",
    "steps": [
     {
      "id": "s1",
@@ -22,14 +18,14 @@
       "given:a"
      ],
      "result": [
-      8,
+      0,
+      5,
       1,
-      3,
       2,
       0,
-      6
+      4
      ],
-     "reason": "write the larger number, 602,318, in the place-value chart, one digit per place"
+     "reason": "write the larger number, 402,150, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
@@ -38,12 +34,12 @@
       "given:b"
      ],
      "result": [
-      3,
       6,
-      5,
-      9
+      7,
+      3,
+      8
      ],
-     "reason": "write the number taken away, 9,563, in the place-value chart, one digit per place"
+     "reason": "write the number taken away, 8,376, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -52,8 +48,8 @@
       "step:s1#0",
       "step:s2#0"
      ],
-     "result": "no regroup",
-     "reason": "8 is at least 3, so subtract the ones as they are",
+     "result": "regroup",
+     "reason": "0 is less than 6, so take a ten from the next place",
      "kind": "decision",
      "options": [
       "regroup",
@@ -63,41 +59,12 @@
     },
     {
      "id": "s4",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s1#0",
-      "step:s2#0"
-     ],
-     "result": 5,
-     "reason": "subtract the ones digits: 8 − 3",
-     "after": [
-      "step:s3"
-     ]
-    },
-    {
-     "id": "s5",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s1#1",
-      "step:s2#1"
-     ],
-     "result": "regroup",
-     "reason": "1 is less than 6, so take a ten from the next place",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s6",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s1#2"
+      "step:s1#1"
      ],
      "result": "take one here",
-     "reason": "the hundreds hold 3: take one here",
+     "reason": "the tens hold 5: take one here",
      "kind": "decision",
      "options": [
       "look further left",
@@ -105,49 +72,49 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s5"
+      "step:s3"
      ]
     },
     {
-     "id": "s7",
+     "id": "s5",
      "rule": "sub.lend",
-     "inputs": [
-      "step:s1#2"
-     ],
-     "result": 2,
-     "reason": "take one from the hundreds: 3 becomes 2",
-     "after": [
-      "step:s6"
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "pv.add_ten",
      "inputs": [
       "step:s1#1"
      ],
-     "result": 11,
-     "reason": "the ten you took joins the tens: 1 becomes 11"
+     "result": 4,
+     "reason": "take one from the tens: 5 becomes 4",
+     "after": [
+      "step:s4"
+     ]
     },
     {
-     "id": "s9",
+     "id": "s6",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the ones: 0 becomes 10"
+    },
+    {
+     "id": "s7",
      "rule": "sub.fact",
      "inputs": [
-      "step:s8",
-      "step:s2#1"
+      "step:s6",
+      "step:s2#0"
      ],
-     "result": 5,
-     "reason": "subtract the tens digits: 11 − 6"
+     "result": 4,
+     "reason": "subtract the ones digits: 10 − 6"
     },
     {
-     "id": "s10",
+     "id": "s8",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s7",
-      "step:s2#2"
+      "step:s5",
+      "step:s2#1"
      ],
      "result": "regroup",
-     "reason": "2 is less than 5, so take a ten from the next place",
+     "reason": "4 is less than 7, so take a ten from the next place",
      "kind": "decision",
      "options": [
       "regroup",
@@ -156,7 +123,72 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
+     "id": "s9",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 1: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 0,
+     "reason": "take one from the hundreds: 1 becomes 0",
+     "after": [
+      "step:s9"
+     ]
+    },
+    {
      "id": "s11",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 14,
+     "reason": "the ten you took joins the tens: 4 becomes 14"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s11",
+      "step:s2#1"
+     ],
+     "result": 7,
+     "reason": "subtract the tens digits: 14 − 7"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s10",
+      "step:s2#2"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 3, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s14",
      "rule": "sub.decide_lend_here",
      "inputs": [
       "step:s1#3"
@@ -170,11 +202,11 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s10"
+      "step:s13"
      ]
     },
     {
-     "id": "s12",
+     "id": "s15",
      "rule": "sub.lend",
      "inputs": [
       "step:s1#3"
@@ -182,37 +214,37 @@
      "result": 1,
      "reason": "take one from the thousands: 2 becomes 1",
      "after": [
-      "step:s11"
+      "step:s14"
      ]
     },
     {
-     "id": "s13",
+     "id": "s16",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s7"
+      "step:s10"
      ],
-     "result": 12,
-     "reason": "the ten you took joins the hundreds: 2 becomes 12"
+     "result": 10,
+     "reason": "the ten you took joins the hundreds: 0 becomes 10"
     },
     {
-     "id": "s14",
+     "id": "s17",
      "rule": "sub.fact",
      "inputs": [
-      "step:s13",
+      "step:s16",
       "step:s2#2"
      ],
      "result": 7,
-     "reason": "subtract the hundreds digits: 12 − 5"
+     "reason": "subtract the hundreds digits: 10 − 3"
     },
     {
-     "id": "s15",
+     "id": "s18",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s12",
+      "step:s15",
       "step:s2#3"
      ],
      "result": "regroup",
-     "reason": "1 is less than 9, so take a ten from the next place",
+     "reason": "1 is less than 8, so take a ten from the next place",
      "kind": "decision",
      "options": [
       "regroup",
@@ -221,7 +253,7 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s16",
+     "id": "s19",
      "rule": "sub.decide_lend_here",
      "inputs": [
       "step:s1#4"
@@ -235,17 +267,17 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s15"
+      "step:s18"
      ]
     },
     {
-     "id": "s17",
+     "id": "s20",
      "rule": "sub.decide_lend_here",
      "inputs": [
       "step:s1#5"
      ],
      "result": "take one here",
-     "reason": "the hundred-thousands hold 6: take one here",
+     "reason": "the hundred-thousands hold 4: take one here",
      "kind": "decision",
      "options": [
       "look further left",
@@ -253,23 +285,23 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s16"
+      "step:s19"
      ]
     },
     {
-     "id": "s18",
+     "id": "s21",
      "rule": "sub.lend",
      "inputs": [
       "step:s1#5"
      ],
-     "result": 5,
-     "reason": "take one from the hundred-thousands: 6 becomes 5",
+     "result": 3,
+     "reason": "take one from the hundred-thousands: 4 becomes 3",
      "after": [
-      "step:s17"
+      "step:s20"
      ]
     },
     {
-     "id": "s19",
+     "id": "s22",
      "rule": "pv.add_ten",
      "inputs": [
       "step:s1#4"
@@ -278,64 +310,64 @@
      "reason": "that one is ten ten-thousands: 0 becomes 10"
     },
     {
-     "id": "s20",
+     "id": "s23",
      "rule": "sub.lend",
      "inputs": [
-      "step:s19"
+      "step:s22"
      ],
      "result": 9,
      "reason": "lend one of them on to the thousands: 10 becomes 9"
     },
     {
-     "id": "s21",
+     "id": "s24",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s12"
+      "step:s15"
      ],
      "result": 11,
      "reason": "the ten you took joins the thousands: 1 becomes 11"
     },
     {
-     "id": "s22",
+     "id": "s25",
      "rule": "sub.fact",
      "inputs": [
-      "step:s21",
+      "step:s24",
       "step:s2#3"
      ],
-     "result": 2,
-     "reason": "subtract the thousands digits: 11 − 9"
+     "result": 3,
+     "reason": "subtract the thousands digits: 11 − 8"
     },
     {
-     "id": "s23",
+     "id": "s26",
      "rule": "copy",
      "inputs": [
-      "step:s20"
+      "step:s23"
      ],
      "result": 9,
      "reason": "nothing else in the ten-thousands: bring the 9 down"
     },
     {
-     "id": "s24",
+     "id": "s27",
      "rule": "copy",
      "inputs": [
-      "step:s18"
+      "step:s21"
      ],
-     "result": 5,
-     "reason": "nothing else in the hundred-thousands: bring the 5 down"
+     "result": 3,
+     "reason": "nothing else in the hundred-thousands: bring the 3 down"
     },
     {
-     "id": "s25",
+     "id": "s28",
      "rule": "pv.compose",
      "inputs": [
-      "step:s24",
-      "step:s23",
-      "step:s22",
-      "step:s14",
-      "step:s9",
-      "step:s4"
+      "step:s27",
+      "step:s26",
+      "step:s25",
+      "step:s17",
+      "step:s12",
+      "step:s7"
      ],
-     "result": 592755,
-     "reason": "read the difference off the chart: 592755"
+     "result": 393774,
+     "reason": "read the difference off the chart: 393774"
     }
    ]
   }

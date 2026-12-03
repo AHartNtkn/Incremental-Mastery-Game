@@ -1,0 +1,262 @@
+{
+ "id": "W-stated-mixed_add_sub",
+ "family": "mixed_add_sub",
+ "numbers": "written by hand as a stated-method realization of mixed_add_sub (note 72 rule 2)",
+ "params": {},
+ "givens": {
+  "w1": 4,
+  "n1": 3,
+  "w2": 2,
+  "n2": 2,
+  "w3": 1,
+  "n3": 4,
+  "d": 6,
+  "story": [
+   {
+    "text": "A baker has 4 3/6 cups of flour and buys 2 2/6 cups more.",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       4,
+       3,
+       2,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "text": "The baker uses 1 4/6 cups. How many cups of flour are left?",
+    "asks": [
+     {
+      "situation": "take_away",
+      "q": [
+       1,
+       4
+      ]
+     }
+    ]
+   }
+  ],
+  "plan": [
+   "wholes and parts separately"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s15",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.join",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      4,
+      3,
+      2,
+      2
+     ],
+     "reason": "4 3/6 cups and 2 2/6 cups more are put together: the flour the baker has is their sum"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.take_away",
+     "inputs": [
+      "given:story#1",
+      "given:story#0"
+     ],
+     "result": [
+      1,
+      4
+     ],
+     "reason": "1 4/6 cups used are taken away from the flour the baker has: what is left is the rest"
+    },
+    {
+     "id": "s3",
+     "rule": "mix.meth_wholes",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s1#2",
+      "step:s1#3",
+      "step:s2#0",
+      "step:s2#1",
+      "given:d"
+     ],
+     "result": "wholes and parts separately",
+     "reason": "wholes and parts separately",
+     "kind": "decision",
+     "options": [
+      "wholes and parts separately",
+      "turn each into parts"
+     ],
+     "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in sixths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "step:s1#1",
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "3/6 is 3 parts of size 1/6",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "step:s1#3",
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "2/6 is 2 parts of size 1/6"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "step:s2#1",
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "4/6 is 4 parts of size 1/6"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#2"
+     ],
+     "result": 6,
+     "reason": "4 + 2"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5",
+      "step:s6"
+     ],
+     "result": 5,
+     "reason": "3 + 2"
+    },
+    {
+     "id": "s10",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s9",
+      "given:d"
+     ],
+     "result": "keep the fraction",
+     "reason": "5 parts are less than a whole: keep them as a fraction",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s11",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "step:s9",
+      "step:s7"
+     ],
+     "result": "subtract as is",
+     "reason": "5 parts are enough to take 4 away",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first fraction's parts are fewer than the second's",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s8",
+      "step:s2#0"
+     ],
+     "result": 5,
+     "reason": "6 − 1",
+     "after": [
+      "step:s11"
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s9",
+      "step:s7"
+     ],
+     "result": 1,
+     "reason": "5 − 4"
+    },
+    {
+     "id": "s14",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s13",
+      "given:d"
+     ],
+     "result": [
+      1,
+      6
+     ],
+     "reason": "the 1 part over, of size 1/6, is 1/6"
+    },
+    {
+     "id": "s15",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s12",
+      "step:s14"
+     ],
+     "result": [
+      5,
+      [
+       1,
+       6
+      ]
+     ],
+     "reason": "5 1/6"
+    }
+   ]
+  }
+ ]
+}

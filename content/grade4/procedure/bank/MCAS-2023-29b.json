@@ -1,17 +1,16 @@
 {
  "id": "MCAS-2023-29b",
  "family": "words_compare_test",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "words": "twelve thousand, five hundred ninety",
-  "b": 12594,
-  "op": ">"
+  "words": "ninety thousand, four hundred twelve",
+  "b": 90142,
+  "op": "<"
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s21",
+   "answer": "step:s18",
    "steps": [
     {
      "id": "s1",
@@ -20,8 +19,8 @@
       "given:words"
      ],
      "result": [
-      "twelve",
-      "five hundred ninety"
+      "ninety",
+      "four hundred twelve"
      ],
      "reason": "split the name at the word “thousand”"
     },
@@ -31,8 +30,8 @@
      "inputs": [
       "step:s1#0"
      ],
-     "result": 12,
-     "reason": "read the thousands: “twelve”"
+     "result": 90,
+     "reason": "read the thousands: “ninety”"
     },
     {
      "id": "s3",
@@ -40,8 +39,8 @@
      "inputs": [
       "step:s2"
      ],
-     "result": 12000,
-     "reason": "12 thousand is 12,000"
+     "result": 90000,
+     "reason": "90 thousand is 90,000"
     },
     {
      "id": "s4",
@@ -49,8 +48,8 @@
      "inputs": [
       "step:s1#1"
      ],
-     "result": 590,
-     "reason": "read the rest: “five hundred ninety”"
+     "result": 412,
+     "reason": "read the rest: “four hundred twelve”"
     },
     {
      "id": "s5",
@@ -59,8 +58,8 @@
       "step:s3",
       "step:s4"
      ],
-     "result": 12590,
-     "reason": "no two of them share a place: write each digit in its place, 12,590"
+     "result": 90412,
+     "reason": "no two of them share a place: write each digit in its place, 90,412"
     },
     {
      "id": "s6",
@@ -69,13 +68,13 @@
       "step:s5"
      ],
      "result": [
-      0,
-      9,
-      5,
       2,
-      1
+      1,
+      4,
+      0,
+      9
      ],
-     "reason": "write the number named, 12,590, in the place-value chart, one digit per place"
+     "reason": "write the number named, 90,412, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -93,13 +92,13 @@
       "given:b"
      ],
      "result": [
-      4,
-      9,
-      5,
       2,
-      1
+      4,
+      1,
+      0,
+      9
      ],
-     "reason": "write the other number, 12,594, in the place-value chart, one digit per place"
+     "reason": "write the other number, 90,142, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
@@ -143,7 +142,7 @@
       "step:s8#4"
      ],
      "result": "=",
-     "reason": "compare the ten-thousands: 1 and 1",
+     "reason": "compare the ten-thousands: 9 and 9",
      "after": [
       "step:s11"
      ]
@@ -171,7 +170,7 @@
       "step:s8#3"
      ],
      "result": "=",
-     "reason": "compare the thousands: 2 and 2",
+     "reason": "compare the thousands: 0 and 0",
      "after": [
       "step:s13"
      ]
@@ -198,8 +197,8 @@
       "step:s6#2",
       "step:s8#2"
      ],
-     "result": "=",
-     "reason": "compare the hundreds: 5 and 5",
+     "result": ">",
+     "reason": "compare the hundreds: 4 and 1",
      "after": [
       "step:s15"
      ]
@@ -210,8 +209,8 @@
      "inputs": [
       "step:s16"
      ],
-     "result": "compare the next place",
-     "reason": "the hundreds are equal: go to the next place",
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
      "kind": "decision",
      "options": [
       "compare the next place",
@@ -221,54 +220,16 @@
     },
     {
      "id": "s18",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s6#1",
-      "step:s8#1"
-     ],
-     "result": "=",
-     "reason": "compare the tens: 9 and 9",
-     "after": [
-      "step:s17"
-     ]
-    },
-    {
-     "id": "s19",
-     "rule": "cmp.decide_next_place",
-     "inputs": [
-      "step:s18"
-     ],
-     "result": "compare the next place",
-     "reason": "the tens are equal: go to the next place",
-     "kind": "decision",
-     "options": [
-      "compare the next place",
-      "settled"
-     ],
-     "feature": "the digits compared so far are equal"
-    },
-    {
-     "id": "s20",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s6#0",
-      "step:s8#0"
-     ],
-     "result": "<",
-     "reason": "compare the ones: 0 and 4",
-     "after": [
-      "step:s19"
-     ]
-    },
-    {
-     "id": "s21",
      "rule": "test.relation",
      "inputs": [
-      "step:s20",
+      "step:s16",
       "given:op"
      ],
      "result": false,
-     "reason": "the statement says >; the numbers say <"
+     "reason": "the statement says <; the numbers say >",
+     "after": [
+      "step:s17"
+     ]
     }
    ]
   }

@@ -1,0 +1,122 @@
+{
+ "id": "W-stated-equiv_test_model",
+ "family": "equiv_test_model",
+ "numbers": "written by hand as a stated-method realization of equiv_test_model (note 72 rule 2)",
+ "params": {},
+ "givens": {
+  "a_n": 3,
+  "a_d": 6,
+  "model": [
+   10,
+   5
+  ],
+  "plan": [
+   "compare each with one half"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 10,
+     "reason": "count the equal parts of the model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 5,
+     "reason": "count the shaded parts"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.meth_half",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "step:s2",
+      "step:s1"
+     ],
+     "result": "compare each with one half",
+     "reason": "compare each with one half",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare each with one half",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.double",
+     "inputs": [
+      "given:a_n"
+     ],
+     "result": 6,
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s4",
+      "given:a_d"
+     ],
+     "result": "=",
+     "reason": "6 against the 6 parts of the whole: the first fraction is exactly one half"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.double",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 10,
+     "reason": "the second fraction against one half: double its 5 parts, 5 × 2"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s6",
+      "step:s1"
+     ],
+     "result": "=",
+     "reason": "10 against the 10 parts of the whole: the second fraction is exactly one half"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s5",
+      "step:s7"
+     ],
+     "result": "=",
+     "reason": "where each falls against one half settles it"
+    },
+    {
+     "id": "s9",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": true,
+     "reason": "the model shows the fraction only if the relation is =: it is"
+    }
+   ]
+  }
+ ]
+}

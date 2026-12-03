@@ -1,24 +1,23 @@
 {
  "id": "MCAS-2023-4a",
  "family": "frac_compare_model",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
   "models": [
    [
-    10,
-    4
+    6,
+    1
    ],
    [
-    11,
-    5
+    8,
+    3
    ]
   ]
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s14",
+   "answer": "step:s10",
    "steps": [
     {
      "id": "s1",
@@ -26,7 +25,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 10,
+     "result": 6,
      "reason": "count the equal parts of the first model"
     },
     {
@@ -35,7 +34,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 4,
+     "result": 1,
      "reason": "count the shaded parts of the first model"
     },
     {
@@ -44,7 +43,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 11,
+     "result": 8,
      "reason": "count the equal parts of the second model"
     },
     {
@@ -53,7 +52,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 5,
+     "result": 3,
      "reason": "count the shaded parts of the second model"
     },
     {
@@ -83,7 +82,7 @@
       "step:s3"
      ],
      "result": "use the product of the denominators",
-     "reason": "neither 10 nor 11 is a multiple of the other: use 10 × 11",
+     "reason": "neither 6 nor 8 is a multiple of the other: use 6 × 8",
      "kind": "decision",
      "options": [
       "already the same",
@@ -97,95 +96,54 @@
     },
     {
      "id": "s7",
-     "rule": "pv.times_pow10",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s3",
-      "step:s1"
+      "step:s1",
+      "step:s3"
      ],
-     "result": 110,
-     "reason": "11 × 10: each digit moves 1 place up",
+     "result": 48,
+     "reason": "6 × 8",
      "after": [
       "step:s6"
      ]
     },
     {
      "id": "s8",
-     "rule": "pv.split",
+     "rule": "mul.one",
      "inputs": [
-      "step:s3"
+      "step:s3",
+      "step:s2"
      ],
-     "result": [
-      1,
-      1
-     ],
-     "reason": "write the second denominator, 11, in the place-value chart, one digit per place"
+     "result": 8,
+     "reason": "1 × 8 is 8"
     },
     {
      "id": "s9",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s2",
-      "step:s8#1"
-     ],
-     "result": 4,
-     "reason": "1 × 4 is 4"
-    },
-    {
-     "id": "s10",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": 40,
-     "reason": "1 ten × 4 = 4 tens, which is 40"
-    },
-    {
-     "id": "s11",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s2",
-      "step:s8#0"
-     ],
-     "result": 4,
-     "reason": "1 × 4 is 4"
-    },
-    {
-     "id": "s12",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s10",
-      "step:s11"
-     ],
-     "result": 44,
-     "reason": "no two of them share a place: write each digit in its place, 44"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.times_pow10",
+     "rule": "mul.fact",
      "inputs": [
       "step:s4",
       "step:s1"
      ],
-     "result": 50,
-     "reason": "5 × 10: each digit moves 1 place up"
+     "result": 18,
+     "reason": "3 × 6"
     },
     {
-     "id": "s14",
+     "id": "s10",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s12",
+      "step:s8",
       "step:s7",
-      "step:s13",
+      "step:s9",
       "step:s7"
      ],
      "result": "<",
-     "reason": "both in parts of size 1/110: compare how many, 44 and 50"
+     "reason": "both in forty-eighths: compare how many, 8 and 18"
     }
    ]
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s14",
+   "answer": "step:s10",
    "steps": [
     {
      "id": "s1",
@@ -193,7 +151,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 10,
+     "result": 6,
      "reason": "count the equal parts of the first model"
     },
     {
@@ -202,7 +160,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 4,
+     "result": 1,
      "reason": "count the shaded parts of the first model"
     },
     {
@@ -211,7 +169,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 11,
+     "result": 8,
      "reason": "count the equal parts of the second model"
     },
     {
@@ -220,7 +178,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 5,
+     "result": 3,
      "reason": "count the shaded parts of the second model"
     },
     {
@@ -249,8 +207,8 @@
       "step:s2",
       "step:s4"
      ],
-     "result": "use the product of the numerators",
-     "reason": "neither 4 nor 5 is a multiple of the other: use 4 × 5",
+     "result": "scale one fraction",
+     "reason": "3 is a multiple of 1: scale the fraction with fewer parts",
      "kind": "decision",
      "options": [
       "already the same",
@@ -264,89 +222,48 @@
     },
     {
      "id": "s7",
-     "rule": "mul.fact",
+     "rule": "div.one",
      "inputs": [
-      "step:s2",
-      "step:s4"
+      "step:s4",
+      "step:s2"
      ],
-     "result": 20,
-     "reason": "4 × 5",
+     "result": 3,
+     "reason": "3 ÷ 1 is 3",
      "after": [
       "step:s6"
      ]
     },
     {
      "id": "s8",
-     "rule": "pv.times_pow10",
+     "rule": "mul.one",
      "inputs": [
-      "step:s4",
-      "step:s1"
+      "step:s7",
+      "step:s2"
      ],
-     "result": 50,
-     "reason": "5 × 10: each digit moves 1 place up"
+     "result": 3,
+     "reason": "1 × 3 is 3"
     },
     {
      "id": "s9",
-     "rule": "pv.split",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s3"
+      "step:s1",
+      "step:s7"
      ],
-     "result": [
-      1,
-      1
-     ],
-     "reason": "write the denominator, 11, in the place-value chart, one digit per place"
+     "result": 18,
+     "reason": "6 × 3"
     },
     {
      "id": "s10",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s2",
-      "step:s9#1"
-     ],
-     "result": 4,
-     "reason": "1 × 4 is 4"
-    },
-    {
-     "id": "s11",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": 40,
-     "reason": "1 ten × 4 = 4 tens, which is 40"
-    },
-    {
-     "id": "s12",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s2",
-      "step:s9#0"
-     ],
-     "result": 4,
-     "reason": "1 × 4 is 4"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.combine",
-     "inputs": [
-      "step:s11",
-      "step:s12"
-     ],
-     "result": 44,
-     "reason": "no two of them share a place: write each digit in its place, 44"
-    },
-    {
-     "id": "s14",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s7",
       "step:s8",
-      "step:s7",
-      "step:s13"
+      "step:s9",
+      "step:s4",
+      "step:s3"
      ],
      "result": "<",
-     "reason": "the same number of parts: fiftieths are smaller than forty-fourths, so 20/50 is less than 20/44"
+     "reason": "the same number of parts: eighteenths are smaller than eighths, so 3/18 is less than 3/8"
     }
    ]
   },
@@ -360,7 +277,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 10,
+     "result": 6,
      "reason": "count the equal parts of the first model"
     },
     {
@@ -369,7 +286,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 4,
+     "result": 1,
      "reason": "count the shaded parts of the first model"
     },
     {
@@ -378,7 +295,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 11,
+     "result": 8,
      "reason": "count the equal parts of the second model"
     },
     {
@@ -387,7 +304,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 5,
+     "result": 3,
      "reason": "count the shaded parts of the second model"
     },
     {
@@ -417,7 +334,7 @@
       "step:s2"
      ],
      "result": "−",
-     "reason": "subtract: 10 − 4",
+     "reason": "subtract: 6 − 1",
      "kind": "decision",
      "options": [
       "−",
@@ -435,8 +352,8 @@
       "step:s1",
       "step:s2"
      ],
-     "result": 6,
-     "reason": "10 − 4",
+     "result": 5,
+     "reason": "6 − 1",
      "after": [
       "step:s6"
      ]
@@ -449,7 +366,7 @@
       "step:s4"
      ],
      "result": "−",
-     "reason": "subtract: 11 − 5",
+     "reason": "subtract: 8 − 3",
      "kind": "decision",
      "options": [
       "−",
@@ -464,8 +381,8 @@
       "step:s3",
       "step:s4"
      ],
-     "result": 6,
-     "reason": "11 − 5",
+     "result": 5,
+     "reason": "8 − 3",
      "after": [
       "step:s8"
      ]
@@ -480,7 +397,7 @@
       "step:s3"
      ],
      "result": ">",
-     "reason": "each is 6 parts short of a whole: tenths are larger than elevenths, so the first piece missing is larger"
+     "reason": "each is 5 parts short of a whole: sixths are larger than eighths, so the first piece missing is larger"
     },
     {
      "id": "s11",
@@ -494,7 +411,7 @@
    ]
   },
   {
-   "method": "taught: comparing by compare what each is short of a whole, the part from 11 and 5 by +",
+   "method": "taught: comparing by compare what each is short of a whole, the part from 8 and 3 by +",
    "answer": "step:s11",
    "steps": [
     {
@@ -503,7 +420,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 10,
+     "result": 6,
      "reason": "count the equal parts of the first model"
     },
     {
@@ -512,7 +429,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 4,
+     "result": 1,
      "reason": "count the shaded parts of the first model"
     },
     {
@@ -521,7 +438,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 11,
+     "result": 8,
      "reason": "count the equal parts of the second model"
     },
     {
@@ -530,7 +447,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 5,
+     "result": 3,
      "reason": "count the shaded parts of the second model"
     },
     {
@@ -560,7 +477,7 @@
       "step:s2"
      ],
      "result": "−",
-     "reason": "subtract: 10 − 4",
+     "reason": "subtract: 6 − 1",
      "kind": "decision",
      "options": [
       "−",
@@ -578,8 +495,8 @@
       "step:s1",
       "step:s2"
      ],
-     "result": 6,
-     "reason": "10 − 4",
+     "result": 5,
+     "reason": "6 − 1",
      "after": [
       "step:s6"
      ]
@@ -592,7 +509,7 @@
       "step:s4"
      ],
      "result": "+",
-     "reason": "recall the fact: 5 + ? = 11",
+     "reason": "recall the fact: 3 + ? = 8",
      "kind": "decision",
      "options": [
       "−",
@@ -607,8 +524,8 @@
       "step:s4",
       "step:s3"
      ],
-     "result": 6,
-     "reason": "5 + what is 11? 6",
+     "result": 5,
+     "reason": "3 + what is 8? 5",
      "after": [
       "step:s8"
      ]
@@ -623,7 +540,7 @@
       "step:s3"
      ],
      "result": ">",
-     "reason": "each is 6 parts short of a whole: tenths are larger than elevenths, so the first piece missing is larger"
+     "reason": "each is 5 parts short of a whole: sixths are larger than eighths, so the first piece missing is larger"
     },
     {
      "id": "s11",
@@ -637,7 +554,7 @@
    ]
   },
   {
-   "method": "taught: comparing by compare what each is short of a whole, the part from 10 and 4 by +",
+   "method": "taught: comparing by compare what each is short of a whole, the part from 6 and 1 by +",
    "answer": "step:s11",
    "steps": [
     {
@@ -646,7 +563,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 10,
+     "result": 6,
      "reason": "count the equal parts of the first model"
     },
     {
@@ -655,7 +572,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 4,
+     "result": 1,
      "reason": "count the shaded parts of the first model"
     },
     {
@@ -664,7 +581,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 11,
+     "result": 8,
      "reason": "count the equal parts of the second model"
     },
     {
@@ -673,7 +590,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 5,
+     "result": 3,
      "reason": "count the shaded parts of the second model"
     },
     {
@@ -703,7 +620,7 @@
       "step:s2"
      ],
      "result": "+",
-     "reason": "recall the fact: 4 + ? = 10",
+     "reason": "recall the fact: 1 + ? = 6",
      "kind": "decision",
      "options": [
       "−",
@@ -721,8 +638,8 @@
       "step:s2",
       "step:s1"
      ],
-     "result": 6,
-     "reason": "4 + what is 10? 6",
+     "result": 5,
+     "reason": "1 + what is 6? 5",
      "after": [
       "step:s6"
      ]
@@ -735,7 +652,7 @@
       "step:s4"
      ],
      "result": "−",
-     "reason": "subtract: 11 − 5",
+     "reason": "subtract: 8 − 3",
      "kind": "decision",
      "options": [
       "−",
@@ -750,8 +667,8 @@
       "step:s3",
       "step:s4"
      ],
-     "result": 6,
-     "reason": "11 − 5",
+     "result": 5,
+     "reason": "8 − 3",
      "after": [
       "step:s8"
      ]
@@ -766,7 +683,7 @@
       "step:s3"
      ],
      "result": ">",
-     "reason": "each is 6 parts short of a whole: tenths are larger than elevenths, so the first piece missing is larger"
+     "reason": "each is 5 parts short of a whole: sixths are larger than eighths, so the first piece missing is larger"
     },
     {
      "id": "s11",
@@ -780,7 +697,7 @@
    ]
   },
   {
-   "method": "taught: comparing by compare what each is short of a whole, the part from 10 and 4 by +, the part from 11 and 5 by +",
+   "method": "taught: comparing by compare what each is short of a whole, the part from 6 and 1 by +, the part from 8 and 3 by +",
    "answer": "step:s11",
    "steps": [
     {
@@ -789,7 +706,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 10,
+     "result": 6,
      "reason": "count the equal parts of the first model"
     },
     {
@@ -798,7 +715,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 4,
+     "result": 1,
      "reason": "count the shaded parts of the first model"
     },
     {
@@ -807,7 +724,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 11,
+     "result": 8,
      "reason": "count the equal parts of the second model"
     },
     {
@@ -816,7 +733,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 5,
+     "result": 3,
      "reason": "count the shaded parts of the second model"
     },
     {
@@ -846,7 +763,7 @@
       "step:s2"
      ],
      "result": "+",
-     "reason": "recall the fact: 4 + ? = 10",
+     "reason": "recall the fact: 1 + ? = 6",
      "kind": "decision",
      "options": [
       "−",
@@ -864,8 +781,8 @@
       "step:s2",
       "step:s1"
      ],
-     "result": 6,
-     "reason": "4 + what is 10? 6",
+     "result": 5,
+     "reason": "1 + what is 6? 5",
      "after": [
       "step:s6"
      ]
@@ -878,7 +795,7 @@
       "step:s4"
      ],
      "result": "+",
-     "reason": "recall the fact: 5 + ? = 11",
+     "reason": "recall the fact: 3 + ? = 8",
      "kind": "decision",
      "options": [
       "−",
@@ -893,8 +810,8 @@
       "step:s4",
       "step:s3"
      ],
-     "result": 6,
-     "reason": "5 + what is 11? 6",
+     "result": 5,
+     "reason": "3 + what is 8? 5",
      "after": [
       "step:s8"
      ]
@@ -909,7 +826,7 @@
       "step:s3"
      ],
      "result": ">",
-     "reason": "each is 6 parts short of a whole: tenths are larger than elevenths, so the first piece missing is larger"
+     "reason": "each is 5 parts short of a whole: sixths are larger than eighths, so the first piece missing is larger"
     },
     {
      "id": "s11",

@@ -1,11 +1,10 @@
 {
  "id": "MCAS-2022-26",
  "family": "th_expr",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a": 9,
-  "b": 4,
+  "a": 1,
+  "b": 82,
   "tenths": 10,
   "hundredths": 100
  },
@@ -85,13 +84,13 @@
     },
     {
      "id": "s5",
-     "rule": "pv.times_pow10",
+     "rule": "mul.one",
      "inputs": [
-      "given:a",
-      "step:s4"
+      "step:s4",
+      "given:a"
      ],
-     "result": 90,
-     "reason": "9 × 10: each digit moves 1 place up"
+     "result": 10,
+     "reason": "1 × 10 is 10"
     },
     {
      "id": "s6",
@@ -101,10 +100,10 @@
       "given:b"
      ],
      "result": [
-      90,
-      4
+      10,
+      82
      ],
-     "reason": "90/100 + 4/100"
+     "reason": "10/100 + 82/100"
     }
    ]
   },
@@ -183,13 +182,13 @@
     },
     {
      "id": "s5",
-     "rule": "pv.times_pow10",
+     "rule": "mul.one",
      "inputs": [
-      "given:a",
-      "step:s4"
+      "step:s4",
+      "given:a"
      ],
-     "result": 90,
-     "reason": "9 × 10: each digit moves 1 place up"
+     "result": 10,
+     "reason": "1 × 10 is 10"
     },
     {
      "id": "s6",
@@ -199,15 +198,15 @@
       "given:b"
      ],
      "result": [
-      90,
-      4
+      10,
+      82
      ],
-     "reason": "90/100 + 4/100"
+     "reason": "10/100 + 82/100"
     }
    ]
   },
   {
-   "method": "taught: 9 tenths as hundredths by each tenth is ten hundredths",
+   "method": "taught: 1 tenths as hundredths by each tenth is ten hundredths",
    "answer": "step:s4",
    "steps": [
     {
@@ -253,8 +252,8 @@
      "inputs": [
       "given:a"
      ],
-     "result": 90,
-     "reason": "each tenth is ten hundredths: 9 tenths = 90 hundredths",
+     "result": 10,
+     "reason": "each tenth is ten hundredths: 1 tenth = 10 hundredths",
      "after": [
       "step:s2"
      ]
@@ -267,10 +266,10 @@
       "given:b"
      ],
      "result": [
-      90,
-      4
+      10,
+      82
      ],
-     "reason": "90/100 + 4/100"
+     "reason": "10/100 + 82/100"
     }
    ]
   }

@@ -1,15 +1,14 @@
 {
  "id": "MCAS-2026-37",
  "family": "prime_test",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "n": 44
+  "n": 29
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s17",
+   "answer": "step:s37",
    "steps": [
     {
      "id": "s1",
@@ -19,9 +18,9 @@
      ],
      "result": [
       1,
-      44
+      29
      ],
-     "reason": "1 is a factor of every number: 1 × 44 = 44"
+     "reason": "1 is a factor of every number: 1 × 29 = 29"
     },
     {
      "id": "s2",
@@ -40,7 +39,7 @@
       "step:s1#1"
      ],
      "result": "try it",
-     "reason": "2 is below the partner 44 and at most 9: try it",
+     "reason": "2 is below the partner 29 and at most 9: try it",
      "kind": "decision",
      "options": [
       "try it",
@@ -55,10 +54,10 @@
       "given:n"
      ],
      "result": [
-      4,
-      4
+      9,
+      2
      ],
-     "reason": "write the number, 44, in the place-value chart, one digit per place",
+     "reason": "write the number, 29, in the place-value chart, one digit per place",
      "after": [
       "step:s3"
      ]
@@ -69,8 +68,8 @@
      "inputs": [
       "step:s4#0"
      ],
-     "result": true,
-     "reason": "the ones digit is 4: a number is a multiple of 2 when its ones digit is even"
+     "result": false,
+     "reason": "the ones digit is 9: a number is a multiple of 2 when its ones digit is even"
     },
     {
      "id": "s6",
@@ -78,8 +77,8 @@
      "inputs": [
       "step:s5"
      ],
-     "result": "write the pair",
-     "reason": "2 divides it: write 2 and its partner",
+     "result": "go on",
+     "reason": "2 does not divide it: no pair, go on",
      "kind": "decision",
      "options": [
       "write the pair",
@@ -89,136 +88,436 @@
     },
     {
      "id": "s7",
-     "rule": "div.decide_divide",
+     "rule": "cnt.next",
      "inputs": [
-      "step:s4#1",
       "step:s2"
      ],
-     "result": "divide",
-     "reason": "4 tens is at least 2: make groups of 2",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor",
+     "result": 3,
+     "reason": "the next number to try: 3",
      "after": [
       "step:s6"
      ]
     },
     {
      "id": "s8",
-     "rule": "div.qdigit",
+     "rule": "fac.decide_stop",
      "inputs": [
-      "step:s4#1",
-      "step:s2"
+      "step:s7",
+      "step:s1#1"
      ],
-     "result": 2,
-     "reason": "how many 2s fit in 4 tens? 2, so 2 in the tens of the quotient",
-     "after": [
-      "step:s7"
-     ]
+     "result": "try it",
+     "reason": "3 is below the partner 29 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
     },
     {
      "id": "s9",
-     "rule": "mul.fact",
+     "rule": "test.divides",
      "inputs": [
-      "step:s8",
-      "step:s2"
+      "given:n",
+      "step:s7"
      ],
-     "result": 4,
-     "reason": "2 × 2 = 4 tens used"
+     "result": false,
+     "reason": "is 29 in the 3s facts?",
+     "after": [
+      "step:s8"
+     ]
     },
     {
      "id": "s10",
-     "rule": "sub.self",
+     "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s4#1",
       "step:s9"
      ],
-     "result": 0,
-     "reason": "4 − 4: nothing is left"
+     "result": "go on",
+     "reason": "3 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s11",
-     "rule": "pv.count_units",
+     "rule": "cnt.next",
      "inputs": [
-      "step:s10",
-      "step:s4#0"
+      "step:s7"
      ],
      "result": 4,
-     "reason": "nothing left over, so the ones are just the 4 ones"
+     "reason": "the next number to try: 4",
+     "after": [
+      "step:s10"
+     ]
     },
     {
      "id": "s12",
-     "rule": "div.decide_divide",
+     "rule": "fac.decide_stop",
      "inputs": [
       "step:s11",
-      "step:s2"
+      "step:s1#1"
      ],
-     "result": "divide",
-     "reason": "4 ones is at least 2: make groups of 2",
+     "result": "try it",
+     "reason": "4 is below the partner 29 and at most 9: try it",
      "kind": "decision",
      "options": [
-      "divide",
-      "zero in this place"
+      "try it",
+      "stop"
      ],
-     "feature": "the number of these units is less than the divisor"
+     "feature": "the number to try is below the last partner found and at most 9"
     },
     {
      "id": "s13",
-     "rule": "div.qdigit",
+     "rule": "test.divides",
      "inputs": [
-      "step:s11",
-      "step:s2"
+      "given:n",
+      "step:s11"
      ],
-     "result": 2,
-     "reason": "how many 2s fit in 4 ones? 2, so 2 in the ones of the quotient",
+     "result": false,
+     "reason": "is 29 in the 4s facts?",
      "after": [
       "step:s12"
      ]
     },
     {
      "id": "s14",
-     "rule": "mul.fact",
+     "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s13",
-      "step:s2"
+      "step:s13"
      ],
-     "result": 4,
-     "reason": "2 × 2 = 4 ones used"
+     "result": "go on",
+     "reason": "4 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s15",
-     "rule": "sub.self",
+     "rule": "cnt.next",
      "inputs": [
-      "step:s11",
-      "step:s14"
+      "step:s11"
      ],
-     "result": 0,
-     "reason": "4 − 4: nothing is left"
+     "result": 5,
+     "reason": "the next number to try: 5",
+     "after": [
+      "step:s14"
+     ]
     },
     {
      "id": "s16",
-     "rule": "pv.compose",
+     "rule": "fac.decide_stop",
      "inputs": [
-      "step:s8",
-      "step:s13"
+      "step:s15",
+      "step:s1#1"
      ],
-     "result": 22,
-     "reason": "read the quotient: the groups from each place off the chart: 22"
+     "result": "try it",
+     "reason": "5 is below the partner 29 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
     },
     {
      "id": "s17",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s15"
+     ],
+     "result": false,
+     "reason": "is 29 in the 5s facts?",
+     "after": [
+      "step:s16"
+     ]
+    },
+    {
+     "id": "s18",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "go on",
+     "reason": "5 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s19",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": 6,
+     "reason": "the next number to try: 6",
+     "after": [
+      "step:s18"
+     ]
+    },
+    {
+     "id": "s20",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s19",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "6 is below the partner 29 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s21",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s19"
+     ],
+     "result": false,
+     "reason": "is 29 in the 6s facts?",
+     "after": [
+      "step:s20"
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "go on",
+     "reason": "6 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s23",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 7,
+     "reason": "the next number to try: 7",
+     "after": [
+      "step:s22"
+     ]
+    },
+    {
+     "id": "s24",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s23",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "7 is below the partner 29 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s25",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s23"
+     ],
+     "result": false,
+     "reason": "is 29 in the 7s facts?",
+     "after": [
+      "step:s24"
+     ]
+    },
+    {
+     "id": "s26",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "go on",
+     "reason": "7 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s27",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": 8,
+     "reason": "the next number to try: 8",
+     "after": [
+      "step:s26"
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s27",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "8 is below the partner 29 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s29",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s27"
+     ],
+     "result": false,
+     "reason": "is 29 in the 8s facts?",
+     "after": [
+      "step:s28"
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": "go on",
+     "reason": "8 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s31",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": 9,
+     "reason": "the next number to try: 9",
+     "after": [
+      "step:s30"
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s31",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "9 is below the partner 29 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s33",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s31"
+     ],
+     "result": false,
+     "reason": "is 29 in the 9s facts?",
+     "after": [
+      "step:s32"
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": "go on",
+     "reason": "9 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s35",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": 10,
+     "reason": "the next number to try: 10",
+     "after": [
+      "step:s34"
+     ]
+    },
+    {
+     "id": "s36",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s35",
+      "step:s1#1"
+     ],
+     "result": "stop",
+     "reason": "the times tables up to 9 are done: any other pair was found as a partner",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s37",
      "rule": "fac.is_prime",
      "inputs": [
       "step:s1#0",
-      "step:s2",
-      "step:s16",
       "step:s1#1"
      ],
-     "result": false,
-     "reason": "44 has a factor other than 1 and itself (2), so it is not prime"
+     "result": true,
+     "reason": "the only factors written are 1 and 29, so 29 is prime",
+     "after": [
+      "step:s36"
+     ]
     }
    ]
   }

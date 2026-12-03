@@ -1,23 +1,22 @@
 {
  "id": "anchor-rel.join",
  "family": "step:rel.join",
- "numbers": "written (the inputs of GEN-stated-estimate_total step s17)",
+ "numbers": "written (the inputs of MCAS-2018-17 step s1)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "A store sells 976 and 534 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
+   "text": "A library has 3,618 books, a second has 2,475, and a third has 1,907.",
    "asks": [
     {
      "situation": "join",
      "q": [
-      1000,
-      500
+      3618,
+      2475,
+      1907
      ]
     }
    ]
-  },
-  "in1": 1000,
-  "in2": 500
+  }
  },
  "traces": [
   {
@@ -28,15 +27,14 @@
      "id": "s1",
      "rule": "rel.join",
      "inputs": [
-      "given:in0",
-      "given:in1",
-      "given:in2"
+      "given:in0"
      ],
      "result": [
-      1000,
-      500
+      3618,
+      2475,
+      1907
      ],
-     "reason": "the clause reads: 1,000 and 500 are put together: the total is their sum"
+     "reason": "the clause reads: 3,618 and 2,475 and 1,907 are put together: the total is their sum"
     }
    ]
   }

@@ -1,11 +1,10 @@
 {
  "id": "MCAS-2019-37",
  "family": "dec_between",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "x": "0.29",
-  "y": "0.41"
+  "x": "0.47",
+  "y": "0.62"
  },
  "traces": [
   {
@@ -19,10 +18,10 @@
       "given:x"
      ],
      "result": [
-      29,
+      47,
       100
      ],
-     "reason": "0.29: 29 hundredths"
+     "reason": "0.47: 47 hundredths"
     },
     {
      "id": "s2",
@@ -31,10 +30,10 @@
       "given:y"
      ],
      "result": [
-      41,
+      62,
       100
      ],
-     "reason": "0.41: 41 hundredths"
+     "reason": "0.62: 62 hundredths"
     },
     {
      "id": "s3",
@@ -78,8 +77,8 @@
      "inputs": [
       "step:s1#0"
      ],
-     "result": 30,
-     "reason": "one more: 30",
+     "result": 48,
+     "reason": "one more: 48",
      "after": [
       "step:s4"
      ]
@@ -94,7 +93,7 @@
       "step:s1#1"
      ],
      "result": "<",
-     "reason": "30 is less than 41"
+     "reason": "48 is less than 62"
     },
     {
      "id": "s7",
@@ -103,8 +102,8 @@
       "step:s5",
       "step:s1#1"
      ],
-     "result": "0.30",
-     "reason": "30 hundredths as a decimal"
+     "result": "0.48",
+     "reason": "48 hundredths as a decimal"
     }
    ]
   },
@@ -119,10 +118,10 @@
       "given:x"
      ],
      "result": [
-      29,
+      47,
       100
      ],
-     "reason": "0.29: 29 hundredths"
+     "reason": "0.47: 47 hundredths"
     },
     {
      "id": "s2",
@@ -131,10 +130,10 @@
       "given:y"
      ],
      "result": [
-      41,
+      62,
       100
      ],
-     "reason": "0.41: 41 hundredths"
+     "reason": "0.62: 62 hundredths"
     },
     {
      "id": "s3",
@@ -179,8 +178,8 @@
       "step:s1#0",
       "step:s2#0"
      ],
-     "result": 35,
-     "reason": "try 35",
+     "result": 54,
+     "reason": "try 54",
      "after": [
       "step:s4"
      ]
@@ -195,7 +194,7 @@
       "step:s1#1"
      ],
      "result": ">",
-     "reason": "35 against 29"
+     "reason": "54 against 47"
     },
     {
      "id": "s7",
@@ -207,7 +206,7 @@
       "step:s1#1"
      ],
      "result": "<",
-     "reason": "35 against 41"
+     "reason": "54 against 62"
     },
     {
      "id": "s8",
@@ -217,7 +216,7 @@
       "step:s7"
      ],
      "result": "keep it",
-     "reason": "35 is inside the range: keep it",
+     "reason": "54 is inside the range: keep it",
      "kind": "decision",
      "options": [
       "keep it",
@@ -232,8 +231,8 @@
       "step:s5",
       "step:s1#1"
      ],
-     "result": "0.35",
-     "reason": "35 hundredths as a decimal",
+     "result": "0.54",
+     "reason": "54 hundredths as a decimal",
      "after": [
       "step:s8"
      ]

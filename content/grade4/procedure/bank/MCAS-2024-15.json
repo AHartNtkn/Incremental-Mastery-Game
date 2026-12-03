@@ -1,127 +1,214 @@
 {
  "id": "MCAS-2024-15",
  "family": "equiv_numerator",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a_n": 1,
-  "a_d": 2,
-  "D": 12
+  "a_n": 7,
+  "a_d": 10,
+  "D": 100
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s4",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
+     "rule": "frac.meth_find_scale",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:D"
+     ],
+     "result": "find the scale",
+     "reason": "find the scale",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths"
+    },
+    {
+     "id": "s2",
      "rule": "meth.divide",
      "inputs": [
       "given:D",
       "given:a_d"
      ],
      "result": "÷",
-     "reason": "divide: 12 ÷ 2",
+     "reason": "divide: 100 ÷ 10",
      "kind": "decision",
      "options": [
       "÷",
       "×"
      ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s2",
-     "rule": "div.fact",
-     "inputs": [
-      "given:D",
-      "given:a_d"
-     ],
-     "result": 6,
-     "reason": "12 ÷ 2: 2 × 6 = 12",
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
      "after": [
       "step:s1"
      ]
     },
     {
      "id": "s3",
-     "rule": "mul.one",
+     "rule": "pv.div10",
      "inputs": [
-      "step:s2",
-      "given:a_n"
+      "given:D",
+      "given:a_d"
      ],
-     "result": 6,
-     "reason": "1 × 6 is 6"
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "after": [
+      "step:s2"
+     ]
     },
     {
      "id": "s4",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:a_n",
+      "step:s3"
+     ],
+     "result": 70,
+     "reason": "7 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s5",
      "rule": "ans.state",
      "inputs": [
-      "step:s3",
+      "step:s4",
       "given:D"
      ],
      "result": [
-      6,
-      12
+      70,
+      100
      ],
-     "reason": "each part split into 6: 6/12"
+     "reason": "70/100"
     }
    ]
   },
   {
-   "method": "taught: the factor from 12 and 2 by ×",
-   "answer": "step:s4",
+   "method": "taught: the factor from 100 and 10 by ×",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
+     "rule": "frac.meth_find_scale",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:D"
+     ],
+     "result": "find the scale",
+     "reason": "find the scale",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths"
+    },
+    {
+     "id": "s2",
      "rule": "meth.recall_factor",
      "inputs": [
       "given:D",
       "given:a_d"
      ],
      "result": "×",
-     "reason": "recall the fact: 2 × ? = 12",
+     "reason": "recall the fact: 10 × ? = 100",
      "kind": "decision",
      "options": [
       "÷",
       "×"
      ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s2",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "given:a_d",
-      "given:D"
-     ],
-     "result": 6,
-     "reason": "2 × what is 12? 6",
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
      "after": [
       "step:s1"
      ]
     },
     {
      "id": "s3",
-     "rule": "mul.one",
+     "rule": "mul.missing_fact",
      "inputs": [
-      "step:s2",
-      "given:a_n"
+      "given:a_d",
+      "given:D"
      ],
-     "result": 6,
-     "reason": "1 × 6 is 6"
+     "result": 10,
+     "reason": "10 × what is 100? 10",
+     "after": [
+      "step:s2"
+     ]
     },
     {
      "id": "s4",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:a_n",
+      "step:s3"
+     ],
+     "result": 70,
+     "reason": "7 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s5",
      "rule": "ans.state",
      "inputs": [
-      "step:s3",
+      "step:s4",
       "given:D"
      ],
      "result": [
-      6,
-      12
+      70,
+      100
      ],
-     "reason": "each part split into 6: 6/12"
+     "reason": "70/100"
+    }
+   ]
+  },
+  {
+   "method": "taught: 7 tenths as hundredths by each tenth is ten hundredths",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_tenths",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:D"
+     ],
+     "result": "each tenth is ten hundredths",
+     "reason": "each tenth is ten hundredths",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times10",
+     "inputs": [
+      "given:a_n"
+     ],
+     "result": 70,
+     "reason": "each tenth is ten hundredths: 7 tenths = 70 hundredths",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "given:D"
+     ],
+     "result": [
+      70,
+      100
+     ],
+     "reason": "70/100"
     }
    ]
   }

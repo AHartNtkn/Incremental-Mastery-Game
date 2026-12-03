@@ -1,17 +1,16 @@
 {
  "id": "MCAS-2019-7",
  "family": "frac_compare_model",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
   "models": [
    [
-    9,
-    1
+    4,
+    3
    ],
    [
-    5,
-    3
+    6,
+    2
    ]
   ]
  },
@@ -26,7 +25,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 9,
+     "result": 4,
      "reason": "count the equal parts of the first model"
     },
     {
@@ -35,7 +34,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 1,
+     "result": 3,
      "reason": "count the shaded parts of the first model"
     },
     {
@@ -44,7 +43,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 5,
+     "result": 6,
      "reason": "count the equal parts of the second model"
     },
     {
@@ -53,7 +52,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 3,
+     "result": 2,
      "reason": "count the shaded parts of the second model"
     },
     {
@@ -83,7 +82,7 @@
       "step:s3"
      ],
      "result": "use the product of the denominators",
-     "reason": "neither 9 nor 5 is a multiple of the other: use 9 × 5",
+     "reason": "neither 4 nor 6 is a multiple of the other: use 4 × 6",
      "kind": "decision",
      "options": [
       "already the same",
@@ -102,21 +101,21 @@
       "step:s1",
       "step:s3"
      ],
-     "result": 45,
-     "reason": "9 × 5",
+     "result": 24,
+     "reason": "4 × 6",
      "after": [
       "step:s6"
      ]
     },
     {
      "id": "s8",
-     "rule": "mul.one",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s3",
-      "step:s2"
+      "step:s2",
+      "step:s3"
      ],
-     "result": 5,
-     "reason": "1 × 5 is 5"
+     "result": 18,
+     "reason": "3 × 6"
     },
     {
      "id": "s9",
@@ -125,8 +124,8 @@
       "step:s4",
       "step:s1"
      ],
-     "result": 27,
-     "reason": "3 × 9"
+     "result": 8,
+     "reason": "2 × 4"
     },
     {
      "id": "s10",
@@ -137,8 +136,8 @@
       "step:s9",
       "step:s7"
      ],
-     "result": "<",
-     "reason": "both in forty-fifths: compare how many, 5 and 27"
+     "result": ">",
+     "reason": "both in twenty-fourths: compare how many, 18 and 8"
     }
    ]
   },
@@ -152,7 +151,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 9,
+     "result": 4,
      "reason": "count the equal parts of the first model"
     },
     {
@@ -161,7 +160,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 1,
+     "result": 3,
      "reason": "count the shaded parts of the first model"
     },
     {
@@ -170,7 +169,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 5,
+     "result": 6,
      "reason": "count the equal parts of the second model"
     },
     {
@@ -179,7 +178,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 3,
+     "result": 2,
      "reason": "count the shaded parts of the second model"
     },
     {
@@ -208,8 +207,8 @@
       "step:s2",
       "step:s4"
      ],
-     "result": "scale one fraction",
-     "reason": "3 is a multiple of 1: scale the fraction with fewer parts",
+     "result": "use the product of the numerators",
+     "reason": "neither 3 nor 2 is a multiple of the other: use 3 × 2",
      "kind": "decision",
      "options": [
       "already the same",
@@ -223,48 +222,48 @@
     },
     {
      "id": "s7",
-     "rule": "div.one",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s4",
-      "step:s2"
+      "step:s2",
+      "step:s4"
      ],
-     "result": 3,
-     "reason": "3 ÷ 1 is 3",
+     "result": 6,
+     "reason": "3 × 2",
      "after": [
       "step:s6"
      ]
     },
     {
      "id": "s8",
-     "rule": "mul.one",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s7",
-      "step:s2"
+      "step:s1",
+      "step:s4"
      ],
-     "result": 3,
-     "reason": "1 × 3 is 3"
+     "result": 8,
+     "reason": "4 × 2"
     },
     {
      "id": "s9",
      "rule": "mul.fact",
      "inputs": [
-      "step:s1",
-      "step:s7"
+      "step:s3",
+      "step:s2"
      ],
-     "result": 27,
-     "reason": "9 × 3"
+     "result": 18,
+     "reason": "6 × 3"
     },
     {
      "id": "s10",
      "rule": "frac.via_numerators",
      "inputs": [
+      "step:s7",
       "step:s8",
-      "step:s9",
-      "step:s4",
-      "step:s3"
+      "step:s7",
+      "step:s9"
      ],
-     "result": "<",
-     "reason": "the same number of parts: twenty-sevenths are smaller than fifths, so 3/27 is less than 3/5"
+     "result": ">",
+     "reason": "the same number of parts: eighths are larger than eighteenths, so 6/8 is greater than 6/18"
     }
    ]
   },
@@ -278,7 +277,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 9,
+     "result": 4,
      "reason": "count the equal parts of the first model"
     },
     {
@@ -287,7 +286,7 @@
      "inputs": [
       "given:models#0"
      ],
-     "result": 1,
+     "result": 3,
      "reason": "count the shaded parts of the first model"
     },
     {
@@ -296,7 +295,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 5,
+     "result": 6,
      "reason": "count the equal parts of the second model"
     },
     {
@@ -305,7 +304,7 @@
      "inputs": [
       "given:models#1"
      ],
-     "result": 3,
+     "result": 2,
      "reason": "count the shaded parts of the second model"
     },
     {
@@ -333,8 +332,8 @@
      "inputs": [
       "step:s2"
      ],
-     "result": 2,
-     "reason": "the first fraction against one half: double its 1 part, 1 × 2",
+     "result": 6,
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
      "after": [
       "step:s5"
      ]
@@ -346,8 +345,8 @@
       "step:s6",
       "step:s1"
      ],
-     "result": "<",
-     "reason": "2 against the 9 parts of the whole: the first fraction is less than one half"
+     "result": ">",
+     "reason": "6 against the 4 parts of the whole: the first fraction is more than one half"
     },
     {
      "id": "s8",
@@ -355,8 +354,8 @@
      "inputs": [
       "step:s4"
      ],
-     "result": 6,
-     "reason": "the second fraction against one half: double its 3 parts, 3 × 2"
+     "result": 4,
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
     },
     {
      "id": "s9",
@@ -365,8 +364,8 @@
       "step:s8",
       "step:s3"
      ],
-     "result": ">",
-     "reason": "6 against the 5 parts of the whole: the second fraction is more than one half"
+     "result": "<",
+     "reason": "4 against the 6 parts of the whole: the second fraction is less than one half"
     },
     {
      "id": "s10",
@@ -375,7 +374,7 @@
       "step:s7",
       "step:s9"
      ],
-     "result": "<",
+     "result": ">",
      "reason": "where each falls against one half settles it"
     }
    ]

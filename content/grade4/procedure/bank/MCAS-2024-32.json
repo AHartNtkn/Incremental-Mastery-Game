@@ -1,33 +1,32 @@
 {
  "id": "MCAS-2024-32",
  "family": "mul_then_div",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a": 6,
-  "b": 24,
-  "c": 9,
+  "a": 8,
+  "b": 15,
+  "c": 6,
   "story": [
    {
-    "text": "There are 6 boxes with 24 pencils in each,",
+    "text": "There are 8 boxes with 15 pencils in each,",
     "asks": [
      {
       "situation": "equal_groups_total",
       "q": [
-       6,
-       24
+       8,
+       15
       ]
      }
     ]
    },
    {
-    "text": "and the pencils are shared equally among 9 classes. How many pencils does each class get?",
+    "text": "and the pencils are shared equally among 6 classes. How many pencils does each class get?",
     "asks": [
      {
       "situation": "share_equally",
       "q": [
-       144,
-       9
+       120,
+       6
       ]
      }
     ]
@@ -37,7 +36,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s26",
+   "answer": "step:s25",
    "steps": [
     {
      "id": "s1",
@@ -46,10 +45,10 @@
       "given:story#0"
      ],
      "result": [
-      6,
-      24
+      8,
+      15
      ],
-     "reason": "equal groups, 6 and 24, and the total is wanted: it is the product of the two"
+     "reason": "equal groups, 8 and 15, and the total is wanted: it is the product of the two"
     },
     {
      "id": "s2",
@@ -58,20 +57,20 @@
       "step:s1#1"
      ],
      "result": [
-      4,
-      2
+      5,
+      1
      ],
-     "reason": "write the pencils in a box, 24, in the place-value chart, one digit per place"
+     "reason": "write the pencils in a box, 15, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
-     "rule": "mul.fact",
+     "rule": "mul.one",
      "inputs": [
-      "step:s2#1",
-      "step:s1#0"
+      "step:s1#0",
+      "step:s2#1"
      ],
-     "result": 12,
-     "reason": "2 × 6 = 12"
+     "result": 8,
+     "reason": "1 × 8 is 8"
     },
     {
      "id": "s4",
@@ -79,8 +78,8 @@
      "inputs": [
       "step:s3"
      ],
-     "result": 120,
-     "reason": "2 tens × 6 = 12 tens, which is 120"
+     "result": 80,
+     "reason": "1 ten × 8 = 8 tens, which is 80"
     },
     {
      "id": "s5",
@@ -89,8 +88,8 @@
       "step:s2#0",
       "step:s1#0"
      ],
-     "result": 24,
-     "reason": "4 × 6 = 24"
+     "result": 40,
+     "reason": "5 × 8 = 40"
     },
     {
      "id": "s6",
@@ -100,10 +99,9 @@
      ],
      "result": [
       0,
-      2,
-      1
+      8
      ],
-     "reason": "write the first of the partial products, 120, in the place-value chart, one digit per place"
+     "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -112,20 +110,20 @@
       "step:s5"
      ],
      "result": [
-      4,
-      2
+      0,
+      4
      ],
-     "reason": "write the second of the partial products, 24, in the place-value chart, one digit per place"
+     "reason": "write the second of the partial products, 40, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
-     "rule": "pv.bring_down",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s7#0",
-      "step:s6#0"
+      "step:s6#0",
+      "step:s7#0"
      ],
-     "result": 4,
-     "reason": "4 and a 0 in the ones: bring the 4 down"
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s9",
@@ -134,8 +132,8 @@
       "step:s6#1",
       "step:s7#1"
      ],
-     "result": 4,
-     "reason": "add the tens digits: 2 + 2"
+     "result": 12,
+     "reason": "add the tens digits: 8 + 4"
     },
     {
      "id": "s10",
@@ -143,8 +141,8 @@
      "inputs": [
       "step:s9"
      ],
-     "result": "no carry",
-     "reason": "4 is less than 10: it stays in the tens",
+     "result": "carry",
+     "reason": "12 is 10 or more: carry to the hundreds",
      "kind": "decision",
      "options": [
       "carry",
@@ -154,92 +152,81 @@
     },
     {
      "id": "s11",
-     "rule": "copy",
+     "rule": "pv.ones",
      "inputs": [
-      "step:s6#2"
+      "step:s9"
      ],
-     "result": 1,
-     "reason": "nothing else in the hundreds: bring the 1 down",
+     "result": 2,
+     "reason": "keep the 2 in the tens",
      "after": [
       "step:s10"
      ]
     },
     {
      "id": "s12",
-     "rule": "pv.compose",
+     "rule": "pv.tens",
      "inputs": [
-      "step:s11",
-      "step:s9",
-      "step:s8"
+      "step:s9"
      ],
-     "result": 144,
-     "reason": "read the sum off the chart: 144"
+     "result": 1,
+     "reason": "the 1 ten of 12 goes to the hundreds as 1"
     },
     {
      "id": "s13",
+     "rule": "copy",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the hundreds"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s13",
+      "step:s11",
+      "step:s8"
+     ],
+     "result": 120,
+     "reason": "read the sum off the chart: 120"
+    },
+    {
+     "id": "s15",
      "rule": "rel.share_equally",
      "inputs": [
       "given:story#1",
       "given:story#0",
-      "step:s12"
+      "step:s14"
      ],
      "result": [
-      144,
-      9
+      120,
+      6
      ],
-     "reason": "144 shared equally among 9: one share times 9 makes 144, so the share is the missing factor"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s13#0"
-     ],
-     "result": [
-      4,
-      4,
-      1
-     ],
-     "reason": "write the pencils, 144, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s15",
-     "rule": "div.decide_divide",
-     "inputs": [
-      "step:s14#2",
-      "step:s13#1"
-     ],
-     "result": "zero in this place",
-     "reason": "1 hundred is less than 9: no group of 9 hundreds",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor"
+     "reason": "120 shared equally among 6: one share times 6 makes 120, so the share is the missing factor"
     },
     {
      "id": "s16",
-     "rule": "pv.count_units",
+     "rule": "pv.split",
      "inputs": [
-      "step:s14#2",
-      "step:s14#1"
+      "step:s15#0"
      ],
-     "result": 14,
-     "reason": "1 hundred left and 4 tens make 14 tens",
-     "after": [
-      "step:s15"
-     ]
+     "result": [
+      0,
+      2,
+      1
+     ],
+     "reason": "write the pencils, 120, in the place-value chart, one digit per place"
     },
     {
      "id": "s17",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s16",
-      "step:s13#1"
+      "step:s16#2",
+      "step:s15#1"
      ],
-     "result": "divide",
-     "reason": "14 tens is at least 9: make groups of 9",
+     "result": "zero in this place",
+     "reason": "1 hundred is less than 6: no group of 6 hundreds",
      "kind": "decision",
      "options": [
       "divide",
@@ -249,56 +236,26 @@
     },
     {
      "id": "s18",
-     "rule": "div.qdigit",
+     "rule": "pv.count_units",
      "inputs": [
-      "step:s16",
-      "step:s13#1"
+      "step:s16#2",
+      "step:s16#1"
      ],
-     "result": 1,
-     "reason": "how many 9s fit in 14 tens? 1, so 1 in the tens of the quotient",
+     "result": 12,
+     "reason": "1 hundred left and 2 tens make 12 tens",
      "after": [
       "step:s17"
      ]
     },
     {
      "id": "s19",
-     "rule": "mul.one",
-     "inputs": [
-      "step:s13#1",
-      "step:s18"
-     ],
-     "result": 9,
-     "reason": "1 × 9 is 9 tens used"
-    },
-    {
-     "id": "s20",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s16",
-      "step:s19"
-     ],
-     "result": 5,
-     "reason": "14 − 9"
-    },
-    {
-     "id": "s21",
-     "rule": "pv.count_units",
-     "inputs": [
-      "step:s20",
-      "step:s14#0"
-     ],
-     "result": 54,
-     "reason": "5 tens left and 4 ones make 54 ones"
-    },
-    {
-     "id": "s22",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s21",
-      "step:s13#1"
+      "step:s18",
+      "step:s15#1"
      ],
      "result": "divide",
-     "reason": "54 ones is at least 9: make groups of 9",
+     "reason": "12 tens is at least 6: make groups of 6",
      "kind": "decision",
      "options": [
       "divide",
@@ -307,47 +264,67 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s23",
+     "id": "s20",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s21",
-      "step:s13#1"
+      "step:s18",
+      "step:s15#1"
      ],
-     "result": 6,
-     "reason": "how many 9s fit in 54 ones? 6, so 6 in the ones of the quotient",
+     "result": 2,
+     "reason": "how many 6s fit in 12 tens? 2, so 2 in the tens of the quotient",
      "after": [
-      "step:s22"
+      "step:s19"
      ]
     },
     {
-     "id": "s24",
+     "id": "s21",
      "rule": "mul.fact",
      "inputs": [
-      "step:s23",
-      "step:s13#1"
+      "step:s20",
+      "step:s15#1"
      ],
-     "result": 54,
-     "reason": "6 × 9 = 54 ones used"
+     "result": 12,
+     "reason": "2 × 6 = 12 tens used"
+    },
+    {
+     "id": "s22",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s18",
+      "step:s21"
+     ],
+     "result": 0,
+     "reason": "12 − 12: nothing is left"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s22",
+      "step:s16#0"
+     ],
+     "result": 0,
+     "reason": "nothing left over, so the ones are just the 0 ones"
+    },
+    {
+     "id": "s24",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s23",
+      "step:s15#1"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient"
     },
     {
      "id": "s25",
-     "rule": "sub.self",
-     "inputs": [
-      "step:s21",
-      "step:s24"
-     ],
-     "result": 0,
-     "reason": "54 − 54: nothing is left"
-    },
-    {
-     "id": "s26",
      "rule": "pv.compose",
      "inputs": [
-      "step:s18",
-      "step:s23"
+      "step:s20",
+      "step:s24"
      ],
-     "result": 16,
-     "reason": "read the quotient: the groups from each place off the chart: 16"
+     "result": 20,
+     "reason": "read the quotient: the groups from each place off the chart: 20"
     }
    ]
   }

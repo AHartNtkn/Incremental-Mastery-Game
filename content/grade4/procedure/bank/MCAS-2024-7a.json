@@ -1,12 +1,9 @@
 {
  "id": "MCAS-2024-7a",
  "family": "from_words",
- "numbers": "generated from the description",
- "params": {
-  "digits": 5
- },
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "words": "thirty-four thousand, nine hundred forty-seven"
+  "words": "forty-one thousand, two hundred seventy"
  },
  "traces": [
   {
@@ -20,8 +17,8 @@
       "given:words"
      ],
      "result": [
-      "thirty-four",
-      "nine hundred forty-seven"
+      "forty-one",
+      "two hundred seventy"
      ],
      "reason": "split the name at the word “thousand”"
     },
@@ -31,8 +28,8 @@
      "inputs": [
       "step:s1#0"
      ],
-     "result": 34,
-     "reason": "read the thousands: “thirty-four”"
+     "result": 41,
+     "reason": "read the thousands: “forty-one”"
     },
     {
      "id": "s3",
@@ -40,8 +37,8 @@
      "inputs": [
       "step:s2"
      ],
-     "result": 34000,
-     "reason": "34 thousand is 34,000"
+     "result": 41000,
+     "reason": "41 thousand is 41,000"
     },
     {
      "id": "s4",
@@ -49,8 +46,8 @@
      "inputs": [
       "step:s1#1"
      ],
-     "result": 947,
-     "reason": "read the rest: “nine hundred forty-seven”"
+     "result": 270,
+     "reason": "read the rest: “two hundred seventy”"
     },
     {
      "id": "s5",
@@ -59,8 +56,8 @@
       "step:s3",
       "step:s4"
      ],
-     "result": 34947,
-     "reason": "no two of them share a place: write each digit in its place, 34,947"
+     "result": 41270,
+     "reason": "no two of them share a place: write each digit in its place, 41,270"
     }
    ]
   }

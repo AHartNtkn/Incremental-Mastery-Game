@@ -1,45 +1,45 @@
 {
  "id": "anchor-meth.sum_first",
  "family": "step:meth.sum_first",
- "numbers": "written (the inputs of GEN-sum_times-gate step s6)",
+ "numbers": "written (the inputs of NYSTP-2025-44 step s6)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "How many miles does the runner run in 3 days?",
+   "text": "How many miles does the runner run in 5 days?",
    "asks": [
     {
      "situation": "equal_groups_total",
      "q": [
-      3,
-      8
+      5,
+      15
      ]
     },
     {
      "situation": "equal_groups_total",
      "q": [
-      3,
+      5,
+      7
+     ]
+    },
+    {
+     "situation": "equal_groups_total",
+     "q": [
+      5,
+      5
+     ]
+    },
+    {
+     "situation": "equal_groups_total",
+     "q": [
+      5,
       3
-     ]
-    },
-    {
-     "situation": "equal_groups_total",
-     "q": [
-      3,
-      3
-     ]
-    },
-    {
-     "situation": "equal_groups_total",
-     "q": [
-      3,
-      2
      ]
     }
    ]
   },
-  "in1": 3,
-  "in2": 3,
-  "in3": 2
+  "in1": 7,
+  "in2": 5,
+  "in3": 3
  },
  "traces": [
   {
@@ -56,7 +56,7 @@
       "given:in3"
      ],
      "result": "add them, then multiply",
-     "reason": "{'text': 'How many miles does the runner run in 3 days?', 'asks': [{'situation': 'equal_groups_total', 'q': [3, 8]}, {'situation': 'equal_groups_total', 'q': [3, 3]}, {'situation': 'equal_groups_total', 'q': [3, 3]}, {'situation': 'equal_groups_total', 'q': [3, 2]}]} times each of 3, 3, 2: add them, then multiply",
+     "reason": "{'text': 'How many miles does the runner run in 5 days?', 'asks': [{'situation': 'equal_groups_total', 'q': [5, 15]}, {'situation': 'equal_groups_total', 'q': [5, 7]}, {'situation': 'equal_groups_total', 'q': [5, 5]}, {'situation': 'equal_groups_total', 'q': [5, 3]}]} times each of 7, 5, 3: add them, then multiply",
      "kind": "decision",
      "options": [
       "add them, then multiply",

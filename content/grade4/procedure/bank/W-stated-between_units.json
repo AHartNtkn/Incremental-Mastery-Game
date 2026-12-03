@@ -1,0 +1,195 @@
+{
+ "id": "W-stated-between_units",
+ "family": "between_units",
+ "numbers": "written by hand as a stated-method realization of between_units (note 72 rule 2)",
+ "params": {},
+ "givens": {
+  "q": 3,
+  "low": 2800,
+  "from": "kg",
+  "to": "g",
+  "plan": [
+   "count one past the bound"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s14",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:from",
+      "given:to"
+     ],
+     "result": 1000,
+     "reason": "how many grams in one kilogram?"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:q",
+      "step:s1"
+     ],
+     "result": [
+      3,
+      1000
+     ],
+     "reason": "3 of the large unit is 3 groups of 1,000 of the small unit"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 3000,
+     "reason": "3 × 1,000"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.meth_next",
+     "inputs": [
+      "given:low",
+      "step:s3"
+     ],
+     "result": "count one past the bound",
+     "reason": "count one past the bound",
+     "kind": "decision",
+     "options": [
+      "count one past the bound",
+      "choose a number and check it"
+     ],
+     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.next",
+     "inputs": [
+      "given:low"
+     ],
+     "result": 2801,
+     "reason": "one gram more than 2,800",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      1,
+      0,
+      8,
+      2
+     ],
+     "reason": "write that mass, 2,801, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 4,
+     "reason": "count the places of that mass: 4"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      3
+     ],
+     "reason": "write the upper limit, 3,000, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 4,
+     "reason": "count the places of the upper limit: 4"
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s7",
+      "step:s9"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s6#3",
+      "step:s8#3"
+     ],
+     "result": "<",
+     "reason": "compare the thousands: 2 and 3",
+     "after": [
+      "step:s11"
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "settled",
+     "reason": "the thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s14",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 2801,
+     "reason": "2,801 g is more than 2,800 g and less than 3,000 g",
+     "after": [
+      "step:s13"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,345 @@
+{
+ "id": "W-dec_compare-gate",
+ "family": "dec_compare",
+ "numbers": "written by hand as a gate realization (note 15 §7.14 items 1 and 4): a method adds at most one unit to the shared ones",
+ "params": {},
+ "givens": {
+  "x": "6.08",
+  "y": "6.8"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      608,
+      100
+     ],
+     "reason": "6.08: 608 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:y"
+     ],
+     "result": [
+      68,
+      10
+     ],
+     "reason": "6.8: 68 tenths"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "one is in tenths and one in hundredths: write the tenths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.meth_find_scale",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "result": "find the scale",
+     "reason": "find the scale",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "÷",
+     "reason": "divide: 100 ÷ 10",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.div10",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2#0",
+      "step:s6"
+     ],
+     "result": 680,
+     "reason": "68 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts, so compare how many: 608 and 680"
+    }
+   ]
+  },
+  {
+   "method": "taught: the factor from 100 and 10 by ×",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      608,
+      100
+     ],
+     "reason": "6.08: 608 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:y"
+     ],
+     "result": [
+      68,
+      10
+     ],
+     "reason": "6.8: 68 tenths"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "one is in tenths and one in hundredths: write the tenths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.meth_find_scale",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "result": "find the scale",
+     "reason": "find the scale",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 10 × ? = 100",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "result": 10,
+     "reason": "10 × what is 100? 10",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2#0",
+      "step:s6"
+     ],
+     "result": 680,
+     "reason": "68 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts, so compare how many: 608 and 680"
+    }
+   ]
+  },
+  {
+   "method": "taught: 68 tenths as hundredths by each tenth is ten hundredths",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      608,
+      100
+     ],
+     "reason": "6.08: 608 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:y"
+     ],
+     "result": [
+      68,
+      10
+     ],
+     "reason": "6.8: 68 tenths"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "one is in tenths and one in hundredths: write the tenths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.meth_tenths",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "result": "each tenth is ten hundredths",
+     "reason": "each tenth is ten hundredths",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.times10",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 680,
+     "reason": "each tenth is ten hundredths: 68 tenths = 680 hundredths",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s5",
+      "step:s1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts, so compare how many: 608 and 680"
+    }
+   ]
+  }
+ ]
+}

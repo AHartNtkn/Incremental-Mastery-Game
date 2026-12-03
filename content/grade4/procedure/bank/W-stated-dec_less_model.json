@@ -1,0 +1,72 @@
+{
+ "id": "W-stated-dec_less_model",
+ "family": "dec_less_model",
+ "numbers": "written by hand as a stated-method realization of dec_less_model (note 72 rule 2)",
+ "params": {},
+ "givens": {
+  "model": [
+   100,
+   30
+  ],
+  "plan": [
+   "count one past the bound"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:model"
+     ],
+     "result": [
+      30,
+      100
+     ],
+     "reason": "the grid is cut into equal parts: count the shaded ones"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.meth_next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": "count one past the bound",
+     "reason": "count one past the bound",
+     "kind": "decision",
+     "options": [
+      "count one past the bound",
+      "choose a number and check it"
+     ],
+     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 29,
+     "reason": "one less: 29",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "dec.write",
+     "inputs": [
+      "step:s3",
+      "step:s1#1"
+     ],
+     "result": "0.29",
+     "reason": "29 hundredths as a decimal"
+    }
+   ]
+  }
+ ]
+}

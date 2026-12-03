@@ -1,18 +1,17 @@
 {
  "id": "MCAS-2026-23",
  "family": "digit_ratio_test",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a": 95221,
-  "b": 23415,
-  "digit": 1,
+  "a": 5806,
+  "b": 8157,
+  "digit": 8,
   "ratio": 10
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s7",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
@@ -21,13 +20,12 @@
       "given:a"
      ],
      "result": [
-      1,
-      2,
-      2,
-      5,
-      9
+      6,
+      0,
+      8,
+      5
      ],
-     "reason": "write the first number, 95,221, in the place-value chart, one digit per place"
+     "reason": "write the first number, 5,806, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
@@ -36,59 +34,68 @@
       "step:s1",
       "given:digit"
      ],
-     "result": 0,
-     "reason": "find the 1 in the first number: it is in the ones"
+     "result": 2,
+     "reason": "find the 8 in the first number: it is in the hundreds"
     },
     {
      "id": "s3",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s1#2",
+      "step:s2"
+     ],
+     "result": 800,
+     "reason": "a 8 in the hundreds is worth 800"
+    },
+    {
+     "id": "s4",
      "rule": "pv.split",
      "inputs": [
       "given:b"
      ],
      "result": [
+      7,
       5,
       1,
-      4,
-      3,
-      2
+      8
      ],
-     "reason": "write the second number, 23,415, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.place_of",
-     "inputs": [
-      "step:s3",
-      "given:digit"
-     ],
-     "result": 1,
-     "reason": "find the 1 in the second number: it is in the tens"
+     "reason": "write the second number, 8,157, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
-     "rule": "pv.term_tens",
+     "rule": "pv.place_of",
      "inputs": [
-      "step:s3#1",
-      "step:s4"
+      "step:s4",
+      "given:digit"
      ],
-     "result": 10,
-     "reason": "a 1 in the tens is worth 10"
+     "result": 3,
+     "reason": "find the 8 in the second number: it is in the thousands"
     },
     {
      "id": "s6",
-     "rule": "pv.place_ratio",
+     "rule": "pv.term_thousands",
      "inputs": [
-      "step:s5",
-      "step:s1#0"
+      "step:s4#3",
+      "step:s5"
      ],
-     "result": 10,
-     "reason": "10 is 10 times 1: each place is ten times the one to its right"
+     "result": 8000,
+     "reason": "a 8 in the thousands is worth 8,000"
     },
     {
      "id": "s7",
-     "rule": "test.equal",
+     "rule": "pv.place_ratio",
      "inputs": [
       "step:s6",
+      "step:s3"
+     ],
+     "result": 10,
+     "reason": "8,000 is 10 times 800: each place is ten times the one to its right"
+    },
+    {
+     "id": "s8",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
       "given:ratio"
      ],
      "result": true,

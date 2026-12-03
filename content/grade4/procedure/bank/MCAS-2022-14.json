@@ -1,12 +1,11 @@
 {
  "id": "MCAS-2022-14",
  "family": "equiv_denominator",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a_n": 2,
-  "a_d": 4,
-  "c_n": 4
+  "a_n": 3,
+  "a_d": 5,
+  "c_n": 9
  },
  "traces": [
   {
@@ -21,7 +20,7 @@
       "given:a_n"
      ],
      "result": "÷",
-     "reason": "divide: 4 ÷ 2",
+     "reason": "divide: 9 ÷ 3",
      "kind": "decision",
      "options": [
       "÷",
@@ -36,8 +35,8 @@
       "given:c_n",
       "given:a_n"
      ],
-     "result": 2,
-     "reason": "4 ÷ 2: 2 × 2 = 4",
+     "result": 3,
+     "reason": "9 ÷ 3: 3 × 3 = 9",
      "after": [
       "step:s1"
      ]
@@ -49,8 +48,8 @@
       "given:a_d",
       "step:s2"
      ],
-     "result": 8,
-     "reason": "4 × 2"
+     "result": 15,
+     "reason": "5 × 3"
     },
     {
      "id": "s4",
@@ -60,15 +59,15 @@
       "step:s3"
      ],
      "result": [
-      4,
-      8
+      9,
+      15
      ],
-     "reason": "the top was multiplied by 2, so the bottom is too: 4/8"
+     "reason": "the top was multiplied by 3, so the bottom is too: 9/15"
     }
    ]
   },
   {
-   "method": "taught: the factor from 4 and 2 by ×",
+   "method": "taught: the factor from 9 and 3 by ×",
    "answer": "step:s4",
    "steps": [
     {
@@ -79,7 +78,7 @@
       "given:a_n"
      ],
      "result": "×",
-     "reason": "recall the fact: 2 × ? = 4",
+     "reason": "recall the fact: 3 × ? = 9",
      "kind": "decision",
      "options": [
       "÷",
@@ -94,8 +93,8 @@
       "given:a_n",
       "given:c_n"
      ],
-     "result": 2,
-     "reason": "2 × what is 4? 2",
+     "result": 3,
+     "reason": "3 × what is 9? 3",
      "after": [
       "step:s1"
      ]
@@ -107,8 +106,8 @@
       "given:a_d",
       "step:s2"
      ],
-     "result": 8,
-     "reason": "4 × 2"
+     "result": 15,
+     "reason": "5 × 3"
     },
     {
      "id": "s4",
@@ -118,10 +117,10 @@
       "step:s3"
      ],
      "result": [
-      4,
-      8
+      9,
+      15
      ],
-     "reason": "the top was multiplied by 2, so the bottom is too: 4/8"
+     "reason": "the top was multiplied by 3, so the bottom is too: 9/15"
     }
    ]
   }

@@ -31,7 +31,6 @@ import productions as P      # noqa: E402
 import translate as TR       # noqa: E402
 import chart as CH           # noqa: E402
 sys.path.insert(0, str(PROC.parents[2] / "procedure"))
-from construct import far    # noqa: E402,F401  the pool's distance, shared by every subject (P §7.3 step 1)
 
 OUT = PROC / "pool"
 # the pool holds POOL_PROBLEMS problems (the bank and SEEDS chosen problems), the distinct problems a skill

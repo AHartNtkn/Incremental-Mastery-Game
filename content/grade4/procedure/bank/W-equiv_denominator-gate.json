@@ -1,0 +1,129 @@
+{
+ "id": "W-equiv_denominator-gate",
+ "family": "equiv_denominator",
+ "numbers": "written by hand as a gate realization (note 15 §7.14 items 1 and 4): a method adds at most one unit to the shared ones",
+ "params": {},
+ "givens": {
+  "a_n": 2,
+  "a_d": 5,
+  "c_n": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.divide",
+     "inputs": [
+      "given:c_n",
+      "given:a_n"
+     ],
+     "result": "÷",
+     "reason": "divide: 6 ÷ 2",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:c_n",
+      "given:a_n"
+     ],
+     "result": 3,
+     "reason": "6 ÷ 2: 2 × 3 = 6",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "step:s2"
+     ],
+     "result": 15,
+     "reason": "5 × 3"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "given:c_n",
+      "step:s3"
+     ],
+     "result": [
+      6,
+      15
+     ],
+     "reason": "the top was multiplied by 3, so the bottom is too: 6/15"
+    }
+   ]
+  },
+  {
+   "method": "taught: the factor from 6 and 2 by ×",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:c_n",
+      "given:a_n"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 6",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": 3,
+     "reason": "2 × what is 6? 3",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "step:s2"
+     ],
+     "result": 15,
+     "reason": "5 × 3"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "given:c_n",
+      "step:s3"
+     ],
+     "result": [
+      6,
+      15
+     ],
+     "reason": "the top was multiplied by 3, so the bottom is too: 6/15"
+    }
+   ]
+  }
+ ]
+}

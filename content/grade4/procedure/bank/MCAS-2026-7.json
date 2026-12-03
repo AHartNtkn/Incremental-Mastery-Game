@@ -1,27 +1,23 @@
 {
  "id": "MCAS-2026-7",
  "family": "angle_sum",
- "numbers": "generated from the description",
- "params": {
-  "total": 142,
-  "parts": 3
- },
+ "numbers": "written by hand from the item's description",
  "givens": {
   "parts": [
-   97,
-   32,
-   13
+   65,
+   49,
+   28
   ],
   "story": [
    {
-    "text": "An angle is made of parts that measure 97°, 32° and 13°. How many degrees is the whole angle?",
+    "text": "An angle is made of parts that measure 65°, 49° and 28°. How many degrees is the whole angle?",
     "asks": [
      {
       "situation": "join",
       "q": [
-       97,
-       32,
-       13
+       65,
+       49,
+       28
       ]
      }
     ]
@@ -40,11 +36,11 @@
       "given:story#0"
      ],
      "result": [
-      97,
-      32,
-      13
+      65,
+      49,
+      28
      ],
-     "reason": "97 and 32 and 13 are put together: the total is their sum"
+     "reason": "65 and 49 and 28 are put together: the total is their sum"
     },
     {
      "id": "s2",
@@ -53,10 +49,10 @@
       "step:s1#0"
      ],
      "result": [
-      7,
-      9
+      5,
+      6
      ],
-     "reason": "write one of the parts, 97, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 65, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -65,10 +61,10 @@
       "step:s1#1"
      ],
      "result": [
-      2,
-      3
+      9,
+      4
      ],
-     "reason": "write one of the parts, 32, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 49, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -77,10 +73,10 @@
       "step:s1#2"
      ],
      "result": [
-      3,
-      1
+      8,
+      2
      ],
-     "reason": "write one of the parts, 13, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 28, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
@@ -89,18 +85,18 @@
       "step:s2#0",
       "step:s3#0"
      ],
-     "result": 9,
-     "reason": "add the ones digits: 7 + 2"
+     "result": 14,
+     "reason": "add the ones digits: 5 + 9"
     },
     {
      "id": "s6",
-     "rule": "add.fact",
+     "rule": "add.digit_on",
      "inputs": [
       "step:s5",
       "step:s4#0"
      ],
-     "result": 12,
-     "reason": "and the next ones digit: 9 + 3"
+     "result": 22,
+     "reason": "and the next ones digit: 14 + 8"
     },
     {
      "id": "s7",
@@ -109,7 +105,7 @@
       "step:s6"
      ],
      "result": "carry",
-     "reason": "12 is 10 or more: carry to the tens",
+     "reason": "22 is 10 or more: carry to the tens",
      "kind": "decision",
      "options": [
       "carry",
@@ -135,8 +131,8 @@
      "inputs": [
       "step:s6"
      ],
-     "result": 1,
-     "reason": "the 1 ten of 12 goes to the tens as 1"
+     "result": 2,
+     "reason": "the 2 tens of 22 go to the tens as 2"
     },
     {
      "id": "s10",
@@ -145,8 +141,8 @@
       "step:s2#1",
       "step:s3#1"
      ],
-     "result": 12,
-     "reason": "add the tens digits: 9 + 3"
+     "result": 10,
+     "reason": "add the tens digits: 6 + 4"
     },
     {
      "id": "s11",
@@ -155,8 +151,8 @@
       "step:s10",
       "step:s4#1"
      ],
-     "result": 13,
-     "reason": "and the next tens digit: 12 + 1"
+     "result": 12,
+     "reason": "and the next tens digit: 10 + 2"
     },
     {
      "id": "s12",
@@ -166,7 +162,7 @@
       "step:s9"
      ],
      "result": 14,
-     "reason": "and the 1 carried into the tens: 13 + 1"
+     "reason": "and the 2 carried into the tens: 12 + 2"
     },
     {
      "id": "s13",

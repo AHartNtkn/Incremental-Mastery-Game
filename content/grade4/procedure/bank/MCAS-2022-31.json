@@ -1,14 +1,10 @@
 {
  "id": "MCAS-2022-31",
  "family": "add_multi",
- "numbers": "generated from the description",
- "params": {
-  "a_digits": 5,
-  "b_digits": 4
- },
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a": 65975,
-  "b": 2027
+  "a": 58614,
+  "b": 6809
  },
  "traces": [
   {
@@ -22,13 +18,13 @@
       "given:a"
      ],
      "result": [
-      5,
-      7,
-      9,
-      5,
-      6
+      4,
+      1,
+      6,
+      8,
+      5
      ],
-     "reason": "write the first number, 65,975, in the place-value chart, one digit per place"
+     "reason": "write the first number, 58,614, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
@@ -37,12 +33,12 @@
       "given:b"
      ],
      "result": [
-      7,
-      2,
+      9,
       0,
-      2
+      8,
+      6
      ],
-     "reason": "write the second number, 2,027, in the place-value chart, one digit per place"
+     "reason": "write the second number, 6,809, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -51,8 +47,8 @@
       "step:s1#0",
       "step:s2#0"
      ],
-     "result": 12,
-     "reason": "add the ones digits: 5 + 7"
+     "result": 13,
+     "reason": "add the ones digits: 4 + 9"
     },
     {
      "id": "s4",
@@ -61,7 +57,7 @@
       "step:s3"
      ],
      "result": "carry",
-     "reason": "12 is 10 or more: carry to the tens",
+     "reason": "13 is 10 or more: carry to the tens",
      "kind": "decision",
      "options": [
       "carry",
@@ -75,8 +71,8 @@
      "inputs": [
       "step:s3"
      ],
-     "result": 2,
-     "reason": "keep the 2 in the ones",
+     "result": 3,
+     "reason": "keep the 3 in the ones",
      "after": [
       "step:s4"
      ]
@@ -88,82 +84,54 @@
       "step:s3"
      ],
      "result": 1,
-     "reason": "the 1 ten of 12 goes to the tens as 1"
+     "reason": "the 1 ten of 13 goes to the tens as 1"
     },
     {
      "id": "s7",
      "rule": "add.fact",
      "inputs": [
       "step:s1#1",
-      "step:s2#1"
+      "step:s6"
      ],
-     "result": 9,
-     "reason": "add the tens digits: 7 + 2"
+     "result": 2,
+     "reason": "and the 1 carried into the tens: 1 + 1"
     },
     {
      "id": "s8",
-     "rule": "add.fact",
+     "rule": "add.decide_carry",
      "inputs": [
-      "step:s7",
-      "step:s6"
+      "step:s7"
      ],
-     "result": 10,
-     "reason": "and the 1 carried into the tens: 9 + 1"
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s9",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s8"
-     ],
-     "result": "carry",
-     "reason": "10 is 10 or more: carry to the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s10",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s8"
-     ],
-     "result": 0,
-     "reason": "keep the 0 in the tens",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s8"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 10 goes to the hundreds as 1"
-    },
-    {
-     "id": "s12",
      "rule": "add.fact",
      "inputs": [
       "step:s1#2",
-      "step:s11"
+      "step:s2#2"
      ],
-     "result": 10,
-     "reason": "and the 1 carried into the hundreds: 9 + 1"
+     "result": 14,
+     "reason": "add the hundreds digits: 6 + 8",
+     "after": [
+      "step:s8"
+     ]
     },
     {
-     "id": "s13",
+     "id": "s10",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s12"
+      "step:s9"
      ],
      "result": "carry",
-     "reason": "10 is 10 or more: carry to the thousands",
+     "reason": "14 is 10 or more: carry to the thousands",
      "kind": "decision",
      "options": [
       "carry",
@@ -172,54 +140,54 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s14",
+     "id": "s11",
      "rule": "pv.ones",
      "inputs": [
-      "step:s12"
+      "step:s9"
      ],
-     "result": 0,
-     "reason": "keep the 0 in the hundreds",
+     "result": 4,
+     "reason": "keep the 4 in the hundreds",
      "after": [
-      "step:s13"
+      "step:s10"
      ]
     },
     {
-     "id": "s15",
+     "id": "s12",
      "rule": "pv.tens",
      "inputs": [
-      "step:s12"
+      "step:s9"
      ],
      "result": 1,
-     "reason": "the 1 ten of 10 goes to the thousands as 1"
+     "reason": "the 1 ten of 14 goes to the thousands as 1"
     },
     {
-     "id": "s16",
+     "id": "s13",
      "rule": "add.fact",
      "inputs": [
       "step:s1#3",
       "step:s2#3"
      ],
-     "result": 7,
-     "reason": "add the thousands digits: 5 + 2"
+     "result": 14,
+     "reason": "add the thousands digits: 8 + 6"
     },
     {
-     "id": "s17",
+     "id": "s14",
      "rule": "add.fact",
      "inputs": [
-      "step:s16",
-      "step:s15"
+      "step:s13",
+      "step:s12"
      ],
-     "result": 8,
-     "reason": "and the 1 carried into the thousands: 7 + 1"
+     "result": 15,
+     "reason": "and the 1 carried into the thousands: 14 + 1"
     },
     {
-     "id": "s18",
+     "id": "s15",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s17"
+      "step:s14"
      ],
-     "result": "no carry",
-     "reason": "8 is less than 10: it stays in the thousands",
+     "result": "carry",
+     "reason": "15 is 10 or more: carry to the ten-thousands",
      "kind": "decision",
      "options": [
       "carry",
@@ -228,29 +196,66 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s19",
-     "rule": "copy",
+     "id": "s16",
+     "rule": "pv.ones",
      "inputs": [
-      "step:s1#4"
+      "step:s14"
+     ],
+     "result": 5,
+     "reason": "keep the 5 in the thousands",
+     "after": [
+      "step:s15"
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 15 goes to the ten-thousands as 1"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#4",
+      "step:s17"
      ],
      "result": 6,
-     "reason": "nothing else in the ten-thousands: bring the 6 down",
-     "after": [
+     "reason": "and the 1 carried into the ten-thousands: 5 + 1"
+    },
+    {
+     "id": "s19",
+     "rule": "add.decide_carry",
+     "inputs": [
       "step:s18"
-     ]
+     ],
+     "result": "no carry",
+     "reason": "6 is less than 10: it stays in the ten-thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s20",
      "rule": "pv.compose",
      "inputs": [
-      "step:s19",
-      "step:s17",
-      "step:s14",
-      "step:s10",
+      "step:s18",
+      "step:s16",
+      "step:s11",
+      "step:s7",
       "step:s5"
      ],
-     "result": 68002,
-     "reason": "read the sum off the chart: 68002"
+     "result": 65423,
+     "reason": "read the sum off the chart: 65423",
+     "after": [
+      "step:s19"
+     ]
     }
    ]
   }

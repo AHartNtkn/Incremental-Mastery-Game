@@ -1,35 +1,35 @@
 {
  "id": "anchor-rel.take_away",
  "family": "step:rel.take_away",
- "numbers": "written (the inputs of GEN-stated-mixed_add_sub step s2)",
+ "numbers": "written (the inputs of MCAS-2018-17 step s26)",
  "params": {},
  "givens": {
   "in0": {
-   "text": "The baker uses 2 6/8 cups. How many cups of flour are left?",
+   "text": "They give away 4,290 books. How many books do they have left?",
    "asks": [
     {
      "situation": "take_away",
      "q": [
-      2,
-      6
+      8000,
+      4290
      ]
     }
    ]
   },
   "in1": {
-   "text": "A baker has 5 2/8 cups of flour and buys 1 4/8 cups more.",
+   "text": "A library has 3,618 books, a second has 2,475, and a third has 1,907.",
    "asks": [
     {
      "situation": "join",
      "q": [
-      5,
-      2,
-      1,
-      4
+      3618,
+      2475,
+      1907
      ]
     }
    ]
-  }
+  },
+  "in2": 8000
  },
  "traces": [
   {
@@ -41,13 +41,14 @@
      "rule": "rel.take_away",
      "inputs": [
       "given:in0",
-      "given:in1"
+      "given:in1",
+      "given:in2"
      ],
      "result": [
-      2,
-      6
+      8000,
+      4290
      ],
-     "reason": "the clause reads: 6 taken from 2: what is left is the other part of 2"
+     "reason": "the clause reads: 4,290 taken from 8,000: what is left is the other part of 8,000"
     }
    ]
   }

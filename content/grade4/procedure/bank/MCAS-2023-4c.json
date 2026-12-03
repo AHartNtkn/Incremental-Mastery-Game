@@ -1,15 +1,12 @@
 {
  "id": "MCAS-2023-4c",
  "family": "frac_compare_test",
- "numbers": "generated from the description",
- "params": {
-  "holds": true
- },
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a_n": 3,
-  "a_d": 9,
-  "c_n": 4,
-  "c_d": 6,
+  "a_n": 5,
+  "a_d": 12,
+  "c_n": 1,
+  "c_d": 2,
   "op": "<"
  },
  "traces": [
@@ -43,8 +40,8 @@
       "given:a_d",
       "given:c_d"
      ],
-     "result": "use the product of the denominators",
-     "reason": "neither 9 nor 6 is a multiple of the other: use 9 × 6",
+     "result": "scale one fraction",
+     "reason": "12 is a multiple of 2: rewrite the fraction in halves as twelfths",
      "kind": "decision",
      "options": [
       "already the same",
@@ -58,48 +55,166 @@
     },
     {
      "id": "s3",
-     "rule": "mul.fact",
+     "rule": "meth.divide",
      "inputs": [
       "given:a_d",
       "given:c_d"
      ],
-     "result": 54,
-     "reason": "9 × 6",
+     "result": "÷",
+     "reason": "divide: 12 ÷ 2",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
      "after": [
       "step:s2"
      ]
     },
     {
      "id": "s4",
-     "rule": "mul.fact",
+     "rule": "div.fact",
      "inputs": [
-      "given:a_n",
+      "given:a_d",
       "given:c_d"
      ],
-     "result": 18,
-     "reason": "3 × 6"
+     "result": 6,
+     "reason": "12 ÷ 2: 2 × 6 = 12",
+     "after": [
+      "step:s3"
+     ]
     },
     {
      "id": "s5",
-     "rule": "mul.fact",
+     "rule": "mul.one",
      "inputs": [
-      "given:c_n",
-      "given:a_d"
+      "step:s4",
+      "given:c_n"
      ],
-     "result": 36,
-     "reason": "4 × 9"
+     "result": 6,
+     "reason": "1 × 6 is 6"
     },
     {
      "id": "s6",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s4",
-      "step:s3",
+      "given:a_n",
+      "given:a_d",
       "step:s5",
-      "step:s3"
+      "given:a_d"
      ],
      "result": "<",
-     "reason": "both in fifty-fourths: compare how many, 18 and 36"
+     "reason": "both in twelfths: compare how many, 5 and 6"
+    },
+    {
+     "id": "s7",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s6",
+      "given:op"
+     ],
+     "result": true,
+     "reason": "the statement says <; the fractions say <"
+    }
+   ]
+  },
+  {
+   "method": "taught: the factor from 12 and 2 by ×",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_common",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "use a common denominator",
+     "reason": "put both over a common denominator",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare each with one half",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "scale one fraction",
+     "reason": "12 is a multiple of 2: rewrite the fraction in halves as twelfths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 12",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:c_d",
+      "given:a_d"
+     ],
+     "result": 6,
+     "reason": "2 × what is 12? 6",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s4",
+      "given:c_n"
+     ],
+     "result": 6,
+     "reason": "1 × 6 is 6"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "step:s5",
+      "given:a_d"
+     ],
+     "result": "<",
+     "reason": "both in twelfths: compare how many, 5 and 6"
     },
     {
      "id": "s7",
@@ -143,8 +258,8 @@
       "given:a_n",
       "given:c_n"
      ],
-     "result": "use the product of the numerators",
-     "reason": "neither 3 nor 4 is a multiple of the other: use 3 × 4",
+     "result": "scale one fraction",
+     "reason": "5 is a multiple of 1: scale the fraction with fewer parts",
      "kind": "decision",
      "options": [
       "already the same",
@@ -158,48 +273,48 @@
     },
     {
      "id": "s3",
-     "rule": "mul.fact",
+     "rule": "div.one",
      "inputs": [
       "given:a_n",
       "given:c_n"
      ],
-     "result": 12,
-     "reason": "3 × 4",
+     "result": 5,
+     "reason": "5 ÷ 1 is 5",
      "after": [
       "step:s2"
      ]
     },
     {
      "id": "s4",
-     "rule": "mul.fact",
+     "rule": "mul.one",
      "inputs": [
-      "given:a_d",
+      "step:s3",
       "given:c_n"
      ],
-     "result": 36,
-     "reason": "9 × 4"
+     "result": 5,
+     "reason": "1 × 5 is 5"
     },
     {
      "id": "s5",
      "rule": "mul.fact",
      "inputs": [
       "given:c_d",
-      "given:a_n"
+      "step:s3"
      ],
-     "result": 18,
-     "reason": "6 × 3"
+     "result": 10,
+     "reason": "2 × 5"
     },
     {
      "id": "s6",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s3",
+      "given:a_n",
+      "given:a_d",
       "step:s4",
-      "step:s3",
       "step:s5"
      ],
      "result": "<",
-     "reason": "the same number of parts: thirty-sixths are smaller than eighteenths, so 12/36 is less than 12/18"
+     "reason": "the same number of parts: twelfths are smaller than tenths, so 5/12 is less than 5/10"
     },
     {
      "id": "s7",
@@ -242,8 +357,8 @@
      "inputs": [
       "given:a_n"
      ],
-     "result": 6,
-     "reason": "the first fraction against one half: double its 3 parts, 3 × 2",
+     "result": 10,
+     "reason": "the first fraction against one half: double its 5 parts, 5 × 2",
      "after": [
       "step:s1"
      ]
@@ -256,7 +371,7 @@
       "given:a_d"
      ],
      "result": "<",
-     "reason": "6 against the 9 parts of the whole: the first fraction is less than one half"
+     "reason": "10 against the 12 parts of the whole: the first fraction is less than one half"
     },
     {
      "id": "s4",
@@ -264,8 +379,8 @@
      "inputs": [
       "given:c_n"
      ],
-     "result": 8,
-     "reason": "the second fraction against one half: double its 4 parts, 4 × 2"
+     "result": 2,
+     "reason": "the second fraction against one half: double its 1 part, 1 × 2"
     },
     {
      "id": "s5",
@@ -274,8 +389,8 @@
       "step:s4",
       "given:c_d"
      ],
-     "result": ">",
-     "reason": "8 against the 6 parts of the whole: the second fraction is more than one half"
+     "result": "=",
+     "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half"
     },
     {
      "id": "s6",

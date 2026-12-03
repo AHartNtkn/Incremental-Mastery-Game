@@ -1,17 +1,16 @@
 {
  "id": "MCAS-2019-27",
  "family": "turn_degrees",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "n": 3,
-  "d": 4,
+  "n": 1,
+  "d": 2,
   "turn": "circle"
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s16",
+   "answer": "step:s15",
    "steps": [
     {
      "id": "s1",
@@ -31,9 +30,9 @@
      ],
      "result": [
       360,
-      4
+      2
      ],
-     "reason": "1/4 of a full turn: the 360 degrees cut into 4 equal parts, so one part times 4 makes 360"
+     "reason": "1/2 of a full turn: the 360 degrees cut into 2 equal parts, so one part times 2 makes 360"
     },
     {
      "id": "s3",
@@ -55,8 +54,8 @@
       "step:s3#2",
       "step:s2#1"
      ],
-     "result": "zero in this place",
-     "reason": "3 hundreds is less than 4: no group of 4 hundreds",
+     "result": "divide",
+     "reason": "3 hundreds is at least 2: make groups of 2",
      "kind": "decision",
      "options": [
       "divide",
@@ -66,26 +65,56 @@
     },
     {
      "id": "s5",
-     "rule": "pv.count_units",
+     "rule": "div.qdigit",
      "inputs": [
       "step:s3#2",
-      "step:s3#1"
+      "step:s2#1"
      ],
-     "result": 36,
-     "reason": "3 hundreds left and 6 tens make 36 tens",
+     "result": 1,
+     "reason": "how many 2s fit in 3 hundreds? 1, so 1 in the hundreds of the quotient",
      "after": [
       "step:s4"
      ]
     },
     {
      "id": "s6",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2#1",
+      "step:s5"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2 hundreds used"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s3#2",
+      "step:s6"
+     ],
+     "result": 1,
+     "reason": "3 − 2"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s7",
+      "step:s3#1"
+     ],
+     "result": 16,
+     "reason": "1 hundred left and 6 tens make 16 tens"
+    },
+    {
+     "id": "s9",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s5",
+      "step:s8",
       "step:s2#1"
      ],
      "result": "divide",
-     "reason": "36 tens is at least 4: make groups of 4",
+     "reason": "16 tens is at least 2: make groups of 2",
      "kind": "decision",
      "options": [
       "divide",
@@ -94,111 +123,68 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s7",
+     "id": "s10",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s5",
+      "step:s8",
       "step:s2#1"
      ],
-     "result": 9,
-     "reason": "how many 4s fit in 36 tens? 9, so 9 in the tens of the quotient",
+     "result": 8,
+     "reason": "how many 2s fit in 16 tens? 8, so 8 in the tens of the quotient",
      "after": [
-      "step:s6"
+      "step:s9"
      ]
     },
     {
-     "id": "s8",
+     "id": "s11",
      "rule": "mul.fact",
      "inputs": [
-      "step:s7",
+      "step:s10",
       "step:s2#1"
      ],
-     "result": 36,
-     "reason": "9 × 4 = 36 tens used"
+     "result": 16,
+     "reason": "8 × 2 = 16 tens used"
     },
     {
-     "id": "s9",
+     "id": "s12",
      "rule": "sub.self",
      "inputs": [
-      "step:s5",
-      "step:s8"
+      "step:s8",
+      "step:s11"
      ],
      "result": 0,
-     "reason": "36 − 36: nothing is left"
+     "reason": "16 − 16: nothing is left"
     },
     {
-     "id": "s10",
+     "id": "s13",
      "rule": "pv.count_units",
      "inputs": [
-      "step:s9",
+      "step:s12",
       "step:s3#0"
      ],
      "result": 0,
      "reason": "nothing left over, so the ones are just the 0 ones"
     },
     {
-     "id": "s11",
+     "id": "s14",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s10",
+      "step:s13",
       "step:s2#1"
      ],
      "result": 0,
      "reason": "so 0 in the ones of the quotient"
     },
     {
-     "id": "s12",
+     "id": "s15",
      "rule": "pv.compose",
      "inputs": [
-      "step:s7",
-      "step:s11"
+      "step:s5",
+      "step:s10",
+      "step:s14"
      ],
-     "result": 90,
-     "reason": "read the quotient: the groups from each place off the chart: 90"
-    },
-    {
-     "id": "s13",
-     "rule": "rel.equal_groups_total",
-     "inputs": [
-      "given:n",
-      "step:s12"
-     ],
-     "result": [
-      3,
-      90
-     ],
-     "reason": "3/4 of a turn is 3 of those parts of 90 degrees"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s13#1"
-     ],
-     "result": [
-      0,
-      9
-     ],
-     "reason": "write the degrees in each, 90, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s15",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s14#1",
-      "step:s13#0"
-     ],
-     "result": 27,
-     "reason": "9 × 3 = 27"
-    },
-    {
-     "id": "s16",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": 270,
-     "reason": "9 tens × 3 = 27 tens, which is 270"
+     "result": 180,
+     "reason": "read the quotient: the groups from each place off the chart: 180"
     }
    ]
   }

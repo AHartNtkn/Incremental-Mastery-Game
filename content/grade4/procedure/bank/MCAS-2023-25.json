@@ -1,12 +1,11 @@
 {
  "id": "MCAS-2023-25",
  "family": "dec_compare_test",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "x": "0.2",
-  "y": "6.17",
-  "op": ">"
+  "x": "4.3",
+  "y": "4.28",
+  "op": "<"
  },
  "traces": [
   {
@@ -20,10 +19,10 @@
       "given:x"
      ],
      "result": [
-      2,
+      43,
       10
      ],
-     "reason": "0.2: 2 tenths"
+     "reason": "4.3: 43 tenths"
     },
     {
      "id": "s2",
@@ -32,10 +31,10 @@
       "given:y"
      ],
      "result": [
-      617,
+      428,
       100
      ],
-     "reason": "6.17: 617 hundredths"
+     "reason": "4.28: 428 hundredths"
     },
     {
      "id": "s3",
@@ -113,8 +112,8 @@
       "step:s1#0",
       "step:s6"
      ],
-     "result": 20,
-     "reason": "2 × 10: each digit moves 1 place up"
+     "result": 430,
+     "reason": "43 × 10: each digit moves 1 place up"
     },
     {
      "id": "s8",
@@ -125,8 +124,8 @@
       "step:s2#0",
       "step:s2#1"
      ],
-     "result": "<",
-     "reason": "same-size parts, so compare how many: 20 and 617"
+     "result": ">",
+     "reason": "same-size parts, so compare how many: 430 and 428"
     },
     {
      "id": "s9",
@@ -136,7 +135,7 @@
       "given:op"
      ],
      "result": false,
-     "reason": "the statement says >; the decimals say <"
+     "reason": "the statement says <; the decimals say >"
     }
    ]
   },
@@ -151,10 +150,10 @@
       "given:x"
      ],
      "result": [
-      2,
+      43,
       10
      ],
-     "reason": "0.2: 2 tenths"
+     "reason": "4.3: 43 tenths"
     },
     {
      "id": "s2",
@@ -163,10 +162,10 @@
       "given:y"
      ],
      "result": [
-      617,
+      428,
       100
      ],
-     "reason": "6.17: 617 hundredths"
+     "reason": "4.28: 428 hundredths"
     },
     {
      "id": "s3",
@@ -244,8 +243,8 @@
       "step:s1#0",
       "step:s6"
      ],
-     "result": 20,
-     "reason": "2 × 10: each digit moves 1 place up"
+     "result": 430,
+     "reason": "43 × 10: each digit moves 1 place up"
     },
     {
      "id": "s8",
@@ -256,8 +255,8 @@
       "step:s2#0",
       "step:s2#1"
      ],
-     "result": "<",
-     "reason": "same-size parts, so compare how many: 20 and 617"
+     "result": ">",
+     "reason": "same-size parts, so compare how many: 430 and 428"
     },
     {
      "id": "s9",
@@ -267,12 +266,12 @@
       "given:op"
      ],
      "result": false,
-     "reason": "the statement says >; the decimals say <"
+     "reason": "the statement says <; the decimals say >"
     }
    ]
   },
   {
-   "method": "taught: 2 tenths as hundredths by each tenth is ten hundredths",
+   "method": "taught: 43 tenths as hundredths by each tenth is ten hundredths",
    "answer": "step:s7",
    "steps": [
     {
@@ -282,10 +281,10 @@
       "given:x"
      ],
      "result": [
-      2,
+      43,
       10
      ],
-     "reason": "0.2: 2 tenths"
+     "reason": "4.3: 43 tenths"
     },
     {
      "id": "s2",
@@ -294,10 +293,10 @@
       "given:y"
      ],
      "result": [
-      617,
+      428,
       100
      ],
-     "reason": "6.17: 617 hundredths"
+     "reason": "4.28: 428 hundredths"
     },
     {
      "id": "s3",
@@ -342,8 +341,8 @@
      "inputs": [
       "step:s1#0"
      ],
-     "result": 20,
-     "reason": "each tenth is ten hundredths: 2 tenths = 20 hundredths",
+     "result": 430,
+     "reason": "each tenth is ten hundredths: 43 tenths = 430 hundredths",
      "after": [
       "step:s4"
      ]
@@ -357,8 +356,8 @@
       "step:s2#0",
       "step:s2#1"
      ],
-     "result": "<",
-     "reason": "same-size parts, so compare how many: 20 and 617"
+     "result": ">",
+     "reason": "same-size parts, so compare how many: 430 and 428"
     },
     {
      "id": "s7",
@@ -368,7 +367,7 @@
       "given:op"
      ],
      "result": false,
-     "reason": "the statement says >; the decimals say <"
+     "reason": "the statement says <; the decimals say >"
     }
    ]
   }

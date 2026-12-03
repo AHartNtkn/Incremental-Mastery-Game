@@ -25,15 +25,13 @@ WRITTEN = json.loads(WRITTEN_PATH.read_text()) if WRITTEN_PATH.exists() else {}
 def families():
     out = []
     for fid, c in catalog.FAMILIES.items():
-        out.append({"id": fid, "givens": c.givens, "requested": c.requested, "params": c.params, "ranges": c.ranges,
-                    "fixed": c.fixed, "checker": c.checker, "method": (c.solve.__doc__ or "").strip() or None})
+        out.append({"id": fid, "givens": c.givens, "requested": c.requested, "fixed": c.fixed, "checker": c.checker, "method": (c.solve.__doc__ or "").strip() or None})
     return out
 
 
 def instance(key, fid, givens, kwargs):
-    """A sampled item's problem: its own numbers from the release, or, where the release does not show
-    them, the problem written by hand for the item from its description (written/bank.json). No program
-    draws a bank problem (decision 2026-12-03 "No stored problem is made by a program")."""
+    """A sampled item's problem: as the release shows it, or, where the release does not show its numbers,
+    the item written out by hand from its description (written/bank.json), so that it can be traced."""
     cls = catalog.FAMILIES[fid]
     if givens is not None:
         g = cls.complete(givens) if hasattr(cls, "complete") else dict(givens)
@@ -81,7 +79,7 @@ def main():
             if t.answer != [f"step:{t.steps[-1]['id']}"]:
                 sys.exit(f"{key}: the trace does not end with the answer")
             traces.append({"method": method, "answer": t.answer[0], "steps": t.steps})
-        q = {"id": key, "family": fid, "numbers": numbers, "params": kwargs, "givens": g, "traces": traces}
+        q = {"id": key, "family": fid, "numbers": numbers, "givens": g, "traces": traces}
         (bank / f"{key}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         n += 1
     # the bank extended by problems written by hand (§7.3 step 3, note 39 S6): a problem whose worked

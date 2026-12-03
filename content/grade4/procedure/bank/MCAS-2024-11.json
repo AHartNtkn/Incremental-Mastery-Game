@@ -1,12 +1,11 @@
 {
  "id": "MCAS-2024-11",
  "family": "whole_times",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
   "k": 3,
-  "a_n": 7,
-  "a_d": 10
+  "a_n": 2,
+  "a_d": 5
  },
  "traces": [
   {
@@ -20,8 +19,8 @@
       "given:a_n",
       "given:a_d"
      ],
-     "result": 7,
-     "reason": "7/10 is 7 parts of size 1/10"
+     "result": 2,
+     "reason": "2/5 is 2 parts of size 1/5"
     },
     {
      "id": "s2",
@@ -30,8 +29,8 @@
       "given:k",
       "step:s1"
      ],
-     "result": 21,
-     "reason": "3 × 7"
+     "result": 6,
+     "reason": "3 × 2"
     },
     {
      "id": "s3",
@@ -41,10 +40,10 @@
       "given:a_d"
      ],
      "result": [
-      21,
-      10
+      6,
+      5
      ],
-     "reason": "3 groups of 7/10: 21 parts of size 1/10, 21/10"
+     "reason": "3 groups of 2/5: 6 parts of size 1/5, 6/5"
     }
    ]
   }

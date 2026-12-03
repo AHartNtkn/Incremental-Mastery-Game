@@ -11,8 +11,8 @@ responses, the template's number of distinct responses and the right one.
 The supports (§7.18 rule 12). A sampled family's support is its stored pool (tools/pool.py, the pool
 stage): its sampled problem and the problems chosen farthest first from it, each with step-checked
 worked solutions; there is no parameter set to certify. A family with no stored pool yet is
-"outstanding", which check.py --stage translate reports by name. A written anchor has no parameters: its
-Θ is its one stored, step-checked instance, so it is enumerated.
+"outstanding", which check.py --stage translate reports by name. A written anchor's pool is its one
+stored, step-checked problem.
 
 Run from content/euclid-book1/procedure:
     python3 tools/record.py                       (writes translation.json; the pipeline's translate stage)
@@ -100,9 +100,8 @@ def option_faces(problems):
 
 def support(fid, fam, anchor):
     if anchor:
-        C.enumerated_support({**fam, "id": fid})          # refuses a parameter an anchor should not have
-        return {"status": "certified", "method": "enumerated", "thetas": [{}], "instances": 1, "anchor": fid,
-                "covers": "rule 12 over a one-instance Θ: the anchor's stored trace, step-checked when written"}
+        return {"status": "certified", "method": "pool", "instances": 1, "anchor": fid,
+                "covers": "its stored problem, step-checked"}
     f = HERE / "pool" / f"{fid}.json"
     if not f.exists():
         return {"status": "outstanding", "method": "pool",

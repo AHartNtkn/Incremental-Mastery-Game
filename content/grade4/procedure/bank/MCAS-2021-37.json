@@ -1,17 +1,16 @@
 {
  "id": "MCAS-2021-37",
  "family": "dec_compare_test",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "x": "9.91",
-  "y": "4.47",
+  "x": "0.45",
+  "y": "0.5",
   "op": ">"
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s9",
    "steps": [
     {
      "id": "s1",
@@ -20,10 +19,10 @@
       "given:x"
      ],
      "result": [
-      991,
+      45,
       100
      ],
-     "reason": "9.91: 991 hundredths"
+     "reason": "0.45: 45 hundredths"
     },
     {
      "id": "s2",
@@ -32,10 +31,10 @@
       "given:y"
      ],
      "result": [
-      447,
-      100
+      5,
+      10
      ],
-     "reason": "4.47: 447 hundredths"
+     "reason": "0.5: 5 tenths"
     },
     {
      "id": "s3",
@@ -44,8 +43,8 @@
       "step:s1#1",
       "step:s2#1"
      ],
-     "result": "already the same",
-     "reason": "both are counted in hundredths: compare the counts",
+     "result": "scale one fraction",
+     "reason": "one is in tenths and one in hundredths: write the tenths as hundredths",
      "kind": "decision",
      "options": [
       "already the same",
@@ -56,28 +55,319 @@
     },
     {
      "id": "s4",
-     "rule": "frac.cmp_like",
+     "rule": "frac.meth_find_scale",
      "inputs": [
-      "step:s1#0",
-      "step:s1#1",
       "step:s2#0",
-      "step:s2#1"
+      "step:s2#1",
+      "step:s1#1"
      ],
-     "result": ">",
-     "reason": "same-size parts, so compare how many: 991 and 447",
+     "result": "find the scale",
+     "reason": "find the scale",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths",
      "after": [
       "step:s3"
      ]
     },
     {
      "id": "s5",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "÷",
+     "reason": "divide: 100 ÷ 10",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "pv.div10",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2#0",
+      "step:s6"
+     ],
+     "result": 50,
+     "reason": "5 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts, so compare how many: 45 and 50"
+    },
+    {
+     "id": "s9",
      "rule": "test.relation",
      "inputs": [
-      "step:s4",
+      "step:s8",
       "given:op"
      ],
-     "result": true,
-     "reason": "the statement says >; the decimals say >"
+     "result": false,
+     "reason": "the statement says >; the decimals say <"
+    }
+   ]
+  },
+  {
+   "method": "taught: the factor from 100 and 10 by ×",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      45,
+      100
+     ],
+     "reason": "0.45: 45 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:y"
+     ],
+     "result": [
+      5,
+      10
+     ],
+     "reason": "0.5: 5 tenths"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "one is in tenths and one in hundredths: write the tenths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.meth_find_scale",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "result": "find the scale",
+     "reason": "find the scale",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 10 × ? = 100",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "result": 10,
+     "reason": "10 × what is 100? 10",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2#0",
+      "step:s6"
+     ],
+     "result": 50,
+     "reason": "5 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts, so compare how many: 45 and 50"
+    },
+    {
+     "id": "s9",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s8",
+      "given:op"
+     ],
+     "result": false,
+     "reason": "the statement says >; the decimals say <"
+    }
+   ]
+  },
+  {
+   "method": "taught: 5 tenths as hundredths by each tenth is ten hundredths",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      45,
+      100
+     ],
+     "reason": "0.45: 45 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:y"
+     ],
+     "result": [
+      5,
+      10
+     ],
+     "reason": "0.5: 5 tenths"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "one is in tenths and one in hundredths: write the tenths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.meth_tenths",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "result": "each tenth is ten hundredths",
+     "reason": "each tenth is ten hundredths",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.times10",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 50,
+     "reason": "each tenth is ten hundredths: 5 tenths = 50 hundredths",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s5",
+      "step:s1#1"
+     ],
+     "result": "<",
+     "reason": "same-size parts, so compare how many: 45 and 50"
+    },
+    {
+     "id": "s7",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s6",
+      "given:op"
+     ],
+     "result": false,
+     "reason": "the statement says >; the decimals say <"
     }
    ]
   }

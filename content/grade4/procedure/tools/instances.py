@@ -21,8 +21,8 @@ written by hand), any tuple the anchor stores (note 137's declared domain), and 
 step by hand in written/steps.json (theory/128 §2, §4; decision 2026-12-03 "No stored problem is made by a
 program"). Nothing is drawn or enumerated. Each instance's step takes the result its stored solution gives
 (or the production's run), refused where the production's run or check disagrees, and is written by
-split_anchor.single_step. Where there are more than SEEDS such tuples, the seeds are picked farthest first
-among them (pool.far); where there are fewer, the pool is reported short.
+split_anchor.single_step. Every such tuple is posed; where there are fewer than SEEDS, the pool is
+reported short.
 
 Each instance's commits ([problem][trace][step id] -> {size, listed}) are written to COMMITS under the
 templates, R_T and trays the record stored, by the record's own function (tools/record.py commits), with
@@ -78,23 +78,8 @@ def written_steps():
 
 
 def chosen(ok, written, start):
-    """Farthest first (P §7.3 step 1) from the tuples `start` among the stored and hand-written tuples `ok`
-    (key -> result): a tuple whose result no picked tuple has before one that repeats a result (theory/135
-    §3), then the one farthest (pool.far) from every tuple picked. It only orders problems already stored
-    or written by hand; it makes none."""
-    import pool as PL
-    keys = sorted(ok)
-    at = {k: i for i, k in enumerate(keys)}
-    val = {k: json.loads(k) for k in keys}
-    picked = list(start)
-    rest = [k for k in keys if k not in set(picked)]
-    near = {k: min(((ok[k] != ok[p], PL.far(val[k], json.loads(p))) for p in picked), default=(True, math.inf)) for k in rest}
-    while rest:
-        k = max(rest, key=lambda k: (near[k], -at[k]))
-        rest.remove(k)
-        yield k
-        for x in rest:
-            near[x] = min(near[x], (ok[x] != ok[k], PL.far(val[x], val[k])))
+    """Every stored and hand-written tuple, in a fixed order after `start`. Nothing is picked."""
+    return [k for k in sorted(ok) if k not in set(start)]
 
 
 def anchors(occ, fam_of, posable=lambda q: True):
@@ -153,8 +138,6 @@ def anchors(occ, fam_of, posable=lambda q: True):
         own_k = json.dumps(own, ensure_ascii=False)
         picked, seeds = [own_k], []
         for k in chosen(ok, wrote, [own_k]):
-            if len(seeds) >= SEEDS:
-                break
             picked.append(k)
             g, tr = inst(k, ok[k])
             if not posable({"id": f"{a['family']}@{len(seeds) + 1}", "family": a["family"], "givens": g, "traces": tr,

@@ -1,0 +1,41 @@
+{
+ "id": "W-frac_plot-gate",
+ "family": "frac_plot",
+ "numbers": "written by hand as a gate realization (note 15 §7.14 items 1 and 4): a method adds at most one unit to the shared ones",
+ "params": {
+  "d": 2
+ },
+ "givens": {
+  "n": 3,
+  "d": 2,
+  "line": {
+   "intervals": 2
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.intervals",
+     "inputs": [
+      "given:line"
+     ],
+     "result": 2,
+     "reason": "count the equal intervals from 0 to 1"
+    },
+    {
+     "id": "s2",
+     "rule": "line.count_on",
+     "inputs": [
+      "given:n"
+     ],
+     "result": 3,
+     "reason": "each tick is 1/2: count 3 ticks from 0"
+    }
+   ]
+  }
+ ]
+}

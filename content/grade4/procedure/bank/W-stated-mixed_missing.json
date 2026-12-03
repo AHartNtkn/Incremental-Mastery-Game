@@ -1,0 +1,223 @@
+{
+ "id": "W-stated-mixed_missing",
+ "family": "mixed_missing",
+ "numbers": "written by hand as a stated-method realization of mixed_missing (note 72 rule 2)",
+ "params": {},
+ "givens": {
+  "w1": 3,
+  "n1": 1,
+  "w2": 7,
+  "n2": 3,
+  "d": 5,
+  "story": [
+   {
+    "text": "A trail is 7 3/5 miles long, and a hiker has walked 3 1/5 miles of it. How many miles are left to walk?",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       7,
+       3,
+       3,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "plan": [
+   "wholes and parts separately",
+   "+"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.missing_part",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      7,
+      3,
+      3,
+      1
+     ],
+     "reason": "7 3/5 miles in all, and 3 1/5 of it walked: what is left is the missing part"
+    },
+    {
+     "id": "s2",
+     "rule": "mix.meth_wholes",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s1#2",
+      "step:s1#3",
+      "given:d"
+     ],
+     "result": "wholes and parts separately",
+     "reason": "wholes and parts separately",
+     "kind": "decision",
+     "options": [
+      "wholes and parts separately",
+      "turn each into parts"
+     ],
+     "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in fifths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "step:s1#1",
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "3/5 is 3 parts of size 1/5",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "step:s1#3",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "1/5 is 1 part of size 1/5"
+    },
+    {
+     "id": "s6",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": "subtract as is",
+     "reason": "3 parts are enough to take 1 away",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first fraction's parts are fewer than the second's"
+    },
+    {
+     "id": "s7",
+     "rule": "meth.recall_part",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#2"
+     ],
+     "result": "+",
+     "reason": "recall the fact: 3 + ? = 7",
+     "kind": "decision",
+     "options": [
+      "−",
+      "+"
+     ],
+     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "add.missing_fact",
+     "inputs": [
+      "step:s1#2",
+      "step:s1#0"
+     ],
+     "result": 4,
+     "reason": "3 + what is 7? 4",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "meth.subtract",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": "−",
+     "reason": "subtract: 3 − 1",
+     "kind": "decision",
+     "options": [
+      "−",
+      "+"
+     ],
+     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": 2,
+     "reason": "3 − 1",
+     "after": [
+      "step:s9"
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s10",
+      "given:d"
+     ],
+     "result": [
+      2,
+      5
+     ],
+     "reason": "the 2 parts over, of size 1/5, are 2/5"
+    },
+    {
+     "id": "s12",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s8",
+      "step:s11"
+     ],
+     "result": [
+      4,
+      [
+       2,
+       5
+      ]
+     ],
+     "reason": "4 2/5"
+    }
+   ]
+  }
+ ]
+}

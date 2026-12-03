@@ -1,22 +1,19 @@
 {
  "id": "MCAS-2019-28",
  "family": "div_word",
- "numbers": "generated from the description",
- "params": {
-  "a_digits": 4
- },
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a": 7359,
-  "b": 3,
+  "a": 5172,
+  "b": 4,
   "story": [
    {
-    "text": "7,359 stickers are shared equally among 3 friends. How many stickers does each friend get?",
+    "text": "5,172 stickers are shared equally among 4 friends. How many stickers does each friend get?",
     "asks": [
      {
       "situation": "share_equally",
       "q": [
-       7359,
-       3
+       5172,
+       4
       ]
      }
     ]
@@ -26,7 +23,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s22",
+   "answer": "step:s26",
    "steps": [
     {
      "id": "s1",
@@ -35,10 +32,10 @@
       "given:story#0"
      ],
      "result": [
-      7359,
-      3
+      5172,
+      4
      ],
-     "reason": "7,359 shared equally among 3: one share times 3 makes 7,359, so the share is the missing factor"
+     "reason": "5,172 shared equally among 4: one share times 4 makes 5,172, so the share is the missing factor"
     },
     {
      "id": "s2",
@@ -47,12 +44,12 @@
       "step:s1#0"
      ],
      "result": [
-      9,
-      5,
-      3,
-      7
+      2,
+      7,
+      1,
+      5
      ],
-     "reason": "write the stickers, 7,359, in the place-value chart, one digit per place"
+     "reason": "write the stickers, 5,172, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -62,7 +59,7 @@
       "step:s1#1"
      ],
      "result": "divide",
-     "reason": "7 thousands is at least 3: make groups of 3",
+     "reason": "5 thousands is at least 4: make groups of 4",
      "kind": "decision",
      "options": [
       "divide",
@@ -77,21 +74,21 @@
       "step:s2#3",
       "step:s1#1"
      ],
-     "result": 2,
-     "reason": "how many 3s fit in 7 thousands? 2, so 2 in the thousands of the quotient",
+     "result": 1,
+     "reason": "how many 4s fit in 5 thousands? 1, so 1 in the thousands of the quotient",
      "after": [
       "step:s3"
      ]
     },
     {
      "id": "s5",
-     "rule": "mul.fact",
+     "rule": "mul.one",
      "inputs": [
-      "step:s4",
-      "step:s1#1"
+      "step:s1#1",
+      "step:s4"
      ],
-     "result": 6,
-     "reason": "2 × 3 = 6 thousands used"
+     "result": 4,
+     "reason": "1 × 4 is 4 thousands used"
     },
     {
      "id": "s6",
@@ -101,7 +98,7 @@
       "step:s5"
      ],
      "result": 1,
-     "reason": "7 − 6"
+     "reason": "5 − 4"
     },
     {
      "id": "s7",
@@ -110,8 +107,8 @@
       "step:s6",
       "step:s2#2"
      ],
-     "result": 13,
-     "reason": "1 thousand left and 3 hundreds make 13 hundreds"
+     "result": 11,
+     "reason": "1 thousand left and 1 hundred make 11 hundreds"
     },
     {
      "id": "s8",
@@ -121,7 +118,7 @@
       "step:s1#1"
      ],
      "result": "divide",
-     "reason": "13 hundreds is at least 3: make groups of 3",
+     "reason": "11 hundreds is at least 4: make groups of 4",
      "kind": "decision",
      "options": [
       "divide",
@@ -136,8 +133,8 @@
       "step:s7",
       "step:s1#1"
      ],
-     "result": 4,
-     "reason": "how many 3s fit in 13 hundreds? 4, so 4 in the hundreds of the quotient",
+     "result": 2,
+     "reason": "how many 4s fit in 11 hundreds? 2, so 2 in the hundreds of the quotient",
      "after": [
       "step:s8"
      ]
@@ -149,8 +146,8 @@
       "step:s9",
       "step:s1#1"
      ],
-     "result": 12,
-     "reason": "4 × 3 = 12 hundreds used"
+     "result": 8,
+     "reason": "2 × 4 = 8 hundreds used"
     },
     {
      "id": "s11",
@@ -159,8 +156,8 @@
       "step:s7",
       "step:s10"
      ],
-     "result": 1,
-     "reason": "13 − 12"
+     "result": 3,
+     "reason": "11 − 8"
     },
     {
      "id": "s12",
@@ -169,8 +166,8 @@
       "step:s11",
       "step:s2#1"
      ],
-     "result": 15,
-     "reason": "1 hundred left and 5 tens make 15 tens"
+     "result": 37,
+     "reason": "3 hundreds left and 7 tens make 37 tens"
     },
     {
      "id": "s13",
@@ -180,7 +177,7 @@
       "step:s1#1"
      ],
      "result": "divide",
-     "reason": "15 tens is at least 3: make groups of 3",
+     "reason": "37 tens is at least 4: make groups of 4",
      "kind": "decision",
      "options": [
       "divide",
@@ -195,8 +192,8 @@
       "step:s12",
       "step:s1#1"
      ],
-     "result": 5,
-     "reason": "how many 3s fit in 15 tens? 5, so 5 in the tens of the quotient",
+     "result": 9,
+     "reason": "how many 4s fit in 37 tens? 9, so 9 in the tens of the quotient",
      "after": [
       "step:s13"
      ]
@@ -208,38 +205,98 @@
       "step:s14",
       "step:s1#1"
      ],
-     "result": 15,
-     "reason": "5 × 3 = 15 tens used"
+     "result": 36,
+     "reason": "9 × 4 = 36 tens used"
     },
     {
      "id": "s16",
-     "rule": "sub.self",
+     "rule": "pv.split",
      "inputs": [
-      "step:s12",
       "step:s15"
      ],
-     "result": 0,
-     "reason": "15 − 15: nothing is left"
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the tens used, 36, in the place-value chart, one digit per place"
     },
     {
      "id": "s17",
-     "rule": "pv.count_units",
+     "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s16",
-      "step:s2#0"
+      "step:s2#1",
+      "step:s16#0"
      ],
-     "result": 9,
-     "reason": "nothing left over, so the ones are just the 9 ones"
+     "result": "no regroup",
+     "reason": "7 is at least 6, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
     },
     {
      "id": "s18",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s16#0"
+     ],
+     "result": 1,
+     "reason": "subtract the tens digits: 7 − 6",
+     "after": [
+      "step:s17"
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s11",
+      "step:s16#1"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 3, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s20",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s11",
+      "step:s16#1"
+     ],
+     "result": 0,
+     "reason": "subtract the hundreds digits: 3 − 3: nothing is left",
+     "after": [
+      "step:s19"
+     ]
+    },
+    {
+     "id": "s21",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s18",
+      "step:s2#0"
+     ],
+     "result": 12,
+     "reason": "1 ten left and 2 ones make 12 ones"
+    },
+    {
+     "id": "s22",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s17",
+      "step:s21",
       "step:s1#1"
      ],
      "result": "divide",
-     "reason": "9 ones is at least 3: make groups of 3",
+     "reason": "12 ones is at least 4: make groups of 4",
      "kind": "decision",
      "options": [
       "divide",
@@ -248,49 +305,49 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s19",
+     "id": "s23",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s17",
+      "step:s21",
       "step:s1#1"
      ],
      "result": 3,
-     "reason": "how many 3s fit in 9 ones? 3, so 3 in the ones of the quotient",
+     "reason": "how many 4s fit in 12 ones? 3, so 3 in the ones of the quotient",
      "after": [
-      "step:s18"
+      "step:s22"
      ]
     },
     {
-     "id": "s20",
+     "id": "s24",
      "rule": "mul.fact",
      "inputs": [
-      "step:s19",
+      "step:s23",
       "step:s1#1"
      ],
-     "result": 9,
-     "reason": "3 × 3 = 9 ones used"
+     "result": 12,
+     "reason": "3 × 4 = 12 ones used"
     },
     {
-     "id": "s21",
+     "id": "s25",
      "rule": "sub.self",
      "inputs": [
-      "step:s17",
-      "step:s20"
+      "step:s21",
+      "step:s24"
      ],
      "result": 0,
-     "reason": "9 − 9: nothing is left"
+     "reason": "12 − 12: nothing is left"
     },
     {
-     "id": "s22",
+     "id": "s26",
      "rule": "pv.compose",
      "inputs": [
       "step:s4",
       "step:s9",
       "step:s14",
-      "step:s19"
+      "step:s23"
      ],
-     "result": 2453,
-     "reason": "read the quotient: the groups from each place off the chart: 2453"
+     "result": 1293,
+     "reason": "read the quotient: the groups from each place off the chart: 1293"
     }
    ]
   }

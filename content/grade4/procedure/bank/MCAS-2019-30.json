@@ -1,37 +1,25 @@
 {
  "id": "MCAS-2019-30",
  "family": "factor_test",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "n": 59,
-  "k": 5
+  "n": 38,
+  "k": 6
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s2",
+   "answer": "step:s1",
    "steps": [
     {
      "id": "s1",
-     "rule": "pv.split",
+     "rule": "test.divides",
      "inputs": [
-      "given:n"
-     ],
-     "result": [
-      9,
-      5
-     ],
-     "reason": "write the number, 59, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s2",
-     "rule": "test.ends_0_or_5",
-     "inputs": [
-      "step:s1#0"
+      "given:n",
+      "given:k"
      ],
      "result": false,
-     "reason": "the ones digit is 9: a number is a multiple of 5 when its ones digit is 0 or 5"
+     "reason": "is 38 in the 6s facts?"
     }
    ]
   }

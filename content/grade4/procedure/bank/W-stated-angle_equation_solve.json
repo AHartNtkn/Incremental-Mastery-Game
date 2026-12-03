@@ -1,0 +1,257 @@
+{
+ "id": "W-stated-angle_equation_solve",
+ "family": "angle_equation_solve",
+ "numbers": "written by hand as a stated-method realization of angle_equation_solve (note 72 rule 2)",
+ "params": {},
+ "givens": {
+  "whole": 110,
+  "known": [
+   45
+  ],
+  "letter": "x",
+  "story": [
+   {
+    "text": "An angle of 110° is made of two angles, and one of them measures 45°. Write and solve an equation with the letter x for the measure of the other angle.",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       110,
+       45
+      ]
+     }
+    ]
+   }
+  ],
+  "plan": [
+   "part + ? = whole"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s17",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.missing_part",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      110,
+      45
+     ],
+     "reason": "110 in all, and 45 of it known: the rest is the missing part"
+    },
+    {
+     "id": "s2",
+     "rule": "eq.decide_addend",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "part + ? = whole",
+     "reason": "write it as part + ? = whole",
+     "kind": "decision",
+     "options": [
+      "whole − part",
+      "part + ? = whole"
+     ],
+     "feature": "either is a correct equation: the whole less the known part, or the known part plus the unknown"
+    },
+    {
+     "id": "s3",
+     "rule": "eq.write_missing_addend",
+     "inputs": [
+      "step:s1#1",
+      "given:letter",
+      "step:s1#0"
+     ],
+     "result": "45 + x = 110",
+     "reason": "write the equation, with the letter x for the unknown angle",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      0,
+      1,
+      1
+     ],
+     "reason": "write the whole, 110, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": [
+      5,
+      4
+     ],
+     "reason": "write the known part, 45, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#0",
+      "step:s5#0"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 5, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s4#1"
+     ],
+     "result": "take one here",
+     "reason": "the tens hold 1: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s4#1"
+     ],
+     "result": 0,
+     "reason": "take one from the tens: 1 becomes 0",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the ones: 0 becomes 10"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s9",
+      "step:s5#0"
+     ],
+     "result": 5,
+     "reason": "subtract the ones digits: 10 − 5"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s8",
+      "step:s5#1"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 4, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s4#2"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 1: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s11"
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s4#2"
+     ],
+     "result": 0,
+     "reason": "take one from the hundreds: 1 becomes 0",
+     "after": [
+      "step:s12"
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the tens: 0 becomes 10"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s14",
+      "step:s5#1"
+     ],
+     "result": 6,
+     "reason": "subtract the tens digits: 10 − 4"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s10"
+     ],
+     "result": 65,
+     "reason": "read the difference off the chart: 65"
+    },
+    {
+     "id": "s17",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "step:s16"
+     ],
+     "result": [
+      "45 + x = 110",
+      65
+     ],
+     "reason": "the equation and the measure"
+    }
+   ]
+  }
+ ]
+}

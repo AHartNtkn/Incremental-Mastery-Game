@@ -1,14 +1,13 @@
 {
  "id": "MCAS-2025-1",
  "family": "frac_compare_test",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a_n": 2,
-  "a_d": 10,
+  "a_n": 1,
+  "a_d": 3,
   "c_n": 2,
-  "c_d": 4,
-  "op": "="
+  "c_d": 8,
+  "op": "<"
  },
  "traces": [
   {
@@ -29,7 +28,6 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare each with one half",
       "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
@@ -42,7 +40,7 @@
       "given:c_d"
      ],
      "result": "use the product of the denominators",
-     "reason": "neither 10 nor 4 is a multiple of the other: use 10 × 4",
+     "reason": "neither 3 nor 8 is a multiple of the other: use 3 × 8",
      "kind": "decision",
      "options": [
       "already the same",
@@ -56,36 +54,36 @@
     },
     {
      "id": "s3",
-     "rule": "pv.times_pow10",
+     "rule": "mul.fact",
      "inputs": [
-      "given:c_d",
-      "given:a_d"
+      "given:a_d",
+      "given:c_d"
      ],
-     "result": 40,
-     "reason": "4 × 10: each digit moves 1 place up",
+     "result": 24,
+     "reason": "3 × 8",
      "after": [
       "step:s2"
      ]
     },
     {
      "id": "s4",
-     "rule": "mul.fact",
+     "rule": "mul.one",
      "inputs": [
-      "given:a_n",
-      "given:c_d"
+      "given:c_d",
+      "given:a_n"
      ],
      "result": 8,
-     "reason": "2 × 4"
+     "reason": "1 × 8 is 8"
     },
     {
      "id": "s5",
-     "rule": "pv.times_pow10",
+     "rule": "mul.fact",
      "inputs": [
       "given:c_n",
       "given:a_d"
      ],
-     "result": 20,
-     "reason": "2 × 10: each digit moves 1 place up"
+     "result": 6,
+     "reason": "2 × 3"
     },
     {
      "id": "s6",
@@ -96,8 +94,8 @@
       "step:s5",
       "step:s3"
      ],
-     "result": "<",
-     "reason": "both in fortieths: compare how many, 8 and 20"
+     "result": ">",
+     "reason": "both in twenty-fourths: compare how many, 8 and 6"
     },
     {
      "id": "s7",
@@ -107,13 +105,13 @@
       "given:op"
      ],
      "result": false,
-     "reason": "the statement says =; the fractions say <"
+     "reason": "the statement says <; the fractions say >"
     }
    ]
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s4",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -129,7 +127,6 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare each with one half",
       "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
@@ -141,8 +138,8 @@
       "given:a_n",
       "given:c_n"
      ],
-     "result": "already the same",
-     "reason": "both have 2 parts: the numerators are already the same",
+     "result": "scale one fraction",
+     "reason": "2 is a multiple of 1: scale the fraction with fewer parts",
      "kind": "decision",
      "options": [
       "already the same",
@@ -156,104 +153,48 @@
     },
     {
      "id": "s3",
-     "rule": "frac.via_numerators",
+     "rule": "div.one",
      "inputs": [
-      "given:a_n",
-      "given:a_d",
       "given:c_n",
-      "given:c_d"
+      "given:a_n"
      ],
-     "result": "<",
-     "reason": "the same number of parts: tenths are smaller than fourths, so 2/10 is less than 2/4",
+     "result": 2,
+     "reason": "2 ÷ 1 is 2",
      "after": [
       "step:s2"
      ]
     },
     {
      "id": "s4",
-     "rule": "test.relation",
+     "rule": "mul.one",
      "inputs": [
       "step:s3",
-      "given:op"
-     ],
-     "result": false,
-     "reason": "the statement says =; the fractions say <"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare each with one half",
-   "answer": "step:s7",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "frac.meth_half",
-     "inputs": [
-      "given:a_n",
-      "given:a_d",
-      "given:c_n",
-      "given:c_d"
-     ],
-     "result": "compare each with one half",
-     "reason": "compare each with one half",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare each with one half",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s2",
-     "rule": "mul.double",
-     "inputs": [
       "given:a_n"
      ],
-     "result": 4,
-     "reason": "the first fraction against one half: double its 2 parts, 2 × 2",
-     "after": [
-      "step:s1"
-     ]
-    },
-    {
-     "id": "s3",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s2",
-      "given:a_d"
-     ],
-     "result": "<",
-     "reason": "4 against the 10 parts of the whole: the first fraction is less than one half"
-    },
-    {
-     "id": "s4",
-     "rule": "mul.double",
-     "inputs": [
-      "given:c_n"
-     ],
-     "result": 4,
-     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
+     "result": 2,
+     "reason": "1 × 2 is 2"
     },
     {
      "id": "s5",
-     "rule": "cmp.whole",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s4",
-      "given:c_d"
+      "given:a_d",
+      "step:s3"
      ],
-     "result": "=",
-     "reason": "4 against the 4 parts of the whole: the second fraction is exactly one half"
+     "result": 6,
+     "reason": "3 × 2"
     },
     {
      "id": "s6",
-     "rule": "frac.via_benchmark",
+     "rule": "frac.via_numerators",
      "inputs": [
-      "step:s3",
-      "step:s5"
+      "step:s4",
+      "step:s5",
+      "given:c_n",
+      "given:c_d"
      ],
-     "result": "<",
-     "reason": "where each falls against one half settles it"
+     "result": ">",
+     "reason": "the same number of parts: sixths are larger than eighths, so 2/6 is greater than 2/8"
     },
     {
      "id": "s7",
@@ -263,7 +204,7 @@
       "given:op"
      ],
      "result": false,
-     "reason": "the statement says =; the fractions say <"
+     "reason": "the statement says <; the fractions say >"
     }
    ]
   }

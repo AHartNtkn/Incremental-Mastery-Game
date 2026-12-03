@@ -120,10 +120,9 @@ earn its place"). Rerun a stage when what it reads changed.
   `translation.json` (step 5): published conventions with no list of typed
   types, media that are not choices, tests or inferences, one mode and one
   published template per step type, positive evidence, and a layout and
-  certified parameter support for every in-scope family, the joint
+  a stored pool for every in-scope family, and the joint
   selection (the built tuple must be the least of the recorded candidates
-  under §7.18 rule 11's order and tie rule), and each family's parameter
-  certificate against its declared parameter set. It prints 𝒯.
+  under §7.18 rule 11's order and tie rule). It prints 𝒯.
   Tests with planted violations:
   `python3 -m unittest discover procedure/tests`.
 - `procedure/guard.py`: every DAG builder calls `require_procedure_p(...)`

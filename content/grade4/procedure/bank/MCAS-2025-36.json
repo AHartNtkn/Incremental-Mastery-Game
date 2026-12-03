@@ -1,22 +1,21 @@
 {
  "id": "MCAS-2025-36",
  "family": "between_test",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
   "lo": [
+   2,
    1,
-   1,
-   3
+   4
   ],
   "mid": [
-   4,
+   2,
    2,
    3
   ],
   "hi": [
-   4,
-   5,
+   3,
+   1,
    6
   ]
  },
@@ -32,51 +31,14 @@
       "given:lo#0",
       "given:mid#0"
      ],
-     "result": "<",
-     "reason": "compare the wholes: 1 and 4"
+     "result": "=",
+     "reason": "compare the wholes: 2 and 2"
     },
     {
      "id": "s2",
      "rule": "mix.decide_wholes_differ",
      "inputs": [
       "step:s1"
-     ],
-     "result": "the wholes settle it",
-     "reason": "the wholes differ, so that settles it",
-     "kind": "decision",
-     "options": [
-      "the wholes settle it",
-      "compare the fractions"
-     ],
-     "feature": "the wholes are equal"
-    },
-    {
-     "id": "s3",
-     "rule": "test.is_less",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": true,
-     "reason": "is the lower number less than the middle one?",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:mid#0",
-      "given:hi#0"
-     ],
-     "result": "=",
-     "reason": "compare the wholes: 4 and 4"
-    },
-    {
-     "id": "s5",
-     "rule": "mix.decide_wholes_differ",
-     "inputs": [
-      "step:s4"
      ],
      "result": "compare the fractions",
      "reason": "the wholes are equal: compare the fractions",
@@ -88,36 +50,36 @@
      "feature": "the wholes are equal"
     },
     {
-     "id": "s6",
+     "id": "s3",
      "rule": "frac.meth_common",
      "inputs": [
+      "given:lo#1",
+      "given:lo#2",
       "given:mid#1",
-      "given:mid#2",
-      "given:hi#1",
-      "given:hi#2"
+      "given:mid#2"
      ],
      "result": "use a common denominator",
      "reason": "put both over a common denominator",
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare what each is short of a whole",
+      "compare each with one half",
       "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it",
      "after": [
-      "step:s5"
+      "step:s2"
      ]
     },
     {
-     "id": "s7",
+     "id": "s4",
      "rule": "frac.decide_same",
      "inputs": [
-      "given:mid#2",
-      "given:hi#2"
+      "given:lo#2",
+      "given:mid#2"
      ],
-     "result": "scale one fraction",
-     "reason": "6 is a multiple of 3: rewrite the fraction in thirds as sixths",
+     "result": "use the product of the denominators",
+     "reason": "neither 4 nor 3 is a multiple of the other: use 4 × 3",
      "kind": "decision",
      "options": [
       "already the same",
@@ -126,103 +88,78 @@
      ],
      "feature": "the denominators are equal, or one is a multiple of the other",
      "after": [
-      "step:s6"
+      "step:s3"
      ]
     },
     {
-     "id": "s8",
-     "rule": "meth.divide",
+     "id": "s5",
+     "rule": "mul.fact",
      "inputs": [
-      "given:hi#2",
+      "given:lo#2",
       "given:mid#2"
      ],
-     "result": "÷",
-     "reason": "divide: 6 ÷ 3",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "result": 12,
+     "reason": "4 × 3",
      "after": [
-      "step:s7"
+      "step:s4"
      ]
     },
     {
-     "id": "s9",
-     "rule": "div.fact",
+     "id": "s6",
+     "rule": "mul.one",
      "inputs": [
-      "given:hi#2",
-      "given:mid#2"
+      "given:mid#2",
+      "given:lo#1"
      ],
-     "result": 2,
-     "reason": "6 ÷ 3: 3 × 2 = 6",
-     "after": [
-      "step:s8"
-     ]
+     "result": 3,
+     "reason": "1 × 3 is 3"
     },
     {
-     "id": "s10",
+     "id": "s7",
      "rule": "mul.fact",
      "inputs": [
       "given:mid#1",
-      "step:s9"
+      "given:lo#2"
      ],
-     "result": 4,
-     "reason": "2 × 2"
+     "result": 8,
+     "reason": "2 × 4"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s6",
+      "step:s5",
+      "step:s7",
+      "step:s5"
+     ],
+     "result": "<",
+     "reason": "both in twelfths: compare how many, 3 and 8"
+    },
+    {
+     "id": "s9",
+     "rule": "test.is_less",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": true,
+     "reason": "is the lower number less than the middle one?"
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:mid#0",
+      "given:hi#0"
+     ],
+     "result": "<",
+     "reason": "compare the wholes: 2 and 3"
     },
     {
      "id": "s11",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "step:s10",
-      "given:hi#2",
-      "given:hi#1",
-      "given:hi#2"
-     ],
-     "result": "<",
-     "reason": "both in sixths: compare how many, 4 and 5"
-    },
-    {
-     "id": "s12",
-     "rule": "test.is_less",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": true,
-     "reason": "is the middle number less than the upper one?"
-    },
-    {
-     "id": "s13",
-     "rule": "logic.and",
-     "inputs": [
-      "step:s3",
-      "step:s12"
-     ],
-     "result": true,
-     "reason": "between means both"
-    }
-   ]
-  },
-  {
-   "method": "taught: the factor from 6 and 3 by ×",
-   "answer": "step:s13",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:lo#0",
-      "given:mid#0"
-     ],
-     "result": "<",
-     "reason": "compare the wholes: 1 and 4"
-    },
-    {
-     "id": "s2",
      "rule": "mix.decide_wholes_differ",
      "inputs": [
-      "step:s1"
+      "step:s10"
      ],
      "result": "the wholes settle it",
      "reason": "the wholes differ, so that settles it",
@@ -234,152 +171,22 @@
      "feature": "the wholes are equal"
     },
     {
-     "id": "s3",
-     "rule": "test.is_less",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": true,
-     "reason": "is the lower number less than the middle one?",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:mid#0",
-      "given:hi#0"
-     ],
-     "result": "=",
-     "reason": "compare the wholes: 4 and 4"
-    },
-    {
-     "id": "s5",
-     "rule": "mix.decide_wholes_differ",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": "compare the fractions",
-     "reason": "the wholes are equal: compare the fractions",
-     "kind": "decision",
-     "options": [
-      "the wholes settle it",
-      "compare the fractions"
-     ],
-     "feature": "the wholes are equal"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.meth_common",
-     "inputs": [
-      "given:mid#1",
-      "given:mid#2",
-      "given:hi#1",
-      "given:hi#2"
-     ],
-     "result": "use a common denominator",
-     "reason": "put both over a common denominator",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it",
-     "after": [
-      "step:s5"
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "frac.decide_same",
-     "inputs": [
-      "given:mid#2",
-      "given:hi#2"
-     ],
-     "result": "scale one fraction",
-     "reason": "6 is a multiple of 3: rewrite the fraction in thirds as sixths",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the denominators"
-     ],
-     "feature": "the denominators are equal, or one is a multiple of the other",
-     "after": [
-      "step:s6"
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "given:hi#2",
-      "given:mid#2"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 3 × ? = 6",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "given:mid#2",
-      "given:hi#2"
-     ],
-     "result": 2,
-     "reason": "3 × what is 6? 2",
-     "after": [
-      "step:s8"
-     ]
-    },
-    {
-     "id": "s10",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:mid#1",
-      "step:s9"
-     ],
-     "result": 4,
-     "reason": "2 × 2"
-    },
-    {
-     "id": "s11",
-     "rule": "frac.cmp_like",
-     "inputs": [
-      "step:s10",
-      "given:hi#2",
-      "given:hi#1",
-      "given:hi#2"
-     ],
-     "result": "<",
-     "reason": "both in sixths: compare how many, 4 and 5"
-    },
-    {
      "id": "s12",
      "rule": "test.is_less",
      "inputs": [
-      "step:s11"
+      "step:s10"
      ],
      "result": true,
-     "reason": "is the middle number less than the upper one?"
+     "reason": "is the middle number less than the upper one?",
+     "after": [
+      "step:s11"
+     ]
     },
     {
      "id": "s13",
      "rule": "logic.and",
      "inputs": [
-      "step:s3",
+      "step:s9",
       "step:s12"
      ],
      "result": true,
@@ -398,51 +205,14 @@
       "given:lo#0",
       "given:mid#0"
      ],
-     "result": "<",
-     "reason": "compare the wholes: 1 and 4"
+     "result": "=",
+     "reason": "compare the wholes: 2 and 2"
     },
     {
      "id": "s2",
      "rule": "mix.decide_wholes_differ",
      "inputs": [
       "step:s1"
-     ],
-     "result": "the wholes settle it",
-     "reason": "the wholes differ, so that settles it",
-     "kind": "decision",
-     "options": [
-      "the wholes settle it",
-      "compare the fractions"
-     ],
-     "feature": "the wholes are equal"
-    },
-    {
-     "id": "s3",
-     "rule": "test.is_less",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": true,
-     "reason": "is the lower number less than the middle one?",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:mid#0",
-      "given:hi#0"
-     ],
-     "result": "=",
-     "reason": "compare the wholes: 4 and 4"
-    },
-    {
-     "id": "s5",
-     "rule": "mix.decide_wholes_differ",
-     "inputs": [
-      "step:s4"
      ],
      "result": "compare the fractions",
      "reason": "the wholes are equal: compare the fractions",
@@ -454,36 +224,36 @@
      "feature": "the wholes are equal"
     },
     {
-     "id": "s6",
+     "id": "s3",
      "rule": "frac.meth_numerators",
      "inputs": [
+      "given:lo#1",
+      "given:lo#2",
       "given:mid#1",
-      "given:mid#2",
-      "given:hi#1",
-      "given:hi#2"
+      "given:mid#2"
      ],
      "result": "compare the sizes of the parts",
      "reason": "the same number of parts, or made the same: compare the sizes of the parts",
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare what each is short of a whole",
+      "compare each with one half",
       "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it",
      "after": [
-      "step:s5"
+      "step:s2"
      ]
     },
     {
-     "id": "s7",
+     "id": "s4",
      "rule": "frac.decide_num_same",
      "inputs": [
-      "given:mid#1",
-      "given:hi#1"
+      "given:lo#1",
+      "given:mid#1"
      ],
-     "result": "use the product of the numerators",
-     "reason": "neither 2 nor 5 is a multiple of the other: use 2 × 5",
+     "result": "scale one fraction",
+     "reason": "2 is a multiple of 1: scale the fraction with fewer parts",
      "kind": "decision",
      "options": [
       "already the same",
@@ -492,95 +262,79 @@
      ],
      "feature": "the numerators are equal, or one is a multiple of the other",
      "after": [
-      "step:s6"
+      "step:s3"
      ]
+    },
+    {
+     "id": "s5",
+     "rule": "div.one",
+     "inputs": [
+      "given:mid#1",
+      "given:lo#1"
+     ],
+     "result": 2,
+     "reason": "2 ÷ 1 is 2",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s5",
+      "given:lo#1"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:lo#2",
+      "step:s5"
+     ],
+     "result": 8,
+     "reason": "4 × 2"
     },
     {
      "id": "s8",
-     "rule": "mul.fact",
+     "rule": "frac.via_numerators",
      "inputs": [
+      "step:s6",
+      "step:s7",
       "given:mid#1",
-      "given:hi#1"
+      "given:mid#2"
      ],
-     "result": 10,
-     "reason": "2 × 5",
-     "after": [
-      "step:s7"
-     ]
+     "result": "<",
+     "reason": "the same number of parts: eighths are smaller than thirds, so 2/8 is less than 2/3"
     },
     {
      "id": "s9",
-     "rule": "mul.fact",
+     "rule": "test.is_less",
      "inputs": [
-      "given:mid#2",
-      "given:hi#1"
+      "step:s8"
      ],
-     "result": 15,
-     "reason": "3 × 5"
+     "result": true,
+     "reason": "is the lower number less than the middle one?"
     },
     {
      "id": "s10",
-     "rule": "mul.fact",
+     "rule": "cmp.whole",
      "inputs": [
-      "given:hi#2",
-      "given:mid#1"
+      "given:mid#0",
+      "given:hi#0"
      ],
-     "result": 12,
-     "reason": "6 × 2"
+     "result": "<",
+     "reason": "compare the wholes: 2 and 3"
     },
     {
      "id": "s11",
-     "rule": "frac.via_numerators",
+     "rule": "mix.decide_wholes_differ",
      "inputs": [
-      "step:s8",
-      "step:s9",
-      "step:s8",
       "step:s10"
      ],
-     "result": "<",
-     "reason": "the same number of parts: fifteenths are smaller than twelfths, so 10/15 is less than 10/12"
-    },
-    {
-     "id": "s12",
-     "rule": "test.is_less",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": true,
-     "reason": "is the middle number less than the upper one?"
-    },
-    {
-     "id": "s13",
-     "rule": "logic.and",
-     "inputs": [
-      "step:s3",
-      "step:s12"
-     ],
-     "result": true,
-     "reason": "between means both"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare what each is short of a whole",
-   "answer": "step:s14",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:lo#0",
-      "given:mid#0"
-     ],
-     "result": "<",
-     "reason": "compare the wholes: 1 and 4"
-    },
-    {
-     "id": "s2",
-     "rule": "mix.decide_wholes_differ",
-     "inputs": [
-      "step:s1"
-     ],
      "result": "the wholes settle it",
      "reason": "the wholes differ, so that settles it",
      "kind": "decision",
@@ -591,32 +345,48 @@
      "feature": "the wholes are equal"
     },
     {
-     "id": "s3",
+     "id": "s12",
      "rule": "test.is_less",
      "inputs": [
-      "step:s1"
+      "step:s10"
      ],
      "result": true,
-     "reason": "is the lower number less than the middle one?",
+     "reason": "is the middle number less than the upper one?",
      "after": [
-      "step:s2"
+      "step:s11"
      ]
     },
     {
-     "id": "s4",
+     "id": "s13",
+     "rule": "logic.and",
+     "inputs": [
+      "step:s9",
+      "step:s12"
+     ],
+     "result": true,
+     "reason": "between means both"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half",
+   "answer": "step:s13",
+   "steps": [
+    {
+     "id": "s1",
      "rule": "cmp.whole",
      "inputs": [
-      "given:mid#0",
-      "given:hi#0"
+      "given:lo#0",
+      "given:mid#0"
      ],
      "result": "=",
-     "reason": "compare the wholes: 4 and 4"
+     "reason": "compare the wholes: 2 and 2"
     },
     {
-     "id": "s5",
+     "id": "s2",
      "rule": "mix.decide_wholes_differ",
      "inputs": [
-      "step:s4"
+      "step:s1"
      ],
      "result": "compare the fractions",
      "reason": "the wholes are equal: compare the fractions",
@@ -628,531 +398,102 @@
      "feature": "the wholes are equal"
     },
     {
-     "id": "s6",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:mid#1",
-      "given:mid#2",
-      "given:hi#1",
-      "given:hi#2"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it",
-     "after": [
-      "step:s5"
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "meth.subtract",
-     "inputs": [
-      "given:mid#2",
-      "given:mid#1"
-     ],
-     "result": "−",
-     "reason": "subtract: 3 − 2",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s6"
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "sub.fact",
-     "inputs": [
-      "given:mid#2",
-      "given:mid#1"
-     ],
-     "result": 1,
-     "reason": "3 − 2",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "meth.subtract",
-     "inputs": [
-      "given:hi#2",
-      "given:hi#1"
-     ],
-     "result": "−",
-     "reason": "subtract: 6 − 5",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s10",
-     "rule": "sub.fact",
-     "inputs": [
-      "given:hi#2",
-      "given:hi#1"
-     ],
-     "result": 1,
-     "reason": "6 − 5",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s8",
-      "given:mid#2",
-      "step:s10",
-      "given:hi#2"
-     ],
-     "result": ">",
-     "reason": "each is 1 part short of a whole: thirds are larger than sixths, so the first piece missing is larger"
-    },
-    {
-     "id": "s12",
-     "rule": "frac.via_gap",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "<",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
-    },
-    {
-     "id": "s13",
-     "rule": "test.is_less",
-     "inputs": [
-      "step:s12"
-     ],
-     "result": true,
-     "reason": "is the middle number less than the upper one?"
-    },
-    {
-     "id": "s14",
-     "rule": "logic.and",
-     "inputs": [
-      "step:s3",
-      "step:s13"
-     ],
-     "result": true,
-     "reason": "between means both"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare what each is short of a whole, the part from 6 and 5 by +",
-   "answer": "step:s14",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:lo#0",
-      "given:mid#0"
-     ],
-     "result": "<",
-     "reason": "compare the wholes: 1 and 4"
-    },
-    {
-     "id": "s2",
-     "rule": "mix.decide_wholes_differ",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "the wholes settle it",
-     "reason": "the wholes differ, so that settles it",
-     "kind": "decision",
-     "options": [
-      "the wholes settle it",
-      "compare the fractions"
-     ],
-     "feature": "the wholes are equal"
-    },
-    {
      "id": "s3",
-     "rule": "test.is_less",
+     "rule": "frac.meth_half",
      "inputs": [
-      "step:s1"
-     ],
-     "result": true,
-     "reason": "is the lower number less than the middle one?",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:mid#0",
-      "given:hi#0"
-     ],
-     "result": "=",
-     "reason": "compare the wholes: 4 and 4"
-    },
-    {
-     "id": "s5",
-     "rule": "mix.decide_wholes_differ",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": "compare the fractions",
-     "reason": "the wholes are equal: compare the fractions",
-     "kind": "decision",
-     "options": [
-      "the wholes settle it",
-      "compare the fractions"
-     ],
-     "feature": "the wholes are equal"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:mid#1",
-      "given:mid#2",
-      "given:hi#1",
-      "given:hi#2"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it",
-     "after": [
-      "step:s5"
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "meth.subtract",
-     "inputs": [
-      "given:mid#2",
-      "given:mid#1"
-     ],
-     "result": "−",
-     "reason": "subtract: 3 − 2",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s6"
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "sub.fact",
-     "inputs": [
-      "given:mid#2",
-      "given:mid#1"
-     ],
-     "result": 1,
-     "reason": "3 − 2",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:hi#2",
-      "given:hi#1"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 5 + ? = 6",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s10",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "given:hi#1",
-      "given:hi#2"
-     ],
-     "result": 1,
-     "reason": "5 + what is 6? 1",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s8",
-      "given:mid#2",
-      "step:s10",
-      "given:hi#2"
-     ],
-     "result": ">",
-     "reason": "each is 1 part short of a whole: thirds are larger than sixths, so the first piece missing is larger"
-    },
-    {
-     "id": "s12",
-     "rule": "frac.via_gap",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "<",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
-    },
-    {
-     "id": "s13",
-     "rule": "test.is_less",
-     "inputs": [
-      "step:s12"
-     ],
-     "result": true,
-     "reason": "is the middle number less than the upper one?"
-    },
-    {
-     "id": "s14",
-     "rule": "logic.and",
-     "inputs": [
-      "step:s3",
-      "step:s13"
-     ],
-     "result": true,
-     "reason": "between means both"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare what each is short of a whole, the part from 3 and 2 by +",
-   "answer": "step:s14",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:lo#0",
-      "given:mid#0"
-     ],
-     "result": "<",
-     "reason": "compare the wholes: 1 and 4"
-    },
-    {
-     "id": "s2",
-     "rule": "mix.decide_wholes_differ",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "the wholes settle it",
-     "reason": "the wholes differ, so that settles it",
-     "kind": "decision",
-     "options": [
-      "the wholes settle it",
-      "compare the fractions"
-     ],
-     "feature": "the wholes are equal"
-    },
-    {
-     "id": "s3",
-     "rule": "test.is_less",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": true,
-     "reason": "is the lower number less than the middle one?",
-     "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:mid#0",
-      "given:hi#0"
-     ],
-     "result": "=",
-     "reason": "compare the wholes: 4 and 4"
-    },
-    {
-     "id": "s5",
-     "rule": "mix.decide_wholes_differ",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": "compare the fractions",
-     "reason": "the wholes are equal: compare the fractions",
-     "kind": "decision",
-     "options": [
-      "the wholes settle it",
-      "compare the fractions"
-     ],
-     "feature": "the wholes are equal"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:mid#1",
-      "given:mid#2",
-      "given:hi#1",
-      "given:hi#2"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it",
-     "after": [
-      "step:s5"
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:mid#2",
-      "given:mid#1"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 2 + ? = 3",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s6"
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "add.missing_fact",
-     "inputs": [
+      "given:lo#1",
+      "given:lo#2",
       "given:mid#1",
       "given:mid#2"
      ],
-     "result": 1,
-     "reason": "2 + what is 3? 1",
+     "result": "compare each with one half",
+     "reason": "compare each with one half",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare each with one half",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it",
      "after": [
-      "step:s7"
+      "step:s2"
      ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.double",
+     "inputs": [
+      "given:lo#1"
+     ],
+     "result": 2,
+     "reason": "the first fraction against one half: double its 1 part, 1 × 2",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s4",
+      "given:lo#2"
+     ],
+     "result": "<",
+     "reason": "2 against the 4 parts of the whole: the first fraction is less than one half"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.double",
+     "inputs": [
+      "given:mid#1"
+     ],
+     "result": 4,
+     "reason": "the second fraction against one half: double its 2 parts, 2 × 2"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s6",
+      "given:mid#2"
+     ],
+     "result": ">",
+     "reason": "4 against the 3 parts of the whole: the second fraction is more than one half"
+    },
+    {
+     "id": "s8",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s5",
+      "step:s7"
+     ],
+     "result": "<",
+     "reason": "where each falls against one half settles it"
     },
     {
      "id": "s9",
-     "rule": "meth.subtract",
+     "rule": "test.is_less",
      "inputs": [
-      "given:hi#2",
-      "given:hi#1"
+      "step:s8"
      ],
-     "result": "−",
-     "reason": "subtract: 6 − 5",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
+     "result": true,
+     "reason": "is the lower number less than the middle one?"
     },
     {
      "id": "s10",
-     "rule": "sub.fact",
+     "rule": "cmp.whole",
      "inputs": [
-      "given:hi#2",
-      "given:hi#1"
+      "given:mid#0",
+      "given:hi#0"
      ],
-     "result": 1,
-     "reason": "6 − 5",
-     "after": [
-      "step:s9"
-     ]
+     "result": "<",
+     "reason": "compare the wholes: 2 and 3"
     },
     {
      "id": "s11",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s8",
-      "given:mid#2",
-      "step:s10",
-      "given:hi#2"
-     ],
-     "result": ">",
-     "reason": "each is 1 part short of a whole: thirds are larger than sixths, so the first piece missing is larger"
-    },
-    {
-     "id": "s12",
-     "rule": "frac.via_gap",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "<",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
-    },
-    {
-     "id": "s13",
-     "rule": "test.is_less",
-     "inputs": [
-      "step:s12"
-     ],
-     "result": true,
-     "reason": "is the middle number less than the upper one?"
-    },
-    {
-     "id": "s14",
-     "rule": "logic.and",
-     "inputs": [
-      "step:s3",
-      "step:s13"
-     ],
-     "result": true,
-     "reason": "between means both"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare what each is short of a whole, the part from 3 and 2 by +, the part from 6 and 5 by +",
-   "answer": "step:s14",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:lo#0",
-      "given:mid#0"
-     ],
-     "result": "<",
-     "reason": "compare the wholes: 1 and 4"
-    },
-    {
-     "id": "s2",
      "rule": "mix.decide_wholes_differ",
      "inputs": [
-      "step:s1"
+      "step:s10"
      ],
      "result": "the wholes settle it",
      "reason": "the wholes differ, so that settles it",
@@ -1164,161 +505,23 @@
      "feature": "the wholes are equal"
     },
     {
-     "id": "s3",
+     "id": "s12",
      "rule": "test.is_less",
      "inputs": [
-      "step:s1"
+      "step:s10"
      ],
      "result": true,
-     "reason": "is the lower number less than the middle one?",
+     "reason": "is the middle number less than the upper one?",
      "after": [
-      "step:s2"
-     ]
-    },
-    {
-     "id": "s4",
-     "rule": "cmp.whole",
-     "inputs": [
-      "given:mid#0",
-      "given:hi#0"
-     ],
-     "result": "=",
-     "reason": "compare the wholes: 4 and 4"
-    },
-    {
-     "id": "s5",
-     "rule": "mix.decide_wholes_differ",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": "compare the fractions",
-     "reason": "the wholes are equal: compare the fractions",
-     "kind": "decision",
-     "options": [
-      "the wholes settle it",
-      "compare the fractions"
-     ],
-     "feature": "the wholes are equal"
-    },
-    {
-     "id": "s6",
-     "rule": "frac.meth_gap",
-     "inputs": [
-      "given:mid#1",
-      "given:mid#2",
-      "given:hi#1",
-      "given:hi#2"
-     ],
-     "result": "compare what each is short of a whole",
-     "reason": "compare what each is short of a whole",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare what each is short of a whole",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it",
-     "after": [
-      "step:s5"
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:mid#2",
-      "given:mid#1"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 2 + ? = 3",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows",
-     "after": [
-      "step:s6"
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "given:mid#1",
-      "given:mid#2"
-     ],
-     "result": 1,
-     "reason": "2 + what is 3? 1",
-     "after": [
-      "step:s7"
-     ]
-    },
-    {
-     "id": "s9",
-     "rule": "meth.recall_part",
-     "inputs": [
-      "given:hi#2",
-      "given:hi#1"
-     ],
-     "result": "+",
-     "reason": "recall the fact: 5 + ? = 6",
-     "kind": "decision",
-     "options": [
-      "−",
-      "+"
-     ],
-     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
-    },
-    {
-     "id": "s10",
-     "rule": "add.missing_fact",
-     "inputs": [
-      "given:hi#1",
-      "given:hi#2"
-     ],
-     "result": 1,
-     "reason": "5 + what is 6? 1",
-     "after": [
-      "step:s9"
-     ]
-    },
-    {
-     "id": "s11",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s8",
-      "given:mid#2",
-      "step:s10",
-      "given:hi#2"
-     ],
-     "result": ">",
-     "reason": "each is 1 part short of a whole: thirds are larger than sixths, so the first piece missing is larger"
-    },
-    {
-     "id": "s12",
-     "rule": "frac.via_gap",
-     "inputs": [
       "step:s11"
-     ],
-     "result": "<",
-     "reason": "the larger the piece missing from the whole, the smaller the fraction"
+     ]
     },
     {
      "id": "s13",
-     "rule": "test.is_less",
-     "inputs": [
-      "step:s12"
-     ],
-     "result": true,
-     "reason": "is the middle number less than the upper one?"
-    },
-    {
-     "id": "s14",
      "rule": "logic.and",
      "inputs": [
-      "step:s3",
-      "step:s13"
+      "step:s9",
+      "step:s12"
      ],
      "result": true,
      "reason": "between means both"

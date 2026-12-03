@@ -1,13 +1,12 @@
 {
  "id": "MCAS-2026-29",
  "family": "order_whole",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a": 785262,
-  "b": 695262,
-  "c": 791262,
-  "d": 785342
+  "a": 273950,
+  "b": 237950,
+  "c": 273590,
+  "d": 327059
  },
  "traces": [
   {
@@ -39,14 +38,14 @@
       "given:a"
      ],
      "result": [
-      2,
-      6,
-      2,
+      0,
       5,
-      8,
-      7
+      9,
+      3,
+      7,
+      2
      ],
-     "reason": "write a number, 785,262, in the place-value chart, one digit per place",
+     "reason": "write a number, 273,950, in the place-value chart, one digit per place",
      "after": [
       "step:s1"
      ]
@@ -58,14 +57,14 @@
       "given:b"
      ],
      "result": [
-      2,
-      6,
-      2,
+      0,
       5,
       9,
-      6
+      7,
+      3,
+      2
      ],
-     "reason": "write a number, 695,262, in the place-value chart, one digit per place"
+     "reason": "write a number, 237,950, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -74,14 +73,14 @@
       "given:c"
      ],
      "result": [
-      2,
-      6,
-      2,
-      1,
+      0,
       9,
-      7
+      5,
+      3,
+      7,
+      2
      ],
-     "reason": "write a number, 791,262, in the place-value chart, one digit per place"
+     "reason": "write a number, 273,590, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
@@ -90,14 +89,14 @@
       "given:d"
      ],
      "result": [
-      2,
-      4,
-      3,
+      9,
       5,
-      8,
-      7
+      0,
+      7,
+      2,
+      3
      ],
-     "reason": "write a number, 785,342, in the place-value chart, one digit per place"
+     "reason": "write a number, 327,059, in the place-value chart, one digit per place"
     },
     {
      "id": "s6",
@@ -177,12 +176,12 @@
       "step:s5#5"
      ],
      "result": [
-      1,
       0,
-      1,
+      0,
+      0,
       1
      ],
-     "reason": "order these by their hundred-thousands digits: 7, 6, 7, 7",
+     "reason": "order these by their hundred-thousands digits: 2, 2, 2, 3",
      "after": [
       "step:s11"
      ]
@@ -207,15 +206,15 @@
      "rule": "ord.by_digit",
      "inputs": [
       "step:s2#4",
-      "step:s4#4",
-      "step:s5#4"
+      "step:s3#4",
+      "step:s4#4"
      ],
      "result": [
-      0,
       1,
-      0
+      0,
+      1
      ],
-     "reason": "order these by their ten-thousands digits: 8, 9, 8",
+     "reason": "order these by their ten-thousands digits: 7, 3, 7",
      "after": [
       "step:s13"
      ]
@@ -240,13 +239,13 @@
      "rule": "ord.by_digit",
      "inputs": [
       "step:s2#3",
-      "step:s5#3"
+      "step:s4#3"
      ],
      "result": [
       0,
       0
      ],
-     "reason": "order these by their thousands digits: 5, 5",
+     "reason": "order these by their thousands digits: 3, 3",
      "after": [
       "step:s15"
      ]
@@ -271,13 +270,13 @@
      "rule": "ord.by_digit",
      "inputs": [
       "step:s2#2",
-      "step:s5#2"
+      "step:s4#2"
      ],
      "result": [
-      0,
-      1
+      1,
+      0
      ],
-     "reason": "order these by their hundreds digits: 2, 3",
+     "reason": "order these by their hundreds digits: 9, 5",
      "after": [
       "step:s17"
      ]
@@ -302,14 +301,15 @@
      "rule": "ord.next",
      "inputs": [
       "given:b",
+      "given:c",
       "given:a",
       "given:d",
-      "given:c",
       "step:s10",
-      "step:s12"
+      "step:s12",
+      "step:s14"
      ],
-     "result": 695262,
-     "reason": "695,262 comes first",
+     "result": 237950,
+     "reason": "237,950 comes first",
      "after": [
       "step:s19"
      ]
@@ -318,32 +318,32 @@
      "id": "s21",
      "rule": "ord.next",
      "inputs": [
+      "given:c",
       "given:a",
       "given:d",
-      "given:c",
       "step:s10",
       "step:s12",
       "step:s14",
       "step:s16",
       "step:s18"
      ],
-     "result": 785262,
-     "reason": "785,262 comes next"
+     "result": 273590,
+     "reason": "273,590 comes next"
     },
     {
      "id": "s22",
      "rule": "ord.next",
      "inputs": [
+      "given:a",
       "given:d",
-      "given:c",
       "step:s10",
       "step:s12",
       "step:s14",
       "step:s16",
       "step:s18"
      ],
-     "result": 785342,
-     "reason": "785,342 comes next"
+     "result": 273950,
+     "reason": "273,950 comes next"
     },
     {
      "id": "s23",
@@ -352,13 +352,13 @@
       "step:s20",
       "step:s21",
       "step:s22",
-      "given:c"
+      "given:d"
      ],
      "result": [
-      695262,
-      785262,
-      785342,
-      791262
+      237950,
+      273590,
+      273950,
+      327059
      ],
      "reason": "least to greatest"
     }
@@ -393,14 +393,14 @@
       "given:b"
      ],
      "result": [
-      2,
-      6,
-      2,
+      0,
       5,
       9,
-      6
+      7,
+      3,
+      2
      ],
-     "reason": "write the new number, 695,262, in the place-value chart, one digit per place",
+     "reason": "write the new number, 237,950, in the place-value chart, one digit per place",
      "after": [
       "step:s1"
      ]
@@ -421,14 +421,14 @@
       "given:a"
      ],
      "result": [
-      2,
-      6,
-      2,
+      0,
       5,
-      8,
-      7
+      9,
+      3,
+      7,
+      2
      ],
-     "reason": "write a placed number, 785,262, in the place-value chart, one digit per place"
+     "reason": "write a placed number, 273,950, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
@@ -471,8 +471,8 @@
       "step:s2#5",
       "step:s4#5"
      ],
-     "result": "<",
-     "reason": "compare the hundred-thousands: 6 and 7",
+     "result": "=",
+     "reason": "compare the hundred-thousands: 2 and 2",
      "after": [
       "step:s7"
      ]
@@ -483,8 +483,8 @@
      "inputs": [
       "step:s8"
      ],
-     "result": "settled",
-     "reason": "the hundred-thousands differ, so that settles it",
+     "result": "compare the next place",
+     "reason": "the hundred-thousands are equal: go to the next place",
      "kind": "decision",
      "options": [
       "compare the next place",
@@ -494,12 +494,40 @@
     },
     {
      "id": "s10",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2#4",
+      "step:s4#4"
+     ],
+     "result": "<",
+     "reason": "compare the ten-thousands: 3 and 7",
+     "after": [
+      "step:s9"
+     ]
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "settled",
+     "reason": "the ten-thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s12",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s8"
+      "step:s10"
      ],
      "result": "go lower",
-     "reason": "695,262 is less than 785,262: look lower",
+     "reason": "237,950 is less than 273,950: look lower",
      "kind": "decision",
      "options": [
       "go lower",
@@ -507,63 +535,63 @@
      ],
      "feature": "the new one is less than the one compared",
      "after": [
-      "step:s9"
+      "step:s11"
      ]
     },
     {
-     "id": "s11",
+     "id": "s13",
      "rule": "ord.place",
      "inputs": [
       "given:b",
       "given:a",
-      "step:s8"
+      "step:s10"
      ],
      "result": 0,
-     "reason": "place 695,262 at the start of the row: gap 0 of the row from its start",
+     "reason": "place 237,950 at the start of the row: gap 0 of the row from its start",
      "after": [
-      "step:s10"
+      "step:s12"
      ]
     },
     {
-     "id": "s12",
+     "id": "s14",
      "rule": "pv.split",
      "inputs": [
       "given:c"
      ],
      "result": [
-      2,
-      6,
-      2,
-      1,
+      0,
       9,
-      7
+      5,
+      3,
+      7,
+      2
      ],
-     "reason": "write the new number, 791,262, in the place-value chart, one digit per place"
+     "reason": "write the new number, 273,590, in the place-value chart, one digit per place"
     },
     {
-     "id": "s13",
+     "id": "s15",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s12"
+      "step:s14"
      ],
      "result": 6,
      "reason": "count the places of the new number: 6"
     },
     {
-     "id": "s14",
+     "id": "s16",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s13",
+      "step:s15",
       "step:s5"
      ],
      "result": "=",
      "reason": "6 places and 6 places"
     },
     {
-     "id": "s15",
+     "id": "s17",
      "rule": "cmp.decide_more_places",
      "inputs": [
-      "step:s14"
+      "step:s16"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -575,42 +603,14 @@
      "feature": "one number has more places"
     },
     {
-     "id": "s16",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s12#5",
-      "step:s4#5"
-     ],
-     "result": "=",
-     "reason": "compare the hundred-thousands: 7 and 7",
-     "after": [
-      "step:s15"
-     ]
-    },
-    {
-     "id": "s17",
-     "rule": "cmp.decide_next_place",
-     "inputs": [
-      "step:s16"
-     ],
-     "result": "compare the next place",
-     "reason": "the hundred-thousands are equal: go to the next place",
-     "kind": "decision",
-     "options": [
-      "compare the next place",
-      "settled"
-     ],
-     "feature": "the digits compared so far are equal"
-    },
-    {
      "id": "s18",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s12#4",
-      "step:s4#4"
+      "step:s14#5",
+      "step:s4#5"
      ],
-     "result": ">",
-     "reason": "compare the ten-thousands: 9 and 8",
+     "result": "=",
+     "reason": "compare the hundred-thousands: 2 and 2",
      "after": [
       "step:s17"
      ]
@@ -621,8 +621,8 @@
      "inputs": [
       "step:s18"
      ],
-     "result": "settled",
-     "reason": "the ten-thousands differ, so that settles it",
+     "result": "compare the next place",
+     "reason": "the hundred-thousands are equal: go to the next place",
      "kind": "decision",
      "options": [
       "compare the next place",
@@ -632,235 +632,22 @@
     },
     {
      "id": "s20",
-     "rule": "ins.decide_here",
+     "rule": "cmp.digits",
      "inputs": [
-      "step:s18"
+      "step:s14#4",
+      "step:s4#4"
      ],
-     "result": "place it here",
-     "reason": "791,262 is greater than 785,262: it goes just after it",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared",
+     "result": "=",
+     "reason": "compare the ten-thousands: 7 and 7",
      "after": [
       "step:s19"
      ]
     },
     {
      "id": "s21",
-     "rule": "ord.place",
+     "rule": "cmp.decide_next_place",
      "inputs": [
-      "given:c",
-      "given:b",
-      "given:a",
-      "step:s18"
-     ],
-     "result": 2,
-     "reason": "place 791,262 just after 785,262: gap 2 of the row from its start",
-     "after": [
       "step:s20"
-     ]
-    },
-    {
-     "id": "s22",
-     "rule": "pv.split",
-     "inputs": [
-      "given:d"
-     ],
-     "result": [
-      2,
-      4,
-      3,
-      5,
-      8,
-      7
-     ],
-     "reason": "write the new number, 785,342, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s23",
-     "rule": "pv.count_places",
-     "inputs": [
-      "step:s22"
-     ],
-     "result": 6,
-     "reason": "count the places of the new number: 6"
-    },
-    {
-     "id": "s24",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s23",
-      "step:s13"
-     ],
-     "result": "=",
-     "reason": "6 places and 6 places"
-    },
-    {
-     "id": "s25",
-     "rule": "cmp.decide_more_places",
-     "inputs": [
-      "step:s24"
-     ],
-     "result": "line up the places",
-     "reason": "the same number of places: compare from the highest place",
-     "kind": "decision",
-     "options": [
-      "more places wins",
-      "line up the places"
-     ],
-     "feature": "one number has more places"
-    },
-    {
-     "id": "s26",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s22#5",
-      "step:s12#5"
-     ],
-     "result": "=",
-     "reason": "compare the hundred-thousands: 7 and 7",
-     "after": [
-      "step:s25"
-     ]
-    },
-    {
-     "id": "s27",
-     "rule": "cmp.decide_next_place",
-     "inputs": [
-      "step:s26"
-     ],
-     "result": "compare the next place",
-     "reason": "the hundred-thousands are equal: go to the next place",
-     "kind": "decision",
-     "options": [
-      "compare the next place",
-      "settled"
-     ],
-     "feature": "the digits compared so far are equal"
-    },
-    {
-     "id": "s28",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s22#4",
-      "step:s12#4"
-     ],
-     "result": "<",
-     "reason": "compare the ten-thousands: 8 and 9",
-     "after": [
-      "step:s27"
-     ]
-    },
-    {
-     "id": "s29",
-     "rule": "cmp.decide_next_place",
-     "inputs": [
-      "step:s28"
-     ],
-     "result": "settled",
-     "reason": "the ten-thousands differ, so that settles it",
-     "kind": "decision",
-     "options": [
-      "compare the next place",
-      "settled"
-     ],
-     "feature": "the digits compared so far are equal"
-    },
-    {
-     "id": "s30",
-     "rule": "ins.decide_here",
-     "inputs": [
-      "step:s28"
-     ],
-     "result": "go lower",
-     "reason": "785,342 is less than 791,262: look lower",
-     "kind": "decision",
-     "options": [
-      "go lower",
-      "place it here"
-     ],
-     "feature": "the new one is less than the one compared",
-     "after": [
-      "step:s29"
-     ]
-    },
-    {
-     "id": "s31",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s23",
-      "step:s5"
-     ],
-     "result": "=",
-     "reason": "6 places and 6 places",
-     "after": [
-      "step:s30"
-     ]
-    },
-    {
-     "id": "s32",
-     "rule": "cmp.decide_more_places",
-     "inputs": [
-      "step:s31"
-     ],
-     "result": "line up the places",
-     "reason": "the same number of places: compare from the highest place",
-     "kind": "decision",
-     "options": [
-      "more places wins",
-      "line up the places"
-     ],
-     "feature": "one number has more places"
-    },
-    {
-     "id": "s33",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s22#5",
-      "step:s4#5"
-     ],
-     "result": "=",
-     "reason": "compare the hundred-thousands: 7 and 7",
-     "after": [
-      "step:s32"
-     ]
-    },
-    {
-     "id": "s34",
-     "rule": "cmp.decide_next_place",
-     "inputs": [
-      "step:s33"
-     ],
-     "result": "compare the next place",
-     "reason": "the hundred-thousands are equal: go to the next place",
-     "kind": "decision",
-     "options": [
-      "compare the next place",
-      "settled"
-     ],
-     "feature": "the digits compared so far are equal"
-    },
-    {
-     "id": "s35",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s22#4",
-      "step:s4#4"
-     ],
-     "result": "=",
-     "reason": "compare the ten-thousands: 8 and 8",
-     "after": [
-      "step:s34"
-     ]
-    },
-    {
-     "id": "s36",
-     "rule": "cmp.decide_next_place",
-     "inputs": [
-      "step:s35"
      ],
      "result": "compare the next place",
      "reason": "the ten-thousands are equal: go to the next place",
@@ -872,23 +659,23 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s37",
+     "id": "s22",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s22#3",
+      "step:s14#3",
       "step:s4#3"
      ],
      "result": "=",
-     "reason": "compare the thousands: 5 and 5",
+     "reason": "compare the thousands: 3 and 3",
      "after": [
-      "step:s36"
+      "step:s21"
      ]
     },
     {
-     "id": "s38",
+     "id": "s23",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s37"
+      "step:s22"
      ],
      "result": "compare the next place",
      "reason": "the thousands are equal: go to the next place",
@@ -900,14 +687,228 @@
      "feature": "the digits compared so far are equal"
     },
     {
+     "id": "s24",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s14#2",
+      "step:s4#2"
+     ],
+     "result": "<",
+     "reason": "compare the hundreds: 5 and 9",
+     "after": [
+      "step:s23"
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s26",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "go lower",
+     "reason": "273,590 is less than 273,950: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s25"
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s15",
+      "step:s3"
+     ],
+     "result": "=",
+     "reason": "6 places and 6 places",
+     "after": [
+      "step:s26"
+     ]
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s29",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s14#5",
+      "step:s2#5"
+     ],
+     "result": "=",
+     "reason": "compare the hundred-thousands: 2 and 2",
+     "after": [
+      "step:s28"
+     ]
+    },
+    {
+     "id": "s30",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundred-thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s31",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s14#4",
+      "step:s2#4"
+     ],
+     "result": ">",
+     "reason": "compare the ten-thousands: 7 and 3",
+     "after": [
+      "step:s30"
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": "settled",
+     "reason": "the ten-thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s33",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": "place it here",
+     "reason": "273,590 is greater than 237,950: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared",
+     "after": [
+      "step:s32"
+     ]
+    },
+    {
+     "id": "s34",
+     "rule": "ord.place",
+     "inputs": [
+      "given:c",
+      "given:b",
+      "given:a",
+      "step:s24",
+      "step:s31"
+     ],
+     "result": 1,
+     "reason": "place 273,590 just after 237,950: gap 1 of the row from its start",
+     "after": [
+      "step:s33"
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "pv.split",
+     "inputs": [
+      "given:d"
+     ],
+     "result": [
+      9,
+      5,
+      0,
+      7,
+      2,
+      3
+     ],
+     "reason": "write the new number, 327,059, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s36",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": 6,
+     "reason": "count the places of the new number: 6"
+    },
+    {
+     "id": "s37",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s36",
+      "step:s5"
+     ],
+     "result": "=",
+     "reason": "6 places and 6 places"
+    },
+    {
+     "id": "s38",
+     "rule": "cmp.decide_more_places",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
      "id": "s39",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s22#2",
-      "step:s4#2"
+      "step:s35#5",
+      "step:s4#5"
      ],
      "result": ">",
-     "reason": "compare the hundreds: 3 and 2",
+     "reason": "compare the hundred-thousands: 3 and 2",
      "after": [
       "step:s38"
      ]
@@ -919,7 +920,7 @@
       "step:s39"
      ],
      "result": "settled",
-     "reason": "the hundreds differ, so that settles it",
+     "reason": "the hundred-thousands differ, so that settles it",
      "kind": "decision",
      "options": [
       "compare the next place",
@@ -934,7 +935,7 @@
       "step:s39"
      ],
      "result": "place it here",
-     "reason": "785,342 is greater than 785,262: it goes just after it",
+     "reason": "327,059 is greater than 273,950: it goes just after it",
      "kind": "decision",
      "options": [
       "go lower",
@@ -951,13 +952,12 @@
      "inputs": [
       "given:d",
       "given:b",
-      "given:a",
       "given:c",
-      "step:s28",
+      "given:a",
       "step:s39"
      ],
-     "result": 2,
-     "reason": "place 785,342 just after 785,262: gap 2 of the row from its start",
+     "result": 3,
+     "reason": "place 327,059 just after 273,950: gap 3 of the row from its start",
      "after": [
       "step:s41"
      ]
@@ -967,15 +967,15 @@
      "rule": "ans.state",
      "inputs": [
       "given:b",
+      "given:c",
       "given:a",
-      "given:d",
-      "given:c"
+      "given:d"
      ],
      "result": [
-      695262,
-      785262,
-      785342,
-      791262
+      237950,
+      273590,
+      273950,
+      327059
      ],
      "reason": "least to greatest"
     }

@@ -1,11 +1,10 @@
 {
  "id": "MCAS-2021-27",
  "family": "dec_compare_test",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "x": "9.04",
-  "y": "7.6",
+  "x": "0.6",
+  "y": "0.60",
   "op": "="
  },
  "traces": [
@@ -20,10 +19,10 @@
       "given:x"
      ],
      "result": [
-      904,
-      100
+      6,
+      10
      ],
-     "reason": "9.04: 904 hundredths"
+     "reason": "0.6: 6 tenths"
     },
     {
      "id": "s2",
@@ -32,10 +31,10 @@
       "given:y"
      ],
      "result": [
-      76,
-      10
+      60,
+      100
      ],
-     "reason": "7.6: 76 tenths"
+     "reason": "0.60: 60 hundredths"
     },
     {
      "id": "s3",
@@ -58,9 +57,9 @@
      "id": "s4",
      "rule": "frac.meth_find_scale",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1",
-      "step:s1#1"
+      "step:s1#0",
+      "step:s1#1",
+      "step:s2#1"
      ],
      "result": "find the scale",
      "reason": "find the scale",
@@ -78,8 +77,8 @@
      "id": "s5",
      "rule": "meth.divide",
      "inputs": [
-      "step:s1#1",
-      "step:s2#1"
+      "step:s2#1",
+      "step:s1#1"
      ],
      "result": "÷",
      "reason": "divide: 100 ÷ 10",
@@ -97,8 +96,8 @@
      "id": "s6",
      "rule": "pv.div10",
      "inputs": [
-      "step:s1#1",
-      "step:s2#1"
+      "step:s2#1",
+      "step:s1#1"
      ],
      "result": 10,
      "reason": "100 ÷ 10: each digit moves one place down, 10",
@@ -110,23 +109,23 @@
      "id": "s7",
      "rule": "pv.times_pow10",
      "inputs": [
-      "step:s2#0",
+      "step:s1#0",
       "step:s6"
      ],
-     "result": 760,
-     "reason": "76 × 10: each digit moves 1 place up"
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up"
     },
     {
      "id": "s8",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s1#0",
-      "step:s1#1",
       "step:s7",
-      "step:s1#1"
+      "step:s2#1",
+      "step:s2#0",
+      "step:s2#1"
      ],
-     "result": ">",
-     "reason": "same-size parts, so compare how many: 904 and 760"
+     "result": "=",
+     "reason": "same-size parts, so compare how many: 60 and 60"
     },
     {
      "id": "s9",
@@ -135,8 +134,8 @@
       "step:s8",
       "given:op"
      ],
-     "result": false,
-     "reason": "the statement says =; the decimals say >"
+     "result": true,
+     "reason": "the statement says =; the decimals say ="
     }
    ]
   },
@@ -151,10 +150,10 @@
       "given:x"
      ],
      "result": [
-      904,
-      100
+      6,
+      10
      ],
-     "reason": "9.04: 904 hundredths"
+     "reason": "0.6: 6 tenths"
     },
     {
      "id": "s2",
@@ -163,10 +162,10 @@
       "given:y"
      ],
      "result": [
-      76,
-      10
+      60,
+      100
      ],
-     "reason": "7.6: 76 tenths"
+     "reason": "0.60: 60 hundredths"
     },
     {
      "id": "s3",
@@ -189,9 +188,9 @@
      "id": "s4",
      "rule": "frac.meth_find_scale",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1",
-      "step:s1#1"
+      "step:s1#0",
+      "step:s1#1",
+      "step:s2#1"
      ],
      "result": "find the scale",
      "reason": "find the scale",
@@ -209,8 +208,8 @@
      "id": "s5",
      "rule": "meth.recall_factor",
      "inputs": [
-      "step:s1#1",
-      "step:s2#1"
+      "step:s2#1",
+      "step:s1#1"
      ],
      "result": "×",
      "reason": "recall the fact: 10 × ? = 100",
@@ -228,8 +227,8 @@
      "id": "s6",
      "rule": "mul.missing_fact",
      "inputs": [
-      "step:s2#1",
-      "step:s1#1"
+      "step:s1#1",
+      "step:s2#1"
      ],
      "result": 10,
      "reason": "10 × what is 100? 10",
@@ -241,23 +240,23 @@
      "id": "s7",
      "rule": "pv.times_pow10",
      "inputs": [
-      "step:s2#0",
+      "step:s1#0",
       "step:s6"
      ],
-     "result": 760,
-     "reason": "76 × 10: each digit moves 1 place up"
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up"
     },
     {
      "id": "s8",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s1#0",
-      "step:s1#1",
       "step:s7",
-      "step:s1#1"
+      "step:s2#1",
+      "step:s2#0",
+      "step:s2#1"
      ],
-     "result": ">",
-     "reason": "same-size parts, so compare how many: 904 and 760"
+     "result": "=",
+     "reason": "same-size parts, so compare how many: 60 and 60"
     },
     {
      "id": "s9",
@@ -266,13 +265,13 @@
       "step:s8",
       "given:op"
      ],
-     "result": false,
-     "reason": "the statement says =; the decimals say >"
+     "result": true,
+     "reason": "the statement says =; the decimals say ="
     }
    ]
   },
   {
-   "method": "taught: 76 tenths as hundredths by each tenth is ten hundredths",
+   "method": "taught: 6 tenths as hundredths by each tenth is ten hundredths",
    "answer": "step:s7",
    "steps": [
     {
@@ -282,10 +281,10 @@
       "given:x"
      ],
      "result": [
-      904,
-      100
+      6,
+      10
      ],
-     "reason": "9.04: 904 hundredths"
+     "reason": "0.6: 6 tenths"
     },
     {
      "id": "s2",
@@ -294,10 +293,10 @@
       "given:y"
      ],
      "result": [
-      76,
-      10
+      60,
+      100
      ],
-     "reason": "7.6: 76 tenths"
+     "reason": "0.60: 60 hundredths"
     },
     {
      "id": "s3",
@@ -320,9 +319,9 @@
      "id": "s4",
      "rule": "frac.meth_tenths",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1",
-      "step:s1#1"
+      "step:s1#0",
+      "step:s1#1",
+      "step:s2#1"
      ],
      "result": "each tenth is ten hundredths",
      "reason": "each tenth is ten hundredths",
@@ -340,10 +339,10 @@
      "id": "s5",
      "rule": "pv.times10",
      "inputs": [
-      "step:s2#0"
+      "step:s1#0"
      ],
-     "result": 760,
-     "reason": "each tenth is ten hundredths: 76 tenths = 760 hundredths",
+     "result": 60,
+     "reason": "each tenth is ten hundredths: 6 tenths = 60 hundredths",
      "after": [
       "step:s4"
      ]
@@ -352,13 +351,13 @@
      "id": "s6",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s1#0",
-      "step:s1#1",
       "step:s5",
-      "step:s1#1"
+      "step:s2#1",
+      "step:s2#0",
+      "step:s2#1"
      ],
-     "result": ">",
-     "reason": "same-size parts, so compare how many: 904 and 760"
+     "result": "=",
+     "reason": "same-size parts, so compare how many: 60 and 60"
     },
     {
      "id": "s7",
@@ -367,8 +366,8 @@
       "step:s6",
       "given:op"
      ],
-     "result": false,
-     "reason": "the statement says =; the decimals say >"
+     "result": true,
+     "reason": "the statement says =; the decimals say ="
     }
    ]
   }

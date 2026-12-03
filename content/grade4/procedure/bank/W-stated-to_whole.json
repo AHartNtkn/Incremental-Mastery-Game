@@ -1,0 +1,109 @@
+{
+ "id": "W-stated-to_whole",
+ "family": "to_whole",
+ "numbers": "written by hand as a stated-method realization of to_whole (note 72 rule 2)",
+ "params": {},
+ "givens": {
+  "n": 3,
+  "d": 8,
+  "story": [
+   {
+    "text": "Which fraction can be added to 3/8 to make 1 whole?",
+    "asks": [
+     {
+      "situation": "add_to_make",
+      "q": [
+       8,
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "plan": [
+   "+"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 8,
+     "reason": "1 whole is 8/8"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:n",
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "3/8 is 3 parts of size 1/8"
+    },
+    {
+     "id": "s3",
+     "rule": "rel.add_to_make",
+     "inputs": [
+      "given:story#0",
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      8,
+      3
+     ],
+     "reason": "what is added to 3 to make 8 is the missing part (1 = 8/8)"
+    },
+    {
+     "id": "s4",
+     "rule": "meth.recall_part",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": "+",
+     "reason": "recall the fact: 3 + ? = 8",
+     "kind": "decision",
+     "options": [
+      "−",
+      "+"
+     ],
+     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
+    },
+    {
+     "id": "s5",
+     "rule": "add.missing_fact",
+     "inputs": [
+      "step:s3#1",
+      "step:s3#0"
+     ],
+     "result": 5,
+     "reason": "3 + what is 8? 5",
+     "after": [
+      "step:s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s5",
+      "given:d"
+     ],
+     "result": [
+      5,
+      8
+     ],
+     "reason": "5 parts of size 1/8 is 5/8"
+    }
+   ]
+  }
+ ]
+}

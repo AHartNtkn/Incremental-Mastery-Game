@@ -1,12 +1,9 @@
 {
  "id": "MCAS-2024-7b",
  "family": "expanded",
- "numbers": "generated from the description",
- "params": {
-  "n_digits": 5
- },
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "n": 77501
+  "n": 58306
  },
  "traces": [
   {
@@ -20,13 +17,13 @@
       "given:n"
      ],
      "result": [
-      1,
+      6,
       0,
-      5,
-      7,
-      7
+      3,
+      8,
+      5
      ],
-     "reason": "write the number, 77,501, in the place-value chart, one digit per place"
+     "reason": "write the number, 58,306, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
@@ -35,7 +32,7 @@
       "step:s1#4"
      ],
      "result": "write a term",
-     "reason": "7 in the ten-thousands: write its value",
+     "reason": "5 in the ten-thousands: write its value",
      "kind": "decision",
      "options": [
       "write a term",
@@ -49,8 +46,8 @@
      "inputs": [
       "step:s1#4"
      ],
-     "result": 70000,
-     "reason": "7 ten-thousands is 70,000",
+     "result": 50000,
+     "reason": "5 ten-thousands is 50,000",
      "after": [
       "step:s2"
      ]
@@ -62,7 +59,7 @@
       "step:s1#3"
      ],
      "result": "write a term",
-     "reason": "7 in the thousands: write its value",
+     "reason": "8 in the thousands: write its value",
      "kind": "decision",
      "options": [
       "write a term",
@@ -76,8 +73,8 @@
      "inputs": [
       "step:s1#3"
      ],
-     "result": 7000,
-     "reason": "7 thousands is 7,000",
+     "result": 8000,
+     "reason": "8 thousands is 8,000",
      "after": [
       "step:s4"
      ]
@@ -89,7 +86,7 @@
       "step:s1#2"
      ],
      "result": "write a term",
-     "reason": "5 in the hundreds: write its value",
+     "reason": "3 in the hundreds: write its value",
      "kind": "decision",
      "options": [
       "write a term",
@@ -103,8 +100,8 @@
      "inputs": [
       "step:s1#2"
      ],
-     "result": 500,
-     "reason": "5 hundreds is 500",
+     "result": 300,
+     "reason": "3 hundreds is 300",
      "after": [
       "step:s6"
      ]
@@ -131,7 +128,7 @@
       "step:s1#0"
      ],
      "result": "write a term",
-     "reason": "1 in the ones: write its value",
+     "reason": "6 in the ones: write its value",
      "kind": "decision",
      "options": [
       "write a term",
@@ -152,10 +149,10 @@
       "step:s1#0"
      ],
      "result": [
-      70000,
-      7000,
-      500,
-      1
+      50000,
+      8000,
+      300,
+      6
      ],
      "reason": "the expanded form: the sum of these values",
      "after": [

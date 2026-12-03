@@ -1,15 +1,11 @@
 {
  "id": "MCAS-2024-9",
  "family": "round_test",
- "numbers": "generated from the description",
- "params": {
-  "n_digits": 5,
-  "unit": 10000
- },
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "n": 23400,
+  "n": 46205,
   "unit": 10000,
-  "target": 20000
+  "target": 50000
  },
  "traces": [
   {
@@ -39,13 +35,13 @@
       "given:n"
      ],
      "result": [
+      5,
       0,
-      0,
-      4,
-      3,
-      2
+      2,
+      6,
+      4
      ],
-     "reason": "write the number, 23,400, in the place-value chart, one digit per place",
+     "reason": "write the number, 46,205, in the place-value chart, one digit per place",
      "after": [
       "step:s1"
      ]
@@ -56,8 +52,8 @@
      "inputs": [
       "step:s2#3"
      ],
-     "result": "round down",
-     "reason": "the digit after the ten-thousands is 3, less than 5: round down, the ten-thousands stay",
+     "result": "round up",
+     "reason": "the digit after the ten-thousands is 6, 5 or more: round up",
      "kind": "decision",
      "options": [
       "round up",
@@ -67,12 +63,12 @@
     },
     {
      "id": "s4",
-     "rule": "pv.zero_out",
+     "rule": "pv.digit_up",
      "inputs": [
-      "step:s2#0"
+      "step:s2#4"
      ],
-     "result": 0,
-     "reason": "0 in the ones",
+     "result": 5,
+     "reason": "one more in the ten-thousands: 4 becomes 5",
      "after": [
       "step:s3"
      ]
@@ -81,13 +77,22 @@
      "id": "s5",
      "rule": "pv.zero_out",
      "inputs": [
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.zero_out",
+     "inputs": [
       "step:s2#1"
      ],
      "result": 0,
      "reason": "0 in the tens"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "pv.zero_out",
      "inputs": [
       "step:s2#2"
@@ -96,7 +101,7 @@
      "reason": "0 in the hundreds"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "pv.zero_out",
      "inputs": [
       "step:s2#3"
@@ -105,26 +110,17 @@
      "reason": "0 in the thousands"
     },
     {
-     "id": "s8",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#4"
-     ],
-     "result": 2,
-     "reason": "the ten-thousands stay 2"
-    },
-    {
      "id": "s9",
      "rule": "pv.compose",
      "inputs": [
+      "step:s4",
       "step:s8",
       "step:s7",
       "step:s6",
-      "step:s5",
-      "step:s4"
+      "step:s5"
      ],
-     "result": 20000,
-     "reason": "read the rounded number off the chart: 20000"
+     "result": 50000,
+     "reason": "read the rounded number off the chart: 50000"
     },
     {
      "id": "s10",
@@ -134,13 +130,13 @@
       "given:target"
      ],
      "result": true,
-     "reason": "it rounds to 20,000; the statement says 20,000"
+     "reason": "it rounds to 50,000; the statement says 50,000"
     }
    ]
   },
   {
-   "method": "taught: rounding 23,400 by find the halfway number",
-   "answer": "step:s21",
+   "method": "taught: rounding 46,205 by find the halfway number",
+   "answer": "step:s29",
    "steps": [
     {
      "id": "s1",
@@ -165,13 +161,13 @@
       "given:n"
      ],
      "result": [
+      5,
       0,
-      0,
-      4,
-      3,
-      2
+      2,
+      6,
+      4
      ],
-     "reason": "write the number, 23,400, in the place-value chart, one digit per place",
+     "reason": "write the number, 46,205, in the place-value chart, one digit per place",
      "after": [
       "step:s1"
      ]
@@ -218,8 +214,8 @@
      "inputs": [
       "step:s2#4"
      ],
-     "result": 2,
-     "reason": "the multiple below: the ten-thousands stay 2"
+     "result": 4,
+     "reason": "the multiple below: the ten-thousands stay 4"
     },
     {
      "id": "s8",
@@ -231,8 +227,8 @@
       "step:s4",
       "step:s3"
      ],
-     "result": 20000,
-     "reason": "read the multiple below off the chart: 20000"
+     "result": 40000,
+     "reason": "read the multiple below off the chart: 40000"
     },
     {
      "id": "s9",
@@ -250,8 +246,8 @@
       "step:s8",
       "step:s9"
      ],
-     "result": 25000,
-     "reason": "no two of them share a place: write each digit in its place, 25,000"
+     "result": 45000,
+     "reason": "no two of them share a place: write each digit in its place, 45,000"
     },
     {
      "id": "s11",
@@ -273,9 +269,9 @@
       0,
       0,
       5,
-      2
+      4
      ],
-     "reason": "write the halfway number, 25,000, in the place-value chart, one digit per place"
+     "reason": "write the halfway number, 45,000, in the place-value chart, one digit per place"
     },
     {
      "id": "s13",
@@ -319,7 +315,7 @@
       "step:s12#4"
      ],
      "result": "=",
-     "reason": "compare the ten-thousands: 2 and 2",
+     "reason": "compare the ten-thousands: 4 and 4",
      "after": [
       "step:s15"
      ]
@@ -346,8 +342,8 @@
       "step:s2#3",
       "step:s12#3"
      ],
-     "result": "<",
-     "reason": "compare the thousands: 3 and 5",
+     "result": ">",
+     "reason": "compare the thousands: 6 and 5",
      "after": [
       "step:s17"
      ]
@@ -373,8 +369,8 @@
      "inputs": [
       "step:s18"
      ],
-     "result": "round down",
-     "reason": "23,400 is below the halfway number 25,000: round down to 20,000",
+     "result": "round up",
+     "reason": "46,205 is past the halfway number 45,000: round up",
      "kind": "decision",
      "options": [
       "round up",
@@ -387,16 +383,112 @@
     },
     {
      "id": "s21",
-     "rule": "test.equal",
+     "rule": "pv.split",
      "inputs": [
-      "step:s8",
-      "given:target"
+      "given:unit"
      ],
-     "result": true,
-     "reason": "it rounds to 20,000; the statement says 20,000",
+     "result": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "reason": "write one more unit, 10,000, in the place-value chart, one digit per place",
      "after": [
       "step:s20"
      ]
+    },
+    {
+     "id": "s22",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s3",
+      "step:s21#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s4",
+      "step:s21#1"
+     ],
+     "result": 0,
+     "reason": "every digit in the tens is 0: write 0"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s5",
+      "step:s21#2"
+     ],
+     "result": 0,
+     "reason": "every digit in the hundreds is 0: write 0"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s6",
+      "step:s21#3"
+     ],
+     "result": 0,
+     "reason": "every digit in the thousands is 0: write 0"
+    },
+    {
+     "id": "s26",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7",
+      "step:s21#4"
+     ],
+     "result": 5,
+     "reason": "add the ten-thousands digits: 4 + 1"
+    },
+    {
+     "id": "s27",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the ten-thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s26",
+      "step:s25",
+      "step:s24",
+      "step:s23",
+      "step:s22"
+     ],
+     "result": 50000,
+     "reason": "read the sum off the chart: 50000",
+     "after": [
+      "step:s27"
+     ]
+    },
+    {
+     "id": "s29",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s28",
+      "given:target"
+     ],
+     "result": true,
+     "reason": "it rounds to 50,000; the statement says 50,000"
     }
    ]
   }

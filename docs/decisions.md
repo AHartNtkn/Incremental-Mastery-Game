@@ -676,7 +676,7 @@ and proofs](theory/archive/48-bias-terminal-value-answer.md)
   - `certify.py` refuses a family whose checker accepts every wrong
     answer near the right one, and also tries one far off (10r + 1): §7.18
     rule 1 (✓_G checks the source claim). The old perturbations (r ± 1)
-    could not tell a range answer's checker from a vacuous one.
+    could not tell some checkers from a vacuous one.
   - Every sampled problem must be an instance of Θ (`certify.py`,
     `prove.py`): §7.2 (the sample estimates the target distribution) and
     §7.18 rule 12. The old certificates covered a narrower draw.
@@ -696,8 +696,6 @@ and proofs](theory/archive/48-bias-terminal-value-answer.md)
   - `ord.place` gives the gap and checks the comparisons place the item:
     §7.16 rules 1, 2 and 12 (a step check that cannot fail checks
     nothing).
-  - Declared ranges of givens are set to the draw's support: they
-    describe it (`families.json` `ranges`); they are not parameters.
 - **Why:** each old version let a family be recorded certified while a
   rule it names was unmet; the reviews found the cases.
 
@@ -1540,16 +1538,6 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **Governs:** the reference path of note 88 §4; game/tools/reference_path.ts; stage game/reference-path
 
-## 2026-11-29. A declared range is integers unless marked real; real ranges are certified by half-open cells
-
-**Who:** Claude (procedure-p builder), at the teaching-interfaces thread's request via the coordinator
-
-**What.** A family parameter `{"range": [lo, hi]}` is the integers in [lo, hi]; `{"range": [lo, hi], "real": true}` is the reals in [lo, hi]. `construct.param_domain` returns a `RealInterval` for a real range and refuses an unmarked range with a non-integer endpoint, a `real` that is not true or false, and an empty range. A real range has no enumeration (`enumerated_support` refuses it) and is certified by cells: `construct.cells_from_cuts` cuts a real axis [lo, hi] at lo < c1 < … < ck < hi into [lo, c1), [c1, c2), …, [ck, hi]; each cell's box holds the interval's ends, `upper_open` lists the parameters whose upper end the cell excludes (only when some is), and the representative is the least corner, which lies in the cell. Integer and listed axes are unchanged (closed intervals of values, no `upper_open`). `check.py` reproduces the cells with `upper_open` and its residual partition test reads half-open ends. procedure/README.md states the declaration.
-
-**Why.** Note 15 §7.18 rule 12 (resolution of problem 38, "Give finitely many inhabited cells and prove their disjoint union is Θ") requires the cells to partition the declared parameter set. Measured defect (workflow-correction W1): `param_domain` read every range as `list(range(int(lo), int(hi)+1))`; all 34 Book I families declare real ranges (90 with real endpoints such as [0.0, 1.0], 109 with integer-written endpoints such as turn_deg [0, 360]) and Book I's generator draws each uniformly (`tools/sweep.py` line 63, `rnd.uniform`), so [0.0, 1.0] became {0, 1}, the cells were integer intervals covering a measure-zero subset of Θ, and no certificate over them could cover the family. Grade 4's 25 ranges are integers drawn by `tools/certify.py` (`range(lo, hi + 1)`), so integers stay the meaning of an unmarked range; the kind is declared rather than read from how a number is written because Book I writes real ranges with integer endpoints. Half-open intervals with the last one closed are the partition of a real interval into finitely many inhabited pieces of positive width whose least corner lies in each.
-
-**Governs:** note 15 §7.18 rule 12; procedure/README.md
-
 ## 2026-11-30. A question a well-defined question can settle goes to the researchers
 
 **Who:** Anthony (project chat, 2026-11-30 00:35 UTC)
@@ -1948,7 +1936,7 @@ What it cannot enforce: that a puzzle's declared move set is the one the puzzle 
 **What.** A compiled item is posed on its family's stored instances. The interfaces stage (compile_items.ts) reads `procedure/instances/<family>.json`, the subject's instances stage (decision of the grade 4 thread declaring it). Each seed's and each recorded θ's instance is a problem of its own, with stored, step-checked traces. The stage compiles each one with compileItem, so a refusal is a finding about that instance or the record, and the stage writes nothing. It writes them to `interfaces/src/<subject>/instances.json` (declared as the grade 4 interfaces stage's output, with index_source.ts as its input), and each item record gains `budget_max`, the largest budget over the family's instances.
 
 The module (index_source.ts) compiles an instance when it is first posed, and runs it against the one CATALOG, which dispatches on the state's item. `posedFamily` (compile.ts) gives the item:
-- `at(seed)`: seed 0 is the bank problem; seeds past the stored ones wrap round them;
+- `at(seed)`: a stored problem of the item's pool; seeds past the stored ones wrap round them (the bank problem it compiles from is not posed, decision 2026-12-03 "The game's problems are our own");
 - `atTheta(θ)`: undefined where the draw has no instance at θ;
 - `answersOf(seed)`: its recognize steps' responses on that instance's script.
 
@@ -2385,7 +2373,7 @@ Measured on 2026-12-01 (note 116 B1): 322 of grade 4's 389 compiled items have e
 
 **Who.** Anthony, 2026-12-02 00:30 UTC: "If the constraints aren't enough, to uniquely determine a number, then you have to characterize (or ask researchers to characterize) the knobs which can be used to add new constraints. I would expect you to run common sense suggestions by me, but so far you've just done guess and check."
 
-**What.** When the goals and research do not determine a value: characterize each free knob (what it is, its admissible range under the existing constraints, what each setting trades off), by Claude or by a self-contained research ask; propose common-sense additional constraints to Anthony to pick from; compute the value from the constraints once he picks. He picks goals, never values (12-01 20:54). Until then the value is listed in design.md Part B. A value is never fixed by guess and check, by simulating a stand-in player, or by Claude's own choice.
+**What.** When the goals and research do not determine a value: characterize each free knob (what it is, its admissible values under the existing constraints, what each setting trades off), by Claude or by a self-contained research ask; propose common-sense additional constraints to Anthony to pick from; compute the value from the constraints once he picks. He picks goals, never values (12-01 20:54). Until then the value is listed in design.md Part B. A value is never fixed by guess and check, by simulating a stand-in player, or by Claude's own choice.
 
 **Why.** The reference player (notes 85, 88, 90) and the values computed on it were exactly such a fix, with no goal behind it (Anthony 12-02 00:25). Written into CLAUDE.md (top section, rule 2, "How to settle an open question") and design.md (header, Part B); it replaces the wording that underdetermined values never go to him.
 
@@ -2423,7 +2411,7 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 ## 2026-12-02: No problem is posed twice while an unseen one is left
 
 - Who: Anthony, 03:00 ("I don't think a retry should repeat the same problem").
-- What: every problem the game poses from an item's family (the worked example, each practice instance, each scored item, each review, on any day, a failed lesson's retry included) is drawn at random from the family's problems (its bank problem and stored instances) that the player has not been shown. Once every one has been shown, the one shown longest ago comes back. "Show me how" walks the problem just missed, on purpose. The town keeps, per item, the problems shown, oldest first (`GameState.seen`); items with no stored instances keep a random seed.
+- What: every problem the game poses from an item's family (the worked example, each practice instance, each scored item, each review, on any day, a failed lesson's retry included) is drawn at random from the family's stored problems that the player has not been shown. Once every one has been shown, the one shown longest ago comes back. "Show me how" walks the problem just missed, on purpose. The town keeps, per item, the problems shown, oldest first (`GameState.seen`); items with no stored instances keep a random seed.
 - Why: a lesson's item, its gate item and its review item are one item on every grade 4 node, and seeds were drawn at random modulo the family's 1 to 11 problems, so a worked example, a practice problem, a scored item and a later retry could repeat one another.
 - Limit: 34 of grade 4's 284 families hold 3 or fewer problems (11 hold only the bank problem), fewer than one worst-case lesson poses (a worked example, three practice problems, three scored items), so in those families a repeat is still forced. Growing those pools is content work (the instances stage).
 - Code: `game/src/ui/instances.ts` `pickSeed`; `game/src/core/game.ts` `recordSeen`, `withSeen`; `game/src/ui/Card.tsx` `pose`.
@@ -2480,14 +2468,14 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 ## 2026-12-02: Anthony's rulings are a standing list read before any work
 
 - Who: Anthony, 16:43 ("Have you actually incorporated the feedback I'm giving in some permanent way?"), 16:45 ("If there's a genuine ambiguity, make sure to ask"), and his rulings of 12-01 to 12-02 quoted in design.md (Skill glossary "There is no topic", A6 "Sources say what content a skill contains, and nothing else", A7 generators, A3 daily play time, the header's "ask him" and "properties are guaranteed by derivation"); written by Claude.
-- What: CLAUDE.md opens with "Anthony's rulings (read first)", one line per ruling pointing to the design.md section that quotes him in full. A ruling is recorded in the turn he gives it, as a general rule in the design.md section it governs, with its line in the list, and the code is checked against it. Existing code and content are never evidence of the design. "Topic" is removed from the game (`Node.topic`, the stub DAG's topic fields) and the docs: every DAG node is a skill. Q-RANGES is withdrawn by Anthony (16:39, a skill has no range); Q-SOURCES is added.
-- Why: his rulings lived in transcripts and threads kept breaking them: the generator ruling was in P step 1 and design A7, yet grade 4's pools were drawn from generators and given ranges from published limits (12-02). CLAUDE.md is the file every session loads, so the list is where a thread meets the rulings before it works.
+- What: CLAUDE.md opens with "Anthony's rulings (read first)", one line per ruling pointing to the design.md section that quotes him in full. A ruling is recorded in the turn he gives it, as a general rule in the design.md section it governs, with its line in the list, and the code is checked against it. Existing code and content are never evidence of the design. "Topic" is removed from the game (`Node.topic`, the stub DAG's topic fields) and the docs: every DAG node is a skill. Q-SOURCES is added.
+- Why: his rulings lived in transcripts and threads kept breaking them: the generator ruling was in P step 1 and design A7, yet grade 4's pools were drawn from generators (12-02). CLAUDE.md is the file every session loads, so the list is where a thread meets the rulings before it works.
 - Supersedes: `Node.topic` (the town's placement hash now keys on the skill id); P §7.3 step 6 "Group stages into topics".
 
 ## 2026-12-02: Exams are content only
 
 - Who: Anthony, 16:54, on a decision card ("May grade 4 problems still come from state exams, filtered by their standards tags?"), chose "Exams as content only".
-- What: exam problems may still be sampled for what a skill contains, but no standard, tag, limit or range decides which skills exist, which problems are in a subject's domain, or how hard they are (design A6; CLAUDE.md ruling 2). Note 39 S3 is rewritten under it (next entry).
+- What: exam problems may still be sampled for what a skill contains, but no standard, tag or limit decides which skills exist, which problems are in a subject's domain, or how hard they are (design A6; CLAUDE.md ruling 2). Note 39 S3 is rewritten under it (next entry).
 - Why: his 16:38 ruling ("Sources can inform what content a topic contains. That's it.") left open whether a source's tags may set scope; he settled it.
 - Supersedes: see the next entry.
 
@@ -2514,11 +2502,11 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 ## 2026-12-02. Outside standards are not incorporated
 
-**Who.** Claude, after Anthony asked on 12-02 why grade 4 used outside standards and why a skill's range came up at all, and why the past decisions on generators were ignored.
+**Who.** Claude, after Anthony asked on 12-02 why grade 4 used outside standards and why the past decisions on generators were ignored.
 
-**What.** No outside standard or source statistic is used. Note 132 (ranges from the specification, then from the samples) is deleted and its question withdrawn; the per-parameter draws of P §7.18 rule 12 and their coverage checks are removed; gate G16 checks that every stored problem has a success. What a pool holds is decided by "2026-12-03: No stored problem is made by a program" below; the farthest-first pick over a generator's candidates that this entry first adopted was itself a generator and is gone.
+**What.** No outside standard or source statistic is used. Note 132 is deleted and its question withdrawn; the per-parameter draws of P §7.18 rule 12 and their coverage checks are removed; gate G16 checks that every stored problem has a success. What a pool holds is decided by "2026-12-03: No stored problem is made by a program" below; the farthest-first pick over a generator's candidates that this entry first adopted was itself a generator and is gone.
 
-**Why.** Anthony 12-02 16:38, replying to a report that a thread had used the published grade 4 standards: "Don't incorporate outside standards." On 12-03 13:10 he added that what problems a skill admits is part of the skill's own definition, so no rule talks about a skill's range.
+**Why.** Anthony 12-02 16:38, replying to a report that a thread had used the published grade 4 standards: "Don't incorporate outside standards." On 12-03 he added that what problems a skill has is part of the skill's own definition, and that no rule may rely on or dictate the structure of skills (design A6).
 
 ## 2026-12-02. Stored problems are shown solvable by their own worked solutions
 
@@ -2641,10 +2629,9 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Why: 71 readable parts were left undecided because no Book-I-only solution had been written, and a failed search decides nothing either way.
 - Result: 67 in, 1 out, 3 still unreadable; the screen's 189 undecided parts are all ones whose statements cannot be read.
 
-## 2026-12-03: No stored problem is made by a program
+## 2026-12-03: The game's problems are our own
 
-- Who: Claude (thread "Remove generated grade 4 problem pools"), after Anthony asked whether generators had come back after being removed twice (12-03 13:01).
-- What: every stored problem (bank, pool, single-step pool) is a source problem with its own numbers transcribed from the source, or a problem written by hand, one at a time, as a problem of its skill, with its worked solution. A generator may help a writer see a problem space; nothing it outputs is stored and no tool picks among its outputs. A pool short of POOL_PROBLEMS is reported short. CLAUDE.md rulings 2, 3 and 15, design A5, A6, A7 and Part D item 6, P §7.3 step 1 and §7.18 rule 12, note 39 S2 and S4, and note 128 say so.
-- Why: on 12-02 a generator's draws were renamed "candidates" and picked by a distance score; on 12-03 a program enumerated 308 single-step inputs up to 9,900,000 and called them "authored", citing a ruling he never made. Grade 4 also held 196 sampled problems whose numbers a generator drew from the item's description and 45 problems generated to extend the bank. Each time the rule said how a generator could be used, and each time a new name let one back in; a rule about what may be stored leaves no such opening.
-- Supersedes: the farthest-first pick over generator candidates (2026-12-02), the further draws for single-step pools (note 128 §2), the enumerated fill (note 128 §4 as first written), note 39 S2's "the generator writes its instances from the description", and `tools/extend.py`.
-
+- Who: Claude (thread "Remove generated grade 4 problem pools"), after Anthony asked whether generators had come back after being removed twice (12-03 13:01), and said that external problems are only examined to identify skills (13:23) and that finding skills and making the game's problems are unrelated procedures (13:24).
+- What: every problem the game poses is our own, written for its skill with its checked worked solution, and no program makes or picks it. Problems examined to find skills (external ones, and ones we write under note 39 S6 where sets are thin) are never posed. A generator may help whoever writes problems see a problem space; nothing it outputs is stored and no tool picks among its outputs. A pool short of POOL_PROBLEMS is reported short. CLAUDE.md rulings 2, 3 and 16, design A5, A6, A7 and Part D item 6, P §7.3 step 1 and §7.18 rule 12, and note 39 say so.
+- Why: on 12-02 a generator's draws were renamed "candidates" and picked by a distance score; on 12-03 a program enumerated 308 single-step inputs up to 9,900,000 and called them "authored", citing a ruling he never made. Grade 4 also held 196 sampled problems whose numbers a generator drew from the item's description and 45 problems generated to extend the bank, and it posed its sampled exam problems, reworded with the exam's numbers, as each item's first problem. A prohibition on what may be posed leaves no opening for a new name.
+- Supersedes: the farthest-first pick over generator candidates (2026-12-02), the further draws for single-step pools (note 128 §2), the enumerated fill (note 128 §4 as first written), note 39 S2's "the generator writes its instances from the description", `tools/extend.py`, the families' draw functions and declared parameters, the parameter certificates of §7.18 rule 12 (`construct.param_domain`, `enumerated_support`, `cells_from_cuts`) and their decision of 2026-11-29, and `construct.far`.

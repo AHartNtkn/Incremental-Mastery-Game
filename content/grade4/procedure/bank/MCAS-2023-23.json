@@ -1,12 +1,11 @@
 {
  "id": "MCAS-2023-23",
  "family": "equiv_numerator",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a_n": 1,
-  "a_d": 3,
-  "D": 12
+  "a_n": 4,
+  "a_d": 5,
+  "D": 10
  },
  "traces": [
   {
@@ -21,7 +20,7 @@
       "given:a_d"
      ],
      "result": "÷",
-     "reason": "divide: 12 ÷ 3",
+     "reason": "divide: 10 ÷ 5",
      "kind": "decision",
      "options": [
       "÷",
@@ -36,21 +35,21 @@
       "given:D",
       "given:a_d"
      ],
-     "result": 4,
-     "reason": "12 ÷ 3: 3 × 4 = 12",
+     "result": 2,
+     "reason": "10 ÷ 5: 5 × 2 = 10",
      "after": [
       "step:s1"
      ]
     },
     {
      "id": "s3",
-     "rule": "mul.one",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s2",
-      "given:a_n"
+      "given:a_n",
+      "step:s2"
      ],
-     "result": 4,
-     "reason": "1 × 4 is 4"
+     "result": 8,
+     "reason": "4 × 2"
     },
     {
      "id": "s4",
@@ -60,15 +59,15 @@
       "given:D"
      ],
      "result": [
-      4,
-      12
+      8,
+      10
      ],
-     "reason": "each part split into 4: 4/12"
+     "reason": "each part split into 2: 8/10"
     }
    ]
   },
   {
-   "method": "taught: the factor from 12 and 3 by ×",
+   "method": "taught: the factor from 10 and 5 by ×",
    "answer": "step:s4",
    "steps": [
     {
@@ -79,7 +78,7 @@
       "given:a_d"
      ],
      "result": "×",
-     "reason": "recall the fact: 3 × ? = 12",
+     "reason": "recall the fact: 5 × ? = 10",
      "kind": "decision",
      "options": [
       "÷",
@@ -94,21 +93,21 @@
       "given:a_d",
       "given:D"
      ],
-     "result": 4,
-     "reason": "3 × what is 12? 4",
+     "result": 2,
+     "reason": "5 × what is 10? 2",
      "after": [
       "step:s1"
      ]
     },
     {
      "id": "s3",
-     "rule": "mul.one",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s2",
-      "given:a_n"
+      "given:a_n",
+      "step:s2"
      ],
-     "result": 4,
-     "reason": "1 × 4 is 4"
+     "result": 8,
+     "reason": "4 × 2"
     },
     {
      "id": "s4",
@@ -118,10 +117,10 @@
       "given:D"
      ],
      "result": [
-      4,
-      12
+      8,
+      10
      ],
-     "reason": "each part split into 4: 4/12"
+     "reason": "each part split into 2: 8/10"
     }
    ]
   }

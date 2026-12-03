@@ -54,7 +54,7 @@ Let E_δ(T) be a player's earnings at its last mastery, every puzzle at its best
    - at every return while the course is not mastered, some coin item is open and affordable now or at the next return (the designer: "there's always some incentive to build them up").
 
    Also give a monument price: one item per puzzle, opening with a fixed set of skills, costing more than any level, and affordable within one return of its opening for every player in the class.
-3. **Name the free parameters** the answers leave (for example F_max, u, the gate spacing). For each, give what it controls in play, its admissible range under §2, and what moving it trades off.
+3. **Name the free parameters** the answers leave (for example F_max, u, the gate spacing). For each, give what it controls in play, its admissible values under §2, and what moving it trades off.
 
 **What each answer changes.**
 - A rule from question 1 replaces the game's production and gates. The coin bound on the number of puzzles becomes its largest P.

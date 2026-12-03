@@ -1,12 +1,11 @@
 {
  "id": "MCAS-2021-17",
  "family": "to_improper",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "w": 2,
-  "n": 2,
-  "d": 5
+  "w": 3,
+  "n": 1,
+  "d": 4
  },
  "traces": [
   {
@@ -19,8 +18,8 @@
      "inputs": [
       "given:d"
      ],
-     "result": 5,
-     "reason": "a whole is 5/5"
+     "result": 4,
+     "reason": "a whole is 4/4"
     },
     {
      "id": "s2",
@@ -29,8 +28,8 @@
       "given:w",
       "step:s1"
      ],
-     "result": 10,
-     "reason": "2 × 5"
+     "result": 12,
+     "reason": "3 × 4"
     },
     {
      "id": "s3",
@@ -39,8 +38,8 @@
       "step:s2",
       "given:n"
      ],
-     "result": 12,
-     "reason": "10 + 2"
+     "result": 13,
+     "reason": "12 + 1"
     },
     {
      "id": "s4",
@@ -50,10 +49,10 @@
       "given:d"
      ],
      "result": [
-      12,
-      5
+      13,
+      4
      ],
-     "reason": "12 parts of size 1/5 is 12/5"
+     "reason": "13 parts of size 1/4 is 13/4"
     }
    ]
   }

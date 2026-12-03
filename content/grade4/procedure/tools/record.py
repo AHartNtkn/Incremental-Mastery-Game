@@ -605,10 +605,9 @@ def record(only=None, out=None):
                       "an empty, unlabelled place for the product",
             "layout_id": "rack",
             "success": "the one step committed and accepted by its production",
-            "support": {"status": "certified", "method": "enumerated", "instances": 1, "anchor": q["id"],
+            "support": {"status": "certified", "method": "pool", "instances": 1, "anchor": q["id"],
                         "certificate": f"procedure/bank/{p.name} (its one instance, step-checked when written)",
-                        "covers": "rule 12 over a one-instance Θ: the stored trace is step-checked (totality, correctness); "
-                                  "its evidence and result occur at the same step of the sampled problem it was written from"},
+                        "covers": "its stored problem, step-checked"},
         }
     # Registry equivalences (note 35 L1: aliases only under declared equivalences), read by procedure/dag.py
     for fid, (canon, why) in ({} if only else getattr(P, "SAME_TASK", {})).items():     # declared in productions.py (kernel)

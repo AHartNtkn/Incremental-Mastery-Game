@@ -1,20 +1,19 @@
 {
  "id": "MCAS-2025-22",
  "family": "add_missing",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a": 736,
-  "s": 1901,
+  "a": 839,
+  "s": 5207,
   "story": [
    {
-    "text": "736 + □ = 1,901. What number goes in the box?",
+    "text": "839 + □ = 5,207. What number goes in the box?",
     "asks": [
      {
       "situation": "equation_addend",
       "q": [
-       1901,
-       736
+       5207,
+       839
       ]
      }
     ]
@@ -24,7 +23,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s17",
+   "answer": "step:s20",
    "steps": [
     {
      "id": "s1",
@@ -33,10 +32,10 @@
       "given:story#0"
      ],
      "result": [
-      1901,
-      736
+      5207,
+      839
      ],
-     "reason": "the equation: 736 and the unknown make 1,901, so the unknown is the missing part"
+     "reason": "the equation: 839 and the unknown make 5,207, so the unknown is the missing part"
     },
     {
      "id": "s2",
@@ -45,12 +44,12 @@
       "step:s1#0"
      ],
      "result": [
-      1,
+      7,
       0,
-      9,
-      1
+      2,
+      5
      ],
-     "reason": "write the sum, 1,901, in the place-value chart, one digit per place"
+     "reason": "write the sum, 5,207, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -59,11 +58,11 @@
       "step:s1#1"
      ],
      "result": [
-      6,
+      9,
       3,
-      7
+      8
      ],
-     "reason": "write the addend given, 736, in the place-value chart, one digit per place"
+     "reason": "write the addend given, 839, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -73,7 +72,7 @@
       "step:s3#0"
      ],
      "result": "regroup",
-     "reason": "1 is less than 6, so take a ten from the next place",
+     "reason": "7 is less than 9, so take a ten from the next place",
      "kind": "decision",
      "options": [
       "regroup",
@@ -106,7 +105,7 @@
       "step:s2#2"
      ],
      "result": "take one here",
-     "reason": "the hundreds hold 9: take one here",
+     "reason": "the hundreds hold 2: take one here",
      "kind": "decision",
      "options": [
       "look further left",
@@ -123,8 +122,8 @@
      "inputs": [
       "step:s2#2"
      ],
-     "result": 8,
-     "reason": "take one from the hundreds: 9 becomes 8",
+     "result": 1,
+     "reason": "take one from the hundreds: 2 becomes 1",
      "after": [
       "step:s6"
      ]
@@ -153,8 +152,8 @@
      "inputs": [
       "step:s2#0"
      ],
-     "result": 11,
-     "reason": "the ten you took joins the ones: 1 becomes 11"
+     "result": 17,
+     "reason": "the ten you took joins the ones: 7 becomes 17"
     },
     {
      "id": "s11",
@@ -163,8 +162,8 @@
       "step:s10",
       "step:s3#0"
      ],
-     "result": 5,
-     "reason": "subtract the ones digits: 11 − 6"
+     "result": 8,
+     "reason": "subtract the ones digits: 17 − 9"
     },
     {
      "id": "s12",
@@ -202,8 +201,8 @@
       "step:s7",
       "step:s3#2"
      ],
-     "result": "no regroup",
-     "reason": "8 is at least 7, so subtract the hundreds as they are",
+     "result": "regroup",
+     "reason": "1 is less than 8, so take a ten from the next place",
      "kind": "decision",
      "options": [
       "regroup",
@@ -213,37 +212,73 @@
     },
     {
      "id": "s15",
-     "rule": "sub.fact",
+     "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s7",
-      "step:s3#2"
+      "step:s2#3"
      ],
-     "result": 1,
-     "reason": "subtract the hundreds digits: 8 − 7",
+     "result": "take one here",
+     "reason": "the thousands hold 5: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
      "after": [
       "step:s14"
      ]
     },
     {
      "id": "s16",
-     "rule": "copy",
+     "rule": "sub.lend",
      "inputs": [
       "step:s2#3"
      ],
-     "result": 1,
-     "reason": "nothing else in the thousands: bring the 1 down"
+     "result": 4,
+     "reason": "take one from the thousands: 5 becomes 4",
+     "after": [
+      "step:s15"
+     ]
     },
     {
      "id": "s17",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 11,
+     "reason": "the ten you took joins the hundreds: 1 becomes 11"
+    },
+    {
+     "id": "s18",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s17",
+      "step:s3#2"
+     ],
+     "result": 3,
+     "reason": "subtract the hundreds digits: 11 − 8"
+    },
+    {
+     "id": "s19",
+     "rule": "copy",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 4,
+     "reason": "nothing else in the thousands: bring the 4 down"
+    },
+    {
+     "id": "s20",
      "rule": "pv.compose",
      "inputs": [
-      "step:s16",
-      "step:s15",
+      "step:s19",
+      "step:s18",
       "step:s13",
       "step:s11"
      ],
-     "result": 1165,
-     "reason": "read the missing number off the chart: 1165"
+     "result": 4368,
+     "reason": "read the missing number off the chart: 4368"
     }
    ]
   }

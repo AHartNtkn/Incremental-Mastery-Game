@@ -1,13 +1,12 @@
 {
  "id": "MCAS-2018-35b",
  "family": "equiv_test",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a_n": 7,
-  "a_d": 9,
-  "c_n": 3,
-  "c_d": 4
+  "a_n": 2,
+  "a_d": 3,
+  "c_n": 6,
+  "c_d": 8
  },
  "traces": [
   {
@@ -40,7 +39,7 @@
       "given:c_d"
      ],
      "result": "use the product of the denominators",
-     "reason": "neither 9 nor 4 is a multiple of the other: use 9 × 4",
+     "reason": "neither 3 nor 8 is a multiple of the other: use 3 × 8",
      "kind": "decision",
      "options": [
       "already the same",
@@ -59,8 +58,8 @@
       "given:a_d",
       "given:c_d"
      ],
-     "result": 36,
-     "reason": "9 × 4",
+     "result": 24,
+     "reason": "3 × 8",
      "after": [
       "step:s2"
      ]
@@ -72,8 +71,8 @@
       "given:a_n",
       "given:c_d"
      ],
-     "result": 28,
-     "reason": "7 × 4"
+     "result": 16,
+     "reason": "2 × 8"
     },
     {
      "id": "s5",
@@ -82,8 +81,8 @@
       "given:c_n",
       "given:a_d"
      ],
-     "result": 27,
-     "reason": "3 × 9"
+     "result": 18,
+     "reason": "6 × 3"
     },
     {
      "id": "s6",
@@ -94,8 +93,8 @@
       "step:s5",
       "step:s3"
      ],
-     "result": ">",
-     "reason": "both in thirty-sixths: compare how many, 28 and 27"
+     "result": "<",
+     "reason": "both in twenty-fourths: compare how many, 16 and 18"
     },
     {
      "id": "s7",
@@ -104,13 +103,13 @@
       "step:s6"
      ],
      "result": false,
-     "reason": "the fractions are equivalent only if the relation is =: it is >, so they are not"
+     "reason": "the fractions are equivalent only if the relation is =: it is <, so they are not"
     }
    ]
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s7",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
@@ -137,8 +136,8 @@
       "given:a_n",
       "given:c_n"
      ],
-     "result": "use the product of the numerators",
-     "reason": "neither 7 nor 3 is a multiple of the other: use 7 × 3",
+     "result": "scale one fraction",
+     "reason": "6 is a multiple of 2: scale the fraction with fewer parts",
      "kind": "decision",
      "options": [
       "already the same",
@@ -152,57 +151,193 @@
     },
     {
      "id": "s3",
-     "rule": "mul.fact",
+     "rule": "meth.divide",
      "inputs": [
-      "given:a_n",
-      "given:c_n"
+      "given:c_n",
+      "given:a_n"
      ],
-     "result": 21,
-     "reason": "7 × 3",
+     "result": "÷",
+     "reason": "divide: 6 ÷ 2",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
      "after": [
       "step:s2"
      ]
     },
     {
      "id": "s4",
-     "rule": "mul.fact",
+     "rule": "div.fact",
      "inputs": [
-      "given:a_d",
-      "given:c_n"
+      "given:c_n",
+      "given:a_n"
      ],
-     "result": 27,
-     "reason": "9 × 3"
+     "result": 3,
+     "reason": "6 ÷ 2: 2 × 3 = 6",
+     "after": [
+      "step:s3"
+     ]
     },
     {
      "id": "s5",
      "rule": "mul.fact",
      "inputs": [
-      "given:c_d",
-      "given:a_n"
+      "given:a_n",
+      "step:s4"
      ],
-     "result": 28,
-     "reason": "4 × 7"
+     "result": 6,
+     "reason": "2 × 3"
     },
     {
      "id": "s6",
-     "rule": "frac.via_numerators",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s3",
-      "step:s4",
-      "step:s3",
-      "step:s5"
+      "given:a_d",
+      "step:s4"
      ],
-     "result": ">",
-     "reason": "the same number of parts: twenty-sevenths are larger than twenty-eighths, so 21/27 is greater than 21/28"
+     "result": 9,
+     "reason": "3 × 3"
     },
     {
      "id": "s7",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s5",
+      "step:s6",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: ninths are smaller than eighths, so 6/9 is less than 6/8"
+    },
+    {
+     "id": "s8",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s6"
+      "step:s7"
      ],
      "result": false,
-     "reason": "the fractions are equivalent only if the relation is =: it is >, so they are not"
+     "reason": "the fractions are equivalent only if the relation is =: it is <, so they are not"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts, the factor from 6 and 2 by ×",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_numerators",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "compare the sizes of the parts",
+     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": "scale one fraction",
+     "reason": "6 is a multiple of 2: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:c_n",
+      "given:a_n"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 6",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": 3,
+     "reason": "2 × what is 6? 3",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "step:s4"
+     ],
+     "result": 6,
+     "reason": "2 × 3"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "step:s4"
+     ],
+     "result": 9,
+     "reason": "3 × 3"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s5",
+      "step:s6",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: ninths are smaller than eighths, so 6/9 is less than 6/8"
+    },
+    {
+     "id": "s8",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": false,
+     "reason": "the fractions are equivalent only if the relation is =: it is <, so they are not"
     }
    ]
   }

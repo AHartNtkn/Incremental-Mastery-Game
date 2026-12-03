@@ -1,12 +1,13 @@
 {
  "id": "MCAS-2022-20",
  "family": "model_product",
- "numbers": "generated from the description",
- "params": {
-  "unit": true
- },
+ "numbers": "written by hand from the item's description",
  "givens": {
   "shapes": [
+   [
+    6,
+    1
+   ],
    [
     6,
     1
@@ -28,7 +29,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s17",
+   "answer": "step:s21",
    "steps": [
     {
      "id": "s1",
@@ -36,7 +37,7 @@
      "inputs": [
       "given:shapes"
      ],
-     "result": 4,
+     "result": 5,
      "reason": "count the shapes"
     },
     {
@@ -134,6 +135,35 @@
     },
     {
      "id": "s9",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:shapes#4"
+     ],
+     "result": 6,
+     "reason": "count the equal parts of shape 5",
+     "after": [
+      "step:s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s9",
+      "step:s2"
+     ],
+     "result": "already the same",
+     "reason": "shape 5 is cut into 6 parts too: the parts are the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s11",
      "rule": "cnt.shaded",
      "inputs": [
       "given:shapes#0"
@@ -141,11 +171,11 @@
      "result": 1,
      "reason": "count the shaded parts of shape 1",
      "after": [
-      "step:s8"
+      "step:s10"
      ]
     },
     {
-     "id": "s10",
+     "id": "s12",
      "rule": "cnt.shaded",
      "inputs": [
       "given:shapes#1"
@@ -154,17 +184,17 @@
      "reason": "count the shaded parts of shape 2"
     },
     {
-     "id": "s11",
+     "id": "s13",
      "rule": "test.equal",
      "inputs": [
-      "step:s10",
-      "step:s9"
+      "step:s12",
+      "step:s11"
      ],
      "result": true,
      "reason": "shape 2 has 1 shaded, the same as shape 1"
     },
     {
-     "id": "s12",
+     "id": "s14",
      "rule": "cnt.shaded",
      "inputs": [
       "given:shapes#2"
@@ -173,17 +203,17 @@
      "reason": "count the shaded parts of shape 3"
     },
     {
-     "id": "s13",
+     "id": "s15",
      "rule": "test.equal",
      "inputs": [
-      "step:s12",
-      "step:s9"
+      "step:s14",
+      "step:s11"
      ],
      "result": true,
      "reason": "shape 3 has 1 shaded, the same as shape 1"
     },
     {
-     "id": "s14",
+     "id": "s16",
      "rule": "cnt.shaded",
      "inputs": [
       "given:shapes#3"
@@ -192,20 +222,39 @@
      "reason": "count the shaded parts of shape 4"
     },
     {
-     "id": "s15",
+     "id": "s17",
      "rule": "test.equal",
      "inputs": [
-      "step:s14",
-      "step:s9"
+      "step:s16",
+      "step:s11"
      ],
      "result": true,
      "reason": "shape 4 has 1 shaded, the same as shape 1"
     },
     {
-     "id": "s16",
+     "id": "s18",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:shapes#4"
+     ],
+     "result": 1,
+     "reason": "count the shaded parts of shape 5"
+    },
+    {
+     "id": "s19",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s18",
+      "step:s11"
+     ],
+     "result": true,
+     "reason": "shape 5 has 1 shaded, the same as shape 1"
+    },
+    {
+     "id": "s20",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s9",
+      "step:s11",
       "step:s2"
      ],
      "result": [
@@ -215,20 +264,20 @@
      "reason": "each shape: 1 part of size 1/6 is 1/6"
     },
     {
-     "id": "s17",
+     "id": "s21",
      "rule": "ans.state",
      "inputs": [
       "step:s1",
-      "step:s16"
+      "step:s20"
      ],
      "result": [
-      4,
+      5,
       [
        1,
        6
       ]
      ],
-     "reason": "4 equal groups of 1/6: 4 × 1/6"
+     "reason": "5 equal groups of 1/6: 5 × 1/6"
     }
    ]
   }

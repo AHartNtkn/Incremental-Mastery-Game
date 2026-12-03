@@ -1,21 +1,20 @@
 {
  "id": "MCAS-2021-4",
  "family": "whole_times_story",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "k": 2,
-  "a_n": 2,
-  "a_d": 3,
+  "k": 4,
+  "a_n": 5,
+  "a_d": 6,
   "story": [
    {
-    "text": "A runner runs 2/3 mile each day for 2 days. How many miles does the runner run, as a fraction?",
+    "text": "A runner runs 5/6 mile each day for 4 days. How many miles does the runner run, as a fraction?",
     "asks": [
      {
       "situation": "equal_groups_total",
       "q": [
-       2,
-       2
+       4,
+       5
       ]
      }
     ]
@@ -34,8 +33,8 @@
       "given:a_n",
       "given:a_d"
      ],
-     "result": 2,
-     "reason": "2/3 is 2 parts of size 1/3"
+     "result": 5,
+     "reason": "5/6 is 5 parts of size 1/6"
     },
     {
      "id": "s2",
@@ -45,10 +44,10 @@
       "step:s1"
      ],
      "result": [
-      2,
-      2
+      4,
+      5
      ],
-     "reason": "equal groups, 2 and 2, and the total is wanted: it is the product of the two (2 × 2/3)"
+     "reason": "equal groups, 4 and 5, and the total is wanted: it is the product of the two (4 × 5/6)"
     },
     {
      "id": "s3",
@@ -57,8 +56,8 @@
       "step:s2#0",
       "step:s2#1"
      ],
-     "result": 4,
-     "reason": "2 × 2"
+     "result": 20,
+     "reason": "4 × 5"
     },
     {
      "id": "s4",
@@ -68,10 +67,10 @@
       "given:a_d"
      ],
      "result": [
-      4,
-      3
+      20,
+      6
      ],
-     "reason": "4 parts of size 1/3 is 4/3"
+     "reason": "20 parts of size 1/6 is 20/6"
     }
    ]
   }

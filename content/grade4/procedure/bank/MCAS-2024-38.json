@@ -1,19 +1,16 @@
 {
  "id": "MCAS-2024-38",
  "family": "digit_ratio",
- "numbers": "generated from the description",
- "params": {
-  "digits": 5
- },
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a": 33156,
-  "b": 94769,
-  "digit": 6
+  "a": 17960,
+  "b": 72305,
+  "digit": 7
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s6",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -22,13 +19,13 @@
       "given:a"
      ],
      "result": [
+      0,
       6,
-      5,
-      1,
-      3,
-      3
+      9,
+      7,
+      1
      ],
-     "reason": "write the first number, 33,156, in the place-value chart, one digit per place"
+     "reason": "write the first number, 17,960, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
@@ -37,53 +34,63 @@
       "step:s1",
       "given:digit"
      ],
-     "result": 0,
-     "reason": "find the 6 in the first number: it is in the ones"
+     "result": 3,
+     "reason": "find the 7 in the first number: it is in the thousands"
     },
     {
      "id": "s3",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s1#3",
+      "step:s2"
+     ],
+     "result": 7000,
+     "reason": "a 7 in the thousands is worth 7,000"
+    },
+    {
+     "id": "s4",
      "rule": "pv.split",
      "inputs": [
       "given:b"
      ],
      "result": [
-      9,
-      6,
-      7,
-      4,
-      9
+      5,
+      0,
+      3,
+      2,
+      7
      ],
-     "reason": "write the second number, 94,769, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.place_of",
-     "inputs": [
-      "step:s3",
-      "given:digit"
-     ],
-     "result": 1,
-     "reason": "find the 6 in the second number: it is in the tens"
+     "reason": "write the second number, 72,305, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
-     "rule": "pv.term_tens",
+     "rule": "pv.place_of",
      "inputs": [
-      "step:s3#1",
-      "step:s4"
+      "step:s4",
+      "given:digit"
      ],
-     "result": 60,
-     "reason": "a 6 in the tens is worth 60"
+     "result": 4,
+     "reason": "find the 7 in the second number: it is in the ten-thousands"
     },
     {
      "id": "s6",
+     "rule": "pv.term_ten_thousands",
+     "inputs": [
+      "step:s4#4",
+      "step:s5"
+     ],
+     "result": 70000,
+     "reason": "a 7 in the ten-thousands is worth 70,000"
+    },
+    {
+     "id": "s7",
      "rule": "pv.place_ratio",
      "inputs": [
-      "step:s5",
-      "step:s1#0"
+      "step:s6",
+      "step:s3"
      ],
      "result": 10,
-     "reason": "60 is 10 times 6: each place is ten times the one to its right"
+     "reason": "70,000 is 10 times 7,000: each place is ten times the one to its right"
     }
    ]
   }

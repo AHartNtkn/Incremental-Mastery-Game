@@ -1,18 +1,17 @@
 {
  "id": "MCAS-2021-36",
  "family": "digit_ratio_test",
- "numbers": "generated from the description",
- "params": {},
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "a": 64862,
-  "b": 38028,
+  "a": 60284,
+  "b": 26917,
   "digit": 2,
-  "ratio": 10
+  "ratio": 100
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s7",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
@@ -21,13 +20,13 @@
       "given:a"
      ],
      "result": [
-      2,
-      6,
-      8,
       4,
+      8,
+      2,
+      0,
       6
      ],
-     "reason": "write the first number, 64,862, in the place-value chart, one digit per place"
+     "reason": "write the first number, 60,284, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
@@ -36,63 +35,73 @@
       "step:s1",
       "given:digit"
      ],
-     "result": 0,
-     "reason": "find the 2 in the first number: it is in the ones"
+     "result": 2,
+     "reason": "find the 2 in the first number: it is in the hundreds"
     },
     {
      "id": "s3",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s1#2",
+      "step:s2"
+     ],
+     "result": 200,
+     "reason": "a 2 in the hundreds is worth 200"
+    },
+    {
+     "id": "s4",
      "rule": "pv.split",
      "inputs": [
       "given:b"
      ],
      "result": [
-      8,
-      2,
-      0,
-      8,
-      3
+      7,
+      1,
+      9,
+      6,
+      2
      ],
-     "reason": "write the second number, 38,028, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.place_of",
-     "inputs": [
-      "step:s3",
-      "given:digit"
-     ],
-     "result": 1,
-     "reason": "find the 2 in the second number: it is in the tens"
+     "reason": "write the second number, 26,917, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
-     "rule": "pv.term_tens",
+     "rule": "pv.place_of",
      "inputs": [
-      "step:s3#1",
-      "step:s4"
+      "step:s4",
+      "given:digit"
      ],
-     "result": 20,
-     "reason": "a 2 in the tens is worth 20"
+     "result": 4,
+     "reason": "find the 2 in the second number: it is in the ten-thousands"
     },
     {
      "id": "s6",
-     "rule": "pv.place_ratio",
+     "rule": "pv.term_ten_thousands",
      "inputs": [
-      "step:s5",
-      "step:s1#0"
+      "step:s4#4",
+      "step:s5"
      ],
-     "result": 10,
-     "reason": "20 is 10 times 2: each place is ten times the one to its right"
+     "result": 20000,
+     "reason": "a 2 in the ten-thousands is worth 20,000"
     },
     {
      "id": "s7",
-     "rule": "test.equal",
+     "rule": "pv.place_ratio",
      "inputs": [
       "step:s6",
+      "step:s3"
+     ],
+     "result": 100,
+     "reason": "20,000 is 100 times 200: each place is ten times the one to its right"
+    },
+    {
+     "id": "s8",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
       "given:ratio"
      ],
      "result": true,
-     "reason": "it is 10 times; the statement says 10 times"
+     "reason": "it is 100 times; the statement says 100 times"
     }
    ]
   }

@@ -17,21 +17,22 @@ done.
    another skill are skills. "Topic" is not a concept: nothing groups
    skills into topics, stages or chapters (design.md "Words used in this
    file", Skill).
-2. **No outside standards; exams are content only.** Outside standards
-   are not incorporated (12-02 16:38). Exam problems say what content a
-   skill contains, and their standards tags do not filter which items are
-   in (card, 12-02 16:54). Where problem sets are few or missing, we write
-   our own aimed at full coverage, with our own worked solutions, and fill
-   gaps in sampled banks the same way (note 39 S6).
-3. **No stored problem is made by a program.** Every stored problem
-   (bank, pool, single-step pool) is a source problem with its own numbers
-   transcribed from the source, or a problem one of us wrote by hand, one
-   at a time, with its worked solution. A generator may help a writer see
-   what a problem space holds; nothing it outputs is stored, and no tool
-   picks among its outputs, since a picker over a generator is still a
-   generator. Nothing is generated during play. The count, 30, is derived
-   from the game's forgetting model (design.md Part D item 6). A pool
-   short of 30 is reported short and written for, never filled by a
+2. **External problems are examined only to find skills.** Sources say
+   what content a skill contains, and nothing more; outside standards are
+   not incorporated (12-02 16:38), and their tags do not filter which
+   items are in (card, 12-02 16:54). Where problem sets are few or missing,
+   we write problems covering the subject and solve them ourselves so the
+   skills can be found from those solutions (note 39 S6). None of these
+   problems, external or ours, is ever posed in the game.
+3. **Every problem the game poses is our own, and no program makes or
+   picks it.** Each skill's posed problems are written for that skill,
+   each with its checked worked solution (P §7.18 rule 12). Finding skills
+   and making the game's problems are unrelated procedures: neither reads
+   the other's problems. A generator may help a writer see what a problem
+   space holds; nothing it outputs is stored, since a picker over a
+   generator is still a generator. Nothing is generated during play. The
+   count, 30, is derived from the game's forgetting model (design.md Part
+   D item 6). A pool short of 30 is reported short, never filled by a
    program. Calling a program's output "candidates", "chosen", "authored"
    or "generated from the description" does not change what it is: that
    renaming is how generators came back after he had them removed twice
@@ -72,8 +73,9 @@ done.
     finished, never grade 4's (A11, 12-03 00:54). A missing Book I skill is
     not acceptable; questions should outnumber skills about tenfold (A11,
     12-02 17:04).
-11. **A step whose answer never changes is not failed for copying** (A7,
-    12-02 19:52; note 135): every other G4 check stays.
+11. **Copying the worked example is skill-free only where what is copied
+    is not the skill itself** (A7; note 135): G4 computes this for every
+    skill from its own problems; every other G4 check stays.
 12. **Puzzles are generated until there are enough distinct, high-quality
     ones.** "make lots and lots ... of different puzzles", then pick "the
     ones which are best, as well as which ones are the most unique" (11-26
@@ -112,16 +114,15 @@ done.
     written into note 128, a decision, the questions file and code, and
     used to justify problems up to 9,900,000.
 
-16. **No rule, note or procedure talks about a skill's range.** What
-    problems a skill admits is part of that skill's own definition; the
-    procedure does not assume skills have any particular structure
-    (Anthony, 12-03 13:10).
+16. **Nothing in the repo assumes or dictates the structure of a skill.**
+    Each skill's own definition determines what its problems are and what
+    form they take; every rule, gate and tool applies the same way to every
+    skill, whatever its structure (Anthony, 12-03 13:10, 13:17, 13:18; A6).
 
 **Existing code and content are never evidence of the design.** The
 generator ruling was in procedure P step 1 and design.md A7, but grade 4's
 pool code drew problems from generators anyway, and on 12-02 threads built
-pool sizes and "ranges from the published limits" on that code without
-checking it. Before you build on code or content, check it against
+pool sizes on that code without checking it. Before you build on code or content, check it against
 design.md and the procedure that governs it; where they differ, the code
 is the thing to fix, and you say so.
 
@@ -157,7 +158,7 @@ project."
   values are not something I should be passing judgement on", 12-01 20:54).
 - When the constraints do not determine a number uniquely, characterize
   the free knobs: yourself, or by a self-contained research ask. For each
-  knob, say what it is, its admissible range under the existing
+  knob, say what it is, its admissible values under the existing
   constraints, and what each setting trades off. Then propose common-sense
   additional constraints (goals, not values) to Anthony to pick from. (12-02 00:30: "If the constraints aren't enough, to uniquely determine a number, then you have to characterize (or ask researchers to characterize) the knobs which can be used to add new constraints. I would expect you to run common sense suggestions by me, but so far you've just done guess and check.")
   Never fix the value by guess and check, by simulating a stand-in player,

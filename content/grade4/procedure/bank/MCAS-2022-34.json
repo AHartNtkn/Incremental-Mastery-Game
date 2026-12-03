@@ -1,26 +1,23 @@
 {
  "id": "MCAS-2022-34",
  "family": "angle_missing",
- "numbers": "generated from the description",
- "params": {
-  "parts": 2
- },
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "whole": 142,
+  "whole": 125,
   "known": [
-   84,
-   26
+   45,
+   30
   ],
   "story": [
    {
-    "text": "A 142° angle is split into parts, and the known parts measure 84° and 26°. How many degrees is the part that is left?",
+    "text": "A 125° angle is split into parts, and the known parts measure 45° and 30°. How many degrees is the part that is left?",
     "asks": [
      {
       "situation": "missing_part",
       "q": [
-       142,
-       84,
-       26
+       125,
+       45,
+       30
       ]
      }
     ]
@@ -30,7 +27,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s20",
+   "answer": "step:s16",
    "steps": [
     {
      "id": "s1",
@@ -39,11 +36,11 @@
       "given:story#0"
      ],
      "result": [
-      142,
-      84,
-      26
+      125,
+      45,
+      30
      ],
-     "reason": "142 in all, and 84 and 26 of it known: the rest is the missing part"
+     "reason": "125 in all, and 45 and 30 of it known: the rest is the missing part"
     },
     {
      "id": "s2",
@@ -69,11 +66,11 @@
       "step:s1#0"
      ],
      "result": [
+      5,
       2,
-      4,
       1
      ],
-     "reason": "write what is left so far, 142, in the place-value chart, one digit per place",
+     "reason": "write what is left so far, 125, in the place-value chart, one digit per place",
      "after": [
       "step:s2"
      ]
@@ -85,10 +82,10 @@
       "step:s1#1"
      ],
      "result": [
-      4,
-      8
+      5,
+      4
      ],
-     "reason": "write the next of the known parts, 84, in the place-value chart, one digit per place"
+     "reason": "write the next of the known parts, 45, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
@@ -96,6 +93,35 @@
      "inputs": [
       "step:s3#0",
       "step:s4#0"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 5, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": 0,
+     "reason": "subtract the ones digits: 5 − 5: nothing is left",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s3#1",
+      "step:s4#1"
      ],
      "result": "regroup",
      "reason": "2 is less than 4, so take a ten from the next place",
@@ -107,72 +133,7 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s6",
-     "rule": "sub.decide_lend_here",
-     "inputs": [
-      "step:s3#1"
-     ],
-     "result": "take one here",
-     "reason": "the tens hold 4: take one here",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0",
-     "after": [
-      "step:s5"
-     ]
-    },
-    {
-     "id": "s7",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s3#1"
-     ],
-     "result": 3,
-     "reason": "take one from the tens: 4 becomes 3",
-     "after": [
-      "step:s6"
-     ]
-    },
-    {
      "id": "s8",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s3#0"
-     ],
-     "result": 12,
-     "reason": "the ten you took joins the ones: 2 becomes 12"
-    },
-    {
-     "id": "s9",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s8",
-      "step:s4#0"
-     ],
-     "result": 8,
-     "reason": "subtract the ones digits: 12 − 4"
-    },
-    {
-     "id": "s10",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s7",
-      "step:s4#1"
-     ],
-     "result": "regroup",
-     "reason": "3 is less than 8, so take a ten from the next place",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s11",
      "rule": "sub.decide_lend_here",
      "inputs": [
       "step:s3#2"
@@ -186,11 +147,11 @@
      ],
      "feature": "the next place holds 0",
      "after": [
-      "step:s10"
+      "step:s7"
      ]
     },
     {
-     "id": "s12",
+     "id": "s9",
      "rule": "sub.lend",
      "inputs": [
       "step:s3#2"
@@ -198,113 +159,94 @@
      "result": 0,
      "reason": "take one from the hundreds: 1 becomes 0",
      "after": [
-      "step:s11"
+      "step:s8"
      ]
     },
     {
-     "id": "s13",
+     "id": "s10",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s7"
+      "step:s3#1"
      ],
-     "result": 13,
-     "reason": "the ten you took joins the tens: 3 becomes 13"
+     "result": 12,
+     "reason": "the ten you took joins the tens: 2 becomes 12"
     },
     {
-     "id": "s14",
+     "id": "s11",
      "rule": "sub.fact",
      "inputs": [
-      "step:s13",
+      "step:s10",
       "step:s4#1"
      ],
-     "result": 5,
-     "reason": "subtract the tens digits: 13 − 8"
+     "result": 8,
+     "reason": "subtract the tens digits: 12 − 4"
     },
     {
-     "id": "s15",
+     "id": "s12",
      "rule": "pv.split",
      "inputs": [
       "step:s1#2"
      ],
      "result": [
-      6,
-      2
+      0,
+      3
      ],
-     "reason": "write the next of the known parts, 26, in the place-value chart, one digit per place"
+     "reason": "write the next of the known parts, 30, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s6",
+      "step:s12#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s14",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s11",
+      "step:s12#1"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 3, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s11",
+      "step:s12#1"
+     ],
+     "result": 5,
+     "reason": "subtract the tens digits: 8 − 3",
+     "after": [
+      "step:s14"
+     ]
     },
     {
      "id": "s16",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s9",
-      "step:s15#0"
-     ],
-     "result": "no regroup",
-     "reason": "8 is at least 6, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s17",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s9",
-      "step:s15#0"
-     ],
-     "result": 2,
-     "reason": "subtract the ones digits: 8 − 6",
-     "after": [
-      "step:s16"
-     ]
-    },
-    {
-     "id": "s18",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s14",
-      "step:s15#1"
-     ],
-     "result": "no regroup",
-     "reason": "5 is at least 2, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s19",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s14",
-      "step:s15#1"
-     ],
-     "result": 3,
-     "reason": "subtract the tens digits: 5 − 2",
-     "after": [
-      "step:s18"
-     ]
-    },
-    {
-     "id": "s20",
      "rule": "pv.compose",
      "inputs": [
-      "step:s19",
-      "step:s17"
+      "step:s15",
+      "step:s13"
      ],
-     "result": 32,
-     "reason": "read what is left off the chart: 32"
+     "result": 50,
+     "reason": "read what is left off the chart: 50"
     }
    ]
   },
   {
    "method": "taught: the known parts by add the known parts first",
-   "answer": "step:s22",
+   "answer": "step:s17",
    "steps": [
     {
      "id": "s1",
@@ -313,11 +255,11 @@
       "given:story#0"
      ],
      "result": [
-      142,
-      84,
-      26
+      125,
+      45,
+      30
      ],
-     "reason": "142 in all, and 84 and 26 of it known: the rest is the missing part"
+     "reason": "125 in all, and 45 and 30 of it known: the rest is the missing part"
     },
     {
      "id": "s2",
@@ -343,10 +285,10 @@
       "step:s1#1"
      ],
      "result": [
-      4,
-      8
+      5,
+      4
      ],
-     "reason": "write the first of the known parts, 84, in the place-value chart, one digit per place",
+     "reason": "write the first of the known parts, 45, in the place-value chart, one digit per place",
      "after": [
       "step:s2"
      ]
@@ -358,85 +300,39 @@
       "step:s1#2"
      ],
      "result": [
-      6,
-      2
+      0,
+      3
      ],
-     "reason": "write the second of the known parts, 26, in the place-value chart, one digit per place"
+     "reason": "write the second of the known parts, 30, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
-     "rule": "add.fact",
+     "rule": "pv.bring_down",
      "inputs": [
       "step:s3#0",
       "step:s4#0"
      ],
-     "result": 10,
-     "reason": "add the ones digits: 4 + 6"
+     "result": 5,
+     "reason": "5 and a 0 in the ones: bring the 5 down"
     },
     {
      "id": "s6",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": "carry",
-     "reason": "10 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s7",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": 0,
-     "reason": "keep the 0 in the ones",
-     "after": [
-      "step:s6"
-     ]
-    },
-    {
-     "id": "s8",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 10 goes to the tens as 1"
-    },
-    {
-     "id": "s9",
      "rule": "add.fact",
      "inputs": [
       "step:s3#1",
       "step:s4#1"
      ],
-     "result": 10,
-     "reason": "add the tens digits: 8 + 2"
+     "result": 7,
+     "reason": "add the tens digits: 4 + 3"
     },
     {
-     "id": "s10",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s9",
-      "step:s8"
-     ],
-     "result": 11,
-     "reason": "and the 1 carried into the tens: 10 + 1"
-    },
-    {
-     "id": "s11",
+     "id": "s7",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s10"
+      "step:s6"
      ],
-     "result": "carry",
-     "reason": "11 is 10 or more: carry to the hundreds",
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
      "kind": "decision",
      "options": [
       "carry",
@@ -445,136 +341,134 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s12",
-     "rule": "pv.ones",
+     "id": "s8",
+     "rule": "pv.compose",
      "inputs": [
-      "step:s10"
+      "step:s6",
+      "step:s5"
      ],
-     "result": 1,
-     "reason": "keep the 1 in the tens",
+     "result": 75,
+     "reason": "read the sum off the chart: 75",
      "after": [
-      "step:s11"
+      "step:s7"
      ]
     },
     {
-     "id": "s13",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 11 goes to the hundreds as 1"
-    },
-    {
-     "id": "s14",
-     "rule": "copy",
-     "inputs": [
-      "step:s13"
-     ],
-     "result": 1,
-     "reason": "write the carried 1 in the hundreds"
-    },
-    {
-     "id": "s15",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s14",
-      "step:s12",
-      "step:s7"
-     ],
-     "result": 110,
-     "reason": "read the sum off the chart: 110"
-    },
-    {
-     "id": "s16",
+     "id": "s9",
      "rule": "pv.split",
      "inputs": [
       "step:s1#0"
      ],
      "result": [
+      5,
       2,
-      4,
       1
      ],
-     "reason": "write the whole, 142, in the place-value chart, one digit per place"
+     "reason": "write the whole, 125, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s9#0",
+      "step:s5"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 5, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s9#0",
+      "step:s5"
+     ],
+     "result": 0,
+     "reason": "subtract the ones digits: 5 − 5: nothing is left",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s9#1",
+      "step:s6"
+     ],
+     "result": "regroup",
+     "reason": "2 is less than 7, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s9#2"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 1: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s12"
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s9#2"
+     ],
+     "result": 0,
+     "reason": "take one from the hundreds: 1 becomes 0",
+     "after": [
+      "step:s13"
+     ]
+    },
+    {
+     "id": "s15",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s9#1"
+     ],
+     "result": 12,
+     "reason": "the ten you took joins the tens: 2 becomes 12"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s15",
+      "step:s6"
+     ],
+     "result": 5,
+     "reason": "subtract the tens digits: 12 − 7"
     },
     {
      "id": "s17",
-     "rule": "pv.bring_down",
-     "inputs": [
-      "step:s16#0",
-      "step:s7"
-     ],
-     "result": 2,
-     "reason": "2 and a 0 in the ones: bring the 2 down"
-    },
-    {
-     "id": "s18",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s16#1",
-      "step:s12"
-     ],
-     "result": "no regroup",
-     "reason": "4 is at least 1, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s19",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s16#1",
-      "step:s12"
-     ],
-     "result": 3,
-     "reason": "subtract the tens digits: 4 − 1",
-     "after": [
-      "step:s18"
-     ]
-    },
-    {
-     "id": "s20",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s16#2",
-      "step:s14"
-     ],
-     "result": "no regroup",
-     "reason": "1 is at least 1, so subtract the hundreds as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s21",
-     "rule": "sub.self",
-     "inputs": [
-      "step:s16#2",
-      "step:s14"
-     ],
-     "result": 0,
-     "reason": "subtract the hundreds digits: 1 − 1: nothing is left",
-     "after": [
-      "step:s20"
-     ]
-    },
-    {
-     "id": "s22",
      "rule": "pv.compose",
      "inputs": [
-      "step:s19",
-      "step:s17"
+      "step:s16",
+      "step:s11"
      ],
-     "result": 32,
-     "reason": "read the difference off the chart: 32"
+     "result": 50,
+     "reason": "read the difference off the chart: 50"
     }
    ]
   }

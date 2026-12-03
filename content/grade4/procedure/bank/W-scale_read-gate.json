@@ -1,0 +1,165 @@
+{
+ "id": "W-scale_read-gate",
+ "family": "scale_read",
+ "numbers": "written by hand as a gate realization (note 15 §7.14 items 1 and 4): a method adds at most one unit to the shared ones",
+ "params": {},
+ "givens": {
+  "scale": {
+   "intervals": 5,
+   "level": 1
+  },
+  "label": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.intervals",
+     "inputs": [
+      "given:scale"
+     ],
+     "result": 5,
+     "reason": "count the equal intervals up to the labelled mark"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.share_equally",
+     "inputs": [
+      "given:label",
+      "step:s1"
+     ],
+     "result": [
+      10,
+      5
+     ],
+     "reason": "10 cut into 5 equal intervals: one interval times 5 makes 10"
+    },
+    {
+     "id": "s3",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": "÷",
+     "reason": "divide: 10 ÷ 5",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s4",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 2,
+     "reason": "10 ÷ 5: 5 × 2 = 10",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.level",
+     "inputs": [
+      "given:scale"
+     ],
+     "result": 1,
+     "reason": "count the intervals up to the level"
+    },
+    {
+     "id": "s6",
+     "rule": "scale.one_interval",
+     "inputs": [
+      "step:s5",
+      "step:s4"
+     ],
+     "result": 2,
+     "reason": "the level is 1 interval up: one interval's worth, 2"
+    }
+   ]
+  },
+  {
+   "method": "taught: the unknown from 10 and 5 by ×",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.intervals",
+     "inputs": [
+      "given:scale"
+     ],
+     "result": 5,
+     "reason": "count the equal intervals up to the labelled mark"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.share_equally",
+     "inputs": [
+      "given:label",
+      "step:s1"
+     ],
+     "result": [
+      10,
+      5
+     ],
+     "reason": "10 cut into 5 equal intervals: one interval times 5 makes 10"
+    },
+    {
+     "id": "s3",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 5 × ? = 10",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s2#0"
+     ],
+     "result": 2,
+     "reason": "5 × what is 10? 2",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.level",
+     "inputs": [
+      "given:scale"
+     ],
+     "result": 1,
+     "reason": "count the intervals up to the level"
+    },
+    {
+     "id": "s6",
+     "rule": "scale.one_interval",
+     "inputs": [
+      "step:s5",
+      "step:s4"
+     ],
+     "result": 2,
+     "reason": "the level is 1 interval up: one interval's worth, 2"
+    }
+   ]
+  }
+ ]
+}

@@ -1,15 +1,11 @@
 {
  "id": "MCAS-2022-22d",
  "family": "round_test",
- "numbers": "generated from the description",
- "params": {
-  "n_digits": 4,
-  "unit": 100
- },
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "n": 3652,
+  "n": 4851,
   "unit": 100,
-  "target": 3700
+  "target": 4900
  },
  "traces": [
   {
@@ -39,12 +35,12 @@
       "given:n"
      ],
      "result": [
-      2,
+      1,
       5,
-      6,
-      3
+      8,
+      4
      ],
-     "reason": "write the number, 3,652, in the place-value chart, one digit per place",
+     "reason": "write the number, 4,851, in the place-value chart, one digit per place",
      "after": [
       "step:s1"
      ]
@@ -70,8 +66,8 @@
      "inputs": [
       "step:s2#2"
      ],
-     "result": 7,
-     "reason": "one more in the hundreds: 6 becomes 7",
+     "result": 9,
+     "reason": "one more in the hundreds: 8 becomes 9",
      "after": [
       "step:s3"
      ]
@@ -100,8 +96,8 @@
      "inputs": [
       "step:s2#3"
      ],
-     "result": 3,
-     "reason": "the thousands stay 3"
+     "result": 4,
+     "reason": "the thousands stay 4"
     },
     {
      "id": "s8",
@@ -112,8 +108,8 @@
       "step:s6",
       "step:s5"
      ],
-     "result": 3700,
-     "reason": "read the rounded number off the chart: 3700"
+     "result": 4900,
+     "reason": "read the rounded number off the chart: 4900"
     },
     {
      "id": "s9",
@@ -123,12 +119,12 @@
       "given:target"
      ],
      "result": true,
-     "reason": "it rounds to 3,700; the statement says 3,700"
+     "reason": "it rounds to 4,900; the statement says 4,900"
     }
    ]
   },
   {
-   "method": "taught: rounding 3,652 by find the halfway number",
+   "method": "taught: rounding 4,851 by find the halfway number",
    "answer": "step:s30",
    "steps": [
     {
@@ -154,12 +150,12 @@
       "given:n"
      ],
      "result": [
-      2,
+      1,
       5,
-      6,
-      3
+      8,
+      4
      ],
-     "reason": "write the number, 3,652, in the place-value chart, one digit per place",
+     "reason": "write the number, 4,851, in the place-value chart, one digit per place",
      "after": [
       "step:s1"
      ]
@@ -188,8 +184,8 @@
      "inputs": [
       "step:s2#2"
      ],
-     "result": 6,
-     "reason": "the multiple below: the hundreds stay 6"
+     "result": 8,
+     "reason": "the multiple below: the hundreds stay 8"
     },
     {
      "id": "s6",
@@ -197,8 +193,8 @@
      "inputs": [
       "step:s2#3"
      ],
-     "result": 3,
-     "reason": "the multiple below: the thousands stay 3"
+     "result": 4,
+     "reason": "the multiple below: the thousands stay 4"
     },
     {
      "id": "s7",
@@ -209,8 +205,8 @@
       "step:s4",
       "step:s3"
      ],
-     "result": 3600,
-     "reason": "read the multiple below off the chart: 3600"
+     "result": 4800,
+     "reason": "read the multiple below off the chart: 4800"
     },
     {
      "id": "s8",
@@ -228,8 +224,8 @@
       "step:s7",
       "step:s8"
      ],
-     "result": 3650,
-     "reason": "no two of them share a place: write each digit in its place, 3,650"
+     "result": 4850,
+     "reason": "no two of them share a place: write each digit in its place, 4,850"
     },
     {
      "id": "s10",
@@ -249,10 +245,10 @@
      "result": [
       0,
       5,
-      6,
-      3
+      8,
+      4
      ],
-     "reason": "write the halfway number, 3,650, in the place-value chart, one digit per place"
+     "reason": "write the halfway number, 4,850, in the place-value chart, one digit per place"
     },
     {
      "id": "s12",
@@ -296,7 +292,7 @@
       "step:s11#3"
      ],
      "result": "=",
-     "reason": "compare the thousands: 3 and 3",
+     "reason": "compare the thousands: 4 and 4",
      "after": [
       "step:s14"
      ]
@@ -324,7 +320,7 @@
       "step:s11#2"
      ],
      "result": "=",
-     "reason": "compare the hundreds: 6 and 6",
+     "reason": "compare the hundreds: 8 and 8",
      "after": [
       "step:s16"
      ]
@@ -380,7 +376,7 @@
       "step:s11#0"
      ],
      "result": ">",
-     "reason": "compare the ones: 2 and 0",
+     "reason": "compare the ones: 1 and 0",
      "after": [
       "step:s20"
      ]
@@ -392,7 +388,7 @@
       "step:s21"
      ],
      "result": "round up",
-     "reason": "3,652 is past the halfway number 3,650: round up",
+     "reason": "4,851 is past the halfway number 4,850: round up",
      "kind": "decision",
      "options": [
       "round up",
@@ -443,8 +439,8 @@
       "step:s5",
       "step:s23#2"
      ],
-     "result": 7,
-     "reason": "add the hundreds digits: 6 + 1"
+     "result": 9,
+     "reason": "add the hundreds digits: 8 + 1"
     },
     {
      "id": "s27",
@@ -453,7 +449,7 @@
       "step:s26"
      ],
      "result": "no carry",
-     "reason": "7 is less than 10: it stays in the hundreds",
+     "reason": "9 is less than 10: it stays in the hundreds",
      "kind": "decision",
      "options": [
       "carry",
@@ -467,8 +463,8 @@
      "inputs": [
       "step:s6"
      ],
-     "result": 3,
-     "reason": "nothing else in the thousands: bring the 3 down",
+     "result": 4,
+     "reason": "nothing else in the thousands: bring the 4 down",
      "after": [
       "step:s27"
      ]
@@ -482,8 +478,8 @@
       "step:s25",
       "step:s24"
      ],
-     "result": 3700,
-     "reason": "read the sum off the chart: 3700"
+     "result": 4900,
+     "reason": "read the sum off the chart: 4900"
     },
     {
      "id": "s30",
@@ -493,7 +489,7 @@
       "given:target"
      ],
      "result": true,
-     "reason": "it rounds to 3,700; the statement says 3,700"
+     "reason": "it rounds to 4,900; the statement says 4,900"
     }
    ]
   }

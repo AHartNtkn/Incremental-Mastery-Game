@@ -6,21 +6,6 @@
    "b"
   ],
   "requested": "the sum a + b",
-  "params": {
-   "a_digits": {
-    "range": [
-     3,
-     6
-    ]
-   },
-   "b_digits": {
-    "range": [
-     3,
-     6
-    ]
-   }
-  },
-  "ranges": {},
   "fixed": {},
   "checker": "sum",
   "method": null
@@ -32,21 +17,6 @@
    "b"
   ],
   "requested": "the difference a − b",
-  "params": {
-   "a_digits": {
-    "range": [
-     4,
-     6
-    ]
-   },
-   "b_digits": {
-    "range": [
-     3,
-     5
-    ]
-   }
-  },
-  "ranges": {},
   "fixed": {},
   "checker": "difference",
   "method": null
@@ -59,20 +29,6 @@
    "story"
   ],
   "requested": "the missing addend: a + ? = s, shown as an equation",
-  "params": {
-   "a_digits": {
-    "values": [
-     3
-    ]
-   },
-   "s_digits": {
-    "values": [
-     3,
-     4
-    ]
-   }
-  },
-  "ranges": {},
   "fixed": {},
   "checker": "missing_addend",
   "method": null
@@ -84,21 +40,6 @@
    "b"
   ],
   "requested": "the product a × b",
-  "params": {
-   "a_digits": {
-    "range": [
-     2,
-     5
-    ]
-   },
-   "b": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
-  "ranges": {},
   "fixed": {},
   "checker": "product",
   "method": null
@@ -110,21 +51,6 @@
    "b"
   ],
   "requested": "the product a × b",
-  "params": {},
-  "ranges": {
-   "a": {
-    "range": [
-     11,
-     99
-    ]
-   },
-   "b": {
-    "range": [
-     11,
-     99
-    ]
-   }
-  },
   "fixed": {},
   "checker": "product",
   "method": null
@@ -136,21 +62,6 @@
    "b"
   ],
   "requested": "the product a × b, from the parts of an area model",
-  "params": {},
-  "ranges": {
-   "a": {
-    "range": [
-     11,
-     99
-    ]
-   },
-   "b": {
-    "range": [
-     11,
-     99
-    ]
-   }
-  },
   "fixed": {},
   "checker": "product",
   "method": null
@@ -162,28 +73,6 @@
    "y"
   ],
   "requested": "one part of an area model: a multiple of ten times a one-digit number",
-  "params": {},
-  "ranges": {
-   "x": {
-    "values": [
-     10,
-     20,
-     30,
-     40,
-     50,
-     60,
-     70,
-     80,
-     90
-    ]
-   },
-   "y": {
-    "range": [
-     1,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "partial_product",
   "method": null
@@ -196,22 +85,6 @@
    "c"
   ],
   "requested": "whether a × b = c",
-  "params": {
-   "a_digits": {
-    "range": [
-     3,
-     4
-    ]
-   }
-  },
-  "ranges": {
-   "b": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "product_test",
   "method": null
@@ -223,21 +96,6 @@
    "b"
   ],
   "requested": "the quotient and remainder of a ÷ b",
-  "params": {
-   "a_digits": {
-    "range": [
-     3,
-     5
-    ]
-   },
-   "b": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
-  "ranges": {},
   "fixed": {},
   "checker": "quotient_remainder",
   "method": null
@@ -249,21 +107,6 @@
    "b"
   ],
   "requested": "the quotient a ÷ b (it divides exactly)",
-  "params": {
-   "a_digits": {
-    "range": [
-     3,
-     5
-    ]
-   },
-   "b": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
-  "ranges": {},
   "fixed": {},
   "checker": "quotient",
   "method": null
@@ -276,22 +119,6 @@
    "story"
   ],
   "requested": "a story: a items shared equally among b; how many each",
-  "params": {
-   "a_digits": {
-    "range": [
-     3,
-     4
-    ]
-   }
-  },
-  "ranges": {
-   "b": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "quotient",
   "method": null
@@ -304,28 +131,6 @@
    "story"
   ],
   "requested": "how many groups, with what is left over treated as the story says",
-  "params": {
-   "leftover": {
-    "values": [
-     "must_fit",
-     "drop"
-    ]
-   }
-  },
-  "ranges": {
-   "a": {
-    "range": [
-     20,
-     999
-    ]
-   },
-   "b": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "remainder_in_context",
   "method": null
@@ -337,24 +142,6 @@
    "unit"
   ],
   "requested": "n rounded to the nearest unit",
-  "params": {
-   "n_digits": {
-    "range": [
-     4,
-     6
-    ]
-   },
-   "unit": {
-    "values": [
-     10,
-     100,
-     1000,
-     10000,
-     100000
-    ]
-   }
-  },
-  "ranges": {},
   "fixed": {},
   "checker": "rounded",
   "method": null
@@ -367,24 +154,6 @@
    "target"
   ],
   "requested": "whether n rounds to target at the nearest unit",
-  "params": {
-   "n_digits": {
-    "range": [
-     4,
-     6
-    ]
-   },
-   "unit": {
-    "values": [
-     10,
-     100,
-     1000,
-     10000,
-     100000
-    ]
-   }
-  },
-  "ranges": {},
   "fixed": {},
   "checker": "round_test",
   "method": null
@@ -395,15 +164,6 @@
    "n"
   ],
   "requested": "n written in expanded form",
-  "params": {
-   "n_digits": {
-    "range": [
-     4,
-     6
-    ]
-   }
-  },
-  "ranges": {},
   "fixed": {},
   "checker": "expanded",
   "method": null
@@ -416,22 +176,6 @@
    "b"
   ],
   "requested": "whether the statement a op b is true",
-  "params": {
-   "digits": {
-    "range": [
-     4,
-     6
-    ]
-   }
-  },
-  "ranges": {
-   "op": {
-    "values": [
-     "<",
-     ">"
-    ]
-   }
-  },
   "fixed": {},
   "checker": "relation_test",
   "method": null
@@ -445,15 +189,6 @@
    "d"
   ],
   "requested": "the four numbers from least to greatest",
-  "params": {
-   "digits": {
-    "range": [
-     1,
-     9
-    ]
-   }
-  },
-  "ranges": {},
   "fixed": {},
   "checker": "ascending",
   "method": null
@@ -465,15 +200,6 @@
    "b"
   ],
   "requested": "a and b in expanded form, and the relation between them",
-  "params": {
-   "digits": {
-    "range": [
-     1,
-     9
-    ]
-   }
-  },
-  "ranges": {},
   "fixed": {},
   "checker": "forms_compare",
   "method": null
@@ -486,22 +212,6 @@
    "digit"
   ],
   "requested": "how many times the value of digit in b is the value of digit in a",
-  "params": {
-   "digits": {
-    "range": [
-     4,
-     5
-    ]
-   }
-  },
-  "ranges": {
-   "digit": {
-    "range": [
-     1,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "digit_ratio",
   "method": null
@@ -515,28 +225,6 @@
    "ratio"
   ],
   "requested": "whether the digit's value in b is ratio times its value in a",
-  "params": {
-   "digits": {
-    "range": [
-     4,
-     5
-    ]
-   }
-  },
-  "ranges": {
-   "digit": {
-    "range": [
-     1,
-     9
-    ]
-   },
-   "ratio": {
-    "values": [
-     10,
-     100
-    ]
-   }
-  },
   "fixed": {},
   "checker": "digit_ratio_test",
   "method": null
@@ -549,35 +237,6 @@
    "to_unit"
   ],
   "requested": "count from_units expressed in to_units",
-  "params": {},
-  "ranges": {
-   "count": {
-    "range": [
-     1,
-     900
-    ]
-   },
-   "from_unit": {
-    "values": [
-     1,
-     10,
-     100,
-     1000,
-     10000,
-     100000
-    ]
-   },
-   "to_unit": {
-    "values": [
-     1,
-     10,
-     100,
-     1000,
-     10000,
-     100000
-    ]
-   }
-  },
   "fixed": {},
   "checker": "regroup_units",
   "method": null
@@ -591,38 +250,6 @@
    "u2"
   ],
   "requested": "the number made of c1 u1s and c2 u2s, in standard form",
-  "params": {},
-  "ranges": {
-   "c1": {
-    "range": [
-     1,
-     9
-    ]
-   },
-   "u1": {
-    "values": [
-     1000
-    ]
-   },
-   "c2": {
-    "values": [
-     10,
-     20,
-     30,
-     40,
-     50,
-     60,
-     70,
-     80,
-     90
-    ]
-   },
-   "u2": {
-    "values": [
-     10
-    ]
-   }
-  },
   "fixed": {},
   "checker": "from_units",
   "method": null
@@ -633,15 +260,6 @@
    "n"
   ],
   "requested": "all the factors of n",
-  "params": {},
-  "ranges": {
-   "n": {
-    "range": [
-     12,
-     60
-    ]
-   }
-  },
   "fixed": {},
   "checker": "factors",
   "method": null
@@ -653,15 +271,6 @@
    "story"
   ],
   "requested": "all the factors of n, told as a story of equal rows",
-  "params": {},
-  "ranges": {
-   "n": {
-    "range": [
-     12,
-     60
-    ]
-   }
-  },
   "fixed": {},
   "checker": "factors",
   "method": null
@@ -673,21 +282,6 @@
    "k"
   ],
   "requested": "whether k is a factor of n",
-  "params": {},
-  "ranges": {
-   "n": {
-    "range": [
-     10,
-     99
-    ]
-   },
-   "k": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "factor_test",
   "method": null
@@ -701,33 +295,6 @@
    "factor"
   ],
   "requested": "whether m is a multiple of `of` and is (or is not) a factor of b",
-  "params": {},
-  "ranges": {
-   "m": {
-    "range": [
-     4,
-     9
-    ]
-   },
-   "of": {
-    "range": [
-     2,
-     4
-    ]
-   },
-   "b": {
-    "range": [
-     24,
-     60
-    ]
-   },
-   "factor": {
-    "values": [
-     true,
-     false
-    ]
-   }
-  },
   "fixed": {},
   "checker": "multiple_factor_test",
   "method": null
@@ -740,27 +307,6 @@
    "k"
   ],
   "requested": "whether m is a multiple of `of` and has k as a factor",
-  "params": {},
-  "ranges": {
-   "m": {
-    "range": [
-     16,
-     56
-    ]
-   },
-   "of": {
-    "range": [
-     4,
-     8
-    ]
-   },
-   "k": {
-    "range": [
-     3,
-     7
-    ]
-   }
-  },
   "fixed": {},
   "checker": "multiple_with_factor",
   "method": null
@@ -771,15 +317,6 @@
    "n"
   ],
   "requested": "whether n is prime",
-  "params": {},
-  "ranges": {
-   "n": {
-    "range": [
-     2,
-     60
-    ]
-   }
-  },
   "fixed": {},
   "checker": "prime_test",
   "method": null
@@ -792,28 +329,6 @@
    "D"
   ],
   "requested": "the fraction equal to a_n/a_d with denominator D",
-  "params": {},
-  "ranges": {
-   "a_d": {
-    "values": [
-     2,
-     3,
-     4,
-     5,
-     6,
-     10
-    ]
-   },
-   "D": {
-    "values": [
-     6,
-     8,
-     10,
-     12,
-     100
-    ]
-   }
-  },
   "fixed": {},
   "checker": "equiv_numerator",
   "method": null
@@ -826,21 +341,6 @@
    "c_n"
   ],
   "requested": "the denominator that makes c_n/? equal to a_n/a_d",
-  "params": {},
-  "ranges": {
-   "a_d": {
-    "range": [
-     3,
-     6
-    ]
-   },
-   "c_n": {
-    "range": [
-     2,
-     15
-    ]
-   }
-  },
   "fixed": {},
   "checker": "equiv_denominator",
   "method": null
@@ -853,18 +353,6 @@
    "model"
   ],
   "requested": "how many parts of a model cut into equal parts make a_n/a_d",
-  "params": {},
-  "ranges": {
-   "a_d": {
-    "values": [
-     2,
-     3,
-     4,
-     5,
-     6
-    ]
-   }
-  },
   "fixed": {},
   "checker": "model_parts_for",
   "method": null
@@ -877,15 +365,6 @@
    "model"
   ],
   "requested": "whether the shaded model shows a_n/a_d",
-  "params": {},
-  "ranges": {
-   "a_d": {
-    "range": [
-     2,
-     6
-    ]
-   }
-  },
   "fixed": {},
   "checker": "equiv_test_model",
   "method": null
@@ -899,28 +378,6 @@
    "c_d"
   ],
   "requested": "whether c_n/c_d equals a_n/a_d",
-  "params": {
-   "over1": {
-    "values": [
-     false,
-     true
-    ]
-   }
-  },
-  "ranges": {
-   "a_d": {
-    "range": [
-     2,
-     12
-    ]
-   },
-   "c_d": {
-    "range": [
-     2,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "equiv_test",
   "method": null
@@ -931,15 +388,6 @@
    "models"
   ],
   "requested": "the relation between the fractions shown by two models of the same size and shape",
-  "params": {},
-  "ranges": {
-   "parts": {
-    "range": [
-     2,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "frac_relation_model",
   "method": null
@@ -950,15 +398,6 @@
    "models"
   ],
   "requested": "the fractions shown by two models of the same size and shape",
-  "params": {},
-  "ranges": {
-   "parts": {
-    "range": [
-     2,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "fracs_from_models",
   "method": null
@@ -973,27 +412,6 @@
    "c_d"
   ],
   "requested": "whether a_n/a_d op c_n/c_d is true",
-  "params": {},
-  "ranges": {
-   "a_d": {
-    "range": [
-     2,
-     12
-    ]
-   },
-   "c_d": {
-    "range": [
-     2,
-     12
-    ]
-   },
-   "op": {
-    "values": [
-     "<",
-     ">"
-    ]
-   }
-  },
   "fixed": {},
   "checker": "frac_relation_test",
   "method": null
@@ -1007,21 +425,6 @@
    "c_d"
   ],
   "requested": "the relation between two fractions, found by comparing each with 1/2",
-  "params": {},
-  "ranges": {
-   "a_d": {
-    "range": [
-     3,
-     12
-    ]
-   },
-   "c_d": {
-    "range": [
-     3,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "frac_relation",
   "method": null
@@ -1034,27 +437,6 @@
    "hi"
   ],
   "requested": "whether the middle mixed number is between the other two (each [whole, numerator, denominator])",
-  "params": {},
-  "ranges": {
-   "d": {
-    "values": [
-     2,
-     3,
-     4,
-     5,
-     6,
-     8,
-     10,
-     12
-    ]
-   },
-   "w": {
-    "range": [
-     1,
-     6
-    ]
-   }
-  },
   "fixed": {},
   "checker": "between_test",
   "method": null
@@ -1066,22 +448,6 @@
    "d"
   ],
   "requested": "the sum of fractions with the same denominator d",
-  "params": {
-   "terms": {
-    "range": [
-     2,
-     4
-    ]
-   }
-  },
-  "ranges": {
-   "d": {
-    "range": [
-     3,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "like_sum",
   "method": null
@@ -1092,15 +458,6 @@
    "models"
   ],
   "requested": "the difference of two fractions with the same denominator, each shown by a shaded model (the larger first)",
-  "params": {},
-  "ranges": {
-   "d": {
-    "range": [
-     3,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "model_difference",
   "method": null
@@ -1113,15 +470,6 @@
    "story"
   ],
   "requested": "the equation, with its sum, for a story adding two fractions with the same denominator, the sum more than 1",
-  "params": {},
-  "ranges": {
-   "d": {
-    "range": [
-     3,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "frac_add_equation",
   "method": null
@@ -1134,15 +482,6 @@
    "story"
   ],
   "requested": "what is left of one whole after taking away nums/d, told as a story",
-  "params": {},
-  "ranges": {
-   "d": {
-    "range": [
-     4,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "from_whole",
   "method": null
@@ -1154,22 +493,6 @@
    "d"
   ],
   "requested": "what is left of one whole after taking away nums/d",
-  "params": {
-   "terms": {
-    "range": [
-     1,
-     2
-    ]
-   }
-  },
-  "ranges": {
-   "d": {
-    "range": [
-     4,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "from_whole",
   "method": null
@@ -1182,22 +505,6 @@
    "t_n"
   ],
   "requested": "whether the sum of nums/d equals t_n/d",
-  "params": {
-   "terms": {
-    "range": [
-     2,
-     6
-    ]
-   }
-  },
-  "ranges": {
-   "d": {
-    "range": [
-     3,
-     10
-    ]
-   }
-  },
   "fixed": {},
   "checker": "sum_test",
   "method": "Counted in parts, both sides. Taking a whole term as 1 first (LOG item 63) is refused here: the\ntarget is a fraction counted in parts, so a whole would be turned back into parts before the test\nand the route saves nothing (review 21 L-3; LOG item 80)."
@@ -1215,21 +522,6 @@
    "story"
   ],
   "requested": "w1 n1/d + w2 n2/d − w3 n3/d as a mixed number, told as a story",
-  "params": {},
-  "ranges": {
-   "d": {
-    "range": [
-     3,
-     10
-    ]
-   },
-   "w": {
-    "range": [
-     1,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "mixed_add_sub",
   "method": null
@@ -1244,21 +536,6 @@
    "d"
   ],
   "requested": "w1 n1/d − w2 n2/d as a mixed number",
-  "params": {},
-  "ranges": {
-   "d": {
-    "range": [
-     3,
-     10
-    ]
-   },
-   "w": {
-    "range": [
-     1,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "mixed_difference",
   "method": null
@@ -1274,15 +551,6 @@
    "story"
   ],
   "requested": "the number to add to w1 n1/d to make w2 n2/d, told as a story",
-  "params": {},
-  "ranges": {
-   "d": {
-    "range": [
-     3,
-     10
-    ]
-   }
-  },
   "fixed": {},
   "checker": "mixed_missing",
   "method": null
@@ -1298,15 +566,6 @@
    "story"
   ],
   "requested": "the unknown addend of w1 n1/d + ? = w2 n2/d, shown as an equation",
-  "params": {},
-  "ranges": {
-   "d": {
-    "range": [
-     3,
-     10
-    ]
-   }
-  },
   "fixed": {},
   "checker": "mixed_missing",
   "method": null
@@ -1319,15 +578,6 @@
    "story"
   ],
   "requested": "the fraction that is added to n/d to make 1 whole",
-  "params": {},
-  "ranges": {
-   "d": {
-    "range": [
-     2,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "to_whole",
   "method": null
@@ -1338,22 +588,6 @@
    "shapes"
   ],
   "requested": "the mixed number shown by equal shapes, each cut into the same number of equal parts",
-  "params": {
-   "shapes": {
-    "range": [
-     2,
-     4
-    ]
-   }
-  },
-  "ranges": {
-   "parts": {
-    "range": [
-     3,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "mixed_from_model",
   "method": null
@@ -1366,21 +600,6 @@
    "a_d"
   ],
   "requested": "k × a_n/a_d as a fraction",
-  "params": {},
-  "ranges": {
-   "k": {
-    "range": [
-     2,
-     9
-    ]
-   },
-   "a_d": {
-    "range": [
-     2,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "whole_times",
   "method": null
@@ -1394,21 +613,6 @@
    "story"
   ],
   "requested": "k equal pieces of a_n/a_d, told as a story, as a mixed number",
-  "params": {},
-  "ranges": {
-   "k": {
-    "range": [
-     2,
-     9
-    ]
-   },
-   "a_d": {
-    "range": [
-     3,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "whole_times_mixed",
   "method": null
@@ -1422,21 +626,6 @@
    "story"
   ],
   "requested": "k equal pieces of a_n/a_d, told as a story, as a fraction",
-  "params": {},
-  "ranges": {
-   "k": {
-    "range": [
-     2,
-     9
-    ]
-   },
-   "a_d": {
-    "range": [
-     2,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "whole_times",
   "method": null
@@ -1452,27 +641,6 @@
    "c_d"
   ],
   "requested": "whether k × a_n/a_d equals m × c_n/c_d",
-  "params": {},
-  "ranges": {
-   "k": {
-    "range": [
-     2,
-     30
-    ]
-   },
-   "a_d": {
-    "range": [
-     3,
-     12
-    ]
-   },
-   "m": {
-    "range": [
-     1,
-     82
-    ]
-   }
-  },
   "fixed": {},
   "checker": "whole_times_test",
   "method": null
@@ -1485,21 +653,6 @@
    "a_d"
   ],
   "requested": "whether k × a_n/a_d is more than 1",
-  "params": {},
-  "ranges": {
-   "k": {
-    "range": [
-     2,
-     9
-    ]
-   },
-   "a_d": {
-    "range": [
-     2,
-     10
-    ]
-   }
-  },
   "fixed": {},
   "checker": "more_than_one",
   "method": null
@@ -1510,28 +663,6 @@
    "shapes"
   ],
   "requested": "the product shown by equal shapes with the same fraction shaded",
-  "params": {
-   "unit": {
-    "values": [
-     false,
-     true
-    ]
-   }
-  },
-  "ranges": {
-   "shapes": {
-    "range": [
-     2,
-     5
-    ]
-   },
-   "parts": {
-    "range": [
-     3,
-     8
-    ]
-   }
-  },
   "fixed": {},
   "checker": "model_product",
   "method": null
@@ -1545,28 +676,6 @@
    "shapes"
   ],
   "requested": "whether the model of equal shapes shows k × a_n/a_d",
-  "params": {
-   "unit": {
-    "values": [
-     false,
-     true
-    ]
-   }
-  },
-  "ranges": {
-   "shapes": {
-    "range": [
-     2,
-     5
-    ]
-   },
-   "parts": {
-    "range": [
-     3,
-     8
-    ]
-   }
-  },
   "fixed": {},
   "checker": "model_product_test",
   "method": null
@@ -1577,21 +686,6 @@
    "shapes"
   ],
   "requested": "the fraction shown by equal shapes, each cut into the same number of parts, as one fraction",
-  "params": {},
-  "ranges": {
-   "shapes": {
-    "range": [
-     2,
-     4
-    ]
-   },
-   "parts": {
-    "range": [
-     3,
-     8
-    ]
-   }
-  },
   "fixed": {},
   "checker": "model_sum",
   "method": null
@@ -1605,27 +699,6 @@
    "story"
   ],
   "requested": "days × (the sum of nums/d), as a mixed number, told as a story",
-  "params": {},
-  "ranges": {
-   "terms": {
-    "range": [
-     2,
-     3
-    ]
-   },
-   "d": {
-    "range": [
-     4,
-     8
-    ]
-   },
-   "days": {
-    "range": [
-     2,
-     6
-    ]
-   }
-  },
   "fixed": {},
   "checker": "sum_times",
   "method": null
@@ -1640,21 +713,6 @@
    "t_n"
   ],
   "requested": "whether wholes + the sum of nums/d equals t_w t_n/d",
-  "params": {},
-  "ranges": {
-   "d": {
-    "range": [
-     3,
-     8
-    ]
-   },
-   "terms": {
-    "range": [
-     2,
-     6
-    ]
-   }
-  },
   "fixed": {},
   "checker": "mixed_sum_test",
   "method": null
@@ -1668,21 +726,6 @@
    "hundredths"
   ],
   "requested": "the expression in hundredths equal to a/10 + b/100",
-  "params": {},
-  "ranges": {
-   "a": {
-    "range": [
-     1,
-     9
-    ]
-   },
-   "b": {
-    "range": [
-     1,
-     9
-    ]
-   }
-  },
   "fixed": {
    "tenths": 10,
    "hundredths": 100
@@ -1696,21 +739,6 @@
    "models"
   ],
   "requested": "the expression in hundredths for a tenths model and a hundredths model",
-  "params": {},
-  "ranges": {
-   "a": {
-    "range": [
-     1,
-     9
-    ]
-   },
-   "b": {
-    "range": [
-     1,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "th_expr_model",
   "method": null
@@ -1725,21 +753,6 @@
    "hundredths"
   ],
   "requested": "the tenths that make ?/10 + b/100 = t/100",
-  "params": {},
-  "ranges": {
-   "b": {
-    "range": [
-     1,
-     9
-    ]
-   },
-   "t": {
-    "range": [
-     11,
-     99
-    ]
-   }
-  },
   "fixed": {
    "tenths": 10,
    "hundredths": 100
@@ -1754,22 +767,6 @@
    "d"
   ],
   "requested": "n/d written as a decimal",
-  "params": {
-   "d": {
-    "values": [
-     10,
-     100
-    ]
-   }
-  },
-  "ranges": {
-   "n": {
-    "range": [
-     1,
-     99
-    ]
-   }
-  },
   "fixed": {},
   "checker": "decimal",
   "method": null
@@ -1782,15 +779,6 @@
    "d"
   ],
   "requested": "whether the decimal x equals n/d",
-  "params": {},
-  "ranges": {
-   "d": {
-    "values": [
-     10,
-     100
-    ]
-   }
-  },
   "fixed": {},
   "checker": "decimal_test",
   "method": null
@@ -1802,15 +790,6 @@
    "y"
   ],
   "requested": "the relation between the decimals x and y",
-  "params": {},
-  "ranges": {
-   "places": {
-    "values": [
-     1,
-     2
-    ]
-   }
-  },
   "fixed": {},
   "checker": "dec_relation",
   "method": null
@@ -1823,16 +802,6 @@
    "y"
   ],
   "requested": "whether the statement x op y is true",
-  "params": {},
-  "ranges": {
-   "op": {
-    "values": [
-     "<",
-     ">",
-     "="
-    ]
-   }
-  },
   "fixed": {},
   "checker": "dec_relation_test",
   "method": null
@@ -1846,22 +815,6 @@
    "line"
   ],
   "requested": "the tick of a number line from start to end, cut into equal intervals, where x lies",
-  "params": {
-   "intervals": {
-    "range": [
-     1,
-     10
-    ]
-   }
-  },
-  "ranges": {
-   "span": {
-    "values": [
-     "0 to 1",
-     "one tenth"
-    ]
-   }
-  },
   "fixed": {},
   "checker": "tick",
   "method": "Count the labels and x in x's unit, find what one tick is worth, then how many ticks x is from\nthe start (4.NF.6)."
@@ -1874,28 +827,6 @@
    "line"
   ],
   "requested": "the tick (counting from 0, with the line's ticks per whole) where n/d lies",
-  "params": {
-   "d": {
-    "values": [
-     2,
-     3,
-     4,
-     6
-    ]
-   }
-  },
-  "ranges": {
-   "intervals": {
-    "values": [
-     2,
-     3,
-     4,
-     6,
-     8,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "plot_tick",
   "method": null
@@ -1907,15 +838,6 @@
    "y"
   ],
   "requested": "a decimal between x and y",
-  "params": {},
-  "ranges": {
-   "places": {
-    "values": [
-     1,
-     2
-    ]
-   }
-  },
   "fixed": {},
   "checker": "dec_between",
   "method": null
@@ -1926,15 +848,6 @@
    "model"
   ],
   "requested": "a decimal less than the one a decimal model shows (and more than 0)",
-  "params": {},
-  "ranges": {
-   "x": {
-    "range": [
-     2,
-     99
-    ]
-   }
-  },
   "fixed": {},
   "checker": "dec_less_model",
   "method": null
@@ -1946,14 +859,6 @@
    "cands"
   ],
   "requested": "which of the candidate decimals is closest to x",
-  "params": {},
-  "ranges": {
-   "cands": {
-    "values": [
-     3
-    ]
-   }
-  },
   "fixed": {},
   "checker": "dec_closest",
   "method": null
@@ -1966,25 +871,6 @@
    "to"
   ],
   "requested": "q in the unit `from`, expressed in the smaller unit `to`",
-  "params": {},
-  "ranges": {
-   "q": {
-    "range": [
-     2,
-     9
-    ]
-   },
-   "from": {
-    "values": [
-     "L",
-     "kg",
-     "km",
-     "m",
-     "h",
-     "yd"
-    ]
-   }
-  },
   "fixed": {},
   "checker": "converted",
   "method": null
@@ -1999,27 +885,6 @@
    "story"
   ],
   "requested": "q `from` and `extra` `to`, all in `to`, told as a story",
-  "params": {},
-  "ranges": {
-   "q": {
-    "range": [
-     1,
-     9
-    ]
-   },
-   "extra": {
-    "range": [
-     1,
-     59
-    ]
-   },
-   "from": {
-    "values": [
-     "h",
-     "min"
-    ]
-   }
-  },
   "fixed": {},
   "checker": "converted",
   "method": null
@@ -2033,21 +898,6 @@
    "to"
   ],
   "requested": "a mass in grams more than `low` grams and less than q kilograms",
-  "params": {},
-  "ranges": {
-   "q": {
-    "range": [
-     2,
-     9
-    ]
-   },
-   "low": {
-    "range": [
-     1500,
-     8900
-    ]
-   }
-  },
   "fixed": {
    "from": "kg",
    "to": "g"
@@ -2061,19 +911,6 @@
    "units"
   ],
   "requested": "metric length units from smallest to largest",
-  "params": {},
-  "ranges": {
-   "units": {
-    "values": [
-     [
-      "km",
-      "m",
-      "cm",
-      "mm"
-     ]
-    ]
-   }
-  },
   "fixed": {},
   "checker": "units_ascending",
   "method": null
@@ -2087,21 +924,6 @@
    "story"
   ],
   "requested": "the area of an l by w rectangle and the unit it is measured in",
-  "params": {},
-  "ranges": {
-   "l": {
-    "range": [
-     2,
-     12
-    ]
-   },
-   "w": {
-    "range": [
-     2,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "area_units",
   "method": null
@@ -2115,21 +937,6 @@
    "story"
   ],
   "requested": "the perimeter of an l by w rectangle and the unit it is measured in",
-  "params": {},
-  "ranges": {
-   "l": {
-    "range": [
-     3,
-     25
-    ]
-   },
-   "w": {
-    "range": [
-     2,
-     20
-    ]
-   }
-  },
   "fixed": {},
   "checker": "perimeter_units",
   "method": null
@@ -2142,21 +949,6 @@
    "story"
   ],
   "requested": "the area and the perimeter of an l by w rectangle",
-  "params": {},
-  "ranges": {
-   "l": {
-    "range": [
-     3,
-     12
-    ]
-   },
-   "w": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "area_perimeter",
   "method": null
@@ -2169,21 +961,6 @@
    "story"
   ],
   "requested": "the width of a rectangle with area A and length l",
-  "params": {},
-  "ranges": {
-   "A": {
-    "range": [
-     4,
-     100
-    ]
-   },
-   "l": {
-    "range": [
-     2,
-     10
-    ]
-   }
-  },
   "fixed": {},
   "checker": "side_from_area",
   "method": null
@@ -2196,15 +973,6 @@
    "story"
   ],
   "requested": "the side of a square with perimeter P",
-  "params": {},
-  "ranges": {
-   "P": {
-    "range": [
-     12,
-     240
-    ]
-   }
-  },
   "fixed": {
    "shape": "square"
   },
@@ -2221,21 +989,6 @@
    "story"
   ],
   "requested": "the perimeters of rectangle A (its area and one side given) and square B (its area given), and which is larger",
-  "params": {},
-  "ranges": {
-   "A": {
-    "range": [
-     4,
-     81
-    ]
-   },
-   "s": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
   "fixed": {
    "shape": "square"
   },
@@ -2249,21 +1002,6 @@
    "l"
   ],
   "requested": "the side lengths of a different rectangle with the same area A as an l by A/l rectangle",
-  "params": {},
-  "ranges": {
-   "A": {
-    "range": [
-     6,
-     72
-    ]
-   },
-   "l": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "other_rectangle",
   "method": "Any other pair of sides whose product is A (LOG item 39). Three taught routes: 1 by A (1 is\na factor of every number); a times fact with product A, recalled; or a chosen side k, with A ÷ k\nfound by dividing. Each is checked to be a different rectangle."
@@ -2276,25 +1014,6 @@
    "story"
   ],
   "requested": "the unknown part of an angle made of known parts",
-  "params": {
-   "parts": {
-    "range": [
-     1,
-     2
-    ]
-   }
-  },
-  "ranges": {
-   "whole": {
-    "values": [
-     90,
-     120,
-     135,
-     180,
-     360
-    ]
-   }
-  },
   "fixed": {},
   "checker": "angle_missing",
   "method": null
@@ -2308,18 +1027,6 @@
    "story"
   ],
   "requested": "an equation, with a letter for the unknown part, for an angle made of a known part and an unknown part",
-  "params": {},
-  "ranges": {
-   "whole": {
-    "values": [
-     90,
-     120,
-     135,
-     180,
-     360
-    ]
-   }
-  },
   "fixed": {},
   "checker": "angle_equation",
   "method": null
@@ -2333,18 +1040,6 @@
    "story"
   ],
   "requested": "an equation for the unknown part of an angle, and its measure",
-  "params": {},
-  "ranges": {
-   "whole": {
-    "values": [
-     90,
-     120,
-     135,
-     180,
-     360
-    ]
-   }
-  },
   "fixed": {},
   "checker": "angle_equation_solve",
   "method": null
@@ -2357,15 +1052,6 @@
    "story"
   ],
   "requested": "an equation, with a symbol for the unknown, for the other part of a straight angle split by a ray",
-  "params": {},
-  "ranges": {
-   "known": {
-    "range": [
-     10,
-     170
-    ]
-   }
-  },
   "fixed": {},
   "checker": "angle_equation_straight",
   "method": null
@@ -2377,15 +1063,6 @@
    "story"
   ],
   "requested": "the measure of an angle made of the given parts",
-  "params": {
-   "parts": {
-    "range": [
-     2,
-     3
-    ]
-   }
-  },
-  "ranges": {},
   "fixed": {},
   "checker": "angle_sum",
   "method": null
@@ -2397,21 +1074,6 @@
    "ray"
   ],
   "requested": "the measure of an angle on a protractor: the base ray points right or left, the other ray crosses the two scales at `ray`",
-  "params": {},
-  "ranges": {
-   "base": {
-    "values": [
-     "right",
-     "left"
-    ]
-   },
-   "ray": {
-    "range": [
-     0,
-     180
-    ]
-   }
-  },
   "fixed": {},
   "checker": "angle_measure",
   "method": null
@@ -2423,15 +1085,6 @@
    "turn"
   ],
   "requested": "the fraction of a full turn that an angle of deg degrees turns through",
-  "params": {},
-  "ranges": {
-   "deg": {
-    "range": [
-     1,
-     359
-    ]
-   }
-  },
   "fixed": {
    "turn": "circle"
   },
@@ -2446,18 +1099,6 @@
    "turn"
   ],
   "requested": "the degrees in n/d of a full turn",
-  "params": {},
-  "ranges": {
-   "d": {
-    "values": [
-     2,
-     3,
-     4,
-     6,
-     8
-    ]
-   }
-  },
   "fixed": {
    "turn": "circle"
   },
@@ -2470,8 +1111,6 @@
    "turn"
   ],
   "requested": "how many one-degree angles make a full turn",
-  "params": {},
-  "ranges": {},
   "fixed": {
    "turn": "circle"
   },
@@ -2484,15 +1123,6 @@
    "n"
   ],
   "requested": "the measure of an angle that turns through n one-degree angles",
-  "params": {},
-  "ranges": {
-   "n": {
-    "range": [
-     10,
-     180
-    ]
-   }
-  },
   "fixed": {},
   "checker": "count_degrees",
   "method": null
@@ -2503,15 +1133,6 @@
    "figure"
   ],
   "requested": "whether the angle between two rays (their directions in degrees) is a straight angle",
-  "params": {},
-  "ranges": {
-   "dir": {
-    "range": [
-     0,
-     359
-    ]
-   }
-  },
   "fixed": {},
   "checker": "straight_test",
   "method": null
@@ -2522,18 +1143,6 @@
    "figure"
   ],
   "requested": "the name of a figure: point, line, line segment, ray or angle (4.G.1)",
-  "params": {
-   "figure": {
-    "values": [
-     "point",
-     "line",
-     "line segment",
-     "ray",
-     "angle"
-    ]
-   }
-  },
-  "ranges": {},
   "fixed": {},
   "checker": "figure_name",
   "method": null
@@ -2547,27 +1156,6 @@
    "story"
   ],
   "requested": "(a × b) ÷ c: groups of equal size, then shared equally",
-  "params": {},
-  "ranges": {
-   "a": {
-    "range": [
-     2,
-     9
-    ]
-   },
-   "b": {
-    "range": [
-     6,
-     24
-    ]
-   },
-   "c": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "chain_mul_div",
   "method": null
@@ -2582,27 +1170,6 @@
    "story"
   ],
   "requested": "two equations for (a × b) ÷ c: the product found, then the share with a letter",
-  "params": {},
-  "ranges": {
-   "a": {
-    "range": [
-     2,
-     9
-    ]
-   },
-   "b": {
-    "range": [
-     6,
-     24
-    ]
-   },
-   "c": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "equations_mul_div",
   "method": null
@@ -2616,27 +1183,6 @@
    "story"
   ],
   "requested": "the total cost: n items at p1 each and n at p2 each",
-  "params": {},
-  "ranges": {
-   "n": {
-    "range": [
-     12,
-     90
-    ]
-   },
-   "p1": {
-    "range": [
-     2,
-     9
-    ]
-   },
-   "p2": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "chain_mul_add",
   "method": "Two taught methods (LOG item 52): multiply each and add, or add the prices and multiply once."
@@ -2650,33 +1196,6 @@
    "story"
   ],
   "requested": "how many containers of `size` hold rows × per_row items (every item packed)",
-  "params": {},
-  "ranges": {
-   "rows": {
-    "range": [
-     6,
-     12
-    ]
-   },
-   "per_row": {
-    "range": [
-     6,
-     12
-    ]
-   },
-   "size": {
-    "range": [
-     3,
-     9
-    ]
-   },
-   "leftover": {
-    "values": [
-     "must_fit",
-     "drop"
-    ]
-   }
-  },
   "fixed": {},
   "checker": "chain_mul_group",
   "method": null
@@ -2690,33 +1209,6 @@
    "story"
   ],
   "requested": "(total − used) ÷ size, with what is left over treated as the story says",
-  "params": {},
-  "ranges": {
-   "total": {
-    "range": [
-     200,
-     999
-    ]
-   },
-   "used": {
-    "range": [
-     20,
-     150
-    ]
-   },
-   "size": {
-    "range": [
-     3,
-     9
-    ]
-   },
-   "leftover": {
-    "values": [
-     "must_fit",
-     "drop"
-    ]
-   }
-  },
   "fixed": {},
   "checker": "chain_sub_div",
   "method": null
@@ -2730,21 +1222,6 @@
    "story"
   ],
   "requested": "an equation for the number of items bought, with a letter for the unknown, and its solution",
-  "params": {},
-  "ranges": {
-   "total": {
-    "range": [
-     4,
-     81
-    ]
-   },
-   "each": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "equation_and_answer",
   "method": null
@@ -2757,21 +1234,6 @@
    "story"
   ],
   "requested": "about how many in all, rounding each number to the unit first",
-  "params": {
-   "terms": {
-    "range": [
-     2,
-     3
-    ]
-   }
-  },
-  "ranges": {
-   "unit": {
-    "values": [
-     100
-    ]
-   }
-  },
   "fixed": {},
   "checker": "estimate_total",
   "method": null
@@ -2786,20 +1248,6 @@
    "story"
   ],
   "requested": "which candidate is closest to what is left of goal after done1 and then done2",
-  "params": {},
-  "ranges": {
-   "goal": {
-    "range": [
-     300,
-     999
-    ]
-   },
-   "cands": {
-    "values": [
-     4
-    ]
-   }
-  },
   "fixed": {},
   "checker": "closest_left",
   "method": null
@@ -2810,22 +1258,6 @@
    "words"
   ],
   "requested": "the number named by `words`, in standard form",
-  "params": {
-   "digits": {
-    "range": [
-     4,
-     6
-    ]
-   }
-  },
-  "ranges": {
-   "n": {
-    "range": [
-     1000,
-     999999
-    ]
-   }
-  },
   "fixed": {},
   "checker": "from_words",
   "method": null
@@ -2838,15 +1270,6 @@
    "b"
   ],
   "requested": "whether the statement (number named by words) op b is true",
-  "params": {
-   "digits": {
-    "range": [
-     1,
-     9
-    ]
-   }
-  },
-  "ranges": {},
   "fixed": {},
   "checker": "words_relation_test",
   "method": null
@@ -2859,15 +1282,6 @@
    "words"
   ],
   "requested": "whether the expanded form (coefs[i] × units[i], summed) names the same number as `words`",
-  "params": {},
-  "ranges": {
-   "n": {
-    "range": [
-     10000,
-     99999
-    ]
-   }
-  },
   "fixed": {},
   "checker": "expanded_words_test",
   "method": null
@@ -2879,27 +1293,6 @@
    "label"
   ],
   "requested": "the amount a measuring scale shows: its top mark is labelled `label`, the marks below it cut it into equal intervals",
-  "params": {},
-  "ranges": {
-   "intervals": {
-    "values": [
-     2,
-     4,
-     5,
-     10
-    ]
-   },
-   "per_mark": {
-    "values": [
-     1,
-     2,
-     5,
-     10,
-     50,
-     100
-    ]
-   }
-  },
   "fixed": {},
   "checker": "scale_read",
   "method": null
@@ -2913,28 +1306,6 @@
    "want"
   ],
   "requested": "the (greatest, least or any) number made of all the cards that rounds to target at the nearest unit",
-  "params": {
-   "unit": {
-    "values": [
-     100,
-     1000
-    ]
-   },
-   "want": {
-    "values": [
-     "greatest",
-     "least",
-     "any"
-    ]
-   }
-  },
-  "ranges": {
-   "cards": {
-    "values": [
-     4
-    ]
-   }
-  },
   "fixed": {},
   "checker": "rounds_to_with_cards",
   "method": "The numbers that round to target lie from lo = target − unit/2 to hi = target + unit/2 − 1. Place\ncards from the highest place. While the number so far matches lo's digits, a card must be at least\nlo's digit in its place; while it matches hi's digits, at most hi's digit. Try the cards from the\nlargest down for the greatest number, from the smallest up for the least, and any card for some\nnumber (one trace per number it can be). If no card is left that fits a place, the card in the\nplace before comes back out and the next one is tried there."
@@ -2947,15 +1318,6 @@
    "c"
   ],
   "requested": "whether a ÷ b = c, where a and b have the same digits and a has more zeros",
-  "params": {},
-  "ranges": {
-   "a": {
-    "range": [
-     10,
-     90000
-    ]
-   }
-  },
   "fixed": {},
   "checker": "place_quotient_test",
   "method": null
@@ -2967,15 +1329,6 @@
    "b"
   ],
   "requested": "the relation between the whole numbers a and b",
-  "params": {
-   "digits": {
-    "range": [
-     4,
-     6
-    ]
-   }
-  },
-  "ranges": {},
   "fixed": {},
   "checker": "relation",
   "method": null
@@ -2989,27 +1342,6 @@
    "story"
   ],
   "requested": "how many containers of `size` hold a items and k times as many more (every item packed)",
-  "params": {},
-  "ranges": {
-   "a": {
-    "range": [
-     2,
-     12
-    ]
-   },
-   "k": {
-    "range": [
-     2,
-     5
-    ]
-   },
-   "size": {
-    "range": [
-     3,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "chain_times_join_group",
   "method": null
@@ -3023,33 +1355,6 @@
    "story"
   ],
   "requested": "(a + b) ÷ size, with what is left over treated as the story says",
-  "params": {},
-  "ranges": {
-   "a": {
-    "range": [
-     10,
-     99
-    ]
-   },
-   "b": {
-    "range": [
-     10,
-     99
-    ]
-   },
-   "size": {
-    "range": [
-     3,
-     9
-    ]
-   },
-   "leftover": {
-    "values": [
-     "must_fit",
-     "drop"
-    ]
-   }
-  },
   "fixed": {},
   "checker": "chain_add_div",
   "method": null
@@ -3062,19 +1367,6 @@
    "story"
   ],
   "requested": "the sum of three amounts, less an amount taken away, told as a story",
-  "params": {},
-  "ranges": {
-   "terms": {
-    "values": [
-     3
-    ]
-   },
-   "digits": {
-    "values": [
-     4
-    ]
-   }
-  },
   "fixed": {},
   "checker": "chain_add_sub",
   "method": null
@@ -3087,21 +1379,6 @@
    "d"
   ],
   "requested": "the mixed number w n/d as a fraction",
-  "params": {},
-  "ranges": {
-   "w": {
-    "range": [
-     1,
-     5
-    ]
-   },
-   "d": {
-    "range": [
-     2,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "improper",
   "method": null
@@ -3113,15 +1390,6 @@
    "d"
   ],
   "requested": "the fraction n/d (more than 1) as a mixed number",
-  "params": {},
-  "ranges": {
-   "d": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "to_mixed",
   "method": null
@@ -3136,21 +1404,6 @@
    "d"
   ],
   "requested": "w1 n1/d + w2 n2/d as a mixed number",
-  "params": {},
-  "ranges": {
-   "d": {
-    "range": [
-     3,
-     10
-    ]
-   },
-   "w": {
-    "range": [
-     1,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "mixed_sum",
   "method": null
@@ -3166,21 +1419,6 @@
    "story"
   ],
   "requested": "w1 n1/d and w2 n2/d put together, told as a story, as a mixed number",
-  "params": {},
-  "ranges": {
-   "d": {
-    "range": [
-     3,
-     10
-    ]
-   },
-   "w": {
-    "range": [
-     0,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "mixed_sum",
   "method": null
@@ -3195,23 +1433,6 @@
    "to"
   ],
   "requested": "w n/d hours in minutes",
-  "params": {},
-  "ranges": {
-   "w": {
-    "range": [
-     1,
-     5
-    ]
-   },
-   "d": {
-    "values": [
-     2,
-     3,
-     4,
-     6
-    ]
-   }
-  },
   "fixed": {
    "from": "h",
    "to": "min"
@@ -3228,14 +1449,6 @@
    "mid"
   ],
   "requested": "lengths in inches, feet and yards, from least to greatest, as inches",
-  "params": {},
-  "ranges": {
-   "lengths": {
-    "values": [
-     4
-    ]
-   }
-  },
   "fixed": {
    "small": "in",
    "mid": "ft"
@@ -3249,15 +1462,6 @@
    "xs"
   ],
   "requested": "the decimals from least to greatest",
-  "params": {},
-  "ranges": {
-   "xs": {
-    "range": [
-     3,
-     5
-    ]
-   }
-  },
   "fixed": {},
   "checker": "dec_ascending",
   "method": null
@@ -3270,15 +1474,6 @@
    "f3"
   ],
   "requested": "the three fractions (each [numerator, denominator]) from least to greatest",
-  "params": {},
-  "ranges": {
-   "d": {
-    "range": [
-     2,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "frac_ascending",
   "method": null
@@ -3289,15 +1484,6 @@
    "terms"
   ],
   "requested": "the number whose expanded form is the sum of terms, in standard form",
-  "params": {},
-  "ranges": {
-   "terms": {
-    "range": [
-     3,
-     6
-    ]
-   }
-  },
   "fixed": {},
   "checker": "from_expanded",
   "method": null
@@ -3311,21 +1497,6 @@
    "c_n"
   ],
   "requested": "the whole number □ that makes □ × a_n/d = m × c_n/d true",
-  "params": {},
-  "ranges": {
-   "d": {
-    "range": [
-     2,
-     12
-    ]
-   },
-   "k": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
   "fixed": {},
   "checker": "missing_whole_times",
   "method": null
@@ -3339,21 +1510,6 @@
    "story"
   ],
   "requested": "an equation, with a letter for the total, for k equal groups of `each`",
-  "params": {},
-  "ranges": {
-   "k": {
-    "range": [
-     2,
-     9
-    ]
-   },
-   "each": {
-    "range": [
-     2,
-     24
-    ]
-   }
-  },
   "fixed": {},
   "checker": "equation_total",
   "method": null
@@ -3368,41 +1524,20 @@
    "story"
   ],
   "requested": "what is left of `whole` after k pieces of a_n/a_d are used, as a mixed number",
-  "params": {},
-  "ranges": {
-   "whole": {
-    "range": [
-     2,
-     9
-    ]
-   },
-   "a_d": {
-    "range": [
-     2,
-     8
-    ]
-   },
-   "k": {
-    "range": [
-     2,
-     12
-    ]
-   }
-  },
   "fixed": {},
   "checker": "whole_minus_times",
   "method": null
  },
  {
-  "id": "step:div.one",
+  "id": "step:frac.unit_count",
   "givens": [
    "in0",
    "in1"
   ],
-  "requested": "the result of one step of div.one",
+  "requested": "the result of one step of frac.unit_count",
   "params": {},
   "fixed": {},
-  "checker": "step:div.one",
+  "checker": "step:frac.unit_count",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3420,32 +1555,80 @@
   "written": "anchor written where missing (P step 4)",
   "theta": [
    [
+    8,
+    8
+   ],
+   [
+    8,
+    4
+   ],
+   [
     100,
-    100
+    10
+   ],
+   [
+    8,
+    3
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    3,
+    3
    ],
    [
     10,
-    12
+    100
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    6,
+    6
    ],
    [
     4,
     4
    ],
    [
-    8,
+    4,
     8
    ],
    [
     5,
-    5
+    10
    ],
    [
-    9,
-    9
+    100,
+    100
    ],
    [
     10,
-    100
+    10
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    10,
+    3
    ],
    [
     7,
@@ -3453,111 +1636,43 @@
    ],
    [
     6,
-    7
+    5
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    6,
+    8
    ],
    [
     12,
-    5
+    4
+   ],
+   [
+    12,
+    2
    ],
    [
     7,
-    12
-   ],
-   [
-    5,
-    10
+    21
    ],
    [
     4,
     3
    ],
    [
-    7,
-    4
-   ],
-   [
-    7,
-    3
-   ],
-   [
-    9,
-    4
-   ],
-   [
-    10,
-    10
-   ],
-   [
-    3,
-    3
-   ],
-   [
-    2,
-    4
-   ],
-   [
-    9,
-    5
-   ],
-   [
-    3,
-    7
-   ],
-   [
     2,
     8
    ],
    [
-    8,
-    6
-   ],
-   [
-    100,
-    10
-   ],
-   [
-    6,
-    6
-   ],
-   [
-    10,
-    9
-   ],
-   [
-    6,
-    12
-   ],
-   [
-    10,
-    11
-   ],
-   [
-    6,
-    11
-   ],
-   [
-    9,
-    6
-   ],
-   [
-    4,
-    5
-   ],
-   [
-    5,
-    9
-   ],
-   [
-    10,
+    2,
     4
-   ],
-   [
-    3,
-    6
-   ],
-   [
-    3,
-    8
    ],
    [
     12,
@@ -3568,6 +1683,10 @@
     20
    ],
    [
+    4,
+    5
+   ],
+   [
     10,
     6
    ],
@@ -3576,36 +1695,81 @@
     12
    ],
    [
-    6,
-    3
-   ],
-   [
     12,
     8
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    4,
+    10
    ]
   ]
  },
  {
-  "id": "step:pv.split",
+  "id": "step:meth.divide",
   "givens": [
-   "in0"
+   "in0",
+   "in1"
   ],
-  "requested": "the result of one step of pv.split",
+  "requested": "the result of one step of meth.divide",
   "params": {},
   "fixed": {},
-  "checker": "step:pv.split",
+  "checker": "step:meth.divide",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:cnt.intervals",
+  "id": "step:meth.recall_factor",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of meth.recall_factor",
+  "params": {},
+  "fixed": {},
+  "checker": "step:meth.recall_factor",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:frac.meth_tenths",
+  "givens": [
+   "in0",
+   "in1",
+   "in2"
+  ],
+  "requested": "the result of one step of frac.meth_tenths",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.meth_tenths",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rel.area",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of cnt.intervals",
+  "requested": "the result of one step of rel.area",
   "params": {},
   "fixed": {},
-  "checker": "step:cnt.intervals",
+  "checker": "step:rel.area",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cnt.meth_next",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of cnt.meth_next",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cnt.meth_next",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3616,8 +1780,7 @@
    "in1",
    "in2",
    "in3",
-   "in4",
-   "in5"
+   "in4"
   ],
   "requested": "the result of one step of mix.meth_wholes",
   "params": {},
@@ -3640,68 +1803,52 @@
   "written": "anchor written where missing (P step 4)",
   "theta": [
    [
-    2,
-    4
-   ],
-   [
-    6,
-    8
-   ],
-   [
-    24,
-    4
-   ],
-   [
     7,
-    5
+    6
    ],
    [
-    77,
-    5
-   ],
-   [
-    9,
-    9
-   ],
-   [
-    126,
-    9
-   ],
-   [
-    5,
-    7
+    37,
+    6
    ],
    [
     3,
-    6
+    8
    ],
    [
-    53,
-    6
+    75,
+    8
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    43,
+    8
    ],
    [
     15,
     4
    ],
    [
-    20,
-    6
+    13,
+    5
    ],
    [
-    6,
-    3
+    27,
+    8
    ],
    [
     8,
     3
    ],
    [
-    16,
-    3
-   ],
-   [
-    7,
-    8
+    18,
+    4
    ],
    [
     13,
@@ -3728,31 +1875,22 @@
     4
    ],
    [
-    75,
-    8
-   ],
-   [
     46,
     10
    ],
    [
     35,
     6
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    20,
+    5
    ]
   ]
- },
- {
-  "id": "step:cnt.meth_next",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of cnt.meth_next",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cnt.meth_next",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:mix.decide_no_trade",
@@ -3768,27 +1906,19 @@
   "written": "anchor written where missing (P step 4)",
   "theta": [
    [
-    6,
-    6
-   ],
-   [
-    2,
-    2
-   ],
-   [
-    5,
-    5
-   ],
-   [
-    3,
+    7,
     4
    ],
    [
-    3,
-    1
+    1,
+    3
    ],
    [
-    2,
+    5,
+    2
+   ],
+   [
+    3,
     1
    ],
    [
@@ -3798,20 +1928,293 @@
    [
     3,
     7
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    2,
+    5
    ]
   ]
  },
  {
-  "id": "step:eq.decide_addend",
+  "id": "step:frac.meth_gap",
+  "givens": [
+   "in0",
+   "in1",
+   "in2",
+   "in3"
+  ],
+  "requested": "the result of one step of frac.meth_gap",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.meth_gap",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:frac.meth_numerators",
+  "givens": [
+   "in0",
+   "in1",
+   "in2",
+   "in3"
+  ],
+  "requested": "the result of one step of frac.meth_numerators",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.meth_numerators",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:frac.decide_num_same",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of frac.decide_num_same",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.decide_num_same",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    5,
+    3
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    30
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    9,
+    90
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    15,
+    15
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    7,
+    14
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ {
+  "id": "step:meth.recall_part",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of meth.recall_part",
+  "params": {},
+  "fixed": {},
+  "checker": "step:meth.recall_part",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.split",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of eq.decide_addend",
+  "requested": "the result of one step of pv.split",
   "params": {},
   "fixed": {},
-  "checker": "step:eq.decide_addend",
+  "checker": "step:pv.split",
   "method": null,
   "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:name.periods",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of name.periods",
+  "params": {},
+  "fixed": {},
+  "checker": "step:name.periods",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.count_places",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.count_places",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.count_places",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:add.decide_carry",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of add.decide_carry",
+  "params": {},
+  "fixed": {},
+  "checker": "step:add.decide_carry",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    20
+   ],
+   [
+    10
+   ],
+   [
+    8
+   ],
+   [
+    6
+   ],
+   [
+    12
+   ],
+   [
+    2
+   ],
+   [
+    13
+   ],
+   [
+    3
+   ],
+   [
+    15
+   ],
+   [
+    4
+   ],
+   [
+    7
+   ],
+   [
+    9
+   ],
+   [
+    18
+   ],
+   [
+    5
+   ],
+   [
+    14
+   ],
+   [
+    11
+   ],
+   [
+    16
+   ],
+   [
+    17
+   ],
+   [
+    22
+   ]
+  ]
  },
  {
   "id": "step:sub.decide_no_regroup",
@@ -3827,48 +2230,8 @@
   "written": "anchor written where missing (P step 4)",
   "theta": [
    [
-    6,
-    9
-   ],
-   [
-    8,
-    5
-   ],
-   [
-    7,
-    7
-   ],
-   [
-    3,
-    5
-   ],
-   [
     0,
-    8
-   ],
-   [
-    8,
-    8
-   ],
-   [
-    5,
-    8
-   ],
-   [
-    9,
-    8
-   ],
-   [
-    6,
-    6
-   ],
-   [
-    9,
-    1
-   ],
-   [
-    9,
-    7
+    4
    ],
    [
     2,
@@ -3876,18 +2239,6 @@
    ],
    [
     3,
-    1
-   ],
-   [
-    0,
-    5
-   ],
-   [
-    0,
-    4
-   ],
-   [
-    3,
     6
    ],
    [
@@ -3895,68 +2246,80 @@
     5
    ],
    [
+    0,
+    9
+   ],
+   [
     9,
     2
    ],
    [
-    3,
-    8
-   ],
-   [
-    8,
-    3
-   ],
-   [
-    1,
-    9
-   ],
-   [
-    4,
+    7,
     4
    ],
    [
-    8,
+    2,
+    4
+   ],
+   [
+    2,
     6
    ],
    [
-    7,
+    9,
     8
-   ],
-   [
-    1,
-    8
-   ],
-   [
-    7,
-    5
    ],
    [
     6,
     2
    ],
    [
-    0,
+    5,
     6
    ],
    [
-    6,
-    4
-   ],
-   [
     0,
-    1
+    7
    ],
    [
     1,
     4
    ],
    [
+    0,
+    6
+   ],
+   [
+    7,
+    7
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    5,
+    8
+   ],
+   [
     3,
     2
    ],
    [
     3,
     3
+   ],
+   [
+    9,
+    7
    ],
    [
     9,
@@ -3971,71 +2334,75 @@
     1
    ],
    [
-    6,
-    3
+    7,
+    6
    ],
    [
     1,
-    6
+    8
    ],
    [
     7,
-    3
+    5
    ],
    [
     5,
     7
    ],
    [
-    7,
-    6
-   ],
-   [
-    7,
-    4
-   ],
-   [
-    5,
-    4
-   ],
-   [
-    2,
-    6
-   ],
-   [
-    2,
-    7
-   ],
-   [
-    2,
+    6,
     5
    ],
    [
     8,
+    6
+   ],
+   [
+    0,
     2
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    8,
+    3
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    0,
+    8
    ],
    [
     1,
     1
    ],
    [
-    7,
-    2
-   ],
-   [
-    2,
-    4
+    6,
+    7
    ],
    [
     5,
     2
    ],
    [
-    4,
-    1
+    5,
+    4
    ],
    [
-    8,
+    4,
+    9
+   ],
+   [
+    2,
     7
    ],
    [
@@ -4047,12 +2414,12 @@
     3
    ],
    [
-    0,
-    9
+    4,
+    7
    ],
    [
-    4,
-    6
+    1,
+    9
    ],
    [
     5,
@@ -4060,22 +2427,50 @@
    ],
    [
     6,
-    5
-   ],
-   [
-    0,
-    7
-   ],
-   [
-    5,
     6
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    8,
+    8
    ],
    [
     2,
     8
    ],
    [
+    4,
+    1
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    8,
+    5
+   ],
+   [
     9,
+    5
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    9,
+    3
+   ],
+   [
+    6,
     3
    ],
    [
@@ -4083,28 +2478,12 @@
     2
    ],
    [
-    9,
+    3,
     9
    ],
    [
     4,
     5
-   ],
-   [
-    0,
-    2
-   ],
-   [
-    3,
-    9
-   ],
-   [
-    9,
-    5
-   ],
-   [
-    3,
-    7
    ],
    [
     6,
@@ -4113,91 +2492,32 @@
    [
     9,
     6
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    3,
+    1
    ]
   ]
- },
- {
-  "id": "step:add.decide_carry",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of add.decide_carry",
-  "params": {},
-  "fixed": {},
-  "checker": "step:add.decide_carry",
-  "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    16
-   ],
-   [
-    11
-   ],
-   [
-    3
-   ],
-   [
-    9
-   ],
-   [
-    13
-   ],
-   [
-    20
-   ],
-   [
-    6
-   ],
-   [
-    8
-   ],
-   [
-    10
-   ],
-   [
-    14
-   ],
-   [
-    7
-   ],
-   [
-    12
-   ],
-   [
-    4
-   ],
-   [
-    5
-   ],
-   [
-    26
-   ],
-   [
-    2
-   ],
-   [
-    15
-   ],
-   [
-    23
-   ],
-   [
-    22
-   ]
-  ]
- },
- {
-  "id": "step:pv.count_places",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of pv.count_places",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.count_places",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:sub.lend",
@@ -4244,116 +2564,6 @@
   ]
  },
  {
-  "id": "step:pv.ones",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of pv.ones",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.ones",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:meth.recall_part",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of meth.recall_part",
-  "params": {},
-  "fixed": {},
-  "checker": "step:meth.recall_part",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:meth.combine_first",
-  "givens": [
-   "in0",
-   "in1",
-   "in2"
-  ],
-  "requested": "the result of one step of meth.combine_first",
-  "params": {},
-  "fixed": {},
-  "checker": "step:meth.combine_first",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rnd.meth_digit",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of rnd.meth_digit",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rnd.meth_digit",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rnd.decide_down",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of rnd.decide_down",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rnd.decide_down",
-  "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    7
-   ],
-   [
-    3
-   ],
-   [
-    0
-   ],
-   [
-    4
-   ],
-   [
-    8
-   ],
-   [
-    5
-   ],
-   [
-    9
-   ],
-   [
-    1
-   ],
-   [
-    6
-   ],
-   [
-    2
-   ]
-  ]
- },
- {
-  "id": "step:frac.meth_tenths",
-  "givens": [
-   "in0",
-   "in1",
-   "in2"
-  ],
-  "requested": "the result of one step of frac.meth_tenths",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.meth_tenths",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:div.decide_divide",
   "givens": [
    "in0",
@@ -4366,54 +2576,6 @@
   "method": null,
   "written": "anchor written where missing (P step 4)",
   "theta": [
-   [
-    5,
-    3
-   ],
-   [
-    29,
-    3
-   ],
-   [
-    5,
-    4
-   ],
-   [
-    19,
-    4
-   ],
-   [
-    6,
-    2
-   ],
-   [
-    6,
-    3
-   ],
-   [
-    6,
-    4
-   ],
-   [
-    20,
-    4
-   ],
-   [
-    6,
-    5
-   ],
-   [
-    10,
-    5
-   ],
-   [
-    23,
-    3
-   ],
-   [
-    13,
-    4
-   ],
    [
     3,
     8
@@ -4439,55 +2601,67 @@
     4
    ],
    [
-    7,
+    3,
+    2
+   ],
+   [
+    16,
+    2
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    37,
+    4
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    53,
+    6
+   ],
+   [
+    57,
+    6
+   ],
+   [
+    32,
+    6
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    4,
     3
    ],
    [
     13,
-    3
-   ],
-   [
-    15,
-    3
-   ],
-   [
-    9,
-    3
-   ],
-   [
-    2,
-    2
-   ],
-   [
-    3,
-    3
-   ],
-   [
-    7,
-    5
-   ],
-   [
-    27,
-    5
-   ],
-   [
-    3,
-    9
-   ],
-   [
-    32,
-    9
-   ],
-   [
-    52,
-    9
-   ],
-   [
-    78,
-    9
-   ],
-   [
-    4,
     3
    ],
    [
@@ -4503,24 +2677,32 @@
     3
    ],
    [
-    1,
-    9
-   ],
-   [
-    12,
-    9
+    3,
+    6
    ],
    [
     36,
-    9
+    6
    ],
    [
-    36,
-    8
+    2,
+    6
    ],
    [
-    40,
-    8
+    25,
+    6
+   ],
+   [
+    14,
+    6
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    21,
+    3
    ],
    [
     8,
@@ -4531,31 +2713,39 @@
     7
    ],
    [
-    1,
-    6
+    4,
+    7
    ],
    [
-    15,
-    6
+    42,
+    7
    ],
    [
-    38,
-    6
+    3,
+    7
+   ],
+   [
+    31,
+    7
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    26,
+    8
    ],
    [
     25,
-    6
+    8
    ],
    [
-    1,
-    5
+    19,
+    8
    ],
    [
-    7,
-    2
-   ],
-   [
-    16,
+    2,
     2
    ],
    [
@@ -4563,59 +2753,39 @@
     2
    ],
    [
-    14,
-    9
-   ],
-   [
-    54,
-    9
-   ],
-   [
     1,
-    4
+    6
    ],
    [
     12,
+    6
+   ],
+   [
+    35,
+    6
+   ],
+   [
+    52,
+    6
+   ],
+   [
+    48,
+    6
+   ],
+   [
+    2,
     4
    ],
    [
-    8,
-    4
-   ],
-   [
-    9,
-    5
-   ],
-   [
-    42,
-    5
-   ],
-   [
-    25,
-    5
-   ],
-   [
-    3,
+    49,
     7
    ],
    [
-    30,
+    1,
     7
    ],
    [
-    29,
-    7
-   ],
-   [
-    15,
-    7
-   ],
-   [
-    22,
-    3
-   ],
-   [
-    28,
+    1,
     3
    ],
    [
@@ -4624,15 +2794,31 @@
    ],
    [
     7,
+    3
+   ],
+   [
+    9,
+    3
+   ],
+   [
+    9,
+    8
+   ],
+   [
+    13,
+    8
+   ],
+   [
+    56,
+    8
+   ],
+   [
+    7,
     6
    ],
    [
-    12,
-    6
-   ],
-   [
-    2,
-    6
+    1,
+    9
    ],
    [
     11,
@@ -4649,6 +2835,10 @@
    [
     42,
     6
+   ],
+   [
+    1,
+    4
    ],
    [
     17,
@@ -4671,24 +2861,8 @@
     3
    ],
    [
-    5,
-    6
-   ],
-   [
-    57,
-    6
-   ],
-   [
     30,
     6
-   ],
-   [
-    2,
-    4
-   ],
-   [
-    2,
-    8
    ],
    [
     29,
@@ -4715,8 +2889,76 @@
     7
    ],
    [
+    30,
+    7
+   ],
+   [
     28,
     7
+   ],
+   [
+    17,
+    3
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    17,
+    6
+   ],
+   [
+    7,
+    7
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    10,
+    3
+   ],
+   [
+    30,
+    4
+   ],
+   [
+    7,
+    5
+   ],
+   [
+    20,
+    5
+   ],
+   [
+    23,
+    3
+   ],
+   [
+    8,
+    4
+   ],
+   [
+    8,
+    6
+   ],
+   [
+    23,
+    6
+   ],
+   [
+    13,
+    7
+   ],
+   [
+    8,
+    8
    ]
   ]
  },
@@ -4783,13 +3025,13 @@
    ],
    [
     {
-     "text": "389 people need a ride, and each van holds 3 people. How many vans are needed so that everyone gets a ride?",
+     "text": "254 people need a ride, and each van holds 6 people. How many vans are needed so that everyone gets a ride?",
      "asks": [
       {
        "situation": "how_many_groups",
        "q": [
-        389,
-        3
+        254,
+        6
        ],
        "leftover": "must_fit"
       }
@@ -4799,15 +3041,15 @@
    ],
    [
     {
-     "text": "How many bags of 3 are needed to hold every apple that is left?",
+     "text": "How many bags of 3 can be filled with the apples that are left?",
      "asks": [
       {
        "situation": "how_many_groups",
        "q": [
-        592,
+        391,
         3
        ],
-       "leftover": "must_fit"
+       "leftover": "drop"
       }
      ]
     },
@@ -4864,78 +3106,73 @@
   ]
  },
  {
-  "id": "step:cnt.level",
+  "id": "step:pv.ones",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of cnt.level",
+  "requested": "the result of one step of pv.ones",
   "params": {},
   "fixed": {},
-  "checker": "step:cnt.level",
+  "checker": "step:pv.ones",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:meth.divide",
+  "id": "step:rnd.meth_digit",
   "givens": [
    "in0",
    "in1"
   ],
-  "requested": "the result of one step of meth.divide",
+  "requested": "the result of one step of rnd.meth_digit",
   "params": {},
   "fixed": {},
-  "checker": "step:meth.divide",
+  "checker": "step:rnd.meth_digit",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:eq.decide_factor",
+  "id": "step:rnd.decide_down",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of eq.decide_factor",
+  "requested": "the result of one step of rnd.decide_down",
   "params": {},
   "fixed": {},
-  "checker": "step:eq.decide_factor",
+  "checker": "step:rnd.decide_down",
   "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:meth.recall_factor",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of meth.recall_factor",
-  "params": {},
-  "fixed": {},
-  "checker": "step:meth.recall_factor",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rel.area",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of rel.area",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rel.area",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:name.periods",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of name.periods",
-  "params": {},
-  "fixed": {},
-  "checker": "step:name.periods",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    4
+   ],
+   [
+    8
+   ],
+   [
+    5
+   ],
+   [
+    1
+   ],
+   [
+    6
+   ],
+   [
+    9
+   ],
+   [
+    0
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    7
+   ]
+  ]
  },
  {
   "id": "step:rnd.meth_halfway",
@@ -4951,195 +3188,14 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:frac.meth_gap",
-  "givens": [
-   "in0",
-   "in1",
-   "in2",
-   "in3"
-  ],
-  "requested": "the result of one step of frac.meth_gap",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.meth_gap",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.meth_numerators",
-  "givens": [
-   "in0",
-   "in1",
-   "in2",
-   "in3"
-  ],
-  "requested": "the result of one step of frac.meth_numerators",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.meth_numerators",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.decide_num_same",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of frac.decide_num_same",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.decide_num_same",
-  "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    1,
-    1
-   ],
-   [
-    1,
-    5
-   ],
-   [
-    3,
-    3
-   ],
-   [
-    3,
-    1
-   ],
-   [
-    3,
-    30
-   ],
-   [
-    3,
-    6
-   ],
-   [
-    4,
-    1
-   ],
-   [
-    4,
-    3
-   ],
-   [
-    7,
-    3
-   ],
-   [
-    3,
-    9
-   ],
-   [
-    1,
-    2
-   ],
-   [
-    4,
-    8
-   ],
-   [
-    1,
-    3
-   ],
-   [
-    2,
-    3
-   ],
-   [
-    1,
-    7
-   ],
-   [
-    7,
-    4
-   ],
-   [
-    3,
-    7
-   ],
-   [
-    8,
-    3
-   ],
-   [
-    5,
-    10
-   ],
-   [
-    4,
-    5
-   ],
-   [
-    3,
-    2
-   ],
-   [
-    3,
-    4
-   ],
-   [
-    2,
-    2
-   ],
-   [
-    2,
-    5
-   ],
-   [
-    13,
-    15
-   ],
-   [
-    2,
-    7
-   ],
-   [
-    2,
-    4
-   ],
-   [
-    15,
-    15
-   ],
-   [
-    5,
-    3
-   ],
-   [
-    2,
-    8
-   ],
-   [
-    5,
-    4
-   ]
-  ]
- },
- {
-  "id": "step:eq.decide_quotient",
+  "id": "step:cnt.intervals",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of eq.decide_quotient",
+  "requested": "the result of one step of cnt.intervals",
   "params": {},
   "fixed": {},
-  "checker": "step:eq.decide_quotient",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:eq.decide_difference",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of eq.decide_difference",
-  "params": {},
-  "fixed": {},
-  "checker": "step:eq.decide_difference",
+  "checker": "step:cnt.intervals",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -5159,358 +3215,66 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:geo.rect_sides",
+  "id": "step:eq.decide_difference",
   "givens": [
-   "in0",
-   "in1"
+   "in0"
   ],
-  "requested": "the result of one step of geo.rect_sides",
+  "requested": "the result of one step of eq.decide_difference",
   "params": {},
   "fixed": {},
-  "checker": "step:geo.rect_sides",
+  "checker": "step:eq.decide_difference",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:rel.perimeter",
+  "id": "step:eq.decide_addend",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of eq.decide_addend",
+  "params": {},
+  "fixed": {},
+  "checker": "step:eq.decide_addend",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:meth.combine_first",
   "givens": [
    "in0",
    "in1",
    "in2"
   ],
-  "requested": "the result of one step of rel.perimeter",
+  "requested": "the result of one step of meth.combine_first",
   "params": {},
   "fixed": {},
-  "checker": "step:rel.perimeter",
+  "checker": "step:meth.combine_first",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:fac.decide_stop",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of fac.decide_stop",
-  "params": {},
-  "fixed": {},
-  "checker": "step:fac.decide_stop",
-  "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    2,
-    59
-   ],
-   [
-    3,
-    59
-   ],
-   [
-    4,
-    59
-   ],
-   [
-    5,
-    59
-   ],
-   [
-    6,
-    59
-   ],
-   [
-    7,
-    59
-   ],
-   [
-    8,
-    59
-   ],
-   [
-    9,
-    59
-   ],
-   [
-    10,
-    59
-   ],
-   [
-    2,
-    60
-   ],
-   [
-    3,
-    30
-   ],
-   [
-    4,
-    20
-   ],
-   [
-    5,
-    15
-   ],
-   [
-    6,
-    12
-   ],
-   [
-    7,
-    10
-   ],
-   [
-    8,
-    10
-   ],
-   [
-    9,
-    10
-   ],
-   [
-    10,
-    10
-   ],
-   [
-    2,
-    53
-   ],
-   [
-    3,
-    53
-   ],
-   [
-    4,
-    53
-   ],
-   [
-    5,
-    53
-   ],
-   [
-    6,
-    53
-   ],
-   [
-    7,
-    53
-   ],
-   [
-    8,
-    53
-   ],
-   [
-    9,
-    53
-   ],
-   [
-    10,
-    53
-   ],
-   [
-    2,
-    22
-   ],
-   [
-    3,
-    11
-   ],
-   [
-    4,
-    11
-   ],
-   [
-    5,
-    11
-   ],
-   [
-    6,
-    11
-   ],
-   [
-    7,
-    11
-   ],
-   [
-    8,
-    11
-   ],
-   [
-    9,
-    11
-   ],
-   [
-    10,
-    11
-   ],
-   [
-    2,
-    43
-   ],
-   [
-    3,
-    43
-   ],
-   [
-    4,
-    43
-   ],
-   [
-    5,
-    43
-   ],
-   [
-    6,
-    43
-   ],
-   [
-    7,
-    43
-   ],
-   [
-    8,
-    43
-   ],
-   [
-    9,
-    43
-   ],
-   [
-    10,
-    43
-   ],
-   [
-    2,
-    18
-   ],
-   [
-    2,
-    25
-   ],
-   [
-    3,
-    25
-   ],
-   [
-    4,
-    25
-   ],
-   [
-    5,
-    25
-   ],
-   [
-    6,
-    5
-   ],
-   [
-    3,
-    9
-   ],
-   [
-    4,
-    6
-   ],
-   [
-    5,
-    6
-   ],
-   [
-    6,
-    6
-   ],
-   [
-    2,
-    7
-   ],
-   [
-    3,
-    7
-   ],
-   [
-    4,
-    7
-   ],
-   [
-    5,
-    7
-   ],
-   [
-    6,
-    7
-   ],
-   [
-    7,
-    7
-   ],
-   [
-    2,
-    44
-   ],
-   [
-    2,
-    21
-   ],
-   [
-    3,
-    21
-   ]
-  ]
- },
- {
-  "id": "step:rel.square_area",
+  "id": "step:eq.decide_quotient",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of rel.square_area",
+  "requested": "the result of one step of eq.decide_quotient",
   "params": {},
   "fixed": {},
-  "checker": "step:rel.square_area",
+  "checker": "step:eq.decide_quotient",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:mul.square_fact",
+  "id": "step:eq.decide_factor",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of mul.square_fact",
+  "requested": "the result of one step of eq.decide_factor",
   "params": {},
   "fixed": {},
-  "checker": "step:mul.square_fact",
+  "checker": "step:eq.decide_factor",
   "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    1
-   ],
-   [
-    4
-   ],
-   [
-    9
-   ],
-   [
-    16
-   ],
-   [
-    25
-   ],
-   [
-    36
-   ],
-   [
-    49
-   ],
-   [
-    64
-   ],
-   [
-    81
-   ],
-   [
-    100
-   ]
-  ]
+  "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:cnt.meth_choose",
@@ -5599,6 +3363,398 @@
   ]
  },
  {
+  "id": "step:fac.one",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of fac.one",
+  "params": {},
+  "fixed": {},
+  "checker": "step:fac.one",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:fac.decide_stop",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of fac.decide_stop",
+  "params": {},
+  "fixed": {},
+  "checker": "step:fac.decide_stop",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    2,
+    36
+   ],
+   [
+    3,
+    18
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    2,
+    43
+   ],
+   [
+    3,
+    43
+   ],
+   [
+    4,
+    43
+   ],
+   [
+    5,
+    43
+   ],
+   [
+    6,
+    43
+   ],
+   [
+    7,
+    43
+   ],
+   [
+    8,
+    43
+   ],
+   [
+    9,
+    43
+   ],
+   [
+    10,
+    43
+   ],
+   [
+    2,
+    51
+   ],
+   [
+    3,
+    51
+   ],
+   [
+    2,
+    35
+   ],
+   [
+    3,
+    35
+   ],
+   [
+    4,
+    35
+   ],
+   [
+    5,
+    35
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    7,
+    7
+   ],
+   [
+    2,
+    24
+   ],
+   [
+    3,
+    12
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    2,
+    29
+   ],
+   [
+    3,
+    29
+   ],
+   [
+    4,
+    29
+   ],
+   [
+    5,
+    29
+   ],
+   [
+    6,
+    29
+   ],
+   [
+    7,
+    29
+   ],
+   [
+    8,
+    29
+   ],
+   [
+    9,
+    29
+   ],
+   [
+    10,
+    29
+   ],
+   [
+    2,
+    21
+   ],
+   [
+    3,
+    21
+   ],
+   [
+    2,
+    77
+   ],
+   [
+    3,
+    77
+   ],
+   [
+    4,
+    77
+   ],
+   [
+    5,
+    77
+   ],
+   [
+    6,
+    77
+   ],
+   [
+    7,
+    77
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    2,
+    70
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    7,
+    14
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    10,
+    10
+   ],
+   [
+    2,
+    83
+   ],
+   [
+    3,
+    83
+   ],
+   [
+    4,
+    83
+   ],
+   [
+    5,
+    83
+   ],
+   [
+    6,
+    83
+   ],
+   [
+    7,
+    83
+   ],
+   [
+    8,
+    83
+   ],
+   [
+    9,
+    83
+   ],
+   [
+    10,
+    83
+   ]
+  ]
+ },
+ {
+  "id": "step:geo.rect_sides",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of geo.rect_sides",
+  "params": {},
+  "fixed": {},
+  "checker": "step:geo.rect_sides",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rel.perimeter",
+  "givens": [
+   "in0",
+   "in1",
+   "in2"
+  ],
+  "requested": "the result of one step of rel.perimeter",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rel.perimeter",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rect.meth_divide",
+  "givens": [
+   "in0",
+   "in1",
+   "in2"
+  ],
+  "requested": "the result of one step of rect.meth_divide",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rect.meth_divide",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rel.square_area",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of rel.square_area",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rel.square_area",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:mul.square_fact",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of mul.square_fact",
+  "params": {},
+  "fixed": {},
+  "checker": "step:mul.square_fact",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    1
+   ],
+   [
+    4
+   ],
+   [
+    9
+   ],
+   [
+    16
+   ],
+   [
+    25
+   ],
+   [
+    36
+   ],
+   [
+    49
+   ],
+   [
+    64
+   ],
+   [
+    81
+   ],
+   [
+    100
+   ]
+  ]
+ },
+ {
   "id": "step:rect.meth_recall",
   "givens": [
    "in0",
@@ -5621,20 +3777,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:fac.recall_pair",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rect.meth_divide",
-  "givens": [
-   "in0",
-   "in1",
-   "in2"
-  ],
-  "requested": "the result of one step of rect.meth_divide",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rect.meth_divide",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -5690,29 +3832,8 @@
    ],
    [
     [
+     0,
      1,
-     1,
-     1,
-     0
-    ]
-   ],
-   [
-    [
-     0,
-     0,
-     0
-    ]
-   ],
-   [
-    [
-     0,
-     2,
-     1
-    ]
-   ],
-   [
-    [
-     0,
      0,
      1
     ]
@@ -5731,21 +3852,21 @@
    ],
    [
     [
-     1,
      0,
-     1,
      1
     ]
    ],
    [
     [
      0,
-     1,
-     0
+     0,
+     0,
+     1
     ]
    ],
    [
     [
+     1,
      0,
      1
     ]
@@ -5918,6 +4039,18 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:cnt.level",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cnt.level",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cnt.level",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:cnt.next",
   "givens": [
    "in0"
@@ -6012,6 +4145,19 @@
   "params": {},
   "fixed": {},
   "checker": "step:div.fact",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:div.one",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of div.one",
+  "params": {},
+  "fixed": {},
+  "checker": "step:div.one",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -6154,18 +4300,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:fac.one",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of fac.one",
-  "params": {},
-  "fixed": {},
-  "checker": "step:fac.one",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:fac.pick_side",
   "givens": [
    "in0"
@@ -6263,19 +4397,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:frac.unit_count",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of frac.unit_count",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.unit_count",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:frac.via_benchmark",
   "givens": [
    "in0",
@@ -6361,7 +4482,8 @@
  {
   "id": "step:line.count_on",
   "givens": [
-   "in0"
+   "in0",
+   "in1"
   ],
   "requested": "the result of one step of line.count_on",
   "params": {},
@@ -6498,8 +4620,7 @@
    "in1",
    "in2",
    "in3",
-   "in4",
-   "in5"
+   "in4"
   ],
   "requested": "the result of one step of mix.meth_convert",
   "params": {},
@@ -6635,7 +4756,10 @@
    "in2",
    "in3",
    "in4",
-   "in5"
+   "in5",
+   "in6",
+   "in7",
+   "in8"
   ],
   "requested": "the result of one step of ord.next",
   "params": {},
@@ -6706,9 +4830,7 @@
   "id": "step:pv.bring_down",
   "givens": [
    "in0",
-   "in1",
-   "in2",
-   "in3"
+   "in1"
   ],
   "requested": "the result of one step of pv.bring_down",
   "params": {},
@@ -7104,7 +5226,9 @@
  {
   "id": "step:rel.how_many_groups",
   "givens": [
-   "in0"
+   "in0",
+   "in1",
+   "in2"
   ],
   "requested": "the result of one step of rel.how_many_groups",
   "params": {},
@@ -7116,9 +5240,7 @@
  {
   "id": "step:rel.join",
   "givens": [
-   "in0",
-   "in1",
-   "in2"
+   "in0"
   ],
   "requested": "the result of one step of rel.join",
   "params": {},
@@ -7170,9 +5292,7 @@
   "id": "step:rel.square_perimeter",
   "givens": [
    "in0",
-   "in1",
-   "in2",
-   "in3"
+   "in1"
   ],
   "requested": "the result of one step of rel.square_perimeter",
   "params": {},
@@ -7198,7 +5318,8 @@
   "id": "step:rel.take_away",
   "givens": [
    "in0",
-   "in1"
+   "in1",
+   "in2"
   ],
   "requested": "the result of one step of rel.take_away",
   "params": {},

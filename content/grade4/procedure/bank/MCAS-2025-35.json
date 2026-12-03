@@ -1,15 +1,11 @@
 {
  "id": "MCAS-2025-35",
  "family": "round_test",
- "numbers": "generated from the description",
- "params": {
-  "n_digits": 6,
-  "unit": 100000
- },
+ "numbers": "written by hand from the item's description",
  "givens": {
-  "n": 816280,
+  "n": 349870,
   "unit": 100000,
-  "target": 800000
+  "target": 300000
  },
  "traces": [
   {
@@ -40,13 +36,13 @@
      ],
      "result": [
       0,
+      7,
       8,
-      2,
-      6,
-      1,
-      8
+      9,
+      4,
+      3
      ],
-     "reason": "write the number, 816,280, in the place-value chart, one digit per place",
+     "reason": "write the number, 349,870, in the place-value chart, one digit per place",
      "after": [
       "step:s1"
      ]
@@ -58,7 +54,7 @@
       "step:s2#4"
      ],
      "result": "round down",
-     "reason": "the digit after the hundred-thousands is 1, less than 5: round down, the hundred-thousands stay",
+     "reason": "the digit after the hundred-thousands is 4, less than 5: round down, the hundred-thousands stay",
      "kind": "decision",
      "options": [
       "round up",
@@ -120,8 +116,8 @@
      "inputs": [
       "step:s2#5"
      ],
-     "result": 8,
-     "reason": "the hundred-thousands stay 8"
+     "result": 3,
+     "reason": "the hundred-thousands stay 3"
     },
     {
      "id": "s10",
@@ -134,8 +130,8 @@
       "step:s5",
       "step:s4"
      ],
-     "result": 800000,
-     "reason": "read the rounded number off the chart: 800000"
+     "result": 300000,
+     "reason": "read the rounded number off the chart: 300000"
     },
     {
      "id": "s11",
@@ -145,12 +141,12 @@
       "given:target"
      ],
      "result": true,
-     "reason": "it rounds to 800,000; the statement says 800,000"
+     "reason": "it rounds to 300,000; the statement says 300,000"
     }
    ]
   },
   {
-   "method": "taught: rounding 816,280 by find the halfway number",
+   "method": "taught: rounding 349,870 by find the halfway number",
    "answer": "step:s22",
    "steps": [
     {
@@ -177,13 +173,13 @@
      ],
      "result": [
       0,
+      7,
       8,
-      2,
-      6,
-      1,
-      8
+      9,
+      4,
+      3
      ],
-     "reason": "write the number, 816,280, in the place-value chart, one digit per place",
+     "reason": "write the number, 349,870, in the place-value chart, one digit per place",
      "after": [
       "step:s1"
      ]
@@ -239,8 +235,8 @@
      "inputs": [
       "step:s2#5"
      ],
-     "result": 8,
-     "reason": "the multiple below: the hundred-thousands stay 8"
+     "result": 3,
+     "reason": "the multiple below: the hundred-thousands stay 3"
     },
     {
      "id": "s9",
@@ -253,8 +249,8 @@
       "step:s4",
       "step:s3"
      ],
-     "result": 800000,
-     "reason": "read the multiple below off the chart: 800000"
+     "result": 300000,
+     "reason": "read the multiple below off the chart: 300000"
     },
     {
      "id": "s10",
@@ -272,8 +268,8 @@
       "step:s9",
       "step:s10"
      ],
-     "result": 850000,
-     "reason": "no two of them share a place: write each digit in its place, 850,000"
+     "result": 350000,
+     "reason": "no two of them share a place: write each digit in its place, 350,000"
     },
     {
      "id": "s12",
@@ -296,9 +292,9 @@
       0,
       0,
       5,
-      8
+      3
      ],
-     "reason": "write the halfway number, 850,000, in the place-value chart, one digit per place"
+     "reason": "write the halfway number, 350,000, in the place-value chart, one digit per place"
     },
     {
      "id": "s14",
@@ -342,7 +338,7 @@
       "step:s13#5"
      ],
      "result": "=",
-     "reason": "compare the hundred-thousands: 8 and 8",
+     "reason": "compare the hundred-thousands: 3 and 3",
      "after": [
       "step:s16"
      ]
@@ -370,7 +366,7 @@
       "step:s13#4"
      ],
      "result": "<",
-     "reason": "compare the ten-thousands: 1 and 5",
+     "reason": "compare the ten-thousands: 4 and 5",
      "after": [
       "step:s18"
      ]
@@ -397,7 +393,7 @@
       "step:s19"
      ],
      "result": "round down",
-     "reason": "816,280 is below the halfway number 850,000: round down to 800,000",
+     "reason": "349,870 is below the halfway number 350,000: round down to 300,000",
      "kind": "decision",
      "options": [
       "round up",
@@ -416,7 +412,7 @@
       "given:target"
      ],
      "result": true,
-     "reason": "it rounds to 800,000; the statement says 800,000",
+     "reason": "it rounds to 300,000; the statement says 300,000",
      "after": [
       "step:s21"
      ]

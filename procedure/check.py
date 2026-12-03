@@ -33,15 +33,11 @@ procedure P run on stored, step-checked worked solutions:
               inferences or scope steps; exactly one mode (drag or entry)
               and one template of that mode per step type used in the
               traces; positive evidence at every type; and, for every
-              in-scope family, a layout and a certified parameter support.
+              in-scope family, a layout and a stored pool.
               The entry set 𝒯 is printed; it is an output of the build.
               Joint selection (§7.18 rule 11): the recorded candidates are
               enumerated jointly and the selected build must be the least
               under the rule's lexicographic order and tie rule.
-              Parameter certificates (§7.18 rule 12): 'enumerated' must list
-              every θ of the declared finite parameter set (or record the
-              lost ones); 'cells' must partition the declared ranges into
-              boxes, each with a representative inside and a proof file.
 
 The subject supplies its productions as Python in procedure/productions.py:
 
@@ -115,7 +111,7 @@ class Checker:
         fams = json.loads((d / "families.json").read_text())
         fams = {f["id"]: f for f in fams}
         for fid, f in fams.items():
-            for k in ("givens", "requested", "params", "checker"):
+            for k in ("givens", "requested", "checker"):
                 if k not in f:
                     self.fail(f"Sample: family {fid} has no '{k}'")
         with open(d / "items.csv", newline="") as fh:
@@ -483,10 +479,8 @@ class Checker:
             sup = f.get("support") or {}
             if sup.get("status") != "certified":
                 self.fail(f"Translate: family {fid} parameter support is {sup.get('status', 'missing')!r}: an uncovered cell is an outstanding obligation, not a pass (§7.18 rule 12)")
-            elif sup.get("method") not in ("pool", "enumerated", "cells"):
-                self.fail(f"Translate: family {fid} support must be a certified posed pool, an enumeration or a cell partition (§7.18 rule 12)")
-            if sup.get("restricted") and not str(sup.get("lost", "")).strip():
-                self.fail(f"Translate: family {fid} restricts its parameters without recording the lost cases and mass (§7.18 rule 12)")
+            elif sup.get("method") != "pool":
+                self.fail(f"Translate: family {fid} support must be its stored pool (§7.18 rule 12)")
         self.entry_types = sorted(r for r, t in types.items() if t.get("mode") == "entry")
         for r in sorted(only_refused - set(rtypes)):
             self.outstanding.append(f"type {r} left out with the refused families (only they use it)")
@@ -618,95 +612,10 @@ class Checker:
             if sel_l[f] != bl[f]["id"]:
                 self.fail(f"Translate: family {f} uses layout {sel_l[f]!r}; the joint selection gives {bl[f]['id']!r} (§7.18 rule 11)")
 
-    # §7.18 rule 12: the parameter certificate covers the declared parameter set. An enumeration is
-    # construct.enumerated_support of the declaration; cells are construct.cells_from_cuts of recorded
-    # cuts. Each cell's proof is the one part no construction gives (note 56 §3).
+    # §7.18 rule 12: a family's support is its stored pool, the problems the game poses.
     def support_certificate(self, fid, fam, sup):
-        if sup.get("status") != "certified":
-            return  # already reported
-        if sup.get("method") == "pool":
-            # a stored pool (P §7.3 step 1): the problems the game poses, each checked as it was chosen;
-            # there is no parameter set to cover
-            if not sup.get("instances"):
-                self.fail(f"Translate: family {fid} has an empty pool (P §7.3 step 1)")
-            return
-        try:
-            dom = construct.param_domain({**fam, "id": fid})
-        except ConstructionError as e:
-            self.fail(str(e))
-            return
-        names = sorted(dom)
-        key = lambda th: tuple(th.get(k) for k in names)
-        if sup.get("method") == "enumerated":
-            lost = sup.get("lost_thetas", [])
-            try:
-                built = construct.enumerated_support({**fam, "id": fid}, lost)
-            except ConstructionError as e:
-                self.fail(str(e))
-                return
-            full = {key(t) for t in construct.enumerated_support({**fam, "id": fid})}
-            listed = {key(th) for th in sup.get("thetas", [])}
-            if listed - full:
-                self.fail(f"Translate: family {fid} certifies parameters outside its declared set")
-            missing = {key(t) for t in built} - listed
-            if missing:
-                self.fail(f"Translate: family {fid} certificate misses {len(missing)} of {len(full)} parameters, e.g. {dict(zip(names, sorted(missing)[0]))}; "
-                          "the thetas are construct.enumerated_support of the declaration (§7.18 rule 12)")
-            if lost and (not sup.get("restricted") or not str(sup.get("lost", "")).strip() or "lost_mass" not in sup):
-                self.fail(f"Translate: family {fid} drops {len(lost)} parameters without declaring a restricted scope, the lost cases and their mass (§7.18 rule 12)")
-        elif sup.get("method") == "cells":
-            cells = sup.get("cells") or []
-            if not cells:
-                self.fail(f"Translate: family {fid} has no cells")
-                return
-            if "cuts" in sup:
-                try:
-                    built = construct.cells_from_cuts({**fam, "id": fid}, sup["cuts"])
-                except ConstructionError as e:
-                    self.fail(str(e))
-                    return
-                strip = lambda cs: [{k: c[k] for k in ("id", "box", "representative", "upper_open") if k in c} for c in cs]
-                if strip(cells) != built:
-                    self.fail(f"Translate: family {fid} cells are not construct.cells_from_cuts of its cuts; rebuild them")
-            else:
-                # residual: a hand-given partition (note 56 §3, to be replaced by cuts)
-                self._partition_check(fid, dom, names, cells, sup)
-            for c in cells:
-                proof = str(c.get("proof", "")).strip()
-                if not proof or not ((self.root / proof).exists() or (self.root.parent.parent / proof).exists()):
-                    self.fail(f"Translate: family {fid} cell {c.get('id')} has no proof file of its replay correspondence (§7.18 rule 12)")
-
-    def _partition_check(self, fid, dom, names, cells, sup):
-        boxes = []
-        for c in cells:
-            box = {k: [float("-inf") if v[0] is None else v[0], float("inf") if v[1] is None else v[1]]
-                   for k, v in (c.get("box") or {}).items()}
-            if set(box) != set(names):
-                self.fail(f"Translate: family {fid} cell {c.get('id')} must bound every parameter {names}")
-                return
-            opn = set(c.get("upper_open") or [])  # a real axis's [lo, hi) (construct.cells_from_cuts)
-            rep = c.get("representative") or {}
-            if any(not (box[k][0] <= rep.get(k, float('nan')) <= box[k][1]) or (k in opn and not rep.get(k) < box[k][1])
-                   for k in names):
-                self.fail(f"Translate: family {fid} cell {c.get('id')} representative is outside its cell")
-            boxes.append((box, opn))
-        meets = lambda a, b, k: a[0][k][0] <= b[0][k][1] and (k not in b[1] or a[0][k][0] < b[0][k][1])
-        for a, b in itertools.combinations(boxes, 2):
-            if all(meets(a, b, k) and meets(b, a, k) for k in names):
-                self.fail(f"Translate: family {fid} has overlapping cells; give a partition or prove agreement on overlaps")
-                break
-        if all(isinstance(dom[k], list) for k in names):
-            total = 1
-            for k in names:
-                total *= len(dom[k])
-            covered = 0
-            for b, _ in boxes:
-                v = 1
-                for k in names:
-                    v *= len([x for x in dom[k] if b[k][0] <= x <= b[k][1]])
-                covered += v
-            if covered < total and not sup.get("restricted"):
-                self.fail(f"Translate: family {fid} cells cover {covered} of {total} parameters (§7.18 rule 12)")
+        if sup.get("status") == "certified" and not sup.get("instances"):
+            self.fail(f"Translate: family {fid} has an empty pool (§7.18 rule 12)")
 
     def dag_units(self, atom_of):
         atoms = set(atom_of.values())

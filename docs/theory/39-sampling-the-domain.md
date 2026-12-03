@@ -47,10 +47,7 @@ independent publishers of such instruments, over the administrations given
 under the current version of their specification. Each form contributes its
 operational items, released or described: an unreleased item the publisher
 describes (its alignment tag, item type and a one-line description) counts
-toward the weights even though its numbers are unknown. Its problem is
-transcribed from the source where the numbers can be read, and otherwise
-written by hand from the description and marked as written (S6); no
-program draws it (design A7).
+toward the weights even though its numbers are unknown.
 
 *Why.* One publisher's specification has its own idiosyncrasies (which
 standards it emphasises, which item types it uses). Pooling makes D the
@@ -93,10 +90,7 @@ build stores: each source (publisher, administration, link, licence); one
 row per item (source, item number, tag, item type, in scope or not, answer
 key, and the publisher's difficulty statistic where published); the
 weights; and, for each in-scope item, a family: the kind of problem in the
-builder's own words, with its givens. Every stored problem of a family is
-a source problem with its own numbers or one written by hand (P §7.3 step
-1, design A7); a generator may help the writer look at the space, and
-nothing it outputs is stored. Source text is stored only where its licence
+builder's own words, with its givens. Source text is stored only where its licence
 allows; otherwise the row holds the reference and the family. The checker
 ✓ is stated per family.
 
@@ -144,3 +138,4 @@ and classing items for §7.9 item 7's weights: see
 
 §7.2 gains a pointer to S1–S6. Nothing in §7.3 changes: step 1 still
 draws a bank from D; these rules say what to draw from and what to store.
+The bank is only examined to find skills; none of it is posed in the game.

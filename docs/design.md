@@ -31,7 +31,7 @@ be satisfied, the work is a procedure that calculates from them.
 **When the constraints leave a number free.** Anthony, 2026-12-02 00:30: "If the constraints aren't enough, to uniquely determine a number, then you have to characterize (or ask researchers to characterize) the knobs which can be used to add new constraints. I would expect you to run common sense suggestions by me, but so far you've just done guess and check."
 So when the goals and research leave a value underdetermined:
 1. Characterize the free knobs, yourself or by a self-contained research
-   ask: what each knob is, its admissible range under the existing
+   ask: what each knob is, its admissible values under the existing
    constraints, and what each setting trades off.
 2. Propose common-sense additional constraints to Anthony to pick from.
    He picks goals, not values; the value is then computed from the
@@ -283,11 +283,9 @@ available, they should dominate the other options" (11-26 18:58).
   every member is recorded as met, and the planner prices the group in the
   day's minutes ([note 136](theory/136-skill-free-pass-of-a-group.md)). Pools are stored and
   gated; nothing is generated during play ("Why are you generating
-  problems on the fly?", 14:25). A pool is its sampled problems,
-  with their numbers transcribed from the source, and problems we wrote by
-  hand, one at a time, to be as different from each other as possible; no
-  stored problem is made or picked by a program (A7; P §7.3 step 1,
-  §7.18 rule 12). A pool holds POOL_PROBLEMS = 30 (the
+  problems on the fly?", 14:25). A pool's problems are our own, written for the
+  skill; no problem examined to find skills is ever posed, and no posed
+  problem is made or picked by a program (A7). A pool holds POOL_PROBLEMS = 30 (the
   longest lesson plus the reviews of the slowest player who never fails),
   which keeps every repeat under the bound for any player who never fails
   a review ([note 129](theory/129-problems-a-skill-poses.md) §2–§3).
@@ -301,6 +299,13 @@ available, they should dominate the other options" (11-26 18:58).
 - **Prerequisites are containment only.** He agreed: "assume only
   containment edges, and the apparent usage of other kinds of edges points
   to a trace deficiency" (11-25 00:54, "Yes" at 00:54:50).
+- **A skill's structure is its own.** Anthony, 12-03 13:18: "Any rule
+  which relies on skills having specific structure should not exist. There
+  should not be rules dictating anything about the specific structure of
+  skills. It is up to the skills to determine what their structure is.
+  Always." What problems a skill has, and what form they take, is part of
+  that skill's own definition (12-03 13:10). Every rule, gate and tool
+  applies the same way to every skill.
 - **Sources say what content a skill contains, and nothing else.**
   Anthony, 12-02 16:38: "It goes directly against the philosophy o
   building a mastery learning DAG to even care about specific sources in
@@ -309,9 +314,7 @@ available, they should dominate the other options" (11-26 18:58).
   the standards for appropriateness must come from the skill judgement
   criteria. If those have a flaw, articulate the flaw. Don't incorporate
   outside standards." (his reply to a 16:30 report that a thread had
-  used published grade 4 standards). What problems a skill admits is part
-  of that skill's own definition; no rule, note or procedure talks about a
-  skill's range (12-03 13:10). The same holds
+  used published grade 4 standards). The same holds
   for order: "We should not recapitulate subject matter based on history
   and how it's historically been taught ... you're turning happenstance
   into a law of nature when the entire point of mathematically
@@ -425,19 +428,20 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   308 single-step inputs up to 9,900,000 and called them "authored",
   justified by a ruling he never made; and 196 of grade 4's sampled problems had
   numbers drawn from the item's description, with 45 more generated to
-  extend the bank. So the rule is now about what may be stored: every
-  stored problem is a source problem with its own numbers, or written by
-  hand one at a time with its worked solution; a generator may help a
-  writer look at a space, nothing it outputs is stored or picked by a
-  tool, and a pool short of 30 is reported short, never filled by a
-  program.
-- **A step whose answer never changes is not failed for copying.** On a
-  decision card (12-02 19:52 UTC), asked "Let G4 skip the copy test for
-  steps whose answer never changes?", he chose "Yes, exempt constant
-  steps": G4 stops failing items whose step has one answer on every
-  problem (a full turn is 360); every other G4 check stays. Derived in
-  [note 135](theory/135-constant-answer-steps.md) from note 42: on such a
-  step, remembering the example's answer is holding the skill.
+  extend the bank. So the rule is a prohibition on what may be posed:
+  every problem the game poses is our own, written for its skill, and no
+  program makes or picks it. A generator may help a writer look at a
+  space; nothing it outputs is stored, and a pool short of 30 is reported
+  short. Problems examined to find skills, external or written under note
+  39 S6, are never posed: finding skills and making the game's problems
+  are unrelated procedures.
+- **Copying is skill-free only where what is copied is not the skill.**
+  G4 bounds how often a player without a skill passes by copying the
+  worked example. Where what is copied is the skill itself, copying is
+  holding it ([note 135](theory/135-constant-answer-steps.md), from note
+  42), and G4 computes this for every skill from its own problems; every
+  other G4 check stays. A decision card of 12-02 19:52 UTC, which he
+  answered "Yes", asked this for one case of it.
 
 ### A8. Coins: the real-time secondary currency
 
@@ -840,7 +844,7 @@ authority)
   step should take a certain amount of time" (12-01 19:07).
 - The pace bands (Easy up to r × par, Good up to r² × par, Hard past it):
   r is the Keystroke-Level Model box's own spread, careful run over
-  expert run, the range of a skilled error-free execution, which is his
+  expert run, the spread of a skilled error-free execution, which is his
   "within a small multiple of that, or better" (12-01 19:07). Time is
   graded on a log scale (note 25 C7a), where log r is the only unit his
   words supply, so "a scale for medium and hard past that" puts medium's
@@ -1012,12 +1016,8 @@ authority)
    of that problem is at most MAX_GUESS = 0.05, so POOL_PROBLEMS = 7 + 23
    = 30 ([note 129](theory/129-problems-a-skill-poses.md) §2–§3, built;
    `game/tools/constants.py` `passing_reviews`). A player who fails is
-   covered by grouping scored repeats (A5). A single step whose sampled
-   inputs are fewer than a pool is settled by [note 128](theory/128-single-step-pools.md)
-   §4: a step whose input is a finite carrier's symbol holds its whole
-   domain, declared, and note 137 poses it whole or makes it local; any
-   other step is filled to 30 with problems written by hand, one at a
-   time (note 39 S6, A7), and is reported short until it is.
+   covered by grouping scored repeats (A5). A pool with fewer
+   problems is reported short until problems are written for it (A7).
 
 Each is a constraint-satisfaction problem, so each becomes a research note
 (`procedure/note.py new`) whose answer is a procedure that calculates the

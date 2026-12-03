@@ -55,8 +55,8 @@ constructed-response parts are split). LOG item 88 records how the
 `procedure/check.py` checks (see `procedure/README.md`): `sources.csv` (one
 row per source and year), `items.csv` (source, year, item number, standard,
 type, `in_scope`, key, publisher's percent correct where given, `family`)
-and `families.json` (each family's id, givens, requested result, parameter
-ranges and generator constraints, and checker, in our own words), with
+and `families.json` (each family's id, givens, requested result and checker, in our own
+words), with
 `families.md` as its prose companion. Answer options and other scoring
 formats are recorded on the item row only (S5); the family is the problem.
 
