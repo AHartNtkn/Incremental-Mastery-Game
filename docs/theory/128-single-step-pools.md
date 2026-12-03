@@ -152,17 +152,18 @@ the sides shown make the area, which every sampled tuple has and the
 authored ones need.
 
 **Result on grade 4** (2026-12-03). Note 137's test makes 26 steps local
-(was 23); the 12 finite steps above are posed whole; 74 authored inputs
-fill 10 anchors (`ord.by_places`, whose sampled lists all tied, now ranks
-lists that differ, 30; `rect.meth_recall` 30; `cnt.intervals` 30;
-`add.decide_carry`, `cnt.level`, `div.self`, `scale.one_interval`,
-`div.one`, `frac.as_whole`, `frac.whole_as`, `geo.is_square`, `pv.div10`
-to every admitted input of their scale). Still below 30 and complete on
-the evidence: `dec.in_units` (the end of a number line, 1, in tenths),
-`geo.is_square` (squares of the areas other_rectangle poses, sides 1 to 6),
-`pv.ones` and `pv.tens` (column totals 10 to 30), `pv.tenths_of`,
-`line.count_on`, `div.one`, `div.self`, `frac.as_whole`, `frac.whole_as`,
-`pv.div10`, `scale.one_interval`, `cnt.level`, `add.decide_carry`.
+(was 23) and the DAG has 273 skills (was 276); the 12 finite steps above
+are posed whole; 74 authored inputs fill 10 anchors. Reaching 30:
+`ord.by_places` (its sampled lists all tied; it now ranks lists that
+differ, 27 authored), `rect.meth_recall`, `cnt.intervals`. Filled to every
+admitted input of their sampled scale and complete on the evidence below
+30: `add.decide_carry` 29, `cnt.level` 22, `div.self` 13,
+`scale.one_interval` 13, `div.one` 12, `frac.as_whole` 12, `frac.whole_as`
+12, `pv.div10` 12, `geo.is_square` 5 (the squares among the areas
+other_rectangle poses, sides 1 to 6). Already at their scale: `pv.ones`
+and `pv.tens` 19 (column totals 10 to 30), `line.count_on` 28,
+`pv.tenths_of` 8, `dec.in_units` 1 (a number line's end, 1, in tenths).
+Every gate passes on all 548 items.
 `fac.recall_pair` is a choice with no single right pick, so the fill does
 not write its result; its domain on D is the areas up to 40 with a factor
 pair at most 10, 26 numbers, of which the pool holds 8. Writing its pick
