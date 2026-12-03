@@ -470,11 +470,11 @@ def anchor_order(rws, aof, write, P, inputs=None, support=None, bound=None):
     (2) Otherwise it gets a written anchor, the family step:<production> over Θ: the bank's input tuples
     plus the declared domain, set on the written problem as 'theta' (a different stored 'theta' is
     refused). (3) With no declared domain and one outcome on the bank it is constant: committed on the
-    trace, a unit like any other: every unit is a node with its own lesson and gate (procedure/skills.md §7).
+    trace, a unit like any other: every unit is a node with its own lesson and gate (P "The graph").
     Returns {'order': [...], 'anchors': {atom: problem id}, 'written': [atoms], 'problems': [written problems]}."""
     keys = list(rws)
     dec = decision_units(aof, P, inputs)
-    gone = set()   # every unit is a node with its own lesson and gate (procedure/skills.md §7)
+    gone = set()   # every unit is a node with its own lesson and gate (P "The graph")
     arows = {}
     for k in keys:
         seq = []

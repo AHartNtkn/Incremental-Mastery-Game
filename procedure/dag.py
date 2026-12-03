@@ -3,7 +3,7 @@
 Shared by every subject; each subject's `dag` stage runs it from its
 procedure folder:
     python3 ../../../procedure/dag.py ../../<subject>
-It calls guard.require_procedure_p first (C11), then builds from the skills side only (procedure/skills.md §7):
+It calls guard.require_procedure_p first (C11), then builds from the skills side only (P §7.3 steps 3-4; P "The graph"):
   content/<subject>/procedure/bank/          the traced sampled problems and anchors
   content/<subject>/procedure/split.json     the units (construct.split)
   content/<subject>/procedure/productions.py the step library: the base (construct.base_of) and roles
@@ -166,7 +166,7 @@ def embeds(small, big):
     return go(0)
 
 
-# ---------------------------------------------------------------- routes from the skills side (skills.md §7)
+# ---------------------------------------------------------------- routes from the skills side (P §7.3)
 
 def _canon(v):
     return json.dumps(v, separators=(",", ":"), ensure_ascii=False)
@@ -239,7 +239,7 @@ def method_of(problem, trace):
 
 def traced_problems(trace_dir):
     """{problem id: {"family", "methods"}} for every traced sampled problem and anchor: the routes this
-    builder reads. The route search over the step library that skills.md §7 seeds with them is not built yet,
+    builder reads. The route search over the step library that P §7.3 seeds with them is not built yet,
     so every node is provisional (ROUTES_SEARCHED)."""
     items = {}
     for f in sorted(pathlib.Path(trace_dir).glob("*.json")):
