@@ -2581,3 +2581,17 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Who: Anthony, 00:55 UTC: "Neither content DAGs is the point of this repo. They are just the first things being made with the repo's workflow; used to test it, etc."
 - What: grade 4 and Euclid Book I are described everywhere as the first content made with the workflow, used to test it, never as the repo's goal.
 - Why: his statement of the repo's purpose (design.md A11).
+
+## 2026-12-03: Grade 4's puzzles: card families, openings counted on the DAG, three monuments
+
+- Who: Claude, finishing the puzzle work Anthony asked for on 2026-12-01 19:52 UTC (note 116), from note 116 §§3–4 and design.md Part D item 3.
+- What: the grade 4 `puzzles` stage generates, measures and chooses puzzles from four card families (sum, difference, product, share). In each family the player makes numbers from digit cards, each card once, and combines them with one of the course's skills, aiming at a target. The target is the result of one arrangement that uses every card, so nearness trades against cards on every candidate. A puzzle's opening is the fewest lessons any player needs before its monument opens (the closure of the nodes introducing its units), not a return on the reference path. M4 compares the work the full bonus asks for (one shortest solution per curated front point) with the gate item of the skill the family performs. Column puzzles are laid out on a place-value chart derived from their stored solutions, and the target is stated, not laid on the table as a piece. Sum, difference and share are admitted (product has no trade-off), one puzzle each by M5, and each holds a monument in `game/content/grade4/town/monuments.json`.
+- Why: note 116's run of 2026-12-03. Anthony ruled out the reference player on 2026-12-02 00:25, which the old tie-break and the 12-01 count rested on. M4's old reading refused every candidate with a trade-off, or compared with no skill at all.
+- Supersedes: the tie-break by opening on the reference path (note 116 §4b of 12-01); the count of "at most 7, 5 if spread" (note 116 §5 of 12-01); M4 as the shortest front solution against fully contained skills. Monument prices and bonuses still come from the existing coin stages, on the stand-in player, until ask 126 (design Part D item 3).
+
+## 2026-12-03: Grade 4's puzzles are generated as designs and filtered
+
+- Who: Claude, on Anthony's rulings of 12-03 01:26 and 01:38 (CLAUDE.md ruling 12).
+- What: the puzzles stage generates puzzle designs at random from the kit's design space (note 116 §2), with no cap, until each set of skills has an instance that passes M1 to M4, and keeps one per set of skills. The count is one per set of skills the designs perform (7), before ask 126's coin conditions. All 7 sets have a puzzle (27 designs generated), and each holds a monument in `game/content/grade4/town/monuments.json`.
+- Why: the earlier stage filtered draws of four hand-designed kinds whose target rule had been tuned to pass, which is not generate-then-filter.
+- Supersedes: the card families of the decision "Grade 4's puzzles: card families, openings on the DAG, three monuments" above (its openings on the DAG and M4 stand).

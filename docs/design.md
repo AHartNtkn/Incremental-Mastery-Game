@@ -506,7 +506,19 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   graph.** "we do want the puzzles to become handwork per topic" (11-26
   19:32); "complete the full mastery DAG so that we have a complete kit of
   declarative dragging interfaces ... The standards really are the
-  collection of puzzles as a whole" (11-26 19:35).
+  collection of puzzles as a whole" (11-26 19:35). Puzzles are generated until there are enough
+  distinct, high-quality ones: "make lots and lots, sometimes hundreds of
+  different puzzles ... pick the ones which are best, as well as which ones
+  are the most unique" (11-26 19:35). Different puzzles are different
+  designs, generated broadly from the kit; a generator is never tuned to its
+  filter ("It's not actually following the procedure we established before,
+  which is to say generating a whole bunch of things and then filtering
+  after?", 12-03 01:26). There is no cap and no batch size: "I think having
+  a limit on the number of generations is probably the wrong approach. It is
+  an observation from Zach-like development that a significant number of
+  puzzles end up getting thrown away. But the plan isn't to generate a bunch
+  of puzzles and throw them away. It's to generate puzzles until you have
+  enough distinct and high quality puzzles" (12-03 01:38).
 - **Several scores, combined so no solution undoes another.** "the income
   from a puzzle be, in some sense, like the convex hull of the different
   solutions ... you can fixate on one particular aspect ... without undoing
@@ -739,7 +751,7 @@ this table is the summary by area and must agree with it.
 | Tasks and interfaces | Note [38](theory/archive/38-hands-on-task-answer.md) (P §7.18), notes 56, 69, 78–81, 91, 98, 101, 104 | Hands-on drag tasks, the guess-rate gate, template selection. |
 | Coins | Notes [76](theory/76-side-currency-gated-by-learning.md), [82](theory/82-side-currency-incentives.md), [85](theory/85-coin-parameters-from-the-balance-objective.md), [88](theory/88-puzzle-budget-and-monument-sizes.md), [90](theory/90-reference-path-member.md) | Coins gated by knowledge held; the memory amplifier; the puzzle bonus summed into one multiplier. The budget, k, level spacing, gates, monument prices and puzzle bonuses of notes 85, 88 and 90 are computed on one stand-in player that is in no goal, so they are in Part B, not here. |
 | Skill prices | Notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md); answers to [118](theory/archive/118-exponential-prices-on-the-study-clock-answer.md), [121](theory/archive/121-ripening-and-exponential-prices-answer.md) (Theorem 1, eqs. 7–9) and [123–124](theory/archive/123-124-consolidated-answer.md); Anthony 12-02 00:49, 00:56, 02:04; decision 2026-12-02 "Skill prices grow by one multiplier, scaled from the first lesson to the end harvest" | After n skills bought, the next costs P₁·q^n and a credited minute earns s·q^n·h, h the mean over learned units of ln(1 + S). The first lesson earns 1 (s·q·m·L₋ = 1); the day after everything is mastered (every unit at S_max) harvests 10⁹, so q^(N−1) = 10⁹·m·L₋/(M·Σr_i/S_max), m = ln(1 + S₀), M = ln(1 + S_max), L₋ the shortest lesson. One lesson per ripening window always funds the next skill (option B, a = q): P₁ = 1/q². The starting fund buys the first six skills back to back, P₁·(q⁶ − 1)/(q − 1), at least eq. 9's (q + 1)·P₁. No share is freed on a first attempt. Buying a skill starts its first lesson (Anthony 12-02 02:42), so a player holds at most one paid lesson not yet taken and buys nothing else until it is taken; a paid skill stays paid, and its later attempts are free. Under that rule the chain theorem applies, and a fork's several ready skills never need paying for at once (eq. I.11's batch history cannot happen). A player who outruns their ripe credit waits for it, at most one window. Grade 4: q ≈ 1.0768, P₁ ≈ 0.86, fund ≈ 7.3 first prices. `game/src/core/economy.ts` `skillEconomy`. |
-| Puzzles | Notes [95](theory/95-puzzle-set-objective.md), [116](theory/116-puzzle-procedure-stress-test.md) | The puzzle count; how puzzles are generated and chosen (except the tie-break by opening day on the stand-in player, Part B). |
+| Puzzles | Notes [95](theory/95-puzzle-set-objective.md), [116](theory/116-puzzle-procedure-stress-test.md) | The puzzle count (its coin conditions wait on ask 126, Part D item 3); how puzzles are generated, measured (M1 to M5) and chosen, with openings counted in lessons on the DAG. |
 
 ---
 
@@ -774,8 +786,6 @@ goal or a derivation, and is to be redone from A8 for every player:
 - Rule II.19's θ and g: computed from the reference's daily stops, so
   that its purchases replay exactly, which is why the growth is invisible
   (Part D, item 3).
-- Which puzzle a family gets when candidates tie: the one opening earliest
-  on the reference path (note 95 P1, `content/grade4/procedure/tools/puzzles.py`).
 - Note 119 (ε) and note 120 (δ, horizon, rollouts) measure against the
   same player.
 - The 15 assumed minutes a day (`TUNING.standardDayMin`). He named 15
@@ -949,7 +959,8 @@ authority)
 3. **Coin prices, gates, the puzzle budget and k from the course
    alone.** Every coin number the game computes (Rule S's prices and
    gates, the spacing d, F_max and each B̄_p, k, monument prices, Rule B′,
-   rule II.19's θ and g, and the puzzle procedure's "earliest opening")
+   rule II.19's θ and g, and rule (b) and Rule M″ where they bound the
+   number of puzzles)
    is read off a simulated reference player (Part B; Part C, item 5), which gives
    no guarantee for any other player. What replaces each: openings, gates
    and puzzle order by the player's progress through the DAG; the memory

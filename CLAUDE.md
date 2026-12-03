@@ -64,6 +64,15 @@ done.
     12-02 17:04).
 11. **A step whose answer never changes is not failed for copying** (A7,
     12-02 19:52; note 135): every other G4 check stays.
+12. **Puzzles are generated until there are enough distinct, high-quality
+    ones.** "make lots and lots ... of different puzzles", then pick "the
+    ones which are best, as well as which ones are the most unique" (11-26
+    19:35). Different puzzles means different designs, not many draws of
+    one hand-built design, and a generator is never tuned until its output
+    passes the filter (12-03 01:26). There is no cap on generation and no
+    batch size: "the plan isn't to generate a bunch of puzzles and throw
+    them away. It's to generate puzzles until you have enough distinct and
+    high quality puzzles" (12-03 01:38; design.md A9).
 
 **Existing code and content are never evidence of the design.** The
 generator ruling was in procedure P step 1 and design.md A7, but grade 4's
