@@ -100,10 +100,6 @@ def anchors(occ, fam_of, posable=lambda q: True):
             k = json.dumps(c["inputs"], ensure_ascii=False)
             if seen.setdefault(k, s["result"]) != s["result"] and "run" in pr:
                 raise SystemExit(f"instances: {rule} at {k}: two stored solutions give different results")
-        for t in a.get("theta") or []:
-            k = json.dumps(list(t), ensure_ascii=False)
-            if k not in seen and "run" in pr:
-                seen[k] = pr["run"](list(t))
         ok = {}
         for k, r in seen.items():
             ins = json.loads(k)
