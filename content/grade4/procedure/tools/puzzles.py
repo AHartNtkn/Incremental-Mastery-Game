@@ -18,7 +18,9 @@ measures every candidate, and lets the filter and the set rule choose:
        - which scores are kept besides the distance from the target (the API's metrics, note 76 §4 item 5):
          cards used, the largest number made, both, and for ÷ also what is left over.
   2. For each design, CANDIDATES seeded draws (cards 0 to 9, each drawn evenly; the target by the design's rule).
-  3. Every solution of each candidate is enumerated exactly; its Pareto front is taken inside the metrics' box.
+  3. Designs are generated in a seeded random order per set of skills until one passes, with no cap ("generate
+     puzzles until you have enough distinct and high quality puzzles", Anthony, 2026-12-03 01:38); a set whose
+     designs all fail is a gap in the design space. Every solution of each candidate is enumerated exactly; its Pareto front is taken inside the metrics' box.
   4. A candidate is admitted when it passes note 116 §4's M1 to M4; the worked solutions of its front points are
      written by the taught methods and step-checked as they are written.
   5. The set (M5, note 95): admitted candidates that perform the same skills (the DAG nodes of their operations)
@@ -31,7 +33,7 @@ tally through the filter), and interfaces/src/grade4/puzzles.test.routes.json (p
 worked solution takes, for the game's test). interfaces/src/grade4/puzzles.ts poses each puzzle with compileItem
 on the grade 4 record's own templates, so a puzzle's moves are the lessons' components.
 """
-import itertools, json, pathlib, random, sys
+import itertools, json, multiprocessing, pathlib, random, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
@@ -47,7 +49,9 @@ import construct as C
 
 # The draws are seeded so the stage reproduces its output.
 SEED = 116
-CANDIDATES = 12
+# Draws per generated design: the generator as a tool for finding a design's good numbers (design.md A7), every
+# draw by the design's one fixed rule.
+CANDIDATES = 300
 # How many distinct solutions are traced to find the rules a puzzle's moves must cover (step 5 of main).
 COVER_SAMPLE = 400
 
@@ -367,6 +371,29 @@ def write(pick, n_admitted, dag, base, out_dir, routes, pid):
     return None
 
 
+def _generate(skills):
+    """Designs performing these skills, in a seeded random order, each drawn CANDIDATES times and filtered, until
+    one has a passing instance: (the designs' tallies, the passing instances)."""
+    dag = json.loads((ROOT / "content/grade4/dag.json").read_text())
+    items = json.loads((ROOT / "interfaces/src/grade4/items.json").read_text())["items"]
+    base = set(dag["base"])
+    mine = [D for D in designs() if D.skills == skills]
+    random.Random(f"{SEED}-designs-{'+'.join(skills)}").shuffle(mine)
+    report, admitted = [], []
+    for D in mine:
+        r = random.Random(f"{SEED}-{D.id}")
+        tally = {"design": D.id, "drawn": 0, "M1": 0, "M2": 0, "M3": 0, "M4": 0}
+        for _ in range(CANDIDATES):
+            g = D.draw(r)
+            tally["drawn"] += 1
+            if g is not None and (a := measure(D, g, dag, items, base, tally)):
+                admitted.append(a)
+        report.append(tally)
+        if admitted:
+            break
+    return report, admitted
+
+
 def main():
     dag = json.loads((ROOT / "content/grade4/dag.json").read_text())
     items = json.loads((ROOT / "interfaces/src/grade4/items.json").read_text())["items"]
@@ -375,20 +402,20 @@ def main():
     out_dir.mkdir(exist_ok=True)
     for p in out_dir.glob("*.json"):
         p.unlink()
-    report, admitted = [], []
-    for D in designs():
-        r = random.Random(f"{SEED}-{D.structure}")   # designs differing only in their scores share candidates
-        tally = {"design": D.id, "drawn": 0, "M1": 0, "M2": 0, "M3": 0, "M4": 0}
-        for _ in range(CANDIDATES):
-            g = D.draw(r)
-            tally["drawn"] += 1
-            if g is None:
-                continue
-            a = measure(D, g, dag, items, base, tally)
-            if a:
-                a["order"] = len(admitted)
-                admitted.append(a)
-        report.append(tally)
+    # The count (note 116 §5): one puzzle per set of skills the kit's operations perform (M5), every one of them
+    # within note 95 P2's non-coin conditions; the coin conditions wait on ask 126.
+    space = designs()
+    sets = sorted({frozenset(D.skills) for D in space}, key=sorted)
+    count = len(sets)
+    # Generate designs in a seeded random order, per set of skills, until one passes, with no cap (Anthony,
+    # 2026-12-03 01:38); a set whose designs all fail is a gap in the design space. The sets run in parallel.
+    with multiprocessing.Pool(len(sets)) as pool:
+        runs = pool.map(_generate, [sorted(k) for k in sets])
+    report = [t for rep, _ in runs for t in rep]
+    admitted = [a for _, adm in runs for a in adm]
+    for k, a in enumerate(admitted):
+        a["order"] = k
+    generate = len(report)
     # M5: one puzzle per set of skills its front's solutions use
     by = {}
     for a in admitted:
@@ -402,7 +429,7 @@ def main():
                 chosen.append((pid, pick))
                 break
             print("passed over", pick["design"].id, why)
-    (out_dir / "designs.json").write_text(json.dumps({"designs": report, "admitted": len(admitted),
+    (out_dir / "designs.json").write_text(json.dumps({"count": count, "generated": generate, "designs": report, "admitted": len(admitted),
                                                        "skill_sets": len(by), "chosen": [p for p, _ in chosen]}, indent=1) + "\n")
     (ROOT / "interfaces/src/grade4/puzzles.test.routes.json").write_text(json.dumps(routes, indent=1, ensure_ascii=False) + "\n")
     tot = {k: sum(t[k] for t in report) for k in ("drawn", "M1", "M2", "M3", "M4")}

@@ -1,0 +1,868 @@
+{
+ "id": "sub-1",
+ "family": "puzzle:sub-1",
+ "design": "s-7c-4d-span-cards",
+ "ops": [
+  "sub"
+ ],
+ "metric_ids": [
+  "distance",
+  "cards"
+ ],
+ "prompt": "Make two numbers from the cards and take the smaller from the larger. Get the answer as close to 8,816 as you can, with as few cards as you can, using each card once.",
+ "givens": {
+  "c1": 5,
+  "c2": 3,
+  "c3": 8,
+  "c4": 1,
+  "c5": 6,
+  "c6": 7,
+  "c7": 8,
+  "target": 8816
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:c3",
+      "given:c7",
+      "given:c5",
+      "given:c6"
+     ],
+     "result": 8867,
+     "reason": "read the first number made from the cards off the chart: 8867"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:c1",
+      "given:c4"
+     ],
+     "result": 51,
+     "reason": "read the second number made from the cards off the chart: 51"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      7,
+      6,
+      8,
+      8
+     ],
+     "reason": "write the larger number, 8,867, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      1,
+      5
+     ],
+     "reason": "write the number taken away, 51, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 1, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": 6,
+     "reason": "subtract the ones digits: 7 − 1",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s3#1",
+      "step:s4#1"
+     ],
+     "result": "no regroup",
+     "reason": "6 is at least 5, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s3#1",
+      "step:s4#1"
+     ],
+     "result": 1,
+     "reason": "subtract the tens digits: 6 − 5",
+     "after": [
+      "step:s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "rule": "copy",
+     "inputs": [
+      "step:s3#2"
+     ],
+     "result": 8,
+     "reason": "nothing else in the hundreds: bring the 8 down"
+    },
+    {
+     "id": "s10",
+     "rule": "copy",
+     "inputs": [
+      "step:s3#3"
+     ],
+     "result": 8,
+     "reason": "nothing else in the thousands: bring the 8 down"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s10",
+      "step:s9",
+      "step:s8",
+      "step:s6"
+     ],
+     "result": 8816,
+     "reason": "read the difference off the chart: 8816"
+    },
+    {
+     "id": "s12",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 8816,
+     "reason": "the answer is 8,816"
+    }
+   ]
+  },
+  {
+   "method": "another solution 1",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:c7",
+      "given:c4"
+     ],
+     "result": 81,
+     "reason": "read the first number made from the cards off the chart: 81"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.compose",
+     "inputs": [
+      "given:c6",
+      "given:c2"
+     ],
+     "result": 73,
+     "reason": "read the second number made from the cards off the chart: 73"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      1,
+      8
+     ],
+     "reason": "write the larger number, 81, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      3,
+      7
+     ],
+     "reason": "write the number taken away, 73, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": "regroup",
+     "reason": "1 is less than 3, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s3#1"
+     ],
+     "result": "take one here",
+     "reason": "the tens hold 8: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s3#1"
+     ],
+     "result": 7,
+     "reason": "take one from the tens: 8 becomes 7",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": 11,
+     "reason": "the ten you took joins the ones: 1 becomes 11"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s8",
+      "step:s4#0"
+     ],
+     "result": 8,
+     "reason": "subtract the ones digits: 11 − 3"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s7",
+      "step:s4#1"
+     ],
+     "result": "no regroup",
+     "reason": "7 is at least 7, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s7",
+      "step:s4#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 7 − 7: nothing is left",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 8,
+     "reason": "the answer is 8"
+    }
+   ]
+  }
+ ],
+ "metrics": [
+  {
+   "id": "distance",
+   "name": "away from the target",
+   "worst": 882,
+   "ideal": 0
+  },
+  {
+   "id": "cards",
+   "name": "cards used",
+   "worst": 8,
+   "ideal": 2
+  }
+ ],
+ "curated": [
+  [
+   0,
+   6
+  ],
+  [
+   2,
+   5
+  ]
+ ],
+ "epsilon": 0.0011337868480725624,
+ "commits": {
+  "0": {
+   "s1": {
+    "size": 1096000000000,
+    "listed": [
+     "8867",
+     "8868"
+    ]
+   },
+   "s2": {
+    "size": 9864090000000,
+    "listed": [
+     "51",
+     "52"
+    ]
+   },
+   "s11": {
+    "size": 66133133192480800000000000,
+    "listed": [
+     "8816",
+     "8817"
+    ]
+   },
+   "s3": {
+    "size": 100000,
+    "listed": [
+     "[7,6,8,8]",
+     "[8,6,8,8]"
+    ]
+   },
+   "s4": {
+    "size": 1400,
+    "listed": [
+     "[1,5]",
+     "[2,5]"
+    ]
+   },
+   "s5": {
+    "size": 512,
+    "listed": [
+     "\"regroup\"",
+     "\"no regroup\""
+    ]
+   },
+   "s7": {
+    "size": 578,
+    "listed": [
+     "\"regroup\"",
+     "\"no regroup\""
+    ]
+   },
+   "s6": {
+    "size": 15,
+    "listed": [
+     "6",
+     "5"
+    ]
+   },
+   "s8": {
+    "size": 15,
+    "listed": [
+     "1",
+     "2"
+    ]
+   },
+   "s9": {
+    "size": 10,
+    "listed": [
+     "8",
+     "1"
+    ]
+   },
+   "s10": {
+    "size": 10,
+    "listed": [
+     "8",
+     "1"
+    ]
+   },
+   "s12": {
+    "size": 4166387391126290423550000000,
+    "listed": [
+     "8816",
+     "8817"
+    ]
+   }
+  },
+  "1": {
+   "s1": {
+    "size": 1096000000000,
+    "listed": [
+     "81",
+     "82"
+    ]
+   },
+   "s2": {
+    "size": 9864090000000,
+    "listed": [
+     "73",
+     "74"
+    ]
+   },
+   "s3": {
+    "size": 1000,
+    "listed": [
+     "[1,8]",
+     "[2,8]"
+    ]
+   },
+   "s4": {
+    "size": 1200,
+    "listed": [
+     "[3,7]",
+     "[4,7]"
+    ]
+   },
+   "s5": {
+    "size": 392,
+    "listed": [
+     "\"regroup\"",
+     "\"no regroup\""
+    ]
+   },
+   "s10": {
+    "size": 578,
+    "listed": [
+     "\"regroup\"",
+     "\"no regroup\""
+    ]
+   },
+   "s9": {
+    "size": 15,
+    "listed": [
+     "8",
+     "7"
+    ]
+   },
+   "s12": {
+    "size": 696138244131440410000000,
+    "listed": [
+     "8",
+     "9"
+    ]
+   },
+   "s6": {
+    "size": 28,
+    "listed": [
+     "\"look further left\"",
+     "\"take one here\""
+    ]
+   },
+   "s7": {
+    "size": 10,
+    "listed": [
+     "7",
+     "6"
+    ]
+   },
+   "s8": {
+    "size": 9,
+    "listed": [
+     "11",
+     "10"
+    ]
+   },
+   "s11": {
+    "size": 2890000000,
+    "listed": [
+     "0",
+     "1"
+    ]
+   }
+  }
+ },
+ "sorts": {
+  "\"no regroup\"": [
+   [
+    "word",
+    null
+   ]
+  ],
+  "\"regroup\"": [
+   [
+    "word",
+    null
+   ]
+  ],
+  "\"take one here\"": [
+   [
+    "word",
+    null
+   ]
+  ],
+  "0": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "1": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "11": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "3": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "5": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "51": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "6": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "7": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "73": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "8": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "81": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "8816": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "8867": [
+   [
+    "number",
+    null
+   ]
+  ],
+  "[1, 5]": [
+   [
+    "numbers",
+    null
+   ]
+  ],
+  "[1, 8]": [
+   [
+    "numbers",
+    null
+   ]
+  ],
+  "[3, 7]": [
+   [
+    "numbers",
+    null
+   ]
+  ],
+  "[7, 6, 8, 8]": [
+   [
+    "numbers",
+    null
+   ]
+  ]
+ },
+ "units": [
+  "pv.add_ten",
+  "pv.compose",
+  "pv.split",
+  "sub.decide_lend_here",
+  "sub.decide_no_regroup",
+  "sub.fact",
+  "sub.lend",
+  "sub.self"
+ ],
+ "opens": 8,
+ "skills": [
+  "sub_multi"
+ ],
+ "layout": {
+  "layout_id": "chart",
+  "chart": {
+   "columns": 4,
+   "given_rows": 2,
+   "cells": [
+    {
+     "id": "c0-given-0",
+     "column": 0,
+     "row": "given",
+     "index": 0
+    },
+    {
+     "id": "c0-given-1",
+     "column": 0,
+     "row": "given",
+     "index": 1
+    },
+    {
+     "id": "c0-working-0",
+     "column": 0,
+     "row": "working",
+     "index": 0
+    },
+    {
+     "id": "c0-working-1",
+     "column": 0,
+     "row": "working",
+     "index": 1
+    },
+    {
+     "id": "c0-regroup-0",
+     "column": 0,
+     "row": "regroup",
+     "index": 0
+    },
+    {
+     "id": "c0-answer-0",
+     "column": 0,
+     "row": "answer",
+     "index": 0
+    },
+    {
+     "id": "c1-given-0",
+     "column": 1,
+     "row": "given",
+     "index": 0
+    },
+    {
+     "id": "c1-given-1",
+     "column": 1,
+     "row": "given",
+     "index": 1
+    },
+    {
+     "id": "c1-working-0",
+     "column": 1,
+     "row": "working",
+     "index": 0
+    },
+    {
+     "id": "c1-regroup-0",
+     "column": 1,
+     "row": "regroup",
+     "index": 0
+    },
+    {
+     "id": "c1-answer-0",
+     "column": 1,
+     "row": "answer",
+     "index": 0
+    },
+    {
+     "id": "c2-given-0",
+     "column": 2,
+     "row": "given",
+     "index": 0
+    },
+    {
+     "id": "c2-given-1",
+     "column": 2,
+     "row": "given",
+     "index": 1
+    },
+    {
+     "id": "c2-answer-0",
+     "column": 2,
+     "row": "answer",
+     "index": 0
+    },
+    {
+     "id": "c3-given-0",
+     "column": 3,
+     "row": "given",
+     "index": 0
+    },
+    {
+     "id": "c3-given-1",
+     "column": 3,
+     "row": "given",
+     "index": 1
+    },
+    {
+     "id": "c3-answer-0",
+     "column": 3,
+     "row": "answer",
+     "index": 0
+    }
+   ]
+  },
+  "rows": {
+   "0|ans.state|0": "working",
+   "0|pv.add_ten|0": "regroup",
+   "0|sub.fact|0": "answer",
+   "0|sub.fact|1": "working",
+   "1|sub.fact|0": "answer",
+   "1|sub.lend|0": "regroup",
+   "1|sub.self|0": "working",
+   "2|copy|0": "answer",
+   "3|copy|0": "answer"
+  },
+  "keys": "instance",
+  "tray": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "places": [
+   {
+    "s6": [
+     0,
+     "sub.fact",
+     0
+    ],
+    "s8": [
+     1,
+     "sub.fact",
+     0
+    ],
+    "s9": [
+     2,
+     "copy",
+     0
+    ],
+    "s10": [
+     3,
+     "copy",
+     0
+    ]
+   },
+   {
+    "s7": [
+     1,
+     "sub.lend",
+     0
+    ],
+    "s8": [
+     0,
+     "pv.add_ten",
+     0
+    ],
+    "s9": [
+     0,
+     "sub.fact",
+     1
+    ],
+    "s11": [
+     1,
+     "sub.self",
+     0
+    ],
+    "s12": [
+     0,
+     "ans.state",
+     0
+    ]
+   }
+  ],
+  "written": [
+   [
+    "s3",
+    "s4"
+   ],
+   [
+    "s3",
+    "s4"
+   ]
+  ]
+ },
+ "measures": {
+  "admitted_with_these_skills": 152,
+  "solutions": 2914,
+  "front": 2,
+  "share_on_front": 0.00137,
+  "front_work_commits": 22,
+  "gate_commits": 14
+ }
+}

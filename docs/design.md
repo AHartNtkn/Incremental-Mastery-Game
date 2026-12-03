@@ -506,19 +506,19 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   graph.** "we do want the puzzles to become handwork per topic" (11-26
   19:32); "complete the full mastery DAG so that we have a complete kit of
   declarative dragging interfaces ... The standards really are the
-  collection of puzzles as a whole" (11-26 19:35). The procedure is generate, then
-  filter: "make lots and lots, sometimes hundreds of different puzzles ...
-  pick the ones which are best, as well as which ones are the most unique"
-  (11-26 19:35). On 12-03 01:26 UTC, after the puzzles stage had filtered
-  random draws of four hand-designed puzzle kinds, and its target rule had
-  been changed until the draws passed, he asked: "It's not actually
-  following the procedure we established before, which is to say
-  generating a whole bunch of things and then filtering after?" So the
-  designs themselves are generated broadly from the kit and filtered, and no
-  generator is tuned to its filter. How many are generated: "hundreds was a hypothetical
-  number. The actual number should be dictated as some multiple of the
-  total number of puzzles that we know that we're going to write. For
-  example, 120% or something like that" (12-03 01:30).
+  collection of puzzles as a whole" (11-26 19:35). Puzzles are generated until there are enough
+  distinct, high-quality ones: "make lots and lots, sometimes hundreds of
+  different puzzles ... pick the ones which are best, as well as which ones
+  are the most unique" (11-26 19:35). Different puzzles are different
+  designs, generated broadly from the kit; a generator is never tuned to its
+  filter ("It's not actually following the procedure we established before,
+  which is to say generating a whole bunch of things and then filtering
+  after?", 12-03 01:26). There is no cap and no batch size: "I think having
+  a limit on the number of generations is probably the wrong approach. It is
+  an observation from Zach-like development that a significant number of
+  puzzles end up getting thrown away. But the plan isn't to generate a bunch
+  of puzzles and throw them away. It's to generate puzzles until you have
+  enough distinct and high quality puzzles" (12-03 01:38).
 - **Several scores, combined so no solution undoes another.** "the income
   from a puzzle be, in some sense, like the convex hull of the different
   solutions ... you can fixate on one particular aspect ... without undoing
