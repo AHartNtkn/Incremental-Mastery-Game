@@ -299,24 +299,9 @@ replacement is good: that is your work.
 
 ## Process has to earn its place (read first)
 
-Decision 2026-12-01 "Process has to earn its place". Every piece of process
-(a review requirement, a gate, a hook, a certificate, a ledger, a licence,
-a required form) must show the concrete failure it prevents, with
-evidence, a proof or a sound argument, and that the failure costs more
-than the process. Anything that cannot is presumed harmful: don't add it,
-and remove it when you find it. No automated run should take more than
-about 15 minutes; a longer one means the procedure is wrong.
-
-The argument, not just the say-so: process costs are paid on every change
-and compound, while the failures they guard against are often
-hypothetical. The record shows the trade going wrong here. By 2026-12-01
-the repo held 723 review files (58 for one note over 15 rounds), every
-code push waited about 9 minutes on a gate, and 8 of the last 50 commits
-touched content or game source. Output went from imperfect to none, and
-no output is worse than imperfect output. A defect in content is found
-and fixed by looking at the content; a missing lesson is never found.
-Prefer making the right thing easy (a script that produces the artefact)
-over making the wrong thing hard (a check that refuses).
+The principle is the locked paragraph of the same name under "how the
+work is done" above, with decision 2026-12-01 "Process has to earn its
+place". This section is how it is applied.
 
 **A new procedure** (a check, gate, review, required record or rule about
 how work is done) is not added unless it has all four:
