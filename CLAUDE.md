@@ -34,6 +34,24 @@ it, and it overrides any conflicting instruction below.
 
 **What exists isn't evidence.** Existing code and content don't show what the design is. They are checked against the design and fixed wherever the two differ.
 
+## Philosophy: how the work is done
+
+> **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
+
+**Make the right thing easy and the wrong thing hard.** The best way to do that is usually a tool that produces the right result. A check that only rejects wrong work is a last resort.
+
+**Fix causes, not symptoms.** When something goes wrong, we fix whatever allowed it, so it can't happen again. We don't just patch the one case.
+
+**Process has to earn its place.** Every check, review or required step has a cost each time it's used. We add one only for a failure that has actually happened, and only if it would have caught that failure at a cost well below what the failure cost. Process that can't show this is removed.
+
+**Build, don't type.** Anything a rule determines is produced by the code that implements the rule, never written by hand.
+
+**Output comes first.** Process exists to produce work. Imperfect work that can be looked at and fixed is better than none. An automated run that takes much longer than fifteen minutes means the procedure is wrong.
+
+**Documents say what's true now.** When something changes, the old text is rewritten or deleted, not kept alongside the new. The repository's history keeps the past.
+
+**No backwards compatibility, for now.** Until the game is nearly final, nothing is kept working just for the sake of an older version. That covers old formats, old code paths, conversions, and anything else that exists only to support what came before. When something changes, the old version is simply dropped.
+
 ## Philosophy sections are locked (read first)
 
 Each foundational area has a short philosophy section at the top of the
@@ -45,7 +63,7 @@ under the rules below. Where any other text disagrees with a locked
 section, the other text is wrong and is fixed.
 
 Locked so far:
-- quality standards and how decisions are made: top of this file;
+- quality standards, how decisions are made and how the work is done: top of this file;
 - mastery learning, the game loop, the economy, puzzles and the player's screen: top of [`docs/design.md`](docs/design.md);
 - how skills are found and a skill's problems: top of [`procedure/P.md`](procedure/P.md) (they move with those procedures when that file is replaced);
 - interfaces: top of [`interfaces/README.md`](interfaces/README.md).
