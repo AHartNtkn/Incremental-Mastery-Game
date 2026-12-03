@@ -121,7 +121,15 @@ const grouping = (r: Rec, seeds: Inst[]) => (ss: number[]) => {
 };
 // the bank problem posed alone, where the item is posed as a group (G4 replays its moves on each stored problem)
 const ONE: Record<string, Item<CState>> = {};
-const oneOf = (r: Rec) => { const keep = CATALOGS[r.problem.id]; const it = build(r, r.problem, r.places, r.written).item; CATALOGS[r.problem.id] = keep; return it; };
+// (a group's record holds only the rules its members' joined traces use, so the family's shared record, which
+// every stored problem's rules are in, is read with it)
+const oneOf = (r: Rec, seeds: Inst[]) => {
+  const keep = CATALOGS[r.problem.id], sh = seeds[0];
+  const own = sh ? { base: [...new Set([...r.base, ...sh.base])], roles: { ...sh.roles, ...r.roles }, types: { ...sh.types, ...r.types }, ports: { ...sh.ports, ...r.ports }, sorts: { ...sh.sorts, ...r.sorts } } : undefined;
+  const it = build(r, r.problem, r.places, r.written, own).item;
+  CATALOGS[r.problem.id] = keep;
+  return it;
+};
 for (const [id, r] of Object.entries(data.items as unknown as Record<string, Rec>)) {
   const c = build(r, r.problem, r.places, r.written, undefined, r.together);
   const seeds = INSTANCES[r.problem.family] ? othersOf(r) : undefined;
@@ -132,7 +140,7 @@ for (const [id, r] of Object.entries(data.items as unknown as Record<string, Rec
   if (seeds) Object.assign(ITEMS[id], {
     ...(r.draw ? { draw: r.draw } : {}),
     members: r.together_seeds ?? [0],
-    one: (s: number) => s !== 0 ? ITEMS[id].at!(s) : r.together ? (ONE[id] ??= oneOf(r)) : ITEMS[id] });
+    one: (s: number) => s !== 0 ? ITEMS[id].at!(s) : r.together ? (ONE[id] ??= oneOf(r, seeds)) : ITEMS[id] });
   CATALOGS[id] = c.catalog;
 }
 /** The one catalog the game runs every item against (game/src/content/load.ts reads CATALOG). */

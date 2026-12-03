@@ -16,7 +16,7 @@
 //
 // givenCarrier / productCarrier: the carriers of TRANSLATE.md §1 by the value's shape: a point
 // ({pt, at}), a line ({seg}, {ray}), a circle ({circle}), a fact-card (a fact, or a list of facts).
-import type { CompiledStep, Language, StepAt, TemplateKit } from "../../engine/compile";
+import type { CompiledStep, Language, StepAt, TemplateKit, Visible } from "../../engine/compile";
 import record from "../../../../content/euclid-book1/procedure/translation.json";
 
 type Commit = { size: number; listed: string[]; right: string };
@@ -28,7 +28,7 @@ const REC = record as unknown as {
 const COMMITS = REC.commits;
 const CARDS = REC.conventions?.faces ?? {};
 // a relation-chip of the supposition tray, by its relation's words (TRANSLATE.md §1, "The supposition")
-const RELATIONS = REC.conventions?.relations ?? {};
+const RELATIONS = (REC.conventions?.relations ?? {}) as Record<string, { words: string; ports?: string[] }>;
 const METHODS = REC.option_faces ?? {}; // a method option's words, from the stored traces (review 4, R4-2)
 
 // ---- faces: a fact in Book I's words (TRANSLATE.md §1, fact-card)
@@ -171,6 +171,42 @@ const TYPE_NAMES: Record<string, string> = {
   plan: "which method",
 };
 
+// ---- the supposition (TRANSLATE.md §1, "The supposition"): the fact a relation-chip makes of the carriers
+// picked on its ports, in order, in the form the productions write it (tools/translate.py supposed_by, written
+// again here because the session cannot run Python); undefined where a carrier does not fit its port, so
+// the drop supposes nothing.
+const factsOf = (v: unknown): unknown[] => (isFact(v) ? [v] : Array.isArray(v) && v.every(isFact) ? v : isObj(v) && Array.isArray(v.facts) ? v.facts as unknown[] : []);
+const oneFact = (v: unknown): unknown[] | undefined => { const fs = factsOf(v); return fs.length === 1 ? fs[0] as unknown[] : undefined; };
+/** Does a value fit a relation's port token (productions.py's sorts as the relations name them)? */
+function fitsPort(token: string, v: unknown): boolean {
+  const [sort, ref] = token.split(":");
+  if (sort === "pt") return isObj(v) && typeof v.pt === "string";
+  if (sort === "obj") return isObj(v) && (ref === "seg" ? typeof v.seg === "string" : ref === "circle" ? Array.isArray(v.circle) && v.circle.length === 2 : false);
+  if (sort === "fact") return oneFact(v)?.[0] === ref;
+  return false;
+}
+const sortStr = (x: string) => [...x].sort().join("");
+const cmpList = (a: unknown[], b: unknown[]) => { const x = JSON.stringify(a), y = JSON.stringify(b); return x < y ? -1 : x > y ? 1 : 0; };
+/** The fact relation `rel` makes of the carriers' values, in port order (translate.supposed_by). */
+export function supposedBy(rel: string, vals: unknown[]): unknown[] | undefined {
+  const ports = RELATIONS[rel]?.ports;
+  if (!ports || ports.length !== vals.length || !vals.every((v, i) => fitsPort(ports[i], v))) return undefined;
+  const o = vals as Record<string, unknown>[];
+  if (rel === ">") return [">", [`s:${sortStr(String(o[0].seg))}`], [`s:${sortStr(String(o[1].seg))}`]];
+  if (rel === "line") { const [c, b, d] = o.map((x) => String(x.pt)); const [x, y] = [c, d].sort(); return ["line", x + b + y]; }
+  if (rel === "on") return ["on", o[0].pt, (o[1].circle as string[]).join("")];
+  if (rel === "similar") return ["similar", ...vals.map((v) => oneFact(v)!.slice(1)).sort(cmpList)];
+  return undefined;
+}
+/** A supposed fact in the form supposedBy writes it (productions.norm for the relations of the tray). */
+function normSupposed(f: unknown[]): unknown[] {
+  const [k, a, b] = f;
+  if (k === ">") return [">", [...(a as string[])].sort(), [...(b as string[])].sort()];
+  if (k === "line") { const t = String(a); const [x, y] = [t[0], t[2]].sort(); return ["line", x + t[1] + y]; }
+  if (k === "similar") return ["similar", ...(f.slice(1) as unknown[][]).sort(cmpList)];
+  return f;
+}
+
 export const KIT: TemplateKit = {
   goal,
   typeName(rule: string): string | undefined {
@@ -182,6 +218,21 @@ export const KIT: TemplateKit = {
   },
   product(template: string, step: CompiledStep, response: string, at: StepAt): string | undefined {
     return response === commitAt(at, step, template).right ? step.result : undefined;
+  },
+  // a supposition's commit binds the carriers of its fact's terms: the first ordered group of the carriers
+  // visible there, in their order, that its relation-chip makes the fact of (TRANSLATE.md §1)
+  binding(template: string, step: CompiledStep, shown: Visible[]): string[] | undefined {
+    if (template !== "suppose" || step.supposed === undefined) return undefined;
+    const want = JSON.parse(step.supposed) as unknown[], rel = String(want[0]), ports = RELATIONS[rel]?.ports;
+    if (!ports) return undefined;
+    const goal = JSON.stringify(normSupposed(want));
+    const fits = ports.map((t) => shown.filter((c) => fitsPort(t, c.value)));
+    const pick = (i: number, acc: Visible[]): string[] | undefined => {
+      if (i === ports.length) return JSON.stringify(supposedBy(rel, acc.map((c) => c.value))) === goal ? acc.map((c) => c.id) : undefined;
+      for (const c of fits[i]) { const got = pick(i + 1, [...acc, c]); if (got) return got; }
+      return undefined;
+    };
+    return pick(0, []);
   },
   givenCarrier(_layoutId: string, _name: string, value: unknown): string {
     return carrierOf(value);

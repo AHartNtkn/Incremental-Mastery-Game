@@ -61,6 +61,10 @@ const reg: Registry = { ...JSON.parse(execFileSync("python3", ["-c",
   "import json,sys; sys.path.insert(0, sys.argv[1]); import construct as C; P = C.signature(sys.argv[2]).PRODUCTIONS; " +
   "print(json.dumps({'registry': {k: {'role': p.get('role') or 'base'} for k, p in sorted(P.items())}, 'base': sorted(C.base_of(P))}))",
   join(ROOT, "procedure"), PROC], { encoding: "utf8" })), problems: {} };
+// a supposition is a step type of the subject's traces with no production of its own: the step of supposing
+// (procedure/construct.py step_types, note 51), whose role is to open a scope
+const supposing = (xs: BankProblem["traces"][number]["steps"]): void => { for (const st of xs) if (st.kind === "suppose") { reg.registry[st.rule] ??= { role: "scope" }; supposing(st.expansion ?? []); } };
+for (const q of Object.values(bank)) for (const t of q.traces) supposing(t.steps);
 // Sources a module could hide a mode or an oracle call in (G2, G3): the compiler and the subject's kit.
 const sources: Record<string, string> = {};
 for (const p of [join(ROOT, "interfaces/src/engine/compile.ts"), ...walk(join(ROOT, "interfaces/src/kits", subject))]) sources[relative(join(ROOT, "interfaces"), p)] = readFileSync(p, "utf8");

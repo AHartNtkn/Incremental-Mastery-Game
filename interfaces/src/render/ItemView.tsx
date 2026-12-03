@@ -29,6 +29,13 @@
 // `at` (y up, in the frame of the points visible now, TRANSLATE.md §1), a segment between its named
 // points, a ray from its first point through its second to the frame's edge, a circle by centre and
 // a point on it. A carrier shows the subject's words for its value where the kit gives them (face).
+//
+// A supposition (note 51; Book I's TRANSLATE.md §1 "The supposition") is argued in a figure of its own: while
+// its argument runs (Item.supposing), the display is that figure and what the argument carries in, so the
+// figure is drawn from it as any figure is, framed apart from the problem's (dashed, on a tinted ground,
+// captioned "As supposed"), and the fact supposed stands above the cards under "Suppose", where it is picked
+// like any card. When the argument reaches its contradiction the problem's figure returns, and each
+// supposition argued out (Item.concluded) shows its negation with that contradiction beneath it as its reason.
 import "./ItemView.css";
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent, type ReactElement } from "react";
 import { bindingKey } from "../engine/bindings";
@@ -311,7 +318,11 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       return c ? carrier(c) : <span key={i} className="static">{face(g.template, v)}</span>;
     })}</div>;
   };
-  const products = display.filter((c) => c.origin.startsWith("product:") && !c.at && !isPart(c) && !FIGURE.has(c.template));
+  // a supposition being argued, and those argued out here (each its negation with the contradiction reached)
+  const supposing = item.supposing?.(s);
+  const concluded = item.concluded?.(s) ?? [];
+  const apart = new Set([...(supposing ? [supposing.carrier] : []), ...concluded.flatMap((x) => [x.carrier, x.by])]);
+  const products = display.filter((c) => c.origin.startsWith("product:") && !c.at && !isPart(c) && !FIGURE.has(c.template) && !apart.has(c.id));
   const figure = display.filter((c) => FIGURE.has(c.template));
   // the frame (TRANSLATE.md §1 "The frame", tool review 2 R2-1): the box of the points visible now,
   // widened on each side by a quarter of its larger extent and fitted to the square figure region,
@@ -466,8 +477,22 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
   const grouped = givens.some((g) => memberOfOrigin(g) !== undefined);
   const members = grouped ? [...new Set([...givens, ...products].map(memberOfOrigin).filter((k): k is number => k !== undefined))].sort((a, b) => a - b) : [];
   const shared = grouped ? products.filter((c) => memberOfOrigin(c) === undefined) : products;
+  const byId = (id: string) => display.find((c) => c.id === id);
+  const supposed = supposing && byId(supposing.carrier);
   const cards = (
     <>
+      {supposed && (
+        <div className="supposition" role="group" aria-label="suppose">
+          <div className="caption">Suppose{supposing!.depth > 1 ? ` (within ${supposing!.depth - 1} other${supposing!.depth > 2 ? "s" : ""})` : ""}</div>
+          {carrier(supposed)}
+        </div>
+      )}
+      {concluded.map(({ carrier: id, by }) => { const c = byId(id), b = byId(by); return c ? (
+        <div key={id} className="concluded" role="group" aria-label="argued out">
+          {carrier(c)}
+          {b && <div className="reason">{carrier(b)}</div>}
+        </div>
+      ) : null; })}
       {!grouped && !!givens.length && <div className="rack">
         {givens.map((g) => (
           <div key={g.id} className="given">
@@ -510,7 +535,12 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     <div className={`item-view${hasFigure ? " canvas" : ""}`}>
       {hasFigure ? <>
         <div className="side">
-          <Figure figure={figure} at={frame!.at} height={frame!.h} picked={picked} pressOn={pressOn} places={!!placeT} />
+          {supposing ? (
+            <div className="supposed-figure">
+              <Figure figure={figure} at={frame!.at} height={frame!.h} picked={picked} pressOn={pressOn} places={!!placeT} />
+              <div className="caption">As supposed</div>
+            </div>
+          ) : <Figure figure={figure} at={frame!.at} height={frame!.h} picked={picked} pressOn={pressOn} places={!!placeT} />}
           {strip}
           <div className="targets">{targets.filter(([t]) => onLeft(t)).map(([, e]) => e)}</div>
           {note && <p className="msg bad">{note}</p>}

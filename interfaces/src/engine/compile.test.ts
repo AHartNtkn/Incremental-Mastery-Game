@@ -567,3 +567,85 @@ describe("skill-free pass of a group (theory/136)", () => {
     expect(memberRate({ classes: [0, 1, 2], accepts: [[0], [0, 1], [2]], g1: 0, sheet: true }, [0, 1, 2])).toBeCloseTo(2 / 3);
   });
 });
+
+describe("a supposition (note 51; TRANSLATE.md §1, \"The supposition\")", () => {
+  // subject-free: suppose a relation of two givens, argue from it and a carried given to absurd in the
+  // supposition's own figure, and state the negation; `other` is a step of the problem's own scope
+  const sup: BankProblem = {
+    id: "r1", family: "rel", givens: { a: 3, b: 5, c: 7 },
+    traces: [{ method: "m", steps: [
+      { id: "s0", rule: "other", inputs: ["given:a"], result: 4, reason: "one more than a" },
+      { id: "s1", rule: "suppose", kind: "suppose", inputs: ["given:c"], supposed: ["gt", 3, 5], figure: { P: 11 }, result: ["not", ["gt", 3, 5]], reason: "suppose a greater than b",
+        expansion: [
+          { id: "s1", rule: "use", inputs: ["arg:0", "fig:P"], result: ["mid", 11], reason: "from the supposition, in its figure" },
+          { id: "s2", rule: "contra", inputs: ["step:s1", "arg:1"], result: ["absurd"], reason: "against c" },
+        ] },
+      { id: "s2", rule: "state", inputs: ["step:s1", "step:s0"], result: ["done"], reason: "so the goal" },
+    ] }],
+  };
+  const trS: Translation = { types: {
+    other: { mode: "drag", template: "board" }, suppose: { mode: "drag", template: "suppose" }, use: { mode: "drag", template: "board" },
+    contra: { mode: "drag", template: "board" }, state: { mode: "drag", template: "board" },
+  }, conventions: { carriers: ["card", "slot", "relation-chip"] }, families: { rel: { layout_id: "fig" } } };
+  const kitS: TemplateKit = {
+    responses: (_t, step) => [step.result, JSON.stringify("none")],
+    givenCarrier: () => "card",
+    productCarrier: (template) => (template === "suppose" ? "relation-chip" : "slot"),
+    // the group whose values are the supposed relation's terms, in order
+    binding: (_t, step, shown) => {
+      const [, x, y] = JSON.parse(step.supposed!) as [string, unknown, unknown];
+      const find = (v: unknown) => shown.find((c) => JSON.stringify(c.value) === JSON.stringify(v))?.id;
+      const g = [find(x), find(y)];
+      return g.every(Boolean) ? (g as string[]) : undefined;
+    },
+  };
+  const c = compileItem(sup, trS, kitS, { prompt: "Show it.", base: new Set<string>() });
+  const open = c.methods[0].steps.find((s) => s.kind === "suppose")!;
+
+  it("binds the supposition's commit to the carriers of its terms, not its inputs, and carries its inputs in", () => {
+    expect(open.inputs).toEqual(["given:a", "given:b"]);
+    expect(open.opens!.carried).toEqual(["given:c"]);
+    expect(open.result).toBe(JSON.stringify(["gt", 3, 5]));
+    const inner = c.methods[0].steps.filter((s) => s.scope === open.sig);
+    expect(inner.map((s) => s.path)).toEqual(["s1/s1", "s1/s2"]);
+    expect(inner[0].inputs).toEqual([`product:${open.sig}`, `fig${open.opens!.n}:P`]);
+    expect(inner[1].inputs.at(-1)).toBe("given:c");
+    expect(open.opens!.absurd).toBe(inner[1].sig);
+  });
+
+  it("shows the supposition's figure while its argument runs, offers only its steps, and returns to the problem's figure closed", () => {
+    const t = new Session(c.catalog, c.item, "test", () => 0);
+    const kinds = () => c.catalog.visible(c.item.palette).flatMap((sp) => sp.offers(t.state)).map((m) => m.kind);
+    const steps = c.item.script;
+    expect(steps.map((x) => x.move.kind)).toEqual(["other", "suppose", "use", "contra", "state"]);
+    expect(t.commit(steps[0].move).verdict.ok).toBe(true);
+    expect(t.commit(steps[1].move).verdict.ok).toBe(true);
+    // inside: the figure, the fact supposed and the carried given; not the problem's other carriers
+    const ids = c.item.display!(t.state).map((x) => x.id);
+    expect(ids).toEqual(expect.arrayContaining([`fig${open.opens!.n}:P`, `product:${open.sig}`, "given:c"]));
+    expect(ids).not.toContain("given:a");
+    expect(c.item.supposing!(t.state)).toMatchObject({ carrier: `product:${open.sig}`, depth: 1 });
+    expect(new Set(kinds())).toEqual(new Set(["use"]));
+    expect(t.commit(steps[2].move).verdict.ok).toBe(true);
+    expect(t.commit(steps[3].move).verdict.ok).toBe(true);
+    // closed: the problem's figure again, the supposition now reads its negation, with the absurd as its reason
+    expect(c.item.supposing!(t.state)).toBeUndefined();
+    const back = c.item.display!(t.state);
+    expect(back.map((x) => x.id)).toContain("given:a");
+    expect(back.find((x) => x.id === `product:${open.sig}`)!.value).toBe(JSON.stringify(["not", ["gt", 3, 5]]));
+    expect(c.item.concluded!(t.state)).toEqual([{ carrier: `product:${open.sig}`, by: `product:${open.opens!.absurd}` }]);
+    expect(kinds()).toContain("state");
+    expect(t.commit(steps[4].move).verdict.ok).toBe(true);
+    expect(t.submit().ok).toBe(true);
+  });
+
+  it("matches the stored trace's route (G10) with the supposition bound to its terms", () => {
+    const flats = flattenings(sup.traces[0].steps);
+    expect(flats.some((f) => f.some((x) => x.terms))).toBe(true);
+  });
+
+  it("refuses a supposition no group of the visible carriers makes", () => {
+    const none = { ...kitS, binding: () => undefined };
+    expect(() => compileItem(sup, trS, none, { prompt: "Show it.", base: new Set<string>() })).toThrow(/no group of the carriers visible/);
+  });
+});

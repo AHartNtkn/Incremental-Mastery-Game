@@ -115,7 +115,8 @@ const sortAll = (vals: Iterable<string>) => {
   need.forEach((v, i) => sorts.set(v, got[i]));
 };
 // every value a problem's carriers can hold before any act: its givens, their parts and characters (a
-// read component of a number is its digit), and every result of its traces with theirs
+// read component of a number is its digit), and every result of its traces with theirs; inside a
+// supposition (note 51), the fact supposed, its figure and its argument's results too
 const universe = (q: { givens: Record<string, unknown>; traces: BankProblem["traces"] }): string[] => {
   const out = new Set<string>();
   const rec = (v: unknown) => {
@@ -124,7 +125,16 @@ const universe = (q: { givens: Record<string, unknown>; traces: BankProblem["tra
     else if (typeof v === "number" || typeof v === "string") for (const ch of String(v)) out.add(JSON.stringify(ch));
   };
   Object.values(q.givens).forEach(rec);
-  for (const t of q.traces) for (const st of t.steps) rec(st.result);
+  const steps = (xs: BankProblem["traces"][number]["steps"]) => {
+    for (const st of xs) {
+      rec(st.result);
+      if (st.kind !== "suppose") continue;
+      rec(st.supposed);
+      Object.values(st.figure ?? {}).forEach(rec);
+      steps(st.expansion ?? []);
+    }
+  };
+  for (const t of q.traces) steps(t.steps);
   return [...out];
 };
 const orderedLaw = Object.values(tr.conventions?.laws ?? {}).some((l) => l.pick.order === "ordered");
@@ -358,7 +368,7 @@ for (const q of bank) {
       steps: m.steps.map((s) => {
         const t = tr.types[s.rule];
         const { m: size, a } = lang(s.sig, s.rule);
-        return { sig: s.sig, key: s.key, rule: s.rule, kind: s.kind, inputs: s.inputs, deps: s.deps, after: s.after, result: s.result,
+        return { sig: s.sig, key: s.key, rule: s.rule, kind: s.kind, path: s.path, ...(s.scope ? { scope: s.scope } : {}), inputs: s.inputs, deps: s.deps, after: s.after, result: s.result,
           options: s.options?.length ?? null, mode: t.mode, template: t.template, responses: size, accepted: a, reason: s.reason };
       }),
     })),

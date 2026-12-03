@@ -199,6 +199,13 @@ export interface Item<S> {
   promptFor?(seed: number): string;
   /** Everything visible in state s (G12, G13). Computed from the state only: never from a checker. */
   display?(s: S): Carrier[];
+  /** Where a supposition's argument is running in s (note 51; Book I's TRANSLATE.md §1 "The supposition"):
+   *  the carrier of the fact supposed, and how many suppositions deep the argument is. The display is then
+   *  the supposition's own figure and what the argument carries in; undefined in the problem's own figure. */
+  supposing?(s: S): { carrier: string; depth: number } | undefined;
+  /** The suppositions argued out in the scope shown in s: each one's carrier, which now holds its negation,
+   *  and the carrier of the contradiction its argument reached (shown with it, as its reason). */
+  concluded?(s: S): { carrier: string; by: string }[];
   /** The words a carrier of a template shows for a value, from the subject's kit (compile.ts
    *  TemplateKit.face); absent or undefined: the value shown plainly. */
   face?(carrier: string, value: unknown): string | undefined;
@@ -246,13 +253,18 @@ export type TraceStep = {
   inputs: string[];
   result: unknown; // as the trace stores it: a number, a word, a list (the digits by place), …
   reason: string;
-  kind?: "op" | "decision" | "call";
+  kind?: "op" | "decision" | "call" | "suppose";
   options?: (string | number)[];
   feature?: string;
   /** Steps this one follows without consuming their results: the decision that settles it (grade 4 LOG item 87). */
   after?: string[];
   node?: string;
+  /** A call's steps, or a supposition's argument (note 51 N1): inside it `arg:0` is the supposed fact,
+   *  `arg:k` the step's k-th input carried in, and `fig:<name>` an item of the supposition's figure. */
   expansion?: TraceStep[];
+  /** A supposition (kind "suppose", note 51 N1): the fact supposed, and the figure its argument runs in. */
+  supposed?: unknown;
+  figure?: Record<string, unknown>;
 };
 export type BankProblem = { id: string; family: string; givens: Record<string, unknown>; traces: { method: string; steps: TraceStep[] }[] };
 

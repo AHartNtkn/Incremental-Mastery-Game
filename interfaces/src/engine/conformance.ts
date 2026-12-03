@@ -15,18 +15,26 @@ import type { Enumeration, RouteStep } from "./enumerate";
 import { isDecisionEvent } from "./enumerate";
 import type { BankProblem, Item, TraceStep } from "./types";
 
-export type Flat = { id: string; rule: string; result: string; deps: Set<string>; decision: boolean; /** Givens the step reads (given:x, read:r:x), for carrier binding (note 15 §7.18 rule 7a). */ givens: string[] };
+export type Flat = { id: string; rule: string; result: string; deps: Set<string>; decision: boolean; /** Givens the step reads (given:x, read:r:x), for carrier binding (note 15 §7.18 rule 7a). */ givens: string[];
+  /** A supposition (note 51): its commit is bound to the carriers of its supposed fact's terms, which the trace
+   *  does not name (Book I's TRANSLATE.md §1), so its givens and the commits it picks are not its inputs; it
+   *  consumes the commits it carries into its argument (`deps`), and may pick more. */
+  terms?: true };
 
 /** A stored result as G10 compares it: a string or number as itself, any other value (a list, a pair,
  *  a truth value) as its JSON, which is how a commit reports it (MoveSpec.result). */
 export const resultKey = (v: unknown): string => (typeof v === "string" || typeof v === "number" ? String(v) : JSON.stringify(v));
 
-/** Every flattening of a trace: each call compact (one step) or expanded (its steps), recursively. */
-export function flattenings(steps: TraceStep[], prefix = "", args: string[] = []): Flat[][] {
+/** Every flattening of a trace: each call compact (one step) or expanded (its steps), recursively. A
+ *  supposition is its commit, then its argument's steps (always expanded: they are commits of their own),
+ *  where `arg:0` and the supposition's figure (`fig:`) are the supposition's commit and `arg:k` what it carries in;
+ *  a later step that reads the supposition reads that commit, its product once the argument is done. */
+export function flattenings(steps: TraceStep[], prefix = "", args: string[] = [], fig: string | null = null): Flat[][] {
   const resolve = (ref: string): string | null => {
     const [kind, name] = [ref.slice(0, ref.indexOf(":")), ref.slice(ref.indexOf(":") + 1)];
     if (kind === "step") return prefix + name.split("#")[0]; // a component of a step's result consumes that step
-    if (kind === "arg") return args[Number(name)] ?? null;
+    if (kind === "arg") return args[Number(name.split("#")[0])] ?? null;
+    if (kind === "fig") return fig;
     return null; // a given or a declared reading: no commit
   };
   let out: Flat[][] = [[]];
@@ -36,7 +44,12 @@ export function flattenings(steps: TraceStep[], prefix = "", args: string[] = []
     const deps = resolved.filter((x) => !isGiven(x));
     const givens = resolved.filter(isGiven).map((x) => (x.startsWith("read:") ? `given:${x.split(":").slice(2).join(":")}` : x));
     const compact: Flat = { id: prefix + st.id, rule: st.rule, result: resultKey(st.result), deps: new Set(deps), decision: st.kind === "decision", givens };
-    if (st.kind === "call" && st.expansion?.length) {
+    if (st.kind === "suppose" && st.expansion?.length) {
+      // the commit makes the fact supposed (the trace's result, its negation, is that product once closed)
+      const open: Flat = { ...compact, result: resultKey(st.supposed), terms: true };
+      const inner = flattenings(st.expansion, `${prefix}${st.id}/`, [open.id, ...resolved], open.id);
+      out = out.flatMap((o) => inner.map((fl) => [...o, open, ...fl]));
+    } else if (st.kind === "call" && st.expansion?.length) {
       const inner = flattenings(st.expansion, `${prefix}${st.id}/`, st.inputs.map((r) => resolve(r) ?? r));
       const lastId = `${prefix}${st.id}/${st.expansion[st.expansion.length - 1].id}`;
       // later steps that consume the call's result consume the expansion's last step in expanded form
@@ -89,13 +102,14 @@ export function matchRoute(route: RouteStep[], flat: Flat[], opts: { freeChoices
     for (const f of steps) {
       if (used.has(f.id) || f.rule !== c.rule || String(c.result) !== f.result) continue;
       // a commit that names the givens it acts on realizes only a step that reads those givens
-      // (§7.16 rule 5: the route takes the trace's steps; §7.18 rule 7a: binding identity)
-      if (c.givens && c.givens.join("|") !== [...new Set(f.givens)].sort().join("|")) continue;
+      // (§7.16 rule 5: the route takes the trace's steps; §7.18 rule 7a: binding identity); a supposition is
+      // bound to its fact's terms, not its inputs (Flat.terms)
+      if (c.givens && !f.terms && c.givens.join("|") !== [...new Set(f.givens)].sort().join("|")) continue;
       // commits are in creation order, so every dep of c is already assigned
       const depIds = new Set(c.deps.map((d) => assign.get(d)!));
       // the step's consumed commits: its step inputs, less decisions not (yet) posed as commits
       const stepDeps = [...f.deps].filter((d) => ids.has(d) && (!isDecision.get(d) || used.has(d)));
-      if (depIds.size !== stepDeps.length || !stepDeps.every((d) => depIds.has(d))) continue;
+      if (!stepDeps.every((d) => depIds.has(d)) || (!f.terms && depIds.size !== stepDeps.length)) continue;
       assign.set(i, f.id); used.add(f.id);
       if (go(i + 1)) return true;
       assign.delete(i); used.delete(f.id);

@@ -21,10 +21,21 @@
 //   - a template whose language is too large to list (a field) declares its size, so the counts of
 //     §7.18 rules 8-9 (m, a) and the guess rate of rule 11 are exact without listing every string.
 //
+//   - a supposition (note 51; a step of kind "suppose") is one commit, made in the scope it stands in,
+//     on the carriers of its supposed fact's terms (the kit's `binding`, TRANSLATE.md §1 for Book I), not
+//     on its inputs, which it carries into its argument. Its product is the fact supposed. The argument's
+//     steps are commits of the supposition's own scope: while it runs, the display is the supposition's
+//     figure (`fig<n>:<name>`, made by the supposition's commit), the fact supposed and the facts carried
+//     in, and only the scope's steps are offered. When the argument reaches its contradiction the scope
+//     closes: the display returns to the scope the supposition stands in, and the supposition's carrier
+//     holds the trace's result, the negation (note 51 N3). No commit is made for the closing: the
+//     negation is the supposition's own product read once its argument is done, so no unit's step is
+//     performed by the interface (G3).
+//
 // Compilation refuses (throws) where the inputs cannot give a conforming item: a step type the
 // translation does not record, a template the kit cannot respond with, a response set that omits
-// the step's result or offers nothing else (e = 0), or a step kind not yet compiled (calls in
-// expanded form, suppositions: note 56 §5).
+// the step's result or offers nothing else (e = 0), a supposition whose fact no visible group makes,
+// or a step kind not yet compiled (calls: note 56 §5).
 
 import { bindingKey, bindingOf, countFree, countOrdered, countSet, freeReading, legalOrdered, legalSet, mixedSigs, type Ports, type Reading, type Sorted } from "./bindings";
 import { resultKey } from "./conformance";
@@ -42,18 +53,33 @@ export type CompiledStep = {
   /** The step's id in a move (args[0]): opaque, so an offer shows no result before its commit
    *  (§7.18 rule 7c). Set by compileItem. */
   key?: string;
+  /** The trace step's id with the suppositions it lies in ("s1", inside a supposition "s4/s1"): the kit's
+   *  and the chart's key for it (Book I's record keys its commits so, TRANSLATE.md §5). */
+  path: string;
+  /** The supposition whose argument the step belongs to (its sig), "" in the problem's own scope. */
+  scope: string;
   rule: string;
-  kind: "op" | "decision";
-  inputs: string[];     // carriers: "given:<name>[#k]" or "product:<sig>[#k]"
+  kind: "op" | "decision" | "suppose";
+  /** carriers: "given:<name>[#k]", "product:<sig>[#k]", or "fig<n>:<name>[#k]" (an item of the n-th
+   *  supposition's figure); a supposition's are the carriers of its supposed fact's terms */
+  inputs: string[];
   deps: string[];       // sigs of the commits whose results this step consumes (its step inputs)
   after: string[];      // sigs of the decisions this step follows without consuming them (trace `after`)
   result: string;       // canonical (JSON) value
   reason: string;
   options?: string[];
   feature?: string;
+  /** A supposition (kind "suppose"): the fact supposed, canonical (its `result`, the commit's product). */
+  supposed?: string;
+  /** A supposition's scope: its figure's number n (its carriers are fig<n>:<name>) and the figure, the
+   *  carriers it carries into its argument (arg:1, arg:2, ...), the sig of the argument's last step (its
+   *  contradiction, note 51 N2), and the trace's result, the negation the carrier holds once it is closed. */
+  opens?: { n: number; figure: Record<string, unknown>; carried: string[]; absurd: string; negation: string };
 };
 
 export type CompiledMethod = { method: string; steps: CompiledStep[] };
+/** A carrier the compiler knows is visible where a step is made: its id and value (TemplateKit.binding). */
+export type Visible = { id: string; value: unknown };
 
 /** A template's language at one step (§7.18 rules 6, 8, 9): `size` distinct responses in all, of which
  *  `listed` are offered as explicit moves (they must include the step's result and at least one wrong
@@ -96,6 +122,12 @@ export interface TemplateKit {
    *  type's board"), so each row or board can be told apart by the step it serves (tool review 4, C2).
    *  The subject writes it; an item that needs one the kit does not give is refused. */
   typeName?(rule: string): string | undefined;
+  /** The ordered carriers a commit binds where the trace names the step by what it makes, not by its
+   *  inputs: a supposition's carriers of its supposed fact's terms (Book I's TRANSLATE.md §1, "The
+   *  supposition": the group dropped on the relation-chip, `step.supposed`), chosen among `shown`, the
+   *  carriers visible in the step's scope before it, in their order. Undefined: no group makes it, and the
+   *  item is refused. The subject writes it: the compiler reads no fact's terms. */
+  binding?(template: string, step: CompiledStep, shown: Visible[]): string[] | undefined;
 }
 
 export type CState = {
@@ -110,57 +142,122 @@ export type CState = {
    *  product it expresses, the carrier `act:<k>`. `ok` is whether the act is right on its actual inputs
    *  (its production run in the game, `Rules.judge`): an act of a method no trace stores can be right.
    *  `bind` is the act's binding key (a `ports` pick) or the step key its drop target names (a `one`
-   *  pick); `inputs` the carriers it was made on. */
-  acts: { rule: string; bind: string; inputs: string[]; response: string; ok: boolean }[];
+   *  pick); `inputs` the carriers it was made on; `scope` the supposition whose argument was running
+   *  (its sig, "" in the problem's own figure), where its product is shown. */
+  acts: { rule: string; bind: string; inputs: string[]; response: string; ok: boolean; scope: string }[];
 };
 
 const canon = (v: unknown) => JSON.stringify(v);
 /** A committed value as its carrier shows it: the value the player supplied, as the trace stores it. */
 const shown = (v: string): string | number => { const w = JSON.parse(v) as unknown; return typeof w === "number" ? w : resultKey(w); };
 
-/** Resolve a trace's steps to canonical steps. Refuses calls and suppositions (not yet compiled). */
-export function compileMethod(problem: BankProblem, method: { method: string; steps: TraceStep[] }): CompiledMethod {
-  const sigOf = new Map<string, string>();
+/** The supposition whose argument is running when the steps `done` holds are made: the innermost one made
+ *  whose argument has not reached its contradiction (`closed`), "" for none (the problem's own scope).
+ *  Only that scope's steps are offered, so the open suppositions are one chain. */
+export function currentScope(steps: Iterable<CompiledStep>, done: (sig: string) => boolean, closed: (open: CompiledStep) => boolean = (o) => done(o.opens!.absurd)): string {
+  const open = [...steps].filter((x) => x.opens && done(x.sig) && !closed(x));
+  return open.find((x) => !open.some((y) => y.scope === x.sig))?.sig ?? "";
+}
+
+/** Whether a method's step can be made once the steps `done` holds are: what it waits on is made, and it
+ *  belongs to the scope whose argument is running (only that scope's steps are offered). */
+export function readyIn(steps: CompiledStep[], done: (sig: string) => boolean, st: CompiledStep): boolean {
+  return st.deps.every(done) && st.after.every(done) && st.scope === currentScope(steps, done);
+}
+
+/** Resolve a trace's steps to canonical steps. Refuses calls (not yet compiled). A supposition's steps
+ *  follow it, in its scope (see the header); `bind` gives its commit's carriers (TemplateKit.binding), and
+ *  `scopes` numbers the suppositions of an item's methods, one number per supposition commit. */
+export function compileMethod(problem: BankProblem, method: { method: string; steps: TraceStep[] },
+  bind?: (step: CompiledStep, shown: Visible[]) => string[] | undefined, scopes: Map<string, number> = new Map()): CompiledMethod {
   const out: CompiledStep[] = [];
-  for (const st of method.steps) {
-    const kind = st.kind ?? "op";
-    if (kind !== "op" && kind !== "decision") throw new Error(`${problem.id}/${method.method} step ${st.id}: a ${kind} step is not compiled yet (note 56 §5)`);
-    const inputs: string[] = [];
-    const deps: string[] = [];
-    for (const ref of st.inputs) {
-      const [base, comp] = ref.split("#");
-      const k = base.indexOf(":");
-      const [kindRef, name] = [base.slice(0, k), base.slice(k + 1)];
-      let carrier: string;
-      if (kindRef === "given") carrier = `given:${name}`;
-      else if (kindRef === "read") carrier = `given:${name.slice(name.indexOf(":") + 1)}`;
-      else if (kindRef === "step") {
-        const sig = sigOf.get(name);
-        if (!sig) throw new Error(`${problem.id}/${method.method} step ${st.id}: input ${ref} is not an earlier step`);
-        carrier = `product:${sig}`;
-        if (!deps.includes(sig)) deps.push(sig);
-      } else throw new Error(`${problem.id}/${method.method} step ${st.id}: input ${ref} cannot be laid out`);
-      inputs.push(comp === undefined ? carrier : `${carrier}#${comp}`);
+  const where = (path: string) => `${problem.id}/${method.method} step ${path}`;
+  // one scope's steps: `args` are the carriers of arg:0, arg:1, ... (the fact supposed, then what is carried
+  // in), `fig` the supposition's figure number, `shown` the carriers visible in the scope so far
+  const walk = (steps: TraceStep[], scope: string, prefix: string, args: string[], fig: number | undefined, shown: Visible[]) => {
+    const sigOf = new Map<string, string>();
+    const depOf = (carrier: string): string | undefined => {
+      if (carrier.startsWith("product:")) return carrier.slice(8).replace(new RegExp(`#${PART}$`), "");
+      return /^fig\d+:/.test(carrier) ? scope : undefined; // the figure is made by the supposition's commit
+    };
+    for (const st of steps) {
+      const kind = st.kind ?? "op";
+      const path = prefix + st.id;
+      if (kind !== "op" && kind !== "decision" && kind !== "suppose") throw new Error(`${where(path)}: a ${kind} step is not compiled yet (note 56 §5)`);
+      const inputs: string[] = [];
+      const deps: string[] = [];
+      for (const ref of st.inputs) {
+        const [base, comp] = ref.split("#");
+        const k = base.indexOf(":");
+        const [kindRef, name] = [base.slice(0, k), base.slice(k + 1)];
+        let carrier: string;
+        if (kindRef === "given") carrier = `given:${name}`;
+        else if (kindRef === "read") carrier = `given:${name.slice(name.indexOf(":") + 1)}`;
+        else if (kindRef === "step") {
+          const sig = sigOf.get(name);
+          if (!sig) throw new Error(`${where(path)}: input ${ref} is not an earlier step`);
+          carrier = `product:${sig}`;
+        } else if (kindRef === "arg" && scope && /^\d+$/.test(name) && Number(name) < args.length) carrier = args[Number(name)];
+        else if (kindRef === "fig" && fig !== undefined) carrier = `fig${fig}:${name}`;
+        else throw new Error(`${where(path)}: input ${ref} cannot be laid out`);
+        const dep = depOf(carrier);
+        if (dep !== undefined && !deps.includes(dep)) deps.push(dep);
+        inputs.push(comp === undefined ? carrier : `${carrier}#${comp}`);
+      }
+      // a step that follows a decision without consuming its result is offered only once the decision is
+      // committed: the decision settles what is done next (§7.16 rule 5: the route takes the trace's steps in
+      // an order the trace allows; grade 4 LOG item 87)
+      const after: string[] = [];
+      for (const ref of st.after ?? []) {
+        const sig = sigOf.get(ref.replace(/^step:/, ""));
+        if (!sig) throw new Error(`${where(path)}: after ${ref} is not an earlier step`);
+        if (!deps.includes(sig) && !after.includes(sig)) after.push(sig);
+      }
+      // a step of an argument that reads nothing made in it still follows the supposition
+      if (scope && !deps.length && !after.includes(scope)) after.push(scope);
+      // a step repeated in one method (the same rule on the same inputs again) is a second commit
+      // (§7.16 rule 4: every trace step is one commit); its k-th occurrence is shared across methods
+      const sigFor = (rule: string, ins: string[], result: string) => {
+        const b = `${rule}(${ins.join(",")})=${result}`;
+        const n = out.filter((o) => o.sig === b || o.sig.startsWith(`${b}@`)).length;
+        return n ? `${b}@${n + 1}` : b;
+      };
+      if (kind === "suppose") {
+        // the commit binds the carriers of the supposed fact's terms; its inputs are carried into the argument
+        if (st.supposed === undefined || !st.figure || !st.expansion?.length) throw new Error(`${where(path)}: a supposition needs its supposed fact, its figure and its argument (note 51 N1)`);
+        const supposed = canon(st.supposed);
+        const pre: CompiledStep = { sig: "", path, scope, rule: st.rule, kind, inputs: [], deps: [], after, result: supposed, reason: st.reason, supposed };
+        const binding = bind?.(pre, shown);
+        if (!binding?.length) throw new Error(`${where(path)}: no group of the carriers visible there makes what is supposed, ${supposed} (the kit's binding; TRANSLATE.md §1)`);
+        for (const c of binding) { const d = depOf(c); if (d !== undefined && !deps.includes(d)) deps.push(d); }
+        const sig = sigFor(st.rule, binding, supposed);
+        if (!scopes.has(sig)) scopes.set(sig, scopes.size);
+        const n = scopes.get(sig)!;
+        const open: CompiledStep = { ...pre, sig, inputs: binding, deps, after: after.filter((a) => !deps.includes(a)),
+          opens: { n, figure: st.figure, carried: inputs, absurd: "", negation: canon(st.result) } };
+        out.push(open);
+        const inner: Visible[] = [
+          ...Object.entries(st.figure).map(([name, v]) => ({ id: `fig${n}:${name}`, value: v })),
+          { id: `product:${sig}`, value: st.supposed },
+          ...inputs.map((c) => ({ id: c, value: shown.find((x) => x.id === c)?.value })),
+        ];
+        const first = out.length;
+        walk(st.expansion, sig, `${path}/`, [`product:${sig}`, ...inputs], n, inner);
+        // the argument ends in its contradiction (note 51 N2): its last step closes the scope
+        open.opens!.absurd = out.slice(first).filter((x) => x.scope === sig).at(-1)!.sig;
+        sigOf.set(st.id, sig);
+        shown.push({ id: `product:${sig}`, value: st.result });
+        continue;
+      }
+      const result = canon(st.result);
+      const sig = sigFor(st.rule, inputs, result);
+      sigOf.set(st.id, sig);
+      out.push({ sig, path, scope, rule: st.rule, kind: kind as "op" | "decision", inputs, deps, after, result, reason: st.reason,
+        options: st.options?.map(canon), feature: st.feature });
+      shown.push({ id: `product:${sig}`, value: st.result });
     }
-    // a step that follows a decision without consuming its result is offered only once the decision is
-    // committed: the decision settles what is done next (§7.16 rule 5: the route takes the trace's steps in
-    // an order the trace allows; grade 4 LOG item 87)
-    const after: string[] = [];
-    for (const ref of st.after ?? []) {
-      const sig = sigOf.get(ref.replace(/^step:/, ""));
-      if (!sig) throw new Error(`${problem.id}/${method.method} step ${st.id}: after ${ref} is not an earlier step`);
-      if (!deps.includes(sig) && !after.includes(sig)) after.push(sig);
-    }
-    const result = canon(st.result);
-    // a step repeated in one method (the same rule on the same inputs again) is a second commit
-    // (§7.16 rule 4: every trace step is one commit); its k-th occurrence is shared across methods
-    const base = `${st.rule}(${inputs.join(",")})=${result}`;
-    const k = out.filter((o) => o.sig === base || o.sig.startsWith(`${base}@`)).length;
-    const sig = k ? `${base}@${k + 1}` : base;
-    sigOf.set(st.id, sig);
-    out.push({ sig, rule: st.rule, kind: kind as "op" | "decision", inputs, deps, after, result, reason: st.reason,
-      options: st.options?.map(canon), feature: st.feature });
-  }
+  };
+  walk(method.steps, "", "", [], undefined, Object.entries(problem.givens).map(([k, v]) => ({ id: `given:${k}`, value: v })));
   return { method: method.method, steps: out };
 }
 
@@ -235,10 +332,18 @@ const partOrder = (x: number | string, y: number | string) =>
 /** Compile one bank problem into an item and the catalog that runs it. */
 export function compileItem(problem: BankProblem, tr: Translation, kit: TemplateKit, opts: CompileOptions): { catalog: Catalog<CState>; item: Item<CState>; methods: CompiledMethod[]; values: string[]; sites: number } {
   if (!problem.traces?.length) throw new Error(`${problem.id}: no stored worked solution (§7.16 rule 1)`);
-  const methods = problem.traces.map((t) => compileMethod(problem, t));
+  // a supposition's commit binds the carriers its kit names (TemplateKit.binding); one number per supposition
+  const scopes = new Map<string, number>();
+  const bindOpen = (st: CompiledStep, shown: Visible[]) => {
+    const t = tr.types[st.rule];
+    if (!t) throw new Error(`${problem.id}: step type ${st.rule} has no gesture and template in the translation record (§7.18 rule 7d)`);
+    if (!kit.binding) throw new Error(`${problem.id}: ${st.rule} at ${st.path} binds the carriers of what it supposes, and the kit gives no binding (TemplateKit.binding)`);
+    return kit.binding(t.template, st, shown);
+  };
+  const methods = problem.traces.map((t) => compileMethod(problem, t, bindOpen, scopes));
   // every occurrence of each step in the traces, in trace order
   const occurs = new Map<string, StepAt[]>();
-  methods.forEach((m, t) => m.steps.forEach((st, k) => occurs.set(st.sig, [...(occurs.get(st.sig) ?? []), { problem: problem.id, trace: t, id: problem.traces[t].steps[k].id }])));
+  methods.forEach((m, t) => m.steps.forEach((st) => occurs.set(st.sig, [...(occurs.get(st.sig) ?? []), { problem: problem.id, trace: t, id: st.path }])));
   const steps = new Map<string, CompiledStep>();
   for (const m of methods) for (const s of m.steps) steps.set(s.sig, s);
   const inMethod = new Map(methods.map((m) => [m.method, new Set(m.steps.map((s) => s.sig))]));
@@ -247,6 +352,15 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   const sigOfKey = new Map([...keyOf].map(([sig, k]) => [k, sig]));
   for (const m of methods) for (const st of m.steps) st.key = keyOf.get(st.sig)!;
   const S = (m: Move) => sigOfKey.get(String(m.args[0])) ?? "";
+  // the suppositions (note 51): each one's commit opens its scope, and its argument's last step closes it
+  const openOf = new Map([...steps.values()].filter((x) => x.opens).map((x) => [x.sig, x]));
+  const figOpen = new Map([...openOf.values()].map((o) => [o.opens!.n, o.sig]));
+  const figureOf = new Map<number, Record<string, unknown>>();
+  for (const o of openOf.values()) {
+    const prev = figureOf.get(o.opens!.n);
+    if (prev && canon(prev) !== canon(o.opens!.figure)) throw new Error(`${problem.id}: the supposition ${o.path} is one commit in two methods, but they argue in different figures`);
+    figureOf.set(o.opens!.n, o.opens!.figure);
+  }
   // A route is admitted only if irredundant (no smaller success inside it). A method whose steps
   // contain another method's is never admitted, so §7.16 rule 11 cannot hold for it: refuse.
   for (const a of methods) for (const b of methods) {
@@ -306,10 +420,19 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     if (!published.has(c)) throw new Error(`${problem.id}: layout ${layoutId} puts given ${k} on ${c}, which is not a published carrier (§7.18 rules 6, 10)`);
     givenTemplate.set(k, c);
   }
+  // a supposition's figure is laid out as the problem's own is, by the family's layout
+  const figTemplate = new Map<string, string>();
+  for (const [n, fig] of figureOf) for (const [k, v] of Object.entries(fig)) {
+    const c = kit.givenCarrier(layoutId, k, v);
+    if (!published.has(c)) throw new Error(`${problem.id}: layout ${layoutId} puts ${k} of a supposition's figure on ${c}, which is not a published carrier (§7.18 rules 6, 10)`);
+    figTemplate.set(`${n}:${k}`, c);
+  }
   // a component a step reads (a digit of a number, given:a#1) is laid out on its own carrier, so the
   // commit acts on that component and not on the whole given (§7.18 rules 7a, 10)
   const components = new Map<string, unknown>();
-  for (const s of steps.values()) for (const i of s.inputs) {
+  // what a step reads: its inputs, and what a supposition carries into its argument
+  const readsOf = (s: CompiledStep) => [...s.inputs, ...(s.opens?.carried ?? [])];
+  for (const s of steps.values()) for (const i of readsOf(s)) {
     const m = new RegExp(`^given:(.+)#(${PART})$`).exec(i);
     if (!m || components.has(i)) continue;
     const v = problem.givens[m[1]];
@@ -338,7 +461,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     // sits in the working row (a key is "answer" only when pv.compose reads it at every occurrence)
     const rowsOfSig = new Map<string, Set<string>>();
     methods.forEach((m, t) => m.steps.forEach((st, k) => {
-      const p = opts.place!({ problem: problem.id, trace: t, id: problem.traces[t].steps[k].id });
+      const p = opts.place!({ problem: problem.id, trace: t, id: st.path });
       const row = p && fam.rows![`${p[0]}|${p[1]}|${p[2]}`];
       if (row) rowsOfSig.set(st.sig, (rowsOfSig.get(st.sig) ?? new Set()).add(row));
     }));
@@ -348,21 +471,21 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
       // numbers written in, per member: a group's member writes on its own chart's given rows (chartOf)
       const given = new Map<string, number>();
       m.steps.forEach((st, k) => {
-        const p = opts.place!({ problem: problem.id, trace: t, id: problem.traces[t].steps[k].id });
+        const p = opts.place!({ problem: problem.id, trace: t, id: st.path });
         if (p) {
           const [col, prod, ord] = p, keyRow = fam.rows![`${col}|${prod}|${ord}`];
           if (!keyRow) throw new Error(`${problem.id}: ${prod} #${ord} in column ${col} has no row in the record (theory/79 §2.2)`);
           const row = rowOfSig(st.sig, keyRow);
           // a group's member has a chart of its own (together, chartOf)
-          const mem = memberOf(problem.traces[t].steps[k].id);
+          const mem = memberOf(st.path);
           const cr = `${col}|${row}|${mem ?? ""}`, n = used.get(cr) ?? 0;
           used.set(cr, n + 1);
           const prev = crOf.get(st.sig);
           if (prev && prev !== cr) throw new Error(`${problem.id}: step ${st.sig} is one commit, but its traces put it in rows ${prev} and ${cr} (theory/101 §4)`);
           if (!prev) { crOf.set(st.sig, cr); order.push(st.sig); }
           ranks.set(st.sig, (ranks.get(st.sig) ?? new Set()).add(n));
-        } else if (opts.writtenIn!({ problem: problem.id, trace: t, id: problem.traces[t].steps[k].id })) {
-          const mem = memberOf(problem.traces[t].steps[k].id), on = mem === undefined ? "" : `~${mem + 1}`, n = given.get(on) ?? 0;
+        } else if (opts.writtenIn!({ problem: problem.id, trace: t, id: st.path })) {
+          const mem = memberOf(st.path), on = mem === undefined ? "" : `~${mem + 1}`, n = given.get(on) ?? 0;
           if (n >= givenRows(chart)) throw new Error(`${problem.id}: more numbers are written into the chart than its ${givenRows(chart)} rows`);
           if (!cellOfSig.has(st.sig)) cellOfSig.set(st.sig, `row:${on}`);
           given.set(on, n + 1);
@@ -434,14 +557,14 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     const done = new Set<string>();
     for (let grew = true; grew;) {
       grew = false;
-      for (const st of m.steps) if (!done.has(st.sig) && st.deps.every((d) => done.has(d)) && st.after.every((d) => done.has(d))) { done.add(st.sig); grew = true; }
+      for (const st of m.steps) if (!done.has(st.sig) && readyIn(m.steps, (x) => done.has(x), st)) { done.add(st.sig); grew = true; }
     }
     if (done.size < m.steps.length) throw new Error(`${problem.id}/${m.method}: ${m.steps.length - done.size} steps wait on each other in a cycle, so the method can never be completed`);
   }
   // a component of a product a step reads (a digit of a number written into the chart, step:s1#0) is
   // its own carrier once the product is committed, as a given's component is (§7.18 rules 7a, 10)
   const productParts = new Map<string, (number | string)[]>();
-  for (const s of steps.values()) for (const i of s.inputs) {
+  for (const s of steps.values()) for (const i of readsOf(s)) {
     const m = new RegExp(`^product:(.+)#(${PART})$`).exec(i);
     if (!m || !steps.has(m[1])) continue;
     productParts.set(m[1], [...new Set([...(productParts.get(m[1]) ?? []), partKey(m[2])])].sort(partOrder));
@@ -475,11 +598,16 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     return rest > 0 && v === rs.find((r) => r !== rightOf.get(sig)) ? 1 + rest : 1;
   };
 
+  // a supposition's scope closes when its argument reaches its contradiction: the stored last step, or a
+  // right act made validly in the scope that gives the same (any valid derivation passes)
+  const closedBy = (s: CState, o: CompiledStep) => o.opens!.absurd in s.done || s.acts.some((x, k) => x.scope === o.sig && x.ok && actProduct(x) === steps.get(o.opens!.absurd)!.result && validCarrier(s, `act:${k}`));
+  const current = (s: CState) => (openOf.size ? currentScope(openOf.values(), (x) => x in s.done, (o) => closedBy(s, o)) : "");
   const enabled = (s: CState): CompiledStep[] => {
     const out: CompiledStep[] = [];
+    const cur = current(s);
     for (const m of methods) {
       if (!s.alive.includes(m.method)) continue;
-      for (const st of m.steps) if (!(st.sig in s.done) && st.deps.every((d) => d in s.done) && st.after.every((d) => d in s.done) && !out.some((o) => o.sig === st.sig)) out.push(st);
+      for (const st of m.steps) if (st.scope === cur && !(st.sig in s.done) && st.deps.every((d) => d in s.done) && st.after.every((d) => d in s.done) && !out.some((o) => o.sig === st.sig)) out.push(st);
     }
     return out;
   };
@@ -524,10 +652,19 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   };
   const bindOf = (st: CompiledStep) => (byPorts.has(st.rule) ? bindingKey(st.inputs, ordered(st.rule)) : st.key!);
   // a carrier's value, canonical: a given, a component a step reads, a product or its part, a wrong product
+  // a committed step's value: a supposition's is the fact supposed while its argument runs, and the
+  // negation once the argument has reached its contradiction (note 51 N3)
+  const doneVal = (s: CState, sig: string): string => { const o = openOf.get(sig); return o && closedBy(s, o) ? o.opens!.negation : s.done[sig]; };
   const valueOf = (s: CState, id: string): string | undefined => {
     const g = /^given:([^#]+)$/.exec(id);
     if (g) return g[1] in problem.givens ? canon(problem.givens[g[1]]) : undefined;
     if (components.has(id)) return canon(components.get(id));
+    const f = new RegExp(`^fig(\\d+):([^#]+)(?:#(${PART}))?$`).exec(id);
+    if (f) {
+      const v = figureOf.get(Number(f[1]))?.[f[2]];
+      const part = v === undefined || f[3] === undefined ? v : componentOf(v, partKey(f[3]));
+      return part === undefined ? undefined : canon(part);
+    }
     const w = new RegExp(`^act:(\\d+)(?:#(${PART}))?$`).exec(id);
     if (w) {
       const x = s.acts[Number(w[1])], v = x ? actProduct(x) : undefined;
@@ -541,10 +678,10 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     if (!p) return undefined;
     // a product id may itself end in "#k" only through its part; the sig never does
     const sig = p[1] in s.done ? p[1] : undefined, k = p[2];
-    if (sig === undefined) return id.slice(8) in s.done ? s.done[id.slice(8)] : undefined;
-    if (k === undefined) return s.done[sig];
+    if (sig === undefined) return id.slice(8) in s.done ? doneVal(s, id.slice(8)) : undefined;
+    if (k === undefined) return doneVal(s, sig);
     if (!productParts.get(sig)?.includes(partKey(k))) return undefined;
-    const part = componentOf(JSON.parse(s.done[sig]), partKey(k));
+    const part = componentOf(JSON.parse(doneVal(s, sig)), partKey(k));
     return part === undefined ? undefined : canon(part);
   };
   const sortOf = (v: string): Sorted | undefined => opts.sortOf?.(v) ?? opts.rules?.sorts(JSON.parse(v));
@@ -575,6 +712,9 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   const legalIds = (s: CState, rule: string, bind: string): string[] | undefined => {
     const ids = bindingOf(bind);
     if (!ids?.length) return undefined;
+    // a group is of carriers on the display (a supposition's argument sees only its own scope's)
+    const shown = new Set(display(s).map((c) => c.id));
+    if (!ids.every((i) => shown.has(i))) return undefined;
     const vals = ids.map((i) => valueOf(s, i));
     if (vals.some((v) => v === undefined)) return undefined;
     // a value the compiler was given no sort for (a typed wrong product) is bound at no port
@@ -661,7 +801,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
       if (!st || !traceAct(s, rule, m)) {
         const inputs = isPorts(rule, m) ? bindingOf(String(m.args[0]))! : st!.inputs;
         const ok = rightAct(s, rule, m);
-        return { state: { ...s, acts: [...s.acts, { rule, bind: String(m.args[0]), inputs, response: String(m.args[1]), ok }] }, effects: ok ? [{ kind: "product", unit: rule }] : [] };
+        return { state: { ...s, acts: [...s.acts, { rule, bind: String(m.args[0]), inputs, response: String(m.args[1]), ok, scope: current(s) }] }, effects: ok ? [{ kind: "product", unit: rule }] : [] };
       }
       const alive = s.alive.filter((x) => inMethod.get(x)!.has(st.sig));
       return { state: { item: s.item, done: { ...s.done, [st.sig]: st.result }, alive, acts: s.acts }, effects: [{ kind: "product", unit: rule }] };
@@ -669,7 +809,11 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     verdict: (s, m) => { const j = judged(s, rule, m); return j === "right" ? { ok: true } : { ok: false, error: j === "out" ? "outside the rule's inputs" : "not the rule's result on these inputs" }; },
     deps: (s, m) => {
       if (!isPorts(rule, m)) return steps.get(S(m))!.deps;
-      return [...new Set(bindingOf(String(m.args[0]))!.flatMap((i) => (i.startsWith("product:") ? [i.slice(8).replace(new RegExp(`#${PART}$`), "")].filter((x) => x in s.done) : i.startsWith("act:") ? [i.replace(new RegExp(`#${PART}$`), "")] : [])))];
+      // a supposition also consumes what it carries into its argument (note 51 N1)
+      const carried = stepOfMove(s, rule, m)?.opens ? stepOfMove(s, rule, m)!.deps.filter((x) => x in s.done) : [];
+      // an item of a supposition's figure was made by the supposition's commit
+      return [...new Set([...bindingOf(String(m.args[0]))!.flatMap((i) => (i.startsWith("product:") ? [i.slice(8).replace(new RegExp(`#${PART}$`), "")].filter((x) => x in s.done)
+        : i.startsWith("act:") ? [i.replace(new RegExp(`#${PART}$`), "")] : /^fig\d+:/.test(i) ? [figOpen.get(Number(/^fig(\d+):/.exec(i)![1]))!] : [])), ...carried])];
     },
     products: (b, after, m) => {
       const st = stepOfMove(b, rule, m);
@@ -691,7 +835,8 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     operands: (_s, m) => (isPorts(rule, m) ? bindingOf(String(m.args[0]))! : steps.get(S(m))!.inputs), // a component a step reads is its own carrier (display)
     productCarrier: (b, after, m) => { const st = stepOfMove(b, rule, m); return st && st.sig in after.done && !(st.sig in b.done) ? `product:${st.sig}` : `act:${after.acts.length - 1}`; },
   });
-  const role = (rule: string): Role => (opts.base.has(rule) ? "base" : opts.roles?.[rule] ?? "execute");
+  // a supposition opens a scope (note 51 N1): its step type's role is the scope's
+  const role = (rule: string): Role => (opts.base.has(rule) ? "base" : opts.roles?.[rule] ?? (stepsOf.get(rule)!.some((x) => x.opens) ? "scope" : "execute"));
   const modules: SkillModule<CState>[] = rules.map((rule) => {
     const sp = spec(rule);
     return {
@@ -717,7 +862,16 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     const f = carrier ? kit.face?.(carrier, v) : undefined;
     return f ?? (carrier && isRecord(v) ? `the ${words(carrier)}` : typeof v === "string" ? v : JSON.stringify(v));
   };
-  const inputSaid = (i: string): string => {
+  // `by` is the step that reads it: a supposition is read as the fact supposed inside its argument and as
+  // the negation outside it
+  const inputSaid = (i: string, by?: CompiledStep): string => {
+    const f = new RegExp(`^fig(\\d+):([^#]+)(?:#(${PART}))?$`).exec(i);
+    if (f) {
+      const v = figureOf.get(Number(f[1]))?.[f[2]], part = f[3] === undefined ? v : componentOf(v, partKey(f[3]));
+      return said(f[3] === undefined ? figTemplate.get(`${f[1]}:${f[2]}`) : undefined, part);
+    }
+    const o = /^product:(.+)$/.exec(i) && openOf.get(i.slice(8));
+    if (o && by && by.scope !== o.sig) return said(productTemplate.get(o.sig), JSON.parse(o.opens!.negation));
     const g = new RegExp(`^given:([^#]+)(?:#(${PART}))?$`).exec(i);
     if (g) {
       // a given that is not a value (a story sentence, a record) is named, not spelled out
@@ -745,7 +899,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   const responseValue = (r: string): unknown => { try { return JSON.parse(r) as unknown; } catch { return r; } };
   const directionOf = (st: CompiledStep): string => {
     const template = tr.types[st.rule].template, law = tr.conventions?.laws?.[template], right = responseValue(rightOf.get(st.sig)!);
-    const operands = list(st.inputs.map(inputSaid).filter((x, k, xs) => !x.startsWith("the ") || xs.indexOf(x) === k)) || "the givens"; // a named given once
+    const operands = list(st.inputs.map((i) => inputSaid(i, st)).filter((x, k, xs) => !x.startsWith("the ") || xs.indexOf(x) === k)) || "the givens"; // a named given once
     // a row, board or field drawn per step type (several of one template in the item) is named by the
     // type's words (TemplateKit.typeName; C2, and theory/69 §4 for a field)
     const own = new Set([...steps.values()].filter((x) => tr.types[x.rule]?.template === template).map((x) => x.rule)).size > 1 ? kit.typeName?.(st.rule) : undefined;
@@ -765,7 +919,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   const routeOf = (m: CompiledMethod): CompiledStep[] => {
     const done = new Set<string>(), out: CompiledStep[] = [];
     while (out.length < m.steps.length) {
-      const next = m.steps.find((st) => !done.has(st.sig) && st.deps.every((d) => done.has(d)) && st.after.every((d) => done.has(d)))!;
+      const next = m.steps.find((st) => !done.has(st.sig) && readyIn(m.steps, (d) => done.has(d), st))!;
       done.add(next.sig);
       out.push(next);
     }
@@ -787,21 +941,36 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     if (!c.startsWith("row:")) return c;
     return `row:${Object.keys(s.done).filter((k) => cellOfSig.get(k) === c).indexOf(sig)}${c.slice(4)}`;
   };
-  const display = (s: CState): Carrier[] => [
-    ...Object.entries(problem.givens).map(([k, v]) => ({ id: `given:${k}`, template: givenTemplate.get(k)!, value: canon(v), origin: `given:${k}` })),
-    ...[...components].map(([id, v]) => ({ id, template: givenTemplate.get(id.slice(6))!, value: typeof v === "number" || typeof v === "string" ? v : canon(v), origin: id })),
-    ...Object.entries(s.done).flatMap(([sig, v]) => [
+  // What is visible in a scope: in the problem's own, its givens; in a supposition's, the supposition's
+  // figure (made by its commit), the fact supposed and the facts it carries in. Then the products of the
+  // scope's commits and the products of the acts made in it.
+  const shownIn = (s: CState, scope: string): Carrier[] => [
+    ...(scope === "" ? [
+      ...Object.entries(problem.givens).map(([k, v]) => ({ id: `given:${k}`, template: givenTemplate.get(k)!, value: canon(v), origin: `given:${k}` })),
+      ...[...components].map(([id, v]) => ({ id, template: givenTemplate.get(id.slice(6))!, value: typeof v === "number" || typeof v === "string" ? v : canon(v), origin: id })),
+    ] : (() => {
+      const o = openOf.get(scope)!, parent = shownIn(s, o.scope);
+      return [
+        ...Object.entries(o.opens!.figure).map(([name, v]) => ({ id: `fig${o.opens!.n}:${name}`, template: figTemplate.get(`${o.opens!.n}:${name}`)!, value: canon(v), origin: `product:${scope}` })),
+        ...parent.filter((c) => c.id === `product:${scope}`),
+        ...parent.filter((c) => o.opens!.carried.includes(c.id)),
+      ];
+    })()),
+    // a supposition argued out stands in its scope with the contradiction its argument reached, the reason
+    // for its negation (G12: the contradiction's commit has its product on the display after it)
+    ...concludedIn(s, scope).flatMap(({ by }): Carrier[] => by.startsWith("act:") ? [] : [{ id: by, template: productTemplate.get(by.slice(8))!, value: shown(s.done[by.slice(8)]), origin: by }]),
+    ...Object.keys(s.done).filter((sig) => steps.get(sig)!.scope === scope).flatMap((sig) => { const v = doneVal(s, sig); return [
       { id: `product:${sig}`, template: productTemplate.get(sig)!, value: shown(v), origin: `product:${sig}`, ...(cellOfSig.has(sig) ? { at: atOf(s, sig) } : {}) },
       ...(productParts.get(sig) ?? []).map((k) => {
         const part = componentOf(JSON.parse(v), k);
         return { id: `product:${sig}#${k}`, template: productTemplate.get(sig)!, value: typeof part === "number" || typeof part === "string" ? part : canon(part), origin: `product:${sig}` };
       }),
-    ]),
+    ]; }),
     // a wrong act's product (theory/69 §4 rule 3), on its type's product carrier: in the chart cell of a
     // step on the same binding, as a correct product would be, else off the chart
     ...s.acts.flatMap((x, k) => {
       const v = actProduct(x);
-      if (v === undefined) return [];
+      if (v === undefined || (x.scope !== scope && !concludedIn(s, scope).some((c) => c.by === `act:${k}`))) return [];
       const st = stepsOf.get(x.rule)!.find((y) => bindOf(y) === x.bind), cell = st ? cellOfSig.get(st.sig) : undefined;
       const inCell = cell !== undefined && !cell.startsWith("row:");
       const id = `act:${k}`, template = inCell ? "chart-cell" : wrongCarrier.get(x.rule)!;
@@ -812,6 +981,16 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
         ...parts.map(([i, part]) => ({ id: `${id}#${i}`, template, value: typeof part === "number" || typeof part === "string" ? part : canon(part), origin: `product:${id}` }))];
     }),
   ];
+  const display = (s: CState): Carrier[] => shownIn(s, current(s));
+  // the suppositions of a scope whose arguments are done: each one's carrier and the carrier of the
+  // contradiction that closed it (the stored last step, else the first right act that gave the same)
+  function concludedIn(s: CState, scope: string): { carrier: string; by: string }[] {
+    return [...openOf.values()].filter((o) => o.scope === scope && o.sig in s.done && closedBy(s, o)).map((o) => {
+      if (o.opens!.absurd in s.done) return { carrier: `product:${o.sig}`, by: `product:${o.opens!.absurd}` };
+      const k = s.acts.findIndex((x, j) => x.scope === o.sig && x.ok && actProduct(x) === steps.get(o.opens!.absurd)!.result && validCarrier(s, `act:${j}`));
+      return { carrier: `product:${o.sig}`, by: `act:${k}` };
+    });
+  }
   // The end state (decision 2026-12-01 "Items are playgrounds, not replays of one stored method", rule 3): the
   // item is solved when, for some stored method, each of its answers (the steps nothing else reads) is held by
   // a carrier made validly: a stored step's product (made only on its own inputs), or a right act whose inputs
@@ -877,7 +1056,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     grade: (s) => (endState(s).ok ? { ok: true } : { ok: false, error: endState(s).error }),
     judge: (s) => endState(s),
     made: (s) => [
-      ...Object.entries(s.done).map(([sig, v]) => ({ id: `product:${sig}`, rule: steps.get(sig)!.rule, inputs: steps.get(sig)!.inputs, value: v })),
+      ...Object.keys(s.done).map((sig) => ({ id: `product:${sig}`, rule: steps.get(sig)!.rule, inputs: steps.get(sig)!.inputs, value: doneVal(s, sig) })),
       ...s.acts.flatMap((x, k) => { const v = actProduct(x); return x.ok && v !== undefined && validCarrier(s, `act:${k}`) ? [{ id: `act:${k}`, rule: x.rule, inputs: x.inputs, value: v }] : []; }),
     ],
     goalLeaves: Math.max(...methods.map(leaves)),
@@ -908,19 +1087,21 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
         return { inputs, right: productOfAct(m.kind, bind, r) === run, unscored: false };
       }
       const st = steps.get(S(m))!;
-      const inputs = st.inputs.map((i) => {
-        if (components.has(i)) return components.get(i);
-        if (i.startsWith("given:")) return problem.givens[i.slice(6)];
-        const base = i.replace(/^product:/, ""), sig = base in s.done ? base : base.replace(new RegExp(`#${PART}$`), "");
-        const v = JSON.parse(s.done[sig]);
-        const k = partKey(base.slice(sig.length + 1));
-        return sig === base ? v : componentOf(v, k);
-      });
+      const inputs = st.inputs.map((i) => { const v = valueOf(s, i); return v === undefined ? undefined : JSON.parse(v) as unknown; });
       return { inputs, right: String(m.args[1]) === rightOf.get(st.sig), unscored: false };
     },
     // the listed acts, their effects and the grade depend only on the accepted commits: a wrong product is
     // bound by no listed act (the acts on other bindings are judged by accepts, never listed)
-    stateKey: (s) => Object.keys(s.done).map((k) => stepIndex.get(k)!).sort((x, y) => x - y).join(","),
+    // a supposition closed by an act off the stored steps changes what is offered, so it is part of the key
+    stateKey: (s) => Object.keys(s.done).map((k) => stepIndex.get(k)!).sort((x, y) => x - y).join(",") +
+      [...openOf.values()].filter((o) => o.sig in s.done && !(o.opens!.absurd in s.done) && closedBy(s, o)).map((o) => `|${stepIndex.get(o.sig)}`).join(""),
+    ...(openOf.size ? { supposing: (s: CState) => {
+      const cur = current(s);
+      if (!cur) return undefined;
+      let depth = 0;
+      for (let o = openOf.get(cur); o; o = openOf.get(o.scope)) depth++;
+      return { carrier: `product:${cur}`, depth };
+    }, concluded: (s: CState) => concludedIn(s, current(s)) } : {}),
     family: problem.family,
     problem: problem.id,
   };
@@ -933,6 +1114,8 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     const v = JSON.parse(st.result) as unknown;
     for (const k of productParts.get(st.sig) ?? []) { const part = componentOf(v, k); if (part !== undefined) values.add(canon(part)); }
     for (const p of productOf.get(st.sig)!.values()) if (p !== undefined) values.add(p);
+    // a supposition's carrier once closed, and the items of its figure
+    if (st.opens) { values.add(st.opens.negation); for (const f of Object.values(st.opens.figure)) values.add(canon(f)); }
   }
   // every value of a trace carrier has its sort (compile_items.ts computes them); a trace step's own
   // binding is a legal group, so the pick decodes to its inputs (§7.18 rule 7(a))
@@ -959,7 +1142,14 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // target names it, and each legal binding of a ports type on the largest display, the one holding every
   // product of every method (the display only grows, and more carriers make more groups), counted exactly
   const full: CState = { item: problem.id, done: Object.fromEntries([...steps.values()].map((x) => [x.sig, x.result])), alive: methods.map((m) => m.method), acts: [] };
-  const fullSorted = byPorts.size ? sortedAt(full) : [];
+  // each supposition's argument has a display of its own: the largest is every product made, with that
+  // argument and the ones it lies in still running
+  const fulls = [full, ...[...openOf.values()].map((o): CState => {
+    const running = new Set<string>();
+    for (let x: CompiledStep | undefined = o; x; x = openOf.get(x.scope)) running.add(x.opens!.absurd);
+    return { ...full, done: Object.fromEntries(Object.entries(full.done).filter(([sig]) => !running.has(sig))) };
+  })];
+  const fullSorted = byPorts.size ? fulls.flatMap(sortedAt) : [];
   // a carrier in two sorts is counted only under a free reading (bindings.countFree); a reading with caps
   // or unrepeated runs has no count written there, so the item is refused, never enumerated or bounded
   if (fullSorted.some((x) => x.length > 1) && !freeReading(opts.reading!))
@@ -968,7 +1158,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // the type's largest response set) are finite, every count the item makes is (R8-1)
   if (opts.sites === false) return { catalog, item, methods, values: [...values].sort(), sites: NaN };
   const sites = big([...steps.values()].filter((x) => !byPorts.has(x.rule)).length + [...byPorts].reduce((a, r) =>
-    a + Math.max(groupsAt(full, r), 1), 0)); // a signature with no ports is no pick, but the type still has its site (R7-3)
+    a + Math.max(...fulls.map((f) => groupsAt(f, r)), 1), 0)); // a signature with no ports is no pick, but the type still has its site (R7-3)
   return { catalog, item, methods, values: [...values].sort(), sites };
 }
 
@@ -980,7 +1170,7 @@ export function linearExtensions(m: CompiledMethod, limit = 100_000): string[][]
   const go = (done: Set<string>, acc: string[]) => {
     if (out.length >= limit) throw new Error(`${m.method}: more than ${limit} orders`);
     if (acc.length === m.steps.length) { out.push(acc); return; }
-    for (const s of m.steps) if (!done.has(s.sig) && s.deps.every((d) => done.has(d)) && s.after.every((d) => done.has(d))) go(new Set([...done, s.sig]), [...acc, s.sig]);
+    for (const s of m.steps) if (!done.has(s.sig) && readyIn(m.steps, (d) => done.has(d), s)) go(new Set([...done, s.sig]), [...acc, s.sig]);
   };
   go(new Set(), []);
   return out;
@@ -1079,7 +1269,8 @@ export function together(ps: BankProblem[], kit: TemplateKit): { problem: BankPr
       steps: ps.flatMap((p, k) => p.traces[t].steps.map((st) => ({ ...st, id: `${st.id}${suf(k)}`, inputs: st.inputs.map((x) => ref(String(x), k)), ...(st.after ? { after: st.after.map((x) => ref(String(x), k)) } : {}) }))),
     })),
   };
-  const member = (name: string): [number, string] => { const m = new RegExp(`^(.*)~(\\d+)(#${PART})?$`).exec(name); return m ? [Number(m[2]) - 1, m[1] + (m[3] ?? "")] : [0, name]; };
+  // a step inside a supposition is named by its path, the member's suffix on the supposition's id ("s4~2/s1")
+  const member = (name: string): [number, string] => { const m = new RegExp(`^(.*?)~(\\d+)(#${PART}|/.*)?$`).exec(name); return m ? [Number(m[2]) - 1, m[1] + (m[3] ?? "")] : [0, name]; };
   const atOf = (at: StepAt): [BankProblem, StepAt] => { const [k, id] = member(at.id); return [ps[k], { problem: ps[k].id, trace: at.trace, id }]; };
   return {
     problem,

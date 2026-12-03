@@ -83,7 +83,9 @@ export function g12Carriers<S>(cat: Catalog<S>, item: Item<S>, e: Enumeration, b
         const gotCommits = [...new Set(vis.map((c) => c.origin).filter((o) => o.startsWith("product:")).map((o) => owner.get(o.slice(8))))].sort();
         const wantGivens = [...new Set(step.givens)].sort();
         const wantCommits = [...new Set(r.steps[i].deps)].sort();
-        if (gotGivens.join("|") !== wantGivens.join("|") || gotCommits.join("|") !== wantCommits.join("|"))
+        // a supposition is picked on the carriers of its fact's terms (Flat.terms), which the trace does not
+        // name: its operands are checked visible and published above, and that it makes the fact by G10
+        if (!step.terms && (gotGivens.join("|") !== wantGivens.join("|") || gotCommits.join("|") !== wantCommits.join("|")))
           f.push(`${where}: operands carry ${[...gotGivens, ...gotCommits.map((x) => `commit ${x}`)].join(", ") || "nothing"}, the step's inputs are ${[...wantGivens, ...wantCommits.map((x) => `commit ${x}`)].join(", ") || "none"} (binding identity, §7.18 rules 3, 7a)`);
       }
       const after = sp.apply(s, m).state;

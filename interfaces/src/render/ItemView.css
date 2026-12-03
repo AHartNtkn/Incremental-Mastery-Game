@@ -135,3 +135,16 @@
 .problem { position: relative; display: grid; gap: 8px; align-content: start; padding: 10px 10px 10px 34px; border: 1px solid var(--faint); border-radius: 10px; }
 .problem-no { position: absolute; left: 8px; top: 10px; width: 20px; height: 20px; border-radius: 50%; background: var(--well); color: var(--muted); font-size: 12px; display: flex; align-items: center; justify-content: center; }
 .problem .chart { margin: 0; }
+
+/* a supposition's argument (ItemView.tsx header): its own figure, framed apart from the problem's, and the
+   fact supposed above the cards; a supposition argued out shows its negation with its reason beneath */
+.supposed-figure { position: relative; border: 2px dashed var(--accent); border-radius: 10px; background: var(--accent-soft); }
+.supposed-figure .figure { display: block; background: transparent; border: none; }
+.supposed-figure > .caption { position: absolute; top: 6px; left: 10px; font-size: 13px; color: var(--accent); letter-spacing: 0.02em; }
+.supposition { display: grid; gap: 6px; padding: 10px; border-radius: 8px; border: 2px dashed var(--accent); background: var(--accent-soft); }
+.supposition > .caption { font-size: 13px; color: var(--accent); }
+.supposition .carrier { justify-self: start; }
+.concluded { display: grid; gap: 4px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--chip-edge); background: var(--well); }
+.concluded .carrier { justify-self: start; }
+.concluded .reason { padding-left: 18px; border-left: 2px solid var(--faint); }
+.concluded .reason .carrier { font-size: 15px; color: var(--muted); }

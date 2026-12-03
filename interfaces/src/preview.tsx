@@ -1,6 +1,7 @@
 // One compiled item drawn by the game's renderer (src/render/ItemView.tsx), for scripts/preview.ts to
 // screenshot: ?item=<id>&at=start shows the item as posed, ?at=end after its worked example (the
 // first stored method's script) is committed move by move through the session, as a player would;
+// ?at=<k> after its first k moves (a state midway, such as a supposition's argument);
 // ?at=play is the item as posed and live, each gesture committed through the session, with the
 // accepted commits' count on #ready (data-accepted) for a driver to read.
 // It reads the items preview.ts writes beside it (src/__preview__/index.ts); nothing here is subject
@@ -24,12 +25,13 @@ else load().then((c) => {
   if (!item) { root.render(<p id="ready">{Object.keys(c.ITEMS).length} items</p>); return; }
   const ses = new Session(c.CATALOG, item, "lesson", () => 0);
   let refused = 0;
-  if (q.get("at") === "end") for (const st of item.script) if (!ses.commit(st.move).accepted) refused++;
+  const upTo = q.get("at") === "end" ? item.script.length : /^\d+$/.test(q.get("at") ?? "") ? Number(q.get("at")) : 0;
+  for (const st of item.script.slice(0, upTo)) if (!ses.commit(st.move).accepted) refused++;
   let accepted = 0;
   const draw = () => root.render(
     <main id="ready" data-refused={refused} data-accepted={accepted}>
       <h2>{item.prompt}</h2>
-      <ItemView session={ses} instrument={c.INSTRUMENT} disabled={q.get("at") === "end"}
+      <ItemView session={ses} instrument={c.INSTRUMENT} disabled={upTo > 0}
         commit={(m) => { if (q.get("at") !== "play") return; if (ses.commit(m).accepted) accepted++; else refused++; draw(); }} />
     </main>,
   );
