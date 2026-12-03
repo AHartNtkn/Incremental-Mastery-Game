@@ -24,6 +24,24 @@
 
 **Doing it well pays.** Income depends on how well the player performs, not just on whether they show up: faster, cleaner work and skills kept fresh earn more. That gives a reason to come back and do the same skill better, which is exactly the practice mastery needs.
 
+## Philosophy: the economy
+
+> **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
+
+**Two currencies, two jobs.** Inspiration comes from learning. The town builds it up from the skills the player holds, and the player harvests it and spends it on new skills, which are new buildings and new parts of the town. Coins are a steady real-time income spent on upgrades and monuments, things to do between study sessions. Finishing a lesson or review never awards coins, and coins never buy learning content. Instead, how well the player knows their skills sets how far coin income can grow and multiplies it.
+
+**Learning always comes first.** Whenever a lesson or review is available, doing it is the better move than anything coins can buy.
+
+**Performance pays, honestly.** A skill reviewed well produces more inspiration, because its next review is further away. A failed review produces less. A player who works faster and more accurately earns more, by a real margin.
+
+**Waiting is never the best strategy.** Prices grow exponentially with everything already bought, so income saved up by idling buys little, and the opportunity cost of not studying is large. Anything can eventually be bought by waiting long enough, but only after an unreasonably long wait. A wall is a long wait, never a lock.
+
+**Everything pays, and it all lands together.** Every mechanic contributes, so a player who skips one (a skill, a puzzle) can't buy everything without an unreasonable wait. Prices are set so that a player who does everything finishes buying at about the time the content ends.
+
+**Play time doesn't matter.** These rules hold whether a player studies 15 minutes a day or several hours.
+
+**Numbers are computed.** Every price and rate is worked out from the economy's constraints, these principles among them, not chosen.
+
 ## Philosophy: the player's screen
 
 > **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
