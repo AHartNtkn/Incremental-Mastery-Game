@@ -16,9 +16,10 @@ import { KIT } from "../kits/grade4/index";
 import { CATALOGS, INSTRUMENT, RULES } from "./index";
 import data from "./items.json";
 
+type Op = "add" | "sub" | "mul" | "div";
 type Fam = NonNullable<Parameters<typeof compileItem>[1]["families"]>[string];
 type Rec = {
-  id: string; family: string; op: "add" | "sub" | "mul" | "div"; prompt: string; givens: Record<string, unknown>; traces: BankProblem["traces"];
+  id: string; family: string; ops: Op[]; metric_ids: string[]; prompt: string; givens: Record<string, unknown>; traces: BankProblem["traces"];
   metrics: { id: string; name: string; worst: number; ideal: number }[]; curated: number[][]; epsilon: number;
   commits: Record<string, Record<string, { size: number; listed: string[] }>>; sorts: Record<string, Sorted>; units: string[];
   /** The puzzle's layout as the puzzles stage derived it with the subject's chart module (note 79 §2.2), and
@@ -45,56 +46,60 @@ const CARRIERS = [...new Set(RECS.flatMap((r) => r.carriers))];
 
 type Made = NonNullable<ReturnType<NonNullable<ReturnType<typeof compileItem>["item"]["made"]>>>[number];
 
-/** The card families (content/grade4/procedure/tools/puzzles.py Cards): numbers made from the cards, each card
- *  once, combined by the family's operation. Every way the cards a derivation reads split into the operands, in
- *  every order, with no number starting with 0: [a, b], or for division [the number, the divisor card]. */
-function* operands(digits: number[], op: Rec["op"]): Generator<[number, number]> {
-  const n = digits.length, used = new Array<boolean>(n).fill(false), perm: number[] = [];
-  const num = (xs: number[]) => (xs.length > 1 && xs[0] === 0 ? undefined : Number(xs.join("")));
-  function* go(): Generator<number[]> {
-    if (perm.length === n) { yield [...perm]; return; }
-    for (let i = 0; i < n; i++) if (!used[i]) { used[i] = true; perm.push(digits[i]); yield* go(); perm.pop(); used[i] = false; }
-  }
-  for (const p of go()) {
-    if (op === "div") { const a = num(p.slice(0, n - 1)); if (n >= 3 && a !== undefined) yield [a, p[n - 1]]; continue; }
-    for (let k = 1; k < n; k++) { const a = num(p.slice(0, k)), b = num(p.slice(k)); if (a !== undefined && b !== undefined) yield [a, b]; }
-  }
-}
-
-/** A solution read off the carriers the state made validly (Item.made): a stated answer (ans.state) whose
- *  derivation reads some cards, each card once, and which is those cards' numbers combined by the family's
- *  operation. Its scores, in the record's metric order: how far from the target, the cards used, and for
- *  division what is left over. Every act was judged by its rule, so the answer is right for what it was made
- *  from; this reads which cards it was made from. */
-function cardsOf(made: Made[], g: Record<string, unknown>, op: Rec["op"]): number[] | undefined {
+/** A solution read off the carriers the state made validly (Item.made), for the stage's designs
+ *  (content/grade4/procedure/tools/puzzles.py): a stated answer (ans.state) whose derivation makes numbers from
+ *  cards, each card once (a number read off cards by pv.compose, or one card on its own), and which is those
+ *  numbers combined by the design's operations in some order. Every act was judged by its rule, so the answer is
+ *  right for what it was made from; this reads what it was made from. Its scores, in the record's metric order:
+ *  how far from the target, and the design's others (cards used, the largest number made, what is left over). */
+function solutionOf(made: Made[], g: Record<string, unknown>, ops: Op[], metrics: string[]): number[] | undefined {
   const byId = new Map(made.map((x) => [x.id, x]));
   const node = (id: string) => byId.get(id.replace(/#\d+$/, ""));
-  const target = g.target as number;
+  const card = (id: string) => /^given:c\d+$/.exec(id.replace(/#\d+$/, ""))?.[0];
+  const target = g.target as number, k = ops.length + 1;
   let found: number[] | undefined;
   for (const ans of made.filter((x) => x.rule === "ans.state")) {
     const v = JSON.parse(ans.value) as unknown;
-    const seen = new Set<string>(), cards = new Set<string>();
+    const seen = new Set<string>(), leaves = new Set<string>(), composed = new Map<string, string[]>();
     const walk = (id: string) => {
-      if (seen.has(id)) return;
-      seen.add(id);
-      const leaf = /^given:(c\d+)(#\d+)?$/.exec(id);
-      if (leaf) { cards.add(leaf[1]); return; }
-      node(id)?.inputs.forEach(walk);
+      const base = id.replace(/#\d+$/, "");
+      if (seen.has(base)) return;
+      seen.add(base);
+      if (card(id)) { leaves.add(card(id)!); return; }
+      const x = node(id);
+      if (!x) return;
+      if (x.rule === "pv.compose" && x.inputs.every((i) => card(i))) composed.set(x.id, x.inputs.map((i) => card(i)!));
+      x.inputs.forEach(walk);
     };
     ans.inputs.forEach(walk);
-    const digits = [...cards].map((c) => g[c] as number);
-    if (!digits.length) continue;
-    if (op === "div") {
-      if (!Array.isArray(v) || v.length !== 2 || !v.every((x) => Number.isInteger(x))) continue;
-      const [q, r] = v as number[];
-      for (const [a, b] of operands(digits, op)) if (b >= 2 && r >= 0 && r < b && q * b + r === a) { found = [Math.abs(q - target), digits.length, r]; break; }
-      continue;
+    const inCompose = [...composed.values()].flat();
+    if (new Set(inCompose).size !== inCompose.length) continue;          // a card used twice
+    const nums = [...[...composed.keys()].map((id) => Number(JSON.parse(byId.get(id)!.value))),
+      ...[...leaves].filter((c) => !inCompose.includes(c)).map((c) => g[c.slice(6)] as number)];
+    if (nums.length !== k) continue;
+    for (const order of perms(nums)) {
+      if (ops[0] === "div") {
+        if (!Array.isArray(v) || v.length !== 2) break;
+        const [q, r] = v as number[], [a, b] = order;
+        if (b >= 2 && r >= 0 && r < b && q * b + r === a) { found = score(Math.abs(q - target), leaves.size, Math.max(...nums), r, metrics); break; }
+        continue;
+      }
+      let x = order[0];
+      ops.forEach((op, i) => { const b = order[i + 1]; x = op === "add" ? x + b : op === "sub" ? x - b : x * b; });
+      if (Number.isInteger(v) && x === v && x >= 0) { found = score(Math.abs(x - target), leaves.size, Math.max(...nums), 0, metrics); break; }
     }
-    if (!Number.isInteger(v)) continue;
-    const f = { add: (a: number, b: number) => a + b, sub: (a: number, b: number) => a - b, mul: (a: number, b: number) => a * b }[op];
-    for (const [a, b] of operands(digits, op)) if ((op !== "sub" || a > b) && f(a, b) === v) { found = [Math.abs((v as number) - target), digits.length]; break; }
   }
   return found;
+}
+
+function score(distance: number, cards: number, largest: number, left: number, metrics: string[]): number[] {
+  const of: Record<string, number> = { distance, cards, largest, left };
+  return metrics.map((m) => { if (!(m in of)) throw new Error(`no reading for the metric ${m}`); return of[m]; });
+}
+
+function* perms<T>(xs: T[]): Generator<T[]> {
+  if (xs.length <= 1) { yield xs; return; }
+  for (let i = 0; i < xs.length; i++) for (const p of perms([...xs.slice(0, i), ...xs.slice(i + 1)])) yield [xs[i], ...p];
 }
 
 function pose(rec: Rec): Puzzle<CState> {
@@ -120,10 +125,9 @@ function pose(rec: Rec): Puzzle<CState> {
   });
   // the one catalog dispatches by the state's problem (compile.ts mergeCatalogs), so the puzzle's moves run there
   CATALOGS[problem.id] = c.catalog;
-  if (!["add", "sub", "mul", "div"].includes(rec.op)) throw new Error(`puzzle ${rec.id}: no reading for the operation ${String(rec.op)}`);
   // one reading per state: every metric reads the same solution
   let last: [CState, number[] | undefined] | undefined;
-  const scores = (s: CState) => { if (last?.[0] !== s) last = [s, cardsOf(c.item.made!(s), rec.givens, rec.op)]; return last[1]; };
+  const scores = (s: CState) => { if (last?.[0] !== s) last = [s, solutionOf(c.item.made!(s), rec.givens, rec.ops, rec.metric_ids)]; return last[1]; };
   const metrics: Metric<CState>[] = rec.metrics.map((m, i) => ({ ...m, of: (s) => scores(s)?.[i] ?? m.worst }));
   return {
     id: rec.id, prompt: rec.prompt, moves: rules,
@@ -134,4 +138,5 @@ function pose(rec: Rec): Puzzle<CState> {
   };
 }
 
-export const PUZZLES: Record<string, Puzzle<CState>> = Object.fromEntries(Object.values(files).map((r) => [r.id, pose(r)]));
+// puzzles/designs.json is the stage's report of every design through the filter, not a puzzle
+export const PUZZLES: Record<string, Puzzle<CState>> = Object.fromEntries(Object.values(files).filter((r) => "traces" in r).map((r) => [r.id, pose(r)]));

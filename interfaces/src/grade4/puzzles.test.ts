@@ -27,7 +27,7 @@ function play(id: string, steps: Step[]) {
   return s;
 }
 
-const recs = Object.values(stored);
+const recs = Object.values(stored).filter((r) => "traces" in r);
 describe.skipIf(!RULES)("grade 4 puzzles", () => {
   it("every stored puzzle is posed", () => {
     expect(recs.length).toBeGreaterThan(0);

@@ -515,7 +515,10 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   following the procedure we established before, which is to say
   generating a whole bunch of things and then filtering after?" So the
   designs themselves are generated broadly from the kit and filtered, and no
-  generator is tuned to its filter.
+  generator is tuned to its filter. How many are generated: "hundreds was a hypothetical
+  number. The actual number should be dictated as some multiple of the
+  total number of puzzles that we know that we're going to write. For
+  example, 120% or something like that" (12-03 01:30).
 - **Several scores, combined so no solution undoes another.** "the income
   from a puzzle be, in some sense, like the convex hull of the different
   solutions ... you can fixate on one particular aspect ... without undoing

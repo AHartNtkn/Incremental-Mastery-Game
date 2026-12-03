@@ -71,7 +71,10 @@ done.
     and a generator is never tuned until its output passes the filter: "It's
     not actually following the procedure we established before, which is to
     say generating a whole bunch of things and then filtering after?"
-    (12-03 01:26; design.md A9).
+    (12-03 01:26; design.md A9). How many: "hundreds was a hypothetical
+    number. The actual number should be dictated as some multiple of the
+    total number of puzzles that we know that we're going to write. For
+    example, 120% or something like that" (12-03 01:30).
 
 **Existing code and content are never evidence of the design.** The
 generator ruling was in procedure P step 1 and design.md A7, but grade 4's
