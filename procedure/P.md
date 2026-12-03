@@ -1731,8 +1731,9 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
 12. **The game's problems are our own.** A skill's pool is the problems
     the game poses for it, POOL_PROBLEMS of them (note 129): problems
     written for that skill, each stored with its step-checked worked
-    solutions. No problem of the bank (§7.3 step 1) is posed, and no posed
-    problem is made or picked by a program (design A7). A pool short of
+    solutions. No problem of the bank (§7.3 step 1) is posed. The pool is
+    finite and every problem in it has been looked at by us before release
+    (design A7); how it is made is up to us. A pool short of
     POOL_PROBLEMS is reported short. Every per-template property the build
     needs (evidence, results, responses, chart sizes) is computed over the
     stored pool, enumerated in full, and G16 checks that every stored

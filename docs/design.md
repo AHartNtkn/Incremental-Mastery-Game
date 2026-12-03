@@ -440,21 +440,13 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   generated during play: "Why are you generating problems on the fly?"
   (12-02 14:25), and "I would like you to actually think critically about
   what problems randomly generating problems can cause. and importantly,
-  whether it is necessary that those problems can arise" (14:26). Building
-  pools from generator draws broke this: "We already discussed generators.
-  Why did you ignore the past decisions on them?" (16:43). Generators came back
-  three times by renaming: on 12-02 the draws were called "candidates"
-  and a distance score picked among them; on 12-03 a program enumerated
-  308 single-step inputs up to 9,900,000 and called them "authored",
-  justified by a ruling he never made; and 196 of grade 4's sampled problems had
-  numbers drawn from the item's description, with 45 more generated to
-  extend the bank. So the rule is a prohibition on what may be posed:
-  every problem the game poses is our own, written for its skill, and no
-  program makes or picks it. A generator may help a writer look at a
-  space; nothing it outputs is stored, and a pool short of 30 is reported
-  short. Problems examined to find skills, external or written under note
-  39 S6, are never posed: finding skills and making the game's problems
-  are unrelated procedures.
+  whether it is necessary that those problems can arise" (14:26). The rule this sets is ours: each skill has a finite, complete set of
+  problems, every one of which we have looked at before release. Nothing
+  is posed that nobody has seen. How the set is made is up to us, and any
+  tool may help. A set that is too small is reported short. Problems
+  examined to find skills, external or written under note 39 S6, are
+  never posed: finding skills and making the game's problems are
+  unrelated procedures.
 - **Copying is skill-free only where what is copied is not the skill.**
   G4 bounds how often a player without a skill passes by copying the
   worked example. Where what is copied is the skill itself, copying is

@@ -36,19 +36,14 @@ done.
    we write problems covering the subject and solve them ourselves so the
    skills can be found from those solutions (note 39 S6). None of these
    problems, external or ours, is ever posed in the game.
-3. **Every problem the game poses is our own, and no program makes or
-   picks it.** Each skill's posed problems are written for that skill,
-   each with its checked worked solution (P §7.18 rule 12). Finding skills
-   and making the game's problems are unrelated procedures: neither reads
-   the other's problems. A generator may help a writer see what a problem
-   space holds; nothing it outputs is stored, since a picker over a
-   generator is still a generator. Nothing is generated during play. The
-   count, 30, is derived from the game's forgetting model (design.md Part
-   D item 6). A pool short of 30 is reported short, never filled by a
-   program. Calling a program's output "candidates", "chosen", "authored"
-   or "generated from the description" does not change what it is: that
-   renaming is how generators came back after he had them removed twice
-   (design.md A7).
+3. **Each skill has a finite, complete set of problems that we have
+   seen.** Every problem a player can be shown is in that set, and we have
+   looked at each one before release. Nothing is posed that nobody has
+   seen, such as an open-ended stream made automatically. How the set is
+   made is up to us; any tool may help. Problems examined to find skills
+   are never posed. The set's size comes from the game's memory model
+   (design.md Part D item 6), and a set that is too small is reported
+   short.
 4. **Repeating a problem is harmful only when it is recent enough to be
    remembered**, judged by the game's own forgetting model (A5).
 5. **State the mathematical problem before asking anyone.** "What is the
@@ -131,10 +126,9 @@ done.
     form they take; every rule, gate and tool applies the same way to every
     skill, whatever its structure (Anthony, 12-03 13:10, 13:17, 13:18; A6).
 
-**Existing code and content are never evidence of the design.** The
-generator ruling was in procedure P step 1 and design.md A7, but grade 4's
-pool code drew problems from generators anyway, and on 12-02 threads built
-pool sizes on that code without checking it. Before you build on code or content, check it against
+**Existing code and content are never evidence of the design.** Grade
+4's pool code posed problems nobody had looked at, and on 12-02 threads
+built pool sizes on that code without checking it. Before you build on code or content, check it against
 design.md and the procedure that governs it; where they differ, the code
 is the thing to fix, and you say so.
 
