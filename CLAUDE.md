@@ -50,7 +50,15 @@ done.
    genuine ambiguity, make sure to ask", 12-02 16:45): once, on a decision
    card with a recommended reading, working on that reading meanwhile.
    What is *right* within his goals is research and never goes to him
-   (rule 2); what he *meant* does (design.md, top).
+   (rule 2); what he *meant* does (design.md, top). "I'm not an authority
+   on what the correct design is. And you shouldn't ask me what the
+   correct design is. you can send this to an external researcher if you
+   want. That is always available for Well-defined questions that don't
+   have clear answers" (12-03 02:05). A choice between designs, or a
+   statement of his that is a constraint rather than a design ("that's not
+   really an answer. That's a constraint on the design space", 12-03
+   02:04), is never put to him: derive the design that meets his
+   constraints, and send what you cannot settle to the researchers.
 9. **An item is in a subject's domain when the subject alone solves
    it,** whatever later book defines the notions its statement uses
    (A6, "Any solvable with Book I alone", 12-02 18:24).
