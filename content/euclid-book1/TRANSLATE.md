@@ -109,7 +109,11 @@ relation the tray has no chip for, and a chip no supposition uses.
 | Relation-chip | Ports, in order | The fact supposed |
 |---|---|---|
 | is greater than | two drawn straight lines | the first is greater than the second |
+| is equal to | two drawn straight lines | the first is equal to the second |
 | are in one straight line | three points | the three are in one straight line, the second between the others |
+| are not in one straight line | three points | the three are not in one straight line |
+| is greater than a right angle | three points | the angle they make at the second is greater than a right angle |
+| is less than a right angle | three points | the angle they make at the second is less than a right angle |
 | lies on | a point, a circle | the point is on the circle |
 | are similar | two fact-cards, each a segment of a circle | the two segments are similar |
 

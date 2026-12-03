@@ -60,6 +60,20 @@
    "outputs": []
   },
   {
+   "id": "dag",
+   "governs": "note 15 §§7.13-7.15; note 35; note 67 §3; procedure/guard.py",
+   "run": [
+    [
+     "python3",
+     "../../../procedure/dag.py",
+     "../../euclid-book1"
+    ]
+   ],
+   "outputs": [
+    "/content/euclid-book1/dag.json"
+   ]
+  },
+  {
    "id": "types",
    "governs": "note 15 §7.18; resolution of problem 38; note 69 §§4-5; content/euclid-book1/TRANSLATE.md",
    "note": "Part 1 of translate, the step types: the published conventions and each step type's candidate templates with e at every commit of the bank (tools/translate.py). It reads no sweep, so it runs before the sweep; the record (stage translate) takes the sweep.",
@@ -199,20 +213,6 @@
    "note": "durations.json is the declared cost box (note 44 item 3), from its sources.",
    "outputs": [
     "durations.out.json"
-   ]
-  },
-  {
-   "id": "dag",
-   "governs": "note 15 §§7.13-7.15; note 35; note 67 §3; procedure/guard.py",
-   "run": [
-    [
-     "python3",
-     "../../../procedure/dag.py",
-     "../../euclid-book1"
-    ]
-   ],
-   "outputs": [
-    "/content/euclid-book1/dag.json"
    ]
   }
  ]

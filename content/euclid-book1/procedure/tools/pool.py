@@ -1,10 +1,11 @@
 """P step 4, Translate: each Book I family's stored pool (P §7.3 step 1; §7.18 rule 12; decision
 2026-12-03 "No stored problem is made by a program").
 
-A family's pool is the problems the game poses for it: its sampled problems (the bank) and the problems
-written for it by hand, one at a time, in written/<family>.json (`[{"params": {...}, "why": "..."}]`:
+A family's pool is the problems the game poses for it: the problems written for it by hand, one at a
+time, in written/<family>.json (`[{"params": {...}, "why": "..."}]`:
 the figure the writer chose, in the family's parameters, and why the problem is in the set; see
-written/README.md). No program makes or picks a pool problem: this tool only writes each written
+written/README.md). Its sampled problems (the bank) are examined only to find skills and are never posed
+(P §7.18 rule 12); a written problem the same as a sampled one is refused. No program makes or picks a pool problem: this tool only writes each written
 problem's worked solutions with the family's solver and checks them as the bank's are (tools/sweep.py
 `findings`: the replay of every step, the figure findings, the family's checker; the menus at inference
 sites, tools/menus.py; every step type one the sampled problems' stored worked solutions show). A
@@ -34,7 +35,7 @@ import construct               # noqa: E402
 
 solve, P = sweep.solve, sweep.P
 OUT = PROC / "pool"
-# the pool holds POOL_PROBLEMS problems (the bank problem and the written ones): the distinct problems a
+# the pool holds POOL_PROBLEMS written problems: the distinct problems a
 # skill poses to any player who never fails a review (theory/129; the game's constants stage)
 POOL_PROBLEMS = int(re.search(r"export const POOL_PROBLEMS = (\d+);",
                               (PROC.parents[2] / "game/src/core/constants.generated.ts").read_text()).group(1))
@@ -177,7 +178,7 @@ def main(argv):
                 continue
             w = written(fid)[k]
             if why is None and key(g) in keys:
-                why = "the same problem as one already in the pool"
+                why = "the same problem as a sampled one or one already in the pool"
             if why is not None:
                 refused += 1
                 print(f"pool: REFUSED {fid} written problem {k + 1} ({w.get('why', '')[:60]}): {why}", flush=True)
@@ -185,7 +186,7 @@ def main(argv):
             keys.add(key(g))
             seeds.append({"seed": len(seeds) + 1, "params": params, "givens": g, "traces": stored,
                           "why": w.get("why", "")})
-        rec = {"family": fid, "problems": len(bank) + len(seeds), "of": POOL_PROBLEMS,
+        rec = {"family": fid, "problems": len(seeds), "of": POOL_PROBLEMS,
                "bank": [{"problem": q["id"], "givens": q["givens"]} for q in bank], "seeds": seeds}
         (OUT / f"{fid}.json").write_text(json.dumps(rec, separators=(",", ":"), ensure_ascii=False) + "\n")
         if rec["problems"] < POOL_PROBLEMS:

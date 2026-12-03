@@ -215,16 +215,33 @@ export function supposedBy(rel: string, vals: unknown[]): unknown[] | undefined 
   if (!ports || ports.length !== vals.length || !vals.every((v, i) => fitsPort(ports[i], v))) return undefined;
   const o = vals as Record<string, unknown>[];
   if (rel === ">") return [">", [`s:${sortStr(String(o[0].seg))}`], [`s:${sortStr(String(o[1].seg))}`]];
+  if (rel === "=") { const x = [`s:${sortStr(String(o[0].seg))}`], y = [`s:${sortStr(String(o[1].seg))}`]; return ["=", ...[x, y].sort(cmpList)]; }
+  if (rel === ">R" || rel === "<R") {
+    const [a, v, b] = o.map((x) => String(x.pt));
+    if (new Set([a, v, b]).size < 3) return undefined;
+    const [x, y] = [a, b].sort(), ang = [`a:${x}${v}${y}`];
+    return rel === ">R" ? [">", ang, ["R"]] : [">", ["R"], ang];
+  }
+  if (rel === "not") { const [c, b, d] = o.map((x) => String(x.pt)); const [x, y] = [c, d].sort(); return ["not", ["line", x + b + y]]; }
   if (rel === "line") { const [c, b, d] = o.map((x) => String(x.pt)); const [x, y] = [c, d].sort(); return ["line", x + b + y]; }
   if (rel === "on") return ["on", o[0].pt, (o[1].circle as string[]).join("")];
   if (rel === "similar") return ["similar", ...vals.map((v) => oneFact(v)!.slice(1)).sort(cmpList)];
   return undefined;
+}
+/** The relation-chip that supposes `f` (translate.chip_of): its relation, except that an angle compared with a
+ *  right angle has a chip of its own each way. */
+export function chipOf(f: unknown[]): string {
+  const isR = (t: unknown) => JSON.stringify(t) === JSON.stringify(["R"]);
+  if (f[0] === ">" && (isR(f[1]) || isR(f[2]))) return isR(f[2]) ? ">R" : "<R";
+  return String(f[0]);
 }
 /** A supposed fact in the form supposedBy writes it (productions.norm for the relations of the tray). */
 function normSupposed(f: unknown[]): unknown[] {
   const [k, a, b] = f;
   if (k === ">") return [">", [...(a as string[])].sort(), [...(b as string[])].sort()];
   if (k === "line") { const t = String(a); const [x, y] = [t[0], t[2]].sort(); return ["line", x + t[1] + y]; }
+  if (k === "=") return ["=", ...[[...(a as string[])].sort(), [...(b as string[])].sort()].sort(cmpList)];
+  if (k === "not" && Array.isArray(a) && a[0] === "line") return ["not", normSupposed(a as unknown[])];
   if (k === "similar") return ["similar", ...(f.slice(1) as unknown[][]).sort(cmpList)];
   return f;
 }
@@ -245,7 +262,7 @@ export const KIT: TemplateKit = {
   // visible there, in their order, that its relation-chip makes the fact of (TRANSLATE.md §1)
   binding(template: string, step: CompiledStep, shown: Visible[]): string[] | undefined {
     if (template !== "suppose" || step.supposed === undefined) return undefined;
-    const want = JSON.parse(step.supposed) as unknown[], rel = String(want[0]), ports = RELATIONS[rel]?.ports;
+    const want = JSON.parse(step.supposed) as unknown[], rel = chipOf(want), ports = RELATIONS[rel]?.ports;
     if (!ports) return undefined;
     const goal = JSON.stringify(normSupposed(want));
     const fits = ports.map((t) => shown.filter((c) => fitsPort(t, c.value)));

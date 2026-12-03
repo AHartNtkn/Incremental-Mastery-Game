@@ -63,6 +63,41 @@
     ],
     "makes": "the first straight line is greater than the second"
    },
+   ">R": {
+    "words": "is greater than a right angle",
+    "ports": [
+     "pt",
+     "pt",
+     "pt"
+    ],
+    "makes": "the angle at the second point, between the first and third, is greater than a right angle"
+   },
+   "<R": {
+    "words": "is less than a right angle",
+    "ports": [
+     "pt",
+     "pt",
+     "pt"
+    ],
+    "makes": "the angle at the second point, between the first and third, is less than a right angle"
+   },
+   "=": {
+    "words": "is equal to",
+    "ports": [
+     "obj:seg",
+     "obj:seg"
+    ],
+    "makes": "the first straight line is equal to the second"
+   },
+   "not": {
+    "words": "are not in one straight line",
+    "ports": [
+     "pt",
+     "pt",
+     "pt"
+    ],
+    "makes": "the three points are not in one straight line"
+   },
    "line": {
     "words": "are in one straight line",
     "ports": [
@@ -250,6 +285,9 @@
    "ax.halves": "Halves of equals are equal",
    "ax.halves_unequal": "Halves of unequals are unequal",
    "ax.not_unequal": "Neither greater nor less, therefore equal",
+   "ax.trichotomy": "Neither equal nor less, therefore greater",
+   "ax.common_figure": "A thing is equal to itself: the common figure",
+   "ax.not_not": "The contrary is impossible, therefore this is so",
    "ax.absurd": "The two cannot both hold, which is impossible",
    "ax.whole_part_ang": "Common notion 5: the whole angle is greater than its part",
    "ax.whole_part_seg": "Common notion 5: the whole straight line is greater than its part",
@@ -311,12 +349,12 @@
     "template": "cite",
     "e": 0.999985,
     "carrier": "palette",
-    "contexts": 57,
-    "least_m": 347281,
-    "most_a": 40490,
+    "contexts": 78,
+    "least_m": 347603,
+    "most_a": 241983,
     "bindings": [
      512,
-     1421392
+     8150625
     ],
     "e_at_binding": 0.5
    }
@@ -327,12 +365,12 @@
     "template": "cite",
     "e": 1.0,
     "carrier": "palette",
-    "contexts": 2,
-    "least_m": 12331711,
+    "contexts": 3,
+    "least_m": 12332473,
     "most_a": 2,
     "bindings": [
      625,
-     3125
+     12288
     ],
     "e_at_binding": 0.5
    }
@@ -343,12 +381,12 @@
     "template": "cite",
     "e": 0.999982,
     "carrier": "palette",
-    "contexts": 6,
-    "least_m": 12199154,
+    "contexts": 13,
+    "least_m": 12199910,
     "most_a": 965,
     "bindings": [
      3125,
-     32768
+     161051
     ],
     "e_at_binding": 0.75
    }
@@ -360,13 +398,13 @@
     "e": 0.999868,
     "carrier": "palette",
     "contexts": 6,
-    "least_m": 371312,
+    "least_m": 371644,
     "most_a": 49,
     "bindings": [
      256,
      1296
     ],
-    "e_at_binding": 0.888889
+    "e_at_binding": 0.9
    }
   ],
   "I.17": [
@@ -376,13 +414,13 @@
     "e": 0.999999,
     "carrier": "palette",
     "contexts": 11,
-    "least_m": 12237336,
+    "least_m": 12238098,
     "most_a": 32,
     "bindings": [
      125,
      5832
     ],
-    "e_at_binding": 0.916667
+    "e_at_binding": 0.923077
    }
   ],
   "I.18": [
@@ -392,7 +430,7 @@
     "e": 0.999782,
     "carrier": "palette",
     "contexts": 3,
-    "least_m": 357879,
+    "least_m": 358205,
     "most_a": 78,
     "bindings": [
      128,
@@ -407,8 +445,8 @@
     "template": "cite",
     "e": 1.0,
     "carrier": "palette",
-    "contexts": 14,
-    "least_m": 12443038,
+    "contexts": 20,
+    "least_m": 12443808,
     "most_a": 6,
     "bindings": [
      500,
@@ -421,16 +459,16 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999795,
+    "e": 0.999797,
     "carrier": "palette",
-    "contexts": 12,
-    "least_m": 9756,
-    "most_a": 20,
+    "contexts": 14,
+    "least_m": 9864,
+    "most_a": 26,
     "bindings": [
      27,
      729
     ],
-    "e_at_binding": 0.916667
+    "e_at_binding": 0.923077
    }
   ],
   "I.21": [
@@ -440,13 +478,13 @@
     "e": 0.999854,
     "carrier": "palette",
     "contexts": 5,
-    "least_m": 342080,
+    "least_m": 342400,
     "most_a": 50,
     "bindings": [
      256,
      256
     ],
-    "e_at_binding": 0.888889
+    "e_at_binding": 0.9
    }
   ],
   "I.24": [
@@ -456,7 +494,7 @@
     "e": 1.0,
     "carrier": "palette",
     "contexts": 3,
-    "least_m": 11998798856,
+    "least_m": 11998800410,
     "most_a": 144,
     "bindings": [
      186624,
@@ -471,11 +509,11 @@
     "template": "cite",
     "e": 1.0,
     "carrier": "palette",
-    "contexts": 3,
-    "least_m": 444184422,
+    "contexts": 5,
+    "least_m": 444185946,
     "most_a": 144,
     "bindings": [
-     186624,
+     62500,
      9437184
     ],
     "e_at_binding": 0.0
@@ -485,14 +523,14 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 1.0,
+    "e": 0.999999,
     "carrier": "palette",
-    "contexts": 9,
-    "least_m": 420059083215876919,
+    "contexts": 19,
+    "least_m": 16550790,
     "most_a": 973,
     "bindings": [
-     8503056,
-     53569252800
+     62500,
+     4597313804447
     ],
     "e_at_binding": 0.0
    }
@@ -503,9 +541,9 @@
     "template": "cite",
     "e": 0.999995,
     "carrier": "palette",
-    "contexts": 7,
-    "least_m": 368017,
-    "most_a": 182,
+    "contexts": 9,
+    "least_m": 368339,
+    "most_a": 1086,
     "bindings": [
      4096,
      279936
@@ -519,9 +557,9 @@
     "template": "cite",
     "e": 1.0,
     "carrier": "palette",
-    "contexts": 5,
-    "least_m": 12293529,
-    "most_a": 7,
+    "contexts": 8,
+    "least_m": 12294285,
+    "most_a": 163,
     "bindings": [
      78125,
      12244400640
@@ -535,8 +573,8 @@
     "template": "cite",
     "e": 0.999995,
     "carrier": "palette",
-    "contexts": 24,
-    "least_m": 368017,
+    "contexts": 29,
+    "least_m": 368339,
     "most_a": 12746,
     "bindings": [
      4096,
@@ -551,12 +589,12 @@
     "template": "cite",
     "e": 0.999982,
     "carrier": "palette",
-    "contexts": 7,
-    "least_m": 12508712,
-    "most_a": 1131,
+    "contexts": 10,
+    "least_m": 12509474,
+    "most_a": 102364,
     "bindings": [
      15625,
-     588245
+     2125764
     ],
     "e_at_binding": 0.75
    }
@@ -567,12 +605,12 @@
     "template": "cite",
     "e": 0.999984,
     "carrier": "palette",
-    "contexts": 12,
-    "least_m": 12508712,
-    "most_a": 2180878,
+    "contexts": 21,
+    "least_m": 12509474,
+    "most_a": 23952525,
     "bindings": [
      78125,
-     429981696
+     12720498863
     ],
     "e_at_binding": 0.75
    }
@@ -583,8 +621,8 @@
     "template": "cite",
     "e": 0.999995,
     "carrier": "palette",
-    "contexts": 10,
-    "least_m": 372434,
+    "contexts": 13,
+    "least_m": 372756,
     "most_a": 728084,
     "bindings": [
      4096,
@@ -597,14 +635,14 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 1.0,
+    "e": 0.999997,
     "carrier": "palette",
-    "contexts": 12,
-    "least_m": 6974219788286698550691,
-    "most_a": 17280,
+    "contexts": 28,
+    "least_m": 436677256,
+    "most_a": 23955270,
     "bindings": [
      4,
-     121
+     841
     ],
     "e_at_binding": 0.0
    }
@@ -616,13 +654,13 @@
     "e": 0.999977,
     "carrier": "palette",
     "contexts": 3,
-    "least_m": 342080,
+    "least_m": 342400,
     "most_a": 14,
     "bindings": [
      320,
      960743
     ],
-    "e_at_binding": 0.888889
+    "e_at_binding": 0.9
    }
   ],
   "I.32.ext": [
@@ -631,43 +669,43 @@
     "template": "cite",
     "e": 0.999995,
     "carrier": "palette",
-    "contexts": 4,
-    "least_m": 12199154,
-    "most_a": 79,
+    "contexts": 5,
+    "least_m": 12199910,
+    "most_a": 130,
     "bindings": [
      625,
-     625
+     83521
     ],
-    "e_at_binding": 0.888889
+    "e_at_binding": 0.9
    }
   ],
   "I.32.sum": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999949,
+    "e": 0.999688,
     "carrier": "palette",
-    "contexts": 26,
-    "least_m": 1052157,
+    "contexts": 52,
+    "least_m": 19221,
     "most_a": 40536,
     "bindings": [
-     64,
-     1000
+     27,
+     4913
     ],
-    "e_at_binding": 0.909091
+    "e_at_binding": 0.916667
    }
   ],
   "I.33": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 1.0,
+    "e": 0.99999,
     "carrier": "palette",
-    "contexts": 7,
-    "least_m": 5733128923,
+    "contexts": 9,
+    "least_m": 387709,
     "most_a": 3902,
     "bindings": [
-     2592,
+     256,
      294912
     ],
     "e_at_binding": 0.0
@@ -677,16 +715,16 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.947368,
+    "e": 0.952381,
     "carrier": "palette",
-    "contexts": 25,
-    "least_m": 19,
-    "most_a": 2182137,
+    "contexts": 46,
+    "least_m": 21,
+    "most_a": 23953831,
     "bindings": [
      1,
-     4
+     7
     ],
-    "e_at_binding": 0.888889
+    "e_at_binding": 0.9
    }
   ],
   "I.35": [
@@ -695,12 +733,12 @@
     "template": "cite",
     "e": 1.0,
     "carrier": "palette",
-    "contexts": 3,
-    "least_m": 36155635724881,
-    "most_a": 483840,
+    "contexts": 6,
+    "least_m": 36155635727697,
+    "most_a": 486027,
     "bindings": [
      23059204,
-     92236816
+     5100326977536
     ],
     "e_at_binding": 0.5
    }
@@ -711,12 +749,12 @@
     "template": "cite",
     "e": 1.0,
     "carrier": "palette",
-    "contexts": 5,
-    "least_m": 9684134642846289091,
-    "most_a": 970000,
+    "contexts": 9,
+    "least_m": 21036223709369990187268308778478682304,
+    "most_a": 43547965,
     "bindings": [
-     172186884,
-     107444615616
+     5903156224,
+     140129015474808
     ],
     "e_at_binding": 0.5
    }
@@ -725,14 +763,14 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 1.0,
+    "e": 0.999994,
     "carrier": "palette",
-    "contexts": 3,
-    "least_m": 23328725310,
-    "most_a": 4,
+    "contexts": 8,
+    "least_m": 12348849,
+    "most_a": 5146,
     "bindings": [
-     4802,
-     4802
+     625,
+     40000
     ],
     "e_at_binding": 0.0
    }
@@ -743,11 +781,11 @@
     "template": "cite",
     "e": 0.999975,
     "carrier": "palette",
-    "contexts": 12,
-    "least_m": 805847401,
+    "contexts": 19,
+    "least_m": 805422340,
     "most_a": 20528,
     "bindings": [
-     93312,
+     46656,
      683437500
     ],
     "e_at_binding": 0.5
@@ -760,7 +798,7 @@
     "e": 1.0,
     "carrier": "palette",
     "contexts": 3,
-    "least_m": 12568038,
+    "least_m": 12568808,
     "most_a": 4,
     "bindings": [
      62500,
@@ -773,10 +811,10 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.99975,
+    "e": 0.999751,
     "carrier": "palette",
-    "contexts": 36,
-    "least_m": 577135,
+    "contexts": 41,
+    "least_m": 577467,
     "most_a": 47160,
     "bindings": [
      16384,
@@ -792,7 +830,7 @@
     "e": 1.0,
     "carrier": "palette",
     "contexts": 3,
-    "least_m": 751606553150493635465671926,
+    "least_m": 751606553150493635465694546,
     "most_a": 64,
     "bindings": [
      8957952,
@@ -807,8 +845,8 @@
     "template": "cite",
     "e": 1.0,
     "carrier": "palette",
-    "contexts": 5,
-    "least_m": 2727629801621,
+    "contexts": 10,
+    "least_m": 2727629806271,
     "most_a": 2546,
     "bindings": [
      32768,
@@ -823,12 +861,12 @@
     "template": "cite",
     "e": 1.0,
     "carrier": "palette",
-    "contexts": 4,
-    "least_m": 216145826553507801403930,
-    "most_a": 4361280,
+    "contexts": 7,
+    "least_m": 216145826553507801415086,
+    "most_a": 26129725,
     "bindings": [
      27000000000,
-     330225942528
+     25614981323352
     ],
     "e_at_binding": 0.5
    }
@@ -839,12 +877,12 @@
     "template": "cite",
     "e": 0.999967,
     "carrier": "palette",
-    "contexts": 27,
-    "least_m": 490492,
-    "most_a": 109,
+    "contexts": 61,
+    "least_m": 490832,
+    "most_a": 241987,
     "bindings": [
      192,
-     82377
+     607500
     ],
     "e_at_binding": 0.8
    }
@@ -855,12 +893,12 @@
     "template": "cite",
     "e": 0.999983,
     "carrier": "palette",
-    "contexts": 3,
-    "least_m": 353590,
-    "most_a": 6,
+    "contexts": 4,
+    "least_m": 353916,
+    "most_a": 207,
     "bindings": [
      64,
-     10368
+     49130
     ],
     "e_at_binding": 0.833333
    }
@@ -869,14 +907,14 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999889,
+    "e": 0.999492,
     "carrier": "palette",
-    "contexts": 22,
-    "least_m": 539760,
+    "contexts": 56,
+    "least_m": 11800,
     "most_a": 11844,
     "bindings": [
-     192,
-     74358
+     27,
+     869601
     ],
     "e_at_binding": 0.8
    }
@@ -885,14 +923,14 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999568,
+    "e": 1.0,
     "carrier": "palette",
-    "contexts": 5,
-    "least_m": 13877,
-    "most_a": 10512,
+    "contexts": 17,
+    "least_m": 805278267,
+    "most_a": 102282,
     "bindings": [
-     27,
-     74304
+     640,
+     830297
     ],
     "e_at_binding": 0.8
    }
@@ -904,7 +942,7 @@
     "e": 0.99999,
     "carrier": "palette",
     "contexts": 2,
-    "least_m": 397342,
+    "least_m": 397668,
     "most_a": 4,
     "bindings": [
      1024,
@@ -919,12 +957,12 @@
     "template": "cite",
     "e": 0.9997,
     "carrier": "palette",
-    "contexts": 17,
-    "least_m": 479855,
+    "contexts": 28,
+    "least_m": 480187,
     "most_a": 3458,
     "bindings": [
      110592,
-     128024064
+     1528823808
     ],
     "e_at_binding": 0.0
    }
@@ -933,122 +971,138 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.962963,
+    "e": 0.966667,
     "carrier": "palette",
-    "contexts": 7,
-    "least_m": 54,
+    "contexts": 14,
+    "least_m": 60,
     "most_a": 2,
     "bindings": [
      4,
-     144
+     625
     ],
-    "e_at_binding": 0.9
+    "e_at_binding": 0.909091
    }
   ],
   "ax.add": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.962963,
+    "e": 0.966667,
     "carrier": "palette",
-    "contexts": 63,
-    "least_m": 54,
+    "contexts": 88,
+    "least_m": 60,
     "most_a": 12746,
     "bindings": [
      4,
-     20449
+     34969
     ],
-    "e_at_binding": 0.9
+    "e_at_binding": 0.909091
    }
   ],
   "ax.add_unequal": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.964286,
+    "e": 0.967742,
     "carrier": "palette",
-    "contexts": 11,
-    "least_m": 54,
-    "most_a": 4,
+    "contexts": 20,
+    "least_m": 60,
+    "most_a": 1441,
     "bindings": [
      4,
-     1764
+     6084
     ],
-    "e_at_binding": 0.9
+    "e_at_binding": 0.909091
    }
   ],
   "ax.cancel": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.941176,
+    "e": 0.947368,
     "carrier": "palette",
-    "contexts": 90,
-    "least_m": 17,
+    "contexts": 151,
+    "least_m": 19,
     "most_a": 728083,
     "bindings": [
      1,
-     148
+     193
     ],
-    "e_at_binding": 0.857143
+    "e_at_binding": 0.875
    }
   ],
   "ax.common": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.997191,
+    "e": 0.997283,
     "carrier": "palette",
-    "contexts": 34,
-    "least_m": 712,
-    "most_a": 2179446,
+    "contexts": 62,
+    "least_m": 736,
+    "most_a": 23952447,
     "bindings": [
      12,
-     1872
+     5202
     ],
     "e_at_binding": 0.75
+   }
+  ],
+  "ax.common_figure": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 1.0,
+    "carrier": "palette",
+    "contexts": 3,
+    "least_m": 6382916805176956707030007147,
+    "most_a": 1448,
+    "bindings": [
+     22464,
+     22464
+    ],
+    "e_at_binding": 0.9
    }
   ],
   "ax.doubles": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.941176,
+    "e": 0.947368,
     "carrier": "palette",
-    "contexts": 8,
-    "least_m": 17,
+    "contexts": 21,
+    "least_m": 19,
     "most_a": 161,
     "bindings": [
      1,
-     176
+     183
     ],
-    "e_at_binding": 0.857143
+    "e_at_binding": 0.875
    }
   ],
   "ax.halves": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.941176,
+    "e": 0.947368,
     "carrier": "palette",
-    "contexts": 28,
-    "least_m": 17,
+    "contexts": 46,
+    "least_m": 19,
     "most_a": 2456,
     "bindings": [
      1,
-     130
+     190
     ],
-    "e_at_binding": 0.857143
+    "e_at_binding": 0.875
    }
   ],
   "ax.halves_unequal": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.944444,
+    "e": 0.947368,
     "carrier": "palette",
-    "contexts": 5,
-    "least_m": 18,
+    "contexts": 7,
+    "least_m": 19,
     "most_a": 4,
     "bindings": [
      1,
@@ -1057,126 +1111,174 @@
     "e_at_binding": 0.875
    }
   ],
+  "ax.not_not": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.947368,
+    "carrier": "palette",
+    "contexts": 2,
+    "least_m": 19,
+    "most_a": 1,
+    "bindings": [
+     1,
+     24
+    ],
+    "e_at_binding": 0.875
+   }
+  ],
   "ax.not_unequal": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.962963,
+    "e": 0.966667,
     "carrier": "palette",
-    "contexts": 4,
-    "least_m": 54,
-    "most_a": 2,
+    "contexts": 7,
+    "least_m": 60,
+    "most_a": 8,
     "bindings": [
      4,
-     49
+     225
     ],
-    "e_at_binding": 0.9
+    "e_at_binding": 0.909091
    }
   ],
   "ax.subst": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.925926,
+    "e": 0.933333,
     "carrier": "palette",
-    "contexts": 313,
-    "least_m": 54,
+    "contexts": 604,
+    "least_m": 60,
     "most_a": 2177285,
     "bindings": [
      4,
-     30625
+     36864
     ],
-    "e_at_binding": 0.8
+    "e_at_binding": 0.818182
    }
   ],
   "ax.subtract": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.981481,
+    "e": 0.983333,
     "carrier": "palette",
-    "contexts": 10,
-    "least_m": 54,
+    "contexts": 17,
+    "least_m": 60,
     "most_a": 40737,
     "bindings": [
      4,
      1600
     ],
-    "e_at_binding": 0.9
+    "e_at_binding": 0.909091
    }
   ],
   "ax.subtract_unequal": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.981818,
+    "e": 0.983333,
     "carrier": "palette",
-    "contexts": 6,
-    "least_m": 55,
+    "contexts": 8,
+    "least_m": 60,
     "most_a": 1,
     "bindings": [
      4,
      2601
     ],
-    "e_at_binding": 0.9
+    "e_at_binding": 0.909091
    }
   ],
   "ax.trans": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.925926,
+    "e": 0.933333,
     "carrier": "palette",
-    "contexts": 302,
-    "least_m": 54,
-    "most_a": 2180857,
+    "contexts": 486,
+    "least_m": 60,
+    "most_a": 23953786,
     "bindings": [
      4,
-     31329
+     39601
     ],
-    "e_at_binding": 0.8
+    "e_at_binding": 0.818182
    }
   ],
   "ax.trans_unequal": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.963636,
+    "e": 0.966667,
     "carrier": "palette",
-    "contexts": 13,
-    "least_m": 54,
-    "most_a": 2,
+    "contexts": 22,
+    "least_m": 60,
+    "most_a": 388,
     "bindings": [
      4,
      19881
     ],
-    "e_at_binding": 0.8
+    "e_at_binding": 0.818182
+   }
+  ],
+  "ax.trichotomy": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.966667,
+    "carrier": "palette",
+    "contexts": 3,
+    "least_m": 60,
+    "most_a": 2,
+    "bindings": [
+     4,
+     81
+    ],
+    "e_at_binding": 0.909091
+   }
+  ],
+  "ax.whole_part_ang": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999923,
+    "carrier": "palette",
+    "contexts": 3,
+    "least_m": 347603,
+    "most_a": 31,
+    "bindings": [
+     256,
+     256
+    ],
+    "e_at_binding": 0.9
    }
   ],
   "ax.whole_part_sum": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.941176,
+    "e": 0.947368,
     "carrier": "palette",
-    "contexts": 11,
-    "least_m": 17,
-    "most_a": 63,
+    "contexts": 20,
+    "least_m": 19,
+    "most_a": 1465,
     "bindings": [
      1,
-     10
+     124
     ],
-    "e_at_binding": 0.857143
+    "e_at_binding": 0.875
    }
   ],
   "c.I1": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.995787,
+    "e": 0.995924,
     "carrier": "palette",
     "contexts": 5,
-    "least_m": 712,
+    "least_m": 736,
     "most_a": 9,
     "bindings": [
      4,
@@ -1189,14 +1291,14 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.995787,
+    "e": 0.995924,
     "carrier": "palette",
-    "contexts": 16,
-    "least_m": 712,
+    "contexts": 18,
+    "least_m": 736,
     "most_a": 721,
     "bindings": [
      4,
-     25
+     36
     ],
     "e_at_binding": 0.75
    }
@@ -1205,48 +1307,48 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.998107,
+    "e": 0.998127,
     "carrier": "palette",
-    "contexts": 15,
-    "least_m": 712,
-    "most_a": 133,
+    "contexts": 22,
+    "least_m": 736,
+    "most_a": 197,
     "bindings": [
      8,
      729
     ],
-    "e_at_binding": 0.916667
+    "e_at_binding": 0.923077
    }
   ],
   "c.I12": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999998,
+    "e": 0.999997,
     "carrier": "palette",
-    "contexts": 13,
-    "least_m": 12199154,
+    "contexts": 23,
+    "least_m": 375739,
     "most_a": 197,
     "bindings": [
-     125,
+     64,
      4913
     ],
-    "e_at_binding": 0.916667
+    "e_at_binding": 0.923077
    }
   ],
   "c.I2": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999897,
+    "e": 0.999899,
     "carrier": "palette",
     "contexts": 4,
-    "least_m": 9756,
+    "least_m": 9864,
     "most_a": 1,
     "bindings": [
      27,
      216
     ],
-    "e_at_binding": 0.916667
+    "e_at_binding": 0.923077
    }
   ],
   "c.I22": [
@@ -1256,7 +1358,7 @@
     "e": 1.0,
     "carrier": "palette",
     "contexts": 3,
-    "least_m": 440357082,
+    "least_m": 440358606,
     "most_a": 1,
     "bindings": [
      1259712,
@@ -1272,7 +1374,7 @@
     "e": 1.0,
     "carrier": "palette",
     "contexts": 4,
-    "least_m": 435366324,
+    "least_m": 435367836,
     "most_a": 55,
     "bindings": [
      7776,
@@ -1285,10 +1387,10 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.998626,
+    "e": 0.99867,
     "carrier": "palette",
     "contexts": 6,
-    "least_m": 728,
+    "least_m": 752,
     "most_a": 369,
     "bindings": [
      16,
@@ -1301,10 +1403,10 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999401,
+    "e": 0.999407,
     "carrier": "palette",
     "contexts": 12,
-    "least_m": 11691,
+    "least_m": 11801,
     "most_a": 225,
     "bindings": [
      81,
@@ -1319,14 +1421,14 @@
     "template": "cite",
     "e": 0.999892,
     "carrier": "palette",
-    "contexts": 19,
-    "least_m": 347281,
-    "most_a": 4837,
+    "contexts": 36,
+    "least_m": 9864,
+    "most_a": 21625,
     "bindings": [
-     64,
-     2744
+     27,
+     3375
     ],
-    "e_at_binding": 0.916667
+    "e_at_binding": 0.923077
    }
   ],
   "c.I42": [
@@ -1336,7 +1438,7 @@
     "e": 0.999997,
     "carrier": "palette",
     "contexts": 3,
-    "least_m": 368017,
+    "least_m": 368339,
     "most_a": 1,
     "bindings": [
      4096,
@@ -1352,7 +1454,7 @@
     "e": 1.0,
     "carrier": "palette",
     "contexts": 3,
-    "least_m": 435968982,
+    "least_m": 435970500,
     "most_a": 1,
     "bindings": [
      1679616,
@@ -1368,7 +1470,7 @@
     "e": 0.999983,
     "carrier": "palette",
     "contexts": 2,
-    "least_m": 16152370993,
+    "least_m": 16152373739,
     "most_a": 272160,
     "bindings": [
      16141442800,
@@ -1381,14 +1483,14 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999908,
+    "e": 0.999545,
     "carrier": "palette",
-    "contexts": 3,
-    "least_m": 10880,
-    "most_a": 5,
+    "contexts": 7,
+    "least_m": 10990,
+    "most_a": 206,
     "bindings": [
      9,
-     100
+     144
     ],
     "e_at_binding": 0.75
    }
@@ -1397,32 +1499,32 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999282,
+    "e": 0.99929,
     "carrier": "palette",
     "contexts": 6,
-    "least_m": 9756,
+    "least_m": 9864,
     "most_a": 31,
     "bindings": [
      27,
      125
     ],
-    "e_at_binding": 0.916667
+    "e_at_binding": 0.923077
    }
   ],
   "def.II.1": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.982456,
+    "e": 0.984127,
     "carrier": "palette",
-    "contexts": 3,
-    "least_m": 57,
-    "most_a": 2179449,
+    "contexts": 7,
+    "least_m": 63,
+    "most_a": 23952450,
     "bindings": [
      1,
-     204
+     342
     ],
-    "e_at_binding": 0.909091
+    "e_at_binding": 0.916667
    }
   ],
   "def.II.2": [
@@ -1432,7 +1534,7 @@
     "e": 1.0,
     "carrier": "palette",
     "contexts": 2,
-    "least_m": 273535965332374572888,
+    "least_m": 273535965332374580310,
     "most_a": 4354564,
     "bindings": [
      10460353203,
@@ -1445,16 +1547,16 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.944444,
+    "e": 0.95,
     "carrier": "palette",
-    "contexts": 3,
-    "least_m": 18,
-    "most_a": 2,
+    "contexts": 9,
+    "least_m": 20,
+    "most_a": 178,
     "bindings": [
      1,
-     49
+     354
     ],
-    "e_at_binding": 0.875
+    "e_at_binding": 0.0
    }
   ],
   "def.III.1.arc": [
@@ -1463,12 +1565,12 @@
     "template": "cite",
     "e": 1.0,
     "carrier": "palette",
-    "contexts": 2,
-    "least_m": 628587994001,
-    "most_a": 4,
+    "contexts": 8,
+    "least_m": 455095923,
+    "most_a": 10088,
     "bindings": [
-     16777216,
-     67108864
+     6718464,
+     80707214
     ],
     "e_at_binding": 0.0
    }
@@ -1480,7 +1582,7 @@
     "e": 1.0,
     "carrier": "palette",
     "contexts": 2,
-    "least_m": 16377040154,
+    "least_m": 16377042910,
     "most_a": 2,
     "bindings": [
      19208,
@@ -1493,10 +1595,10 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.982609,
+    "e": 0.984252,
     "carrier": "palette",
     "contexts": 3,
-    "least_m": 115,
+    "least_m": 127,
     "most_a": 2,
     "bindings": [
      4,
@@ -1509,13 +1611,13 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 1.0,
+    "e": 0.999998,
     "carrier": "palette",
-    "contexts": 8,
-    "least_m": 78184520340156226388529149512634328692241,
-    "most_a": 1,
+    "contexts": 11,
+    "least_m": 449424,
+    "most_a": 7,
     "bindings": [
-     300000,
+     64,
      7575768
     ],
     "e_at_binding": 0.666667
@@ -1528,7 +1630,7 @@
     "e": 0.999998,
     "carrier": "palette",
     "contexts": 4,
-    "least_m": 438675,
+    "least_m": 439007,
     "most_a": 2,
     "bindings": [
      16384,
@@ -1543,9 +1645,9 @@
     "template": "cite",
     "e": 1.0,
     "carrier": "palette",
-    "contexts": 2,
-    "least_m": 107167597473183,
-    "most_a": 241920,
+    "contexts": 4,
+    "least_m": 107167591967699,
+    "most_a": 241933,
     "bindings": [
      268435456,
      23488102400
@@ -1559,9 +1661,9 @@
     "template": "cite",
     "e": 1.0,
     "carrier": "palette",
-    "contexts": 2,
-    "least_m": 3533414007894,
-    "most_a": 120960,
+    "contexts": 4,
+    "least_m": 3533413890300,
+    "most_a": 120975,
     "bindings": [
      92236816,
      2882400500
@@ -1576,7 +1678,7 @@
     "e": 1.0,
     "carrier": "palette",
     "contexts": 5,
-    "least_m": 435848705,
+    "least_m": 435850219,
     "most_a": 62,
     "bindings": [
      432,
@@ -1592,7 +1694,7 @@
     "e": 1.0,
     "carrier": "palette",
     "contexts": 4,
-    "least_m": 437492286,
+    "least_m": 437493804,
     "most_a": 62,
     "bindings": [
      1296,
@@ -1608,7 +1710,7 @@
     "e": 1.0,
     "carrier": "palette",
     "contexts": 2,
-    "least_m": 35461991387419,
+    "least_m": 35461991392083,
     "most_a": 1,
     "bindings": [
      19136512,
@@ -1621,10 +1723,10 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.982143,
+    "e": 0.983333,
     "carrier": "palette",
     "contexts": 6,
-    "least_m": 56,
+    "least_m": 60,
     "most_a": 127,
     "bindings": [
      1,
@@ -1640,7 +1742,7 @@
     "e": 1.0,
     "carrier": "palette",
     "contexts": 2,
-    "least_m": 1066913114356292529108228209423270029333401546484822231625826,
+    "least_m": 1066913114356292529108228209423270029333401546484822231737336,
     "most_a": 1935360,
     "bindings": [
      266728278589073125705465394086557218465478297982892092996224,
@@ -1656,7 +1758,7 @@
     "e": 1.0,
     "carrier": "palette",
     "contexts": 2,
-    "least_m": 399840292906780809117769980,
+    "least_m": 399840292906780809117777510,
     "most_a": 6,
     "bindings": [
      199918607334548184764569980,
@@ -1669,30 +1771,30 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 1.0,
+    "e": 0.983333,
     "carrier": "palette",
-    "contexts": 2,
-    "least_m": 4918290417746,
-    "most_a": 12,
+    "contexts": 21,
+    "least_m": 60,
+    "most_a": 349,
     "bindings": [
-     1073488467456,
-     50111702458706306930915393245216353257095807900672
+     1,
+     8588405564586556088178171149329119742886138870559129816964349606785594984058036844608369018198675882024752609695575025687460325613860509048073812730674195657071520214443404300099123593156103882102845144969738884023892083359792361006615685479353907145329890039031595909429735792212758732215592673644311646571769506173875982105190907456661872659769212875553801378979085364322811708459523257248965664307596147
     ],
-    "e_at_binding": 0.666667
+    "e_at_binding": 0.0
    }
   ],
   "def.IV.7": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 1.0,
+    "e": 0.983333,
     "carrier": "palette",
-    "contexts": 2,
-    "least_m": 12859136,
-    "most_a": 2,
+    "contexts": 4,
+    "least_m": 60,
+    "most_a": 129,
     "bindings": [
-     50,
-     98
+     1,
+     6086
     ],
     "e_at_binding": 0.0
    }
@@ -1701,14 +1803,14 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.9999,
+    "e": 0.999901,
     "carrier": "palette",
-    "contexts": 53,
-    "least_m": 9954,
-    "most_a": 231,
+    "contexts": 99,
+    "least_m": 10062,
+    "most_a": 241970,
     "bindings": [
      27,
-     250776
+     397953
     ],
     "e_at_binding": 0.666667
    }
@@ -1717,30 +1819,30 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.947368,
+    "e": 0.952381,
     "carrier": "palette",
-    "contexts": 9,
-    "least_m": 19,
-    "most_a": 12925,
+    "contexts": 31,
+    "least_m": 21,
+    "most_a": 112429,
     "bindings": [
      1,
-     1
+     3
     ],
-    "e_at_binding": 0.888889
+    "e_at_binding": 0.9
    }
   ],
   "def.parallelogram_from": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999999,
+    "e": 0.999997,
     "carrier": "palette",
-    "contexts": 35,
-    "least_m": 12665792,
-    "most_a": 2183792,
+    "contexts": 66,
+    "least_m": 12666562,
+    "most_a": 23953846,
     "bindings": [
      2500,
-     15116544
+     80263681
     ],
     "e_at_binding": 0.0
    }
@@ -1749,16 +1851,16 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.944444,
+    "e": 0.95,
     "carrier": "palette",
-    "contexts": 8,
-    "least_m": 18,
+    "contexts": 10,
+    "least_m": 20,
     "most_a": 8,
     "bindings": [
      1,
-     1
+     2
     ],
-    "e_at_binding": 0.875
+    "e_at_binding": 0.888889
    }
   ],
   "def.right": [
@@ -1767,12 +1869,12 @@
     "template": "cite",
     "e": 0.999997,
     "carrier": "palette",
-    "contexts": 6,
-    "least_m": 374262,
-    "most_a": 25,
+    "contexts": 8,
+    "least_m": 374588,
+    "most_a": 232,
     "bindings": [
      512,
-     6875
+     76832
     ],
     "e_at_binding": 0.5
    }
@@ -1781,16 +1883,16 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.894737,
+    "e": 0.904762,
     "carrier": "palette",
-    "contexts": 49,
-    "least_m": 19,
+    "contexts": 62,
+    "least_m": 21,
     "most_a": 730438,
     "bindings": [
      1,
      5
     ],
-    "e_at_binding": 0.777778
+    "e_at_binding": 0.8
    }
   ],
   "def.square_from": [
@@ -1799,9 +1901,9 @@
     "template": "cite",
     "e": 1.0,
     "carrier": "palette",
-    "contexts": 10,
-    "least_m": 64807291051662051,
-    "most_a": 2301765,
+    "contexts": 11,
+    "least_m": 64807291051663695,
+    "most_a": 24073458,
     "bindings": [
      406740317621616,
      958223275946931695362617354520790064745139891724715965039774332476572778297076142776643145498328892306765285090801668646368053441196631982377981124350231538031549475982850099295530880544736908366104396920613162661605887577792687711447638936169502876288389082740575559957613777741106593813594056
@@ -1813,30 +1915,30 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999976,
+    "e": 0.999945,
     "carrier": "palette",
-    "contexts": 50,
-    "least_m": 1154556,
+    "contexts": 87,
+    "least_m": 470203,
     "most_a": 40466,
     "bindings": [
      256,
-     10000
+     83521
     ],
-    "e_at_binding": 0.875
+    "e_at_binding": 0.888889
    }
   ],
   "fig.area_split": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 1.0,
+    "e": 0.999953,
     "carrier": "palette",
-    "contexts": 26,
-    "least_m": 467999324,
+    "contexts": 46,
+    "least_m": 342400,
     "most_a": 2178740,
     "bindings": [
-     54432,
-     3234816
+     5120,
+     25557426
     ],
     "e_at_binding": 0.75
    }
@@ -1847,14 +1949,14 @@
     "template": "cite",
     "e": 0.999994,
     "carrier": "palette",
-    "contexts": 16,
-    "least_m": 357878,
+    "contexts": 37,
+    "least_m": 358204,
     "most_a": 1826,
     "bindings": [
      256,
      50625
     ],
-    "e_at_binding": 0.888889
+    "e_at_binding": 0.9
    }
   ],
   "fig.par_on_line": [
@@ -1863,12 +1965,12 @@
     "template": "cite",
     "e": 0.999958,
     "carrier": "palette",
-    "contexts": 18,
-    "least_m": 23938,
-    "most_a": 15841,
+    "contexts": 93,
+    "least_m": 24058,
+    "most_a": 23953831,
     "bindings": [
      54,
-     15552
+     147390
     ],
     "e_at_binding": 0.833333
    }
@@ -1879,30 +1981,30 @@
     "template": "cite",
     "e": 0.999962,
     "carrier": "palette",
-    "contexts": 131,
-    "least_m": 736509,
-    "most_a": 2180855,
+    "contexts": 205,
+    "least_m": 736849,
+    "most_a": 23953808,
     "bindings": [
      256,
      104976
     ],
-    "e_at_binding": 0.888889
+    "e_at_binding": 0.9
    }
   ],
   "fig.seg_sum": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999848,
+    "e": 0.999978,
     "carrier": "palette",
-    "contexts": 36,
-    "least_m": 13158,
+    "contexts": 49,
+    "least_m": 367291,
     "most_a": 40752,
     "bindings": [
-     27,
+     64,
      5832
     ],
-    "e_at_binding": 0.916667
+    "e_at_binding": 0.923077
    }
   ],
   "g.circle": [
@@ -1911,9 +2013,9 @@
     "template": "tool",
     "e": 0.833333,
     "carrier": "tools",
-    "contexts": 14,
+    "contexts": 22,
     "least_m": 18,
-    "most_a": 3,
+    "most_a": 5,
     "bindings": [
      9,
      256
@@ -1926,9 +2028,9 @@
     "template": "tool",
     "e": 0.666667,
     "carrier": "tools",
-    "contexts": 227,
+    "contexts": 356,
     "least_m": 6,
-    "most_a": 12,
+    "most_a": 24,
     "bindings": [
      4,
      324
@@ -1941,7 +2043,7 @@
     "template": "place-on",
     "e": 0.333333,
     "carrier": null,
-    "contexts": 41,
+    "contexts": 77,
     "least_m": 20,
     "most_a": 52,
     "bindings": [
@@ -1956,7 +2058,7 @@
     "template": "place-on",
     "e": 0.421053,
     "carrier": null,
-    "contexts": 22,
+    "contexts": 25,
     "least_m": 19,
     "most_a": 52,
     "bindings": [
@@ -1971,7 +2073,7 @@
     "template": "tool",
     "e": 0.833333,
     "carrier": "tools",
-    "contexts": 35,
+    "contexts": 52,
     "least_m": 6,
     "most_a": 10,
     "bindings": [
@@ -1986,12 +2088,12 @@
     "template": "state",
     "e": 0.967742,
     "carrier": null,
-    "contexts": 18,
+    "contexts": 27,
     "least_m": 31,
     "most_a": 1,
     "bindings": [
      340,
-     7603618152634837743041985197737242068204022863054704054434525960133889119855992745991128523442909642797840203897739971565018648106676555641986899280920132265889146987279624357106674713983475881007790114519699340864061626282596016893730698826312748154045512626286558107667868977165073744666652349122781018316356155580117993747432536648790
+     8801842707440809929252218175000953516250603129136572569880935493249910581242427683821615873032190022533496406450970506476563600698628017888730654294352570509300309165304175015813009858094946636865070990433264900396037519888725307602555752028254351755060115850824104998737729867920449466179934393557668250841088128015104948981007194110577425941927209273809881526777031658591978694888183988531228292419419969392159199044049429512060165255885949916925657651340060401
     ]
    }
   ],
@@ -1999,75 +2101,75 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.941176,
+    "e": 0.947368,
     "carrier": "palette",
-    "contexts": 8,
-    "least_m": 17,
-    "most_a": 57,
+    "contexts": 14,
+    "least_m": 19,
+    "most_a": 241970,
     "bindings": [
      1,
-     41
+     189
     ],
-    "e_at_binding": 0.857143
+    "e_at_binding": 0.875
    }
   ],
   "lem.rect_of_equal": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.962963,
+    "e": 0.966667,
     "carrier": "palette",
-    "contexts": 2,
-    "least_m": 54,
-    "most_a": 2179446,
+    "contexts": 6,
+    "least_m": 60,
+    "most_a": 23952447,
     "bindings": [
      4,
-     8649
+     17161
     ],
-    "e_at_binding": 0.9
+    "e_at_binding": 0.909091
    }
   ],
   "lem.sq_greater": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.944444,
+    "e": 0.95,
     "carrier": "palette",
-    "contexts": 5,
-    "least_m": 18,
-    "most_a": 4,
+    "contexts": 9,
+    "least_m": 20,
+    "most_a": 16,
     "bindings": [
      1,
      8
     ],
-    "e_at_binding": 0.875
+    "e_at_binding": 0.888889
    }
   ],
   "lem.sq_of_equal": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.941176,
+    "e": 0.947368,
     "carrier": "palette",
-    "contexts": 24,
-    "least_m": 17,
-    "most_a": 2179473,
+    "contexts": 53,
+    "least_m": 19,
+    "most_a": 23952498,
     "bindings": [
      1,
-     90
+     164
     ],
-    "e_at_binding": 0.857143
+    "e_at_binding": 0.875
    }
   ],
   "lem.square_figure": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.997745,
+    "e": 0.997809,
     "carrier": "palette",
-    "contexts": 13,
-    "least_m": 887,
-    "most_a": 2180807,
+    "contexts": 17,
+    "least_m": 913,
+    "most_a": 23952500,
     "bindings": [
      4,
      1008
@@ -2126,12 +2228,12 @@
     "template": "option-drop",
     "e": 0.999814,
     "carrier": "options:rec.meets",
-    "contexts": 25,
+    "contexts": 53,
     "least_m": 5376,
     "most_a": 4,
     "bindings": [
      256,
-     9172940661
+     24746229917255342223084308839875141
     ]
    }
   ],
@@ -2156,7 +2258,7 @@
     "template": "option-drop",
     "e": 0.992188,
     "carrier": "options:rec.ray",
-    "contexts": 21,
+    "contexts": 25,
     "least_m": 128,
     "most_a": 2,
     "bindings": [
@@ -2199,10 +2301,10 @@
    {
     "mode": "drag",
     "template": "suppose",
-    "e": 0.888889,
+    "e": 0.968254,
     "carrier": "relations",
-    "contexts": 7,
-    "least_m": 36,
+    "contexts": 14,
+    "least_m": 126,
     "most_a": 4,
     "e_at_binding": 0.0
    }

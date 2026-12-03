@@ -59,6 +59,14 @@ PORTS_LAW = "H*"
 RELATIONS = {
     ">": {"words": "is greater than", "ports": ["obj:seg", "obj:seg"],
           "makes": "the first straight line is greater than the second"},
+    ">R": {"words": "is greater than a right angle", "ports": ["pt", "pt", "pt"],
+           "makes": "the angle at the second point, between the first and third, is greater than a right angle"},
+    "<R": {"words": "is less than a right angle", "ports": ["pt", "pt", "pt"],
+           "makes": "the angle at the second point, between the first and third, is less than a right angle"},
+    "=": {"words": "is equal to", "ports": ["obj:seg", "obj:seg"],
+          "makes": "the first straight line is equal to the second"},
+    "not": {"words": "are not in one straight line", "ports": ["pt", "pt", "pt"],
+            "makes": "the three points are not in one straight line"},
     "line": {"words": "are in one straight line", "ports": ["pt", "pt", "pt"],
              "makes": "the three points are in one straight line, the second between the others"},
     "on": {"words": "lies on", "ports": ["pt", "obj:circle"], "makes": "the point lies on the circle"},
@@ -577,6 +585,14 @@ def others(ctx, tpl, acts):
     return sum(acts(o, v) for o, v in ctx["enabled"] if template_of(o) == tpl)
 
 
+def chip_of(sup):
+    """The relation-chip that supposes the fact `sup` (RELATIONS): its relation, except that an angle compared
+    with a right angle has a chip of its own each way."""
+    if sup[0] == ">" and ["R"] in (sup[1], sup[2]):
+        return ">R" if sup[2] == ["R"] else "<R"
+    return sup[0]
+
+
 def supposed_by(rel, vals):
     """The fact the relation-chip `rel` makes of the carriers picked on its ports, in order (conventions.relations),
     in the form the productions write it; None where the group does not fit the relation's ports (the drop
@@ -586,8 +602,17 @@ def supposed_by(rel, vals):
         return None
     if rel == ">":
         return P.gt(["s:" + "".join(sorted(vals[0]["seg"]))], ["s:" + "".join(sorted(vals[1]["seg"]))])
+    if rel in (">R", "<R"):
+        if len({v["pt"] for v in vals}) < 3:
+            return None
+        a = P.ang(*(v["pt"] for v in vals))
+        return P.gt([a], ["R"]) if rel == ">R" else P.gt(["R"], [a])
+    if rel == "=":
+        return P.eq(["s:" + "".join(sorted(vals[0]["seg"]))], ["s:" + "".join(sorted(vals[1]["seg"]))])
     if rel == "line":
         return P.norm(["line", "".join(v["pt"] for v in vals)])
+    if rel == "not":
+        return ["not", P.norm(["line", "".join(v["pt"] for v in vals)])]
     if rel == "on":
         return ["on", vals[0]["pt"], P.circ(vals[1])]
     if rel == "similar":
@@ -704,7 +729,7 @@ OCC = {}
 def tray(occ):
     """The supposition tray is exactly the relations the stored worked solutions suppose (RELATIONS): refuses a
     supposition of a relation the tray has no chip for, and a chip no supposition uses."""
-    used = {st["supposed"][0] for st, _ in occ.get("suppose", [])}
+    used = {chip_of(st["supposed"]) for st, _ in occ.get("suppose", [])}
     if used != set(RELATIONS):
         raise SystemExit(f"translate: the supposition tray {sorted(RELATIONS)} is not the relations the stored worked "
                          f"solutions suppose {sorted(used)} (TRANSLATE.md §1, \"The supposition\")")
@@ -862,7 +887,7 @@ def responses(tpl, rule, st, ctx, m):
     if tpl == "suppose":
         # the item's response is a relation-chip dropped on the group the player picked: the tray is the whole
         # language (m, over every binding, is the types stage's evidence count, as for cite)
-        return list(RELATIONS), len(RELATIONS), st["supposed"][0]
+        return list(RELATIONS), len(RELATIONS), chip_of(st["supposed"])
     raise SystemExit(f"translate: no responses for template {tpl}")
 
 
