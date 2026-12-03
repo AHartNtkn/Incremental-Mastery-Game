@@ -2565,6 +2565,6 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 **Why.** A group's second scored posing repeated four of the first's five problems (members were not recorded), and copying some members while guessing the rest passed 39 of 86 grouped items above MAX_GUESS though each strategy alone was bounded.
 
-**Result.** G4 fails 29 grade 4 two-answer decisions whose answer classes hold too few stored problems (12 store two, 9 three, 8 a class too small for the group), and G14 fails 10 of them that had passed by repeating two problems; no posing of those problems holds the mixing player under the bound. Where the domain has more problems of the small class they are authored (note 39 S6); where it does not, whether such a step is posed alone is open (note 136 §5).
+**Result.** G4 fails 26 grade 4 decisions whose answer classes hold too few stored problems, and G14 fails 10 of them that had passed by repeating two problems; no posing of those problems holds the mixing player under the bound. Three pools that were short of a domain larger than they stored were filled (two regrouping items, one recall step; note 136 §6). The rest are steps whose whole input is a sign, a truth value or a digit made by the step before: whether P cuts such a step as its own skill is open (note 136 §5).
 
 **Supersedes.** Note 131 §2's group size from the copy and random rates apart, and note 129 §3's group from the product of recalls alone.

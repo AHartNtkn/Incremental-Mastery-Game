@@ -1186,7 +1186,7 @@
    "mode": "drag",
    "template": "number-field",
    "min_evidence": 0.999999,
-   "ranking_evidence": 0.999999
+   "ranking_evidence": 0.75
   },
   "pv.zero_out": {
    "mode": "drag",
@@ -15020,17 +15020,21 @@
     "covers": "rule 12: totality, correctness, evidence and largest results over the posed pool; route conformance is gates G10 and G16 (P step 6)",
     "method": "pool",
     "pool": "procedure/pool/regroup_units.json",
-    "instances": 3,
+    "instances": 31,
     "bank": {
      "problems": 2
     }
    },
    "canvas": {
-    "board_detents": {},
+    "board_detents": {
+     "mul.missing_fact": 9,
+     "mul.one": 35,
+     "pv.div10": 9
+    },
     "chart_cells": 0,
     "tray_tiles": 0,
-    "option_chips": 0,
-    "cells_needed_lower_bound": 0,
+    "option_chips": 4,
+    "cells_needed_lower_bound": 57,
     "canvas_cells": 435,
     "uncounted": "the givens' cards and figures (no drawing convention declared)"
    }
@@ -24413,12 +24417,12 @@
      "mode": "drag",
      "template": "number-board",
      "e": 0,
-     "ineligible": "R_T has one value: one detent (rule 8: e = 0)"
+     "ineligible": "rule 7(d): it cannot commit the step at some instance of regroup_units's Θ"
     },
     {
      "mode": "drag",
      "template": "number-field",
-     "e": 0.999999,
+     "e": 0.75,
      "e_declared": 0.999999,
      "carrier": "field:number-field"
     }
@@ -26857,7 +26861,7 @@
      "requires": {},
      "medium_commits": 0,
      "sentences": 1,
-     "cert_cost": 3,
+     "cert_cost": 31,
      "auxiliary_families": 0
     },
     {
@@ -111909,6 +111913,18 @@
    [
     10,
     10
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    1000,
+    1000
+   ],
+   [
+    10000,
+    10000
    ]
   ],
   "pv.zero_out": [

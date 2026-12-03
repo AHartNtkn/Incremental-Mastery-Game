@@ -447,8 +447,9 @@
   "requested": "the four numbers from least to greatest",
   "params": {
    "digits": {
-    "values": [
-     6
+    "range": [
+     1,
+     9
     ]
    }
   },
@@ -466,8 +467,9 @@
   "requested": "a and b in expanded form, and the relation between them",
   "params": {
    "digits": {
-    "values": [
-     4
+    "range": [
+     1,
+     9
     ]
    }
   },
@@ -550,22 +552,29 @@
   "params": {},
   "ranges": {
    "count": {
-    "values": [
+    "range": [
      1,
-     10
+     900
     ]
    },
    "from_unit": {
     "values": [
+     1,
      10,
      100,
-     1000
+     1000,
+     10000,
+     100000
     ]
    },
    "to_unit": {
     "values": [
+     1,
+     10,
      100,
-     1000
+     1000,
+     10000,
+     100000
     ]
    }
   },
@@ -1837,13 +1846,15 @@
    "line"
   ],
   "requested": "the tick of a number line from start to end, cut into equal intervals, where x lies",
-  "params": {},
-  "ranges": {
+  "params": {
    "intervals": {
-    "values": [
+    "range": [
+     1,
      10
     ]
-   },
+   }
+  },
+  "ranges": {
    "span": {
     "values": [
      "0 to 1",
@@ -2827,21 +2838,15 @@
    "b"
   ],
   "requested": "whether the statement (number named by words) op b is true",
-  "params": {},
-  "ranges": {
-   "n": {
+  "params": {
+   "digits": {
     "range": [
-     10000,
-     99999
-    ]
-   },
-   "op": {
-    "values": [
-     "<",
-     ">"
+     1,
+     9
     ]
    }
   },
+  "ranges": {},
   "fixed": {},
   "checker": "words_relation_test",
   "method": null

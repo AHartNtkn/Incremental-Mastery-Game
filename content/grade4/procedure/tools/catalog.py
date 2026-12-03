@@ -578,11 +578,18 @@ class DigitRatioTest:
 
 
 @family("regroup_units", ["count", "from_unit", "to_unit"], "count from_units expressed in to_units",
-        {"count": {"values": [1, 10]}, "from_unit": {"values": [10, 100, 1000]}, "to_unit": {"values": [100, 1000]}}, "regroup_units")
+        {"count": {"range": [1, 900]}, "from_unit": {"values": [1, 10, 100, 1000, 10000, 100000]},
+         "to_unit": {"values": [1, 10, 100, 1000, 10000, 100000]}}, "regroup_units")
 class RegroupUnits:
     def draw(r):
-        return r.choice([{"count": 10, "from_unit": 10, "to_unit": 100}, {"count": 1, "from_unit": 1000, "to_unit": 100},
-                         {"count": 10, "from_unit": 100, "to_unit": 1000}])
+        # any whole count of one place's unit written in another place's unit, within the places of the subject's
+        # whole numbers (to 1,000,000): a larger unit into smaller ones (3 thousands = 30 hundreds), or smaller
+        # ones grouped into a larger one (40 tens = 4 hundreds). The sampled items regroup 1 or 10 of a unit
+        # into the next place; the skill is the same at every place and count (note 39 S6: where sampled
+        # problems are few, the domain is filled by authored ones; theory/136 §6).
+        f, to = r.sample([1, 10, 100, 1000, 10000, 100000], 2)
+        c = r.randint(1, 9) if f > to else (to // f) * r.randint(1, 9)
+        return {"count": c, "from_unit": f, "to_unit": to} if c * f <= 1_000_000 else None
 
     def solve(t):
         c, f, to = t.g("count"), t.g("from_unit"), t.g("to_unit")

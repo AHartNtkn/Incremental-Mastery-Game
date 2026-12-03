@@ -19,7 +19,7 @@ the route search expands the offered space.
 | G1 contract | 574 | 0 |
 | G2 mode blindness | 574 | 0 |
 | G3 no automation | 574 | 0 |
-| G4 solvability | 545 | 29 |
+| G4 solvability | 548 | 26 |
 | G5 guide never plays | 574 | 0 |
 | G8 wrong options | 574 | 0 |
 | G9 log complete | 574 | 0 |
@@ -34,8 +34,6 @@ the route search expands the offered space.
 
 | Gate | Item | Findings |
 |---|---|---|
-| G4 solvability | NYSTP-2024-23 | a player without the skill passes a fresh group of 1 with probability 0.500 (theory/136) |
-| G4 solvability | NYSTP-2026-17 | a player without the skill passes a fresh group of 1 with probability 0.500 (theory/136); the worked example's moves pass 1 of 2 answer classes, so a fresh group of 1 with probability 0.500 |
 | G4 solvability | anchor-ang.decide_inner | a player without the skill passes a fresh group of 2 with probability 0.500 (theory/136) |
 | G14 guess rate | anchor-ang.decide_inner | random input reaches a passing end state with probability up to 0.0833, above 0.05: redesign the drag so a guess rarely succeeds |
 | G4 solvability | anchor-card.decide_fits_high | a player without the skill passes a fresh group of 3 with probability 0.500 (theory/136); the worked example's moves pass 1 of 2 answer classes, so a fresh group of 3 with probability 0.125 |
@@ -55,7 +53,6 @@ the route search expands the offered space.
 | G14 guess rate | anchor-dist.decide_from_candidate | random input reaches a passing end state with probability up to 0.0833, above 0.05: redesign the drag so a guess rarely succeeds |
 | G4 solvability | anchor-fac.decide_go_on | a player without the skill passes a fresh group of 2 with probability 0.500 (theory/136) |
 | G14 guess rate | anchor-fac.decide_go_on | random input reaches a passing end state with probability up to 0.125, above 0.05: redesign the drag so a guess rarely succeeds |
-| G4 solvability | anchor-fac.recall_pair | a player without the skill passes a fresh group of 1 with probability 0.500 (theory/136) |
 | G4 solvability | anchor-frac.via_gap | a player without the skill passes a fresh group of 2 with probability 0.500 (theory/136) |
 | G4 solvability | anchor-ins.decide_here | a player without the skill passes a fresh group of 2 with probability 0.500 (theory/136) |
 | G14 guess rate | anchor-ins.decide_here | random input reaches a passing end state with probability up to 0.0833, above 0.05: redesign the drag so a guess rarely succeeds |
@@ -66,7 +63,7 @@ the route search expands the offered space.
 | G4 solvability | anchor-rnd.decide_down_half | a player without the skill passes a fresh group of 2 with probability 0.500 (theory/136) |
 | G14 guess rate | anchor-rnd.decide_down_half | random input reaches a passing end state with probability up to 0.0833, above 0.05: redesign the drag so a guess rarely succeeds |
 | G4 solvability | anchor-sub.decide_lend_here | a player without the skill passes a fresh group of 5 with probability 0.500 (theory/136) |
-| G4 solvability | anchor-test.ends_0_or_5 | a player without the skill passes a fresh group of 5 with probability 0.500 (theory/136) |
+| G4 solvability | anchor-test.ends_0_or_5 | a player without the skill passes a fresh group of 5 with probability 0.250 (theory/136) |
 | G4 solvability | anchor-test.is_equal | a player without the skill passes a fresh group of 3 with probability 0.500 (theory/136); the worked example's moves pass 1 of 2 answer classes, so a fresh group of 3 with probability 0.125 |
 | G4 solvability | anchor-test.is_greater | a player without the skill passes a fresh group of 3 with probability 0.500 (theory/136) |
 | G4 solvability | anchor-test.is_less | a player without the skill passes a fresh group of 2 with probability 0.500 (theory/136) |

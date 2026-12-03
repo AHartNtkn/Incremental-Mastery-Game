@@ -1,18 +1,38 @@
 {
  "family": "regroup_units",
- "instances": 3,
+ "instances": 31,
  "failures": 0,
  "failed": [],
  "least_evidence": {
   "div.self|number-board": 0.999936,
   "div.self|number-field": 0.999999,
+  "meth.divide|option-drop": 0.999744,
+  "meth.divide|word-field": 0.999744,
+  "meth.recall_factor|option-drop": 0.999744,
+  "meth.recall_factor|word-field": 0.999744,
+  "mul.missing_fact|number-board": 0.999936,
+  "mul.missing_fact|number-field": 0.999999,
+  "mul.one|number-board": 0.999953,
+  "mul.one|number-field": 0.999999,
+  "pv.div10|number-board": 0.999998,
+  "pv.div10|number-field": 0.999999,
+  "pv.split|chart-field": 0.999998,
+  "pv.term_ten_thousands|number-field": 0.999999,
+  "pv.times_pow10|number-board": 0.999936,
+  "pv.times_pow10|number-field": 0.999999,
   "pv.units_in|number-board": 0.999744,
   "pv.units_in|number-field": 0.999999,
+  "rel.equal_groups_total|relation-field": 0.999999,
   "rel.how_many_groups|relation-field": 0.999999
  },
  "largest_result": {
   "div.self": 1,
-  "pv.units_in": 10
+  "mul.missing_fact": 9,
+  "mul.one": 9,
+  "pv.div10": 9,
+  "pv.term_ten_thousands": 90000,
+  "pv.times_pow10": 9000,
+  "pv.units_in": 10000
  },
  "results": {
   "div.self": [
@@ -21,10 +41,80 @@
     1
    ]
   ],
+  "mul.missing_fact": [
+   [
+    4,
+    4
+   ],
+   [
+    9,
+    9
+   ]
+  ],
+  "mul.one": [
+   [
+    9,
+    9
+   ]
+  ],
+  "pv.div10": [
+   [
+    4,
+    4
+   ],
+   [
+    9,
+    9
+   ]
+  ],
+  "pv.term_ten_thousands": [
+   [
+    90000,
+    90000
+   ]
+  ],
+  "pv.times_pow10": [
+   [
+    40,
+    40
+   ],
+   [
+    80,
+    80
+   ],
+   [
+    90,
+    90
+   ],
+   [
+    300,
+    300
+   ],
+   [
+    900,
+    900
+   ],
+   [
+    9000,
+    9000
+   ]
+  ],
   "pv.units_in": [
    [
     10,
     10
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    1000,
+    1000
+   ],
+   [
+    10000,
+    10000
    ]
   ]
  },
@@ -36,15 +126,53 @@
    "number-board",
    "number-field"
   ],
-  "pv.units_in": [
+  "meth.divide": [
+   "option-drop",
+   "word-field"
+  ],
+  "meth.recall_factor": [
+   "option-drop",
+   "word-field"
+  ],
+  "mul.missing_fact": [
    "number-board",
    "number-field"
+  ],
+  "mul.one": [
+   "number-board",
+   "number-field"
+  ],
+  "pv.div10": [
+   "number-board",
+   "number-field"
+  ],
+  "pv.split": [
+   "chart-field"
+  ],
+  "pv.term_ten_thousands": [
+   "number-field"
+  ],
+  "pv.times_pow10": [
+   "number-field"
+  ],
+  "pv.units_in": [
+   "number-field"
+  ],
+  "rel.equal_groups_total": [
+   "relation-field"
   ],
   "rel.how_many_groups": [
    "relation-field"
   ]
  },
- "chart": null,
+ "chart": {
+  "keys": "trace",
+  "given_rows": 1,
+  "columns": 5,
+  "rows": {},
+  "reads": {},
+  "cells": {}
+ },
  "bank": {
   "problems": 2
  },
@@ -72,12 +200,264 @@
     "seed": 1,
     "theta": {},
     "givens": {
+     "count": 10000,
+     "from_unit": 10,
+     "to_unit": 100000
+    }
+   },
+   {
+    "seed": 2,
+    "theta": {},
+    "givens": {
+     "count": 40,
+     "from_unit": 10000,
+     "to_unit": 100000
+    }
+   },
+   {
+    "seed": 3,
+    "theta": {},
+    "givens": {
+     "count": 9,
+     "from_unit": 100000,
+     "to_unit": 10
+    }
+   },
+   {
+    "seed": 4,
+    "theta": {},
+    "givens": {
+     "count": 100,
+     "from_unit": 100,
+     "to_unit": 10000
+    }
+   },
+   {
+    "seed": 5,
+    "theta": {},
+    "givens": {
+     "count": 1,
+     "from_unit": 100000,
+     "to_unit": 10000
+    }
+   },
+   {
+    "seed": 6,
+    "theta": {},
+    "givens": {
+     "count": 8,
+     "from_unit": 10000,
+     "to_unit": 1000
+    }
+   },
+   {
+    "seed": 7,
+    "theta": {},
+    "givens": {
+     "count": 4,
+     "from_unit": 100,
+     "to_unit": 10
+    }
+   },
+   {
+    "seed": 8,
+    "theta": {},
+    "givens": {
+     "count": 1000,
+     "from_unit": 100,
+     "to_unit": 100000
+    }
+   },
+   {
+    "seed": 9,
+    "theta": {},
+    "givens": {
+     "count": 1000,
+     "from_unit": 10,
+     "to_unit": 10000
+    }
+   },
+   {
+    "seed": 10,
+    "theta": {},
+    "givens": {
+     "count": 100,
+     "from_unit": 10,
+     "to_unit": 1000
+    }
+   },
+   {
+    "seed": 11,
+    "theta": {},
+    "givens": {
+     "count": 10,
+     "from_unit": 1000,
+     "to_unit": 10000
+    }
+   },
+   {
+    "seed": 12,
+    "theta": {},
+    "givens": {
      "count": 10,
      "from_unit": 100,
      "to_unit": 1000
     }
+   },
+   {
+    "seed": 13,
+    "theta": {},
+    "givens": {
+     "count": 1,
+     "from_unit": 10000,
+     "to_unit": 10
+    }
+   },
+   {
+    "seed": 14,
+    "theta": {},
+    "givens": {
+     "count": 1,
+     "from_unit": 100000,
+     "to_unit": 100
+    }
+   },
+   {
+    "seed": 15,
+    "theta": {},
+    "givens": {
+     "count": 100,
+     "from_unit": 1000,
+     "to_unit": 100000
+    }
+   },
+   {
+    "seed": 16,
+    "theta": {},
+    "givens": {
+     "count": 9,
+     "from_unit": 1000,
+     "to_unit": 10
+    }
+   },
+   {
+    "seed": 17,
+    "theta": {},
+    "givens": {
+     "count": 3,
+     "from_unit": 100000,
+     "to_unit": 1000
+    }
+   },
+   {
+    "seed": 18,
+    "theta": {},
+    "givens": {
+     "count": 3,
+     "from_unit": 10000,
+     "to_unit": 100
+    }
+   },
+   {
+    "seed": 19,
+    "theta": {},
+    "givens": {
+     "count": 90,
+     "from_unit": 10,
+     "to_unit": 100
+    }
+   },
+   {
+    "seed": 20,
+    "theta": {},
+    "givens": {
+     "count": 90,
+     "from_unit": 1000,
+     "to_unit": 10000
+    }
+   },
+   {
+    "seed": 21,
+    "theta": {},
+    "givens": {
+     "count": 90,
+     "from_unit": 100,
+     "to_unit": 1000
+    }
+   },
+   {
+    "seed": 22,
+    "theta": {},
+    "givens": {
+     "count": 9,
+     "from_unit": 100000,
+     "to_unit": 10000
+    }
+   },
+   {
+    "seed": 23,
+    "theta": {},
+    "givens": {
+     "count": 9,
+     "from_unit": 100000,
+     "to_unit": 100
+    }
+   },
+   {
+    "seed": 24,
+    "theta": {},
+    "givens": {
+     "count": 1,
+     "from_unit": 100000,
+     "to_unit": 10
+    }
+   },
+   {
+    "seed": 25,
+    "theta": {},
+    "givens": {
+     "count": 9,
+     "from_unit": 10000,
+     "to_unit": 10
+    }
+   },
+   {
+    "seed": 26,
+    "theta": {},
+    "givens": {
+     "count": 1,
+     "from_unit": 1000,
+     "to_unit": 10
+    }
+   },
+   {
+    "seed": 27,
+    "theta": {},
+    "givens": {
+     "count": 9,
+     "from_unit": 1000,
+     "to_unit": 100
+    }
+   },
+   {
+    "seed": 28,
+    "theta": {},
+    "givens": {
+     "count": 1,
+     "from_unit": 10000,
+     "to_unit": 1000
+    }
+   },
+   {
+    "seed": 29,
+    "theta": {},
+    "givens": {
+     "count": 10,
+     "from_unit": 10000,
+     "to_unit": 100000
+    }
    }
   ],
-  "passed_over": 0
+  "passed_over": 136
  }
 }

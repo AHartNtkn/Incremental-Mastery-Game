@@ -138,33 +138,31 @@ before. Where no n works, random play alone sizes it, and G4 reports it.
   of a problem met moments ago is clamped at elapsed 0.
 
 **Result.** 115 items are posed as groups (102 before): sizes 2 (66), 3
-(22), 4 (2), 5 (25). Gates against the run before: G4 545 pass, 29 fail
+(22), 4 (2), 5 (25). Gates against the run before: G4 548 pass, 26 fail
 (574, 0); G14 564, 10 (574, 0); every other gate unchanged. In the
 browser, a carry-or-not lesson posed a 5-problem worked example, practice
 groups and scored groups with no problem repeated while its class had an
 unmet one, and recorded every member shown (20 problems after one
 lesson).
 
-The 29 G4 failures are two-answer decisions where an answer class holds
-too few stored problems: 12 families store two problems (one per answer),
-9 store three, and 8 have a class too small for the group beside a larger
-one (`pv.decide_no_term` 9 and 1, `test.relation` 4 and 3). A posing
-can hold each problem once, so once the small class is used up the rest of
-the group is certain for a player who knows the answers' make-up: no group
-of these problems holds that player under MAX_GUESS. They passed G4 before
-only because groups repeated members or swapped one; the mixing player
-passed them at 1/2 then too. The 10 G14 failures are among them: their
-groups were five copies of two problems, which uniform random play counts
-as five guesses and the mixing player as one.
+The 26 G4 failures are decisions whose answer classes hold too few stored
+problems (§6). A posing can hold each problem once, so once a small class
+is used up the rest of the group is certain for a player who knows the
+answers' make-up: no group of these problems holds that player under
+MAX_GUESS. They passed G4 before only because groups repeated members or
+swapped one; the mixing player passed them at 1/2 then too. The 10 G14
+failures are among them: their groups were five copies of two problems,
+which uniform random play counts as five guesses and the mixing player as
+one.
 
 ## 5. Open
 
-- **Small classes.** Where the domain holds more problems of the small
-  class than the pool stores, the pool is short of them and they are
-  authored (note 39 S6; Anthony 12-02 19:52). Where the domain itself is
-  that small (a decision with two possible inputs), no posing of its
-  problems meets the bound, and whether such a step is posed alone at all
-  is a research question, as the constant step was (note 135).
+- **Small classes.** Where the domain itself is small (§6: a step whose
+  whole input is a sign, a truth value or a digit made by the step before
+  it), no posing of its problems meets the bound. Such a step is a rule
+  over a few symbols cut off from the step that makes its input, and
+  whether procedure P should cut it as its own skill at all is a research
+  question, as the constant step was (note 135).
 - **A better draw for small classes.** Drawing the whole class vector
   uniformly among those the class sizes allow is optimal for the sheet
   (1 over their number: classes of 4 and 3 give 25 vectors at n = 5,
@@ -180,3 +178,30 @@ as five guesses and the mixing player as one.
   an unrecalled problem's class, so it does not count this.
 - **Par for a larger group.** A drawn group larger than the item's own is
   graded against the item's par (`pace.ts`), so its time reads slower.
+
+## 6. Which failures were undersized pools (2026-12-03)
+
+Asked of the 29 items failing G4 after §4: is the problem space that
+small, or is the stored pool short (Anthony 12-03 00:19)?
+
+- **Pools short, filled (3 items, now pass).** Two regrouping items: the
+  family's draw produced three distinct problems where the domain holds
+  hundreds; it now draws a unit pair and a count (note 39 S6), and the
+  pool holds 30. One recall step: its harvest stopped after two
+  problems, because the Good–Turing stop read a tuple seen in every draw
+  as "nothing unseen" (note 128 §2 now counts a tuple once per drawn
+  problem and stops on it only after SEEDS + 1 draws); it holds 8.
+- **Digit inputs, partly filled (2 items, still fail).** Two tests whose
+  whole input is one digit (a remainder, a last digit): the domain is at
+  most ten problems and one class holds one or two of them.
+- **Finite by the cut (24 items, still fail).** Every other item is a
+  decision step whose whole input is a symbol the step before it made: a
+  comparison sign (three values), a truth value or pair of them (two or
+  four), or one digit (ten). Example: the step after comparing two
+  numbers that decides, from the sign alone, whether to keep the one held
+  or take the new one: "<" or ">" in, one of two moves out. Its domain is
+  two problems, not because it is memorization but because procedure P
+  cut it off from the comparison that feeds it. Every such step is a rule
+  over a small alphabet whose cases the player must all know, so a player
+  who knows the cases' make-up passes at 1/2 per member while the cases
+  last. That the skill has two problems is evidence the cut is wrong (§5).
