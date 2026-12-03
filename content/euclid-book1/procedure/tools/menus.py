@@ -209,7 +209,7 @@ class _RefusingLog(list):
             raise AssertionError("a reading within the margin")
 
 
-def search(rule, sig, a, goal, budget):
+def search(rule, sig, a, goal, budget, split=None):
     """Is there a tuple on which `rule` has a result with every kind in goal?
     Returns (True, used) when found, (False, used) when every tuple was
     tried, and (None, used) when the budget ran out first.
@@ -220,7 +220,13 @@ def search(rule, sig, a, goal, budget):
     every way of filling the holes, so the subtree is settled by that one run.
     This is exact: a hole raises a BaseException, which no production catches,
     on every read and every comparison. A `fact*` port is filled with every
-    accessible fact (the production is monotone in it)."""
+    accessible fact (the production is monotone in it).
+
+    split = (j, n): only the tuples whose first fact from a["fact"][n:] (the
+    facts added since an exhaustive search of a["fact"][:n] found nothing) is
+    at fact position j: the positions before j take the old facts, j the new
+    ones, the rest any. Over every fact position these are exactly the tuples
+    that search did not try."""
     pts = sorted(a["pt"].values(), key=lambda p: p["pt"])
     used = [0]
     share = P.SHARE.get(rule, ())
@@ -254,7 +260,11 @@ def search(rule, sig, a, goal, budget):
                 if allowed is not None:
                     cands = [c for c in cands if c["pt"] in allowed]
             else:
-                cands = [f for f in a["fact"] if P.port_ok(sig[i], f)]
+                fs = a["fact"]
+                if split is not None:
+                    j, n = split
+                    fs = fs[n:] if i == j else fs[:n] if i < j else fs
+                cands = [f for f in fs if P.port_ok(sig[i], f)]
             for c in cands:
                 t2 = list(tup)
                 t2[i] = c
@@ -322,6 +332,7 @@ def _menus_for_trace(flat, steps, givens, palette, read_last):
         last[scope] = st
     acc = {}
     known = {}                   # (rule, scope, goal) -> True once a binding is found
+    refused = {}                 # (rule, scope, goal, signature) -> (figure, facts) of a search that found none
     n_inc = 0
     for st, vals, scope in flat:
         a = acc.get(scope)
@@ -366,9 +377,28 @@ def _menus_for_trace(flat, steps, givens, palette, read_last):
                     # one search per production: its signatures share the LIMIT runs (a production
                     # with a counted port has a signature per count, up to the figure's points)
                     left = LIMIT
-                    for sig in signatures(other, len(a["pt"])):
-                        ok, ran = search(other, sig, a, goal, left)
+                    state = (scope, len(a["pt"]), len(a["obj"]), repr(P.READING["known"]))
+                    for k, sig in enumerate(signatures(other, len(a["pt"]))):
+                        # an exhaustive search that found nothing on the same figure (points,
+                        # objects, known lines) and fewer facts: only tuples with a new fact are
+                        # untried (search's split; a `fact*` port reads every fact, so it is redone)
+                        prev = refused.get((other, scope, goal, k))
+                        n = len(a["fact"])
+                        if prev is not None and prev[0] == state and "fact*" not in sig:
+                            ok, ran = (False, 0) if prev[1] == n else (None, 0)
+                            if prev[1] != n:
+                                ok = False
+                                for j in [i for i, t in enumerate(sig) if t.startswith("fact")]:
+                                    got, r_ = search(other, sig, a, goal, left - ran, (j, prev[1]))
+                                    ran += r_
+                                    if got is not False:
+                                        ok = got
+                                        break
+                        else:
+                            ok, ran = search(other, sig, a, goal, left)
                         left -= ran
+                        if ok is False:
+                            refused[(other, scope, goal, k)] = (state, n)
                         if ok:
                             verdict = True
                             break
