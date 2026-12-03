@@ -63,12 +63,10 @@
   "field_templates": {
    "number-field": {
     "language": "whole numbers written with at most 7 digits",
-    "editor": "digit tiles placed in the box, the last one taken back, enter",
     "parse": "integer"
    },
    "chart-field": {
     "language": "one digit 0-9 in each place of the chart",
-    "editor": "digit tiles placed in each cell, enter",
     "parse": "digits, lowest place first",
     "places": [
      "ones",
@@ -82,42 +80,34 @@
    },
    "fraction-field": {
     "language": "numerator over denominator, each at most 7 digits",
-    "editor": "digit tiles placed in each box, enter",
     "parse": "[n, d]"
    },
    "decimal-field": {
     "language": "0 or more digits, a point, one or two digits",
-    "editor": "digit tiles and a point tile placed in the box, enter",
     "parse": "decimal string"
    },
    "count-unit-field": {
     "language": "a count of at most 7 digits and the unit word tenths or hundredths",
-    "editor": "digit tiles in the count box and one of two unit tiles, enter",
     "parse": "[n, unit]"
    },
    "pair-field": {
     "language": "two whole numbers of at most 7 digits",
-    "editor": "digit tiles placed in each box, enter",
     "parse": "[a, b]"
    },
    "equation-field": {
     "language": "numbers, one letter and the signs + \u2212 \u00d7 \u00f7 =",
-    "editor": "number, sign and letter tiles placed in the box, enter",
     "parse": "equation string"
    },
    "relation-field": {
     "language": "one relation word of the relation vocabulary and its quantities in role boxes",
-    "editor": "one relation-word tile and digit tiles in the role boxes, enter",
     "parse": "the role list"
    },
    "answer-field": {
     "language": "one box per part of the answer, each holding a number of at most 7 digits, a fraction, a decimal, a word of the item's vocabulary or an equation",
-    "editor": "the tiles of those fields, one box per part, enter",
     "parse": "the list of parts"
    },
    "word-field": {
     "language": "one word or phrase of the type's vocabulary",
-    "editor": "one tile per word of the vocabulary, placed in the box, enter",
     "parse": "string"
    }
   },
@@ -143,7 +133,7 @@
     "gaps-of-row": "the row-gaps of the row the step's other ports are bound to",
     "places-of-chart": "the place labels of the chart holding the picked digit's number"
    },
-   "field": "a field template has no drop: its pick binds the step type's ports; the response is built from tiles placed in its boxes"
+   "field": "a field template has no drop: its pick binds the step type's ports; the response is constructed in the field by dragging, never typed (\u00a77.18 rule 8), by the construction the skill's interface gives it"
   },
   "laws": {
    "option-drop": {

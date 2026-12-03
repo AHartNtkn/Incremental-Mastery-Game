@@ -72,13 +72,13 @@ const canon = (ms: Move[]) => ms.map((m) => `${m.kind}(${m.args.join(",")})`).so
 export function g2ModeBlind<S>(cat: Catalog<S>, items: Item<S>[], walks = 20, moduleSources: Record<string, string> = {}): GateResult {
   const f: string[] = [];
   // Modules must not be able to see the session mode at all: no reference to it anywhere in their source
-  // (review P9). The one other thing named `mode` is a step type's gesture (drag or entry, §7.18 rule
-  // 7d), fixed per step type by the translation record and the same in every session mode. Only its
+  // (review P9). The one other thing named `mode` is a step type's gesture (always drag, §7.18 rule
+  // 8), fixed per step type by the translation record and the same in every session mode. Only its
   // whole forms are removed before the test: the field set from the record (`mode: tr.types[rule].mode`)
-  // and the field set or typed as a gesture literal (`mode: "drag"`, `mode?: "drag" | "entry"`). A
+  // and the field set or typed as a gesture literal (`mode: "drag"`, `mode?: "drag"`). A
   // `mode:` key with any other value, every other `mode`, the session's Mode type, a Session, and a
   // mode's name still fail (decisions "G2 looks for the session mode, not the gesture" and its review 3).
-  const lit = `(?:"drag"|"entry"|'drag'|'entry')`;
+  const lit = `(?:"drag"|'drag')`;
   const gesture = (src: string) => src
     .replace(/\bmode\s*:\s*tr\.types\[\s*\w+\s*\]\.mode\b/g, "")
     .replace(new RegExp(`\\bmode\\??\\s*:\\s*${lit}(?:\\s*\\|\\s*${lit})*`, "g"), "");

@@ -32,8 +32,8 @@ const problem: BankProblem = {
 };
 const tr: Translation = { types: {
   "add.ones": { mode: "drag", template: "number-board" }, "add.decide_carry": { mode: "drag", template: "option-drop" },
-  "add.tens_carry": { mode: "drag", template: "number-board" }, "write.two": { mode: "entry", template: "number-field" },
-  "add.tens": { mode: "drag", template: "number-board" }, "add.whole": { mode: "entry", template: "number-field" },
+  "add.tens_carry": { mode: "drag", template: "number-board" }, "write.two": { mode: "drag", template: "number-field" },
+  "add.tens": { mode: "drag", template: "number-board" }, "add.whole": { mode: "drag", template: "number-field" },
 }, conventions: { carriers: ["number-card", "option-chip", "answer-slot"] }, families: { add2: { layout_id: "rack" } } };
 const kit: TemplateKit = {
   responses: (template, step) => {

@@ -120,6 +120,10 @@ done.
     Each skill's own definition determines what its problems are and what
     form they take; every rule, gate and tool applies the same way to every
     skill, whatever its structure (the project lead, 12-03 13:10, 13:17, 13:18; A6).
+8. **No typing is not one answer form for everything.** Each answer is
+    constructed by the dragging method that fits its skill (a tree or
+    expression builder, tiles, or another structure); no construction is
+    a default for all (12-03 17:26; design.md A7, "Every input is a drag").
 
 **A ruling is recorded in the turn he gives it.** Whoever receives it
 puts his message, verbatim with the date and time (UTC), in `docs/vision/`,

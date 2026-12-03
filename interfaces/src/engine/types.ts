@@ -62,11 +62,11 @@ export interface MoveSpec<S> {
   /** The commit's result as the worked solution records it (note 15 §7.16 rule 5): a canonical,
    *  label-free value, compared with the trace step's result by G10. */
   result?(before: S, after: S, m: Move): string | number;
-  /** How the player commits (note 15 §7.18 rules 7–8): a drag on the input carriers, or an entry in
-   *  a field. Must equal the mode the subject's translation record assigns this step type (G11). */
-  mode?: "drag" | "entry";
-  /** The visible carriers this commit picks up and drops onto (drag), or the objects its field is
-   *  bound to (entry): ids from Item.display (G12). */
+  /** How the player commits: always a drag (P §7.18 rule 8: no text input). Must equal the mode the
+   *  subject's translation record assigns this step type (G11). */
+  mode?: "drag";
+  /** The visible carriers this commit picks up and drops onto, or the objects its field is bound to:
+   *  ids from Item.display (G12). */
   operands?(s: S, m: Move): string[];
   /** What is shown while the move is being dragged, before it is committed (G13). */
   preview?(s: S, m: Move): Carrier[];
@@ -89,12 +89,12 @@ export type Translation = {
   conventions?: { carriers?: string[]; bounds?: { epsilon?: number; N?: number; item_g?: number };
     /** Each template's pick and drop law (theory/69 §5): what a commit picks and where it drops. */
     laws?: Record<string, { pick: { binds: string; order?: string; state: string }; drop: null | { on: string; among: string } }>;
-    /** Each field template's declared parse: how a typed entry is read into the result. */
+    /** Each field template's declared parse: how what the player builds in the field is read into the result. */
     field_templates?: Record<string, { parse?: string }>;
     /** A supposition's relation-chips (a subject that publishes them: Book I's TRANSLATE.md §1), each with the
      *  ports its fact's terms are carried on, in port tokens: the step type `suppose` takes its ports from them. */
     relations?: Record<string, { words?: string; ports: string[] }> };
-  types: Record<string, { mode: "drag" | "entry"; template: string; min_evidence?: number }>;
+  types: Record<string, { mode: "drag"; template: string; min_evidence?: number }>;
   /** Recorded gate columns E_v (§7.18 rule 4): node -> other whole nodes executed on every admitted route. */
   columns?: Record<string, string[]>;
   families?: Record<string, { layout_id?: string; chart?: ChartLayout; rows?: Record<string, ChartCell["row"]>; tray?: unknown[] }>;

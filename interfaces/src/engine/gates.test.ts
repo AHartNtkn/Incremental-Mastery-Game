@@ -25,8 +25,8 @@ const problem: BankProblem = {
 };
 const tr: Translation = { types: {
   "add.ones": { mode: "drag", template: "number-board" }, "add.decide_carry": { mode: "drag", template: "option-drop" },
-  "add.tens_carry": { mode: "drag", template: "number-board" }, "write.two": { mode: "entry", template: "number-field" },
-  "add.tens": { mode: "drag", template: "number-board" }, "add.whole": { mode: "entry", template: "number-field" },
+  "add.tens_carry": { mode: "drag", template: "number-board" }, "write.two": { mode: "drag", template: "number-field" },
+  "add.tens": { mode: "drag", template: "number-board" }, "add.whole": { mode: "drag", template: "number-field" },
 }, conventions: { carriers: ["number-card", "option-chip", "answer-slot"] }, families: { add2: { layout_id: "rack" } } };
 const kit: TemplateKit = {
   responses: (template, step) => (template === "option-drop" ? step.options ?? [] : Array.from({ length: 100 }, (_, i) => JSON.stringify(i))),
@@ -120,8 +120,8 @@ describe("gates catch planted violations", () => {
     it("passes when every move declares its type's mode and template", () => {
       expect(g11Presentation(catalog, item, none, tr).findings).toEqual([]);
     });
-    it("fails a field where the translation assigns a drag", () => {
-      const t2: Translation = { ...tr, types: { ...tr.types, "write.two": { mode: "drag", template: "number-field" } } };
+    it("fails a template other than the one the translation assigns", () => {
+      const t2: Translation = { ...tr, types: { ...tr.types, "write.two": { mode: "drag", template: "number-board" } } };
       expect(g11Presentation(catalog, item, none, t2).pass).toBe(false);
     });
     it("fails without a translation record", () => {

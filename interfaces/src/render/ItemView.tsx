@@ -9,7 +9,7 @@
 // A drag picks carriers (a selected group, for a law that binds ports; one card for a law that binds
 // one) and drops them on a target the law names: an option chip, a detent of the number board, an
 // empty product place. A field template has no drop: the pick binds its ports, and the response is
-// built from tiles. For a law that binds ports, the commit is the act of the target's step type on the picked
+// constructed in the field. For a law that binds ports, the commit is the act of the target's step type on the picked
 // group with the target's response, whatever the group (theory/69 §4 rule 1): the item takes every
 // legal group, right or wrong, and the verdict is its own. Each such target names one step type: a
 // type's own row of chips, its own board, and its own field where two or more step types of the item
@@ -189,7 +189,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     const same = (byTemplate.get(template) ?? []).filter((o) => (kind === undefined || o.kind === kind) && (place !== undefined ? String(o.args[0]) === place : law?.pick.binds === "one" && law.drop?.among !== "operands" ? true : (ordered ? sameSeq : sameSet)(operands(o), pick)));
     const exact = same.find((o) => o.args[1] === response);
     if (exact) return exact;
-    // a response of the template's language the offers do not list (a detent, a value built from tiles)
+    // a response of the template's language the offers do not list (a detent, a value built in a field)
     const any = same[0];
     if (any && cat.spec(any.kind).accepts(s, { kind: any.kind, args: [any.args[0], response] })) return { kind: any.kind, args: [any.args[0], response] };
     return undefined;
@@ -341,7 +341,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     return { h: FRAME, at: (p: Xy): Xy => [FRAME / 2 + (p[0] - cx) * k, FRAME / 2 - (p[1] - cy) * k] };
   }, [figure.map((c) => c.id).join("\n")]); // eslint-disable-line react-hooks/exhaustive-deps -- the visible points
   const chart = item.layout?.chart;
-  // a field that writes a number into the chart, digit by place, is built from tiles in the chart's next free row
+  // a field that writes a number into the chart, digit by place, is built in the chart's next free row
   const rowField = chart ? templates.find((t) => !lawOf(t)?.drop && instrument.fields?.[t]?.parse === CHART_PARSE) : undefined;
 
   const targets = templates.map((t): [string, ReactElement | ReactElement[] | null] => [t, target(t)]);

@@ -90,6 +90,13 @@ Whether a step is dragged or typed is not his call: "The actual answer
 should come from some objective assessment of how to best convey the
 actual skill in question" (2026-11-25 18:45).
 
+> "every answer is now tiles" well, that's not necessarily what "no
+> typing" means. Tiles are one option, but declarative dragging has lots
+> of examples where trees/syntax can be constructed in cleaner ways. In
+> some cases, tiles might be the best option, but you should match the
+> method to the problem, not pick a default for everything.
+> (2026-12-03 17:26)
+
 ## 3. The interface never does a skill's work, and skills nest
 
 > if there's a skill somewhere corresponding to a particular step, then

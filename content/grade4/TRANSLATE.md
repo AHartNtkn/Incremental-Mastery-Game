@@ -64,8 +64,9 @@ can be used again. A tile released anywhere other than an empty chart cell
 goes back to the tray and commits nothing. A filled cell is not refilled,
 because the commit is final.
 
-**Field templates** (built from tiles placed in the field's boxes, never
-typed, then committed with enter; P §7.18 rule 8): number-field,
+**Field templates** (constructed by dragging, never typed, then committed
+with enter; P §7.18 rule 8; how each is constructed is its skill's
+interface's choice): number-field,
 chart-field (one digit per place, its places labelled ones, tens, hundreds,
 thousands, ten-thousands, hundred-thousands, millions, lowest first: the words
 the stored reasons use, `tools/teacher.py` `PLACE`; the chart layout draws the

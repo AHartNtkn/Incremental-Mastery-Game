@@ -36,10 +36,10 @@ const cells: ChartCell[] = [0, 1, 2].flatMap((col) => [
 ]);
 const tr: Translation = {
   types: {
-    "pv.split": { mode: "entry", template: "chart-field" }, "add.fact": { mode: "drag", template: "number-board" },
+    "pv.split": { mode: "drag", template: "chart-field" }, "add.fact": { mode: "drag", template: "number-board" },
     "add.decide_carry": { mode: "drag", template: "option-drop" }, "pv.ones": { mode: "drag", template: "tile-to-cell" },
     "pv.tens": { mode: "drag", template: "tile-to-cell" }, "copy": { mode: "drag", template: "slot-fill" },
-    "pv.compose": { mode: "entry", template: "number-field" },
+    "pv.compose": { mode: "drag", template: "number-field" },
   },
   conventions: { carriers: ["number-card", "option-chip", "chart-cell", "answer-slot"] },
   families: { addc: { layout_id: "chart", chart: { columns: 3, given_rows: 2, cells },

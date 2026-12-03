@@ -2211,3 +2211,13 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Who: Claude, at the project lead's request (12-03 16:47 UTC: "if you gave them to separate threads, then it would literally be impossible for exam questions to make their way into skills because the skill problem creation thread wouldn't be exposed to exam problems in the first place").
 - What: `procedure/tasks.md` lists every content-creation task, what each may and may never have in view, what crosses between them (made by tools, never typed), and how threads are organized: one thread per task type and subject, a thread never changes task type, briefs name paths and never paste content across a line, and each thread narrows its checkout to its row's paths. Its §5 lists where the current layout still crosses a line.
 - Why: five failures (posed exam problems, skills taken from standards, a DAG computed from presentation outputs, answer-field items, puzzles that were posed families) each happened because one thread held both the material and the task that must not depend on it. Taking the material away removes the cause; the checks that caught them treated symptoms.
+
+## 2026-12-03. Each answer's construction fits its skill
+
+**Who:** the project lead (2026-12-03 17:26 UTC): "Tiles are one option, but declarative dragging has lots of examples where trees/syntax can be constructed in cleaner ways. In some cases, tiles might be the best option, but you should match the method to the problem, not pick a default for everything."
+
+**What.** No text input (P §7.18 rule 8) does not fix one construction for every answer. Each field's answer is built by the dragging construction that fits its skill (a tree or expression builder, tiles, or another structure), chosen per skill as interface design, never a default for all. Grade 4's translation record and TRANSLATE.md say only that a field is constructed by dragging; they no longer name tiles. A translation record's step mode is always drag (`procedure/check.py`, `interfaces/src/engine/types.ts`): the typed "entry" mode is gone.
+
+**Why.** The project lead's words above, and the locked interfaces philosophy ("one kit for everything" means one library of components, not one component for every answer). The renderer still builds every field from tiles (`interfaces/src/render/ItemView.tsx` TileBox); choosing each skill's construction is the kit task's (`procedure/tasks.md`).
+
+**Governs:** content/grade4/TRANSLATE.md, content/grade4/procedure/tools/translate.py, procedure/check.py, interfaces/src/engine/types.ts

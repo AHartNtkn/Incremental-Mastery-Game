@@ -233,9 +233,9 @@ class PlantedViolations(unittest.TestCase):
         self.edit("translation.json", lambda d: d["types"].pop("u.carry"))
         self.assertFails("has no mode and template", "translate")
 
-    def test_entry_with_drag_template(self):
+    def test_typed_entry(self):
         self.edit("translation.json", lambda d: d["types"]["u.carry"].update(mode="entry"))
-        self.assertFails("not a published entry template", "translate")
+        self.assertFails("every commit is a drag", "translate")
 
     def test_nonpositive_evidence(self):
         self.edit("translation.json", lambda d: d["types"]["u.carry"].update(min_evidence=0))

@@ -479,12 +479,12 @@ class Checker:
                 self.fail(f"Translate: step type {rule} occurs in the traces but has no mode and template (§7.18 rule 7d: one template per type)")
                 continue
             mode = t.get("mode")
-            if mode not in ("drag", "entry"):
-                self.fail(f"Translate: step type {rule} has mode {mode!r}; it must be 'drag' or 'entry'")
-            # a field is built from tiles the player drags into it (no typed input, 2026-12-01), so a drag
-            # step may take a published field template as well as a drag one
-            elif t.get("template") not in ({**drags, **fields} if mode == "drag" else fields):
-                self.fail(f"Translate: step type {rule} uses template {t.get('template')!r}, which is not a published {mode} template (§7.18 rules 6, 7d)")
+            if mode != "drag":
+                self.fail(f"Translate: step type {rule} has mode {mode!r}; every commit is a drag (§7.18 rule 8)")
+            # a field's response is built by dragging, never typed (§7.18 rule 8), so a step may take a
+            # published field template as well as a drag one
+            elif t.get("template") not in {**drags, **fields}:
+                self.fail(f"Translate: step type {rule} uses template {t.get('template')!r}, which is not a published template (§7.18 rules 6, 7d)")
             # note 91 rule 1: e is taken over the type's required commits; free commits (every legal response a
             # correct act that continues a route) are listed beside it and never refuse the type. A null e
             # means no required commit, which only a non-empty free list can stand for.
