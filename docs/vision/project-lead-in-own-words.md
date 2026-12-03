@@ -17,8 +17,8 @@ thread in the project.
 - Where the project lead picked an option on a decision card, the option text was
   written by Claude. Those are marked **[option text by Claude]**.
 - The repo's `decisions.md` restates many
-  of these points. Those files are **Claude's paraphrase**, not the project lead's
-  words. Every point in them traces to a quote below, so they are not quoted
+  of these points. That file is **Claude's paraphrase**, not the project lead's
+  words. Every point in it traces to a quote below, so they are not quoted
   separately.
 - Long messages are quoted in full in the theme where most of their content
   belongs, and in part in other themes.

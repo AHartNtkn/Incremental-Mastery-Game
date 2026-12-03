@@ -7,15 +7,14 @@
 // Runs every item gate on the subject's compiled items (interfaces/src/<subject>/index.ts, made by the
 // interfaces stage), against the stored worked solutions of the posed problems (procedure/solved), the translation record
 // (procedure/translation.json) and the registry of productions (procedure/productions.py, roles and
-// the base B through procedure/construct.py). Gates that read the DAG (G6 edges, G7 palette and realized
-// calls, G15 gate columns) are not run here: the DAG is built from these routes after this stage, and
-// those gates reproduce it in the stage after the DAG.
+// the base B through procedure/construct.py). The DAG is built from the stored traces by the dag stage,
+// before this one; no gate here reads it.
 //
 // Writes, and nothing else:
 //   procedure/gates/report.md    every gate, item and finding (nothing is waived silently);
 //   procedure/gates/routes.json  schema routes/1: per item, whether its routes conform (G10 passes on the
 //                                routes the bounded search found) and, if so, each route found as the
-//                                method it realizes and its step sigs. The dag stage reads it.
+//                                method it realizes and its step sigs.
 // The route search is bounded (P §7.15 item 12 as amended 2026-12-01): it stops at --state-limit states
 // (default 20,000) and an unfinished search is not a failure. Each gate runs in its own try/catch, and
 // any gate that takes over 5 s on one item is printed.

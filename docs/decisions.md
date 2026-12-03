@@ -845,11 +845,9 @@ Grade 4 writes no such file and is unchanged: its check passes.
 
 **Who:** the project lead (2026-11-26 16:01, after playing the prototype)
 
-**What.** - Text on the game's screen is **only essential text**, replacing "minimize text". What is essential is set by one test: if the player can't predict what will happen, an indicator is missing.
-- Every bar shows a ticking countdown and the icon of what comes when it fills (`docs/brainstorm/09-the-screen.md`, "Every bar counts down"). Applied in `game/src/ui/`: research bars, the harvest meter and granary, and a day bar.
-- Audit of the whole screen against the test, applied the same day: task rewards are marked as harvest (🌾); the counter says when the harvest fills or stops, what to do when it is full, when the next day starts, and how many offered plots can be built today; an unaffordable plot says when it will be affordable; the task card says whether the current problem counts; a miss says when the next try comes; the town hall says what it is waiting for.
+**What.** Text on the screen is only what the player needs to predict what will happen (design.md, "Philosophy: the player's screen"). Every bar shows a ticking countdown and the icon of what comes when it fills (brainstorm 09, "Every bar counts down"): the research bars, the inspiration meter and the day bar in `game/src/ui/`. Every reward is shown before the task, an unaffordable plot says when it will be affordable, the task card says whether the current problem counts, and a miss says when the next try comes.
 
-**Why.** The project lead, 2026-11-26 16:01, after playing the prototype (`docs/vision/gameplay-in-the-project-leads-words.md`): a filling bar alone doesn't show it is moving, there was no indication of what happens when bars fill, and "'Minimal text' should have been phrased 'only essential text'. If the player can't predict what will happen, there's missing indicators." It also follows from his 2026-11-25 rule that the player is told rewards beforehand and that information relevant to attention is available. Now stated in design.md's screen philosophy.
+**Why.** The project lead, 2026-11-26 16:01, after playing the prototype (`docs/vision/gameplay-in-the-project-leads-words.md`): a filling bar alone doesn't show it is moving or what happens when it fills, and "If the player can't predict what will happen, there's missing indicators."
 
 **Governs:** What the player sees: docs/brainstorm/09-the-screen.md, game/src/ui/
 

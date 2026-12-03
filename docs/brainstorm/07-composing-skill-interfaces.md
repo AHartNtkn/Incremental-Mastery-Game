@@ -11,10 +11,7 @@ the dragging interfaces of [brainstorm 06](06-declarative-dragging-for-skill-tes
 > linear equation solving applet. It may be useful to create a broad
 > framework to implement that consistently and coherently.
 
-This note is that framework, at the level of design. The prototypes stay as
-they are: they were sketches of what a dragging interface looks like, and
-they break several of the rules below on purpose or by accident (listed in
-§6). The research questions the framework leaves open are in
+This note is that framework, at the level of design. The research questions the framework leaves open are in
 [`theory/23`](../theory/archive/23-interface-composition-ask.md). The examples
 here (fractions, linear equations, Euclid) only illustrate the rules. They
 are not proposed DAG content.
@@ -36,9 +33,9 @@ are not proposed DAG content.
    are the parent's moves plus every hole filled, recursively. So a
    problem's components are fixed by its construction and read off the log,
    with no tagging.
-5. **Lessons and tests use the same interface.** They differ in feedback
-   (a lesson says after a move whether it was right, and why), in worked
-   examples, and in which problems are chosen. They never differ in which
+5. **Lessons and tests use the same interface.** They differ in what
+   follows a wrong answer (a lesson shows how the problem goes and poses a
+   new one), in worked examples, and in which problems are chosen. They never differ in which
    moves are offered or what the interface computes, and no mode refuses a
    move (decision 2026-12-01 "Items are playgrounds, not replays of one
    stored method"). That removes the lesson/test mismatch note 22 found,
@@ -244,11 +241,12 @@ units of its own (note 15 Proposition 9c).
 
 ## 5. Lessons and tests
 
-The prototypes made lessons easier by offering only legal moves and showing
-results. Both are automation under the rule: filtering legal moves performs
+Making lessons easier by offering only legal moves, or by showing results,
+is automation under the rule: filtering legal moves performs
 the recognition step, and showing a computed result performs the execution
-step. They are also what made note 22's coverage counterexamples possible
-(lessons left out steps that tests required).
+step. The first prototypes did both, and that is what made note 22's
+coverage counterexamples possible (lessons left out steps that tests
+required).
 
 Under the framework:
 
@@ -257,13 +255,13 @@ Under the framework:
 | Moves offered | same | same |
 | What the interface computes | floor only | floor only |
 | Holes | same | same |
-| After a move breaks a rule | kept, with the reason | kept, consequences follow |
-| After a wrong hole value | kept, with the reason | kept |
-| Submission | names the unmet requirement; retry, and the third wrong submission ends the lesson for the day | pass or fail; one submission |
-| Worked examples | yes (read, then do) | no |
+| After a move breaks a rule | kept; undo is free | kept; undo is free |
+| After a wrong hole value | kept | kept |
+| Submission | judged by its end state; a wrong one shows how it goes from where it went wrong, then a new problem; the third wrong answer ends the lesson for the day | judged by its end state; one submission |
+| Worked examples | yes (done under the guide, and open to look back at during practice) | no |
 
-Feedback after a committed move doesn't do the step for the player: the
-player already made the choice. So lessons and tests require the same units,
+Showing how a problem goes after a wrong answer doesn't do the step for the
+player: the player already made the choice. So lessons and tests require the same units,
 and note 22's coverage condition reduces to sequencing: practise each unit
 before a gate row uses it.
 
@@ -274,8 +272,8 @@ interface has to let the player make the wrong move. A drag in a dragging
 interface has a finite list of targets, so the list is a menu, and the menu
 decides the guess rate and which confusions can show up. Offering every move
 the interface's grammar can form (any term to any place, any card on any
-card) is the natural default. Whether that is the right menu, and what to do
-where it is too large or too small, is open (theory/23, C3).
+card) is the natural default. When that is the right menu, and what to do
+where it is too large or too small, is §9, C3.
 
 ### Previews
 
@@ -287,8 +285,8 @@ turns predicting a move's result into trying it. It is not automation, but
 it changes what a correctness-only item can force, in the same way a derived
 move does (note 15 §7.9 item 4): an item forces prediction only if trying
 would take longer than the time allowed. So previews are allowed, and the log
-records how long a drag hovered and over which targets. Whether that hover
-record is usable evidence is part of theory/23, C4.
+records how long a drag hovered and over which targets. When that hover
+record is usable evidence is §9, C4.
 
 ### One commit per unit
 
@@ -297,13 +295,12 @@ recognises the triangles, applies side-angle-side and picks the conclusion
 in one drop) is a leap that the log can't see (note 22 T5c). Each unit
 instance gets its own committed gesture: choose the rule, then match the
 parts, then choose the conclusion. That lengthens items, which is the same
-observation-grain trade-off as expanded holes (theory/23, C2).
+observation-grain trade-off as expanded holes (§9, C2).
 
 ## 6. The trial's interface issues, mapped
 
-Issues raised by notes 21 and 22, and where each lands. The prototypes are
-not being changed; the right column says what a real interface built under
-this framework does.
+Issues raised by notes 21 and 22, and what an interface built under this
+framework does about each.
 
 | Issue | Framework |
 |---|---|
@@ -378,7 +375,7 @@ difference is how much the guide says. An instructional step is directed
 move by move, with its annotation. A non-instructional step gets no
 explanation and no move-by-move direction: the guide only names what to do
 ("reduce this") and the player does it themselves, usually in compact form
-(typing the reduced fraction). If they get it wrong there, that step turns
+(filling in the reduced fraction as one move). If they get it wrong there, that step turns
 instructional (below). In the project lead's example, by the time a player reaches
 linear equations, fraction reduction is mastered, so its steps inside a
 linear-equation script are non-instructional and the correction stays on the
@@ -419,8 +416,10 @@ after it was directed. The log records which (with the step's onset, the
 reveal time and the move time). A player who knows the skill sees almost no
 highlights; a player who doesn't waits a moment and gets full directions.
 
-How to set the delay and how to turn these times into evidence of mastery
-is not settled: note 22 showed latency alone gives no absolute recall, and
+The game sets the delay to zero until C6b's rule for it is applied
+(decision 2026-11-26, "The game's guide shows each direction at once").
+How to set it and how to turn these times into evidence of mastery is
+hard: note 22 showed latency alone gives no absolute recall, and
 a reading-speed or motor-speed difference between players can mimic it.
 That was theory/23, C6. Theory/25 keeps the shape of the working rule
 (unaided correct moves are evidence, they can move a player along faster,

@@ -1328,9 +1328,8 @@ rules that close them:
    and passes the dedicated-gate test (and the two-distance test where a
    shortcut is possible). Until then it and its edges are reported as
    provisional.
-8. **(Replaced by §7.16 item 4.)** ~~A choice is a step only where the
-   interface poses it.~~ This let the interface decide what the trace
-   records; the trace now decides what the interface poses.
+8. **Replaced by §7.16 item 4:** the trace decides what the interface
+   poses, never the reverse.
 9. **Executions, inferences and recognitions are never merged by
    co-occurrence.** Two such steps that always appear together in the bank
    still get separate gates; co-occurrence in a finite bank is an artefact
@@ -1400,19 +1399,7 @@ rules that close them:
     search that stops early is not a failure. The reason a search exists at
     all is real: a shortcut lets a player pass without the skill. The
     reason it was exhaustive was not: no recorded failure needed it, and it
-    made one gates run take over 16 minutes. The original text, for
-    reference: ~~Certifying a gate's route set ([note 37](../docs/theory/archive/37-certifying-route-sets-answer.md)).~~
-    An admitted route is a successful history with no successful history
-    on a proper subset of its commits. Exhaustive search can need one
-    inspection per reachable construction set; the savings come from
-    proving which constructions a success needs and from contracting a
-    provider to one move, which is sound only when every expansion of the
-    caller's skeleton matches the caller's admitted routes in both
-    directions. A search stopped at depth k proves only the admitted
-    routes through k (plus separately proved longer witnesses); until the
-    set is certified, the gate's edges are provisional. Among items that
-    certify the same claims, pick the cheapest to certify under costs
-    declared before searching.
+    made one gates run take over 16 minutes.
 
 ### 7.16 The worked solution comes first (rules from the answer-only guides)
 
