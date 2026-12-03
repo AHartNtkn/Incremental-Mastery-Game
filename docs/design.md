@@ -130,7 +130,7 @@ thread messages (`understanding/project-lead-project-chat-complete.md`,
 `understanding/project-lead-threads-complete.md` in the project folder) and
 [`vision/`](vision/). Quotes are exact. A decision, note, registry answer
 or piece of code that contradicts this file is fixed to agree with it,
-after [`UNDERSTANDING.md`](../UNDERSTANDING.md) (how to work). Part A
+after the locked philosophy sections. Part A
 changes by a new statement of his goals; the design changes by a resolved
 result.
 
@@ -214,9 +214,8 @@ available, they should dominate the other options" (11-26 18:58).
   mechanism. If you skipped reviews, the only thing that would lead to is
   something being harvestable for a long period of time. You wouldn't get
   anything from that. In fact, you would be losing in opportunity cost if
-  you delayed reviews" (11-26 19:41). The project lead's confirmed summary: "Reviews
-  work as a capped grow-and-harvest, sized by the time until the next
-  review" (UNDERSTANDING.md §5).
+  you delayed reviews" (11-26 19:41). Reviews work as a capped grow-and-harvest, sized by the time until
+  the next review.
 - **Study sets how long the town works; knowledge sets how fast; the
   player returns to harvest it.** The project lead accepted (11-24 17:35) the
   proposal "Study sets how long the town works, and what you know sets how

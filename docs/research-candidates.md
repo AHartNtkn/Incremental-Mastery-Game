@@ -1,7 +1,6 @@
 # Research candidates: where "perfect" is not yet defined
 
-The start of a standing, always-on search ([`UNDERSTANDING.md`](../UNDERSTANDING.md)
-§3; CLAUDE.md rule 2). Claude is always searching for "ambitious research
+The start of a standing, always-on search (CLAUDE.md rule 2). Claude is always searching for "ambitious research
 questions whose solutions would reduce ambiguity for any part of the
 project. It's not for getting unstuck, its for making things absolutely
 perfect when it's not clear what perfection looks like yet" (the project lead,
@@ -18,7 +17,7 @@ derivation settles becomes Claude's research note instead. One whose inputs
 have no source waits until they have one.
 
 Candidates 2, 3, 4 and 7 build on the finished mastery, credit-assignment
-and scheduling research (`UNDERSTANDING.md` §3: "a result to build on, not
+and scheduling research (CLAUDE.md rule 2: "a result to build on, not
 the project's ongoing description"). Each takes those results as given and
 asks only about a place where the running game departs from them: a
 stand-in (4), a parameter from outside the project (2), a provisional
@@ -382,7 +381,7 @@ and 108.
 
 **Why it is here.** "How to coordinate the AI work is itself a research
 program for the external researchers. My own patches alone can't settle
-it" (`UNDERSTANDING.md` §6, from the project lead 2026-11-30 00:33 to 00:35 UTC).
+it" (the project lead, 2026-11-30 00:33 to 00:35 UTC).
 [Note 92](theory/92-coordination-research-program.md) is the
 program's index: its §3 lists the decisions a coordination design rests
 on, and each becomes an ask by A1 to A9. The in-house review rounds of the

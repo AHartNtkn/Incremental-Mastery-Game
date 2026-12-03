@@ -29,7 +29,6 @@ rules, and which documents govern which task.
 
 | Path | What it holds |
 | --- | --- |
-| [`UNDERSTANDING.md`](UNDERSTANDING.md) | The project lead's confirmed statement of what the project is and how to work on it. |
 | [`docs/design.md`](docs/design.md) | **The game's one design**: the project lead's goals (Part A), the resolved research that settles the design within them (Part R), and the design derived from both. Research is the bigger authority; nothing is guessed. Anything that contradicts it is fixed. |
 | [`docs/vision/`](docs/vision/) | The project lead's words verbatim. [`interfaces-in-the-project-leads-words.md`](docs/vision/interfaces-in-the-project-leads-words.md) is design.md's interfaces part. |
 | [`docs/questions.md`](docs/questions.md) | Every governing question, its current answer (agreeing with design.md) and the code that implements it. An answer is replaced, never removed, while its question stands. |

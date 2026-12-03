@@ -20,7 +20,7 @@ The rules for building a subject: procedure P, its order of work, and the
 translation of sampled problems into hands-on items. Moved here verbatim
 from note 15 §7 by decision 2026-12-01 "Revert the Nov 30 framing changes;
 note 15 §7 stays in procedure/P.md" (operating rules don't belong in theory
-notes, UNDERSTANDING.md §3). The
+notes, CLAUDE.md rule 2). The
 numbering is kept, so a citation of "note 15 §7.N" or "§7.N rule k" in code,
 data or a review means the same section here. New citations write
 "P §7.N". The mathematics that §7 rests on is in

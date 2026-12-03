@@ -12,7 +12,7 @@ because it looks unjustified, unsourced, or in the way of something else. Before
 or supersede anything, find the question it answers here. If the question still stands, put the
 replacement in the row first and record the old answer under [Answers removed](#answers-removed).
 Only the project lead withdraws a question. A question Claude posed in `docs/theory/` is part of the research
-programme he asked for (UNDERSTANDING.md §3), so "Claude asked it" does not withdraw it.
+programme he asked for (CLAUDE.md binding rule 2), so "Claude asked it" does not withdraw it.
 
 `procedure/answers.py` enforces this. It runs as the pre-commit hook and in under a second refuses:
 a current answer whose anchor no longer resolves (a file gone, or a quoted symbol or heading gone from

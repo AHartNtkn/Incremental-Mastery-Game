@@ -478,6 +478,9 @@ it prevents. Anything not listed here has no standing; remove it if found.
 - Record decisions by hand at the end of `docs/decisions.md`: date, who
   decided, what, why, and what it supersedes.
 - Keep commit subjects short; detail goes in the body.
+- With the project lead: explain before acting, and when something he
+  said is unclear, ask rather than reply "understood". Treat advice,
+  his included, as advice: think it through before acting on it.
 - `procedure/env-setup.sh` sets `pull.rebase`, removes the withdrawn hooks
   from older clones, and installs the game's and the interfaces' npm
   packages; `node_modules/` is never tracked.
