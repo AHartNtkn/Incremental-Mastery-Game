@@ -4,6 +4,10 @@
 
 > **Locked.** Approved by the project lead on 2026-12-03. It changes only when the project lead approves the specific change. Propose edits; never make them.
 
+**What puzzles are for.** Lessons and reviews teach the skills and check them. Puzzles are where the player gets to use those skills freely. Each puzzle is a building problem: the player puts together their own solution out of the tools they've learned, and any solution that works counts. The pleasure is in making something that's yours, and then finding a cleverer way to make it.
+
+**Room to go deep.** A good puzzle keeps rewarding thought long after it's first solved. Seeing that better results exist tells the player there's a trick still to find. Hunting for it pushes them to understand their tools well enough to use them in ways no lesson showed.
+
 **Made from the finished kit.** Puzzles are designed after the skill graph and its interfaces are complete, from those same components. A puzzle's moves are the moves the player learned in lessons.
 
 **Held to the standard of a good puzzle game.** Each puzzle is a carefully designed piece of work, not a dressed-up exercise. It should be worth playing even for someone who isn't trying to earn anything from it.
