@@ -7,8 +7,8 @@ files; `procedure/check.py` calls the same functions on the stored sources
 and compares, so the check reproduces the construction instead of
 implementing the rule a second time (note 56 §2).
 
-  signature(proc)         the subject's productions, with B derived from the
-                          gestures (B = G, note 43 Q1; note 15 §7.15 item 6)
+  signature(proc)         the subject's productions, with B read from their
+                          `base` reasons (P §7.15 item 6)
   port_table(P), fits(..) the sort of carrier each input port takes, as data
                           the item compiler reads (note 69 §5)
   rows(bank, P)           each (problem, method)'s step types (Σ_D's sources)
@@ -40,12 +40,15 @@ class ConstructionError(Exception):
 # ---------------------------------------------------------------- the signature and B
 
 def base_of(productions):
-    """B = G: exactly the productions an interface gesture performs directly (note 43 Q1)."""
-    return {k for k, p in productions.items() if p.get("gesture")}
+    """The base: the productions the subject declares every player it is meant for can already do.
+
+    A production is in the base when it carries `base`, the reason no such player could plausibly
+    fail it (P "Where the graph starts"). Everything else is a skill."""
+    return {k for k, p in productions.items() if p.get("base")}
 
 
 def signature(proc):
-    """Load content/<subject>/procedure/productions.py with BASE derived from the gestures.
+    """Load content/<subject>/procedure/productions.py with BASE read from the `base` reasons.
 
     A subject may bind BASE = construct.base_of(PRODUCTIONS) for its own tools; any other value is
     a second, hand-written copy of a derived set and is refused."""
@@ -58,9 +61,9 @@ def signature(proc):
     if declared is not None and set(declared) != derived:
         extra, missing = sorted(set(declared) - derived), sorted(derived - set(declared))
         raise ConstructionError(
-            f"Base: BASE is derived from the gestures (note 43 Q1), but productions.py declares a different set "
-            f"(declared without a gesture: {extra}; gestures not declared: {missing}). "
-            f"Bind BASE = {{k for k, p in PRODUCTIONS.items() if p.get('gesture')}} or delete it.")
+            f"Base: BASE is read from the productions' `base` reasons, but productions.py declares a different set "
+            f"(declared without a reason: {extra}; with a reason but not declared: {missing}). "
+            f"Bind BASE = {{k for k, p in PRODUCTIONS.items() if p.get('base')}} or delete it.")
     decision_declarations(mod.PRODUCTIONS)
     mod.BASE = derived
     for name in ("READERS", "CHECKERS"):

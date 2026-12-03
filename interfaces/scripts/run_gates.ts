@@ -7,7 +7,7 @@
 // Runs every item gate on the subject's compiled items (interfaces/src/<subject>/index.ts, made by the
 // interfaces stage), against the stored worked solutions (procedure/bank), the translation record
 // (procedure/translation.json) and the registry of productions (procedure/productions.py, roles and
-// B = G through procedure/construct.py). Gates that read the DAG (G6 edges, G7 palette and realized
+// the base B through procedure/construct.py). Gates that read the DAG (G6 edges, G7 palette and realized
 // calls, G15 gate columns) are not run here: the DAG is built from these routes after this stage, and
 // those gates reproduce it in the stage after the DAG.
 //
@@ -56,7 +56,7 @@ for (const n of readdirSync(join(PROC, "bank"))) if (n.endsWith(".json")) { cons
 // solutions read as one problem, the one engine/compile.ts together() makes: that is its stored solution
 for (const r of Object.values(compiled.items as Record<string, { together?: BankProblem[] }>))
   if (r.together && r.together.length > 1) { const q = together(r.together, {} as TemplateKit).problem; bank[q.id] = q; }
-// The registry G1 checks against: every production with its role, and B = G (note 43 Q1).
+// The registry G1 checks against: every production with its role, and the base B.
 const reg: Registry = { ...JSON.parse(execFileSync("python3", ["-c",
   "import json,sys; sys.path.insert(0, sys.argv[1]); import construct as C; P = C.signature(sys.argv[2]).PRODUCTIONS; " +
   "print(json.dumps({'registry': {k: {'role': p.get('role') or 'base'} for k, p in sorted(P.items())}, 'base': sorted(C.base_of(P))}))",

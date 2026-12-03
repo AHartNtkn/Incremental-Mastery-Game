@@ -12,7 +12,7 @@ from check import Checker  # noqa: E402
 
 class P:
     PRODUCTIONS = {"x": {"role": "execute"}, "y": {"role": "execute"}, "c1": {"role": "choose"}, "c2": {"role": "choose"},
-                   "b": {"role": "execute", "gesture": "tap"}}
+                   "b": {"role": "execute", "gesture": "tap", "base": "tapping"}}
     BASE = {"b"}
 
 
@@ -171,13 +171,13 @@ class JointSelection(unittest.TestCase):
 
 
 class Signature(unittest.TestCase):
-    def test_declared_base_must_be_the_derived_one(self):
+    def test_declared_base_must_match_the_base_reasons(self):
         tmp = pathlib.Path(tempfile.mkdtemp())
         try:
-            (tmp / "productions.py").write_text('PRODUCTIONS = {"a": dict(role="execute", gesture="g"), "b": dict(role="execute")}\nBASE = {"a", "b"}\n')
-            with self.assertRaisesRegex(ConstructionError, "BASE is derived"):
+            (tmp / "productions.py").write_text('PRODUCTIONS = {"a": dict(role="execute", base="r"), "b": dict(role="execute")}\nBASE = {"a", "b"}\n')
+            with self.assertRaisesRegex(ConstructionError, "BASE is read from"):
                 construct.signature(tmp)
-            (tmp / "productions.py").write_text('PRODUCTIONS = {"a": dict(role="execute", gesture="g"), "b": dict(role="execute")}\n')
+            (tmp / "productions.py").write_text('PRODUCTIONS = {"a": dict(role="execute", base="r"), "b": dict(role="execute")}\n')
             self.assertEqual(construct.signature(tmp).BASE, {"a"})
         finally:
             shutil.rmtree(tmp)

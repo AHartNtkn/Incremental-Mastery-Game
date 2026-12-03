@@ -11,11 +11,12 @@ pick fails the step check. (Formerly keyed by the option picked under
 §7.15 item 13, which now governs only picks among rival productions and
 choices among admitted methods.)
 
-Base (note 43): exactly the operations a gesture performs directly: moving
-a value, unchanged, to another place on the display (`copy`) and writing
-the parts of an answer in the answer boxes (`ans.state`; the gesture is a
-field, LOG item 80). Every other production, the
-number facts included, needs an instructional account.
+Base: what every player the course is for can already do, kept as small
+as possible (P "Where the graph starts"): moving a value, unchanged, to
+another place on the display (`copy`) and writing the parts of an answer
+already reached in the answer boxes (`ans.state`; the gesture is a field,
+LOG item 80). Each carries `base`, its reason. Every other production,
+the number facts included, is a skill.
 
 Givens that are pictures (shapes cut into parts, a scale, a number line, a
 figure of rays, a protractor reading) are displayed objects, not numbers:
@@ -366,10 +367,12 @@ def _leftover_kind(part):
 
 
 PRODUCTIONS = {
-    # ---- base: gesture transports (note 43)
-    "copy": dict(role="execute", arity=1, run=lambda v: v[0], gesture="drag a value to a place"),
+    # ---- base: what every player the course is for can already do
+    "copy": dict(role="execute", arity=1, run=lambda v: v[0], gesture="drag a value to a place",
+                 base="moving a value, unchanged, to another place; which value and where are separate steps"),
     "ans.state": dict(role="execute", arity=None, run=lambda v: v[0] if len(v) == 1 else list(v),
-                      gesture="write the answer's parts in the answer boxes"),
+                      gesture="write the answer's parts in the answer boxes",
+                      base="putting an answer already reached into the answer boxes"),
 
     # ---- place value
     "pv.split": dict(role="execute", arity=1, run=lambda v: _split(v[0]),
@@ -789,8 +792,8 @@ PRODUCTIONS["rel.arrays"] = dict(role="recognize", arity=1, in_bounds=lambda v: 
 # [lo, hi] (hi None: no end), so a field's accepted count over its whole language is exact (note 15 §7.18 rule 8;
 # tools/translate.py reproduces the runs against the check on the board and at every run's ends)
 
-# B is derived, never declared: exactly the productions a gesture performs (note 43 Q1; procedure/construct.py base_of)
-BASE = {k for k, p in PRODUCTIONS.items() if p.get("gesture")}
+# B is read from the `base` reasons (procedure/construct.py base_of)
+BASE = {k for k, p in PRODUCTIONS.items() if p.get("base")}
 READERS = set()
 
 

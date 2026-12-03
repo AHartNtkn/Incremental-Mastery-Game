@@ -166,13 +166,13 @@ class PlantedViolations(unittest.TestCase):
         self.prod_edit('"u.write_ones": [["number"]]', '"u.write_ones": [["tally"]]')
         self.assertFails("port sort 'tally' is not in SORTS")
 
-    def test_base_without_gesture(self):
-        self.prod_edit(', gesture="drop_sum_tile3"', "")
-        self.assertFails("BASE is derived from the gestures")
+    def test_base_without_reason(self):
+        self.prod_edit(', base="adding three digits"', "")
+        self.assertFails("BASE is read from the productions' `base` reasons")
 
-    def test_gesture_not_base(self):
-        self.prod_edit('"u.carry": dict(role="execute", arity=1, run=lambda v: v[0] // 10)', '"u.carry": dict(role="execute", arity=1, run=lambda v: v[0] // 10, gesture="g")')
-        self.assertFails("BASE is derived from the gestures")
+    def test_reason_not_in_base(self):
+        self.prod_edit('"u.carry": dict(role="execute", arity=1, run=lambda v: v[0] // 10)', '"u.carry": dict(role="execute", arity=1, run=lambda v: v[0] // 10, base="r")')
+        self.assertFails("BASE is read from the productions' `base` reasons")
 
     def test_out_of_bounds_base(self):
         self.edit("bank/p1.json", lambda d: d["traces"][0]["steps"][0].update(inputs=["given:a1", "step:s9"]))

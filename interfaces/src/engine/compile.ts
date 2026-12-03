@@ -293,7 +293,7 @@ export type CompileOptions = {
   claim?: string;
   /** The goal as one sentence (§7.18 rule 10): the family's declared requested result. */
   prompt: string;
-  /** Step types that are base (B = G: derived from the gestures, procedure/construct.py base_of). */
+  /** Step types that are base (read from the productions' `base` reasons, procedure/construct.py base_of). */
   base: Set<string>;
   roles?: Record<string, Role>;
   /** Where a trace step's product sits on a chart (theory/79 §1): its column, production and ordinal,

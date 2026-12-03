@@ -1,7 +1,7 @@
 # Toy subject for testing the procedure check: adding two-digit numbers.
 PRODUCTIONS = {
-    "base.add_digits": dict(role="execute", arity=2, run=lambda v: v[0] + v[1], in_bounds=lambda v: all(0 <= x <= 9 for x in v), gesture="drop_sum_tile"),
-    "base.add3": dict(role="execute", arity=3, run=lambda v: v[0] + v[1] + v[2], in_bounds=lambda v: all(0 <= x <= 9 for x in v), gesture="drop_sum_tile3"),
+    "base.add_digits": dict(role="execute", arity=2, run=lambda v: v[0] + v[1], in_bounds=lambda v: all(0 <= x <= 9 for x in v), gesture="drop_sum_tile", base="adding two digits"),
+    "base.add3": dict(role="execute", arity=3, run=lambda v: v[0] + v[1] + v[2], in_bounds=lambda v: all(0 <= x <= 9 for x in v), gesture="drop_sum_tile3", base="adding three digits"),
     "u.write_ones": dict(role="execute", arity=1, run=lambda v: v[0] % 10),
     "u.carry": dict(role="execute", arity=1, run=lambda v: v[0] // 10),
     "u.compose": dict(role="execute", arity=2, run=lambda v: 10 * v[0] + v[1]),

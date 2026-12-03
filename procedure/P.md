@@ -251,7 +251,7 @@ what it guarantees.
   Their per-module checking supplies the "every trace solves its problem"
   requirement for proofs and other non-executable solutions.
 - *The base repertoire* B ⊆ Σ contains the operations assumed reliable on
-  entry. Declare B by the direct-gesture rule of §7.15 item 6.
+  entry. Declare B by §7.15 item 6.
 - Where several solvers are possible, take the one with the shortest
   description of solver plus traces over D (minimum description length;
   Grünwald 2007), the criterion library-learning systems use to find
@@ -1309,9 +1309,11 @@ rules that close them:
    only where the interface asks for it as an explicit commit, and it has
    its own key (Boolean answer kind). A unit that no gate's route calls is
    not a DAG node, even if a gate for it can be realized.
-6. **Declare exactly the direct primitive operations as base.** Match
-   each bounded production to the effect the player performs with the
-   gesture. Keep that commit in the worked solution. Choosing where to
+6. **Declare the base by "Where the graph starts" (top of this file).**
+   A production is base only when no player the subject is meant for
+   could plausibly fail it; each base production carries `base`, that
+   reason, and `construct.base_of` reads B from them. Keep a base commit
+   in the worked solution. Choosing where to
    apply an operation is a separate step. A certified free reading
    supplies a displayed input (§7.16 item 9). Account for every other
    active production when splitting and assigning units. Players who

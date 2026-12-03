@@ -89,8 +89,8 @@ says so.
    wrong trace: it spells out steps nobody performs separately and can
    take a different route from the one people take (§7.3 ingredients).
    The trace is the solution a careful teacher would write, and the base
-   B is the direct gesture primitives (note 43; §7.15 item 6), which are
-   facts about the interface, not about the theory.
+   B is what every intended player can already do (§7.15 item 6), a fact
+   about the players, not about the theory.
 3. **The presentation (foundation) of the theory.** Two foundations that
    prove exactly the same theorems can give different atoms. If a lemma is
    one primitive in one foundation and two successive rules in the other,

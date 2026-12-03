@@ -50,10 +50,11 @@ reference; nothing here is a rule beyond this subject.
 
 ## Trace (P step 2)
 
-8. **Base (note 43).** B = G: the only productions a gesture performs
-   directly are moving a value unchanged (`copy`) and placing values in the
-   answer slots (`ans.state`). Every other production, the number facts
-   included, is a unit and needs an instructional account.
+8. **Base (P "Where the graph starts").** The only productions no grade 4
+   player could plausibly fail are moving a value unchanged (`copy`) and
+   placing an answer already reached in the answer slots (`ans.state`).
+   Every other production, the number facts included, is a unit and needs
+   an instructional account.
 9. **Flat traces.** Each family's method is written step by step with one
    registered production per step (§7.16 rule 12). Methods shared across
    families (column addition, long division, common denominators) are

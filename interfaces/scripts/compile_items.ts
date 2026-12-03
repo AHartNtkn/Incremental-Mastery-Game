@@ -5,8 +5,8 @@
 //
 // Reads the subject's stored worked solutions (procedure/bank/*.json), its translation record
 // (procedure/translation.json, §7.18 rule 14), its family declarations (procedure/domain/families.json,
-// the goal sentence of each family: its `requested` result, §7.18 rules 1 and 10), the base B = G
-// (procedure/construct.py base_of over productions.py, note 43 Q1) and the subject's template kit
+// the goal sentence of each family: its `requested` result, §7.18 rules 1 and 10), the base B
+// (procedure/construct.py base_of over productions.py) and the subject's template kit
 // (interfaces/src/kits/<subject>/index.ts, a chosen input written by the subject's thread: each
 // published template's language at a step). It calls compileItem, the one function that builds an
 // item, on every bank problem.
@@ -83,7 +83,7 @@ const families: { id: string; requested?: string | null; goal?: unknown }[] = JS
 const ANCHORS = join(PROC, "anchor_families.json");
 if (existsSync(ANCHORS)) families.push(...JSON.parse(readFileSync(ANCHORS, "utf8")));
 const goal = new Map(families.map((f) => [f.id, f]));
-// B = G and each production's registered role, from productions.py through procedure/construct.py
+// The base B and each production's registered role, from productions.py through procedure/construct.py
 const sig: { base: string[]; roles: Record<string, Role> } = JSON.parse(execFileSync("python3", ["-c",
   "import json,sys; sys.path.insert(0, sys.argv[1]); import construct as C; P = C.signature(sys.argv[2]).PRODUCTIONS; " +
   "print(json.dumps({'base': sorted(C.base_of(P)), 'roles': {k: p.get('role') for k, p in sorted(P.items()) if p.get('role')}}))",

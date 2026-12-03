@@ -81,8 +81,7 @@ item 1 forbids it.
 - Nodes, gates and edges: note 15 §7.13 items 1–5, §7.14 items 1–4, §7.15
   items 1–5, 7, 9–13; [note 35](archive/35-containment-gate-answer.md) L1–L3;
   [note 37](archive/37-certifying-route-sets-answer.md) (route sets).
-- Base: [note 43](archive/43-declaring-the-base-answer.md) (B = G,
-  `construct.base_of`).
+- Base: P §7.15 item 6 (`construct.base_of`).
 - Durations: note 44; the lesson and review protocols of
   [note 42](archive/42-pass-rules-answer.md) Q2–Q3; game README choices 9, 10
   and 12.

@@ -45,9 +45,10 @@ The subject supplies its productions as Python in procedure/productions.py:
                           run=callable(inputs) -> result        # executable
                           or check=callable(inputs, result) -> bool,
                           in_bounds=callable(inputs) -> bool,   # optional
-                          gesture="<interface gesture id>")}    # direct primitives only
+                          gesture="<interface gesture id>",     # optional
+                          base="<why no intended player could fail it>")}  # base only
   BASE = set of production ids that are base (performed, not taught);
-         must equal the set of productions that name a gesture
+         must equal the set of productions that carry a `base` reason
   READERS = set of declared free readers (note 15 §7.12 item 8)
   CHECKERS = {checker name: callable(givens, params, result) -> bool}; a checker
              that takes `family` and `steps` keywords also receives the family's

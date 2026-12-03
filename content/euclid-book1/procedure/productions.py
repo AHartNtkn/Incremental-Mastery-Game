@@ -28,7 +28,7 @@ Values.
   "facts": [...]}, and a later step takes its point X as the component
   "#X" of that step (`component`), as "#k" takes its k-th fact.
 
-Base (note 43): exactly the gestures of the drag interface, Euclid's
+Base (P "Where the graph starts"; each carries `base`, its reason): the gestures of the drag interface, Euclid's
 postulates and the marking of points: join two points, draw a circle,
 produce a straight line, mark where two drawn objects meet, take a point,
 and state (write down a conclusion already reached).
@@ -1489,11 +1489,16 @@ def _point_on_check(v, r):
     return r["pt"] not in m and _on(_obj_pts(v[0], m), xy(r)) and r.get("on") == [v[0]]
 
 
-reg("g.join", "execute", arity=2, run=_join, gesture="join")
-reg("g.circle", "execute", arity=2, run=_circle, gesture="circle")
-reg("g.produce", "execute", arity=3, run=_produce, gesture="produce")
-reg("g.mark", "execute", arity=None, check=_mark_check, gesture="mark")
-reg("g.point", "execute", arity=None, check=_point_on_check, gesture="point")
+reg("g.join", "execute", arity=2, run=_join, gesture="join",
+    base="drawing the line between two given points; which points to join is a separate step")
+reg("g.circle", "execute", arity=2, run=_circle, gesture="circle",
+    base="drawing the circle with a given centre through a given point; which circle is a separate step")
+reg("g.produce", "execute", arity=3, run=_produce, gesture="produce",
+    base="extending a drawn line; whether and how far to extend it is a separate step")
+reg("g.mark", "execute", arity=None, check=_mark_check, gesture="mark",
+    base="marking where two drawn objects meet; which meeting point is needed is a separate step")
+reg("g.point", "execute", arity=None, check=_point_on_check, gesture="point",
+    base="taking a point on a drawn object; where it is needed is a separate step")
 
 
 # ---- reading the figure: where points lie (recognitions)
@@ -2597,7 +2602,8 @@ reg("I.40", "infer", arity=8, run=lambda v: _I39_40(v, same=False))
 reg("ax.common", "infer", arity=None, run=_common)
 reg("ax.cancel", "infer", arity=1, run=_cancel)
 reg("def.right", "infer", arity=5, run=_def_right)
-reg("g.state", "execute", arity=None, run=_state, gesture="state")
+reg("g.state", "execute", arity=None, run=_state, gesture="state",
+    base="writing down a conclusion already reached")
 
 
 # ---- recognitions: classifying the given figure (note 15 §7.12 item 3)
@@ -4835,7 +4841,7 @@ SORTS = {
 # none, so a refined fact port refuses it)
 REFINE = {F: lambda x: fact_kind(one_fact(x)), OB: lambda x: next((k for k in ("seg", "ray", "circle") if k in x), None)}
 
-BASE = {k for k, p in PRODUCTIONS.items() if "gesture" in p}
+BASE = {k for k, p in PRODUCTIONS.items() if p.get("base")}
 
 # every taught production is declared (note 57 R2-R3)
 _undeclared = {k for k, p in PRODUCTIONS.items()

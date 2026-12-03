@@ -89,7 +89,7 @@ it, and it implements no rule of its own.
 
 | # | Check | Property | Construction | Status |
 |---|---|---|---|---|
-| P1 | Base | B = G, the gesture productions (note 43 Q1) | `construct.base_of` derives B; `construct.signature` refuses a declared B that differs | **Built.** Grade 4 now derives B as Book I did |
+| P1 | Base | The productions each subject marks `base`, with the reason no intended player could fail them (P §7.15 item 6) | `construct.base_of` reads B; `construct.signature` refuses a declared B that differs | **Built.** |
 | P2 | Domain files and family fields | the domain is stored before traces (note 39 S4) | chosen input; the subject's domain builder writes `families.json` from its catalogue | Input parse (kept) |
 | P3 | Step check: inputs resolve, production runs, result equals | §7.16 rules 1, 2, 12 | the subject's step builder (`teacher.Trace`, Book I `trace.Trace`) computes each result by running the production on references to earlier steps; an answer-only step cannot be made | **Built** in both subjects; check.py's step check is now its reproduction. The builder is two subject copies: see §5 item 1 |
 | P4 | Decision has options and feature | §7.16 rule 1 | builder signature requires them | Built; reproduction |
