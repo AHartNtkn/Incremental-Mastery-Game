@@ -157,6 +157,19 @@ def valid(fid, params, g, traces):
     if unsampled:
         # Σ_D is the sampled problems' step types (§7.3): a step type only a candidate shows has no unit
         return "a step type no sampled problem shows: " + ", ".join(unsampled), None
+    # a gesture's template is fixed by the conventions (TRANSLATE.md §1), so each such commit must be one
+    # it can make: a mark outside the commit's frame cannot be placed (the frame), and the item could not
+    # be posed (compile_items: no commit)
+    import record as RC
+    fams, anchor_fams = RC.families()
+    occ = RC.T.contexts([{"id": f"{fid}@candidate", "family": fid, "givens": g, "traces": stored}], {**fams, **anchor_fams})
+    for rule, os_ in sorted(occ.items()):
+        if not (P.PRODUCTIONS.get(rule) or {}).get("gesture"):
+            continue
+        for st, ctx in os_:
+            for t, _, m, why in RC.T.counts(rule, st, ctx):
+                if m is None:
+                    return f"{rule}: {t} cannot make the step: {why}", None
     return None, stored
 
 
