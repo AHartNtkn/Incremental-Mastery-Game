@@ -433,6 +433,11 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
 
 ### A8. Coins: the real-time secondary currency
 
+Everything Anthony said about coins, puzzles and monuments, whole and
+dated, with what we added and where it contradicts him, is in
+[`vision/coins-in-anthonys-words.md`](vision/coins-in-anthonys-words.md).
+A8 and A9 restate it; where they differ, that file's quotes govern.
+
 - **Why it exists:** downtime. "it would also be good to have some other
   kinds of interaction which are separate from the learning system, but
   also more frequently available" (11-26 18:58).
