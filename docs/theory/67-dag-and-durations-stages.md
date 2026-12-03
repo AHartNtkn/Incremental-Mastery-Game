@@ -230,7 +230,7 @@ falls back to its stopgap.
 
 **C11. Guard.** `dag.py` calls `guard.require_procedure_p` first.
 
-**C12. Id stability** (CLAUDE.md rule 15; rule-15 review 1 F1). A saved
+**C12. Id stability** (CLAUDE.md rule 14). A saved
 town holds progress keyed by node and unit ids, and only growth that keeps
 every existing node id, unit id and node's components keeps a town
 working. A renamed unit loads silently and is never taught again. So

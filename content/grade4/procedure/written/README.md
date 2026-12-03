@@ -2,8 +2,8 @@
 
 Every stored grade 4 problem is a sampled exam problem with its own numbers
 (`tools/mapping.py`) or a problem written here by hand, one at a time, as a
-problem of its skill, with a line saying why it is in the set (CLAUDE.md
-ruling 3; decision 2026-12-03 "No stored problem is made by a program").
+problem of its skill, with a line saying why it is in the set (P.md
+"A skill\'s problems"; decision 2026-12-03 "No stored problem is made by a program").
 Nothing in this folder is written by a program.
 
 - `bank.json`: `{item key: {"givens": {...}, "why": "..."}}`, the problem for

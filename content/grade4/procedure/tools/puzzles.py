@@ -1,4 +1,4 @@
-"""Grade 4's monument puzzles (note 116; note 76 Prop. 8 and §5; note 95; CLAUDE.md ruling 12).
+"""Grade 4's monument puzzles (note 116; note 76 Prop. 8 and §5; note 95; note 116 "Puzzle design and quality").
 
     python3 content/grade4/procedure/tools/puzzles.py
 

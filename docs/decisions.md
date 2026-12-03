@@ -2475,7 +2475,7 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 ## 2026-12-02: Exams are content only
 
 - Who: the project lead, 16:54, on a decision card ("May grade 4 problems still come from state exams, filtered by their standards tags?"), chose "Exams as content only".
-- What: exam problems may still be sampled for what a skill contains, but no standard, tag or limit decides which skills exist, which problems are in a subject's domain, or how hard they are (design A6; CLAUDE.md ruling 2). Note 39 S3 is rewritten under it (next entry).
+- What: exam problems may still be sampled for what a skill contains, but no standard, tag or limit decides which skills exist, which problems are in a subject's domain, or how hard they are (design A6; P.md "Sources are evidence, nothing more"). Note 39 S3 is rewritten under it (next entry).
 - Why: his 16:38 ruling ("Sources can inform what content a topic contains. That's it.") left open whether a source's tags may set scope; he settled it.
 - Supersedes: see the next entry.
 
@@ -2569,7 +2569,7 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 ## 2026-12-03: Grade 4's puzzles are generated as designs and filtered
 
-- Who: Claude, on the project lead's rulings of 12-03 01:26 and 01:38 (CLAUDE.md ruling 12).
+- Who: Claude, on the project lead's rulings of 12-03 01:26 and 01:38 (note 116 "Puzzle design and quality").
 - What: the puzzles stage generates puzzle designs at random from the kit's design space (note 116 §2), with no cap, until each set of skills has an instance that passes M1 to M4, and keeps one per set of skills. The design space holds chains of whole-number operations and every other grade 4 family whose givens are numbers, posed on card-made numbers (19 sets of skills, 4,257 designs). The count is one per set of skills with a passing puzzle: 10 (the 7 whole-number sets, rounding, and adding and subtracting mixed numbers; 2,306 designs generated). M3's bound is MAX_GUESS, the guess bound G14 holds items to, which M3 cites as its precedent. The nine other families fail M3 in every design. Each puzzle holds a monument in `game/content/grade4/town/monuments.json`. Note 138 §4 bounds the count by leave-one-out with a month's wall (P ≤ about 1700/(30 + T/2) for a course of T days); 10 holds for courses up to about 280 days.
 - Why: the earlier stage filtered draws of four hand-designed kinds whose target rule had been tuned to pass, which is not generate-then-filter.
 - Supersedes: the card families of the decision "Grade 4's puzzles: card families, openings on the DAG, three monuments" above (its openings on the DAG and M4 stand).

@@ -1,5 +1,5 @@
-"""P step 4, Translate: each Book I family's stored pool (P §7.3 step 1; §7.18 rule 12; CLAUDE.md
-ruling 3).
+"""P step 4, Translate: each Book I family's stored pool (P §7.3 step 1; §7.18 rule 12; P.md
+"A skill\'s problems").
 
 A family's pool is the finite, complete set of problems the game poses for it, each one looked at by us:
 the problems in written/<family>.json (`[{"params": {...}, "why": "..."}]`: the figure, in the family's

@@ -1,8 +1,8 @@
 # Working in this repo
 
-**Read [`UNDERSTANDING.md`](UNDERSTANDING.md) before any work.** It is
-the project lead's confirmed statement of what this project is and how to work on
-it, and it overrides any conflicting instruction below.
+The locked philosophy sections govern all work: three are below, and
+"Philosophy sections are locked" lists where the rest are. This file
+then says which documents govern each task and how to follow them.
 
 ## Philosophy: quality standards
 
@@ -72,7 +72,7 @@ Locked so far:
 
 ## The project lead's rulings (read first)
 
-These are his standing rulings, the ones threads have broken. Each line
+These are his standing rulings that the locked sections do not already state. Each line
 points to the [`docs/design.md`](docs/design.md) section that quotes him in
 full with the date; that quote is the authority, this list is the index.
 Read the quote, not the line, before you rely on it ("Just stop using
@@ -83,70 +83,18 @@ done.
    another skill are skills. "Topic" is not a concept: nothing groups
    skills into topics, stages or chapters (design.md "Words used in this
    file", Skill).
-2. **External problems are examined only to find skills.** Sources say
-   what content a skill contains, and nothing more; outside standards are
-   not incorporated (12-02 16:38), and their tags do not filter which
-   items are in (card, 12-02 16:54). Where problem sets are few or missing,
-   we write problems covering the subject and solve them ourselves so the
-   skills can be found from those solutions (note 39 S6). None of these
-   problems, external or ours, is ever posed in the game.
-3. **Each skill has a finite, complete set of problems that we have
-   seen.** Every problem a player can be shown is in that set, and we have
-   looked at each one before release. Nothing is posed that nobody has
-   seen, such as an open-ended stream made automatically. How the set is
-   made is up to us; any tool may help. Problems examined to find skills
-   are never posed. The set's size comes from the game's memory model
-   (design.md Part D item 6), and a set that is too small is reported
-   short.
-4. **Repeating a problem is harmful only when it is recent enough to be
-   remembered**, judged by the game's own forgetting model (A5).
-5. **State the mathematical problem before asking anyone.** "What is the
-   objective, well-defined mathematical problem whose solution would tell
-   you the result" (12-02 13:01). Solve it here when you can; only what
-   you cannot solve goes to the outside researchers, self-contained
-   (rule 11).
-6. **Constants are derived, never put to him as values;** free knobs go to
-   him as candidate constraints ([Research decides the design](#research-decides-the-design-read-first)).
-7. **Buying a skill starts its lesson. Practice retries pose a new
+2. **Buying a skill starts its lesson. Practice retries pose a new
    problem. Practice has a "See the example" button. A lesson's harvest
    funds the next skill (option B)** (A4, A5, A7, Part R "Skill prices").
-8. **When what he said is genuinely ambiguous, ask him** ("If there's a
-   genuine ambiguity, make sure to ask", 12-02 16:45): once, on a decision
-   card with a recommended reading, working on that reading meanwhile.
-   What is *right* within his goals is research and never goes to him
-   (rule 2); what he *meant* does (design.md, top). "I'm not an authority
-   on what the correct design is. And you shouldn't ask me what the
-   correct design is. you can send this to an external researcher if you
-   want. That is always available for Well-defined questions that don't
-   have clear answers" (12-03 02:05). A choice between designs, or a
-   statement of his that is a constraint rather than a design ("that's not
-   really an answer. That's a constraint on the design space", 12-03
-   02:04), is never put to him: derive the design that meets his
-   constraints, and send what you cannot settle to the researchers.
-9. **An item is in a subject's domain when the subject alone solves
+3. **An item is in a subject's domain when the subject alone solves
    it,** whatever later book defines the notions its statement uses
    (A6, "Any solvable with Book I alone", 12-02 18:24).
-10. **Neither subject is the repo's point; the workflow is.** Grade 4 and
-    Book I are the first things made with the repo's workflow, used to
-    test it (A11, 12-03 00:55). **The demo is grade 4 alone; Euclid Book I
-    is for the release game, with every skill.** The demo can finish before Book I does, and Book I
+4. **Book I gets its own town.** The demo can finish before Book I does, and Book I
     gets its own town, building and upgrade art once its content is
     finished, never grade 4's (A11, 12-03 00:54). A missing Book I skill is
     not acceptable; questions should outnumber skills about tenfold (A11,
     12-02 17:04).
-11. **Copying the worked example is skill-free only where what is copied
-    is not the skill itself** (A7; note 135): G4 computes this for every
-    skill from its own problems; every other G4 check stays.
-12. **Puzzles are generated until there are enough distinct, high-quality
-    ones.** "make lots and lots ... of different puzzles", then pick "the
-    ones which are best, as well as which ones are the most unique" (11-26
-    19:35). Different puzzles means different designs, not many draws of
-    one hand-built design, and a generator is never tuned until its output
-    passes the filter (12-03 01:26). There is no cap on generation and no
-    batch size: "the plan isn't to generate a bunch of puzzles and throw
-    them away. It's to generate puzzles until you have enough distinct and
-    high quality puzzles" (12-03 01:38; design.md A9).
-13. **Coin walls are unreasonable waits, not hard walls.** "We're not
+5. **Coin walls are unreasonable waits, not hard walls.** "We're not
     looking for a hard wall. We're looking for an unreasonable wall ... the
     fact that they do have to wait for an extreme amount of time is the
     wall" (12-03 01:59; design.md A8, "Everything is bought about when the
@@ -158,7 +106,7 @@ done.
     matter if the person spends 15 minutes or an hour or more each day?",
     12-01 20:18; 11-24 16:51). Never ask him about pace again: it is
     answered there.
-14. **Everything he has said about coins is in
+6. **Everything he has said about coins is in
     [`docs/vision/coins-in-the-project-leads-words.md`](docs/vision/coins-in-the-project-leads-words.md),**
     verbatim and dated: what coins are for, what they buy, how prices grow
     (exponentially with everything already bought, one town-wide
@@ -168,61 +116,22 @@ done.
     before any work on coins, upgrades, puzzles or monuments, and don't ask
     him anything it answers.
 
-15. **Never build a rule out of his words.** Nothing is written as his
-    ruling that he did not decide, and no reading of what a remark of his
-    "meant" is recorded as if it were his. A rule we adopt is stated as
-    ours, with its own reason. On 12-03 a ruling he never made was
-    written into note 128, a decision, the questions file and code, and
-    used to justify problems up to 9,900,000.
-
-16. **Nothing in the repo assumes or dictates the structure of a skill.**
+7. **Nothing in the repo assumes or dictates the structure of a skill.**
     Each skill's own definition determines what its problems are and what
     form they take; every rule, gate and tool applies the same way to every
     skill, whatever its structure (the project lead, 12-03 13:10, 13:17, 13:18; A6).
 
-**Existing code and content are never evidence of the design.** Grade
-4's pool code posed problems nobody had looked at, and on 12-02 threads
-built pool sizes on that code without checking it. Before you build on code or content, check it against
-design.md and the procedure that governs it; where they differ, the code
-is the thing to fix, and you say so.
-
 **A ruling is recorded in the turn he gives it.** Whoever receives it
-writes his words, with the date and time (UTC), into the design.md section
-it governs, adds or edits its line above, and checks the code against it.
-A ruling that changes something built also gets its decision in
-`docs/decisions.md`. Write the general rule his words state, not a patch
-for the one failure that prompted them ("Either elaborate on all specific
-failures, or stick to general rules", 11-25 17:04). Why this is not
+puts his message, verbatim with the date and time (UTC), in `docs/vision/`,
+states the decision in our own words in the design.md section it
+governs, adds or edits its line above if the locked sections don't
+already state it, and checks the code against it. A ruling that changes
+something built also gets its decision in `docs/decisions.md`. Why this is not
 optional: he has asked four times whether his feedback was kept
 permanently (11-25 17:03, 12-01 20:13, 12-01 20:49, 12-02 16:43), and it
 was not.
 
-## Research decides the design (read first)
-
-The project lead, 2026-12-01 21:08: "The research is what the design is supposed to
-be based on. I have a few high level goals, but the research is a much
-bigger authority than me; it is what reduces ambiguity in the design space
-and can tell us the right thing to do without having to guess and check.
-If we do find ourselves guessing and checking to try satisfying a set of
-constraints, what we really want is a procedure to calculate FROM those
-constraints. If it's not already covered by research, it needs to go up as
-a research note. This is a guiding principle for the design of this
-project."
-
-- His words give the goals. Resolved research settles the design within
-  them, and governs where it applies; it is never "not agreed by the project lead".
-- Never guess and check to satisfy constraints. Write, or find, the
-  procedure that calculates from them. If no research covers it, write a
-  research note (`procedure/note.py new`) before building.
-- Constants are derived, never put to the project lead as values ("Their exact
-  values are not something I should be passing judgement on", 12-01 20:54).
-- When the constraints do not determine a number uniquely, characterize
-  the free knobs: yourself, or by a self-contained research ask. For each
-  knob, say what it is, its admissible values under the existing
-  constraints, and what each setting trades off. Then propose common-sense
-  additional constraints (goals, not values) to the project lead to pick from. (12-02 00:30: "If the constraints aren't enough, to uniquely determine a number, then you have to characterize (or ask researchers to characterize) the knobs which can be used to add new constraints. I would expect you to run common sense suggestions by me, but so far you've just done guess and check.")
-  Never fix the value by guess and check, by simulating a stand-in player,
-  or by a choice of your own.
+## What governs what (read first)
 
 **[`docs/design.md`](docs/design.md) is the game's one design**, in three
 layers: the goals in the project lead's words (Part A), the resolved research that
@@ -234,7 +143,7 @@ interface. Check every note, decision, registry answer, brief and piece of
 work against it before you rely on it or call it done. When briefing a
 thread, name the design.md sections that govern its work.
 
-**What governs what, in order:** `UNDERSTANDING.md` (how to work);
+**What governs what, in order:** the locked philosophy sections;
 `docs/design.md` (goals, research, and the design derived from both, with
 `docs/vision/` as his verbatim words and
 `docs/vision/interfaces-in-the-project-leads-words.md` as its interfaces part);
@@ -243,32 +152,14 @@ agreeing with design.md); `procedure/P.md` (how content is built); and
 `docs/theory/`, the research itself (external researchers' responses are
 references in `docs/theory/archive/`).
 
-## No outdated information (read first)
+## The research archive (read first)
 
-The project lead, 2026-12-01 20:29: "I don't really see a good reason to keep any
-outdated information at all in the repo. The only exception ... is
-responses from external researchers ... those should be kept in an
-archive. Those responses should never themselves be part of the
-documentation ... Things that are actual documentation, our own personal
-notes, should just be kept up to date. This isn't a historical record.
-And if we ever do need the history of something, this is a GitHub
-project. You can use the Git history."
-
-- When something is superseded or found wrong, rewrite the current text
-  and delete the old. No banners, struck text, "superseded" rows or
-  historical sections; git keeps the history.
-- External researchers' responses live in `docs/theory/archive/`, cited
-  by the documents that use them.
-- An answer still in force is rewritten into the current docs before its
-  old text goes, and its row in `docs/questions.md` follows it (next
-  section).
-
-An incremental game whose growth is driven by real mastery learning. Claude
-owns this repo's contents: commit and push straight to `main`, no pull
-requests, no asking the project lead for permission to change it.
-
-Read this file before any work. It does not replace the governing
-documents. It tells you which ones govern your task and how to follow them.
+Documents say what is true now (locked, "how the work is done"). The one
+exception: external researchers' responses are kept in
+`docs/theory/archive/`, cited by the documents that use them, and are never
+themselves documentation. An answer still in force is rewritten into the
+current docs before its old text goes, and its row in `docs/questions.md`
+follows it (next section).
 
 ## Answers to standing questions are never removed (read first)
 
@@ -329,22 +220,7 @@ is a pointer to it.
 1. **Research, procedures and decisions are binding.** Find what governs a
    piece of work and follow it exactly. Never substitute a shortcut, a
    familiar convention or an invention, however standard it is elsewhere.
-2. **The standard is objective correctness, reached through
-   mathematics; theory is a standing research programme that Claude runs**
-   (decision 2026-12-01 "Rule 2 restated from UNDERSTANDING.md §2 and §3").
-   "There's an objectively correct way to set up a mastery learning
-   system", and it "should be derivable from an appropriate mathematical
-   formulation of the problem" (the project lead, 2026-11-23). The same standard
-   holds everywhere, process design included. When nothing settles a
-   question, or the governing text is unclear or contradicts itself, treat
-   it as a research question and work toward an objective answer by
-   default. Do not ask the project lead to rule on it; he has no special authority
-   on what the right answer is ("I have no authority here... I don't know
-   the answer to any of these questions", 2026-11-25). Never ask him for
-   permission to do the right thing. The one thing that goes to him is a
-   choice of goal: when the constraints leave a number free, characterize
-   the knobs and propose common-sense constraints for him to pick from
-   ([Research decides the design](#research-decides-the-design-read-first)).
+2. **Theory is a standing research programme that Claude runs.**
    `docs/theory/` is where the mathematical theory needed for any part of
    the project is developed, and the outbox where well-defined problems go
    to the outside researchers and where their answers are posted. Always
@@ -362,7 +238,7 @@ is a pointer to it.
    Theory was never a rulebook: operating rules don't belong in notes
    (2026-11-30). The finished mastery, credit-assignment and scheduling
    research is a result to build on, not the project's ongoing
-   description ([`UNDERSTANDING.md`](UNDERSTANDING.md) §3).
+   description.
    See [How to settle an open question](#how-to-settle-an-open-question).
 3. **Done means the governing procedure produced the work** and you
    checked it against the governing documents yourself. No review
@@ -448,10 +324,7 @@ is a pointer to it.
     outputs, since the next run overwrites them. Nothing is recorded:
     git says what changed. A stage with no tool yet means build the tool
     and declare it in the pipeline's `pipeline.json`.
-14. **Changing the workflow** is ordinary work under the rule at the top:
-    measure the failure first, and remove process as readily as you add
-    it.
-15. **No backwards compatibility** (2026-11-26, the project lead's standing rule,
+14. **No backwards compatibility** (2026-11-26, the project lead's standing rule,
     until the game is more or less final). A mechanic change assumes every
     town is deleted and play starts from scratch. Never write save
     migration or conversion, save version fields or checks, legacy
@@ -466,7 +339,7 @@ is a pointer to it.
     be derived from the content, except the current day's plan (`day`),
     which fixes the day's work and is replanned each day.
 
-16. **No byte-for-byte checks** (decision 2026-12-01). Nothing compares
+15. **No byte-for-byte checks** (decision 2026-12-01). Nothing compares
     bytes or stored digests to decide staleness or reuse; git records what
     changed.
 
@@ -520,11 +393,6 @@ is [`docs/theory/README.md`](docs/theory/README.md).
    P §7 (`procedure/P.md`), `procedure/`, or `docs/decisions.md` (by hand:
    date, who decided, what, why). Add a check only under the rule at the
    top.
-
-Do not stop to ask the project lead; do not pick a convention because it is
-familiar. If the constraints leave a number free, characterize the knobs
-and propose candidate constraints to him (top of this file); don't pick a
-value.
 
 ## Order of work for a subject
 
@@ -599,15 +467,14 @@ it prevents. Anything not listed here has no standing; remove it if found.
 
 ## Repo conventions
 
+- Claude owns this repo's contents: commit and push straight to `main`,
+  no pull requests, no asking the project lead for permission to change it.
 - Layout: [`README.md`](README.md). Decisions in `docs/decisions.md`;
   theory and research in `docs/theory/` (index in its README); exploration
   in `docs/brainstorm/` (nothing there is decided unless a decision or
   note 15 adopts it); the project lead's own words in `docs/vision/`; subject
   content under `content/<subject>/`; the procedure's checks in
   `procedure/`; interfaces in `interfaces/`; the game in `game/`.
-- When a new rule supersedes old text, rewrite or delete the old text in
-  the same commit. Never leave two live versions, and never keep the old
-  one as a record.
 - Record decisions by hand at the end of `docs/decisions.md`: date, who
   decided, what, why, and what it supersedes.
 - Keep commit subjects short; detail goes in the body.

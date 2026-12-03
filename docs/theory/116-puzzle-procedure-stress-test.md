@@ -22,7 +22,7 @@
 
 **Playing it is the final test.** Measurements can't tell whether a puzzle is interesting. Someone has to play it and see whether it asks for a thought worth having.
 
-**Status:** procedure in use (Claude, 2026-12-01; rebuilt 2026-12-03 to generate designs and filter them, CLAUDE.md ruling 12). It runs as grade 4's `puzzles` stage. Open: M3's threshold, and the coin side of the count (ask 126). Governs: how monument puzzles are generated, measured and chosen (note 76 §5, note 95).
+**Status:** procedure in use (Claude, 2026-12-01; rebuilt 2026-12-03 to generate designs and filter them, note 116 "Puzzle design and quality"). It runs as grade 4's `puzzles` stage. Open: M3's threshold, and the coin side of the count (ask 126). Governs: how monument puzzles are generated, measured and chosen (note 76 §5, note 95).
 
 **The question.** The project lead, 2026-12-01 19:52 UTC: with grade 4's DAG done, build the monument puzzles, compute how many monuments the demo gets, and stress-test the procedure agreed for making them.
 
@@ -56,7 +56,7 @@ The project lead's procedure is generate, then filter (11-26 19:35; 12-03 01:26)
 
 **B2. Unit-grain moves made puzzles smaller than the skill problems.** A workshop whose moves are single units is solved in a handful of moves. *Fixed.* Every design of §2 has the player perform whole skills (column addition, subtraction, multiplication, division) on numbers they built, through the lessons' own nested components, and M4 checks the result against those skills' own problems.
 
-**B3. Random generation did not produce trade-offs.** In both 12-01 runs 98 to 99% of candidates had a single best point, because "reach a target" makes the metrics move together. *Not fixed by construction.* On 12-03 the target rule was changed until draws passed, which tunes the generator to the filter (CLAUDE.md ruling 12). The trade-off is now one of the filter's tests (M2) on designs generated broadly: boards where the player builds the operands from cards give a front of two or more points on 6,214 of 14,796 candidates (§4b).
+**B3. Random generation did not produce trade-offs.** In both 12-01 runs 98 to 99% of candidates had a single best point, because "reach a target" makes the metrics move together. *Not fixed by construction.* On 12-03 the target rule was changed until draws passed, which tunes the generator to the filter (note 116 "Puzzle design and quality"). The trade-off is now one of the filter's tests (M2) on designs generated broadly: boards where the player builds the operands from cards give a front of two or more points on 6,214 of 14,796 candidates (§4b).
 
 **B4. The count was slow to compute.** One evaluation of the coin calculation with four monuments took 4 to 7 minutes. *Moot.* That calculation runs on the reference player, which the project lead ruled out on 2026-12-02 00:25 ("there is no reference anywhere"), so the count no longer uses it (§5).
 

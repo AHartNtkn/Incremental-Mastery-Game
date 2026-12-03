@@ -178,7 +178,7 @@ Not built yet.
 A family's pool is the finite set of problems the game poses for its skill,
 each looked at before release: `procedure/written/<family>.json` (the figure
 in the family's parameters and why it is in the set; `procedure/tools/pool.py`,
-the pool stage; P §7.3 step 1, §7.18 rule 12; CLAUDE.md ruling 3). Any tool
+the pool stage; P §7.3 step 1, §7.18 rule 12; P.md "A skill's problems"). Any tool
 may help make it. Its sampled problem is never posed. A problem is kept only
 when its worked solutions pass the bank's checks (replay, figure findings,
 checker, menus) and use only step types the bank shows; otherwise it is

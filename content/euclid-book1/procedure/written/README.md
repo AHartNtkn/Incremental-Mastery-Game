@@ -1,7 +1,7 @@
 # The game's Book I problems
 
 Each skill's problems are a finite, complete set that we have looked at,
-one by one, before release (CLAUDE.md ruling 3). How a set is made is up to
+one by one, before release (P.md "A skill's problems"). How a set is made is up to
 us; any tool may help. Sampled exam items (`bank/`) are examined only to find
 skills and are never posed (P §7.18 rule 12).
 
