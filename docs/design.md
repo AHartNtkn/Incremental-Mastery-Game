@@ -969,19 +969,20 @@ authority)
    rule II.19's θ and g, and rule (b) and Rule M″ where they bound the
    number of puzzles)
    is read off a simulated reference player (Part B; Part C, item 5), which gives
-   no guarantee for any other player. What replaces each: openings, gates
-   and puzzle order by the player's progress through the DAG; the memory
-   amplifier by its bounds from the memory model; (c) k^(ℓ_max − 1) =
-   F_max needs nothing else. Prices are the open part. With real-time
-   coins and no lesson cap, prices that depend only on the course and on
-   what the player has bought (Anthony's rule (P) included) fix the total
-   price of everything for every player. A player who idles before its
-   last lesson and so affords everything has met the wall (A8, Anthony
-   12-03 01:59). Open: whether one such total can sit above what a slow
-   steady player earns by its end and below what a fast one earns within
-   a week of its end, which depends on F_max (ask 126 §3 item 2); where it
-   cannot, some rule must use the player's clock, a cap on stored coins, or
-   its memory. Asked, self-contained:
+   no guarantee for any other player. [Note 138](theory/138-coins-on-the-memory-clock.md)
+   derives the replacement as far as it goes. Prices in what has been
+   bought fix the total. Levels open on the skill's own stability, the top
+   one at mastery (Rule G), so no player buys everything before its last
+   mastery. The total is what the poorest player with every puzzle earns
+   by then, plus 7 days. For players who return daily, at any course
+   length T, a player missing one puzzle waits about 1700/P − T/2 days past
+   its own end, whatever F_max is. With a month's wall, that bounds the
+   puzzle count. Open: players who return every 3 to 7 days reach mastery
+   up to 1.5 times later and earn about 1.48 times as much by then, so the
+   current income fails leave-one-out for them. That needs an income or
+   gate rule whose earnings at mastery do not depend on how often the
+   player returns, along with the mid-course price shape and monument
+   prices. Asked, self-contained:
    [ask 126](theory/126-coin-prices-from-the-course-ask.md). The answers
    to [ask 124](theory/archive/124-coin-prices-by-purchases-ask.md) that
    do not use the reference stand: minimax over all purchase policies is
@@ -1003,12 +1004,16 @@ authority)
    of that problem is at most MAX_GUESS = 0.05, so POOL_PROBLEMS = 7 + 23
    = 30 ([note 129](theory/129-problems-a-skill-poses.md) §2–§3, built;
    `game/tools/constants.py` `passing_reviews`). A player who fails is
-   covered by grouping scored repeats (A5). Open: twelve numeric single steps have only 1 to 6 inputs in the sampled
-   problems' draws ([note 128](theory/128-single-step-pools.md) §4);
-   grade 4's domain was sampled from the 2024 to 2026 forms only, while
-   note 39 S2 takes every administration under the current
-   specifications, so re-running P step 1 on the earlier forms is the
-   governed way to widen them.
+   covered by grouping scored repeats (A5). A single step whose sampled
+   inputs are fewer than a pool is settled by [note 128](theory/128-single-step-pools.md)
+   §4: a step whose input is a finite carrier's symbol holds its whole
+   domain, declared, and note 137 poses it whole or makes it local; a
+   numeric step is filled with authored inputs at or below the largest
+   value its sampled problems show (note 39 S6), and a step with fewer
+   admissible inputs than 30 at that scale holds its whole domain on the
+   evidence. Open: `fac.recall_pair`, a choice with no single right pick,
+   needs the rule for which pair its worked solution recalls before its
+   pool can be filled.
 
 Each is a constraint-satisfaction problem, so each becomes a research note
 (`procedure/note.py new`) whose answer is a procedure that calculates the

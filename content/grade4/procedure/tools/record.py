@@ -444,6 +444,29 @@ def least_at(fid, g, keys, R):
     return out
 
 
+def anchor_results(occ, R):
+    """Add to R_T the whole-number results a written anchor's posed pool can hold beyond the families'
+    certificates: its declared domain's (note 137) and, where the bank's tuples of its step are fewer than a
+    pool, the authored fill's (tools/instances.py authored, theory/128 §4). Each is a problem the game poses,
+    so its result must be a detent of the board (note 78 rule 5)."""
+    import productions as P
+    from instances import authored
+    from pool import POOL_PROBLEMS
+    for path in sorted((HERE / "bank").glob("anchor-*.json")):
+        a = json.loads(path.read_text())
+        st = a["traces"][0]["steps"][0]
+        rule, pr = st["rule"], P.PRODUCTIONS[st["rule"]]
+        if rule not in R or "run" not in pr:
+            continue
+        seen = {json.dumps(c["inputs"], ensure_ascii=False) for _, c in occ.get(rule, []) if not c["problem"].startswith("anchor-")}
+        seen.add(json.dumps([a["givens"][f"in{i}"] for i in range(len(st["inputs"]))], ensure_ascii=False))
+        seen |= {json.dumps(list(t), ensure_ascii=False) for t in a.get("theta") or []}
+        res = [pr["run"](json.loads(k)) for k in seen]
+        if len(seen) < POOL_PROBLEMS and not pr.get("domain"):
+            res += list(authored(pr, [json.loads(k) for k in seen]).values())
+        R[rule].update(x for x in res if isinstance(x, int) and not isinstance(x, bool))
+
+
 def record(only=None, out=None):
     """translation.json: the conventions, every type's candidates with their evidence over the whole
     of every family's Θ (the certificates), the selection by procedure/check.py's own joint rule,
@@ -475,6 +498,8 @@ def record(only=None, out=None):
     for cert in certs.values():
         for rule, v in (cert.get("results") or {}).items():
             R.setdefault(rule, set()).update(x for lo, hi in v for x in range(lo, hi + 1))   # stored as runs
+    if not only:
+        anchor_results(occ, R)
     # the least ranking e where a family's responses leave R_T (note 78 rule 4), over the family's pool
     ranks = {}
     for fid, cert in certs.items():

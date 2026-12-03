@@ -26,7 +26,7 @@ The rulebook for building skill DAGs, once note 15 §7, is now
 decision 2026-11-30 "Note 15 §7 moves to procedure/P.md"). §7.17 there
 resolves conflicts between its earlier and later sections.
 
-Next free number: **138**.
+Next free number: **139**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -60,7 +60,7 @@ Next free number: **138**.
 | [77](77-two-way-decisions-are-one-unit.md) | Claude's research | Adopted rule (decision 2026-11-26, after reviews 1-6): a computed decision is keyed by goal, feature and option set; anchor_order takes a sampled anchor only if its restricted certified support shows every outcome, else writes step:<production> over the bank's inputs plus the production's declared input domain (refused if in_bounds or run fails on it); with no declared domain and one outcome on the bank, the decision is committed but is not a unit; item 13's option key stays for inference picks and method choices | the unit of a decision step whose options are the outcomes of one test (note 15 §7.15 item 13, §7.9 rule 3) |
 | [83](83-declared-relations-and-one-angle-stop.md) | Claude's research | Applied | Every declared relation, snapped incidences included, is read once by its own measure, also through points the statement constructs on its lines and through what the trace holds; a named figure's angle stop is its collapse, by the bend; no reading between figures the statement does not relate; a held line fixes a line only through two points apart; grids cover snapped relations and give short strips' reasons from their counts. Input to the translate stage's certification of the parameter ranges. |
 | [89](89-dag-from-a-specified-theory.md) | Claude's research | Answered from existing results; no new rule; no research ask (A1 exit) | what a fully specified theory supplies to procedure P and to judging a DAG; why no research ask is sent (research-asks.md A1) |
-| [128](128-single-step-pools.md) | Claude's research | Rule built (§2); §4 open | a written anchor's posed pool: content/grade4/procedure/tools/instances.py (harvest) |
+| [128](128-single-step-pools.md) | Claude's research | Rules built (§2, §4); `fac.recall_pair`'s pick open | a written anchor's posed pool: content/grade4/procedure/tools/instances.py (harvest, authored), productions.py (declared domains) |
 | [129](129-problems-a-skill-poses.md) | Claude's research | Rule built (§2, POOL_PROBLEMS = 30); §3 built (each problem's own memory under the game's model; least-recalled posed; how a posing is grouped is note 136's; the plan prices the group) | the posed pool's size: POOL_PROBLEMS (game/tools/constants.py), content/grade4/procedure/tools/pool.py SEEDS |
 | [133](133-pool-covers-the-skill.md) | Claude's research | Resolved, built: a scored problem that skips a case observes nothing about it (note 42); blame credits only executed units and the node's own unit; pools need no case cover for the verdict | which problems a family's stored pool holds (content/grade4/procedure/tools/pool.py) |
 | [134](134-when-the-sample-has-every-skill.md) | Claude's research | In progress | How much of an admitted domain must be traced before the skill set is complete: every admitted item, unless every key the productions can form is already covered; screening by proof sketch, full traces for witnesses; the S3 trace test reads existence of a target-only solution |
@@ -125,7 +125,8 @@ Next free number: **138**.
 | [123](archive/123-topic-price-multiplier-ask.md) | Answered ask | Answered | design Part D item 2: the topic price multiplier q |
 | [124](archive/124-coin-prices-by-purchases-ask.md) | Answered ask | Answered | design Part D item 3: coin prices in what has been bought |
 | [123–124 answer](archive/123-124-consolidated-answer.md) | Answer | Applied (coin rule II.19 in the game; q a liquidity-ratio measurement) | both asks; verifier [archive/123-124-verification.py](archive/123-124-verification.py) |
-| [126](126-coin-prices-from-the-course-ask.md) | Open ask | Open | design Part D item 3 and Part C: coin prices, gates, puzzle budget and level factor without a reference player |
+| [126](126-coin-prices-from-the-course-ask.md) | Open ask | Open | design Part D item 3: a real-time coin income and gates whose earnings at mastery do not depend on how often the player returns; mid-course prices and monument prices (rewritten 12-03 from note 138) |
+| [138](138-coins-on-the-memory-clock.md) | Claude's research | Partly settled | Rule G (levels open on the skill's stability, the top at mastery), the total coin price, the leave-one-out wall for daily returners at any course length (≈ 1700/P − T/2 days), the coin bound on the puzzle count; returns every 3–7 days open (ask 126) |
 
 ## Coordinating the work
 

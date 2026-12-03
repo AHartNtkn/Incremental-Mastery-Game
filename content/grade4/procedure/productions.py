@@ -664,10 +664,10 @@ PRODUCTIONS = {
     "fac.is_prime": dict(role="infer", arity=None, run=lambda v: len(v) == 2 and v[0] == 1,
                          in_bounds=lambda v: len(v) >= 2 and _int(*v) and v[0] == 1),
     # the route to a different rectangle (inputs: the area and the sides shown)
-    "rect.meth_one": dict(role="choose", arity=3, picks="1 by the area", in_bounds=lambda v: _int(*v), check=lambda v, r: r == "1 by the area"),
-    "rect.meth_recall": dict(role="choose", arity=3, picks="recall a times fact", in_bounds=lambda v: _int(*v),
+    "rect.meth_one": dict(role="choose", arity=3, picks="1 by the area", in_bounds=lambda v: _int(*v) and v[1] * v[2] == v[0], check=lambda v, r: r == "1 by the area"),
+    "rect.meth_recall": dict(role="choose", arity=3, picks="recall a times fact", in_bounds=lambda v: _int(*v) and v[1] * v[2] == v[0],
                              check=lambda v, r: r == "recall a times fact" and any(v[0] % j == 0 and v[0] // j <= 10 and j not in (v[1], v[2]) for j in range(2, 11))),
-    "rect.meth_divide": dict(role="choose", arity=3, picks="choose a side and divide", in_bounds=lambda v: _int(*v), check=lambda v, r: r == "choose a side and divide"),
+    "rect.meth_divide": dict(role="choose", arity=3, picks="choose a side and divide", in_bounds=lambda v: _int(*v) and v[1] * v[2] == v[0], check=lambda v, r: r == "choose a side and divide"),
     # a square's side from its area, recalled (input: the area): the number that times itself makes it
     "mul.square_fact": dict(role="execute", arity=1, run=lambda v: _isqrt(v[0]),
                             in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100 and _isqrt(v[0]) ** 2 == v[0]),
@@ -1033,6 +1033,34 @@ for _rule, (_carrier, _arity) in {
     _p = PRODUCTIONS[_rule]
     PRODUCTIONS[_rule]["domain"] = [list(t) for t in itertools.product(_CARRIERS[_carrier], repeat=_arity)
                                     if _p.get("in_bounds", lambda v: True)(list(t))]
+
+# Steps whose input is a symbol of a finite carrier on D (note 128 §4, resolved 2026-12-03): each takes only
+# the values the carrier has, so its whole domain is declared and note 137 decides how it is posed.
+#   a digit: the digit raised, cleared, tested for even, read for rounding, or moved up a place as ten more
+for _rule in ("pv.digit_up", "pv.zero_out", "test.even", "rnd.decide_down", "pv.add_ten"):
+    PRODUCTIONS[_rule]["domain"] = [[d] for d in range(10) if PRODUCTIONS[_rule]["in_bounds"]([d])]
+#   the digit lent from: a place's digit, or the 10 a place holds after it was lent to
+PRODUCTIONS["sub.lend"]["domain"] = [[d] for d in range(1, 11)]
+#   the hundred-thousands term is written for the digit in that place, and only a digit that is not zero
+#   (a zero writes no term); a count of ten or more is a million or more, written as a millions term
+PRODUCTIONS["pv.term_hundred_thousands"]["domain"] = [[d] for d in range(1, 10)]
+#   a double recalled as a fact: a count of at most 12 (a larger one is not doubled from memory, LOG item 82)
+PRODUCTIONS["mul.double"]["domain"] = [[n] for n in range(13)]
+#   a square fact recalled: the squares of the times table, 1 × 1 to 10 × 10
+PRODUCTIONS["mul.square_fact"]["domain"] = [[n * n] for n in range(1, 11)]
+#   where each fraction falls against one half, a sign each
+PRODUCTIONS["frac.via_benchmark"]["domain"] = [[a, b] for a in "<=>" for b in "<=>" if PRODUCTIONS["frac.via_benchmark"]["in_bounds"]([a, b])]
+#   two metric length units; one unit's factor to the next smaller
+PRODUCTIONS["unit.compare"]["domain"] = [[a, b] for a in ("mm", "cm", "m", "km") for b in ("mm", "cm", "m", "km")]
+PRODUCTIONS["unit.factor"]["domain"] = [list(t) for t in (("L", "mL"), ("kg", "g"), ("km", "m"), ("m", "cm"), ("cm", "mm"),
+                                                          ("h", "min"), ("min", "s"), ("yd", "ft"), ("ft", "in"))]
+#   a shape named by its sides
+PRODUCTIONS["geo.side_count"]["domain"] = [["triangle"], ["square"], ["rectangle"]]
+#   the unit of a place (10 to 1,000,000), halved to find the halfway mark
+PRODUCTIONS["pv.half_unit"]["domain"] = [[10 ** k] for k in range(1, 7)]
+#   the digits of the places a chart's numbers leave empty: two to six places (the widest chart D shows
+#   holds six, pv.count_places)
+PRODUCTIONS["pv.all_zero"]["domain"] = [[0] * k for k in range(2, 7)]
 
 # test.zero asks whether anything is left over when a number is shared into groups of a trial divisor; every
 # trial divisor is below 10 (fac.decide_try tries partners under 10; the leftovers of division by a digit are
