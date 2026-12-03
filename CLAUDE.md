@@ -54,8 +54,13 @@ done.
 9. **An item is in a subject's domain when the subject alone solves
    it,** whatever later book defines the notions its statement uses
    (A6, "Any solvable with Book I alone", 12-02 18:24).
-10. **Euclid Book I ships, with every skill.** A missing skill is not
-    acceptable; questions should outnumber skills about tenfold (A11,
+10. **Neither subject is the repo's point; the workflow is.** Grade 4 and
+    Book I are the first things made with the repo's workflow, used to
+    test it (A11, 12-03 00:55). **The demo is grade 4 alone; Euclid Book I
+    is for the release game, with every skill.** The demo can finish before Book I does, and Book I
+    gets its own town, building and upgrade art once its content is
+    finished, never grade 4's (A11, 12-03 00:54). A missing Book I skill is
+    not acceptable; questions should outnumber skills about tenfold (A11,
     12-02 17:04).
 11. **A step whose answer never changes is not failed for copying** (A7,
     12-02 19:52; note 135): every other G4 check stays.
