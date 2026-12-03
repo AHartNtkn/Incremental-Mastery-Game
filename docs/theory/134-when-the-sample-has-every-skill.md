@@ -71,7 +71,9 @@ item is out only when it has no such solution: when its notion's
 definition cannot be applied with the target's productions (a theory of
 ratio for magnitudes in general, numbers as measures, solids, another
 subject's quantities), or when its result does not follow from the target
-at all. The subject's domain declaration lists the notions so out. A
+at all. The subject's domain declaration lists the notions so out.
+Existence is decided by the target's models, without a search
+([note 141](141-book-one-solvability-by-models.md)). A
 solution that
 cites a result outside the target but could be replaced by the target's
 own proof of it does not put the item out: the master of the target

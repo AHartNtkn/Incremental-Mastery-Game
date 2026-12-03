@@ -2644,3 +2644,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: (1) `procedure/dag.py` reads a step picked among rival results as two step types on one commit, its rule and its pick (`pick:<goal>:<rule>`, as `construct.step_types` does), so the pick is a unit of its own with the inference as its predecessor; a single picked step posed alone realizes the pick's node. Compiled steps carry their pick (`CompiledStep.pick`). (2) An atom that `construct.anchor_order` anchors by a sampled problem also gets a written single-step anchor (`tools/anchors.py`): the DAG's edges are containment, so the atom is its own node, and its gate needs a concrete item. A supposition stays without one (note 51).
 - Why: the DAG builder read only each step's rule, so Book I's 132 picks were folded into their rules' nodes (several new units in one lesson); and 17 atoms first met in a whole sampled problem were nodes with no item, so no lesson could teach them.
 - Supersedes: nothing written; the builder's behaviour.
+
+## 2026-12-03: Whether the target alone solves an item is decided by its models (note 141)
+
+- Who: Claude (Book I thread), from note 134 C4 and Anthony's choice "Any solvable with Book I alone" (12-02 18:24).
+- What: an item whose known solutions cite results outside the target is in D exactly when its statement holds in every model of the target's axioms (completeness). For Book I the models are the Cartesian planes over Euclidean fields (Hartshorne §§19-23): a universal statement true in the real plane is in (Tarski transfer), a construction is in when its points come from lines and circles, and lengths of curves, areas bounded by arcs, limits and numbers stay out. Such an item enters D with no sketch, since every Book-I-only solution applies Book I's productions, all of them units already.
+- Why: 71 readable parts were left undecided because no Book-I-only solution had been written, and a failed search decides nothing either way.
+- Result: 67 in, 1 out, 3 still unreadable; the screen's 189 undecided parts are all ones whose statements cannot be read.

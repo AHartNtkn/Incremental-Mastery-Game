@@ -194,9 +194,16 @@ An item is out only when no such solution exists:
   numbers, solid geometry, mechanics, conics, limits.
 - A request to define or state something, with nothing to solve.
 
-An item whose statement passes but whose only solution written so far
-cites a result outside Book I is undecided (`U`) until a Book-I-only
-solution is written or shown not to exist. The screen of every question
+An item whose statement passes but whose known solutions cite results
+outside Book I is decided by the model test of
+[note 141](../../docs/theory/141-book-one-solvability-by-models.md): a
+Book-I-only solution exists exactly when the statement holds in every
+Cartesian plane over a Euclidean field, which a universal statement true
+in the real plane does (M1), and a construction does when its points are
+got by lines and circles (M2). Such an item is in D with no sketch: every
+Book-I-only solution applies Book I's productions, all of them units
+already. Only an item whose statement cannot be read stays undecided
+(`U`). The screen of every question
 is in `procedure/domain/screen/` (`screen.py` counts it and lists the
 keys its sketches use that no full trace yet has).
 
@@ -306,12 +313,12 @@ the one slot's weight, ½ each (H4, as amended).
 ## Counts
 
 Every form listed is screened (`procedure/domain/screen/screen.py`): 1,057
-forms, 13,550 item parts. 1,260 are reproducing (weight 0), 5,592 are out
-(they need a notion Book I does not have), 6,441 are in D with a sketch of
-a Book-I-only solution, and 257 are undecided: 186 cannot be read (a figure
-given only as a diagram the OCR does not hold, or text lost or garbled),
-and 71 have no Book-I-only solution written yet. The D sketches use 110
-keys, every one used by a full trace (note 134 C2 over the decided parts).
+forms, 13,550 item parts. 1,260 are reproducing (weight 0), 5,593 are out
+(they need a notion Book I does not have), 6,508 are in D (6,441 with a
+sketch of a Book-I-only solution, 67 by the model test), and 189 cannot be
+read (a figure given only as a diagram the OCR does not hold, text lost or
+garbled, or a statement that does not fix its figure). The D sketches use
+110 production keys, every one used by a full trace.
 
 64 sampled problems are traced in full, one per family, as the witnesses
 of every key (note 134 C3). Split gives 246 units; every unit but the
