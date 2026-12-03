@@ -969,19 +969,20 @@ authority)
    rule II.19's θ and g, and rule (b) and Rule M″ where they bound the
    number of puzzles)
    is read off a simulated reference player (Part B; Part C, item 5), which gives
-   no guarantee for any other player. What replaces each: openings, gates
-   and puzzle order by the player's progress through the DAG; the memory
-   amplifier by its bounds from the memory model; (c) k^(ℓ_max − 1) =
-   F_max needs nothing else. Prices are the open part. With real-time
-   coins and no lesson cap, prices that depend only on the course and on
-   what the player has bought (Anthony's rule (P) included) fix the total
-   price of everything for every player. A player who idles before its
-   last lesson and so affords everything has met the wall (A8, Anthony
-   12-03 01:59). Open: whether one such total can sit above what a slow
-   steady player earns by its end and below what a fast one earns within
-   a week of its end, which depends on F_max (ask 126 §3 item 2); where it
-   cannot, some rule must use the player's clock, a cap on stored coins, or
-   its memory. Asked, self-contained:
+   no guarantee for any other player. [Note 138](theory/138-coins-on-the-memory-clock.md)
+   derives the replacement as far as it goes. Prices in what has been
+   bought fix the total. Levels open on the skill's own stability, the top
+   one at mastery (Rule G), so no player buys everything before its last
+   mastery. The total is what the poorest player with every puzzle earns
+   by then, plus 7 days. For players who return daily, at any course
+   length T, a player missing one puzzle waits about 1700/P − T/2 days past
+   its own end, whatever F_max is. With a month's wall, that bounds the
+   puzzle count. Open: players who return every 3 to 7 days reach mastery
+   up to 1.5 times later and earn about 1.48 times as much by then, so the
+   current income fails leave-one-out for them. That needs an income or
+   gate rule whose earnings at mastery do not depend on how often the
+   player returns, along with the mid-course price shape and monument
+   prices. Asked, self-contained:
    [ask 126](theory/126-coin-prices-from-the-course-ask.md). The answers
    to [ask 124](theory/archive/124-coin-prices-by-purchases-ask.md) that
    do not use the reference stand: minimax over all purchase policies is

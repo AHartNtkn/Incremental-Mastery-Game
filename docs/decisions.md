@@ -2592,7 +2592,7 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 ## 2026-12-03: Grade 4's puzzles are generated as designs and filtered
 
 - Who: Claude, on Anthony's rulings of 12-03 01:26 and 01:38 (CLAUDE.md ruling 12).
-- What: the puzzles stage generates puzzle designs at random from the kit's design space (note 116 §2), with no cap, until each set of skills has an instance that passes M1 to M4, and keeps one per set of skills. The count is one per set of skills the designs perform (7), before ask 126's coin conditions. All 7 sets have a puzzle (27 designs generated), and each holds a monument in `game/content/grade4/town/monuments.json`.
+- What: the puzzles stage generates puzzle designs at random from the kit's design space (note 116 §2), with no cap, until each set of skills has an instance that passes M1 to M4, and keeps one per set of skills. The design space holds chains of whole-number operations and every other grade 4 family whose givens are numbers, posed on card-made numbers (19 sets of skills, 4,257 designs). The count is one per set of skills with a passing puzzle: 8 (the 7 whole-number sets and rounding; 2,728 designs generated). The eleven other families fail M3 in every design. Each puzzle holds a monument in `game/content/grade4/town/monuments.json`. Note 138 §4 bounds the count by leave-one-out with a month's wall (P ≤ about 1700/(30 + T/2) for a course of T days); 8 holds for courses up to about a year.
 - Why: the earlier stage filtered draws of four hand-designed kinds whose target rule had been tuned to pass, which is not generate-then-filter.
 - Supersedes: the card families of the decision "Grade 4's puzzles: card families, openings on the DAG, three monuments" above (its openings on the DAG and M4 stand).
 
@@ -2612,6 +2612,6 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 - Who: Anthony, 12-03 01:59 UTC.
 - What: rules (a) completion and (b) leave-one-out ask for an unreasonable wait, not an impossibility. A player who waits an extreme time (his example: a month) before finishing, and so can afford everything, has met the wall. "No, that contradicts what I said. Um, Waiting 1 month is exactly having to wait 1 month rather is the exact sort of wall that we're looking for. We're not looking for a hard wall. We're looking for an unreasonable wall. No player is going to wait for a month like that without just quitting the game entirely. Like, the opportunity cost doesn't make any sense. Like, it would be more effort to wait and come back than it would be just to do the next lesson. So that concern doesn't make any sense. Like when we say, oh, you shouldn't be able to get anything, that obviously doesn't prevent a player from waiting an arbitrarily long amount of time. But the fact that they do have to wait for an extreme amount of time is the wall." (12-03 01:59)
-- Why: Claude argued (ask 126 §3 item 2, 01:57) that a player who idles before its last lesson breaks (b) under any purchase-based price. Anthony ruled that idling is the wall working.
-- Supersedes: that argument in ask 126, rewritten in the same commit to ask only about players who never idle.
+- Why: Claude argued (12-03 01:58) that a player who idles before its last lesson breaks (b) under any purchase-based price. Anthony ruled that idling is the wall working.
+- Supersedes: that argument in ask 126. Ask 126 was rewritten on 12-03 from note 138's derivation: the walls are measured from each player's own last mastery, with no pace input and no cap.
 

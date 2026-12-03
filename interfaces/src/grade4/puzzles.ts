@@ -16,10 +16,9 @@ import { KIT } from "../kits/grade4/index";
 import { CATALOGS, INSTRUMENT, RULES } from "./index";
 import data from "./items.json";
 
-type Op = "add" | "sub" | "mul" | "div";
 type Fam = NonNullable<Parameters<typeof compileItem>[1]["families"]>[string];
 type Rec = {
-  id: string; family: string; ops: Op[]; metric_ids: string[]; prompt: string; givens: Record<string, unknown>; traces: BankProblem["traces"];
+  id: string; family: string; operands: number; table: Record<string, number[]>; metric_ids: string[]; prompt: string; givens: Record<string, unknown>; traces: BankProblem["traces"];
   metrics: { id: string; name: string; worst: number; ideal: number }[]; curated: number[][]; epsilon: number;
   commits: Record<string, Record<string, { size: number; listed: string[] }>>; sorts: Record<string, Sorted>; units: string[];
   /** The puzzle's layout as the puzzles stage derived it with the subject's chart module (note 79 §2.2), and
@@ -46,20 +45,18 @@ const CARRIERS = [...new Set(RECS.flatMap((r) => r.carriers))];
 
 type Made = NonNullable<ReturnType<NonNullable<ReturnType<typeof compileItem>["item"]["made"]>>>[number];
 
-/** A solution read off the carriers the state made validly (Item.made), for the stage's designs
- *  (content/grade4/procedure/tools/puzzles.py): a stated answer (ans.state) whose derivation makes numbers from
- *  cards, each card once (a number read off cards by pv.compose, or one card on its own), and which is those
- *  numbers combined by the design's operations in some order. Every act was judged by its rule, so the answer is
- *  right for what it was made from; this reads what it was made from. Its scores, in the record's metric order:
- *  how far from the target, and the design's others (cards used, the largest number made, what is left over). */
-function solutionOf(made: Made[], g: Record<string, unknown>, ops: Op[], metrics: string[]): number[] | undefined {
+/** A solution read off the carriers the state made validly (Item.made), as the puzzles stage reads its stored
+ *  solutions (content/grade4/procedure/tools/puzzles.py reading_key): from the last stated answer (ans.state)
+ *  back through what made it, the numbers made from cards (a number read off cards by pv.compose, or one card on
+ *  its own), each card once, and the answer. Every act was judged by its rule, so the answer is right for what it
+ *  was made from. The stage scored every solution in the metrics' box by that reading (rec.table); one made from
+ *  the design's count of numbers but outside the box solves the puzzle and scores the box's worst. */
+function solutionOf(made: Made[], g: Record<string, unknown>, rec: Rec): number[] | undefined {
   const byId = new Map(made.map((x) => [x.id, x]));
   const node = (id: string) => byId.get(id.replace(/#\d+$/, ""));
   const card = (id: string) => /^given:c\d+$/.exec(id.replace(/#\d+$/, ""))?.[0];
-  const target = g.target as number, k = ops.length + 1;
   let found: number[] | undefined;
   for (const ans of made.filter((x) => x.rule === "ans.state")) {
-    const v = JSON.parse(ans.value) as unknown;
     const seen = new Set<string>(), leaves = new Set<string>(), composed = new Map<string, string[]>();
     const walk = (id: string) => {
       const base = id.replace(/#\d+$/, "");
@@ -75,31 +72,15 @@ function solutionOf(made: Made[], g: Record<string, unknown>, ops: Op[], metrics
     const inCompose = [...composed.values()].flat();
     if (new Set(inCompose).size !== inCompose.length) continue;          // a card used twice
     const nums = [...[...composed.keys()].map((id) => Number(JSON.parse(byId.get(id)!.value))),
-      ...[...leaves].filter((c) => !inCompose.includes(c)).map((c) => g[c.slice(6)] as number)];
-    if (nums.length !== k) continue;
-    for (const order of perms(nums)) {
-      if (ops[0] === "div") {
-        if (!Array.isArray(v) || v.length !== 2) break;
-        const [q, r] = v as number[], [a, b] = order;
-        if (b >= 2 && r >= 0 && r < b && q * b + r === a) { found = score(Math.abs(q - target), leaves.size, Math.max(...nums), r, metrics); break; }
-        continue;
-      }
-      let x = order[0];
-      ops.forEach((op, i) => { const b = order[i + 1]; x = op === "add" ? x + b : op === "sub" ? x - b : x * b; });
-      if (Number.isInteger(v) && x === v && x >= 0) { found = score(Math.abs(x - target), leaves.size, Math.max(...nums), 0, metrics); break; }
-    }
+      ...[...leaves].filter((c) => !inCompose.includes(c)).map((c) => g[c.slice(6)] as number)].sort((a, b) => a - b);
+    if (nums.length !== rec.operands) continue;
+    const key = JSON.stringify([nums, JSON.parse(ans.value)]);
+    const s = rec.table[key];
+    if (s) return s;
+    if (nums.includes(JSON.parse(ans.value) as number)) continue;         // a number made stated as the answer
+    found ??= rec.metrics.map((m) => m.worst);
   }
   return found;
-}
-
-function score(distance: number, cards: number, largest: number, left: number, metrics: string[]): number[] {
-  const of: Record<string, number> = { distance, cards, largest, left };
-  return metrics.map((m) => { if (!(m in of)) throw new Error(`no reading for the metric ${m}`); return of[m]; });
-}
-
-function* perms<T>(xs: T[]): Generator<T[]> {
-  if (xs.length <= 1) { yield xs; return; }
-  for (let i = 0; i < xs.length; i++) for (const p of perms([...xs.slice(0, i), ...xs.slice(i + 1)])) yield [xs[i], ...p];
 }
 
 function pose(rec: Rec): Puzzle<CState> {
@@ -127,7 +108,7 @@ function pose(rec: Rec): Puzzle<CState> {
   CATALOGS[problem.id] = c.catalog;
   // one reading per state: every metric reads the same solution
   let last: [CState, number[] | undefined] | undefined;
-  const scores = (s: CState) => { if (last?.[0] !== s) last = [s, solutionOf(c.item.made!(s), rec.givens, rec.ops, rec.metric_ids)]; return last[1]; };
+  const scores = (s: CState) => { if (last?.[0] !== s) last = [s, solutionOf(c.item.made!(s), rec.givens, rec)]; return last[1]; };
   const metrics: Metric<CState>[] = rec.metrics.map((m, i) => ({ ...m, of: (s) => scores(s)?.[i] ?? m.worst }));
   return {
     id: rec.id, prompt: rec.prompt, moves: rules,
