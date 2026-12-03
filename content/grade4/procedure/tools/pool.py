@@ -2,9 +2,8 @@
 rule 12).
 
 A family's pool is the problems the game poses for it: its sampled problems (the bank) and the problems
-written for it by hand, one at a time, in written/<family>.json (P §7.3 step 1; decision 2026-12-03 "No
-stored problem is made by a program"). No program makes or picks a pool problem: this tool only checks
-and measures the problems it is given. A written problem is refused, loudly, when its worked solution
+written for it in written/<family>.json (P §7.3 step 1). This tool only checks and measures the
+problems it is given. A written problem is refused, loudly, when its worked solution
 cannot be written and checked, the checker rejects its answer or accepts every perturbation of it, or it
 uses a step type no sampled problem shows (`run_instance`); the writer then rewrites it. A pool holding
 fewer than POOL_PROBLEMS problems is reported short.

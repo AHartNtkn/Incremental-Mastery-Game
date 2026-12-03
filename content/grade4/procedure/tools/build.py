@@ -84,7 +84,7 @@ def main():
         n += 1
     # the bank extended by problems written by hand (§7.3 step 3, note 39 S6): a problem whose worked
     # solution shows a step type no item's problem shows, a gate realization, or a stated-method
-    # realization (written/extend.json); none is drawn by a program
+    # realization (written/extend.json)
     ext = PROC / "written" / "extend.json"
     for e in (json.loads(ext.read_text()) if ext.exists() else []):
         fid, g = e["family"], catalog.FAMILIES[e["family"]].finish(e["givens"])

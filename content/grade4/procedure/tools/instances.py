@@ -18,8 +18,7 @@ end with the answer, or the checker rejects the answer.
 A written anchor (step:<rule>, one step posed alone) gets instances from the input tuples at which its step
 occurs in the stored worked solutions (the bank's and the family pools', every one a sampled problem or
 written by hand), any tuple the anchor stores (note 137's declared domain), and the inputs written for the
-step by hand in written/steps.json (theory/128 §2, §4; decision 2026-12-03 "No stored problem is made by a
-program"). Nothing is drawn or enumerated. Each instance's step takes the result its stored solution gives
+step in written/steps.json (theory/128 §2, §4). Each instance's step takes the result its stored solution gives
 (or the production's run), refused where the production's run or check disagrees, and is written by
 split_anchor.single_step. Every such tuple is posed; where there are fewer than SEEDS, the pool is
 reported short.
