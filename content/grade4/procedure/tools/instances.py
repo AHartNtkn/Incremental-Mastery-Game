@@ -116,22 +116,34 @@ def harvest(rule, fams, ok):
     return ok
 
 
-# the most candidate tuples one form of a step is filled from (bounds the run only, as pool.CANDIDATES does)
-AUTHOR_CAP = 20_000
+# The numbers an authored input is explored over: every whole number to 100, then every one- or two-digit
+# number times a power of ten to 9,900,000. They bound the run only (as pool.CANDIDATES does): the step
+# admits what its production admits, and the pool is chosen among the candidates farthest first, so the
+# exploration reaches every order of magnitude a production allows without listing millions of numbers.
+EXPLORE = sorted(set(range(101)) | {d * 10 ** k for d in range(1, 100) for k in range(1, 6)})
+# decimals explored for a port that takes one: tenths and hundredths of the explored numbers below 1,000
+DECIMALS = sorted({str(n) for n in EXPLORE if n < 1000} | {f"{n / 10:.1f}" for n in EXPLORE if n < 10000}
+                  | {f"{n / 100:.2f}" for n in EXPLORE if n < 100000}, key=lambda x: (float(x), x))
+# the most candidate tuples one form of a step is filled from (bounds the run only)
+AUTHOR_CAP = 2_000_000
+# the most authored candidates one farthest-first choice considers (bounds the run only)
+CHOOSE_CAP = 5_000
 
 
 def authored(pr, tuples):
     """Inputs authored to fill a step's pool where the sampled problems and their families' draws leave it
     short (theory/128 §4; note 39 S6, "fill gaps ... by creating our own problems with our own worked
-    solutions"). For each form (arity and shape) the sampled tuples take, a port takes: a whole number
-    from 0 to the largest the sampled tuples show there, every symbol (word, sign, decimal) the sampled
-    tuples show there, either truth value, and for a dict or a list the same port by port. A port equal to
-    an earlier one in every sampled tuple stays equal to it. So the fill stays inside the scale the sources
-    give the step and adds every input below it that the step's production admits; nothing beyond what a
-    sampled problem shows is invented. Returns {tuple key: result}, the result by the production's run, or
-    for a choice its pick where its check accepts it; a step with neither is not filled."""
+    solutions"). A step's inputs are whatever its production admits (`in_bounds`): no source, standard or
+    sampled size limits them (Anthony 12-02 16:38-16:39). For each form (arity and shape) the sampled tuples
+    take, a whole-number port is explored over EXPLORE, a decimal port over DECIMALS, a truth port over both
+    values and a symbol port over the symbols the sampled tuples show (a symbol's carrier is the step's
+    declared domain, note 137, where it is finite); a dict or a list is explored port by port. A port keeps
+    only the values the production admits with the other ports at a sampled tuple's values, and a port the
+    production ties to an earlier one (a number divided by itself) stays equal to it. Returns {tuple key:
+    result}: the result by the production's run, or a choice's pick (`picks`, or `pick` where several
+    picks are right and the stored worked solution writes one) where its check accepts it."""
     import itertools
-    if "run" not in pr and "picks" not in pr:
+    if "run" not in pr and "picks" not in pr and "pick" not in pr:
         return {}
     ok_in = pr.get("in_bounds") or (lambda v: True)
 
@@ -146,15 +158,15 @@ def authored(pr, tuples):
             return ("l", tuple(shape(x) for x in v))
         return "s"
 
-    def flat(v, path=()):
+    def flat(v):
         if isinstance(v, dict):
             for k in sorted(v):
-                yield from flat(v[k], path + (k,))
+                yield from flat(v[k])
         elif isinstance(v, list):
-            for i, x in enumerate(v):
-                yield from flat(x, path + (i,))
+            for x in v:
+                yield from flat(x)
         else:
-            yield path, v
+            yield v
 
     def build(tmpl, vals):
         if isinstance(tmpl, dict):
@@ -163,36 +175,53 @@ def authored(pr, tuples):
             return [build(x, vals) for x in tmpl]
         return vals.pop(0)
 
+    def admits(t, j, x, tie=None):
+        vals = list(flat(t))
+        vals[j] = x
+        for m, i in (tie or {}).items():       # a port tied to this one moves with it
+            if i == j:
+                vals[m] = x
+        try:
+            return bool(ok_in(build(t, vals)))
+        except Exception:
+            return False
+
+    def decimal(x):
+        return isinstance(x, str) and x.replace(".", "", 1).isdigit()
+
     out = {}
     forms = {}
     for t in tuples:
         forms.setdefault(shape(t), []).append(t)
     for ts in forms.values():
-        cols = [list(zip(*[list(flat(t)) for t in ts]))[i] for i in range(len(list(flat(ts[0]))))]
-        cols = [[v for _, v in c] for c in cols]
-        # a port equal to an earlier one in every sampled tuple, where the production admits no other value
-        # (a number divided by itself): it stays equal to that port
+        rows = [list(flat(t)) for t in ts]
+        cols = [[r[j] for r in rows] for j in range(len(rows[0]))]
+
         def tied(i, j):
             if not all(a == b for a, b in zip(cols[i], cols[j])) or not isinstance(cols[j][0], int) or isinstance(cols[j][0], bool):
                 return False
-            vals = [x for _, x in flat(ts[0])]
-            vals[j] += 1
-            try:
-                return not ok_in(build(ts[0], vals))
-            except Exception:
-                return True
+            return not admits(ts[0], j, cols[j][0] + 1)
         tie = {j: next((i for i in range(j) if tied(i, j)), None) for j in range(len(cols))}
         doms = []
         for j, c in enumerate(cols):
             if tie[j] is not None:
                 doms.append(None)
-            elif all(isinstance(x, bool) for x in c):
-                doms.append([True, False])
+                continue
+            if all(isinstance(x, bool) for x in c):
+                base = [True, False]
             elif all(isinstance(x, int) and not isinstance(x, bool) for x in c):
-                doms.append(list(range(0, max(c) + 1)))
+                base = EXPLORE
+            elif all(decimal(x) for x in c):
+                base = DECIMALS
             else:
-                doms.append(sorted(set(json.dumps(x, ensure_ascii=False) for x in c)))
-                doms[-1] = [json.loads(x) for x in doms[-1]]
+                base = [json.loads(x) for x in sorted({json.dumps(x, ensure_ascii=False) for x in c})]
+            d = [x for x in base if x in c or any(admits(t, j, x, tie) for t in ts)]
+            if base is EXPLORE and set(d) <= set(c):
+                # the production admits no other value here while the other ports keep a sampled tuple's
+                # values (ports bound together, as a rectangle's area and sides): explore it jointly with
+                # them over the numbers to 100, and let the whole tuple's test decide
+                d = list(range(101))
+            doms.append(d)
         free = [d for d in doms if d is not None]
         if math.prod(len(d) for d in free) > AUTHOR_CAP:
             continue
@@ -205,13 +234,39 @@ def authored(pr, tuples):
             try:
                 if not ok_in(v):
                     continue
-                r = pr["run"](v) if "run" in pr else pr["picks"]
+                r = pr["run"](v) if "run" in pr else pr["pick"](v) if "pick" in pr else pr["picks"]
                 if r is None or ("check" in pr and not pr["check"](v, r)):
                     continue
             except Exception:       # the production is not defined there: not an input of the step
                 continue
             out.setdefault(json.dumps(v, ensure_ascii=False), r)
     return out
+
+
+def chosen(ok, authored_keys, start):
+    """Farthest first (P §7.3 step 1) from the tuples `start`: yields the keys of `ok` (key -> result), a
+    tuple whose result no picked tuple has before one that repeats a result (theory/135 §3), sampled and
+    drawn tuples before authored ones, then the one farthest (pool.far) from every tuple picked."""
+    import pool as PL
+    keys = sorted(ok)
+    at = {k: i for i, k in enumerate(keys)}
+    val = {k: json.loads(k) for k in keys}
+    picked = list(start)
+    rest = [k for k in keys if k not in set(picked)]
+    wrote = [k for k in rest if k in authored_keys]
+    if len(wrote) > CHOOSE_CAP:
+        # bounds the run only: the authored candidates considered are evenly spaced through their sorted
+        # list, so every part of the explored space still offers candidates
+        step = len(wrote) / CHOOSE_CAP
+        keep = {wrote[int(i * step)] for i in range(CHOOSE_CAP)}
+        rest = [k for k in rest if k not in authored_keys or k in keep]
+    near = {k: min(((ok[k] != ok[p], PL.far(val[k], json.loads(p))) for p in picked), default=(True, math.inf)) for k in rest}
+    while rest:
+        k = max(rest, key=lambda k: (k not in authored_keys, near[k], -at[k]))
+        rest.remove(k)
+        yield k
+        for x in rest:
+            near[x] = min(near[x], (ok[x] != ok[k], PL.far(val[x], val[k])))
 
 
 def anchors(occ, fam_of, posable=lambda q: True):
@@ -271,24 +326,12 @@ def anchors(occ, fam_of, posable=lambda q: True):
                    "traces": [{"method": "taught", "steps": [dict(st, inputs=[f"given:in{i}" for i in range(len(ins))], result=r)]}]}
             w = SA.single_step((a["id"], "taught"), src["traces"][0]["steps"][0], [src])
             return w["givens"], w["traces"]
-        keys = sorted(ok)
-        picked, rest = [json.dumps(own, ensure_ascii=False)], [k for k in keys if k != json.dumps(own, ensure_ascii=False)]
-        seeds = []
-        at = {k: i for i, k in enumerate(keys)}
-        val = {k: json.loads(k) for k in keys}
-        # each remaining tuple's least (new result, distance) to the tuples picked so far, kept as picks are added
-        near = {k: (ok[k] != ok[picked[0]], PL.far(val[k], val[picked[0]])) for k in rest}
-        while rest and len(seeds) < SEEDS:
-            # farthest first in what the step demands, then in its inputs: a tuple whose result no picked
-            # tuple has comes before one that repeats a result (theory/135 §3: a result the pool always
-            # shows is a pattern, not the step), and among those the one farthest from every picked tuple;
-            # sampled and drawn inputs before authored ones (P §7.3 step 1: the sampled problems, then the
-            # problems chosen to be as different as possible)
-            k = max(rest, key=lambda k: (k not in wrote, near[k], -at[k]))
-            rest.remove(k)
+        own_k = json.dumps(own, ensure_ascii=False)
+        picked, seeds = [own_k], []
+        for k in chosen(ok, wrote, [own_k]):
+            if len(seeds) >= SEEDS:
+                break
             picked.append(k)
-            for x in rest:
-                near[x] = min(near[x], (ok[x] != ok[k], PL.far(val[x], val[k])))
             g, tr = inst(k, ok[k])
             if not posable({"id": f"{a['family']}@{len(seeds) + 1}", "family": a["family"], "givens": g, "traces": tr,
                             "written_anchor": a["written_anchor"], "numbers": a["numbers"]}):
