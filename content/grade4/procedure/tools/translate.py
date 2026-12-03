@@ -243,7 +243,9 @@ def contexts_of(problems):
 
 
 def contexts():
-    return contexts_of(json.load(open(f)) for f in sorted(glob.glob(str(HERE / "bank" / "*.json"))))
+    """Every step occurrence in the problems the game poses: every skill's problems (tools/problems.py)."""
+    import problems as PR
+    return contexts_of(PR.posed())
 
 
 def _ints(x):

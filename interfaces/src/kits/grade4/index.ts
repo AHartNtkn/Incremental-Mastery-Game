@@ -1,7 +1,7 @@
 // Grade 4's template kit: a chosen input of the interfaces stage, written by the grade 4 thread.
 //
 // responses: what a template offers at one commit. The counts are not computed here. The record stage
-// (content/grade4/procedure/tools/translate.py --record, `commits`) writes, per bank problem, trace and
+// (content/grade4/procedure/tools/record.py, `commits`) writes, per posed problem, trace and
 // trace step, the template's number of distinct responses at that commit (the m the evidence counts,
 // §7.18 rules 8-9) and the responses an item lists: every option of a choice or vocabulary, otherwise
 // the right response and a wrong one the production refuses. One definition (note 56 §5 item 5).
@@ -14,13 +14,12 @@
 import type { CompiledStep, Language, StepAt, TemplateKit } from "../../engine/compile";
 import record from "../../../../content/grade4/procedure/translation.json";
 import names from "../../../../content/grade4/names.json";
-import instanceCommits from "../../../../content/grade4/procedure/instance_commits.json";
 
 type Commit = { size: number; listed: string[] };
 type Commits = Record<string, Record<string, Record<string, Commit>>>;
-// the bank problems' commits (the record) and the stored instances' (the instances stage, keyed
-// <family>@<seed> and <family>@θ<i> as the compiler names them)
-const COMMITS: Commits = { ...(record as unknown as { commits: Commits }).commits, ...(instanceCommits as unknown as Commits) };
+// every posed problem's commits, keyed <family>@<seed> as the compiler names them (the record stage over
+// every skill's problems, content/grade4/procedure/tools/record.py)
+const COMMITS: Commits = (record as unknown as { commits: Commits }).commits;
 
 const isInt = (v: unknown) => typeof v === "number" && Number.isInteger(v);
 const numeral = (v: string) => /^\d+$/.test(v);

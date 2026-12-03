@@ -162,23 +162,45 @@ const portRecord = (rules: string[], values: string[]) => {
 const kit: TemplateKit = (await import(pathToFileURL(KIT).href)).KIT;
 if (!kit?.responses || !kit.givenCarrier || !kit.productCarrier) refuse(`${KIT.slice(ROOT.length + 1)} exports no KIT with responses(), givenCarrier() and productCarrier() (§7.18 rules 7-10)`);
 
-type InstanceFile = { family: string; whole?: boolean; seeds: { seed: number; givens: Record<string, unknown>; traces: BankProblem["traces"]; posed?: { requested?: string; goal?: unknown } }[] };
-const instDir = INST || join(PROC, "instances");
-const instancesOf = (f: string): InstanceFile | undefined => { const p = join(instDir, `${f}.json`); return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : undefined; };
+type InstanceFile = { family: string; node?: string; whole?: boolean; seeds: { seed: number; givens: Record<string, unknown>; traces: BankProblem["traces"]; posed?: { requested?: string; goal?: unknown } }[] };
+// A subject that stores each skill's problems (procedure/solved/<node>.json, its problems stage; P "A skill's
+// problems") poses only those: one item per skill, its first problem the worked example and every other one
+// posed. A subject that does not yet (Book I, until its problems are written) still compiles its bank
+// problems with their stored instances.
+const SOLVED = join(PROC, "solved");
+const solvedMode = existsSync(join(PROC, "problems"));
+const solvedFiles: InstanceFile[] = solvedMode && existsSync(SOLVED) ? readdirSync(SOLVED).filter((n) => n.endsWith(".json")).sort().map((n) => JSON.parse(readFileSync(join(SOLVED, n), "utf8")) as InstanceFile) : [];
+const solvedBy = new Map(solvedFiles.map((f) => [f.family, f]));
+const instDir = INST || (solvedMode ? SOLVED : join(PROC, "instances"));
+const instancesOf = (f: string): InstanceFile | undefined => {
+  if (solvedMode && !INST) return solvedBy.get(f);
+  const p = join(instDir, `${f}.json`); return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : undefined;
+};
 // the constant step types (theory/135 §3): every occurrence in the subject's stored worked solutions, the bank
 // and every stored pool, has one result. G4 reads them: on such a step the example's answer is the unit.
 const constant: string[] = (() => {
   const seen = new Map<string, Set<string>>();
   const add = (traces: BankProblem["traces"]) => { for (const t of traces ?? []) for (const st of t.steps) { const r = seen.get(st.rule) ?? new Set<string>(); r.add(JSON.stringify(st.result)); seen.set(st.rule, r); } };
-  for (const n of readdirSync(join(PROC, "bank"))) if (n.endsWith(".json")) add((JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")) as BankProblem).traces);
-  if (existsSync(instDir)) for (const n of readdirSync(instDir)) if (n.endsWith(".json")) for (const x of (JSON.parse(readFileSync(join(instDir, n), "utf8")) as InstanceFile).seeds) add(x.traces);
+  if (solvedMode) for (const f of solvedFiles) for (const x of f.seeds) add(x.traces);
+  else {
+    for (const n of readdirSync(join(PROC, "bank"))) if (n.endsWith(".json")) add((JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")) as BankProblem).traces);
+    if (existsSync(instDir)) for (const n of readdirSync(instDir)) if (n.endsWith(".json")) for (const x of (JSON.parse(readFileSync(join(instDir, n), "utf8")) as InstanceFile).seeds) add(x.traces);
+  }
   return [...seen].filter(([, v]) => v.size === 1).map(([k]) => k).sort();
 })();
 const constantSet = new Set(constant);
 // each instance is a problem of its own: the family's id and the seed
 const seedId = (f: string, k: number) => `${f}@${k}`;
-const bank: BankProblem[] = readdirSync(join(PROC, "bank")).filter((n) => n.endsWith(".json")).sort()
-  .map((n) => JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")) as BankProblem).filter((q) => !onlyFamily || q.family === onlyFamily);
+// one step posed alone keeps its anchor's definition (which step it is, where its product sits), never its inputs
+const anchorOf = (f: string) => {
+  if (!f.startsWith("step:")) return {};
+  const a = JSON.parse(readFileSync(join(PROC, "bank", `anchor-${f.slice(5)}.json`), "utf8")) as { written_anchor?: string; numbers?: string };
+  return { written_anchor: a.written_anchor, numbers: a.numbers };
+};
+const bank: (BankProblem & { node?: string })[] = (solvedMode
+  ? solvedFiles.filter((f) => f.seeds.length).map((f) => ({ id: seedId(f.family, f.seeds[0].seed), family: f.family, node: f.node, givens: f.seeds[0].givens, traces: f.seeds[0].traces, ...anchorOf(f.family) }) as BankProblem & { node?: string })
+  : readdirSync(join(PROC, "bank")).filter((n) => n.endsWith(".json")).sort().map((n) => JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")) as BankProblem))
+  .filter((q) => !onlyFamily || q.family === onlyFamily);
 if (onlyFamily && !bank.length) refuse(`no bank problem of family ${onlyFamily}`);
 
 // a chart family's products are placed by the subject's one placing function (theory/79 §1), the one
@@ -343,7 +365,7 @@ for (const q of bank) {
     const st = c.methods.flatMap((m) => m.steps).find((s) => s.sig === sp)!;
     return spec.counts!(c.item.givens(0), { kind: rule, args: [st.key!, st.result] });
   };
-  items[q.id] = {
+  items[q.node ?? q.id] = {
     problem: q,
     // the problems posed side by side (the first is q), where the item is posed as several (G14)
     ...(members ? { together: members, together_seeds: memberSeeds } : {}),

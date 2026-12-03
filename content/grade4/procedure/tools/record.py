@@ -1,19 +1,19 @@
 """P step 4, Translate (note 15 §7.18): part 2, the build record (rule 14).
 
-Reads each family's posed pool and the evidence over it (tools/pool.py) with the step types of
-tools/translate.py, ranks e over R_T where a family's responses leave it (note 78 rule 4, over the pool),
-makes the joint selection by procedure/check.py's rule 11, and writes translation.json and bounds.json.
-Kept apart from translate.py so that the pool, which imports translate.py's candidates and evidence, does
-not depend on the record's code.
+Reads every skill's problems and the evidence over them (tools/problems.py, solved/) with the step types
+of tools/translate.py, ranks e over R_T where a family's responses leave it (note 78 rule 4, over the
+problems the game poses), makes the joint selection by procedure/check.py's rule 11, and writes
+translation.json and bounds.json. Kept apart from translate.py so that problems.py, which imports
+translate.py's candidates and evidence, does not depend on the record's code.
 
 Run from content/grade4/procedure:
     python3 tools/record.py                     (writes translation.json, bounds.json)
-    python3 tools/record.py --preview FAMILY OUT (one family's record, for pipeline.py preview)
 """
 import collections, glob, json, math, pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import translate as TR      # noqa: E402
+import problems as PR       # noqa: E402
 from translate import (     # noqa: E402
     BOARD,
     CHARTS,
@@ -115,8 +115,7 @@ def _route_bound(occ):
     """{rule: reason} for the check types with whole-number responses whose check accepts more than one value
     at some commit whose product a later step of the same worked solution reads."""
     read = set()
-    for f in sorted((HERE / "bank").glob("*.json")):
-        q = json.loads(f.read_text())
+    for q in PR.posed():
         for ti, t in enumerate(q.get("traces") or []):
             st = []
             TR.walk(t["steps"], st, q)
@@ -310,26 +309,13 @@ def _charted(steps):
 
 
 def _chart_fams():
-    """The families whose bank traces write numbers into the chart and read the answer off it (note 79 §2);
-    the record adds those whose pool instances do (chart_pool)."""
+    """The families some posed problem of which writes numbers into the chart and reads the answer off it
+    (note 79 §2): items pose every problem of the set, so the layout carries the chart wherever one needs it."""
     out = set()
-    for f in sorted(glob.glob(str(HERE / "bank" / "*.json"))):
-        q = json.load(open(f))
+    for q in PR.posed():
         if any(_charted(t["steps"]) for t in q.get("traces") or []):
             out.add(q["family"])
     return out
-
-
-def chart_pool(certs):
-    """Add to CHART_FAMS each family some instance of whose pool writes into the chart: items pose the
-    whole pool, so its layout must carry the chart wherever a posed instance needs it."""
-    import catalog as C
-    import pool as PL
-    for fid, cert in certs.items():
-        if fid in CHART_FAMS or "pool" not in cert:
-            continue
-        if any(_charted(t.steps) for g in PL.members(cert["pool"]) for _, t in C.FAMILIES[fid].solve_all(g)):
-            CHART_FAMS.add(fid)
 
 
 CHART_FAMS = _chart_fams()
@@ -424,13 +410,10 @@ def _rule6(ct, occ, R, layouts, chk, fams, families):
             return
 
 
-def least_at(fid, g, keys, R):
-    """{type|template: least e over the contexts of instance g} under note 78 rule 4's law (uniform over the
-    responses in R_T)."""
-    import catalog as C
-    cls = C.FAMILIES[fid]
-    traces = [{"method": m, "steps": t.steps} for m, t in cls.solve_all(g)]
-    occ = contexts_of([{"id": "x", "givens": g, "traces": traces}])
+def least_at(q, keys, R):
+    """{type|template: least e over the contexts of posed problem q} under note 78 rule 4's law (uniform over
+    the responses in R_T)."""
+    occ = contexts_of([q])
     out = {}
     for key in keys:
         rule, tpl = key.split("|", 1)
@@ -444,35 +427,9 @@ def least_at(fid, g, keys, R):
     return out
 
 
-def anchor_results(occ, R):
-    """Add to R_T the whole-number results a written anchor's posed pool can hold beyond the families'
-    certificates: its declared domain's (note 137) and the inputs written for it by hand
-    (written/steps.json, theory/128 §2, §4). Each is a problem the game poses, so its result must be a
-    detent of the board (note 78 rule 5)."""
-    import productions as P
-    from instances import written_steps
-    hand = written_steps()
-    for path in sorted((HERE / "bank").glob("anchor-*.json")):
-        a = json.loads(path.read_text())
-        st = a["traces"][0]["steps"][0]
-        rule, pr = st["rule"], P.PRODUCTIONS[st["rule"]]
-        if rule not in R:
-            continue
-        seen = {json.dumps(c["inputs"], ensure_ascii=False) for _, c in occ.get(rule, []) if not c["problem"].startswith("anchor-")}
-        seen.add(json.dumps([a["givens"][f"in{i}"] for i in range(len(st["inputs"]))], ensure_ascii=False))
-        seen |= {json.dumps(list(t), ensure_ascii=False) for t in a.get("theta") or []}
-        seen |= {json.dumps(w["inputs"], ensure_ascii=False) for w in hand.get(rule, [])}
-        res = [pr["run"](json.loads(k)) for k in seen if "run" in pr]
-        R[rule].update(x for x in res if isinstance(x, int) and not isinstance(x, bool))
-
-
-def record(only=None, out=None):
-    """translation.json: the conventions, every type's candidates with their evidence over the whole
-    of every family's Θ (the certificates), the selection by procedure/check.py's own joint rule,
-    the family layouts and their certificates.
-
-    only: one family, for a preview (decision "A family's items can be previewed without a pipeline
-    run"): the record of that family alone, its own types selected jointly over it, written to out."""
+def record():
+    """translation.json: the conventions, every type's candidates with their evidence over every skill's
+    problems, the selection by procedure/check.py's own joint rule, and the family layouts."""
     import csv, importlib.util
     spec = importlib.util.spec_from_file_location("check", HERE.parent.parent.parent / "procedure" / "check.py")
     chk = importlib.util.module_from_spec(spec)
@@ -480,35 +437,27 @@ def record(only=None, out=None):
     sys.path.insert(0, str(HERE / "tools"))
     import catalog as C
 
-    with open(HERE / "domain" / "items.csv", newline="") as f:
-        fams = sorted({r["family"] for r in csv.DictReader(f) if r["in_scope"] == "yes"})
-    if only:
-        fams = [only]
-    certs = {}
-    for fid in fams:
-        p = HERE / "pool" / f"{fid}.json"
-        if p.exists():
-            certs[fid] = json.loads(p.read_text())
-    chart_pool(certs)
-    occ = contexts() if not only else contexts_of(
-        q for q in (json.load(open(f)) for f in sorted(glob.glob(str(HERE / "bank" / "*.json")))) if q["family"] == only)
+    # every skill's problems (solved/), by family: the problems the game poses, and the evidence over them
+    certs, posed = {}, PR.posed()
+    for f in sorted(PR.OUT.glob("*.json")) if PR.OUT.exists() else []:
+        d = json.loads(f.read_text())
+        certs[d["family"]] = {**d["evidence"], "instances": len(d["seeds"]), "failures": 0, "node": d["node"]}
+    fams = sorted(f for f in certs if not f.startswith("step:"))
+    occ = contexts_of(posed)
     # R_T: each type's certified whole-number results, the union over the certificates (note 78 §7.1)
     R = {}
     for cert in certs.values():
         for rule, v in (cert.get("results") or {}).items():
             R.setdefault(rule, set()).update(x for lo, hi in v for x in range(lo, hi + 1))   # stored as runs
-    if not only:
-        anchor_results(occ, R)
     # the least ranking e where a family's responses leave R_T (note 78 rule 4), over the family's pool
     ranks = {}
     for fid, cert in certs.items():
         keys = [k for k, v in sorted((cert.get("responses") or {}).items())
                 if len(R.get(k.split("|")[0], ())) >= 2 and set(v) - R[k.split("|")[0]]]
         if keys:
-            import pool as PL
             least = {}
-            for g in PL.members(cert["pool"]):
-                for k, e in least_at(fid, g, keys, R).items():
+            for q in (x for x in posed if x["family"] == fid):
+                for k, e in least_at(q, keys, R).items():
                     least[k] = min(least.get(k, 2), e)
             ranks[fid] = {k: math.floor(e * 1e6) / 1e6 for k, e in least.items() if e <= 1}
     resp = {}
@@ -540,11 +489,8 @@ def record(only=None, out=None):
         story = "story" in cls.givens
         cert = certs.get(fid)
         ok = bool(cert) and cert["failures"] == 0
-        # the stored pool the game poses (tools/pool.py; P §7.3 step 1, §7.18 rule 12)
-        support = {"method": "pool", "pool": f"procedure/pool/{fid}.json",
-                   "instances": (cert or {}).get("instances")}
-        if cert:
-            support["bank"] = cert.get("bank")
+        # the skill's problems, the set the game poses (tools/problems.py; P §7.18 rule 12)
+        support = {"method": "pool", "pool": f"procedure/solved/{cert['node']}.json", "instances": cert["instances"]}
         if getattr(cls, "restricted", None):
             # a draw that corrects the source family and so loses part of its support (LOG item 82)
             support.update(restricted=True, **cls.restricted)
@@ -560,7 +506,7 @@ def record(only=None, out=None):
         ]
         if charted:
             if not (cert or {}).get("chart"):
-                raise SystemExit(f"translate: {fid} writes a chart but its certificate records none (run the pool stage)")
+                raise SystemExit(f"translate: {fid} writes a chart but its evidence records none (run the problems stage)")
             layouts[fid].append({"id": "chart", "requires": {}, "medium_commits": 0, "sentences": 1,
                                  "cert_cost": (cert or {}).get("instances", 0), "auxiliary_families": 0})
         families[fid] = {
@@ -578,13 +524,12 @@ def record(only=None, out=None):
             "support": {"status": status, "covers": "rule 12: totality, correctness, evidence and largest results over the posed pool; "
                         "route conformance is gates G10 and G16 (P step 6)", **support},
         }
-    # The written anchors (§7.3 step 4; tools/split_anchor.py): family step:<production>, one problem
-    # each, the single step with the inputs it had on a sampled trace. Θ is that one instance, so the
-    # support is enumerated by the bank's own step-checked trace, and its (type, template) evidence is
-    # already in the source family's certificate, which counts the same step on the same inputs.
-    for p in ([] if only else sorted((HERE / "bank").glob("anchor-*.json"))):
+    # The skills that are one step posed alone (family step:<production>): their layout is the step's
+    # anchor's (§7.3 step 4; tools/split_anchor.py: which step it is, and where its product sits); the
+    # problems posed are the skill's own (solved/).
+    for fid in sorted(f for f in certs if f.startswith("step:")):
+        p = HERE / "bank" / f"anchor-{fid[5:]}.json"
         q = json.loads(p.read_text())
-        fid = q["family"]
         sk = anchor_source_key(q)
         layouts[fid] = [
             ({"id": "rack", "requires": {}, "medium_commits": 0, "sentences": 1, "cert_cost": 1, "auxiliary_families": 0} if not sk else
@@ -605,12 +550,13 @@ def record(only=None, out=None):
                       "an empty, unlabelled place for the product",
             "layout_id": "rack",
             "success": "the one step committed and accepted by its production",
-            "support": {"status": "certified", "method": "pool", "instances": 1, "anchor": q["id"],
-                        "certificate": f"procedure/bank/{p.name} (its one instance, step-checked when written)",
-                        "covers": "its stored problem, step-checked"},
+            "support": {"status": "certified", "method": "pool", "pool": f"procedure/solved/{certs[fid]['node']}.json",
+                        "instances": certs[fid]["instances"], "covers": "the skill's problems, each step-checked"},
         }
     # Registry equivalences (note 35 L1: aliases only under declared equivalences), read by procedure/dag.py
-    for fid, (canon, why) in ({} if only else getattr(P, "SAME_TASK", {})).items():     # declared in productions.py (kernel)
+    for fid, (canon, why) in getattr(P, "SAME_TASK", {}).items():
+        if fid not in families:
+            continue     # declared in productions.py (kernel)
         families[fid]["same_task"] = canon
         families[fid]["why"] = why
     # rule 7(d): a type with no feasible template is refused, and so is every family whose worked solutions
@@ -706,9 +652,8 @@ def record(only=None, out=None):
             raise SystemExit(f"translate: the selected build does not fit the canvas in {over} "
                              f"({[families[f]['canvas']['cells_needed_lower_bound'] for f in over]} cells of {BOARD})")
         trays_sel = {f: set(v.get("tray", [])) for f, v in families.items()}
-        for p in sorted((HERE / "bank").glob("*.json")):
-            q = json.loads(p.read_text())
-            if only and q["family"] != only or q["family"] in refused:
+        for q in posed:
+            if q["family"] in refused or not q["id"].endswith("@1"):
                 continue
             bounds[q["id"]] = _bounds(q, fam_types.get(q["family"], set()), trays_sel, R, types)
     # the refusals in one place (resolution of problem 38, Result: a reportable obstruction; its lost source
@@ -725,8 +670,7 @@ def record(only=None, out=None):
            "candidates": {"types": ct, "layouts": layouts}, "columns": {}, "commits": commits(occ_sel, types, R, families),
            # R_T per type, as runs [[lo, hi], ...] (note 78 §7.1)
            "results": {r: _runs(v) for r, v in sorted(R.items())}}
-    dest = pathlib.Path(out) if out else HERE
-    dest.mkdir(parents=True, exist_ok=True)
+    dest = HERE
     (dest / "translation.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n")
     # the bounds table, per item, beside the record (note 79 §2.2; read by the item compiler and the session)
     (dest / "bounds.json").write_text(json.dumps(bounds, separators=(",", ":")) + "\n")
@@ -741,25 +685,5 @@ def record(only=None, out=None):
 
 
 
-def preview(fid, out):
-    """One family's record from the current inputs (decision "A family's items can be previewed without a
-    pipeline run"): its pool is made first (tools/pool.py), then its record alone is written to
-    out/translation.json and out/bounds.json. Run only by `pipeline.py preview`, in a scratch copy, so nothing
-    reaches the repository."""
-    sys.path.insert(0, str(HERE / "tools"))
-    import pool as PL
-    rec = PL.evaluate(fid)
-    PL.OUT.mkdir(exist_ok=True)
-    (PL.OUT / f"{fid}.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
-    if rec["failures"]:
-        raise SystemExit(f"preview: {fid}'s pool fails: {rec['failed'][:3]}")
-    record(only=fid, out=out)
-
-
-if __name__ == "__main__" and "--preview" in sys.argv:
-    i = sys.argv.index("--preview")
-    preview(sys.argv[i + 1], sys.argv[i + 2])
-
-
-if __name__ == "__main__" and "--preview" not in sys.argv:
+if __name__ == "__main__":
     record()

@@ -52,6 +52,12 @@ const compiled = JSON.parse(readFileSync(join(ROOT, "interfaces", "src", subject
 const tr: Translation | undefined = existsSync(join(PROC, "translation.json")) ? JSON.parse(readFileSync(join(PROC, "translation.json"), "utf8")) : undefined;
 const bank: Record<string, BankProblem> = {};
 for (const n of readdirSync(join(PROC, "bank"))) if (n.endsWith(".json")) { const q = JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")); bank[q.id] = q; }
+// a subject that stores each skill's problems (procedure/solved, its problems stage) poses those: each is a
+// stored worked solution under its posed id, <family>@<seed>
+if (existsSync(join(PROC, "solved"))) for (const n of readdirSync(join(PROC, "solved"))) if (n.endsWith(".json")) {
+  const f = JSON.parse(readFileSync(join(PROC, "solved", n), "utf8")) as { family: string; seeds: { seed: number; givens: BankProblem["givens"]; traces: BankProblem["traces"] }[] };
+  for (const x of f.seeds) bank[`${f.family}@${x.seed}`] = { id: `${f.family}@${x.seed}`, family: f.family, givens: x.givens, traces: x.traces } as BankProblem;
+}
 // an item posed as several problems side by side (compile_items.ts; theory/131) is posed on their stored worked
 // solutions read as one problem, the one engine/compile.ts together() makes: that is its stored solution
 for (const r of Object.values(compiled.items as Record<string, { together?: BankProblem[] }>))

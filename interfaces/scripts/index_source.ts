@@ -45,11 +45,13 @@ type Own = { id: string; prompt?: string; places?: Rec["places"]; written?: Rec[
 type InstFile = { family: string; seeds: { seed: number; givens: Record<string, unknown>; traces: Rec["problem"]["traces"] }[] };
 let files: Record<string, InstFile>;
 try {
-  files = import.meta.glob<InstFile>("../../../content/${subject}/procedure/instances/*.json", { eager: true, import: "default" });
+  files = import.meta.glob<InstFile>(["../../../content/${subject}/procedure/instances/*.json", "../../../content/${subject}/procedure/solved/*.json"], { eager: true, import: "default" });
 } catch { // under node (the gates, the tests): read the same files from disk
   const fsName = "node:fs", pathName = "node:path", urlName = "node:url";
   const fs = (await import(/* @vite-ignore */ fsName)) as typeof import("node:fs"), path = (await import(/* @vite-ignore */ pathName)) as typeof import("node:path"), url = (await import(/* @vite-ignore */ urlName)) as typeof import("node:url");
-  const dir = path.join(path.dirname(url.fileURLToPath(import.meta.url)), "../../../content/${subject}/procedure/instances");
+  // a subject's skills' problems (procedure/solved, its problems stage), or its stored instances where it has none yet
+  const base = path.join(path.dirname(url.fileURLToPath(import.meta.url)), "../../../content/${subject}/procedure");
+  const dir = fs.existsSync(path.join(base, "problems")) ? path.join(base, "solved") : path.join(base, "instances");
   files = fs.existsSync(dir) ? Object.fromEntries(fs.readdirSync(dir).filter((n) => n.endsWith(".json")).map((n) => [n, JSON.parse(fs.readFileSync(path.join(dir, n), "utf8")) as InstFile])) : {};
 }
 // The subject's rules, run on any inputs (engine/rules.ts; decision 2026-12-01 "Items are playgrounds, not
@@ -151,6 +153,19 @@ for (const [id, r] of Object.entries(data.items as unknown as Record<string, Rec
     members: r.together_seeds ?? [0],
     one: (s: number) => s !== 0 ? ITEMS[id].at!(s) : r.together ? (ONE[id] ??= oneOf(r, seeds)) : ITEMS[id] });
   CATALOGS[id] = c.catalog;
+}
+// every step type any of an item's problems uses is in the one catalog: the problems whose worked solutions
+// use a step type no problem compiled so far does are compiled now, before the catalogs are merged
+for (const [id, r] of Object.entries(data.items as unknown as Record<string, Rec>)) {
+  const rulesOf = (p: Rec["problem"]) => p.traces.flatMap((t) => t.steps.map((st) => st.rule));
+  const have = new Set(rulesOf(r.problem));
+  for (const x of INSTANCES[r.problem.family] ? othersOf(r) : []) {
+    const rs = rulesOf(x.problem);
+    if (rs.every((k) => have.has(k))) continue;
+    posed(r, x)();
+    rs.forEach((k) => have.add(k));
+  }
+  void id;
 }
 /** The one catalog the game runs every item against (game/src/content/load.ts reads CATALOG). */
 export const CATALOG: Catalog<CState> = mergeCatalogs(CATALOGS);

@@ -395,6 +395,16 @@ class Checker:
 
 
     # ---- step 5: translation into hands-on items (note 15 §7.18)
+    def posed(self):
+        """The problems the game poses, {family, traces}: every skill's problems (procedure/solved/, the
+        problems stage; P "A skill's problems") where the subject stores them, otherwise its bank problems
+        (a subject whose skills' problems are not written yet)."""
+        solved = self.proc / "solved"
+        if (self.proc / "problems").exists():
+            return [{"family": d["family"], "traces": x["traces"]} for f in sorted(solved.glob("*.json"))
+                    for d in [json.loads(f.read_text())] for x in d["seeds"]]
+        return [json.loads(f.read_text()) for f in sorted((self.proc / "bank").glob("*.json"))] if (self.proc / "bank").exists() else []
+
     def used_rules(self):
         used = set()
         def walk(steps):
@@ -403,8 +413,8 @@ class Checker:
                     walk(st.get("expansion") or [])
                 elif st.get("rule"):
                     used.add(st["rule"])
-        for f in sorted((self.proc / "bank").glob("*.json")) if (self.proc / "bank").exists() else []:
-            for t in json.loads(f.read_text()).get("traces") or []:
+        for q in self.posed():
+            for t in q.get("traces") or []:
                 walk(t.get("steps") or [])
         return used
 
@@ -463,6 +473,12 @@ class Checker:
                 if str(r.get("in_scope", "")).strip().lower() in ("1", "true", "yes", "y"):
                     in_scope.add(r.get("family", ""))
         frec = tr.get("families", {})
+        if (self.proc / "problems").exists():
+            # a family is translated when its skill has problems; one with none yet is short (the problems stage)
+            have = {q["family"] for q in self.posed()}
+            for fid in sorted(in_scope & set(fams) - have):
+                self.outstanding.append(f"family {fid}: its skill has no problems yet")
+            in_scope &= have
         self.lost_mass(tr, rfams)
         for fid in sorted(in_scope & set(fams) - set(rfams)):
             f = frec.get(fid)
@@ -498,8 +514,7 @@ class Checker:
                     walk(st.get("expansion") or [], acc)
                 elif st.get("rule"):
                     acc.add(st["rule"])
-        for f in sorted((self.proc / "bank").glob("*.json")) if (self.proc / "bank").exists() else []:
-            d = json.loads(f.read_text())
+        for d in self.posed():
             acc = out.setdefault(d.get("family"), set())
             for t in d.get("traces") or []:
                 walk(t.get("steps") or [], acc)

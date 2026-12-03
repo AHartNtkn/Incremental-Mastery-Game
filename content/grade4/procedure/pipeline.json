@@ -56,8 +56,22 @@
    ]
   },
   {
+   "id": "problems",
+   "governs": "procedure/P.md \"A skill's problems\" (locked); P §7.18 rule 12",
+   "run": [
+    [
+     "python3",
+     "tools/problems.py"
+    ]
+   ],
+   "note": "Each skill's problems are written for it in problems/<node>.json (chosen inputs; any tool may help the writer) and its well-known wrong methods in wrong.py, each with its source. The tool builds every worked solution by the taught methods, step-checked, refuses a problem that needs a skill the node does not contain, that a listed wrong method passes, or that repeats one, reports the skill's cases no problem shows and a set short of POOL_PROBLEMS, and computes the evidence the record needs over the set.",
+   "outputs": [
+    "solved/*.json"
+   ]
+  },
+  {
    "id": "types",
-   "governs": "note 15 §7.18 rules 6-9 (conventions, candidates, evidence)",
+   "governs": "P §7.18 rules 6-9 (conventions, candidates, evidence), over every skill's problems",
    "run": [
     [
      "python3",
@@ -69,21 +83,8 @@
    ]
   },
   {
-   "id": "pool",
-   "governs": "note 15 §7.18 rule 12 (Θ is the posed pool); content/grade4/TRANSLATE.md §4",
-   "run": [
-    [
-     "python3",
-     "tools/pool.py"
-    ]
-   ],
-   "outputs": [
-    "pool/*.json"
-   ]
-  },
-  {
    "id": "record",
-   "governs": "note 15 §7.18 rules 11, 14 (joint selection, the build record)",
+   "governs": "P §7.18 rules 11, 14 (joint selection, the build record), over every skill's problems",
    "run": [
     [
      "python3",
@@ -93,8 +94,7 @@
    "outputs": [
     "translation.json",
     "bounds.json"
-   ],
-   "note": "Reads the certificates/ and ranks/ files already committed. The certify and rank stages (exhaustive certificates over the whole draw support) are withdrawn by decision 2026-12-01 \"Process has to earn its place\"; their replacement is a small posed pool per family with per-template properties computed over it."
+   ]
   },
   {
    "id": "check-translate",
@@ -111,21 +111,6 @@
    "outputs": []
   },
   {
-   "id": "instances",
-   "governs": "docs/tools/item-compiler-and-gates.md §1 (G16 and G4's copy test need instances other than the bank problem); note 15 §7.16 rules 1-3 (worked solutions written by the taught methods, step-checked)",
-   "run": [
-    [
-     "python3",
-     "tools/instances.py"
-    ]
-   ],
-   "note": "Worked solutions of each kept family's pool (tools/pool.py): its 10 seeded draws and its instance at every declared θ, read by the item compiler for givens(seed), givensAt(θ) and answersOf(seed). Each written anchor (step:<rule>) gets up to 10 instances over its Θ, the input tuples at which its step occurs in the stored worked solutions, so an item can pose several side by side (G14).",
-   "outputs": [
-    "instances/*.json",
-    "instance_commits.json"
-   ]
-  },
-  {
    "id": "interfaces",
    "governs": "note 56 §4; note 15 §7.16 rules 4-6, §7.18 rules 7-10; docs/tools/item-compiler-and-gates.md",
    "run": [
@@ -140,7 +125,7 @@
      "grade4"
     ]
    ],
-   "note": "Every bank problem compiled by compileItem; a problem that does not compile is left out and listed in items.json not_compiled. The kit (interfaces/src/kits/grade4/) is a chosen input written by the grade 4 thread.",
+   "note": "One item per skill, compiled by compileItem from the skill's problems (solved/): the first is the worked example and every other one is posed; a problem that does not compile is left out and listed in items.json not_compiled. The kit (interfaces/src/kits/grade4/) is a chosen input written by the grade 4 thread.",
    "outputs": [
     "/interfaces/src/grade4/items.json",
     "/interfaces/src/grade4/instances.json",
