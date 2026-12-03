@@ -104,7 +104,7 @@ export function Card(props: {
     props.onMet(id, s, how);
   };
   const solved = (out: Outcome): Exposure => (out.pass ? gradeOf(out.pace?.[node.unit]) : "again");
-  // Practice may look back at the worked example (Anthony, 2026-12-02 03:01; Math Academy does the same); the
+  // Practice may look back at the worked example (the project lead, 2026-12-02 03:01; Math Academy does the same); the
   // practice problem stays as the player left it. Scored items have no look back: note 42 Q2 scores them unaided.
   const [peek, setPeek] = useState(0);
   const [walk] = useState<Posing | undefined>(() => (kind === "build" && lesson ? pose(node.lessonItems[0], [], true) : undefined));
@@ -198,7 +198,7 @@ export function Card(props: {
   };
   const busy = stage === "walk" || stage === "try" || stage === "fix" || stage === "count";
   // A player who already holds the skill goes straight to the scored items (note 25 C6c, "advance the gate";
-  // Anthony 2026-11-24 23:18). The release rule is unchanged: note 42's certificate bounds both conditional
+  // The project lead 2026-11-24 23:18). The release rule is unchanged: note 42's certificate bounds both conditional
   // errors uniformly over every teaching outcome, so it holds with the worked example and practice skipped.
   const skippable = kind === "build" && !!scored && (stage === "walk" || stage === "try");
   const caption = stage === "walk" ? "Follow the guide. This one doesn't count."

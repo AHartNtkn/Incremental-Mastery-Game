@@ -1,8 +1,8 @@
-# Lessons, problems, interfaces and puzzles, in Anthony's words
+# Lessons, problems, interfaces and puzzles, in the project lead's words
 
 This is the governing statement of how the game's skill interfaces,
 lessons, tests, worked examples and puzzles are meant to work. Every
-point is Anthony's own words, quoted with the date (UTC) and where he said
+point is the project lead's own words, quoted with the date (UTC) and where he said
 it. Sources: `understanding/anthony-chat-verbatim.md` and
 `anthony-threads-verbatim.md` in the project folder (his messages to
 2026-11-30, read in full on 2026-12-01 for this file) and his project-chat
@@ -12,7 +12,7 @@ note or procedure says otherwise, this file wins and the other text is
 wrong (decision 2026-12-01 "Items are playgrounds, not replays of one
 stored method").
 
-Written because Anthony asked for it: "You might also benefit from
+Written because the project lead asked for it: "You might also benefit from
 reviewing what I've said on the topic before, and codifying the philosophy
 around how these things should be designed into somewhere permanent
 instead of just acknowledging it and moving on" (2026-12-01 20:13).

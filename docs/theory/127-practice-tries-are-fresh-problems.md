@@ -9,7 +9,7 @@ practice model; question Q-TRIES. Update this line and the index row when
 it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Design A6 ends a failed lesson "after a certain amount
-of tries" and says "we can copy what Math Academy does" (Anthony,
+of tries" and says "we can copy what Math Academy does" (the project lead,
 2026-12-01 19:02). Decision 2026-12-01 "A lesson ends at its third wrong
 answer, from Math Academy's question window" copied Math Academy's
 window of 5 questions and derived the three: after w wrong answers the
@@ -48,7 +48,7 @@ question again.
 - Interfaces §1: an attempt is judged by its end state; wrong moves are
   kept and cost only time; undo is free. §6: "a 'try' is an attempt at a
   problem judged by its end state, not a single move".
-- Interfaces §4 (Anthony, 2026-11-24 23:16): "if the player gets a problem
+- Interfaces §4 (the project lead, 2026-11-24 23:16): "if the player gets a problem
   wrong, we want to be able to correct them and say, this is how you were
   supposed to solve that", the guide being used "both for the initial
   explanation ... as well as explanations for the correct solutions of
@@ -135,5 +135,5 @@ mechanism or number, so nothing goes out.
   wrong instance, which covers most of what a look back gives. Whether a
   look back is also offered inside an instance is a choice of goal (less
   frustration and closer to Math Academy, against a practice record that
-  says less about what the player can do alone); it is put to Anthony
+  says less about what the player can do alone); it is put to the project lead
   as that choice, not decided here.

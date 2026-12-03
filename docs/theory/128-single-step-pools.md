@@ -8,7 +8,7 @@ content/grade4/procedure/tools/instances.py (anchors). Update this line
 and the index row when it becomes a rule (CLAUDE.md, "How to settle an
 open question" step 4).
 
-**The question.** Anthony, 2026-12-02 03:00: "I don't think a retry
+**The question.** The project lead, 2026-12-02 03:00: "I don't think a retry
 should repeat the same problem." The game now poses an unseen problem
 whenever the item's pool has one (decision 2026-12-02 "No problem is
 posed twice while an unseen one is left"). One lesson poses up to
@@ -103,7 +103,7 @@ Two things can make the estimate short of V, and each has its own answer.
    `split_anchor.single_step`), until it holds POOL_PROBLEMS; until then it
    is reported short. A first version of this section had a program list
    "every input the production admits" up to 9,900,000 and called them
-   authored, citing a ruling Anthony never made; that was a generator
+   authored, citing a ruling the project lead never made; that was a generator
    and is gone.
 
 **A choice with several right picks.** `fac.recall_pair` recalls a factor

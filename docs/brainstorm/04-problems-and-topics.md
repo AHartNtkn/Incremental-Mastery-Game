@@ -1,6 +1,6 @@
 # Brainstorm 04: where problems come from, and what a topic is
 
-2026-11-24. Anthony's questions (11-24 19:55):
+2026-11-24. The project lead's questions (11-24 19:55):
 where do review questions come from (about 10 per skill, one picked at
 random?), can a problem have prerequisites its skill doesn't, and how should
 topics be broken down and tested. Nothing here is decided.
@@ -55,7 +55,7 @@ This works, and it's a good idea. A template for T that also uses skill X has
 K(q) = K(T) ∪ K(X). Three consequences:
 
 - **Eligibility.** The template enters T's pool only once X is learned, as
-  Anthony suggested. Otherwise the player fails T's review because of X,
+  the project lead suggested. Otherwise the player fails T's review because of X,
   which is dishonest about T.
 - **Credit.** A pass is a success for every component in K(q), so it is also
   an implicit review of X. Encompassing becomes a property of problems, not
@@ -77,7 +77,7 @@ sees one right/wrong per problem. The engine must do the blame inference of
 §2.4 instead, and the scheduler results in theory/10 haven't been checked
 under that weaker observation. This is the most important thing to
 re-simulate before the engine is built, and it's an engine question, not one
-for Anthony.
+for the project lead.
 
 ## 4. What a topic is
 

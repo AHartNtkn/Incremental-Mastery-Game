@@ -1,6 +1,6 @@
 # Deriving the mastery scheduler: formulation and the theorems we need
 
-Theory note, started 2026-11-23. Question from Anthony: is there an
+Theory note, started 2026-11-23. Question from the project lead: is there an
 objectively correct mastery/spaced-repetition engine, derivable from a
 mathematical model of forgetting plus skill overlap, and which theorems would
 we need to prove to derive it?
@@ -113,7 +113,7 @@ functions anyone has to invent (section 4).
 - **Karush & Dear 1967** (*Management Science* 13(11)): optimal item
   presentation strategy for an all-or-none learning model; Atkinson 1972
   applied such model-derived strategies to vocabulary and beat learner-chosen
-  orders. The earliest instance of exactly the programme Anthony is
+  orders. The earliest instance of exactly the programme the project lead is
   describing. **[Lit]**
 - **Pavlik & Anderson 2008** (*JEP: Applied*): computing the optimal practice
   schedule from the ACT-R model; the optimal choice maximizes long-term
@@ -418,7 +418,7 @@ which FIRe's published rules are theorems or approximations, so the
 unpublished parts are computed rather than chosen. Where the two disagree
 (multi-path combination; a small down-penalty on failure) the model gives a
 reason. Whether that counts as honouring principle 12 or replacing it is
-Anthony's call, and the principle should be updated to say which.
+the project lead's call, and the principle should be updated to say which.
 
 ## 6. Proposed next steps
 

@@ -155,7 +155,7 @@ export function g3NoAutomation<S>(cat: Catalog<S>, items: Item<S>[], sources: Re
 
 /** G4: the annotated script replays and passes, on the canonical givens and on fresh ones. */
 /** `constant`: the subject's constant step types (theory/135 §3): every stored occurrence has one result, so
- *  the worked example's answer on such a step is the unit itself, not a copy of a problem (Anthony 12-02). */
+ *  the worked example's answer on such a step is the unit itself, not a copy of a problem (the project lead 12-02). */
 export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, most = 90, constant: ReadonlySet<string> = new Set()): GateResult {
   // the fresh givens are the item's stored instances (a family stores about 10, P §7.3), not more: past
   // them `at` repeats, and a repeat proves nothing new

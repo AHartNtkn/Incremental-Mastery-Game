@@ -1,9 +1,9 @@
 // Which stored problem of an item's family to pose next (note 129 §3). An item poses its family's bank
 // problem (seed 0) and its stored instances (seeds 1..stored; interfaces/src/engine/compile.ts posedFamily),
 // all built ahead and gated; nothing is generated during play. A problem the player has not met is posed
-// first, drawn at random (Anthony, 2026-12-02 03:00: "I don't think a retry should repeat the same problem");
+// first, drawn at random (the project lead, 2026-12-02 03:00: "I don't think a retry should repeat the same problem");
 // once every one has been met, the one the player is least likely to recall now, by the game's memory model
-// applied to each problem (Anthony, 14:27: "if the last time a player saw a problem was a month ago, it's
+// applied to each problem (the project lead, 14:27: "if the last time a player saw a problem was a month ago, it's
 // highly unlikely that they remember that problem"; 14:28: "We're literally modeling forgetting curves").
 import { recall, type UnitMem } from "./memory";
 import { MAX_GUESS } from "../../../interfaces/src/engine/presentation";

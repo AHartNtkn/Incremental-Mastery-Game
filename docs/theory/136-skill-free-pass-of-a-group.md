@@ -183,7 +183,7 @@ one.
 ## 6. Which failures were undersized pools (2026-12-03)
 
 Asked of the 29 items failing G4 after §4: is the problem space that
-small, or is the stored pool short (Anthony 12-03 00:19)?
+small, or is the stored pool short (the project lead 12-03 00:19)?
 
 - **Pools short, filled (3 items, now pass).** Two regrouping items: the
   family's draw produced three distinct problems where the domain holds

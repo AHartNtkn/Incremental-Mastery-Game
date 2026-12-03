@@ -3,7 +3,7 @@
 //
 // - The player's solutions to a puzzle are points in its metric space. The rate is a bounded increasing
 //   function of the hypervolume H of the region they dominate, from the reference point (each metric's worst
-//   value counted) to the ideal point (note 76 Prop. 8: the hypervolume, not the convex hull Anthony first
+//   value counted) to the ideal point (note 76 Prop. 8: the hypervolume, not the convex hull the project lead first
 //   named, because a hull adds nothing for a non-dominated point inside it, so a real trade-off would pay
 //   nothing; the hypervolume is strictly monotone under Pareto dominance).
 // - Measured in the box between the two points scaled to the unit cube, H* = 1, so the gap is g = 1 − H

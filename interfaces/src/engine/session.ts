@@ -1,6 +1,6 @@
 // A session runs one item in one mode. An item is a playground (decision
 // 2026-12-01 "Items are playgrounds, not replays of one stored method";
-// docs/vision/interfaces-in-anthonys-words.md): every move is kept in every
+// docs/vision/interfaces-in-the-project-leads-words.md): every move is kept in every
 // mode, right or wrong, and undo is free. The attempt is judged by its end
 // state at Done. The modes differ only in that: a lesson (practice) item and
 // a test have one submission each (a try is a fresh problem answered once,

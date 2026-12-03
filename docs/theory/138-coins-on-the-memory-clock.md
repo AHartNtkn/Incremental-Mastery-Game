@@ -2,7 +2,7 @@
 
 **Status:** research (Claude, 2026-12-03). Settles: the gates (Rule G), the total price, and the leave-one-out wall for players who return daily, at any course length. Leaves open one precise question, asked self-contained as [ask 126](126-coin-prices-from-the-course-ask.md): players who return less often than about every two days. Governs: coin gates, the total coin price, F_max and k, and the coin bound on the puzzle count (design Part D item 3; Q-SESSIONLEN, Q-REWARDS, Q-COINPRICE, Q-PUZZLESET). Numbers: [`138-coins-on-the-memory-clock.py`](138-coins-on-the-memory-clock.py), from the course and the memory model alone, with no player simulated.
 
-**The question.** Anthony's coin rules ([`coins-in-anthonys-words.md`](../vision/coins-in-anthonys-words.md), "What his words settle" items 5, 7, 11 to 15) ask for prices in what has been bought, and two walls. Everything is bought about when the content ends, and not before. A player with every puzzle but one, or every skill but one, cannot buy everything without an unreasonable wait, such as a month (12-03 01:59). How long a player plays each day must not matter, and there is no reference player. This note finds the design those rules leave, computes its walls for every player it can, and finds the one class of players it fails.
+**The question.** The project lead's coin rules ([`coins-in-the-project-leads-words.md`](../vision/coins-in-the-project-leads-words.md), "What his words settle" items 5, 7, 11 to 15) ask for prices in what has been bought, and two walls. Everything is bought about when the content ends, and not before. A player with every puzzle but one, or every skill but one, cannot buy everything without an unreasonable wait, such as a month (12-03 01:59). How long a player plays each day must not matter, and there is no reference player. This note finds the design those rules leave, computes its walls for every player it can, and finds the one class of players it fails.
 
 ## 1. Prices in what has been bought fix the total
 
@@ -12,7 +12,7 @@ A total that is the same for everyone meets "everything about when the content e
 
 ## 2. Rule G: levels open on the skill's own memory
 
-The content ends when every skill is mastered, every unit at S_max (design Part R, "Skill prices"). So the top level of each building opens at S_max of its own skill. The first j₀ = 3 levels open with the lesson, so a new building's first few upgrades can be bought at once (Anthony 11-26 22:20). The other levels open at stabilities spaced evenly in log S from S₀ = 3.7145 days to S_max = 3650 days.
+The content ends when every skill is mastered, every unit at S_max (design Part R, "Skill prices"). So the top level of each building opens at S_max of its own skill. The first j₀ = 3 levels open with the lesson, so a new building's first few upgrades can be bought at once (the project lead 11-26 22:20). The other levels open at stabilities spaced evenly in log S from S₀ = 3.7145 days to S_max = 3650 days.
 
 What this buys:
 - **Not before.** No player buys everything before its last skill is mastered, whatever its coins. This holds for every pace and every price rule.
@@ -43,7 +43,7 @@ A player missing puzzle p has income (1 − δ_p) times the full player's, with 
 | 1000 | 8 | 235 d | 206 d | 151 d | 53 d | −136 d |
 | 1000 | 30 | 62 d | 33 d | −23 d | −132 d | −342 d |
 
-W shrinks as T grows: a player who stops learning for a long time before its last lesson does meet the wall by waiting. Anthony said that is the wall working (12-03 01:59). A player whose course is long only because it studies little each day is not waiting (CLAUDE.md ruling 13). For such a player the wall holds while T ≤ 2(δ_p·D − 30 days), with his month as the wall.
+W shrinks as T grows: a player who stops learning for a long time before its last lesson does meet the wall by waiting. The project lead said that is the wall working (12-03 01:59). A player whose course is long only because it studies little each day is not waiting (CLAUDE.md ruling 13). For such a player the wall holds while T ≤ 2(δ_p·D − 30 days), with his month as the wall.
 
 **F_max hardly moves the wall.** δ_p·D ≈ D·(1 − 1/F_max)/P, and D falls as F_max rises (3417 days at F_max = 2, 1594 at 1000). So W ≈ 1700/P − T/2 days across F_max ≥ 2, and less below 2 (F_max = 1.1 gives a wall of 19 days at P = 7). F_max stays a knob, but the walls do not decide it.
 
@@ -57,11 +57,11 @@ Two kinds of fix, neither settled here:
 - **Income that tracks the memory clock rather than elapsed time**, so earnings to a stability do not depend on when the reviews happened. Paying per review would, but coins are not paid for reviews (11-26 19:46, 19:47), and they grow steadily in real time (11-26 19:26, 19:45).
 - **Gates that make the weekly ladder no longer than the daily one**, which would change what the top gate certifies.
 
-Additive puzzle bonuses cap δ_p below 1/P. So the spread across δ ≤ 7 must stay below about 1/P minus the wall, or the leave-one-out wall fails for some player who returns at least every 7 days, which Anthony said the game must serve (11-27 00:12). Whether some real-time income rule and some gates on the player's own state achieve that is a well-defined problem. It is [ask 126](126-coin-prices-from-the-course-ask.md).
+Additive puzzle bonuses cap δ_p below 1/P. So the spread across δ ≤ 7 must stay below about 1/P minus the wall, or the leave-one-out wall fails for some player who returns at least every 7 days, which the project lead said the game must serve (11-27 00:12). Whether some real-time income rule and some gates on the player's own state achieve that is a well-defined problem. It is [ask 126](126-coin-prices-from-the-course-ask.md).
 
 ## 5b. Where the long end comes from
 
-Rule G puts the end at S_max, 4252 days after the last lesson. The reading behind it was ours. Anthony's words say the content ends when the player "finishes mastering all of the skills and has decent scores on all of the problems" (11-26 22:20), and "it's over" (11-27 00:20). In his other uses, "mastered" means passed: a skill is buyable once its prerequisites are mastered (11-23 20:48, design A4), and the game opens it when their lessons pass. The S_max reading came from our own reading of "assuming everything is mastered" (12-02 00:56) in the skill-price design.
+Rule G puts the end at S_max, 4252 days after the last lesson. The reading behind it was ours. The project lead's words say the content ends when the player "finishes mastering all of the skills and has decent scores on all of the problems" (11-26 22:20), and "it's over" (11-27 00:20). In his other uses, "mastered" means passed: a skill is buyable once its prerequisites are mastered (11-23 20:48, design A4), and the game opens it when their lessons pass. The S_max reading came from our own reading of "assuming everything is mastered" (12-02 00:56) in the skill-price design.
 
 **If the end is the last lesson, his rules cannot all hold.** A player whose course takes T days ends at T, and coins accrue in real time, so its earnings by its end grow with T. Take one player finishing in T₁ and another in T₂ > T₁, and every building's production at least the base rate of a fresh skill (u·ln(1 + S₀)). By its end, the second player has earned at least (T₂ − T₁)·u·ln(1 + S₀) per building more than the first had at its own end, and income only rises as levels are bought. Prices in what has been bought fix one total C for both (§1). Completion for the first needs C ≤ E(T₁) + 7·Y(T₁). Leave-one-out for the second needs (1 − δ_p)·E(T₂) < C, with δ_p < 1/P. Both together need E(T₂)/E(T₁ + 7) < 1/(1 − δ_p), about 1 + 1/P. On grade 4, at base production alone, a player whose lessons take 170 days has earned about 14 times by its end what one whose lessons take a week has a week after its end, so both rules cannot hold across daily playtimes (CLAUDE.md ruling 13). Gates do not help: they delay purchases, not earnings, and once the slow player's last gate opens it holds far more than C.
 

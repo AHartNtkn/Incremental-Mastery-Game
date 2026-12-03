@@ -2,7 +2,7 @@
 
 **Status:** resolution (Claude, 2026-12-02). §2 is built
 (`POOL_PROBLEMS`); §3 applies the game's memory model to each problem shown
-(Anthony, 13:01: "What is the objective, well-defined mathematical
+(the project lead, 13:01: "What is the objective, well-defined mathematical
 problem whose solution would tell you the result"; 14:27–14:28 on
 forgetting): 30 stored problems keep every repeat under the guess bound
 for every player who never fails a review; repeats for players who fail
@@ -12,7 +12,7 @@ content/grade4/procedure/tools/pool.py SEEDS. Update this line and the
 index row when it becomes a rule (CLAUDE.md, "How to settle an open
 question" step 4).
 
-**The question.** Anthony, 2026-12-02 03:00 and 03:34: "I don't think a
+**The question.** The project lead, 2026-12-02 03:00 and 03:34: "I don't think a
 retry should repeat the same problem", and, on reviews drawing from the
 same pool after the lesson, "Do we have enough problems for all the
 skills?" Every problem a skill poses (worked example, practice, scored
@@ -24,7 +24,7 @@ left"). How large must a pool be, for every player?
 
 ## 1. What a pool was sized by
 
-P §7.3 and Anthony's 11-24 suggestion ("10 or so per skill") gave each
+P §7.3 and the project lead's 11-24 suggestion ("10 or so per skill") gave each
 family ten draws plus its bank problem: 11 problems. That number was
 never derived from what a skill poses.
 
@@ -57,7 +57,7 @@ the reason §3 replaces this bound rather than refining it.
 
 ## 3. When a repeat can pass a player without the skill
 
-A repeat is not harmful in itself (Anthony, 14:27: "It's only a problem
+A repeat is not harmful in itself (the project lead, 14:27: "It's only a problem
 to keep repeating problems because the solution can be memorized. But for
 example, if the last time a player saw a problem was a month ago, it's
 highly unlikely that they remember that problem"; 14:28: "We're

@@ -1,16 +1,16 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** resolution, §§4–4d adopted (Claude, 2026-11-27; §4d review 8 passed; §4e review 14 passed after review 13 failed; §4c's Rule M″ from Anthony's 01:09 answer adopted after review 12 passed (AH1–AH3 applied) and review 11 failed, review 10 passed after review 9 failed,
+**Status:** resolution, §§4–4d adopted (Claude, 2026-11-27; §4d review 8 passed; §4e review 14 passed after review 13 failed; §4c's Rule M″ from the project lead's 01:09 answer adopted after review 12 passed (AH1–AH3 applied) and review 11 failed, review 10 passed after review 9 failed,
 review 7 passed after review 6 failed; §§4a–4b review 5 passed, §4 review 4 passed,
 decision 2026-11-27 "Coin budget and level factor from the completion,
 leave-one-out and balance rules"). Reviews 1–3 failed
 (`docs/reviews/theory/88-puzzle-budget-and-monument-sizes-review-1.md`
 to `…-review-3.md`), and their findings are applied. Result: §4 computes k
-and the puzzle budget from Anthony's 2026-11-27 rules by one stated
-calculation (Prop. 4), with h = δ₊, the weakest reading. Anthony answered the late-puzzle question (§4a). Monuments hold one
-puzzle each and cost one return of the reference's base income, saved for (§4c Rule M″, Anthony 01:09), so §2's monument share and sizes are
+and the puzzle budget from the project lead's 2026-11-27 rules by one stated
+calculation (Prop. 4), with h = δ₊, the weakest reading. The project lead answered the late-puzzle question (§4a). Monuments hold one
+puzzle each and cost one return of the reference's base income, saved for (§4c Rule M″, the project lead 01:09), so §2's monument share and sizes are
 withdrawn. §§1–2 are the earlier analysis, and §4 supplies statements 1 and
-2 of §2's list. Nothing types a value for any of them (Anthony,
+2 of §2's list. Nothing types a value for any of them (the project lead,
 2026-11-26 23:08). Governs: Rule B's budget and split, the level factor
 k, monument sizes D_j (note 85).
 
@@ -21,7 +21,7 @@ reference path?
 
 **Inputs.** Note 85 (Props. 1–8, Rules S, B, M, k*); note 11 §1.4 (the
 measured quantities β, α, γ) and note 12; note 76 (D1–D5, Prop. 6);
-Anthony's requirements as note 85 quotes them.
+the project lead's requirements as note 85 quotes them.
 
 ## 1. The budget: "best" gives a floor, "outsized" is unmeasured
 
@@ -36,12 +36,12 @@ as well.
 only raises the income of members who solve puzzles. At a fixed content,
 more income can only bring a full ceiling earlier, so it weakly raises
 those members' blocking and abundance (note 11's β and α), and it raises
-growth γ. The one stated aim it serves is Prop. 3 of note 85, Anthony's
+growth γ. The one stated aim it serves is Prop. 3 of note 85, the project lead's
 "best upgrades possible": each puzzle at the curated best beats the best
 single level at every moment it is open. So the vector pushes the budget down to
 the least that meets that aim. ∎
 
-But Anthony asked for more than "best": puzzles should have "an outsized
+But the project lead asked for more than "best": puzzles should have "an outsized
 effect" (22:10). Review 1 (VV3), as review 2 of note 85 (PP1) did, shows
 that the least budget makes a late puzzle at the curated best worth about
 one level on one building, (k − 1)/n of income. That is not outsized. So
@@ -84,16 +84,16 @@ are what those members buy ahead with. In review 1's toy the slowest
 member's everything-bought share rises from 39% at φ = 0 to 58% at
 φ = 0.6, and the monument-wait share stays at 0–1%. So the vector points
 to φ → 0, which makes a monument nearly free. ~~That contradicts what
-monuments are for, goals bought with coins (note 76, Anthony 19:29).~~
-What monuments are for is now §4c's question: one reading of Anthony's
+monuments are for, goals bought with coins (note 76, the project lead 19:29).~~
+What monuments are for is now §4c's question: one reading of the project lead's
 00:43 words gives them no role but their puzzle's place, the other a
 saving goal, and the game runs on the first while he is asked (review
 10, AF1–AF2).
 No source says what a monument's price should achieve (whose saving, for
 how long), so the vector gives no interior φ.
 
-**What would fix them.** Four objective statements (the fourth now stated; §4 supplies the first two from Anthony's 2026-11-27 rules), each the kind of
-statement Anthony's balance target already is:
+**What would fix them.** Four objective statements (the fourth now stated; §4 supplies the first two from the project lead's 2026-11-27 rules), each the kind of
+statement the project lead's balance target already is:
 
 1. *How large "outsized" is:* what a puzzle at the curated best should be
    worth, in a measure the game has (for example relative to a lesson's
@@ -107,9 +107,9 @@ statement Anthony's balance target already is:
    path, under Rule M's refusal.~~ Withdrawn (§4c): a monument holds one
    puzzle and is priced by Rule M′ (§4c, Prop. 7).
 4. *The longest absence the coin schedule must serve (δ₊).* **Settled
-   2026-11-27:** Anthony stated it ("if you can guarantee at least 7
+   2026-11-27:** the project lead stated it ("if you can guarantee at least 7
    days, that's better than I would actually ask for",
-   `docs/vision/anthony-in-his-own-words.md` §6), so δ₊ = 7 days is a
+   `docs/vision/project-lead-in-own-words.md` §6), so δ₊ = 7 days is a
    sourced objective. It sets Rule S's gate lead. δ₋ = 1 day is derived: the game plans and stamps practice on
    whole days (decision 2026-11-26 "The game stamps practice on the
    memory model's day lattice"), so a return more often than daily finds
@@ -121,7 +121,7 @@ the coin economy has no valid k, budget or monument prices.
 
 ## 2a. What idle-game practice says about the four (2026-11-27)
 
-Anthony asked whether these have standard answers in idle and
+The project lead asked whether these have standard answers in idle and
 incremental games. The published design write-ups were read for each.
 
 | Target | What practice does | Why, as stated | Adoptable? |
@@ -136,8 +136,8 @@ exponentially while production grows more slowly (Pecorella, Part I and
 II; Tuts+), is already what Rule S gives: the price ratio exceeds the
 production ratio by the town's growth (note 85 Prop. 5). Nothing found
 fixes any of the four by an objective. Practice settles them by
-convention and playtest, which Anthony has ruled out as a calculation
-(2026-11-26 23:08). So §2's first three remain open; the fourth was then stated by Anthony.
+convention and playtest, which the project lead has ruled out as a calculation
+(2026-11-26 23:08). So §2's first three remain open; the fourth was then stated by the project lead.
 
 Sources: Pecorella, "The Math of Idle Games" Parts I–III
 (gamedeveloper.com, 2016) and GDC Europe 2016 "Quest for Progress";
@@ -147,10 +147,10 @@ Sources: Pecorella, "The Math of Idle Games" Parts I–III
 (blog.clickerheroes.com, 2025); Tideward, "Offline progression"
 (vendor page, other games' caps unverified).
 
-## 4. Anthony's three rules (2026-11-27 00:20)
+## 4. The project lead's three rules (2026-11-27 00:20)
 
-Anthony then stated what sets the puzzle and level rewards
-(`docs/vision/anthony-in-his-own-words.md` §6). Three rules:
+The project lead then stated what sets the puzzle and level rewards
+(`docs/vision/project-lead-in-own-words.md` §6). Three rules:
 
 - **(a) Completion.** Everything is bought at about the time the content
   is over, and "you generally cannot purchase everything before them, not
@@ -182,7 +182,7 @@ limit they act on the whole town, as F does:
 Equal importance is read as equal log shares: removing either factor
 divides income by the same amount, and a Shapley split of log Y gives
 the same answer. So k^(ℓ_max − 1) = F_max. The level count enters, as
-Anthony expected, and his worry about per-building versus town-wide
+the project lead expected, and his worry about per-building versus town-wide
 effects vanishes in the limit, where every building is at the same level.
 Memory m_i is not an upgrade and stays out.
 
@@ -204,7 +204,7 @@ guarantees hold only for members at least as rich as it at each content
 | Property I part 1 | Holds | Holds with "by the next daily return" replaced by "within F_ref/F_member returns" |
 | Rule M, no post-content tail | Holds | A tail, which each puzzle improvement shortens (note 85 Prop. 2) |
 
-That is the trade Anthony names, "a kind of trade-off between the minor
+That is the trade the project lead names, "a kind of trade-off between the minor
 rewards and the big rewards": a player who leaves puzzles undone buys
 levels more slowly through the course and finishes buying late, and the
 remedy is a puzzle, not waiting. Each of those waits is shortened by an
@@ -225,7 +225,7 @@ a_p = h/(I_p + h), the least solution is
   B̄_p = a_p · F_max,  F_max = 1 / (1 − Σ_p a_p),  if Σ_p a_p < 1.
 
 **The horizon h.** A weekly player meets a wait of up to δ₊ = 7 days at
-a single return (Anthony, 00:12), so such a wait is reasonable, and (b)
+a single return (the project lead, 00:12), so such a wait is reasonable, and (b)
 needs w_p > δ₊: h ≥ δ₊. The budget rises with h, and Prop. 1 (§1)
 prefers the least budget, so h = δ₊ is the weakest reading the sources
 support (review 3, YY3). Any longer reading of "reasonable" raises the
@@ -286,7 +286,7 @@ unbounded on its own. That is not a defect of the reading. A bonus that
 starts at the end cannot change what is affordable by the end, so (a)
 and (b) cannot both hold for such a puzzle. Either something stays for
 sale after the content ends, against (a), or (b) does not apply to it.
-Anthony's words do not decide which, and nothing else in the sources
+The project lead's words do not decide which, and nothing else in the sources
 does. It is one question for him:
 
 > For a puzzle that only opens near the end of the course, should
@@ -299,14 +299,14 @@ Until it is answered, the calculation refuses outright whenever any
 puzzle's a_p makes Σ a_p ≥ 1 (review 3, YY2). It names the puzzles in
 order of opening, latest first, with each one's a_p, and excludes none
 on its own. (§4a records
-Anthony's answer.)
+the project lead's answer.)
 
-## 4a. Anthony's answer (2026-11-27 00:31)
+## 4a. The project lead's answer (2026-11-27 00:31)
 
-Anthony answered §4's question: "Yes. Completing every puzzle but one
+The project lead answered §4's question: "Yes. Completing every puzzle but one
 and mastering every skill but one shouldn't be sufficient for
 everything (without waiting an unreasonable amount of time)"
-(`docs/vision/anthony-in-his-own-words.md` §6). So (b) covers every
+(`docs/vision/project-lead-in-own-words.md` §6). So (b) covers every
 puzzle, late ones included, and a second rule (d) covers skills.
 
 **What stays open after completion.** For a late puzzle to matter, some
@@ -349,7 +349,7 @@ most of final income, and shares sum to one. The calculation refuses as
 before, naming the puzzles latest first with their a_p. A longer tail τ
 relaxes it (a_p = (h − τ)/(I_p + h)), but (a) and 22:20's "exactly" give
 no tail longer than one return. If content makes the rules infeasible,
-the question for Anthony is how long after completion the strong
+the question for the project lead is how long after completion the strong
 puzzler may take to finish buying.
 
 **(d) Skills: holds by construction.** "Mastering every skill but one"
@@ -371,12 +371,12 @@ reading.
 
 ## 4b. A fixed number of levels (2026-11-27 00:33)
 
-Anthony: the levels need not follow the leave-one-out rule, "the last
+The project lead: the levels need not follow the leave-one-out rule, "the last
 few can contribute marginally … they will be bought just for the sake of
 completion", and about a dozen per building is reasonable
-(`docs/vision/anthony-in-his-own-words.md` §6). Each level is a
+(`docs/vision/project-lead-in-own-words.md` §6). Each level is a
 flourish to author (the player picks which flourish each level buys, in
-any order; only the count matters, Anthony 00:36), so ℓ_max = 12 is a content input, like the puzzles,
+any order; only the count matters, the project lead 00:36), so ℓ_max = 12 is a content input, like the puzzles,
 not an output of the schedule. Nothing in §4 required the levels to
 satisfy (b), so that part changes nothing.
 
@@ -412,7 +412,7 @@ early, d comes out above δ₋. The reference then waits more than a day
 for some levels, and O1 fails for it. The calculation reports d, and
 when the course has monuments it refuses, because Rule M″ needs
 d·F_ref(o_j) < δ₋ (§4c; review 11, AG5). If d > δ₋, the remedy is more levels per building, which is a content
-choice, and Anthony's "about a dozen" is the input until then.
+choice, and the project lead's "about a dozen" is the input until then.
 
 **(c) and Prop. 4 simplify.** With ℓ_max = 12 fixed, (c) is
 k = F_max^(1/11), and ℓ_max no longer depends on k or F. Prop. 4's
@@ -429,16 +429,16 @@ mid-course puzzle. The refusal then applies, and whether real reference
 paths rise is for the simulator run to show.
 
 **The late levels.** With k fixed and n buildings, a late level adds
-(k − 1)/n of income. Anthony expects that and accepts it ("bought just
+(k − 1)/n of income. The project lead expects that and accepts it ("bought just
 for the sake of completion"). The incentive to build up is the level
 itself, which is the next purchase (Property I part 1). That needs no
 size.
 
 ## 4c. One puzzle per monument (2026-11-27 00:42)
 
-Anthony: each monument holds exactly one puzzle, and a monument is the
+The project lead: each monument holds exactly one puzzle, and a monument is the
 puzzle's diegetic place, distinct from ordinary buildings
-(`docs/vision/anthony-in-his-own-words.md` §6). Monuments are still
+(`docs/vision/project-lead-in-own-words.md` §6). Monuments are still
 bought with coins (note 76 §4 item 6), and they open when the units
 their puzzle uses are learned. So a monument's purchase is when its
 puzzle opens, and the number of monuments is the number of puzzles.
@@ -464,7 +464,7 @@ monument w with puzzle q at day 20), pricing w at one level's price gives
 F = 1.75018 against 1.75747 free. ~~The convention that replaced it~~
 (c1b9c2d) is withdrawn too, with the reason it gave: a stated search run
 by one function, with its refusals, is a calculation, as d's bisection
-and §4d's are, and Anthony's 23:08 rule does not exclude it (review 9,
+and §4d's are, and the project lead's 23:08 rule does not exclude it (review 9,
 AE1).
 
 **Measurement (review 9, AE1).** F_max at a fixed price p for w on the
@@ -509,10 +509,10 @@ makes. So minimizing F_max over p_j is not what Prop. 1 proves, and the
 measured argmin, near 1500 here, is a tuning of d to the path's return
 grid rather than a value any aim asks for. ∎
 
-**What fixes the price: the monument's role, on a reading.** Anthony,
+**What fixes the price: the monument's role, on a reading.** The project lead,
 00:43: "Monuments were just a diegetic location for puzzles that's
 distinct from other kinds of buildings"
-(`docs/vision/anthony-in-his-own-words.md` §6). The words answer his own
+(`docs/vision/project-lead-in-own-words.md` §6). The words answer his own
 question about how puzzles relate to monuments, so "just" may contrast
 only with that misunderstanding and say nothing about coins (review 10,
 AF1). Two readings follow:
@@ -525,7 +525,7 @@ AF1). Two readings follow:
   Prop. 9), and states no amount (review 7).
 - **A goal saved for.** What this reading rests on: the decision of
   2026-11-26, "Monuments, the wonder included, are bought with the
-  second currency", from Anthony's 19:29 advice; that decision's
+  second currency", from the project lead's 19:29 advice; that decision's
   striking of the 2026-11-24 sentence that the wonder "costs nothing";
   and §2's struck sentence calling monuments "goals bought with coins".
 
@@ -533,7 +533,7 @@ The sources do not settle which one he means, and that is intent, his
 to state (review 10, AF2). Until he answers, the game runs on the first
 reading, which fixes the price:
 
-**~~Rule M′~~ (on the reading "no role but the place"; superseded by Rule M″ below, Anthony 01:09).** p_j = 0. It is the one price that leaves every
+**~~Rule M′~~ (on the reading "no role but the place"; superseded by Rule M″ below, the project lead 01:09).** p_j = 0. It is the one price that leaves every
 member's coins, d, every level price and every puzzle opening exactly
 as they are on the same path without the monument. Every positive price
 changes at least the coins of every member who buys it (item 2). So the
@@ -541,7 +541,7 @@ monument opens at the first return after its puzzle's units are
 learned, bought at no cost, as every building's first level is under
 Rule S (note 85 §3).
 
-If Anthony means the second reading, a monument is something the
+If the project lead means the second reading, a monument is something the
 player saves for. That role needs the saving length a monument should
 take, and §2 item 3 found no source for it, so his answer would also
 have to give it, or it becomes a research question. He is being asked
@@ -549,12 +549,12 @@ which reading he means (review 9, AE3; review 10, AF2). The budget at the
 builder's two probe prices served only the withdrawn convention, and
 no rule uses it now, so the calculation does not compute it.
 
-**Anthony's answer (2026-11-27 01:09): monuments are saved for.** "It
+**The project lead's answer (2026-11-27 01:09): monuments are saved for.** "It
 should be more expensive than a basic upgrade. Saving up for sounds
 right, but the player shouldn't have to save up excessively.
 Specifically, the player should be able to get one per gameplay
 session, if they desire. But it should be a meaningful cost."
-(`docs/vision/anthony-in-his-own-words.md` §6.) So the second reading
+(`docs/vision/project-lead-in-own-words.md` §6.) So the second reading
 holds, and Rule M′ above is superseded by Rule M″. Prop. 7 stands: the
 price's rule is his, not the least budget.
 
@@ -577,7 +577,7 @@ o_j on the reference path:
   AG4).
   *Which player.* "The player" is any player, not only the reference,
   the fastest member with every puzzle at the curated best (review 11,
-  AG1). Anthony's 00:20 trade between the minor and the big rewards is
+  AG1). The project lead's 00:20 trade between the minor and the big rewards is
   about buying everything by the end, not about monuments, so it does
   not cover them. The bound is set on the coins the reference path's
   base production earns over the return after o_j,
@@ -645,10 +645,10 @@ withdrawn as inputs.
 **The question.** Rule M″ refuses a course with monuments unless a level
 due at each opening costs less than C_j, about d·F_ref(o_j) < δ₋ (§4c).
 On the builder's 41-day test town d ≈ 1.316, and a reading of that town
-said a dozen levels per building fits only short courses. Anthony,
+said a dozen levels per building fits only short courses. The project lead,
 2026-11-30: "This was discussed earlier. My understanding is that there
 was a way to set it up so the session length doesn't matter."
-(`docs/vision/anthony-in-his-own-words.md` §6.)
+(`docs/vision/project-lead-in-own-words.md` §6.)
 
 **What was set up earlier.** Two settled rules make the number of
 levels grow with the course:

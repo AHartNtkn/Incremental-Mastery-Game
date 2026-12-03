@@ -4,7 +4,7 @@ Things deliberately left out of the current version, so they are not built by
 accident and not forgotten. Each line says who put it here and where its
 groundwork is.
 
-- **Placement** (Anthony, 2026-12-01: "we're not implementing placement for
+- **Placement** (the project lead, 2026-12-01: "we're not implementing placement for
   this version. We can put it on the long distance wish list"). Placing a
   player who already holds units on the fixed DAG by note 43 Q3's chain
   search. Groundwork and its cost on grade 4: decision 2026-12-01 "A player

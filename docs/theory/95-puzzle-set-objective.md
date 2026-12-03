@@ -1,6 +1,6 @@
 # 95. What ranks a course's number of puzzles
 
-**Status:** rule (Claude, 2026-11-30; review 3 passed), decision 2026-11-30 "A course's puzzles are a maximal feasible set (note 95)", approved by Anthony. This settles the A2 exit of the ask draft `puzzle-set-standard` (withdrawn by note 105 §7 on 2026-11-30, since this note is its record; kept in history at commit 02ff2f3d). The sources rank N = 0 below N ≥ 1, and say the first puzzle should open early. Above one puzzle, coverage favours more puzzles and nothing sourced favours fewer (review 2), so the set is a maximal feasible one (P2). Which maximal set, when several exist, needs player behaviour (τ) that an ask may not take up, so it is a chosen content input. No ask is sent. Governs: the puzzle set-level standard (decision 2026-11-26 on the second currency); docs/ask-drafts/puzzle-set-standard.json.
+**Status:** rule (Claude, 2026-11-30; review 3 passed), decision 2026-11-30 "A course's puzzles are a maximal feasible set (note 95)", approved by the project lead. This settles the A2 exit of the ask draft `puzzle-set-standard` (withdrawn by note 105 §7 on 2026-11-30, since this note is its record; kept in history at commit 02ff2f3d). The sources rank N = 0 below N ≥ 1, and say the first puzzle should open early. Above one puzzle, coverage favours more puzzles and nothing sourced favours fewer (review 2), so the set is a maximal feasible one (P2). Which maximal set, when several exist, needs player behaviour (τ) that an ask may not take up, so it is a chosen content input. No ask is sent. Governs: the puzzle set-level standard (decision 2026-11-26 on the second currency); docs/ask-drafts/puzzle-set-standard.json.
 
 2026-11-30. Claude's research. Asked by the coordinator to build the
 research ask for the set-level puzzle standard. The ask's A1 is stored.
@@ -11,7 +11,7 @@ settled first. This note settles it.
 
 ## 1. What the sources say puzzles are for
 
-- **Purpose.** Note 76 opens from Anthony's request (2026-11-26):
+- **Purpose.** Note 76 opens from the project lead's request (2026-11-26):
   lessons and reviews leave "long stretches with nothing to do". He
   asks for other interactions, "available more often", that give the
   player something to think about and to spend on. Puzzles are the
@@ -95,7 +95,7 @@ calculation refuses a set outside the feasible set. A search for
 maximal sets is a calculation, built when a real reference path exists
 (§4).
 
-Anthony's rule of 2026-11-26 23:08 says that a number coming from a
+The project lead's rule of 2026-11-26 23:08 says that a number coming from a
 calculation is implemented as that calculation, and trial and error is
 not a calculation. Maximality is a condition the calculation can test,
 so it is implemented that way. The choice among maximal sets is not a
@@ -124,7 +124,7 @@ objective is left for a source to fill.
 
 ## 5. Residual
 
-- If Anthony states what more puzzles should achieve, that statement
+- If the project lead states what more puzzles should achieve, that statement
   is the objective's source, and the ask restarts at A2.
 - If a source later gives a term that favours fewer puzzles (for
   example, a stated limit on monuments), P2's maximality is revisited.

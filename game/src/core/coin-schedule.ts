@@ -1,7 +1,7 @@
 // The coin numbers, computed (note 85 Rules S and M; note 88 §1 Rule B′, §4 Prop. 4, §4a and §4b;
 // decisions 2026-11-26 "Coin levels per building, priced on the reference path, and puzzle bonuses
 // summed" and 2026-11-27 "Coin budget and level factor from the completion, leave-one-out and balance
-// rules", as amended: one function per step, taking the reference path as data; Anthony, 2026-11-26
+// rules", as amended: one function per step, taking the reference path as data; the project lead, 2026-11-26
 // 23:08: a number that comes from a calculation is implemented as that calculation). Nothing here holds a
 // coin value. Every price, gate, the price spacing d, each puzzle's step B̄_p, the budget F_max and the
 // level factor k come out of these functions, and where an input has no derivation yet they refuse and

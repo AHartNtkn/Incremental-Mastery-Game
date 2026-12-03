@@ -25,7 +25,7 @@ Considered and not used as the sample:
   biased estimator of the target (S1). They can still be read for nothing:
   traces are written in P step 2, not taken from a book.
 - *NAEP grade 4*: not used. The demo's scope is the part already built
-  (Anthony, 12-02 16:58), so no further instrument is sampled for it.
+  (the project lead, 12-02 16:58), so no further instrument is sampled for it.
 - *Smarter Balanced*: publishes sample and practice items, not operational
   forms with a full item table.
 
@@ -36,7 +36,7 @@ family written in our own words (S4).
 ## Scope (S3)
 
 The goal is the grade 4 demo as built: asked "Should the grade 4 demo cover
-all of grade 4 math?", Anthony chose "Keep the current part" (12-02 16:58):
+all of grade 4 math?", the project lead chose "Keep the current part" (12-02 16:58):
 "The grade 4 choice comes from me feeling its adequate in size. If this
 was intended for real release, I would have picked the other option."
 So D is the 360 rows of `procedure/domain/items.csv` with `in_scope = yes`;

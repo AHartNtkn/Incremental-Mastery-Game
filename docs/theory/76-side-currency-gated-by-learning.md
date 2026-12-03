@@ -6,7 +6,7 @@ held"). Governs: any outer-loop mechanism other than lessons and reviews:
 what it may buy, what funds it, and the knowledge index that gates it.
 
 **The question.** Lessons and reviews are the only ways to touch the
-economy, so the game has long stretches with nothing to do. Anthony
+economy, so the game has long stretches with nothing to do. The project lead
 (2026-11-26, project chat) asks for other interactions, available more
 often, that give the player something to think about and to spend on, as
 the upgrades do in the racing game of [principle 4](../principles.md). His
@@ -47,7 +47,7 @@ economy as implemented (`game/src/core/economy.ts`, `game.ts`, `memory.ts`,
 
 **Names (2026-11-26).** The learning currency, the harvest that study
 funds and that buys buildings, is **inspiration**; the second currency is
-**coins**. Anthony pointed out that coins fit the side currency (bought
+**coins**. The project lead pointed out that coins fit the side currency (bought
 with outright, growing steadily) and that the learning currency needed
 another name. A first choice, timber, was dropped the same day: most
 buildings are skill buildings that look like ordinary households and
@@ -58,7 +58,7 @@ study inspires the town, the inspiration comes in over the following day,
 the town can hold only so much at once (the cap), enough of it expands the
 town (buys a building), and finishing a construction inspires the next
 one (the freed share, which then reads as a reward, never a refund, as the
-2026-11-24 decision asks). Of Anthony's suggestions (growth points,
+2026-11-24 decision asks). Of the project lead's suggestions (growth points,
 inspiration, ambition), inspiration is the one that is naturally produced
 by learning and naturally spent on building something new. Throughout this
 note, "inspiration" is the currency the adopted economy (notes 11–14,
@@ -90,7 +90,7 @@ A mechanism **keeps learning dominant** if it has all five properties:
   function Φ(L(t)) of a learning index L, every side line reaches its
   ceiling with finitely much side currency, and only learning tasks move
   L. Past any finite amount of side play, the only action that raises Ψ is
-  a learning task. (This is Anthony's "bottoming out".)
+  a learning task. (This is the project lead's "bottoming out".)
 - **D4. The index ranks policies as the learning objective does.** L never
   decreases, and for every player policy L(T) equals the scheduler's
   objective accumulated to T, up to a bounded tail. Then a player who is at
@@ -143,7 +143,7 @@ afford every offered lesson and more). ∎
 not bounded by a learning index, a player who stops learning keeps
 progressing on the side forever (with idle income) or for as long as the
 side currency lasts. Side progress then says nothing about learning, which
-is exactly the desynchronisation Anthony warned about. This is why D3 is a
+is exactly the desynchronisation the project lead warned about. This is why D3 is a
 requirement and not a balancing choice. ∎
 
 **Proposition 4 (separation preserves every guarantee).** If the side
@@ -183,7 +183,7 @@ only where the ceiling binds and vanishes from the long-run average (a
 bounded multiplier leaves the gain unchanged). It can still reweight the
 bias. This is the one residual of §5.
 
-**Proposition 7 (what may make side returns respond to reviews).** Anthony
+**Proposition 7 (what may make side returns respond to reviews).** The project lead
 asks that reviews unlock side upgrades or make them more effective. The
 game's memory model gives two per-unit quantities (`memory.ts`): the
 stability S (days), which changes only when the unit is practised and is
@@ -208,7 +208,7 @@ Worked numbers below use the game's constants (W, DIFF = 5, S_MAX = 3650).
 - *Recall alone.* Skipping lets it fall and a review restores it, but on
   schedule it averages about the same whether the interval is 2 days or
   200, so it does not reward building memory up, which is the point of
-  the interval signal (Anthony, 2026-11-26).
+  the interval signal (the project lead, 2026-11-26).
 - *Interval, held while current:* m_i = g(S_i) · min(1, R_i(t)/0.9). The
   second factor is exactly 1 until the review falls due (R ≥ 0.9 ⇔ age ≤ S)
   and then follows the model's recall: 0.92 at twice the interval, 0.75 at
@@ -217,14 +217,14 @@ Worked numbers below use the game's constants (W, DIFF = 5, S_MAX = 3650).
   overdue now costs production. Nothing stops or breaks (D5): the slide
   is gradual and the review restores it.
 
-**Memory multiplies upgrades; it is never an income (Anthony, 2026-11-26
+**Memory multiplies upgrades; it is never an income (the project lead, 2026-11-26
 19:46–19:49).** A building's coin production is U_i · m_i: U_i comes only
 from upgrades bought with coins (zero if none were bought), and m_i
 multiplies how effective they are. Reviews pay nothing out by themselves,
 and memory with no upgrades yields nothing. This is what keeps the two
 currencies distinct mechanics: inspiration is paid per task at the rate of the
 town's knowledge; coins come from what the player bought, and memory only
-amplifies it. Anthony first rejected tying coins to memory at all, because
+amplifies it. The project lead first rejected tying coins to memory at all, because
 a description of it as review-driven income made it sound like inspiration's
 mechanic; he approved it once it was framed as amplifying upgrades. With
 U_i ≥ 0 bought and fixed, every property of m_i above carries over
@@ -256,7 +256,7 @@ currency rate. It keeps D1–D5 if and only if:
 4. *Its rate depends on the best result, which persists.* This is D2: the
    puzzle is never worse for being played after the day's tasks.
 
-*Several metrics per puzzle* (Anthony, 2026-11-26: moves, distinct moves,
+*Several metrics per puzzle* (the project lead, 2026-11-26: moves, distinct moves,
 or whatever the domain's puzzle API exposes). Let each solution be a point
 in metric space and let the rate be a function H of the set of all the
 player's solutions to that puzzle. Conditions 3 and 4 become:
@@ -270,7 +270,7 @@ player's solutions to that puzzle. Conditions 3 and 4 become:
 - *Bounded:* each metric has a best possible value, so H is at most its
   value at the ideal point.
 
-The convex hull Anthony names is monotone and bounded but not strict: a
+The convex hull the project lead names is monotone and bounded but not strict: a
 non-dominated solution lying inside the hull's lower boundary adds no area,
 so a genuine trade-off point would pay nothing. The hypervolume of the
 region the solutions dominate, measured from a fixed reference point (the
@@ -453,13 +453,13 @@ goal; what its puzzles look like remains the open question of brainstorm 05.
   design in isolation: generate many candidates from the finished kit,
   play them, and choose the set that is collectively best (interest,
   uniqueness, non-redundancy), as Zachtronics describe their own process
-  (Anthony, 2026-11-26). What makes a set best, and how candidates are
+  (the project lead, 2026-11-26). What makes a set best, and how candidates are
   generated and judged, is open and is to be researched and derived like
   the other procedures, not borrowed from a convention. Two constraints
   already bind it: a candidate's move set must be the subject's compiled
   interfaces, so the work comes **after the subject's DAG and interfaces
   are complete** (order of work, steps 5–7); and for Book I the candidates
-  cannot be played or judged by Anthony (rule 10, decision 2026-11-25).
+  cannot be played or judged by the project lead (rule 10, decision 2026-11-25).
 - **Cadence and prices.** How often side purchases come up, the threshold
   spacing, production rates and costs are player-experience parameters the
   learning objective does not determine. They are prototype stopgaps

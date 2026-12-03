@@ -1,6 +1,6 @@
-# Anthony, in his own words
+# The project lead, in his own words
 
-Everything Anthony has said in this project about what the game is, how it
+Everything the project lead has said in this project about what the game is, how it
 should feel, what the player sees and does, what it must not be, and the
 corrections he gave. Collected 2026-11-25 from the project chat and every
 thread in the project.
@@ -11,13 +11,13 @@ thread in the project.
   message. Nothing in quotes has been reworded.
 - Each quote carries its date and time (UTC) and where it was said. "Project
   chat" means the top-level chat; anything else names the thread.
-- Where Anthony answered a question from Claude, the question is given in one
+- Where the project lead answered a question from Claude, the question is given in one
   line in *italics, marked [Claude]*, so the answer makes sense. That line is
-  context, not Anthony.
-- Where Anthony picked an option on a decision card, the option text was
+  context, not the project lead.
+- Where the project lead picked an option on a decision card, the option text was
   written by Claude. Those are marked **[option text by Claude]**.
 - The repo's `principles.md`, `decisions.md` and `brainstorm/02` restate many
-  of these points. Those files are **Claude's paraphrase**, not Anthony's
+  of these points. Those files are **Claude's paraphrase**, not the project lead's
   words. Every point in them traces to a quote below, so they are not quoted
   separately.
 - Long messages are quoted in full in the theme where most of their content
@@ -240,7 +240,7 @@ short course (note 88 §4e):
 > This was discussed earlier. My understanding is that there was a way to set it up so the session length doesn't matter.
 
 **Harvest rate (decision card).** 2026-11-24 18:37, "Formalize economy pacing
-as a research problem": Anthony picked **"log(1 + interval)"**, described as
+as a research problem": the project lead picked **"log(1 + interval)"**, described as
 "Longer intervals pay more, mildly; best at rewarding the right reviews, about
 2x ability and 4x budget earnings spread." **[option text by Claude]**
 
@@ -298,7 +298,7 @@ problems"), in full:**
 
 > The daily goal and wonder suggestions make sense. I think we need to workshop what, exactly the wonder problems will end up looking like. Textbook-style word problems are likely suboptimal and unambitious (and I'm also against textbooks style problems where they can be avoided for regular skills). But the multi-stape set of problems that build on eachother is conceptually correct.
 
-(Anthony has not yet responded to the staged design brief drafted in that
+(the project lead has not yet responded to the staged design brief drafted in that
 thread.)
 
 ---
@@ -378,12 +378,12 @@ in full:**
 > So the scale breakdown and testing related questions are currently being investigated by the researchers. In the meantime, I was thinking about what a good test candidate would be for the real learning thing, for real learning prototype. And in my mind, one has to be something that I don't actually already have much familiarity with. But it should probably also not be something that's super duper deep technically wise, because I don't want it to be confounded with the sort of ambiguous overlap with what's already known.  With that in mind, something that came to my mind as a possibility might be constructed geometry, or geometry according to Euclid. My limited understanding of it is that as a course, it can be relatively self-contained, only requiring very basic mathematical knowledge. But at the same time, I've had very limited exposure to it. And it is substantial and non-trivial, but it's not insanely big as a topic. That's a suggestion. What do you think?
 
 **Mastery target for Book I (decision card).** 2026-11-24 23:10, "Stress-test
-DAG procedure on Euclid Book I": Anthony picked **"Use results and solve new
+DAG procedure on Euclid Book I": the project lead picked **"Use results and solve new
 riders"**, described as "The target is applying Book I's results and proving
 unseen problems. Euclid's specific proofs are practice material, not things to
 memorize." **[option text by Claude]**
 
-**Anthony as the learner.** 2026-11-25 01:20, project chat:
+**The project lead as the learner.** 2026-11-25 01:20, project chat:
 
 > "for you to review" so, these are supposed to be used to actually test learning. To what extent do you want me to review them, and will that jepordize the fact that we picked this topic specifically because I'm not familiar with it?
 

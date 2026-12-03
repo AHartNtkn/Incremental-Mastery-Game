@@ -1,7 +1,7 @@
 # Does §7.16 apply as written?
 
 2026-11-25. Procedure only: no subject content. Note 15 §7.16 ("the worked
-solution comes first") was written the same day, and Anthony chose to
+solution comes first") was written the same day, and the project lead chose to
 review it before anything was rebuilt on it. Under the decision of
 2026-11-25 that unsettled questions are research questions, this note
 checks §7.16 against the documents that govern it: the decision "The worked

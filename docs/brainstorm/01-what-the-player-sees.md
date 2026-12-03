@@ -1,6 +1,6 @@
 # Brainstorm 01: what the player sees
 
-Round one of open brainstorming (2026-11-23), before Anthony shares his own
+Round one of open brainstorming (2026-11-23), before the project lead shares his own
 ideas. Goal: several genuinely different pictures of the game from the
 player's side, plus the questions that cut across all of them. Nothing here is
 decided.

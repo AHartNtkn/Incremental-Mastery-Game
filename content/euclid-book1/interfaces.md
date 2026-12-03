@@ -1,6 +1,6 @@
 # Book I teaching interfaces (subject specifics of brainstorm 08)
 
-Subject content: Anthony is the learner for this subject and does not read
+Subject content: the project lead is the learner for this subject and does not read
 this file (decision 2026-11-25). The organization and gates are in
 `docs/brainstorm/08-building-teaching-interfaces.md`; code is in
 `interfaces/`.

@@ -35,7 +35,7 @@ export type Coins = {
   /** Each building's level, by node id (absent = 0, workshop not open). */
   levels: Record<string, number>;
   /** Each building's flourishes in the order the player chose them, as indices 1..ℓ_max − 1 into its set
-   *  (Anthony, 2026-11-27: the player picks the order; only the count matters, so this is look alone). */
+   *  (the project lead, 2026-11-27: the player picks the order; only the count matters, so this is look alone). */
   looks: Record<string, number[]>;
   /** The town's knowledge L: collected node-days. */
   L: number;

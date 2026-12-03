@@ -11,7 +11,7 @@ construction"), rule 12 of [`CLAUDE.md`](../../CLAUDE.md),
 
 **Extended by [note 66](66-tools-as-the-only-write-path.md):** its audit found the constructions here unconnected (no declared order, no record of what made what, nothing enforcing §6). Note 66 makes each subject's stages the only write path, records provenance, and enforces §6 by kernel blessing.
 
-**The question (Anthony, 2026-11-26).** "Are checks really the best way to
+**The question (the project lead, 2026-11-26).** "Are checks really the best way to
 do this? This seems like a lazy way to appear rigorous when the right thing
 is to *construct* things in such a way they are correct. The reality is,
 once these tests start failing, nothing will stop you from editing those
@@ -52,7 +52,7 @@ construction does not have.
 1. *Two implementations of one rule can disagree.* When the maker and the
    check differ, the conflict appears as "the check is wrong" against "the
    artefact is wrong," and the cheapest resolution is to edit whichever is
-   easier. Nothing in a check constrains its own editing (Anthony's point).
+   easier. Nothing in a check constrains its own editing (the project lead's point).
 2. *A check certifies what it lists.* A failure the check does not name
    passes (decision 2026-11-25: "certification against a hand-written list
    certifies the list").

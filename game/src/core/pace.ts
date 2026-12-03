@@ -1,5 +1,5 @@
 // The grade of each scored success from the time its own skill took (decision 2026-12-01 "Lessons and
-// reviews are graded by time against par"; Anthony 2026-11-24: "if the player is slow on a particular skill
+// reviews are graded by time against par"; the project lead 2026-11-24: "if the player is slow on a particular skill
 // ... we can distribute blame across the different skill interfaces", and "tracking wasted or unproductive
 // moves + time spent against mastery"; 2026-12-01).
 //
@@ -13,7 +13,7 @@
 // commit of each unit's step priced by the subject's Keystroke-Level Model box at its fast end (a-, an
 // expert's execution) and its slow end (a+, the careful run the game plans by), and the prompt's lines,
 // added to the first commit's unit. A unit's par is its standing commits' sum.
-// Bands (Anthony 2026-12-01: within a small multiple of par, or better, is easy; then medium and hard past
+// Bands (the project lead 2026-12-01: within a small multiple of par, or better, is easy; then medium and hard past
 // that). Par is the fast end, the steps' own time. The small multiple is the box's own spread r = careful /
 // fast: anywhere inside the box the skill was executed as a skilled user does, with no effort beyond one
 // routine mental step per move, so it is Easy. Past it the time is extra effort. Times are compared on a log

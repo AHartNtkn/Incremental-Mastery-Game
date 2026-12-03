@@ -306,7 +306,7 @@ def _candidates(rule, occ):
 
     # A field (number-field, word-field, relation-field, ...) is built from tiles the player drags into its
     # box: digits, and the signs and words the subject's results for that template use (no text input,
-    # Anthony 2026-12-01; interfaces ItemView). Its count is its language, as when it was typed.
+    # The project lead 2026-12-01; interfaces ItemView). Its count is its language, as when it was typed.
     # decisions: the trace's options, picked by dropping the operands on the option's chip
     if pr.get("role") == "choose":
         m = len(occ[0][0].get("options") or [])

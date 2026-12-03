@@ -1,6 +1,6 @@
 # Founding principles
 
-Recorded from Anthony's opening brain-dump (2026-11-23). These are the
+Recorded from the project lead's opening brain-dump (2026-11-23). These are the
 motivations the design is supposed to serve. When a design idea conflicts with
 one of these, the idea loses unless we explicitly revise the principle here.
 
@@ -20,7 +20,7 @@ The same two or three mechanics recur:
 - **Leaderboards and ranks.** Meant to capture the competitive pull of games,
   on the assumption that people play competitive games *because* of rank.
   This barely works single-player, and many apps fake it with fake rivals. To
-  Anthony that fakery is obvious and eye-roll inducing. Avoid it.
+  the project lead that fakery is obvious and eye-roll inducing. Avoid it.
 
 There are better, more recent designs to borrow from instead.
 
@@ -42,7 +42,7 @@ The inspiration is an incremental racing game:
 - But one of the best ways to raise income, especially on a new track, is to
   **re-run the race yourself and beat your time**, because every ghost
   inherits your better route.
-- That intrinsic pressure to repeat the activity produced real depth: Anthony
+- That intrinsic pressure to repeat the activity produced real depth: the project lead
   found physics exploits and cut a run to a tenth of its first time. That
   depth only appeared because the outer loop made repetition pay.
 
@@ -115,7 +115,7 @@ but it's never disguised as success.
 Added 2026-11-23, revised 2026-11-24. No improvised glue: every engine rule must
 trace to a **derivation** (the formal model and results in [`theory/`](theory/))
 or a **validated published component** (e.g. FSRS for per-component memory).
-Anthony is not the authority on algorithm details; if a design question about
+The project lead is not the authority on algorithm details; if a design question about
 the engine has to be put to him, the process is broken.
 
 The original version said to follow Math Academy as closely as possible. The
@@ -131,13 +131,13 @@ Added 2026-11-26. Text is kept to what is essential, and what is essential is
 set by one test: if the player can't predict what will happen, an indicator
 is missing. Every bar shows a countdown, so it visibly moves, and shows what
 happens when it fills. Explanations never make the player wait without
-showing why or for how long. (Anthony, 2026-11-26, in
-[`vision/gameplay-in-anthonys-words.md`](vision/gameplay-in-anthonys-words.md).)
+showing why or for how long. (the project lead, 2026-11-26, in
+[`vision/gameplay-in-the-project-leads-words.md`](vision/gameplay-in-the-project-leads-words.md).)
 This replaces "minimize text".
 
 ## Working notes
 
-- Anthony shared his own ideas in round 2:
+- The project lead shared his own ideas in round 2:
   [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-and-research.md).
 - Fair progress for players with different daily playtimes (round four):
   [`brainstorm/03-fair-progress-across-playtimes.md`](brainstorm/03-fair-progress-across-playtimes.md).

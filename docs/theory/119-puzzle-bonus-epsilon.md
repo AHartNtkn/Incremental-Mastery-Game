@@ -78,7 +78,7 @@ table's error, and the budget is finite and computable.
 
 Every constraint in §1 is met by every ε in (0, g_best] except R3 and
 Prop. 1, which pull in opposite directions, and (b), which ties ε to the
-budget once overshoot is counted. No statement of Anthony's weighs a
+budget once overshoot is counted. No statement of the project lead's weighs a
 closer R3 against a smaller budget, and Part B rules out choosing the
 weight ("constants are derived, never judged", 12-01 20:54). So ε is a
 research question (CLAUDE.md rule 2), not a value to type.
@@ -109,7 +109,7 @@ calculation (`game/tools/coin_schedule.ts`) to count the overshoot,
 raising F_max and k. A lattice form (3) replaces B_p's formula in
 `game/src/core/puzzles.ts` and note 85 §1. A Pareto front with no single
 point means the bonus needs one more stated rule, which would then be put
-to Anthony as a rule, never as a number.
+to the project lead as a rule, never as a number.
 
 **Known.** Notes 76 (Prop. 8, hypervolume), 82 (R3), 85 (§1), 88 (§4,
 "the pay beyond the curated best … stays a bounded reward outside the

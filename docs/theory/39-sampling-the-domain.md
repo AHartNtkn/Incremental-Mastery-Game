@@ -56,7 +56,7 @@ them, and more forms lower the variance of every frequency estimate. Only
 items written under the current specification estimate the current target.
 
 **S3. The goal names the target; nothing filters a source's items by its
-tags.** The target is the subject Anthony's goal names (design A11). An
+tags.** The target is the subject the project lead's goal names (design A11). An
 instrument built to sample that target (S1) is taken whole: every
 operational item of every pooled form is in D. Where an instrument samples
 more than the target (a paper set on several parts of a text when the goal
@@ -71,11 +71,11 @@ blueprint decides whether an item is in D; tags are stored on the item row
 as the source's record (S4) and nothing reads them.
 
 *Why.* Design A6: "Sources can inform what content a topic contains. That's
-it" (Anthony, 12-02 16:38), and "Exams as content only" (12-02 16:54): no
+it" (the project lead, 12-02 16:38), and "Exams as content only" (12-02 16:54): no
 standard or tag decides which skills exist. In a mastery DAG the scope is a
 goal set of skills and its prerequisite closure; procedure P already builds
 the closure (every unit a traced problem executes becomes a skill, §7.13),
-so the only input scope needs is the goal, and the goal is Anthony's
+so the only input scope needs is the goal, and the goal is the project lead's
 (design, top: goals come from his words). An instrument built for the named
 target is the sources' own sample of it, and pooling independent publishers
 (S2) keeps any one of them from defining it. A slice narrower than the goal
@@ -125,7 +125,7 @@ and no instrument gives them, they are a design input, declared and stored
 under S4, as §7.9 item 7 already says for how much D weighs using,
 reproducing and new problems.
 
-*Why.* Anthony, 2026-12-02 19:52: "For a lot of domains that I want to add in the future, they aren't like well-established fields. A lot of them are just like niche or obscure or new, or sufficiently cutting edge that there just isn't a lot of problem sets for them. In those cases, what we will end up needing to do is creating our own problem sets with the goal of trying to get full coverage of the subject matter. And then using our own solutions, handwritten solutions, figuring out what the skills are. ... this should be written down as the thing to do when there aren't a large number of problem sets available. And even for subjects where there are some problem sets available, it may be the case that they'll have gaps that we'll need to fill in by creating our own problems with our own work solutions." What "full coverage" and "a
+*Why.* The project lead, 2026-12-02 19:52: "For a lot of domains that I want to add in the future, they aren't like well-established fields. A lot of them are just like niche or obscure or new, or sufficiently cutting edge that there just isn't a lot of problem sets for them. In those cases, what we will end up needing to do is creating our own problem sets with the goal of trying to get full coverage of the subject matter. And then using our own solutions, handwritten solutions, figuring out what the skills are. ... this should be written down as the thing to do when there aren't a large number of problem sets available. And even for subjects where there are some problem sets available, it may be the case that they'll have gaps that we'll need to fill in by creating our own problems with our own work solutions." What "full coverage" and "a
 gap" mean as a test a builder can apply alone is open (design Part D item
 7); the current subjects have instruments and do not need it yet.
 

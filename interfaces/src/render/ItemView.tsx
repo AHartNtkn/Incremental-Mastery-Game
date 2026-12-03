@@ -650,7 +650,7 @@ function Chart({ chart, display, carrier, onCell, places, write, member = "" }: 
   const numberRow = (k: number) => {
     const here = at(`row:${k}${member}`);
     if (!here && write && k === free) {
-      // the number is built from digit tiles, never typed (Anthony 2026-12-01: no text input): each tile is
+      // the number is built from digit tiles, never typed (the project lead 2026-12-01: no text input): each tile is
       // the next lower place, so the number fills the row from the highest place the player starts at
       const shown = cols.map((col) => write.value(col));
       const top = shown.findIndex((d) => d !== "");
@@ -681,7 +681,7 @@ function Chart({ chart, display, carrier, onCell, places, write, member = "" }: 
 }
 
 const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
-/** The tiles a box is built from (Anthony 2026-12-01: no text input; every answer is placed, not typed):
+/** The tiles a box is built from (the project lead 2026-12-01: no text input; every answer is placed, not typed):
  *  digits for a number, a point for a decimal, and for an equation or a list the signs and words the
  *  record's field language uses (compile_items.ts collects them from the subject's stored results). */
 function tilesOf(parse: string, b: Box, extra?: string[]): string[] {

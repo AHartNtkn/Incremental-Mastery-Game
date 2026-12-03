@@ -311,7 +311,7 @@ export const pendingReviews = (g: GameState) => (g.day?.reviews ?? []).filter((r
 export const lessonsLeft = (g: GameState) => Math.max(0, (g.day?.lessonSlots ?? 0) - g.lessonsDone);
 
 /** Plots offered for a lesson now: every ready lesson, whatever was planned or studied today and
- *  however long it takes. A player takes as many lessons as they want (Anthony, 2026-12-01; and
+ *  however long it takes. A player takes as many lessons as they want (the project lead, 2026-12-01; and
  *  2026-11-25: "why would we want to limit the number of things the player sees?"), so neither the
  *  day's planned lesson count nor note 47's menu of one more than it bounds the offer. The planner's
  *  scores (note 41 §5) only order it: its best lessons for today come first. A lesson failed today
@@ -349,7 +349,7 @@ function credit(g: GameState, minutes: number): { g: GameState; earned: number }
 }
 
 /** The paid skill whose first lesson has not been taken yet, if any. Buying a skill starts its first lesson
- *  (Anthony, 2026-12-02 02:42), so a player holds at most one: no other skill is bought until it is taken. That
+ *  (the project lead, 2026-12-02 02:42), so a player holds at most one: no other skill is bought until it is taken. That
  *  is the purchase rule under which one lesson per ripening window always funds the next skill (decision
  *  2026-12-02 "Skill prices grow by one multiplier, scaled from the first lesson to the end harvest"). */
 export const unstarted = (g: GameState): string | undefined =>

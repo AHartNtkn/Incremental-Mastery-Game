@@ -34,7 +34,7 @@ too: each of its items is in D exactly when its stored worked solution uses
 only the target's own content (S3's trace test). No heading, rubric or
 syllabus line decides whether an item is in D.
 
-*Why.* Note 39 S3 as rewritten 2026-12-02 (design A6, Anthony 12-02 16:38
+*Why.* Note 39 S3 as rewritten 2026-12-02 (design A6, the project lead 12-02 16:38
 and 16:54: sources say what content a skill contains, and no tag decides
 scope). The first version of H1 filtered by the finest publisher tag and
 dropped a form whole when no tag separated its items; that let a source's
@@ -45,7 +45,7 @@ paper whose tag names part of the target is an instrument built for the
 target's content: each of its items is in D by S3's test (its worked
 solution uses only the target's content), and no tag takes it out.
 
-*Why.* Design A6 (Anthony, 12-02 16:38 and 16:54): no source's tagging
+*Why.* Design A6 (the project lead, 12-02 16:38 and 16:54): no source's tagging
 decides what is in a subject's domain. The first version of H2 left such
 papers out because pooling a part-paper over-weights that part; that let
 the tag "a part of Book I" remove problems the target contains, and with

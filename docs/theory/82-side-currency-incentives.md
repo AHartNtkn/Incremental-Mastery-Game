@@ -10,7 +10,7 @@ priced on the reference path, and puzzle bonuses summed"); Props. 1–5,
 R3's gap scale and §5a stand. Governs: prices,
 returns and unlock cadence of the second currency (coins).
 
-**The question.** Anthony (2026-11-26 21:42, project chat): the rewards
+**The question.** The project lead (2026-11-26 21:42, project chat): the rewards
 for coin upgrades and puzzle solutions "need to be balanced in such a way
 that there's always some incentive to build them up … regardless of what
 state they might be in", by a proper design rather than the standard
@@ -60,7 +60,7 @@ when W'/W < 1.
 2. **At the ceiling** (every open goal bought): a learning action is what
    reopens the side (note 76 D3), and nothing else does.
 
-Part 2 is not a gap in I; it is D3. Anthony's wish for incentive "regardless
+Part 2 is not a gap in I; it is D3. The project lead's wish for incentive "regardless
 of state" can only mean part 1 everywhere below the ceiling, plus a ceiling
 that is reached as rarely as the design can arrange (§4).
 
@@ -159,7 +159,7 @@ that lengthen the wait.)*
 
 **Rule R3 (puzzle rates on a logarithmic gap scale).** Let a puzzle's
 hypervolume gap be g = 1 − H/H*, with H* the hypervolume at the ideal point;
-g = 1 at the reference point, before any solution counts. Anthony's
+g = 1 at the reference point, before any solution counts. The project lead's
 requirement, that improving is always worth something, is met by any
 strictly decreasing rate in g, which note 76's hypervolume already gives
 (review 1 LL1). This rule adds one premise, declared here as a choice:

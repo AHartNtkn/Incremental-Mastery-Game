@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Answers to standing questions are never removed without a named replacement.
 
-Anthony's rule (2026-12-01): the project is driven by questions; an answer to a question that still
+The project lead's rule (2026-12-01): the project is driven by questions; an answer to a question that still
 stands can be replaced by a better answer but never removed. The registry is docs/questions.md. This
 script refuses, in well under a second:
 
@@ -11,7 +11,7 @@ script refuses, in well under a second:
   2. a current answer that cites a decision now under a whole "Superseded" or "Withdrawn" banner, or a
      theory note whose index row says Withdrawn or Superseded (not "in part").
   3. compared with the registry at --base (default HEAD): a question that disappeared without a row in
-     "Questions withdrawn" naming Anthony, or an anchor dropped from a question's current answer
+     "Questions withdrawn" naming the project lead, or an anchor dropped from a question's current answer
      without a row in "Answers removed" for that question naming the anchor and a replacement (not
      empty, "none" or "pending").
 
@@ -153,8 +153,8 @@ def check(base: str = "HEAD") -> list[str]:
         for qid, row in old.items():
             if qid not in current:
                 w = withdrawn.get(qid)
-                if not w or "anthony" not in " ".join(w).lower():
-                    errors.append(f"{qid} left the registry. Only Anthony withdraws a question: add it to "
+                if not w or "project lead" not in " ".join(w).lower():
+                    errors.append(f"{qid} left the registry. Only the project lead withdraws a question: add it to "
                                   f"'Questions withdrawn' citing his message, or put it back.")
                 continue
             now = set(anchors(current[qid][3:5]))

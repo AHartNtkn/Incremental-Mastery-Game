@@ -1,6 +1,6 @@
 # Brainstorm 08: how the teaching interfaces are organized and quality-gated
 
-2026-11-25. Anthony's ask:
+2026-11-25. The project lead's ask:
 
 > "Writing one real problem" requires tight integration with the
 > declarative dragging interfaces. These must be developed to act as ideal
@@ -49,7 +49,7 @@ sketches; nothing here extends them.
 4. **Quality gates run in two tiers.** An automated suite every module must
    pass before it is merged (§4), and an independent fresh reviewer per
    batch who gets the standards and the code, never my conclusions (§5).
-   Anthony's playtest is the last word on whether a skill is taught well.
+   The project lead's playtest is the last word on whether a skill is taught well.
 
 ## 1. Why the interface has to be the source of the traces
 
@@ -240,7 +240,7 @@ the DAG review did.
    ordering of options).
 7. No chrome the step does not need.
 
-**No playtest by the learner.** Anthony is the learner for the test
+**No playtest by the learner.** The project lead is the learner for the test
 subject, so he does not review or play its problems, lessons or
 annotations (decision 2026-11-25). Quality of subject content rests on the
 automated gates and the fresh reviewers. Human testing of the engine's

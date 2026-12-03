@@ -1,6 +1,6 @@
 # What makes a skill breakdown or a test problem objectively good
 
-Theory note, 2026-11-24. Anthony's question: prerequisite breakdowns made by
+Theory note, 2026-11-24. The project lead's question: prerequisite breakdowns made by
 an AI (or an expert) change from day to day, and so does the quality of the
 test problems. Is there a mathematical theory that says how good a breakdown
 of a skill into subskills is, and how good a problem is for testing a skill,
@@ -80,7 +80,7 @@ external researchers.
 
 ## 1. Literature map
 
-### 1.1 The Princeton knowledge-graph work Anthony mentioned
+### 1.1 The Princeton knowledge-graph work the project lead mentioned
 
 - **Dedhia, Kansal & Jha 2025**, "Bottom-up domain-specific
   superintelligence: a reliable knowledge graph is what we need"
@@ -423,7 +423,7 @@ answer [brainstorm 04](../brainstorm/04-problems-and-topics.md)'s "about
 
 **Extensional comparison.** [Derived] Any criterion that depends on a
 breakdown only through its predictions is invariant to how the components
-are worded. So the day-to-day disagreement Anthony describes can be
+are worded. So the day-to-day disagreement the project lead describes can be
 measured without reading the descriptions: run the breakdown on a fixed
 sample of problems and compare what it induces. Two good candidates:
 

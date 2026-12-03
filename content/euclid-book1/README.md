@@ -1,6 +1,6 @@
 # Euclid Book I
 
-Subject content: Anthony is the learner for this subject and does not read
+Subject content: the project lead is the learner for this subject and does not read
 this folder (decision 2026-11-25).
 
 Book I is built by procedure P (note 15 §7.3, §7.16), stage by stage, by the

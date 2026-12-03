@@ -1,6 +1,6 @@
 # Brainstorm 07: one interface per skill, composed by holes
 
-2026-11-24. Anthony's ask, after the Euclid trial
+2026-11-24. The project lead's ask, after the Euclid trial
 ([`theory/21`](../theory/archive/21-trial-run-euclid-book-one-ask.md), answered in
 [`theory/22`](../theory/archive/22-euclid-book-one-answer.md)) found problems with
 the dragging interfaces of [brainstorm 06](06-declarative-dragging-for-skill-tests.md):
@@ -58,7 +58,7 @@ and §8 now point there.
 
 Every interface does some work for the player: it draws, moves symbols, keeps
 values attached to the things they belong to. The question is where that must
-stop. Anthony's rule draws the line at the DAG itself:
+stop. The project lead's rule draws the line at the DAG itself:
 
 - The **units** U are all step types that are nodes, or parts of nodes, in
   the DAG.
@@ -84,7 +84,7 @@ Two consequences:
   already do reliably, a fact about learners. The floor is what the DAG
   doesn't teach, a fact about the DAG. A step can be reliable for every
   player and still be a unit (it was taught earlier in the DAG). Then it is
-  still performed, which is Anthony's point: the skill is used.
+  still performed, which is the project lead's point: the skill is used.
 
 ### Tool physics
 
@@ -198,7 +198,7 @@ interface and reading the labels, which is what note 15 §9.1 wanted
   form) has a different tree from one without it (note 15 §7.9 item 6). The
   tree records which one happened.
 
-### Blame per skill, not per problem (Anthony)
+### Blame per skill, not per problem (the project lead)
 
 Because every move happens inside a known interface, the call tree says which
 skill was in use at every moment. So when a player is slow or wrong, the
@@ -337,7 +337,7 @@ and re-checking every existing interface against the floor rule (§1).
 
 ## 8. Annotated solutions: one script for explaining, correcting and checking
 
-Added after Anthony's answer (2026-11-24): supplied work is fine in lessons'
+Added after the project lead's answer (2026-11-24): supplied work is fine in lessons'
 worked examples, and every problem should carry an annotated intended
 solution that guides the player through it step by step. Corrected the same
 day: the guide never plays a step itself. Each annotation directs the player
@@ -355,14 +355,14 @@ and highlights what to drag and where ("move this over here"). It advances
 only when the player makes that move. A different move is not taken: the
 guide says so and repeats the direction. There is no "next" button that
 makes the move for them, because the explanation is meant to need active
-participation (Anthony). Holes open in place as they would in the problem.
+participation (the project lead). Holes open in place as they would in the problem.
 Stepping backward is free.
 
 **Three uses of one script.**
 
 1. **First explanation.** A lesson's worked example is the script, done
    by the player under the guide's directions. This is where supplied work
-   belongs: the guide supplies which move to make, and the player makes it. It never appears in gate or target rows (Anthony,
+   belongs: the guide supplies which move to make, and the player makes it. It never appears in gate or target rows (the project lead,
    2026-11-24).
 2. **Correction after a failure.** After a failed lesson attempt, or a
    failed test once it is scored, the guide takes the player through the
@@ -381,7 +381,7 @@ move by move, with its annotation. A non-instructional step gets no
 explanation and no move-by-move direction: the guide only names what to do
 ("reduce this") and the player does it themselves, usually in compact form
 (typing the reduced fraction). If they get it wrong there, that step turns
-instructional (below). In Anthony's example, by the time a player reaches
+instructional (below). In the project lead's example, by the time a player reaches
 linear equations, fraction reduction is mastered, so its steps inside a
 linear-equation script are non-instructional and the correction stays on the
 steps that matter for this problem.
@@ -404,7 +404,7 @@ the annotation templates for its own moves. A parent script's holes pull in
 the child's annotated script. So explanations are as consistent across
 skills as the interfaces are, and a unit's explanation is written once.
 
-**Going through the guide fast is evidence (Anthony).** Because the player
+**Going through the guide fast is evidence (the project lead).** Because the player
 makes every move, someone who already knows the skill can get through the
 guide quickly by just solving it. Moves made faster than the directions
 could have been read are evidence that the player already has the skill, so
@@ -690,7 +690,7 @@ and which:
   with full information carries over to the tree only if the tree determines
   the optimal action; otherwise plan on the posterior and accept a loss term.
 
-## Settled with Anthony
+## Settled with the project lead
 
 1. Supplied work (a worked step shown as given) appears only in lessons'
    worked examples, never in gate or target rows. Yes (2026-11-24), and it

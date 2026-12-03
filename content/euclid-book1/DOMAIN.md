@@ -4,9 +4,9 @@
 earlier build is blocked, see `README.md`). It applies
 [note 39](../../docs/theory/39-sampling-the-domain.md) (S1–S5)
 and [note 50](../../docs/theory/50-sampling-from-historical-papers.md)
-(H1–H4) to the mastery target Anthony chose on 2026-11-24: *use Book I's
+(H1–H4) to the mastery target the project lead chose on 2026-11-24: *use Book I's
 results and solve new riders; Euclid's own proofs are practice material,
-not things to memorize* (`docs/vision/anthony-in-his-own-words.md` §10).
+not things to memorize* (`docs/vision/project-lead-in-own-words.md` §10).
 The stored domain is in `procedure/domain/`.
 
 ## Sources (S1, S2, H1–H3)
@@ -140,7 +140,7 @@ printed and the rule):
 ## The trace test (note 39 S3, note 134 C4)
 
 An item of a paper set on more than Book I is in D exactly when Book I
-alone solves it (Anthony, 12-02 18:24, "Any solvable with Book I alone";
+alone solves it (the project lead, 12-02 18:24, "Any solvable with Book I alone";
 design A6): it has a worked solution every step of which applies Book I's
 definitions, postulates, axioms or propositions, or the definition of a
 notion the item's statement uses. A notion a later book defines enters by
@@ -237,7 +237,7 @@ and how the documents were decided.
 
 ## Classes and weights (note 50 H4, §7.9 item 7)
 
-Anthony's target sets the weight of *reproducing* to zero and keeps *using*
+The project lead's target sets the weight of *reproducing* to zero and keeps *using*
 and *new* problems at the frequencies the forms give (decision of
 2026-11-26 in `docs/decisions.md`). Each item part is classed by matching
 its requested result against its publisher's edition or admissible

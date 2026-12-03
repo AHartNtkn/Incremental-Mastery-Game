@@ -53,7 +53,7 @@ review 1" below.)
 > calibration, measured when a lesson took about 8.5 minutes. Lessons are
 > now planned at a careful correct run (grade 4's median is about 4
 > minutes), the planner fits several into the game's budget, and the
-> student may take as many lessons a day as they want (Anthony,
+> student may take as many lessons a day as they want (the project lead,
 > 2026-12-01). No pace bounds the class from above, so there is no
 > fastest member. The reference member is the one this note's Rule R
 > already plays: it returns at every daily return, passes everything,
@@ -141,7 +141,7 @@ reaches it. On the stub course it does not arise (B_lesson = 10 < 15).
 > On grade 4, 42 of the 270 lessons take longer than the 15-minute
 > budget, and the first start reached a return with lessons open and
 > none planned at return 66. The student may take as many lessons as
-> they want (Anthony, 2026-12-01), and the game now offers every ready
+> they want (the project lead, 2026-12-01), and the game now offers every ready
 > lesson at any time, ranked by the planner's offer first (`game.ts`
 > lessonChoices, commit 2b86c3ec). On a return where a lesson is open and
 > the plan holds none, the member does the day's plan and then takes the

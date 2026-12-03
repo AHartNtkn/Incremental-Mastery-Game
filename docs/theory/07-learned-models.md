@@ -1,6 +1,6 @@
 # Learned memory models (RWKV and friends): where they fit
 
-Note, 2026-11-23, prompted by Anthony: the most accurate SRS predictors are
+Note, 2026-11-23, prompted by the project lead: the most accurate SRS predictors are
 now neural sequence models (RWKV), so the best engine might be learning-based.
 
 ## What the benchmark shows **[Lit]**
@@ -21,7 +21,7 @@ smoothness and monotonicity" to predict recall directly. Sources:
 
 01 splits the engine into **model**, **objective**, **policy**. A learned
 predictor replaces the model layer, and that's where the objective answer
-is "whatever predicts best on held-out data". So Anthony's point is right for
+is "whatever predicts best on held-out data". So the project lead's point is right for
 that layer, and it's attractive for us specifically: a model that reads
 the whole cross-item history can learn skill overlap from data instead of
 from authored component sets.

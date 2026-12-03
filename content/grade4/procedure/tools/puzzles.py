@@ -2,7 +2,7 @@
 
     python3 content/grade4/procedure/tools/puzzles.py
 
-Anthony's procedure (2026-11-26 19:35): after the DAG and its interfaces, "make lots and lots, sometimes hundreds
+The project lead's procedure (2026-11-26 19:35): after the DAG and its interfaces, "make lots and lots, sometimes hundreds
 of different puzzles", then "pick the ones which are best, as well as which ones are the most unique". And on
 2026-12-03 01:26: generate a whole bunch of things, then filter. So this stage does not design puzzles. It
 generates every puzzle design the grade 4 kit offers along a few axes, draws candidates of each by one fixed rule,
@@ -19,7 +19,7 @@ measures every candidate, and lets the filter and the set rule choose:
          cards used, the largest number made, both, and for ÷ also what is left over.
   2. For each design, CANDIDATES seeded draws (cards 0 to 9, each drawn evenly; the target by the design's rule).
   3. Designs are generated in a seeded random order per set of skills until one passes, with no cap ("generate
-     puzzles until you have enough distinct and high quality puzzles", Anthony, 2026-12-03 01:38); a set whose
+     puzzles until you have enough distinct and high quality puzzles", the project lead, 2026-12-03 01:38); a set whose
      designs all fail is a gap in the design space. Every solution of each candidate is enumerated exactly; its Pareto front is taken inside the metrics' box.
   4. A candidate is admitted when it passes note 116 §4's M1 to M4; the worked solutions of its front points are
      written by the taught methods and step-checked as they are written.
@@ -500,7 +500,7 @@ def opening_of(units, dag):
     2026-11-30 "A monument opens when the units its puzzle's moves use are learned"): its monument opens once the
     node introducing each of its units is learned, and a node is learned only after its prerequisites, so no
     player opens it in fewer lessons than the nodes those nodes need, themselves included. That count is the
-    puzzle's opening, the same for every player; no simulated player enters (Anthony, 2026-12-02 00:25)."""
+    puzzle's opening, the same for every player; no simulated player enters (the project lead, 2026-12-02 00:25)."""
     intro = {n["newUnit"]: n["id"] for n in dag["nodes"]}
     pre = {n["id"]: n["prereqs"] for n in dag["nodes"]}
     need, todo = set(), [intro[u] for u in units]
@@ -684,7 +684,7 @@ def main():
     space = designs()
     sets = sorted({frozenset(D.skills) for D in space}, key=sorted)
     count = len(sets)
-    # Generate designs in a seeded random order, per set of skills, until one passes, with no cap (Anthony,
+    # Generate designs in a seeded random order, per set of skills, until one passes, with no cap (the project lead,
     # 2026-12-03 01:38); a set whose designs all fail is a gap in the design space. The sets run in parallel.
     with multiprocessing.Pool(len(sets)) as pool:
         runs = pool.map(_generate, [sorted(k) for k in sets])

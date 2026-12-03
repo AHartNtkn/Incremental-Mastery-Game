@@ -16,7 +16,7 @@ rules 12 and 13 of [`CLAUDE.md`](../../CLAUDE.md),
 
 > **Amended by note 115** (decision 2026-12-01 "No byte-for-byte checks"). Where this note records hashes of inputs and outputs, reproduction byte for byte, `verify.py --full` or adoption by rebuild, those are gone: staleness and reuse are decided by git's record of what changed and the form that affects results, and nothing rebuilds a stage to compare it with what is stored. The tools-as-write-path rules stand.
 
-**The question.** Anthony, 2026-11-26, offered as advice and explicitly not
+**The question.** The project lead, 2026-11-26, offered as advice and explicitly not
 as a ruling: a good design should at once make doing the right thing easy
 and doing the wrong thing hard. A unit test, done well, does the second
 and never the first. He suspected that rule 12 ("construct, don't check",
@@ -78,7 +78,7 @@ hand-editing. That part of the suspicion is wrong.
   `check_ask.py` confirms the headings and table shapes of a note written
   by hand. A1–A9 are prose. No ask has been written since.
 
-**Verdict.** Anthony's suspicion is mostly right about rule 12 itself.
+**Verdict.** The project lead's suspicion is mostly right about rule 12 itself.
 Rule 12 is a statement about checks, plus one new constructor that nothing
 uses. Its distinctive clause ("changing a constructor or check needs a
 decisions.md entry") is a norm that nothing enforces. At the point of
@@ -107,7 +107,7 @@ jobs are split between separate objects, only one of them gets done.
 Two near-misses show why both jobs have to sit in the same object.
 - **Checklists** (aviation; Gawande 2009) guide but do not block. A1–A9 as
   prose and CLAUDE.md's order of work are checklists of this kind.
-- **Unit tests** block but do not guide (Anthony's point). `check.py`, the
+- **Unit tests** block but do not guide (the project lead's point). `check.py`, the
   gates and `check_ask.py` are tests of this kind.
 
 Rule 12 tried to fix the second by building more constructors. It did not

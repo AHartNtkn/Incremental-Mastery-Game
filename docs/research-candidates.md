@@ -4,7 +4,7 @@ The start of a standing, always-on search ([`UNDERSTANDING.md`](../UNDERSTANDING
 §3; CLAUDE.md rule 2). Claude is always searching for "ambitious research
 questions whose solutions would reduce ambiguity for any part of the
 project. It's not for getting unstuck, its for making things absolutely
-perfect when it's not clear what perfection looks like yet" (Anthony,
+perfect when it's not clear what perfection looks like yet" (the project lead,
 2026-11-30 22:46 UTC). This list is never finished: a place is added
 whenever one is found, and an entry leaves when its answer has landed.
 Each entry names a place where the game or the pipeline runs a heuristic,
@@ -382,7 +382,7 @@ and 108.
 
 **Why it is here.** "How to coordinate the AI work is itself a research
 program for the external researchers. My own patches alone can't settle
-it" (`UNDERSTANDING.md` §6, from Anthony 2026-11-30 00:33 to 00:35 UTC).
+it" (`UNDERSTANDING.md` §6, from the project lead 2026-11-30 00:33 to 00:35 UTC).
 [Note 92](theory/92-coordination-research-program.md) is the
 program's index: its §3 lists the decisions a coordination design rests
 on, and each becomes an ask by A1 to A9. The in-house review rounds of the

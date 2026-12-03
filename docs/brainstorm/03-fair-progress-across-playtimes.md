@@ -4,7 +4,7 @@ Round four (2026-11-24). Prompted by the economy-pacing ask
 ([`theory/11`](../theory/archive/11-economy-pacing-ask.md)), which found
 that income indexed by how well topics are known can even out differences in
 *ability*, but can't tell apart players with different *daily time budgets*.
-Anthony's view: this is a design problem for the outer loop, not something
+The project lead's view: this is a design problem for the outer loop, not something
 the maths will resolve, and idle income while the game is closed isn't a
 given (some incrementals, e.g. Berry, only pay while you play). Nothing here
 is decided.
@@ -48,7 +48,7 @@ Two things stand out.
    topic for that is honest, not a leak. Counting tasks instead of minutes is
    worse because reviews are short and the slow player does more of them.
 
-So the most promising family is the one Anthony pointed at: **earn only
+So the most promising family is the one the project lead pointed at: **earn only
 through play**. The details below are about doing that without losing what
 the idle framing gave us, and about absorbing the leftover 1.5×.
 
@@ -93,7 +93,7 @@ money = Σ over tasks done  (standard minutes of the task) × r(knowledge)
 - **Against:** it gives up "income while you're away" from brainstorm 01's
   core equation. Money is now closer to pay-per-action: an hour of study
   pays about the same whatever you studied, scaled by how much you know.
-  That's the principle we'd be revising, and it's Anthony's call.
+  That's the principle we'd be revising, and it's the project lead's call.
 - **Details to settle:**
   - *Failed lessons.* Credit their time (it was real study, principle 9
     says failure isn't punished), maybe at a reduced rate so failing is
@@ -243,7 +243,7 @@ session prices.** Optionally a small A5 trickle for feel.
 - It keeps the "come back to see what happened" feel, since the town works
   off your study over the next day.
 
-**The cost, and the decision for Anthony:** money stops accruing purely
+**The cost, and the decision for the project lead:** money stops accruing purely
 with time. "Income comes from what you know, continuously, while you're
 away" (brainstorm 01) becomes "income comes from what you know, while you
 study, delivered over the next day". If that's acceptable, theory/11's Q1

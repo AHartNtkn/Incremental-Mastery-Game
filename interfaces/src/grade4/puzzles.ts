@@ -4,7 +4,7 @@
 // Each puzzle is written by the subject's puzzles stage (content/grade4/procedure/tools/puzzles.py) as givens,
 // stored worked solutions (the intended one first), metrics with their box, the curated front and ε. It is
 // posed here by compileItem on the grade 4 record's own templates, ports and roles for its rules: the same
-// drag components as the lessons (interfaces-in-anthonys-words §8), so every act is taken on any pieces and
+// drag components as the lessons (interfaces-in-the-project-leads-words §8), so every act is taken on any pieces and
 // judged by its rule (decision 2026-12-01 "Items are playgrounds, not replays of one stored method"). A
 // solution is read off the carriers the state made validly (Item.made), by the family's reading below.
 

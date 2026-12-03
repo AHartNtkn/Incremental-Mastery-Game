@@ -430,7 +430,7 @@ merge are not certified by the call test and are gone
 The lesson availability test (§7.14 item 4) flags one node:
 which-congruence. Its two routes call SAS or SSS but share nothing, so
 containment gives it no prerequisites, yet neither route is doable at the
-empty set. This is the case Anthony's familiarity question found by hand,
+empty set. This is the case the project lead's familiarity question found by hand,
 and the procedure now catches it. Under the DAG contract (no OR edges), the
 fixes are a different realization (for example a gate with one item of
 each kind, so every success calls both), or not shipping this gate. The

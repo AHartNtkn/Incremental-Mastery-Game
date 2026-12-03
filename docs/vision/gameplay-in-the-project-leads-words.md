@@ -1,9 +1,9 @@
-# Gameplay, in Anthony's words
+# Gameplay, in the project lead's words
 
-Only what Anthony has said about **what the player does and sees, moment to
+Only what the project lead has said about **what the player does and sees, moment to
 moment**. Everything else he said (the learning engine, the skill graph,
 economy research, working arrangements) is in
-[anthony-in-his-own-words.md](anthony-in-his-own-words.md).
+[project-lead-in-own-words.md](project-lead-in-own-words.md).
 
 - Quotes are verbatim, cut from longer messages. "…" marks a cut.
 - Each carries its date and time (UTC) and where it was said.

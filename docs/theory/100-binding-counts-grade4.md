@@ -113,10 +113,10 @@ or an option set serves, and only for those.
    rule 1.
 
    **Set or ordered: settled by what the choice costs.** No text forbids a law that refuses types,
-   and none ranks the laws (rounds 4 to 7; reviews 5 to 12; note 102's answer). Anthony's statement
+   and none ranks the laws (rounds 4 to 7; reviews 5 to 12; note 102's answer). The project lead's statement
    of how an open choice is decided governs here: "Unless you have a clear argument that the choice
    doesn't matter, then the sense in which it does matter should dictate the decision"
-   (`docs/vision/anthony-in-his-own-words.md`, 2026-11-24 19:13). Measured
+   (`docs/vision/project-lead-in-own-words.md`, 2026-11-24 19:13). Measured
    ([`100-measurements/fallback_s.py`](100-measurements/fallback_s.py)): under (S), decoded in
    display order, 68 types have steps it cannot decode; 58 of them have only `ports` templates, so
    they are refused, and with them 119 families and 142.833 of grade 4's 154.0 in-scope weight

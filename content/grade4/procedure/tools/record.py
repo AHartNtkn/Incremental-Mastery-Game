@@ -618,7 +618,7 @@ def record(only=None, out=None):
     # refused ones are recorded with the reason (an outstanding obligation, which check.py reports by name)
     # a tile-built field is the fallback: where the step's own drag (an option set, board, tray or drop on the
     # item's own objects) is feasible, the field is not offered, or it would tie on guess resistance and win
-    # on carriers alone (Anthony 2026-12-01: no typed input; ItemView builds fields from tiles)
+    # on carriers alone (the project lead 2026-12-01: no typed input; ItemView builds fields from tiles)
     fields = set(CONVENTIONS["field_templates"])
     for r, rows in ct.items():
         if any(c["template"] not in fields and chk.construct._feasible(c) for c in rows):

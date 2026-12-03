@@ -17,13 +17,13 @@ economy serves.
 
 **The question.** Three inputs, all 2026-11-26.
 
-1. Anthony (project chat, 22:10): each puzzle gives a bonus set by its
+1. The project lead (project chat, 22:10): each puzzle gives a bonus set by its
    solution quality. The bonuses "can all add together and then multiply
    the coin income", a fixed multiplier over the coin economy, because
    puzzles should have "an outsized effect … the best upgrades possible".
    He also objected that the numbers note 82 left to playtesting "ought
    to [have] an objective answer".
-2. Anthony (22:20): when a new building is bought in a well-built town,
+2. The project lead (22:20): when a new building is bought in a well-built town,
    "I should be able to immediately buy several of its upgrades". So the
    upgrade penalty "appl[ies] more to buildings that are already
    upgraded", and it is "outpaced somewhat by … an implicit discount … for
@@ -42,15 +42,15 @@ economy serves.
 **Inputs.** Note 76 (D1–D5; Props. 5–9; §3 the index L; §4); note 82
 (§1 property I, Props. 1–5, R3, §5a); note 84 (Prop. 1, the investment
 ceiling); note 11 §1.1 (the environment class and its calibration), §1.4
-(blocking and abundance) and §2 Prop. 1; Anthony's 2026-11-24 15:59
-statement of the balance target (`docs/vision/anthony-in-his-own-words.md`,
+(blocking and abundance) and §2 Prop. 1; the project lead's 2026-11-24 15:59
+statement of the balance target (`docs/vision/project-lead-in-own-words.md`,
 "Meaningful choices, no artificial waiting"); `docs/reviews/tools/game-review-15.md`.
 
 ## 1. Puzzle bonuses: added, then multiplying income
 
 Let X = Σ_i x_i be the town's base production (bought production times
 memory, note 76 Prop. 7). Let F = 1 + Σ_p B_p be the puzzle multiplier,
-Anthony's form: each puzzle's bonus B_p, added, multiplies all coin
+the project lead's form: each puzzle's bonus B_p, added, multiplies all coin
 income. Income is then Y = X · F.
 
 **Proposition 1 (the puzzle factor must stay out of every price).** If
@@ -88,7 +88,7 @@ B̄/(1 + Σ) > (k − 1)·s_i.
   (review 2, QQ1). ∎
 
 **The budget (a choice; review 3, RR2).** The gates no longer depend on
-the puzzle scale, so nothing in Rule S limits it. Anthony asked for an
+the puzzle scale, so nothing in Rule S limits it. The project lead asked for an
 "outsized" effect. The budget is
 
   F_max = 1 + Σ_p B̄_p = κ ≈ 3.3,
@@ -137,7 +137,7 @@ Prop. 5).
 
 ## 2. Per-building lines, and the schedule the balance objective fixes
 
-**The line (Anthony, 22:20).** Each building i has its own line of
+**The line (the project lead, 22:20).** Each building i has its own line of
 levels ℓ_i = 0, 1, …, ℓ_max. Level 1 opens the building's workshop. Each
 level is a visible improvement to that building, its flourish for that
 level (note 76 Prop. 9's equal room). It also multiplies the building's
@@ -153,14 +153,14 @@ A level on building i multiplies its output by k, and so multiplies town
 income by 1 + (k − 1)·s_i, not by k. The wait for i's next level then
 changes by the factor (p(ℓ + 1)/p(ℓ))/(1 + (k − 1)·s_i). So i's own line
 saturates as soon as the price ratio exceeds 1 + (k − 1)·s_i, which is
-close to 1 in a town of many buildings. That is Anthony's penalty on
+close to 1 in a town of many buildings. That is the project lead's penalty on
 upgraded buildings, and it bites hard. The discount is unchanged: a new
 building's levels 1…j cost about p(j)·g/(g − 1) in all, with g the price
 ratio, and each early level costs a vanishing share of a grown town's
 income. So a new building can be bought up most of the way at once, but
 not all the way. ∎
 
-**The objective.** On 2026-11-24 Anthony stated the balance target:
+**The objective.** On 2026-11-24 the project lead stated the balance target:
 "ride that edge of forcing players to have to make meaningful choices …
 so that they're not waiting artificially while at the same time they
 don't have so much money to spend that it's meaningless. This seems like
@@ -367,7 +367,7 @@ ceiling fails O1 and O2, a tail O1 and O3, so counting does not decide
 the push to learn: the member waits for something learning will reopen,
 at a gate ceiling by a lesson or a review, at everything bought by a
 lesson. After completion a tail has nothing to learn and nothing to
-reopen. That is Anthony's "busy work to do when the game is essentially
+reopen. That is the project lead's "busy work to do when the game is essentially
 over", which O3 names. Review 3's version of Rule M
 (monuments priced above the richest member's surplus) is withdrawn. The
 cost kept is Prop. 5's "everything bought" column: about 39% of the
@@ -379,7 +379,7 @@ p < (k − 1)·s·(G − M). For a frontier level on the reference path that
 means (G − M)/Y > n·δ₋/(k − 1). So investing pays toward a monument still
 more than that many days away, and saving is the play inside it. That is
 note 82's case (c), now stated in days. Note 82's θ, η and R2 are replaced
-by this form, which is Anthony's actual requirement ("always some
+by this form, which is the project lead's actual requirement ("always some
 incentive"). θ was a strengthening that per-building lines of small share
 cannot meet, and no objective asked for it.
 
@@ -392,7 +392,7 @@ sets is:
   B̄ now fixed, bounds k from above;
 - a level's payback toward a monument. A frontier level pays only toward
   a monument more than n·δ₋/(k − 1) days off, so a larger k makes levels
-  better investments. Anthony asked for coin upgrades that reward
+  better investments. The project lead asked for coin upgrades that reward
   (21:42), and a larger k serves that;
 - compounding (note 76 Prop. 6), which grows with how much levels pay
   where a ceiling binds;
@@ -434,7 +434,7 @@ k* is derived, not a stopgap.
 ## 3. The game builder's three choices
 
 - **One town-wide workshop ladder.** Note 82 Prop. 4 supported it: a
-  global line meets R2 exactly. Anthony's per-building lines replace it,
+  global line meets R2 exactly. The project lead's per-building lines replace it,
   and the form of I above does not need global lines. Superseded
   by §2.
 - **A free first opening.** Derived. With nothing opened, X = 0, so every

@@ -27,7 +27,7 @@ export const LESSON_COST_RATIO = [9, 1];
 /** sourced: Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides. Source: docs/theory/archive/42-pass-rules-answer.md. */
 export const LESSON_AGREEING_SCORED = 2;
 
-/** sourced: Math Academy's published window: 'If a student is unable to demonstrate mastery of a KP within 2-5 questions, then they “fail” the lesson' (The Math Academy Way FAQ, justinmath.com/the-math-academy-way-faq/). Anthony: 'we can copy what Math Academy does' (2026-12-01 19:02). Source: 2026-12-01: A lesson ends at its third wrong answer, from Math Academy's question window. */
+/** sourced: Math Academy's published window: 'If a student is unable to demonstrate mastery of a KP within 2-5 questions, then they “fail” the lesson' (The Math Academy Way FAQ, justinmath.com/the-math-academy-way-faq/). The project lead: 'we can copy what Math Academy does' (2026-12-01 19:02). Source: 2026-12-01: A lesson ends at its third wrong answer, from Math Academy's question window. */
 export const MA_KP_QUESTIONS = 5;
 
 /** sourced: Note 49 day-log bound: the doubling stages start from the floor .001. Source: docs/theory/archive/49-planner-certificates-and-quitting-answer.md. */
@@ -51,7 +51,7 @@ export const ROTATE_STABILITY_FLOOR = 0.05;
 /** sourced: delta_- of note 85 Rule S, derived: the game plans and stamps practice on whole days, so a return more often than daily finds no new work and one day is the shortest gap that changes anything (note 88 §2, 798d907). Source: 2026-11-26. The game stamps practice on the memory model's day lattice. */
 export const COIN_RETURN_DAYS = 1;
 
-/** sourced: delta_+ of note 85 Rule S: the coin schedule serves absences of at least 7 days, Anthony's statement of the longest absence to serve (docs/vision/anthony-in-his-own-words.md §6), as the decision's 2026-11-27 amendment records; each level's gate opens that long before the reference reaches it. Source: 2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed. */
+/** sourced: delta_+ of note 85 Rule S: the coin schedule serves absences of at least 7 days, the project lead's statement of the longest absence to serve (docs/vision/project-lead-in-own-words.md §6), as the decision's 2026-11-27 amendment records; each level's gate opens that long before the reference reaches it. Source: 2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed. */
 export const COIN_GATE_LEAD_DAYS = 7;
 
 /** sourced: FSRS-4.5 default weight w15: a 'Hard' success multiplies the stability increment by it. The rest of the same default weight vector is W (sim/mastery_sim.py), which stops at w14 because the simulator only ever graded 'Good'. Source: 2026-12-01. Lessons and reviews are graded by time against par. */
@@ -66,13 +66,13 @@ export const LP_GROUPS = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512];
 /** sourced: The simulator's eps in round_rates: a rate within it of 0 or 1 is at that bound. Source: sim/mastery_sim.py. */
 export const LP_TOLERANCE = 0.000000001;
 
-/** sourced: Anthony 2026-12-02 00:56: the first lesson earns 1. Source: 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest. */
+/** sourced: the project lead 2026-12-02 00:56: the first lesson earns 1. Source: 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest. */
 export const FIRST_LESSON_EARNS = 1;
 
-/** sourced: Anthony 2026-12-02 00:49, 00:56: about a billion inspiration harvested the day after everything is mastered. Source: 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest. */
+/** sourced: the project lead 2026-12-02 00:49, 00:56: about a billion inspiration harvested the day after everything is mastered. Source: 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest. */
 export const END_HARVEST = 1000000000;
 
-/** sourced: Anthony 2026-12-02 00:49: the first lesson free and 'the first 5 or so' each unlocking the next: the starting fund buys the first six skills back to back. Source: 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest. */
+/** sourced: the project lead 2026-12-02 00:49: the first lesson free and 'the first 5 or so' each unlocking the next: the starting fund buys the first six skills back to back. Source: 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest. */
 export const RAMP_SKILLS = 6;
 
 /** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it. It scores the plan wherever some lesson does not fit the day (on grade 4, 169 of the reference path's 172 days); the ask is docs/theory/120-planner-discount-horizon-rollouts.md. Source: docs/decisions.md. */
@@ -178,7 +178,7 @@ export const PREFIX_V_FLOOR = 9.774253254717213;
 export const PREFIX_V_LESSON = 1.7629188051228863;
 
 export const TUNING = {
-  /** provisional: PROVISIONAL (game/README.md choice 4). Ripening window, about a day (design.md A3: Anthony accepted one town-wide window of about a day, 11-24 17:39). Source: docs/design.md. */
+  /** provisional: PROVISIONAL (game/README.md choice 4). Ripening window, about a day (design.md A3: the project lead accepted one town-wide window of about a day, 11-24 17:39). Source: docs/design.md. */
   ripenDays: 1,
   /** provisional: PROVISIONAL (game/README.md choice 5). The study time the planner assumes for a new player, minutes per day (design.md A10: no daily goal; the planner assumes recent study time, at least 15 minutes). Source: docs/design.md. */
   standardDayMin: 15,

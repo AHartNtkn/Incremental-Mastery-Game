@@ -6,7 +6,7 @@ what a passed scored problem observes (game/src/core/blame.ts).
 Update this line and the index row when it becomes a rule (CLAUDE.md,
 "How to settle an open question" step 4).
 
-**The question.** Anthony, 2026-12-02 14:26: "think critically about what
+**The question.** The project lead, 2026-12-02 14:26: "think critically about what
 problems randomly generating problems can cause, and importantly, whether
 it is necessary that those problems can arise." A family's pool is now
 its bank problem and 29 independent draws of its generator (note 129;

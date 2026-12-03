@@ -75,7 +75,7 @@
 
 **Honest, never harsh.** A failure is shown plainly and never dressed up as success. Nothing on screen breaks, crumbles or decays to stand for forgetting. Nothing is fake either: no made-up rivals or ranks.
 
-**How the design is made.** Anthony, 2026-12-01 21:08: "The research is
+**How the design is made.** The project lead, 2026-12-01 21:08: "The research is
 what the design is supposed to be based on. I have a few high level goals,
 but the research is a much bigger authority than me; it is what reduces
 ambiguity in the design space and can tell us the right thing to do
@@ -87,7 +87,7 @@ by research, it needs to go up as a research note."
 So the design is built in three layers, and this file has one part for
 each:
 
-1. **Goals** (Part A): what Anthony wants the game to be and do, in his
+1. **Goals** (Part A): what the project lead wants the game to be and do, in his
    words with the date and time (UTC). They set the constraints.
 2. **Research** (Part R): the resolved results that settle the design
    within those goals, Claude's notes and the outside researchers'
@@ -103,12 +103,12 @@ each:
 Nothing is settled by guess and check. Where a set of constraints has to
 be satisfied, the work is a procedure that calculates from them.
 
-**When the constraints leave a number free.** Anthony, 2026-12-02 00:30: "If the constraints aren't enough, to uniquely determine a number, then you have to characterize (or ask researchers to characterize) the knobs which can be used to add new constraints. I would expect you to run common sense suggestions by me, but so far you've just done guess and check."
+**When the constraints leave a number free.** The project lead, 2026-12-02 00:30: "If the constraints aren't enough, to uniquely determine a number, then you have to characterize (or ask researchers to characterize) the knobs which can be used to add new constraints. I would expect you to run common sense suggestions by me, but so far you've just done guess and check."
 So when the goals and research leave a value underdetermined:
 1. Characterize the free knobs, yourself or by a self-contained research
    ask: what each knob is, its admissible values under the existing
    constraints, and what each setting trades off.
-2. Propose common-sense additional constraints to Anthony to pick from.
+2. Propose common-sense additional constraints to the project lead to pick from.
    He picks goals, not values; the value is then computed from the
    constraints, his pick included.
 3. Until he picks, the value stays in Part B as having no derivation.
@@ -116,10 +116,10 @@ A value is never fixed by guess and check, by simulating a stand-in
 player (Part B), or by Claude's own choice.
 
 **Properties are guaranteed by derivation, not by playing it out.**
-Anthony, 2026-12-01 21:00: "you are supposed to derive all used content
+The project lead, 2026-12-01 21:00: "you are supposed to derive all used content
 *from* the DAG to gaurantee these properties; not guess and check."
 
-**When his words are genuinely ambiguous, ask him.** Anthony, 2026-12-02
+**When his words are genuinely ambiguous, ask him.** The project lead, 2026-12-02
 16:45: "If there's a genuine ambiguity, make sure to ask." This is about
 what he said or meant (a goal), and goes to him once, on a decision card
 with a recommended reading, while work goes on under that reading. What
@@ -136,7 +136,7 @@ result.
 
 
 **Words used in this file.** One word for each thing.
-- **Skill**: one node of the DAG of skills Anthony described ("a directed
+- **Skill**: one node of the DAG of skills the project lead described ("a directed
   acyclic graph of all of the different skills", 11-23). It is what the
   player buys with inspiration, it is one **building** on the map, and it
   has its own memory (its own forgetting curve). Grade 4 has 283 skills:
@@ -145,13 +145,13 @@ result.
   one node per gate problem class, "a skill with its own whole problem").
   Where his quotes say "topic" or "lesson" for the thing bought, it means
   a skill.
-  Anthony, 12-02 01:11: "Composite skills are perfectly legitimate, as
+  The project lead, 12-02 01:11: "Composite skills are perfectly legitimate, as
   are skills which are just more complex versions of other skills. This is
   neccessary for proper granularity." So a composite skill, or a harder
   version of another skill, is a skill in its own right, with its own node,
   building, lesson and memory.
   **There is no "topic".** Every DAG node is a skill, and nothing groups
-  skills into topics, stages or chapters. Anthony, 12-02 01:06: "The
+  skills into topics, stages or chapters. The project lead, 12-02 01:06: "The
   original DAG description just had skills. I have no clue what a topic
   is, and I never approved such a thing." Earlier, 11-25 18:55: "Why would
   we want topics? And why would we want to limit the number of things the
@@ -164,7 +164,7 @@ result.
 
 ---
 
-## Part A. Goals, from Anthony's words
+## Part A. Goals, from the project lead's words
 
 ### A1. What the game is
 
@@ -214,11 +214,11 @@ available, they should dominate the other options" (11-26 18:58).
   mechanism. If you skipped reviews, the only thing that would lead to is
   something being harvestable for a long period of time. You wouldn't get
   anything from that. In fact, you would be losing in opportunity cost if
-  you delayed reviews" (11-26 19:41). Anthony's confirmed summary: "Reviews
+  you delayed reviews" (11-26 19:41). The project lead's confirmed summary: "Reviews
   work as a capped grow-and-harvest, sized by the time until the next
   review" (UNDERSTANDING.md §5).
 - **Study sets how long the town works; knowledge sets how fast; the
-  player returns to harvest it.** Anthony accepted (11-24 17:35) the
+  player returns to harvest it.** The project lead accepted (11-24 17:35) the
   proposal "Study sets how long the town works, and what you know sets how
   fast it earns. That work is then paid out over the next day": "A capped
   harvest is a very good compromise. It prevents runaway from just waiting.
@@ -245,7 +245,7 @@ available, they should dominate the other options" (11-26 18:58).
   more you harvest. I think that that link is really necessary for the
   system to be coherent as a whole" (11-24 17:39). The rate is
   **g(I) = log(1 + I)**, I the time until the skill's next review in days
-  (Anthony's pick on a decision card, 11-24 18:37).
+  (the project lead's pick on a decision card, 11-24 18:37).
 - **Reviews are its upgrades.** "reviews should be treated as kind of
   upgrades that increase the rate at which you gain things from a harvest.
   Failed reviews could actually do the opposite ... they shorten the time
@@ -259,7 +259,7 @@ available, they should dominate the other options" (11-26 18:58).
   matter, here. I'm starting to think asking about daily play time in the
   first place was a mistake since it's impossible to even know how much a
   player can accomplish in that time" (12-02 00:56).
-- **It ripens over about a day.** Anthony accepted one town-wide ripening
+- **It ripens over about a day.** The project lead accepted one town-wide ripening
   window of about a day (11-24 17:39, "I'll accept your recommendation").
 - **A building stops being worth wringing.** "as you get more and more
   boosts ... the research bar fills up slower and slower. And so
@@ -374,7 +374,7 @@ available, they should dominate the other options" (11-26 18:58).
 - **Prerequisites are containment only.** He agreed: "assume only
   containment edges, and the apparent usage of other kinds of edges points
   to a trace deficiency" (11-25 00:54, "Yes" at 00:54:50).
-- **A skill's structure is its own.** Anthony, 12-03 13:18: "Any rule
+- **A skill's structure is its own.** The project lead, 12-03 13:18: "Any rule
   which relies on skills having specific structure should not exist. There
   should not be rules dictating anything about the specific structure of
   skills. It is up to the skills to determine what their structure is.
@@ -382,7 +382,7 @@ available, they should dominate the other options" (11-26 18:58).
   that skill's own definition (12-03 13:10). Every rule, gate and tool
   applies the same way to every skill.
 - **Sources say what content a skill contains, and nothing else.**
-  Anthony, 12-02 16:38: "It goes directly against the philosophy o
+  The project lead, 12-02 16:38: "It goes directly against the philosophy o
   building a mastery learning DAG to even care about specific sources in
   the first place. Sources can inform what content a topic contains.
   That's it. Fixating on a specific source is completely antithetical, and
@@ -398,18 +398,18 @@ available, they should dominate the other options" (11-26 18:58).
   recapitulate existing descriptions from textbooks and using those as
   skill nodes" (11-24 20:43). Nor does a source's tagging decide what is in a
   subject's domain: asked "May grade 4 problems still come from state
-  exams, filtered by their standards tags?", Anthony chose "Exams as
+  exams, filtered by their standards tags?", the project lead chose "Exams as
   content only" (12-02 16:54): exam problems still say what a skill
   contains, and their standards tags do not filter which items are in. So a subject's scope is the
   subject his goal names, sampled whole by the instruments built for it;
   where an instrument covers more, an item is in when its worked solution
   uses only the target's content (note 39 S3, rewritten 12-02; note 50
-  H1). For the grade 4 demo Anthony kept the part
+  H1). For the grade 4 demo the project lead kept the part
   already built ("Keep the current part", 12-02 16:58): its scope is his
   goal, not the tags that first picked it (`content/grade4/DOMAIN.md`).
 - **An item is in a subject's domain when the subject alone solves it.**
   Asked "Which later-book exam problems count as Book I problems?",
-  Anthony chose "Any solvable with Book I alone" (12-02 18:24 UTC) over
+  the project lead chose "Any solvable with Book I alone" (12-02 18:24 UTC) over
   "Only those in Book I's own terms"; the card said of his choice: "Most
   problems from the next three books come in, since Book I can in
   principle prove them." So an item of a wider instrument is in when it
@@ -419,7 +419,7 @@ available, they should dominate the other options" (11-26 18:58).
   the solution needs is proved inside it from the subject. A notion
   defined only in another part of the text does not by itself put an item
   out; an item is out when no such solution exists (note 134 C4).
-- **Where problem sets are few, we write our own.** Anthony, 12-02 19:52:
+- **Where problem sets are few, we write our own.** The project lead, 12-02 19:52:
   "For a lot of domains that I want to add in the future, they aren't like well-established fields. A lot of them are just like niche or obscure or new, or sufficiently cutting edge that there just isn't a lot of problem sets for them. In those cases, what we will end up needing to do is creating our own problem sets with the goal of trying to get full coverage of the subject matter. And then using our own solutions, handwritten solutions, figuring out what the skills are. ... this should be written down as the thing to do when there aren't a large number of problem sets available. And even for subjects where there are some problem sets available, it may be the case that they'll have gaps that we'll need to fill in by creating our own problems with our own work solutions." So a subject without enough problem sets gets an authored set
   aimed at full coverage, with our own worked solutions, and P derives its
   skills from them; a subject with instruments is sampled from them and
@@ -460,7 +460,7 @@ available, they should dominate the other options" (11-26 18:58).
 
 ### A7. Interfaces, lessons, tests and puzzles
 
-Governed by [`vision/interfaces-in-anthonys-words.md`](vision/interfaces-in-anthonys-words.md),
+Governed by [`vision/interfaces-in-the-project-leads-words.md`](vision/interfaces-in-the-project-leads-words.md),
 which is part of this file. In short: one library of declarative-dragging
 components for every lesson, test and puzzle; every item a playground where
 any valid route counts, wrong moves are kept and cost only time, and undo is
@@ -512,9 +512,9 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
 
 ### A8. Coins: the real-time secondary currency
 
-Everything Anthony said about coins, puzzles and monuments, whole and
+Everything the project lead said about coins, puzzles and monuments, whole and
 dated, with what we added and where it contradicts him, is in
-[`vision/coins-in-anthonys-words.md`](vision/coins-in-anthonys-words.md).
+[`vision/coins-in-the-project-leads-words.md`](vision/coins-in-the-project-leads-words.md).
 A8 and A9 restate it; where they differ, that file's quotes govern.
 
 - **Why it exists:** downtime. "it would also be good to have some other
@@ -689,7 +689,7 @@ A8 and A9 restate it; where they differ, that file's quotes govern.
 - **No backwards compatibility** for mechanic changes; content growth keeps
   progress because the design is data-driven (11-26 19:19, 19:20).
 - **First prototype:** 4th-grade math with a dev fast-forward, playtested
-  by Anthony, to validate the outer loop; then a subject he doesn't know
+  by the project lead, to validate the outer loop; then a subject he doesn't know
   (Euclid Book I) to test real learning (11-24 19:55, 20:38). "the grade 4
   DAG only exists for demo purposes. That's the demo DAG. There isn't
   another demo DAG. And the dev version is supposed to be integrated with
@@ -700,7 +700,7 @@ A8 and A9 restate it; where they differ, that file's quotes govern.
   feeling its adequate in size. If this was intended for real release, I
   would have picked the other option." A release would cover all of
   grade 4.
-- **Euclid Book I is for release, with every skill.** Anthony, 12-02
+- **Euclid Book I is for release, with every skill.** The project lead, 12-02
   17:04 UTC: "The euclid stuff does actually need to be ready for
   release. If there are skills missing that shouldn't be, that's not
   acceptable. I also don't understand why the number of exam questions
@@ -709,12 +709,12 @@ A8 and A9 restate it; where they differ, that file's quotes govern.
   criterion (every admitted item screened, or the vocabulary covered),
   and its problem sets are sized by the skills, not by how many exam
   questions were found.
-- **The subjects test the workflow; they are not the point.** Anthony,
+- **The subjects test the workflow; they are not the point.** The project lead,
   12-03 00:55 UTC: "Neither content DAGs is the point of this repo. They are just the first things being made with the repo's workflow; used to test it, etc." So grade 4 and Book I are the first content the
   workflow makes and the means of testing it; the repo's goal is the game
   and the workflow that builds any subject's content.
 - **The demo is grade 4 alone; Book I belongs to the release game.**
-  Anthony, 12-03 00:54 UTC: "Euclid is not part of the demo, it's going
+  The project lead, 12-03 00:54 UTC: "Euclid is not part of the demo, it's going
   to be part of the release game. The demo just has grade 4 content, and
   can finish before the euclid content is finished. In particular, after
   the euclid content is finished, the town art, along with building and
@@ -836,7 +836,7 @@ this table is the summary by area and must agree with it.
 | Skills and the DAG | Procedure P ([`procedure/P.md`](../procedure/P.md)) from notes 15–37, 39, 43, 50–65 | Skills from worked solutions; containment edges; one new unit per lesson. |
 | Tasks and interfaces | Note [38](theory/archive/38-hands-on-task-answer.md) (P §7.18), notes 56, 69, 78–81, 91, 98, 101, 104 | Hands-on drag tasks, the guess-rate gate, template selection. |
 | Coins | Notes [76](theory/76-side-currency-gated-by-learning.md), [82](theory/82-side-currency-incentives.md), [85](theory/85-coin-parameters-from-the-balance-objective.md), [88](theory/88-puzzle-budget-and-monument-sizes.md), [90](theory/90-reference-path-member.md) | Coins gated by knowledge held; the memory amplifier; the puzzle bonus summed into one multiplier. The budget, k, level spacing, gates, monument prices and puzzle bonuses of notes 85, 88 and 90 are computed on one stand-in player that is in no goal, so they are in Part B, not here. |
-| Skill prices | Notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md); answers to [118](theory/archive/118-exponential-prices-on-the-study-clock-answer.md), [121](theory/archive/121-ripening-and-exponential-prices-answer.md) (Theorem 1, eqs. 7–9) and [123–124](theory/archive/123-124-consolidated-answer.md); Anthony 12-02 00:49, 00:56, 02:04; decision 2026-12-02 "Skill prices grow by one multiplier, scaled from the first lesson to the end harvest" | After n skills bought, the next costs P₁·q^n and a credited minute earns s·q^n·h, h the mean over learned units of ln(1 + S). The first lesson earns 1 (s·q·m·L₋ = 1); the day after everything is mastered (every unit at S_max) harvests 10⁹, so q^(N−1) = 10⁹·m·L₋/(M·Σr_i/S_max), m = ln(1 + S₀), M = ln(1 + S_max), L₋ the shortest lesson. One lesson per ripening window always funds the next skill (option B, a = q): P₁ = 1/q². The starting fund buys the first six skills back to back, P₁·(q⁶ − 1)/(q − 1), at least eq. 9's (q + 1)·P₁. No share is freed on a first attempt. Buying a skill starts its first lesson (Anthony 12-02 02:42), so a player holds at most one paid lesson not yet taken and buys nothing else until it is taken; a paid skill stays paid, and its later attempts are free. Under that rule the chain theorem applies, and a fork's several ready skills never need paying for at once (eq. I.11's batch history cannot happen). A player who outruns their ripe credit waits for it, at most one window. Grade 4: q ≈ 1.0768, P₁ ≈ 0.86, fund ≈ 7.3 first prices. `game/src/core/economy.ts` `skillEconomy`. |
+| Skill prices | Notes [12](theory/archive/12-economy-pacing-answer.md), [13](theory/archive/13-performance-currencies-harvest-answer.md); answers to [118](theory/archive/118-exponential-prices-on-the-study-clock-answer.md), [121](theory/archive/121-ripening-and-exponential-prices-answer.md) (Theorem 1, eqs. 7–9) and [123–124](theory/archive/123-124-consolidated-answer.md); the project lead 12-02 00:49, 00:56, 02:04; decision 2026-12-02 "Skill prices grow by one multiplier, scaled from the first lesson to the end harvest" | After n skills bought, the next costs P₁·q^n and a credited minute earns s·q^n·h, h the mean over learned units of ln(1 + S). The first lesson earns 1 (s·q·m·L₋ = 1); the day after everything is mastered (every unit at S_max) harvests 10⁹, so q^(N−1) = 10⁹·m·L₋/(M·Σr_i/S_max), m = ln(1 + S₀), M = ln(1 + S_max), L₋ the shortest lesson. One lesson per ripening window always funds the next skill (option B, a = q): P₁ = 1/q². The starting fund buys the first six skills back to back, P₁·(q⁶ − 1)/(q − 1), at least eq. 9's (q + 1)·P₁. No share is freed on a first attempt. Buying a skill starts its first lesson (the project lead 12-02 02:42), so a player holds at most one paid lesson not yet taken and buys nothing else until it is taken; a paid skill stays paid, and its later attempts are free. Under that rule the chain theorem applies, and a fork's several ready skills never need paying for at once (eq. I.11's batch history cannot happen). A player who outruns their ripe credit waits for it, at most one window. Grade 4: q ≈ 1.0768, P₁ ≈ 0.86, fund ≈ 7.3 first prices. `game/src/core/economy.ts` `skillEconomy`. |
 | Puzzles | Notes [95](theory/95-puzzle-set-objective.md), [116](theory/116-puzzle-procedure-stress-test.md) | The puzzle count (its coin conditions wait on ask 126, Part D item 3); how puzzles are generated, measured (M1 to M5) and chosen, with openings counted in lessons on the DAG. |
 
 ---
@@ -844,7 +844,7 @@ this table is the summary by area and must agree with it.
 ## Part B. In use with neither a goal nor a derivation
 
 **Constants are derived, never judged** (and where the constraints leave
-one free, the knobs go to him as candidate constraints, above). Anthony: "I agreed that they
+one free, the knobs go to him as candidate constraints, above). The project lead: "I agreed that they
 should be determined by specific constraints. Their exact values are not
 something I should be passing judgement on, as that would be meaningless"
 (12-01 20:54). The same holds for mechanisms: a mechanism or number is in
@@ -895,7 +895,7 @@ goal or a derivation, and is to be redone from A8 for every player:
 **Derivations whose premises no longer hold** (to be redone from the
 goals as they stand)
 - Rule S for coin levels and rule II.19 (notes 85, 88, 90; 123–124
-  answer): computed on a simulated reference player, which Anthony ruled
+  answer): computed on a simulated reference player, which the project lead ruled
   out on 12-02. Part D, item 3.
 - Note 11's Q1 targets (blocking and abundance per session): posed for
   flat prices and one lesson a day.
@@ -955,13 +955,13 @@ authority)
    repo is not that either, though it was described that way on 12-01. The
    code credits each study task's standard minutes × the town's rate, which
    is "the town works for the study time, at the rate knowledge sets", the
-   harvest Anthony accepted on 11-24 17:35, ripening over a day and
+   harvest the project lead accepted on 11-24 17:35, ripening over a day and
    collected. What was wrong was the framing ("lessons earn inspiration")
    and anything built on it (note 117, the 12-01 card). **This file keeps
    the study-funded harvest** and describes it as town production
    harvested, never as a lesson reward. (An earlier version of this file
    took the opposite reading; his 11-24 acceptance settles it.)
-2. **Is the harvest capped, and how are skills priced?** Anthony settled
+2. **Is the harvest capped, and how are skills priced?** The project lead settled
    it on 12-01 20:47: no storage cap; prices exponential in what has been
    bought do its work. The storehouse (note 13's two-slot store, removed
    12-01) existed because the game priced a building flat (one lesson's
@@ -975,20 +975,20 @@ authority)
    against A2. **Note 117 is withdrawn** as framed; note 11 Q1 is restated
    against this file before any new answer (Part D, item 2).
 4. **What answers "15 minutes or an hour a day"?** The study-funded harvest
-   (item 1), as Anthony accepted on 11-24 17:35 and recalled on 11-27
+   (item 1), as the project lead accepted on 11-24 17:35 and recalled on 11-27
    01:26 ("there was a way to set it up so the session length doesn't
    matter"). He also believed the storehouse limit answered it (12-01
    20:18). The storehouse (note 13's two-slot store) answered a different
    question, note 11 Q1: being able to afford an offered skill but not all
-   of them. Anthony's 12-01 20:47 answer replaces it with exponential
+   of them. The project lead's 12-01 20:47 answer replaces it with exponential
    prices (item 2).
-5. **How do coin prices grow?** Anthony: each upgrade is "exponentially
+5. **How do coin prices grow?** The project lead: each upgrade is "exponentially
    more expensive based on what's already purchased", town-wide, with an
    implicit discount for new buildings (11-26 22:07, 22:20). The code
    prices a level by Rule S, one day of a simulated reference player's
    income, times rule II.19's θ·g^U
    ([123–124 answer](theory/archive/123-124-consolidated-answer.md)).
-   Both rest on the reference player, and Anthony (12-02 00:25): "there is
+   Both rest on the reference player, and the project lead (12-02 00:25): "there is
    no reference anywhere. That completely undermines the entire
    philosophy". Every coin number must come from the course with
    guarantees for every player. Notes 85, 88 §4 and 90 computed those
@@ -996,12 +996,12 @@ authority)
    cap "there is no fastest member", and kept a run anyway), so they are
    replaced, not settled: Part D, item 3. The code is unchanged until the
    replacement is settled.
-6. **Puzzle scoring: convex hull or dominated area?** Settled by Anthony on
+6. **Puzzle scoring: convex hull or dominated area?** Settled by the project lead on
    12-01 20:02 in favour of the dominated area (A9). No longer a
    contradiction.
 7. **The wonder.** Decisions 2026-11-23 "The first prototype has exactly one
    project (wonder)" and 2026-11-26 ("Monuments, the wonder included") and
-   the game's wonder still describe a single capstone. Anthony moved to
+   the game's wonder still describe a single capstone. The project lead moved to
    monuments holding puzzles (11-26 19:26, 11-27 00:43). **This file takes
    monuments with puzzles; the single wonder as a capstone of graded
    problems is not part of the design.**
@@ -1016,7 +1016,7 @@ authority)
    planned) against A4; lessons that refuse wrong moves and accept one
    stored route (P §7.16 rules 4, 5, 11, notes 68, 110) against A7. Both
    now agree with this file.
-10. **Ripening length.** Anthony first read ripening as "the time till the
+10. **Ripening length.** The project lead first read ripening as "the time till the
     next review" (11-24 17:36), then accepted a town-wide window of about a
     day (11-24 17:39). His later words (11-26 19:41) fit either. **This
     file keeps the accepted day-long window** and ties the amount to the
@@ -1024,7 +1024,7 @@ authority)
     building's review is not fixed by his words (Part D, item 2).
 
 11. **Prices fixed per session or rising per purchase?** Brainstorm 03 B5
-    posted prices at each session's start, and Anthony accepted the 11-24
+    posted prices at each session's start, and the project lead accepted the 11-24
     proposal that included it. On 12-01 20:47 he said the price "would jump
     after the first purchase". **This file takes 12-01:** each purchase
     raises the next price (A4, A12 M8).
@@ -1089,7 +1089,7 @@ authority)
 Each is a constraint-satisfaction problem, so each becomes a research note
 (`procedure/note.py new`) whose answer is a procedure that calculates the
 mechanism or number from the goals; never guess and check, never a
-question for Anthony. Where a well-defined question can settle it, the
+question for the project lead. Where a well-defined question can settle it, the
 note goes to the outside researchers.
 The question registry ([`questions.md`](questions.md)) records each with
 this file's section.

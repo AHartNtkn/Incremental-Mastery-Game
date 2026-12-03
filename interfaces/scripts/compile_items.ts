@@ -242,7 +242,7 @@ const compileInstances = (q: BankProblem, familyPrompt: string): number | undefi
     const writtenIn = written[id] ? (at: { trace: number; id: string }) => written[id][at.trace]?.includes(at.id) ?? false : undefined;
     // the module compiles an instance when it is first posed; here only a sample of each family is
     // compiled, to find a family whose instances do not compile, and the rest are stored as their traces
-    // give them (compiling all 9,608 of grade 4's took 10 minutes; Anthony 2026-12-01: no run past ~15)
+    // give them (compiling all 9,608 of grade 4's took 10 minutes; the project lead 2026-12-01: no run past ~15)
     // every step's rule, a supposition's argument's included
     const rulesIn = (xs: BankProblem["traces"][number]["steps"]): string[] => xs.flatMap((s) => [s.rule, ...rulesIn(s.expansion ?? [])]);
     const rules = [...new Set(traces.flatMap((t) => rulesIn(t.steps)))].filter((r) => tr.types[r]).sort();
@@ -412,7 +412,7 @@ for (const [r, t] of [...usedTypes].sort()) {
 }
 for (const t of used) if ((conv.laws?.[t] as { drop?: unknown } | undefined)?.drop === null && !conv.field_templates?.[t]?.parse)
   refusals.push(`field template ${t} has no parse in the translation record (conventions.field_templates)`);
-// the tiles a field is built from beyond the digits (Anthony 2026-12-01: no text input): the signs, words and
+// the tiles a field is built from beyond the digits (the project lead 2026-12-01: no text input): the signs, words and
 // marks the subject's stored results for that template are written with. A sign between spaces is one tile
 // with its spaces, as the field's language writes it (an equation string)
 const tilesFor = (t: string): string[] => {
@@ -449,7 +449,7 @@ for (const [id, it] of Object.entries(items) as [string, { types: Record<string,
 }
 const instrument = { laws: Object.fromEntries(used.map((t) => [t, conv.laws?.[t]])), boards, fields, ...(placeLabels ? { places: placeLabels } : {}), ...(Object.keys(names).length ? { names } : {}), ...(READING ? { reading: READING } : {}) };
 
-// a refused problem is left out and listed; the items that compiled are written (Anthony 2026-12-01: output
+// a refused problem is left out and listed; the items that compiled are written (the project lead 2026-12-01: output
 // now, with what exists). Nothing is written only when no item compiled.
 if (refusals.length) {
   // a refusal names its problem first ("<id>: ...", "instance <id> of <id>: ..."); one problem can have several (tool review 5, I5-3)

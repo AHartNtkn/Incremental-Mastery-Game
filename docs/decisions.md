@@ -14,7 +14,7 @@ keeps the history.
   topic becomes available, the player can almost always afford at least one
   available topic, but not necessarily all of them. Waiting for money should
   be rare.
-- **Why (Anthony):** paying affirms the topic's value before you have it;
+- **Why (the project lead):** paying affirms the topic's value before you have it;
   sunk cost then encourages following through and continuing to invest; and
   real progress *should* be what the number buys. Otherwise the currency has
   no meaningful sink beyond cosmetic upgrades, and there's a dissonance
@@ -35,7 +35,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 
 - Reviews, including overdue ones, and lessons are scored on what the player
   actually demonstrates. No softening to make the game feel nicer.
-- **Why (Anthony):** the player's real skill should be what determines their
+- **Why (the project lead):** the player's real skill should be what determines their
   success. Mastery learning depends on an honest read of how close
   prerequisites are to automaticity. Pass people too permissively and they
   soon reach topics they aren't ready for, which causes the very frustration
@@ -45,7 +45,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 
 - Buildings appear in predetermined places. The player chooses *what* to
   build (which topics to buy), never *where*.
-- **Why (Anthony):** the skill graph is a fixed structure, so the town can be
+- **Why (the project lead):** the skill graph is a fixed structure, so the town can be
   too. That gives full artistic control: a hand-crafted setting with lots of
   visual variety that the player gradually reveals and builds up. Free
   placement wouldn't add much to this kind of game.
@@ -60,23 +60,23 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 - The harvest is **capped**: waiting longer never makes it bigger than what
   the player's study funded. So there's no runaway from staying away, and a
   week's absence doesn't leave a pile of money on return.
-- **Why (Anthony):** it keeps money per topic fair between 15-minute and
+- **Why (the project lead):** it keeps money per topic fair between 15-minute and
   1-hour players (calendar-time income differed by about 7× in simulation,
   study time by about 1.5×), and the cap encourages returning rather than
   idling, the opposite of a normal idle game, which suits a learning game.
 - **This revises** brainstorm 01's "income accrues continuously while you're
   away". Income still comes from what you know, but only while you study,
   delivered over the next day.
-- **Ripening (Anthony, 2026-11-24):** one town-wide window of about a day,
+- **Ripening (the project lead, 2026-11-24):** one town-wide window of about a day,
   separate from the research bars, which stay the review timers.
-- **Rate is tied to the review interval (Anthony, 2026-11-24):** each
+- **Rate is tied to the review interval (the project lead, 2026-11-24):** each
   building's contribution to the harvest rate is an increasing function of
   the time until its next review. A review that lengthens the interval raises
   it; a failed review shortens the interval and so lowers it. This replaces
   brainstorm 02's "a review gives a permanent boost": the rate now tracks the
-  memory state, honestly in both directions. Anthony's reason: the link
+  memory state, honestly in both directions. The project lead's reason: the link
   between harvest and review time is what makes the system coherent.
-- **Was open (now settled below):** *how much* the rate should grow with the interval. Anthony
+- **Was open (now settled below):** *how much* the rate should grow with the interval. The project lead
   wants this derived from what we are optimizing, not tuned by feel. Posed as
   Q5 in [`theory/11`](theory/archive/11-economy-pacing-ask.md). Also open:
   how failed lessons are credited. See
@@ -85,7 +85,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   the numbers for each candidate and the burst problem that needs a small
   same-session refund are summarized in
   [`theory/14-economy-status.md`](theory/14-economy-status.md).
-- **Rate chosen (Anthony, 2026-11-24): g(I) = log(1 + I)**, I the time until
+- **Rate chosen (the project lead, 2026-11-24): g(I) = log(1 + I)**, I the time until
   the topic's next review in days. Of the increasing rules it has the
   smallest fairness cost (about 2.0× ability and 4.0× budget earnings
   spread at 40 topics in simulation, against 1.9× and 2.2× for a flat rate)
@@ -101,9 +101,9 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 - When a building's first lesson is attempted, the resources tied up in its
   construction are **freed**: a small share of its price (a
   stopgap until the price curve of design.md Part D item 2 fixes it). There
-  is no storage cap (Anthony 2026-12-01 20:47); prices rising with each
+  is no storage cap (the project lead 2026-12-01 20:47); prices rising with each
   purchase keep a saved pile from buying every ready topic.
-- **Framing (Anthony):** it must read as a reward, never as a refund.
+- **Framing (the project lead):** it must read as a reward, never as a refund.
   Diegetically, the crews and materials used for construction come free once
   it's finished. It should appear as a gain at the moment the construction
   completes.
@@ -118,7 +118,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   (decided 2026-11-23). If sites could be bought ahead and left idle, the
   player could buy two outright and the problem would return.
 - **Freed when the lesson is attempted, pass or fail** (settled 2026-11-24
-  on Anthony's ask for the objectively correct choice). The two options differ
+  on the project lead's ask for the objectively correct choice). The two options differ
   in exactly one case: the first lesson fails, and the scheduler then offers
   a lesson on a *different* new topic the same day. (A retake of the failed
   site needs no money, since retakes are free.) Freed-on-completion leaves
@@ -140,7 +140,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 - A lesson attempt that fails adds nothing to the harvest. Passed lessons and
   all reviews are credited at their standard duration as before. (The
   construction's resources are still freed on the attempt, previous entry.)
-- **Why (Anthony, backed by 13):** crediting failures pays slower learners
+- **Why (the project lead, backed by 13):** crediting failures pays slower learners
   more per topic for needing more attempts. On the simulator traces with the
   chosen rate log(1 + I), removing failure credit narrows the worst
   same-budget ability spread in earnings per topic from 2.04 to 1.90 (named
@@ -164,7 +164,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   simulated conditions, with the largest between-learner spread.
 - Math Academy is a comparison baseline from now on, not the reference.
   Principle 12 is revised to match.
-- **Why (Anthony):** the research settled it. Taken seriously as a research
+- **Why (the project lead):** the research settled it. Taken seriously as a research
   question, the correct scheduler doesn't match Math Academy, which looks like
   a heuristic.
 - The long-horizon value includes continued maintenance and the lessons a
@@ -175,9 +175,9 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 
 ## 2026-11-24: Prototype scope
 
-- **Content, first prototype:** 4th-grade math, with a developer fast-forward for the clock. Anthony playtests it.
+- **Content, first prototype:** 4th-grade math, with a developer fast-forward for the clock. The project lead playtests it.
   It validates the outer loop and that the system hangs together, not the
-  learning. A follow-up prototype uses a subject Anthony doesn't know, to
+  learning. A follow-up prototype uses a subject the project lead doesn't know, to
   test real learning.
 - **The learning content is decoupled from the game.** The DAG (topics,
   prerequisites, components, problems) is its own package, and a separate
@@ -189,7 +189,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   among them. Simulated cost: none (`sim/frontier_choice.py`).
 - **Platform:** a browser game for the prototype. Long-term, possibly a
   desktop companion app; not a constraint on the prototype.
-- **The demo DAG is grade 4** (Anthony 2026-12-01 18:08): the dev version
+- **The demo DAG is grade 4** (the project lead 2026-12-01 18:08): the dev version
   runs on the grade 4 skills; there is no other demo DAG.
 
 ## 2026-11-24: No daily goal
@@ -198,7 +198,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   player's recent days (15 minutes for a new player) and orders each day's
   tasks so stopping at any point leaves the best day possible: at-risk
   reviews first, then a lesson. If the player keeps going, it replans with
-  the extra time. Anthony didn't want a goal as a feature, and the planner
+  the extra time. The project lead didn't want a goal as a feature, and the planner
   doesn't need one.
 - **The end of the prototype** is the town complete: every building and
   level bought and every monument's puzzle opened (design.md A8–A9). There
@@ -206,14 +206,14 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 
 ## 2026-11-24: Skill tests use declarative dragging by default
 
-- **Default interface (Anthony):** skill tests are built as
+- **Default interface (the project lead):** skill tests are built as
   declarative-dragging interfaces (Dragology): a model state, the moves each
   drag can reach, and a grader that reads the final state. There is no
-  typed input anywhere: every step is a drag (Anthony 2026-12-01 18:18,
+  typed input anywhere: every step is a drag (the project lead 2026-12-01 18:18,
   design.md A7). Reasoning and prototypes:
   [`brainstorm/06`](brainstorm/06-declarative-dragging-for-skill-tests.md),
   [`prototypes/dragging/`](../prototypes/dragging/).
-- **Moves and time are tracked against mastery (Anthony).** Every drop is
+- **Moves and time are tracked against mastery (the project lead).** Every drop is
   logged as a named move with its time, so wasted or unproductive moves
   (illegal moves, moves undone, moves that don't advance toward the goal) and
   time spent are recorded alongside the pass/fail result. How the engine
@@ -224,7 +224,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 
 ## 2026-11-24: One fixed DAG for everyone; players differ only in their frontier
 
-- **Decision (Anthony):** the skill DAG is built in advance and is the same
+- **Decision (the project lead):** the skill DAG is built in advance and is the same
   for every player. What varies from player to player is their competency
   frontier on it, not the DAG or its grouping into topics.
 - **Consequence:** topics (buildings) are fixed for everyone, consistent
@@ -236,7 +236,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 
 ## 2026-11-24: Research asks are about procedure only
 
-- **Rule (Anthony):** questions sent to the researchers are about the
+- **Rule (the project lead):** questions sent to the researchers are about the
   general DAG-construction procedure only. They contain no subject content
   (no worked examples from a particular subject), ask for no learner data or
   experiments, and are phrased so the answer is a rule Claude can apply
@@ -249,11 +249,11 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 
 ## 2026-11-24: Interfaces never perform a step that is a skill
 
-- **Rule (Anthony):** if a step corresponds to a skill anywhere in the DAG,
+- **Rule (the project lead):** if a step corresponds to a skill anywhere in the DAG,
   the player performs it; the interface never automates it. An interface may
   do only what the DAG doesn't teach (and what paper and the drawing tools do
   by themselves).
-- **Composition (Anthony's ask; design by Claude in
+- **Composition (the project lead's ask; design by Claude in
   [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md)):** each
   skill has one interface, used wherever the skill is used. When a parent
   skill's move needs a sub-skill's result, it leaves a hole that the player
@@ -268,22 +268,22 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 
 ## 2026-11-24: Every problem carries an annotated solution
 
-- **Supplied work only in lessons (Anthony):** a worked step shown as given
+- **Supplied work only in lessons (the project lead):** a worked step shown as given
   appears in lessons' worked examples, never in gate or target problems.
-- **Annotated solutions (Anthony):** each problem carries its intended
+- **Annotated solutions (the project lead):** each problem carries its intended
   solution as a step-by-step script in its own interface, used as a guide
   the player walks through at their own pace. The guide never plays a step:
   each annotation directs the player to make a specific move ("move this
-  over here"), and it advances only when they make it (Anthony, corrected
+  over here"), and it advances only when they make it (the project lead, corrected
   the same day).
   It serves as the first explanation, as the correction after a failed
   problem, and as a check that the problem is solvable.
-- **Non-instructional steps (Anthony):** steps of skills the player has
+- **Non-instructional steps (the project lead):** steps of skills the player has
   already mastered (fraction reduction inside linear equations) can be marked
   non-instructional, so the guide doesn't explain them and the explanation
   stays on the salient steps. The player still does them (Claude: consistent
   with the no-automation rule; the guide only names the goal).
-- **Fast guides are evidence (Anthony):** a player who gets through the
+- **Fast guides are evidence (the project lead):** a player who gets through the
   guide faster than its directions could be read probably already has the
   skill, and that should keep them from being stuck on teaching or reviews
   they don't need. (Claude: each step shows its goal first and its direction
@@ -308,7 +308,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 
 ## 2026-11-24: Blame is attributed per skill through the call tree
 
-- **Observation (Anthony):** every move happens inside a known skill's
+- **Observation (the project lead):** every move happens inside a known skill's
   interface, so slowness and errors can be attributed to the skill in use,
   not to the whole problem. That identifies under-practised skills with much
   higher fidelity than whole-problem pass/fail, and reviews go to the skill
@@ -366,14 +366,14 @@ build rules; details in
 
 ## 2026-11-24: Research questions go straight into the docs
 
-- **Rule (Anthony):** when a question is appropriate for the researchers,
+- **Rule (the project lead):** when a question is appropriate for the researchers,
   write it up as a self-contained note in `docs/theory/` (next free number),
-  commit it, and tell Anthony it is there. Do not ask whether to send it.
+  commit it, and tell the project lead it is there. Do not ask whether to send it.
   The procedure-only rule above still applies.
 
 ## 2026-11-25: The DAG is fixed up front from content analysis
 
-- **Rule (Anthony):** "We are not evolving the DAG over time. That's not
+- **Rule (the project lead):** "We are not evolving the DAG over time. That's not
   practical. We CANNOT form the DAG in a data driven manner." Every node
   and edge is fixed before release by analysis of the content (traces,
   registry, anchors, formats). Learner data never add, remove or reorder
@@ -386,7 +386,7 @@ build rules; details in
 
 ## 2026-11-25: Edges are containment in execution
 
-- **Rule (restored at Anthony's prompt):** sub-skills and edges are read
+- **Rule (restored at the project lead's prompt):** sub-skills and edges are read
   off example executions. a → b iff a is executed on every admitted route
   of b's whole gate problem (its call tree, tools expanded). Nothing else
   adds an edge; unordered pairs stay unordered. Note 15 §7.13.
@@ -398,28 +398,28 @@ build rules; details in
 
 ## 2026-11-25: Only containment edges exist
 
-- **Rule (Anthony):** the DAG has containment edges only. An apparent need
+- **Rule (the project lead):** the DAG has containment edges only. An apparent need
   for any other kind of edge (for example "B's explanation makes no sense
   without A") signals a trace deficiency: find the unrecorded step (for
   example "rule out the other test") and add it to the trace, but only if
   the gate actually grades it. If no graded step exists, the edge is not
   real, or the lesson leans on something the problem doesn't need.
 - **Recognition is a skill with its own gate (Claude, following
-  brainstorm 07 and Anthony's early rule):** menus offer wrong options, so
+  brainstorm 07 and the project lead's early rule):** menus offer wrong options, so
   recognising whether a move applies is graded. Recognition steps get
   dedicated gates and edges like any other step.
 
 ## 2026-11-25: One new unit per lesson; review recommendations decided
 
-- **Rule (Anthony):** a lesson never bundles several skills; each lesson
+- **Rule (the project lead):** a lesson never bundles several skills; each lesson
   introduces one new unit and gates on it. Note 15 §7.15 item 1.
 - **Independent review of the Euclid DAG (Claude decided each
   recommendation):** see `content/euclid-book1/LOG.md` item 35. The
   general rules are note 15 §7.15.
 
-## 2026-11-25: Anthony is the future Euclid learner; reports carry no Euclid content
+## 2026-11-25: the project lead is the future Euclid learner; reports carry no Euclid content
 
-- **Rule (Anthony, via coordinator):** Book I was chosen because Anthony
+- **Rule (the project lead, via coordinator):** Book I was chosen because the project lead
   does not know it, and he will learn it with the game. Reports to him
   carry process, procedure and numbers only: no specific theorems,
   constructions, proof strategies or problem content. The content files
@@ -436,7 +436,7 @@ build rules; details in
 
 ## 2026-11-25: The worked solution comes first
 
-- **Rule (Anthony, via coordinator):** a guide that only states the answer
+- **Rule (the project lead, via coordinator):** a guide that only states the answer
   ("Write 66.") is a symptom of the procedure, and the procedure must make
   it impossible, not the guides patch it. "If the procedure were done
   properly, it would be impossible for this issue to arise."
@@ -452,14 +452,14 @@ build rules; details in
 
 ## 2026-11-25: Research, procedures and decisions are binding
 
-- **Rule (Anthony approved, via coordinator; replaces an earlier version
+- **Rule (the project lead approved, via coordinator; replaces an earlier version
   that was too specific to one failure):** the project's research,
   procedures and decisions are binding. Find what governs a piece of work
   and follow it exactly, never substituting a shortcut, a familiar
   convention or an invention.
 - **When nothing settles a question, or the governing text is unclear,
   treat it as a research question** and work toward an objective answer by
-  default, rather than asking Anthony to rule on it (Anthony, 2026-11-25:
+  default, rather than asking the project lead to rule on it (the project lead, 2026-11-25:
   "treating it as a research question, trying to find an objective answer
   is what should be done by default").
 - **Done means the governing procedure produced the work** and the work has
@@ -469,7 +469,7 @@ build rules; details in
 ## 2026-11-25: Skills come only from procedure P; problems are hands-on tasks
 
 Restored from the first version of the entry above (commit ced61d9), whose
-specific rules were dropped when it was generalized. Anthony approved
+specific rules were dropped when it was generalized. The project lead approved
 restoring them on 2026-11-25 (audit, `docs/audit-research-vs-workflow.md`).
 
 - **Skills** come only from running procedure P (note 15 §7.3, with the
@@ -490,7 +490,7 @@ restoring them on 2026-11-25 (audit, `docs/audit-research-vs-workflow.md`).
 ## 2026-11-25: Lesson offers, pass rules, the base and standard durations follow notes 41–44
 
 Applied by Claude from the researchers' resolutions, as the binding-rules
-decision requires (no new choice of Anthony's is involved).
+decision requires (no new choice of the project lead's is involved).
 
 - **Lesson offers (note 41 §5).** The lessons offered each day are the k
   best lesson scores q_v given the day's reviews; every ready lesson is
@@ -566,8 +566,8 @@ and proofs](theory/archive/48-bias-terminal-value-answer.md)
 
 ## 2026-11-26: Book I target weights (note 15 §7.9 item 7)
 
-- **Decided by Anthony, 2026-11-24 23:10** (decision card recorded in
-  [`vision/anthony-in-his-own-words.md`](vision/anthony-in-his-own-words.md)
+- **Decided by the project lead, 2026-11-24 23:10** (decision card recorded in
+  [`vision/project-lead-in-own-words.md`](vision/project-lead-in-own-words.md)
   §10; option text written by Claude): the Book I target is using the
   text's results and solving new problems; the text's own proofs are
   practice material, not things to reproduce.
@@ -585,7 +585,7 @@ and proofs](theory/archive/48-bias-terminal-value-answer.md)
 
 ## 2026-11-26: The workflow is correct by construction
 
-- **Rule (Claude, on Anthony's question of 2026-11-26: "Are checks really
+- **Rule (Claude, on the project lead's question of 2026-11-26: "Are checks really
   the best way to do this? … once these tests start failing, nothing will
   stop you from editing those tests", and "this isn't about the research
   requests, in particular"):** every artefact is made by a construction
@@ -733,7 +733,7 @@ and proofs](theory/archive/48-bias-terminal-value-answer.md)
 
 ## 2026-11-26. Tools are the only write path (note 66)
 
-**Who:** Claude, on Anthony's advice (offered as advice, not a ruling) that a
+**Who:** Claude, on the project lead's advice (offered as advice, not a ruling) that a
 design should make the right thing easy and the wrong thing hard at once.
 
 **What.** [Note 66](theory/66-tools-as-the-only-write-path.md)
@@ -778,7 +778,7 @@ judge the change, and leaves the record in git (note 66 §4).
 
 ## 2026-11-26. The DAG and the standard durations are built by shared stages (note 67)
 
-**Who:** Claude, builder of dag-builder and durations (procedure/owners.json, assigned by the coordinator after Anthony's message on tool ownership)
+**Who:** Claude, builder of dag-builder and durations (procedure/owners.json, assigned by the coordinator after the project lead's message on tool ownership)
 
 **What.** `procedure/dag.py` is the one DAG constructor for every subject.
 It implements note 15 §§7.13–7.15 and note 35 as note 67 §3 states them
@@ -1168,26 +1168,26 @@ Grade 4 writes no such file and is unchanged: its check passes.
 
 ## 2026-11-26. The screen has only essential text, and every bar counts down
 
-**Who:** Anthony (2026-11-26 16:01, after playing the prototype)
+**Who:** the project lead (2026-11-26 16:01, after playing the prototype)
 
 **What.** - Text on the game's screen is **only essential text**, replacing "minimize text". What is essential is set by one test: if the player can't predict what will happen, an indicator is missing.
 - Every bar shows a ticking countdown and the icon of what comes when it fills (`docs/brainstorm/09-the-screen.md`, "Every bar counts down"). Applied in `game/src/ui/`: research bars, the harvest meter and granary, and a day bar.
 - Audit of the whole screen against the test, applied the same day: task rewards are marked as harvest (🌾), which ripens into coins (◆); the counter says when the harvest fills or stops, what to do when it is full, when the next day starts, and how many offered plots can be built today; an unaffordable plot says when it will be affordable; the task card says whether the current problem counts; a miss says when the next try comes; the town hall and the wonder say what they are waiting for.
 
-**Why.** Anthony, 2026-11-26 16:01, after playing the prototype (`docs/vision/gameplay-in-anthonys-words.md`): a filling bar alone doesn't show it is moving, there was no indication of what happens when bars fill, and "'Minimal text' should have been phrased 'only essential text'. If the player can't predict what will happen, there's missing indicators." It also follows from his 2026-11-25 rule that the player is told rewards beforehand and that information relevant to attention is available. Recorded as principle 13 in `docs/principles.md`.
+**Why.** The project lead, 2026-11-26 16:01, after playing the prototype (`docs/vision/gameplay-in-the-project-leads-words.md`): a filling bar alone doesn't show it is moving, there was no indication of what happens when bars fill, and "'Minimal text' should have been phrased 'only essential text'. If the player can't predict what will happen, there's missing indicators." It also follows from his 2026-11-25 rule that the player is told rewards beforehand and that information relevant to attention is available. Recorded as principle 13 in `docs/principles.md`.
 
 **Governs:** What the player sees: docs/brainstorm/09-the-screen.md, game/src/ui/
 
 ## 2026-11-26. The game's guide shows each direction at once
 
-**Who:** Claude, from note 25 C6b, on Anthony's report of 2026-11-26 16:01
+**Who:** Claude, from note 25 C6b, on the project lead's report of 2026-11-26 16:01
 
 **What.** - The game passes a guide delay of 0 to the engine's Session (`game/src/ui/ItemRunner.tsx`), in the first walkthrough and in the explanation after a miss ("Show me how"). Each step shows its goal and direction together.
 - Whenever a positive delay is used later, the game shows a countdown bar to the direction, so the pacing is visible.
 - The engine (`interfaces/src/engine/guide.ts`, `session.ts`) is unchanged and still supports any delay.
 - This applies the 2026-11-24 entry "Every problem carries an annotated solution" (goal first, direction after a short delay) with the delay set by note 25 C6b; that entry's text points here.
 
-**Why.** The delay exists only for the commit-before-reveal race, which makes fast guides evidence. Note 25 C6b sets it by maximizing the information the race gives about a declared target, minus a price on waiting; when the record gives no information, any positive price makes zero optimal (its worked example: below the retrieval time the record has zero information, and the optimum is zero when the price outweighs the gain). In the game nothing reads guide timing: Card discards the walkthrough's and the explanation's logs, and `game/README.md` choice 11 records that fast guides don't move the schedule. The explanation after a miss is also the same problem the player just failed, and note 25 C6a says its timing needs a model of how the failure and exposure changed the player's state before it can be evidence; no such model exists. So both delays are zero. Anthony observed (2026-11-26 16:01) that the hidden delay made each step a surprise and felt condescending, which a zero delay removes, and asked that any pacing be visible, which the countdown provides.
+**Why.** The delay exists only for the commit-before-reveal race, which makes fast guides evidence. Note 25 C6b sets it by maximizing the information the race gives about a declared target, minus a price on waiting; when the record gives no information, any positive price makes zero optimal (its worked example: below the retrieval time the record has zero information, and the optimum is zero when the price outweighs the gain). In the game nothing reads guide timing: Card discards the walkthrough's and the explanation's logs, and `game/README.md` choice 11 records that fast guides don't move the schedule. The explanation after a miss is also the same problem the player just failed, and note 25 C6a says its timing needs a model of how the failure and exposure changed the player's state before it can be evidence; no such model exists. So both delays are zero. The project lead observed (2026-11-26 16:01) that the hidden delay made each step a surprise and felt condescending, which a zero delay removes, and asked that any pacing be visible, which the countdown provides.
 
 **Governs:** Guide pacing in the game (game/src/ui/ItemRunner.tsx, Card.tsx)
 
@@ -1214,7 +1214,7 @@ Grade 4 writes no such file and is unchanged: its check passes.
 
 ## 2026-11-26. Problem 49 answered: the high-budget planner row applies, Q2(b) selects note 46, quitting stays as applied
 
-**Who:** Claude, on Anthony's report that the researchers' final note 49 research is posted
+**Who:** Claude, on the project lead's report that the researchers' final note 49 research is posted
 
 **What.** Problem 49 is answered under its 2026-11-26 addendum, at the game's model (fixed difficulty D = 5, square-root curve). The certificate stage research/49-course-bounds was rerun and reproduces its committed transcript byte for byte. The transcript now asserts the prefix-continuation bounds on both curves. Rows of the outcome table:
 - **Q1 positive.** A stationary scheduler attains the least total deficit in regime H. Certified U/L from empty is at most 2.852 (S1), 9.240 (H1) and 5.433 (H2) on the game's curve, and 2.844, 9.227 and 5.377 under C2. The leaf bounds cost O(Σ|K(v)|) per leaf after an O(n² + Σ|K(v)|) precomputation per budget, which is within C5. **Action:** in regime H the planner scores rollout leaves with (L* + U)/2 from the prefix continuation of the research note (its §'Holding a capped prefix meets the factor-of-ten target'), with no discount there. The day log reports the Q1(c) summed slack bound as the bias-loss bound. This is applied by the game tool's builder in game/src/core/ (value.ts, planner.ts), with the certified constants (price per capped frame, mean frames, initial potentials) read from the transcript by the game-constants stage. Until both land, the game runs as before.
@@ -1240,14 +1240,14 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 ## 2026-11-26. A second currency for interactions besides learning, gated by knowledge held
 
-**Who:** Claude, from note 76, on Anthony's question and his suggested direction (2026-11-26)
+**Who:** Claude, from note 76, on the project lead's question and his suggested direction (2026-11-26)
 
 **What.** - Interactions besides lessons and reviews use **a second currency**, never convertible to or from inspiration (the learning currency), with no effect on prices, harvest, storehouse, planner, research timers or task content.
-- It runs in **real time**, with no bubbles, ripening, granary or collection step (the harvest machinery serves learning's incentives and is not needed here). It is spent on shallow upgrades (buildings' production of it, decoration, materials). A building's production is **what was bought with coins, amplified by memory**: U × log(1 + S) × min(1, R/0.9), the skill's review interval held while its review is not overdue. With no upgrades bought it is zero; reviews never pay coins by themselves. Anthony first objected to coins following memory as making the currencies one mechanic, and approved it framed as amplifying upgrades (2026-11-26 19:46–19:49; note 76 Prop. 7).
+- It runs in **real time**, with no bubbles, ripening, granary or collection step (the harvest machinery serves learning's incentives and is not needed here). It is spent on shallow upgrades (buildings' production of it, decoration, materials). A building's production is **what was bought with coins, amplified by memory**: U × log(1 + S) × min(1, R/0.9), the skill's review interval held while its review is not overdue. With no upgrades bought it is zero; reviews never pay coins by themselves. The project lead first objected to coins following memory as making the currencies one mechanic, and approved it framed as amplifying upgrades (2026-11-26 19:46–19:49; note 76 Prop. 7).
 - **Open-ended puzzles** around the map earn it: a declarative-dragging slot whose moves are learned units, chosen from many candidates as a set (fewer than skills, after the subject's DAG and interfaces are complete; the set-level standard is open), scored on several metrics by functions, whose rate is a bounded increasing function of the hypervolume all the player's solutions dominate (so no solution undoes progress and every non-dominated one pays), amplified by the memory of the skills it uses. A puzzle opens when the units its moves use are learned (derived by the compiler); playing it updates no memory and earns no harvest credit (note 76 Prop. 8).
 - **Every level of every line has a threshold** on one whole-town index, the collected node-days of the scheduler's own node recall (undiscounted, collected on a day a task practises the node's units). Every line bottoms out; only lessons and reviews get past a threshold; thresholds are never lost.
 - Nothing timed: no boosts for a period, no expiring offers, no streaks; nothing decays except an overdue building's amplifier, which the review restores.
-- **Most purchases are aesthetic flourishes** (gardens, trees, road upgrades, materials) attached to buildings, roads and plots that learning built, with equal room per building; new buildings and essential infrastructure are never bought with it (Anthony's advice, 2026-11-26 19:29; note 76 Prop. 9).
+- **Most purchases are aesthetic flourishes** (gardens, trees, road upgrades, materials) attached to buildings, roads and plots that learning built, with equal room per building; new buildings and essential infrastructure are never bought with it (the project lead's advice, 2026-11-26 19:29; note 76 Prop. 9).
 - **Monuments are bought with the second currency** and hold puzzles under the conditions above, never graded tasks: a graded task behind the side currency would make learning depend on side play (note 76 Prop. 9).
 - Cadence, threshold spacing, production rates and costs are prototype stopgaps, tuned by playtest. Code waits for an implementation thread.
 
@@ -1257,11 +1257,11 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 ## 2026-11-26. No backwards compatibility for mechanic changes until the game is roughly final
 
-**Who:** Anthony (project thread, 2026-11-26 19:19 UTC); recorded by Claude
+**Who:** the project lead (project thread, 2026-11-26 19:19 UTC); recorded by Claude
 
-**What.** Until the game is more or less finalized, a mechanic change assumes every town is deleted and play starts from scratch. Backwards compatibility and any infrastructure for it are banned: save migration or conversion functions, save version fields and version checks, legacy fallbacks that read an older save shape, and the tests for any of these. A change to the game state's shape or meaning simply changes it; an old town that no longer loads correctly is erased with the dev tools' New town (or by clearing the save), not converted. The one exception is expanding the knowledge graph and the town's content (new nodes, items, buildings): a town keeps its progress when the DAG or content grows. That exception is met by the design being data-driven, not by code: the saved town holds only progress keyed by node and unit ids (mem, sites), and the nodes, items and buildings are read from the content package on every load (normalize in game/src/content/schema.ts), so a new node simply has no saved entry and starts unbuilt. No code path handles content growth specially either (Anthony, 2026-11-26 19:20 UTC), so the game carries no compatibility logic at all. This covers only growth that keeps every existing node id, unit id and node's components; a DAG rebuild that renames or re-splits them is a mechanic change and starts a new town (review 1 F1: a renamed unit loads silently and is never taught again). The saved day plan (day, with its review trees) is content-derived and allowed, since it fixes the current day's work and is rebuilt each day (review 1 F2). Existing compatibility code is removed: migrate() in game/src/core/game.ts with its calls on load and import in game/src/ui/App.tsx (added in 66f329f for game review 4 F2), the GameState version field and its load check, the migration test in game/src/core/prefix.test.ts, and the README sentence describing it. The regime-H general-continuation leaf rule from the same commit (F1) is note 49's rule, not compatibility, and stays.
+**What.** Until the game is more or less finalized, a mechanic change assumes every town is deleted and play starts from scratch. Backwards compatibility and any infrastructure for it are banned: save migration or conversion functions, save version fields and version checks, legacy fallbacks that read an older save shape, and the tests for any of these. A change to the game state's shape or meaning simply changes it; an old town that no longer loads correctly is erased with the dev tools' New town (or by clearing the save), not converted. The one exception is expanding the knowledge graph and the town's content (new nodes, items, buildings): a town keeps its progress when the DAG or content grows. That exception is met by the design being data-driven, not by code: the saved town holds only progress keyed by node and unit ids (mem, sites), and the nodes, items and buildings are read from the content package on every load (normalize in game/src/content/schema.ts), so a new node simply has no saved entry and starts unbuilt. No code path handles content growth specially either (the project lead, 2026-11-26 19:20 UTC), so the game carries no compatibility logic at all. This covers only growth that keeps every existing node id, unit id and node's components; a DAG rebuild that renames or re-splits them is a mechanic change and starts a new town (review 1 F1: a renamed unit loads silently and is never taught again). The saved day plan (day, with its review trees) is content-derived and allowed, since it fixes the current day's work and is rebuilt each day (review 1 F2). Existing compatibility code is removed: migrate() in game/src/core/game.ts with its calls on load and import in game/src/ui/App.tsx (added in 66f329f for game review 4 F2), the GameState version field and its load check, the migration test in game/src/core/prefix.test.ts, and the README sentence describing it. The regime-H general-continuation leaf rule from the same commit (F1) is note 49's rule, not compatibility, and stays.
 
-**Why.** Anthony's standing rule for the project (also in the project instructions): 'for mechanistic changes, don't worry about saves. Just assume we're starting from scratch', with the knowledge graph and the town itself as the only exception. Compatibility code costs every mechanic change a converter, a test and a review, for towns that are throwaway until the game is settled. What it cannot enforce: no tool refuses a new migration or version field; the game's reviewer (procedure/owners.json) checks each game change against this entry, and CLAUDE.md rule 15 routes every worker here. Nor does anything refuse a DAG publish that renames or drops an id an existing town uses; that is for the dag-builder (procedure/owners.json) to refuse when it is built.
+**Why.** The project lead's standing rule for the project (also in the project instructions): 'for mechanistic changes, don't worry about saves. Just assume we're starting from scratch', with the knowledge graph and the town itself as the only exception. Compatibility code costs every mechanic change a converter, a test and a review, for towns that are throwaway until the game is settled. What it cannot enforce: no tool refuses a new migration or version field; the game's reviewer (procedure/owners.json) checks each game change against this entry, and CLAUDE.md rule 15 routes every worker here. Nor does anything refuse a DAG publish that renames or drops an id an existing town uses; that is for the dag-builder (procedure/owners.json) to refuse when it is built.
 
 **Governs:** game/src/core/game.ts; game/src/ui/App.tsx; game/src/core/*.test.ts; game/README.md; any saved-state format
 
@@ -1289,7 +1289,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** The interfaces stage copies into items.json the record's pick and drop law for every template its items use, and the number board's detent count (conventions.laws, conventions.canvas.board_detents). It refuses if a used template has no law. The generated index.ts exports them as INSTRUMENT. interfaces/src/render/ItemView.tsx draws a compiled item from its display, those laws and the session's offers. Carriers are cards. A drag (or a tap to pick, then a tap on a target) picks a group for a law that binds ports, or one card for a law that binds one. It drops on an option chip, a board detent or an empty product place, and a field takes typed text. The commit is the offer whose step's operands are the picked carriers, with the target's response. Every template the item uses is drawn throughout, whether a step of it can be taken now or not, and nothing is coloured by correctness. The dev viewer and the game both use it.
 
-**Why.** No one could see a compiled item as a player would. The viewer listed a button per offer, and the game ran its stub (review thread, CLAUDE.md rule 3; Anthony's 'declarative dragging for the creation of intuitive visual interfaces', docs/vision). The laws are the record's data (note 69 §5), so the renderer adds no template of its own. Residual: until note 69 §4 is built, a pick that is no trace step's inputs commits nothing and says so, and gap-drop and place-drop have no renderer yet.
+**Why.** No one could see a compiled item as a player would. The viewer listed a button per offer, and the game ran its stub (review thread, CLAUDE.md rule 3; the project lead's 'declarative dragging for the creation of intuitive visual interfaces', docs/vision). The laws are the record's data (note 69 §5), so the renderer adds no template of its own. Residual: until note 69 §4 is built, a pick that is no trace step's inputs commits nothing and says so, and gap-drop and place-drop have no renderer yet.
 
 **Governs:** interfaces/scripts/compile_items.ts; interfaces/src/render/ItemView.tsx
 
@@ -1455,18 +1455,18 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 ## 2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed
 
-**Who:** Claude, from Anthony's 2026-11-26 requirements (22:10, 22:20) and the 2026-11-24 balance target; note 85 passed review 5
+**Who:** Claude, from the project lead's 2026-11-26 requirements (22:10, 22:20) and the 2026-11-24 balance target; note 85 passed review 5
 
 **What.** The coin economy follows [note 85](theory/85-coin-parameters-from-the-balance-objective.md) (reviews 1–5; review 5 passed):
 
-- **Puzzle bonuses are summed, then multiply income (rule B).** Income is Y = X·F with X the base production and F = 1 + Σ_p B_p. No price depends on F. (Amended 2026-11-26, [note 88](theory/88-puzzle-budget-and-monument-sizes.md) §1.) Each puzzle's full-score step B̄_p is at least the floor of note 88's Rule B′ (the least vector with B̄_p ≥ (k − 1)·s_max(t)·(1 + Σ_{q≠p open at t} B̄_q) at every t on the reference path), which keeps it the best upgrade. Above that floor, the budget and k are computed by note 88 §4 Prop. 4 from Anthony's 2026-11-27 rules (completion, leave one out with horizon δ₊, equal log shares k^(ℓ_max−1) = F_max), on a reference path with every puzzle at the curated best; puzzles that open too late for the leave-one-out rule are refused by name pending the question in note 88 §4. B_p(g) = B̄_p·log((1+ε)/(g+ε))/log((1+ε)/(g_best+ε)), with 0 < ε ≤ g_best where g_best > 0. Monument puzzles count in P_total, ordered by the reference's purchase time.
-- **Each building has its own line of levels.** (Amended 2026-11-27, Anthony 00:36: a building's level is the count of its upgrades bought, not a specific item. The player chooses which of the building's flourishes each upgrade buys, in any order; they are mechanically identical, and price, gate and production depend only on the count.) Level ℓ multiplies that building's base production by k, is that building's flourish, costs p(ℓ) (the same on every building), and needs L ≥ τ(ℓ). Level 1 opens the building. There is no town-wide index.
-- **Rule S (the schedule).** On the reference path (amended 2026-11-27, note 88 §4: the fastest member following the planner with every open puzzle at the curated best, from the planner simulator; before, ; note 88 §4 lists which guarantees then hold only for members at least as rich): p(ℓ) = δ₋·Y_ref(t_ℓ), τ(ℓ) = L_ref(t_ℓ − δ₊) (0 when t_ℓ < δ₊), ℓ_max = the reference frontier at completion t_c; δ₋ = 1 day (derived from the day lattice, decision "The game stamps practice on the memory model's day lattice"). δ₊ = 7 days (amended 2026-11-27: sourced from Anthony's statement of the longest absence to serve, `docs/vision/anthony-in-his-own-words.md` §6; note 88 §2 item 4). So every opening is free.
-- **Rule M (monuments).** Monuments open by the units their puzzles use (note 76 §4 item 6). (Amended 2026-11-27, note 88 §4c, review 7 passed: each monument holds exactly one puzzle and is its diegetic place, Anthony 00:42. (superseded by Rule M″ below, Anthony 2026-11-27 01:09). Its price is the coins the reference's base production earns over the return after its opening, p_j = C_j = ∫_{o_j}^{o_j+δ₋} X_ref dt, fixed then: more than a level (d·Y_ref), at most what a player earns in one daily session when its puzzle bonus makes up for its lag behind the reference's levels (players who skip puzzles need about 1.3 sessions), and the largest such, since "saving up for sounds right" and "a meaningful cost" (note 88 §4c Rule M″, review 12 passed with AH1–AH3 applied); the calculation refuses when d·Y_ref(o_j) ≥ C_j, where no price is both, and when the reference has not bought a monument by o_j + δ₋. (Earlier, note 88 §4c Rule M′, review 10 passed: zero is not always the least-budget price, but Prop. 7 shows the least budget is not the rule for a monument's price, since a price moves d, every member's coins and possibly the puzzle's opening, which Prop. 1's premise excludes; a monument whose only role is the place of its puzzle takes the one price that leaves the coin economy as it is without it. the other reading, a goal saved for, rests on the 2026-11-26 entry and its striking of "costs nothing"; Anthony is asked which he means, and the game runs on p = 0 meanwhile; the saving reading would need a saving length no source gives): it is bought, and its puzzle opens, at o_j or the next return; . The rest of Rule M stands.) The reference path saves for each open monument until bought, and Rule S's times are computed with them bought. A monument the reference would buy after t_c is refused. No member has purchases left after its content is complete.
+- **Puzzle bonuses are summed, then multiply income (rule B).** Income is Y = X·F with X the base production and F = 1 + Σ_p B_p. No price depends on F. (Amended 2026-11-26, [note 88](theory/88-puzzle-budget-and-monument-sizes.md) §1.) Each puzzle's full-score step B̄_p is at least the floor of note 88's Rule B′ (the least vector with B̄_p ≥ (k − 1)·s_max(t)·(1 + Σ_{q≠p open at t} B̄_q) at every t on the reference path), which keeps it the best upgrade. Above that floor, the budget and k are computed by note 88 §4 Prop. 4 from the project lead's 2026-11-27 rules (completion, leave one out with horizon δ₊, equal log shares k^(ℓ_max−1) = F_max), on a reference path with every puzzle at the curated best; puzzles that open too late for the leave-one-out rule are refused by name pending the question in note 88 §4. B_p(g) = B̄_p·log((1+ε)/(g+ε))/log((1+ε)/(g_best+ε)), with 0 < ε ≤ g_best where g_best > 0. Monument puzzles count in P_total, ordered by the reference's purchase time.
+- **Each building has its own line of levels.** (Amended 2026-11-27, the project lead 00:36: a building's level is the count of its upgrades bought, not a specific item. The player chooses which of the building's flourishes each upgrade buys, in any order; they are mechanically identical, and price, gate and production depend only on the count.) Level ℓ multiplies that building's base production by k, is that building's flourish, costs p(ℓ) (the same on every building), and needs L ≥ τ(ℓ). Level 1 opens the building. There is no town-wide index.
+- **Rule S (the schedule).** On the reference path (amended 2026-11-27, note 88 §4: the fastest member following the planner with every open puzzle at the curated best, from the planner simulator; before, ; note 88 §4 lists which guarantees then hold only for members at least as rich): p(ℓ) = δ₋·Y_ref(t_ℓ), τ(ℓ) = L_ref(t_ℓ − δ₊) (0 when t_ℓ < δ₊), ℓ_max = the reference frontier at completion t_c; δ₋ = 1 day (derived from the day lattice, decision "The game stamps practice on the memory model's day lattice"). δ₊ = 7 days (amended 2026-11-27: sourced from the project lead's statement of the longest absence to serve, `docs/vision/project-lead-in-own-words.md` §6; note 88 §2 item 4). So every opening is free.
+- **Rule M (monuments).** Monuments open by the units their puzzles use (note 76 §4 item 6). (Amended 2026-11-27, note 88 §4c, review 7 passed: each monument holds exactly one puzzle and is its diegetic place, the project lead 00:42. (superseded by Rule M″ below, the project lead 2026-11-27 01:09). Its price is the coins the reference's base production earns over the return after its opening, p_j = C_j = ∫_{o_j}^{o_j+δ₋} X_ref dt, fixed then: more than a level (d·Y_ref), at most what a player earns in one daily session when its puzzle bonus makes up for its lag behind the reference's levels (players who skip puzzles need about 1.3 sessions), and the largest such, since "saving up for sounds right" and "a meaningful cost" (note 88 §4c Rule M″, review 12 passed with AH1–AH3 applied); the calculation refuses when d·Y_ref(o_j) ≥ C_j, where no price is both, and when the reference has not bought a monument by o_j + δ₋. (Earlier, note 88 §4c Rule M′, review 10 passed: zero is not always the least-budget price, but Prop. 7 shows the least budget is not the rule for a monument's price, since a price moves d, every member's coins and possibly the puzzle's opening, which Prop. 1's premise excludes; a monument whose only role is the place of its puzzle takes the one price that leaves the coin economy as it is without it. the other reading, a goal saved for, rests on the 2026-11-26 entry and its striking of "costs nothing"; the project lead is asked which he means, and the game runs on p = 0 meanwhile; the saving reading would need a saving length no source gives): it is bought, and its puzzle opens, at o_j or the next return; . The rest of Rule M stands.) The reference path saves for each open monument until bought, and Rule S's times are computed with them bought. A monument the reference would buy after t_c is refused. No member has purchases left after its content is complete.
 - **k.** (Amended 2026-11-26, note 88.) The budget is now computed from k, so k* no longer fixes k. k is computed by note 88 §4 Prop. 4 (the least k solving its nested calculation in k and F_max), subject to Rule B′.
-- Every value above is computed from the class pace data on the planner simulator's reference path, by one function per rule in `game/src/core` that takes the reference path as data, never typed (rule 12; Anthony, 2026-11-26 23:08: a number that comes from a calculation is implemented as that calculation, and trial and error is not a calculation). Figures such as κ ≈ 3.3 or k* ≈ 1.4 in note 85 illustrate outputs; they are not inputs. Where an input has no derivation yet, the tool refuses rather than taking a stand-in.
+- Every value above is computed from the class pace data on the planner simulator's reference path, by one function per rule in `game/src/core` that takes the reference path as data, never typed (rule 12; the project lead, 2026-11-26 23:08: a number that comes from a calculation is implemented as that calculation, and trial and error is not a calculation). Figures such as κ ≈ 3.3 or k* ≈ 1.4 in note 85 illustrate outputs; they are not inputs. Where an input has no derivation yet, the tool refuses rather than taking a stand-in.
 
-**Why.** Anthony (2026-11-26, 22:10 and 22:20) asked for puzzle bonuses that add and then multiply income, per-building upgrades with cheap catch-up for new buildings, and upgrades that finish when the content does with no busy work after; on 2026-11-24 he stated the balance target ("ride that edge"). Note 85 derives the schedule from that objective (O1 something affordable at each daily return, O2 not everything affordable, O3 nothing left after completion) and shows: a product of puzzle factors spreads income exponentially, so the sum is used; F outside prices makes every puzzle improvement shorten every wait; level ceilings for slower members are forced (Prop. 7); a goal at every ceiling and no post-content tail cannot both hold with shared prices (Prop. 8), and note 76 D3 with O3 choose no tail. It also fixes game review 15's dead zone (every level is both flourish and investment) and its openings that lengthened waits. What it cannot enforce: players outside note 11's class, the stated toy shares of full ceilings for slower members (up to about 39–46% of the slowest member's daily returns) until the simulator measures them, and k below k* if a bound on note 76 Prop. 6's compounding residual is adopted.
+**Why.** The project lead (2026-11-26, 22:10 and 22:20) asked for puzzle bonuses that add and then multiply income, per-building upgrades with cheap catch-up for new buildings, and upgrades that finish when the content does with no busy work after; on 2026-11-24 he stated the balance target ("ride that edge"). Note 85 derives the schedule from that objective (O1 something affordable at each daily return, O2 not everything affordable, O3 nothing left after completion) and shows: a product of puzzle factors spreads income exponentially, so the sum is used; F outside prices makes every puzzle improvement shorten every wait; level ceilings for slower members are forced (Prop. 7); a goal at every ceiling and no post-content tail cannot both hold with shared prices (Prop. 8), and note 76 D3 with O3 choose no tail. It also fixes game review 15's dead zone (every level is both flourish and investment) and its openings that lengthened waits. What it cannot enforce: players outside note 11's class, the stated toy shares of full ceilings for slower members (up to about 39–46% of the slowest member's daily returns) until the simulator measures them, and k below k* if a bound on note 76 Prop. 6's compounding residual is adopted.
 
 **Governs:** the puzzle bonus form, coin prices, knowledge gates of coin items, monument prices, the level factor k
 
@@ -1483,20 +1483,20 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 ## 2026-11-27. Coin budget and level factor from the completion, leave-one-out and balance rules
 
-**Who:** Anthony's rules of 2026-11-27 00:20 and 00:12; note 88 §4 by Claude, review 4 passed
+**Who:** the project lead's rules of 2026-11-27 00:20 and 00:12; note 88 §4 by Claude, review 4 passed
 
-**What.** The coin budget and the level factor k follow [note 88](theory/88-puzzle-budget-and-monument-sizes.md) §4, from Anthony's 2026-11-27 rules (completion, leave one out, balance in the limit; `docs/vision/anthony-in-his-own-words.md` §6):
+**What.** The coin budget and the level factor k follow [note 88](theory/88-puzzle-budget-and-monument-sizes.md) §4, from the project lead's 2026-11-27 rules (completion, leave one out, balance in the limit; `docs/vision/project-lead-in-own-words.md` §6):
 
 - **Reference.** Rule S's reference path is the fastest member following the planner with every open puzzle at the curated best (B_p = B̄_p). Members at least as rich keep all of note 85's guarantees. A member with F below F_ref waits up to F_ref/F_member returns for a level and has a post-content tail, both shortened by any puzzle improvement (note 88 §4 table).
-- **Balance (c).** Equal log shares in the limit: k^(ℓ_max − 1) = F_max. (Amended 2026-11-27, note 88 §4b, review 5 passed: ℓ_max = 12 is a content input from Anthony's 00:33 message; levels cost d days of reference income with d computed by bisection so the reference finishes at t_c + δ₋, refusing if finish times are not ordered as d, O1 needs d ≤ δ₋, and k = F_max^(1/11) by monotone iteration.)
+- **Balance (c).** Equal log shares in the limit: k^(ℓ_max − 1) = F_max. (Amended 2026-11-27, note 88 §4b, review 5 passed: ℓ_max = 12 is a content input from the project lead's 00:33 message; levels cost d days of reference income with d computed by bisection so the reference finishes at t_c + δ₋, refusing if finish times are not ordered as d, O1 needs d ≤ δ₋, and k = F_max^(1/11) by monotone iteration.)
 - **Leave one out (b).** With I_p = ∫_{o_p}^{t_c} X dt / X_c on the reference path and h = δ₊ = 7 days (the weakest reading the sources support), a_p = (h − δ₋)/(I_p + h) (amended 2026-11-27 for late puzzles, note 88 §4a, review 5 passed: the reference buys everything by t_c + δ₋, the last purchases are levels, and Rule M places the last monument early enough for its puzzles to meet the rule), B̄_p = a_p·F_max, F_max = 1/(1 − Σ_p a_p). This is first order and sufficient.
 - **The calculation (note 88 Prop. 4, amended by §4d after game review 17; review 8 passed).** Both steps take the least sufficient value: the least v ≥ 1 with v ≥ T(v), where T is Φ(k, ·) for the budget F and F*(k)^(1/(ℓ_max − 1)) for k, computed on the path v produces. Bracket it by iterating v ← T(v) from 1 until v ≥ T(v), then bisect to adjacent doubles and return the upper end. Refuse if the iterates neither reach the requirement nor keep rising, if Σ a_p ≥ 1, at Rule B′'s ceiling, or if the bisection's evaluations show more than one sign change. On a step path the answer is the least evaluated v meeting the requirement. Report a jump across the requirement; at a jump, split the budget's slack by one common factor, B̄_p = c·a_p·F with c = (F − 1)/(F·Σ a_p). Report k = 1 for a course with no puzzles. Rule B′ must hold at the result.
-- **Late puzzles.** While any puzzle makes Σ a_p ≥ 1, the calculation refuses and lists the puzzles latest-opening first with their a_p; none is excluded on its own. Whether the leave-one-out rule covers puzzles that open near the end is a question put to Anthony (note 88 §4).
+- **Late puzzles.** While any puzzle makes Σ a_p ≥ 1, the calculation refuses and lists the puzzles latest-opening first with their a_p; none is excluded on its own. Whether the leave-one-out rule covers puzzles that open near the end is a question put to the project lead (note 88 §4).
 - **Skills (d).** "Mastering every skill but one" is one lesson never passed; it blocks everything by construction (no building, no line, no monuments using its units). A lapsed unit is still mastered (note 88 §4a).
 - **Where it runs.** One function per step in `game/src/core`, taking the simulator's reference path as data. Nothing is typed.
-- **Monuments.** One puzzle each, priced at C_j, the reference's base coins over the return after its opening, and saved for (note 88 §4c Rule M″ from Anthony's 01:09 answer, Prop. 7; refused when a level then costs C_j or more); §2's φ and D_j are withdrawn.
+- **Monuments.** One puzzle each, priced at C_j, the reference's base coins over the return after its opening, and saved for (note 88 §4c Rule M″ from the project lead's 01:09 answer, Prop. 7; refused when a level then costs C_j or more); §2's φ and D_j are withdrawn.
 
-**Why.** Anthony (2026-11-26 23:08) ruled that a number coming from a calculation is implemented as the calculation, never typed. On 2026-11-27 he stated the rules that set the puzzle and level rewards: everything bought at about content completion, a really good scorer missing one puzzle unable to buy everything in reasonable time, and levels and puzzles of equal importance in the limit. Note 88 §4 turns them into a calculation, and review 4 passed it. It supersedes note 85's chosen budget κ and k* as fixers of the budget and k. What it cannot enforce: the first-order leave-one-out wait understates the true wait (so the budget is sufficient, not least), existence and uniqueness of the solution are not proved (the calculation refuses when it cannot bracket one), and late-opening puzzles await Anthony's answer.
+**Why.** The project lead (2026-11-26 23:08) ruled that a number coming from a calculation is implemented as the calculation, never typed. On 2026-11-27 he stated the rules that set the puzzle and level rewards: everything bought at about content completion, a really good scorer missing one puzzle unable to buy everything in reasonable time, and levels and puzzles of equal importance in the limit. Note 88 §4 turns them into a calculation, and review 4 passed it. It supersedes note 85's chosen budget κ and k* as fixers of the budget and k. What it cannot enforce: the first-order leave-one-out wait understates the true wait (so the budget is sufficient, not least), existence and uniqueness of the solution are not proved (the calculation refuses when it cannot bracket one), and late-opening puzzles await the project lead's answer.
 
 **Governs:** the puzzle budget, the level factor k, Rule S's reference path
 
@@ -1540,11 +1540,11 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 ## 2026-11-30. A question a well-defined question can settle goes to the researchers
 
-**Who:** Anthony (project chat, 2026-11-30 00:35 UTC)
+**Who:** the project lead (project chat, 2026-11-30 00:35 UTC)
 
-**What.** A decision or an ambiguity that a well-defined question can clear up is sent to the outside researchers as an open-problem note, built by `research-asks.md` A1–A9 with `procedure/ask.py`. It is not put to Anthony, and it is not settled by improvisation or by a familiar convention. Claude's part is to orchestrate: decompose the question into the decisions it rests on, settle the inputs that are measurements, derive what can be derived (A4), send the rest as asks, apply each answer by its outcome table, and send follow-up questions until the decision is taken. A question that spans many decisions is run as a program with an index note, as [note 92](theory/92-coordination-research-program.md) does for how content work is coordinated. CLAUDE.md rule 2 and "How to settle an open question" carry this rule.
+**What.** A decision or an ambiguity that a well-defined question can clear up is sent to the outside researchers as an open-problem note, built by `research-asks.md` A1–A9 with `procedure/ask.py`. It is not put to the project lead, and it is not settled by improvisation or by a familiar convention. Claude's part is to orchestrate: decompose the question into the decisions it rests on, settle the inputs that are measurements, derive what can be derived (A4), send the rest as asks, apply each answer by its outcome table, and send follow-up questions until the decision is taken. A question that spans many decisions is run as a program with an index note, as [note 92](theory/92-coordination-research-program.md) does for how content work is coordinated. CLAUDE.md rule 2 and "How to settle an open question" carry this rule.
 
-**Why.** Anthony, 2026-11-30 00:35 UTC: "You are the orchestrator; orchestrate the research. Just know that if a decision or ambiguity can be cleared up by a well-defined question, it can be sent to external researchers for clarification and possibly full resolution. You need to take note of how this is supposed to work." ([his words](vision/anthony-in-his-own-words.md#how-the-work-is-coordinated)). Project memory is off, so the rule lives in the repository's standing guidance, where every coordinator and thread reads it.
+**Why.** The project lead, 2026-11-30 00:35 UTC: "You are the orchestrator; orchestrate the research. Just know that if a decision or ambiguity can be cleared up by a well-defined question, it can be sent to external researchers for clarification and possibly full resolution. You need to take note of how this is supposed to work." ([his words](vision/project-lead-in-own-words.md#how-the-work-is-coordinated)). Project memory is off, so the rule lives in the repository's standing guidance, where every coordinator and thread reads it.
 
 **Governs:** CLAUDE.md rule 2 and "How to settle an open question"; every coordinator and thread
 
@@ -1590,11 +1590,11 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 ## 2026-11-30. A course's puzzles are a maximal feasible set (note 95)
 
-**Who:** Claude, by research (note 95, review 3 passed); approved by Anthony, 2026-11-30 03:18 UTC
+**Who:** Claude, by research (note 95, review 3 passed); approved by the project lead, 2026-11-30 03:18 UTC
 
 **What.** The set-level puzzle standard left open by the 2026-11-26 second-currency decision. P1: a course with puzzle content has at least one puzzle, and the set includes the earliest-opening candidate in the pool. P2: the set is a maximal feasible set from the candidate pool containing that candidate: no candidate can be added without breaking 'fewer than skills', note 76 Prop. 8 for each puzzle, or rule (b) and Rule M'' computed by game/src/core/coin-schedule.ts on the course's real reference path (note 90 Rule R); the calculation refuses a set outside it, and its maximality test is built with it. Which maximal set is chosen, when several exist, is a chosen content input (CLAUDE.md rule 12) whose recorded reason favours openings spread over the course. P3: applied once a DAG produced by procedure P exists; the only reference path now is the stub's. No research ask is sent.
 
-**Why.** Note 95: the purpose of puzzles (note 76: something to think about between lessons) ranks sets by coverage, which never falls as puzzles are added; no sourced term favours fewer (each a_p depends only on its own opening, so adding puzzles makes none less outsized); ordering maximal sets needs the time players take to exhaust a puzzle, which is player behaviour an ask may not take up. Anthony, 2026-11-30 03:18 UTC: 'The puzzle count makes sense to me.'
+**Why.** Note 95: the purpose of puzzles (note 76: something to think about between lessons) ranks sets by coverage, which never falls as puzzles are added; no sourced term favours fewer (each a_p depends only on its own opening, so adding puzzles makes none less outsized); ordering maximal sets needs the time players take to exhaust a puzzle, which is player behaviour an ask may not take up. The project lead, 2026-11-30 03:18 UTC: 'The puzzle count makes sense to me.'
 
 **Governs:** docs/decisions.md#2026-11-26. A second currency for interactions besides learning, gated by knowledge held (its set-level standard); game/src/core/coin-schedule.ts; the ask draft `puzzle-set-standard` (withdrawn by note 105 §7 on 2026-11-30; kept in history at commit 02ff2f3d, `docs/ask-drafts/puzzle-set-standard.json`)
 
@@ -1720,13 +1720,13 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** The compiled worked example's direction for each step is the move to make: what the record's pick and drop law for the step's template picks (the step's inputs as their carriers show them; a tray tile or a card for a law that picks one), where it drops (an option chip's word in quotes, a value on the number board, the step's chart cell, an empty place), and for a field template the entry typed, written back through the field's declared parse (digits highest place first for 'digits, lowest place first'; n/d for '[n, d]'; 'n unit' for '[n, unit]'). Words are the kit's face where the subject gives one; a given that is not a value (a story sentence) is named ('the story'). compile.ts composes it; types.ts declares the record's laws and field parses; chart.test.ts checks it, and that no internal id reaches it.
 
-**Why.** Tool review 1 F4: the direction was '<rule> on <inputs>', internal ids that reached the player. The 2026-11-24 entry 'Every problem carries an annotated solution' (Anthony) says each annotation directs the player to make a specific move ('move this over here'); §7.16 rule 6 makes it the step's rule applied to its inputs. The record's laws and field parses (translation.json conventions, theory 69 §5) are the stored source of what a move picks and drops and how an entry is typed.
+**Why.** Tool review 1 F4: the direction was '<rule> on <inputs>', internal ids that reached the player. The 2026-11-24 entry 'Every problem carries an annotated solution' (the project lead) says each annotation directs the player to make a specific move ('move this over here'); §7.16 rule 6 makes it the step's rule applied to its inputs. The record's laws and field parses (translation.json conventions, theory 69 §5) are the stored source of what a move picks and drops and how an entry is typed.
 
 **Governs:** interfaces/src/engine/compile.ts (the script's direction)
 
 ## 2026-11-30. The town is a content file per subject, and the coin stages run for every subject with a DAG
 
-**Who:** Claude (thread "Make the DAG and town data-driven"), on Anthony's request of 2026-11-30 17:56 UTC and his messages of 2026-11-23 21:08 and 2026-11-24 19:55
+**Who:** Claude (thread "Make the DAG and town data-driven"), on the project lead's request of 2026-11-30 17:56 UTC and his messages of 2026-11-23 21:08 and 2026-11-24 19:55
 
 **What.** The game reads everything it shows about a subject from data, the town included, and the stages that price the coin economy run on every subject with a DAG.
 
@@ -1738,7 +1738,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 Following the standing rule, no save needs converting: towns are keyed by subject and node id as before.
 
-**Why.** Anthony asked (2026-11-24 19:55, project chat) for the learning DAG to be disentangled from the game "with a separate component tethering these together", and (2026-11-23 21:08) for a fixed, hand-made town with full artistic control; decision 2026-11-26 "No backwards compatibility" rests on the design being data-driven. Measured first (W1), at ca73635f: the game read nodes, units, items and minutes from a subject's dag.json, but the town's layout was a spiral formula and its looks a hash in `game/src/ui/Town.tsx` (README choice 1, a stopgap), the flourishes lived in the stub's DAG file, which `procedure/dag.py` does not write, and the reference-path and coin-schedule stages named `content/stub-dag.json`, with the schedule attached only to the stub in `stub.ts`. So a real subject's dag.json would have loaded with no authored town, no levels beyond the workshop and no coin schedule, while the stub ran the full economy.
+**Why.** The project lead asked (2026-11-24 19:55, project chat) for the learning DAG to be disentangled from the game "with a separate component tethering these together", and (2026-11-23 21:08) for a fixed, hand-made town with full artistic control; decision 2026-11-26 "No backwards compatibility" rests on the design being data-driven. Measured first (W1), at ca73635f: the game read nodes, units, items and minutes from a subject's dag.json, but the town's layout was a spiral formula and its looks a hash in `game/src/ui/Town.tsx` (README choice 1, a stopgap), the flourishes lived in the stub's DAG file, which `procedure/dag.py` does not write, and the reference-path and coin-schedule stages named `content/stub-dag.json`, with the schedule attached only to the stub in `stub.ts`. So a real subject's dag.json would have loaded with no authored town, no levels beyond the workshop and no coin schedule, while the stub ran the full economy.
 
 W2: the town file both guides and refuses: the stage's status points a new DAG at the rerun, the loader's note names the buildings still on the stopgap, and `townOf` refuses plots that name no node. What it cannot enforce: whether a subject's town is authored at all (the stopgap stands in, and says so), or that its art is good; nor that a subject's town file carries its DAG's `subject` (a mismatched one is ignored and the note says no town is authored).
 
@@ -1881,13 +1881,13 @@ What it cannot enforce: that a puzzle's declared move set is the one the puzzle 
 
 ## 2026-12-01. Rule 2 restated from UNDERSTANDING.md §2 and §3
 
-**Who:** The coordinator as organiser, on Anthony's approval of the audit of the Nov 30 changes (2026-12-01 02:53 UTC: "Go ahead."); carried out by Claude (thread 'Audit today's changes against the understanding')
+**Who:** The coordinator as organiser, on the project lead's approval of the audit of the Nov 30 changes (2026-12-01 02:53 UTC: "Go ahead."); carried out by Claude (thread 'Audit today's changes against the understanding')
 
-**What.** CLAUDE.md rule 2 is restated from `UNDERSTANDING.md` §2 and §3 in Anthony's own words: the standard is objective correctness reached through mathematics, everywhere, process design included; an unsettled question is a research question by default and is never put to Anthony; `docs/theory/` is the research programme Claude runs, where the theory any part of the project needs is developed and the outbox for asks and answers; Claude is always searching for the most ambitious well-defined questions whose answers would reduce ambiguity anywhere in the project, not only when stuck; the search is kept in `docs/research-candidates.md`; theory was never a rulebook; the finished mastery, credit-assignment and scheduling research is a result to build on. "How to settle an open question" steps 3 and 4 no longer say a note "gives a rule": a note works the question out, and a rule that follows is carried to where it is enforced.
+**What.** CLAUDE.md rule 2 is restated from `UNDERSTANDING.md` §2 and §3 in the project lead's own words: the standard is objective correctness reached through mathematics, everywhere, process design included; an unsettled question is a research question by default and is never put to the project lead; `docs/theory/` is the research programme Claude runs, where the theory any part of the project needs is developed and the outbox for asks and answers; Claude is always searching for the most ambitious well-defined questions whose answers would reduce ambiguity anywhere in the project, not only when stuck; the search is kept in `docs/research-candidates.md`; theory was never a rulebook; the finished mastery, credit-assignment and scheduling research is a result to build on. "How to settle an open question" steps 3 and 4 no longer say a note "gives a rule": a note works the question out, and a rule that follows is carried to where it is enforced.
 
 `docs/research-candidates.md` is kept as the start of that standing search. Its header no longer routes candidates through the reverted Q2 and V5, it says that candidates 2, 3, 4 and 7 build on the finished results and reopen none of them, and it gains entry 11 (note 92's programme).
 
-**Why.** `UNDERSTANDING.md` lines 9 to 12, 15 to 24 and 50, and Anthony's words they quote: 2026-11-23 ("There's an objectively correct way to set up a mastery learning system"; "the most ambitious/ideally resolvable conjecture that would most benefit the project"), 2026-11-25 ("I have no authority here"), 2026-11-30 22:32 ("It was never meant to establish rules at all. It was to organize the development of the mathematical theory needed for any aspect of the project"), 22:46 ("You are supposed to be actively and ALWAYS searching for ambitious research questions ... It's not for getting unstuck") and 22:50 ("we finished that research project"). Candidates 2 and 4 were checked against line 24: candidate 4 takes note 25 C7's joint inference as given and asks how to apply it through FSRS's one grade per unit, which the README calls a stand-in; candidate 2 takes note 41's optimality under the true model as given and asks for the loss when the game's outside FSRS weights are not that model. Neither reopens the finished research.
+**Why.** `UNDERSTANDING.md` lines 9 to 12, 15 to 24 and 50, and the project lead's words they quote: 2026-11-23 ("There's an objectively correct way to set up a mastery learning system"; "the most ambitious/ideally resolvable conjecture that would most benefit the project"), 2026-11-25 ("I have no authority here"), 2026-11-30 22:32 ("It was never meant to establish rules at all. It was to organize the development of the mathematical theory needed for any aspect of the project"), 22:46 ("You are supposed to be actively and ALWAYS searching for ambitious research questions ... It's not for getting unstuck") and 22:50 ("we finished that research project"). Candidates 2 and 4 were checked against line 24: candidate 4 takes note 25 C7's joint inference as given and asks how to apply it through FSRS's one grade per unit, which the README calls a stand-in; candidate 2 takes note 41's optimality under the true model as given and asks for the loss when the game's outside FSRS weights are not that model. Neither reopens the finished research.
 
 **Governs:** CLAUDE.md rule 2 and 'How to settle an open question'; docs/research-candidates.md
 
@@ -2049,7 +2049,7 @@ The listed acts stay the search's space. Rule 5 needs the productions run on oth
 
 ## 2026-12-01. No byte-for-byte checks
 
-**Who:** Claude, on the merits (note 115 §2); the waste was pointed out by Anthony on 2026-12-01, and the decision rests on the argument below, not on who pointed it out
+**Who:** Claude, on the merits (note 115 §2); the waste was pointed out by the project lead on 2026-12-01, and the decision rests on the argument below, not on who pointed it out
 
 **What.** No check in this repository compares bytes for identity.
 
@@ -2078,7 +2078,7 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 
 ## 2026-12-01: Process has to earn its place
 
-- **Decided by:** Anthony (thread "Strip unjustified bureaucracy from the workflow", 2026-12-01); argued
+- **Decided by:** the project lead (thread "Strip unjustified bureaucracy from the workflow", 2026-12-01); argued
   on its merits below.
 - **What:** Every piece of process (a review requirement, a gate, a hook, a certificate, a ledger, a
   licence, a form a document must take) must show, before it is added and while it stays, the concrete
@@ -2091,7 +2091,7 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
   repo held 723 review files (note 105 alone had 63, note 106 had 58 over 15 rounds, note 114 had 52);
   the push gate ran about 9 minutes of tests and the verifier on every code push and retried when main
   moved; of the last 50 commits on main, 8 touched content, game or interface source, and most of those
-  were answers to reviews or licensing. Anthony: before, "the quality of the output was bad, but there
+  were answers to reviews or licensing. The project lead: before, "the quality of the output was bad, but there
   was still output being made. Now, I'm waiting days on end for nothing to happen, which is worse than
   poor quality outputs." UNDERSTANDING.md §6 already said to make the right thing easy and cut checks
   that only make the wrong thing hard.
@@ -2119,16 +2119,16 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 
 ## 2026-12-01: The town is a folder per subject, with a folder per building
 
-**Who:** Claude (thread "Check the town is fully data-driven"), on Anthony's questions of 2026-12-01 17:43, 17:52 and 17:55 UTC
+**Who:** Claude (thread "Check the town is fully data-driven"), on the project lead's questions of 2026-12-01 17:43, 17:52 and 17:55 UTC
 
 **What.** A subject's town is the folder `game/content/<subject>/town/`, laid out in `game/TOWN.md`: `layout.json` (where the hall, the wonder and each plot stand, by node id, and the growth scale), `monuments.json`, and per building `buildings/<node id>/building.json` (its own upgrades: id, icon, name, in level order; every building has the same number, ℓ_max, which the coin-schedule stage reads from these files and which the game and the stage refuse to see differ, note 88 §4b), `buildings/<node id>/building.svg` and `buildings/<node id>/<upgrade id>.svg` (each upgrade's art drawn over the building in the building's own frame), and optional `scenery/*.svg` and `monuments/<id>.svg`. Every drawing the town makes is an SVG file; none is in code and none is text inside JSON. What a town leaves out comes from `game/content/town-defaults/`; a building with no art gets a placeholder house tinted by its topic, a node with no place the stopgap spiral (game/README.md choice 1). An art file the town would not draw is refused with its path. The single `game/content/<subject>/town.json` and the shape/hue looks are gone.
 
-**Why.** Anthony asked whether every part of the town is data-driven: the buildings' art, the layout, what buildings stand on, the upgrades and how they change the art. Measured at aa08d222: layout, buildings and upgrade definitions were data, but every drawing was SVG in `game/src/ui/Town.tsx`, a look was only a shape index and a hue, and upgrades never changed a building's art. A first fix moved the art into the single town file as SVG strings; Anthony pointed out (17:52, 17:55) that this was not thought through: every building and every upgrade is meant to have its own art, and a thread should be able to design one building without opening a giant file of art written as text. So the unit of the files is the building: its art and its upgrades' art live in its own folder, named by its DAG node (the tether), as real SVG files; layout and monuments are each one small file because each is changed for its own reason.
+**Why.** The project lead asked whether every part of the town is data-driven: the buildings' art, the layout, what buildings stand on, the upgrades and how they change the art. Measured at aa08d222: layout, buildings and upgrade definitions were data, but every drawing was SVG in `game/src/ui/Town.tsx`, a look was only a shape index and a hue, and upgrades never changed a building's art. A first fix moved the art into the single town file as SVG strings; the project lead pointed out (17:52, 17:55) that this was not thought through: every building and every upgrade is meant to have its own art, and a thread should be able to design one building without opening a giant file of art written as text. So the unit of the files is the building: its art and its upgrades' art live in its own folder, named by its DAG node (the tether), as real SVG files; layout and monuments are each one small file because each is changed for its own reason.
 
 
 ## 2026-12-01. Lessons are priced at a careful correct run, not the worst case
 
-**Who.** Claude, on the coordinator's request to make grade 4's pacing work (Anthony: process must earn its place).
+**Who.** Claude, on the coordinator's request to make grade 4's pacing work (the project lead: process must earn its place).
 
 **What.** `procedure/durations.py` plans a node's lesson and review at the typical run: a careful learner (every feature at its slow cost a+, speed σ+) who takes the shortest correct path, with no refusals and no undo. Lesson τ is the walk, the practice item and two scored items. H adds the walk, and a review is a scored item plus its walk. Note 44's worst-case bounds stay in each item's row, but the game no longer plans by them. A mode whose undo bound the item does not publish is priced with no undo.
 
@@ -2137,7 +2137,7 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 
 ## 2026-12-01. No cap on the lessons a player takes
 
-**Who.** Anthony ("a student can take as many lessons as they want"; and
+**Who.** The project lead ("a student can take as many lessons as they want"; and
 2026-11-25: "why would we want to limit the number of things the player
 sees?"). Written down by Claude.
 
@@ -2163,16 +2163,16 @@ a given time. The prototype (2026-11-25) turned the plan's lesson count
 into slots the player could not exceed; note 11 (2026-11-24) recorded the
 simulator's 15-minute pace as λ₊ = 1 lesson a day; the "more" bubble that
 let the player keep going was removed the same day for being a contextual
-mechanic (Anthony asked for a plain fast-forward instead, not for a limit),
+mechanic (the project lead asked for a plain fast-forward instead, not for a limit),
 which left no way to study past the plan; note 47 then sized the menu at
 one more than the planned lessons; note 90 made λ₊ a refusal. No message
-of Anthony's asks for any of it, and no observed failure motivated it.
+of the project lead's asks for any of it, and no observed failure motivated it.
 
 
 
 ## 2026-12-01: A lesson ends at its third wrong answer, from Math Academy's question window
 
-**Who.** Anthony (2026-12-01 19:02: "it actually does make sense to end a
+**Who.** The project lead (2026-12-01 19:02: "it actually does make sense to end a
 lesson after a certain amount of tries. Forcing the player to wait for
 another lesson ... we can copy what Math Academy does ... a bad idea to
 give a player infinite retries, allowing them to build up maximum
@@ -2233,23 +2233,23 @@ its remediation is decided by the planner's objective (decision
 
 ## 2026-12-01. Lessons and reviews are graded by time against par
 
-**Who.** Anthony (2026-11-24: "tracking wasted or unproductive moves + time spent against mastery"; 2026-12-01: speed against a par summed over the intended solution's steps should map onto analogs of easy, medium and hard ratings, and undo takes no time back). The bands were worked out by Claude.
+**Who.** The project lead (2026-11-24: "tracking wasted or unproductive moves + time spent against mastery"; 2026-12-01: speed against a par summed over the intended solution's steps should map onto analogs of easy, medium and hard ratings, and undo takes no time back). The bands were worked out by Claude.
 
-**What.** In a passed scored item, each skill gets a grade from its own time (note 25 C7a's exclusive time; Anthony 2026-11-24, "we can detect which skill the player is slow on"). Each kept commit owns the wall time since the commit before it was kept: the session's onset to its release, which includes refused tries and undos. The first commit also owns the time spent reading the prompt. An undo takes nothing back: the undone commit keeps its time, while par counts only the commits that stand, so needing an undo shows up as time. A unit's par is the sum over its standing commits of one commit of its step, priced at the fast end and the slow end of the subject's Keystroke-Level Model box (durations.json). The first commit's unit also gets the prompt's lines. `procedure/durations.py` `item_par` writes these into the DAG as `items[id].par` (`commit`, `read`, and the whole item's `fast` and `careful`). Par is the fast end: the steps' own time. A time within the box, up to its slow end, is FSRS's Easy. Up to r² times par, where r = slow end / fast end, it is Good. Past that it is Hard (`game/src/core/pace.ts`; bands revised the same day, see Why). A lesson's passed scored items are summed unit by unit. A failed item has no pace, and its right commits are Good, as is a unit with no commit. Every success the item observes takes its grade in the FSRS-4.5 transition: the stability increment is multiplied by w15 = 0.2272 on Hard and w16 = 2.8755 on Easy (`FSRS_HARD_PENALTY`, `FSRS_EASY_BONUS`). A passed lesson's new unit starts at w1, w2 or w3 (1.40, 3.71 or 13.82 days) for Hard, Good or Easy. Difficulty stays fixed at 5. The planner still simulates every future success as Good.
+**What.** In a passed scored item, each skill gets a grade from its own time (note 25 C7a's exclusive time; the project lead 2026-11-24, "we can detect which skill the player is slow on"). Each kept commit owns the wall time since the commit before it was kept: the session's onset to its release, which includes refused tries and undos. The first commit also owns the time spent reading the prompt. An undo takes nothing back: the undone commit keeps its time, while par counts only the commits that stand, so needing an undo shows up as time. A unit's par is the sum over its standing commits of one commit of its step, priced at the fast end and the slow end of the subject's Keystroke-Level Model box (durations.json). The first commit's unit also gets the prompt's lines. `procedure/durations.py` `item_par` writes these into the DAG as `items[id].par` (`commit`, `read`, and the whole item's `fast` and `careful`). Par is the fast end: the steps' own time. A time within the box, up to its slow end, is FSRS's Easy. Up to r² times par, where r = slow end / fast end, it is Good. Past that it is Hard (`game/src/core/pace.ts`; bands revised the same day, see Why). A lesson's passed scored items are summed unit by unit. A failed item has no pace, and its right commits are Good, as is a unit with no commit. Every success the item observes takes its grade in the FSRS-4.5 transition: the stability increment is multiplied by w15 = 0.2272 on Hard and w16 = 2.8755 on Easy (`FSRS_HARD_PENALTY`, `FSRS_EASY_BONUS`). A passed lesson's new unit starts at w1, w2 or w3 (1.40, 3.71 or 13.82 days) for Hard, Good or Easy. Difficulty stays fixed at 5. The planner still simulates every future success as Good.
 
-**Why.** It had been asked for twice and never built. Timing was logged (note 25 C7 wants it read), but `blame.ts` read only correctness, and the memory model took only Good successes. Anthony's spec says that within a small multiple of par, or better, is easy, with medium and hard bands past that. The bands need no new constant.
+**Why.** It had been asked for twice and never built. Timing was logged (note 25 C7 wants it read), but `blame.ts` read only correctness, and the memory model took only Good successes. The project lead's spec says that within a small multiple of par, or better, is easy, with medium and hard bands past that. The bands need no new constant.
 
-- **Par.** The Keystroke-Level Model box's fast end (Card, Moran and Newell; Kieras 1993) is each step's own time with one quick mental operator. A drag is M + P + B + P + B ≥ 2.4 s, so Anthony's 0.5 s a step is below what a drag can take, and par comes from the box instead.
-- **The small multiple.** It is the box's own spread, r = slow end / fast end: about 1.9 for a drag, more where a prompt is read. Anywhere inside the box the step was executed as a skilled user executes it, with no effort beyond one routine mental step per move. That is the easy recall Anthony describes. The box's slow end is also the careful run the game plans lessons by (decision 2026-12-01 "Lessons are priced at a careful correct run, not the worst case"), so a lesson done at its planned length is Easy at its edge.
-- **The next bands.** Past the box the time is extra effort. Note 25 C7a models log time as the response, so a band is an interval of log(time/par), and the only unit Anthony's spec supplies on that axis is the small multiple, log r. His "a scale for medium and hard past that" is then a scale in that unit: medium is the next step, up to r² times par, and Hard is everything past it. Any other edge would need a constant his words do not give.
-- **First version.** A first version on the same day made Easy only at or under the fast end. That left Easy out of reach for anyone slower than an expert, which is not Anthony's spec, so it was revised.
+- **Par.** The Keystroke-Level Model box's fast end (Card, Moran and Newell; Kieras 1993) is each step's own time with one quick mental operator. A drag is M + P + B + P + B ≥ 2.4 s, so the project lead's 0.5 s a step is below what a drag can take, and par comes from the box instead.
+- **The small multiple.** It is the box's own spread, r = slow end / fast end: about 1.9 for a drag, more where a prompt is read. Anywhere inside the box the step was executed as a skilled user executes it, with no effort beyond one routine mental step per move. That is the easy recall the project lead describes. The box's slow end is also the careful run the game plans lessons by (decision 2026-12-01 "Lessons are priced at a careful correct run, not the worst case"), so a lesson done at its planned length is Easy at its edge.
+- **The next bands.** Past the box the time is extra effort. Note 25 C7a models log time as the response, so a band is an interval of log(time/par), and the only unit the project lead's spec supplies on that axis is the small multiple, log r. His "a scale for medium and hard past that" is then a scale in that unit: medium is the next step, up to r² times par, and Hard is everything past it. Any other edge would need a constant his words do not give.
+- **First version.** A first version on the same day made Easy only at or under the fast end. That left Easy out of reach for anyone slower than an expert, which is not the project lead's spec, so it was revised.
 
 **Open.** These are recorded in `docs/research-candidates.md` §4. FSRS's weights were fitted where Good is the usual success and Easy is rare. Here a careful player gets Easy, and its 2.9× bonus may grow stability faster than the model predicts. This is the first thing to measure in a playtest. Time is attributed to the unit that commits next. Note 25 C7a's leakage weights (time spent planning another unit) and its speed intercept per player are not modelled. Units inside a compact call share its time, though no item has one. Time away from the screen counts as time. The box's speed σ = [1, 1] is unsourced for children. FSRS's Hard and Easy weights were fitted to self-reported Anki grades, not to timed grades.
 
 
 ## 2026-12-01: A correction resumes where the attempt went wrong (note 25 C5)
 
-**Who.** Anthony (2026-11-24 23:16: the guide is used "as explanations for the correct solutions of failed problems", focused "specifically on those salient steps"); the rule is decision 2026-11-24 "Rules for composed skill tests (theory/25)", Corrections. Built by Claude (thread "Build missing mastery mechanics").
+**Who.** The project lead (2026-11-24 23:16: the guide is used "as explanations for the correct solutions of failed problems", focused "specifically on those salient steps"); the rule is decision 2026-11-24 "Rules for composed skill tests (theory/25)", Corrections. Built by Claude (thread "Build missing mastery mechanics").
 
 **What.** "Show me how" after a missed scored item no longer replays the problem from its first step. `interfaces/src/engine/correction.ts` reads the attempt's kept commits (undo withdraws one) and keeps, in the attempt's order, each sound commit that is enabled on the state restored so far and matches a script step not yet matched; an unsound commit and everything that consumes its product are left out. The kept set is an ideal of the attempt compatible with the item's script up to reordering independent moves (C5a). The guide session (`Session`'s `resume`) restores those commits as the starting state (they are the player's own; the guide plays nothing) and directs the remaining script steps in script order. The restoration is checked by running the rest to a passing grade; if a reordering does not survive the moves' labels, the prefix is shortened from its end, and the empty prefix is the whole script. Explanations (C5c): every remaining step whose unit or compact hole the attempt observed wrong is directed; every other step keeps the graph's default marking. Each item has one stored script per seed, so C5b's choice of reference is trivial.
 
@@ -2269,13 +2269,13 @@ its remediation is decided by the planner's objective (decision
 
 ## 2026-12-01: Monuments are bought with coins and their puzzles pay on the hypervolume
 
-**Who.** Claude (thread "Build monument buying and puzzle slot"), at the coordinator's request after an audit found Anthony's 2026-11-26/27 monument and puzzle design unbuilt; Anthony asked for the puzzles themselves to come after the skill graph.
+**Who.** Claude (thread "Build monument buying and puzzle slot"), at the coordinator's request after an audit found the project lead's 2026-11-26/27 monument and puzzle design unbuilt; the project lead asked for the puzzles themselves to come after the skill graph.
 
 **What.** The game now builds what the governing texts already settle; nothing here is a new rule.
 
 - **The puzzle contract** (`interfaces/src/engine/puzzle.ts`): a puzzle declares its move kinds (from the subject's catalog), givens, a solved test, its metrics (each with the worst value counted and the ideal), the scores of its curated solutions and its ε. A subject's puzzles are `interfaces/src/<subject>/puzzles.ts` (`PUZZLES`). The town's `monuments.json` names each monument's one puzzle by id (note 88 §4c), and the units its moves use, so its opening, are read from the puzzle's own move set (note 76 Prop. 8 condition 1). This closes the gap decision 2026-11-30 "A monument opens when the units its puzzle's moves use are learned" left: the set the schedule reads is the set the puzzle plays.
 - **The puzzle slot**: the session's new play mode offers the puzzle's moves only, keeps every move and grades none; the game records no memory, inspiration or planner time for it (Prop. 8 condition 2).
-- **Score to income** (`game/src/core/puzzles.ts`): the player's non-dominated solutions are kept, their hypervolume in the box from the reference point to the ideal point gives the gap g = 1 − H/H* (note 82 R3), and the bonus is note 85 §1's B_p(g) with B̄_p from the coin schedule and g_best the curated solutions' gap. F = 1 + Σ B_p over the puzzles of the monuments bought (rule B). Anthony's 2026-11-26 message named a convex hull; note 76 Prop. 8 replaced it with the hypervolume, because a hull pays nothing for a non-dominated solution inside it. Anthony accepted the area measure on 2026-12-01 20:02 (entry "Puzzle score shown as a radial chart; the area measure kept").
+- **Score to income** (`game/src/core/puzzles.ts`): the player's non-dominated solutions are kept, their hypervolume in the box from the reference point to the ideal point gives the gap g = 1 − H/H* (note 82 R3), and the bonus is note 85 §1's B_p(g) with B̄_p from the coin schedule and g_best the curated solutions' gap. F = 1 + Σ B_p over the puzzles of the monuments bought (rule B). The project lead's 2026-11-26 message named a convex hull; note 76 Prop. 8 replaced it with the hypervolume, because a hull pays nothing for a non-dominated solution inside it. The project lead accepted the area measure on 2026-12-01 20:02 (entry "Puzzle score shown as a radial chart; the area measure kept").
 - **Buying** (`coins.ts`, `src/ui/Monument.tsx`): an open monument is bought once for its Rule M″ price p_j = C_j, which the coin schedule now publishes (`CoinSchedule.monuments`, from the reference run it already priced them on). Buying opens its puzzle. While the schedule prices no monument (no reference path, or a refusal), it is not for sale and the panel says why.
 - **Grade 4** has three monuments with placeholder puzzles (`interfaces/src/grade4/puzzles.ts`): a gate item's givens posed as a free workspace with that item's moves, solved by its own grade, scored on moves kept. They are labelled placeholders on screen and in the loader's note, until the real set is chosen (decision 2026-11-30 "A course's puzzles are a maximal feasible set").
 
@@ -2284,13 +2284,13 @@ its remediation is decided by the planner's objective (decision
 
 ## 2026-12-01: A player who holds a skill skips to the items that count; placement is dominated on grade 4
 
-**Who.** Anthony (2026-11-24 23:18: a player who already has a skill "can quickly go through the instructions by actually just solving it very quickly ... making sure the player isn't stuck on revisions for stuff that they've clearly already mastered"); note 25 C6c and note 43 Q3. Worked out and built by Claude (thread "Build missing mastery mechanics").
+**Who.** The project lead (2026-11-24 23:18: a player who already has a skill "can quickly go through the instructions by actually just solving it very quickly ... making sure the player isn't stuck on revisions for stuff that they've clearly already mastered"); note 25 C6c and note 43 Q3. Worked out and built by Claude (thread "Build missing mastery mechanics").
 
-**What.** During a lesson's worked example and its practice item the card offers "Skip to the ones that count", which goes straight to the scored items (`Card.tsx`). This is note 25 C6c's "advance the gate" action. The release rule is unchanged: note 42's certificate bounds both conditional errors by 0.028 "uniformly over the ranges, the initial prerequisite states and all allowed teaching outcomes", so the votes certify the same with the teaching skipped. A skip that fails is a failed lesson (no inspiration, back on a later day). A fast pass is graded by its pace (decision 2026-12-01 on speed grading), so the new unit starts at Easy's first stability and its reviews come later, which is the part of Anthony's request about revisions.
+**What.** During a lesson's worked example and its practice item the card offers "Skip to the ones that count", which goes straight to the scored items (`Card.tsx`). This is note 25 C6c's "advance the gate" action. The release rule is unchanged: note 42's certificate bounds both conditional errors by 0.028 "uniformly over the ranges, the initial prerequisite states and all allowed teaching outcomes", so the votes certify the same with the teaching skipped. A skip that fails is a failed lesson (no inspiration, back on a later day). A fast pass is graded by its pace (decision 2026-12-01 on speed grading), so the new unit starts at Easy's first stability and its reviews come later, which is the part of the project lead's request about revisions.
 
 The guide's delay stays 0 (decision 2026-11-26), and walkthrough timing is still not read. The commit-before-reveal race of C6a needs a delay on every instructional step, so every novice waits. Turning a fast walkthrough into a decision then needs either a prior on how many players already hold a new unit, which nothing declares, or a conditional error bound. The walkthrough supplies one vote, because repeated commits of one unit in an item are not extra votes (note 42), and one vote at the declared g ≤ 0.10 is worse than the lesson's 0.028. The skip button needs neither: the player has the private information and the gate still certifies.
 
-**Placement (note 43 Q3) is not built, because on grade 4 it costs more than teaching.** The grade 4 DAG has 283 nodes of depth at most 3. Its width is 186, so the minimum chain cover has 186 chains, none longer than 2, and Q = Σ⌈log₂(s_j + 1)⌉ = 283 queries: the chain search probes every node. A placement error per node equal to the lesson's (δ = 0.028), with a whole gate item as the block at note 42's declared channel (q⁻ = g = 0.10, q⁺ = 1 − s = 0.90, h = 0.8), needs m_v = ⌈(2/h²) ln(Q/δ)⌉ = 29 items per query by note 43's rule, or 15 by the exact binomial majority. That is 4,245 to 8,207 whole items, against at most 4 whole items plus the worked example per lesson (about 1,132 for the course) even for a player who knows everything. Placement per node at the lesson's own error, without the familywise budget, is the lesson's two or three scored items, and that is exactly the skip above. Placement becomes worth building for a subject whose DAG has long chains, where binary search labels many nodes per query. *(2026-12-01: Anthony put placement out of scope for this version; it is on [the long-term wish list](wish-list.md).)*
+**Placement (note 43 Q3) is not built, because on grade 4 it costs more than teaching.** The grade 4 DAG has 283 nodes of depth at most 3. Its width is 186, so the minimum chain cover has 186 chains, none longer than 2, and Q = Σ⌈log₂(s_j + 1)⌉ = 283 queries: the chain search probes every node. A placement error per node equal to the lesson's (δ = 0.028), with a whole gate item as the block at note 42's declared channel (q⁻ = g = 0.10, q⁺ = 1 − s = 0.90, h = 0.8), needs m_v = ⌈(2/h²) ln(Q/δ)⌉ = 29 items per query by note 43's rule, or 15 by the exact binomial majority. That is 4,245 to 8,207 whole items, against at most 4 whole items plus the worked example per lesson (about 1,132 for the course) even for a player who knows everything. Placement per node at the lesson's own error, without the familywise budget, is the lesson's two or three scored items, and that is exactly the skip above. Placement becomes worth building for a subject whose DAG has long chains, where binary search labels many nodes per query. *(2026-12-01: the project lead put placement out of scope for this version; it is on [the long-term wish list](wish-list.md).)*
 
 ## 2026-12-01: The LP rounding candidate is in the game's planner
 
@@ -2306,7 +2306,7 @@ The guide's delay stays 0 (decision 2026-11-26), and walkthrough timing is still
 
 **What and why.** *Note 25 C2 (choosing compact or expanded form per item).* The choice exists only where a commit has compact holes. No compiled item has one: `interfaces/src/engine/compile.ts` emits no `holes`, and no kit declares them. With nothing to collapse, there is no form to choose, and the expanded form is the only one. C2 applies when a kit first declares a compact call.
 
-*Problems with extra prerequisites join a skill's review pool once those are learned (Anthony 2026-11-24 19:55).* Under procedure P a problem that needs more units than a node is a gate problem of a node that contains it (edges are containment, decision 2026-11-25). That node can be built, and reviewed, only once its prerequisites are learned. Its review practises every unit it contains (`applyDay`, `practise`), and the planner covers due units by whichever learned node reviews them per minute best (`maReviews`). So the multi-skill problem enters the skill's review once its prerequisites are met, through the containing node. A node's own review item is posed on a fresh stored instance each time (`Item.at`).
+*Problems with extra prerequisites join a skill's review pool once those are learned (the project lead 2026-11-24 19:55).* Under procedure P a problem that needs more units than a node is a gate problem of a node that contains it (edges are containment, decision 2026-11-25). That node can be built, and reviewed, only once its prerequisites are learned. Its review practises every unit it contains (`applyDay`, `practise`), and the planner covers due units by whichever learned node reviews them per minute best (`maReviews`). So the multi-skill problem enters the skill's review once its prerequisites are met, through the containing node. A node's own review item is posed on a fresh stored instance each time (`Item.at`).
 
 ## 2026-12-01: Per-unit outcomes are note 25 C7b's update on items without compact holes
 
@@ -2318,17 +2318,17 @@ The guide's delay stays 0 (decision 2026-11-26), and walkthrough timing is still
 
 ## 2026-12-01: Puzzle score shown as a radial chart; the area measure kept
 
-**Who.** Anthony, 2026-12-01 20:02 UTC (project chat), on the area-versus-convex-hull question; recorded by Claude (thread "Build monument buying and puzzle slot").
+**Who.** The project lead, 2026-12-01 20:02 UTC (project chat), on the area-versus-convex-hull question; recorded by Claude (thread "Build monument buying and puzzle slot").
 
-**What.** A puzzle's income keeps note 76 Prop. 8's measure, the hypervolume (area, in two metrics) of the region the player's solutions dominate, in place of the convex hull Anthony first named (verbatim 915). The puzzle panel shows it as a radial chart: one axis per metric, each solution's scaled scores as a polygon. The bonus is computed from the dominated region, not from the polygons' drawn area, because a polygon's area depends on the order of the axes.
+**What.** A puzzle's income keeps note 76 Prop. 8's measure, the hypervolume (area, in two metrics) of the region the player's solutions dominate, in place of the convex hull the project lead first named (verbatim 915). The puzzle panel shows it as a radial chart: one axis per metric, each solution's scaled scores as a polygon. The bonus is computed from the dominated region, not from the polygons' drawn area, because a polygon's area depends on the order of the axes.
 
-**Why.** Anthony: "I'm actually perfectly fine with that. That's intuitive and fairly easily viewable, and you can indicate that pretty easily to the player." Note 76 Prop. 8: the hull pays nothing for a non-dominated solution inside it; the dominated region is strictly monotone.
+**Why.** The project lead: "I'm actually perfectly fine with that. That's intuitive and fairly easily viewable, and you can indicate that pretty easily to the player." Note 76 Prop. 8: the hull pays nothing for a non-dominated solution inside it; the dominated region is strictly monotone.
 
 **Governs:** game/src/core/puzzles.ts; game/src/ui/Monument.tsx
 
 ## 2026-12-01: Items are playgrounds, not replays of one stored method
 
-**Who.** Anthony, 2026-12-01 20:13 UTC (project chat): "It was never supposed to be the case that every lesson or skill only has one solution. In the sense that you have to replay exactly a particular set of steps, and if you don't replay those steps, it's wrong. ... you want a general playground, which is restricted in such a way that you're pushed to do the right thing. You're not supposed to have a bunch of guardrails there. ... the students should 100% be able to shoot themselves in the foot, which is why we have an undo button ... The student should not be docked for making a wrong step." His words on the subject, all of them, are now in [`docs/vision/interfaces-in-anthonys-words.md`](vision/interfaces-in-anthonys-words.md), which governs every interface, item, lesson, test, guide and puzzle. Origins traced and the reversal worked out by Claude (thread "Rebuild lessons as free drag playgrounds").
+**Who.** The project lead, 2026-12-01 20:13 UTC (project chat): "It was never supposed to be the case that every lesson or skill only has one solution. In the sense that you have to replay exactly a particular set of steps, and if you don't replay those steps, it's wrong. ... you want a general playground, which is restricted in such a way that you're pushed to do the right thing. You're not supposed to have a bunch of guardrails there. ... the students should 100% be able to shoot themselves in the foot, which is why we have an undo button ... The student should not be docked for making a wrong step." His words on the subject, all of them, are now in [`docs/vision/interfaces-in-the-project-leads-words.md`](vision/interfaces-in-the-project-leads-words.md), which governs every interface, item, lesson, test, guide and puzzle. Origins traced and the reversal worked out by Claude (thread "Rebuild lessons as free drag playgrounds").
 
 **What.** The game's items, in every mode, and its puzzles are built from one library of skill components (one per unit, decision 2026-11-24 "Interfaces never perform a step that is a skill"). An item offers components and givens and states a goal; the player may apply any offered component to any legal group of visible carriers with any response.
 
@@ -2342,44 +2342,44 @@ The guide's delay stays 0 (decision 2026-11-26), and walkthrough timing is still
 8. **The guess rate (G14) is the chance that random play reaches a passing end state**, which under rule 3 needs a valid derivation, so it is bounded by the sum over valid derivations of each one's product of a/m; the shortest derivation dominates.
 9. **Containment (P §7.13) is read over every valid derivation the item's components admit**, not over the stored traces alone, since those are the routes the item now accepts.
 
-**Where the replay philosophy came from.** Not from Anthony; each piece was Claude's:
+**Where the replay philosophy came from.** Not from the project lead; each piece was Claude's:
 
-- *Lessons refuse a wrong move.* Brainstorm 07 §1 item 5 and §5's table (2026-11-24, Claude's design), carried into decision 2026-11-24 "Interfaces never perform a step that is a skill" as "Consequences (Claude)": "differing only in feedback after a move". Anthony's rule there was only that no skill step is automated.
-- *The interface is the trace.* P §7.16 rules 4, 5 and 11 (2026-11-25, decision "The worked solution comes first"). Anthony's complaint was that the guide read "Write 66." and "does not reflect the reasoning required to solve the problem": a complaint about the guide. The fix made the stored trace also the definition of the item: "every trace step is one player commit" (rule 4), "the interface's admitted routes, replayed, must be the trace's steps" (rule 5), and a route matching no stored trace "fails until its method's trace is written ... or the interface refuses it" (rule 11).
+- *Lessons refuse a wrong move.* Brainstorm 07 §1 item 5 and §5's table (2026-11-24, Claude's design), carried into decision 2026-11-24 "Interfaces never perform a step that is a skill" as "Consequences (Claude)": "differing only in feedback after a move". The project lead's rule there was only that no skill step is automated.
+- *The interface is the trace.* P §7.16 rules 4, 5 and 11 (2026-11-25, decision "The worked solution comes first"). The project lead's complaint was that the guide read "Write 66." and "does not reflect the reasoning required to solve the problem": a complaint about the guide. The fix made the stored trace also the definition of the item: "every trace step is one player commit" (rule 4), "the interface's admitted routes, replayed, must be the trace's steps" (rule 5), and a route matching no stored trace "fails until its method's trace is written ... or the interface refuses it" (rule 11).
 - *An act is right only if it is a stored step.* Note 56 §4 and `compile.ts` ("each trace step is one commit ... with the step's result as the only accepted response"), and note 69 §4 rule 2 as adopted on 2026-12-01 ("An act is right exactly when it equals an enabled step of a method still alive").
 - *Wrong moves docked.* Notes 68 and 110 (a bound on refused commits per site), the scored item's cap on kept commits ("a wasted commit fails the item"), and `blame.ts` (a failed attempt fails every unit with a wrong commit, undone or not; a kept right commit the script does not use "was a wasted move" and fails).
 
 Measured on 2026-12-01 (note 116 B1): 322 of grade 4's 389 compiled items have exactly one stored method, so most items accepted exactly one sequence; and no component could run a skill on numbers a puzzle or the player chooses.
 
-**Why the reversal is right on the project's own terms.** Containment edges are "executed on every admitted route" (P §7.13); a route the item refuses is not thereby not a route of the problem, so refusing unstored methods made the DAG depend on which traces were written. Per-skill evidence is better measured by time in each component (Anthony 2026-11-24 23:21) than by matching a script, which counted a correct alternative as a wrong move. And puzzles need components that run a skill on any values (note 116 B1), which a replay cannot do.
+**Why the reversal is right on the project's own terms.** Containment edges are "executed on every admitted route" (P §7.13); a route the item refuses is not thereby not a route of the problem, so refusing unstored methods made the DAG depend on which traces were written. Per-skill evidence is better measured by time in each component (the project lead 2026-11-24 23:21) than by matching a script, which counted a correct alternative as a wrong move. And puzzles need components that run a skill on any values (note 116 B1), which a replay cannot do.
 
 
 **Open.** How a choose or recognize unit is observed when the player's choice shows only in which component they use (research candidate). Per-unit par on a route other than the stored one: today a unit's par prices each of its standing commits (pace.ts), so a dead end left standing adds par as well as time; pricing only the answer's derivation needs the derivation in the session log.
 
 ## 2026-12-01: Answers to standing questions are protected
 
-**Who.** Anthony, 2026-12-01 20:18 UTC (thread "Protect answers to the project's questions"): "there's a large set of questions that need firm, permanent, absolute solutions that are supposed to guide this project ... things that come from answers to those questions, those cannot be gotten rid of. They can be replaced, but as long as the question is there, the answer to that question can't be removed. And how are you making sure that that's actually respected?" Built by Claude.
+**Who.** The project lead, 2026-12-01 20:18 UTC (thread "Protect answers to the project's questions"): "there's a large set of questions that need firm, permanent, absolute solutions that are supposed to guide this project ... things that come from answers to those questions, those cannot be gotten rid of. They can be replaced, but as long as the question is there, the answer to that question can't be removed. And how are you making sure that that's actually respected?" Built by Claude.
 
-**What.** [`docs/questions.md`](questions.md) is the registry of every governing question (Anthony's, the theory notes', the brainstorms'): each with its current answer, where that answer is written, and anchors on the code or content implementing it. It also has the answers removed (with what replaced them) and the questions withdrawn (only by Anthony). CLAUDE.md states the rule in its opening section. `procedure/answers.py`, run as the pre-commit hook (`procedure/githooks/pre-commit`, set by `procedure/env-setup.sh`), refuses a commit where a current answer's anchor no longer resolves, where an answer cites a wholly superseded decision or withdrawn note, or where, against the last commit, a question leaves without Anthony's withdrawal or an anchor leaves an answer with no replacement named. It reads only text and runs in about 0.15 s.
+**What.** [`docs/questions.md`](questions.md) is the registry of every governing question (the project lead's, the theory notes', the brainstorms'): each with its current answer, where that answer is written, and anchors on the code or content implementing it. It also has the answers removed (with what replaced them) and the questions withdrawn (only by the project lead). CLAUDE.md states the rule in its opening section. `procedure/answers.py`, run as the pre-commit hook (`procedure/githooks/pre-commit`, set by `procedure/env-setup.sh`), refuses a commit where a current answer's anchor no longer resolves, where an answer cites a wholly superseded decision or withdrawn note, or where, against the last commit, a question leaves without the project lead's withdrawal or an anchor leaves an answer with no replacement named. It reads only text and runs in about 0.15 s.
 
-**Why, under "Process has to earn its place".** (1) The failure happened: on 2026-12-01 the storehouse capacity (note 11 Q1's answer; ae1e3b19), the DAG-pricing, forcing and template-selection rules of P §7.9–§7.18 (b8df15b8), and note 44's day-budget guarantee (d4429801) were removed in one afternoon, each with a local reason and none with a check of the question it answered; Anthony found the first. (2) Fixing the cause directly: the cause is that no thread could see what question a mechanism answers, and the registry is that fix. The hook only makes a thread look at the registry at the moment of removal, which a document alone did not (the answers were all written down in notes 13 and 14 and in P). (3) It would have caught it: ae1e3b19 deleted `export const capacity` from economy.ts, an anchor of Q-PACING, so the commit is refused until a replacement is named. The cost per commit is about 0.15 s, plus one table row when an answer really changes. (4) Trial: removed if its first 20 refusals catch no real removal of an answer; count them in this entry.
+**Why, under "Process has to earn its place".** (1) The failure happened: on 2026-12-01 the storehouse capacity (note 11 Q1's answer; ae1e3b19), the DAG-pricing, forcing and template-selection rules of P §7.9–§7.18 (b8df15b8), and note 44's day-budget guarantee (d4429801) were removed in one afternoon, each with a local reason and none with a check of the question it answered; the project lead found the first. (2) Fixing the cause directly: the cause is that no thread could see what question a mechanism answers, and the registry is that fix. The hook only makes a thread look at the registry at the moment of removal, which a document alone did not (the answers were all written down in notes 13 and 14 and in P). (3) It would have caught it: ae1e3b19 deleted `export const capacity` from economy.ts, an anchor of Q-PACING, so the commit is refused until a replacement is named. The cost per commit is about 0.15 s, plus one table row when an answer really changes. (4) Trial: removed if its first 20 refusals catch no real removal of an answer; count them in this entry.
 
 **Withdrawn hook reinstated in part.** Decision "Process has to earn its place" removed `procedure/githooks` with the gates it held; this restores the directory with this one hook only.
 
-**Audit of 2026-12-01's removals.** In questions.md under "Answers removed", each with its question, what replaced it and a proposed path. Pending, with no answer in force: Q-PACING and Q-PLAYTIME's leftover surplus (note 117). Replaced by a convention, not a derivation: Q-DURATIONS (careful run; whether a day's plan fits has no answer), Q-DAGCHOICE (least realization), Q-FORCING and Q-ROUTES (bounded search), Q-TEMPLATE (least guessable, then fewest carriers). Replaced and approved by Anthony: Q-LESSONS-PER-DAY, Q-TRIES, Q-UNDO, Q-PLAYGROUND, Q-THETA, Q-ASKS. Nothing was reverted.
+**Audit of 2026-12-01's removals.** In questions.md under "Answers removed", each with its question, what replaced it and a proposed path. Pending, with no answer in force: Q-PACING and Q-PLAYTIME's leftover surplus (note 117). Replaced by a convention, not a derivation: Q-DURATIONS (careful run; whether a day's plan fits has no answer), Q-DAGCHOICE (least realization), Q-FORCING and Q-ROUTES (bounded search), Q-TEMPLATE (least guessable, then fewest carriers). Replaced and approved by the project lead: Q-LESSONS-PER-DAY, Q-TRIES, Q-UNDO, Q-PLAYGROUND, Q-THETA, Q-ASKS. Nothing was reverted.
 
 
-## 2026-12-02: When the constraints leave a number free, the knobs go to Anthony as candidate constraints
+## 2026-12-02: When the constraints leave a number free, the knobs go to the project lead as candidate constraints
 
-**Who.** Anthony, 2026-12-02 00:30 UTC: "If the constraints aren't enough, to uniquely determine a number, then you have to characterize (or ask researchers to characterize) the knobs which can be used to add new constraints. I would expect you to run common sense suggestions by me, but so far you've just done guess and check."
+**Who.** The project lead, 2026-12-02 00:30 UTC: "If the constraints aren't enough, to uniquely determine a number, then you have to characterize (or ask researchers to characterize) the knobs which can be used to add new constraints. I would expect you to run common sense suggestions by me, but so far you've just done guess and check."
 
-**What.** When the goals and research do not determine a value: characterize each free knob (what it is, its admissible values under the existing constraints, what each setting trades off), by Claude or by a self-contained research ask; propose common-sense additional constraints to Anthony to pick from; compute the value from the constraints once he picks. He picks goals, never values (12-01 20:54). Until then the value is listed in design.md Part B. A value is never fixed by guess and check, by simulating a stand-in player, or by Claude's own choice.
+**What.** When the goals and research do not determine a value: characterize each free knob (what it is, its admissible values under the existing constraints, what each setting trades off), by Claude or by a self-contained research ask; propose common-sense additional constraints to the project lead to pick from; compute the value from the constraints once he picks. He picks goals, never values (12-01 20:54). Until then the value is listed in design.md Part B. A value is never fixed by guess and check, by simulating a stand-in player, or by Claude's own choice.
 
-**Why.** The reference player (notes 85, 88, 90) and the values computed on it were exactly such a fix, with no goal behind it (Anthony 12-02 00:25). Written into CLAUDE.md (top section, rule 2, "How to settle an open question") and design.md (header, Part B); it replaces the wording that underdetermined values never go to him.
+**Why.** The reference player (notes 85, 88, 90) and the values computed on it were exactly such a fix, with no goal behind it (the project lead 12-02 00:25). Written into CLAUDE.md (top section, rule 2, "How to settle an open question") and design.md (header, Part B); it replaces the wording that underdetermined values never go to him.
 
 ## 2026-12-02: Skill prices grow by one multiplier, scaled from the first lesson to the end harvest
 
-**Who.** Anthony, 2026-12-02 00:49 and 00:56 UTC (no refund; first lesson earns 1; "~a billion inspiration per day" by the end, "what would you harvest the next day" with everything mastered; lessons keep paying for the next skill; "the first lesson to be free, and the first 5 or so reward enough to unlock the next") and 02:04 ("Let's do it B": a lesson's full harvest buys about one next skill). Derivation: design.md Part D item 2, from the 121 answer (Theorem 1, eqs. 7–9) and the 118 answer.
+**Who.** The project lead, 2026-12-02 00:49 and 00:56 UTC (no refund; first lesson earns 1; "~a billion inspiration per day" by the end, "what would you harvest the next day" with everything mastered; lessons keep paying for the next skill; "the first lesson to be free, and the first 5 or so reward enough to unlock the next") and 02:04 ("Let's do it B": a lesson's full harvest buys about one next skill). Derivation: design.md Part D item 2, from the 121 answer (Theorem 1, eqs. 7–9) and the 118 answer.
 
 **What.** After n skills bought, the next costs P₁·q^n and a credited minute earns s·q^n·h, h the mean over learned units of ln(1 + S). From the course (N skills, shortest lesson L₋, review minutes r_i) and the memory model (m = ln(1 + S₀), M = ln(1 + S_max)):
 - the first lesson earns 1: s·q·m·L₋ = 1;
@@ -2394,7 +2394,7 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 ## 2026-12-02: Buying a skill starts its first lesson
 
-- Who: Anthony, 02:42 ("I think it makes sense that buying immediately starts the initial lesson tutorial").
+- Who: the project lead, 02:42 ("I think it makes sense that buying immediately starts the initial lesson tutorial").
 - What: paying for a skill opens its first lesson, and the player buys no other skill until that lesson is taken (passed or failed). A paid skill stays paid: closing its lesson unfinished loses nothing, and every later attempt is free. Failed lessons do not block purchases (their retries are free and do not break the chain theorem, 123–124 answer §5.1).
 - Why: the 123–124 answer (§4) shows the chain guarantee does not reach a history that pays for two skills before taking either; eq. I.11 fails on all 513 grade 4 forks for that history under option B. With one paid lesson at a time, every purchase is followed by its lesson, the protocol the 121 answer's Theorem 1 covers, so option B's guarantee holds.
 - Code: `game/src/core/game.ts` `unstarted`, `buy`; `game/src/ui/App.tsx` `onBubble`.
@@ -2410,7 +2410,7 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 ## 2026-12-02: No problem is posed twice while an unseen one is left
 
-- Who: Anthony, 03:00 ("I don't think a retry should repeat the same problem").
+- Who: the project lead, 03:00 ("I don't think a retry should repeat the same problem").
 - What: every problem the game poses from an item's family (the worked example, each practice instance, each scored item, each review, on any day, a failed lesson's retry included) is drawn at random from the family's stored problems that the player has not been shown. Once every one has been shown, the one shown longest ago comes back. "Show me how" walks the problem just missed, on purpose. The town keeps, per item, the problems shown, oldest first (`GameState.seen`); items with no stored instances keep a random seed.
 - Why: a lesson's item, its gate item and its review item are one item on every grade 4 node, and seeds were drawn at random modulo the family's 1 to 11 problems, so a worked example, a practice problem, a scored item and a later retry could repeat one another.
 - Limit: 34 of grade 4's 284 families hold 3 or fewer problems (11 hold only the bank problem), fewer than one worst-case lesson poses (a worked example, three practice problems, three scored items), so in those families a repeat is still forced. Growing those pools is content work (the instances stage).
@@ -2418,16 +2418,16 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 ## 2026-12-02: Practice may look back at the worked example
 
-- Who: Anthony, 03:01 ("For the look back, I guess it can be fine. The question is how it would be accessed. I guess there could be a button in the problem-solving interface."); the choice was put to him by note 127 §6.
+- Who: the project lead, 03:01 ("For the look back, I guess it can be fine. The question is how it would be accessed. I guess there could be a button in the problem-solving interface."); the choice was put to him by note 127 §6.
 - What: a practice problem shows a "See the example" button among its controls. It opens the worked example's guide (the same problem as the lesson's walk-through) in place of the practice problem, which stays as the player left it; "Back to my problem" or finishing the walk returns to it. Scored items have no such button: note 42 Q2 scores them unaided.
 - Code: `game/src/ui/ItemRunner.tsx` `onLookBack`; `game/src/ui/Card.tsx` (`peek`).
 
 ## 2026-12-02: A skill's pool holds the problems it poses to any player who never fails (note 129)
 
-- Who: Anthony, 03:34 ("These happen AFTER the lesson. Do we have enough problems for all the skills?"); derived by Claude (note 129).
+- Who: the project lead, 03:34 ("These happen AFTER the lesson. Do we have enough problems for all the skills?"); derived by Claude (note 129).
 - What: each family's posed pool holds POOL_PROBLEMS problems, its bank problem and POOL_PROBLEMS − 1 draws. POOL_PROBLEMS = the longest lesson (1 + LESSON_WRONG_ANSWERS + MAX_SCORED = 7) plus the reviews from S0_HARD to S_MAX on the all-Hard passing path at TARGET (23), so 30, computed by `game/tools/constants.py` `passing_reviews`; `content/grade4/procedure/tools/pool.py` reads it. A player who never fails a review is shown no problem twice on the model's schedule. For every other player, see the entry below "A repeat is harmless where the pool holds the family's draws (note 129 §3)".
 - Why: the pool of about ten per skill was never derived from what a skill poses, and reviews draw from the same pool as the lesson.
-- Supersedes: about ten stored problems per skill (P §7.3 step 1, §7.18 rule 12; Q-POOL). UNDERSTANDING.md §4's "About 10 problems per skill (11-24)" is Anthony's confirmed text and is left for him to change.
+- Supersedes: about ten stored problems per skill (P §7.3 step 1, §7.18 rule 12; Q-POOL). UNDERSTANDING.md §4's "About 10 problems per skill (11-24)" is the project lead's confirmed text and is left for him to change.
 
 
 ## 2026-12-02: Copying the worked example is held to the guess bound (note 131)
@@ -2439,21 +2439,21 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 ## 2026-12-02: Pools are stored and sized by each problem's recall (note 129 §3)
 
-- Who: Anthony, 13:01 ("What is the objective, well-defined mathematical problem whose solution would tell you the result"), 14:25 ("Why are you generating problems on the fly?"), 14:27 ("repeating a problem is not in and of itself a bad thing ... if the last time a player saw a problem was a month ago, it's highly unlikely that they remember that problem"), 14:28 ("We're literally modeling forgetting curves"); derived by Claude (note 129 §3).
+- Who: the project lead, 13:01 ("What is the objective, well-defined mathematical problem whose solution would tell you the result"), 14:25 ("Why are you generating problems on the fly?"), 14:27 ("repeating a problem is not in and of itself a bad thing ... if the last time a player saw a problem was a month ago, it's highly unlikely that they remember that problem"), 14:28 ("We're literally modeling forgetting curves"); derived by Claude (note 129 §3).
 - What: every problem the game poses is a stored problem built ahead and gated; nothing is generated during play. The game's memory model (component FSRS-4.5) is applied to each problem shown, its first stability set by that posing's outcome (Again when its solution was shown). A repeat may cast a scored vote when its recall is at most MAX_GUESS = 0.05, the share of note 42's guess bound held for remembering (note 131 §1). For every player who never fails a review, 23 stored problems keep every repeat under that; POOL_PROBLEMS = 30 holds it. Players who fail reviews are open (design Part D item 6).
 - Why: a repeat is harmful only when the player can pass it by recalling the problem, and the game already models recall. The earlier worst case (a player with perfect memory) was the wrong model: it required pools to grow without bound, and growing them during play poses problems no gate has checked.
 - Supersedes: "A repeat is harmless where the pool holds the family's draws (note 129 §3)" (pools must grow as used where m > 0.10), and ask 130 (deleted; the memory law it asked for is the game's own model).
 
 ## 2026-12-02: A pass credits the units it executed and the node's own unit (note 133)
 
-- Who: derived by Claude (note 133), from note 42's channel, on Anthony's 14:26 question about what random problems cause.
+- Who: derived by Claude (note 133), from note 42's channel, on the project lead's 14:26 question about what random problems cause.
 - What: a passed scored problem observes success on the node's own unit and on the units (and compact holes) of its standing right acts, not on every unit of K(node). With no standing commits it credits K(node). Pools need not cover every case for the verdict: the verdict is on the node's own unit, which every problem of the family executes.
 - Why: K(node) is read from the gate problem; 1,005 of grade 4's 3,270 composite pool problems skip some component, and a vote's pass probability does not depend on a unit it does not execute, so crediting it raised stability on units the player never used. The composite's own unit was never credited on a passed review, against the planner's model. This is Q-BLAME's answer ("a passed attempt credits each unit on the answer's derivation"), which the code had not followed.
 - Supersedes: `blame.ts` crediting every component on a pass.
 
 ## 2026-12-02: A scored repeat is posed with other stored problems until recall meets the guess bound (note 129 §3)
 
-- Who: derived by Claude (note 129 §3), on Anthony's 14:27–14:28 messages ("It's only a problem to keep repeating problems because the solution can be memorized", "We're literally modeling forgetting curves") and the coordinator's request to settle players who keep failing.
+- Who: derived by Claude (note 129 §3), on the project lead's 14:27–14:28 messages ("It's only a problem to keep repeating problems because the solution can be memorized", "We're literally modeling forgetting curves") and the coordinator's request to settle players who keep failing.
 - What: each problem a player meets has its own memory under the game's model (first stability by that posing's outcome, w₀ when its solution was shown). An unmet problem is posed first; then the least likely recalled. A scored posing whose problem's recall exceeds MAX_GUESS is posed with the next-least-recalled stored problems side by side (`together`) until the product of their recalls is at most MAX_GUESS; a set too large to compile poses its longest leading part. The plan prices each task's group in its minutes on each day, today's and each rollout day's (`withGroups`), so the planner's objective decides whether a retry tomorrow is worth it.
 - Why: P §7.18 rule 9's remedy for a scored problem passed without the skill too often, applied to recall; recalling one problem does not recall another, so the group's recall pass rate is the product. Under note 42's channel a group is one item with one channel mode, so it does not raise the error of a player who holds the skill. No rule caps a skill's posings after repeated failure, and none is added.
 - Supersedes: posing the problem shown longest ago, alone.
@@ -2465,48 +2465,48 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Why: 30 of grade 4's 264 families could not compile a group of six, and `closest_left` not two, because rule 4's count of legal groups on the joined display passed the largest double (theory/69 §4 rule 4; decision on tool review R8-1, which refuses rather than carry Infinity into m). m measures an item for the gates and the lesson cap; a play-time group is never measured, and each member's m was computed and gated. With it, every family compiles six members and replays them to a pass. Pool size was not the cause, and the pools need not grow for it.
 - Supersedes: posing the longest leading part of a group that compiles.
 
-## 2026-12-02: Anthony's rulings are a standing list read before any work
+## 2026-12-02: the project lead's rulings are a standing list read before any work
 
-- Who: Anthony, 16:43 ("Have you actually incorporated the feedback I'm giving in some permanent way?"), 16:45 ("If there's a genuine ambiguity, make sure to ask"), and his rulings of 12-01 to 12-02 quoted in design.md (Skill glossary "There is no topic", A6 "Sources say what content a skill contains, and nothing else", A7 generators, A3 daily play time, the header's "ask him" and "properties are guaranteed by derivation"); written by Claude.
-- What: CLAUDE.md opens with "Anthony's rulings (read first)", one line per ruling pointing to the design.md section that quotes him in full. A ruling is recorded in the turn he gives it, as a general rule in the design.md section it governs, with its line in the list, and the code is checked against it. Existing code and content are never evidence of the design. "Topic" is removed from the game (`Node.topic`, the stub DAG's topic fields) and the docs: every DAG node is a skill. Q-SOURCES is added.
+- Who: the project lead, 16:43 ("Have you actually incorporated the feedback I'm giving in some permanent way?"), 16:45 ("If there's a genuine ambiguity, make sure to ask"), and his rulings of 12-01 to 12-02 quoted in design.md (Skill glossary "There is no topic", A6 "Sources say what content a skill contains, and nothing else", A7 generators, A3 daily play time, the header's "ask him" and "properties are guaranteed by derivation"); written by Claude.
+- What: CLAUDE.md opens with "the project lead's rulings (read first)", one line per ruling pointing to the design.md section that quotes him in full. A ruling is recorded in the turn he gives it, as a general rule in the design.md section it governs, with its line in the list, and the code is checked against it. Existing code and content are never evidence of the design. "Topic" is removed from the game (`Node.topic`, the stub DAG's topic fields) and the docs: every DAG node is a skill. Q-SOURCES is added.
 - Why: his rulings lived in transcripts and threads kept breaking them: the generator ruling was in P step 1 and design A7, yet grade 4's pools were drawn from generators (12-02). CLAUDE.md is the file every session loads, so the list is where a thread meets the rulings before it works.
 - Supersedes: `Node.topic` (the town's placement hash now keys on the skill id); P §7.3 step 6 "Group stages into topics".
 
 ## 2026-12-02: Exams are content only
 
-- Who: Anthony, 16:54, on a decision card ("May grade 4 problems still come from state exams, filtered by their standards tags?"), chose "Exams as content only".
+- Who: the project lead, 16:54, on a decision card ("May grade 4 problems still come from state exams, filtered by their standards tags?"), chose "Exams as content only".
 - What: exam problems may still be sampled for what a skill contains, but no standard, tag or limit decides which skills exist, which problems are in a subject's domain, or how hard they are (design A6; CLAUDE.md ruling 2). Note 39 S3 is rewritten under it (next entry).
 - Why: his 16:38 ruling ("Sources can inform what content a topic contains. That's it.") left open whether a source's tags may set scope; he settled it.
 - Supersedes: see the next entry.
 
 ## 2026-12-02: A subject's scope is its goal, sampled whole (note 39 S3)
 
-- Who: derived by Claude from design A6 (Anthony 12-02 16:38, 16:54) and the DAG procedure, at the coordinator's request.
-- What: the goal names the target; the instruments built to sample it are taken whole; where an instrument covers more than the target, an item is in D exactly when its stored worked solution uses only the target's content. No tag, standard, reporting category or blueprint decides scope. Note 50 H1 follows (multi-part papers enter by the trace test). For grade 4, Anthony chose to keep the part already built (next entry).
-- Why: in a mastery DAG scope is a goal set and its prerequisite closure; P builds the closure from the traces (§7.13), so scope needs only the goal, and goals are Anthony's. The old slice (the simulator's 22 topics, mapped to standards) had no source in his words, and a tag table is a source's organization deciding scope, which A6 forbids.
+- Who: derived by Claude from design A6 (the project lead 12-02 16:38, 16:54) and the DAG procedure, at the coordinator's request.
+- What: the goal names the target; the instruments built to sample it are taken whole; where an instrument covers more than the target, an item is in D exactly when its stored worked solution uses only the target's content. No tag, standard, reporting category or blueprint decides scope. Note 50 H1 follows (multi-part papers enter by the trace test). For grade 4, the project lead chose to keep the part already built (next entry).
+- Why: in a mastery DAG scope is a goal set and its prerequisite closure; P builds the closure from the traces (§7.13), so scope needs only the goal, and goals are the project lead's. The old slice (the simulator's 22 topics, mapped to standards) had no source in his words, and a tag table is a source's organization deciding scope, which A6 forbids.
 - Supersedes: S3 "A declared scope filters by the publisher's tags"; H1's tag filter; the "toy-graph slice" wording of the 2026-11-24 prototype scope.
 
 ## 2026-12-02: The grade 4 demo keeps the part already built
 
-- Who: Anthony, 16:58, on a decision card ("Should the grade 4 demo cover all of grade 4 math?"), chose "Keep the current part".
+- Who: the project lead, 16:58, on a decision card ("Should the grade 4 demo cover all of grade 4 math?"), chose "Keep the current part".
 - What: grade 4's D is the 360 `items.csv` rows now in scope; the 129 others stay out by his choice of the demo's goal. No content expansion and no further instrument (NAEP) for grade 4.
 - Why: his reason, 16:58: "The grade 4 choice comes from me feeling its adequate in size. If this was intended for real release, I would have picked the other option." A release would cover all of grade 4. Scope is the goal (note 39 S3), and the goal is his; the part was first picked by standards tags, which A6 forbids, so it needed his word as a goal to stand.
 - Supersedes: the reading "grade 4 mathematics, whole" in the previous entry.
 
 ## 2026-12-02: An item is in a subject's domain when the subject alone solves it
 
-- Who: Anthony, 18:24 UTC, on a decision card ("Which later-book exam problems count as Book I problems?"), chose "Any solvable with Book I alone" over the recommended "Only those in Book I's own terms". Context: his 17:04 message that Euclid Book I must be ready for release with no skill missing (design A11).
+- Who: the project lead, 18:24 UTC, on a decision card ("Which later-book exam problems count as Book I problems?"), chose "Any solvable with Book I alone" over the recommended "Only those in Book I's own terms". Context: his 17:04 message that Euclid Book I must be ready for release with no skill missing (design A11).
 - What: note 134 C4 and design A6: an item of a wider instrument is in D when it has a worked solution using only the target's definitions, postulates, axioms and propositions, plus the definition of any notion its statement uses; a property of such a notion is proved inside the solution from the target. An item is out only when no such solution exists. For Book I, notions of Books II–IV (the rectangle contained, touching, segments and arcs, inscribed and circumscribed figures, loci found by Book I conditions) no longer put an item out; every screen verdict that rested on them is redone. Each such definition a solution applies is a production of Π (note 134 §3 step 0).
 - Why: the choice of which problems a master of the subject must solve is his goal; he set it.
 - Supersedes: note 134 C4's "a notion that another part of the same text defines is not the target's", and the list of Book II–IV notions in `content/euclid-book1/DOMAIN.md` "The trace test".
 
 ## 2026-12-02. Outside standards are not incorporated
 
-**Who.** Claude, after Anthony asked on 12-02 why grade 4 used outside standards and why the past decisions on generators were ignored.
+**Who.** Claude, after the project lead asked on 12-02 why grade 4 used outside standards and why the past decisions on generators were ignored.
 
 **What.** No outside standard or source statistic is used. Note 132 is deleted and its question withdrawn; the per-parameter draws of P §7.18 rule 12 and their coverage checks are removed; gate G16 checks that every stored problem has a success. What a pool holds is decided by "2026-12-03: No stored problem is made by a program" below; the farthest-first pick over a generator's candidates that this entry first adopted was itself a generator and is gone.
 
-**Why.** Anthony 12-02 16:38, replying to a report that a thread had used the published grade 4 standards: "Don't incorporate outside standards." On 12-03 he added that what problems a skill has is part of the skill's own definition, and that no rule may rely on or dictate the structure of skills (design A6).
+**Why.** The project lead 12-02 16:38, replying to a report that a thread had used the published grade 4 standards: "Don't incorporate outside standards." On 12-03 he added that what problems a skill has is part of the skill's own definition, and that no rule may rely on or dictate the structure of skills (design A6).
 
 ## 2026-12-02. Stored problems are shown solvable by their own worked solutions
 
@@ -2520,14 +2520,14 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 ## 2026-12-02: Where problem sets are few, we author them (note 39 S6)
 
-- Who: Anthony, 19:52.
+- Who: the project lead, 19:52.
 - What: a subject with few or no existing problem sets gets an authored problem set aimed at full coverage, with our own worked solutions, from which P derives the skills. Where instruments exist, S1–S5 still govern, and gaps they leave are filled with authored problems and worked solutions. What "full coverage" and "a gap" mean as a test is design Part D item 7.
 - Why: his words (design A6): future subjects are often niche, new or cutting-edge, with few problem sets.
 - Supersedes: note 39's "Where no such instrument exists" paragraph (its weights clause is kept in S6).
 
 ## 2026-12-02. A step whose answer never changes is not failed for copying
 
-**Who.** Anthony, 19:52 UTC, on a decision card ("Let G4 skip the copy test for steps whose answer never changes?"), chose "Yes, exempt constant steps", on Claude's derivation in note 135.
+**Who.** The project lead, 19:52 UTC, on a decision card ("Let G4 skip the copy test for steps whose answer never changes?"), chose "Yes, exempt constant steps", on Claude's derivation in note 135.
 
 **What.** A step type is constant when every occurrence in the subject's stored worked solutions (bank and pools) has one result (`interfaces/scripts/compile_items.ts` writes them to `items.json`; `run_gates.ts` passes them to G4). G4's copy test skips a script whose every move is of a constant type, and its recognition test skips recognitions of constant types. Everything else G4 checks is unchanged. With it, three constructions close the G4 failures a pool can fix: a family's generator explores its numbers' sizes and a number line's intervals (`dec_plot`, `order_whole`, `forms_compare`, `words_compare_test`), every candidate judged only as a valid problem of the skill; a written anchor's pool takes a tuple whose result it does not yet show before one farthest in its inputs, and passes over a tuple whose template offers no wrong response (random play passes it with probability 1, and no group lowers that); and how a group is posed is the decision "A posing is held against every player without the skill" below. G4's recognition test reads every stored method's recognitions, not only the worked example's. An item poses every stored problem of its family but its own, the family's other sampled problems included (P §7.3: the pool is the sampled problems and the chosen ones; `instances.py` `family`, `index_source.ts` `othersOf`). A chart family whose steps write numbers into the chart's given rows is grouped too, each member writing on its own chart's rows (`compile.ts` `writtenInOf`; the renderer gives each member's chart its own number row). G4 then passed on all 574 grade 4 items, against single strategies; against the mixing player of note 136 it fails 29 (below).
 
@@ -2549,34 +2549,34 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 ## 2026-12-03: The demo is grade 4 alone; Book I is for the release game
 
-- Who: Anthony, 00:54 UTC: "Euclid is not part of the demo, it's going to be part of the release game. The demo just has grade 4 content, and can finish before the euclid content is finished. In particular, after the euclid content is finished, the town art, along with building and upgrade art, will need to be made as we cannot reuse the grade 4 math art."
+- Who: the project lead, 00:54 UTC: "Euclid is not part of the demo, it's going to be part of the release game. The demo just has grade 4 content, and can finish before the euclid content is finished. In particular, after the euclid content is finished, the town art, along with building and upgrade art, will need to be made as we cannot reuse the grade 4 math art."
 - What: the demo's finish depends only on grade 4. Book I stays release work, complete with every skill (2026-12-02 17:04), and its town, building and upgrade art is made new after its content is finished; grade 4's art is never reused for it.
 - Why: his statement of the demo's goal (design.md A11).
 - Supersedes: the reading that the demo holds two subjects.
 
 ## 2026-12-03: The subjects test the workflow; they are not the repo's point
 
-- Who: Anthony, 00:55 UTC: "Neither content DAGs is the point of this repo. They are just the first things being made with the repo's workflow; used to test it, etc."
+- Who: the project lead, 00:55 UTC: "Neither content DAGs is the point of this repo. They are just the first things being made with the repo's workflow; used to test it, etc."
 - What: grade 4 and Euclid Book I are described everywhere as the first content made with the workflow, used to test it, never as the repo's goal.
 - Why: his statement of the repo's purpose (design.md A11).
 
 ## 2026-12-03: Grade 4's puzzles: card families, openings counted on the DAG, three monuments
 
-- Who: Claude, finishing the puzzle work Anthony asked for on 2026-12-01 19:52 UTC (note 116), from note 116 §§3–4 and design.md Part D item 3.
+- Who: Claude, finishing the puzzle work the project lead asked for on 2026-12-01 19:52 UTC (note 116), from note 116 §§3–4 and design.md Part D item 3.
 - What: the grade 4 `puzzles` stage generates, measures and chooses puzzles from four card families (sum, difference, product, share). In each family the player makes numbers from digit cards, each card once, and combines them with one of the course's skills, aiming at a target. The target is the result of one arrangement that uses every card, so nearness trades against cards on every candidate. A puzzle's opening is the fewest lessons any player needs before its monument opens (the closure of the nodes introducing its units), not a return on the reference path. M4 compares the work the full bonus asks for (one shortest solution per curated front point) with the gate item of the skill the family performs. Column puzzles are laid out on a place-value chart derived from their stored solutions, and the target is stated, not laid on the table as a piece. Sum, difference and share are admitted (product has no trade-off), one puzzle each by M5, and each holds a monument in `game/content/grade4/town/monuments.json`.
-- Why: note 116's run of 2026-12-03. Anthony ruled out the reference player on 2026-12-02 00:25, which the old tie-break and the 12-01 count rested on. M4's old reading refused every candidate with a trade-off, or compared with no skill at all.
+- Why: note 116's run of 2026-12-03. The project lead ruled out the reference player on 2026-12-02 00:25, which the old tie-break and the 12-01 count rested on. M4's old reading refused every candidate with a trade-off, or compared with no skill at all.
 - Supersedes: the tie-break by opening on the reference path (note 116 §4b of 12-01); the count of "at most 7, 5 if spread" (note 116 §5 of 12-01); M4 as the shortest front solution against fully contained skills. Monument prices and bonuses still come from the existing coin stages, on the stand-in player, until ask 126 (design Part D item 3).
 
 ## 2026-12-03: Grade 4's puzzles are generated as designs and filtered
 
-- Who: Claude, on Anthony's rulings of 12-03 01:26 and 01:38 (CLAUDE.md ruling 12).
+- Who: Claude, on the project lead's rulings of 12-03 01:26 and 01:38 (CLAUDE.md ruling 12).
 - What: the puzzles stage generates puzzle designs at random from the kit's design space (note 116 §2), with no cap, until each set of skills has an instance that passes M1 to M4, and keeps one per set of skills. The design space holds chains of whole-number operations and every other grade 4 family whose givens are numbers, posed on card-made numbers (19 sets of skills, 4,257 designs). The count is one per set of skills with a passing puzzle: 10 (the 7 whole-number sets, rounding, and adding and subtracting mixed numbers; 2,306 designs generated). M3's bound is MAX_GUESS, the guess bound G14 holds items to, which M3 cites as its precedent. The nine other families fail M3 in every design. Each puzzle holds a monument in `game/content/grade4/town/monuments.json`. Note 138 §4 bounds the count by leave-one-out with a month's wall (P ≤ about 1700/(30 + T/2) for a course of T days); 10 holds for courses up to about 280 days.
 - Why: the earlier stage filtered draws of four hand-designed kinds whose target rule had been tuned to pass, which is not generate-then-filter.
 - Supersedes: the card families of the decision "Grade 4's puzzles: card families, openings on the DAG, three monuments" above (its openings on the DAG and M4 stand).
 
 ## 2026-12-03. A step whose whole input is a few symbols is a unit only where a posing certifies it
 
-**Who.** Claude, from note 42's verdict rule and note 135 §2 (note 137); asked by Anthony, 12-03 00:19: "What is an example of a skill that only has 2 or 3 problems?"
+**Who.** Claude, from note 42's verdict rule and note 135 §2 (note 137); asked by the project lead, 12-03 00:19: "What is an example of a skill that only has 2 or 3 problems?"
 
 **What.** Where a step's production declares its whole input domain V (a relation sign, a truth value, a side, a digit), holding its answers on V is holding the step, so recall is not skill-free, and the best a player without it does is to know how many tuples give each result and guess which: g* = Π n_o! / |V|!, least on a posing of all of V. Where g* > MAX_GUESS no posing certifies the step and it is no unit: it stays on the traces, the player commits it, and it is taught and graded as local work of every gate where it occurs (P §7.14 item 3), with no node, anchor or lesson (`construct.finite_units`, `anchor_order`'s `local`, `dag.py`). Where g* ≤ MAX_GUESS its item poses all of V together every time (`skillfree.ts` `wholeRate`, `scoredSeeds`). A domain may be declared on any production with a run.
 
@@ -2588,9 +2588,9 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 ## 2026-12-03: Coin walls are unreasonable waits, not hard walls
 
-- Who: Anthony, 12-03 01:59 UTC.
+- Who: the project lead, 12-03 01:59 UTC.
 - What: rules (a) completion and (b) leave-one-out ask for an unreasonable wait, not an impossibility. A player who waits an extreme time (his example: a month) before finishing, and so can afford everything, has met the wall. "No, that contradicts what I said. Um, Waiting 1 month is exactly having to wait 1 month rather is the exact sort of wall that we're looking for. We're not looking for a hard wall. We're looking for an unreasonable wall. No player is going to wait for a month like that without just quitting the game entirely. Like, the opportunity cost doesn't make any sense. Like, it would be more effort to wait and come back than it would be just to do the next lesson. So that concern doesn't make any sense. Like when we say, oh, you shouldn't be able to get anything, that obviously doesn't prevent a player from waiting an arbitrarily long amount of time. But the fact that they do have to wait for an extreme amount of time is the wall." (12-03 01:59)
-- Why: Claude argued (12-03 01:58) that a player who idles before its last lesson breaks (b) under any purchase-based price. Anthony ruled that idling is the wall working.
+- Why: Claude argued (12-03 01:58) that a player who idles before its last lesson breaks (b) under any purchase-based price. The project lead ruled that idling is the wall working.
 - Supersedes: that argument in ask 126. Ask 126 was rewritten on 12-03 from note 138's derivation: the walls are measured from each player's own last mastery, with no pace input and no cap.
 
 
@@ -2624,14 +2624,14 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 ## 2026-12-03: Whether the target alone solves an item is decided by its models (note 141)
 
-- Who: Claude (Book I thread), from note 134 C4 and Anthony's choice "Any solvable with Book I alone" (12-02 18:24).
+- Who: Claude (Book I thread), from note 134 C4 and the project lead's choice "Any solvable with Book I alone" (12-02 18:24).
 - What: an item whose known solutions cite results outside the target is in D exactly when its statement holds in every model of the target's axioms (completeness). For Book I the models are the Cartesian planes over Euclidean fields (Hartshorne §§19-23): a universal statement true in the real plane is in (Tarski transfer), a construction is in when its points come from lines and circles, and lengths of curves, areas bounded by arcs, limits and numbers stay out. Such an item enters D with no sketch, since every Book-I-only solution applies Book I's productions, all of them units already.
 - Why: 71 readable parts were left undecided because no Book-I-only solution had been written, and a failed search decides nothing either way.
 - Result: 67 in, 1 out, 3 still unreadable; the screen's 189 undecided parts are all ones whose statements cannot be read.
 
 ## 2026-12-03: The game's problems are our own
 
-- Who: Claude (thread "Remove generated grade 4 problem pools"), after Anthony asked whether generators had come back after being removed twice (12-03 13:01), and said that external problems are only examined to identify skills (13:23) and that finding skills and making the game's problems are unrelated procedures (13:24).
-- What: each skill's problems are a finite, complete set, and every problem in it has been looked at by us before release; nothing is posed that nobody has seen. How the set is made is up to us, and any tool, generators included, may help. Problems examined to find skills (external ones, and ones we write under note 39 S6 where sets are thin) are never posed. A pool short of POOL_PROBLEMS is reported short. Revised 2026-12-03 14:19: Anthony said the problem was never the use of generators but problems nobody had seen, so the earlier ban on programs making or picking stored problems is removed.
+- Who: Claude (thread "Remove generated grade 4 problem pools"), after the project lead asked whether generators had come back after being removed twice (12-03 13:01), and said that external problems are only examined to identify skills (13:23) and that finding skills and making the game's problems are unrelated procedures (13:24).
+- What: each skill's problems are a finite, complete set, and every problem in it has been looked at by us before release; nothing is posed that nobody has seen. How the set is made is up to us, and any tool, generators included, may help. Problems examined to find skills (external ones, and ones we write under note 39 S6 where sets are thin) are never posed. A pool short of POOL_PROBLEMS is reported short. Revised 2026-12-03 14:19: the project lead said the problem was never the use of generators but problems nobody had seen, so the earlier ban on programs making or picking stored problems is removed.
 - Why: on 12-02 a generator's draws were renamed "candidates" and picked by a distance score; on 12-03 a program enumerated 308 single-step inputs up to 9,900,000 and called them "authored", citing a ruling he never made. Grade 4 also held 196 sampled problems whose numbers a generator drew from the item's description and 45 problems generated to extend the bank, and it posed its sampled exam problems, reworded with the exam's numbers, as each item's first problem. In each case problems were posed that nobody had looked at.
 - Supersedes: the farthest-first pick over generator candidates (2026-12-02), the further draws for single-step pools (note 128 §2), the enumerated fill (note 128 §4 as first written), note 39 S2's "the generator writes its instances from the description", `tools/extend.py`, the families' draw functions and declared parameters, the parameter certificates of §7.18 rule 12 (`construct.param_domain`, `enumerated_support`, `cells_from_cuts`) and their decision of 2026-11-29, and `construct.far`.

@@ -1,4 +1,4 @@
-# What this project is, and how I should work on it (draft for Anthony to check)
+# What this project is, and how I should work on it (draft for the project lead to check)
 
 Written from all 229 of your messages, read in full (anthony-chat-verbatim.md, beside this file). Every point is tied to your own words, with the date. Nothing here goes into the repo until you've checked it.
 
@@ -29,7 +29,7 @@ An incremental game whose shallow outer loop (numbers going up, with the town be
 - One skill per lesson. Bundling defeats mastery learning (11-25).
 - The DAG is separate from the game, joined by a tether layer, and the DAG is loaded from external data files (such as JSON) (11-24, 11-26).
 - The town is loaded from external data files too, for its own reasons: graphics, layout and upgrades can change without touching code. Mechanical changes stay separate from content changes (11-26, 11-30).
-- About 10 problems per skill (11-24). Interfaces use declarative dragging: one library of components for lessons, tests and puzzles; each item a playground where any valid route counts, wrong moves are kept and cost only time, and undo is free (12-01; all his words on this are in `docs/vision/interfaces-in-anthonys-words.md`). No reasoning step a skill covers may be automated. Interfaces nest, and walkthroughs are hands-on, with each step done by the player (11-24).
+- About 10 problems per skill (11-24). Interfaces use declarative dragging: one library of components for lessons, tests and puzzles; each item a playground where any valid route counts, wrong moves are kept and cost only time, and undo is free (12-01; all his words on this are in `docs/vision/interfaces-in-the-project-leads-words.md`). No reasoning step a skill covers may be automated. Interfaces nest, and walkthroughs are hands-on, with each step done by the player (11-24).
 - A common-sense check on top: "would you be proud of this?" (11-26).
 
 ## 5. Game decisions you've made

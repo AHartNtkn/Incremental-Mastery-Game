@@ -9,7 +9,7 @@
 //                           comes from givens, committed products, floor or text; nothing shows a
 //                           product before its commit; display and preview code never consult a
 //                           checker or an oracle.
-//   G14 guess rate          the chance that random input solves the item (Anthony, 2026-12-01: "how
+//   G14 guess rate          the chance that random input solves the item (the project lead, 2026-12-01: "how
 //                           likely is randomized input actually going to solve the problem? And if it
 //                           has a very high likelihood, that is an issue"). An attempt passes on any
 //                           valid derivation (decision 2026-12-01 "Items are playgrounds, not replays

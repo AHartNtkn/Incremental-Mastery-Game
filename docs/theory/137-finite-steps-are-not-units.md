@@ -1,7 +1,7 @@
 # 137. A step whose whole input is a few symbols
 
 **Status:** resolution (Claude, 2026-12-03), built. Found when 26 grade 4
-single-step items failed G4 (note 136 §6) and Anthony asked what skill has
+single-step items failed G4 (note 136 §6) and the project lead asked what skill has
 only 2 or 3 problems (12-03 00:19). Governs: whether a step with a
 declared finite input domain is a unit (`procedure/construct.py`
 `finite_units`, `anchor_order`'s `local`; `procedure/dag.py`), and how a
@@ -90,7 +90,7 @@ Twenty-three steps have g* > 0.05 and three have g* ≤ 0.05.
    (P §7.14 item 3, "local work of the gate where it occurs"). It has no
    node, no anchor, no lesson and no call edge. This is note 77 rule 3
    step 3's constant decision (g* = 1) taken to every g* above the bound.
-   It also answers Anthony's question: such a "skill" is a rule over a few
+   It also answers the project lead's question: such a "skill" is a rule over a few
    symbols, cut off from the steps that make them. It is part of the
    method that uses it, not a skill of its own.
 2. **A finite step a posing certifies is posed whole.** Where

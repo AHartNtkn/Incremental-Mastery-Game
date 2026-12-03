@@ -1,4 +1,4 @@
-"""Stress test of the puzzle-creation procedure (Anthony 2026-11-26, verbatim 910): generate many candidates from
+"""Stress test of the puzzle-creation procedure (the project lead 2026-11-26, verbatim 910): generate many candidates from
 grade 4's kit, solve each to its Pareto front, measure, and select a set. Family tried: a number workshop.
 Cards on the table; each move applies one learned unit (a production of content/grade4/procedure/productions.py)
 to cards, which are used up, and puts the result down. Make the target. Metrics: moves, distinct units used."""

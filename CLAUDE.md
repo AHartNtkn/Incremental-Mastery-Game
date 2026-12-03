@@ -1,7 +1,7 @@
 # Working in this repo
 
 **Read [`UNDERSTANDING.md`](UNDERSTANDING.md) before any work.** It is
-Anthony's confirmed statement of what this project is and how to work on
+the project lead's confirmed statement of what this project is and how to work on
 it, and it overrides any conflicting instruction below.
 
 ## Philosophy: quality standards
@@ -18,7 +18,7 @@ it, and it overrides any conflicting instruction below.
 
 Each foundational area has a short philosophy section at the top of the
 file it governs, marked **Locked**. These sections are what all other work
-is checked against. Nobody edits a locked section without Anthony's
+is checked against. Nobody edits a locked section without the project lead's
 approval of that specific change: propose the change to him with what
 would change and why, and wait. Every other document is edited freely
 under the rules below. Where any other text disagrees with a locked
@@ -30,7 +30,7 @@ Locked so far:
 - how skills are found and a skill's problems: top of [`procedure/P.md`](procedure/P.md) (they move with those procedures when that file is replaced);
 - interfaces: top of [`interfaces/README.md`](interfaces/README.md).
 
-## Anthony's rulings (read first)
+## The project lead's rulings (read first)
 
 These are his standing rulings, the ones threads have broken. Each line
 points to the [`docs/design.md`](docs/design.md) section that quotes him in
@@ -119,7 +119,7 @@ done.
     12-01 20:18; 11-24 16:51). Never ask him about pace again: it is
     answered there.
 14. **Everything he has said about coins is in
-    [`docs/vision/coins-in-anthonys-words.md`](docs/vision/coins-in-anthonys-words.md),**
+    [`docs/vision/coins-in-the-project-leads-words.md`](docs/vision/coins-in-the-project-leads-words.md),**
     verbatim and dated: what coins are for, what they buy, how prices grow
     (exponentially with everything already bought, one town-wide
     multiplier, 11-26 22:07), puzzles, monuments, the completion and
@@ -138,7 +138,7 @@ done.
 16. **Nothing in the repo assumes or dictates the structure of a skill.**
     Each skill's own definition determines what its problems are and what
     form they take; every rule, gate and tool applies the same way to every
-    skill, whatever its structure (Anthony, 12-03 13:10, 13:17, 13:18; A6).
+    skill, whatever its structure (the project lead, 12-03 13:10, 13:17, 13:18; A6).
 
 **Existing code and content are never evidence of the design.** Grade
 4's pool code posed problems nobody had looked at, and on 12-02 threads
@@ -159,7 +159,7 @@ was not.
 
 ## Research decides the design (read first)
 
-Anthony, 2026-12-01 21:08: "The research is what the design is supposed to
+The project lead, 2026-12-01 21:08: "The research is what the design is supposed to
 be based on. I have a few high level goals, but the research is a much
 bigger authority than me; it is what reduces ambiguity in the design space
 and can tell us the right thing to do without having to guess and check.
@@ -170,22 +170,22 @@ a research note. This is a guiding principle for the design of this
 project."
 
 - His words give the goals. Resolved research settles the design within
-  them, and governs where it applies; it is never "not agreed by Anthony".
+  them, and governs where it applies; it is never "not agreed by the project lead".
 - Never guess and check to satisfy constraints. Write, or find, the
   procedure that calculates from them. If no research covers it, write a
   research note (`procedure/note.py new`) before building.
-- Constants are derived, never put to Anthony as values ("Their exact
+- Constants are derived, never put to the project lead as values ("Their exact
   values are not something I should be passing judgement on", 12-01 20:54).
 - When the constraints do not determine a number uniquely, characterize
   the free knobs: yourself, or by a self-contained research ask. For each
   knob, say what it is, its admissible values under the existing
   constraints, and what each setting trades off. Then propose common-sense
-  additional constraints (goals, not values) to Anthony to pick from. (12-02 00:30: "If the constraints aren't enough, to uniquely determine a number, then you have to characterize (or ask researchers to characterize) the knobs which can be used to add new constraints. I would expect you to run common sense suggestions by me, but so far you've just done guess and check.")
+  additional constraints (goals, not values) to the project lead to pick from. (12-02 00:30: "If the constraints aren't enough, to uniquely determine a number, then you have to characterize (or ask researchers to characterize) the knobs which can be used to add new constraints. I would expect you to run common sense suggestions by me, but so far you've just done guess and check.")
   Never fix the value by guess and check, by simulating a stand-in player,
   or by a choice of your own.
 
 **[`docs/design.md`](docs/design.md) is the game's one design**, in three
-layers: the goals in Anthony's words (Part A), the resolved research that
+layers: the goals in the project lead's words (Part A), the resolved research that
 settles the design within them (Part R, citing the notes and the archived
 researcher answers), and what is in use with neither (Part B), the
 contradictions and how each is settled (Part C), and what no research
@@ -197,7 +197,7 @@ thread, name the design.md sections that govern its work.
 **What governs what, in order:** `UNDERSTANDING.md` (how to work);
 `docs/design.md` (goals, research, and the design derived from both, with
 `docs/vision/` as his verbatim words and
-`docs/vision/interfaces-in-anthonys-words.md` as its interfaces part);
+`docs/vision/interfaces-in-the-project-leads-words.md` as its interfaces part);
 `docs/questions.md` (each governing question and its current answer, each
 agreeing with design.md); `procedure/P.md` (how content is built); and
 `docs/theory/`, the research itself (external researchers' responses are
@@ -205,7 +205,7 @@ references in `docs/theory/archive/`).
 
 ## No outdated information (read first)
 
-Anthony, 2026-12-01 20:29: "I don't really see a good reason to keep any
+The project lead, 2026-12-01 20:29: "I don't really see a good reason to keep any
 outdated information at all in the repo. The only exception ... is
 responses from external researchers ... those should be kept in an
 archive. Those responses should never themselves be part of the
@@ -225,14 +225,14 @@ project. You can use the Git history."
 
 An incremental game whose growth is driven by real mastery learning. Claude
 owns this repo's contents: commit and push straight to `main`, no pull
-requests, no asking Anthony for permission to change it.
+requests, no asking the project lead for permission to change it.
 
 Read this file before any work. It does not replace the governing
 documents. It tells you which ones govern your task and how to follow them.
 
 ## Answers to standing questions are never removed (read first)
 
-The project is driven by questions. Anthony, 2026-12-01: "things that come
+The project is driven by questions. The project lead, 2026-12-01: "things that come
 from answers to those questions, those cannot be gotten rid of. They can
 be replaced, but as long as the question is there, the answer to that
 question can't be removed." Every governing question, its current answer
@@ -248,7 +248,7 @@ and the code or content that implements it are in
   way of a new rule" never removes an answer. A new rule that conflicts
   with an answer means the question needs a new answer that satisfies
   both (the storehouse cap, removed 2026-12-01 without one, is the case).
-- Only Anthony withdraws a question.
+- Only the project lead withdraws a question.
 - A new question, or a new answer, gets its row when it is written.
 
 `procedure/answers.py` enforces the registry as the pre-commit hook
@@ -309,11 +309,11 @@ is a pointer to it.
    (decision 2026-12-01 "Rule 2 restated from UNDERSTANDING.md §2 and §3").
    "There's an objectively correct way to set up a mastery learning
    system", and it "should be derivable from an appropriate mathematical
-   formulation of the problem" (Anthony, 2026-11-23). The same standard
+   formulation of the problem" (the project lead, 2026-11-23). The same standard
    holds everywhere, process design included. When nothing settles a
    question, or the governing text is unclear or contradicts itself, treat
    it as a research question and work toward an objective answer by
-   default. Do not ask Anthony to rule on it; he has no special authority
+   default. Do not ask the project lead to rule on it; he has no special authority
    on what the right answer is ("I have no authority here... I don't know
    the answer to any of these questions", 2026-11-25). Never ask him for
    permission to do the right thing. The one thing that goes to him is a
@@ -353,9 +353,9 @@ is a pointer to it.
 5. **Items are playgrounds built from one library of skill components,
    not replays of one stored method** (decision 2026-12-01 "Items are
    playgrounds, not replays of one stored method"). Read
-   [`docs/vision/interfaces-in-anthonys-words.md`](docs/vision/interfaces-in-anthonys-words.md)
+   [`docs/vision/interfaces-in-the-project-leads-words.md`](docs/vision/interfaces-in-the-project-leads-words.md)
    before building or changing any interface, item, lesson, test, guide
-   or puzzle; it is Anthony's own statement and it governs. No mode
+   or puzzle; it is the project lead's own statement and it governs. No mode
    refuses a move; an act is right when its production gives its
    response on its actual inputs; an attempt is judged by its end state
    (any valid derivation passes); wrong moves cost only time; undo is
@@ -386,7 +386,7 @@ is a pointer to it.
    content, no learner data or experiments, phrased so the answer is a rule
    Claude can apply alone. Write them straight into `docs/theory/` at the
    next free number and say they are there; do not ask whether to send.
-10. **Anthony is the future Euclid learner.** Reports to him carry process,
+10. **The project lead is the future Euclid learner.** Reports to him carry process,
     procedure and numbers only: no Book I theorems, constructions, proof
     strategies or problem content. He does not review or playtest Book I
     content. Subject specifics live beside the content, not in `docs/`.
@@ -398,10 +398,10 @@ is a pointer to it.
     answer would change. If your own derivation decides it, don't send.
     Start from the problem, not the question: "What is the objective,
     well-defined mathematical problem whose solution would tell you the
-    result" (Anthony, 2026-12-02 13:01). The researchers are for "an
+    result" (the project lead, 2026-12-02 13:01). The researchers are for "an
     ambiguity or a decision that can be settled by a well-defined math
     problem that you don't know the solution to" (11-30 22:39).
-    **An ask is self-contained** (Anthony, 2026-12-01 23:24: "Researchers
+    **An ask is self-contained** (the project lead, 2026-12-01 23:24: "Researchers
     are external. If a request is not fully self contained, it CANNOT BE
     RESOLVED."). The researchers see only the ask. State inline every
     definition, assumption, prior result, rule and constant it uses, with
@@ -426,7 +426,7 @@ is a pointer to it.
 14. **Changing the workflow** is ordinary work under the rule at the top:
     measure the failure first, and remove process as readily as you add
     it.
-15. **No backwards compatibility** (2026-11-26, Anthony's standing rule,
+15. **No backwards compatibility** (2026-11-26, the project lead's standing rule,
     until the game is more or less final). A mechanic change assumes every
     town is deleted and play starts from scratch. Never write save
     migration or conversion, save version fields or checks, legacy
@@ -457,12 +457,12 @@ against `docs/design.md`.
 | Sample the domain | [Note 39](docs/theory/39-sampling-the-domain.md) (S1–S6); [note 50](docs/theory/50-sampling-from-historical-papers.md) (H1–H4, historical papers); [P §7.2](procedure/P.md#72-what-is-given-the-domain-as-a-problem-distribution); for grade 4, [`content/grade4/DOMAIN.md`](content/grade4/DOMAIN.md); for Book I, [`content/euclid-book1/DOMAIN.md`](content/euclid-book1/DOMAIN.md) | — |
 | Write worked solutions (traces) | [P §7.16](procedure/P.md#716-the-worked-solution-comes-first-rules-from-the-answer-only-guides) rules 1–3, 8–12; [`procedure/README.md`](procedure/README.md) (step format) | — |
 | Choose gates, generators, pricing of open choices | Note 15 [§7.11](procedure/P.md#711-rules-for-gates-generators-and-ties), [§7.12](procedure/P.md#712-rules-for-pricing-the-dag-decisions-forcing-with-coupled-givens-and-readings), [§7.13](procedure/P.md#713-edges-are-containment-in-execution), [§7.14](procedure/P.md#714-choosing-the-gates-and-what-a-gate-certifies), [§7.15](procedure/P.md#715-rules-from-the-first-independent-review) (notes [28](docs/theory/archive/28-gates-generators-ties-answer.md), [31](docs/theory/archive/31-scale-delays-decisions-answer.md), [32](docs/theory/archive/32-rigid-realization-answer.md), [34](docs/theory/archive/34-content-blind-pricing-answer.md), [35](docs/theory/archive/35-containment-gate-answer.md), [37](docs/theory/archive/37-certifying-route-sets-answer.md)) | — |
-| Build a teaching interface or skill module | **[`docs/vision/interfaces-in-anthonys-words.md`](docs/vision/interfaces-in-anthonys-words.md) first**; decision 2026-12-01 "Items are playgrounds, not replays of one stored method"; [Note 66](docs/theory/66-tools-as-the-only-write-path.md) (the `interfaces` stage); [note 56 §4](docs/theory/56-correct-by-construction.md#4-interfaces-compiled-from-the-traces) (items are compiled, [`interfaces/src/engine/compile.ts`](interfaces/src/engine/compile.ts)); [P §7.16](procedure/P.md#716-the-worked-solution-comes-first-rules-from-the-answer-only-guides) rules 4–6, 13; brainstorm 08 [§2](docs/brainstorm/08-building-teaching-interfaces.md#2-the-skill-module-contract), [§3](docs/brainstorm/08-building-teaching-interfaces.md#3-how-problems-annotations-and-the-registry-link), [§4](docs/brainstorm/08-building-teaching-interfaces.md#4-automated-gates), [§5](docs/brainstorm/08-building-teaching-interfaces.md#5-independent-review-and-playtest) as amended by its banner (in [§0](docs/brainstorm/08-building-teaching-interfaces.md#0-short-answer)); [brainstorm 07](docs/brainstorm/07-composing-skill-interfaces.md); [note 25](docs/theory/archive/25-interface-composition-answer.md) (adopted in [decision 2026-11-24 “Rules for composed skill tests (theory/25)”](docs/decisions.md#2026-11-24-rules-for-composed-skill-tests-theory25)); [`interfaces/README.md`](interfaces/README.md) | — |
-| Turn sampled problems into game tasks | [`docs/vision/interfaces-in-anthonys-words.md`](docs/vision/interfaces-in-anthonys-words.md); Decision [“Skills come only from procedure P; problems are hands-on tasks”](docs/decisions.md#2026-11-25-skills-come-only-from-procedure-p-problems-are-hands-on-tasks); [P §7.18](procedure/P.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38) (rules from the [resolution of problem 38](docs/theory/archive/38-hands-on-task-answer.md), which holds the exact tests); [`procedure/README.md`](procedure/README.md#what-every-subject-must-store) step 5 | — |
+| Build a teaching interface or skill module | **[`docs/vision/interfaces-in-the-project-leads-words.md`](docs/vision/interfaces-in-the-project-leads-words.md) first**; decision 2026-12-01 "Items are playgrounds, not replays of one stored method"; [Note 66](docs/theory/66-tools-as-the-only-write-path.md) (the `interfaces` stage); [note 56 §4](docs/theory/56-correct-by-construction.md#4-interfaces-compiled-from-the-traces) (items are compiled, [`interfaces/src/engine/compile.ts`](interfaces/src/engine/compile.ts)); [P §7.16](procedure/P.md#716-the-worked-solution-comes-first-rules-from-the-answer-only-guides) rules 4–6, 13; brainstorm 08 [§2](docs/brainstorm/08-building-teaching-interfaces.md#2-the-skill-module-contract), [§3](docs/brainstorm/08-building-teaching-interfaces.md#3-how-problems-annotations-and-the-registry-link), [§4](docs/brainstorm/08-building-teaching-interfaces.md#4-automated-gates), [§5](docs/brainstorm/08-building-teaching-interfaces.md#5-independent-review-and-playtest) as amended by its banner (in [§0](docs/brainstorm/08-building-teaching-interfaces.md#0-short-answer)); [brainstorm 07](docs/brainstorm/07-composing-skill-interfaces.md); [note 25](docs/theory/archive/25-interface-composition-answer.md) (adopted in [decision 2026-11-24 “Rules for composed skill tests (theory/25)”](docs/decisions.md#2026-11-24-rules-for-composed-skill-tests-theory25)); [`interfaces/README.md`](interfaces/README.md) | — |
+| Turn sampled problems into game tasks | [`docs/vision/interfaces-in-the-project-leads-words.md`](docs/vision/interfaces-in-the-project-leads-words.md); Decision [“Skills come only from procedure P; problems are hands-on tasks”](docs/decisions.md#2026-11-25-skills-come-only-from-procedure-p-problems-are-hands-on-tasks); [P §7.18](procedure/P.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38) (rules from the [resolution of problem 38](docs/theory/archive/38-hands-on-task-answer.md), which holds the exact tests); [`procedure/README.md`](procedure/README.md#what-every-subject-must-store) step 5 | — |
 | Scheduler, memory model, which skills are offered | Notes [01](docs/theory/01-formulation.md), [09](docs/theory/09-status-after-three-rounds.md), [10](docs/theory/10-simulation-results.md), [46](docs/theory/46-the-learning-objective.md) (objective), decision 2026-12-01 "No cap on the lessons a player takes" (every ready skill is offered; skill, lesson and review as in design.md's glossary) and the resolutions of [41](docs/theory/archive/41-learned-unit-value-answer.md) (value), [42](docs/theory/archive/42-pass-rules-answer.md) (pass rules) and [44](docs/theory/archive/44-standard-durations-answer.md) (durations); decision [“The scheduler is derived”](docs/decisions.md#2026-11-24-the-scheduler-is-derived-not-copied-from-math-academy); [`game/src/core/`](game/src/core/) | [48](docs/theory/archive/48-bias-terminal-value-answer.md) governs the singleton. [49](docs/theory/archive/49-planner-certificates-and-quitting-answer.md) gives the high-budget continuation, low-budget maintenance rule, day-log guarantees and class-wide quitting result. 49 is answered ([decision 2026-11-26 “Problem 49 answered”](docs/decisions.md#2026-11-26-problem-49-answered-the-high-budget-planner-row-applies-q2b-selects-note-46-quitting-stays-as-applied)): above the hold budget the planner scores leaves with the certified prefix midpoint, with no discount there (implemented in [`game/src/core/prefix.ts`](game/src/core/prefix.ts)). Below it, when every lesson fits, [note 75](docs/theory/75-planner-objective-below-hold.md) governs: rollouts are scored undiscounted with the basket rule's relative value at the leaf (implemented in [`game/src/core/relative-value.ts`](game/src/core/relative-value.ts); the day log stays on the gain bound until a certified error for that value exists). The discount stays provisional only below B_lesson. Attainment of the maximum bias is open and decides nothing. |
-| Economy and pacing | For coins, [`docs/vision/coins-in-anthonys-words.md`](docs/vision/coins-in-anthonys-words.md) first. Notes [11](docs/theory/archive/11-economy-pacing-ask.md), [12](docs/theory/archive/12-economy-pacing-answer.md), [13](docs/theory/archive/13-performance-currencies-harvest-answer.md), [14](docs/theory/14-economy-status.md); decisions on [income](docs/decisions.md#2026-11-24-income-is-a-capped-harvest-funded-by-study), [completion](docs/decisions.md#2026-11-24-finishing-a-construction-frees-resources-for-the-next), [failed lessons](docs/decisions.md#2026-11-24-failed-lessons-earn-no-harvest-credit); notes [76](docs/theory/76-side-currency-gated-by-learning.md), [82](docs/theory/82-side-currency-incentives.md) and [85](docs/theory/85-coin-parameters-from-the-balance-objective.md) for the second currency (note 85's Rules S, B, M and k*, [decision 2026-11-26 “Coin levels per building, priced on the reference path, and puzzle bonuses summed”](docs/decisions.md#2026-11-26-coin-levels-per-building-priced-on-the-reference-path-and-puzzle-bonuses-summed)) | [Note 14](docs/theory/14-economy-status.md#still-open)'s ungameable-pacing question (unposed until a playtest). [Note 88 §4](docs/theory/88-puzzle-budget-and-monument-sizes.md#4-anthonys-three-rules-2026-11-27-0020) computes the puzzle budget and k from Anthony's 2026-11-27 rules ([decision 2026-11-27 “Coin budget and level factor from the completion, leave-one-out and balance rules”](docs/decisions.md#2026-11-27-coin-budget-and-level-factor-from-the-completion-leave-one-out-and-balance-rules); δ₊ = 7 days sourced from him); twelve levels per building are content and their spacing d is computed ([§4b](docs/theory/88-puzzle-budget-and-monument-sizes.md#4b-a-fixed-number-of-levels-2026-11-27-0033)); monuments hold one puzzle each and cost the reference's base coins over the return after their opening, more than a level and at most one session's earnings for players whose puzzle bonus makes up their level lag (non-puzzlers need about 1.3 sessions; [§4c](docs/theory/88-puzzle-budget-and-monument-sizes.md#4c-one-puzzle-per-monument-2026-11-27-0042) Rule M″, Anthony 01:09); open: the tail's length if content makes the rules infeasible ([§4a](docs/theory/88-puzzle-budget-and-monument-sizes.md#4a-anthonys-answer-2026-11-27-0031)); never typed as stand-ins. Every other coin value is computed from the reference path, which [note 90](docs/theory/90-reference-path-member.md) Rule R defines and the stage `game/reference-path` ([`game/pipeline.json`](game/pipeline.json)) writes |
-| Puzzles and monuments | [`docs/vision/coins-in-anthonys-words.md`](docs/vision/coins-in-anthonys-words.md) first; [`docs/vision/interfaces-in-anthonys-words.md`](docs/vision/interfaces-in-anthonys-words.md) §8 (puzzles use the same components); notes [76](docs/theory/76-side-currency-gated-by-learning.md), [95](docs/theory/95-puzzle-set-objective.md), [116](docs/theory/116-puzzle-procedure-stress-test.md) | — |
-| What the player sees, any player-facing text | [`docs/vision/gameplay-in-anthonys-words.md`](docs/vision/gameplay-in-anthonys-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/principles.md`](docs/principles.md) | — |
+| Economy and pacing | For coins, [`docs/vision/coins-in-the-project-leads-words.md`](docs/vision/coins-in-the-project-leads-words.md) first. Notes [11](docs/theory/archive/11-economy-pacing-ask.md), [12](docs/theory/archive/12-economy-pacing-answer.md), [13](docs/theory/archive/13-performance-currencies-harvest-answer.md), [14](docs/theory/14-economy-status.md); decisions on [income](docs/decisions.md#2026-11-24-income-is-a-capped-harvest-funded-by-study), [completion](docs/decisions.md#2026-11-24-finishing-a-construction-frees-resources-for-the-next), [failed lessons](docs/decisions.md#2026-11-24-failed-lessons-earn-no-harvest-credit); notes [76](docs/theory/76-side-currency-gated-by-learning.md), [82](docs/theory/82-side-currency-incentives.md) and [85](docs/theory/85-coin-parameters-from-the-balance-objective.md) for the second currency (note 85's Rules S, B, M and k*, [decision 2026-11-26 “Coin levels per building, priced on the reference path, and puzzle bonuses summed”](docs/decisions.md#2026-11-26-coin-levels-per-building-priced-on-the-reference-path-and-puzzle-bonuses-summed)) | [Note 14](docs/theory/14-economy-status.md#still-open)'s ungameable-pacing question (unposed until a playtest). [Note 88 §4](docs/theory/88-puzzle-budget-and-monument-sizes.md#4-the-project-leads-three-rules-2026-11-27-0020) computes the puzzle budget and k from the project lead's 2026-11-27 rules ([decision 2026-11-27 “Coin budget and level factor from the completion, leave-one-out and balance rules”](docs/decisions.md#2026-11-27-coin-budget-and-level-factor-from-the-completion-leave-one-out-and-balance-rules); δ₊ = 7 days sourced from him); twelve levels per building are content and their spacing d is computed ([§4b](docs/theory/88-puzzle-budget-and-monument-sizes.md#4b-a-fixed-number-of-levels-2026-11-27-0033)); monuments hold one puzzle each and cost the reference's base coins over the return after their opening, more than a level and at most one session's earnings for players whose puzzle bonus makes up their level lag (non-puzzlers need about 1.3 sessions; [§4c](docs/theory/88-puzzle-budget-and-monument-sizes.md#4c-one-puzzle-per-monument-2026-11-27-0042) Rule M″, the project lead 01:09); open: the tail's length if content makes the rules infeasible ([§4a](docs/theory/88-puzzle-budget-and-monument-sizes.md#4a-the-project-leads-answer-2026-11-27-0031)); never typed as stand-ins. Every other coin value is computed from the reference path, which [note 90](docs/theory/90-reference-path-member.md) Rule R defines and the stage `game/reference-path` ([`game/pipeline.json`](game/pipeline.json)) writes |
+| Puzzles and monuments | [`docs/vision/coins-in-the-project-leads-words.md`](docs/vision/coins-in-the-project-leads-words.md) first; [`docs/vision/interfaces-in-the-project-leads-words.md`](docs/vision/interfaces-in-the-project-leads-words.md) §8 (puzzles use the same components); notes [76](docs/theory/76-side-currency-gated-by-learning.md), [95](docs/theory/95-puzzle-set-objective.md), [116](docs/theory/116-puzzle-procedure-stress-test.md) | — |
+| What the player sees, any player-facing text | [`docs/vision/gameplay-in-the-project-leads-words.md`](docs/vision/gameplay-in-the-project-leads-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/principles.md`](docs/principles.md) | — |
 | Game prototype code | [`game/README.md`](game/README.md) (its "choices made here" are labelled stopgaps, not derivations) plus the rows above | — |
 | Write a research ask (an open problem for the researchers) | Rules 9 and 11 above; decisions [“Research asks are about procedure only”](docs/decisions.md#2026-11-24-research-asks-are-about-procedure-only) and [“Research questions go straight into the docs”](docs/decisions.md#2026-11-24-research-questions-go-straight-into-the-docs) | — |
 | Change the workflow | [“Process has to earn its place”](#process-has-to-earn-its-place-read-first) and its decision | — |
@@ -496,7 +496,7 @@ is [`docs/theory/README.md`](docs/theory/README.md).
    date, who decided, what, why). Add a check only under the rule at the
    top.
 
-Do not stop to ask Anthony; do not pick a convention because it is
+Do not stop to ask the project lead; do not pick a convention because it is
 familiar. If the constraints leave a number free, characterize the knobs
 and propose candidate constraints to him (top of this file); don't pick a
 value.
@@ -556,7 +556,7 @@ it prevents. Anything not listed here has no standing; remove it if found.
   useless answers to questions asked before the quantities were worked
   out.
 - **`game/tools/literals.py`** (the game's `literals` stage): refuses
-  numbers typed into core modules instead of computed, which Anthony asked
+  numbers typed into core modules instead of computed, which the project lead asked
   for ("Those should be calculated, not hard coded", 11-26).
 - **`procedure/answers.py`** (the pre-commit hook, under a second):
   refuses removing an answer to a standing question without naming its
@@ -577,7 +577,7 @@ it prevents. Anything not listed here has no standing; remove it if found.
 - Layout: [`README.md`](README.md). Decisions in `docs/decisions.md`;
   theory and research in `docs/theory/` (index in its README); exploration
   in `docs/brainstorm/` (nothing there is decided unless a decision or
-  note 15 adopts it); Anthony's own words in `docs/vision/`; subject
+  note 15 adopts it); the project lead's own words in `docs/vision/`; subject
   content under `content/<subject>/`; the procedure's checks in
   `procedure/`; interfaces in `interfaces/`; the game in `game/`.
 - When a new rule supersedes old text, rewrite or delete the old text in

@@ -248,7 +248,7 @@ These fill gaps no decision covers yet. None is settled design.
       node's daily node recall, by the planner's own undiscounted daily
       integral (`nodeDayFlat` in `src/core/value.ts`), collected at the
       day stamp of a practice of any of its units.
-    - *Computed, never typed* (Anthony, 2026-11-26 23:08; decisions
+    - *Computed, never typed* (the project lead, 2026-11-26 23:08; decisions
       2026-11-26 and 2026-11-27 on coins, note 88 §§4–4b). One function
       per step in `src/core/coin-schedule.ts` takes the reference path as
       data. `referenceRun` plays the reference town's purchases with every
@@ -292,7 +292,7 @@ These fill gaps no decision covers yet. None is settled design.
       ℓ_max = 1 the game shows no coin side
       (`coinsShown`): with every workshop open the total would grow with
       nothing to spend it on (game-ui review 12).
-    - *Picking flourishes* (Anthony, 2026-11-27 00:36). A level is a count.
+    - *Picking flourishes* (the project lead, 2026-11-27 00:36). A level is a count.
       Past the opening, each building offers every flourish of its set not
       yet bought, all at the next level's price; the player picks which,
       in any order (`looks` in the save holds the order for the town's

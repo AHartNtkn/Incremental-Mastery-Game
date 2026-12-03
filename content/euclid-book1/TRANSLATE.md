@@ -19,7 +19,7 @@ selection, and every one is a drag (§7.18 rules 6, 8, 11).
 
 | Convention | Value | Source |
 |---|---|---|
-| Device and pointer | A desktop window and a mouse | Anthony's description of the game as "something like a desktop companion" ([his words](../../docs/vision/gameplay-in-anthonys-words.md)); grade 4's instrument (content/grade4/TRANSLATE.md §1) |
+| Device and pointer | A desktop window and a mouse | The project lead's description of the game as "something like a desktop companion" ([his words](../../docs/vision/gameplay-in-the-project-leads-words.md)); grade 4's instrument (content/grade4/TRANSLATE.md §1) |
 | Canvas | 1,280 × 720 CSS px, the figure drawn in a square region of 640 × 640 px, the rest for cards and the palette | Grade 4's canvas; DOMAIN.md "Position and scale are free, and the canvas fixes them at translation" |
 | Minimum hit target | 44 × 44 CSS px | WCAG 2.2 SC 2.5.5, as in grade 4 |
 | Figure scale | The figure's scale (note 64 J5) drawn at no less than 128 px, so that the margin of note 61 F4 (1°) is at least 2 px at the scale | Note 61 F4; note 64 J5 |

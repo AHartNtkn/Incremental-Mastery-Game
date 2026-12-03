@@ -1,15 +1,15 @@
 # Brainstorm 09: the screen
 
-2026-11-25. Anthony said the first prototype screen was noisy and read like
+2026-11-25. The project lead said the first prototype screen was noisy and read like
 educational software ("The fact that there's a log visible to the player is
 insane"). This note works out what the screen should be, using only
-[`vision/gameplay-in-anthonys-words.md`](../vision/gameplay-in-anthonys-words.md)
+[`vision/gameplay-in-the-project-leads-words.md`](../vision/gameplay-in-the-project-leads-words.md)
 and [`vision/writing-style-references.md`](../vision/writing-style-references.md).
 The tested rules (memory model, planner, harvest) stay as they are. Only the
 part the player sees changes.
 
-> **Amended 2026-11-26** after Anthony played the prototype
-> ([his words](../vision/gameplay-in-anthonys-words.md#bars-text-and-walkthroughs-after-playing-the-prototype);
+> **Amended 2026-11-26** after the project lead played the prototype
+> ([his words](../vision/gameplay-in-the-project-leads-words.md#bars-text-and-walkthroughs-after-playing-the-prototype);
 > [principle 13](../principles.md#13-only-essential-text-the-player-can-always-predict-what-happens-next)).
 > The rule is **only essential text**, not minimal text: if the player
 > can't predict what will happen, an indicator is missing. Every bar counts
@@ -29,7 +29,7 @@ the systems stay underneath.
 ## The screen is the town
 
 The whole screen is the town. The only other thing on it is one small
-counter: coins in the storehouse, and how full the harvest is. Anthony said
+counter: coins in the storehouse, and how full the harvest is. The project lead said
 "the maximum size of the harvest and the rate at which money accumulates can
 still be visible", so the harvest shows as a meter with its cap. The counter
 also says where the harvest is heading (its hourly rate, and when it fills
@@ -78,11 +78,11 @@ Rewards come first: "The player *should* be told beforehand which rewards
 they will get prior to reviews, buildings, harvesting, etc." Every bubble
 shows its reward as a number with an icon. The bubble is the whole offer:
 one tap builds, or starts the research, with no confirming card in between
-(Anthony, 2026-11-25: "Just have the player press one button to build, not
+(the project lead, 2026-11-25: "Just have the player press one button to build, not
 two").
 
 There is no "more" bubble. Asking for extra work would be a new mechanic;
-the prototype has a plain fast-forward button for testing instead (Anthony,
+the prototype has a plain fast-forward button for testing instead (the project lead,
 2026-11-25). Nor is extra work asked for: every ready plot always has its
 build bubble, and when the day's research is done the planner plans more
 (decision 2026-12-01 "No cap on the lessons a player takes").
@@ -125,7 +125,7 @@ available to the player, but it should be presented diagnostically."
 
 ## What is left out of this prototype
 
-- **Roads and the skill graph.** Anthony called them "aesthetic
+- **Roads and the skill graph.** The project lead called them "aesthetic
   nice-to-haves which don't need to be in the first prototype."
 - **Fog and locked plots.** Plots appear only when their skill can be built,
   so the town grows outward as you learn. Hidden plots are a cheap way to

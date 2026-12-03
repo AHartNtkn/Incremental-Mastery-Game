@@ -9,7 +9,7 @@ REG = """# Q
 ## Registry
 | ID | Question | Asked | Current answer | Implemented by | Status |
 |---|---|---|---|---|---|
-| Q-PACING | money that matters? | Anthony | a store cap | `game/economy.ts::export const capacity` | Answered |
+| Q-PACING | money that matters? | The project lead | a store cap | `game/economy.ts::export const capacity` | Answered |
 ## Answers removed
 | ID | Answer removed | Removed in | Replaced by | Approved by | Proposed path |
 |---|---|---|---|---|---|
@@ -52,7 +52,7 @@ class Storehouse(unittest.TestCase):
 
     def test_a_named_replacement_passes(self):
         self.code.write_text("export const reserve = 1;\n")
-        reg = REG.format(removed="| Q-PACING | `game/economy.ts::export const capacity` | x | a reserve rule | Anthony | - |")
+        reg = REG.format(removed="| Q-PACING | `game/economy.ts::export const capacity` | x | a reserve rule | The project lead | - |")
         self.reg.write_text(reg.replace("| `game/economy.ts::export const capacity` | Answered", "| `game/economy.ts::export const reserve` | Answered"))
         self.assertEqual(answers.check(), [])
 
@@ -62,7 +62,7 @@ class Storehouse(unittest.TestCase):
         self.reg.write_text(REG.format(removed="").replace("`game/economy.ts::", "`game/core/economy.ts::"))
         self.assertEqual(answers.check(), [])
 
-    def test_a_question_leaves_only_by_anthony(self):
+    def test_a_question_leaves_only_by_the_project_lead(self):
         self.reg.write_text(REG.format(removed="").split("| Q-PACING")[0] + "## Questions withdrawn\n| Q-PACING | x | Claude |\n")
         self.assertTrue(any("left the registry" in e for e in answers.check()))
 

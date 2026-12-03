@@ -17,23 +17,23 @@ rules, and which documents govern which task.
 
 | Path | What it holds |
 | --- | --- |
-| [`UNDERSTANDING.md`](UNDERSTANDING.md) | Anthony's confirmed statement of what the project is and how to work on it. |
-| [`docs/design.md`](docs/design.md) | **The game's one design**: Anthony's goals (Part A), the resolved research that settles the design within them (Part R), and the design derived from both. Research is the bigger authority; nothing is guessed. Anything that contradicts it is fixed. |
-| [`docs/vision/`](docs/vision/) | Anthony's words verbatim. [`interfaces-in-anthonys-words.md`](docs/vision/interfaces-in-anthonys-words.md) is design.md's interfaces part. |
+| [`UNDERSTANDING.md`](UNDERSTANDING.md) | The project lead's confirmed statement of what the project is and how to work on it. |
+| [`docs/design.md`](docs/design.md) | **The game's one design**: the project lead's goals (Part A), the resolved research that settles the design within them (Part R), and the design derived from both. Research is the bigger authority; nothing is guessed. Anything that contradicts it is fixed. |
+| [`docs/vision/`](docs/vision/) | The project lead's words verbatim. [`interfaces-in-the-project-leads-words.md`](docs/vision/interfaces-in-the-project-leads-words.md) is design.md's interfaces part. |
 | [`docs/questions.md`](docs/questions.md) | Every governing question, its current answer (agreeing with design.md) and the code that implements it. An answer is replaced, never removed, while its question stands. |
 | [`CLAUDE.md`](CLAUDE.md) | The binding working rules and which documents govern which task. |
 | [`procedure/`](procedure/) | Procedure P (`P.md`): how a subject's skills, traces, items and DAG are built, with the tools that build them. |
 | [`docs/decisions.md`](docs/decisions.md) | Decisions in force, with dates and reasons. |
 | [`docs/theory/`](docs/theory/) | The research the design rests on; [`README.md`](docs/theory/README.md) indexes it. External researchers' responses are references in `docs/theory/archive/`. |
 
-Nothing in the repo is kept as a historical record (Anthony, 2026-12-01): superseded text is deleted, and git holds the history.
+Nothing in the repo is kept as a historical record (the project lead, 2026-12-01): superseded text is deleted, and git holds the history.
 
 ### What is built
 
 | Path | What it holds |
 | --- | --- |
 | [`content/grade4/`](content/grade4/) | The 4th-grade subject under procedure P: domain plan (`DOMAIN.md`), bank, traces and translation. Tasks follow the [task construction from note 38](docs/theory/archive/38-hands-on-task-answer.md). |
-| [`content/euclid-book1/`](content/euclid-book1/) | Book I under procedure P (note 15 §7.16). Subject content: Anthony does not read it. |
+| [`content/euclid-book1/`](content/euclid-book1/) | Book I under procedure P (note 15 §7.16). Subject content: the project lead does not read it. |
 | [`interfaces/`](interfaces/) | The teaching-interface engine, subject kits, item compiler and the gate suite (`npm run gates`). |
 | [`game/`](game/) | The playable dev prototype: town, harvest economy, day planner, lessons and reviews on the interfaces engine. Runs the grade 4 DAG, the demo DAG. |
 | [`sim/`](sim/) | Simulators behind the scheduler and economy notes, with raw results. |

@@ -32,7 +32,7 @@ results are the obstructions and the specific constructions below.
 | What fixes it? | A **small refund when a topic is bought (or its lesson completed)**, paid in the same session. Example: every topic costs 1, savings are capped just under 2, and each purchase refunds a small e. A player arrives with less than 2 (can't buy two outright: not abundant) but the refund lets a second slot clear (not blocked). Refunds can be a vanishing share of income. | 13 "One currency attains the literal target", 12 Thm 4 |
 | Cost of that cap on calendar-time income | On the calibrated worst path, 25/31 ≈ 81% of potential time income is never collected. Moot under the study-funded harvest (decisions.md), where calendar time doesn't earn anyway. | 13 |
 | Steep prices for matched fast/slow players (single slot, pointwise) | Minimum per-topic growth is **exactly κ**, and the slow player then always holds a share 1 − 1/κ of income unspent. Confirms our Corollary 1 sharply. | 12, 13 |
-| Several currencies (Anthony's idea) | **Not needed for pacing**: one currency with cap + refund already hits the target. **Can't beat the burst bound** without refunds. Fresh currencies can replace steep growth only in the narrow pointwise sense, needing ⌈N/k(h, κ)⌉ currencies. Pricing topics in their prerequisites' currencies has no uniform guarantee and doesn't make review pay track learning value. | 13 |
+| Several currencies (the project lead's idea) | **Not needed for pacing**: one currency with cap + refund already hits the target. **Can't beat the burst bound** without refunds. Fresh currencies can replace steep growth only in the narrow pointwise sense, needing ⌈N/k(h, κ)⌉ currencies. Pricing topics in their prerequisites' currencies has no uniform guarantee and doesn't make review pay track learning value. | 13 |
 | Our proposed log-potential income r = a·exp(c·knowledge) | **Fails completely**: income is bounded, so quitting earns the same long-run growth as learning. | 12 Q3 |
 | Is any design aligned (money-optimal ⇒ learning-optimal)? | **Adaptive, yes**, if the economy sees the scheduler's modeled recall: post the first price as k·exp(c·∫recall dt) with small refunds; log-wealth growth then equals c × the learning objective for every policy. **Static, no** for discounted learning (delay-and-replay argument); for average learning it depends on the memory law. | 12 Q3 |
 | Study-funded harvest (current decision) with rate g(review interval): is any g aligned under log-growth? | **No, for every g**: harvest wealth grows subexponentially, so "earn one harvest and quit" is money-optimal. Alignment has to be judged with a different monetary objective (total harvest); for a given finite problem there is an exact LP test. | 13 Q5(a) |
@@ -75,14 +75,14 @@ results are the obstructions and the specific constructions below.
 5. **The interval rate g is a genuine trade-off, not a derivation.** Flatter
    g is fairer across ability and especially across daily budgets; log(1+I)
    rewards the right reviews best in the small test. log(1+I) is the
-   compromise: it keeps the coherence Anthony wanted (longer interval, more
+   compromise: it keeps the coherence the project lead wanted (longer interval, more
    income) at roughly 2× ability spread and 4× budget spread at 40 topics,
    against about 1.9× and 2.2× for a flat rate. Giving failed lessons no
    study credit reduces the ability spread further.
 
 ## Still open
 
-- ~~Which g~~: Anthony chose log(1 + I) (decisions.md, 2026-11-24).
+- ~~Which g~~: the project lead chose log(1 + I) (decisions.md, 2026-11-24).
 - ~~Whether to add the refund~~: adopted, framed as resources freed when a
   construction finishes (decisions.md, 2026-11-24).
 - ~~How failed lessons are credited~~: no harvest credit for failed lessons;

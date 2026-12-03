@@ -66,7 +66,7 @@ solution, §7.16). A notion the item's statement uses that another part of
 the text defines enters the solution by its definition: applying that
 definition is a step (its own production and key), and every property of
 the notion the solution needs is proved inside it from the target (design
-A6, Anthony's choice "Any solvable with Book I alone", 12-02 18:24). The
+A6, the project lead's choice "Any solvable with Book I alone", 12-02 18:24). The
 item is out only when it has no such solution: when its notion's
 definition cannot be applied with the target's productions (a theory of
 ratio for magnitudes in general, numbers as measures, solids, another
@@ -95,7 +95,7 @@ key only when it is the first item to use that production.
 1. List every admitted instrument (note 50 H1, H3) and transcribe its
    items.
 2. Class each item part (H4). A reproducing part has weight 0 and adds no
-   key (§7.9 item 7 as Anthony's target sets it).
+   key (§7.9 item 7 as the project lead's target sets it).
 3. For every other part, decide C4 and, if in, write a sketch.
 4. Trace in full every item whose sketch has a key not yet traced.
 5. Stop when every part is screened, or earlier when V(Π) is covered

@@ -1282,7 +1282,7 @@ export function posedFamily(item: Item<CState>, seeds: (() => Item<CState>)[], r
   return self;
 }
 
-/** n problems of one family posed side by side as one item (G14, Anthony 2026-12-01: a problem should be
+/** n problems of one family posed side by side as one item (G14, the project lead 2026-12-01: a problem should be
  *  solvable only by knowing what to do). A single act with few responses (a yes-or-no decision is 1/2)
  *  cannot be made hard to guess by any drag design, and decoy pieces would leave the prompt unclear about
  *  which piece it asks of; asking it of n independent instances makes a guess pass with the product of

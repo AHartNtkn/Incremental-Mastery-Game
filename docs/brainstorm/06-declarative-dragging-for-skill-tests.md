@@ -1,6 +1,6 @@
 # Brainstorm 06: declarative dragging as the interface for skill tests
 
-2026-11-24. Anthony's ask: investigate declarative dragging, a library and
+2026-11-24. The project lead's ask: investigate declarative dragging, a library and
 a theoretical framework for building simple direct-manipulation interfaces,
 as a unified way to build intuitive visual interfaces for skill tests. Cover
 compass-and-straightedge geometry, and especially domains that aren't
@@ -20,7 +20,7 @@ proposed nodes. Which of them are separate skills is the open question of
 
 Prototypes: [`prototypes/dragging/`](../../prototypes/dragging/) (five working
 interfaces, with model tests), also playable at
-<https://claude.ai/artifact/RpgfAurASMCPTp3RVTEg6b> (private to Anthony).
+<https://claude.ai/artifact/RpgfAurASMCPTp3RVTEg6b> (private to the project lead).
 
 ## 0. Short answer
 
@@ -39,7 +39,7 @@ Four things follow, and each lines up with something already in the docs:
 2. **What a problem tests is written down in its drag specs.** Whether only
    legal moves are offered decides whether "recognising which move applies"
    is part of the problem. Whether the result is previewed decides whether
-   "carrying the move out" is. Anthony's distinction between using a move,
+   "carrying the move out" is. The project lead's distinction between using a move,
    recognising when it applies, and combining moves becomes a set of
    explicit switches, so a problem's components are fixed by its
    construction rather than tagged afterwards
@@ -152,7 +152,7 @@ sequence tests choosing and ordering rules. Chaining in one drag
 (`withSnapRadius` with chaining) is available but not used here, because one
 drop per step keeps the log clean.
 
-This is the point most relevant to Anthony's concern about granularity.
+This is the point most relevant to the project lead's concern about granularity.
 "Use the move", "recognise when it applies" and "combine moves" are
 different things a problem can ask for, and with these interfaces which of
 them a given problem asks for is decided by its code, not by a tag someone
@@ -328,7 +328,7 @@ The test-mode previews are hidden by `blind`
 (`prototypes/dragging/src/blind.ts`), a custom Dragology modifier that keeps a
 drag's drop state but renders the starting state instead.
 
-## For Anthony
+## For the project lead
 
 1. Should Dragology be the default for the prototype's construction and
    place formats (it fits the decided browser platform), with typed input

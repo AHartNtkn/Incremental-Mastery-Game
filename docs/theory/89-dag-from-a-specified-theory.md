@@ -2,7 +2,7 @@
 
 **Status:** research (Claude, 2026-11-29); answered from existing results. It adds no rule, and no research ask is sent (`research-asks.md` A1 exit, §6). Governs: what a fully specified theory supplies to procedure P and to judging a DAG; why no research ask is sent (research-asks.md A1). Update this line and the index row if a later note turns any part into a rule (CLAUDE.md, "How to settle an open question" step 4).
 
-**The question.** Anthony, 2026-11-28: most skill-graph work treats the
+**The question.** The project lead, 2026-11-28: most skill-graph work treats the
 nodes as black boxes related at best by statistical correlation. When the
 subject is a fully specified theory (mathematics, or the formalized parts
 of physics and chemistry), the theory is a structured, well-defined

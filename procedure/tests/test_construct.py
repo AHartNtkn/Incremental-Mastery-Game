@@ -202,7 +202,7 @@ class FreeCommits(unittest.TestCase):
 
 
 class Reproduction(unittest.TestCase):
-    """check.py reproduces the constructions on the stored sources. Since Anthony's 2026-12-01 choice
+    """check.py reproduces the constructions on the stored sources. Since the project lead's 2026-12-01 choice
     ("Allow single-step problems for every skill, relaxing the anchor check"), a written anchor where a
     sampled problem already anchors the atom is allowed, so every DAG node has a single-step item."""
     def test_written_anchor_where_not_missing_is_allowed(self):

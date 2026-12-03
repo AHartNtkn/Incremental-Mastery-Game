@@ -3,8 +3,8 @@
 **Status:** program index (Claude, 2026-11-30); open. Governs: the program of questions on coordinating content work across Claude threads: its decisions, their order, the inputs the asks cite (objective, measured record, model class), and each ask's status. Update the status table (§5) whenever an ask is sent, answered or applied.
 
 2026-11-30. Claude, as the program's orchestrator. Procedure only.
-Opened from Anthony's messages of 2026-11-30 00:25 to 00:35 UTC
-([his words](../vision/anthony-in-his-own-words.md#how-the-work-is-coordinated)):
+Opened from the project lead's messages of 2026-11-30 00:25 to 00:35 UTC
+([his words](../vision/project-lead-in-own-words.md#how-the-work-is-coordinated)):
 the workflow is mostly post-hoc checks and permission sequences, it is
 inefficient, and correcting it failure by failure will never settle "a
 design that we should actually believe in". The design is to be settled
@@ -46,7 +46,7 @@ decision runs (A6's no-decision row).
 ### 2.1 The objective (I1)
 
 <a id="objective"></a>
-From Anthony's statement of what the process is for (his words of
+From the project lead's statement of what the process is for (his words of
 2026-11-30, cited above) and the binding standard of done (CLAUDE.md rule
 3, decision 2026-11-25 "Done means the governing procedure produced the
 work"):
@@ -230,7 +230,7 @@ records the inputs as read at the start). Route: expected to be settled
 by Claude's derivation (A4 second exit: the expected lost work under a
 session-stop hazard is lower for kept units at any hazard above zero, and
 other work no longer waits), which a Claude note records. Answers
-Anthony's "a way to set it up so the session length doesn't matter".
+the project lead's "a way to set it up so the session length doesn't matter".
 
 **C7. What a change to a tool or rule must carry.** Lands in
 `procedure/kernel.json`, `pipeline.py bless`, `verify.py` `check_kernel`,
@@ -253,11 +253,11 @@ diff is checked by the reviewer). Status quo: the author patches the
 artefact and the next full review checks it. Route: settled after M5 by
 derivation or ask.
 
-**C8. Where an open question goes.** Decided by Anthony on 2026-11-30
+**C8. Where an open question goes.** Decided by the project lead on 2026-11-30
 (decision 2026-11-30 "A question a well-defined question can settle goes
 to the researchers"): a decision or ambiguity that a well-defined
 question can clear goes to the outside researchers as an open-problem
-note, not to Anthony and not to improvisation.
+note, not to the project lead and not to improvisation.
 
 ## 4. What is already derived for C1
 
@@ -379,7 +379,7 @@ files occurred under the status quo too, so they do not separate the
 options. M6 now shows no quality cost on the record, but the record's
 other-thread changes were made with the builder's leave or within a
 narrow brief, so they may be easier than what open editing brings. Because the choice relaxes a
-control, it was put to Anthony, who adopted open editing (decision
+control, it was put to the project lead, who adopted open editing (decision
 2026-11-30 "Any thread may change a tool (note 92 C4)"); that adoption,
 not this derivation, is what the decision rests on. `m6.py` rerun
 on later history supplies the quality term under open editing: if other
@@ -392,13 +392,13 @@ as its unknown.
 | Decision | Inputs | Ask | Status |
 |---|---|---|---|
 | C1 when a review stops | I1, I3, M1, M3 | none (separated) | Status quo stands: re-review until clean is best at the measured point (§4.2) |
-| C2 what gets reviewed | C1, M9 | none (separated for theory, A2 exit for content) | Note 96: full review stays; review 4 passed: one reviewer separated against for theory; two independent reviewers per theory round, decided 2026-11-30 (Anthony adopted); content waits on its d |
-| C2b reviewer focus (Anthony, 03:19) | M9, M10′ | none (project property) | Note 97: not separated; the record cannot decide it (power 0.13–0.24), and a seeded test (≈2,800 reads) does not repay on any sourced horizon, so GG stands |
-| C3 construction against inspection | M5, M8 | none (the unknowns are this project's own costs) | Applied to M8 in [note 94](94-fixes-and-construction.md) §2: Decided 2026-11-30 "Recurring defect kinds stay with review; no new automated guard on the remaining work" (note 94 §2, Anthony approved); reopened on recurrence, a cheaper construction, or new subjects |
-| C4 who may change a tool | M4, M6 | — (quality term open) | Adopted by Anthony 2026-11-30 ("Any thread may change a tool (note 92 C4)"); M1's quality claim withdrawn after review 1 F2; M6 finds other threads' changes no more defective on the record; reopened if `m6.py` on later history shows them worse |
+| C2 what gets reviewed | C1, M9 | none (separated for theory, A2 exit for content) | Note 96: full review stays; review 4 passed: one reviewer separated against for theory; two independent reviewers per theory round, decided 2026-11-30 (the project lead adopted); content waits on its d |
+| C2b reviewer focus (the project lead, 03:19) | M9, M10′ | none (project property) | Note 97: not separated; the record cannot decide it (power 0.13–0.24), and a seeded test (≈2,800 reads) does not repay on any sourced horizon, so GG stands |
+| C3 construction against inspection | M5, M8 | none (the unknowns are this project's own costs) | Applied to M8 in [note 94](94-fixes-and-construction.md) §2: Decided 2026-11-30 "Recurring defect kinds stay with review; no new automated guard on the remaining work" (note 94 §2, the project lead approved); reopened on recurrence, a cheaper construction, or new subjects |
+| C4 who may change a tool | M4, M6 | — (quality term open) | Adopted by the project lead 2026-11-30 ("Any thread may change a tool (note 92 C4)"); M1's quality claim withdrawn after review 1 F2; M6 finds other threads' changes no more defective on the record; reopened if `m6.py` on later history shows them worse |
 | C5 what one thread holds | C4, M4 | — | After C4 |
 | C6 how a long stage runs | I1, I2 | none (separated) | Decided by note 93; R1 and R2 on main (review 21, 3e1b8a42); grade 4's certify wrap pending |
 | C7 what a change must carry | C1, M3 | — | After C1 |
 | C8 where an open question goes | — | — | Decided 2026-11-30 |
 | C9 how a fix is made | M5, M7 | none (the unknowns are this project's own process) | M7 measured ([note 94](94-fixes-and-construction.md) §1): content F0 stands; theory not separated after M7b and M9 exhausted the record, so F0 stands (no-decision) |
-| C10 why a theory note takes so many rounds (Anthony, 2026-11-30 13:30) | I3, M9, M13 | — | Model (`92-measurements/rounds.py`) predicts 19.7 rounds at the measured point with two reviewers, against note 98's 19; M13 measured: defect fixes breed most later findings (0.95–1.4 children per defect fixed); note 103: answering side claims by deletion not separated, status quo stands, its deciding rate measured from the record (M15); defect-fix method measured going forward (M14); side and defect fixes committed apart so M15 can attribute; passed reviews 13 and 14 |
+| C10 why a theory note takes so many rounds (the project lead, 2026-11-30 13:30) | I3, M9, M13 | — | Model (`92-measurements/rounds.py`) predicts 19.7 rounds at the measured point with two reviewers, against note 98's 19; M13 measured: defect fixes breed most later findings (0.95–1.4 children per defect fixed); note 103: answering side claims by deletion not separated, status quo stands, its deciding rate measured from the record (M15); defect-fix method measured going forward (M14); side and defect fixes committed apart so M15 can attribute; passed reviews 13 and 14 |

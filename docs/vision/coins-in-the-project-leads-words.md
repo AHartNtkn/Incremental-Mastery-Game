@@ -1,6 +1,6 @@
-# Coins in Anthony's words
+# Coins in the project lead's words
 
-Everything Anthony has said about the secondary currency (coins; once
+Everything the project lead has said about the secondary currency (coins; once
 "the gold economy"): what it is for, what it buys, how prices grow,
 puzzles, monuments, balance, pace, and how its numbers are set. His words
 are copied exactly, with the date and time (UTC) and the message id. He

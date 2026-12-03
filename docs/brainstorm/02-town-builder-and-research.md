@@ -1,10 +1,10 @@
 # Brainstorm 02: town builder and the research bar
 
-Round two (2026-11-23). Anthony's response to round one, plus Claude's
-follow-up thinking. Nothing here is decided, though several of Anthony's
+Round two (2026-11-23). The project lead's response to round one, plus Claude's
+follow-up thinking. Nothing here is decided, though several of the project lead's
 points were promoted to [`principles.md`](../principles.md) (8 to 10).
 
-## Anthony's reactions to round one
+## The project lead's reactions to round one
 
 - **Echoes (B)** don't fit ordinary skills well. They might fit **projects**:
   the capstone pieces some courses have, which combine many learned skills to
@@ -17,7 +17,7 @@ points were promoted to [`principles.md`](../principles.md) (8 to 10).
 - **Repair / decay framings** (roads breaking, etc.) are rejected. See
   principle 9.
 
-## Anthony's concept: town / kingdom / institution building
+## The project lead's concept: town / kingdom / institution building
 
 **Topics are purchased buildings.**
 - The player spends resources to buy new topics, like buying tracks in the
@@ -50,7 +50,7 @@ points were promoted to [`principles.md`](../principles.md) (8 to 10).
   to new topics.
 - This is mechanically identical to decay but framed entirely positively.
 
-Anthony isn't wedded to the town framing: the point is the abstract mechanic,
+The project lead isn't wedded to the town framing: the point is the abstract mechanic,
 and other framings could carry it.
 
 ## Claude's follow-up
@@ -90,7 +90,7 @@ is coming") instead of a threat. It also does three things for free:
   as well as decorative, and the player sees why advanced topics are worth
   more.
 - **Permanent boosts mean the number stops being a readout of retention.**
-  That's the trade Anthony is choosing (positive framing over honesty), and
+  That's the trade the project lead is choosing (positive framing over honesty), and
   it seems right. Worth naming so we don't drift back.
 
 ### The purchase gate
@@ -122,7 +122,7 @@ over there?" moments live.
 
 ### Projects as wonders
 
-Anthony's project idea fits naturally as **wonders**: large structures beside
+The project lead's project idea fits naturally as **wonders**: large structures beside
 the town that need outputs from many buildings across districts, and that are
 completed by a capstone project rather than a review. They're also the
 natural place for an echo-like element, if there is one: a finished wonder

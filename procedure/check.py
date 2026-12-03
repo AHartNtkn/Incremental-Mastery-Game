@@ -390,7 +390,7 @@ class Checker:
                       f"{' (order differs)' if an.get('order') != built['order'] else ''}"
                       f"{f'; anchors differ at {diff[:5]}' if diff else ''}; rebuild it")
         # a written single-step problem of an atom a sampled problem anchors is allowed: it is that atom's
-        # node's item in the DAG (Anthony, 2026-12-01)
+        # node's item in the DAG (the project lead, 2026-12-01)
 
 
     # ---- step 5: translation into hands-on items (note 15 §7.18)

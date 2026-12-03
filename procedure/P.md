@@ -56,7 +56,7 @@ no code refuses yet are listed in
 
 ## 7. Identifying the skills, and their grain
 
-Revised 2026-11-24 after Anthony's follow-ups. Before anything can be
+Revised 2026-11-24 after the project lead's follow-ups. Before anything can be
 organized into a graph, someone has to decide *what the skills are*, and how
 finely to cut them. This is where AI breakdowns fail most often. The section
 is built the way a mathematical answer should be: a positive procedure, and
@@ -201,7 +201,7 @@ top of things already known. Recurse on any step that is itself unfamiliar
 until every step is one the learner can already do. Then line up worked
 solutions of slightly different problems: whatever the harder one's solution
 does that the easier one's doesn't is a unit, and most such differences have
-no name. (This is the procedure Anthony's group arrived at for self-study
+no name. (This is the procedure the project lead's group arrived at for self-study
 with a notebook.) The rest of this section states it exactly; §7.4 proves
 what it guarantees.
 
@@ -338,7 +338,7 @@ case, and the gap between them is a leap. The unnamed nodes are the gaps.
 6. *Package.* A stage is a set of bank problems with the same atom set.
    Every DAG node is one skill with one new unit, taught by one lesson
    (decision 2026-11-25 "One new unit per lesson"); nothing groups stages
-   or skills into topics (design.md, Skill: Anthony 12-02 01:06, "I have
+   or skills into topics (design.md, Skill: the project lead 12-02 01:06, "I have
    no clue what a topic is, and I never approved such a thing"). Every
    integrative atom is taught by the stage whose problems first contain
    it.
@@ -1167,7 +1167,7 @@ open; [note 28](../docs/theory/archive/28-gates-generators-ties-answer.md) answe
 
 ### 7.13 Edges are containment in execution
 
-Decision 2026-11-25 (Anthony): the DAG is fixed from content and never
+Decision 2026-11-25 (the project lead): the DAG is fixed from content and never
 from data. It restores the rule established at the start of the project:
 sub-skills are read off an example execution. Each skill has one
 interface; when its execution needs a sub-skill's result, the player
@@ -1456,7 +1456,7 @@ with the unit list.
    trace fixes which components and givens the item offers and is its
    intended solution (decision 2026-12-01 "Items are playgrounds, not
    replays of one stored method";
-   [`docs/vision/interfaces-in-anthonys-words.md`](../docs/vision/interfaces-in-anthonys-words.md)).
+   [`docs/vision/interfaces-in-the-project-leads-words.md`](../docs/vision/interfaces-in-the-project-leads-words.md)).
    Every trace step can be made as one player commit, on the step's inputs
    as the interface lays them out (the thing worked on is the thing the
    step reasons about), and a decision on the trace is posed as a commit.
@@ -1675,7 +1675,7 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
    template per step type, used in every occurrence (practice, gates,
    holes), never switched by family.
 8. **Every commit is a drag; there is no text input** (amended
-   2026-12-01; Anthony: "I'm going to be against text input... in the
+   2026-12-01; the project lead: "I'm going to be against text input... in the
    long run, in the grand scheme of mathematics, what we really want are,
    like, formula builders"). Every step is committed by dragging on its
    input carriers. Writing a number, a word or a formula is done by
@@ -1683,12 +1683,12 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
    the position the player chose may express a computed value in the same
    production; a scale that places the mark itself performs the
    computation. 𝒯 is empty.
-9. **Random input must rarely solve an item** (Anthony, 2026-12-01: "how
+9. **Random input must rarely solve an item** (the project lead, 2026-12-01: "how
    likely is randomized input actually going to solve the problem? And if
    it has a very high likelihood, that is an issue"). An attempt passes on
    any valid derivation of the answer (decision 2026-12-01 "Items are
    playgrounds, not replays of one stored method";
-   [`docs/vision/interfaces-in-anthonys-words.md`](../docs/vision/interfaces-in-anthonys-words.md)),
+   [`docs/vision/interfaces-in-the-project-leads-words.md`](../docs/vision/interfaces-in-the-project-leads-words.md)),
    so the item's guess rate is the chance that random play reaches a
    passing end state. Each commit offers m distinct responses of which a
    are right; the rate is bounded by the sum, over the derivations the
@@ -1747,7 +1747,7 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     selection, evidence ranking or canonical tie-break is required; those
     (and the note 86 restriction on changing a template that looks wrong)
     are withdrawn. A template that looks wrong when rendered is changed:
-    "would you be proud of this?" (Anthony, 2026-11-26) is the test.
+    "would you be proud of this?" (the project lead, 2026-11-26) is the test.
 12. **The game's problems are our own.** A skill's pool is the problems
     the game poses for it, POOL_PROBLEMS of them (note 129): problems
     written for that skill, each stored with its step-checked worked
