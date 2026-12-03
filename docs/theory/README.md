@@ -65,7 +65,7 @@ Next free number: **142**.
 | [133](133-pool-covers-the-skill.md) | Claude's research | Resolved, built: a scored problem that skips a case observes nothing about it (note 42); blame credits only executed units and the node's own unit; pools need no case cover for the verdict | which problems a family's stored pool holds (content/grade4/procedure/tools/pool.py) |
 | [134](134-when-the-sample-has-every-skill.md) | Claude's research | In progress | How much of an admitted domain must be traced before the skill set is complete: every admitted item, unless every key the productions can form is already covered; screening by proof sketch, full traces for witnesses; the S3 trace test reads existence of a target-only solution |
 | [140](140-free-method-choice.md) | Claude's research | Resolution, built | the plan decision of a stored worked solution (note 54 C4; content/euclid-book1/procedure/tools/solve.py solver) |
-| [141](141-book-one-solvability-by-models.md) | Claude's research | In progress | the C4 verdict of a screened part whose known solutions cite results outside the target (note 134; content/euclid-book1/procedure/domain/screen/) |
+| [141](141-book-one-solvability-by-models.md) | Claude's research | Resolution, applied | the C4 verdict of a screened part whose known solutions cite results outside the target (note 134; content/euclid-book1/procedure/domain/screen/) |
 
 ## Interfaces
 
