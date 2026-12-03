@@ -235,6 +235,10 @@ def search(rule, sig, a, goal, budget):
                 taken = {tup[k]["pt"] for k in range(len(sig)) if k != i and sig[k] == "pt"
                          and not isinstance(tup[k], Hole) and not any(i in g and k in g for g in share)}
                 cands = [c for c in pts if c["pt"] not in taken]
+                # the names the check that read the hole accepts (productions._name_of): exact
+                allowed = getattr(e, "allowed", None)
+                if allowed is not None:
+                    cands = [c for c in cands if c["pt"] in allowed]
             else:
                 cands = [f for f in a["fact"] if P.port_ok(sig[i], f)]
             for c in cands:
@@ -336,6 +340,9 @@ def _menus_for_trace(flat, steps, givens, palette, read_last):
                     incomplete = True
                     continue
                 if prod["concludes"] is not None and not goal <= prod["concludes"]:
+                    continue
+                rel = P.RELATION.get(other)
+                if rel is not None and not all(k.startswith(rel + ":") for k in goal):
                     continue
                 if known.get((other, scope, goal)):
                     menu.add(other)

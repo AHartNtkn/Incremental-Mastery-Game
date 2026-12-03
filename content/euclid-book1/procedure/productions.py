@@ -187,12 +187,26 @@ def fact_letters(*fs):
     return out
 
 
+def _name_of(p, allowed):
+    """p's name, read for a check that accepts only the names in `allowed`.
+    Where p is not yet bound (the menu search's hole, which raises on any
+    read), the exception carries `allowed`: the search then binds only
+    those names, which is exact, since any other name fails this check at
+    once on the same earlier inputs."""
+    try:
+        return p["pt"]
+    except BaseException as e:
+        if not isinstance(e, (AssertionError, KeyError, TypeError)):
+            e.allowed = set(allowed)
+        raise
+
+
 def named_in(ps, names_):
     """Each point is one the facts are written with. A production whose result is
     checked against its facts asserts this first, point by point, so that a
     point it cannot use fails before any other point is read."""
     for p in ps:
-        assert p["pt"] in names_
+        assert _name_of(p, names_) in names_
 
 
 def named_seq(ps, names_):
@@ -200,8 +214,9 @@ def named_seq(ps, names_):
     one figure), checked point by point."""
     seen = set()
     for p in ps:
-        assert p["pt"] in names_ and p["pt"] not in seen
-        seen.add(p["pt"])
+        n = _name_of(p, set(names_) - seen)
+        assert n in names_ and n not in seen
+        seen.add(n)
 
 
 def two_sides(f1, f2):
@@ -4673,6 +4688,9 @@ def _held(rule, fn, many=False):
             want = PRODUCTIONS[rule]["concludes"]
             if want is not None and not got <= want:
                 raise ContractError(f"{rule} concluded {sorted(got)}, declares {sorted(want)}")
+            rel = RELATION.get(rule)
+            if rel is not None and not all(k.startswith(rel + ":") for k in got):
+                raise ContractError(f"{rule} concluded {sorted(got)}, declares the relation {rel}")
         return r
     return run
 
@@ -4691,6 +4709,14 @@ def _held_want(rule, fn):
         return out["r"]
     return want
 
+
+# The relation every result of a production states, where its kinds are open (concludes None: the
+# terms' sorts vary) but its relation is fixed. The menu search passes over such a production when the
+# step's goal states another relation, which it could never give (tools/menus.py); _held holds every
+# run to it (a ContractError otherwise).
+RELATION = {"ax.trans": "=", "ax.add": "=", "ax.subtract": "=", "ax.halves": "=", "ax.doubles": "=",
+            "ax.add_unequal": ">", "ax.trans_unequal": ">", "ax.subtract_unequal": ">",
+            "ax.halves_unequal": ">", "ax.whole_part_sum": ">"}
 
 for _r, (_ports, _kinds) in DECL.items():
     _p = PRODUCTIONS[_r]
