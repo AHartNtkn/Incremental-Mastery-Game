@@ -8,11 +8,11 @@ commits, note 91), each family's layout and parameter support, the refused types
 mass, and the commits the kit reads (TRANSLATE.md §5): per bank problem, trace and step, the listed
 responses, the template's number of distinct responses and the right one.
 
-The parameter supports. Every Book I family declares real ranges, so rule 12 certifies it by cells
-(construct.cells_from_cuts) with a proof per cell (resolution of problem 38 §6). No cell proof is written
-yet: each sampled family's support is recorded as "outstanding", an uncovered obligation that
-check.py --stage translate reports by name, never a pass (TRANSLATE.md §4). A written anchor has no
-parameters: its Θ is its one stored, step-checked instance, so it is enumerated.
+The supports (§7.18 rule 12). A sampled family's support is its stored pool (tools/pool.py, the pool
+stage): its sampled problem and the problems chosen farthest first from it, each with step-checked
+worked solutions; there is no parameter set to certify. A family with no stored pool yet is
+"outstanding", which check.py --stage translate reports by name. A written anchor has no parameters: its
+Θ is its one stored, step-checked instance, so it is enumerated.
 
 Run from content/euclid-book1/procedure:
     python3 tools/record.py                       (writes translation.json; the pipeline's translate stage)
@@ -102,10 +102,34 @@ def support(fid, fam, anchor):
         C.enumerated_support({**fam, "id": fid})          # refuses a parameter an anchor should not have
         return {"status": "certified", "method": "enumerated", "thetas": [{}], "instances": 1, "anchor": fid,
                 "covers": "rule 12 over a one-instance Θ: the anchor's stored trace, step-checked when written"}
-    C.param_domain({**fam, "id": fid})                    # refuses a declaration no certificate can cover
-    return {"status": "outstanding", "method": "cells",
-            "covers": "no cell proof yet (resolution of problem 38 §6; TRANSLATE.md §4): an uncovered obligation, "
-                      "reported, not a pass. The sweep's draws (sweep.json) are evidence, never a certificate"}
+    f = HERE / "pool" / f"{fid}.json"
+    if not f.exists():
+        return {"status": "outstanding", "method": "pool",
+                "covers": "no stored pool (run the pool stage, tools/pool.py): an uncovered obligation, reported, not a pass"}
+    p = json.loads(f.read_text())
+    return {"status": "certified", "method": "pool", "pool": f"procedure/pool/{fid}.json", "instances": p["problems"],
+            "covers": "rule 12 over the stored pool: the sampled problem and the chosen ones, each stored with worked "
+                      "solutions step-checked as it was chosen (tools/pool.py); route conformance is the gates'"}
+
+
+def commits_of(occ, types):
+    """The commits the kit reads (TRANSLATE.md §5), per problem, trace and step: the listed responses,
+    the template's number of distinct responses and the right one, for the selected template of every
+    type in `types`. tools/instances.py writes the stored instances' commits by it too."""
+    commits = {}
+    for rule, os_ in sorted(occ.items()):
+        tpl = (types.get(rule) or {}).get("template")
+        if not tpl:
+            continue
+        for st, ctx in os_:
+            for t, mode, m, a in T.counts(rule, st, ctx):
+                if t != tpl or m is None:
+                    continue
+                size = len(st.get("options") or []) if m == "free" else m
+                listed, size, right = T.responses(t, rule, st, ctx, size)
+                commits.setdefault(ctx["problem"], {}).setdefault(str(ctx["trace"]), {})[ctx["at"]] = \
+                    {"listed": listed, "size": size, "right": right, **({"free": True} if m == "free" else {})}
+    return commits
 
 
 def record(only=None):
@@ -145,26 +169,14 @@ def record(only=None):
         out_f[f] = rec
 
     # the commits the kit reads, for the selected template of every type the build keeps
-    commits = {}
-    for rule, os_ in sorted(occ.items()):
-        tpl = (types.get(rule) or {}).get("template")
-        if not tpl:
-            continue
-        for st, ctx in os_:
-            for t, mode, m, a in T.counts(rule, st, ctx):
-                if t != tpl or m is None:
-                    continue
-                size = len(st.get("options") or []) if m == "free" else m
-                listed, size, right = T.responses(t, rule, st, ctx, size)
-                commits.setdefault(ctx["problem"], {}).setdefault(str(ctx["trace"]), {})[ctx["at"]] = \
-                    {"listed": listed, "size": size, "right": right, **({"free": True} if m == "free" else {})}
+    commits = commits_of(occ, types)
 
     w = weights()
     total = sum(w.values())
     lost = sum(w[f] for f in refused)
     rec = {"about": "Book I's build record (note 15 §7.18 rule 14): written by tools/record.py from translation_types.json; "
-                    "the selection is construct.select's (rule 11). Supports are outstanding until each family's cell "
-                    "proofs exist (TRANSLATE.md §4).",
+                    "the selection is construct.select's (rule 11). Each sampled family's support is its stored pool "
+                    "(tools/pool.py; §7.18 rule 12).",
            "conventions": conv, "media": [], "types": types, "families": out_f, "option_faces": option_faces(problems),
            "refused": {"types": obstructed,
                        "families": {f: {"reason": out_f[f]["refused"], "types": refused[f]} for f in sorted(refused)},

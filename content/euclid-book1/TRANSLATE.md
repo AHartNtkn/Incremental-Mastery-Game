@@ -9,7 +9,7 @@ candidates are `procedure/translation_types.json`, written by the types stage
 (`procedure/tools/translate.py`); the build's record is
 `procedure/translation.json`, written only by the translate stage, and
 `python3 procedure/check.py content/euclid-book1 --stage translate` checks it.
-The parameter-range certificates take note 83 and the sweep stage as input.
+Each family's support is its stored pool (§4).
 
 This file states the instrument and the candidates. It declares no list of
 step types to be typed or dragged: that is an output of the selection
@@ -140,9 +140,15 @@ and a typed fact gives no response to it.
 
 Not built yet.
 
-## 4. Parameter certificates (rule 12)
+## 4. The stored pool (rule 12)
 
-Not built yet. Input: note 83 and the sweep stage (`sweep.json`).
+A family's pool is its sampled problem and the problems chosen farthest
+first from it (`procedure/tools/pool.py`, the pool stage; P §7.3 step 1):
+the family's own draw from its box proposes candidates, and a candidate is
+kept only when its worked solutions pass the bank's checks (replay, figure
+findings, checker, menus) and use only step types the bank shows. There is
+no parameter set to certify. The sweep stage (`sweep.json`) stays a
+robustness check of the box; it is not the pool.
 
 **The centre's reading (note 83's question left to this stage).** A reading
 of two points, one constructed as the midpoint of two others, is that

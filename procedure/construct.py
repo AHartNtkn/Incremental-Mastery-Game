@@ -26,11 +26,13 @@ implementing the rule a second time (note 56 §2).
                           rule 12)
   cells_from_cuts(...)    a box partition of the declared ranges (integer or real), from cut
                           points: covering and disjoint by construction
+  far(a, b)               how different two stored problems (or step inputs) are: the distance a
+                          pool is chosen by, farthest first (P §7.3 step 1, §7.18 rule 12)
 
 A construction refuses (ConstructionError) when its inputs cannot yield a
 valid artefact; it never writes a partial or failing one.
 """
-import importlib.util, itertools, json, pathlib
+import importlib.util, itertools, json, math, pathlib
 
 ROLES_NEVER_MERGED = {"execute", "infer", "recognize"}
 ROLES_MERGEABLE = {"choose", "scope"}   # §7.17 item 2: only choices and scopes merge
@@ -820,3 +822,21 @@ def cells_from_cuts(fam, cuts):
             cell["upper_open"] = upper_open
         cells.append(cell)
     return cells
+
+
+# ---------------------------------------------------------------- the pool's distance (§7.3 step 1)
+
+def far(a, b):
+    """How different two problems (or step inputs) are: the log distance between numbers, summed over the
+    parts of a list or of a problem's givens, and 1 for any other difference (a word, a missing part).
+    A pool is its sampled problems and candidates chosen farthest first by it (§7.18 rule 12; decision
+    2026-12-02 "A pool is chosen, not drawn")."""
+    if a == b:
+        return 0.0
+    if isinstance(a, dict) and isinstance(b, dict):
+        return sum(far(a.get(k), b.get(k)) if k in a and k in b else 1.0 for k in set(a) | set(b))
+    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        return sum(far(x, y) for x, y in zip(a, b))
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool) and not isinstance(b, bool):
+        return abs(math.log1p(abs(a)) - math.log1p(abs(b)))
+    return 1.0

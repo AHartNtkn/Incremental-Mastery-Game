@@ -94,7 +94,6 @@ def why(e):
 
 def run(fid, params):
     """'pass', ('out', the box's reason) or the first failure, as a string."""
-    fam = FAMS[fid]
     params = json.loads(json.dumps(params))   # the snap moves it in place, and the checker reads it
     P.RELATION_LOG.clear()
     try:
@@ -104,6 +103,14 @@ def run(fid, params):
     except Exception as e:
         return f"solver: {type(e).__name__} {str(e)[:160]}"
     g.pop("goal", None)
+    return findings(fid, params, g, traces)
+
+
+def findings(fid, params, g, traces):
+    """'pass', or the first failure of a solver's worked solutions: the
+    replay of their steps, the figure findings, the family's checker and two
+    names at one place (the bank's checks; tools/pool.py reads it too)."""
+    fam = FAMS[fid]
     C = checker()
     for m, t in traces:
         C.errors = []

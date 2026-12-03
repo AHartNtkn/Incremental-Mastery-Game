@@ -34,6 +34,8 @@ import catalog as C          # noqa: E402
 import productions as P      # noqa: E402
 import translate as TR       # noqa: E402
 import chart as CH           # noqa: E402
+sys.path.insert(0, str(PROC.parents[2] / "procedure"))
+from construct import far    # noqa: E402,F401  the pool's distance, shared by every subject (P §7.3 step 1)
 
 OUT = PROC / "pool"
 # the pool holds POOL_PROBLEMS problems (the bank and SEEDS chosen problems), the distinct problems a skill
@@ -203,20 +205,6 @@ def draw(cls, seed, kw):
         if g:
             return g
     return None
-
-
-def far(a, b):
-    """How different two problems (or step inputs) are: the log distance between numbers, summed over the
-    parts of a list or of a problem's givens, and 1 for any other difference (a word, a missing part)."""
-    if a == b:
-        return 0.0
-    if isinstance(a, dict) and isinstance(b, dict):
-        return sum(far(a.get(k), b.get(k)) if k in a and k in b else 1.0 for k in set(a) | set(b))
-    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
-        return sum(far(x, y) for x, y in zip(a, b))
-    if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool) and not isinstance(b, bool):
-        return abs(math.log1p(abs(a)) - math.log1p(abs(b)))
-    return 1.0
 
 
 def candidates(fid, cls, seen):
