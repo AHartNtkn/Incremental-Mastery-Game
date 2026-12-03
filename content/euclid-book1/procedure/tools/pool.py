@@ -240,7 +240,7 @@ def main(argv):
                  for k, i in enumerate(chosen)]
         rec = {"family": fid, "problems": len(bank[fid]) + len(seeds), "of": POOL_PROBLEMS,
                "candidates": len(gs), "solver_refused": refused[fid], "passed_over": dict(passed.most_common()),
-               "checked": len(known[fid]), "check_seconds": round(spent[fid], 1),
+               "checked": len(known[fid]),
                "bank": [{"problem": q["id"], "givens": q["givens"]} for q in bank[fid]], "seeds": seeds}
         (OUT / f"{fid}.json").write_text(json.dumps(rec, separators=(",", ":"), ensure_ascii=False) + "\n")
         short = "" if rec["problems"] >= POOL_PROBLEMS else "  SHORT"
