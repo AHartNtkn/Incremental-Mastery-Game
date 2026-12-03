@@ -2,7 +2,7 @@
 
     python3 game/tools/seed_layout.py <subject>
 
-A starting point for the authored layout (decision 2026-11-23 "Fixed, authored town layout"), written once and
+A starting point for the authored layout (design.md, the player's screen: the layout is ours), written once and
 then edited by hand like any chosen input; it refuses to overwrite an existing layout.json. The town is a disc
 of plots on an offset grid around the hall (the cells nearest the hall, so spacing is even), cut into one sector per district: the units' id prefix (`pv`, `frac`, ...). A composite
 node (an id with no dot, a problem family) joins the district of the prefix most of its components share.

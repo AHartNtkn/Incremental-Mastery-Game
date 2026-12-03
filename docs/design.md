@@ -281,10 +281,6 @@ available, they should dominate the other options" (11-26 18:58).
   sitting" "defeats the point of mastery learning" (11-25 01:04). A
   composite skill's lesson teaches that one skill, doing its components
   together; the components are learned in their own lessons first.
-- **Finishing a construction frees resources, shown as a reward.** "the
-  player should perceive it as a reward rather than a refund. Or framing it
-  as 'freeing up resources being used for construction' would make
-  diegetic sense" (11-24 19:11).
 
 ### A5. Reviews: research bars at each building
 

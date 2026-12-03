@@ -78,7 +78,7 @@ export type BuildingFile = { upgrades?: Flourish[]; spots?: Point[] };
  *  from game/content/<subject>/town/, each optional, and its SVG files by path under town/ without ".svg"
  *  (scenery/<part>, buildings/<node>/building and buildings/<node>/<upgrade id>, monuments/<id>). What it leaves out comes from game/content/town-defaults/,
  *  and a plot from the stopgap of game/README.md choice 1. Chosen inputs, the town's art (decision 2026-11-23
- *  "Fixed, authored town layout"), never derived from learner data. */
+ *  design.md "Philosophy: the player's screen"), never derived from learner data. */
 export type TownFiles = { layout?: Layout; buildings?: Record<string, BuildingFile>; monuments?: Monument[]; art?: Record<string, Sprite> };
 
 /** A monument and its one puzzle (note 88 §4c), named by id. The puzzle is a chosen input (note 76 §4 item 5),

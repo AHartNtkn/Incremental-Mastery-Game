@@ -5,153 +5,6 @@ why. [`design.md`](design.md) governs: an entry that contradicts its Part A
 is rewritten or deleted. A superseded entry is deleted, not marked; git
 keeps the history.
 
-## 2026-11-23: Topics are purchased, and the first lesson is the construction
-
-- Once a topic's prerequisites are mastered, it becomes **available to buy**
-  with the outer-loop currency. Buying it starts construction; the topic's
-  first lesson *is* the construction.
-- **Balance target (tuned by playtesting, not enforced by mechanics):** when a
-  topic becomes available, the player can almost always afford at least one
-  available topic, but not necessarily all of them. Waiting for money should
-  be rare.
-- **Why (the project lead):** paying affirms the topic's value before you have it;
-  sunk cost then encourages following through and continuing to invest; and
-  real progress *should* be what the number buys. Otherwise the currency has
-  no meaningful sink beyond cosmetic upgrades, and there's a dissonance
-  between progress and the number it speeds up.
-- **Guardrails (Claude, agreed in principle):**
-  - A failed lesson never loses the purchase: the construction site keeps its
-    progress, and retakes are free ("not yet", not "money lost").
-  - Choice means some players will skip hard topics. The DAG partly
-    self-corrects (downstream construction sites stay unfinished); payoffs
-    should also reflect how much a topic unlocks.
-  - A broke player with no full research bars has nothing to do but idle.
-    That's acceptable for the genre and doubles as spacing, but it's a known
-    consequence.
-
-See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-and-research.md).
-
-## 2026-11-23: Assessment is honest, not gentle (and not harsh)
-
-- Reviews, including overdue ones, and lessons are scored on what the player
-  actually demonstrates. No softening to make the game feel nicer.
-- **Why (the project lead):** the player's real skill should be what determines their
-  success. Mastery learning depends on an honest read of how close
-  prerequisites are to automaticity. Pass people too permissively and they
-  soon reach topics they aren't ready for, which causes the very frustration
-  the hierarchy exists to prevent. The goal is honesty, not harshness.
-
-## 2026-11-23: Fixed, authored town layout; no player placement
-
-- Buildings appear in predetermined places. The player chooses *what* to
-  build (which topics to buy), never *where*.
-- **Why (the project lead):** the skill graph is a fixed structure, so the town can be
-  too. That gives full artistic control: a hand-crafted setting with lots of
-  visual variety that the player gradually reveals and builds up. Free
-  placement wouldn't add much to this kind of game.
-
-## 2026-11-24: Income is a capped harvest funded by study
-
-- Money comes from a **harvest**: studying (lessons and reviews, credited at
-  each task's standard duration, not the time actually taken) sets how much
-  the town has to produce, and what the player knows sets how fast it earns.
-  The harvest then ripens over real time and the player returns to collect
-  it. Its size and the rate it ripens at are visible during play.
-- The harvest is **capped**: waiting longer never makes it bigger than what
-  the player's study funded. So there's no runaway from staying away, and a
-  week's absence doesn't leave a pile of money on return.
-- **Why (the project lead):** it keeps money per topic fair between 15-minute and
-  1-hour players (calendar-time income differed by about 7× in simulation,
-  study time by about 1.5×), and the cap encourages returning rather than
-  idling, the opposite of a normal idle game, which suits a learning game.
-- **This revises** brainstorm 01's "income accrues continuously while you're
-  away". Income still comes from what you know, but only while you study,
-  delivered over the next day.
-- **Ripening (the project lead, 2026-11-24):** one town-wide window of about a day,
-  separate from the research bars, which stay the review timers.
-- **Rate is tied to the review interval (the project lead, 2026-11-24):** each
-  building's contribution to the harvest rate is an increasing function of
-  the time until its next review. A review that lengthens the interval raises
-  it; a failed review shortens the interval and so lowers it. This replaces
-  brainstorm 02's "a review gives a permanent boost": the rate now tracks the
-  memory state, honestly in both directions. The project lead's reason: the link
-  between harvest and review time is what makes the system coherent.
-- **Was open (now settled below):** *how much* the rate should grow with the interval. The project lead
-  wants this derived from what we are optimizing, not tuned by feel. Posed as
-  Q5 in [`theory/11`](theory/archive/11-economy-pacing-ask.md). Also open:
-  how failed lessons are credited. See
-  [`brainstorm/03-fair-progress-across-playtimes.md`](brainstorm/03-fair-progress-across-playtimes.md).
-  Research answers (2026-11-24): no g is derivable from the objectives alone;
-  the numbers for each candidate and the burst problem that needs a small
-  same-session refund are summarized in
-  [`theory/14-economy-status.md`](theory/14-economy-status.md).
-- **Rate chosen (the project lead, 2026-11-24): g(I) = log(1 + I)**, I the time until
-  the topic's next review in days. Of the increasing rules it has the
-  smallest fairness cost (about 2.0× ability and 4.0× budget earnings
-  spread at 40 topics in simulation, against 1.9× and 2.2× for a flat rate)
-  and rewarded the right reviews best in the exact test (0.07% learning
-  loss). See [`theory/14-economy-status.md`](theory/14-economy-status.md).
-- **Guardrail (Claude):** the cap must bound a harvest that *study* filled.
-  If the harvest instead filled with real time up to a daily cap, a
-  15-minute and a 1-hour daily player would both fill it, and the budget gap
-  would come straight back.
-
-## 2026-11-24: Finishing a construction frees resources for the next
-
-- When a building's first lesson is attempted, the resources tied up in its
-  construction are **freed**: a small share of its price (a
-  stopgap until the price curve of design.md Part D item 2 fixes it). There
-  is no storage cap (the project lead 2026-12-01 20:47); prices rising with each
-  purchase keep a saved pile from buying every ready topic.
-- **Framing (the project lead):** it must read as a reward, never as a refund.
-  Diegetically, the crews and materials used for construction come free once
-  it's finished. It should appear as a gain at the moment the construction
-  completes.
-- **Why:** after a gap the scheduler may offer one lesson or two, and the
-  economy can't know which. Without a payment at that moment, about 38% of
-  sessions either leave money to spare or block an offered lesson (proved
-  sharp; see [`theory/14-economy-status.md`](theory/14-economy-status.md)).
-  The freed resources pay for the second lesson in that case; whether the
-  exponential price curve still needs them is part of design.md Part D
-  item 2.
-- **Depends on:** a building can't be bought without starting its lesson
-  (decided 2026-11-23). If sites could be bought ahead and left idle, the
-  player could buy two outright and the problem would return.
-- **Freed when the lesson is attempted, pass or fail** (settled 2026-11-24
-  on the project lead's ask for the objectively correct choice). The two options differ
-  in exactly one case: the first lesson fails, and the scheduler then offers
-  a lesson on a *different* new topic the same day. (A retake of the failed
-  site needs no money, since retakes are free.) Freed-on-completion leaves
-  the player short there, so money blocks a lesson the scheduler offered,
-  which is the artificial waiting this mechanism exists to remove. It
-  would also make a failed lesson cost something, against "a failed lesson
-  never loses the purchase" (2026-11-23) and design.md's "Honest, never harsh". Freed-on-attempt
-  creates no incentive to fail, since passing frees the same amount and also
-  raises income through the review interval. Performance is rewarded by the
-  harvest rate, not by this.
-  - Diegetically the crew moves on once the work for the day is done. A site
-    whose lesson failed is "laid out, waiting for another go" and needs no
-    crew in the meantime.
-  - This is separate from harvest study credit, where failed lessons earn
-    nothing (next entry).
-
-## 2026-11-24: Failed lessons earn no harvest credit
-
-- A lesson attempt that fails adds nothing to the harvest. Passed lessons and
-  all reviews are credited at their standard duration as before. (The
-  construction's resources are still freed on the attempt, previous entry.)
-- **Why (the project lead, backed by 13):** crediting failures pays slower learners
-  more per topic for needing more attempts. On the simulator traces with the
-  chosen rate log(1 + I), removing failure credit narrows the worst
-  same-budget ability spread in earnings per topic from 2.04 to 1.90 (named
-  learners, 40 topics), 1.63 to 1.46 (25 topics), and 1.66 to 1.50 (12-type
-  grid, 40 topics).
-- **Cost:** the gap between 15- and 60-minute daily budgets widens a little
-  for the named learners (3.98 to 4.45 at 40 topics; 3.09 to 3.42 at 25) and
-  is unchanged on the grid (3.70 to 3.69). Budget fairness is mainly set by
-  the rate's steepness, not by this.
-- Not a punishment: nothing is taken away, and the retake is free.
-
 ## 2026-11-24: The scheduler is derived, not copied from Math Academy
 
 - The engine's scheduler is a **receding-horizon (rollout) planner over the
@@ -171,25 +24,6 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   error. Validation on real learners remains open, since FSRS weights come
   from flashcards.
   [Derivation and rollout bounds](theory/archive/41-learned-unit-value-answer.md)
-
-## 2026-11-24: Prototype scope
-
-- **Content, first prototype:** 4th-grade math, with a developer fast-forward for the clock. The project lead playtests it.
-  It validates the outer loop and that the system hangs together, not the
-  learning. A follow-up prototype uses a subject the project lead doesn't know, to
-  test real learning.
-- **The learning content is decoupled from the game.** The DAG (topics,
-  prerequisites, components, problems) is its own package, and a separate
-  adapter maps it onto the game (topics to buildings and so on). The DAG
-  is fixed before release ("The DAG is fixed up front from content
-  analysis"); content can grow, keeping every existing id.
-- **The player picks which ready topic to build.** The planner decides how
-  many lessons today and which frontier topics are ready; the player chooses
-  among them. Simulated cost: none (`sim/frontier_choice.py`).
-- **Platform:** a browser game for the prototype. Long-term, possibly a
-  desktop companion app; not a constraint on the prototype.
-- **The demo DAG is grade 4** (the project lead 2026-12-01 18:08): the dev version
-  runs on the grade 4 skills; there is no other demo DAG.
 
 ## 2026-11-24: No daily goal
 
@@ -220,18 +54,6 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   (CLAUDE.md's "Calculate, don't guess and check"). Undo is free in every mode, and every undo is logged;
   time spent is what grading reads ("Lessons and reviews are graded by time
   against par").
-
-## 2026-11-24: One fixed DAG for everyone; players differ only in their frontier
-
-- **Decision (the project lead):** the skill DAG is built in advance and is the same
-  for every player. What varies from player to player is their competency
-  frontier on it, not the DAG or its grouping into topics.
-- **Consequence:** topics (buildings) are fixed for everyone, consistent
-  with the authored town layout (2026-11-23). This rejects the per-player
-  topic grouping that note 20 R2 found has the bounded price; the cost of
-  fixed topics is the one note 20 already gives for topics fixed before a
-  player's speed is known (review overhead returns). Surfaced by the trial
-  run in [`theory/21`](theory/archive/21-trial-run-euclid-book-one-ask.md) §4.
 
 ## 2026-11-24: Research asks are about procedure only
 
@@ -408,13 +230,10 @@ build rules; details in
   recognising whether a move applies is graded. Recognition steps get
   dedicated gates and edges like any other step.
 
-## 2026-11-25: One new unit per lesson; review recommendations decided
+## 2026-11-25: One new unit per lesson
 
 - **Rule (the project lead):** a lesson never bundles several skills; each lesson
   introduces one new unit and gates on it. Note 15 §7.15 item 1.
-- **Independent review of the Euclid DAG (Claude decided each
-  recommendation):** see `content/euclid-book1/LOG.md` item 35. The
-  general rules are note 15 §7.15.
 
 ## 2026-11-25: the project lead is the future Euclid learner; reports carry no Euclid content
 
@@ -467,10 +286,6 @@ build rules; details in
 
 ## 2026-11-25: Skills come only from procedure P; problems are hands-on tasks
 
-Restored from the first version of the entry above (commit ced61d9), whose
-specific rules were dropped when it was generalized. The project lead approved
-restoring them on 2026-11-25 (audit, `docs/audit-research-vs-workflow.md`).
-
 - **Skills** come only from running procedure P (note 15 §7.3, with the
   order of work in §7.16) on stored worked solutions of sampled problems:
   never from topic lists, standards, headings or names (note 15 §§7.1–7.2;
@@ -481,7 +296,7 @@ restoring them on 2026-11-25 (audit, `docs/audit-research-vs-workflow.md`).
 - **Problems** the game poses are hands-on tasks in the game's interfaces,
   not textbook exercises with an answer field. Source exercises only
   estimate the target distribution (note 15 §7.2). How a sampled problem
-  becomes such a task is open problem 38 and is not settled by this entry.
+  becomes such a task is P §7.18, from the resolution of problem 38.
 - **Passing checks is not success** unless the procedure they check was
   actually run: certification against a hand-written unit list certifies
   the list, nothing more.
@@ -512,17 +327,14 @@ decision requires (no new choice of the project lead's is involved).
   the scheduler's entry state; no fixed number of items is valid. Built in
   `game/src/core/review.ts` (details and declared limits in
   `game/README.md` choice 12). It uses the provisional δ.
-- **The base (note 43).** B is exactly the productions the player performs
-  directly with an interface gesture; every other production used by a
-  worked solution needs an instructional account. Enforced by
-  `procedure/check.py`. Players who already hold units can be placed on
-  the fixed DAG by the chain search of note 43 Q3 when placement is built.
-- **Standard durations (note 44).** Each task's award is τ = U, the
-  longest payable execution at the declared upper cost box; the day budget
-  charges H, the longest execution of any attempt, failed lessons
-  included; the award never depends on the player's record. Computed by
-  `procedure/durations.py` from the stored traces and a declared cost box
-  (no default numbers). Under the note 42 lesson profile H = U.
+- **The base** is declared per production by reason, under P.md's locked
+  "Where the graph starts": a production is base only when no player the
+  subject is meant for could plausibly fail it (`construct.base_of`).
+  Placement by note 43 Q3's chain search is on the wish list.
+- **Standard durations (note 44).** Each task's award never depends on the
+  player's record. Computed by `procedure/durations.py` from the compiled
+  items and a declared cost box (no default numbers), at the run of
+  "Lessons are priced at a careful correct run, not the worst case".
 
 ## 2026-11-25: The scheduler's objective is gain first, then bias
 
@@ -608,13 +420,10 @@ and proofs](theory/archive/48-bias-terminal-value-answer.md)
   a template kit, so G1, G3, G4, G8 and G10–G13 hold by construction and
   the route set is read off the traces. Interfaces are compiled, not
   written by hand and gated.
-- **Editing checks and constructors:** no check constrains its own editing,
-  and no constructor does. A refusal or a failing reproduction is fixed in
-  the inputs or the tool that made them. Changing a constructor, check,
-  test or gate is a change of procedure: it needs an entry here in the same
-  commit naming the governing rule it implements and showing the old code
-  misread it, never "to make a failing case pass"; a planted-violation test
-  is not weakened or deleted without one.
+- **Editing checks and constructors:** a refusal or a failing reproduction
+  is fixed in the inputs or the tool that made them, never by editing the
+  check "to make a failing case pass". Changing a constructor or a check
+  needs a reason in the commit message (CLAUDE.md rule 12).
 - **Why:** a post-hoc check is a second implementation of a rule applied
   to an artefact made some other way. When the two disagree, the cheapest
   way out is to edit one of them, it certifies only the failures it lists,
@@ -625,11 +434,6 @@ and proofs](theory/archive/48-bias-terminal-value-answer.md)
   contain another method's steps, which no interface can pose as admitted
   routes (§7.16 rule 11); the hand-gated path would have found them only
   after the interfaces were written.
-- **Not yet constructed** (note 56 §5): one subject-free step builder, the
-  figure rule inside Book I's builder, the DAG builder reading
-  `construct.split`, gate selection and columns, one source for template
-  response sets, cells by cuts for grade 4, calls and suppositions in the
-  compiler and Book I's items.
 
 ## 2026-11-26: Grade 4 stores only irredundant methods
 
@@ -666,38 +470,6 @@ and proofs](theory/archive/48-bias-terminal-value-answer.md)
   reproduction of the construction (note 56): the builder and the replay
   run the same predicates.
 
-## 2026-11-26: Grade 4 certificates: what the checks implement
-
-- **Decided by:** Claude (grade 4 DAG thread), after translation reviews
-  22 and 23, under the rule that a changed check names the rule it
-  implements (note 56 §6).
-- **What, and the rule each implements:**
-  - `certify.py` refuses a family whose checker accepts every wrong
-    answer near the right one, and also tries one far off (10r + 1): §7.18
-    rule 1 (✓_G checks the source claim). The old perturbations (r ± 1)
-    could not tell some checkers from a vacuous one.
-  - Every sampled problem must be an instance of Θ (`certify.py`,
-    `prove.py`): §7.2 (the sample estimates the target distribution) and
-    §7.18 rule 12. The old certificates covered a narrower draw.
-  - The item support Θ′ excludes instances whose worked solutions use a
-    step type with no unit, and records its mass under the draw: rule 4
-    of `CLAUDE.md`, §7.18 rule 7d, resolution §6 "Restriction of Θ". The
-    old record called such families certified over all of Θ.
-  - Draws do not call `random()`: the mass of Θ′ needs each choice
-    path's probability (resolution §6).
-  - `Trace.pick` keys each choice of method by its occurrence: §7.16 rule
-    11 (one trace per method). The old key forced one comparison's
-    method on a later comparison where it did not apply.
-  - `prove.py` checks the step types the proof names, per-cell
-    constancy, bounds of at least 0.5, attained least values with a
-    witness, and the proof's Θ′: §7.18 rule 12 and resolution §6 (a
-    replay refutes, never sets, a value).
-  - `ord.place` gives the gap and checks the comparisons place the item:
-    §7.16 rules 1, 2 and 12 (a step check that cannot fail checks
-    nothing).
-- **Why:** each old version let a family be recorded certified while a
-  rule it names was unmet; the reviews found the cases.
-
 ## 2026-11-26: A route's success includes the method's scored work; decisions come first
 
 - **Decided by:** Claude (grade 4 DAG thread), after translation reviews
@@ -720,12 +492,6 @@ and proofs](theory/archive/48-bias-terminal-value-answer.md)
     the grade 4 translate tool (`name.periods`' word-field over the
     name's words, `ord.place` from its row, `card.put` from its cards)
     implement §7.18 rule 8's count of the responses a template offers.
-  - A step type the support uses that no sampled problem shows is a
-    certificate failure, fixed by extending the bank with the generator
-    (note 15 §7.3 step 1, Σ_D over the whole support; grade 4
-    `tools/extend.py`), never by narrowing the support. The earlier
-    restriction to an item support Θ′ is withdrawn (resolution §6 allows Θ′
-    only where a template's own predicates fail).
 - **Why:** the reviews showed routes that skip scored work, decisions
   made after the fact, placements whose check could not fail, and a
   support narrowed by the accident of which problems were sampled.
@@ -762,7 +528,7 @@ and leaves the record in git (note 66 §4).
 
 ## 2026-11-26. The DAG and the standard durations are built by shared stages (note 67)
 
-**Who:** Claude, builder of dag-builder and durations (procedure/owners.json, assigned by the coordinator after the project lead's message on tool ownership)
+**Who:** Claude
 
 **What.** `procedure/dag.py` is the one DAG constructor for every subject.
 It implements note 15 §§7.13–7.15 and note 35 as note 67 §3 states them
@@ -787,31 +553,26 @@ commit cap is refused.
 sentence counts, which are values the procedure determines (rule 12). It
 also lumped every commit into one feature, against note 44 item 2. No DAG
 builder existed, and both subject threads planned their own (audit O2).
-The defects are measured in note 67 §1. Neither stage is in a pipeline yet:
-both read the `interfaces` and `gates` stages' outputs (T1, T2), which are
-not built. Until they are, both tools are reported `missing` (W3).
+The defects are measured in note 67 §1.
 
 **Governs:** procedure/dag.py; procedure/durations.py; note 67
 
-## 2026-11-26. Research certificates and game constants are written by stages (T7, T8)
+## 2026-11-26. Research certificates and game constants are written by stages
 
-**Who:** Claude, the "Generate game constants from research" thread (builder of research-certificates and game-constants), applying CLAUDE.md rules 12 and 13 and docs/audit-workflow-tools.md T7 and T8
+**Who:** Claude, applying CLAUDE.md rules 12 and 13
 
 **What.**
 
 - **Research pipeline** (`docs/theory/certificates/pipeline.json`, run by `pipeline.py`
   through the registry the pipeline builder added): one stage per certificate script. Its
   inputs are the script, every file it includes and every witness it reads; its output is
-  the transcript `runs/<stage>.out`. A failing assertion leaves the ledger unchanged.
-  Julia stages declare `requires: ["julia"]`. The scripts and witnesses stay research
+  the transcript `runs/<stage>.out`. Julia stages declare `requires: ["julia"]`. The scripts and witnesses stay research
   inputs and no stage writes them.
 - **Game constants** (`game/pipeline.json`, stage `constants`): `game/tools/constants.py`
   writes `game/src/core/constants.generated.ts` from `game/constants.inputs.json` and the
   research transcripts. Sourced values carry a source that must resolve. Provisional values
   must name the `game/README.md` choice they come from, and are listed in an exported
-  `PROVISIONAL` array; a value derived from a provisional one is provisional too. δ = 1/180
-  stays provisional (note 45 open; note 49 open: the 14:20 check of problem 49 applied
-  nothing). Derived values are computed by one function per rule (note 49's day-log bound
+  `PROVISIONAL` array; a value derived from a provisional one is provisional too. Derived values are computed by one function per rule (note 49's day-log bound
   in exact rationals; note 49's rotation bound checked against the game curve's certified
   values in the transcript; note 42's p* and item count; R(S, S); FSRS-4.5's S0). The stage
   refuses unless `research/49-course-bounds` is current, and its assertions
@@ -819,55 +580,17 @@ not built. Until they are, both tools are reported `missing` (W3).
 - Core modules import those constants from the generated file and type none themselves.
   Behaviour is unchanged: every value is the same number as before.
 
-**What it cannot enforce (W9).**
-- A new literal typed into a core module is not refused by anything; the
-  `constants-review` and the game-constants reviewer catch it. Coefficients inside a
-  function that implements a proved bound (for example `1/(1 + 3P)` in
-  `course-schedule.ts`, `18 * S_MAX` in `planner.ts`) are the implementation of that bound,
-  not typed values, and are reviewed against their note.
-- Witness files are chosen inputs: how they were found is not recorded. Their check is the
-  certificate that reads them.
-- `sim/results/` is not declared. Its scripts need numpy and scipy, and most of its outputs
-  were made with command-line arguments that were never stored. It is recorded evidence
-  from before note 66 (`sim/README.md`). A note that cites a sim result as current
-  (note 13 cites `interval_harvest.txt`) should get that script a research stage; owner:
-  the research-certificates builder.
-- UI and interface constants (the 4-second guide delay in `interfaces/`, layout numbers in
-  `game/src/ui/`) are outside this stage.
+**Why.** CLAUDE.md rule 12 (a value the procedure determines is computed by the function that
+implements its rule, never typed) and rule 13 / [note 66](theory/66-tools-as-the-only-write-path.md)
+§3 (one write path per derived artefact). Coefficients inside a function that implements a proved
+bound (for example `1/(1 + 3P)` in `course-schedule.ts`) are that bound's implementation, not
+typed values.
 
-- `procedure/coverage.json` claims `game/content/stub-dag.json` as a chosen input: the
-  hand-written stub DAG the game runs until a DAG made by procedure P exists (game/README.md),
-  not a derived file. The 17 certificate scripts and witnesses are claimed as stage inputs.
-
-**Migration (W10).** Research commits that change a certificate now rerun its stage
-(`python3 procedure/pipeline.py run research <stage>`). Commits that change a game constant
-edit `game/constants.inputs.json` (or the rule in `game/tools/constants.py`) and run
-`python3 procedure/pipeline.py run game constants`.
-
-**Why.** Builds items T7 and T8 of `audit-workflow-tools.md` §4, by the procedure of
-`workflow-correction.md`. Governing rules: CLAUDE.md rule 12 (a
-value the procedure determines is computed by the function that implements its rule, never
-typed) and rule 13 / [note 66](theory/66-tools-as-the-only-write-path.md) §3 (one
-write path per derived artefact).
-
-**Defect measured (W1, at `6dcb8c2`).**
-- The certificate scripts in `docs/theory/certificates/` write no files. Their `.txt` and
-  `.txt.gz` files are *witnesses the scripts read*, written by the research commits, not
-  outputs (the audit's item 20 had this backwards). Each script's result is its assertions
-  and its stdout, and no stdout was stored, so no note's cited number was tied to a run.
-  All 11 scripts pass here (3 Python, 8 Julia 1.10; the longest 88 s).
-- 36 named constants and default parameters in `game/src/core/` and
-  `game/src/content/schema.ts` were typed by hand. Of them, 10 restate a derivation
-  (`hold-certificate.ts`'s 8935 reviews and 24 success bits, `course-schedule.ts`'s period
-  six and bound 1/100, `lesson.ts`'s p* = 0.9 and three scored items, `memory.ts`'s
-  target 0.9 and S0, the economy's freed share and starting store), 7 are sourced model
-  parameters, and 19 are stopgaps (δ among them). Nothing separated the three kinds.
-
-**Governs:** docs/theory/certificates/pipeline.json; game/pipeline.json; game/tools/constants.py; game/constants.inputs.json; game/src/core/constants.generated.ts; procedure/coverage.json (stub DAG claim)
+**Governs:** docs/theory/certificates/pipeline.json; game/pipeline.json; game/tools/constants.py; game/constants.inputs.json; game/src/core/constants.generated.ts
 
 ## 2026-11-26. Core modules type no number outside the generated constants (literals gate)
 
-**Who:** Claude, the "Generate game constants from research" thread (builder of game-constants), on the coordinator's push-back to the T7/T8 residual; applying CLAUDE.md rule 12 and docs/workflow-correction.md W2, W6
+**Who:** Claude, applying CLAUDE.md rule 12
 
 **What.** - `game/pipeline.json` gets a gate stage, `literals` (`game/tools/literals.py`). It refuses any
   numeric literal in `game/src/core/*.ts` or `game/src/content/schema.ts` that is neither in
@@ -889,9 +612,8 @@ write path per derived artefact).
   unlisted, excess, stale and unexplained entries are refused, and that the current core
   passes.
 
-**Why.** The T7/T8 entry gave "a new literal typed into a core module is not refused" as a residual.
-The coordinator pointed out that this leaves the wrong act easy (W2, W6), and it can be
-refused. Refusing the act is preferred over relying on review.
+**Why.** The project lead asked that such numbers be calculated, not hard coded (11-26). Without
+this gate a number typed into a core module would be refused by nothing.
 
 The allowlist's entries are judgments; whoever changes one checks it.
 
@@ -946,21 +668,21 @@ a play tree of 435^k leaves; rule 11 asks for the count, not a cutoff.
 
 ## 2026-11-26. Durations read the compiled items' cap and feedback; grade 4 declares the durations and dag stages (note 67)
 
-**Who:** Claude, builder of dag-builder and durations (procedure/owners.json)
+**Who:** Claude
 
 **What.** procedure/durations.py reads the item compiler's actual compiled-items/1 fields: the bound on refused commits is cap.refused_in_lesson, the practice feedback is feedback.lesson, scored-item feedback is feedback.test when shown, and a null option count is zero. An item whose engine enforces no cap on refused commits is still refused (note 44 finiteness; note 67 §1 item 4). Grade 4's pipeline.json declares two stages after gates: durations (procedure/durations.py, chosen input durations.json, output durations.out.json) and dag (procedure/dag.py, output content/grade4/dag.json), as the grade 4 thread asked.
 
-**Why.** The compiler (T1, 49e0644) published concrete field names that differ from the ones durations.py first assumed (commit_cap, a feedback string). The stages make W3's path exist: interfaces, gates, durations, dag (note 67 §5). Neither has run yet: the record stage and the kit are not current, the engine has no refused-commit cap, and grade 4 has not declared its box.
+**Why.** The compiler (T1, 49e0644) published concrete field names that differ from the ones durations.py first assumed (commit_cap, a feedback string). The stages run in order: interfaces, gates, durations, dag (note 67 §5).
 
 **Governs:** procedure/durations.py; content/grade4/procedure/pipeline.json; note 67
 
 ## 2026-11-26. dag.py refuses every containment cycle, binds givens by identity, and certifies its realization search (review 1 of dag-builder)
 
-**Who:** Claude, builder of dag-builder (procedure/owners.json), on review 1's findings
+**Who:** Claude, builder of dag-builder, on review 1's findings
 
 **What.** procedure/dag.py: (F1) every cycle of distinct nodes is refused (§7.13 item 2; note 35 L2); the merge of mutually containing families is removed, since an alias needs a declared registry equivalence (L1). (F2) a call binds each provider given to one host carrier across all its uses (binding identity, §7.18 rule 3; L1 'wiring'). (F3) the realization search is certified: its result is L1's least feasible tuple only when every passed-over realization is refuted alone, tested at the largest mastered set any choice could give; otherwise it refuses as coupled. Refusals of exhausted families are worded as claims about the bank's compiled problems, not the registry (§7.14 item 1). Note 67 C2, C4, C5 and §6 amended to match.
 
-**Why.** Review 1 (docs/reviews/tools/dag-builder-and-durations-review-1.md) failed dag-builder on F1-F3 and F6: the merge reinterpreted a construction error, the call test lost binding identity, and the greedy search was claimed equal to L1's without proof.
+**Why.** Review 1 failed dag-builder on F1-F3 and F6: the merge reinterpreted a construction error, the call test lost binding identity, and the greedy search was claimed equal to L1's without proof.
 
 **Governs:** procedure/dag.py; note 67
 
@@ -970,7 +692,7 @@ a play tree of 435^k leaves; rule 11 asks for the count, not a cutoff.
 
 **What.** compileItem lays out each given, and each component of a given that a step reads, on the published carrier template the subject's kit assigns it under the family's layout_id (note 15 §7.18 rule 10), and each committed result on the published carrier the kit assigns the step's commit template; it refuses a family with no layout_id or an unpublished carrier. A commit's operands are the carriers of its inputs, a given's component included. A product carrier shows the value as the trace stores it. The interfaces stage emits CATALOG, one catalog for all of a subject's items (mergeCatalogs: each move kind dispatches on the state's item to that item's compiled spec), as the game's content contract and audit T1 name; the gates stage runs every gate on CATALOG, the catalog the game runs.
 
-**Why.** Review 1 (docs/reviews/tools/item-compiler-and-gates-review-1.md) F1: G12 failed on every compiled item because compile.ts showed every given under the template 'given', so §7.18 rule 10's layout was not compiled; F2: index.ts exported CATALOGS where game/src/content/load.ts reads CATALOG. Measured with a stand-in kit on grade 4's first 60 bank problems: the 52 that compile (the rest lack a translated step type) give 24 of 24 exhausted items passing G12 on the merged catalog, which also fixed operands of products whose sig contains '#'.
+**Why.** Review 1 F1: G12 failed on every compiled item because compile.ts showed every given under the template 'given', so §7.18 rule 10's layout was not compiled; F2: index.ts exported CATALOGS where game/src/content/load.ts reads CATALOG. Measured with a stand-in kit on grade 4's first 60 bank problems: the 52 that compile (the rest lack a translated step type) give 24 of 24 exhausted items passing G12 on the merged catalog, which also fixed operands of products whose sig contains '#'.
 
 **Governs:** interfaces/src/engine/compile.ts
 
@@ -980,7 +702,7 @@ a play tree of 435^k leaves; rule 11 asks for the count, not a cutoff.
 
 **What.** The route search records, for each commit, the givens it acts on (the origins of its operand carriers on the item's display, where the item has a display and the move declares operands). G10's matcher (conformance.ts matchRoute) realizes a trace step by a commit only if the commit's givens are the step's givens. G12 binds each commit to the step it realizes with givens; only when no trace matches that way does it fall back to rule, result and consumption, so a commit on the wrong givens is still reported as a binding failure.
 
-**Why.** Review 2 (docs/reviews/tools/item-compiler-and-gates-review-2.md) finding 1: matchRoute ignored which givens a step reads, so where two methods apply one rule with one result to different givens, G12 checked a route against the other method's step (6 of 167 items failed) and G10 could pass a route that applies a step to the wrong givens, contrary to §7.16 rule 5 and §7.18 rule 7a (binding identity). Measured with the reviewer's stand-in kit on grade 4's whole bank: 247 of 247 exhausted items pass G10 and G12.
+**Why.** Review 2 finding 1: matchRoute ignored which givens a step reads, so where two methods apply one rule with one result to different givens, G12 checked a route against the other method's step (6 of 167 items failed) and G10 could pass a route that applies a step to the wrong givens, contrary to §7.16 rule 5 and §7.18 rule 7a (binding identity). Measured with the reviewer's stand-in kit on grade 4's whole bank: 247 of 247 exhausted items pass G10 and G12.
 
 **Governs:** interfaces/src/engine/conformance.ts
 
@@ -1020,7 +742,7 @@ a play tree of 435^k leaves; rule 11 asks for the count, not a cutoff.
 
 **What.** G2's source test removes a mode: key only with a gesture's value: the record read mode: tr.types[<identifier>].mode, or a drag/entry literal or union (mode: "drag", mode?: "drag" | "entry"). A mode: key with any other value is a mode reference and fails, as do every other mode, Mode, Session and quoted mode name. This narrows the exemption of "G2 looks for the session mode, not the gesture".
 
-**Why.** Review 3 (docs/reviews/tools/item-compiler-and-gates-review-3.md): deleting every mode: key let const { mode: m } = ctx and { mode: currentSessionMode() } pass, leaks the earlier pattern caught. Exempting only the whole gesture forms restores them; gates.test.ts plants both, plus a record read beside a ctx.mode read, and compile.ts still passes.
+**Why.** Review 3: deleting every mode: key let const { mode: m } = ctx and { mode: currentSessionMode() } pass, leaks the earlier pattern caught. Exempting only the whole gesture forms restores them; gates.test.ts plants both, plus a record read beside a ctx.mode read, and compile.ts still passes.
 
 **Governs:** interfaces/src/engine/gates.ts
 
@@ -1033,16 +755,6 @@ a play tree of 435^k leaves; rule 11 asks for the count, not a cutoff.
 **Why.** Review 1 F3: the compiled item bound each offer's operands to a trace step and set no product on a wrong act, against §7.18 rule 7(b) and (c). Theory 69 settles the apparent conflict with §7.16 rule 11 (refusal is a verdict, not a guard on the offer) and finds the inputs the construction needs. Reporting the residual where each gate reports is W9.
 
 **Governs:** interfaces/scripts/run_gates.ts
-
-## 2026-11-26. Grade 4's record covers the anchors, the per-commit responses and declared same tasks; the bank gains gate realizations
-
-**Who:** Claude (grade 4 thread)
-
-**What.** translate.py --record (1) records the written anchors (family step:<production>) with the rack layout and a support certified over their one-instance Θ; (2) writes commits[problem][trace][step id] = {size, listed}: the template's number of distinct responses at that commit as the evidence counts it, and the responses an item lists (every option of a choice or vocabulary, else the right response and a wrong one the production refuses), which the grade 4 kit returns, so the counts have one definition (note 56 §5 item 5); (3) writes the declared registry equivalence equiv_denominator same_task equiv_numerator with its reason. extend.py gains FAMILY:@gate: the least, by procedure/dag.py's order of realizations, of 200,000 seeded draws with a method adding at most one unit to the units all methods share; build.py writes it. Nine families get one: area_perimeter, between_test, dec_compare, equiv_denominator, equiv_test, frac_plot, mixed_sum_test, scale_read, sum_times.
-
-**Why.** §7.18 rules 8-10 and 14 (every compiled family needs a layout and every commit its counts; the item compiler refused 89 problems without them); note 35 L1 (aliases only under declared registry equivalences; dag.py refuses the mutual-containment cycle otherwise); note 15 §7.14 items 1 and 4 and §7.15 item 1 (the gate bank is generated from the registry, and a family whose every bank realization adds two or more units needs another realization; sampling Θ found one for these nine).
-
-**Governs:** content/grade4/procedure/tools/translate.py, extend.py, build.py; interfaces/src/kits/grade4
 
 ## 2026-11-26. Productions declare their port sorts as data (note 69 §5)
 
@@ -1099,25 +811,25 @@ Residual (W9):
 
 **Who:** Claude (grade 4 thread)
 
-**What.** Note 72 rule: a family whose every realization has two or more admitted methods, each adding two or more units outside the shared ones, gets (1) the least Θ instance with a method adding at most one (extend.py F:@gate) if one exists, else (2) the least stated-method realization (extend.py F:@stated): a generated problem of F itself: F's instance with the method's plan picks (or the method's name) stated as a given `plan`, which is not a parameter of Θ, storing that method's trace alone, covered by F's certificate (certify.py and prove.py read the instance without `plan`). build.py writes it. For grade 4, 28 families take (2).
+**What.** Note 72 rule: a family whose every realization has two or more admitted methods, each adding two or more units outside the shared ones, gets (1) an instance with a method adding at most one if one exists, else (2) a stated-method realization (`F:@stated`): F's instance with the method's plan picks (or the method's name) stated as a given `plan`, storing that method's trace alone. build.py writes it.
 
 **Why.** Note 72 §2: at a whole-outcome gate the predecessors' components lie in the units common to all routes, so neither another graph nor written problems between the methods can make such a gate's lesson introduce one unit (§7.15 item 1); note 35 L2 item 1 then calls for another feasible whole realization of the outcome, and a stated-method task is one (note 72 §3).
 
-**Governs:** content/grade4/procedure/tools/extend.py, build.py, translate.py
+**Governs:** content/grade4/procedure/tools/build.py, translate.py
 
 ## 2026-11-26. Grade 4's registry equivalences are declared in productions.py
 
 **Who:** Claude (grade 4 thread)
 
-**What.** The same_task declarations (note 35 L1) move from tools/translate.py to content/grade4/procedure/productions.py (SAME_TASK), a kernel file; translate.py --record copies them into translation.json. The one declaration is equiv_denominator same_task equiv_numerator. The stated-method realizations' same_task (note 72 rule 2) is not a declaration: translate.py derives it from the stated:<F> family the rule writes.
+**What.** The same_task declarations (note 35 L1) move from tools/translate.py to content/grade4/procedure/productions.py (SAME_TASK); the record copies them into translation.json. The one declaration is equiv_denominator same_task equiv_numerator. The stated-method realizations' same_task (note 72 rule 2) is not a declaration: translate.py derives it from the stated:<F> family the rule writes.
 
-**Why.** Review finding R3-1 (docs/reviews/tools/dag-builder-review-3.md): in a non-kernel file one added line could silence a containment cycle without a decision; in productions.py a declaration needs a bless with a decision (CLAUDE.md rule 13).
+**Why.** A declaration that can silence a containment cycle belongs with the subject's productions, where it is declared as content, not inside a tool.
 
 **Governs:** content/grade4/procedure/productions.py, tools/translate.py
 
 ## 2026-11-26. Book I: anchor families are the split-anchor stage's own output
 
-**Who:** Claude, Book I thread (sweep S2 of docs/audit-workflow-tools.md)
+**Who:** Claude, Book I thread
 
 **What.** tools/anchors.py writes the anchor families to content/euclid-book1/procedure/anchor_families.json, declared as an output of the split-anchor stage, and no longer reads or writes domain/families.json, a chosen input of the sample stage. The check stage lists the file among its inputs; procedure/check.py reads it through its builder's change. The trace stage's governing notes now include 70 and 71.
 
@@ -1127,7 +839,7 @@ Residual (W9):
 
 ## 2026-11-26. The procedure check reads written anchor families from the split-anchor output
 
-**Who:** Claude, the builder of procedure-p, at the Book I thread's request (docs/audit-workflow-tools.md S2; decision "Book I: anchor families are the split-anchor stage's own output")
+**Who:** Claude, at the Book I thread's request (decision "Book I: anchor families are the split-anchor stage's own output")
 
 **What.** `check.py` adds the families in `procedure/anchor_families.json`, when the file exists, to the families that the trace and anchor steps read. It does not add them to the domain step or to the translation. Each such family must be of kind `anchor`, and none may share an id with a family of `domain/families.json`.
 
@@ -1196,14 +908,14 @@ Grade 4 writes no such file and is unchanged: its check passes.
 - **Q3.** Class-wide minimax relative quit loss is 100% for every hazard endpoint, the halved and doubled ones included. Already applied on 2026-11-25 (the full-gain continuation among the ties); unchanged.
 Problem 49 is graded C in reviews/research-question-quality.md, and research-asks.md A2 is amended in the same commit.
 
-**Why.** research-asks.md A9: locate the answer in the outcome table and take each row's action. The rows and their parameters were fixed in the ask and its addendum, and the certificate is the independent oracle for every number used (rule 12). The game's core modules and its constants stage belong to other builders (procedure/owners.json, rule 14), so this entry fixes what they implement rather than editing their files.
+**Why.** research-asks.md A9: locate the answer in the outcome table and take each row's action. The rows and their parameters were fixed in the ask and its addendum, and the certificate is the independent oracle for every number used (rule 12). The game's core modules and its constants stage belong to other builders, so this entry fixes what they implement rather than editing their files.
 
 **Governs:** docs/theory/archive/49-planner-certificates-and-quitting-ask.md; game/src/core/value.ts; game/src/core/planner.ts; game/constants.inputs.json
 
 
 ## 2026-11-26. Game constants: note 49 Q1 prefix-continuation bounds read from the certificate transcript
 
-**Who:** Claude (the "Generate game constants from research" thread, builder of game-constants in procedure/owners.json), at the request of the game builder implementing the regime-H leaf rule
+**Who:** Claude, for the regime-H leaf rule
 
 **What.** The game-constants stage now writes the note 49 Q1 prefix-continuation constants for the game curve to game/src/core/constants.generated.ts: PREFIX_FRAME_COST (price per capped frame), PREFIX_MEAN_FRAMES (mean-frames bound), PREFIX_V_FLOOR and PREFIX_V_LESSON (initial potentials from the floor and from a lesson). They are derived by one function, prefix_bounds in game/tools/constants.py, which parses the single 'game prefix capped-frame cost' line that verify_prefix_table asserts and prints in docs/theory/certificates/runs/49-course-bounds.out, and refuses unless research/49-course-bounds is current and exactly one such line with positive values is present. Being upper bounds, they are written as the smallest double at or above the certified decimal (ts_upper), so the game never uses a number below what the certificate allows. PREFIX_STABILITY_FLOOR = 1/20 is a sourced input in game/constants.inputs.json, from note 49 'Which courses can use the continuation'. Below the hold budget nothing changes: DELTA stays provisional.
 
@@ -1224,7 +936,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 - **Monuments are bought with the second currency** and hold puzzles under the conditions above, never graded tasks: a graded task behind the side currency would make learning depend on side play (note 76 Prop. 9).
 - Cadence, threshold spacing, production rates and costs are prototype stopgaps, tuned by playtest. Code waits for an implementation thread.
 
-**Why.** Note 76 defines 'learning dominates' (separation of money and time, a learning-only ceiling, an index that ranks policies like gain-then-bias, nothing breaks) and derives: inspiration cannot fund a side sink without blocking offered lessons (Prop. 1); inspiration multipliers are void or break non-abundance (Prop. 2); side progress without a learning ceiling is decoupled from learning (Prop. 3); a separate currency leaves every economy and planner guarantee unchanged (Prop. 4); per-topic upgrade thresholds distort the lesson choice, while a puzzle's necessary per-topic unlock costs at most the offer's certified loss (Prop. 5); an interval-only multiplier gives no reason to review on time in real-time production and recall alone does not reward building memory, so memory amplifies what coins bought (interval held while current), never paying an income of its own, which keeps the two currencies distinct mechanics (Prop. 7); puzzles keep dominance under five conditions (Prop. 8). Of five candidate indices only collected node-days never falls, moves for reviews and lessons, and orders policies by the scheduler's objective. Residual: compounding side growth weights earlier node-days where a ceiling binds (Prop. 6), a simulator measurement. [Note 76](theory/76-side-currency-gated-by-learning.md)
+**Why.** Note 76 defines 'learning dominates' (separation of money and time, a learning-only ceiling, an index that ranks policies like gain-then-bias, nothing breaks) and derives: inspiration cannot fund a side sink without blocking offered lessons (Prop. 1); inspiration multipliers are void or break non-abundance (Prop. 2); side progress without a learning ceiling is decoupled from learning (Prop. 3); a separate currency leaves every economy and planner guarantee unchanged (Prop. 4); per-skill upgrade thresholds distort the lesson choice, while a puzzle's necessary per-skpic unlock costs at most the offer's certified loss (Prop. 5); an interval-only multiplier gives no reason to review on time in real-time production and recall alone does not reward building memory, so memory amplifies what coins bought (interval held while current), never paying an income of its own, which keeps the two currencies distinct mechanics (Prop. 7); puzzles keep dominance under five conditions (Prop. 8). Of five candidate indices only collected node-days never falls, moves for reviews and lessons, and orders policies by the scheduler's objective. Residual: compounding side growth weights earlier node-days where a ceiling binds (Prop. 6), a simulator measurement. [Note 76](theory/76-side-currency-gated-by-learning.md)
 
 **Governs:** Any outer-loop mechanism other than lessons and reviews
 
@@ -1234,7 +946,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** Until the game is more or less finalized, a mechanic change assumes every town is deleted and play starts from scratch. Backwards compatibility and any infrastructure for it are banned: save migration or conversion functions, save version fields and version checks, legacy fallbacks that read an older save shape, and the tests for any of these. A change to the game state's shape or meaning simply changes it; an old town that no longer loads correctly is erased with the dev tools' New town (or by clearing the save), not converted. The one exception is expanding the knowledge graph and the town's content (new nodes, items, buildings): a town keeps its progress when the DAG or content grows. That exception is met by the design being data-driven, not by code: the saved town holds only progress keyed by node and unit ids (mem, sites), and the nodes, items and buildings are read from the content package on every load (normalize in game/src/content/schema.ts), so a new node simply has no saved entry and starts unbuilt. No code path handles content growth specially either (the project lead, 2026-11-26 19:20 UTC), so the game carries no compatibility logic at all. This covers only growth that keeps every existing node id, unit id and node's components; a DAG rebuild that renames or re-splits them is a mechanic change and starts a new town (review 1 F1: a renamed unit loads silently and is never taught again). The saved day plan (day, with its review trees) is content-derived and allowed, since it fixes the current day's work and is rebuilt each day (review 1 F2). Existing compatibility code is removed: migrate() in game/src/core/game.ts with its calls on load and import in game/src/ui/App.tsx (added in 66f329f for game review 4 F2), the GameState version field and its load check, the migration test in game/src/core/prefix.test.ts, and the README sentence describing it. The regime-H general-continuation leaf rule from the same commit (F1) is note 49's rule, not compatibility, and stays.
 
-**Why.** The project lead's standing rule for the project (also in the project instructions): 'for mechanistic changes, don't worry about saves. Just assume we're starting from scratch', with the knowledge graph and the town itself as the only exception. Compatibility code costs every mechanic change a converter, a test and a review, for towns that are throwaway until the game is settled. What it cannot enforce: no tool refuses a new migration or version field; the game's reviewer (procedure/owners.json) checks each game change against this entry, and CLAUDE.md rule 15 routes every worker here. Nor does anything refuse a DAG publish that renames or drops an id an existing town uses; that is for the dag-builder (procedure/owners.json) to refuse when it is built.
+**Why.** The project lead's standing rule for the project (also in the project instructions): 'for mechanistic changes, don't worry about saves. Just assume we're starting from scratch', with the knowledge graph and the town itself as the only exception. Compatibility code costs every mechanic change a converter, a test and a review, for towns that are throwaway until the game is settled. What it cannot enforce: no tool refuses a new migration or version field; the game's reviewer checks each game change against this entry, and CLAUDE.md rule 15 routes every worker here. Nor does anything refuse a DAG publish that renames or drops an id an existing town uses; that is for the dag-builder to refuse when it is built.
 
 **Governs:** game/src/core/game.ts; game/src/ui/App.tsx; game/src/core/*.test.ts; game/README.md; any saved-state format
 
@@ -1251,7 +963,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 δ = 1/180 is no longer used in regime L, and stays provisional only below B_lesson. The game builder implements this in game/src/core/value.ts and planner.ts. Following the standing rule, saves need no backwards compatibility or migration for this change.
 
-**Why.** Note 75 settles the objective for the planner's class, which the A4 step of the abandoned request left open: Blackwell's order ranks policies by their own gain and bias. Howard's improvement step on the certified basket rule guarantees gain at least the rule's, while the discounted scoring guarantees nothing against it and has no stated loss bound (note 46 §7). Independent review 2 (docs/reviews/theory/75-planner-objective-below-hold-review-2.md) passed the note.
+**Why.** Note 75 settles the objective for the planner's class, which the A4 step of the abandoned request left open: Blackwell's order ranks policies by their own gain and bias. Howard's improvement step on the certified basket rule guarantees gain at least the rule's, while the discounted scoring guarantees nothing against it and has no stated loss bound (note 46 §7). Independent review 2 passed the note.
 
 **Governs:** game/src/core/value.ts; game/src/core/planner.ts; DELTA in regime L
 
@@ -1282,19 +994,9 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** Note 77's rules 1-5 are adopted. A choose production with a run is typed by (choose, goal, feature, option set); the option picked is its result. It declares no picks, and construct refuses a choose production with both a run and picks. Its unit's anchor is constructed by anchor_order in three steps: a sampled row only if its family's certified support, restricted to the parameters where the trace's atoms are the unit plus earlier ones, gives every outcome the run returns on the bank (applies where Θ is enumerated or proof cells state the atoms); else the family step:<production> over the bank's input tuples plus the production's declared input domain; else, with no declared domain and one outcome on the bank, the decision is committed but is not a unit. construct refuses a declared domain on which in_bounds or run fails, or that omits an outcome the bank shows. An item whose Θ gives the decision one outcome is not evidence for it and cannot be its gate. §7.15 item 13's key stays for picks among rival productions and choices among admitted methods; note 15 §7.15 item 13 carries the pointer.
 
-**Why.** Note 77 (docs/theory/77-two-way-decisions-are-one-unit.md): keyed by outcome, 41 of 55 grouped decision units had anchors a constant responder passes (note 38 C4); the key and the anchor construction remove that by construction. Passed theory review 6 (docs/reviews/theory/77-two-way-decisions-review-6.md). Implementation: procedure-p (construct.split typing, anchor_order, the refusals) and grade4-tools (drop picks, merge the 26 groups, declare the sign domains of cnt.decide_keep and card.decide_places_free). Residual: a computed decision written as a check falls outside the scope; the trace review catches it.
+**Why.** Note 77 (docs/theory/77-two-way-decisions-are-one-unit.md): keyed by outcome, 41 of 55 grouped decision units had anchors a constant responder passes (note 38 C4); the key and the anchor construction remove that by construction. Passed theory review 6. Implementation: procedure-p (construct.split typing, anchor_order, the refusals) and grade4-tools (drop picks, merge the 26 groups, declare the sign domains of cnt.decide_keep and card.decide_places_free). Residual: a computed decision written as a check falls outside the scope; the trace review catches it.
 
 **Governs:** procedure/construct.py split and anchor_order; content/grade4/procedure/productions.py decision productions; note 15 §7.15 item 13
-
-## 2026-11-26. Template selection counts only functional foils and sizes number boards to the type
-
-**Who:** Claude (common-sense review thread), from note 78 after theory reviews 1-6
-
-**What.** Note 78's rules 2, 4 and 5 are adopted into note 15 §7.18 (pointer under rule 11). Rule 2: a drag template is infeasible at a step type when, at every required commit, the entry template has e at least the drag's and is faster for every operator vector of the durations box, operators shared. Rule 4: rule 11's largest least e uses g under the blind law uniform over the template's responses in R_T, the type's certified result set, where |R_T| >= 2, and rule 8's declared law where |R_T| = 1; rule 8's feasibility is unchanged. Rule 5: a number board for type T has one detent per value of R_T at hundred-chart positions (hundreds, tens, ones as chart, row, column), cells outside R_T not drawn; it is infeasible when R_T has a value outside 0-199 (two charts on grade 4's canvas) or one value. R_T is recorded: certify.py records each type's sorted whole-number results; prove.py's proofs declare them and replays refuse a result outside them.
-
-**Why.** Note 78 (docs/theory/78-gesture-time-in-template-selection.md): grade 4 put every one of 47 number-board types on a 435-cell board although 31 never exceed 20, because rule 11 ranked e computed over padding. Passed theory review 6 with V1's wording (docs/reviews/theory/78-gesture-time-review-6.md). Applying rule 5 waits on the certify stage recording results and being re-run: the certificates predate the families (rel.arrays 60 vs 50, cnt.prev 10,499 vs 9,949). Implementation: grade4-tools (certify.py, prove.py, translate.py, TRANSLATE.md §1 board convention). Residual: the hundred-chart layout's last step over a 29-wide grid is a chosen convention; slips and fit to the written form are in note 79.
-
-**Governs:** note 15 §7.18 rules 9 and 11; content/grade4/procedure/tools/certify.py, prove.py, translate.py; content/grade4/TRANSLATE.md §1
 
 ## 2026-11-26. check.py reproduces note 77's decision anchors
 
@@ -1312,7 +1014,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** Note 79's results are adopted (pointer under note 15 §7.18 rule 10). In a family whose traces use pv.split and pv.compose, the layout is a chart: each product with a computed place (traced back to pv.split components) has a cell; each key's row (answer row if pv.compose reads it at every parameter, carry, regroup, else working) and the cell counts per column and row are maxima over the certified Θ, recorded by certify.py or stated by proof cells, and drawn at every parameter. A new carrier, the tray tile, and template, tile-to-cell (one tray per item, the union of R_T over its tray types; decoded by the cell), are declared for types whose every occurrence has a cell. A no-carry answer digit read by pv.compose under a key read only sometimes is a missing copy step (trace review). An answer cell waiting on a carry decision takes no gesture until it is committed, then the gesture of the committed outcome. In a test, after any wrong commit, acts stay available: out of bounds they are unscored, in bounds they are graded on their actual inputs; the session sets the right/wrong mark and a boolean unscored, and blame.ts skips unscored entries. The bounds table covers drag-carried inputs only; typed inputs need in_bounds and run as code or a declared field-language bound.
 
-**Why.** Note 79 (docs/theory/79-column-digits-and-slips.md): the traces give every column digit a place, but all 108 grade 4 families took the neutral rack, so 503 bank commits put answer digits on a board apart from the numbers, failing rule 10. Passed theory review 9 (docs/reviews/theory/79-column-digits-and-slips-review-9.md) with EE1 applied. Owners: grade4-tools (chart layout, rows and counts, tray, bounds table, copy steps via the trace review), item-compiler and session (tray template, unscored and grading on actual inputs), game (blame.ts skips unscored). Open: the physical-size premise of the slip bound, put-back, long-division bring-down, time before practice.
+**Why.** Note 79 (docs/theory/79-column-digits-and-slips.md): the traces give every column digit a place, but all 108 grade 4 families took the neutral rack, so 503 bank commits put answer digits on a board apart from the numbers, failing rule 10. Passed theory review 9 with EE1 applied. Owners: grade4-tools (chart layout, rows and counts, tray, bounds table, copy steps via the trace review), item-compiler and session (tray template, unscored and grading on actual inputs), game (blame.ts skips unscored). Open: the physical-size premise of the slip bound, put-back, long-division bring-down, time before practice.
 
 **Governs:** note 15 §7.18 rule 10; content/grade4 translation layouts; interfaces/src/engine/session.ts log marks; game/src/core/blame.ts
 
@@ -1362,7 +1064,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** Note 80's results are adopted (pointer under note 15 §7.18 rule 11). (1) The tile-to-cell tray of note 79 offers a chart cell's declared language, 0-9 (as the chart-field's one digit per place), not the union of R_T; a tray is a cell's response language shared by every type writing into the cell, unlike a type's board (note 78 rule 5). So pv.zero_out and pv.all_zero take the tray in every family; pv.add_ten and pv.digit_up keep boards. (2) Rule 6: a drag template A is infeasible at a step type when another drag template B with the same drag count and ranking e at least A's has the lower worst-case count of inspected items (carriers plus values, serial search) at every required commit of every instance; under the durations box with shared operators and a positive slope B is then faster for every operator vector. For the chart digit types the board's bound exceeds the tray's by n_t + r - 11, which gives boards for pv.ones and pv.tens jointly.
 
-**Why.** Note 80 (docs/theory/80-response-carriers-per-item.md): under note 79 the zero types were typed in all 12 families (177 bank commits) inside otherwise dragged charts, and tray against board tied under rule 11. Passed theory review 3 (docs/reviews/theory/80-response-carriers-review-3.md). Implementation: grade4-tools (tray language in TRANSLATE.md §1 and the record; rule 6 in the selection). Open: whether rule 11 counts interface rules to learn (note 81), which decides the carry case.
+**Why.** Note 80 (docs/theory/80-response-carriers-per-item.md): under note 79 the zero types were typed in all 12 families (177 bank commits) inside otherwise dragged charts, and tray against board tied under rule 11. Passed theory review 3. Implementation: grade4-tools (tray language in TRANSLATE.md §1 and the record; rule 6 in the selection). Open: whether rule 11 counts interface rules to learn (note 81), which decides the carry case.
 
 **Governs:** note 15 §7.18 rule 11; content/grade4/TRANSLATE.md §1; the grade 4 record's template selection
 
@@ -1372,19 +1074,9 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** Note 81's rule 7 is adopted (pointer under note 15 §7.18 rule 11 (vi)). The last criterion of rule 11, before the canonical tie-break, is the smallest C, the number of distinct response carriers in the whole build, each counted once (an interface rule is learned once). Under it the carry case is pv.ones on the 0-9 tray and pv.tens on its board (rule 6 still decides pv.tens). A per-rule learning time that could place the criterion above rule 6 is an optional ask, which exits at A2 until the course plan counts carrying-column commits.
 
-**Why.** Note 81 (docs/theory/81-learning-cost-in-template-selection.md): under notes 78-80 tray and board tied for pv.ones and the canonical tie-break decided it; cognitive complexity theory (Bovair, Kieras and Polson 1990) gives the direction that each distinct rule costs learning time before practice. Passed theory review 2 (docs/reviews/theory/81-learning-cost-review-2.md). Implementation: grade4-tools (rule 7 in the record's template selection).
+**Why.** Note 81 (docs/theory/81-learning-cost-in-template-selection.md): under notes 78-80 tray and board tied for pv.ones and the canonical tie-break decided it; cognitive complexity theory (Bovair, Kieras and Polson 1990) gives the direction that each distinct rule costs learning time before practice. Passed theory review 2. Implementation: grade4-tools (rule 7 in the record's template selection).
 
 **Governs:** note 15 §7.18 rule 11; the grade 4 record's template selection
-
-## 2026-11-26. Grade 4's record writes the place-value chart, the tray and the bounds table
-
-**Who:** Claude (grade 4 thread, grade4-tools builder)
-
-**What.** Grade 4's tools implement notes 78-81 on their side. certify.py records each type's whole-number results (as runs), the whole-number responses of context-drawn drags, the inputs of check types and the place-value chart (tools/chart.py: each product's column from its stored inputs, its key, row and the cells per column and row over Θ). prove.py's proofs declare results and a chart, and replays refute them. translate.py --record ranks e over R_T (note 78 rule 4) and records rule 8's e as e_declared, sizes each number board to R_T at hundred-chart positions (rule 5), offers tile-to-cell on the 0-9 tray where every occurrence has a chart cell (notes 79, 80), applies note 80 rule 6 between a board and the tray, labels each candidate's response carrier for note 81 rule 7, gives chart families (and the written anchors of chart steps, cut to one column) the chart layout with the rack infeasible, refuses a selected build whose canvas lower bound exceeds the canvas (review 10 FF3), and writes the per-item bounds table to bounds.json. pipeline.json declares bounds.json as a record output and tools/chart.py as an input of types and record.
-
-**Why.** Decisions 'Template selection counts only functional foils and sizes number boards to the type', 'Column digits are committed at their chart cell; acts after a wrong commit are graded on their actual inputs', 'A chart cell's tray offers its digits, and a faster drag of equal evidence dominates' and 'Template selection breaks remaining ties by the fewest response carriers in the build' assign these to grade4-tools. The proofs' chart counts are the most their replays show, not yet argued column by column; they are flagged for the translation review.
-
-**Governs:** content/grade4/procedure/tools/certify.py, prove.py, translate.py, chart.py; content/grade4/TRANSLATE.md §§1, 2, 4, 5; content/grade4/proofs
 
 ## 2026-11-26. Joint selection: feasibility on the declared law, and the fewest carriers last
 
@@ -1412,7 +1104,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** compile_items.ts no longer reads conventions.canvas.board_detents. For each number-board step type it reads that type's certified results R_T from the record's results runs and refuses a type with none, or with a value outside conventions.canvas.board_positions. It also refuses when board_positions is missing and a board is used. The instrument carries boards: {type: R_T}. The renderer draws one board per step type on the palette. Each detent is a value of R_T at its hundred-chart place (chart by hundreds, row by tens, column by ones), places outside R_T are left empty, and the drawn rows run from the first used to the last used. A drop names its step type. The chart's place labels come from the record's chart template (conventions.field_templates["chart-field"].places, lowest place first), drawn as column headings, and a chart family is refused without them.
 
-**Why.** Decision 'Template selection counts only functional foils and sizes number boards to the type' (note 78 rule 5): a type's board has one detent per value of R_T at hundred-chart positions, with cells outside R_T not drawn. Note 79 §3: the place labels are part of the declared chart template. Reported by the common-sense review thread against compile_items.ts at c7a5db4: grade 4's record now writes board_positions and no board_detents, so the stage would refuse.
+**Why.** Note 78 rule 5 (P §7.18 rule 11): a type's board has one detent per value of R_T at hundred-chart positions, with cells outside R_T not drawn. Note 79 §3: the place labels are part of the declared chart template. Reported by the common-sense review thread against compile_items.ts at c7a5db4: grade 4's record now writes board_positions and no board_detents, so the stage would refuse.
 
 **Governs:** interfaces/scripts/compile_items.ts; interfaces/src/render/ItemView.tsx
 
@@ -1507,7 +1199,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **What.** Note 88 §4's reference path (the fastest member following the planner) is computed by note 90 Rule R: a member with a session at every daily return who passes every task, playing the game's own loop (advance, which plans with planDay at the game's assumedBudget and daySeed, then completeToday, lesson price in inspiration included), run from every start residue modulo Q (the lcm of daySeed's period and every rotation period met); the path is their envelope: each building at the latest return any start builds its j-th, and the pointwise least mean amplifier and knowledge L at each return, through the latest t_c + δ₋. The run refuses a return that builds more than note 11's λ₊·δ₋ = 1 lesson, a return with a lesson open and none planned, and a DAG declaring puzzles, monuments or a capstone (the content contract does not say which units a puzzle uses). It is game/tools/reference_path.ts, stage game/reference-path. The path inherits the game's provisional TUNING.standardDayMin (the member's budget), PLANNER_HORIZON_DAYS and PLANNER_ROLLOUTS; it is the reference for the planner as it stands and goes stale when they change.
 
-**Why.** No text said which run of the planner is 'the fastest member'. Note 11 fixes the pace (λ₊ = 1 a day, δ₋ = 1 day) and the outcomes of the fastest member (all passes); the game fixes the budget of a member who follows its plan; the planner reads the calendar, so equally fast members differ by start day, and note 85's envelope is the one combination at or below each of them. Review 1 measured that the planner's model misses the inspiration price that holds the stub's member at day 1, so the member plays the game's loop. Reviews 1-2 of note 90 (docs/reviews/theory/90-reference-path-member-review-*.md). What it cannot enforce: the start hour (returns at the day start; review 1 measured hours 0, 6, 12, 18 alike), a faster member by 'study more', and puzzles until the content contract declares them.
+**Why.** No text said which run of the planner is 'the fastest member'. Note 11 fixes the pace (λ₊ = 1 a day, δ₋ = 1 day) and the outcomes of the fastest member (all passes); the game fixes the budget of a member who follows its plan; the planner reads the calendar, so equally fast members differ by start day, and note 85's envelope is the one combination at or below each of them. Review 1 measured that the planner's model misses the inspiration price that holds the stub's member at day 1, so the member plays the game's loop. Reviews 1-2 of note 90. What it cannot enforce: the start hour (returns at the day start; review 1 measured hours 0, 6, 12, 18 alike), a faster member by 'study more', and puzzles until the content contract declares them.
 
 **Governs:** the reference path of note 88 §4; game/tools/reference_path.ts; stage game/reference-path
 
@@ -1523,7 +1215,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 ## 2026-11-30. Note 91 adopted: a commit where every legal response is a correct act that continues a route is free, not a required commit
 
-**Who:** Claude (thread: Build teaching interfaces for each skill), note 91 after theory reviews 1-3 (review 3 passed, docs/reviews/theory/91-free-commits-review-3.md)
+**Who:** Claude (thread: Build teaching interfaces for each skill), from note 91
 
 **What.** Note 91 §5 rules 1-5 are in force. A free commit (every legal response, at every θ of the certified Θ, is a correct act by the item's verdict and continues a stored route) is not a required commit of the resolution of problem 38 §3 or of note 15 §7.18 rules 8-9: the selection takes e over the type's other commits and records the free ones; the player still commits it, unscored; it is not an observation of the step's unit. A commit with a second legal binding, an option not alive somewhere in Θ, or a response from which no route goes on stays required. Pointers: resolution of problem 38 §3, note 15 §7.18 rule 8, note 72 §5.
 
@@ -1540,26 +1232,6 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 **Why.** Decision 2026-11-30 "Note 91 adopted: a commit where every legal response is a correct act that continues a route is free, not a required commit" puts note 91 §5 rules 1-5 in force and governs check.py's evidence check, but names no file on a Licenses line. Before this change check.py refused every type whose least e over all commits was not positive, so the 8 of 34 Book I families whose commits include free ones (7.5 of 25.0 units of sampled in-scope weight, note 91 §3) could not pass. Rules 2-5 (unscored display, unit observation, which commits stay required, certification over Θ by the record stage) belong to the record and item tools, not this check.
 
 **Governs:** note 15 §7.18 rules 8, 11; note 91 §5 rule 1; procedure/README.md
-
-## 2026-11-30. Grade 4 ranks drag templates whose responses leave R_T in a rank stage after certify
-
-**Who:** Claude (grade 4 DAG thread)
-
-**What.** A new grade 4 stage, rank (tools/rank.py), runs after certify and before record. It reads every certificate, takes R_T as the union of their results (note 78 §7.1), and for each family whose recorded responses for a context-drawn drag template include a value outside R_T, computes that template's least ranking e under note 78 rule 4's law, context by context: W = V ∩ R_T at a context with responses V, e = 1 − a/|W|. Families certified by enumeration are enumerated again over certify.py's support; families certified by proof state the least in PROOFS[fid]['rank'] and in the proof, and the replays may only refute it. The record takes that least for those families and the certificate's least evidence elsewhere, and refuses a template whose responses leave R_T where the rank stage has none. certify.py keeps finished families across a cut-off run (note 93 R2), so /procedure/resume.py is a declared input of certify and rank.
-
-**Why.** The record refused card.largest_left, card.smallest_left and copy: their certificates show responses outside R_T (0, 9, and up to 999,995 shown values), and rule 4 counts only the responses in R_T at each context. The certificates store only the union of responses, which cannot give the per-context least, and R_T is known only after every family is certified. Storing every context's response set is not practical (tens of thousands of distinct sets per family for copy), so the least is computed once R_T is known.
-
-**Governs:** content/grade4/procedure/pipeline.json; content/grade4/procedure/tools/rank.py; content/grade4/procedure/tools/translate.py; content/grade4/TRANSLATE.md §4
-
-## 2026-11-30. Grade 4's rank stage states proof families' least in proofs/rank, never stamps a refused family, and certify declares the tools it runs
-
-**Who:** Claude (grade 4 DAG thread)
-
-**What.** Applies grade4-tools review 1 (docs/reviews/tools/grade4-tools-review-1.md). (1) The least copy ranking of the five proof families is 1/2, proved for every instance in content/grade4/proofs/rank/copy.md (at least two values of 0 to 9 are shown at every copy step), stated in tools/rank.py STATED with witnesses that attain it; the earlier 2/3 for closest_left and dec_closest, which the review refuted, and the unargued sections in the family proofs are removed. (2) rank.py writes a refused family with its failures and without the run's stamp, so the next run recomputes it, and the record refuses a rank file with failures. (3) The certify stage declares the tool files it runs (catalog, certify, chart, prove, teacher, translate) instead of tools/*.py, so a change to rank.py alone does not make certify stale; rank declares those plus rank.py and proofs/rank/*.md.
-
-**Why.** Review 1 found the stated 2/3 refuted by instances of Θ, the stated values unargued (replays are a sample, rule 12), and a refused run that a rerun with the same inputs would pass as kept. Keeping the ranking's proof out of the certify inputs lets a correction to the ranking rerun only the rank stage.
-
-**Governs:** content/grade4/procedure/pipeline.json; content/grade4/procedure/tools/rank.py; content/grade4/proofs/rank/copy.md
 
 ## 2026-11-30. A course's puzzles are a maximal feasible set (note 95)
 
@@ -1585,9 +1257,9 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **Who:** Claude (grade 4 DAG thread)
 
-**What.** The record and preview code moves from tools/translate.py to tools/record.py, and the record stage runs python3 tools/record.py; translate.py keeps the step types, candidates and evidence that certify.py and rank.py import, so a change to the record no longer makes the certificates stale. Grade 4's preview commands call python3 tools/record.py --preview {family} {out}/rec in place of translate.py --preview. The record writes each selected type's min_evidence as rule 8's e (e_declared, the declared law that feasibility and check.py's rule 8 test use) and its rule 4 ranking e as ranking_evidence; a template made ineligible by note 80 rule 6 carries e_declared 0, so the joint selection cannot take it; and the record refuses, writing nothing, when the joint selection gives no build or too many to compare. Moved code is unchanged: record.py on the current inputs reproduces translation.json and bounds.json byte for byte before these three changes.
+**What.** The record and preview code moves from tools/translate.py to tools/record.py, and the record stage runs python3 tools/record.py; translate.py keeps the step types, candidates and evidence. Grade 4's preview commands call python3 tools/record.py --preview {family} {out}/rec in place of translate.py --preview. The record writes each selected type's min_evidence as rule 8's e (e_declared, the declared law that feasibility and check.py's rule 8 test use) and its rule 4 ranking e as ranking_evidence; a template made ineligible by note 80 rule 6 carries e_declared 0, so the joint selection cannot take it; and the record refuses, writing nothing, when the joint selection gives no build or too many to compare.
 
-**Why.** check-translate refused five types on rule 8: card.largest_left, card.smallest_left, cnt.choose and fac.pick_side because min_evidence held the ranking e (0) instead of rule 8's e (0.5 and above), and pv.tens because the selection took tile-to-cell, which rule 6 had made ineligible but whose e_declared stayed 0.9. Before the procedure-p carrier fix, the record also wrote an empty selection where it should have refused (construct, don't check). With the fixes, check.py --stage translate passes on a scratch copy. Each record fix had cost a three-hour recertify because certify imports translate.py.
+**Why.** check-translate refused five types on rule 8: card.largest_left, card.smallest_left, cnt.choose and fac.pick_side because min_evidence held the ranking e (0) instead of rule 8's e (0.5 and above), and pv.tens because the selection took tile-to-cell, which rule 6 had made ineligible but whose e_declared stayed 0.9. Before the procedure-p carrier fix, the record also wrote an empty selection where it should have refused (construct, don't check). With the fixes, check.py --stage translate passes on a scratch copy.
 
 **Governs:** content/grade4/procedure/pipeline.json; content/grade4/procedure/tools/record.py; content/grade4/procedure/tools/translate.py
 
@@ -1697,36 +1369,18 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **Governs:** interfaces/src/engine/compile.ts (the script's direction)
 
-## 2026-11-30. The town is a content file per subject, and the coin stages run for every subject with a DAG
+## 2026-11-30. The coin stages run for every subject with a DAG
 
 **Who:** Claude (thread "Make the DAG and town data-driven"), on the project lead's request of 2026-11-30 17:56 UTC and his messages of 2026-11-23 21:08 and 2026-11-24 19:55
 
 **What.** The game reads everything it shows about a subject from data, the town included, and the stages that price the coin economy run on every subject with a DAG.
 
-- **The town file.** Each subject's town is `game/content/<subject>/town.json` (schema `mastery-town/1`, `TownFile` in `game/src/content/schema.ts`): where the hall and each node's plot stand, each building's look (shape, hue), the flourishes (each building's line of levels; ℓ_max is their number, note 88 §4b) and where they sit around a house. It is a chosen input, the authored art of decision 2026-11-23 "Fixed, authored town layout", and it is the adapter of decision 2026-11-24 "Prototype scope" that maps the content onto the game. `procedure/coverage.json` claims it as chosen. `game/src/content/town.ts` (`townOf`) reads it, and `game/src/ui/Town.tsx` draws only what `townOf` returns: no position, look or flourish spot is decided in the drawing code.
-- **What the file leaves out** is placed by game/README.md choice 1's stopgap and only that: a node with no plot stands on the spiral outside every authored plot, its look from a hash of its topic; with no file, the hall is at the origin and there are no flourishes. `townOf` refuses a plot for a node the DAG lacks and another schema. The loader's note says how many buildings stand on the stopgap, so a DAG drops in and plays before its town is authored.
-- **Flourishes move out of the DAG.** `flourishes` leaves `DagFile`; it is town content. The stub's twelve move to `game/content/stub/town.json`, whose plots are seeded from the stopgap layout so the stub looks as it did.
-- **The stub is a subject like any other.** Its DAG is `game/content/stub/dag.json`, its town, reference path and coin schedule sit beside it, and `game/src/content/package.ts` (`assemble`) builds every subject's package the same way, the stub included. A town or schedule written for another subject is not taken.
 - **Per-subject stages.** `game/pipeline.json` reference-path runs `tools/reference_path.ts` with no argument: for every subject with a DAG (`tools/subjects.ts`: each `content/<subject>/dag.json` and the stub's) it writes `game/content/<subject>/reference.json`. coin-schedule runs `tools/coin_schedule.ts` the same way and writes `game/content/<subject>/coin-schedule.json` from that subject's path and its town file's flourishes. Both read `/content/*/dag.json`, so a new or rebuilt subject DAG makes them stale and `pipeline.py status game` names the rerun. The loader takes each subject's town and schedule by folder (`import.meta.glob`), so no game code names a subject.
 
-Following the standing rule, no save needs converting: towns are keyed by subject and node id as before.
+**Why.** The project lead asked (2026-11-24 19:55, project chat) for the learning DAG to be disentangled from the game "with a separate component tethering these together". Where the town lives is decision 2026-12-01 "The town is a folder per subject, with a folder per building".
 
-**Why.** The project lead asked (2026-11-24 19:55, project chat) for the learning DAG to be disentangled from the game "with a separate component tethering these together", and (2026-11-23 21:08) for a fixed, hand-made town with full artistic control; decision 2026-11-26 "No backwards compatibility" rests on the design being data-driven. Measured first (W1), at ca73635f: the game read nodes, units, items and minutes from a subject's dag.json, but the town's layout was a spiral formula and its looks a hash in `game/src/ui/Town.tsx` (README choice 1, a stopgap), the flourishes lived in the stub's DAG file, which `procedure/dag.py` does not write, and the reference-path and coin-schedule stages named `content/stub-dag.json`, with the schedule attached only to the stub in `stub.ts`. So a real subject's dag.json would have loaded with no authored town, no levels beyond the workshop and no coin schedule, while the stub ran the full economy.
+**Governs:** game/pipeline.json reference-path and coin-schedule; game/src/content/load.ts
 
-W2: the town file both guides and refuses: the stage's status points a new DAG at the rerun, the loader's note names the buildings still on the stopgap, and `townOf` refuses plots that name no node. What it cannot enforce: whether a subject's town is authored at all (the stopgap stands in, and says so), or that its art is good; nor that a subject's town file carries its DAG's `subject` (a mismatched one is ignored and the note says no town is authored).
-
-**Governs:** game/content/<subject>/town.json; game/src/content/town.ts, package.ts, load.ts, schema.ts; game/src/ui/Town.tsx; game/pipeline.json reference-path and coin-schedule; game/README.md choice 1
-
-
-## 2026-11-30. Every lesson and guide is bounded at each commit site, over all methods
-
-**Who:** Claude (item-compiler builder), on session review 1 S1
-
-**What.** The session holds REFUSED_PER_SITE = 2 (theory/68 §5) and applies it to every item it runs; Item.refusedPerSite is removed. A lesson or guided session refuses to start on an item that has no site function (a test needs none). The compiler publishes cap.refused_in_lesson as 2s + 1 with s the distinct commit sites over all the item's methods, not over the longest route; note 68 §5's text is amended to match. Hand-written items (the game's stub and fallback) declare one commit site per item, the move's kind.
-
-**Why.** Session review 1 (docs/reviews/tools/session-review-1.md) S1: the bound held only for items declaring site and refusedPerSite, and in the running game a fourth refusal at one site left a stub item open, against theory/68 §5 and note 44 item 4. Holding the number in the session and refusing siteless items makes the bound a construction of the session, not a check left to each item (note 56). The reviewer also measured 168 refusals with the item still open under a cap of 167 on a two-method item: a lesson can refuse at sites of one method while keeping commits of another, so only the count over all methods bounds it.
-
-**Governs:** interfaces/src/engine/session.ts; theory/68 §5
 
 ## 2026-11-30. A monument opens when the units its puzzle's moves use are learned
 
@@ -1749,7 +1403,7 @@ What it cannot enforce: that a puzzle's declared move set is the one the puzzle 
 
 ## 2026-11-30. Durations price each mode as the engine runs it, and refuse unbounded items (durations review 2)
 
-**Who:** Claude (builder of durations), on review 2 of durations (docs/reviews/tools/durations-review-2.md)
+**Who:** Claude (builder of durations), on review 2 of durations
 
 **What.** procedure/durations.py prices an item in each mode the game runs it in (game/src/ui/Card.tsx). The practice item (lesson mode) is priced exactly, by search: right commits along the methods still alive, each method with its own deps and after; up to cap.refused_per_site refusals at every site offered on the way, each with its feedback line; and one refusal more ends the item. No item-wide total is applied, because the session enforces none. A scored item (test mode) is at most budget kept commits plus cap.undo.test undos and redos. The guided walk (the worked example, and 'Show me how' after a miss) is the script's directed commits, with up to cap.refused_per_site refused moves at each script step, priced at the dearest move offered there. A lesson is L = σ-(walk + practice + 2 tests), U = σ+(walk + practice + 3 tests), and H = U + σ+ walk. A review is paid even when missed: τ = H = σ+(test + walk), and L is σ- times the shortest submission (the prompt alone). Items are refused when they publish no per-site bound, no undo bound per mode (cap.undo), or a test cap not enforced at commit (cap.kept_at_commit); when a method's deps and after form a cycle; or when the script does not name its steps (script[].key). Note 67 §4 is amended to match.
 
@@ -1780,7 +1434,7 @@ What it cannot enforce: that a puzzle's declared move set is the one the puzzle 
 
 ## 2026-11-30. Durations price a scored item's repeated wrong commits exactly (durations review 3)
 
-**Who:** Claude (builder of durations), on review 3 of durations (docs/reviews/tools/durations-review-3.md)
+**Who:** Claude (builder of durations), on review 3 of durations
 
 **What.** procedure/durations.py prices a scored item (test mode) by exact search over the engine's rules. Every commit is kept, at most budget in all. A wrong commit leaves its step undone (compile.ts apply), so the step stays on offer and no method dies. Only a step whose language holds a wrong response can take one. Along a path of right commits, the rest of the budget goes to the dearest such step offered so far. Past 200,000 states the bound is budget times the dearest step. Note 67 §4 is amended, and §6's false residual (the distinct-step sum as an upper bound) is removed.
 
@@ -1818,16 +1472,6 @@ What it cannot enforce: that a puzzle's declared move set is the one the puzzle 
 
 **Governs:** interfaces/src/engine/compile.ts (TemplateKit.goal); interfaces/scripts/compile_items.ts (the prompt)
 
-## 2026-11-30. The session cites the 2026-11-24 decision for what differs by mode, not brainstorm 07 §5
-
-**Who:** Claude (session builder)
-
-**What.** session.ts's header and the comment on a test's one submission cite the decision 2026-11-24 "Interfaces never perform a step that is a skill" (Consequences) and theory/110 (2.5, 3e) in place of brainstorm 07 §5. procedure/owners.json's session entry governs by the same decision, note 44 item 4, theory/68 and theory/110 (in review). Comments and the owners entry only; no behaviour changes.
-
-**Why.** No decision adopts brainstorm 07 §5, and the 2026-11-24 decision that adopts note 25 points to brainstorm 07 §9 (note 68's question, struck 2026-11-30; theory/110 2.5). The citations pointed at an unadopted text (reviews 9, 10, 11 and 12 of theory/110, handed on).
-
-**Governs:** interfaces/src/engine/session.ts (comments); procedure/owners.json (session entry)
-
 ## 2026-11-30. Durations price the Done that ends every run (theory 110 round 7, 4a open)
 
 **Who:** Claude (builder of durations), on the session owner's report of theory 110 round 7 (review 12 B2)
@@ -1843,7 +1487,6 @@ What it cannot enforce: that a puzzle's declared move set is the one the puzzle 
 **Who:** Claude (book1-tools builder, thread: Build teaching interfaces for each skill), on note 106 review 13's measurement, at the coordinator's request
 
 **What.** - *A stated bound allows the rounding of the stored figure* (`productions.stated_bounds`, `side_ratio`, `box_check`; constants `STORED`, `FLOAT`). Each bound the box reads on the given figure (a length, a point's gap from a line, a ratio, every angle of a figure, the angles in turn round a point, and the domain's 1/5 ratio stop) passes when its measure lies within the bound widened by the error that rounding the given points to 9 places (`tools/trace.py` `pt`) puts into that measure, plus 1e-9 for the arithmetic. Before, each was read with a fixed 1e-9. Rule implemented: note 15 §7.18 rule 12 ("Certify the whole declared parameter set") with resolution 38 §6's P(θ), which reads "geometric bounds" at θ itself. DOMAIN.md declares each family's box, so a θ in the declared Θ meets each stated bound exactly. A computed test that rejects such a θ is a fault of the code. It is not P(θ) failing, and fixing it keeps the declared Θ (it narrows nothing). The slack's value follows from that rule and the rounding `trace.pt` applies. The numeric guard's decision (2026-11-26 "Book I's step builder and menu search after trace review 4", "Its tolerance is the bound on the error that rounding the stored points puts into each term of a fact") is the nearest precedent, not the governing text: it sets the guard in `tools/trace.py`, not the box.
-- *Stage* (decision 2026-11-26 "Book I: trace review 14's box findings applied as input to translate's certification"; decision "A review answers its declared question; other findings are handed on to their stage"): the finding is the translate stage's certification of the parameter ranges, and this change is made for it. The code it changes is `productions.py`, a book1-tools file, which this thread builds (owners.json; any thread may change a tool). No stored trace changes: the trace, split-anchor, check, types, sweep and translate stages were rerun.
 - *Defect measured* (W1): note 106 review 13, check item 6. In `square_secant_exceeds_diagonal` at the declared edge `BE_over_side` = 0.2, 63 of 400 draws were left out as "BE/AB outside [0.2, 5]", against 0 with the rounding removed. The least computed BE/AB − 0.2 was −4.5e-9, against a slack of 1e-9. Note 106 review 16, check item 6, measured every declared parameter edge (168 edges, 40 draws each): refusals that pass without the rounding at 4 edges in 2 families (`square_secant_exceeds_diagonal` `BE_over_side` at both ends, `isosceles_perpendiculars_sum` `AD_over_AB` at both ends). After the change: 0 of 168 edges, and 400 of 400 draws pass at 0.2 and at 0.8.
 - *Guide and refuse* (W2): the box is the one object. It leaves out a figure off a bound by more than the rounding error, and keeps a figure within it. Test `test_a_declared_edge_passes_the_box`.
 - *Residual* (W9): the margin tests (`within_margin`, 1e-6 in degrees) and the productions' incidence tests are not changed. Whether rounding can carry a reading across them at the shortest lengths of a box is not measured here; it is part of note 106 §10.2's `float_bound` inventory. The 1e-9 for float arithmetic is not itself a derived bound.
@@ -1851,18 +1494,6 @@ What it cannot enforce: that a puzzle's declared move set is the one the puzzle 
 **Why.** The box refused declared parameter values at the edge of their ranges: each stated bound was read on the stored, rounded figure with a slack (1e-9) below the error that rounding puts into the measure. A refused declared θ would be a cell that every certificate form but O0 refutes (note 106), though the exact predicate admits it. So the fix belongs in the box's code, and keeps the declared Θ.
 
 **Governs:** content/euclid-book1/procedure/productions.py stated_bounds, side_ratio, box_check
-
-## 2026-12-01. Rule 2 restated from UNDERSTANDING.md §2 and §3
-
-**Who:** The coordinator as organiser, on the project lead's approval of the audit of the Nov 30 changes (2026-12-01 02:53 UTC: "Go ahead."); carried out by Claude (thread 'Audit today's changes against the understanding')
-
-**What.** CLAUDE.md rule 2 is restated from `UNDERSTANDING.md` §2 and §3 in the project lead's own words: the standard is objective correctness reached through mathematics, everywhere, process design included; an unsettled question is a research question by default and is never put to the project lead; `docs/theory/` is the research programme Claude runs, where the theory any part of the project needs is developed and the outbox for asks and answers; Claude is always searching for the most ambitious well-defined questions whose answers would reduce ambiguity anywhere in the project, not only when stuck; the search is kept in `docs/research-candidates.md`; theory was never a rulebook; the finished mastery, credit-assignment and scheduling research is a result to build on. "How to settle an open question" steps 3 and 4 no longer say a note "gives a rule": a note works the question out, and a rule that follows is carried to where it is enforced.
-
-`docs/research-candidates.md` is kept as the start of that standing search. Its header no longer routes candidates through the reverted Q2 and V5, it says that candidates 2, 3, 4 and 7 build on the finished results and reopen none of them, and it gains entry 11 (note 92's programme).
-
-**Why.** `UNDERSTANDING.md` lines 9 to 12, 15 to 24 and 50, and the project lead's words they quote: 2026-11-23 ("There's an objectively correct way to set up a mastery learning system"; "the most ambitious/ideally resolvable conjecture that would most benefit the project"), 2026-11-25 ("I have no authority here"), 2026-11-30 22:32 ("It was never meant to establish rules at all. It was to organize the development of the mathematical theory needed for any aspect of the project"), 22:46 ("You are supposed to be actively and ALWAYS searching for ambitious research questions ... It's not for getting unstuck") and 22:50 ("we finished that research project"). Candidates 2 and 4 were checked against line 24: candidate 4 takes note 25 C7's joint inference as given and asks how to apply it through FSRS's one grade per unit, which the README calls a stand-in; candidate 2 takes note 41's optimality under the true model as given and asks for the loss when the game's outside FSRS weights are not that model. Neither reopens the finished research.
-
-**Governs:** CLAUDE.md rule 2 and 'How to settle an open question'; docs/research-candidates.md
 
 ## 2026-12-01. Durations read cap.kept_at_commit per mode
 
@@ -1892,16 +1523,6 @@ What it cannot enforce: that a puzzle's declared move set is the one the puzzle 
 
 **Governs:** interfaces/src/engine/gates.ts (G3)
 
-## 2026-12-01. Grade 4's instances stage stores worked solutions of other instances for the gates
-
-**Who:** Claude (grade 4 thread), on the item compiler thread's report of gates G4 and G16
-
-**What.** A grade 4 stage, instances (tools/instances.py), runs after the record and before interfaces. For each family the record keeps (not refused, not a written anchor) it writes instances/<family>.json: seeds 1-90 (G4's fresh seeds) drawn by the family's own draw seeded 'instance:<family>:<k>' at the grid arguments where the draw has an instance (a proof family's cell representatives), and one instance per parameter the record lists (a cell's recorded instance, or the first instance of the draw's support at the parameter; none, written 'instances: 0', where the draw has none). Each carries every admitted method's worked solution in the bank's format, written by the taught methods (teacher.Trace checks each step by its production) and checked by the family's checker, as tools/build.py and tools/certify.py do. The interfaces stage reads instances/*.json. Seed 0 stays the bank problem. The stage also writes instance_commits.json: each instance's commits ({size, listed} per trace and step, keyed <family>@<seed> and <family>@θ<i> as the item compiler names the instances) by tools/record.py's commits under the record's selected templates, R_T and trays, since the record runs before it; the grade 4 kit reads them beside the record's. For the record to serve every instance, the certify stage records each type's templates that can commit it at every instance of Θ (certificates' templates), and the record makes a template that cannot ineligible (rule 7(d)), counts a family's Θ types in its tray and canvas, and refuses a family whose Θ uses a refused type.
-
-**Why.** G16 and G4's copy test need instances other than the bank problem, and only the subject's trace builder writes worked solutions. Every instance is already in the certified support Θ, and its worked solution is the one certify checks; storing it is a construction by the tools that produce the bank, so nothing is typed.
-
-**Governs:** content/grade4/procedure/pipeline.json (stage instances); content/grade4/procedure/tools/instances.py
-
 ## 2026-12-01. Compiled items are posed on their family's stored instances
 
 **Who:** Claude (thread: Build the item compiler and gates stages), on the grade 4 gates run of 2026-12-01 and the grade 4 thread's instances stage
@@ -1918,16 +1539,6 @@ The Session poses the item at its seed (Item.at), with that instance's givens, b
 **Why.** G4's copy and recognition tests and G16 failed on every compiled item (250 and 287 of 287, gates report 2026-12-01). A compiled item posed one stored problem, so every seed was that problem and no θ could be replayed. docs/tools/item-compiler-and-gates.md §8 records that instances need their own stored, step-checked traces, which only the subject's trace builder writes (note 56 §4: items are compiled from the traces, never written). G4 replays fresh instances (brainstorm 08 §4; P §7.9 item 9), and G16 replays the recorded parameter support (§7.18 rule 12). Each instance's budget is its own methods' length (note 110 3d), so the session runs the posed one. What it cannot enforce: the merged catalog checks that a move kind's static fields agree only across the bank items, not across instances compiled at load; and the game's bundle carries every instance.
 
 **Governs:** interfaces/scripts/compile_items.ts; interfaces/src/engine/compile.ts (posedFamily); Session; G4; G16; items.json budget_max
-
-## 2026-12-01. Grade 4 stages that call translate.candidates declare bindings.py and construct.py
-
-**Who:** Claude (grade 4 thread), on grade4-tools review 3 F1
-
-**What.** The grade 4 stages types, certify, rank, record and instances declare tools/bindings.py and /procedure/construct.py among their inputs, since translate.candidates calls bindings.py (note 104 §6) and bindings.py imports construct.py.
-
-**Why.** Review 3 F1 measured that a change to bindings.py left those stages current while their outputs changed (543 lines of translation_types.json). A stage's inputs are every file its commands read (note 66).
-
-**Governs:** content/grade4/procedure/pipeline.json
 
 ## 2026-12-01. A step type's row or board is captioned where an item draws several of one template
 
@@ -1973,7 +1584,7 @@ The listed acts stay the search's space. Rule 5 needs the productions run on oth
 
 **What.** The item compiler refuses a template whose pick binds `ports` when the record's law states no `pick.order`, instead of reading the group as a set of distinct carriers. Each law then has one reading, shared by the compiler, the counts and the renderer (which draws a ports pick as an ordered strip). Also: the strip's hint is shown only for ordered picks and reads "Click what you pick to put it here, in order."; `compile_items.ts`'s refusal summary counts the bank problems the refusals name, not the refusal lines.
 
-**Why.** Tool review 5 (docs/reviews/tools/item-compiler-and-gates-review-5.md), finding I5-1: the compiler read an unordered ports law as a set while ItemView drew the same law as an ordered strip, and Book I's TRANSLATE.md §1 states ordered with repeats, so one law had two readings. Note 104 publishes a reading per law; a law that publishes none has no group the compiler may count (note 69 §4 rule 4) or judge (rule 1), and a default is an invention (CLAUDE.md rule 1). Note 56 §1: a construction refuses inputs it cannot build from. I5-2 and I5-3 are the review's renderer and summary findings.
+**Why.** Tool review 5, finding I5-1: the compiler read an unordered ports law as a set while ItemView drew the same law as an ordered strip, and Book I's TRANSLATE.md §1 states ordered with repeats, so one law had two readings. Note 104 publishes a reading per law; a law that publishes none has no group the compiler may count (note 69 §4 rule 4) or judge (rule 1), and a default is an invention (CLAUDE.md rule 1). Note 56 §1: a construction refuses inputs it cannot build from. I5-2 and I5-3 are the review's renderer and summary findings.
 
 **Governs:** interfaces stage; item compiler
 
@@ -1991,7 +1602,7 @@ The listed acts stay the search's space. Rule 5 needs the productions run on oth
 
 **Who:** Claude (item-compiler builder), from tool review 7
 
-**What.** Three fixes from tool review 7 of item-compiler (docs/reviews/tools/item-compiler-and-gates-review-7.md). R7-1: `legalOrdered` takes the display's carriers' sorts and refuses a repeating `*` run longer than the reading's reach, the bound `countOrdered`, `countFree` and grade 4's `bindings.count` put on it, so the session accepts exactly the groups it counts; the compiler's trace-step check and act acceptance and `check_bindings.ts` pass the display. R7-2: a free reading is counted by `countFree` on every display, not only where a carrier is in two sorts. R7-3: a ports type's site count is at least 1, as m is.
+**What.** Three fixes from tool review 7 of item-compiler. R7-1: `legalOrdered` takes the display's carriers' sorts and refuses a repeating `*` run longer than the reading's reach, the bound `countOrdered`, `countFree` and grade 4's `bindings.count` put on it, so the session accepts exactly the groups it counts; the compiler's trace-step check and act acceptance and `check_bindings.ts` pass the display. R7-2: a free reading is counted by `countFree` on every display, not only where a carrier is in two sorts. R7-3: a ports type's site count is at least 1, as m is.
 
 **Why.** Note 69 §4 rule 4 makes m the legal groups times the responses, and rule 1 makes the item take an act on every legal group. These are the same set only if acceptance and counting share one reading. Review 7 found that the session accepted more groups than the count in 223 of 428 random star cases (R7-1). The reach is the bound note 104's reading states and that bindings.count applies, and bindings.decodes' docstring states it for a `*` run too. Review 7 also found that countOrdered's Bell-number partitions under H* left 2 Book I problems over 60 s each (R7-2). countFree is exact on single-sort displays and agrees with countOrdered there (bindings.test.ts; the review's 2,216 cases). R7-3 keeps the site count consistent with m's guard.
 
@@ -2033,7 +1644,7 @@ This covers any check whose verdict is "these bytes equal those bytes", directly
 
 Whether something is stale, and whether a stored result may be reused, is decided by what affects results, not by byte identity. No byte-for-byte check is added.
 
-A digest used as a key for data (for example `certify.py`'s instance digest, which deduplicates instances) is not a check and is not covered.
+A digest used as a key for data (for example to deduplicate instances) is not a check and is not covered.
 
 **Why.** A byte-identity check answers the wrong question. What a check here has to decide is whether something that affects a result changed since the result was made, and byte identity stands in for that badly: it reports a change for a comment, a reformatted JSON file, a fresh clone or a reinstalled library that affects nothing, so it forces recomputation and re-review for nothing (the five-hour recheck of grade 4 rested on it, and note 114 hashed about 107 files for every unit at every check); and where the question is instead "is what is stored exactly what the tool would write", it guards against hand edits that rule 13 already forbids where they are made, so it buys no protection that matters. The information it reaches for is already kept, for free: git records which tracked files changed since any commit, and survives a clone. So staleness and reuse are decided by git's record of what changed and by the form that affects results (a syntax tree, a parsed value), and nothing is hashed to be compared later (note 115 §2). The same standard holds beyond this case: a check whose cost is real and whose verdict decides nothing that matters is waste, and finding and removing such waste is part of the work, without waiting for anyone to point it out.
 
@@ -2094,7 +1705,7 @@ A digest used as a key for data (for example `certify.py`'s instance digest, whi
 
 **Who:** Claude (thread "Check the town is fully data-driven"), on the project lead's questions of 2026-12-01 17:43, 17:52 and 17:55 UTC
 
-**What.** A subject's town is the folder `game/content/<subject>/town/`, laid out in `game/TOWN.md`: `layout.json` (where the hall and each plot stand, by node id, and the growth scale), `monuments.json`, and per building `buildings/<node id>/building.json` (its own upgrades: id, icon, name, in level order; every building has the same number, ℓ_max, which the coin-schedule stage reads from these files and which the game and the stage refuse to see differ, note 88 §4b), `buildings/<node id>/building.svg` and `buildings/<node id>/<upgrade id>.svg` (each upgrade's art drawn over the building in the building's own frame), and optional `scenery/*.svg` and `monuments/<id>.svg`. Every drawing the town makes is an SVG file; none is in code and none is text inside JSON. What a town leaves out comes from `game/content/town-defaults/`; a building with no art gets a placeholder house tinted by its topic, a node with no place the stopgap spiral (game/README.md choice 1). An art file the town would not draw is refused with its path. The single `game/content/<subject>/town.json` and the shape/hue looks are gone.
+**What.** A subject's town is the folder `game/content/<subject>/town/`, laid out in `game/TOWN.md`: `layout.json` (where the hall and each plot stand, by node id, and the growth scale), `monuments.json`, and per building `buildings/<node id>/building.json` (its own upgrades: id, icon, name, in level order; every building has the same number, ℓ_max, which the coin-schedule stage reads from these files and which the game and the stage refuse to see differ, note 88 §4b), `buildings/<node id>/building.svg` and `buildings/<node id>/<upgrade id>.svg` (each upgrade's art drawn over the building in the building's own frame), and optional `scenery/*.svg` and `monuments/<id>.svg`. Every drawing the town makes is an SVG file; none is in code and none is text inside JSON. What a town leaves out comes from `game/content/town-defaults/`; a building with no art gets a placeholder house tinted by its skill id, a node with no place the stopgap spiral (game/README.md choice 1). An art file the town would not draw is refused with its path. The single `game/content/<subject>/town.json` and the shape/hue looks are gone.
 
 **Why.** The project lead asked whether every part of the town is data-driven: the buildings' art, the layout, what buildings stand on, the upgrades and how they change the art. Measured at aa08d222: layout, buildings and upgrade definitions were data, but every drawing was SVG in `game/src/ui/Town.tsx`, a look was only a shape index and a hue, and upgrades never changed a building's art. A first fix moved the art into the single town file as SVG strings; the project lead pointed out (17:52, 17:55) that this was not thought through: every building and every upgrade is meant to have its own art, and a thread should be able to design one building without opening a giant file of art written as text. So the unit of the files is the building: its art and its upgrades' art live in its own folder, named by its DAG node (the tether), as real SVG files; layout and monuments are each one small file because each is changed for its own reason.
 
@@ -2395,20 +2006,12 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - What: a practice problem shows a "See the example" button among its controls. It opens the worked example's guide (the same problem as the lesson's walk-through) in place of the practice problem, which stays as the player left it; "Back to my problem" or finishing the walk returns to it. Scored items have no such button: note 42 Q2 scores them unaided.
 - Code: `game/src/ui/ItemRunner.tsx` `onLookBack`; `game/src/ui/Card.tsx` (`peek`).
 
-## 2026-12-02: A skill's pool holds the problems it poses to any player who never fails (note 129)
-
-- Who: the project lead, 03:34 ("These happen AFTER the lesson. Do we have enough problems for all the skills?"); derived by Claude (note 129).
-- What: each family's posed pool holds POOL_PROBLEMS problems, its bank problem and POOL_PROBLEMS − 1 draws. POOL_PROBLEMS = the longest lesson (1 + LESSON_WRONG_ANSWERS + MAX_SCORED = 7) plus the reviews from S0_HARD to S_MAX on the all-Hard passing path at TARGET (23), so 30, computed by `game/tools/constants.py` `passing_reviews`; `content/grade4/procedure/tools/pool.py` reads it. A player who never fails a review is shown no problem twice on the model's schedule. For every other player, see the entry below "A repeat is harmless where the pool holds the family's draws (note 129 §3)".
-- Why: the pool of about ten per skill was never derived from what a skill poses, and reviews draw from the same pool as the lesson.
-- Supersedes: about ten stored problems per skill (P §7.3 step 1, §7.18 rule 12; Q-POOL). UNDERSTANDING.md §4's "About 10 problems per skill (11-24)" is the project lead's confirmed text and is left for him to change.
-
-
 ## 2026-12-02: Copying the worked example is held to the guess bound (note 131)
 
 - Who: Claude (thread "Compare initial lessons with Math Academy"), at the coordinator's request to fix G4's copy failures through the governing procedure.
-- What: the share of an item's posed problems on which the worked example's answers, copied, are right is held to MAX_GUESS, the bound G14 holds random play to (G4, replacing an unsourced quarter). An item posed as several problems side by side takes the fewest that bring both random play's rate and the copy rate to MAX_GUESS (`interfaces/scripts/compile_items.ts`). The pool draws every seed as a problem not yet in it (`content/grade4/procedure/tools/pool.py`); 89 items' pools had held a problem twice.
+- What: the share of an item's posed problems on which the worked example's answers, copied, are right is held to MAX_GUESS, the bound G14 holds random play to (G4, replacing an unsourced quarter). An item posed as several problems side by side takes the fewest that bring both random play's rate and the copy rate to MAX_GUESS (`interfaces/scripts/compile_items.ts`).
 - Why: note 42's verdict needs a player without the skill to pass a scored vote with probability at most 0.10; copying the example is a way every player has, and its rate is computed exactly on the pool. Skills whose problems are too few for any group of consecutive pool problems keep failing G4 (note 131 §2).
-- Supersedes: G4's "copied > fresh / 4" (no source); pool seeds drawn without regard to the problems already in the pool.
+- Supersedes: G4's "copied > fresh / 4" (no source).
 
 ## 2026-12-02: Pools are stored and sized by each problem's recall (note 129 §3)
 
@@ -2440,7 +2043,7 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 ## 2026-12-02: the project lead's rulings are a standing list read before any work
 
-- Who: the project lead, 16:43 ("Have you actually incorporated the feedback I'm giving in some permanent way?"), 16:45 ("If there's a genuine ambiguity, make sure to ask"), and his rulings of 12-01 to 12-02 quoted in design.md (Skill glossary "There is no topic", A6 "Sources say what content a skill contains, and nothing else", A7 generators, A3 daily play time, the header's "ask him" and "properties are guaranteed by derivation"); written by Claude.
+- Who: the project lead, 16:43 ("Have you actually incorporated the feedback I'm giving in some permanent way?"), 16:45 ("If there's a genuine ambiguity, make sure to ask"), and his rulings of 12-01 to 12-02 quoted in design.md (Skill glossary "There is no topic", A6 "Sources say what content a skill contains, and nothing else", A7 generators, A3 daily play time, and his method quotes now in vision/project-lead-in-own-words.md); written by Claude.
 - What: CLAUDE.md opens with "the project lead's rulings (read first)", one line per ruling pointing to the design.md section that quotes him in full. A ruling is recorded in the turn he gives it, as a general rule in the design.md section it governs, with its line in the list, and the code is checked against it. Existing code and content are never evidence of the design. "Topic" is removed from the game (`Node.topic`, the stub DAG's topic fields) and the docs: every DAG node is a skill. Q-SOURCES is added.
 - Why: his rulings lived in transcripts and threads kept breaking them: the generator ruling was in P step 1 and design A7, yet grade 4's pools were drawn from generators (12-02). CLAUDE.md is the file every session loads, so the list is where a thread meets the rulings before it works.
 - Supersedes: `Node.topic` (the town's placement hash now keys on the skill id); P §7.3 step 6 "Group stages into topics".
@@ -2477,7 +2080,7 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 
 **Who.** Claude, after the project lead asked on 12-02 why grade 4 used outside standards and why the past decisions on generators were ignored.
 
-**What.** No outside standard or source statistic is used. Note 132 is deleted and its question withdrawn; the per-parameter draws of P §7.18 rule 12 and their coverage checks are removed; gate G16 checks that every stored problem has a success. What a pool holds is decided by "2026-12-03: No stored problem is made by a program" below; the farthest-first pick over a generator's candidates that this entry first adopted was itself a generator and is gone.
+**What.** No outside standard or source statistic is used. Note 132 is deleted and its question withdrawn; the per-parameter draws of P §7.18 rule 12 and their coverage checks are removed; gate G16 checks that every stored problem has a success. What a pool holds is decided by "2026-12-03: The game's problems are our own" below; the farthest-first pick over a generator's candidates that this entry first adopted was itself a generator and is gone.
 
 **Why.** The project lead 12-02 16:38, replying to a report that a thread had used the published grade 4 standards: "Don't incorporate outside standards." On 12-03 he added that what problems a skill has is part of the skill's own definition, and that no rule may rely on or dictate the structure of skills (design A6).
 
@@ -2570,9 +2173,9 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 ## 2026-12-03: A short single-step pool is its whole domain, or written for by hand (note 128 §4)
 
 - Who: Claude (thread "Finish grade 4 pools and buildings"), rewritten by the thread "Remove generated grade 4 problem pools" the same day.
-- What: a written anchor whose stored inputs are fewer than POOL_PROBLEMS is completed in one of two ways. Where its input is a symbol of a finite carrier (a digit, signs, units, a shape, a place's unit, a row of empty places, a recalled square or double), its whole domain is declared and note 137 poses it whole or makes it local (`pv.zero_out`, `pv.all_zero` and `geo.side_count` are local). Otherwise it is written for by hand, one problem at a time (decision "No stored problem is made by a program"), and reported short until it holds 30. `fac.recall_pair`'s worked solution writes the pair with the least factor above 1; the item accepts every valid pair.
+- What: a written anchor whose stored inputs are fewer than POOL_PROBLEMS is completed in one of two ways. Where its input is a symbol of a finite carrier (a digit, signs, units, a shape, a place's unit, a row of empty places, a recalled square or double), its whole domain is declared and note 137 poses it whole or makes it local (`pv.zero_out`, `pv.all_zero` and `geo.side_count` are local). Otherwise it is written for by hand, one problem at a time (decision "The game's problems are our own"), and reported short until it holds 30. `fac.recall_pair`'s worked solution writes the pair with the least factor above 1; the item accepts every valid pair.
 - Why: sampling every administration (LOG item 88) added none of these steps' inputs; note 39 S6 fills gaps in sampled banks with problems we write.
-- Code: `content/grade4/procedure/productions.py` (domains, the pick), `tools/instances.py` `anchors`.
+- Code: `content/grade4/procedure/productions.py` (domains, the pick).
 
 ## 2026-12-03: Copying the worked example copies a gesture (note 139)
 

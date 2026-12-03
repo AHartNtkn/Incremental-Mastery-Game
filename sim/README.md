@@ -9,7 +9,7 @@ tool keeps current.
 
 When a note relies on a result here as current, give that script a stage in the research
 pipeline (`docs/theory/certificates/pipeline.json`) with its arguments, and rerun it there
-(decision "Research certificates and game constants are written by stages (T7, T8)").
+(decision "Research certificates and game constants are written by stages ").
 Note 13 cites `results/interval_harvest.txt` this way; it is the first candidate. The
 research-certificates builder in `procedure/owners.json` owns that move.
 

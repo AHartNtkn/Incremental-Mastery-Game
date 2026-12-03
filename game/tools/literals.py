@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Refuse numeric literals typed into the game's core modules (CLAUDE.md rule 12; decision "Research
-certificates and game constants are written by stages (T7, T8)"; the coordinator's push-back, W6).
+certificates and game constants are written by stages").
 
     python3 procedure/pipeline.py run game literals     # the gate; also run by tools/constants.py
 

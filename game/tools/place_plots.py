@@ -3,7 +3,7 @@ longer has (game/content/<subject>/town/layout.json).
 
     python3 game/tools/place_plots.py <subject>
 
-The layout is a chosen input (decision 2026-11-23 "Fixed, authored town layout"), seeded once by
+The layout is a chosen input (design.md, the player's screen: the layout is ours), seeded once by
 seed_layout.py; this tool keeps it whole when the DAG grows or is recut, without moving any plot that
 stands. The game refuses a plot for a node the DAG lacks (game/TOWN.md), so those go. A new node takes
 the free cell of seed_layout's grid nearest the middle of the plots of its components (the skills its

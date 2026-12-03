@@ -12,7 +12,7 @@ const file = (plots: Layout["plots"], extra: TownFiles & { hall?: Layout["hall"]
   return { layout: { plots, hall }, ...rest };
 };
 
-describe("the town is read from the town file (decision 2026-11-23 'Fixed, authored town layout')", () => {
+describe("the town is read from the town file (design.md, the player's screen: the layout is ours)", () => {
   it("draws the stub from its authored town file: every node placed there, none on the stopgap", () => {
     const t = townOf(nodes, STUB.town);
     expect(t.unplaced).toEqual([]);

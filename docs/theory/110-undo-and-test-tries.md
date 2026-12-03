@@ -539,8 +539,8 @@ therefore not idle in either mode.
   whose script is shorter than the budget, a test can pass below the cap
   and act after it, and its verdict is then the grade of its state, while
   under F2 the same act at the cap is decided by the count alone (review
-  16 E4). (Round 8 sourced this exclusion to the decision 2026-11-23
-  "Assessment is honest, not gentle (and not harsh)". Its text does not
+  16 E4). (Round 8 sourced this exclusion to the honest-assessment rule (now
+  design.md's "Honest, never harsh"). Its text does not
   say whether an act after the success is part of what is demonstrated,
   review 15 B1, so it is not the source.) What the act at the cap would
   set does not enter the exclusion: under F1 no act is made at kept =
