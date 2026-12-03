@@ -1,0 +1,65 @@
+{
+ "id": "anchor-sub.decide_lend_here",
+ "family": "step:sub.decide_lend_here",
+ "numbers": "written (the inputs of MCAS-2018-16 step s9)",
+ "params": {},
+ "givens": {
+  "in0": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "take one here",
+     "reason": "the next place holds 3, not 0: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "sub.decide_lend_here",
+ "theta": [
+  [
+   3
+  ],
+  [
+   6
+  ],
+  [
+   0
+  ],
+  [
+   8
+  ],
+  [
+   7
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   5
+  ],
+  [
+   4
+  ],
+  [
+   9
+  ]
+ ]
+}

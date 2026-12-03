@@ -21,9 +21,6 @@ implementing the rule a second time (note 56 §2).
                           decision by note 77 rule 3
   decision_inputs(..)     the input tuples each computed decision takes on
                           the bank (note 77)
-  finite_units(..)        each step with a declared finite input domain: the
-                          best skill-free rate of any posing of it, and
-                          whether it is a unit at all (note 137)
   joint_best(...)         the joint selection of §7.18 rule 11
 
 A construction refuses (ConstructionError) when its inputs cannot yield a
@@ -202,44 +199,6 @@ def guess_bound():
     (interfaces/src/engine/presentation.ts)."""
     src = (pathlib.Path(__file__).resolve().parents[1] / "interfaces/src/engine/presentation.ts").read_text()
     return float(_re.search(r"export const MAX_GUESS = ([0-9.]+);", src).group(1))
-
-
-def finite_units(aof, P, bound, inputs=None):
-    """Note 137. For each atom that is one step type whose production computes its result (`run`) and declares
-    its whole input domain (`domain`): holding the domain's answers is holding the step (note 135 §2), so
-    recall is not a skill-free strategy, and the best a player without the step does on any posing is to
-    know how many of each result it holds and guess which members have which. That passes a posing of the
-    tuples S with 1 / (|S|! / Π_o n_o(S)!), least at S = the whole domain (adding a tuple never lowers the
-    count). So the step's best posing is its whole domain, `rate` = Π_o n_o! / |V|!, and where rate > bound
-    no posing certifies it: it is not a unit (`local`), and stays on the traces as local work of every
-    gate where it occurs (P §7.14 item 3). Refuses a domain with a tuple outside in_bounds, or one that
-    omits a tuple the bank shows (`inputs`, for computed decisions)."""
-    import math
-    steps = {}
-    for t, a in aof.items():
-        steps.setdefault(a, []).append(t)
-    out = {}
-    for a, ts in steps.items():
-        prod = P.PRODUCTIONS.get(ts[0]) if len(ts) == 1 else None
-        if not isinstance(prod, dict) or "run" not in prod or not prod.get("domain"):
-            continue
-        dom = [list(v) for v in prod["domain"]]
-        ok = prod.get("in_bounds") or (lambda v: True)
-        bad = [v for v in dom if not ok(v)]
-        if bad:
-            raise ConstructionError(f"Finite: {ts[0]}'s declared domain holds {bad[:3]}, outside its bounds (note 137)")
-        keys = {_key(v) for v in dom}
-        gone = [v for v in (inputs or {}).get(ts[0], []) if _key(list(v)) not in keys]
-        if gone:
-            raise ConstructionError(f"Finite: {ts[0]}'s declared domain omits {gone[:3]}, which the bank shows: "
-                                    "a declared domain is the step's whole domain (note 137)")
-        counts = {}
-        for v in dom:
-            o = _key(prod["run"](v))
-            counts[o] = counts.get(o, 0) + 1
-        rate = math.prod(math.factorial(n) for n in counts.values()) / math.factorial(len(dom))
-        out[a] = {"step": ts[0], "domain": dom, "rate": rate, "local": rate > bound}
-    return out
 
 
 # ---------------------------------------------------------------- port sorts (note 69 §§4-5)
@@ -508,19 +467,11 @@ def anchor_order(rws, aof, write, P, inputs=None, support=None, bound=None):
     (2) Otherwise it gets a written anchor, the family step:<production> over Θ: the bank's input tuples
     plus the declared domain, set on the written problem as 'theta' (a different stored 'theta' is
     refused). (3) With no declared domain and one outcome on the bank it is constant: committed on the
-    trace, not a unit, so it is neither ordered nor anchored and no row waits for it.
-
-    An atom with a declared finite domain that no posing certifies (finite_units, note 137) is not a unit
-    either ('local'), and is handled as a constant one; one that a posing certifies gets its whole domain
-    as 'theta' on its written anchor, where it has one.
-    Returns {'order': [...], 'anchors': {atom: problem id}, 'written': [atoms], 'problems': [written problems],
-    'constant': [atoms], 'local': [atoms]}."""
+    trace, a unit like any other: every unit is a node with its own lesson and gate (procedure/skills.md §7).
+    Returns {'order': [...], 'anchors': {atom: problem id}, 'written': [atoms], 'problems': [written problems]}."""
     keys = list(rws)
     dec = decision_units(aof, P, inputs)
-    fin = finite_units(aof, P, guess_bound() if bound is None else bound, inputs)
-    local = sorted(a for a, d in fin.items() if d["local"])
-    constant = sorted(a for a, d in dec.items() if d["constant"])
-    gone = set(constant) | set(local)
+    gone = set()   # every unit is a node with its own lesson and gate (procedure/skills.md §7)
     arows = {}
     for k in keys:
         seq = []
@@ -570,11 +521,6 @@ def anchor_order(rws, aof, write, P, inputs=None, support=None, bound=None):
                     raise ConstructionError(f"Anchor: the problem written for {a} stores a theta that is not the bank's "
                                             "input tuples plus the declared domain (note 77 rule 3 step 2)")
                 got["theta"] = dec[a]["theta"]
-            if got is not None and a in fin and a not in dec:
-                # note 137: a finite step's posing is its whole domain (a decision's Θ above already holds it)
-                if "theta" in got and got["theta"] != fin[a]["domain"]:
-                    raise ConstructionError(f"Anchor: the problem written for {a} stores a theta that is not its declared domain (note 137)")
-                got["theta"] = fin[a]["domain"]
             if got is not None:
                 bad = [b for q in [got] for tr in q.get("traces") or [] for x in step_types(tr.get("steps") or [], P)
                        for b in [aof.get(x)] if b != a and b not in placed]
@@ -590,7 +536,7 @@ def anchor_order(rws, aof, write, P, inputs=None, support=None, bound=None):
         else:
             raise ConstructionError(f"Anchor: no atom left can be anchored: no sampled problem isolates one and the subject "
                                     f"writes no single-step problem for any of {sorted(set(atoms) - placed)[:5]}")
-    return {"order": order, "anchors": anchors, "written": written, "problems": problems, "constant": constant, "local": local}
+    return {"order": order, "anchors": anchors, "written": written, "problems": problems}
 
 
 # ---------------------------------------------------------------- translation: joint selection (§7.18 rule 11)

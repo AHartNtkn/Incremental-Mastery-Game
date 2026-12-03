@@ -42,6 +42,20 @@
    "outputs": []
   },
   {
+   "id": "dag",
+   "governs": "procedure/skills.md §7 (the DAG from the skills side only: the step library, the traces and the anchors); procedure/guard.py",
+   "run": [
+    [
+     "python3",
+     "../../../procedure/dag.py",
+     "../../grade4"
+    ]
+   ],
+   "outputs": [
+    "/content/grade4/dag.json"
+   ]
+  },
+  {
    "id": "types",
    "governs": "note 15 §7.18 rules 6-9 (conventions, candidates, evidence)",
    "run": [
@@ -167,20 +181,6 @@
    "note": "durations.json (box per feature and speed, note 44 item 3) is a chosen input the grade 4 thread declares from a source; until it exists this stage refuses.",
    "outputs": [
     "durations.out.json"
-   ]
-  },
-  {
-   "id": "dag",
-   "governs": "note 15 §§7.13-7.15; note 35; note 67 §3; procedure/guard.py",
-   "run": [
-    [
-     "python3",
-     "../../../procedure/dag.py",
-     "../../grade4"
-    ]
-   ],
-   "outputs": [
-    "/content/grade4/dag.json"
    ]
   },
   {

@@ -107,7 +107,6 @@ class Decisions(unittest.TestCase):
         an, asked = self.anchors(_dec(), [12, 3])
         self.assertEqual(asked, ["d"])
         self.assertEqual(an["problems"][0]["theta"], [[12], [3]])
-        self.assertEqual(an["constant"], [])
 
     def test_declared_domain_joins_theta_and_must_cover_the_bank(self):
         an, _ = self.anchors(_dec(domain=[[0], [10], [12]]), [12])
@@ -118,23 +117,8 @@ class Decisions(unittest.TestCase):
         with self.assertRaisesRegex(ConstructionError, "one outcome only"):
             self.anchors(_dec(domain=[[13], [14]]), [12])
 
-    def test_finite_step_no_posing_certifies_is_not_a_unit(self):
-        # note 137: three tuples, two of one outcome: the best posing (all three) is guessed with 1/3
-        an, asked = self.anchors(_dec(domain=[[0], [10], [12]]), [12], bound=0.05)
-        self.assertEqual((an["local"], an["order"], asked), (["d"], [], []))
-        an, _ = self.anchors(_dec(domain=[[0], [10], [12]]), [12], bound=0.4)
-        self.assertEqual(an["local"], [])
 
-    def test_finite_rate_is_one_over_the_ways(self):
-        import math
-        Q = type("Q", (), {"PRODUCTIONS": {"d": _dec(domain=[[v] for v in range(19)])}})
-        fin = construct.finite_units({"d": "d"}, Q, 0.05)
-        self.assertAlmostEqual(fin["d"]["rate"], 1 / math.comb(19, 9))   # 9 carry, 10 no carry
-        self.assertFalse(fin["d"]["local"])
 
-    def test_constant_decision_is_not_a_unit(self):
-        an, asked = self.anchors(_dec(), [12, 15])   # rule 3 step 3: no domain, one outcome on the bank
-        self.assertEqual((an["constant"], an["order"], asked), (["d"], [], []))
 
     def test_sampled_row_anchors_when_its_support_separates(self):
         an, asked = self.anchors(_dec(), [12, 3], support=lambda a, row, placed: ["carry", "no carry"])

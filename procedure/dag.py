@@ -3,15 +3,13 @@
 Shared by every subject; each subject's `dag` stage runs it from its
 procedure folder:
     python3 ../../../procedure/dag.py ../../<subject>
-It calls guard.require_procedure_p first (C11), then builds from:
-  interfaces/src/<subject>/items.json        compiled items and their wiring (compiled-items/1)
-  content/<subject>/procedure/gates/routes.json  which route sets are certified (routes/1; optional
-                                             until the gates stage runs: every node is then provisional)
-  content/<subject>/procedure/split.json     the atoms (construct.split)
-  content/<subject>/procedure/productions.py the base (construct.base_of) and roles
-  content/<subject>/procedure/durations.out.json  per-item minutes (procedure/durations.py)
+It calls guard.require_procedure_p first (C11), then builds from the skills side only (procedure/skills.md §7):
+  content/<subject>/procedure/bank/          the traced sampled problems and anchors
+  content/<subject>/procedure/split.json     the units (construct.split)
+  content/<subject>/procedure/productions.py the step library: the base (construct.base_of) and roles
   content/<subject>/procedure/translation.json  declared registry equivalences (families[F].same_task)
-and writes content/<subject>/dag.json in schema mastery-dag/1 (game/src/content/schema.ts).
+and writes content/<subject>/dag.json in schema mastery-dag/1. Nothing from the game side (items,
+templates, gate reports, durations) is read; node minutes are the game side's.
 
 The construction, by note 67's clauses:
   C1 an item's admitted routes are its compiled methods, as step sets with wiring;
@@ -35,7 +33,6 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import construct  # noqa: E402
-import durations  # noqa: E402
 
 SCHEMA = "mastery-dag/1"
 
@@ -169,6 +166,91 @@ def embeds(small, big):
     return go(0)
 
 
+# ---------------------------------------------------------------- routes from the skills side (skills.md §7)
+
+def _canon(v):
+    return json.dumps(v, separators=(",", ":"), ensure_ascii=False)
+
+
+def method_of(problem, trace):
+    """One stored trace as a route: each step's sig names its rule, its inputs (givens, or earlier steps'
+    products by their sigs) and its result; deps are the steps whose products it reads, after the steps it
+    waits on. A supposition's argument is walked in its own scope, its arg:k and fig:name inputs carried in."""
+    import hashlib
+    out, count, nfig = [], {}, [0]
+
+    def sig_for(rule, ins, result):
+        b = f"{rule}({','.join(ins)})={result}"
+        n = count.get(b, 0) + 1
+        count[b] = n
+        return f"{rule}|{hashlib.sha1(b.encode()).hexdigest()[:16]}" + (f"@{n}" if n > 1 else "")
+
+    def walk(steps, scope, args, fig):
+        sig_of = {}
+        for st in steps:
+            kind = st.get("kind", "op")
+            ins, deps = [], []
+            for ref in st.get("inputs") or []:
+                base, _, comp = str(ref).partition("#")
+                kref, _, name = base.partition(":")
+                if kref == "given":
+                    c = f"given:{name}"
+                elif kref == "read":
+                    c = f"given:{name.split(':', 1)[-1]}"
+                elif kref == "step":
+                    if name not in sig_of:
+                        raise DagError([f"{problem['id']}: input {ref} is not an earlier step"])
+                    c = f"product:{sig_of[name]}"
+                elif kref == "arg" and scope and name.isdigit() and int(name) < len(args):
+                    c = args[int(name)]
+                elif kref == "fig" and fig is not None:
+                    c = f"fig{fig}:{name}"
+                else:
+                    raise DagError([f"{problem['id']}: input {ref} cannot be wired"])
+                src = c[8:].split("#")[0] if c.startswith("product:") else (scope if c.startswith("fig") else None)
+                if src is not None and src not in deps:
+                    deps.append(src)
+                ins.append(c if not comp else f"{c}#{comp}")
+            after = []
+            for ref in st.get("after") or []:
+                a = sig_of.get(str(ref).replace("step:", ""))
+                if a is None:
+                    raise DagError([f"{problem['id']}: after {ref} is not an earlier step"])
+                if a not in deps and a not in after:
+                    after.append(a)
+            if scope and not deps and scope not in after:
+                after.append(scope)
+            if kind == "suppose":
+                sig = sig_for(st["rule"], ins, _canon(st.get("supposed")))
+                out.append({"sig": sig, "rule": st["rule"], "kind": kind, "inputs": ins, "deps": deps, "after": after})
+                nfig[0] += 1
+                walk(st.get("expansion") or [], sig, [f"product:{sig}"] + ins, nfig[0])
+            else:
+                sig = sig_for(st["rule"], ins, _canon(st.get("result")))
+                row = {"sig": sig, "rule": st["rule"], "kind": kind, "inputs": ins, "deps": deps, "after": after}
+                if st.get("pick"):
+                    row["pick"] = f"pick:{st['pick']['goal']}:{st['rule']}"
+                out.append(row)
+            sig_of[st["id"]] = sig
+
+    walk(trace["steps"], "", [], None)
+    return {"method": trace.get("method"), "steps": out}
+
+
+def traced_problems(trace_dir):
+    """{problem id: {"family", "methods"}} for every traced sampled problem and anchor: the routes this
+    builder reads. The route search over the step library that skills.md §7 seeds with them is not built yet,
+    so every node is provisional (ROUTES_SEARCHED)."""
+    items = {}
+    for f in sorted(pathlib.Path(trace_dir).glob("*.json")):
+        q = json.loads(f.read_text())
+        items[q["id"]] = {"family": q["family"], "methods": [method_of(q, t) for t in q["traces"]]}
+    return {"items": items}
+
+
+ROUTES_SEARCHED = False
+
+
 # ---------------------------------------------------------------- the construction
 
 def _sccs(pred):
@@ -207,19 +289,16 @@ def _size_key(iid, it):
             json.dumps(sorted(s["sig"] for m in ms for s in m["steps"])), iid)
 
 
-def build(items_record, split_record, P, routes_record=None, minutes=None, subject="?", equivalences=None, names=None, local=()):
+def build(items_record, split_record, P, subject="?", equivalences=None, names=None):
     """The DAG dict, or DagError listing every refusal.
 
     `equivalences` is the declared registry equivalence (note 35 L1; note 67 C5): {family: family it is the same
     task as}. Declared-equivalent families are one problem class: one node, whose realizations are both families'."""
     names = names or {}
-    # a step that is no unit (a constant decision, note 77 rule 3; a finite step no posing certifies, note 137) is
-    # local work of every gate where it occurs: like a base step it is committed, and is no node and no call
-    base = set(P.BASE) | set(local)
+    base = set(P.BASE)
     aof = construct.atom_of(split_record)
     atoms_steps = {a: blk["steps"] for a, blk in split_record["atoms"].items()}
     items = items_record["items"]
-    certified = None if routes_record is None else {i for i, r in routes_record.get("items", {}).items() if r.get("certified")}
     errs = []
     routes = {i: [route_of(m) for m in it["methods"]] for i, it in items.items() if it.get("methods")}
     for i, it in items.items():
@@ -255,7 +334,7 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
         if i in routes:
             cands.setdefault(cls(it["family"]), []).append(i)
     for F in cands:
-        cands[F].sort(key=lambda i: (certified is not None and i not in certified, _size_key(i, items[i])))
+        cands[F].sort(key=lambda i: _size_key(i, items[i]))
     for F in sorted(cands):
         if F in aof.values():
             errs.append(f"family {F} has the same id as an atom; node ids would collide")
@@ -445,42 +524,31 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
                f"families choose; §7.15 item 1): " + " | ".join(tried[F]) for F in sorted(dead)]
         keep = {i: it for i, it in items.items() if cls(it["family"]) not in dead}
         kept_fams = {it["family"] for it in keep.values()}
-        d = build({**items_record, "items": keep}, split_record, P, routes_record, minutes, subject,
-                  {F: G for F, G in eq.items() if F in kept_fams and G in kept_fams}, names, local)
+        d = build({**items_record, "items": keep}, split_record, P, subject,
+                  {F: G for F, G in eq.items() if F in kept_fams and G in kept_fams}, names)
         d["notes"] = why + notes + d.get("notes", [])
         d["left_out"] = sorted(set(d.get("left_out", [])) | {G for F in dead for G in members.get(F, [F])})
         return d
     nodes, gen, pred, topo, closure, K, new = pieces
     reduced = {v: sorted(u for u in pred[v] if not any(u in closure[w] for w in pred[v] if w != u)) for v in nodes}
-    out_nodes, item_rows = [], {}
+    out_nodes = []
     for v in topo:
         n = nodes[v]
-        prov = (n["generated"] or certified is None or any(i not in certified for i in n["items"])
-                or bool(coupled_fams & set(n["families"] or ())))
         fam_title = next((names["families"][F]["title"] for F in n["families"] if F in names.get("families", {})), None)
         step_name = names.get("types", {}).get(v)
         node = {"id": v, "title": fam_title or (step_name[:1].upper() + step_name[1:] if step_name else v), "newUnit": (sorted(new[v])[0] if new[v] else v), "composite": not new[v], "prereqs": reduced[v],
-                "components": sorted(K[v]), "gate": list(n["items"]), "status": "provisional" if prov else "certified"}
+                "components": sorted(K[v]), "defined_by": list(n["items"]),
+                "status": "provisional" if (n["generated"] or not ROUTES_SEARCHED or coupled_fams & set(n["families"] or ())) else "certified"}
         if n["generated"]:
             node["generated_gate"] = {"forms": [{"rule": r[0][1], "kind": r[0][2], "arity": len(r[0][3])} for r in gen[v]]}
         if n["families"]:
             node["families"] = sorted({G for F in n["families"] for G in members.get(F, [F])})
-        if minutes is not None and n["items"]:
-            mm = durations.node_minutes(n["items"], minutes)
-            if mm:
-                node["minutes"] = {"lesson": mm["lesson"]["tau"], "review": mm["review"]["tau"]}
-                node["budget"] = {"lesson": mm["lesson"]["H"], "review": mm["review"]["H"]}
-                node["shortest"] = {"lesson": mm["lesson"]["L"], "review": mm["review"]["L"]}
         out_nodes.append(node)
-        for i in n["items"]:
-            item_rows[i] = {"node": v, "kind": "gate", "format": items[i].get("layout_id"), "status": node["status"]}
-            if minutes is not None and i in minutes["items"]:
-                item_rows[i]["par"] = durations.item_par(minutes["items"][i], minutes)
     used = set().union(*K.values()) if K else set()
     unit_rows = {a: {"title": names.get("types", {}).get(a, a), "role": P.PRODUCTIONS.get(atoms_steps[a][0], {}).get("role")} for a in sorted(used)}
     return {"schema": SCHEMA, "subject": subject,
             "build": "procedure/dag.py (note 15 §§7.13-7.15; note 67 §3)",
-            "base": sorted(P.BASE), "local": sorted(set(local)), "units": unit_rows, "nodes": out_nodes, "items": dict(sorted(item_rows.items())),
+            "base": sorted(P.BASE), "units": unit_rows, "nodes": out_nodes,
             **({"notes": notes} if notes else {})}
 
 
@@ -490,16 +558,7 @@ def run(subject):
     require_procedure_p(subject)                                   # C11
     name = subject.resolve().name
     proc = subject / "procedure"
-    items_path = ROOT / "interfaces" / "src" / name / "items.json"
-    if not items_path.exists():
-        raise DagError([f"{items_path} does not exist: run the interfaces stage first (note 67 §5)"])
-    rec = json.loads(items_path.read_text())
-    if rec.get("schema") != "compiled-items/1":
-        raise DagError([f"{items_path}: schema {rec.get('schema')!r}, expected 'compiled-items/1'"])
-    routes_path = proc / "gates" / "routes.json"
-    routes_rec = json.loads(routes_path.read_text()) if routes_path.exists() else None
-    mins_path = proc / "durations.out.json"
-    mins = json.loads(mins_path.read_text()) if mins_path.exists() else None
+    rec = traced_problems(proc / "bank")
     P = construct.signature(proc)
     tr_path = proc / "translation.json"
     tr = json.loads(tr_path.read_text()) if tr_path.exists() else {}
@@ -509,10 +568,7 @@ def run(subject):
             raise DagError([f"translation.json: families[{F!r}] declares same_task without a 'why' (note 67 C5)"])
     names_path = subject / "names.json"            # player-facing titles, when the subject writes them
     names = json.loads(names_path.read_text()) if names_path.exists() else {}
-    an_path = proc / "anchors.json"
-    an = json.loads(an_path.read_text()) if an_path.exists() else {}
-    local = set(an.get("local") or []) | set(an.get("constant") or [])
-    dag = build(rec, json.loads((proc / "split.json").read_text()), P, routes_rec, mins, name, eq, names, local)
+    dag = build(rec, json.loads((proc / "split.json").read_text()), P, name, eq, names)
     out = subject / "dag.json"
     out.write_text(json.dumps(dag, indent=1) + "\n")
     return dag

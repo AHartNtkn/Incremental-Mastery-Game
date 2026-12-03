@@ -651,7 +651,7 @@ def _generate(skills):
     one has a passing instance: (the designs' tallies, the passing instances)."""
     dag = json.loads((ROOT / "content/grade4/dag.json").read_text())
     items = json.loads((ROOT / "interfaces/src/grade4/items.json").read_text())["items"]
-    base = set(dag["base"]) | set(dag.get("local") or [])   # local steps are no units (note 137)
+    base = set(dag["base"])
     mine = [D for D in designs() if D.skills == skills]
     random.Random(f"{SEED}-designs-{'+'.join(skills)}").shuffle(mine)
     report, admitted = [], []
@@ -674,7 +674,7 @@ def _generate(skills):
 def main():
     dag = json.loads((ROOT / "content/grade4/dag.json").read_text())
     items = json.loads((ROOT / "interfaces/src/grade4/items.json").read_text())["items"]
-    base = set(dag["base"]) | set(dag.get("local") or [])   # local steps are no units (note 137)
+    base = set(dag["base"])
     out_dir = PROC / "puzzles"
     out_dir.mkdir(exist_ok=True)
     for p in out_dir.glob("*.json"):

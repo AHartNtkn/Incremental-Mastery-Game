@@ -1,0 +1,41 @@
+{
+ "id": "anchor-card.decide_low_binds",
+ "family": "step:card.decide_low_binds",
+ "numbers": "written (the inputs of MCAS-2026-12a step s20)",
+ "params": {},
+ "givens": {
+  "in0": ">"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "card.decide_low_binds",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "no longer binds",
+     "reason": "the card is above the least number's digit here: that bound no longer limits the next place",
+     "kind": "decision",
+     "options": [
+      "still binds",
+      "no longer binds"
+     ],
+     "feature": "the card equals the bound's digit in this place"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "card.decide_low_binds",
+ "theta": [
+  [
+   ">"
+  ],
+  [
+   "="
+  ]
+ ]
+}

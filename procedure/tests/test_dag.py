@@ -1,5 +1,5 @@
 """The DAG by containment (note 67 §3): calls by contract, union-over-items edges, reduction,
-one new unit, availability, mutual containment as one task, provisional marks, minutes."""
+one new unit, availability, mutual containment as one task, provisional marks."""
 import pathlib, sys, types, unittest
 
 HERE = pathlib.Path(__file__).parent
@@ -49,13 +49,13 @@ class Embedding(unittest.TestCase):
 
 
 class Build(unittest.TestCase):
-    def build(self, items, routes=None, eq=None):
-        return dag.build({"schema": "compiled-items/1", "items": items}, SPLIT, P, routes, None, "fx", eq)
+    def build(self, items, eq=None):
+        return dag.build({"items": items}, SPLIT, P, "fx", eq)
 
     def test_containment(self):
         d = self.build({"pa": item("FA", A), "pab": item("FAB", AB), "pabb": item("FABB", ABB)})
         n = {x["id"]: x for x in d["nodes"]}
-        self.assertEqual(n["a"]["gate"], ["pa"])                  # realized single-step gate (C3)
+        self.assertEqual(n["a"]["defined_by"], ["pa"])                  # realized single-step gate (C3)
         self.assertIn("generated_gate", n["b"])                   # generated, provisional (C3, C9)
         self.assertEqual(n["b"]["status"], "provisional")
         self.assertEqual(n["FAB"]["prereqs"], ["a", "b"])
@@ -68,7 +68,7 @@ class Build(unittest.TestCase):
     def test_least_realization_and_practice(self):
         d = self.build({"pab": item("F", AB), "pabb": item("F", ABBS)})
         n = {x["id"]: x for x in d["nodes"]}
-        self.assertEqual(n["F"]["gate"], ["pab"])                 # least by constructor count (C2)
+        self.assertEqual(n["F"]["defined_by"], ["pab"])                 # least by constructor count (C2)
 
     def test_method_specific_steps_are_predecessors(self):
         # a step that runs on only some of a gate's routes (here each method's own steps) is taught by its own
@@ -84,7 +84,7 @@ class Build(unittest.TestCase):
     def test_alternative_realization(self):
         # with both realizations feasible, the least is the gate (L1)
         d = self.build({"q1": item("F", *TWO), "q2": item("F", ABBS)})
-        self.assertEqual({x["id"]: x for x in d["nodes"]}["F"]["gate"], ["q1"])
+        self.assertEqual({x["id"]: x for x in d["nodes"]}["F"]["defined_by"], ["q1"])
 
     def test_step_node_provides_every_form(self):
         # a step node is called wherever its step runs, in any arity (pv.compose takes one input per digit)
@@ -105,7 +105,7 @@ class Build(unittest.TestCase):
         comp = [n for n in d["nodes"] if n.get("families") and "F1" in n["families"]]
         self.assertEqual(len(comp), 1)
         self.assertEqual(comp[0]["families"], ["F1", "F2"])
-        self.assertEqual(comp[0]["gate"], ["p"])
+        self.assertEqual(comp[0]["defined_by"], ["p"])
 
     def test_bad_equivalence_is_refused(self):
         for eq in ({"F2": "F9"}, {"F2": "F2"}, {"F2": "F1", "F1": "F3"}):
@@ -113,11 +113,6 @@ class Build(unittest.TestCase):
                 self.build({"p": item("F1", AB), "q": item("F2", AB), "r": item("F3", A)}, eq=eq)
             self.assertIn("registry equivalence", e.exception.args[0][0])
 
-    def test_certified_only_with_routes(self):
-        d = self.build({"pa": item("FA", A)}, {"items": {"pa": {"certified": True}}})
-        self.assertEqual(d["nodes"][0]["status"], "certified")
-        d = self.build({"pa": item("FA", A)})
-        self.assertEqual(d["nodes"][0]["status"], "provisional")
 
     def test_grouped_item_routes_as_one_member(self):
         # the compiler's G14 grouping poses n problems side by side, givens suffixed ~1..~n; containment reads one
@@ -126,15 +121,6 @@ class Build(unittest.TestCase):
         single = {"steps": [{"sig": "a(given:x)=1", "rule": "a", "kind": "op", "inputs": ["given:x"], "deps": [], "after": []}]}
         self.assertEqual(dag.route_of(grouped), dag.route_of(single))
 
-    def test_minutes(self):
-        import durations
-        items = {"pa": item("FA", A)}
-        tab = durations.table({"items": items}, {"box": {"commit:entry": [1, 2], "sentences": [0.5, 0.5], "extra_options": [0, 0], "done": [0, 0]}, "speed": [1, 1]})
-        d = dag.build({"items": items}, SPLIT, P, None, tab, "fx")
-        # decision 2026-12-01 "Lessons are priced at a careful correct run": walk + lesson + two tests, and a
-        # review is a test and a walk, all at the typical run
-        t = tab["items"]["pa"]["typical"] if "items" in tab else durations.item_row("pa", items["pa"], {"commit:entry": [1, 2], "sentences": [0.5, 0.5], "extra_options": [0, 0], "done": [0, 0]})["typical"]
-        self.assertEqual(d["nodes"][0]["minutes"], {"lesson": t["walk"] + t["lesson"] + 2 * t["test"], "review": t["test"] + t["walk"]})
         # a scored item: two commits (a, base ans) at 2 each, one kept wrong one past budget (110 §4a) and the prompt line; the practice item: a kept and
         # the ending refusal at ans with its feedback line, a failed Done line at the start and after the commit (6); a review
         # is paid even when submitted empty, so its L is the prompt line alone (durations review 2)
@@ -142,3 +128,14 @@ class Build(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Traces(unittest.TestCase):
+    def test_trace_wiring(self):
+        q = {"id": "p", "givens": {"x": 1}}
+        tr = {"method": "m", "steps": [{"id": "s1", "rule": "a", "inputs": ["given:x"], "result": 2},
+                                       {"id": "s2", "rule": "b", "inputs": ["step:s1", "given:x"], "result": 3, "after": ["step:s1"]}]}
+        m = dag.method_of(q, tr)["steps"]
+        self.assertEqual(m[1]["inputs"], ["product:" + m[0]["sig"], "given:x"])
+        self.assertEqual(m[1]["deps"], [m[0]["sig"]])
+        self.assertEqual(m[1]["after"], [])

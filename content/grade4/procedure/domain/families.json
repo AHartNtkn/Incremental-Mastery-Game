@@ -1529,6 +1529,26 @@
   "method": null
  },
  {
+  "id": "step:ang.decide_inner",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of ang.decide_inner",
+  "params": {},
+  "fixed": {},
+  "checker": "step:ang.decide_inner",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    "right"
+   ],
+   [
+    "left"
+   ]
+  ]
+ },
+ {
   "id": "step:frac.unit_count",
   "givens": [
    "in0",
@@ -1709,6 +1729,21 @@
   ]
  },
  {
+  "id": "step:frac.cmp_like",
+  "givens": [
+   "in0",
+   "in1",
+   "in2",
+   "in3"
+  ],
+  "requested": "the result of one step of frac.cmp_like",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.cmp_like",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:meth.divide",
   "givens": [
    "in0",
@@ -1747,6 +1782,26 @@
   "checker": "step:frac.meth_tenths",
   "method": null,
   "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:ins.decide_here",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of ins.decide_here",
+  "params": {},
+  "fixed": {},
+  "checker": "step:ins.decide_here",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    "<"
+   ],
+   [
+    ">"
+   ]
+  ]
  },
  {
   "id": "step:rel.area",
@@ -1944,172 +1999,6 @@
   ]
  },
  {
-  "id": "step:frac.meth_gap",
-  "givens": [
-   "in0",
-   "in1",
-   "in2",
-   "in3"
-  ],
-  "requested": "the result of one step of frac.meth_gap",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.meth_gap",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.meth_numerators",
-  "givens": [
-   "in0",
-   "in1",
-   "in2",
-   "in3"
-  ],
-  "requested": "the result of one step of frac.meth_numerators",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.meth_numerators",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.decide_num_same",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of frac.decide_num_same",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.decide_num_same",
-  "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    5,
-    3
-   ],
-   [
-    5,
-    2
-   ],
-   [
-    3,
-    2
-   ],
-   [
-    3,
-    30
-   ],
-   [
-    2,
-    4
-   ],
-   [
-    3,
-    1
-   ],
-   [
-    4,
-    1
-   ],
-   [
-    2,
-    6
-   ],
-   [
-    2,
-    1
-   ],
-   [
-    9,
-    90
-   ],
-   [
-    3,
-    5
-   ],
-   [
-    7,
-    2
-   ],
-   [
-    4,
-    2
-   ],
-   [
-    5,
-    10
-   ],
-   [
-    1,
-    3
-   ],
-   [
-    7,
-    3
-   ],
-   [
-    5,
-    1
-   ],
-   [
-    1,
-    4
-   ],
-   [
-    12,
-    12
-   ],
-   [
-    1,
-    2
-   ],
-   [
-    2,
-    7
-   ],
-   [
-    15,
-    15
-   ],
-   [
-    3,
-    4
-   ],
-   [
-    2,
-    8
-   ],
-   [
-    5,
-    4
-   ],
-   [
-    7,
-    14
-   ],
-   [
-    1,
-    1
-   ]
-  ]
- },
- {
-  "id": "step:meth.recall_part",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of meth.recall_part",
-  "params": {},
-  "fixed": {},
-  "checker": "step:meth.recall_part",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:pv.split",
   "givens": [
    "in0"
@@ -2122,6 +2011,50 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:pv.decide_no_term",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.decide_no_term",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.decide_no_term",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    2
+   ],
+   [
+    1
+   ],
+   [
+    0
+   ],
+   [
+    6
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    8
+   ],
+   [
+    7
+   ],
+   [
+    5
+   ],
+   [
+    9
+   ]
+  ]
+ },
+ {
   "id": "step:name.periods",
   "givens": [
    "in0"
@@ -2132,89 +2065,6 @@
   "checker": "step:name.periods",
   "method": null,
   "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.count_places",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of pv.count_places",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.count_places",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:add.decide_carry",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of add.decide_carry",
-  "params": {},
-  "fixed": {},
-  "checker": "step:add.decide_carry",
-  "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    20
-   ],
-   [
-    10
-   ],
-   [
-    8
-   ],
-   [
-    6
-   ],
-   [
-    12
-   ],
-   [
-    2
-   ],
-   [
-    13
-   ],
-   [
-    3
-   ],
-   [
-    15
-   ],
-   [
-    4
-   ],
-   [
-    7
-   ],
-   [
-    9
-   ],
-   [
-    18
-   ],
-   [
-    5
-   ],
-   [
-    14
-   ],
-   [
-    11
-   ],
-   [
-    16
-   ],
-   [
-    17
-   ],
-   [
-    22
-   ]
-  ]
  },
  {
   "id": "step:sub.decide_no_regroup",
@@ -2520,46 +2370,228 @@
   ]
  },
  {
-  "id": "step:sub.lend",
+  "id": "step:add.decide_carry",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of sub.lend",
+  "requested": "the result of one step of add.decide_carry",
   "params": {},
   "fixed": {},
-  "checker": "step:sub.lend",
+  "checker": "step:add.decide_carry",
   "method": null,
   "written": "anchor written where missing (P step 4)",
   "theta": [
    [
-    1
+    20
    ],
    [
-    2
-   ],
-   [
-    3
-   ],
-   [
-    4
-   ],
-   [
-    5
-   ],
-   [
-    6
-   ],
-   [
-    7
+    10
    ],
    [
     8
    ],
    [
+    6
+   ],
+   [
+    12
+   ],
+   [
+    2
+   ],
+   [
+    13
+   ],
+   [
+    3
+   ],
+   [
+    15
+   ],
+   [
+    4
+   ],
+   [
+    7
+   ],
+   [
     9
    ],
    [
-    10
+    18
+   ],
+   [
+    5
+   ],
+   [
+    14
+   ],
+   [
+    11
+   ],
+   [
+    16
+   ],
+   [
+    17
+   ],
+   [
+    22
+   ]
+  ]
+ },
+ {
+  "id": "step:pv.ones",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.ones",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.ones",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rem.decide_drop",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of rem.decide_drop",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rem.decide_drop",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    {
+     "text": "Each poster takes 4 pins. How many posters can be hung with the pins?",
+     "asks": [
+      {
+       "situation": "how_many_groups",
+       "q": [
+        33,
+        4
+       ],
+       "leftover": "drop"
+      }
+     ]
+    },
+    1
+   ],
+   [
+    {
+     "text": "How many bags of 5 do they need to hold every pretzel?",
+     "asks": [
+      {
+       "situation": "how_many_groups",
+       "q": [
+        32,
+        5
+       ],
+       "leftover": "must_fit"
+      }
+     ]
+    },
+    2
+   ],
+   [
+    {
+     "text": "How many trays of 3 plants can be filled?",
+     "asks": [
+      {
+       "situation": "how_many_groups",
+       "q": [
+        80,
+        3
+       ],
+       "leftover": "drop"
+      }
+     ]
+    },
+    2
+   ],
+   [
+    {
+     "text": "254 people need a ride, and each van holds 6 people. How many vans are needed so that everyone gets a ride?",
+     "asks": [
+      {
+       "situation": "how_many_groups",
+       "q": [
+        254,
+        6
+       ],
+       "leftover": "must_fit"
+      }
+     ]
+    },
+    2
+   ],
+   [
+    {
+     "text": "How many bags of 3 can be filled with the apples that are left?",
+     "asks": [
+      {
+       "situation": "how_many_groups",
+       "q": [
+        391,
+        3
+       ],
+       "leftover": "drop"
+      }
+     ]
+    },
+    1
+   ],
+   [
+    {
+     "text": "110 eggs are packed in cartons of 9. How many cartons can be filled?",
+     "asks": [
+      {
+       "situation": "how_many_groups",
+       "q": [
+        110,
+        9
+       ],
+       "leftover": "drop"
+      }
+     ]
+    },
+    2
+   ],
+   [
+    {
+     "text": "170 eggs are packed in cartons of 9. How many cartons can be filled?",
+     "asks": [
+      {
+       "situation": "how_many_groups",
+       "q": [
+        170,
+        9
+       ],
+       "leftover": "drop"
+      }
+     ]
+    },
+    8
+   ],
+   [
+    {
+     "text": "How many trays of 9 are needed to hold every plant?",
+     "asks": [
+      {
+       "situation": "how_many_groups",
+       "q": [
+        132,
+        9
+       ],
+       "leftover": "must_fit"
+      }
+     ]
+    },
+    6
    ]
   ]
  },
@@ -2963,231 +2995,6 @@
   ]
  },
  {
-  "id": "step:rem.decide_drop",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of rem.decide_drop",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rem.decide_drop",
-  "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    {
-     "text": "Each poster takes 4 pins. How many posters can be hung with the pins?",
-     "asks": [
-      {
-       "situation": "how_many_groups",
-       "q": [
-        33,
-        4
-       ],
-       "leftover": "drop"
-      }
-     ]
-    },
-    1
-   ],
-   [
-    {
-     "text": "How many bags of 5 do they need to hold every pretzel?",
-     "asks": [
-      {
-       "situation": "how_many_groups",
-       "q": [
-        32,
-        5
-       ],
-       "leftover": "must_fit"
-      }
-     ]
-    },
-    2
-   ],
-   [
-    {
-     "text": "How many trays of 3 plants can be filled?",
-     "asks": [
-      {
-       "situation": "how_many_groups",
-       "q": [
-        80,
-        3
-       ],
-       "leftover": "drop"
-      }
-     ]
-    },
-    2
-   ],
-   [
-    {
-     "text": "254 people need a ride, and each van holds 6 people. How many vans are needed so that everyone gets a ride?",
-     "asks": [
-      {
-       "situation": "how_many_groups",
-       "q": [
-        254,
-        6
-       ],
-       "leftover": "must_fit"
-      }
-     ]
-    },
-    2
-   ],
-   [
-    {
-     "text": "How many bags of 3 can be filled with the apples that are left?",
-     "asks": [
-      {
-       "situation": "how_many_groups",
-       "q": [
-        391,
-        3
-       ],
-       "leftover": "drop"
-      }
-     ]
-    },
-    1
-   ],
-   [
-    {
-     "text": "110 eggs are packed in cartons of 9. How many cartons can be filled?",
-     "asks": [
-      {
-       "situation": "how_many_groups",
-       "q": [
-        110,
-        9
-       ],
-       "leftover": "drop"
-      }
-     ]
-    },
-    2
-   ],
-   [
-    {
-     "text": "170 eggs are packed in cartons of 9. How many cartons can be filled?",
-     "asks": [
-      {
-       "situation": "how_many_groups",
-       "q": [
-        170,
-        9
-       ],
-       "leftover": "drop"
-      }
-     ]
-    },
-    8
-   ],
-   [
-    {
-     "text": "How many trays of 9 are needed to hold every plant?",
-     "asks": [
-      {
-       "situation": "how_many_groups",
-       "q": [
-        132,
-        9
-       ],
-       "leftover": "must_fit"
-      }
-     ]
-    },
-    6
-   ]
-  ]
- },
- {
-  "id": "step:pv.ones",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of pv.ones",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.ones",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rnd.meth_digit",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of rnd.meth_digit",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rnd.meth_digit",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rnd.decide_down",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of rnd.decide_down",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rnd.decide_down",
-  "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    4
-   ],
-   [
-    8
-   ],
-   [
-    5
-   ],
-   [
-    1
-   ],
-   [
-    6
-   ],
-   [
-    9
-   ],
-   [
-    0
-   ],
-   [
-    2
-   ],
-   [
-    3
-   ],
-   [
-    7
-   ]
-  ]
- },
- {
-  "id": "step:rnd.meth_halfway",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of rnd.meth_halfway",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rnd.meth_halfway",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:cnt.intervals",
   "givens": [
    "in0"
@@ -3277,6 +3084,485 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:mix.decide_wholes_differ",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of mix.decide_wholes_differ",
+  "params": {},
+  "fixed": {},
+  "checker": "step:mix.decide_wholes_differ",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    "="
+   ],
+   [
+    "<"
+   ],
+   [
+    ">"
+   ]
+  ]
+ },
+ {
+  "id": "step:meth.recall_part",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of meth.recall_part",
+  "params": {},
+  "fixed": {},
+  "checker": "step:meth.recall_part",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:geo.side_count",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of geo.side_count",
+  "params": {},
+  "fixed": {},
+  "checker": "step:geo.side_count",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:frac.meth_numerators",
+  "givens": [
+   "in0",
+   "in1",
+   "in2",
+   "in3"
+  ],
+  "requested": "the result of one step of frac.meth_numerators",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.meth_numerators",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:frac.decide_num_same",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of frac.decide_num_same",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.decide_num_same",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    5,
+    3
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    30
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    9,
+    90
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    15,
+    15
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    7,
+    14
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ {
+  "id": "step:frac.meth_gap",
+  "givens": [
+   "in0",
+   "in1",
+   "in2",
+   "in3"
+  ],
+  "requested": "the result of one step of frac.meth_gap",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.meth_gap",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:sub.decide_lend_here",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of sub.decide_lend_here",
+  "params": {},
+  "fixed": {},
+  "checker": "step:sub.decide_lend_here",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    3
+   ],
+   [
+    6
+   ],
+   [
+    0
+   ],
+   [
+    8
+   ],
+   [
+    7
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    5
+   ],
+   [
+    4
+   ],
+   [
+    9
+   ]
+  ]
+ },
+ {
+  "id": "step:sub.lend",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of sub.lend",
+  "params": {},
+  "fixed": {},
+  "checker": "step:sub.lend",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:dist.decide_from_candidate",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of dist.decide_from_candidate",
+  "params": {},
+  "fixed": {},
+  "checker": "step:dist.decide_from_candidate",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    "<"
+   ],
+   [
+    ">"
+   ],
+   [
+    "="
+   ]
+  ]
+ },
+ {
+  "id": "step:cmp.decide_keep",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cmp.decide_keep",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cmp.decide_keep",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    "<"
+   ],
+   [
+    ">"
+   ],
+   [
+    "="
+   ]
+  ]
+ },
+ {
+  "id": "step:pv.count_places",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.count_places",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.count_places",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cmp.decide_more_places",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cmp.decide_more_places",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cmp.decide_more_places",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    "="
+   ],
+   [
+    ">"
+   ],
+   [
+    "<"
+   ]
+  ]
+ },
+ {
+  "id": "step:cmp.digits",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of cmp.digits",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cmp.digits",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cmp.decide_next_place",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cmp.decide_next_place",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cmp.decide_next_place",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    "="
+   ],
+   [
+    "<"
+   ],
+   [
+    ">"
+   ]
+  ]
+ },
+ {
+  "id": "step:rnd.meth_digit",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of rnd.meth_digit",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rnd.meth_digit",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rnd.decide_down",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of rnd.decide_down",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rnd.decide_down",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    4
+   ],
+   [
+    8
+   ],
+   [
+    5
+   ],
+   [
+    1
+   ],
+   [
+    6
+   ],
+   [
+    9
+   ],
+   [
+    0
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    7
+   ]
+  ]
+ },
+ {
+  "id": "step:rnd.meth_halfway",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of rnd.meth_halfway",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rnd.meth_halfway",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.half_unit",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.half_unit",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.half_unit",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rnd.decide_down_half",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of rnd.decide_down_half",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rnd.decide_down_half",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    "<"
+   ],
+   [
+    ">"
+   ],
+   [
+    "="
+   ]
+  ]
+ },
+ {
   "id": "step:cnt.meth_choose",
   "givens": [
    "in0",
@@ -3363,14 +3649,43 @@
   ]
  },
  {
-  "id": "step:fac.one",
+  "id": "step:geo.rect_sides",
   "givens": [
-   "in0"
+   "in0",
+   "in1"
   ],
-  "requested": "the result of one step of fac.one",
+  "requested": "the result of one step of geo.rect_sides",
   "params": {},
   "fixed": {},
-  "checker": "step:fac.one",
+  "checker": "step:geo.rect_sides",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rel.perimeter",
+  "givens": [
+   "in0",
+   "in1",
+   "in2"
+  ],
+  "requested": "the result of one step of rel.perimeter",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rel.perimeter",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rect.meth_one",
+  "givens": [
+   "in0",
+   "in1",
+   "in2"
+  ],
+  "requested": "the result of one step of rect.meth_one",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rect.meth_one",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3658,31 +3973,36 @@
   ]
  },
  {
-  "id": "step:geo.rect_sides",
+  "id": "step:test.even",
   "givens": [
-   "in0",
-   "in1"
+   "in0"
   ],
-  "requested": "the result of one step of geo.rect_sides",
+  "requested": "the result of one step of test.even",
   "params": {},
   "fixed": {},
-  "checker": "step:geo.rect_sides",
+  "checker": "step:test.even",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:rel.perimeter",
+  "id": "step:fac.decide_go_on",
   "givens": [
-   "in0",
-   "in1",
-   "in2"
+   "in0"
   ],
-  "requested": "the result of one step of rel.perimeter",
+  "requested": "the result of one step of fac.decide_go_on",
   "params": {},
   "fixed": {},
-  "checker": "step:rel.perimeter",
+  "checker": "step:fac.decide_go_on",
   "method": null,
-  "written": "anchor written where missing (P step 4)"
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    true
+   ],
+   [
+    false
+   ]
+  ]
  },
  {
   "id": "step:rect.meth_divide",
@@ -3720,39 +4040,7 @@
   "fixed": {},
   "checker": "step:mul.square_fact",
   "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    1
-   ],
-   [
-    4
-   ],
-   [
-    9
-   ],
-   [
-    16
-   ],
-   [
-    25
-   ],
-   [
-    36
-   ],
-   [
-    49
-   ],
-   [
-    64
-   ],
-   [
-    81
-   ],
-   [
-    100
-   ]
-  ]
+  "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:rect.meth_recall",
@@ -3889,6 +4177,133 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:card.decide_fits_low",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of card.decide_fits_low",
+  "params": {},
+  "fixed": {},
+  "checker": "step:card.decide_fits_low",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    ">"
+   ],
+   [
+    "="
+   ],
+   [
+    "<"
+   ]
+  ]
+ },
+ {
+  "id": "step:card.decide_fits_high",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of card.decide_fits_high",
+  "params": {},
+  "fixed": {},
+  "checker": "step:card.decide_fits_high",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    "="
+   ],
+   [
+    "<"
+   ],
+   [
+    ">"
+   ]
+  ]
+ },
+ {
+  "id": "step:card.put",
+  "givens": [
+   "in0",
+   "in1",
+   "in2",
+   "in3",
+   "in4",
+   "in5",
+   "in6"
+  ],
+  "requested": "the result of one step of card.put",
+  "params": {},
+  "fixed": {},
+  "checker": "step:card.put",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:card.decide_low_binds",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of card.decide_low_binds",
+  "params": {},
+  "fixed": {},
+  "checker": "step:card.decide_low_binds",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    ">"
+   ],
+   [
+    "="
+   ]
+  ]
+ },
+ {
+  "id": "step:card.decide_high_binds",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of card.decide_high_binds",
+  "params": {},
+  "fixed": {},
+  "checker": "step:card.decide_high_binds",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    "="
+   ],
+   [
+    "<"
+   ]
+  ]
+ },
+ {
+  "id": "step:card.decide_places_free",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of card.decide_places_free",
+  "params": {},
+  "fixed": {},
+  "checker": "step:card.decide_places_free",
+  "method": null,
+  "written": "anchor written where missing (P step 4)",
+  "theta": [
+   [
+    "<"
+   ],
+   [
+    "="
+   ],
+   [
+    ">"
+   ]
+  ]
+ },
+ {
   "id": "step:add.digit_on",
   "givens": [
    "in0",
@@ -3968,24 +4383,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:card.put",
-  "givens": [
-   "in0",
-   "in1",
-   "in2",
-   "in3",
-   "in4",
-   "in5",
-   "in6"
-  ],
-  "requested": "the result of one step of card.put",
-  "params": {},
-  "fixed": {},
-  "checker": "step:card.put",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:card.smallest_left",
   "givens": [
    "in0",
@@ -3997,19 +4394,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:card.smallest_left",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cmp.digits",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of cmp.digits",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cmp.digits",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -4300,6 +4684,18 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:fac.one",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of fac.one",
+  "params": {},
+  "fixed": {},
+  "checker": "step:fac.one",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:fac.pick_side",
   "givens": [
    "in0"
@@ -4321,21 +4717,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:frac.as_whole",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.cmp_like",
-  "givens": [
-   "in0",
-   "in1",
-   "in2",
-   "in3"
-  ],
-  "requested": "the result of one step of frac.cmp_like",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.cmp_like",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -4407,37 +4788,19 @@
   "fixed": {},
   "checker": "step:frac.via_benchmark",
   "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    "<",
-    "="
-   ],
-   [
-    "<",
-    ">"
-   ],
-   [
-    "=",
-    "<"
-   ],
-   [
-    "=",
-    "="
-   ],
-   [
-    "=",
-    ">"
-   ],
-   [
-    ">",
-    "<"
-   ],
-   [
-    ">",
-    "="
-   ]
-  ]
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:frac.via_gap",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of frac.via_gap",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.via_gap",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:frac.via_numerators",
@@ -4489,6 +4852,32 @@
   "params": {},
   "fixed": {},
   "checker": "step:line.count_on",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:logic.and",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of logic.and",
+  "params": {},
+  "fixed": {},
+  "checker": "step:logic.and",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:logic.and_not",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of logic.and_not",
+  "params": {},
+  "fixed": {},
+  "checker": "step:logic.and_not",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -4639,48 +5028,7 @@
   "fixed": {},
   "checker": "step:mul.double",
   "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    0
-   ],
-   [
-    1
-   ],
-   [
-    2
-   ],
-   [
-    3
-   ],
-   [
-    4
-   ],
-   [
-    5
-   ],
-   [
-    6
-   ],
-   [
-    7
-   ],
-   [
-    8
-   ],
-   [
-    9
-   ],
-   [
-    10
-   ],
-   [
-    11
-   ],
-   [
-    12
-   ]
-  ]
+  "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:mul.fact",
@@ -4792,39 +5140,20 @@
   "fixed": {},
   "checker": "step:pv.add_ten",
   "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    0
-   ],
-   [
-    1
-   ],
-   [
-    2
-   ],
-   [
-    3
-   ],
-   [
-    4
-   ],
-   [
-    5
-   ],
-   [
-    6
-   ],
-   [
-    7
-   ],
-   [
-    8
-   ],
-   [
-    9
-   ]
-  ]
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.all_zero",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of pv.all_zero",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.all_zero",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:pv.bring_down",
@@ -4876,39 +5205,7 @@
   "fixed": {},
   "checker": "step:pv.digit_up",
   "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    0
-   ],
-   [
-    1
-   ],
-   [
-    2
-   ],
-   [
-    3
-   ],
-   [
-    4
-   ],
-   [
-    5
-   ],
-   [
-    6
-   ],
-   [
-    7
-   ],
-   [
-    8
-   ],
-   [
-    9
-   ]
-  ]
+  "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:pv.div10",
@@ -4922,38 +5219,6 @@
   "checker": "step:pv.div10",
   "method": null,
   "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.half_unit",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of pv.half_unit",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.half_unit",
-  "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    10
-   ],
-   [
-    100
-   ],
-   [
-    1000
-   ],
-   [
-    10000
-   ],
-   [
-    100000
-   ],
-   [
-    1000000
-   ]
-  ]
  },
  {
   "id": "step:pv.place_of",
@@ -5027,36 +5292,7 @@
   "fixed": {},
   "checker": "step:pv.term_hundred_thousands",
   "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    1
-   ],
-   [
-    2
-   ],
-   [
-    3
-   ],
-   [
-    4
-   ],
-   [
-    5
-   ],
-   [
-    6
-   ],
-   [
-    7
-   ],
-   [
-    8
-   ],
-   [
-    9
-   ]
-  ]
+  "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:pv.term_hundreds",
@@ -5147,16 +5383,14 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:rect.meth_one",
+  "id": "step:pv.zero_out",
   "givens": [
-   "in0",
-   "in1",
-   "in2"
+   "in0"
   ],
-  "requested": "the result of one step of rect.meth_one",
+  "requested": "the result of one step of pv.zero_out",
   "params": {},
   "fixed": {},
-  "checker": "step:rect.meth_one",
+  "checker": "step:pv.zero_out",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -5377,39 +5611,7 @@
   "fixed": {},
   "checker": "step:test.ends_0_or_5",
   "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    0
-   ],
-   [
-    1
-   ],
-   [
-    2
-   ],
-   [
-    3
-   ],
-   [
-    4
-   ],
-   [
-    5
-   ],
-   [
-    6
-   ],
-   [
-    7
-   ],
-   [
-    8
-   ],
-   [
-    9
-   ]
-  ]
+  "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:test.equal",
@@ -5425,48 +5627,40 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:test.even",
+  "id": "step:test.is_equal",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of test.even",
+  "requested": "the result of one step of test.is_equal",
   "params": {},
   "fixed": {},
-  "checker": "step:test.even",
+  "checker": "step:test.is_equal",
   "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    0
-   ],
-   [
-    1
-   ],
-   [
-    2
-   ],
-   [
-    3
-   ],
-   [
-    4
-   ],
-   [
-    5
-   ],
-   [
-    6
-   ],
-   [
-    7
-   ],
-   [
-    8
-   ],
-   [
-    9
-   ]
-  ]
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:test.is_greater",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of test.is_greater",
+  "params": {},
+  "fixed": {},
+  "checker": "step:test.is_greater",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:test.is_less",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of test.is_less",
+  "params": {},
+  "fixed": {},
+  "checker": "step:test.is_less",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:test.relation",
@@ -5479,45 +5673,19 @@
   "fixed": {},
   "checker": "step:test.relation",
   "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    "<",
-    "<"
-   ],
-   [
-    "<",
-    "="
-   ],
-   [
-    "<",
-    ">"
-   ],
-   [
-    "=",
-    "<"
-   ],
-   [
-    "=",
-    "="
-   ],
-   [
-    "=",
-    ">"
-   ],
-   [
-    ">",
-    "<"
-   ],
-   [
-    ">",
-    "="
-   ],
-   [
-    ">",
-    ">"
-   ]
-  ]
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:test.zero",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of test.zero",
+  "params": {},
+  "fixed": {},
+  "checker": "step:test.zero",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:unit.area",
@@ -5542,73 +5710,7 @@
   "fixed": {},
   "checker": "step:unit.compare",
   "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    "mm",
-    "mm"
-   ],
-   [
-    "mm",
-    "cm"
-   ],
-   [
-    "mm",
-    "m"
-   ],
-   [
-    "mm",
-    "km"
-   ],
-   [
-    "cm",
-    "mm"
-   ],
-   [
-    "cm",
-    "cm"
-   ],
-   [
-    "cm",
-    "m"
-   ],
-   [
-    "cm",
-    "km"
-   ],
-   [
-    "m",
-    "mm"
-   ],
-   [
-    "m",
-    "cm"
-   ],
-   [
-    "m",
-    "m"
-   ],
-   [
-    "m",
-    "km"
-   ],
-   [
-    "km",
-    "mm"
-   ],
-   [
-    "km",
-    "cm"
-   ],
-   [
-    "km",
-    "m"
-   ],
-   [
-    "km",
-    "km"
-   ]
-  ]
+  "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:unit.factor",
@@ -5621,45 +5723,7 @@
   "fixed": {},
   "checker": "step:unit.factor",
   "method": null,
-  "written": "anchor written where missing (P step 4)",
-  "theta": [
-   [
-    "L",
-    "mL"
-   ],
-   [
-    "kg",
-    "g"
-   ],
-   [
-    "km",
-    "m"
-   ],
-   [
-    "m",
-    "cm"
-   ],
-   [
-    "cm",
-    "mm"
-   ],
-   [
-    "h",
-    "min"
-   ],
-   [
-    "min",
-    "s"
-   ],
-   [
-    "yd",
-    "ft"
-   ],
-   [
-    "ft",
-    "in"
-   ]
-  ]
+  "written": "anchor written where missing (P step 4)"
  },
  {
   "id": "step:unit.perimeter",
