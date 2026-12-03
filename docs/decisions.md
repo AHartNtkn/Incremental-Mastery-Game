@@ -43,9 +43,8 @@ keeps the history.
   declarative-dragging interfaces (Dragology): a model state, the moves each
   drag can reach, and a grader that reads the final state. There is no
   typed input anywhere: every step is a drag (the project lead 2026-12-01 18:18,
-  design.md A7). Reasoning and prototypes:
-  [`brainstorm/06`](brainstorm/06-declarative-dragging-for-skill-tests.md),
-  [`prototypes/dragging/`](../prototypes/dragging/).
+  design.md A7). Reasoning:
+  [`brainstorm/06`](brainstorm/06-declarative-dragging-for-skill-tests.md).
 - **Moves and time are tracked against mastery (the project lead).** Every drop is
   logged as a named move with its time, so wasted or unproductive moves
   (illegal moves, moves undone, moves that don't advance toward the goal) and
@@ -136,8 +135,8 @@ keeps the history.
   higher fidelity than whole-problem pass/fail, and reviews go to the skill
   that is actually weak.
 - **Consequence (Claude):** the game observes close to the per-component
-  outcomes the scheduler results assumed, which narrows the gap flagged in
-  [`brainstorm/04`](brainstorm/04-problems-and-topics.md) §3. Details in
+  outcomes the scheduler results assumed, where a plain game sees one
+  right/wrong per problem. Details in
   [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md) §4; how to
   turn per-interface times and errors into per-skill evidence is
   [`theory/23`](theory/archive/23-interface-composition-ask.md) C7.

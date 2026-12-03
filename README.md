@@ -48,13 +48,12 @@ Nothing in the repo is kept as a historical record (the project lead, 2026-12-01
 | [`interfaces/`](interfaces/) | The teaching-interface engine, subject kits, item compiler and the gate suite (`npm run gates`). |
 | [`game/`](game/) | The playable dev prototype: town, harvest economy, day planner, lessons and reviews on the interfaces engine. Runs the grade 4 DAG, the demo DAG. |
 | [`sim/`](sim/) | Simulators behind the scheduler and economy notes, with raw results. |
-| [`prototypes/dragging/`](prototypes/dragging/) | Five early drag-based skill-test sketches for brainstorm 06. Not the real interfaces. |
 
 ### Exploration (not binding)
 
 | Path | What it holds |
 | --- | --- |
-| [`docs/brainstorm/`](docs/brainstorm/) | Open-ended design rounds 01–09 (05, the wonder, deleted: monuments replaced it). Nothing here is decided unless `decisions.md` or note 15 adopts it. Brainstorm 08 (§§2–5) is used as procedure for interfaces, as amended by its banner and note 15 §7.16. |
+| [`docs/brainstorm/`](docs/brainstorm/) | Design rounds 03 and 06–09; the others are in git history. Nothing here is decided unless `decisions.md` or note 15 adopts it. Brainstorm 08 (§§2–5) is used as procedure for interfaces, as amended by its banner and note 15 §7.16. |
 
 ## Status
 

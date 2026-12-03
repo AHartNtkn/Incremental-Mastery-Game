@@ -757,7 +757,7 @@ checked against them. Each is his.
 
 - *Skill prices P₁·q^n* (Part R): meet M7 for one lesson per ripening
   window and M8 (each purchase raises the next price by q).
-- *Prices posted at the start of each session* (brainstorm 03 B5, accepted
+- *Prices posted at the start of each session* (accepted
   inside the 11-24 harvest proposal): against M8 as he put it on 12-01 ("the
   price on all the other lessons would jump after the first purchase").
   Posting fixes every price for the session, so a pile buys every ready

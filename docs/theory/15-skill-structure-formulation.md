@@ -416,8 +416,8 @@ component the topic adds (each stage's new decision), at least one problem
 using it; and beyond that, the required gate length scales with the number
 of distinct component sets in D_T, not with the size of the bank. This
 would give the skill's "at least one item per stage" a derivation, and
-answer [brainstorm 04](../brainstorm/04-problems-and-topics.md)'s "about
-10 per skill" question properly.
+answer the "about 10 per skill" question properly (now settled by note
+129).
 
 ## 5. Where embeddings fit, and how to make AI breakdowns comparable
 

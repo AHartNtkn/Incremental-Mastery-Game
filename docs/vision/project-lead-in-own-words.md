@@ -16,7 +16,7 @@ thread in the project.
   context, not the project lead.
 - Where the project lead picked an option on a decision card, the option text was
   written by Claude. Those are marked **[option text by Claude]**.
-- The repo's `decisions.md` and `brainstorm/02` restate many
+- The repo's `decisions.md` restates many
   of these points. Those files are **Claude's paraphrase**, not the project lead's
   words. Every point in them traces to a quote below, so they are not quoted
   separately.

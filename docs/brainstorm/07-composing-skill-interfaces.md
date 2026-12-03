@@ -220,8 +220,7 @@ to review after a failed problem. Uses:
   is good evidence for its skill, not just a share of a problem's pass.
 - **It closes a known gap.** The scheduler results were derived assuming the
   game sees each component's outcome separately, while a plain game sees one
-  right/wrong per problem (brainstorm 04 §3 flagged this as the most
-  important thing to re-check). The call tree puts the game much closer to
+  right/wrong per problem. The call tree puts the game much closer to
   the per-component observation the theory assumed.
 
 Two cautions. Time is attributed to the interface in focus, but a pause
@@ -321,8 +320,7 @@ this framework does.
 
 ## 7. What changes in the content package
 
-Brainstorm 04's package held topics, edges, components and templates. With
-this framework a template is:
+With this framework a template is:
 
 - the problem's parent interface (a home interface of some unit),
 - a generator of inputs, with the constraints that keep unwanted holes out

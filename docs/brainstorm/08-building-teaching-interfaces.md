@@ -10,8 +10,7 @@
 This note proposes the organization and the gates. It builds on
 [brainstorm 07](07-composing-skill-interfaces.md) (one interface per unit,
 holes, no automation, annotated guides), note 15 §§7.9–7.15, and the
-decisions of 2026-11-24/25. The prototypes in `prototypes/dragging/` stay
-sketches; nothing here extends them.
+decisions of 2026-11-24/25.
 
 ## 0. Short answer
 

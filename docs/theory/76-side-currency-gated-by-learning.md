@@ -41,7 +41,7 @@ measurement (§5).
 2026-11-23 (topics are purchased) and 2026-11-24 (capped harvest funded by
 study, rate g(I) = log(1 + I), freed resources, failed lessons earn no
 credit, no daily goal); 2026-11-25 (gain then bias; the lesson offer is
-ℓ + 1); notes 12 Q3, 13 (Q4, Q5(a)), 14, 46; brainstorm 03 B1/B2; the game's
+ℓ + 1); notes 12 Q3, 13 (Q4, Q5(a)), 14, 46; brainstorm 03 (first version); the game's
 economy as implemented (`game/src/core/economy.ts`, `game.ts`, `memory.ts`,
 `value.ts`).
 
@@ -125,7 +125,7 @@ second lesson. ∎
 
 So the second currency is not redundant here: it is required. Note 13
 found extra currencies unnecessary *for pacing* (one currency with a cap
-and a refund attains the target), and brainstorm 03 B1 rejected an idle
+and a refund attains the target), and brainstorm 03's first version rejected an idle
 "gold" because it could buy nothing that matters. Neither applies: this
 currency exists because inspiration has no room for a second sink (Prop. 1), and
 the ceiling of D3 is what keeps it from becoming money that does not
