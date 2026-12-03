@@ -1,0 +1,41 @@
+{
+ "id": "anchor-rnd.decide_down_half",
+ "family": "step:rnd.decide_down_half",
+ "numbers": "written (the inputs of MCAS-2019-16 step s25)",
+ "params": {},
+ "givens": {
+  "in0": "<"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "round down",
+     "reason": "round down: it turns on whether the number is at or past the halfway number (here \"<\")",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "rnd.decide_down_half",
+ "theta": [
+  [
+   "<"
+  ],
+  [
+   ">"
+  ]
+ ]
+}

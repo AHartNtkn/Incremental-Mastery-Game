@@ -1,0 +1,44 @@
+{
+ "id": "anchor-card.decide_fits_low",
+ "family": "step:card.decide_fits_low",
+ "numbers": "written (the inputs of W-round_cards-card.decide_places_free step s24)",
+ "params": {},
+ "givens": {
+  "in0": "="
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "it fits",
+     "reason": "the card is equal to the least number's digit in this place: it fits",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "card.decide_fits_low",
+ "theta": [
+  [
+   ">"
+  ],
+  [
+   "="
+  ],
+  [
+   "<"
+  ]
+ ]
+}

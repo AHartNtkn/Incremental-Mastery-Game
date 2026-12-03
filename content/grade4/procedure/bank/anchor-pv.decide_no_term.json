@@ -1,0 +1,65 @@
+{
+ "id": "anchor-pv.decide_no_term",
+ "family": "step:pv.decide_no_term",
+ "numbers": "written (the inputs of MCAS-2022-22b step s2)",
+ "params": {},
+ "givens": {
+  "in0": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "write a term",
+     "reason": "the digit is 4, not 0: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "pv.decide_no_term",
+ "theta": [
+  [
+   2
+  ],
+  [
+   1
+  ],
+  [
+   0
+  ],
+  [
+   6
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   8
+  ],
+  [
+   7
+  ],
+  [
+   5
+  ],
+  [
+   9
+  ]
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "anchor-card.decide_high_binds",
+ "family": "step:card.decide_high_binds",
+ "numbers": "written (the inputs of MCAS-2026-12a step s21)",
+ "params": {},
+ "givens": {
+  "in0": "="
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "card.decide_high_binds",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "still binds",
+     "reason": "the card equals the greatest number's digit here: that bound still limits the next place",
+     "kind": "decision",
+     "options": [
+      "still binds",
+      "no longer binds"
+     ],
+     "feature": "the card equals the bound's digit in this place"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "card.decide_high_binds",
+ "theta": [
+  [
+   "="
+  ],
+  [
+   "<"
+  ]
+ ]
+}
