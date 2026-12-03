@@ -18,6 +18,12 @@
 
 - *Learning drives the game, never the reverse.* Buying a skill starts its lesson. Reviews keep the town's income up, and forgetting lowers it. Nothing in the game rewards a choice that is worse for learning.
 
+**Two loops.** The outer loop is simple and satisfying: numbers grow, and the player spends them on things that make them grow faster or open more of the town. The inner loop is learning: lessons just past the frontier, and reviews of what's due. The game is built so the inner loop sets the speed of the outer one, so the best way to grow the town is to learn well.
+
+**Why the outer loop exists.** Learning at the frontier always carries some discomfort, even at the ideal pace, because the player is always doing something they can't yet do easily. The outer loop's job is to make the reward for getting through that discomfort clearly bigger than the discomfort itself. It is never allowed to make learning easier by lowering the standard.
+
+**Doing it well pays.** Income depends on how well the player performs, not just on whether they show up: faster, cleaner work and skills kept fresh earn more. That gives a reason to come back and do the same skill better, which is exactly the practice mastery needs.
+
 ## Philosophy: the player's screen
 
 > **Locked.** Anthony approved this section on 2026-12-03. It changes only when he approves the specific change; propose edits to him, never make them.
