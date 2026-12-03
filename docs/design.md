@@ -506,7 +506,16 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   graph.** "we do want the puzzles to become handwork per topic" (11-26
   19:32); "complete the full mastery DAG so that we have a complete kit of
   declarative dragging interfaces ... The standards really are the
-  collection of puzzles as a whole" (11-26 19:35).
+  collection of puzzles as a whole" (11-26 19:35). The procedure is generate, then
+  filter: "make lots and lots, sometimes hundreds of different puzzles ...
+  pick the ones which are best, as well as which ones are the most unique"
+  (11-26 19:35). On 12-03 01:26 UTC, after the puzzles stage had filtered
+  random draws of four hand-designed puzzle kinds, and its target rule had
+  been changed until the draws passed, he asked: "It's not actually
+  following the procedure we established before, which is to say
+  generating a whole bunch of things and then filtering after?" So the
+  designs themselves are generated broadly from the kit and filtered, and no
+  generator is tuned to its filter.
 - **Several scores, combined so no solution undoes another.** "the income
   from a puzzle be, in some sense, like the convex hull of the different
   solutions ... you can fixate on one particular aspect ... without undoing

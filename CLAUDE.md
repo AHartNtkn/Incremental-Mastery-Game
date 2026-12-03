@@ -64,6 +64,14 @@ done.
     12-02 17:04).
 11. **A step whose answer never changes is not failed for copying** (A7,
     12-02 19:52; note 135): every other G4 check stays.
+12. **Puzzles are generated broadly, then filtered.** Make "lots and lots,
+    sometimes hundreds of different puzzles", then pick "the ones which are
+    best, as well as which ones are the most unique" (11-26 19:35). Different
+    puzzles means different designs, not many draws of one hand-built design,
+    and a generator is never tuned until its output passes the filter: "It's
+    not actually following the procedure we established before, which is to
+    say generating a whole bunch of things and then filtering after?"
+    (12-03 01:26; design.md A9).
 
 **Existing code and content are never evidence of the design.** The
 generator ruling was in procedure P step 1 and design.md A7, but grade 4's
