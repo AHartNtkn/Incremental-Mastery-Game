@@ -2607,3 +2607,11 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 **Result.** Grade 4: 22 steps local, 3 posed whole; 277 DAG nodes (was 301); G4 551 pass, 1 fail (`test.zero`, numeric, note 137 §5); G14 all pass.
 
 **Supersedes.** The single-step unit of every step with a finite domain (P §7.3 step 3 as applied); note 77 rule 3 step 3 is the case g* = 1 of this rule.
+
+## 2026-12-03: Coin walls are unreasonable waits, not hard walls
+
+- Who: Anthony, 12-03 01:59 UTC.
+- What: rules (a) completion and (b) leave-one-out ask for an unreasonable wait, not an impossibility. A player who waits an extreme time (his example: a month) before finishing, and so can afford everything, has met the wall. "No, that contradicts what I said. Um, Waiting 1 month is exactly having to wait 1 month rather is the exact sort of wall that we're looking for. We're not looking for a hard wall. We're looking for an unreasonable wall. No player is going to wait for a month like that without just quitting the game entirely. Like, the opportunity cost doesn't make any sense. Like, it would be more effort to wait and come back than it would be just to do the next lesson. So that concern doesn't make any sense. Like when we say, oh, you shouldn't be able to get anything, that obviously doesn't prevent a player from waiting an arbitrarily long amount of time. But the fact that they do have to wait for an extreme amount of time is the wall." (12-03 01:59)
+- Why: Claude argued (ask 126 §3 item 2, 01:57) that a player who idles before its last lesson breaks (b) under any purchase-based price. Anthony ruled that idling is the wall working.
+- Supersedes: that argument in ask 126, rewritten in the same commit to ask only about players who never idle.
+

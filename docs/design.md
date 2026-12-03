@@ -480,7 +480,9 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
   without waiting an exceptionally long period of time" (11-27 00:20).
   "Completing every puzzle but [one] and mastering every skill but one
   shouldn't be sufficient for everything (without waiting an unreasonable
-  amount of time)" (11-27 00:31). In the limit, "the minor upgrades are of
+  amount of time)" (11-27 00:31). The wall is an unreasonable wait, not a
+  hard wall: a player who idles a month and then buys everything has hit
+  it, not broken it. "No, that contradicts what I said. Um, Waiting 1 month is exactly having to wait 1 month rather is the exact sort of wall that we're looking for. We're not looking for a hard wall. We're looking for an unreasonable wall. No player is going to wait for a month like that without just quitting the game entirely. Like, the opportunity cost doesn't make any sense. Like, it would be more effort to wait and come back than it would be just to do the next lesson. So that concern doesn't make any sense. Like when we say, oh, you shouldn't be able to get anything, that obviously doesn't prevent a player from waiting an arbitrarily long amount of time. But the fact that they do have to wait for an extreme amount of time is the wall." (12-03 01:59) In the limit, "the minor upgrades are of
   equal importance to the puzzles" (11-27 00:20); "The last few can
   contribute marginally" (11-27 00:33).
 - **Always an incentive to build up.** "there's always some incentive to
@@ -968,10 +970,13 @@ authority)
    F_max needs nothing else. Prices are the open part. With real-time
    coins and no lesson cap, prices that depend only on the course and on
    what the player has bought (Anthony's rule (P) included) fix the total
-   price of everything for every player, and a player who waits before
-   its last lesson earns more than that total, so (b) fails for it (ask
-   126 §3 item 2). Some rule must use the player's state beyond its
-   purchases: its own clock, a cap on stored coins, or its memory. Asked, self-contained:
+   price of everything for every player. A player who idles before its
+   last lesson and so affords everything has met the wall (A8, Anthony
+   12-03 01:59). Open: whether one such total can sit above what a slow
+   steady player earns by its end and below what a fast one earns within
+   a week of its end, which depends on F_max (ask 126 §3 item 2); where it
+   cannot, some rule must use the player's clock, a cap on stored coins, or
+   its memory. Asked, self-contained:
    [ask 126](theory/126-coin-prices-from-the-course-ask.md). The answers
    to [ask 124](theory/archive/124-coin-prices-by-purchases-ask.md) that
    do not use the reference stand: minimax over all purchase policies is

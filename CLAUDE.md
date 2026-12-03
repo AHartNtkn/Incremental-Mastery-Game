@@ -73,6 +73,12 @@ done.
     batch size: "the plan isn't to generate a bunch of puzzles and throw
     them away. It's to generate puzzles until you have enough distinct and
     high quality puzzles" (12-03 01:38; design.md A9).
+13. **Coin walls are unreasonable waits, not hard walls.** "We're not
+    looking for a hard wall. We're looking for an unreasonable wall ... the
+    fact that they do have to wait for an extreme amount of time is the
+    wall" (12-03 01:59; design.md A8, "Everything is bought about when the
+    content ends"). A player who idles to afford something has paid the
+    wall, so leave-one-out and completion are never failed by waiting.
 
 **Existing code and content are never evidence of the design.** The
 generator ruling was in procedure P step 1 and design.md A7, but grade 4's

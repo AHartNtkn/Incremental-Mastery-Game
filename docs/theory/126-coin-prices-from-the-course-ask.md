@@ -115,53 +115,54 @@ much.
    the same way.
 
 2. **Prices that depend only on the course and on what the player has
-   bought cannot meet (b) for every player.** This covers (P): the price
+   bought may fail (b) across steady paces.** This covers (P): the price
    of the j-th purchase may be any function of the course, the item and
    the purchases before it. Every player who completes the course buys
    the same set of items: every level of every building and every
    monument. So the total price C of buying everything lies between the
-   least and the greatest total over purchase orders, C₋ ≤ C ≤ C₊, and
-   C₊ is a number of the course alone.
-   - **A slow player Σ.** Σ learns every topic but the last, then waits D
-     days before the last lesson, reviewing as due; it holds every puzzle
-     but one. While it waits, N − 1 buildings produce at least
-     u · (N − 1) · m₋ coins a day, with m₋ ≈ 1.33 the least amplifier
-     of a topic reviewed when due and late by at most 7 days, so at
-     least u·(N − 1)·m₋·D in all.
-   - **The clash.** Take D > C₊ / (u·(N − 1)·m₋). When Σ passes its last
-     lesson, everything is open and its coins plus what it has spent are
-     at least C₊. So it buys everything at that return, missing a puzzle,
-     and (b) fails. No choice of k, F_max, the base prices or the rate of
-     (P) avoids this, because D is the player's choice and finishing
-     times have no upper bound.
-   - **Gates on learning do not remove it.** A gate on topics learned
-     opens at the last lesson. A gate on the last topics' memory delays
-     everyone equally, so it keeps Σ from buying everything only by also
-     keeping every player from it, against (a).
-   - **For bounded paces the clash also bites.** A fast player Φ
-     finishing at T_Φ earns at most
-     E_Φ = u · k^(ℓ_max − 1) · F_max · N · m₊ · (T_Φ + 7) by T_Φ + 7
-     (m₊ the amplifier at that age), and (a) needs C₋ ≤ E_Φ. A player
-     finishing at T_Σ ≈ 170 days earns at least about u·N·m₋·T_Σ/2. So (a)
-     for Φ and (b) for Σ together need roughly
-     k^(ℓ_max − 1)·F_max·m₊·(T_Φ + 7) > (C₋/C₊)·m₋·T_Σ/2, which fails for
-     small F_max and short T_Φ (with F_max = 1.1, for every T_Φ below about
-     17 days). F_max is not fixed by any rule here.
+   least and the greatest total over purchase orders, C₋ ≤ C ≤ C₊, both
+   numbers of the course alone.
 
-3. **So some rule must use the player's state beyond its purchases.**
-   A price in the player's bought production (I = I₀ + Σ_i u·(k^(ℓ_i − 1) − 1))
-   is a function of its purchases, so item 2 rules it out alone. Candidates
-   that are not:
+   The designer's walls are unreasonable waits, not impossibilities: "We're
+   not looking for a hard wall. We're looking for an unreasonable wall ...
+   the fact that they do have to wait for an extreme amount of time is the
+   wall." A player who stops learning and waits, say a month, before its
+   last lesson and then can afford everything has met the wall, not
+   broken it. So (a) and (b) are tested only on **steady players**: players
+   who never pause their learning for longer than one return (7 days), at
+   any daily amount of study.
+
+   - **A fast steady player Φ** finishes at T_Φ. Every topic it has is
+     younger than T_Φ + 7 days, so by T_Φ + 7 it has earned at most
+     E_Φ = u · k^(ℓ_max − 1) · F_max · N · m₊ · (T_Φ + 7), with m₊ the
+     amplifier at that age. For (a), Φ buys everything within 7 days of
+     finishing, so C₋ ≤ E_Φ.
+   - **A slow steady player Σ** finishes at T_Σ ≈ 170 days (15 minutes a
+     day), with every puzzle but one. Learning at an even rate, it earns at
+     least about E_Σ ≈ u · N · m₋ · T_Σ / 2 by T_Σ, with m₋ ≈ 1.33 the
+     least amplifier of a topic reviewed when due or up to 7 days late.
+   - **The clash.** If E_Σ ≥ C₊, Σ buys everything left the return it
+     finishes, missing a puzzle, with no wait, and (b) fails. So (a) for Φ
+     and (b) for Σ together need roughly
+     k^(ℓ_max − 1)·F_max·m₊·(T_Φ + 7) > (C₋/C₊)·m₋·T_Σ/2. With the balance
+     rule k^(ℓ_max − 1) = F_max this is F_max² > (C₋/C₊)·m₋·T_Σ / (2·m₊·(T_Φ + 7)).
+     For T_Φ = 14 days (3 hours a day; m₊ = 2.73) it needs F_max above
+     about 1.4; for T_Φ = T₋ ≈ 2 days (every lesson back to back; m₊ =
+     1.55) above about 2.8. Both bounds are rough in both directions: Φ
+     does not hold its top multiplier from the start, and Σ buys levels
+     that raise its income. F_max is not fixed by any other rule here, so
+     whether a purchase-based rule suffices is open, and depends on how
+     fast a steady player can be.
+
+3. **Where a purchase-based rule cannot cover the steady paces**, some
+   rule must use the player's state beyond its purchases. A price in the
+   player's bought production (I = I₀ + Σ_i u·(k^(ℓ_i − 1) − 1)) is a
+   function of its purchases, so it does not help. Candidates that do:
    - **A price in the player's own clock**, such as one proportional to
-     the time since it started. Learning never moves it, so (D) holds, and
-     a player who waits pays more. Whether it can meet (a), (b), (O1) and
-     (Q) is not worked out.
-   - **A cap on stored coins**, so a player who waits cannot hoard more
-     than the cap plus 7 days of income. Whether a cap can meet (b) while
-     (O1) and (a) hold is not worked out.
+     the time since it started. Learning never moves it, so (D) holds.
+   - **A cap on stored coins.**
    - **Prices or gates in the player's memory state** (stabilities,
-     recall). (D) forbids learning from raising a price, which constrains
-     this.
+     recall), within (D).
 
    Prices with a common factor g^U after U purchases, times a base b_ℓ
    rising in ℓ, meet (P) and the level ordering of (Q). How large g may be
@@ -171,14 +172,15 @@ much.
 
 **Class of players.** As in §1: passes every task, any order the graph
 allows, any purchase order, any finishing time T ≥ T₋, returns 1 ≤ δ ≤ 7
-days.
+days. Rules (a) and (b) are tested on its steady players (item 2): no
+pause in learning longer than 7 days.
 
 **Questions.**
-1. Is item 2's obstruction correct for every rule whose prices depend only
-   on the course and the purchases made? For finishing times bounded by
-   170 days, give the least finishing time T₊ such that no such rule meets
-   (a) and (b) for every player finishing between T₊ and 170 days, as a
-   function of F_max.
+1. For rules whose prices depend only on the course and the purchases
+   made (with (P), (Q), (D) and (c)), give exactly, as a function of F_max,
+   the least finishing time T₊ such that some such rule meets (a) and (b)
+   for every steady player (item 2) finishing between T₊ and 170 days.
+   Is there an F_max for which T₊ = T₋?
 2. Among price rules, with any gates and any cap on stored coins, that
    may use only the information of §1 and that meet (P), (Q) and (D), find one that meets (a), (b), (c) and (O1) for
    every player in the class. Give its prices, any gates, k and F_max,
