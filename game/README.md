@@ -94,16 +94,17 @@ on the engine in `interfaces/src/<subject>/index.ts` (the interfaces stage), exp
 `ITEMS` keyed by the DAG's item ids. Each module that lands replaces its
 placeholder automatically. A DAG item with no module yet runs as a
 placeholder: its worked example as one fixed typed-answer problem
-(`src/content/fallback.ts`). Views for the real interfaces are in
-`src/ui/widgets.tsx`: the 4th-grade slot kit gets a worksheet view (each slot in
-layout order, opening once the slots it reads are filled); an item with no view yet runs in a generic view
-(its text rendering plus the engine's offered moves as buttons).
+(`src/content/fallback.ts`). Views are chosen in
+`src/ui/widgets.tsx`: a compiled item draws with the interfaces' own renderer
+(`interfaces/src/render/ItemView.tsx`, drag and drop on its layout); a
+placeholder gets an answer box; an item with no view yet runs in a generic
+view (its text rendering plus the engine's offered moves as buttons).
 
 | Path | What it holds |
 |---|---|
 | `src/core/memory.ts` | Per-unit capped FSRS, ported from `sim/mastery_sim.py` |
 | `src/core/planner.ts` | The rollout day planner, ported from `sim/mastery_sim.py` |
-| `src/core/economy.ts` | Rate, price, the cap, inspiration coming in; the tuning numbers |
+| `src/core/economy.ts` | Rate, price, inspiration coming in; the tuning numbers |
 | `src/core/game.ts` | Game state and every rule that changes it (pure functions) |
 | `src/core/blame.ts` | One attempt's log → per-unit outcomes |
 | `src/content/` | The schema, the loader, placeholders, and the stub package |
