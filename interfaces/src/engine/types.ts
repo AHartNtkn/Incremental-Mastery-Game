@@ -90,7 +90,10 @@ export type Translation = {
     /** Each template's pick and drop law (theory/69 §5): what a commit picks and where it drops. */
     laws?: Record<string, { pick: { binds: string; order?: string; state: string }; drop: null | { on: string; among: string } }>;
     /** Each field template's declared parse: how a typed entry is read into the result. */
-    field_templates?: Record<string, { parse?: string }> };
+    field_templates?: Record<string, { parse?: string }>;
+    /** A supposition's relation-chips (a subject that publishes them: Book I's TRANSLATE.md §1), each with the
+     *  ports its fact's terms are carried on, in port tokens: the step type `suppose` takes its ports from them. */
+    relations?: Record<string, { words?: string; ports: string[] }> };
   types: Record<string, { mode: "drag" | "entry"; template: string; min_evidence?: number }>;
   /** Recorded gate columns E_v (§7.18 rule 4): node -> other whole nodes executed on every admitted route. */
   columns?: Record<string, string[]>;

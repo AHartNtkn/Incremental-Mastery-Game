@@ -22,11 +22,13 @@ import record from "../../../../content/euclid-book1/procedure/translation.json"
 type Commit = { size: number; listed: string[]; right: string };
 const REC = record as unknown as {
   commits: Record<string, Record<string, Record<string, Commit>>>;
-  conventions: { faces?: Record<string, string> };
+  conventions: { faces?: Record<string, string>; relations?: Record<string, { words: string }> };
   option_faces?: Record<string, string>;
 };
 const COMMITS = REC.commits;
 const CARDS = REC.conventions?.faces ?? {};
+// a relation-chip of the supposition tray, by its relation's words (TRANSLATE.md §1, "The supposition")
+const RELATIONS = REC.conventions?.relations ?? {};
 const METHODS = REC.option_faces ?? {}; // a method option's words, from the stored traces (review 4, R4-2)
 
 // ---- faces: a fact in Book I's words (TRANSLATE.md §1, fact-card)
@@ -56,6 +58,9 @@ function sentence(f: unknown): string {
     return `${side(a as string[])} ${verb} ${side(b as string[])}`;
   }
   if (k === "par") return `${a} is parallel to ${b}`;
+  if (k === "on") return `${a} lies on ${circleSaid([...(b as string)])}`;
+  if (k === "segment") return `${segmentSaid([a as string, b as string])}`;
+  if (k === "similar") return `${segmentSaid(a as string[])} and ${segmentSaid(b as string[])} are similar`;
   if (k === "line") return `${(a as string).split("").join(", ").replace(/, ([^,]*)$/, " and $1")} are in one straight line`;
   if (k === "pg") return `${a} is a parallelogram`;
   if (k === "sq") return `${a} is a square`;
@@ -87,6 +92,10 @@ function figure(carrier: string, value: unknown): string | undefined {
 }
 function circleSaid([c, ...r]: string[]): string {
   return `the circle with centre ${c} through ${said2(r)}`;
+}
+// a segment of a circle (["OA", "ADB"]: the circle with centre O through A, cut off by AB through D)
+function segmentSaid([cn, arc]: string[]): string {
+  return `the segment ${arc} of ${circleSaid([...cn])}`;
 }
 const TOOL: Record<string, string> = { join: "join two points", produce: "produce a straight line", circle: "describe a circle" };
 function toolSaid(v: string): string | undefined {
@@ -181,6 +190,7 @@ export const KIT: TemplateKit = {
     if (carrier === "proposition-card") return CARDS[String(value)];
     if (carrier === "point" || carrier === "line" || carrier === "circle") return figure(carrier, value);
     if (carrier === "tool-card") return toolSaid(String(value));
+    if (carrier === "relation-chip") return RELATIONS[String(value)]?.words;
     if (typeof value === "string" && /^(join|produce|circle):/.test(value)) return toolSaid(value);
     if (isPlace(value)) return "the place shown on the figure";
     if (carrier === "option-chip") {

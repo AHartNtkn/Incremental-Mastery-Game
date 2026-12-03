@@ -10,6 +10,7 @@
    "proposition-card",
    "tool-card",
    "option-chip",
+   "relation-chip",
    "goal-card"
   ],
   "readers": [],
@@ -44,19 +45,53 @@
     "drops": "the goal-card",
     "snap": "the goal-card under the pointer at release",
     "effects": "the selected facts are stated as the conclusion"
+   },
+   "suppose": {
+    "pick": "the operand group the player has selected: the carriers the supposition is about, in order",
+    "drops": "one relation-chip of the supposition tray",
+    "snap": "the chip under the pointer at release",
+    "effects": "the relation's fact of the group (conventions.relations) is supposed, on a fact-card, and the argument from it begins in its own figure; a group that does not fit the relation's ports supposes nothing"
    }
   },
-  "field_templates": {
-   "fact-field": {
-    "language": "a relation in Book I's words (equal to, greater than, parallel to, in one straight line), its terms named by the figure's points",
-    "editor": "relation keys and the figure's point letters, enter",
-    "parse": "a fact",
-    "effects": "a supposition: the fact typed is supposed, and the argument from it begins in its own figure"
+  "field_templates": {},
+  "relations": {
+   ">": {
+    "words": "is greater than",
+    "ports": [
+     "obj:seg",
+     "obj:seg"
+    ],
+    "makes": "the first straight line is greater than the second"
+   },
+   "line": {
+    "words": "are in one straight line",
+    "ports": [
+     "pt",
+     "pt",
+     "pt"
+    ],
+    "makes": "the three points are in one straight line, the second between the others"
+   },
+   "on": {
+    "words": "lies on",
+    "ports": [
+     "pt",
+     "obj:circle"
+    ],
+    "makes": "the point lies on the circle"
+   },
+   "similar": {
+    "words": "are similar",
+    "ports": [
+     "fact:segment",
+     "fact:segment"
+    ],
+    "makes": "the two segments of circles are similar"
    }
   },
   "law_grammar": {
    "pick.binds": {
-    "ports": "one visible carrier per input port of the step type, of the port's declared sort (productions.py ports, construct.fits), picked as one group",
+    "ports": "one visible carrier per input port of the step type, of the port's declared sort (productions.py ports, construct.fits; a supposition's ports are its relation's, conventions.relations), picked as one group",
     "one": "one visible carrier"
    },
    "pick.order": {
@@ -73,9 +108,9 @@
     "vocabulary": "the option-chips of the step (the trace's options)",
     "places": "the places of the drawn objects at the hit target's spacing, and their crossings",
     "operands": "the operand group the player selected",
-    "goal": "the goal-card"
-   },
-   "field": "a field template has no drop: its pick binds the step type's ports; the response is typed"
+    "goal": "the goal-card",
+    "relations": "the relation-chips of the supposition tray (conventions.relations)"
+   }
   },
   "laws": {
    "tool": {
@@ -130,13 +165,16 @@
      "among": "goal"
     }
    },
-   "fact-field": {
+   "suppose": {
     "pick": {
      "binds": "ports",
      "order": "ordered",
      "state": "any"
     },
-    "drop": null
+    "drop": {
+     "on": "relation-chip",
+     "among": "relations"
+    }
    }
   },
   "canvas": {
@@ -150,11 +188,11 @@
    ],
    "min_target": 44
   },
-  "error_model": "any legal response of the template: any tool on any two points, any place, any card on any operand group, any option, any set of fact-cards, any string of the field's language",
+  "error_model": "any legal response of the template: any tool on any two points, any place, any card on any operand group, any option, any set of fact-cards, any relation-chip on any operand group",
   "able_law": "always a legal correct response",
-  "blind_law": "uniform on the distinct responses the template can produce at the commit over every legal binding of the visible carriers (note 69 §4 rules 1, 4), one target per response; a field: uniform on its bounded language",
+  "blind_law": "uniform on the distinct responses the template can produce at the commit over every legal binding of the visible carriers (note 69 §4 rules 1, 4), one target per response",
   "right_acts": "every act equal to an enabled step of an alive method (note 69 §4 rule 2), counted with every ordering of its inputs within their sorts that the production treats alike (an upper bound, so e is not overstated)",
-  "residual": "the item compiler binds each commit to its trace step's inputs for now: e at that binding is each cite type's e_at_binding (note 69 §5)",
+  "residual": "the item compiler binds each commit to its trace step's inputs for now: e at that binding is each cite type's e_at_binding (note 69 §5); a supposition's e_at_binding is at the carriers of its fact's terms",
   "bounds": {},
   "faces": {
    "I.4": "I.4: two triangles with two sides and the angle between them equal are equal in all respects",
@@ -281,72 +319,6 @@
      1421392
     ],
     "e_at_binding": 0.5
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.13:0:s1",
-     "bom1879_matric_8:0:s22",
-     "bom1879_matric_8:0:s37",
-     "cop1888_3b_about:0:s4",
-     "cop1888_3b_about:0:s7",
-     "cop1888_3b_bisectors:0:s1",
-     "cop1888_3b_common_segment:0:s3",
-     "cop1888_3b_common_segment:0:s4/s1",
-     "cop1888_3b_intersecting:0:s1",
-     "cop1888_3b_intersecting:0:s2",
-     "cop1888_3b_one_side:0:s1",
-     "cop1888_3b_reentrant:0:s3",
-     "cop1888_3b_reentrant:0:s4",
-     "cop1888_3b_supplemental:0:s1",
-     "cop1889_6b:1:s4",
-     "cop1889_6b:1:s13",
-     "cop1889_7b:0:s12",
-     "cop1889_9:1:s101",
-     "cop1889_9:1:s108",
-     "cop1889_9:1:s115",
-     "cop1889_9:1:s122",
-     "csc1873may_5:0:s25",
-     "csc1873may_5:0:s28",
-     "csc1873may_5:1:s5",
-     "csc1873may_5:1:s22",
-     "csc1873may_5:1:s25",
-     "csc1874jan_6:0:s23",
-     "csc1874jan_6:0:s33",
-     "csc1874jan_6_oblong:0:s22",
-     "csc1874jan_6_oblong:0:s32",
-     "hulme1882_56a:0:s16",
-     "ont1873b_6:0:s27",
-     "ont1875_5:0:s3",
-     "ont1875_5:0:s6",
-     "ont1875_5:0:s9",
-     "ont1875_5:0:s12",
-     "ont1875_5:0:s15",
-     "ont1875_7:1:s7",
-     "psn1894_xvii_4b:0:s10",
-     "psn1894_xvii_4b:0:s22",
-     "sa1_1870_10b:0:s78",
-     "sa1_1870_10b:0:s83",
-     "sa1_1870_10b:0:s88",
-     "sa1_1870_10b:0:s93",
-     "shef1902_06_2a:0:s15",
-     "shef1902_06_2a:0:s21",
-     "shef1902_06_2a:0:s24",
-     "wool1898_11_6a:0:s32",
-     "wool1898_11_6a:0:s36",
-     "wool1898_11_6a:0:s39",
-     "wool1898_11_6a:0:s44",
-     "wool1898_11_6a:0:s47",
-     "wool1898_11_6a:0:s52",
-     "wool1898_11_6a:0:s57",
-     "wpi1910_06_3a:0:s10",
-     "wpi1910_06_3a:0:s22"
-    ],
-    "contexts": 56
    }
   ],
   "I.14": [
@@ -363,17 +335,6 @@
      3125
     ],
     "e_at_binding": 0.5
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "bom1891_matric_1b:0:s10"
-    ],
-    "contexts": 1
    }
   ],
   "I.15": [
@@ -390,22 +351,6 @@
      32768
     ],
     "e_at_binding": 0.75
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.15:0:s1",
-     "anchor.pick:=:a:I.15:0:s1",
-     "cop1889_8:0:s1",
-     "cop1889_8:0:s8",
-     "ont1873a_8:1:s5",
-     "ont1873b_7:0:s18"
-    ],
-    "contexts": 6
    }
   ],
   "I.16": [
@@ -422,21 +367,6 @@
      1296
     ],
     "e_at_binding": 0.888889
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.16:0:s1",
-     "bom1897_matric_1b:0:s2",
-     "cop1889_5b:1:s5",
-     "csc1873aug_6:0:s3",
-     "sa2_1888_3a:0:s7"
-    ],
-    "contexts": 5
    }
   ],
   "I.17": [
@@ -453,27 +383,6 @@
      5832
     ],
     "e_at_binding": 0.916667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.17:0:s1",
-     "anchor.pick:>:a:I.17:0:s1",
-     "bom1879_matric_8:0:s51",
-     "bom1879_matric_8:0:s63",
-     "bom1879_matric_8:0:s76",
-     "cop1889_5b:0:s5",
-     "csc1873aug_6:0:s6",
-     "wool1898_11_6a:0:s128",
-     "wool1898_11_6a:0:s141",
-     "wool1898_11_6a:0:s154",
-     "wool1898_11_6a:0:s167"
-    ],
-    "contexts": 11
    }
   ],
   "I.18": [
@@ -490,19 +399,6 @@
      128
     ],
     "e_at_binding": 0.8
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.18:0:s1",
-     "anchor.pick:>:a:I.18:0:s1",
-     "bom1897_matric_1b:0:s1"
-    ],
-    "contexts": 3
    }
   ],
   "I.19": [
@@ -519,29 +415,6 @@
      874800
     ],
     "e_at_binding": 0.8
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.19:0:s1",
-     "bom1879_matric_8:0:s55",
-     "bom1879_matric_8:0:s67",
-     "bom1879_matric_8:0:s80",
-     "bom1897_matric_1b:0:s8",
-     "cop1889_5b:0:s9",
-     "cop1889_5b:1:s8",
-     "cop1889_5b:2:s10",
-     "csc1873aug_6:0:s12",
-     "wool1898_11_6a:0:s132",
-     "wool1898_11_6a:0:s145",
-     "wool1898_11_6a:0:s158",
-     "wool1898_11_6a:0:s171"
-    ],
-    "contexts": 13
    }
   ],
   "I.20": [
@@ -558,28 +431,6 @@
      729
     ],
     "e_at_binding": 0.916667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.20:0:s1",
-     "anchor.pick:>:s:I.20:0:s1",
-     "csc1873may_6:0:s3",
-     "csc1873may_6:0:s4",
-     "csc1873may_6:0:s5",
-     "csc1873may_6:0:s6",
-     "hulme1882_154:0:s38",
-     "hulme1882_154:0:s48",
-     "hulme1882_154:0:s59",
-     "ont1875_7:0:s14",
-     "ont1875_7:1:s17",
-     "wool1892_06_1b:0:s2"
-    ],
-    "contexts": 12
    }
   ],
   "I.21": [
@@ -596,20 +447,6 @@
      256
     ],
     "e_at_binding": 0.888889
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.21:0:s1",
-     "harv1902_09_1b:0:s4",
-     "harv1902_09_1b:0:s5",
-     "harv1902_09_1b:0:s6"
-    ],
-    "contexts": 4
    }
   ],
   "I.24": [
@@ -626,18 +463,6 @@
      2985984
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.24:0:s1",
-     "csdock1889_3b:0:s13"
-    ],
-    "contexts": 2
    }
   ],
   "I.25": [
@@ -654,19 +479,6 @@
      9437184
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.25:0:s1",
-     "anchor.pick:>:a:I.25:0:s1",
-     "shef1892_06_2a:0:s12"
-    ],
-    "contexts": 3
    }
   ],
   "I.26": [
@@ -683,25 +495,6 @@
      53569252800
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.26:0:s1",
-     "anchor.pick:=:s:I.26:0:s1",
-     "bom1879_matric_8:0:s27",
-     "bom1879_matric_8:0:s42",
-     "harv1901sep_3:0:s79",
-     "ont1873b_6:0:s24",
-     "ont1873b_7:0:s19",
-     "ont1875_6:0:s20",
-     "ont1875_6:1:s25"
-    ],
-    "contexts": 9
    }
   ],
   "I.27": [
@@ -718,22 +511,6 @@
      279936
     ],
     "e_at_binding": 0.5
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.27:0:s1",
-     "cop1889_6b:2:s9",
-     "cop1889_6b:2:s10",
-     "cop1889_8:0:s7",
-     "cop1889_8:0:s14",
-     "ont1873a_8:1:s11"
-    ],
-    "contexts": 6
    }
   ],
   "I.28.ext": [
@@ -750,20 +527,6 @@
      12244400640
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.28.ext:0:s1",
-     "cop1889_6b:1:s10",
-     "cop1889_6b:1:s18",
-     "harv1901sep_3:0:s85"
-    ],
-    "contexts": 4
    }
   ],
   "I.28.int": [
@@ -780,39 +543,6 @@
      436713088
     ],
     "e_at_binding": 0.5
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.28.int:0:s1",
-     "bom1903_3b:0:s11",
-     "bom1903_3b:0:s13",
-     "cop1888_6ii:0:s10",
-     "cop1889_6b:0:s6",
-     "cop1889_6b:0:s8",
-     "cop1889_9:0:s25",
-     "cop1889_9:0:s27",
-     "cop1889_9:1:s25",
-     "cop1889_9:1:s27",
-     "csc1874jan_6_oblong:0:s12",
-     "csc1874jan_6_oblong:0:s14",
-     "ont1873b_6:0:s31",
-     "rmc1881jul_2b:0:s5",
-     "rmc1881jul_2b:0:s7",
-     "rmc1881jul_2b:0:s13",
-     "rmc1881jul_2b:0:s15",
-     "rmc1881jul_2b:0:s21",
-     "rmc1881jul_2b:0:s23",
-     "wool1898_11_6a:0:s63",
-     "wool1898_11_6a:0:s65",
-     "wool1898_11_6a:0:s69",
-     "wool1898_11_6a:0:s73"
-    ],
-    "contexts": 23
    }
   ],
   "I.29.alt": [
@@ -829,22 +559,6 @@
      588245
     ],
     "e_at_binding": 0.75
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.29.alt:0:s1",
-     "ont1873b_7:0:s13",
-     "ont1875_6:1:s13",
-     "ont1875_6:1:s20",
-     "ont1875_7:0:s7",
-     "ont1875_7:1:s6"
-    ],
-    "contexts": 6
    }
   ],
   "I.29.ext": [
@@ -861,27 +575,6 @@
      429981696
     ],
     "e_at_binding": 0.75
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.29.ext:0:s1",
-     "bom1903_3b:0:s35",
-     "bom1903_3b:0:s44",
-     "bom1903_3b:0:s61",
-     "bom1903_3b:0:s77",
-     "ont1873b_6:0:s9",
-     "ont1873b_6:0:s14",
-     "ont1875_6:0:s10",
-     "ont1875_6:0:s13",
-     "ont1875_6:0:s14",
-     "ont1875_7:0:s6"
-    ],
-    "contexts": 11
    }
   ],
   "I.29.int": [
@@ -898,26 +591,6 @@
      3188646
     ],
     "e_at_binding": 0.75
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.29.int:0:s1",
-     "anchor.pick:=:a:I.29.int:0:s1",
-     "cop1888_6ii:0:s3",
-     "cop1889_9:0:s45",
-     "csc1874jan_6:0:s13",
-     "csc1874jan_6:0:s18",
-     "csc1874jan_6:0:s28",
-     "csc1874jan_6_oblong:0:s17",
-     "csc1874jan_6_oblong:0:s27",
-     "ont1875_7:1:s8"
-    ],
-    "contexts": 10
    }
   ],
   "I.30": [
@@ -934,28 +607,6 @@
      121
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.30:0:s1",
-     "anchor.pick:par:I.30:0:s1",
-     "bom1903_3b:0:s53",
-     "bom1903_3b:0:s54",
-     "bom1904_2b:0:s12",
-     "bom1904_2b:0:s13",
-     "cop1889_9:0:s32",
-     "cop1889_9:0:s33",
-     "cop1889_9:1:s32",
-     "cop1889_9:1:s33",
-     "csc1874jan_6:0:s38",
-     "csc1874jan_6_oblong:0:s37"
-    ],
-    "contexts": 12
    }
   ],
   "I.32.cor1": [
@@ -972,18 +623,6 @@
      960743
     ],
     "e_at_binding": 0.888889
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.32.cor1:0:s1",
-     "csc1874jan_4:0:s19"
-    ],
-    "contexts": 2
    }
   ],
   "I.32.ext": [
@@ -1000,19 +639,6 @@
      625
     ],
     "e_at_binding": 0.888889
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.32.ext:0:s1",
-     "harv1906a_1b:0:s2",
-     "harv1906a_1b:0:s6"
-    ],
-    "contexts": 3
    }
   ],
   "I.32.sum": [
@@ -1029,41 +655,6 @@
      1000
     ],
     "e_at_binding": 0.909091
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.32.sum:0:s1",
-     "cop1888_10b:0:s1",
-     "cop1888_10b:0:s6",
-     "cop1889_5b:2:s5",
-     "cop1889_9:1:s73",
-     "cop1889_9:1:s80",
-     "cop1889_9:1:s87",
-     "cop1889_9:1:s94",
-     "csc1873may_5:0:s43",
-     "csc1873may_5:0:s49",
-     "csc1873may_5:0:s55",
-     "csc1873may_5:0:s61",
-     "csc1873may_5:1:s40",
-     "csc1873may_5:1:s46",
-     "csc1873may_5:1:s52",
-     "csc1873may_5:1:s58",
-     "csc1874jan_4:0:s23",
-     "ont1874_7:0:s4",
-     "ont1875_5:0:s22",
-     "ont1875_5:0:s23",
-     "ont1875_5:0:s24",
-     "sa1_1870_10b:0:s62",
-     "sa1_1870_10b:0:s65",
-     "sa1_1870_10b:0:s68",
-     "sa1_1870_10b:0:s71"
-    ],
-    "contexts": 25
    }
   ],
   "I.33": [
@@ -1080,22 +671,6 @@
      294912
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.33:0:s1",
-     "cop1889_9:0:s30",
-     "cop1889_9:0:s31",
-     "cop1889_9:1:s30",
-     "cop1889_9:1:s31",
-     "ont1873a_8:1:s13"
-    ],
-    "contexts": 6
    }
   ],
   "I.34": [
@@ -1112,41 +687,6 @@
      4
     ],
     "e_at_binding": 0.888889
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.34:0:s1",
-     "anchor.pick:=:a+=:s:I.34:0:s1",
-     "anchor.pick:=:s:I.34:0:s1",
-     "anchor.pick:=:t:I.34:0:s1",
-     "bom1903_3b:0:s58",
-     "bom1903_3b:0:s59",
-     "bom1903_3b:0:s60",
-     "cop1889_9:0:s40",
-     "cop1889_9:1:s135",
-     "cop1889_9:1:s136",
-     "cop1889_9:1:s137",
-     "cop1889_9:1:s138",
-     "csc1874jan_6:0:s37",
-     "csc1874jan_6:0:s40",
-     "csc1874jan_6_oblong:0:s36",
-     "csc1874jan_6_oblong:0:s39",
-     "harv1901sep_3:0:s87",
-     "ont1873b_6:0:s33",
-     "ont1873b_7:0:s21",
-     "ont1875_6:0:s8",
-     "ont1875_6:1:s11",
-     "wool1898_11_6a:0:s67",
-     "wool1898_11_6a:0:s71",
-     "wool1898_11_6a:0:s75",
-     "wool1898_11_6a:0:s77"
-    ],
-    "contexts": 25
    }
   ],
   "I.35": [
@@ -1163,19 +703,6 @@
      92236816
     ],
     "e_at_binding": 0.5
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.35:0:s1",
-     "anchor.pick:=:q:I.35:0:s1",
-     "mit1889sep_6:0:s10"
-    ],
-    "contexts": 3
    }
   ],
   "I.36": [
@@ -1192,21 +719,6 @@
      107444615616
     ],
     "e_at_binding": 0.5
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.36:0:s1",
-     "anchor.pick:=:q:I.36:0:s1",
-     "cop1889_9:0:s52",
-     "cop1889_9:0:s53",
-     "cop1889_9:0:s54"
-    ],
-    "contexts": 5
    }
   ],
   "I.37": [
@@ -1223,18 +735,6 @@
      4802
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.37:0:s1",
-     "cop1889_7b:0:s18"
-    ],
-    "contexts": 2
    }
   ],
   "I.38": [
@@ -1251,28 +751,6 @@
      683437500
     ],
     "e_at_binding": 0.5
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.38:0:s1",
-     "anchor.pick:=:t:I.38:0:s1",
-     "harv1901sep_3:0:s20",
-     "harv1901sep_3:0:s23",
-     "harv1901sep_3:0:s34",
-     "harv1901sep_3:0:s45",
-     "harv1901sep_3:0:s46",
-     "hulme1882_300b:0:s10",
-     "ont1873a_7:0:s6",
-     "ont1873a_7:0:s7",
-     "ont1873a_8:0:s8",
-     "ont1873a_8:0:s9"
-    ],
-    "contexts": 12
    }
   ],
   "I.39": [
@@ -1289,18 +767,6 @@
      1058841
     ],
     "e_at_binding": 0.5
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.39:0:s1",
-     "ont1873a_8:0:s11"
-    ],
-    "contexts": 2
    }
   ],
   "I.4": [
@@ -1317,51 +783,6 @@
      16275380625
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.pick:=:a+=:s:I.4:0:s1",
-     "anchor.pick:=:a:I.4:0:s1",
-     "anchor.pick:=:s:I.4:0:s1",
-     "anchor.pick:=:t:I.4:0:s1",
-     "cop1889_2:0:s1/s6",
-     "cop1889_2:0:s2/s6",
-     "cop1889_2:0:s4/s6",
-     "cop1889_2:0:s5/s6",
-     "cop1889_3b:0:s2",
-     "cop1889_6b:2:s8",
-     "cop1889_7b:0:s17",
-     "cop1889_8:0:s2",
-     "cop1889_8:0:s9",
-     "cop1889_9:1:s64",
-     "cop1889_9:1:s68",
-     "cop1889_9:1:s71",
-     "csc1873may_5:0:s40",
-     "csc1873may_5:0:s41",
-     "csc1873may_5:0:s42",
-     "csc1873may_5:1:s37",
-     "csc1873may_5:1:s38",
-     "csc1873may_5:1:s39",
-     "harv1901sep_3:0:s67",
-     "hulme1882_56a:0:s21",
-     "ont1873a_8:1:s6",
-     "ont1873b_7:0:s20",
-     "ont1874_6:0:s11",
-     "ont1875_7:0:s13",
-     "ont1875_7:1:s16",
-     "sa1_1870_10b:0:s58",
-     "sa1_1870_10b:0:s59",
-     "sa1_1870_10b:0:s60",
-     "sa1_1870_10b:0:s61",
-     "shef1902_06_2a:0:s20",
-     "shef1902_06_2a:0:s29"
-    ],
-    "contexts": 35
    }
   ],
   "I.40": [
@@ -1378,18 +799,6 @@
      20710034202
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.40:0:s1",
-     "harv1901sep_3:0:s70"
-    ],
-    "contexts": 2
    }
   ],
   "I.41": [
@@ -1406,20 +815,6 @@
      4500000
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.41:0:s1",
-     "bom1904_2b:0:s23",
-     "bom1904_2b:0:s24",
-     "hulme1882_300b:0:s9"
-    ],
-    "contexts": 4
    }
   ],
   "I.43": [
@@ -1436,20 +831,6 @@
      330225942528
     ],
     "e_at_binding": 0.5
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.43:0:s1",
-     "anchor.pick:=:q:I.43:0:s1",
-     "bom1903_3b:0:s93",
-     "bom1904_2b:0:s18"
-    ],
-    "contexts": 4
    }
   ],
   "I.47": [
@@ -1466,43 +847,6 @@
      82377
     ],
     "e_at_binding": 0.8
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.47:0:s1",
-     "anchor.pick:=:S:I.47:0:s1",
-     "bom1903_3b:0:s1",
-     "bom1903_3b:0:s2",
-     "cop1889_9:0:s84",
-     "cop1889_9:0:s91",
-     "cop1889_9:0:s99",
-     "cop1889_9:0:s102",
-     "csc1874jan_6:0:s41",
-     "csc1874jan_6:0:s42",
-     "csc1874jan_6:0:s43",
-     "csc1874jan_6:0:s44",
-     "csc1874jan_6_oblong:0:s40",
-     "csc1874jan_6_oblong:0:s41",
-     "csc1874jan_6_oblong:0:s42",
-     "csc1874jan_6_oblong:0:s43",
-     "ont1873a_6:1:s3",
-     "ont1873a_6:1:s4",
-     "psn1894_xvii_4b:0:s13",
-     "psn1894_xvii_4b:0:s14",
-     "psn1894_xvii_4b:0:s25",
-     "psn1894_xvii_4b:0:s26",
-     "rmc1881jul_2b:0:s42",
-     "wpi1910_06_3a:0:s13",
-     "wpi1910_06_3a:0:s14",
-     "wpi1910_06_3a:0:s25",
-     "wpi1910_06_3a:0:s26"
-    ],
-    "contexts": 27
    }
   ],
   "I.48": [
@@ -1519,18 +863,6 @@
      10368
     ],
     "e_at_binding": 0.833333
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.48:0:s1",
-     "bom1903_3b:0:s113"
-    ],
-    "contexts": 2
    }
   ],
   "I.5": [
@@ -1547,38 +879,6 @@
      74358
     ],
     "e_at_binding": 0.8
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.5:0:s1",
-     "anchor.pick:=:a:I.5:0:s1",
-     "bom1903_3b:0:s34",
-     "cop1889_9:1:s72",
-     "cop1889_9:1:s79",
-     "cop1889_9:1:s86",
-     "cop1889_9:1:s93",
-     "csc1873may_5:0:s46",
-     "csc1873may_5:0:s52",
-     "csc1873may_5:0:s58",
-     "csc1873may_5:0:s64",
-     "csc1873may_5:1:s43",
-     "csc1873may_5:1:s49",
-     "csc1873may_5:1:s55",
-     "csc1873may_5:1:s61",
-     "harv1906a_1b:0:s1",
-     "harv1906a_1b:0:s4",
-     "ont1873a_6:0:s3",
-     "ont1873b_6:0:s16",
-     "ont1874_7:0:s3",
-     "ont1875_7:0:s8",
-     "ont1875_7:1:s9"
-    ],
-    "contexts": 22
    }
   ],
   "I.6": [
@@ -1595,20 +895,6 @@
      74304
     ],
     "e_at_binding": 0.8
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.6:0:s1",
-     "bom1903_3b:0:s43",
-     "bom1903_3b:0:s52",
-     "ont1873a_6:0:s10"
-    ],
-    "contexts": 4
    }
   ],
   "I.7": [
@@ -1625,17 +911,6 @@
      1024
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "jc1858_4b:0:s6/s2"
-    ],
-    "contexts": 1
    }
   ],
   "I.8": [
@@ -1652,33 +927,6 @@
      128024064
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.I.8:0:s1",
-     "anchor.pick:=:a:I.8:0:s1",
-     "bom1891_matric_1b:0:s4",
-     "bom1891_matric_1b:0:s6",
-     "cop1889_3b:0:s1",
-     "csc1873aug_5b:0:s5",
-     "csc1873aug_5b:0:s10",
-     "csc1873may_5:0:s9",
-     "ont1874_6:0:s3",
-     "wool1880_07_9d:0:s15",
-     "wool1880_07_9d:0:s17",
-     "wool1880_07_9d:0:s23",
-     "wool1880_07_9d:0:s25",
-     "wool1880_07_9d:0:s31",
-     "wool1880_07_9d:0:s32",
-     "wool1880_07_9d:0:s38",
-     "wool1880_07_9d:0:s42"
-    ],
-    "contexts": 17
    }
   ],
   "ax.absurd": [
@@ -1695,23 +943,6 @@
      144
     ],
     "e_at_binding": 0.9
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.ax.absurd:0:s1",
-     "cop1888_3b_common_segment:0:s4/s6",
-     "cop1889_2:0:s1/s9",
-     "cop1889_2:0:s2/s9",
-     "cop1889_2:0:s4/s9",
-     "cop1889_2:0:s5/s9",
-     "sa2_1888_3a:0:s10/s2"
-    ],
-    "contexts": 7
    }
   ],
   "ax.add": [
@@ -1728,78 +959,6 @@
      20449
     ],
     "e_at_binding": 0.9
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.ax.add:0:s1",
-     "anchor.pick:=:S:ax.add:0:s1",
-     "anchor.pick:=:Sq:ax.add:0:s1",
-     "anchor.pick:=:t:ax.add:0:s1",
-     "bom1891_matric_1b:0:s9",
-     "bom1903_3b:0:s10",
-     "bom1903_3b:0:s12",
-     "bom1903_3b:0:s111",
-     "cop1888_3b_about:0:s11",
-     "cop1888_3b_intersecting:0:s3",
-     "cop1889_6b:0:s5",
-     "cop1889_6b:0:s7",
-     "cop1889_9:0:s24",
-     "cop1889_9:0:s26",
-     "cop1889_9:0:s104",
-     "cop1889_9:0:s105",
-     "cop1889_9:0:s106",
-     "cop1889_9:1:s24",
-     "cop1889_9:1:s26",
-     "cop1889_9:1:s99",
-     "cop1889_9:1:s106",
-     "cop1889_9:1:s113",
-     "cop1889_9:1:s120",
-     "cop1889_9:1:s132",
-     "cop1889_9:1:s133",
-     "cop1889_9:1:s134",
-     "csc1873may_5:0:s68",
-     "csc1873may_5:0:s72",
-     "csc1873may_5:0:s76",
-     "csc1873may_5:0:s80",
-     "csc1873may_5:1:s65",
-     "csc1873may_5:1:s69",
-     "csc1873may_5:1:s73",
-     "csc1873may_5:1:s77",
-     "csc1874jan_6:0:s47",
-     "csc1874jan_6:0:s49",
-     "csc1874jan_6_oblong:0:s11",
-     "csc1874jan_6_oblong:0:s13",
-     "csc1874jan_6_oblong:0:s46",
-     "csc1874jan_6_oblong:0:s48",
-     "ont1873a_7:0:s8",
-     "ont1873b_6:0:s30",
-     "ont1875_5:0:s16",
-     "ont1875_5:0:s17",
-     "ont1875_5:0:s18",
-     "ont1875_5:0:s19",
-     "ont1875_5:0:s25",
-     "ont1875_5:0:s26",
-     "rmc1881jul_2b:0:s4",
-     "rmc1881jul_2b:0:s6",
-     "rmc1881jul_2b:0:s12",
-     "rmc1881jul_2b:0:s14",
-     "rmc1881jul_2b:0:s20",
-     "rmc1881jul_2b:0:s22",
-     "wool1880_07_9d:0:s20",
-     "wool1880_07_9d:0:s28",
-     "wool1880_07_9d:0:s35",
-     "wool1880_07_9d:0:s45",
-     "wool1898_11_6a:0:s62",
-     "wool1898_11_6a:0:s64",
-     "wool1898_11_6a:0:s68",
-     "wool1898_11_6a:0:s72"
-    ],
-    "contexts": 62
    }
   ],
   "ax.add_unequal": [
@@ -1816,26 +975,6 @@
      1764
     ],
     "e_at_binding": 0.9
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.ax.add_unequal:0:s1",
-     "anchor.pick:>:S:ax.add_unequal:0:s1",
-     "anchor.pick:>:s:ax.add_unequal:0:s1",
-     "csc1873aug_6:0:s8",
-     "csc1873may_6:0:s7",
-     "csc1873may_6:0:s8",
-     "csc1873may_6:0:s9",
-     "harv1902_09_1b:0:s7",
-     "harv1902_09_1b:0:s8",
-     "psn1894_xvii_4b:0:s48"
-    ],
-    "contexts": 10
    }
   ],
   "ax.cancel": [
@@ -1852,104 +991,6 @@
      148
     ],
     "e_at_binding": 0.857143
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.ax.cancel:0:s1",
-     "anchor.pick:=:S:ax.cancel:0:s1",
-     "anchor.pick:=:Sn:ax.cancel:0:s1",
-     "anchor.pick:>:S:ax.cancel:0:s1",
-     "bom1879_matric_8:0:s24",
-     "bom1879_matric_8:0:s39",
-     "bom1879_matric_8:0:s53",
-     "bom1879_matric_8:0:s65",
-     "bom1879_matric_8:0:s78",
-     "cop1888_10b:0:s9",
-     "cop1888_3b_common_segment:0:s4/s3",
-     "cop1888_3b_reentrant:0:s7",
-     "cop1889_5b:0:s7",
-     "cop1889_5b:2:s7",
-     "cop1889_6b:1:s7",
-     "cop1889_6b:1:s16",
-     "cop1889_7b:0:s14",
-     "cop1889_9:0:s47",
-     "cop1889_9:1:s75",
-     "cop1889_9:1:s82",
-     "cop1889_9:1:s89",
-     "cop1889_9:1:s96",
-     "cop1889_9:1:s105",
-     "cop1889_9:1:s112",
-     "cop1889_9:1:s119",
-     "cop1889_9:1:s126",
-     "csc1873aug_6:0:s10",
-     "csc1873may_5:0:s27",
-     "csc1873may_5:0:s30",
-     "csc1873may_5:0:s45",
-     "csc1873may_5:0:s51",
-     "csc1873may_5:0:s57",
-     "csc1873may_5:0:s63",
-     "csc1873may_5:1:s7",
-     "csc1873may_5:1:s24",
-     "csc1873may_5:1:s27",
-     "csc1873may_5:1:s42",
-     "csc1873may_5:1:s48",
-     "csc1873may_5:1:s54",
-     "csc1873may_5:1:s60",
-     "csc1874jan_4:0:s20",
-     "csc1874jan_4:0:s26",
-     "csc1874jan_6:0:s15",
-     "csc1874jan_6:0:s20",
-     "csc1874jan_6:0:s25",
-     "csc1874jan_6:0:s30",
-     "csc1874jan_6:0:s35",
-     "csc1874jan_6_oblong:0:s19",
-     "csc1874jan_6_oblong:0:s24",
-     "csc1874jan_6_oblong:0:s29",
-     "csc1874jan_6_oblong:0:s34",
-     "hulme1882_56a:0:s18",
-     "ont1873b_6:0:s29",
-     "ont1874_7:0:s10",
-     "ont1875_5:0:s36",
-     "ont1875_7:1:s13",
-     "psn1894_xvii_4b:0:s12",
-     "psn1894_xvii_4b:0:s19",
-     "psn1894_xvii_4b:0:s24",
-     "psn1894_xvii_4b:0:s33",
-     "psn1894_xvii_4b:0:s50",
-     "rmc1881jul_2b:0:s46",
-     "sa1_1870_10b:0:s64",
-     "sa1_1870_10b:0:s67",
-     "sa1_1870_10b:0:s70",
-     "sa1_1870_10b:0:s73",
-     "sa1_1870_10b:0:s82",
-     "sa1_1870_10b:0:s87",
-     "sa1_1870_10b:0:s92",
-     "sa1_1870_10b:0:s97",
-     "shef1902_06_2a:0:s17",
-     "shef1902_06_2a:0:s23",
-     "shef1902_06_2a:0:s26",
-     "wool1898_11_6a:0:s34",
-     "wool1898_11_6a:0:s38",
-     "wool1898_11_6a:0:s41",
-     "wool1898_11_6a:0:s46",
-     "wool1898_11_6a:0:s49",
-     "wool1898_11_6a:0:s54",
-     "wool1898_11_6a:0:s59",
-     "wool1898_11_6a:0:s130",
-     "wool1898_11_6a:0:s143",
-     "wool1898_11_6a:0:s156",
-     "wool1898_11_6a:0:s169",
-     "wpi1910_06_3a:0:s12",
-     "wpi1910_06_3a:0:s19",
-     "wpi1910_06_3a:0:s24",
-     "wpi1910_06_3a:0:s31"
-    ],
-    "contexts": 88
    }
   ],
   "ax.common": [
@@ -1966,49 +1007,6 @@
      1872
     ],
     "e_at_binding": 0.75
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.ax.common:0:s1",
-     "anchor.pick:=:a:ax.common:0:s1",
-     "bom1879_matric_8:0:s26",
-     "bom1879_matric_8:0:s41",
-     "bom1891_matric_1b:0:s3",
-     "bom1891_matric_1b:0:s5",
-     "bom1903_3b:0:s91",
-     "cop1889_2:0:s1/s5",
-     "cop1889_2:0:s2/s5",
-     "cop1889_2:0:s4/s5",
-     "cop1889_2:0:s5/s5",
-     "cop1889_7b:0:s16",
-     "csc1873aug_5b:0:s4",
-     "csc1873aug_5b:0:s9",
-     "csc1873aug_6:0:s7",
-     "csc1873may_5:0:s8",
-     "csc1873may_5:0:s34",
-     "csc1873may_5:0:s35",
-     "csc1873may_5:0:s36",
-     "csc1873may_5:1:s31",
-     "csc1873may_5:1:s32",
-     "csc1873may_5:1:s33",
-     "csdock1889_3b:0:s12",
-     "hulme1882_56a:0:s20",
-     "mit1889sep_6:0:s9",
-     "ont1873b_6:0:s23",
-     "ont1874_6:0:s2",
-     "ont1874_6:0:s10",
-     "ont1875_7:0:s12",
-     "ont1875_7:1:s15",
-     "psn1894_xvii_4b:0:s46",
-     "shef1902_06_2a:0:s19",
-     "shef1902_06_2a:0:s28"
-    ],
-    "contexts": 33
    }
   ],
   "ax.doubles": [
@@ -2025,22 +1023,6 @@
      176
     ],
     "e_at_binding": 0.857143
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.ax.doubles:0:s1",
-     "anchor.pick:=:q:ax.doubles:0:s1",
-     "cop1889_9:0:s68",
-     "cop1889_9:1:s159",
-     "csc1874jan_4:0:s24",
-     "ont1874_7:0:s8"
-    ],
-    "contexts": 6
    }
   ],
   "ax.halves": [
@@ -2057,43 +1039,6 @@
      130
     ],
     "e_at_binding": 0.857143
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.ax.halves:0:s1",
-     "anchor.pick:=:a:ax.halves:0:s1",
-     "anchor.pick:=:s:ax.halves:0:s1",
-     "bom1904_2b:0:s29",
-     "cop1888_3b_bisectors:0:s8",
-     "cop1889_9:0:s14",
-     "cop1889_9:0:s17",
-     "cop1889_9:0:s20",
-     "cop1889_9:1:s14",
-     "cop1889_9:1:s17",
-     "cop1889_9:1:s20",
-     "cop1889_9:1:s100",
-     "cop1889_9:1:s107",
-     "cop1889_9:1:s114",
-     "cop1889_9:1:s121",
-     "csc1873may_5:0:s69",
-     "csc1873may_5:0:s73",
-     "csc1873may_5:0:s77",
-     "csc1873may_5:0:s81",
-     "csc1873may_5:1:s66",
-     "csc1873may_5:1:s70",
-     "csc1873may_5:1:s74",
-     "csc1873may_5:1:s78",
-     "hulme1882_154:0:s13",
-     "hulme1882_154:0:s20",
-     "hulme1882_154:0:s28",
-     "wpi1910_06_3a:0:s39"
-    ],
-    "contexts": 27
    }
   ],
   "ax.halves_unequal": [
@@ -2110,20 +1055,6 @@
      35
     ],
     "e_at_binding": 0.875
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.ax.halves_unequal:0:s1",
-     "csc1873may_6:0:s10",
-     "harv1902_09_1b:0:s9",
-     "psn1894_xvii_4b:0:s41"
-    ],
-    "contexts": 4
    }
   ],
   "ax.not_unequal": [
@@ -2140,19 +1071,6 @@
      49
     ],
     "e_at_binding": 0.9
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.ax.not_unequal:0:s1",
-     "cop1889_2:0:s3",
-     "cop1889_2:0:s6"
-    ],
-    "contexts": 3
    }
   ],
   "ax.subst": [
@@ -2169,327 +1087,6 @@
      30625
     ],
     "e_at_binding": 0.8
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.ax.subst:0:s1",
-     "anchor.pick:=:S:ax.subst:0:s1",
-     "anchor.pick:=:Snq:ax.subst:0:s1",
-     "anchor.pick:=:Sq:ax.subst:0:s1",
-     "anchor.pick:=:Sqr:ax.subst:0:s1",
-     "anchor.pick:=:Sr:ax.subst:0:s1",
-     "anchor.pick:=:nq:ax.subst:0:s1",
-     "anchor.pick:=:qt:ax.subst:0:s1",
-     "anchor.pick:=:s:ax.subst:0:s1",
-     "anchor.pick:=:t:ax.subst:0:s1",
-     "anchor.pick:>:S:ax.subst:0:s1",
-     "anchor.pick:>:a:ax.subst:0:s1",
-     "anchor.pick:>:s:ax.subst:0:s1",
-     "bom1879_matric_8:0:s14",
-     "bom1879_matric_8:0:s16",
-     "bom1879_matric_8:0:s18",
-     "bom1879_matric_8:0:s20",
-     "bom1879_matric_8:0:s23",
-     "bom1879_matric_8:0:s29",
-     "bom1879_matric_8:0:s31",
-     "bom1879_matric_8:0:s33",
-     "bom1879_matric_8:0:s35",
-     "bom1879_matric_8:0:s38",
-     "bom1879_matric_8:0:s52",
-     "bom1879_matric_8:0:s54",
-     "bom1879_matric_8:0:s64",
-     "bom1879_matric_8:0:s66",
-     "bom1879_matric_8:0:s77",
-     "bom1879_matric_8:0:s79",
-     "bom1897_matric_1b:0:s5",
-     "bom1897_matric_1b:0:s7",
-     "bom1903_3b:0:s97",
-     "bom1903_3b:0:s98",
-     "bom1903_3b:0:s99",
-     "bom1903_3b:0:s100",
-     "bom1903_3b:0:s101",
-     "bom1903_3b:0:s102",
-     "bom1903_3b:0:s103",
-     "bom1903_3b:0:s104",
-     "bom1903_3b:0:s105",
-     "bom1903_3b:0:s106",
-     "bom1903_3b:0:s108",
-     "bom1903_3b:0:s109",
-     "bom1903_3b:0:s110",
-     "bom1904_2b:0:s21",
-     "cop1888_10b:0:s4",
-     "cop1888_10b:0:s5",
-     "cop1888_10b:0:s7",
-     "cop1888_3b_about:0:s6",
-     "cop1888_3b_about:0:s9",
-     "cop1888_3b_about:0:s12",
-     "cop1888_3b_bisectors:0:s4",
-     "cop1888_3b_bisectors:0:s5",
-     "cop1888_3b_bisectors:0:s6",
-     "cop1888_3b_bisectors:0:s7",
-     "cop1888_3b_half_difference:0:s2",
-     "cop1888_3b_half_difference:0:s4",
-     "cop1888_3b_half_difference:0:s5",
-     "cop1888_3b_one_side:0:s3",
-     "cop1888_3b_one_side:0:s5",
-     "cop1888_3b_reentrant:0:s6",
-     "cop1888_6ii:0:s7",
-     "cop1888_6ii:0:s8",
-     "cop1888_6ii:0:s9",
-     "cop1889_5b:0:s6",
-     "cop1889_5b:0:s8",
-     "cop1889_5b:1:s6",
-     "cop1889_5b:1:s7",
-     "cop1889_5b:2:s6",
-     "cop1889_5b:2:s9",
-     "cop1889_6b:1:s6",
-     "cop1889_6b:1:s15",
-     "cop1889_7b:0:s13",
-     "cop1889_9:0:s2",
-     "cop1889_9:0:s4",
-     "cop1889_9:0:s6",
-     "cop1889_9:0:s8",
-     "cop1889_9:0:s46",
-     "cop1889_9:0:s59",
-     "cop1889_9:0:s60",
-     "cop1889_9:0:s61",
-     "cop1889_9:0:s62",
-     "cop1889_9:0:s63",
-     "cop1889_9:0:s64",
-     "cop1889_9:0:s65",
-     "cop1889_9:0:s66",
-     "cop1889_9:0:s67",
-     "cop1889_9:0:s85",
-     "cop1889_9:0:s86",
-     "cop1889_9:0:s92",
-     "cop1889_9:0:s93",
-     "cop1889_9:0:s100",
-     "cop1889_9:0:s101",
-     "cop1889_9:0:s103",
-     "cop1889_9:1:s2",
-     "cop1889_9:1:s4",
-     "cop1889_9:1:s6",
-     "cop1889_9:1:s8",
-     "cop1889_9:1:s74",
-     "cop1889_9:1:s76",
-     "cop1889_9:1:s77",
-     "cop1889_9:1:s81",
-     "cop1889_9:1:s83",
-     "cop1889_9:1:s84",
-     "cop1889_9:1:s88",
-     "cop1889_9:1:s90",
-     "cop1889_9:1:s91",
-     "cop1889_9:1:s95",
-     "cop1889_9:1:s97",
-     "cop1889_9:1:s98",
-     "cop1889_9:1:s103",
-     "cop1889_9:1:s104",
-     "cop1889_9:1:s110",
-     "cop1889_9:1:s111",
-     "cop1889_9:1:s117",
-     "cop1889_9:1:s118",
-     "cop1889_9:1:s124",
-     "cop1889_9:1:s125",
-     "cop1889_9:1:s142",
-     "cop1889_9:1:s143",
-     "cop1889_9:1:s149",
-     "cop1889_9:1:s150",
-     "cop1889_9:1:s151",
-     "cop1889_9:1:s152",
-     "cop1889_9:1:s153",
-     "cop1889_9:1:s154",
-     "cop1889_9:1:s155",
-     "cop1889_9:1:s156",
-     "cop1889_9:1:s157",
-     "cop1889_9:1:s158",
-     "csc1873aug_6:0:s5",
-     "csc1873may_5:0:s26",
-     "csc1873may_5:0:s29",
-     "csc1873may_5:0:s44",
-     "csc1873may_5:0:s47",
-     "csc1873may_5:0:s48",
-     "csc1873may_5:0:s50",
-     "csc1873may_5:0:s53",
-     "csc1873may_5:0:s54",
-     "csc1873may_5:0:s56",
-     "csc1873may_5:0:s59",
-     "csc1873may_5:0:s60",
-     "csc1873may_5:0:s62",
-     "csc1873may_5:0:s65",
-     "csc1873may_5:0:s66",
-     "csc1873may_5:0:s70",
-     "csc1873may_5:0:s74",
-     "csc1873may_5:0:s78",
-     "csc1873may_5:0:s82",
-     "csc1873may_5:1:s6",
-     "csc1873may_5:1:s23",
-     "csc1873may_5:1:s26",
-     "csc1873may_5:1:s41",
-     "csc1873may_5:1:s44",
-     "csc1873may_5:1:s45",
-     "csc1873may_5:1:s47",
-     "csc1873may_5:1:s50",
-     "csc1873may_5:1:s51",
-     "csc1873may_5:1:s53",
-     "csc1873may_5:1:s56",
-     "csc1873may_5:1:s57",
-     "csc1873may_5:1:s59",
-     "csc1873may_5:1:s62",
-     "csc1873may_5:1:s63",
-     "csc1873may_5:1:s67",
-     "csc1873may_5:1:s71",
-     "csc1873may_5:1:s75",
-     "csc1873may_5:1:s79",
-     "csc1874jan_4:0:s9",
-     "csc1874jan_4:0:s10",
-     "csc1874jan_4:0:s13",
-     "csc1874jan_4:0:s14",
-     "csc1874jan_4:0:s16",
-     "csc1874jan_4:0:s18",
-     "csc1874jan_4:0:s21",
-     "csc1874jan_4:0:s22",
-     "csc1874jan_6:0:s14",
-     "csc1874jan_6:0:s19",
-     "csc1874jan_6:0:s24",
-     "csc1874jan_6:0:s29",
-     "csc1874jan_6:0:s34",
-     "csc1874jan_6:0:s48",
-     "csc1874jan_6:0:s50",
-     "csc1874jan_6_oblong:0:s18",
-     "csc1874jan_6_oblong:0:s23",
-     "csc1874jan_6_oblong:0:s28",
-     "csc1874jan_6_oblong:0:s33",
-     "csc1874jan_6_oblong:0:s47",
-     "csc1874jan_6_oblong:0:s49",
-     "csdock1889_3b:0:s7",
-     "csdock1889_3b:0:s8",
-     "harv1901sep_3:0:s28",
-     "harv1901sep_3:0:s29",
-     "harv1901sep_3:0:s36",
-     "harv1901sep_3:0:s51",
-     "harv1901sep_3:0:s52",
-     "harv1901sep_3:0:s53",
-     "harv1901sep_3:0:s54",
-     "harv1901sep_3:0:s55",
-     "harv1901sep_3:0:s56",
-     "harv1901sep_3:0:s89",
-     "harv1906a_1b:0:s3",
-     "harv1906a_1b:0:s9",
-     "harv1906a_1b:0:s10",
-     "harv1906a_1b:0:s11",
-     "hulme1882_154:0:s8",
-     "hulme1882_154:0:s10",
-     "hulme1882_154:0:s12",
-     "hulme1882_154:0:s15",
-     "hulme1882_154:0:s17",
-     "hulme1882_154:0:s19",
-     "hulme1882_154:0:s23",
-     "hulme1882_154:0:s25",
-     "hulme1882_154:0:s27",
-     "hulme1882_154:0:s40",
-     "hulme1882_154:0:s50",
-     "hulme1882_154:0:s61",
-     "hulme1882_300b:0:s12",
-     "hulme1882_56a:0:s17",
-     "ont1873a_6:0:s7",
-     "ont1873a_6:0:s8",
-     "ont1873a_7:0:s11",
-     "ont1873a_7:0:s12",
-     "ont1873b_6:0:s28",
-     "ont1873b_6:0:s35",
-     "ont1873b_6:0:s36",
-     "ont1873b_7:0:s24",
-     "ont1873b_7:0:s25",
-     "ont1873b_7:0:s28",
-     "ont1873b_7:0:s29",
-     "ont1874_7:0:s5",
-     "ont1874_7:0:s7",
-     "ont1874_7:0:s12",
-     "ont1875_5:0:s28",
-     "ont1875_5:0:s30",
-     "ont1875_5:0:s32",
-     "ont1875_5:0:s34",
-     "ont1875_5:0:s35",
-     "ont1875_7:0:s16",
-     "ont1875_7:0:s17",
-     "ont1875_7:0:s18",
-     "ont1875_7:1:s10",
-     "ont1875_7:1:s11",
-     "ont1875_7:1:s19",
-     "ont1875_7:1:s20",
-     "ont1875_7:1:s21",
-     "psn1894_xvii_4b:0:s11",
-     "psn1894_xvii_4b:0:s23",
-     "psn1894_xvii_4b:0:s36",
-     "psn1894_xvii_4b:0:s38",
-     "psn1894_xvii_4b:0:s39",
-     "psn1894_xvii_4b:0:s40",
-     "psn1894_xvii_4b:0:s49",
-     "rmc1881jul_2b:0:s28",
-     "rmc1881jul_2b:0:s29",
-     "rmc1881jul_2b:0:s31",
-     "rmc1881jul_2b:0:s34",
-     "rmc1881jul_2b:0:s35",
-     "rmc1881jul_2b:0:s44",
-     "sa1_1870_10b:0:s10",
-     "sa1_1870_10b:0:s11",
-     "sa1_1870_10b:0:s12",
-     "sa1_1870_10b:0:s63",
-     "sa1_1870_10b:0:s66",
-     "sa1_1870_10b:0:s69",
-     "sa1_1870_10b:0:s72",
-     "sa1_1870_10b:0:s74",
-     "sa1_1870_10b:0:s75",
-     "sa1_1870_10b:0:s76",
-     "sa1_1870_10b:0:s77",
-     "sa1_1870_10b:0:s80",
-     "sa1_1870_10b:0:s81",
-     "sa1_1870_10b:0:s85",
-     "sa1_1870_10b:0:s86",
-     "sa1_1870_10b:0:s90",
-     "sa1_1870_10b:0:s91",
-     "sa1_1870_10b:0:s95",
-     "sa1_1870_10b:0:s96",
-     "sa2_1888_3a:0:s9",
-     "shef1902_06_2a:0:s16",
-     "shef1902_06_2a:0:s22",
-     "shef1902_06_2a:0:s25",
-     "wool1892_06_1b:0:s4",
-     "wool1898_11_6a:0:s33",
-     "wool1898_11_6a:0:s37",
-     "wool1898_11_6a:0:s40",
-     "wool1898_11_6a:0:s45",
-     "wool1898_11_6a:0:s48",
-     "wool1898_11_6a:0:s53",
-     "wool1898_11_6a:0:s58",
-     "wool1898_11_6a:0:s108",
-     "wool1898_11_6a:0:s109",
-     "wool1898_11_6a:0:s111",
-     "wool1898_11_6a:0:s112",
-     "wool1898_11_6a:0:s114",
-     "wool1898_11_6a:0:s115",
-     "wool1898_11_6a:0:s117",
-     "wool1898_11_6a:0:s118",
-     "wool1898_11_6a:0:s129",
-     "wool1898_11_6a:0:s131",
-     "wool1898_11_6a:0:s142",
-     "wool1898_11_6a:0:s144",
-     "wool1898_11_6a:0:s155",
-     "wool1898_11_6a:0:s157",
-     "wool1898_11_6a:0:s168",
-     "wool1898_11_6a:0:s170",
-     "wpi1910_06_3a:0:s11",
-     "wpi1910_06_3a:0:s23",
-     "wpi1910_06_3a:0:s34",
-     "wpi1910_06_3a:0:s36",
-     "wpi1910_06_3a:0:s38"
-    ],
-    "contexts": 311
    }
   ],
   "ax.subtract": [
@@ -2506,26 +1103,6 @@
      1600
     ],
     "e_at_binding": 0.9
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.ax.subtract:0:s1",
-     "anchor.pick:=:S:ax.subtract:0:s1",
-     "anchor.pick:=:a:ax.subtract:0:s1",
-     "anchor.pick:=:s:ax.subtract:0:s1",
-     "ont1873a_6:0:s9",
-     "ont1873a_6:1:s7",
-     "sa1_1870_10b:0:s27",
-     "sa1_1870_10b:0:s31",
-     "sa1_1870_10b:0:s35",
-     "wpi1910_06_3a:0:s45"
-    ],
-    "contexts": 10
    }
   ],
   "ax.subtract_unequal": [
@@ -2542,21 +1119,6 @@
      2601
     ],
     "e_at_binding": 0.9
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.ax.subtract_unequal:0:s1",
-     "hulme1882_154:0:s42",
-     "hulme1882_154:0:s52",
-     "hulme1882_154:0:s64",
-     "wool1892_06_1b:0:s5"
-    ],
-    "contexts": 5
    }
   ],
   "ax.trans": [
@@ -2573,311 +1135,6 @@
      31329
     ],
     "e_at_binding": 0.8
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.ax.trans:0:s1",
-     "anchor.pick:=:Sn:ax.trans:0:s1",
-     "anchor.pick:=:qt:ax.trans:0:s1",
-     "anchor.pick:=:t:ax.trans:0:s1",
-     "bom1879_matric_8:0:s25",
-     "bom1879_matric_8:0:s40",
-     "bom1879_matric_8:0:s50",
-     "bom1879_matric_8:0:s62",
-     "bom1879_matric_8:0:s75",
-     "bom1903_3b:0:s39",
-     "bom1903_3b:0:s40",
-     "bom1903_3b:0:s41",
-     "bom1903_3b:0:s42",
-     "bom1903_3b:0:s48",
-     "bom1903_3b:0:s49",
-     "bom1903_3b:0:s50",
-     "bom1903_3b:0:s51",
-     "bom1903_3b:0:s63",
-     "bom1903_3b:0:s64",
-     "bom1903_3b:0:s67",
-     "bom1903_3b:0:s68",
-     "bom1903_3b:0:s69",
-     "bom1903_3b:0:s70",
-     "bom1903_3b:0:s75",
-     "bom1903_3b:0:s76",
-     "bom1903_3b:0:s79",
-     "bom1903_3b:0:s80",
-     "bom1903_3b:0:s81",
-     "bom1903_3b:0:s82",
-     "bom1903_3b:0:s87",
-     "bom1903_3b:0:s88",
-     "bom1903_3b:0:s90",
-     "bom1903_3b:0:s112",
-     "bom1904_2b:0:s22",
-     "bom1904_2b:0:s27",
-     "bom1904_2b:0:s28",
-     "cop1888_10b:0:s8",
-     "cop1888_3b_bisectors:0:s10",
-     "cop1888_3b_common_segment:0:s4/s2",
-     "cop1888_3b_reentrant:0:s5",
-     "cop1889_2:0:s1/s4",
-     "cop1889_2:0:s2/s4",
-     "cop1889_2:0:s4/s4",
-     "cop1889_2:0:s5/s4",
-     "cop1889_5b:0:s3",
-     "cop1889_5b:1:s3",
-     "cop1889_5b:2:s3",
-     "cop1889_6b:1:s9",
-     "cop1889_6b:1:s17",
-     "cop1889_6b:2:s7",
-     "cop1889_7b:0:s9",
-     "cop1889_7b:0:s15",
-     "cop1889_8:0:s5",
-     "cop1889_8:0:s6",
-     "cop1889_8:0:s12",
-     "cop1889_8:0:s13",
-     "cop1889_9:0:s12",
-     "cop1889_9:0:s13",
-     "cop1889_9:0:s15",
-     "cop1889_9:0:s16",
-     "cop1889_9:0:s18",
-     "cop1889_9:0:s19",
-     "cop1889_9:0:s42",
-     "cop1889_9:0:s44",
-     "cop1889_9:0:s48",
-     "cop1889_9:0:s49",
-     "cop1889_9:0:s55",
-     "cop1889_9:0:s69",
-     "cop1889_9:0:s70",
-     "cop1889_9:0:s71",
-     "cop1889_9:0:s72",
-     "cop1889_9:0:s81",
-     "cop1889_9:0:s83",
-     "cop1889_9:0:s88",
-     "cop1889_9:0:s90",
-     "cop1889_9:0:s96",
-     "cop1889_9:0:s98",
-     "cop1889_9:0:s107",
-     "cop1889_9:1:s12",
-     "cop1889_9:1:s13",
-     "cop1889_9:1:s15",
-     "cop1889_9:1:s16",
-     "cop1889_9:1:s18",
-     "cop1889_9:1:s19",
-     "cop1889_9:1:s40",
-     "cop1889_9:1:s41",
-     "cop1889_9:1:s42",
-     "cop1889_9:1:s43",
-     "cop1889_9:1:s46",
-     "cop1889_9:1:s48",
-     "cop1889_9:1:s50",
-     "cop1889_9:1:s52",
-     "cop1889_9:1:s54",
-     "cop1889_9:1:s56",
-     "cop1889_9:1:s58",
-     "cop1889_9:1:s60",
-     "cop1889_9:1:s61",
-     "cop1889_9:1:s62",
-     "cop1889_9:1:s63",
-     "cop1889_9:1:s65",
-     "cop1889_9:1:s66",
-     "cop1889_9:1:s67",
-     "cop1889_9:1:s69",
-     "cop1889_9:1:s70",
-     "cop1889_9:1:s78",
-     "cop1889_9:1:s85",
-     "cop1889_9:1:s92",
-     "cop1889_9:1:s160",
-     "csc1873may_5:0:s7",
-     "csc1873may_5:0:s22",
-     "csc1873may_5:0:s24",
-     "csc1873may_5:0:s31",
-     "csc1873may_5:0:s32",
-     "csc1873may_5:0:s33",
-     "csc1873may_5:0:s37",
-     "csc1873may_5:0:s38",
-     "csc1873may_5:0:s39",
-     "csc1873may_5:1:s19",
-     "csc1873may_5:1:s21",
-     "csc1873may_5:1:s28",
-     "csc1873may_5:1:s29",
-     "csc1873may_5:1:s30",
-     "csc1873may_5:1:s34",
-     "csc1873may_5:1:s35",
-     "csc1873may_5:1:s36",
-     "csc1874jan_4:0:s25",
-     "csc1874jan_6:0:s17",
-     "csc1874jan_6:0:s22",
-     "csc1874jan_6:0:s27",
-     "csc1874jan_6:0:s32",
-     "csc1874jan_6:0:s51",
-     "csc1874jan_6_oblong:0:s16",
-     "csc1874jan_6_oblong:0:s21",
-     "csc1874jan_6_oblong:0:s26",
-     "csc1874jan_6_oblong:0:s31",
-     "csc1874jan_6_oblong:0:s50",
-     "csdock1889_3b:0:s11",
-     "harv1901sep_3:0:s30",
-     "harv1901sep_3:0:s57",
-     "harv1901sep_3:0:s66",
-     "harv1901sep_3:0:s68",
-     "harv1901sep_3:0:s69",
-     "harv1901sep_3:0:s76",
-     "harv1901sep_3:0:s77",
-     "harv1901sep_3:0:s78",
-     "harv1901sep_3:0:s82",
-     "harv1901sep_3:0:s83",
-     "harv1901sep_3:0:s84",
-     "harv1901sep_3:0:s90",
-     "harv1901sep_3:0:s91",
-     "harv1906a_1b:0:s5",
-     "hulme1882_154:0:s11",
-     "hulme1882_154:0:s18",
-     "hulme1882_154:0:s21",
-     "hulme1882_154:0:s26",
-     "hulme1882_154:0:s63",
-     "hulme1882_300b:0:s13",
-     "hulme1882_300b:0:s14",
-     "hulme1882_56a:0:s11",
-     "hulme1882_56a:0:s14",
-     "hulme1882_56a:0:s19",
-     "lonm1896jan_3:0:s7",
-     "lonsel1860_82_14:0:s6",
-     "lonsel1860_82_14:0:s7",
-     "mit1889sep_6:0:s11",
-     "ont1873a_6:0:s6",
-     "ont1873a_6:1:s5",
-     "ont1873a_8:0:s10",
-     "ont1873a_8:1:s9",
-     "ont1873a_8:1:s10",
-     "ont1873a_8:1:s12",
-     "ont1873b_6:0:s11",
-     "ont1873b_6:0:s12",
-     "ont1873b_6:0:s13",
-     "ont1873b_6:0:s18",
-     "ont1873b_6:0:s19",
-     "ont1873b_6:0:s20",
-     "ont1873b_6:0:s22",
-     "ont1873b_6:0:s26",
-     "ont1873b_7:0:s16",
-     "ont1873b_7:0:s17",
-     "ont1873b_7:0:s30",
-     "ont1873b_7:0:s31",
-     "ont1874_6:0:s8",
-     "ont1874_6:0:s9",
-     "ont1874_7:0:s9",
-     "ont1875_6:0:s9",
-     "ont1875_6:0:s12",
-     "ont1875_6:0:s17",
-     "ont1875_6:0:s18",
-     "ont1875_6:0:s19",
-     "ont1875_6:1:s12",
-     "ont1875_6:1:s17",
-     "ont1875_6:1:s18",
-     "ont1875_6:1:s19",
-     "ont1875_6:1:s23",
-     "ont1875_6:1:s24",
-     "ont1875_7:0:s9",
-     "ont1875_7:0:s10",
-     "ont1875_7:0:s11",
-     "ont1875_7:1:s12",
-     "ont1875_7:1:s14",
-     "psn1894_xvii_4b:0:s17",
-     "psn1894_xvii_4b:0:s18",
-     "psn1894_xvii_4b:0:s29",
-     "psn1894_xvii_4b:0:s31",
-     "psn1894_xvii_4b:0:s32",
-     "psn1894_xvii_4b:0:s44",
-     "psn1894_xvii_4b:0:s45",
-     "rmc1881jul_2b:0:s40",
-     "rmc1881jul_2b:0:s45",
-     "rmc1881jul_2b:0:s52",
-     "sa1868_6:0:s7",
-     "sa1_1870_10b:0:s23",
-     "sa1_1870_10b:0:s24",
-     "sa1_1870_10b:0:s25",
-     "sa1_1870_10b:0:s26",
-     "sa1_1870_10b:0:s28",
-     "sa1_1870_10b:0:s29",
-     "sa1_1870_10b:0:s30",
-     "sa1_1870_10b:0:s32",
-     "sa1_1870_10b:0:s33",
-     "sa1_1870_10b:0:s34",
-     "sa1_1870_10b:0:s36",
-     "sa1_1870_10b:0:s37",
-     "sa1_1870_10b:0:s39",
-     "sa1_1870_10b:0:s41",
-     "sa1_1870_10b:0:s43",
-     "sa1_1870_10b:0:s45",
-     "sa1_1870_10b:0:s47",
-     "sa1_1870_10b:0:s49",
-     "sa1_1870_10b:0:s51",
-     "sa1_1870_10b:0:s53",
-     "sa1_1870_10b:0:s54",
-     "sa1_1870_10b:0:s55",
-     "sa1_1870_10b:0:s56",
-     "sa1_1870_10b:0:s57",
-     "shef1892_06_2a:0:s10",
-     "shef1892_06_2a:0:s11",
-     "shef1902_06_2a:0:s14",
-     "shef1902_06_2a:0:s18",
-     "shef1902_06_2a:0:s27",
-     "wool1880_07_9d:0:s14",
-     "wool1880_07_9d:0:s16",
-     "wool1880_07_9d:0:s21",
-     "wool1880_07_9d:0:s22",
-     "wool1880_07_9d:0:s24",
-     "wool1880_07_9d:0:s29",
-     "wool1880_07_9d:0:s30",
-     "wool1880_07_9d:0:s36",
-     "wool1880_07_9d:0:s37",
-     "wool1880_07_9d:0:s39",
-     "wool1880_07_9d:0:s40",
-     "wool1880_07_9d:0:s41",
-     "wool1880_07_9d:0:s46",
-     "wool1880_07_9d:0:s47",
-     "wool1888_11_7:0:s8",
-     "wool1898_11_6a:0:s30",
-     "wool1898_11_6a:0:s43",
-     "wool1898_11_6a:0:s51",
-     "wool1898_11_6a:0:s56",
-     "wool1898_11_6a:0:s61",
-     "wool1898_11_6a:0:s78",
-     "wool1898_11_6a:0:s80",
-     "wool1898_11_6a:0:s82",
-     "wool1898_11_6a:0:s83",
-     "wool1898_11_6a:0:s85",
-     "wool1898_11_6a:0:s87",
-     "wool1898_11_6a:0:s88",
-     "wool1898_11_6a:0:s90",
-     "wool1898_11_6a:0:s92",
-     "wool1898_11_6a:0:s93",
-     "wool1898_11_6a:0:s95",
-     "wool1898_11_6a:0:s97",
-     "wool1898_11_6a:0:s101",
-     "wool1898_11_6a:0:s102",
-     "wool1898_11_6a:0:s103",
-     "wool1898_11_6a:0:s104",
-     "wool1898_11_6a:0:s105",
-     "wool1898_11_6a:0:s106",
-     "wool1898_11_6a:0:s119",
-     "wool1898_11_6a:0:s120",
-     "wool1898_11_6a:0:s121",
-     "wool1898_11_6a:0:s127",
-     "wool1898_11_6a:0:s140",
-     "wool1898_11_6a:0:s153",
-     "wool1898_11_6a:0:s166",
-     "wool1899_06_6a:0:s6",
-     "wpi1910_06_3a:0:s17",
-     "wpi1910_06_3a:0:s18",
-     "wpi1910_06_3a:0:s29",
-     "wpi1910_06_3a:0:s30",
-     "wpi1910_06_3a:0:s37",
-     "wpi1910_06_3a:0:s42",
-     "wpi1910_06_3a:0:s43"
-    ],
-    "contexts": 295
    }
   ],
   "ax.trans_unequal": [
@@ -2894,27 +1151,6 @@
      19881
     ],
     "e_at_binding": 0.8
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.ax.trans_unequal:0:s1",
-     "bom1879_matric_8:0:s68",
-     "bom1879_matric_8:0:s81",
-     "bom1897_matric_1b:0:s6",
-     "csc1873aug_6:0:s9",
-     "csc1873aug_6:0:s11",
-     "hulme1882_154:0:s53",
-     "hulme1882_154:0:s65",
-     "wool1898_11_6a:0:s133",
-     "wool1898_11_6a:0:s146",
-     "wool1898_11_6a:0:s159"
-    ],
-    "contexts": 11
    }
   ],
   "ax.whole_part_sum": [
@@ -2931,27 +1167,6 @@
      10
     ],
     "e_at_binding": 0.857143
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.ax.whole_part_sum:0:s1",
-     "anchor.pick:>:a:ax.whole_part_sum:0:s1",
-     "anchor.pick:>:s:ax.whole_part_sum:0:s1",
-     "cop1888_3b_common_segment:0:s4/s5",
-     "cop1889_2:0:s1/s8",
-     "cop1889_2:0:s2/s8",
-     "cop1889_2:0:s4/s8",
-     "cop1889_2:0:s5/s8",
-     "cop1889_5b:2:s8",
-     "csdock1889_3b:0:s4",
-     "sa1_1870_10b:0:s9"
-    ],
-    "contexts": 11
    }
   ],
   "c.I1": [
@@ -2968,20 +1183,6 @@
      16
     ],
     "e_at_binding": 0.75
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.c.I1:0:s1",
-     "csc1873may_5:0:s3",
-     "hulme1882_154:0:s1",
-     "lonsel1860_82_14:0:s3"
-    ],
-    "contexts": 4
    }
   ],
   "c.I10": [
@@ -2998,32 +1199,6 @@
      25
     ],
     "e_at_binding": 0.75
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.c.I10:0:s1",
-     "anchor.pick:=:s:c.I10:0:s1",
-     "cop1889_7b:0:s1",
-     "csc1873may_5:0:s1",
-     "csc1873may_5:1:s1",
-     "harv1901sep_3:0:s9",
-     "hulme1882_154:0:s4",
-     "hulme1882_154:0:s5",
-     "hulme1882_154:0:s6",
-     "hulme1882_300b:0:s1",
-     "hulme1882_56a:0:s1",
-     "ont1873a_7:0:s1",
-     "ont1873a_7:0:s2",
-     "ont1873b_7:0:s3",
-     "shef1902_06_2a:0:s1",
-     "shef1902_06_2a:0:s2"
-    ],
-    "contexts": 16
    }
   ],
   "c.I11": [
@@ -3040,30 +1215,6 @@
      729
     ],
     "e_at_binding": 0.916667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.c.I11:0:s1",
-     "anchor.pick:=:a:c.I11:0:s1",
-     "cop1889_7b:0:s3",
-     "csc1873may_5:1:s3",
-     "hulme1882_56a:0:s2",
-     "lonm1896jan_3:0:s1",
-     "sa1868_6:0:s1",
-     "shef1902_06_2a:0:s3",
-     "shef1902_06_2a:0:s4",
-     "wool1898_11_6a:0:s4",
-     "wool1898_11_6a:0:s9",
-     "wool1898_11_6a:0:s10",
-     "wool1898_11_6a:0:s11",
-     "wool1898_11_6a:0:s12"
-    ],
-    "contexts": 14
    }
   ],
   "c.I12": [
@@ -3080,29 +1231,6 @@
      4913
     ],
     "e_at_binding": 0.916667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.c.I12:0:s1",
-     "anchor.pick:=:a:c.I12:0:s1",
-     "bom1879_matric_8:0:s7",
-     "bom1879_matric_8:0:s8",
-     "bom1879_matric_8:0:s9",
-     "harv1901sep_3:0:s13",
-     "harv1901sep_3:0:s16",
-     "harv1901sep_3:0:s71",
-     "ont1873b_6:0:s2",
-     "psn1894_xvii_4b:0:s1",
-     "psn1894_xvii_4b:0:s2",
-     "wpi1910_06_3a:0:s1",
-     "wpi1910_06_3a:0:s2"
-    ],
-    "contexts": 13
    }
   ],
   "c.I2": [
@@ -3119,19 +1247,6 @@
      216
     ],
     "e_at_binding": 0.916667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.c.I2:0:s1",
-     "hulme1882_56a:0:s3",
-     "lonsel1860_82_14:0:s1"
-    ],
-    "contexts": 3
    }
   ],
   "c.I22": [
@@ -3148,18 +1263,6 @@
      1259712
     ],
     "e_at_binding": 0.666667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.c.I22:0:s1",
-     "hulme1882_17a:0:s1"
-    ],
-    "contexts": 2
    }
   ],
   "c.I23": [
@@ -3176,19 +1279,6 @@
      759375
     ],
     "e_at_binding": 0.75
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.c.I23:0:s1",
-     "harv1901sep_3:0:s58",
-     "wool1888_11_7:0:s3"
-    ],
-    "contexts": 3
    }
   ],
   "c.I3": [
@@ -3205,22 +1295,6 @@
      82944
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.c.I3:0:s1",
-     "anchor.pick:=:s:c.I3:0:s1",
-     "harv1901sep_3:0:s38",
-     "ont1873a_8:1:s3",
-     "ont1875_7:0:s3",
-     "ont1875_7:1:s3"
-    ],
-    "contexts": 6
    }
   ],
   "c.I3.on": [
@@ -3237,28 +1311,6 @@
      9604
     ],
     "e_at_binding": 0.666667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.c.I3.on:0:s1",
-     "anchor.pick:=:s:c.I3.on:0:s1",
-     "cop1889_2:0:s1/s1",
-     "cop1889_2:0:s2/s1",
-     "cop1889_2:0:s4/s1",
-     "cop1889_2:0:s5/s1",
-     "ont1874_7:0:s1",
-     "sa1_1870_10b:0:s13",
-     "sa1_1870_10b:0:s14",
-     "sa1_1870_10b:0:s15",
-     "wool1892_06_1b:0:s1",
-     "wool1899_06_6a:0:s1"
-    ],
-    "contexts": 12
    }
   ],
   "c.I31.line": [
@@ -3275,35 +1327,6 @@
      2744
     ],
     "e_at_binding": 0.916667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.c.I31.line:0:s1",
-     "anchor.pick:par:c.I31.line:0:s1",
-     "bom1903_3b:0:s17",
-     "bom1903_3b:0:s25",
-     "bom1904_2b:0:s3",
-     "cop1889_7b:0:s2",
-     "csc1874jan_6:0:s2",
-     "csc1874jan_6_oblong:0:s2",
-     "harv1901sep_3:0:s18",
-     "harv1901sep_3:0:s21",
-     "harv1901sep_3:0:s31",
-     "harv1901sep_3:0:s39",
-     "harv1901sep_3:0:s41",
-     "mit1889sep_6:0:s1",
-     "ont1873a_8:0:s4",
-     "ont1873a_8:0:s5",
-     "ont1873b_6:0:s3",
-     "ont1875_6:0:s2",
-     "ont1875_6:1:s2"
-    ],
-    "contexts": 19
    }
   ],
   "c.I42": [
@@ -3320,18 +1343,6 @@
      4096
     ],
     "e_at_binding": 0.75
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.c.I42:0:s1",
-     "lonm1896jan_3:0:s3"
-    ],
-    "contexts": 2
    }
   ],
   "c.I44": [
@@ -3348,19 +1359,6 @@
      1679616
     ],
     "e_at_binding": 0.666667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.c.I44:0:s1",
-     "anchor.pick:=:a+=:qt+pg:c.I44:0:s1",
-     "hulme1882_300b:0:s2"
-    ],
-    "contexts": 3
    }
   ],
   "c.I45": [
@@ -3377,17 +1375,6 @@
      16141442800
     ],
     "e_at_binding": 0.666667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "sa1868_6:0:s3"
-    ],
-    "contexts": 1
    }
   ],
   "c.I46": [
@@ -3404,19 +1391,6 @@
      100
     ],
     "e_at_binding": 0.75
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.c.I46:0:s1",
-     "bom1903_3b:0:s3",
-     "rmc1881jul_2b:0:s47"
-    ],
-    "contexts": 3
    }
   ],
   "c.I9": [
@@ -3433,22 +1407,6 @@
      125
     ],
     "e_at_binding": 0.916667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.c.I9:0:s1",
-     "anchor.pick:=:a:c.I9:0:s1",
-     "bom1879_matric_8:0:s1",
-     "bom1879_matric_8:0:s2",
-     "csc1874jan_4:0:s1",
-     "csc1874jan_4:0:s2"
-    ],
-    "contexts": 6
    }
   ],
   "def.II.1": [
@@ -3465,19 +1423,6 @@
      204
     ],
     "e_at_binding": 0.909091
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.II.1:0:s1",
-     "bom1903_3b:0:s89",
-     "mit1889sep_6:0:s8"
-    ],
-    "contexts": 3
    }
   ],
   "def.II.2": [
@@ -3494,18 +1439,6 @@
      10460353203
     ],
     "e_at_binding": 0.5
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.II.2:0:s1",
-     "rmc1881jul_2b:0:s30"
-    ],
-    "contexts": 2
    }
   ],
   "def.III.1": [
@@ -3522,19 +1455,6 @@
      49
     ],
     "e_at_binding": 0.875
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.III.1:0:s1",
-     "anchor.pick:=:s:def.III.1:0:s1",
-     "wpi1910_06_3a:0:s40"
-    ],
-    "contexts": 3
    }
   ],
   "def.III.1.arc": [
@@ -3551,17 +1471,6 @@
      16777216
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "shef1892_06_2a:0:s13"
-    ],
-    "contexts": 1
    }
   ],
   "def.III.10": [
@@ -3578,17 +1487,6 @@
      52488
     ],
     "e_at_binding": 0.666667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "hulme1882_56a:0:s26"
-    ],
-    "contexts": 1
    }
   ],
   "def.III.11": [
@@ -3605,18 +1503,6 @@
      4
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.III.11:0:s1",
-     "sa2_1888_3a:0:s10/s1"
-    ],
-    "contexts": 2
    }
   ],
   "def.III.2": [
@@ -3633,24 +1519,6 @@
      7575768
     ],
     "e_at_binding": 0.666667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.III.2:0:s1",
-     "bom1879_matric_8:0:s57",
-     "bom1879_matric_8:0:s70",
-     "bom1879_matric_8:0:s83",
-     "wool1898_11_6a:0:s135",
-     "wool1898_11_6a:0:s148",
-     "wool1898_11_6a:0:s161",
-     "wool1898_11_6a:0:s173"
-    ],
-    "contexts": 8
    }
   ],
   "def.III.3": [
@@ -3667,20 +1535,6 @@
      186535809
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.III.3:0:s1",
-     "hulme1882_154:0:s44",
-     "hulme1882_154:0:s55",
-     "hulme1882_154:0:s67"
-    ],
-    "contexts": 4
    }
   ],
   "def.III.4": [
@@ -3697,17 +1551,6 @@
      23488102400
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "wpi1910_06_3a:0:s47"
-    ],
-    "contexts": 1
    }
   ],
   "def.III.5": [
@@ -3724,17 +1567,6 @@
      2882400500
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "psn1894_xvii_4b:0:s52"
-    ],
-    "contexts": 1
    }
   ],
   "def.III.6": [
@@ -3751,21 +1583,6 @@
      5832
     ],
     "e_at_binding": 0.75
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.III.6:0:s1",
-     "hulme1882_56a:0:s25",
-     "sa2_1888_3a:0:s3",
-     "sa2_1888_3a:0:s4",
-     "wool1888_11_7:0:s9"
-    ],
-    "contexts": 5
    }
   ],
   "def.III.8": [
@@ -3782,20 +1599,6 @@
      4096
     ],
     "e_at_binding": 0.5
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.III.8:0:s1",
-     "sa2_1888_3a:0:s5",
-     "sa2_1888_3a:0:s6",
-     "wool1888_11_7:0:s10"
-    ],
-    "contexts": 4
    }
   ],
   "def.IV.1": [
@@ -3812,17 +1615,6 @@
      19136512
     ],
     "e_at_binding": 0.8
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "sa1_1870_10b:0:s99"
-    ],
-    "contexts": 1
    }
   ],
   "def.IV.3": [
@@ -3839,22 +1631,6 @@
      17557623710722374
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.IV.3:0:s1",
-     "anchor.pick:on:def.IV.3:0:s1",
-     "wool1880_07_9d:0:s6",
-     "wool1880_07_9d:0:s8",
-     "wool1880_07_9d:0:s10",
-     "wool1880_07_9d:0:s12"
-    ],
-    "contexts": 6
    }
   ],
   "def.IV.4": [
@@ -3871,17 +1647,6 @@
      757837754505894805592082608973691318530365853675692612247102444265323589049138924730263698288741160771440305022003329541096787493462692360442702824138790477559391170914813951322926742314812384890700591551024624685880047924576626257108032704779775180480891612886560221899238148918229369111577930747119115209861027525217681327275795162181896956657901155027392
     ],
     "e_at_binding": 0.5
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "wool1898_11_6a:0:s174"
-    ],
-    "contexts": 1
    }
   ],
   "def.IV.5": [
@@ -3898,17 +1663,6 @@
      2697182824492524081205805088888378523673818958225678587713099642038809552337121362600537357025507753204558147767835618874821697888079451277897728
     ],
     "e_at_binding": 0.666667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "bom1879_matric_8:0:s84"
-    ],
-    "contexts": 1
    }
   ],
   "def.IV.6": [
@@ -3925,17 +1679,6 @@
      50111702458706306930915393245216353257095807900672
     ],
     "e_at_binding": 0.666667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "shef1902_06_2a:0:s33"
-    ],
-    "contexts": 1
    }
   ],
   "def.IV.7": [
@@ -3952,17 +1695,6 @@
      98
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "wool1899_06_6a:0:s7"
-    ],
-    "contexts": 1
    }
   ],
   "def.circle": [
@@ -3979,69 +1711,6 @@
      250776
     ],
     "e_at_binding": 0.666667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.circle:0:s1",
-     "anchor.pick:=:s:def.circle:0:s1",
-     "bom1879_matric_8:0:s44",
-     "bom1879_matric_8:0:s45",
-     "bom1879_matric_8:0:s56",
-     "bom1879_matric_8:0:s69",
-     "bom1879_matric_8:0:s82",
-     "csc1873may_5:0:s15",
-     "csc1873may_5:0:s16",
-     "csc1873may_5:1:s12",
-     "csc1873may_5:1:s13",
-     "csdock1889_3b:0:s9",
-     "csdock1889_3b:0:s10",
-     "harv1901sep_3:0:s3",
-     "harv1901sep_3:0:s7",
-     "harv1901sep_3:0:s63",
-     "hulme1882_154:0:s32",
-     "hulme1882_154:0:s33",
-     "hulme1882_154:0:s34",
-     "hulme1882_154:0:s41",
-     "hulme1882_154:0:s43",
-     "hulme1882_154:0:s51",
-     "hulme1882_154:0:s54",
-     "hulme1882_154:0:s62",
-     "hulme1882_154:0:s66",
-     "hulme1882_56a:0:s10",
-     "hulme1882_56a:0:s23",
-     "jc1858_4b:0:s5",
-     "jc1858_4b:0:s6/s1",
-     "psn1894_xvii_4b:0:s15",
-     "psn1894_xvii_4b:0:s27",
-     "psn1894_xvii_4b:0:s28",
-     "rmc1881jul_2b:0:s38",
-     "shef1892_06_2a:0:s6",
-     "shef1892_06_2a:0:s7",
-     "shef1892_06_2a:0:s8",
-     "shef1892_06_2a:0:s9",
-     "shef1902_06_2a:0:s31",
-     "shef1902_06_2a:0:s32",
-     "wool1880_07_9d:0:s7",
-     "wool1880_07_9d:0:s9",
-     "wool1880_07_9d:0:s11",
-     "wool1880_07_9d:0:s13",
-     "wool1898_11_6a:0:s98",
-     "wool1898_11_6a:0:s99",
-     "wool1898_11_6a:0:s100",
-     "wool1898_11_6a:0:s134",
-     "wool1898_11_6a:0:s147",
-     "wool1898_11_6a:0:s160",
-     "wool1898_11_6a:0:s172",
-     "wool1899_06_6a:0:s5",
-     "wpi1910_06_3a:0:s15",
-     "wpi1910_06_3a:0:s27"
-    ],
-    "contexts": 53
    }
   ],
   "def.parallelogram": [
@@ -4058,25 +1727,6 @@
      1
     ],
     "e_at_binding": 0.888889
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.parallelogram:0:s1",
-     "anchor.pick:par:def.parallelogram:0:s1",
-     "bom1904_2b:0:s1",
-     "bom1904_2b:0:s2",
-     "csc1874jan_6:0:s11",
-     "csc1874jan_6:0:s12",
-     "hulme1882_300b:0:s8",
-     "mit1889sep_6:0:s6",
-     "ont1873b_7:0:s12"
-    ],
-    "contexts": 9
    }
   ],
   "def.parallelogram_from": [
@@ -4093,50 +1743,6 @@
      15116544
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.parallelogram_from:0:s1",
-     "bom1903_3b:0:s14",
-     "bom1903_3b:0:s55",
-     "bom1903_3b:0:s56",
-     "bom1903_3b:0:s57",
-     "bom1904_2b:0:s14",
-     "bom1904_2b:0:s15",
-     "bom1904_2b:0:s16",
-     "bom1904_2b:0:s17",
-     "cop1889_8:0:s15",
-     "cop1889_9:0:s35",
-     "cop1889_9:0:s36",
-     "cop1889_9:0:s37",
-     "cop1889_9:0:s38",
-     "cop1889_9:1:s35",
-     "cop1889_9:1:s36",
-     "cop1889_9:1:s37",
-     "cop1889_9:1:s38",
-     "csc1874jan_6:0:s36",
-     "csc1874jan_6:0:s39",
-     "csc1874jan_6_oblong:0:s35",
-     "csc1874jan_6_oblong:0:s38",
-     "harv1901sep_3:0:s86",
-     "mit1889sep_6:0:s7",
-     "ont1873b_6:0:s32",
-     "ont1875_6:0:s7",
-     "ont1875_6:1:s10",
-     "rmc1881jul_2b:0:s8",
-     "rmc1881jul_2b:0:s16",
-     "rmc1881jul_2b:0:s24",
-     "wool1898_11_6a:0:s66",
-     "wool1898_11_6a:0:s70",
-     "wool1898_11_6a:0:s74",
-     "wool1898_11_6a:0:s76"
-    ],
-    "contexts": 34
    }
   ],
   "def.rhombus": [
@@ -4153,24 +1759,6 @@
      1
     ],
     "e_at_binding": 0.875
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.rhombus:0:s1",
-     "anchor.pick:=:s:def.rhombus:0:s1",
-     "bom1891_matric_1b:0:s1",
-     "bom1891_matric_1b:0:s2",
-     "csc1873aug_5b:0:s2",
-     "csc1873aug_5b:0:s3",
-     "csc1873aug_5b:0:s7",
-     "csc1873aug_5b:0:s8"
-    ],
-    "contexts": 8
    }
   ],
   "def.right": [
@@ -4187,22 +1775,6 @@
      6875
     ],
     "e_at_binding": 0.5
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.right:0:s1",
-     "anchor.pick:=:a:def.right:0:s1",
-     "bom1891_matric_1b:0:s7",
-     "bom1891_matric_1b:0:s8",
-     "csc1873may_5:0:s10",
-     "ont1874_6:0:s12"
-    ],
-    "contexts": 6
    }
   ],
   "def.square": [
@@ -4219,64 +1791,6 @@
      5
     ],
     "e_at_binding": 0.777778
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.square:0:s1",
-     "anchor.pick:=:s:def.square:0:s1",
-     "bom1903_3b:0:s7",
-     "bom1903_3b:0:s8",
-     "bom1903_3b:0:s9",
-     "bom1903_3b:0:s15",
-     "cop1888_10b:0:s3",
-     "cop1889_6b:0:s2",
-     "cop1889_6b:0:s3",
-     "cop1889_6b:0:s4",
-     "cop1889_6b:1:s5",
-     "cop1889_6b:1:s8",
-     "cop1889_6b:1:s14",
-     "cop1889_6b:2:s3",
-     "cop1889_6b:2:s4",
-     "cop1889_6b:2:s5",
-     "cop1889_6b:2:s6",
-     "cop1889_9:0:s9",
-     "cop1889_9:0:s10",
-     "cop1889_9:0:s11",
-     "cop1889_9:0:s21",
-     "cop1889_9:0:s22",
-     "cop1889_9:0:s23",
-     "cop1889_9:0:s94",
-     "cop1889_9:1:s9",
-     "cop1889_9:1:s10",
-     "cop1889_9:1:s11",
-     "cop1889_9:1:s21",
-     "cop1889_9:1:s22",
-     "cop1889_9:1:s23",
-     "cop1889_9:1:s44",
-     "csc1873aug_6:0:s4",
-     "rmc1881jul_2b:0:s1",
-     "rmc1881jul_2b:0:s2",
-     "rmc1881jul_2b:0:s3",
-     "rmc1881jul_2b:0:s9",
-     "rmc1881jul_2b:0:s10",
-     "rmc1881jul_2b:0:s11",
-     "rmc1881jul_2b:0:s17",
-     "rmc1881jul_2b:0:s18",
-     "rmc1881jul_2b:0:s19",
-     "sa1_1870_10b:0:s1",
-     "sa1_1870_10b:0:s2",
-     "sa1_1870_10b:0:s3",
-     "sa1_1870_10b:0:s4",
-     "sa1_1870_10b:0:s5",
-     "sa1_1870_10b:0:s6",
-     "sa1_1870_10b:0:s7"
-    ],
-    "contexts": 48
    }
   ],
   "def.square_from": [
@@ -4293,25 +1807,6 @@
      958223275946931695362617354520790064745139891724715965039774332476572778297076142776643145498328892306765285090801668646368053441196631982377981124350231538031549475982850099295530880544736908366104396920613162661605887577792687711447638936169502876288389082740575559957613777741106593813594056
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.def.square_from:0:s1",
-     "bom1903_3b:0:s71",
-     "bom1903_3b:0:s83",
-     "cop1889_9:0:s50",
-     "cop1889_9:1:s127",
-     "csc1873may_5:0:s83",
-     "csc1873may_5:1:s80",
-     "sa1_1870_10b:0:s98",
-     "wool1898_11_6a:0:s122"
-    ],
-    "contexts": 9
    }
   ],
   "fig.ang_sum": [
@@ -4328,66 +1823,6 @@
      10000
     ],
     "e_at_binding": 0.875
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.fig.ang_sum:0:s1",
-     "anchor.pick:=:a:fig.ang_sum:0:s1",
-     "cop1888_10b:0:s2",
-     "cop1888_3b_about:0:s5",
-     "cop1888_3b_about:0:s8",
-     "cop1888_3b_about:0:s10",
-     "cop1888_3b_bisectors:0:s2",
-     "cop1888_3b_bisectors:0:s3",
-     "cop1888_3b_bisectors:0:s9",
-     "cop1888_3b_common_segment:0:s4/s4",
-     "cop1888_3b_half_difference:0:s1",
-     "cop1888_3b_half_difference:0:s3",
-     "cop1888_3b_one_side:0:s2",
-     "cop1888_3b_one_side:0:s4",
-     "cop1888_6ii:0:s5",
-     "cop1888_6ii:0:s6",
-     "cop1889_9:1:s102",
-     "cop1889_9:1:s109",
-     "cop1889_9:1:s116",
-     "cop1889_9:1:s123",
-     "csc1873may_5:0:s67",
-     "csc1873may_5:0:s71",
-     "csc1873may_5:0:s75",
-     "csc1873may_5:0:s79",
-     "csc1873may_5:1:s64",
-     "csc1873may_5:1:s68",
-     "csc1873may_5:1:s72",
-     "csc1873may_5:1:s76",
-     "csc1874jan_4:0:s15",
-     "csc1874jan_4:0:s17",
-     "csdock1889_3b:0:s3",
-     "ont1873a_6:0:s4",
-     "ont1873a_6:0:s5",
-     "ont1874_7:0:s6",
-     "ont1875_5:0:s27",
-     "ont1875_5:0:s29",
-     "ont1875_5:0:s31",
-     "ont1875_5:0:s33",
-     "sa1_1870_10b:0:s79",
-     "sa1_1870_10b:0:s84",
-     "sa1_1870_10b:0:s89",
-     "sa1_1870_10b:0:s94",
-     "wool1880_07_9d:0:s18",
-     "wool1880_07_9d:0:s19",
-     "wool1880_07_9d:0:s26",
-     "wool1880_07_9d:0:s27",
-     "wool1880_07_9d:0:s33",
-     "wool1880_07_9d:0:s34",
-     "wool1880_07_9d:0:s43",
-     "wool1880_07_9d:0:s44"
-    ],
-    "contexts": 50
    }
   ],
   "fig.area_split": [
@@ -4404,42 +1839,6 @@
      3234816
     ],
     "e_at_binding": 0.75
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.fig.area_split:0:s1",
-     "anchor.pick:=:q:fig.area_split:0:s1",
-     "anchor.pick:=:qt:fig.area_split:0:s1",
-     "bom1903_3b:0:s94",
-     "bom1903_3b:0:s95",
-     "bom1903_3b:0:s96",
-     "bom1904_2b:0:s19",
-     "bom1904_2b:0:s20",
-     "cop1889_9:0:s56",
-     "cop1889_9:0:s57",
-     "cop1889_9:0:s58",
-     "cop1889_9:1:s139",
-     "cop1889_9:1:s144",
-     "cop1889_9:1:s145",
-     "cop1889_9:1:s146",
-     "cop1889_9:1:s147",
-     "cop1889_9:1:s148",
-     "ont1873a_7:0:s9",
-     "ont1873a_7:0:s10",
-     "ont1873b_7:0:s22",
-     "ont1873b_7:0:s23",
-     "ont1873b_7:0:s26",
-     "ont1873b_7:0:s27",
-     "rmc1881jul_2b:0:s25",
-     "rmc1881jul_2b:0:s26",
-     "rmc1881jul_2b:0:s27"
-    ],
-    "contexts": 26
    }
   ],
   "fig.area_split_tri": [
@@ -4456,32 +1855,6 @@
      50625
     ],
     "e_at_binding": 0.888889
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.fig.area_split_tri:0:s1",
-     "anchor.pick:=:t:fig.area_split_tri:0:s1",
-     "cop1889_2:0:s1/s7",
-     "cop1889_2:0:s2/s7",
-     "cop1889_2:0:s4/s7",
-     "cop1889_2:0:s5/s7",
-     "cop1889_9:1:s140",
-     "cop1889_9:1:s141",
-     "harv1901sep_3:0:s26",
-     "harv1901sep_3:0:s27",
-     "harv1901sep_3:0:s35",
-     "harv1901sep_3:0:s47",
-     "harv1901sep_3:0:s48",
-     "harv1901sep_3:0:s49",
-     "harv1901sep_3:0:s50",
-     "hulme1882_300b:0:s11"
-    ],
-    "contexts": 16
    }
   ],
   "fig.par_on_line": [
@@ -4498,34 +1871,6 @@
      15552
     ],
     "e_at_binding": 0.833333
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.fig.par_on_line:0:s1",
-     "anchor.pick:par:fig.par_on_line:0:s1",
-     "bom1903_3b:0:s23",
-     "bom1903_3b:0:s24",
-     "bom1903_3b:0:s32",
-     "bom1903_3b:0:s33",
-     "bom1904_2b:0:s10",
-     "bom1904_2b:0:s11",
-     "csc1874jan_6:0:s7",
-     "csc1874jan_6:0:s10",
-     "csc1874jan_6_oblong:0:s7",
-     "csc1874jan_6_oblong:0:s10",
-     "mit1889sep_6:0:s5",
-     "ont1873a_8:1:s14",
-     "ont1873b_6:0:s8",
-     "ont1875_6:0:s6",
-     "ont1875_6:1:s8",
-     "ont1875_6:1:s9"
-    ],
-    "contexts": 18
    }
   ],
   "fig.same_angle": [
@@ -4542,146 +1887,6 @@
      104976
     ],
     "e_at_binding": 0.888889
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.fig.same_angle:0:s1",
-     "bom1879_matric_8:0:s13",
-     "bom1879_matric_8:0:s15",
-     "bom1879_matric_8:0:s17",
-     "bom1879_matric_8:0:s19",
-     "bom1879_matric_8:0:s28",
-     "bom1879_matric_8:0:s30",
-     "bom1879_matric_8:0:s32",
-     "bom1879_matric_8:0:s34",
-     "bom1879_matric_8:0:s49",
-     "bom1879_matric_8:0:s61",
-     "bom1879_matric_8:0:s74",
-     "bom1897_matric_1b:0:s3",
-     "bom1897_matric_1b:0:s4",
-     "bom1903_3b:0:s36",
-     "bom1903_3b:0:s37",
-     "bom1903_3b:0:s38",
-     "bom1903_3b:0:s45",
-     "bom1903_3b:0:s46",
-     "bom1903_3b:0:s47",
-     "bom1903_3b:0:s62",
-     "bom1903_3b:0:s65",
-     "bom1903_3b:0:s66",
-     "bom1903_3b:0:s73",
-     "bom1903_3b:0:s74",
-     "bom1903_3b:0:s78",
-     "bom1903_3b:0:s86",
-     "cop1889_2:0:s1/s3",
-     "cop1889_2:0:s2/s3",
-     "cop1889_2:0:s4/s3",
-     "cop1889_2:0:s5/s3",
-     "cop1889_5b:0:s2",
-     "cop1889_5b:1:s2",
-     "cop1889_5b:2:s2",
-     "cop1889_7b:0:s8",
-     "cop1889_8:0:s3",
-     "cop1889_8:0:s4",
-     "cop1889_8:0:s10",
-     "cop1889_8:0:s11",
-     "cop1889_9:0:s41",
-     "cop1889_9:0:s43",
-     "cop1889_9:0:s80",
-     "cop1889_9:0:s82",
-     "cop1889_9:0:s87",
-     "cop1889_9:0:s89",
-     "cop1889_9:0:s95",
-     "cop1889_9:0:s97",
-     "cop1889_9:1:s45",
-     "cop1889_9:1:s47",
-     "cop1889_9:1:s49",
-     "cop1889_9:1:s51",
-     "cop1889_9:1:s53",
-     "cop1889_9:1:s55",
-     "cop1889_9:1:s57",
-     "cop1889_9:1:s59",
-     "csc1873may_5:0:s21",
-     "csc1873may_5:0:s23",
-     "csc1873may_5:1:s18",
-     "csc1873may_5:1:s20",
-     "csc1874jan_4:0:s7",
-     "csc1874jan_4:0:s8",
-     "csc1874jan_4:0:s11",
-     "csc1874jan_4:0:s12",
-     "csc1874jan_6:0:s16",
-     "csc1874jan_6:0:s21",
-     "csc1874jan_6:0:s26",
-     "csc1874jan_6:0:s31",
-     "csc1874jan_6_oblong:0:s15",
-     "csc1874jan_6_oblong:0:s20",
-     "csc1874jan_6_oblong:0:s25",
-     "csc1874jan_6_oblong:0:s30",
-     "csdock1889_3b:0:s5",
-     "csdock1889_3b:0:s6",
-     "harv1901sep_3:0:s65",
-     "harv1901sep_3:0:s74",
-     "harv1901sep_3:0:s75",
-     "harv1901sep_3:0:s80",
-     "harv1901sep_3:0:s81",
-     "harv1906a_1b:0:s7",
-     "harv1906a_1b:0:s8",
-     "hulme1882_56a:0:s13",
-     "ont1873a_8:1:s7",
-     "ont1873a_8:1:s8",
-     "ont1873b_6:0:s10",
-     "ont1873b_6:0:s15",
-     "ont1873b_6:0:s17",
-     "ont1873b_6:0:s21",
-     "ont1873b_6:0:s25",
-     "ont1873b_7:0:s14",
-     "ont1873b_7:0:s15",
-     "ont1874_6:0:s6",
-     "ont1874_6:0:s7",
-     "ont1874_7:0:s11",
-     "ont1875_6:0:s11",
-     "ont1875_6:0:s15",
-     "ont1875_6:0:s16",
-     "ont1875_6:1:s14",
-     "ont1875_6:1:s15",
-     "ont1875_6:1:s16",
-     "ont1875_6:1:s21",
-     "ont1875_6:1:s22",
-     "rmc1881jul_2b:0:s39",
-     "sa1_1870_10b:0:s38",
-     "sa1_1870_10b:0:s40",
-     "sa1_1870_10b:0:s42",
-     "sa1_1870_10b:0:s44",
-     "sa1_1870_10b:0:s46",
-     "sa1_1870_10b:0:s48",
-     "sa1_1870_10b:0:s50",
-     "sa1_1870_10b:0:s52",
-     "sa2_1888_3a:0:s8",
-     "shef1902_06_2a:0:s13",
-     "wool1888_11_7:0:s7",
-     "wool1898_11_6a:0:s29",
-     "wool1898_11_6a:0:s42",
-     "wool1898_11_6a:0:s50",
-     "wool1898_11_6a:0:s55",
-     "wool1898_11_6a:0:s60",
-     "wool1898_11_6a:0:s79",
-     "wool1898_11_6a:0:s81",
-     "wool1898_11_6a:0:s84",
-     "wool1898_11_6a:0:s86",
-     "wool1898_11_6a:0:s89",
-     "wool1898_11_6a:0:s91",
-     "wool1898_11_6a:0:s94",
-     "wool1898_11_6a:0:s96",
-     "wool1898_11_6a:0:s126",
-     "wool1898_11_6a:0:s139",
-     "wool1898_11_6a:0:s152",
-     "wool1898_11_6a:0:s165"
-    ],
-    "contexts": 130
    }
   ],
   "fig.seg_sum": [
@@ -4698,52 +1903,6 @@
      5832
     ],
     "e_at_binding": 0.916667
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.fig.seg_sum:0:s1",
-     "anchor.pick:=:s:fig.seg_sum:0:s1",
-     "cop1889_9:0:s1",
-     "cop1889_9:0:s3",
-     "cop1889_9:0:s5",
-     "cop1889_9:0:s7",
-     "cop1889_9:1:s1",
-     "cop1889_9:1:s3",
-     "cop1889_9:1:s5",
-     "cop1889_9:1:s7",
-     "harv1901sep_3:0:s88",
-     "hulme1882_154:0:s7",
-     "hulme1882_154:0:s9",
-     "hulme1882_154:0:s14",
-     "hulme1882_154:0:s16",
-     "hulme1882_154:0:s22",
-     "hulme1882_154:0:s24",
-     "hulme1882_154:0:s39",
-     "hulme1882_154:0:s49",
-     "hulme1882_154:0:s60",
-     "ont1873b_6:0:s34",
-     "ont1875_7:0:s15",
-     "ont1875_7:1:s18",
-     "psn1894_xvii_4b:0:s35",
-     "psn1894_xvii_4b:0:s37",
-     "sa1_1870_10b:0:s8",
-     "sa1_1870_10b:0:s20",
-     "sa1_1870_10b:0:s21",
-     "sa1_1870_10b:0:s22",
-     "wool1892_06_1b:0:s3",
-     "wool1898_11_6a:0:s107",
-     "wool1898_11_6a:0:s110",
-     "wool1898_11_6a:0:s113",
-     "wool1898_11_6a:0:s116",
-     "wpi1910_06_3a:0:s33",
-     "wpi1910_06_3a:0:s35"
-    ],
-    "contexts": 36
    }
   ],
   "g.circle": [
@@ -4849,23 +2008,6 @@
      41
     ],
     "e_at_binding": 0.857143
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.lem.equal_squares:0:s1",
-     "ont1873a_6:1:s8",
-     "psn1894_xvii_4b:0:s20",
-     "psn1894_xvii_4b:0:s34",
-     "wpi1910_06_3a:0:s20",
-     "wpi1910_06_3a:0:s32",
-     "wpi1910_06_3a:0:s46"
-    ],
-    "contexts": 7
    }
   ],
   "lem.rect_of_equal": [
@@ -4882,18 +2024,6 @@
      8649
     ],
     "e_at_binding": 0.9
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.lem.rect_of_equal:0:s1",
-     "bom1903_3b:0:s92"
-    ],
-    "contexts": 2
    }
   ],
   "lem.sq_greater": [
@@ -4910,21 +2040,6 @@
      8
     ],
     "e_at_binding": 0.875
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.lem.sq_greater:0:s1",
-     "anchor.pick:>:S:lem.sq_greater:0:s1",
-     "anchor.pick:>:s:lem.sq_greater:0:s1",
-     "psn1894_xvii_4b:0:s42",
-     "psn1894_xvii_4b:0:s51"
-    ],
-    "contexts": 5
    }
   ],
   "lem.sq_of_equal": [
@@ -4941,40 +2056,6 @@
      90
     ],
     "e_at_binding": 0.857143
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.lem.sq_of_equal:0:s1",
-     "anchor.pick:=:S:lem.sq_of_equal:0:s1",
-     "bom1903_3b:0:s85",
-     "cop1889_9:0:s73",
-     "cop1889_9:0:s74",
-     "cop1889_9:0:s75",
-     "cop1889_9:0:s76",
-     "cop1889_9:0:s77",
-     "cop1889_9:0:s78",
-     "cop1889_9:0:s79",
-     "csc1874jan_6:0:s45",
-     "csc1874jan_6:0:s46",
-     "csc1874jan_6_oblong:0:s44",
-     "csc1874jan_6_oblong:0:s45",
-     "ont1873a_6:1:s6",
-     "psn1894_xvii_4b:0:s16",
-     "psn1894_xvii_4b:0:s30",
-     "psn1894_xvii_4b:0:s43",
-     "psn1894_xvii_4b:0:s47",
-     "rmc1881jul_2b:0:s43",
-     "wpi1910_06_3a:0:s16",
-     "wpi1910_06_3a:0:s28",
-     "wpi1910_06_3a:0:s41",
-     "wpi1910_06_3a:0:s44"
-    ],
-    "contexts": 24
    }
   ],
   "lem.square_figure": [
@@ -4991,29 +2072,6 @@
      1008
     ],
     "e_at_binding": 0.0
-   },
-   {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0,
-    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
-    "carrier": "fact-field",
-    "ineligible_at": [
-     "anchor.lem.square_figure:0:s1",
-     "anchor.pick:=:Sq:lem.square_figure:0:s1",
-     "bom1903_3b:0:s72",
-     "bom1903_3b:0:s84",
-     "bom1903_3b:0:s107",
-     "cop1889_9:0:s51",
-     "cop1889_9:1:s128",
-     "cop1889_9:1:s129",
-     "cop1889_9:1:s130",
-     "cop1889_9:1:s131",
-     "rmc1881jul_2b:0:s32",
-     "rmc1881jul_2b:0:s33",
-     "rmc1881jul_2b:0:s51"
-    ],
-    "contexts": 13
    }
   ],
   "plan": [
@@ -5173,30 +2231,14 @@
   ],
   "suppose": [
    {
-    "mode": "entry",
-    "template": "fact-field",
-    "e": 0.84,
-    "carrier": "fact-field",
-    "contexts": 7,
-    "least_m": 25,
-    "most_a": 4
-   },
-   {
     "mode": "drag",
-    "template": "suppose-drag",
-    "e": 0,
-    "ineligible": "no card's contrary is what is supposed: the bank supposes two different things from one card, so no drag offers the supposition (tool review 1, F4; tool review 2, R2-2)",
-    "carrier": null,
-    "ineligible_at": [
-     "cop1888_3b_common_segment:0:s4",
-     "cop1889_2:0:s1",
-     "cop1889_2:0:s2",
-     "cop1889_2:0:s4",
-     "cop1889_2:0:s5",
-     "jc1858_4b:0:s6",
-     "sa2_1888_3a:0:s10"
-    ],
-    "contexts": 7
+    "template": "suppose",
+    "e": 0.888889,
+    "carrier": "relations",
+    "contexts": 7,
+    "least_m": 36,
+    "most_a": 4,
+    "e_at_binding": 0.0
    }
   ]
  }

@@ -99,6 +99,13 @@ const PORTS: Record<string, Ports> = Object.fromEntries(Object.entries(PY(
   "import json,sys; sys.path.insert(0, sys.argv[1]); import construct as C; P = C.signature(sys.argv[2]); t = C.port_table(P, require_all=False); " +
   "print(json.dumps({k: {'sigs': [[list(C.parse_token(x)) for x in sig] for sig in v['ports']], 'extras': v.get('extras')} for k, v in t['productions'].items()}, default=lambda x: sorted(x)))",
 ) as Record<string, Ports>));
+// a supposition is no production, so port_table has no ports for it: they are its relation-chips', one
+// signature per chip, from the record's published conventions (Book I's TRANSLATE.md §1, "The supposition")
+const RELATIONS = tr.conventions?.relations;
+if (RELATIONS && !PORTS.suppose) PORTS.suppose = PY(
+  "import json,sys; sys.path.insert(0, sys.argv[1]); import construct as C; " +
+  "print(json.dumps({'sigs': [[list(C.parse_token(x)) for x in sig] for sig in json.load(sys.stdin)], 'extras': None}, default=lambda x: sorted(x)))",
+  Object.values(RELATIONS).map((r) => r.ports)) as Ports;
 const sorts = new Map<string, Sorted>();
 const sortAll = (vals: Iterable<string>) => {
   const need = [...new Set(vals)].filter((v) => !sorts.has(v));

@@ -755,6 +755,8 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
       const what = law.pick.state === "tray" ? `the ${resp} tile` : resp;
       return `Drag ${what} onto ${law.drop.among === "operands" ? operands : law.drop.on === "chart-cell" ? "its cell in the chart" : `the empty ${words(law.drop.on)}`}.`;
     }
+    // a chip is the response itself (an option, a supposition's relation): it is named by its own face
+    if (law.drop.on === "relation-chip") return `Drag ${operands} onto "${said(law.drop.on, right)}".`;
     return `Drag ${operands} onto ${law.drop.on === "option-chip" ? `"${resp}"${own ? ` under "${own}"` : ""}` : `${resp} on the ${own ? `"${own}" ` : ""}${words(law.drop.among === "board" ? template : law.drop.on)}`}.`;
   };
   // the walk takes the trace's steps in the trace's order wherever the session offers them, and a step

@@ -50,9 +50,24 @@ TOOLS = ["join", "produce", "circle"]   # the tool tray (TRANSLATE.md §1): one 
 # 2026-12-01 "Book I's ports pick is ordered, read as TRANSLATE.md §1's every ordered tuple").
 PORTS_LAW = "H*"
 
+# The supposition tray (TRANSLATE.md §1, "The supposition"): one relation-chip per relation a supposition
+# of the stored worked solutions makes, read from their `supposed` (main() refuses a tray that differs from
+# them, either way), each with the ports its fact's terms are carried on (in productions.py's port tokens)
+# and the fact it makes of the carriers picked on them, in order (`supposed_by`). The tray is the step
+# type's vocabulary, as a decision's chips are its options.
+RELATIONS = {
+    ">": {"words": "is greater than", "ports": ["obj:seg", "obj:seg"],
+          "makes": "the first straight line is greater than the second"},
+    "line": {"words": "are in one straight line", "ports": ["pt", "pt", "pt"],
+             "makes": "the three points are in one straight line, the second between the others"},
+    "on": {"words": "lies on", "ports": ["pt", "obj:circle"], "makes": "the point lies on the circle"},
+    "similar": {"words": "are similar", "ports": ["fact:segment", "fact:segment"],
+                "makes": "the two segments of circles are similar"},
+}
+
 CONVENTIONS = {
     "carriers": ["point", "line", "circle", "angle-mark", "fact-card", "proposition-card", "tool-card", "option-chip",
-                 "goal-card"],
+                 "relation-chip", "goal-card"],
     "readers": [],
     "media": [],
     "drag_templates": {
@@ -72,17 +87,21 @@ CONVENTIONS = {
                         "snap": "the chip under the pointer at release", "effects": "the chip's option is the outcome"},
         "state": {"pick": "the fact-cards the player has selected", "drops": "the goal-card",
                   "snap": "the goal-card under the pointer at release", "effects": "the selected facts are stated as the conclusion"},
+        "suppose": {"pick": "the operand group the player has selected: the carriers the supposition is about, in order",
+                    "drops": "one relation-chip of the supposition tray",
+                    "snap": "the chip under the pointer at release",
+                    "effects": "the relation's fact of the group (conventions.relations) is supposed, on a fact-card, and the "
+                               "argument from it begins in its own figure; a group that does not fit the relation's ports "
+                               "supposes nothing"},
     },
-    "field_templates": {
-        "fact-field": {"language": "a relation in Book I's words (equal to, greater than, parallel to, in one straight line), "
-                                   "its terms named by the figure's points",
-                       "editor": "relation keys and the figure's point letters, enter", "parse": "a fact",
-                       "effects": "a supposition: the fact typed is supposed, and the argument from it begins in its own figure"},
-    },
+    # no field template: every commit is a drag (§7.18 rule 8, amended 2026-12-01)
+    "field_templates": {},
+    "relations": RELATIONS,
     # each template's pick and drop law as data (note 69 §4 rule 1, §5)
     "law_grammar": {
         "pick.binds": {"ports": "one visible carrier per input port of the step type, of the port's declared sort "
-                                "(productions.py ports, construct.fits), picked as one group",
+                                "(productions.py ports, construct.fits; a supposition's ports are its relation's, "
+                                "conventions.relations), picked as one group",
                        "one": "one visible carrier"},
         "pick.order": {"ordered": "the group is a sequence: a click appends a carrier, a carrier may be in it more than "
                                   "once, and every ordered tuple of visible carriers of the ports' sorts is legal "
@@ -93,8 +112,8 @@ CONVENTIONS = {
         "drop.among": {"vocabulary": "the option-chips of the step (the trace's options)",
                        "places": "the places of the drawn objects at the hit target's spacing, and their crossings",
                        "operands": "the operand group the player selected",
-                       "goal": "the goal-card"},
-        "field": "a field template has no drop: its pick binds the step type's ports; the response is typed",
+                       "goal": "the goal-card",
+                       "relations": "the relation-chips of the supposition tray (conventions.relations)"},
     },
     "laws": {
         "tool": {"pick": {"binds": "one", "state": "tools"}, "drop": {"on": "operands", "among": "operands"}},
@@ -102,18 +121,18 @@ CONVENTIONS = {
         "cite": {"pick": {"binds": "one", "state": "palette"}, "drop": {"on": "operands", "among": "operands"}},
         "option-drop": {"pick": {"binds": "ports", "order": "ordered", "state": "any"}, "drop": {"on": "option-chip", "among": "vocabulary"}},
         "state": {"pick": {"binds": "ports", "order": "ordered", "state": "any"}, "drop": {"on": "goal-card", "among": "goal"}},
-        "fact-field": {"pick": {"binds": "ports", "order": "ordered", "state": "any"}, "drop": None},
+        "suppose": {"pick": {"binds": "ports", "order": "ordered", "state": "any"}, "drop": {"on": "relation-chip", "among": "relations"}},
     },
     "canvas": {**CANVAS, "min_target": TARGET},
     "error_model": "any legal response of the template: any tool on any two points, any place, any card on any operand group, "
-                   "any option, any set of fact-cards, any string of the field's language",
+                   "any option, any set of fact-cards, any relation-chip on any operand group",
     "able_law": "always a legal correct response",
     "blind_law": "uniform on the distinct responses the template can produce at the commit over every legal binding of the "
-                 "visible carriers (note 69 §4 rules 1, 4), one target per response; a field: uniform on its bounded language",
+                 "visible carriers (note 69 §4 rules 1, 4), one target per response",
     "right_acts": "every act equal to an enabled step of an alive method (note 69 §4 rule 2), counted with every ordering of "
                   "its inputs within their sorts that the production treats alike (an upper bound, so e is not overstated)",
     "residual": "the item compiler binds each commit to its trace step's inputs for now: e at that binding is each cite type's "
-                "e_at_binding (note 69 §5)",
+                "e_at_binding (note 69 §5); a supposition's e_at_binding is at the carriers of its fact's terms",
     "bounds": {},
     "faces": json.loads((HERE / "domain" / "faces.json").read_text())["cards"],
 }
@@ -230,6 +249,7 @@ def contexts(problems, fams):
                     ctx = {"problem": q["id"], "trace": ti, "scope": scope, "at": M.PATH[id(st)], "vals": vals, "palette": palette,
                            "pts": dict(a["pt"]), "objs": list(a["obj"]), "facts": list(a["fact"]),
                            "carriers": [BI.sorted_(v) for _, v in shown[ti][n][2]],
+                           "shown": [v for _, v in shown[ti][n][2]],
                            "frame": frame_of([tuple(p["at"]) for p in a["pt"].values()]),
                            "known": (dict(m), copy.deepcopy(lines)) if scope == 0 else None, "pars": list(pars),
                            "enabled": list(en.values())}
@@ -519,7 +539,7 @@ def template_of(st):
     if st.get("kind") == "decision":
         return "option-drop"
     if st.get("kind") == "suppose":
-        return "fact-field"
+        return "suppose"
     g = P.PRODUCTIONS[st["rule"]].get("gesture")
     return GESTURE_TEMPLATE[g] if g else "cite"
 
@@ -529,13 +549,59 @@ def others(ctx, tpl, acts):
     return sum(acts(o, v) for o, v in ctx["enabled"] if template_of(o) == tpl)
 
 
-def fact_language(ctx):
-    """A lower bound on the fact-field's language at the commit: ordered pairs of distinct straight lines and of
-    distinct angles named by the visible points, each with the two relation words, and the triples said to be
-    in one straight line."""
-    n = len(ctx["pts"])
-    segs, angs = n * (n - 1) // 2, n * (n - 1) * (n - 2) // 2
-    return 2 * segs * max(0, segs - 1) + 2 * angs * max(0, angs - 1) + n * (n - 1) * (n - 2) // 6
+def supposed_by(rel, vals):
+    """The fact the relation-chip `rel` makes of the carriers picked on its ports, in order (conventions.relations),
+    in the form the productions write it; None where the group does not fit the relation's ports (the drop
+    supposes nothing: a wrong act, never a refused one)."""
+    toks = [C.parse_token(t) for t in RELATIONS[rel]["ports"]]
+    if len(vals) != len(toks) or not all(BI._fits(tk, BI.sorted_(v)) for tk, v in zip(toks, vals)):
+        return None
+    if rel == ">":
+        return P.gt(["s:" + "".join(sorted(vals[0]["seg"]))], ["s:" + "".join(sorted(vals[1]["seg"]))])
+    if rel == "line":
+        return P.norm(["line", "".join(v["pt"] for v in vals)])
+    if rel == "on":
+        return ["on", vals[0]["pt"], P.circ(vals[1])]
+    if rel == "similar":
+        return ["similar", *sorted([P.one_fact(v)[1:] for v in vals])]
+    raise SystemExit(f"translate: the supposition tray has no reading for the relation {rel!r} (TRANSLATE.md §1)")
+
+
+def suppose_acts(ctx):
+    """Every act of the suppose template at the commit (note 69 §4 rules 1, 4): each relation-chip of the tray
+    with every legal ordered binding of the display's carriers to its ports (the reading PORTS_LAW: every
+    ordered tuple of carriers of the ports' sorts, a carrier repeatable), and the fact each supposes."""
+    vals, sorts = ctx["shown"], ctx["carriers"]
+    for rel, spec in RELATIONS.items():
+        toks = [C.parse_token(t) for t in spec["ports"]]
+        fit = [[i for i, x in enumerate(sorts) if BI._fits(tk, x)] for tk in toks]
+        for idx in itertools.product(*fit):
+            yield rel, idx, supposed_by(rel, [vals[i] for i in idx])
+
+
+def suppose_counts(st, ctx):
+    """suppose: m every act (every relation-chip on every legal binding), a the acts whose supposed fact is the
+    step's or another enabled supposition's (note 69 §4 rule 2); ineligible where no act supposes the step's
+    fact (rule 9's coverage). Also, at the step's own binding (the carriers of its fact's terms), the chips
+    that fit it and those that make the fact, as e_at_binding."""
+    key = lambda f: json.dumps(f, sort_keys=True)
+    own = key(P.norm(st["supposed"]))
+    right = {own} | {key(P.norm(o["supposed"])) for o, _ in ctx["enabled"] if template_of(o) == "suppose"}
+    m = a = 0
+    hit = None
+    for rel, idx, f in suppose_acts(ctx):
+        m += 1
+        if f is not None and key(f) in right:
+            a += 1
+            if key(f) == own and hit is None:
+                hit = idx
+    if hit is None:
+        return ("suppose", "drag", None, "no relation-chip on any group of the display's carriers makes what is "
+                                         "supposed (rule 9's coverage)")
+    vals = [ctx["shown"][i] for i in hit]
+    made = [supposed_by(r, vals) for r in RELATIONS]
+    ctx["at_binding"] = (sum(1 for f in made if f is not None), sum(1 for f in made if f is not None and key(f) == own))
+    return ("suppose", "drag", m, a)
 
 
 def counts(rule, st, ctx):
@@ -552,12 +618,10 @@ def counts(rule, st, ctx):
             return [("option-drop", "drag", "free", None)]
         return [("option-drop", "drag", n * b, a)]
     if rule == "suppose":
-        # the supposition is a statement the learner frames (it is not the contrary of a card: the bank
-        # supposes two different things from one card), so it is typed (tool review 1, F4)
-        return [("fact-field", "entry", fact_language(ctx), 1 + others(ctx, "fact-field", one)),
-                ("suppose-drag", "drag", None, "no card's contrary is what is supposed: the bank supposes two different "
-                                               "things from one card, so no drag offers the supposition (tool review 1, F4; "
-                                               "tool review 2, R2-2)")]
+        # what is supposed is not the contrary of a card (the bank supposes two different things from one card,
+        # tool review 1, F4): the player picks the carriers the supposition is about and drops them on a
+        # relation-chip (TRANSLATE.md §1, "The supposition")
+        return [suppose_counts(st, ctx)]
     prod = P.PRODUCTIONS[rule]
     g = prod.get("gesture")
     if g:
@@ -582,9 +646,7 @@ def counts(rule, st, ctx):
     m, a, at = cite_counts(st, ctx)
     ctx["at_binding"] = at
     a += others(ctx, "cite", lambda o, v: count_orderings(v))
-    return [("cite", "drag", m, a),
-            ("fact-field", "entry", None, "the step's assessed act is the citation: the trace's pick is between cards (note 54), "
-                                          "and a typed fact gives no response to it")]
+    return [("cite", "drag", m, a)]
 
 
 def evidence(ms):
@@ -598,6 +660,7 @@ def main():
                  for f in json.loads((HERE / "anchor_families.json").read_text())})
     problems = [json.loads(pathlib.Path(f).read_text()) for f in sorted(glob.glob(str(HERE / "bank" / "*.json")))]
     occ = contexts(problems, fams)
+    tray(occ)
     global OCC
     OCC = occ
     # the step types are independent: counted in parallel (an automated run under about 15 minutes)
@@ -608,6 +671,15 @@ def main():
 
 
 OCC = {}
+
+
+def tray(occ):
+    """The supposition tray is exactly the relations the stored worked solutions suppose (RELATIONS): refuses a
+    supposition of a relation the tray has no chip for, and a chip no supposition uses."""
+    used = {st["supposed"][0] for st, _ in occ.get("suppose", [])}
+    if used != set(RELATIONS):
+        raise SystemExit(f"translate: the supposition tray {sorted(RELATIONS)} is not the relations the stored worked "
+                         f"solutions suppose {sorted(used)} (TRANSLATE.md §1, \"The supposition\")")
 
 
 def type_of(rule):
@@ -626,7 +698,7 @@ def type_of(rule):
                 row.setdefault("inel_at", []).append(f"{ctx['problem']}:{ctx['trace']}:{ctx['at']}")
             else:
                 row["ms"].append((m, a))
-                if tpl == "cite":
+                if tpl in ("cite", "suppose"):
                     row.setdefault("ms0", []).append(ctx["at_binding"])
                 row["at"].append(f"{ctx['problem']}:{ctx['trace']}:{ctx['at']}")
         b = bindings(st, ctx)
@@ -688,7 +760,7 @@ def carrier(rule, tpl):
     """The response carrier a candidate adds (note 81 rule 7; construct._carriers): the palette is one shelf
     every cite shares; a decision's chips are its own option set; a drop on the figure's own points and
     places, or on the goal-card, adds none."""
-    return {"cite": "palette", "option-drop": f"options:{rule}", "tool": "tools", "fact-field": "fact-field"}.get(tpl)
+    return {"cite": "palette", "option-drop": f"options:{rule}", "tool": "tools", "suppose": "relations"}.get(tpl)
 
 
 def type_rows(occ):
@@ -759,10 +831,10 @@ def responses(tpl, rule, st, ctx, m):
         right = P.facts_of(st["result"])
         other = next(([f] for f in ctx["facts"] if [f] != right), None)
         return [j(right)] + ([j(other)] if other else []), m, j(right)
-    if tpl == "fact-field":
-        sup = st.get("supposed")
-        other = next((f for f in ctx["facts"] if f != sup), ["absurd"])
-        return [j(sup), j(other)], m, j(sup)
+    if tpl == "suppose":
+        # the item's response is a relation-chip dropped on the group the player picked: the tray is the whole
+        # language (m, over every binding, is the types stage's evidence count, as for cite)
+        return list(RELATIONS), len(RELATIONS), st["supposed"][0]
     raise SystemExit(f"translate: no responses for template {tpl}")
 
 
