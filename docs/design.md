@@ -442,10 +442,9 @@ common-sense test, "Would you be proud of this?" (11-26 20:17).
 - **Every input is a drag; no text input.** "I'm going to be against text
   input ... in the long run ... what we really want are, like, formula
   builders" (12-01 18:18). No typing does not mean one construction for
-  every answer: each answer is built by the method that fits its skill
-  (dragging a tree or expression together, placing tiles, or another
-  structure), chosen per skill, never a default for all ("match the method
-  to the problem, not pick a default for everything", 12-03 17:26).
+  every answer: each answer is built by the dragging method that fits its
+  skill (a tree or expression builder, tiles, or another structure),
+  chosen per skill, never a default for all.
 - **Random play must rarely pass.** "how likely is randomized input
   actually going to solve the problem? And if it has a very high
   likelihood ... the interactable ... needs to be redesigned" (12-01 18:18).
