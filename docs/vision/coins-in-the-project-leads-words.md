@@ -268,6 +268,16 @@ The first description of puzzles is his 11-26 19:26 message in section 1.
 
 > 10 years is an INSANE requirement for mastery.
 
+**2026-12-06 23:50, 23:52 and 23:53 UTC**, this project's thread on puzzles and coins. *Answering (ours):* note 138 §3, that with the content ending at the last lesson a month's leave-one-out wall allows only a few puzzles unless income falls after the lessons end, and our example that a player finishing in 47 days with 10 puzzles would wait about 6 days.
+
+> You're going to have to explain this in more detail. What are the two rules that supposedly clash? And what are the implications of each? Like, I never approved any rule whatsoever that said that skills need to be 10 years mastered. That's insane. Obviously, that would completely blow past any month waiting time.
+
+> I don't understand this. Why would the income of someone who spends more time be higher than someone who spends less time? That would make their instantaneous rate of income when they finish for the day higher. But why would that matter?
+
+> "The wall is about 6 days, not a month." Okay, so one of your input numbers is wrong. I think you're treating an input number as a constraint, and you're treating the month as an output instead of a constraint.
+
+*Note (ours):* the month is a constraint the income rule is derived from. The input that gives way is ours: that a building's income keeps rising as its skill is kept (note 76's amplifier). Note 138 §5(i).
+
 ### 9. Pace: how long a player plays a day does not matter
 
 He has answered this repeatedly. Do not ask it again.
