@@ -24,8 +24,8 @@ export function skillEconomy(nodes: { lessonMin: number; reviewMin: number }[]):
   const m = Math.log1p(S0);
   const L = Math.min(...nodes.map((n) => n.lessonMin));
   // The day after everything is mastered: every skill passed and nothing more, so every unit at S₀ and
-  // each reviewed once per S₀ days (a unit's interval is its stability). PROVISIONAL: "mastered" read as
-  // passed (ours, after the project lead 12-06 23:30 rejected the 10-year cap), pending the mastery-definition research.
+  // each reviewed once per S₀ days (a unit's interval is its stability). Mastered means a passed lesson kept
+  // by reviews (note 143 §6; the project lead 12-06 23:30 rejected the 10-year cap).
   const V = nodes.reduce((a, n) => a + n.reviewMin, 0) / S0;
   // s·q·m·L₋ = FIRST_LESSON_EARNS and s·q^N·m·V = END_HARVEST.
   const q = Math.pow((END_HARVEST * L) / (FIRST_LESSON_EARNS * V), 1 / (N - 1));

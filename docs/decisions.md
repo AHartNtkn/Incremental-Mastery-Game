@@ -1954,7 +1954,7 @@ Measured on 2026-12-01 (note 116 B1): 322 of grade 4's 389 compiled items have e
 
 **What.** After n skills bought, the next costs P₁·q^n and a credited minute earns s·q^n·h, h the mean over learned units of ln(1 + S). From the course (N skills, shortest lesson L₋, review minutes r_i) and the memory model (m = ln(1 + S₀)):
 - the first lesson earns 1: s·q·m·L₋ = 1;
-- the day after everything is mastered harvests 10⁹. As amended 2026-12-06 ("The stability cap is not mastery", below, provisional): every unit at S₀, reviewed once per S₀ days, so s·q^N·m·Σr_i/S₀ = 10⁹ and q^(N−1) = 10⁹·L₋·S₀/Σr_i;
+- the day after everything is mastered harvests 10⁹. As amended 2026-12-06 ("Mastered means passed and kept", below): every unit at S₀, reviewed once per S₀ days, so s·q^N·m·Σr_i/S₀ = 10⁹ and q^(N−1) = 10⁹·L₋·S₀/Σr_i;
 - B, one lesson per ripening window always funded (121 answer eq. 8 with J = 1, f = 0): a = s·m·L₋/P₁ = q, so P₁ = 1/q²;
 - the starting fund buys the first six skills back to back (the free first and the "first 5 or so"): X = P₁·max((q⁶ − 1)/(q − 1), q + 1), the second term the least fund of eq. 9;
 - no share of the price is freed on a first attempt.
@@ -2249,10 +2249,10 @@ Computed by `skillEconomy` in `game/src/core/economy.ts` when the content loads.
 - Why: his answer.
 - Supersedes: nothing.
 
-## 2026-12-06: The stability cap is not mastery; "mastered" read as passed, provisionally
+## 2026-12-06: Mastered means passed and kept; the stability cap is not mastery
 
 - Who: the project lead, 2026-12-06 23:30 UTC: "10 years is an INSANE requirement for mastery" (docs/vision/coins-in-the-project-leads-words.md §8). The reading of it and what follows are ours.
-- Status: the reading "mastered means passed" is ours and provisional; the research thread "Research how other systems define mastery" settles the definition, and q is recomputed from it.
-- What: a skill is read as mastered when its lesson is passed (design.md "Philosophy: mastery learning": shown, then kept), never when its stability reaches the memory model's cap. The skill price scale's "day after everything is mastered" (decision 2026-12-02 "Skill prices grow by one multiplier") is therefore the day with every skill just passed: every unit at S₀, reviewed once per S₀ days, so q^(N−1) = 10⁹·L₋·S₀/Σr_i. Grade 4 goes from q ≈ 1.0768 to q ≈ 1.0586. The cap stays in the memory model only because the planner's proofs need a finite one (note 09; note 49), and its value is set later by the goal that it changes nothing a player sees (design.md Part B). Note 138's Rule G, whose top coin level opens at the cap "at mastery", rests on the rejected reading; ask 126 and note 142 inherit it.
+- Settled by note 143 §6 (option A): no surveyed system ends mastery at a long memory horizon, and the locked text already uses "mastered" for the frontier, which the game implements as lessons passed; one word keeps one meaning.
+- What: a skill is mastered when its lesson is passed, and stays mastered while reviews keep it (design.md "Philosophy: mastery learning": shown, then kept), never when its stability reaches the memory model's cap. The skill price scale's "day after everything is mastered" (decision 2026-12-02 "Skill prices grow by one multiplier") is therefore the day with every skill just passed: every unit at S₀, reviewed once per S₀ days, so q^(N−1) = 10⁹·L₋·S₀/Σr_i. Grade 4 goes from q ≈ 1.0768 to q ≈ 1.0586. The cap stays in the memory model only because the planner's proofs need a finite one (note 09; note 49), and its value is set later by the goal that it changes nothing a player sees (design.md Part B). Note 138's Rule G, whose top coin level opens at the cap "at mastery", rests on the rejected reading; ask 126 and note 142 inherit it.
 - Why: our earlier reading put "everything mastered" at every unit at S_max, about 11 years of on-time reviews after a lesson; he rejects that as what mastery means.
 - Supersedes: in decision 2026-12-02 "Skill prices grow by one multiplier", the end harvest at S_max.
