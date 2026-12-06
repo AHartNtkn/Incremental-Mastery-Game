@@ -132,9 +132,9 @@ Next free number: **147**.
 | [123](archive/123-topic-price-multiplier-ask.md) | Answered ask | Answered | design Part D item 2: the topic price multiplier q |
 | [124](archive/124-coin-prices-by-purchases-ask.md) | Answered ask | Answered | design Part D item 3: coin prices in what has been bought |
 | [123–124 answer](archive/123-124-consolidated-answer.md) | Answer | Applied (coin rule II.19 in the game; q a liquidity-ratio measurement) | both asks; verifier [archive/123-124-verification.py](archive/123-124-verification.py) |
-| [126](126-coin-prices-from-the-course-ask.md) | Open ask | Open | design Part D item 3: a real-time coin income whose earnings by the last lesson do not depend on playtime or how often the player returns (the least fall of a kept skill's income, for each P); mid-course prices and monument prices (rewritten 12-07 from note 138) |
+| [126](126-coin-prices-from-the-course-ask.md) | Open ask | On hold | design Part D item 3: a real-time coin income whose earnings by the last lesson do not depend on playtime or how often the player returns (the least fall of a kept skill's income, for each P); mid-course prices and monument prices (rewritten 12-07 from note 138) |
 | [138](138-coins-on-the-memory-clock.md) | Claude's research | Partly settled | the total coin price; with the content ending at the last lesson, the bound P < (T + 30)/23 on puzzles unless income falls after the lessons (every coin rule); the current production allows 1; three ways out, each giving up one goal, the project lead's choice (§5) |
-| [142](142-puzzle-count-from-the-walls.md) | Claude's research | Rule; count open | the number of puzzles a course has (Q-PUZZLESET): the most the leave-one-out wall allows; grade 4's count waits on the production rule (ask 126); replaces note 95 P2 |
+| [142](142-puzzle-count-from-the-walls.md) | Claude's research | Rule; count open | the number of puzzles a course has (Q-PUZZLESET): the most the leave-one-out wall allows; grade 4's count waits on the project lead's choice (note 138 §5); replaces note 95 P2 |
 
 ## Coordinating the work
 

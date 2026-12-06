@@ -282,7 +282,9 @@ The first description of puzzles is his 11-26 19:26 message in section 1.
 
 > I approve that changed wording. (23:55, approving "A skill is mastered when its lesson is passed, and stays mastered while the learner keeps passing its reviews." for the locked mastery section)
 
-*Note (ours):* the month is a constraint the income rule is derived from. The input that gives way is ours: that a building's income keeps rising as its skill is kept (note 76's amplifier). Note 138 §5(i).
+> "Right now a building's coin rate is tied to how well its skill is remembered." Yes, that should be how it works. And in fact, I don't think anything in your mathematical description causes the problem you're talking about. You said it needs to scale with ln(1 + S), that doesn't include any sort of constant which might depress this rate or modify it in some other way, you should presumably be able to still scale with this function modulo some parameters. As far as the design philosophy of the game is concerned, it is actually important that reviews earn something. And what they earn it makes sense that it would be permanent upgrades to the rate at which a building earns. And at the same time, if you do poorly, it should punish that rate, right? That is actually an intended mechanic. I don't know if you just didn't give yourself enough parameters to satisfy the actual constraints? (23:57)
+
+*Note (ours):* the month is a constraint. Reviews earning permanent rises in a building's rate, and poor reviews lowering it, are intended (23:57), which rules out note 138 §5(i)'s income falling when the lessons end. Missing one of P puzzles makes every purchase about 1/P slower whatever the formula, so the month needs about 30·P days of buying: either buying runs on after the last lesson, paid by reviews (§5(iii)), or the puzzles are few (§5(ii)). Put to him 12-06 23:59.
 
 ### 9. Pace: how long a player plays a day does not matter
 
