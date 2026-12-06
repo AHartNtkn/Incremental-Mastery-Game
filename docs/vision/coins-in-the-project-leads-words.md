@@ -236,7 +236,7 @@ The first description of puzzles is his 11-26 19:26 message in section 1.
 
 > "as many puzzles as can be made distinct and good, always fewer than its skills." I'm going to be staight up, that's not a good rule.
 
-*Note (ours):* Note 142 derives the count from his leave-one-out wall instead.
+*Note (ours):* Note 142 derives the count from his leave-one-out wall instead; with the content ending at the last lesson, note 138 §3 bounds it, and §5 puts the goals that bound forces apart to him.
 
 ### 8. Balance: every mechanic pays, everything is bought about at the end, and the wall
 
@@ -499,14 +499,14 @@ his words above.
 | The **reference player** (one simulated learner, 15 minutes a day, passes everything) on which every coin price, gate, k, F_max, puzzle bonus step and monument price was computed | notes 85, 88 §4–4c, 90 Rule R; `game/src/core/coin-schedule.ts`, `coins.ts`; stages `game/reference-path`, `game/coin-schedule` | **Contradicts** 12-02 00:25 ("there is no reference anywhere") and his 11-27 01:16 question. design.md Part B and Part C item 5 already list it; the code still uses it. |
 | **Rule S**: a level's price is one day of the reference player's income at that level, by level index | note 85; `coin-schedule.ts` | **Contradicts** 11-26 22:07 (price by everything already bought, town-wide, one multiplier) and 12-01 20:51. Rule II.19's θ·g^U·b_ℓ form agrees with 22:07 and 22:20; its θ and g, computed from the reference, do not. |
 | **Daily study minutes** (15 minutes, 3 hours) as an input that classes players for the coin rules | the game's `TUNING.standardDayMin` | **Contradicts** 11-27 01:26, 12-02 00:56 and 12-03 02:02 (section 9). Ask 126 no longer uses it (rewritten 12-03). |
-| **Rule G and the walls on the memory clock**: levels open on the skill's own stability, the top one at mastery; the total is what the poorest full player earns by its last mastery plus 7 days | note 138; ask 126 (rewritten 12-03) | Ours, derived from 11-26 22:07, 22:20, 11-27 00:20, 00:31 and 12-03 01:59. No pace input, no cap, no idle premise. It fails leave-one-out for players who return every 3 to 7 days, which ask 126 asks about. |
+| **The walls from each player's last lesson**: completion within 7 days and a month's leave-one-out wall, both measured from the player's own last lesson | note 138 (rewritten 12-07); ask 126 | Ours, derived from 11-26 22:07, 22:20, 11-27 00:20, 00:31, 12-03 01:59 and 12-06 23:30. With income that keeps growing after the lessons, they allow at most (T + 30)/23 puzzles for a player whose lessons take T days, against his 12-06 23:09 (count set by the skills): a contradiction among his goals, put to him as a choice (note 138 §5). |
 | **Hiding the coin side** until a level past the opening exists | game screen; design.md Part B | No goal. **May contradict** 11-25 15:01 ("The player *should* be told beforehand which rewards they will get"); unchecked. |
 | The **memory amplifier** U·log(1 + S)·min(1, R/0.9) and **level gates on knowledge held** | note 76; `coins.ts` | Agrees in kind with 11-26 19:00, 19:26 and 19:49. The exact formula and gate rule are ours (note 76's derivation). |
 | **12 levels per building** | design.md Part B; town content | From his question "a dozen ... reasonable? What do you think?" (11-27 00:33); adopted, not ruled. |
 | **Dominated area** in place of the convex hull for a puzzle's score | note 82, A9 | Agrees: he accepted it (12-01 20:02). |
 | A puzzle's bonus step **ε**, the budget **F_max**, the level factor **k**, the balance rule k^(ℓ_max − 1) = F_max | notes 85, 88, 119 | Ours, derived from his 11-27 00:20 rules; every value computed on the reference player falls under the first row. |
 | **Monument price** Rule M″ (the reference's base coins over the return after opening) | note 88 §4c | Built on the reference player (first row). His rule is 11-27 01:09. |
-| The **puzzle count**: one puzzle per set of skills with a passing design, 10 of 19 for grade 4 | note 116 §5; note 138 §4 | Ours. The coin bound from leave-one-out with his month's wall (12-03 01:59) is P ≤ about 1700/(30 + T/2) for a course of T days, for players who return daily; 10 holds up to a course of about 280 days. Not a contradiction. |
+| The **puzzle count**: the most the leave-one-out wall allows | note 142; note 138 §3 | Ours, from his 12-06 23:09 and 23:11 and his month's wall (12-03 01:59). The bound in note 138 §3 makes it small unless income falls when the lessons end; see the row above. |
 | **Generation batch of 120%** of the puzzle count | note 116 "Puzzle design and quality" for a few minutes on 12-03 | His own words (01:30), replaced by him at 01:38: no batch size. Already fixed. |
 
 **Readings of ours he rejected** (listed so nobody repeats them): coin

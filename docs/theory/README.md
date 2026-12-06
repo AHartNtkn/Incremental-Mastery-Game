@@ -132,9 +132,9 @@ Next free number: **147**.
 | [123](archive/123-topic-price-multiplier-ask.md) | Answered ask | Answered | design Part D item 2: the topic price multiplier q |
 | [124](archive/124-coin-prices-by-purchases-ask.md) | Answered ask | Answered | design Part D item 3: coin prices in what has been bought |
 | [123–124 answer](archive/123-124-consolidated-answer.md) | Answer | Applied (coin rule II.19 in the game; q a liquidity-ratio measurement) | both asks; verifier [archive/123-124-verification.py](archive/123-124-verification.py) |
-| [126](126-coin-prices-from-the-course-ask.md) | Open ask | Open | design Part D item 3: a real-time coin income and gates whose earnings at mastery do not depend on how often the player returns; mid-course prices and monument prices (rewritten 12-03 from note 138) |
-| [138](138-coins-on-the-memory-clock.md) | Claude's research | Partly settled | Rule G (levels open on the skill's stability, the top at mastery), the total coin price, the leave-one-out wall for daily returners at any course length (≈ 1700/P − T/2 days), the coin bound on the puzzle count; returns every 3–7 days open (ask 126) |
-| [142](142-puzzle-count-from-the-walls.md) | Claude's research | Rule | the number of puzzles a course has (Q-PUZZLESET): the most the leave-one-out wall allows, grade 4 22 at F_max = 10; replaces note 95 P2 |
+| [126](126-coin-prices-from-the-course-ask.md) | Open ask | On hold | design Part D item 3: a real-time coin income whose earnings by the last lesson do not depend on playtime or how often the player returns (the least fall of a kept skill's income, for each P); mid-course prices and monument prices (rewritten 12-07 from note 138); sent once note 138 §5's choice is made |
+| [138](138-coins-on-the-memory-clock.md) | Claude's research | Partly settled | the total coin price; with the content ending at the last lesson, the bound P < (T + 30)/23 on puzzles unless income falls after the lessons (every coin rule); the current production allows 1; three ways out, each giving up one goal, the project lead's choice (§5) |
+| [142](142-puzzle-count-from-the-walls.md) | Claude's research | Rule; count open | the number of puzzles a course has (Q-PUZZLESET): the most the leave-one-out wall allows; grade 4's count waits on note 138 §5's choice; replaces note 95 P2 |
 
 ## Coordinating the work
 

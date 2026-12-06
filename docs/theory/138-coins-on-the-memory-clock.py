@@ -2,23 +2,32 @@
 
     python3 docs/theory/138-coins-on-the-memory-clock.py
 
-For one topic reviewed at the first return at or after each due moment (returns every delta days), the memory
-model gives its stability ladder; a building's levels open on that ladder (note 138 §2, rule G); its production at
-age a, levels bought as they open, is u·k^(ℓ(a)−1)·m(a). Course earnings to a building's age A are integrals of
-that one curve, so every quantity below is a function of the course (N, ℓ_max), the memory model, delta and F_max.
+The content ends when the last lesson passes (a skill is mastered when its lesson passes; decision 2026-12-06
+"Mastered means passed"). A player whose lessons are spread evenly over T days ends at day T. Each building
+produces g(S)·min(1, R/0.9) a day, S the stability after its skill's last review and R its recall now; the
+player returns every `delta` days and reviews each skill at the first return at or after it falls due. Every
+puzzle at its best multiplies all income by F; missing one of P equal bonuses multiplies it by 1 − δ_p,
+δ_p = (F − 1)/(P·F). Levels are left out: buying them makes later income larger against earlier income, so it
+can only shorten the walls computed here.
 
-E(T): what all N buildings have produced, every puzzle at its best, when the last one opened reaches its top gate,
-for lessons spread evenly over a course of T days (lesson i at T·i/N). D = E(T₋)/Y_end: the course's total in days
-of the final income. s(T) = E(T)/E(T₋) − 1: how much more a longer course has earned by its end (§3).
+C is the least, over the courses in the class, of what a full player has earned a week after its own end
+(completion: every full player can buy everything within 7 days of its end). The wall W(T) is how many days
+past its own end a player whose lessons take T days, missing one puzzle, waits before it has earned C.
 """
 import json
 import math
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-# The memory model (ask 126 §1; game/src/core memory): recall R = (S/(S + c·a))^½, a review's new stability.
+# The memory model (game/src/core memory): recall R = (S/(S + c·a))^½, a passed review's new stability.
 C = 19 / 81
 S0, SMAX = 3.7145, 3650.0
+# Grade 4's standard lesson minutes on the 273-skill DAG (the DAG now on main has no lesson minutes yet).
+LESSON_MINUTES = 2845
+# His playtime examples (11-24 16:51, 12-01 20:18): 15 minutes, an hour, and "or more" (three hours) a day.
+COURSES = {"15 min": LESSON_MINUTES / 15, "1 hour": LESSON_MINUTES / 60, "3 hours": LESSON_MINUTES / 180}
+COMPLETE, WALL = 7.0, 30.0       # completion within a week of the end (11-27); a month's wall (12-03 01:59)
+HORIZON = 4000.0                 # days searched past the end; a wall beyond it is reported as None
 
 
 def recall(S, a):
@@ -29,8 +38,8 @@ def review(S, R):
     return min(SMAX, S * (1 + math.exp(1.6474) * 6 * S ** (-0.1367) * (math.exp(1.0461 * (1 - R)) - 1)))
 
 
-def ladder(delta):
-    """(review time, stability after it) for a topic reviewed at the first return at or after each due moment."""
+def ladder(delta=1):
+    """(review time, stability after it) for a skill learned at 0, reviewed at the first return after it is due."""
     t, S, out = 0.0, S0, [(0.0, S0)]
     while S < SMAX:
         tr = math.ceil((t + S) / delta) * delta
@@ -40,170 +49,105 @@ def ladder(delta):
     return out
 
 
-def gates(free, lmax=12):
-    """Rule G: the first `free` levels open with the lesson; the rest at stabilities spaced evenly in log S from
-    S0 to S_max, the top one at S_max (every skill mastered)."""
-    rest = lmax - free
-    return [S0] * free + [S0 * (SMAX / S0) ** (i / rest) for i in range(1, rest + 1)]
+# Per-building production rules g(S). "ln(1+S)" is the current one (note 76's amplifier); the others fall with S,
+# as the project lead's "rates ... based on something like the time till next review" (11-24 16:47) would.
+# "first interval" pays at rate 1 until the first review and eps after it (§5's existence check).
+def first_interval(eps):
+    return lambda S: 1.0 if S <= S0 + 1e-9 else eps
 
 
-def curve(free, k, delta):
-    L, G = ladder(delta), gates(free)
-
-    def x(a):
-        tr, S = L[0]
-        for t, s in L:
-            if t > a:
-                break
-            tr, S = t, s
-        level = sum(1 for g in G if S >= g - 1e-9)
-        return k ** (level - 1) * math.log(1 + S) * min(1.0, recall(S, a - tr) / 0.9)
-    return x, L[-1][0]
+PRODUCTION = {"ln(1+S)": lambda S: math.log(1 + S), "1": lambda S: 1.0,
+              "1/sqrt(S)": lambda S: S ** -0.5, "1/S": lambda S: 1 / S}
 
 
-def table(free=3, delta=1, Fmax=2.0, courses=(2, 14, 60, 170, 365, 730), step=1.0):
-    N = len(json.loads((ROOT / "content/grade4/dag.json").read_text())["nodes"])
-    k = Fmax ** (1 / 11)                       # rule (c): k^(ℓmax − 1) = F_max
-    x, M = curve(free, k, delta)
-    cum, a = [0.0], 0.0
-    while a < M + max(courses) + 10:
+def building(g, delta=1, step=0.25):
+    """Cumulative production of one building by age a, as a function of a."""
+    L, cum, a, j = ladder(delta), [0.0], 0.0, 0
+    while a < HORIZON + max(COURSES.values()) + 10:
         a += step
-        cum.append(cum[-1] + step * x(a))
-    Cm = lambda A: cum[min(max(int(A / step), 0), len(cum) - 1)]
-    E = lambda T: Fmax * sum(Cm(T + M - T * i / N) for i in range(N))
-    Yend = Fmax * N * x(M + 1)
-    E0 = E(courses[0])
-    return {"N": N, "M_days": M, "D_days": E0 / Yend, "spread": {T: E(T) / E0 - 1 for T in courses}}
+        while j + 1 < len(L) and L[j + 1][0] <= a:
+            j += 1
+        tr, S = L[j]
+        cum.append(cum[-1] + step * g(S) * min(1.0, recall(S, a - tr) / 0.9))
+    return lambda A: cum[min(max(int(round(A / step)), 0), len(cum) - 1)]
 
 
-def wall(Fmax=2.0, P=7, free=3, deltas=(1, 2, 3, 4, 5, 6, 7), step=1.0):
-    """§4: C is what the poorest player with every puzzle has earned at its own top gate, plus 7 days of its final
-    income (every lesson at the start, each return schedule; the poorest is the least over the schedules). A player
-    missing puzzle p earns at most (1 − δ_p) of the envelope E_env(t), the most any player has earned t days after
-    its start (every lesson at the start, the richest return schedule at each t). It cannot buy everything before
-    τ* with (1 − δ_p)·E_env(τ*) = C. Returns C's day (the poorest's completion), τ*, and the wall τ* − that day."""
+def walls(g, P, Fmax=math.inf, Ts=None, delta=1):
+    """W(T) for each course in Ts (default: COURSES), in days past the player's own end; None beyond HORIZON."""
+    Ts = Ts or list(COURSES.values())
     N = len(json.loads((ROOT / "content/grade4/dag.json").read_text())["nodes"])
-    k = Fmax ** (1 / 11)
-    dp = (Fmax - 1) / (P * Fmax)
-    cums, ends = {}, {}
-    for d in deltas:
-        x, M = curve(free, k, d)
-        c, a = [0.0], 0.0
-        while a < 9000:
-            a += step
-            c.append(c[-1] + step * x(a))
-        cums[d], ends[d] = c, (M, x(M + 1))
-    full = {d: Fmax * N * (cums[d][int(M / step)] + 7 * y) for d, (M, y) in ends.items()}
-    dpoor = min(full, key=full.get)
-    C_, t_done = full[dpoor], ends[dpoor][0] + 7
-    env = lambda t: Fmax * N * max(c[min(int(t / step), len(c) - 1)] for c in cums.values())
-    t = 0.0
-    while (1 - dp) * env(t) < C_:
-        t += step
-    return {"delta_p": dp, "complete_day": t_done, "tau_star": t, "wall_days": t - t_done, "poorest_delta": dpoor}
-
-
-def own_walls(Fmax, Ps, T=0.0, delta=1, free=3, step=1.0):
-    """own_wall for several puzzle counts at once (the curves do not depend on P)."""
-    N = len(json.loads((ROOT / "content/grade4/dag.json").read_text())["nodes"])
-    k = Fmax ** (1 / 11)
-    full = []
-    for d in range(1, 8):
-        x, M = curve(free, k, d)
-        c, a = 0.0, 0.0
-        while a < M:
-            a += step
-            c += step * x(a)
-        full.append(Fmax * N * (c + 7 * x(M + 1)))
-    C_ = min(full)
-    x, M = curve(free, k, delta)
-    cum, a = [0.0], 0.0
-    while a < M + T + 3000:
-        a += step
-        cum.append(cum[-1] + step * x(a))
-    Cm = lambda A: cum[min(max(int(A / step), 0), len(cum) - 1)]
-    E = lambda t: Fmax * sum(Cm(t - T * i / N) for i in range(N))
-    tc = T + M
+    X = building(g, delta)
+    E = lambda T, t: sum(X(t - T * i / (N - 1)) for i in range(N))
+    dp = 1 / P if Fmax == math.inf else (Fmax - 1) / (P * Fmax)
+    C_ = min(E(T, T + COMPLETE) for T in Ts)
     out = {}
-    for P in Ps:
-        dp = (Fmax - 1) / (P * Fmax)
-        lo, hi = -int(tc), 3000
-        while lo < hi:
-            mid = (lo + hi) // 2
-            if (1 - dp) * E(tc + mid) >= C_:
-                hi = mid
-            else:
-                lo = mid + 1
-        out[P] = lo
+    for T in Ts:
+        lo, hi = 0.0, HORIZON
+        if (1 - dp) * E(T, T) >= C_:
+            out[T] = 0.0
+            continue
+        if (1 - dp) * E(T, T + hi) < C_:
+            out[T] = None
+            continue
+        while hi - lo > 0.25:
+            mid = (lo + hi) / 2
+            lo, hi = (lo, mid) if (1 - dp) * E(T, T + mid) >= C_ else (mid, hi)
+        out[T] = hi
     return out
 
 
-def puzzle_count(T, wall, Fs=(2, 3, 5, 7, 10, 15, 20, 30), Ps=range(1, 61)):
-    """Note 139: the most puzzles for which a player missing one, whose lessons take T days, still waits at
-    least `wall` days past its own end, over the budgets F_max in Fs. Returns (P*, the F_max reaching it with the
-    longest wall at P*)."""
-    best = (0, -1, None)
+def fall_needed(T, P, Fmax=math.inf):
+    """§3: the least factor φ by which a town's income in the 23 days from a week to a month after its end must
+    fall below its average up to a week after its end, for a month's wall: φ > 23·(1 − δ_p)/(δ_p·(T + 7))."""
+    dp = 1 / P if Fmax == math.inf else (Fmax - 1) / (P * Fmax)
+    return (WALL - COMPLETE) * (1 - dp) / (dp * (T + COMPLETE))
+
+
+def max_puzzles_flat(T, Fmax=math.inf):
+    """§3: the most puzzles a month's wall allows if income after the end does not fall below its average:
+    the largest P with δ_p > 23/(T + 30)."""
+    f = 1.0 if Fmax == math.inf else (Fmax - 1) / Fmax
+    return math.ceil((T + WALL) * f / (WALL - COMPLETE)) - 1
+
+
+def tail_needed(T, P):
+    """§5, option (c): days the coin end must follow the last lesson, income flat, for a month's wall:
+    L > 23·P − T − 30 (F_max → ∞)."""
+    return max(0.0, (WALL - COMPLETE) * P - T - WALL)
+
+
+def puzzle_count(g, Fs=(2, 5, 10, 100, 1000), Ps=range(1, 41)):
+    """The most puzzles for which every course in COURSES keeps a finite wall of at least a month under the
+    production rule g, over the budgets F_max in Fs. Returns (P, the F_max reaching it); (0, None) if none."""
+    best = (0, None)
     for F in Fs:
-        w = own_walls(float(F), list(Ps), T)
-        ok = [P for P in Ps if w[P] >= wall]
-        if ok and (max(ok), w[max(ok)]) > best[:2]:
-            best = (max(ok), w[max(ok)], F)
-    return best[0], best[2]
-
-
-def own_wall(Fmax=2.0, P=7, T=0.0, delta=1, free=3, step=1.0):
-    """§5: the leave-one-out wall measured from the player's own completion. Lessons spread evenly over T days,
-    returns every `delta` days; C as in wall() (the poorest full player, every lesson at the start, over δ = 1..7).
-    Returns the days after its own top gate that a player missing one puzzle waits before it has C (negative: it
-    has C before its top gate, so the gate binds and it buys everything at completion)."""
-    N = len(json.loads((ROOT / "content/grade4/dag.json").read_text())["nodes"])
-    k = Fmax ** (1 / 11)
-    dp = (Fmax - 1) / (P * Fmax)
-    full = []
-    for d in range(1, 8):
-        x, M = curve(free, k, d)
-        c, a = 0.0, 0.0
-        while a < M:
-            a += step
-            c += step * x(a)
-        full.append(Fmax * N * (c + 7 * x(M + 1)))
-    C_ = min(full)
-    x, M = curve(free, k, delta)
-    cum, a = [0.0], 0.0
-    while a < M + T + 3000:
-        a += step
-        cum.append(cum[-1] + step * x(a))
-    Cm = lambda A: cum[min(max(int(A / step), 0), len(cum) - 1)]
-    E = lambda t: Fmax * sum(Cm(t - T * i / N) for i in range(N))
-    tc = T + M
-    lo, hi = -int(tc), 3000
-    while lo < hi:                       # least W with (1 − δ_p)·E(tc + W) ≥ C
-        mid = (lo + hi) // 2
-        if (1 - dp) * E(tc + mid) >= C_:
-            hi = mid
-        else:
-            lo = mid + 1
-    return lo
+        for P in Ps:
+            w = walls(g, P, F)
+            if P > best[0] and all(v is not None and v >= WALL for v in w.values()):
+                best = (P, F)
+    return best
 
 
 if __name__ == "__main__":
-    for delta in (1, 7):
-        for Fmax in (1.5, 2.0):
-            r = table(delta=delta, Fmax=Fmax)
-            print(f"delta {delta}  F_max {Fmax}  N {r['N']}  top gate at age {r['M_days']:.0f} d  D {r['D_days']:.0f} d  "
-                  + "  ".join(f"s({T})={100 * s:.2f}%" for T, s in r["spread"].items()))
-    for Fmax in (1.1, 1.5, 2.0, 3.0):
-        for P in (7, 14, 30, 60):
-            w = wall(Fmax, P)
-            print(f"F_max {Fmax}  P {P}  delta_p {w['delta_p']:.4f}  earliest full completion day {w['complete_day']:.0f}  "
-                  f"no player missing a puzzle before day {w['tau_star']:.0f}  wall {w['wall_days']:.0f} d")
-    for Fmax in (2.0, 1000.0):
-        for P in (8, 30):
-            print(f"F_max {Fmax:g}  P {P}  own-completion wall, daily returns: "
-                  + "  ".join(f"T={T}: {own_wall(Fmax, P, T)} d" for T in (2, 60, 170, 365, 730))
-                  + f"  weekly returns, T=2: {own_wall(Fmax, P, 2, 7)} d")
-    # Note 142: the puzzle count from the wall, for a player whose lessons take T = 2845 / 15 days (grade 4's
-    # lesson minutes on the 273-skill DAG, at 15 minutes a day).
-    for wall_days in (30, 8):
-        P, F = puzzle_count(2845 / 15, wall_days)
-        print(f"wall ≥ {wall_days} d: at most {P} puzzles, at F_max = {F}")
+    print("§3 bound: most puzzles with income flat after the end; fall needed for P puzzles")
+    for name, T in COURSES.items():
+        print(f"  {name}: T = {T:.0f} d  P ≤ {max_puzzles_flat(T)}  "
+              + "  ".join(f"φ(P={P}) > {fall_needed(T, P):.1f}" for P in (5, 10, 25)))
+    print("§4 walls at F_max = 10, end at the last lesson (days past own end; -: beyond the horizon)")
+    for name, g in PRODUCTION.items():
+        for P in (1, 2, 4, 8):
+            w = walls(g, P, 10.0)
+            print(f"  {name:10s} P {P:2d}: " + "  ".join(
+                f"{k}: {'-' if w[T] is None else round(w[T])}" for k, T in COURSES.items()))
+        print(f"  {name:10s} puzzle count (P, F_max): {puzzle_count(g)}")
+    print("§5 first-interval rule, eps = S0 / ((30 + T_slow/2)·P·f)")
+    Tslow = COURSES["15 min"]
+    for P in (10, 25, 40):
+        for f in (1.0, 1.3):
+            eps = S0 / ((WALL + Tslow / 2) * P * f)
+            w = walls(first_interval(eps), P)
+            print(f"  P {P} f {f}: 1/eps {1 / eps:.0f}  " + "  ".join(
+                f"{k}: {'-' if w[T] is None else round(w[T])}" for k, T in COURSES.items()))
+    print("§5 tail needed with flat income, days")
+    for name, T in COURSES.items():
+        print(f"  {name}: " + "  ".join(f"P={P}: {tail_needed(T, P):.0f}" for P in (5, 10, 25)))
